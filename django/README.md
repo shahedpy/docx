@@ -1,4 +1,4 @@
-# Setting up Django
+# Setting up django
 
 ## Introduction
 This documentation will guide you through the process of setting up a Django web application. Django is a high-level Python web framework that makes it easy to build web applications quickly.
