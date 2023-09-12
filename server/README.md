@@ -6,7 +6,7 @@ To log in to an AWS server using a PEM (Private Key) file and the Ubuntu termina
 ```
 chmod 400 your-key.pem
 ```
-* Now, use the `ssh` command to connect to your AWS server. The basic syntax for the `ssh` command is:
+> Now, use the `ssh` command to connect to your AWS server. The basic syntax for the `ssh` command is:
 ```
 ssh -i path-to-your-key.pem centos@your-server-ip
 ```
