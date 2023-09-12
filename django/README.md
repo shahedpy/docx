@@ -52,6 +52,15 @@ Django applications are modular components of a project. You can create a new ap
 ```bash
 python manage.py startapp [app-name]
 ```
+### Structure
+[project-name]/
+├── manage.py
+├── [project-name]/
+│   ├── __init__.py
+│   ├── settings.py
+│   ├── urls.py
+│   └── wsgi.py
+
 
 ## Running the Development Server
 ### Step 6: Run the Development Server
