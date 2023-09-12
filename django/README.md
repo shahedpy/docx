@@ -16,6 +16,14 @@ A virtual environment is an isolated Python environment that allows you to manag
 python3.8 -m venv venv
 ```
 
+## Step 2: Activate the Virtual Environment
+Activate the virtual environment using the appropriate command for your operating system:
+
+For macOS and Linux:
+```
+source venv/bin/activate
+```
+
 
 
 
@@ -26,9 +34,6 @@ python3.8 -m venv venv
 
 
 -----------------------------------------------------------------------------------------
-```
-source venv/bin/activate
-```
 ```
 pip install django
 ```
