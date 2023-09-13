@@ -64,6 +64,10 @@ CREATE DATABASE [database-name];
 ```bash
 \q
 ```
+## Copy file one folder to another folder
+```bash
+cp [source-file-location] [destination-file-location]
+```
 -----------------------------------
 - SSL Certificate (https)
 - Multiple Project Run
