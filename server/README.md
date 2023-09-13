@@ -52,6 +52,10 @@ psql -U postgres -h localhost
 ```bash
 \l
 ```
+## Create database
+```bash
+CREATE DATABASE [database-name]
+```
 -----------------------------------
 - SSL Certificate (https)
 - Multiple Project Run
