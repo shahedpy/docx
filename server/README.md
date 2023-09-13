@@ -92,6 +92,10 @@ sudo netstat -tulpn
 ```bash
 pip install uwsgi
 ```
+## Read uwsgi file
+```bash
+nano [project-name]/examples/uwsgi.example
+```
 -----------------------------------
 - Deploy Running Project
 - SSL Certificate (https)
