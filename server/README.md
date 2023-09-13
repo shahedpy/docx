@@ -43,6 +43,11 @@ sudo yum install nano
 ```bash
 scp [local-file-location] centos@your-ip:[server-location]
 ```
+
+## Access server's postgres database
+```bash
+psql -U postgres -h localhost
+```
 -----------------------------------
 - SSL Certificate (https)
 - Multiple Project Run
