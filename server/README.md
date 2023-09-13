@@ -84,6 +84,10 @@ python3.8 -m venv venv
 ```bash
 pip install -r requirements.txt
 ```
+## Check using ports
+```bash
+sudo netstat -tulpn
+```
 -----------------------------------
 - SSL Certificate (https)
 - Multiple Project Run
