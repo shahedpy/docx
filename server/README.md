@@ -72,6 +72,10 @@ cp [source-file-location] [destination-file-location]
 ```bash
 python3.8 -m venv venv
 ```
+## Install packages
+```bash
+pip install -r requirements.txt
+```
 -----------------------------------
 - SSL Certificate (https)
 - Multiple Project Run
