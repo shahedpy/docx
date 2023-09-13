@@ -68,6 +68,10 @@ CREATE DATABASE [database-name];
 ```bash
 cp [source-file-location] [destination-file-location]
 ```
+## Create virtual environment
+```bash
+python3.8 -m venv venv
+```
 -----------------------------------
 - SSL Certificate (https)
 - Multiple Project Run
