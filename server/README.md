@@ -96,6 +96,10 @@ pip install uwsgi
 ```bash
 nano [project-name]/examples/uwsgi.example
 ```
+## Rename a folder
+```
+mv [old-name] [new-name]
+```
 -----------------------------------
 - Deploy Running Project
 - SSL Certificate (https)
