@@ -88,6 +88,10 @@ pip install -r requirements.txt
 ```bash
 sudo netstat -tulpn
 ```
+## Install uwsgi
+```bash
+pip install uwsgi
+```
 -----------------------------------
 - SSL Certificate (https)
 - Multiple Project Run
