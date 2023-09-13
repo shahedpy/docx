@@ -93,10 +93,8 @@ sudo netstat -tulpn
 pip install uwsgi
 ```
 -----------------------------------
-Deploy Running Project
------------------------------------
+- Deploy Running Project
 - SSL Certificate (https)
 - Multiple Project Run
 - Auto Backup > S3
 - email sending
-
