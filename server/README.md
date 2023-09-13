@@ -60,6 +60,10 @@ psql -U postgres -h localhost
 ```bash
 CREATE DATABASE [database-name];
 ```
+## Delete database
+```bash
+DROP DATABASE [database-name];
+```
 ## Quit database
 ```bash
 \q
