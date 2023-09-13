@@ -104,6 +104,10 @@ mv [old-name] [new-name]
 ```bash
 cp examples/uwsgi.example uwsgi/uwsgi.ini
 ```
+## Create uwsgi connection
+```
+uwsgi --ini uwsgi/uwsgi.ini
+```
 -----------------------------------
 - Deploy Running Project
 - SSL Certificate (https)
