@@ -48,6 +48,10 @@ scp [local-file-location] centos@your-ip:[server-location]
 ```bash
 psql -U postgres -h localhost
 ```
+## View all databasee
+```bash
+\l
+```
 -----------------------------------
 - SSL Certificate (https)
 - Multiple Project Run
