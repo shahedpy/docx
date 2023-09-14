@@ -176,6 +176,11 @@ sudo systemctl status nginx
 ```bash
 sudo systemctl restart nginx
 ```
+
+## Test nginx syntax
+```
+sudo nginx -t
+```
 -----------------------------------
 - Deploy Running Project
 - SSL Certificate (https)
