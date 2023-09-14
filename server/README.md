@@ -167,9 +167,14 @@ sudo systemctl status [project-name].service
 sudo yum install nginx
 ```
 
-## 
+## Check status of nginx
 ```bash
+sudo systemctl status nginx
+```
 
+## Restart nginx
+```bash
+sudo systemctl restart nginx
 ```
 -----------------------------------
 - Deploy Running Project
