@@ -1,5 +1,6 @@
 # Server Access and Management Guide
 This document serves as a reference guide for server access and basic server management tasks.
+
 ## Accessing the Server using a .pem (Private Key) File
 To log in to an AWS server using a PEM (Private Key) file and the Ubuntu terminal, you can use the ssh (Secure Shell) command. Here are the steps to follow:
 > Make sure the PEM file has the appropriate permissions. In most cases, you should restrict access to the PEM file to ensure security. Run the following command to change the permissions:
@@ -10,34 +11,42 @@ chmod 400 your-key.pem
 ```bash
 ssh -i path-to-your-key.pem centos@your-server-ip
 ```
+
 ## View all files and folders with permissions
 ```bash
 ls -al
 ```
+
 ## Generate `ssh` key
 ```bash
 ssh-keygen -t rsa -b 4096
 ```
+
 ## Read `file`
 ```bash
 cat [file_name]
 ```
+
 ## Access server using `ssh` (Secure Shell) from ubuntu terminal
 ```bash
 ssh centos@your-server-ip
 ```
+
 ## Put local `ssh` key to server [path]
 ```bash
 .ssh/authorized_keys
 ```
+
 ## Write `authorized_keys` file
 ```bash
 nano .ssh/authorized_keys
 ```
+
 ## Directory to put project
 ```bash
 /opt/
 ```
+
 ## Install nano in centos server
 ```bash
 sudo yum install nano
@@ -52,69 +61,115 @@ scp [local-file-location] centos@your-ip:[server-location]
 ```bash
 psql -U postgres -h localhost
 ```
+
 ## View all databasee
 ```bash
 \l
 ```
+
 ## Create database
 ```bash
 CREATE DATABASE [database-name];
 ```
+
 ## Delete database
 ```bash
 DROP DATABASE [database-name];
 ```
+
 ## Quit database
 ```bash
 \q
 ```
+
 ## Copy file one folder to another folder
 ```bash
 cp [source-file-location] [destination-file-location]
 ```
+
 ## Move file one folder to another folder
 ```bash
 mv [source-file-location] [destination-file-location]
 ```
+
 ## Create virtual environment
 ```bash
 python3.8 -m venv venv
 ```
+
 ## Install packages
 ```bash
 pip install -r requirements.txt
 ```
+
 ## Check using ports
 ```bash
 sudo netstat -tulpn
 ```
+
 ## Install uwsgi
 ```bash
 pip install uwsgi
 ```
+
 ## Read uwsgi file
 ```bash
 nano [project-name]/examples/uwsgi.example
 ```
+
 ## Rename a folder
 ```bash
 mv [old-name] [new-name]
 ```
+
 ## Copy uwsgi.example
 ```bash
 cp examples/uwsgi.example uwsgi/uwsgi.ini
 ```
+
 ## Create uwsgi connection
 ```bash
 uwsgi --ini uwsgi/uwsgi.ini
 ```
+
 ## Copy service.example file to system's service
 ```bash
 sudo cp -r service.example /etc/systemd/system/[project-name].service
 ```
+
 ## Modify the service file
 ```bash
 sudo nano /etc/systemd/system/[project-name].service
+```
+
+## Reload the service file
+```bash
+sudo systemctl daemon-reload
+```
+
+## 
+```bash
+
+```
+
+## 
+```bash
+
+```
+
+## 
+```bash
+
+```
+
+## 
+```bash
+
+```
+
+## 
+```bash
+
 ```
 -----------------------------------
 - Deploy Running Project
