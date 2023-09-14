@@ -105,8 +105,12 @@ mv [old-name] [new-name]
 cp examples/uwsgi.example uwsgi/uwsgi.ini
 ```
 ## Create uwsgi connection
-```
+```bash
 uwsgi --ini uwsgi/uwsgi.ini
+```
+## Copy service.example file to system's service
+```bash
+sudo cp -r service.example /etc/systemd/system/[project-name].service
 ```
 -----------------------------------
 - Deploy Running Project
