@@ -142,24 +142,24 @@ sudo cp -r service.example /etc/systemd/system/[project-name].service
 sudo nano /etc/systemd/system/[project-name].service
 ```
 
-## Reload the service file
+## Enable the service file
+```bash
+sudo systemctl enable [project-name].service
+```
+
+## Reload the system service
 ```bash
 sudo systemctl daemon-reload
 ```
 
-## 
+## Restart the service
 ```bash
-
+sudo systemctl restart [project-name].service
 ```
 
-## 
+## Check status of service
 ```bash
-
-```
-
-## 
-```bash
-
+sudo systemctl status [project-name].service
 ```
 
 ## 
