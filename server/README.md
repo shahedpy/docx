@@ -112,7 +112,7 @@ uwsgi --ini uwsgi/uwsgi.ini
 ```bash
 sudo cp -r service.example /etc/systemd/system/[project-name].service
 ```
-## modify the service file
+## Modify the service file
 ```bash
 sudo nano /etc/systemd/system/[project-name].service
 ```
