@@ -162,9 +162,9 @@ sudo systemctl restart [project-name].service
 sudo systemctl status [project-name].service
 ```
 
-## 
+## Install nginx
 ```bash
-
+sudo yum install nginx
 ```
 
 ## 
