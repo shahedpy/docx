@@ -1,3 +1,4 @@
+[< Back](../)
 # Setting up django
 
 ## Introduction
