@@ -34,3 +34,11 @@ open directory in vs code
 ```bash
 code .
 ```
+Run Control Panel
+```bash
+sudo /opt/lampp/manager-linux-x64.run
+```
+Start All Service
+```bash
+sudo /opt/lampp/lampp start
+```
