@@ -30,3 +30,7 @@ Step 7: Give permission to the folder created
 ```bash
 sudo chown -R $USER:$USER mysite
 ```
+open directory in vs code
+```bash
+code .
+```
