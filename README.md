@@ -1,4 +1,4 @@
-# Documentations
+# Docs
 | SL | Name | Action|
 |----|---------|---------------------------------|
 | 01 | python  | [View](python/README.md)        |
