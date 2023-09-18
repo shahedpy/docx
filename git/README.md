@@ -23,3 +23,4 @@ The `git checkout` command allows you to switch between branches. Replace `[bran
 ```git
 git merge [branch-name]
 ```
+The `git merge` command combines changes from one branch into another. Replace `[branch-name]` with the name of the branch you want to merge into your current branch. Merging is a way to integrate changes made in one branch into another branch, typically used to bring feature branches into the main development branch.
