@@ -17,6 +17,7 @@ The `git branch` command lists all the branches in your Git repository. It helps
 ```git
 git checkout [branch-name]
 ```
+The `git checkout` command allows you to switch between branches. Replace `[branch-name]` with the name of the branch you want to switch to. This command is used for navigating between different branches in your repository.
 
 ## Merge branch
 ```git
