@@ -1,7 +1,7 @@
 ```bash
 compgen -c python
 ```
-Remove python from ubuntu
+## Remove python from ubuntu
 ```bash
 sudo apt-get remove python3
 ```
