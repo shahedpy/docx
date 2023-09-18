@@ -1,4 +1,4 @@
-[< Back](../)
+[< Back](../README.md)
 ----------------------------------
 # Postgre SQL
 ## Enter
