@@ -4,11 +4,14 @@
 ```git
 git status
 ```
+The `git status` command displays the current state of your working directory and staging area. It shows you which files have been modified, which ones are staged for commit, and which ones are not tracked by Git.
+
 
 ## To see branches
 ```git
 git branch
 ```
+The `git branch` command lists all the branches in your Git repository. It helps you visualize the branches you have and see which branch you are currently on (highlighted with an asterisk '*').
 
 ## To move one branch to another branch
 ```git
