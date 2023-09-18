@@ -1,4 +1,4 @@
-[<Back](../)
+[<Back](../README.md)
 -------------------------------------
 # XAMPP
 ## How to Install Xampp in Ubuntu (Linux)
