@@ -1,14 +1,14 @@
 Available subcommands:
 
 [auth]
-    changepassword
-    createsuperuser
+    - changepassword
+    - createsuperuser
 
 [contenttypes]
-    remove_stale_contenttypes
+    - remove_stale_contenttypes
 
 [django]
-    check
+    - check
     compilemessages
     createcachetable
     dbshell
