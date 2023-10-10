@@ -84,3 +84,10 @@ Follow the prompts to set a username, email, and password for the superuser acco
 You have successfully set up a Django project, created an app, started the development server, and prepared the database. You can now begin building your web application using Django's powerful features.
 
 For more detailed information on Django, refer to the official Django documentation at https://docs.djangoproject.com/.
+
+
+## Current Date Time
+```
+class MyModel(models.Model):
+    created = models.DateTimeField(auto_now_add=True)
+```
