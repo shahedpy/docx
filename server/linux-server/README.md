@@ -59,6 +59,11 @@ sudo yum install nano
 scp [local-file-location] centos@your-ip:[server-location]
 ```
 
+## Copy server file to local
+```
+scp centos@your-ip:/path/to/remote/file.txt /path/to/local/directory
+```
+
 ## Access server's postgres database
 ```bash
 psql -U postgres -h localhost
