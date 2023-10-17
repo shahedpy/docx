@@ -54,14 +54,18 @@ nano .ssh/authorized_keys
 sudo yum install nano
 ```
 
-## Copy local file to server
+## `scp` (Secure Copy)
+### Copy local file to server
 ```bash
 scp [local-file-location] centos@your-ip:[server-location]
 ```
-
-## Copy server file to local
+### Copy server file to local
 ```
-scp centos@your-ip:/path/to/remote/file.txt /path/to/local/directory
+scp user@remote-ip:/path/to/remote/file.psql /path/to/local/directory
+```
+### Copy server directory to local
+```
+scp -r user@remote-ip:/path/to/remote/directory /path/to/local/directory
 ```
 
 ## Access server's postgres database
