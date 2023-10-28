@@ -13,6 +13,10 @@ sudo -u postgres psql
 ```
 sudo -i -u postgres
 ```
+## Change postgres password
+```
+ALTER USER postgres PASSWORD 'somepassword';
+```
 ## Logout
 ```
 exit
