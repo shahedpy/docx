@@ -189,8 +189,13 @@ sudo systemctl restart nginx
 ```
 
 ## Test nginx syntax
-```
+```bash
 sudo nginx -t
+```
+
+## Change directory
+```bash
+cd [/directory/path]
 ```
 -----------------------------------
 - Deploy Running Project
