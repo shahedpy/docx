@@ -7,3 +7,4 @@
 | 04 | git     | [View](git/README.md)           |
 | 05 | postgres| [View](postgres/README.md)      |
 | 06 | server  | [View](server/README.md)        |
+| 07 | scripts | [View](scripts/README.md)       |
