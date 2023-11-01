@@ -7,9 +7,9 @@ def establish_connection():
     try:
         conn = psycopg2.connect(
             host='localhost',
-            dbname='pmis_db',
+            dbname='DATABASE_NAME',
             user='postgres',
-            password='Tpl123#',
+            password='PASSWORD',
             port=5432
         )
         return conn
