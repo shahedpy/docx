@@ -10,3 +10,7 @@ sudo apt install nodejs npm -y
 ```
 nodejs --version
 ```
+## npm directory
+```
+npm root
+```
