@@ -246,3 +246,13 @@ history
 | who            | shows currently logged on users |
 | groupadd       | create new group                |
 | uname          | print system info               |
+
+### File Management
+| CentOS Command | Description                          |
+|----------------|--------------------------------------|
+| chmod          | change permissions of a file         |
+| chown          | change the ownership of a file       |
+| diff           | compare the ownership of a file      |
+| diff           | compare two files against each other |
+| du             | displays disk usage of a directory   |
+| rm             | removes files/directories            |
