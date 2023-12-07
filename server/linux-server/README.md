@@ -225,36 +225,13 @@ history
 
 ## Commonly-Used CentOS Commands
 ### Directory Movement
-|CentOS Command|Description|
-|-------------|---------|
-ls
-
-lists the contents of the directory
-
-cp
-
-copies a file
-
-mv
-
-moves a directory
-
-cd ..
-
-moves up one directory
-
-cd ~
-
-moves to home directory
-
-ll
-
-lists the contents of the directory length-wise
-
-pwd
-
-present working directory
-
-find
-
-search given directory for namestring and display it
+| CentOS Command | Description                                          |
+|----------------|------------------------------------------------------|
+| ls             | lists the contents of the directory                  |
+| cp             | copies a file                                        |
+| mv             | moves a directory                                    |
+| cd ..          | moves up one directory                               |
+| cd ~           | moves to home directory                              |
+| ll             | lists the contents of the directory length-wise      |
+| pwd            | present working directory                            |
+| find           | search given directory for namestring and display it |
