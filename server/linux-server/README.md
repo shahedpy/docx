@@ -197,6 +197,11 @@ sudo nginx -t
 ```bash
 cd [/directory/path]
 ```
+
+## Check login history
+```bash
+last
+```
 -----------------------------------
 - Deploy Running Project
 - SSL Certificate (https)
@@ -204,10 +209,6 @@ cd [/directory/path]
 - Auto Backup > S3
 - email sending
 
-## Check login history
-```bash
-last
-```
 
 | SL | Name     | Action                          |
 |----|----------|---------------------------------|
