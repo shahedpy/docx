@@ -202,6 +202,12 @@ cd [/directory/path]
 ```bash
 last
 ```
+
+## Check command history
+```bash
+history
+```
+
 -----------------------------------
 - Deploy Running Project
 - SSL Certificate (https)
