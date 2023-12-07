@@ -204,6 +204,10 @@ cd [/directory/path]
 - Auto Backup > S3
 - email sending
 
+## Check login history
+```bash
+last
+```
 
 | SL | Name     | Action                          |
 |----|----------|---------------------------------|
