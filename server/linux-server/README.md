@@ -278,4 +278,5 @@ history
 | tail           | used to output last part of a file, useful on log files                                     |
 
 ------------------------------------------------------------------------------------------------------------
+[How to install python3.8 on centos](https://enterinit.com/install-python-3-8-on-centos-7-centos-8/)
 [How to install nginx](https://www.digitalocean.com/community/tutorials/how-to-install-nginx-on-centos-7)
