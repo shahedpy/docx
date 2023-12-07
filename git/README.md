@@ -1,5 +1,10 @@
 [< Back](../README.md)
 -
+## Clone a specific branch
+```git
+git clone -b <branchname> <remote-repo-url>
+```
+
 ## To check status
 ```git
 git status
