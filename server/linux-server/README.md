@@ -128,7 +128,7 @@ pip install uwsgi
 nano [project-name]/examples/uwsgi.example
 ```
 
-## Rename a folder
+## Rename a directory
 ```bash
 mv [old-name] [new-name]
 ```
