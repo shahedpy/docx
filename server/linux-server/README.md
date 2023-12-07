@@ -73,6 +73,11 @@ scp -r user@remote-ip:/path/to/remote/directory /path/to/local/directory
 psql -U postgres -h localhost
 ```
 
+## Change postgres password
+```bash
+ALTER USER postgres WITH PASSWORD 'new_password';
+```
+
 ## View all databasee
 ```bash
 \l
