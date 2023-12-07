@@ -256,3 +256,23 @@ history
 | diff           | compare two files against each other |
 | du             | displays disk usage of a directory   |
 | rm             | removes files/directories            |
+
+### System Management
+| CentOS Command | Description                                                                                 |
+|----------------|---------------------------------------------------------------------------------------------|
+| apropos        | search set of database files and display result as standard output                          |
+| bcwipe         | repeatedly overwrite special patterns onto to-be-destroyed files                            |
+| chkconfig      | update and query run level info for system services                                         |
+| dstat          | displays real-time system stats                                                             |
+| fdisk          | disk partioning utility                                                                     |
+| mount          | mounts a filesystem                                                                         |
+| grep           | search named input files for lines containing match to given pattern, then print            |
+| hostname       | configure networking interface                                                              |
+| ifdown         | manually take down an interface                                                             |
+| iftop          | shows bandwidth usage of interface                                                          |
+| ifup           | brings interface back up                                                                    |
+| kill           | terminate a running process                                                                 |
+| ps             | list of currently running processes and their process IDs                                   |
+| man            | manual page for particular command/tool                                                     |
+| systemcl       | may be used to introspect and control the state of the "systemd" system and service manager |
+| tail           | used to output last part of a file, useful on log files                                     |
