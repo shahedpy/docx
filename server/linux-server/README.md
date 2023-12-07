@@ -276,3 +276,6 @@ history
 | man            | manual page for particular command/tool                                                     |
 | systemcl       | may be used to introspect and control the state of the "systemd" system and service manager |
 | tail           | used to output last part of a file, useful on log files                                     |
+
+
+[How to install nginx](https://www.digitalocean.com/community/tutorials/how-to-install-nginx-on-centos-7)
