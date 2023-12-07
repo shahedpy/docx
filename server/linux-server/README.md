@@ -235,3 +235,14 @@ history
 | ll             | lists the contents of the directory length-wise      |
 | pwd            | present working directory                            |
 | find           | search given directory for namestring and display it |
+
+### User Management
+| CentOS Command | Description                     |
+|----------------|---------------------------------|
+| alias          | creates an alias                |
+| passwrd        | updates user authentication     |
+| useradd        | adds a new user                 |
+| sudo           | admin privileges                |
+| who            | shows currently logged on users |
+| groupadd       | create new group                |
+| uname          | print system info               |
