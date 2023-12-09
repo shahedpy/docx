@@ -67,11 +67,11 @@ sudo netstat -tulpn
 ```bash
 pip install uwsgi
 ```
-**Step 27:** Copy uwsgi.example file
+**Step 27:** Create `uwsgi` directory 
 ```bash
-
+mkdir uwsgi
 ```
-**Step 28:**  
+**Step 28:** Copy uwsgi.example file  
 **Step 29:**  
 **Step 30:**  
 **Step 31:**  
