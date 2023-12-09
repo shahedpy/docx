@@ -33,7 +33,10 @@ export LD_LIBRARY_PATH=/usr/lib64:$LD_LIBRARY_PATH
 **Step 14:** Put server's `ssh` key to project's repository in github  
 **Step 15:** Change `/opt` directory permission  
 **Step 16:** Clone the project's `release` branch in `/opt` directory  
-**Step 17:** Rename the repository  
+**Step 17:** Rename the repository
+```bash
+mv old_name new_name
+```
 **Step 18:** Create virtual environment  
 **Step 19:** Install requirements  
 **Step 20:** Create database  
@@ -64,7 +67,10 @@ sudo netstat -tulpn
 ```bash
 pip install uwsgi
 ```
-**Step 27:**  
+**Step 27:** Copy uwsgi.example file
+```bash
+
+```
 **Step 28:**  
 **Step 29:**  
 **Step 30:**  
