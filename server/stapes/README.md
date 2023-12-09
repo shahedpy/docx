@@ -28,7 +28,10 @@ ssh -i path-to-your-key.pem centos@your-server-ip
 cp examples/local_settings.example CONFIG/local_settings.py
 ```
 **Step 21:** Create `logs` directory  
-**Step 22:**  
+**Step 22:** Test local server
+```bash
+python manage.py runserver
+```
 **Step 23:**  
 **Step 24:**  
 **Step 25:**  
