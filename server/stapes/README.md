@@ -10,7 +10,7 @@ ssh -i path-to-your-key.pem centos@your-server-ip
 **Step 4:** Install `nano`  
 **Step 5:** Add local `ssh` to server's `authourized_keys` file  
 **Step 6:** Generate server `ssh` keys  
-**Step 7:**  
+**Step 7:** Put server's `ssh` key to project's repository in github  
 **Step 8:**  
 **Step 9:**  
 **Step 10:**  
