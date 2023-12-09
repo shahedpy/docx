@@ -12,7 +12,7 @@ ssh -i path-to-your-key.pem centos@your-server-ip
 **Step 6:** Install `nginx`   
 **Step 7:** Install `python`   
 **Step 8:** Install `postgres`   
-**Step 9:** Change `postgres password`  
+**Step 9:** Change `postgres` password  
 **Step 10:** Add local `ssh` to server's `authourized_keys` file  
 **Step 11:** Generate server `ssh` keys  
 **Step 12:** Put server's `ssh` key to project's repository in github  
