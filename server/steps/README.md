@@ -111,3 +111,7 @@ sudo cp examples/nginx.example /etc/nginx/conf.d/[project_name].conf
 ```bash
 sudo nano /etc/nginx/conf.d/[project_name].conf
 ```
+**Step 38:** Test `nginx`
+```bash
+sudo nginx -t
+```
