@@ -50,7 +50,16 @@ mkdir logs
 ```bash
 python manage.py runserver
 ```
-**Step 25:**  
+----------------------------------------------------------------------------------------------------------------------------------------------------
+**Step 25:** Watch information about network connections, routing tables, interface statistics, masquerade connections, and other network-related information.
+```bash
+sudo netstat -tulpn
+```
+`-t`: This option specifies that the command should display information about TCP (Transmission Control Protocol) connections.  
+`-u`: This option specifies that the command should display information about UDP (User Datagram Protocol) connections.  
+`-l`: This option instructs netstat to only display listening sockets, which are the ones that are actively waiting for connections.  
+`-p`: This option displays the process ID and name of the program to which each socket belongs.  
+`-n`: This option disables the resolution of hostnames, and displays numerical addresses instead.  
 **Step 26:**  
 **Step 27:**  
 **Step 28:**  
