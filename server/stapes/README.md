@@ -1,1 +1,1 @@
-copy example/uwsgi.example file to uwsgi/uwsgi.py
+**Step 1:** Download **pem** file
