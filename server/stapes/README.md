@@ -8,7 +8,7 @@ chmod 400 file_name.pem
 ssh -i path-to-your-key.pem centos@your-server-ip
 ```
 **Step 4:** Install `nano`  
-**Step :**  
+**Step 5:** Add local `ssh` to server's `authourized_keys` file  
 **Step :**  
 **Step :**  
 **Step :**  
