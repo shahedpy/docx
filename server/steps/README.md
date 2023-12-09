@@ -75,7 +75,10 @@ mkdir uwsgi
 ```bash
 cp examples/uwsgi.example uwsgi/uwsgi.ini
 ```
-**Step 29:**  
+**Step 29:** Configure `uwsgi/uwsgi.ini` file
+```bash
+nano uwsgi/uwsgi.ini
+```
 **Step 30:**  
 **Step 31:**  
 **Step 32:**  
