@@ -1,5 +1,4 @@
 # Centos 7
---------------------------------------------------------------------------------------------
 **Step 1:** Download `pem` file  
 **Step 2:** Modify `pem` file
 ```bash
@@ -22,6 +21,9 @@ sudo yum groupinstall 'development tools'
 **Step 11:** Install devel
 ```bash
 sudo yum install bzip2-devel libffi-devel python3-devel
+```
+```bash
+sudo yum install cairo cairo-devel pango pango-devel gdk-pixbuf2
 ```
 **Step 12:** Add local `ssh` to server's `authourized_keys` file  
 **Step 13:** Generate server `ssh` keys  
