@@ -1,9 +1,14 @@
 **Step 1:** Download **pem** file  
+
 **Step 2:** Modify **pem** file
-```
+```bash
 chmod 400 file_name.pem
 ```
-**Step :**  
+
+**Step 3:** Login to server using pem file
+```bash
+```
+
 **Step :**  
 **Step :**  
 **Step :**  
