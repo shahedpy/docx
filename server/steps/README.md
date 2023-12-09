@@ -83,8 +83,14 @@ nano uwsgi/uwsgi.ini
 ```bash
 uwsgi --ini uwsgi/uwsgi.ini
 ```
-**Step 31:**  
-**Step 32:**  
+**Step 31:** Copy `service.example` file
+```bash
+sudo cp examples/service.example /etc/systemd/system/project_name.service
+```
+**Step 32:** Configure service file
+```bash
+sudo nano /etc/systemd/system/project_name.service
+```
 **Step 33:**  
 **Step 34:**  
 **Step 35:**  
