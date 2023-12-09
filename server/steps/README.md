@@ -119,3 +119,11 @@ sudo nginx -t
 ```bash
 nano CONFIG/local_settings.py
 ```
+**Step 40:** Modify selinux config [replace enforcing to permissive]
+```bash
+sudo nano /etc/selinux/config
+```
+**Step 41:** Reboot the system
+```bash
+sudo reboot
+```
