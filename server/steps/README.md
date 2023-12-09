@@ -95,7 +95,10 @@ sudo nano /etc/systemd/system/project_name.service
 ```bash
 sudo systemctl daemon-reload
 ```
-**Step 34:**  
+**Step 34:** Check status of service
+```bash
+sudo systemctl status project_name.service
+```
 **Step 35:**  
 **Step 36:**  
 **Step 37:**  
