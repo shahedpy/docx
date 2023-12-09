@@ -7,7 +7,7 @@ chmod 400 file_name.pem
 ```bash
 ssh -i path-to-your-key.pem centos@your-server-ip
 ```
-**Step :**  
+**Step 4:** Install `nano`  
 **Step :**  
 **Step :**  
 **Step :**  
