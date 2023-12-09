@@ -79,7 +79,10 @@ cp examples/uwsgi.example uwsgi/uwsgi.ini
 ```bash
 nano uwsgi/uwsgi.ini
 ```
-**Step 30:**  
+**Step 30:** Run `uwsgi` command
+```bash
+uwsgi --ini uwsgi/uwsgi.ini
+```
 **Step 31:**  
 **Step 32:**  
 **Step 33:**  
