@@ -91,7 +91,10 @@ sudo cp examples/service.example /etc/systemd/system/project_name.service
 ```bash
 sudo nano /etc/systemd/system/project_name.service
 ```
-**Step 33:**  
+**Step 33:** Reload daemon
+```bash
+sudo systemctl daemon-reload
+```
 **Step 34:**  
 **Step 35:**  
 **Step 36:**  
