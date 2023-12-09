@@ -60,7 +60,10 @@ sudo netstat -tulpn
 `-l`: This option instructs netstat to only display listening sockets, which are the ones that are actively waiting for connections.  
 `-p`: This option displays the process ID and name of the program to which each socket belongs.  
 `-n`: This option disables the resolution of hostnames, and displays numerical addresses instead.  
-**Step 26:**  
+**Step 26:** Install `uwsgi`
+```bash
+pip install uwsgi
+```
 **Step 27:**  
 **Step 28:**  
 **Step 29:**  
