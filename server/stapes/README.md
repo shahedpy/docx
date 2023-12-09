@@ -23,7 +23,10 @@ ssh -i path-to-your-key.pem centos@your-server-ip
 **Step 17:** Install requirements  
 **Step 18:** Create database  
 **Step 19:** Import database  
-**Step 20:** Copy `local_settings` file  
+**Step 20:** Copy `local_settings` file
+```bash
+cp examples/local_settings.example CONFIG/local_settings.py
+```
 **Step 21:** Create `logs` directory  
 **Step 22:**  
 **Step 23:**  
