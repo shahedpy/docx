@@ -119,7 +119,3 @@ sudo nginx -t
 ```bash
 nano CONFIG/local_settings.py
 ```
-**Step 40:** Tail access log
-```bash
-tail -f logs/access.log
-```
