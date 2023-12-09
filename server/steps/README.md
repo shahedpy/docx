@@ -71,7 +71,10 @@ pip install uwsgi
 ```bash
 mkdir uwsgi
 ```
-**Step 28:** Copy uwsgi.example file  
+**Step 28:** Copy uwsgi.example file
+```bash
+cp examples/uwsgi.example uwsgi/uwsgi.ini
+```
 **Step 29:**  
 **Step 30:**  
 **Step 31:**  
