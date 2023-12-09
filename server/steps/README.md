@@ -115,3 +115,11 @@ sudo nano /etc/nginx/conf.d/[project_name].conf
 ```bash
 sudo nginx -t
 ```
+**Step 39:** Add `ip/domain` to local_settings.py file
+```bash
+nano CONFIG/local_settings.py
+```
+**Step 40:** Tail access log
+```bash
+tail -f logs/access.log
+```
