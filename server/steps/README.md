@@ -95,13 +95,19 @@ sudo nano /etc/systemd/system/project_name.service
 ```bash
 sudo systemctl daemon-reload
 ```
-**Step 34:** Check status of the service
+**Step 34:** Restart the service 
+```bash
+sudo systemctl restart project_name.service
+```
+**Step 35:** Check status of the service
 ```bash
 sudo systemctl status project_name.service
 ```
-**Step 35:** Restart the service 
+**Step 36:** Copy `nginx.example` file
 ```bash
-sudo systemctl restart dphe_enlistment.service
+sudo cp examples/nginx.example /etc/nginx/conf.d/project_name.conf
 ```
-**Step 36:**  
 **Step 37:**  
+```bash
+
+```
