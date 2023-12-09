@@ -99,6 +99,9 @@ sudo systemctl daemon-reload
 ```bash
 sudo systemctl status project_name.service
 ```
-**Step 35:**  
+**Step 35:** Restart the service 
+```bash
+sudo systemctl restart dphe_enlistment.service
+```
 **Step 36:**  
 **Step 37:**  
