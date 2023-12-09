@@ -8,15 +8,15 @@ chmod 400 file_name.pem
 ssh -i path-to-your-key.pem centos@your-server-ip
 ```
 **Step 4:** Install `nano`  
-**Step 5:** Add local `ssh` to server's `authourized_keys` file  
-**Step 6:** Generate server `ssh` keys  
-**Step 7:** Put server's `ssh` key to project's repository in github  
-**Step 8:**  
-**Step 9:**  
-**Step 10:**  
-**Step 11:**  
-**Step 12:**  
-**Step 13:**  
+**Step 5:** Install `git`   
+**Step 6:** Install `nginx`   
+**Step 7:** Install `python`   
+**Step 8:** Install `postgres`   
+**Step 9:** Change `postgres password`  
+**Step 10:** Add local `ssh` to server's `authourized_keys` file  
+**Step 11:** Generate server `ssh` keys  
+**Step 12:** Put server's `ssh` key to project's repository in github  
+**Step 13:** Change `/opt` directory permission  
 **Step 14:**  
 **Step 15:**  
 **Step 16:**  
