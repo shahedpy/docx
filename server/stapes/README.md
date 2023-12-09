@@ -17,14 +17,14 @@ ssh -i path-to-your-key.pem centos@your-server-ip
 **Step 11:** Generate server `ssh` keys  
 **Step 12:** Put server's `ssh` key to project's repository in github  
 **Step 13:** Change `/opt` directory permission  
-**Step 14:**  
-**Step 15:**  
-**Step 16:**  
-**Step 17:**  
-**Step 18:**  
-**Step 19:**  
-**Step 20:**  
-**Step 21:**  
+**Step 14:** Clone the project's `release` branch in `/opt` directory  
+**Step 15:** Rename the repository  
+**Step 16:** Create virtual environment  
+**Step 17:** Install requirements  
+**Step 18:** Create database  
+**Step 19:** Import database  
+**Step 20:** Copy `local_settings` file  
+**Step 21:** Create `logs` directory  
 **Step 22:**  
 **Step 23:**  
 **Step 24:**  
