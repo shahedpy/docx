@@ -129,10 +129,10 @@ sudo reboot
 ```
 -------------------------------------------------------------------------------------------
 ## Domain mapping
-**Step 42:** Map domain in domain provider [MANAGEMENT]
-**Step 43:** Configure domain in allowed host in `local_settings.py`
-**Step 44:** Configure domain in conf file
-**Step 45:** Run the codes
+**Step 42:** Map domain in domain provider [MANAGEMENT]  
+**Step 43:** Configure domain in allowed host in `local_settings.py`  
+**Step 44:** Configure domain in conf file  
+**Step 45:** Run the codes  
 ```bash
 sudo yum install snapd
 ```
