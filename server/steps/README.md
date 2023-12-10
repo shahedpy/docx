@@ -157,3 +157,7 @@ sudo ln -s /snap/bin/certbot /usr/bin/certbot
 ```bash
 sudo certbot --nginx
 ```
+**Step 46:** Reboot the system
+```bash
+sudo reboot
+```
