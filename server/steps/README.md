@@ -133,11 +133,27 @@ sudo reboot
 **Step 43:** Configure domain in allowed host in `local_settings.py`
 **Step 44:** Configure domain in conf file
 **Step 45:** Run the codes
+```bash
 sudo yum install snapd
+```
+```bash
 sudo systemctl enable --now snapd.socket
+```
+```bash
 sudo ln -s /var/lib/snapd/snap /snap
+```
+```bash
 sudo snap install core
+```
+```bash
 sudo systemctl enable --now snapd.socket
+```
+```bash
 sudo snap install --classic certbot
+```
+```bash
 sudo ln -s /snap/bin/certbot /usr/bin/certbot
+```
+```bash
 sudo certbot --nginx
+```
