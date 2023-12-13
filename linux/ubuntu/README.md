@@ -1,7 +1,5 @@
-[< Back](../README.md)
-
-# ubuntu
-
+[< Back](../README.md) | Ubuntu
+---------------------------------------------------------------------------------
 ## install node js
 ```
 sudo apt update
