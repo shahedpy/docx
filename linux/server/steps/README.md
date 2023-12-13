@@ -1,4 +1,4 @@
-[< Back](../README.md) | Centos 7
+[< Back](../README.md) | Server Setup Steps (Centos 7)
 -----------------------------------------------------------------------------
 **Step 1:** Download `pem` file  
 **Step 2:** Modify `pem` file
