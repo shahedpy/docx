@@ -1,5 +1,5 @@
-[< Back](../README.md) | XAMPP
--------------------------------------
+[< Back](../README.md) | XAMPP Server
+----------------------------------------------------------------------------
 ## How to Install Xampp in Ubuntu (Linux)
 Step 1: Download from https://www.apachefriends.org/download.html
 
