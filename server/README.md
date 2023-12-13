@@ -1,6 +1,6 @@
 [< Back](../README.md)
 --------------------------------------------------------------------------
-| Name                          | Action                                 |
+| Description                   | Action                                 |
 |-------------------------------|----------------------------------------|
 | Linux Server                  | [View](linux-server/README.md)         |
 | Server Setup Steps (Centos 7) | [View](steps/README.md)                |
