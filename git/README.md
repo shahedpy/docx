@@ -1,5 +1,5 @@
-[< Back](../README.md)
--
+[< Back](../README.md) | Git
+------------------------------------------------------------------
 ## Clone a specific branch
 ```git
 git clone -b <branchname> <remote-repo-url>
