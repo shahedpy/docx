@@ -1,6 +1,5 @@
-[< Back](../README.md)
+[< Back](../README.md) | Centos 7
 -----------------------------------------------------------------------------
-# Centos 7
 **Step 1:** Download `pem` file  
 **Step 2:** Modify `pem` file
 ```bash
