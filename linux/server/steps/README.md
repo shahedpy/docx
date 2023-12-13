@@ -1,0 +1,165 @@
+[< Back](../README.md)
+-----------------------------------------------------------------------------
+# Centos 7
+**Step 1:** Download `pem` file  
+**Step 2:** Modify `pem` file
+```bash
+chmod 400 file_name.pem
+```
+**Step 3:** Login to server using `pem` file
+```bash
+ssh -i path-to-your-key.pem centos@your-server-ip
+```
+**Step 4:** Install `nano`  
+**Step 5:** Install `git`   
+**Step 6:** Install `nginx`   
+**Step 7:** Install `python`   
+**Step 8:** Install `postgres`   
+**Step 9:** Change `postgres` password  
+**Step 10:** Install development tools
+```bash
+sudo yum groupinstall 'development tools'
+```
+**Step 11:** Install devel
+```bash
+sudo yum install bzip2-devel libffi-devel python3-devel
+```
+```bash
+sudo yum install cairo cairo-devel pango pango-devel gdk-pixbuf2
+```
+```bash
+export LD_LIBRARY_PATH=/usr/lib64:$LD_LIBRARY_PATH
+```
+**Step 12:** Add local `ssh` to server's `authourized_keys` file  
+**Step 13:** Generate server `ssh` keys  
+**Step 14:** Put server's `ssh` key to project's repository in github  
+**Step 15:** Change `/opt` directory permission  
+**Step 16:** Clone the project's `release` branch in `/opt` directory  
+**Step 17:** Rename the repository
+```bash
+mv old_name new_name
+```
+**Step 18:** Create virtual environment  
+**Step 19:** Install requirements  
+**Step 20:** Create database  
+**Step 21:** Import database  
+**Step 22:** Copy `local_settings` file
+```bash
+cp examples/local_settings.example CONFIG/local_settings.py
+```
+**Step 23:** Create `logs` directory
+```bash
+mkdir logs
+```
+**Step 24:** Test local server
+```bash
+python manage.py runserver
+```
+----------------------------------------------------------------------------------------------------------------------------------------------------
+**Step 25:** Watch information about network connections, routing tables, interface statistics, masquerade connections, and other network-related information.
+```bash
+sudo netstat -tulpn
+```
+**`-t`:** This option specifies that the command should display information about TCP (Transmission Control Protocol) connections.  
+**`-u`:** This option specifies that the command should display information about UDP (User Datagram Protocol) connections.  
+**`-l`:** This option instructs netstat to only display listening sockets, which are the ones that are actively waiting for connections.  
+**`-p`:** This option displays the process ID and name of the program to which each socket belongs.  
+**`-n`:** This option disables the resolution of hostnames, and displays numerical addresses instead.  
+**Step 26:** Install `uwsgi`
+```bash
+pip install uwsgi
+```
+**Step 27:** Create `uwsgi` directory 
+```bash
+mkdir uwsgi
+```
+**Step 28:** Copy uwsgi.example file
+```bash
+cp examples/uwsgi.example uwsgi/uwsgi.ini
+```
+**Step 29:** Configure `uwsgi/uwsgi.ini` file
+```bash
+nano uwsgi/uwsgi.ini
+```
+**Step 30:** Run `uwsgi` command
+```bash
+uwsgi --ini uwsgi/uwsgi.ini
+```
+**Step 31:** Copy `service.example` file
+```bash
+sudo cp examples/service.example /etc/systemd/system/[project_name].service
+```
+**Step 32:** Configure service file
+```bash
+sudo nano /etc/systemd/system/[project_name].service
+```
+**Step 33:** Reload daemon
+```bash
+sudo systemctl daemon-reload
+```
+**Step 34:** Restart the service 
+```bash
+sudo systemctl restart [project_name].service
+```
+**Step 35:** Check status of the service
+```bash
+sudo systemctl status [project_name].service
+```
+**Step 36:** Copy `nginx.example` file
+```bash
+sudo cp examples/nginx.example /etc/nginx/conf.d/[project_name].conf
+```
+**Step 37:** Configure `conf` file
+```bash
+sudo nano /etc/nginx/conf.d/[project_name].conf
+```
+**Step 38:** Test `nginx`
+```bash
+sudo nginx -t
+```
+**Step 39:** Add `ip/domain` to local_settings.py file
+```bash
+nano CONFIG/local_settings.py
+```
+**Step 40:** Modify selinux config [replace enforcing to permissive]
+```bash
+sudo nano /etc/selinux/config
+```
+**Step 41:** Reboot the system
+```bash
+sudo reboot
+```
+-------------------------------------------------------------------------------------------
+## Domain mapping
+**Step 42:** Map domain in domain provider [MANAGEMENT]  
+**Step 43:** Configure domain in allowed host in `local_settings.py`  
+**Step 44:** Configure domain in conf file  
+**Step 45:** Run the codes  
+```bash
+sudo yum install snapd
+```
+```bash
+sudo systemctl enable --now snapd.socket
+```
+```bash
+sudo ln -s /var/lib/snapd/snap /snap
+```
+```bash
+sudo snap install core
+```
+```bash
+sudo systemctl enable --now snapd.socket
+```
+```bash
+sudo snap install --classic certbot
+```
+```bash
+sudo ln -s /snap/bin/certbot /usr/bin/certbot
+```
+```bash
+sudo certbot --nginx
+```
+**Step 46:** Reboot the system
+```bash
+sudo reboot
+```
