@@ -1,9 +1,9 @@
 # Docs
-|Name     | Action                          |
-|---------|---------------------------------|
-| Linux   | [View](linux/README.md)         |
-| Python  | [View](python/README.md)        |
-| Django  | [View](django/README.md)        |
-| Git     | [View](git/README.md)           |
-| Postgres| [View](postgres/README.md)      |
-| Scripts | [View](scripts/README.md)       |
+| Description | Action                          |
+|-------------|---------------------------------|
+| Linux       | [View](linux/README.md)         |
+| Python      | [View](python/README.md)        |
+| Django      | [View](django/README.md)        |
+| Git         | [View](git/README.md)           |
+| Postgres    | [View](postgres/README.md)      |
+| Scripts     | [View](scripts/README.md)       |
