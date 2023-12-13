@@ -1,4 +1,5 @@
-# Docs
+Docs
+------------------------------------------------------
 | Description | Action                          |
 |-------------|---------------------------------|
 | Linux       | [View](linux/README.md)         |
@@ -7,3 +8,4 @@
 | Git         | [View](git/README.md)           |
 | Postgres    | [View](postgres/README.md)      |
 | Scripts     | [View](scripts/README.md)       |
+| SQL         | [View](sql/README.md)           |
