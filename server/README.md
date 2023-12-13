@@ -1,7 +1,0 @@
-[< Back](../README.md)
---------------------------------------------------------------------------
-| Description                   | Action                                 |
-|-------------------------------|----------------------------------------|
-| Linux Server                  | [View](linux-server/README.md)         |
-| Server Setup Steps (Centos 7) | [View](steps/README.md)                |
-| Xampp Server                  | [View](xampp-server/README.md)         |
