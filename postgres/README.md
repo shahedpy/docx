@@ -1,6 +1,5 @@
-[< Back](../README.md)
-----------------------------------
-# Postgre SQL
+[< Back](../README.md) | Postgre SQL
+-----------------------------------------------------
 ## Enter
 ```
 sudo -u postgres psql
