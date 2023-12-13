@@ -1,3 +1,4 @@
+## See installed python in ubuntu
 ```bash
 compgen -c python
 ```
