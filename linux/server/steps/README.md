@@ -130,7 +130,7 @@ sudo nano /etc/selinux/config
 sudo reboot
 ```
 -------------------------------------------------------------------------------------------
-## Domain mapping
+## Domain mapping & SSL Ceritificate (https)
 **Step 42:** Map domain in domain provider [MANAGEMENT]  
 **Step 43:** Configure domain in allowed host in `local_settings.py`  
 **Step 44:** Configure domain in conf file  
