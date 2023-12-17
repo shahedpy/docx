@@ -22,17 +22,21 @@ sudo yum install nano -y
 ```bash
 nano --version
 ```
-**Step 5:** Install `git`   
-**Step 6:** Install `nginx`   
+**Step 5:** Add local `ssh` to server's `authourized_keys` file
+```bash
+sudo nano .ssh/authorized_keys
+```
+**Step 6:** Install `git`   
+**Step 7:** Install `nginx`   
 [How to install nginx | DigitalOcean](https://www.digitalocean.com/community/tutorials/how-to-install-nginx-on-centos-7)  
-**Step 7:** Install `python`   
-**Step 8:** Install `postgres`   
-**Step 9:** Change `postgres` password  
-**Step 10:** Install development tools
+**Step 8:** Install `python`   
+**Step 9:** Install `postgres`   
+**Step 10:** Change `postgres` password  
+**Step 11:** Install development tools
 ```bash
 sudo yum groupinstall 'development tools'
 ```
-**Step 11:** Install devel
+**Step 12:** Install devel
 ```bash
 sudo yum install bzip2-devel libffi-devel python3-devel
 ```
@@ -42,7 +46,6 @@ sudo yum install cairo cairo-devel pango pango-devel gdk-pixbuf2
 ```bash
 export LD_LIBRARY_PATH=/usr/lib64:$LD_LIBRARY_PATH
 ```
-**Step 12:** Add local `ssh` to server's `authourized_keys` file  
 **Step 13:** Generate server `ssh` keys  
 **Step 14:** Put server's `ssh` key to project's repository in github  
 **Step 15:** Change `/opt` directory permission  
