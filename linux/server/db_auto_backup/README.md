@@ -46,3 +46,7 @@ grep CRON /var/log/syslog
 ```bash
 @reboot command
 ```
+### Check Cron service status
+```bash
+service cron status
+```
