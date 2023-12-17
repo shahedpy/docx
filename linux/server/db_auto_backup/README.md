@@ -10,5 +10,15 @@ chmod 600 .pgpass
 ```
 **Step 4:** Write shell script in `.sh` file
 ```bash
-PGPASSFILE=.pgpass pg_dump -h localhost -U DB_USER -p 5432 -d DB_NAME -f /home/shahed/db_backups/FILE_NAME.psql
+# CONFIGURATION
+DB_HOST="localhost"
+DB_PORT="5432"
+DB_USER="postgres"
+DB_NAME="db_name"
+
+
+
+current_datetime=$(date +"%Y%m%d_%H%M%S")
+backup_file="/home/shahed/db_backups/ntrca_db_${current_datetime}.psql"
+PGPASSFILE=.pgpass pg_dump -h "$DB_HOST" -U "$DB_USER" -p "$DB_PORT" -d "$DB_NAME" -f "$backup_file"
 ```
