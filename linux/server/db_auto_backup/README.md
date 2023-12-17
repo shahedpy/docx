@@ -22,3 +22,7 @@ current_datetime=$(date +"%Y%m%d_%H%M%S")
 backup_file="/home/shahed/db_backups/ntrca_db_${current_datetime}.psql"
 PGPASSFILE=.pgpass pg_dump -h "$DB_HOST" -U "$DB_USER" -p "$DB_PORT" -d "$DB_NAME" -f "$backup_file"
 ```
+**Step 5:** Give execution permission to the file
+```bash
+chmod +x backup.sh
+```
