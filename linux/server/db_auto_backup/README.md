@@ -38,3 +38,11 @@ crontab -l
 ```bash
 grep CRON /var/log/syslog
 ```
+### To run command on every hour
+```bash
+@hourly command
+```
+### To run command on every reboot
+```bash
+@reboot command
+```
