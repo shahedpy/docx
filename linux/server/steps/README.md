@@ -12,6 +12,7 @@ ssh -i path-to-your-key.pem centos@your-server-ip
 **Step 4:** Install `nano`  
 **Step 5:** Install `git`   
 **Step 6:** Install `nginx`   
+[How to install nginx | DigitalOcean](https://www.digitalocean.com/community/tutorials/how-to-install-nginx-on-centos-7)  
 **Step 7:** Install `python`   
 **Step 8:** Install `postgres`   
 **Step 9:** Change `postgres` password  
