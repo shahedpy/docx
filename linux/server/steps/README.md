@@ -26,7 +26,16 @@ nano --version
 ```bash
 sudo nano .ssh/authorized_keys
 ```
-**Step 6:** Install `git`   
+**Step 6:** Install `git`
+```bash
+sudo yum -y update
+```
+```bash
+sudo yum -y install git
+```
+```bash
+git --version
+```
 **Step 7:** Install `nginx`   
 [How to install nginx | DigitalOcean](https://www.digitalocean.com/community/tutorials/how-to-install-nginx-on-centos-7)  
 **Step 8:** Install `python`   
