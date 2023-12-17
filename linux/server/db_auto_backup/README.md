@@ -1,1 +1,10 @@
-
+# DB Auto Backup
+## 1. Create a folder to keep shell script
+## 2. Create a `.pgpass` file to keep database password secure  
+```
+localhost:5432:DB_NAME:DB_USER:DB_PASS
+```
+## 2. Write script in `.sh` file
+```bash
+PGPASSFILE=.pgpass pg_dump -h localhost -U DB_USER -p 5432 -d DB_NAME -f /home/shahed/db_backups/FILE_NAME.psql
+```
