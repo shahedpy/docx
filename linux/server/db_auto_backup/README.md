@@ -30,3 +30,7 @@ chmod +x backup.sh
 ```bash
 crontab -e
 ```
+### Check Log
+```bash
+grep CRON /var/log/syslog
+```
