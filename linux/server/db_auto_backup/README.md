@@ -26,3 +26,7 @@ PGPASSFILE=.pgpass pg_dump -h "$DB_HOST" -U "$DB_USER" -p "$DB_PORT" -d "$DB_NAM
 ```bash
 chmod +x backup.sh
 ```
+**Step 6:** Modify the crontab (Cron Table)
+```bash
+crontab -e
+```
