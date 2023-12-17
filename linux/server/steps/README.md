@@ -37,6 +37,15 @@ sudo yum -y install git
 git --version
 ```
 **Step 7:** Install `nginx`   
+```bash
+sudo yum install epel-release
+```
+```bash
+sudo yum install nginx
+```
+```bash
+sudo systemctl start nginx
+```
 [How to install nginx | DigitalOcean](https://www.digitalocean.com/community/tutorials/how-to-install-nginx-on-centos-7)  
 **Step 8:** Install `python`   
 **Step 9:** Install `postgres`   
