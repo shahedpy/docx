@@ -9,7 +9,19 @@ chmod 400 file_name.pem
 ```bash
 ssh -i path-to-your-key.pem centos@your-server-ip
 ```
-**Step 4:** Install `nano`  
+**Step 4:** Install `nano`
+```bash
+sudo yum update -y
+```
+```bash
+sudo yum install epel-release -y
+```
+```bash
+sudo yum install nano -y
+```
+```bash
+nano --version
+```
 **Step 5:** Install `git`   
 **Step 6:** Install `nginx`   
 [How to install nginx | DigitalOcean](https://www.digitalocean.com/community/tutorials/how-to-install-nginx-on-centos-7)  
