@@ -1,5 +1,5 @@
 # DB Auto Backup
-**Step 1:** Create a folder to keep shell script
+**Step 1:** Create a folder to keep shell script  
 **Step 2:** Create a `.pgpass` file to keep database password secure  
 ```
 localhost:5432:DB_NAME:DB_USER:DB_PASS
