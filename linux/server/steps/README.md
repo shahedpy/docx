@@ -150,6 +150,9 @@ python3.8 -m venv venv
 source venv/bin/activate
 ```
 #### Step 23: Install requirements
+```bash
+pip install -r requirements.txt
+```
 #### Step 24: Create database
 #### Step 25: Import database
 #### Step 26: Copy `local_settings` file
