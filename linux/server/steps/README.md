@@ -155,6 +155,7 @@ pip install -r requirements.txt
 ```bash
 cp examples/local_settings.example CONFIG/local_settings.py
 ```
+#### Modify local_settings.py file
 **Step 27:** Create `logs` directory
 ```bash
 mkdir logs
