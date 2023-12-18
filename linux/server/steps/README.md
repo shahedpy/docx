@@ -46,6 +46,10 @@ sudo systemctl start nginx
 ```bash
 sudo systemctl status nginx
 ```
+#### Install `wget`
+```bash
+sudo yum install wget
+```
 #### Step 8: Install `python 3.8`
 ```bash
 sudo yum install epel-release
