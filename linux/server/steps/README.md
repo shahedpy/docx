@@ -103,7 +103,11 @@ sudo -u postgres psql
 ```bash
 ALTER USER postgres WITH PASSWORD '<new-password>'
 ```
-**Step 14:** Install development tools
+#### Create Database
+```bash
+CREATE DATABASE db_name;
+```
+#### Step 14: Install development tools
 ```bash
 sudo yum groupinstall 'development tools'
 ```
