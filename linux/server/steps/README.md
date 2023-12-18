@@ -145,6 +145,10 @@ mv old_name new_name
 ```bash
 python3.8 -m venv venv
 ```
+#### Activate the virtual environment
+```bash
+source venv/bin/activate
+```
 #### Step 23: Install requirements
 #### Step 24: Create database
 #### Step 25: Import database
