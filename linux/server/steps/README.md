@@ -9,13 +9,15 @@ chmod 400 file_name.pem
 ```bash
 ssh -i path-to-your-key.pem centos@your-server-ip
 ```
-#### Step 4: Install `nano`
+#### Update `Package manager`
 ```bash
 sudo yum update -y
 ```
+#### Enable `epel-release`
 ```bash
 sudo yum install epel-release -y
 ```
+#### Step 4: Install `nano`
 ```bash
 sudo yum install nano -y
 ```
@@ -34,9 +36,6 @@ sudo yum -y install git
 git --version
 ```
 #### Step 7: Install `nginx`
-```bash
-sudo yum install epel-release
-```
 ```bash
 sudo yum install nginx
 ```
