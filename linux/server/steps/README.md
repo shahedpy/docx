@@ -45,11 +45,11 @@ sudo systemctl start nginx
 ```bash
 sudo systemctl status nginx
 ```
-#### Install `wget`
+#### Step 10: Install `wget`
 ```bash
 sudo yum install wget
 ```
-#### Step 8: Install `python 3.8`
+#### Step 11: Install `python 3.8`
 ```bash
 sudo yum install epel-release
 ```
@@ -60,6 +60,9 @@ sudo yum groupinstall "Development Tools"
 sudo yum install zlib-devel bzip2-devel openssl-devel ncurses-devel \
 sqlite-devel readline-devel tk-devel gdbm-devel db4-devel libpcap-devel xz-devel \
 expat-devel
+```
+```bash
+sudo yum install libffi-devel
 ```
 ```bash
 wget https://www.python.org/ftp/python/3.8.15/Python-3.8.15.tgz
