@@ -142,6 +142,9 @@ git clone -b <branchname> <remote-repo-url>
 mv old_name new_name
 ```
 #### Step 22: Create virtual environment
+```bash
+python3.8 -m venv venv
+```
 #### Step 23: Install requirements
 #### Step 24: Create database
 #### Step 25: Import database
