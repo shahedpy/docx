@@ -43,6 +43,9 @@ sudo yum install nginx
 ```bash
 sudo systemctl start nginx
 ```
+```bash
+sudo systemctl status nginx
+```
 [How to install nginx | DigitalOcean](https://www.digitalocean.com/community/tutorials/how-to-install-nginx-on-centos-7)  
   
 **Step 8:** Install `python`   
