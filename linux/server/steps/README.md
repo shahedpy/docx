@@ -167,6 +167,10 @@ mkdir logs
 ```bash
 python manage.py runserver
 ```
+#### Collect Static
+```bash
+python manage.py collectstatic
+```
 ----------------------------------------------------------------------------------------------------------------------------------------------------
 **Step 29:** Watch information about network connections, routing tables, interface statistics, masquerade connections, and other network-related information.
 ```bash
