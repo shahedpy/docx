@@ -85,13 +85,13 @@ sudo make altinstall
 ```bash
 python3.8 --version
 ```
-**Step 9:** Install `postgres`   
-**Step 10:** Change `postgres` password  
-**Step 11:** Install development tools
+**Step 12:** Install `postgres`   
+**Step 13:** Change `postgres` password  
+**Step 14:** Install development tools
 ```bash
 sudo yum groupinstall 'development tools'
 ```
-**Step 12:** Install devel
+**Step 15:** Install devel
 ```bash
 sudo yum install bzip2-devel libffi-devel python3-devel
 ```
@@ -101,32 +101,32 @@ sudo yum install cairo cairo-devel pango pango-devel gdk-pixbuf2
 ```bash
 export LD_LIBRARY_PATH=/usr/lib64:$LD_LIBRARY_PATH
 ```
-**Step 13:** Generate server `ssh` keys  
-**Step 14:** Put server's `ssh` key to project's repository in github  
-**Step 15:** Change `/opt` directory permission  
-**Step 16:** Clone the project's `release` branch in `/opt` directory  
-**Step 17:** Rename the repository
+**Step 16:** Generate server `ssh` keys  
+**Step 17:** Put server's `ssh` key to project's repository in github  
+**Step 18:** Change `/opt` directory permission  
+**Step 19:** Clone the project's `release` branch in `/opt` directory  
+**Step 20:** Rename the repository
 ```bash
 mv old_name new_name
 ```
-**Step 18:** Create virtual environment  
-**Step 19:** Install requirements  
-**Step 20:** Create database  
-**Step 21:** Import database  
-**Step 22:** Copy `local_settings` file
+**Step 21:** Create virtual environment  
+**Step 22:** Install requirements  
+**Step 23:** Create database  
+**Step 24:** Import database  
+**Step 25:** Copy `local_settings` file
 ```bash
 cp examples/local_settings.example CONFIG/local_settings.py
 ```
-**Step 23:** Create `logs` directory
+**Step 26:** Create `logs` directory
 ```bash
 mkdir logs
 ```
-**Step 24:** Test local server
+**Step 27:** Test local server
 ```bash
 python manage.py runserver
 ```
 ----------------------------------------------------------------------------------------------------------------------------------------------------
-**Step 25:** Watch information about network connections, routing tables, interface statistics, masquerade connections, and other network-related information.
+**Step 28:** Watch information about network connections, routing tables, interface statistics, masquerade connections, and other network-related information.
 ```bash
 sudo netstat -tulpn
 ```
@@ -135,76 +135,76 @@ sudo netstat -tulpn
 **`-l`:** This option instructs netstat to only display listening sockets, which are the ones that are actively waiting for connections.  
 **`-p`:** This option displays the process ID and name of the program to which each socket belongs.  
 **`-n`:** This option disables the resolution of hostnames, and displays numerical addresses instead.  
-**Step 26:** Install `uwsgi`
+**Step 29:** Install `uwsgi`
 ```bash
 pip install uwsgi
 ```
-**Step 27:** Create `uwsgi` directory 
+**Step 30:** Create `uwsgi` directory 
 ```bash
 mkdir uwsgi
 ```
-**Step 28:** Copy uwsgi.example file
+**Step 31:** Copy uwsgi.example file
 ```bash
 cp examples/uwsgi.example uwsgi/uwsgi.ini
 ```
-**Step 29:** Configure `uwsgi/uwsgi.ini` file
+**Step 32:** Configure `uwsgi/uwsgi.ini` file
 ```bash
 nano uwsgi/uwsgi.ini
 ```
-**Step 30:** Run `uwsgi` command
+**Step 33:** Run `uwsgi` command
 ```bash
 uwsgi --ini uwsgi/uwsgi.ini
 ```
-**Step 31:** Copy `service.example` file
+**Step 34:** Copy `service.example` file
 ```bash
 sudo cp examples/service.example /etc/systemd/system/[project_name].service
 ```
-**Step 32:** Configure service file
+**Step 35:** Configure service file
 ```bash
 sudo nano /etc/systemd/system/[project_name].service
 ```
-**Step 33:** Reload daemon
+**Step 36:** Reload daemon
 ```bash
 sudo systemctl daemon-reload
 ```
-**Step 34:** Restart the service 
+**Step 37:** Restart the service 
 ```bash
 sudo systemctl restart [project_name].service
 ```
-**Step 35:** Check status of the service
+**Step 38:** Check status of the service
 ```bash
 sudo systemctl status [project_name].service
 ```
-**Step 36:** Copy `nginx.example` file
+**Step 39:** Copy `nginx.example` file
 ```bash
 sudo cp examples/nginx.example /etc/nginx/conf.d/[project_name].conf
 ```
-**Step 37:** Configure `conf` file
+**Step 40:** Configure `conf` file
 ```bash
 sudo nano /etc/nginx/conf.d/[project_name].conf
 ```
-**Step 38:** Test `nginx`
+**Step 41:** Test `nginx`
 ```bash
 sudo nginx -t
 ```
-**Step 39:** Add `ip/domain` to local_settings.py file
+**Step 42:** Add `ip/domain` to local_settings.py file
 ```bash
 nano CONFIG/local_settings.py
 ```
-**Step 40:** Modify selinux config [replace enforcing to permissive]
+**Step 43:** Modify selinux config [replace enforcing to permissive]
 ```bash
 sudo nano /etc/selinux/config
 ```
-**Step 41:** Reboot the system
+**Step 44:** Reboot the system
 ```bash
 sudo reboot
 ```
 -------------------------------------------------------------------------------------------
 ## Domain mapping & SSL Ceritificate (https)
-**Step 42:** Map domain in domain provider [MANAGEMENT]  
-**Step 43:** Configure domain in allowed host in `local_settings.py`  
-**Step 44:** Configure domain in conf file  
-**Step 45:** Run the codes  
+**Step 45:** Map domain in domain provider [MANAGEMENT]  
+**Step 46:** Configure domain in allowed host in `local_settings.py`  
+**Step 47:** Configure domain in conf file  
+**Step 48:** Run the codes  
 ```bash
 sudo yum install snapd
 ```
@@ -229,7 +229,7 @@ sudo ln -s /snap/bin/certbot /usr/bin/certbot
 ```bash
 sudo certbot --nginx
 ```
-**Step 46:** Reboot the system
+**Step 49:** Reboot the system
 ```bash
 sudo reboot
 ```
