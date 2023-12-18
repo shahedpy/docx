@@ -119,7 +119,7 @@ export LD_LIBRARY_PATH=/usr/lib64:$LD_LIBRARY_PATH
 ```bash
 ssh-keygen -t rsa -b 4096
 ```
-**Step 18:** Put server's `ssh` key to project's repository in github  
+#### Step 18: Put server's `ssh` key to project's repository in github  
 #### Step 19: Change `/opt` directory permission
 ```bash
 sudo chown -R :nginx /path/to/opt
@@ -128,6 +128,10 @@ sudo chmod -R g+rwx /path/to/opt
 #### Add user to group nginx
 ```bash
 sudo usermod -aG nginx [username]
+```
+### Change permission
+```bash
+sudo chmod 777 /opt
 ```
 #### Step 20: Clone the project's `release` branch in `/opt` directory
 ```bash
