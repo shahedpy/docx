@@ -120,17 +120,21 @@ export LD_LIBRARY_PATH=/usr/lib64:$LD_LIBRARY_PATH
 ssh-keygen -t rsa -b 4096
 ```
 **Step 18:** Put server's `ssh` key to project's repository in github  
-**Step 19:** Change `/opt` directory permission  
-**Step 20:** Clone the project's `release` branch in `/opt` directory  
-**Step 21:** Rename the repository
+#### Step 19: Change `/opt` directory permission
+```bash
+sudo chown -R :nginx /path/to/opt
+sudo chmod -R g+rwx /path/to/opt
+```
+#### Step 20: Clone the project's `release` branch in `/opt` directory  
+#### Step 21: Rename the repository
 ```bash
 mv old_name new_name
 ```
-**Step 22:** Create virtual environment  
-**Step 23:** Install requirements  
-**Step 24:** Create database  
-**Step 25:** Import database  
-**Step 26:** Copy `local_settings` file
+#### Step 22: Create virtual environment
+#### Step 23: Install requirements
+#### Step 24: Create database
+#### Step 25: Import database
+#### Step 26: Copy `local_settings` file
 ```bash
 cp examples/local_settings.example CONFIG/local_settings.py
 ```
