@@ -1,11 +1,11 @@
 Docs
 ------------------------------------------------------
-| Description | Action                          |
-|-------------|---------------------------------|
-| Linux       | [View](linux/README.md)         |
-| Python      | [View](python/README.md)        |
-| Django      | [View](django/README.md)        |
-| Git         | [View](git/README.md)           |
-| Postgres    | [View](postgres/README.md)      |
-| Scripts     | [View](scripts/README.md)       |
-| SQL         | [View](sql/README.md)           |
+| SL | Description | Action                          |
+|----|-------------|---------------------------------|
+| 01 | Linux       | [View](linux/README.md)         |
+| 02 | Python      | [View](python/README.md)        |
+| 03 | Django      | [View](django/README.md)        |
+| 04 | Git         | [View](git/README.md)           |
+| 05 | Postgres    | [View](postgres/README.md)      |
+| 06 | Scripts     | [View](scripts/README.md)       |
+| 07 | SQL         | [View](sql/README.md)           |
