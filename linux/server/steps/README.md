@@ -118,7 +118,7 @@ ssh-keygen -t rsa -b 4096
 #### Step 18: Put server's `ssh` key to project's repository in github  
 #### Step 19: Change `/opt` directory permission
 ```bash
-sudo chown -R :nginx /path/to/opt
+sudo chown -R nginx:nginx /path/to/opt
 sudo chmod -R g+rwx /path/to/opt
 ```
 #### Add user to group nginx
