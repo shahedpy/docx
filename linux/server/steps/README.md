@@ -46,7 +46,29 @@ sudo systemctl start nginx
 ```bash
 sudo systemctl status nginx
 ```
-**Step 8:** Install `python`   
+#### Step 8: Install `python 3.8`
+```bash
+sudo yum install epel-release
+```
+```bash
+sudo yum groupinstall "Development Tools"
+```
+```bash
+sudo yum install zlib-devel bzip2-devel openssl-devel ncurses-devel \
+sqlite-devel readline-devel tk-devel gdbm-devel db4-devel libpcap-devel xz-devel \
+expat-devel
+```
+```bash
+wget https://www.python.org/ftp/python/3.8.12/Python-3.8.12.tgz
+tar xzf Python-3.8.12.tgz
+cd Python-3.8.12
+./configure --enable-optimizations
+make
+sudo make altinstall
+```
+```bash
+python3.8 --version
+```
 **Step 9:** Install `postgres`   
 **Step 10:** Change `postgres` password  
 **Step 11:** Install development tools
