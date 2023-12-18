@@ -125,6 +125,10 @@ ssh-keygen -t rsa -b 4096
 sudo chown -R :nginx /path/to/opt
 sudo chmod -R g+rwx /path/to/opt
 ```
+#### Add user to group nginx
+```bash
+sudo usermod -aG nginx [username]
+```
 #### Step 20: Clone the project's `release` branch in `/opt` directory  
 #### Step 21: Rename the repository
 ```bash
