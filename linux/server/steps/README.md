@@ -62,10 +62,7 @@ sudo yum groupinstall "Development Tools"
 ```bash
 sudo yum install zlib-devel bzip2-devel openssl-devel ncurses-devel \
 sqlite-devel readline-devel tk-devel gdbm-devel db4-devel libpcap-devel xz-devel \
-expat-devel
-```
-```bash
-sudo yum install libffi-devel
+expat-devel libffi-devel
 ```
 ```bash
 wget https://www.python.org/ftp/python/3.8.15/Python-3.8.15.tgz
