@@ -96,7 +96,13 @@ sudo /usr/pgsql-15/bin/postgresql-15-setup initdb
 sudo systemctl enable postgresql-15
 sudo systemctl start postgresql-15
 ```
-**Step 13:** Change `postgres` password  
+**Step 13:** Change `postgres` password
+```bash
+sudo -u postgres psql
+```
+```bash
+ALTER USER postgres WITH PASSWORD '<new-password>'
+```
 **Step 14:** Install development tools
 ```bash
 sudo yum groupinstall 'development tools'
