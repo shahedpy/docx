@@ -129,7 +129,10 @@ sudo chmod -R g+rwx /path/to/opt
 ```bash
 sudo usermod -aG nginx [username]
 ```
-#### Step 20: Clone the project's `release` branch in `/opt` directory  
+#### Step 20: Clone the project's `release` branch in `/opt` directory
+```bash
+git clone -b <branchname> <remote-repo-url>
+```
 #### Step 21: Rename the repository
 ```bash
 mv old_name new_name
