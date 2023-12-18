@@ -28,9 +28,6 @@ sudo nano .ssh/authorized_keys
 ```
 **Step 6:** Install `git`
 ```bash
-sudo yum -y update
-```
-```bash
 sudo yum -y install git
 ```
 ```bash
