@@ -59,9 +59,9 @@ sqlite-devel readline-devel tk-devel gdbm-devel db4-devel libpcap-devel xz-devel
 expat-devel
 ```
 ```bash
-wget https://www.python.org/ftp/python/3.8.12/Python-3.8.12.tgz
-tar xzf Python-3.8.12.tgz
-cd Python-3.8.12
+wget https://www.python.org/ftp/python/3.8.12/Python-3.8.15.tgz
+tar xzf Python-3.8.15.tgz
+cd Python-3.8.15
 ./configure --enable-optimizations
 make
 sudo make altinstall
