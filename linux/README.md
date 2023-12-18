@@ -1,6 +1,6 @@
 [< Back](../README.md) | Linux
--------------------------------------
-| Description | Action |
-|------|------------------------|
-|Server|[view](server/README.md)|
-|Ubuntu|[view](ubuntu/README.md)|
+-----------------------------------------------
+| SL | Description | Action                   |
+|----|-------------|--------------------------|
+| 01 | Server      | [view](server/README.md) |
+| 02 | Ubuntu      | [view](ubuntu/README.md) |
