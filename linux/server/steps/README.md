@@ -66,9 +66,17 @@ wget https://www.python.org/ftp/python/3.8.15/Python-3.8.15.tgz
 ```
 ```bash
 tar xzf Python-3.8.15.tgz
+```
+```bash
 cd Python-3.8.15
+```
+```bash
 ./configure --enable-optimizations
+```
+```bash
 make
+```
+```bash
 sudo make altinstall
 ```
 ```bash
