@@ -159,7 +159,7 @@ cp examples/local_settings.example CONFIG/local_settings.py
 - Make debug `False`
 - Add allowed host
 - set database credentials
-**Step 27:** Create `logs` directory
+#### Step 27: Create `logs` directory
 ```bash
 mkdir logs
 ```
