@@ -156,6 +156,9 @@ pip install -r requirements.txt
 cp examples/local_settings.example CONFIG/local_settings.py
 ```
 #### Modify local_settings.py file
+- Make debug `False`
+- Add allowed host
+- set database credentials
 **Step 27:** Create `logs` directory
 ```bash
 mkdir logs
