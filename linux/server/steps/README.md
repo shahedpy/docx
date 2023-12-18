@@ -40,6 +40,9 @@ git --version
 sudo yum install nginx
 ```
 ```bash
+sudo systemctl enable nginx
+```
+```bash
 sudo systemctl start nginx
 ```
 ```bash
