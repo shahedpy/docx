@@ -86,7 +86,7 @@ sudo make altinstall
 ```bash
 python3.8 --version
 ```
-**Step 13:** Install `postgres`
+#### Step 13: Install `postgres 15`
 ```bash
 sudo yum install -y https://download.postgresql.org/pub/repos/yum/reporpms/EL-7-x86_64/pgdg-redhat-repo-latest.noarch.rpm
 sudo yum install -y postgresql15-server
@@ -101,7 +101,7 @@ sudo -u postgres psql
 ```bash
 ALTER USER postgres WITH PASSWORD '<new-password>';
 ```
-#### Step 16: Install devel
+#### Step 15: Install devel
 ```bash
 sudo yum install bzip2-devel libffi-devel python3-devel
 ```
@@ -111,59 +111,55 @@ sudo yum install cairo cairo-devel pango pango-devel gdk-pixbuf2
 ```bash
 export LD_LIBRARY_PATH=/usr/lib64:$LD_LIBRARY_PATH
 ```
-#### Step 17: Generate server `ssh` keys
+#### Step 16: Generate server `ssh` keys
 ```bash
 ssh-keygen -t rsa -b 4096
 ```
-#### Step 18: Put server's `ssh` key to project's repository in github  
-#### Step 19: Change `/opt` directory permission
+#### Step 17: Put server's `ssh` key to project's repository in github  
+#### Step 18: Change `/opt` directory permission
 ```bash
 sudo chown -R nginx:nginx /path/to/opt
 sudo chmod -R g+rwx /path/to/opt
 ```
-#### Add user to group nginx
+#### Step 19: Add user to group nginx
 ```bash
 sudo usermod -aG nginx [username]
 ```
-### Change permission
+### Step 20: Change permission
 ```bash
 sudo chmod 777 /opt
 ```
-#### Step 20: Clone the project's `release` branch in `/opt` directory
+#### Step 21: Clone the project's `release` branch in `/opt` directory
 ```bash
 git clone -b <branchname> <remote-repo-url>
 ```
-#### Step 21: Rename the repository
+#### Step 22: Rename the repository
 ```bash
 mv old_name new_name
 ```
-#### Step 22: Create virtual environment
+#### Step 23: Create virtual environment
 ```bash
 python3.8 -m venv venv
 ```
-#### Activate the virtual environment
-```bash
-source venv/bin/activate
-```
-#### Step 23: Install requirements
+#### Step 24: Install requirements
 ```bash
 pip install -r requirements.txt
 ```
-#### Step 24: Create database
-#### Step 25: Import database
-#### Step 26: Copy `local_settings` file
+#### Step 25: Create database
+#### Step 26: Import database
+#### Step 27: Copy `local_settings` file
 ```bash
 cp examples/local_settings.example CONFIG/local_settings.py
 ```
-#### Modify local_settings.py file
+#### Step 28: Modify local_settings.py file
 - Make debug `False`
 - Add allowed host
 - set database credentials
-#### Step 27: Create `logs` directory
+#### Step 29: Create `logs` directory
 ```bash
 mkdir logs
 ```
-**Step 28:** Test local server
+#### Step 30: Test local server
 ```bash
 python manage.py runserver
 ```
