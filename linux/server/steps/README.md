@@ -47,7 +47,7 @@ sudo yum install nginx
 sudo systemctl start nginx
 ```
 [How to install nginx | DigitalOcean](https://www.digitalocean.com/community/tutorials/how-to-install-nginx-on-centos-7)  
----------------------------------------------------------------------------------------------------------------------------------------------------
+  
 **Step 8:** Install `python`   
 **Step 9:** Install `postgres`   
 **Step 10:** Change `postgres` password  
