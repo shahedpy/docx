@@ -101,10 +101,6 @@ sudo -u postgres psql
 ```bash
 ALTER USER postgres WITH PASSWORD '<new-password>';
 ```
-#### Step 15: Create Database
-```bash
-CREATE DATABASE db_name;
-```
 #### Step 16: Install devel
 ```bash
 sudo yum install bzip2-devel libffi-devel python3-devel
