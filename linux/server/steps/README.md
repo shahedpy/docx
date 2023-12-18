@@ -115,7 +115,10 @@ sudo yum install cairo cairo-devel pango pango-devel gdk-pixbuf2
 ```bash
 export LD_LIBRARY_PATH=/usr/lib64:$LD_LIBRARY_PATH
 ```
-**Step 17:** Generate server `ssh` keys  
+#### Step 17: Generate server `ssh` keys
+```bash
+ssh-keygen -t rsa -b 4096
+```
 **Step 18:** Put server's `ssh` key to project's repository in github  
 **Step 19:** Change `/opt` directory permission  
 **Step 20:** Clone the project's `release` branch in `/opt` directory  
