@@ -101,7 +101,7 @@ sudo systemctl start postgresql-15
 sudo -u postgres psql
 ```
 ```bash
-ALTER USER postgres WITH PASSWORD '<new-password>'
+ALTER USER postgres WITH PASSWORD '<new-password>';
 ```
 #### Create Database
 ```bash
