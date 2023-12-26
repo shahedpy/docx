@@ -13,6 +13,9 @@ ssh -i path-to-your-key.pem ec2-user@your-server-ip
 ```bash
 sudo dnf upgrade -y
 ```
+```bash
+sudo dnf update
+```
 #### Step 5: Enable `epel-release`
 ```bash
 sudo dnf install epel-release -y
@@ -31,7 +34,7 @@ sudo dnf install git -y
 ```
 #### Step 9: Install `nginx`
 ```bash
-sudo yum install nginx
+sudo dnf install nginx
 ```
 ```bash
 sudo systemctl enable nginx
