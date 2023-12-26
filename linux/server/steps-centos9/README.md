@@ -34,7 +34,7 @@ sudo dnf install git -y
 ```
 #### Step 9: Install `nginx`
 ```bash
-sudo dnf install nginx
+sudo dnf install nginx -y
 ```
 ```bash
 sudo systemctl enable nginx
