@@ -52,9 +52,6 @@ sudo yum groupinstall "Development Tools" -y
 ```
 #### Step 12: Install `python 3.8`
 ```bash
-sudo yum install epel-release
-```
-```bash
 sudo yum install zlib-devel bzip2-devel openssl-devel ncurses-devel \
 sqlite-devel readline-devel tk-devel gdbm-devel db4-devel libpcap-devel xz-devel \
 expat-devel libffi-devel
