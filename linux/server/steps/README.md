@@ -25,6 +25,7 @@ For **Centos 9**
 ```bash
 sudo dnf upgrade -y
 ```
+-------------------------------------------------------------------------------------------
 #### Step 5: Enable `epel-release`
 For **Centos 7**
 ```bash
@@ -34,13 +35,23 @@ For **Centos 9**
 ```bash
 sudo dnf install epel-release -y
 ```
+-------------------------------------------------------------------------------------------
 #### Step 6: Install `nano`
+For **Centos 7**
 ```bash
 sudo yum install nano -y
 ```
 ```bash
 nano --version
 ```
+For **Centos 9**
+```bash
+sudo dnf install nano
+```
+```bash
+nano --version
+```
+----------------------------------------------------------------------------------
 #### Step 7: Add local `ssh` to server's `authourized_keys` file
 ```bash
 sudo nano .ssh/authorized_keys
