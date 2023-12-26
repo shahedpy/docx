@@ -27,10 +27,7 @@ sudo nano .ssh/authorized_keys
 ```
 #### Step 8: Install `git`
 ```bash
-sudo yum -y install git
-```
-```bash
-git --version
+sudo dnf install git -y
 ```
 #### Step 9: Install `nginx`
 ```bash
