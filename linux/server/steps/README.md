@@ -1,7 +1,7 @@
 [< Back](../README.md) | Server Setup Steps (CentOS 7)
 -----------------------------------------------------------------------------
-#### Step 1: Download `pem` file  
-#### Step 2: Modify `pem` file
+### Step 1: Download `pem` file
+### Step 2: Modify `pem` file
 ```bash
 chmod 400 file_name.pem
 ```
