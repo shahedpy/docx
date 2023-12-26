@@ -24,8 +24,13 @@ For **Centos 9**
 sudo dnf upgrade -y
 ```
 #### Step 5: Enable `epel-release`
+For **Centos 7**
 ```bash
 sudo yum install epel-release -y
+```
+For **Centos 9**
+```bash
+sudo dnf install epel-release -y
 ```
 #### Step 6: Install `nano`
 ```bash
