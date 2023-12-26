@@ -15,8 +15,13 @@ For **Centos 9**
 ssh -i path-to-your-key.pem ec2-user@your-server-ip
 ```
 #### Setp 4: Update `Package manager`
+For **Centos 7**
 ```bash
 sudo yum update -y
+```
+For **Centos 9**
+```bash
+sudo dnf upgrade
 ```
 #### Step 5: Enable `epel-release`
 ```bash
