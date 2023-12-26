@@ -1,16 +1,18 @@
 [< Back](../README.md) | Server Setup Steps (CentOS 7)
 -----------------------------------------------------------------------------
-### Step 1: Download `pem` file
-### Step 2: Modify `pem` file
+#### Step 1: Download `pem` file
+#### Step 2: Modify `pem` file
 ```bash
 chmod 400 file_name.pem
 ```
 #### Step 3: Login to server using `pem` file
 For **Centos 7**
+------
 ```bash
 ssh -i path-to-your-key.pem centos@your-server-ip
 ```
 For **Centos 9**
+---
 ```bash
 ssh -i path-to-your-key.pem ec2-user@your-server-ip
 ```
