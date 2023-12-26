@@ -21,7 +21,7 @@ sudo yum update -y
 ```
 For **Centos 9**
 ```bash
-sudo dnf upgrade
+sudo dnf upgrade -y
 ```
 #### Step 5: Enable `epel-release`
 ```bash
