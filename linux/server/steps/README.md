@@ -5,6 +5,7 @@
 ```bash
 chmod 400 file_name.pem
 ```
+-----------------------------------------------------------------------------------
 #### Step 3: Login to server using `pem` file
 For **Centos 7**
 ```bash
