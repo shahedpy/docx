@@ -41,9 +41,6 @@ For **Centos 7**
 ```bash
 sudo yum install nano -y
 ```
-```bash
-nano --version
-```
 For **Centos 9**
 ```bash
 sudo dnf install nano -y
