@@ -46,7 +46,7 @@ nano --version
 ```
 For **Centos 9**
 ```bash
-sudo dnf install nano
+sudo dnf install nano -y
 ```
 ```bash
 nano --version
