@@ -44,7 +44,7 @@ sudo dnf install git -y
 ```
 #### Step 10: Install `wget`
 ```bash
-sudo yum install wget
+sudo yum install wget -y
 ```
 #### Step 11: Install `Development Tools`
 ```bash
