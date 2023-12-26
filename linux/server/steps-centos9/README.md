@@ -48,7 +48,7 @@ sudo yum install wget -y
 ```
 #### Step 11: Install `Development Tools`
 ```bash
-sudo yum groupinstall "Development Tools"
+sudo yum groupinstall "Development Tools" -y
 ```
 #### Step 12: Install `python 3.8`
 ```bash
