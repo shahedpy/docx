@@ -11,11 +11,12 @@ For **Centos 7**
 ```bash
 ssh -i path-to-your-key.pem centos@your-server-ip
 ```
-For **Centos 9**
----
-```bash
-ssh -i path-to-your-key.pem ec2-user@your-server-ip
-```
+
+|For **Centos 9**|
+|----------------|
+|```bash
+|ssh -i path-to-your-key.pem ec2-user@your-server-ip
+|```
 #### Setp 4: Update `Package manager`
 For **Centos 7**
 ```bash
