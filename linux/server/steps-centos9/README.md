@@ -28,10 +28,6 @@ sudo dnf install nano -y
 ```bash
 sudo nano .ssh/authorized_keys
 ```
-#### Step 8: Install `git`
-```bash
-sudo dnf install git -y
-```
 #### Step 9: Install `nginx`
 ```bash
 sudo dnf install nginx -y
@@ -42,8 +38,9 @@ sudo systemctl enable nginx
 ```bash
 sudo systemctl start nginx
 ```
+#### Step 9: Install `git`
 ```bash
-sudo systemctl status nginx
+sudo dnf install git -y
 ```
 #### Step 10: Install `wget`
 ```bash
