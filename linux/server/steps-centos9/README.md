@@ -14,21 +14,13 @@ ssh -i path-to-your-key.pem ec2-user@your-server-ip
 sudo dnf upgrade -y
 ```
 #### Step 5: Enable `epel-release`
-For **Centos 9**
 ```bash
 sudo dnf install epel-release -y
 ```
--------------------------------------------------------------------------------------------
 #### Step 6: Install `nano`
-For **Centos 7**
-```bash
-sudo yum install nano -y
-```
-For **Centos 9**
 ```bash
 sudo dnf install nano -y
 ```
-----------------------------------------------------------------------------------
 #### Step 7: Add local `ssh` to server's `authourized_keys` file
 ```bash
 sudo nano .ssh/authorized_keys
