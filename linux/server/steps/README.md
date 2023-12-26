@@ -48,9 +48,6 @@ For **Centos 9**
 ```bash
 sudo dnf install nano -y
 ```
-```bash
-nano --version
-```
 ----------------------------------------------------------------------------------
 #### Step 7: Add local `ssh` to server's `authourized_keys` file
 ```bash
