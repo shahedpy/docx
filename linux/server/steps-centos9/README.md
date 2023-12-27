@@ -78,11 +78,23 @@ sudo make altinstall
 python3.8 --version
 ```
 #### Step 13: Install `postgres 15`
+Follow this link: https://www.postgresql.org/download/linux/redhat/
 ```bash
-sudo yum install -y https://download.postgresql.org/pub/repos/yum/reporpms/EL-7-x86_64/pgdg-redhat-repo-latest.noarch.rpm
-sudo yum install -y postgresql15-server
+sudo dnf install -y https://download.postgresql.org/pub/repos/yum/reporpms/EL-9-x86_64/pgdg-redhat-repo-latest.noarch.rpm
+```
+```bash
+sudo dnf -qy module disable postgresql
+```
+```bash
+sudo dnf install -y postgresql15-server
+```
+```bash
 sudo /usr/pgsql-15/bin/postgresql-15-setup initdb
+```
+```bash
 sudo systemctl enable postgresql-15
+```
+```bash
 sudo systemctl start postgresql-15
 ```
 #### Step 14: Change `postgres` password
