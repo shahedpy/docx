@@ -9,6 +9,10 @@ chmod 400 file_name.pem
 ```bash
 ssh -i path-to-your-key.pem ec2-user@your-server-ip
 ```
+#### Add User
+```bash
+sudo useradd newusername
+```
 #### Setp 4: Update `Package manager`
 ```bash
 sudo dnf upgrade -y
