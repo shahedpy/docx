@@ -118,6 +118,14 @@ sudo usermod -aG wheel username
 ```bash
 su - username
 ```
+#### Change owner of opt directory
+```bash
+sudo chown username:nginx /opt
+```
+#### Change permission of opt directory
+```bash
+sudo chmod 777 /opt
+```
 #### Step 16: Generate server `ssh` keys
 ```bash
 ssh-keygen -t rsa -b 4096
