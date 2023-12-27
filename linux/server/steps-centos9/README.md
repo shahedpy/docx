@@ -110,6 +110,10 @@ sudo useradd newusername
 ```bash
 sudo passwd username
 ```
+#### Add user to wheel group (Which grants sudo privileges)
+```bash
+sudo usermod -aG wheel username
+```
 #### Switch User
 ```bash
 su - username
