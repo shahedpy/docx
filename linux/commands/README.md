@@ -1,5 +1,5 @@
 | SL | Command | Description                            |
----------------------------------------------------------
+----------------------------------
 | 1  | ls      | List directory contents                |
 | 2  | cd      | Change directory                       |
 | 3  | mkdir   | Make a new directory                   |
