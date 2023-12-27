@@ -199,7 +199,7 @@ python manage.py collectstatic
 ----------------------------------------------------------------------------------------------------------------------------------------------------
 **Step 29:** Watch information about network connections, routing tables, interface statistics, masquerade connections, and other network-related information.
 ```bash
-sudo netstat -tulpn
+sudo ss -tulpn
 ```
 **`-t`:** This option specifies that the command should display information about TCP (Transmission Control Protocol) connections.  
 **`-u`:** This option specifies that the command should display information about UDP (User Datagram Protocol) connections.  
