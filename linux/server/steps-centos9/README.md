@@ -9,14 +9,6 @@ chmod 400 file_name.pem
 ```bash
 ssh -i path-to-your-key.pem ec2-user@your-server-ip
 ```
-#### Add User
-```bash
-sudo useradd newusername
-```
-#### Chnage Password
-```bash
-sudo passwd tpluser
-```
 #### Setp 4: Update `Package manager`
 ```bash
 sudo dnf upgrade -y
@@ -109,6 +101,14 @@ sudo yum install cairo cairo-devel pango pango-devel gdk-pixbuf2
 ```
 ```bash
 export LD_LIBRARY_PATH=/usr/lib64:$LD_LIBRARY_PATH
+```
+#### Add User
+```bash
+sudo useradd newusername
+```
+#### Chnage Password
+```bash
+sudo passwd tpluser
 ```
 #### Step 16: Generate server `ssh` keys
 ```bash
