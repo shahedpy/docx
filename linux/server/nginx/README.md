@@ -27,3 +27,36 @@ server {
         	# Additional configuration for the fallback path if needed
     	}
 ```
+
+
+```bash
+upstream pd_pms {
+        server unix:/opt/POWER_DIVISION_PMS/uwsgi/uwsgi.sock;
+}
+
+server {
+        listen 80;
+        server_name powerdivision.tiger-park.com;
+
+        access_log /opt/POWER_DIVISION_PMS/logs/access.log;
+        error_log /opt/POWER_DIVISION_PMS/logs/error.log;
+
+        charset utf-8;
+        client_max_body_size 60M;
+
+        location /static {
+                alias /opt/POWER_DIVISION_PMS/static;
+        }
+
+        location /media {
+                alias /opt/POWER_DIVISION_PMS/media;
+        }
+
+        location / {
+                uwsgi_pass pd_pms;
+                include uwsgi_params;
+                uwsgi_read_timeout 300s;
+                uwsgi_send_timeout 300s;
+        }
+}
+```
