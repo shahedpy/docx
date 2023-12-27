@@ -17,5 +17,5 @@
 | 15 | pwd     | Print working directory                 |
 | 16 | sudo    | Execute a command as superuser          |
 | 17 | ping    | Test network connectivity between hosts |
-| 18 | du      | Extimate file space usage               |
-| 19 | history | View history |
+| 18 | du      | Estimate file space usage               |
+| 19 | history | View history                            |
