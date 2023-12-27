@@ -1,3 +1,5 @@
+# Commands
+
 | SL | Command | Description                            |
 ----------------------------------
 | 1  | ls      | List directory contents                |
