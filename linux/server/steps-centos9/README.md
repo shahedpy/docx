@@ -124,7 +124,7 @@ sudo chown username:nginx /opt
 ```
 #### Change permission of opt directory
 ```bash
-sudo chmod 777 /opt
+sudo chmod -R 777 /opt
 ```
 #### Step 16: Generate server `ssh` keys
 ```bash
