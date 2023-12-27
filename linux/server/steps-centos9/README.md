@@ -97,6 +97,8 @@ sudo systemctl enable postgresql-15
 ```bash
 sudo systemctl start postgresql-15
 ```
+
+Follow this link for install PostGIS: https://postgis.net/documentation/getting_started/install_red_hat/
 #### Step 14: Change `postgres` password
 ```bash
 sudo -u postgres psql
