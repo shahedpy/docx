@@ -13,6 +13,10 @@ ssh -i path-to-your-key.pem ec2-user@your-server-ip
 ```bash
 sudo useradd newusername
 ```
+#### Chnage Password
+```bash
+sudo passwd tpluser
+```
 #### Setp 4: Update `Package manager`
 ```bash
 sudo dnf upgrade -y
