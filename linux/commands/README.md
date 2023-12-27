@@ -8,3 +8,13 @@
 | 6  | chmod   | Change files or directories permission |
 | 7  | cp      | Copy files or directories              |
 | 8  | chown   | Change file or directory ownership     |
+grep
+top
+cat
+tar
+ps
+kill
+pwd
+sudo
+ping
+du
