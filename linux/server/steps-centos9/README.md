@@ -108,7 +108,11 @@ sudo useradd newusername
 ```
 #### Chnage Password
 ```bash
-sudo passwd tpluser
+sudo passwd username
+```
+#### Switch User
+```bash
+su - username
 ```
 #### Step 16: Generate server `ssh` keys
 ```bash
