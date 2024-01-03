@@ -13,6 +13,8 @@ git --version
 ---------------------------------------------------------------------------------
 ## Install Python3.9
 
+https://www.linuxcapable.com/how-to-install-python-3-9-on-ubuntu-linux/
+
 ---------------------------------------------------------------------------------
 ## install node js
 ```bash
