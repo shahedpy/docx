@@ -5,7 +5,7 @@
 sudo apt update
 ```
 ```bash
-sudo apt install git
+sudo apt install git -y
 ```
 ```bash
 git --version
