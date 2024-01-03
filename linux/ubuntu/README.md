@@ -1,16 +1,27 @@
 [< Back](../README.md) | Ubuntu
 ---------------------------------------------------------------------------------
-## install node js
-```
+## Install Git
+```bash
 sudo apt update
 ```
+```bash
+sudo apt install git
 ```
+```bash
+git --version
+```
+---------------------------------------------------------------------------------
+## install node js
+```bash
+sudo apt update
+```
+```bash
 sudo apt install nodejs npm -y
 ```
-```
+```bash
 nodejs --version
 ```
 ## npm directory
-```
+```bash
 npm root
 ```
