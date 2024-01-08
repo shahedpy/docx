@@ -1,13 +1,5 @@
 [< Back](../README.md) | Linux Server Commands
 ----------------------------------------------------------------------------------------------------------------------------------------
-## Accessing the Server using a .pem (Private Key) File
-To log in to an AWS server using a PEM (Private Key) file and the Ubuntu terminal, you can use the ssh (Secure Shell) command. Here are the steps to follow:
-> Make sure the PEM file has the appropriate permissions. In most cases, you should restrict access to the PEM file to ensure security. Run the following command to change the permissions:
-```bash
-chmod 400 your-key.pem
-```
-> Now, use the `ssh` command to connect to your AWS server. The basic syntax for the `ssh` command is:
-
 ## View all files and folders with permissions
 ```bash
 ls -al
