@@ -1,3 +1,11 @@
+## Check access log
+```bash
+cat /var/log/nginx/access.log
+```
+
+------------------------------------------------------------------------------------------------------------
+
+
 ```bash
 server {
         server_name pedp.dphe.online;
