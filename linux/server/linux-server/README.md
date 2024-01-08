@@ -1,10 +1,5 @@
 [< Back](../README.md) | Linux Server Commands
-----------------------------------------------------------------------------------------------------------------------------------------
-## View all files and folders with permissions
-```bash
-ls -al
-```
-
+----------------------------------------------
 ## Generate `ssh` key
 ```bash
 ssh-keygen -t rsa -b 4096
