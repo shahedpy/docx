@@ -1,8 +1,8 @@
 ## Commonly-Used CentOS Commands
 ### Directory Movement
-| CentOS Command | Description                                          |
-|----------------|------------------------------------------------------|
-| ls             | lists the contents of the directory                  |
+| CentOS Command | options | Description                                          |
+|----------------|---------|------------------------------------------------------|
+| ls             | -a -l | lists the contents of the directory                    |
 | cp             | copies a file                                        |
 | mv             | moves a directory                                    |
 | cd ..          | moves up one directory                               |
