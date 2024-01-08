@@ -304,3 +304,8 @@ sudo certbot --nginx
 ```bash
 sudo reboot
 ```
+----------------------------------------------------------
+#### To check memory status
+```bash
+free -h
+```
