@@ -1,4 +1,6 @@
-## Check access log
+## Locate the Nginx Log Directory:
+`/var/log/nginx/`
+## Viewing Access Logs
 ```bash
 cat /var/log/nginx/access.log
 ```
