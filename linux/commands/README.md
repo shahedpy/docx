@@ -12,7 +12,7 @@
 | find           | search given directory for namestring and display it |
 
 ### User Management
-| CentOS Command | Description                     |
+| Command | Description                     |
 |----------------|---------------------------------|
 | alias          | creates an alias                |
 | passwrd        | updates user authentication     |
@@ -23,7 +23,7 @@
 | uname          | print system info               |
 
 ### File Management
-| CentOS Command | Description                          |
+| Command | Description                          |
 |----------------|--------------------------------------|
 | chmod          | change permissions of a file         |
 | chown          | change the ownership of a file       |
@@ -33,7 +33,7 @@
 | rm             | removes files/directories            |
 
 ### System Management
-| CentOS Command | Description                                                                                 |
+| Command | Description                                                                                 |
 |----------------|---------------------------------------------------------------------------------------------|
 | apropos        | search set of database files and display result as standard output                          |
 | bcwipe         | repeatedly overwrite special patterns onto to-be-destroyed files                            |
