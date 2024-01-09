@@ -1,7 +1,7 @@
 ## Commonly-Used CentOS Commands
 |||
 |-|-|
-|rsync|[View](/rsync.md)|
+|rsync|[View](rsync.md)|
 ### Directory Movement
 |SL| Command | Options | Description                                          |
 |-|----------------|---------|------------------------------------------------------|
