@@ -15,3 +15,6 @@ nautilus /usr/share/m17n/
 ```bash
 nautilus /usr/share/m17n/icons/
 ```
+```bash
+sudo chmod 777 /var/lib/dpkg/info/m17n-db.list
+```
