@@ -10,5 +10,8 @@ sudo chmod 777 /usr/share/m17n/
 sudo chmod 777 /usr/share/m17n/icons/
 ```
 ```bash
+nautilus /usr/share/m17n/
+```
+```bash
 nautilus /usr/share/m17n/icons/
 ```
