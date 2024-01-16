@@ -1,3 +1,3 @@
-| SL | | |
-|----|----|----------------------------|
-| 01 |ETA | Estimated Time of Arrival |
+| SL | Short Form | Full Form                  |
+|----|------------|----------------------------|
+| 01 |ETA         | Estimated Time of Arrival  |
