@@ -9,4 +9,4 @@ Docs
 | 05 | Postgres      | [View](postgres/README.md)      |
 | 06 | Scripts       | [View](scripts/README.md)       |
 | 07 | SQL           | [View](sql/README.md)           |
-| 08 | abbreviations | [View](abbreviations/README.md) |
+| 08 | Abbreviations | [View](abbreviations/README.md) |
