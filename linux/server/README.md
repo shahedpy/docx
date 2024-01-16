@@ -7,4 +7,5 @@
 | 03 | Server Setup Steps (Centos 9)    | [View](steps-centos9/README.md)        |
 | 04 | nginx configurations             | [View](nginx/README.md)                |
 | 05 | Xampp Server                     | [View](xampp-server/README.md)         |
-| 05 | Database auto backups (Cron job) | [View](db_auto_backup/README.md)       |
+| 06 | Database auto backups (Cron job) | [View](db_auto_backup/README.md)       |
+| 07 | Swap                             | [View](swap/README.md)                 |
