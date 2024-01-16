@@ -1,7 +1,16 @@
 ## Commonly-Used CentOS Commands
-|||
-|-|-|
-|rsync|[View](rsync.md)|
+
+| Command | Description     |
+|---------|-----------------|
+|rsync    | [View](rsync.md)|
+
+## Disk Managemnet
+|Command|Description                                                                                  |
+|-------|---------------------------------------------------------------------------------------------|
+| du    | The `du` command provides information on disk space usage for a specific directory or file. |
+| df    | The `df` command displays information about disk space usage on all mounted filesystems.    |
+| lsblk | The lsblk command lists information about block devices, including their mount points.      |
+
 ### Directory Movement
 |SL| Command | Options | Description                                          |
 |-|----------------|---------|------------------------------------------------------|
