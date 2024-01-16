@@ -4,7 +4,7 @@
 |---------|-----------------|
 |rsync    | [View](rsync.md)|
 
-## Disk Managemnet
+### Disk Managemnet
 |Command|Description                                                                                  |
 |-------|---------------------------------------------------------------------------------------------|
 | du    | The `du` command provides information on disk space usage for a specific directory or file. |
