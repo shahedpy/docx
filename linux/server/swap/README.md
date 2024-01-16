@@ -8,3 +8,7 @@ swapon -s
 sudo swapoff /swapfile
 ```
 
+### Remove swap file:
+```bash
+sudo rm /swapfile
+```
