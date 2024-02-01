@@ -55,6 +55,7 @@
 | mount          | mounts a filesystem                                                                         |
 | grep           | search named input files for lines containing match to given pattern, then print            |
 | hostname       | configure networking interface                                                              |
+| hostnamectl    | View the pc configuration                                                                   |
 | ifdown         | manually take down an interface                                                             |
 | iftop          | shows bandwidth usage of interface                                                          |
 | ifup           | brings interface back up                                                                    |
