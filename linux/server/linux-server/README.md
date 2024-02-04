@@ -6,7 +6,7 @@ Create a directory for the project in `~/.ssh` directory
 mkdir [project_name]
 ```
 ```bash
-ssh-keygen -t rsa -b 4096 ~
+ssh-keygen -t rsa -b 4096 ~/.ssh/pmo/id_rsa
 ```
 ## Read `file`
 ```bash
