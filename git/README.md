@@ -34,3 +34,12 @@ The `git merge` command combines changes from one branch into another. Replace `
 ```bash
 git branch [new-branch-name]
 ```
+## Change remote url
+```bash
+git remote set-url origin git@github.com:Tiger-Park-Limited/pm-fellowship.git
+```
+
+## Check remote url
+```bash
+git remote -v
+```
