@@ -1,10 +1,13 @@
 [< Back](../README.md) | Linux Server Commands
 ----------------------------------------------
 ## Generate `ssh` key
+Create a directory for the project in `~/.ssh` directory
 ```bash
-ssh-keygen -t rsa -b 4096
+mkdir [project_name]
 ```
-
+```bash
+ssh-keygen -t rsa -b 4096 ~
+```
 ## Read `file`
 ```bash
 cat [file_name]
