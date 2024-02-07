@@ -1,1 +1,1 @@
-
+sudo dnf upgrade -y
