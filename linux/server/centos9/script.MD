@@ -5,6 +5,7 @@ sudo dnf install epel-release -y
 sudo dnf install nginx -y
 sudo systemctl enable nginx
 sudo systemctl start nginx
+sudo dnf install git -y
 sudo dnf install nano -y
 sudo nano .ssh/authorized_keys
 ```
