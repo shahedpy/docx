@@ -33,7 +33,8 @@
 | who            | shows currently logged on users |
 | groupadd                           | create new group                |
 | uname                              | print system info               |
-|awk -F':' '{ print $1}' /etc/passwd | userlist     |
+| awk -F':' '{ print $1}' /etc/passwd | userlist     |
+| userdel username | delete an user |
 
 ### File Management
 | Command | Description                          |
