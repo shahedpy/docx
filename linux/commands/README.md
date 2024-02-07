@@ -31,8 +31,9 @@
 | useradd        | adds a new user                 |
 | sudo           | admin privileges                |
 | who            | shows currently logged on users |
-| groupadd       | create new group                |
-| uname          | print system info               |
+| groupadd                           | create new group                |
+| uname                              | print system info               |
+|awk -F':' '{ print $1}' /etc/passwd | userlist     |
 
 ### File Management
 | Command | Description                          |
