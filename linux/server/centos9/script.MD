@@ -14,6 +14,7 @@ sudo dnf install bzip2-devel libffi-devel python3-devel \
 cairo cairo-devel pango pango-devel gdk-pixbuf2 zlib-devel \
 bzip2-devel openssl-devel ncurses-devel sqlite-devel readline-devel \
 tk-devel gdbm-devel db4-devel libpcap-devel xz-devel expat-devel libffi-devel -y &&
+export LD_LIBRARY_PATH=/usr/lib64:$LD_LIBRARY_PATH &&
 sudo dnf install -y https://download.postgresql.org/pub/repos/yum/reporpms/EL-9-x86_64/pgdg-redhat-repo-latest.noarch.rpm &&
 sudo dnf -qy module disable postgresql &&
 sudo dnf install -y postgresql15-server &&
