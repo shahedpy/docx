@@ -143,9 +143,17 @@ sudo chown username:nginx /opt
 ```bash
 sudo chmod -R 777 /opt
 ```
+#### Create a folder in `ssh` directory
+```bash
+mkdir [project_name]
+```
 #### Step 16: Generate server `ssh` keys
 ```bash
-ssh-keygen -t rsa -b 4096
+ssh-keygen -t rsa -b 4096 -f ~/.ssh/[project_name]/id_rsa
+```
+### Add your key to the `ssh` agent
+```bash
+ssh-add ~/.ssh/[project_name]/id_rsa
 ```
 #### Step 17: Put server's `ssh` key to project's repository in github  
 #### Step 18: Change `/opt` directory permission
