@@ -1,15 +1,18 @@
 ```bash
-sudo dnf upgrade -y && sudo dnf update sudo dnf install epel-release nginx git nano wget -y && sudo systemctl enable nginx
-sudo systemctl start nginx
-sudo yum groupinstall "Development Tools" -y
+sudo dnf upgrade -y && 
+sudo dnf update && 
+sudo dnf install epel-release nginx git nano wget -y &&
+sudo systemctl enable nginx && 
+sudo systemctl start nginx && 
+sudo yum groupinstall "Development Tools" -y && 
 sudo yum install zlib-devel bzip2-devel openssl-devel ncurses-devel \
 sqlite-devel readline-devel tk-devel gdbm-devel db4-devel libpcap-devel xz-devel \
-expat-devel libffi-devel
-wget https://www.python.org/ftp/python/3.8.15/Python-3.8.15.tgz
-tar xzf Python-3.8.15.tgz
-cd Python-3.8.15
-./configure --enable-optimizations
-make
+expat-devel libffi-devel && 
+wget https://www.python.org/ftp/python/3.8.15/Python-3.8.15.tgz && 
+tar xzf Python-3.8.15.tgz && 
+cd Python-3.8.15 && 
+./configure --enable-optimizations && 
+make && 
 sudo make altinstall
 ```
 
