@@ -3,8 +3,7 @@
 - Postgres: 15
 
 ```bash
-sudo dnf upgrade -y && 
-sudo dnf update && 
+sudo dnf upgrade -y && sudo dnf update && 
 sudo dnf install epel-release nginx git nano wget -y &&
 sudo systemctl enable nginx && 
 sudo systemctl start nginx && 
