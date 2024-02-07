@@ -1,8 +1,5 @@
 ```bash
-sudo dnf upgrade -y
-sudo dnf update
-sudo dnf install epel-release nginx git nano wget -y
-sudo systemctl enable nginx
+sudo dnf upgrade -y && sudo dnf update sudo dnf install epel-release nginx git nano wget -y && sudo systemctl enable nginx
 sudo systemctl start nginx
 sudo yum groupinstall "Development Tools" -y
 sudo yum install zlib-devel bzip2-devel openssl-devel ncurses-devel \
