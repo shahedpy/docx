@@ -7,4 +7,5 @@ sudo nano .ssh/authorized_keys
 ```
 ## Provide `SSH` key of local PC
 ```bash
+sudo dnf install nginx -y
 ```
