@@ -35,6 +35,7 @@ sudo make altinstall
 mkdir [project_name]
 ssh-keygen -t rsa -b 4096 -f ~/.ssh/[project_name]/id_rsa
 ```
+## Put the public ssh key to github
 
 ## Make local pc access to server using `ssh`
 ```bash
