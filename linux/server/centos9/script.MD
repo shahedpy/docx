@@ -1,5 +1,5 @@
-Python: 3.8.15
-Postgres: 
+- Python: 3.8.15
+- Postgres: 
 
 ```bash
 sudo dnf upgrade -y && 
