@@ -9,7 +9,8 @@ sudo dnf update && sudo dnf upgrade -y &&
 sudo dnf install epel-release nginx git nano wget -y &&
 sudo systemctl enable nginx && 
 sudo systemctl start nginx && 
-sudo dnf groupinstall "Development Tools" -y && 
+sudo dnf groupinstall "Development Tools" -y &&
+sudo dnf install bzip2-devel libffi-devel python3-devel -y &&
 sudo dnf install zlib-devel bzip2-devel openssl-devel ncurses-devel \
 sqlite-devel readline-devel tk-devel gdbm-devel db4-devel libpcap-devel xz-devel \
 expat-devel libffi-devel && 
