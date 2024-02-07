@@ -151,6 +151,10 @@ mkdir [project_name]
 ```bash
 ssh-keygen -t rsa -b 4096 -f ~/.ssh/[project_name]/id_rsa
 ```
+#### Run `ssh` agent for user account
+```bash
+eval "$(ssh-agent -s)"
+```
 #### Add your key to the `ssh` agent
 ```bash
 ssh-add ~/.ssh/[project_name]/id_rsa
