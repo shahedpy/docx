@@ -17,6 +17,7 @@ sudo dnf -qy module disable postgresql &&
 sudo dnf install -y postgresql15-server &&
 sudo /usr/pgsql-15/bin/postgresql-15-setup initdb &&
 sudo systemctl enable postgresql-15 &&
+sudo systemctl start postgresql-15 &&
 wget https://www.python.org/ftp/python/3.8.15/Python-3.8.15.tgz && 
 tar xzf Python-3.8.15.tgz && 
 cd Python-3.8.15 && 
