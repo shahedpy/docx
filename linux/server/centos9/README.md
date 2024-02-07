@@ -132,7 +132,7 @@ ALTER USER postgres WITH PASSWORD '<new-password>';
 sudo yum install bzip2-devel libffi-devel python3-devel -y
 ```
 ```bash
-sudo yum install cairo cairo-devel pango pango-devel gdk-pixbuf2
+sudo yum install cairo cairo-devel pango pango-devel gdk-pixbuf2 -y
 ```
 ```bash
 export LD_LIBRARY_PATH=/usr/lib64:$LD_LIBRARY_PATH
