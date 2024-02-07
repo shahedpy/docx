@@ -29,13 +29,14 @@ cd Python-3.8.15 &&
 make && 
 sudo make altinstall
 ```
+
 ## Generate server ssh keys
 ```bash
 mkdir [project_name]
 ssh-keygen -t rsa -b 4096 -f ~/.ssh/[project_name]/id_rsa
 ```
 
-# Make local pc access to server using `ssh`
+## Make local pc access to server using `ssh`
 ```bash
 sudo nano .ssh/authorized_keys
 ```
