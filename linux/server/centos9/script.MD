@@ -18,6 +18,8 @@ cd Python-3.8.15 &&
 ./configure --enable-optimizations && 
 make && 
 sudo make altinstall
+sudo dnf install -y https://download.postgresql.org/pub/repos/yum/reporpms/EL-9-x86_64/pgdg-redhat-repo-latest.noarch.rpm
+
 ```
 
 # Make local pc access to server using `ssh`
