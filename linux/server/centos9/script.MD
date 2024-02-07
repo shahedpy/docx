@@ -34,6 +34,8 @@ sudo make altinstall
 ```bash
 mkdir [project_name]
 ssh-keygen -t rsa -b 4096 -f ~/.ssh/[project_name]/id_rsa
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/[project_name]/id_rsa
 ```
 ## Put the public ssh key to github
 
