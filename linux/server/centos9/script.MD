@@ -8,6 +8,8 @@ sudo yum groupinstall "Development Tools" -y
 sudo yum install zlib-devel bzip2-devel openssl-devel ncurses-devel \
 sqlite-devel readline-devel tk-devel gdbm-devel db4-devel libpcap-devel xz-devel \
 expat-devel libffi-devel
+wget https://www.python.org/ftp/python/3.8.15/Python-3.8.15.tgz
+
 ```
 
 # Make local pc access to server using `ssh`
