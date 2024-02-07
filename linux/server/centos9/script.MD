@@ -1,6 +1,8 @@
 - Centos: 9
 - Python: 3.8.15
 - Postgres: 15
+-- PG User: postgres
+-- PG Pass: Milton123#
 
 ```bash
 sudo dnf update && sudo dnf upgrade -y &&
