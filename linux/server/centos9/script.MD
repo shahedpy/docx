@@ -13,6 +13,7 @@ sudo dnf install zlib-devel bzip2-devel openssl-devel ncurses-devel \
 sqlite-devel readline-devel tk-devel gdbm-devel db4-devel libpcap-devel xz-devel \
 expat-devel libffi-devel && 
 sudo dnf install -y https://download.postgresql.org/pub/repos/yum/reporpms/EL-9-x86_64/pgdg-redhat-repo-latest.noarch.rpm &&
+sudo dnf -qy module disable postgresql &&
 wget https://www.python.org/ftp/python/3.8.15/Python-3.8.15.tgz && 
 tar xzf Python-3.8.15.tgz && 
 cd Python-3.8.15 && 
