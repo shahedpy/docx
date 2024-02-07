@@ -1,5 +1,6 @@
+- Centos: 9
 - Python: 3.8.15
-- Postgres: 
+- Postgres: 15
 
 ```bash
 sudo dnf upgrade -y && 
