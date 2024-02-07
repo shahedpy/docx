@@ -7,6 +7,7 @@ sudo systemctl enable nginx
 sudo systemctl start nginx
 sudo dnf install git -y
 sudo yum install wget -y
+sudo yum groupinstall "Development Tools" -y
 sudo dnf install nano -y
 sudo nano .ssh/authorized_keys
 ```
