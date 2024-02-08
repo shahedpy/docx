@@ -295,7 +295,7 @@ sudo reboot
 **Step 48:** Configure domain in conf file  
 **Step 49:** Run the codes  
 ```bash
-sudo yum install snapd
+sudo dnf install snapd -y
 ```
 ```bash
 sudo systemctl enable --now snapd.socket
