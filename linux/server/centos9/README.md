@@ -71,12 +71,23 @@ sudo yum install wget -y
 ```bash
 sudo yum groupinstall "Development Tools" -y
 ```
-#### Step 12: Install `python 3.8`
+
+#### Step 15: Install devel
 ```bash
 sudo yum install zlib-devel bzip2-devel openssl-devel ncurses-devel \
 sqlite-devel readline-devel tk-devel gdbm-devel db4-devel libpcap-devel xz-devel \
 expat-devel libffi-devel
 ```
+```bash
+sudo yum install bzip2-devel libffi-devel python3-devel -y
+```
+```bash
+sudo yum install cairo cairo-devel pango pango-devel gdk-pixbuf2 -y
+```
+```bash
+export LD_LIBRARY_PATH=/usr/lib64:$LD_LIBRARY_PATH
+```
+#### Step 12: Install `python 3.8`
 ```bash
 wget https://www.python.org/ftp/python/3.8.15/Python-3.8.15.tgz
 ```
@@ -126,16 +137,6 @@ sudo -u postgres psql
 ```
 ```bash
 ALTER USER postgres WITH PASSWORD '<new-password>';
-```
-#### Step 15: Install devel
-```bash
-sudo yum install bzip2-devel libffi-devel python3-devel -y
-```
-```bash
-sudo yum install cairo cairo-devel pango pango-devel gdk-pixbuf2 -y
-```
-```bash
-export LD_LIBRARY_PATH=/usr/lib64:$LD_LIBRARY_PATH
 ```
 #### Change owner of opt directory
 ```bash
