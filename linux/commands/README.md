@@ -91,3 +91,4 @@
 | 17 | ping    | Test network connectivity between hosts |
 | 18 | du      | Estimate file space usage               |
 | 19 | history | View history                            |
+| 20 | telnet  |  |
