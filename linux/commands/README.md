@@ -92,3 +92,4 @@
 | 18 | du      | Estimate file space usage               |
 | 19 | history | View history                            |
 | 20 | telnet  |  |
+| 21 | ssh     |  |
