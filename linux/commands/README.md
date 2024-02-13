@@ -88,8 +88,18 @@
 | 14 | kill    | Terminate processes                     |
 | 15 | pwd     | Print working directory                 |
 | 16 | sudo    | Execute a command as superuser          |
-| 17 | ping    | Test network connectivity between hosts |
+
 | 18 | du      | Estimate file space usage               |
 | 19 | history | View history                            |
+
+
+
+Networking
+------------------------------------------------------------------------------------
+| 17 | ping    | Test network connectivity between hosts |
 | 20 | telnet  |  |
 | 21 | ssh     |  |
+nslookup
+netstat
+hostname
+finger
