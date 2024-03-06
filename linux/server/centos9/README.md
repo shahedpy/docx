@@ -76,7 +76,7 @@ sudo yum groupinstall "Development Tools" -y
 ```bash
 sudo yum install zlib-devel bzip2-devel openssl-devel ncurses-devel \
 sqlite-devel readline-devel tk-devel gdbm-devel db4-devel libpcap-devel xz-devel \
-expat-devel libffi-devel
+expat-devel libffi-devel gdal gdal-devel
 ```
 ```bash
 sudo yum install bzip2-devel libffi-devel python3-devel -y
