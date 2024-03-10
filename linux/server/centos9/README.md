@@ -30,12 +30,9 @@ sudo usermod -aG wheel username
 su - username
 ```
 -->
-#### Setp 4: Update `Package manager`
+#### Setp 4: Upgrade & Update `Package manager`
 ```bash
-sudo dnf upgrade -y
-```
-```bash
-sudo dnf update
+sudo dnf upgrade -y && dnf update
 ```
 #### Step 5: Enable `epel-release`
 ```bash
