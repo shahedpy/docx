@@ -1,6 +1,6 @@
 ## Commonly-Used CentOS Commands
 
-| Command | Description     |
+| Command | Action          |
 |---------|-----------------|
 |rsync    | [View](rsync.md)|
 
