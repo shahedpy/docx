@@ -71,8 +71,8 @@ sudo dnf -y groupinstall "Development Tools"
 
 #### Step 15: Install devel
 ```bash
-sudo dnf -y install zlib-devel bzip2-devel openssl-devel ncurses-devel sqlite-devel readline-devel\
-tk-devel libpcap-devel xz-devel expat-devel libffi-devel python3-devel cairo cairo-devel pango pango-devel\
+sudo dnf -y install zlib-devel bzip2-devel openssl-devel ncurses-devel sqlite-devel readline-devel \
+tk-devel libpcap-devel xz-devel expat-devel libffi-devel python3-devel cairo cairo-devel pango pango-devel \
 gdk-pixbuf2
 ```
 ```bash
