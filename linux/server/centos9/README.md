@@ -46,11 +46,11 @@ sudo dnf -y groupinstall "Development Tools"
 ```bash
 sudo dnf -y install nano
 ```
-#### Step 7: Add local `ssh` to server's `authourized_keys` file
+#### Add local `ssh` to server's `authourized_keys` file
 ```bash
 sudo nano .ssh/authorized_keys
 ```
-#### Step 9: Install `nginx`
+#### Install `nginx`
 ```bash
 sudo dnf install nginx -y
 ```
@@ -60,15 +60,15 @@ sudo systemctl enable nginx
 ```bash
 sudo systemctl start nginx
 ```
-#### Step 9: Install `git`
+#### Install `git`
 ```bash
 sudo dnf install git -y
 ```
-#### Step 10: Install `wget`
+#### Install `wget`
 ```bash
 sudo dnf install wget -y
 ```
-#### Step 15: Install devel
+#### Install devel
 ```bash
 sudo dnf -y install zlib-devel bzip2-devel openssl-devel ncurses-devel sqlite-devel readline-devel \
 tk-devel libpcap-devel xz-devel expat-devel libffi-devel python3-devel cairo cairo-devel pango pango-devel \
@@ -77,7 +77,9 @@ gdk-pixbuf2 proj-devel
 ```bash
 export LD_LIBRARY_PATH=/usr/lib64:$LD_LIBRARY_PATH
 ```
-#### Step 12: Install `python 3.8`
+#### Install GDAL
+
+#### Install `python 3.8`
 ```bash
 wget https://www.python.org/ftp/python/3.8.15/Python-3.8.15.tgz
 ```
