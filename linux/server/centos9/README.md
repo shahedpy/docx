@@ -76,9 +76,6 @@ tk-devel libpcap-devel xz-devel expat-devel libffi-devel python3-devel cairo cai
 gdk-pixbuf2 proj-devel
 ```
 ```bash
-sudo dnf -y db4-devel
-```
-```bash
 export LD_LIBRARY_PATH=/usr/lib64:$LD_LIBRARY_PATH
 ```
 #### Step 12: Install `python 3.8`
