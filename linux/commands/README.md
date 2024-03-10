@@ -92,6 +92,8 @@
 | 18 | du      | Estimate file space usage               |
 | 19 | history | View history                            |
 
+| 20 | cat /etc/centos-release | Check Centos Version |
+
 
 
 Networking
