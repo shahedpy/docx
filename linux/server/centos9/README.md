@@ -74,7 +74,7 @@ sudo yum groupinstall "Development Tools" -y
 
 #### Step 15: Install devel
 ```bash
-sudo dnf install gdal343 gdal343-devel zlib-devel bzip2-devel openssl-devel ncurses-devel sqlite-devel readline-devel tk-devel libpcap-devel xz-devel expat-devel libffi-devel python3-devel -y
+sudo dnf install gdal gdal-devel zlib-devel bzip2-devel openssl-devel ncurses-devel sqlite-devel readline-devel tk-devel libpcap-devel xz-devel expat-devel libffi-devel python3-devel -y
 ```
 ```bash
 sudo dnf gdbm-devel db4-devel
