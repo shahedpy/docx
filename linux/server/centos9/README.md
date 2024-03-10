@@ -77,6 +77,9 @@ sudo yum groupinstall "Development Tools" -y
 sudo dnf -y install zlib-devel bzip2-devel openssl-devel ncurses-devel sqlite-devel readline-devel tk-devel libpcap-devel xz-devel expat-devel libffi-devel python3-devel
 ```
 ```bash
+sudo dnf -y install proj-devel
+```
+```bash
 sudo dnf -y install gdal gdal-devel
 ```
 ```bash
