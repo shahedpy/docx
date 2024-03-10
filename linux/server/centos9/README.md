@@ -80,7 +80,7 @@ sudo dnf -y install zlib-devel bzip2-devel openssl-devel ncurses-devel sqlite-de
 sudo dnf -y install gdal gdal-devel
 ```
 ```bash
-sudo dnf gdbm-devel db4-devel
+sudo dnf -y gdbm-devel db4-devel
 ```
 ```bash
 sudo yum install cairo cairo-devel pango pango-devel gdk-pixbuf2 -y
