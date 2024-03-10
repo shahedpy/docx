@@ -65,11 +65,11 @@ sudo dnf install git -y
 ```
 #### Step 10: Install `wget`
 ```bash
-sudo yum install wget -y
+sudo dnf install wget -y
 ```
 #### Step 11: Install `Development Tools`
 ```bash
-sudo yum groupinstall "Development Tools" -y
+sudo dnf -y groupinstall "Development Tools"
 ```
 
 #### Step 15: Install devel
@@ -86,7 +86,7 @@ sudo dnf -y install gdal gdal-devel
 sudo dnf -y gdbm-devel db4-devel
 ```
 ```bash
-sudo yum install cairo cairo-devel pango pango-devel gdk-pixbuf2 -y
+sudo dnf -y install cairo cairo-devel pango pango-devel gdk-pixbuf2
 ```
 ```bash
 export LD_LIBRARY_PATH=/usr/lib64:$LD_LIBRARY_PATH
