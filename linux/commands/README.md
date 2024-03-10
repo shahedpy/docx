@@ -12,16 +12,16 @@
 | lsblk | The `lsblk` command lists information about block devices, including their mount points.      |
 
 ### Directory Movement
-|SL| Command | Options | Description                                          |
-|-|----------------|---------|------------------------------------------------------|
-|1| ls             | -a -l <br> The -a option stands for "all" and it shows hidden files and directories. Hidden files and directories in Linux start with a dot (.), and they are not displayed by default. <br> The -l option stands for "long" format, and it provides detailed information about each file or directory, including permissions, number of links, owner, group, size, and modification time.| lists the contents of the directory                    |
-|2| cp             | copies a file                                        |
-|3| mv             | moves a directory                                    |
-|4| cd ..          | moves up one directory                               |
-|5| cd ~           | moves to home directory                              |
-|6| ll             | lists the contents of the directory length-wise      |
-|7| pwd            | present working directory                            |
-|8| find           | search given directory for namestring and display it |
+| Command | Options | Description                                          |
+|----------------|---------|------------------------------------------------------|
+| ls             | -a -l <br> The -a option stands for "all" and it shows hidden files and directories. Hidden files and directories in Linux start with a dot (.), and they are not displayed by default. <br> The -l option stands for "long" format, and it provides detailed information about each file or directory, including permissions, number of links, owner, group, size, and modification time.| lists the contents of the directory                    |
+| cp             | copies a file                                        |
+| mv             | moves a directory                                    |
+| cd ..          | moves up one directory                               |
+| cd ~           | moves to home directory                              |
+| ll             | lists the contents of the directory length-wise      |
+| pwd            | present working directory                            |
+| find           | search given directory for namestring and display it |
 
 ### User Management
 | Command | Description                     |
