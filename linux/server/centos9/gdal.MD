@@ -1,4 +1,7 @@
 # Install GDAL
+```bash
+sudo dnf -y install proj-devel
+```
 https://gdal.org/download.html
 
 ```bash
