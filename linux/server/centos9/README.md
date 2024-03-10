@@ -39,11 +39,11 @@ sudo dnf update
 ```
 #### Step 5: Enable `epel-release`
 ```bash
-sudo dnf install epel-release -y
+sudo dnf -y install epel-release
 ```
 #### Step 6: Install `nano`
 ```bash
-sudo dnf install nano -y
+sudo dnf -y install nano
 ```
 #### Step 7: Add local `ssh` to server's `authourized_keys` file
 ```bash
