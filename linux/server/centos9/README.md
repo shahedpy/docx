@@ -3,12 +3,12 @@
 ## Server Access and Management Guide
 This document serves as a reference guide for server access and basic server management tasks.
 
-#### Step 1: Download `pem` file
-#### Step 2: Modify `pem` file
+#### Download `pem` file
+#### Modify `pem` file
 ```bash
 chmod 400 file_name.pem
 ```
-#### Step 3: Login to server using `pem` file
+#### Login to server using `pem` file
 ```bash
 ssh -i path-to-your-key.pem ec2-user@your-server-ip
 ```
@@ -30,15 +30,19 @@ sudo usermod -aG wheel username
 su - username
 ```
 -->
-#### Setp 4: Upgrade & Update `Package manager`
+#### Upgrade & Update `Package manager`
 ```bash
 sudo dnf upgrade -y && dnf update
 ```
-#### Step 5: Enable `epel-release`
+#### Enable `epel-release`
 ```bash
 sudo dnf -y install epel-release
 ```
-#### Step 6: Install `nano`
+#### Install `Development Tools`
+```bash
+sudo dnf -y groupinstall "Development Tools"
+```
+#### Install `nano`
 ```bash
 sudo dnf -y install nano
 ```
@@ -64,11 +68,6 @@ sudo dnf install git -y
 ```bash
 sudo dnf install wget -y
 ```
-#### Step 11: Install `Development Tools`
-```bash
-sudo dnf -y groupinstall "Development Tools"
-```
-
 #### Step 15: Install devel
 ```bash
 sudo dnf -y install zlib-devel bzip2-devel openssl-devel ncurses-devel sqlite-devel readline-devel \
