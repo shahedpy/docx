@@ -177,6 +177,15 @@ eval "$(ssh-agent -s)"
 ```bash
 ssh-add ~/.ssh/[project_name]/id_rsa
 ```
+#### Add Agent to Config File
+```bash
+Host github.com
+    IdentityFile ~/.ssh/id_rsa_pmis
+    # IdentityFile ~/.ssh/id_rsa_
+
+Host *
+    AddKeysToAgent yes
+```
 #### Put server's `ssh` key to project's repository in github  
 #### Change `/opt` directory permission
 ```bash
