@@ -120,7 +120,7 @@ sudo make altinstall
 ```bash
 python3.8 --version
 ```
-#### Step 13: Install `postgres 15`
+#### Install `postgres 15`
 Follow this link: https://www.postgresql.org/download/linux/redhat/
 ```bash
 sudo dnf install -y https://download.postgresql.org/pub/repos/yum/reporpms/EL-9-x86_64/pgdg-redhat-repo-latest.noarch.rpm
@@ -146,7 +146,7 @@ Follow this link for install PostGIS: https://postgis.net/documentation/getting_
 ```
 gdal-config --version
 ```
-#### Step 14: Change `postgres` password
+#### Change `postgres` password
 ```bash
 sudo -u postgres psql
 ```
@@ -167,7 +167,7 @@ mkdir [project_name]
 ```
 #### Step 16: Generate server `ssh` keys
 ```bash
-ssh-keygen -t rsa -b 4096 -f ~/.ssh/[project_name]/id_rsa
+ssh-keygen -t rsa -b 4096 -f ~/.ssh/id_rsa_[project_name]
 ```
 #### Run `ssh` agent for user account
 ```bash
@@ -177,51 +177,51 @@ eval "$(ssh-agent -s)"
 ```bash
 ssh-add ~/.ssh/[project_name]/id_rsa
 ```
-#### Step 17: Put server's `ssh` key to project's repository in github  
-#### Step 18: Change `/opt` directory permission
+#### Put server's `ssh` key to project's repository in github  
+#### Change `/opt` directory permission
 ```bash
 sudo chown -R nginx:nginx /path/to/opt
 sudo chmod -R g+rwx /path/to/opt
 ```
-#### Step 19: Add user to group nginx
+#### Add user to group nginx
 ```bash
 sudo usermod -aG nginx [username]
 ```
-### Step 20: Change permission
+### Change permission
 ```bash
 sudo chmod 777 /opt
 ```
-#### Step 21: Clone the project's `release` branch in `/opt` directory
+#### Clone the project's `release` branch in `/opt` directory
 ```bash
 git clone -b <branchname> <remote-repo-url>
 ```
-#### Step 22: Rename the repository
+#### Rename the repository
 ```bash
 mv old_name new_name
 ```
-#### Step 23: Create virtual environment
+#### Create virtual environment
 ```bash
 python3.8 -m venv venv
 ```
-#### Step 24: Install requirements
+#### Install requirements
 ```bash
 pip install -r requirements.txt
 ```
-#### Step 25: Create database
-#### Step 26: Import database
-#### Step 27: Copy `local_settings` file
+#### Create database
+#### Import database
+#### Copy `local_settings` file
 ```bash
 cp examples/local_settings.example CONFIG/local_settings.py
 ```
-#### Step 28: Modify local_settings.py file
+#### Modify local_settings.py file
 - Make debug `False`
 - Add allowed host
 - set database credentials
-#### Step 29: Create `logs` directory
+#### Create `logs` directory
 ```bash
 mkdir logs
 ```
-#### Step 30: Test local server
+#### Test local server
 ```bash
 python manage.py runserver
 ```
@@ -308,7 +308,7 @@ sudo reboot
 **Step 46:** Map domain in domain provider [MANAGEMENT]  
 **Step 47:** Configure domain in allowed host in `local_settings.py`  
 **Step 48:** Configure domain in conf file  
-**Step 49:** Run the codes  
+#### Run the codes
 ```bash
 sudo dnf install snapd -y
 ```
@@ -333,7 +333,7 @@ sudo ln -s /snap/bin/certbot /usr/bin/certbot
 ```bash
 sudo certbot --nginx
 ```
-**Step 50:** Reboot the system
+#### Reboot the system
 ```bash
 sudo reboot
 ```
