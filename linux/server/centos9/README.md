@@ -179,6 +179,9 @@ ssh-add ~/.ssh/[project_name]/id_rsa
 ```
 #### Add Agent to Config File
 ```bash
+sudo nano ~/.ssh/config
+```
+```bash
 Host github.com
     IdentityFile ~/.ssh/id_rsa_pmis
     # IdentityFile ~/.ssh/id_rsa_
