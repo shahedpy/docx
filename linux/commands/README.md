@@ -24,17 +24,17 @@
 | find           | search given directory for namestring and display it |
 
 ### User Management
-| Command | Description                     |
-|----------------|---------------------------------|
-| alias          | creates an alias                |
-| passwrd        | updates user authentication     |
-| useradd        | adds a new user                 |
-| sudo           | admin privileges                |
-| who            | shows currently logged on users |
-| groupadd                           | create new group                |
-| uname                              | print system info               |
-| awk -F':' '{ print $1}' /etc/passwd | userlist     |
-| userdel username | delete an user |
+| Command                             | Description                     |
+|-------------------------------------|---------------------------------|
+| alias                               | creates an alias                |
+| useradd                             | adds a new user                 |
+| sudo                                | admin privileges                |
+| who                                 | shows currently logged on users |
+| groupadd                            | create new group                |
+| uname                               | print system info               |
+| awk -F':' '{ print $1}' /etc/passwd | userlist                        |
+| passwd username                     | updates user authentication     |
+| userdel username                    | delete an user                  |
 
 ### File Management
 | Command | Description                          |
