@@ -12,9 +12,9 @@
 | lsblk | The `lsblk` command lists information about block devices, including their mount points.      |
 
 ### Directory Movement
-| Command | Options | Description                                          |
-|----------------|---------|------------------------------------------------------|
-|ls              || [View](ls.md)   |
+| Command | Options | Description                                          | Action |
+|----------------|---------|------------------------------------------------------|-|
+|ls              ||| [View](ls.md)   |
 | cp             | copies a file                                        |
 | mv             | moves a directory                                    |
 | cd ..          | moves up one directory                               |
