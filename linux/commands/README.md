@@ -2,7 +2,6 @@
 
 | Command | Action          |
 |---------|-----------------|
-|ls       | [View](ls.md)   |
 |rsync    | [View](rsync.md)|
 
 ### Disk Managemnet
@@ -15,7 +14,7 @@
 ### Directory Movement
 | Command | Options | Description                                          |
 |----------------|---------|------------------------------------------------------|
-| ls             | -a -l <br> The -a option stands for "all" and it shows hidden files and directories. Hidden files and directories in Linux start with a dot (.), and they are not displayed by default. <br> The -l option stands for "long" format, and it provides detailed information about each file or directory, including permissions, number of links, owner, group, size, and modification time.| lists the contents of the directory                    |
+|ls              || [View](ls.md)   |
 | cp             | copies a file                                        |
 | mv             | moves a directory                                    |
 | cd ..          | moves up one directory                               |
