@@ -17,5 +17,5 @@ Cron is a time-based job scheduler in Unix-like operating systems. Cron jobs are
 ## 2. Setting Up a Cron Job:
 Cron jobs are managed through the crontab command. To edit the cron table for the current user, you can use:
 ```bash
-
+crontab -e
 ```
