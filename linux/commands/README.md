@@ -70,38 +70,36 @@
 
 -------------------------------------------------------------------------------------------------------------------------------------------
 
-| SL | Command | Description                             |
-|----|---------|-----------------------------------------|
-| 1  | ls      | List directory contents                 |
-| 2  | cd      | Change directory                        |
-| 3  | mkdir   | Make a new directory                    |
-| 4  | rm      | Remove files or directories             |
-| 5  | mv      | Move or rename files or directories     |
-| 6  | chmod   | Change files or directories permission  |
-| 7  | cp      | Copy files or directories               |
-| 8  | chown   | Change file or directory ownership      |
-| 9  | grep    | Search for a pattern in files           |
-| 10 | top     | Display system processes                |
-| 11 | cat     | Conatenate and display files            |
-| 12 | tar     | Create or extract archive files         |
-| 13 | ps      | Display running processes               |
-| 14 | kill    | Terminate processes                     |
-| 15 | pwd     | Print working directory                 |
-| 16 | sudo    | Execute a command as superuser          |
-
-| 18 | du      | Estimate file space usage               |
-| 19 | history | View history                            |
-
-| 20 | cat /etc/centos-release | Check Centos Version |
+| Command | Description                             |
+|---------|-----------------------------------------|
+| ls      | List directory contents                 |
+| cd      | Change directory                        |
+| mkdir   | Make a new directory                    |
+| rm      | Remove files or directories             |
+| mv      | Move or rename files or directories     |
+| chmod   | Change files or directories permission  |
+| cp      | Copy files or directories               |
+| chown   | Change file or directory ownership      |
+| grep    | Search for a pattern in files           |
+| top     | Display system processes                |
+| cat                     | Conatenate and display files            |
+| tar                     | Create or extract archive files         |
+| ps                      | Display running processes               |
+| kill                    | Terminate processes                     |
+| pwd                     | Print working directory                 |
+| sudo                    | Execute a command as superuser          |
+| du                      | Estimate file space usage               |
+| history                 | View history                            |
+| cat /etc/centos-release | Check Centos Version |
 
 
 
 Networking
 ------------------------------------------------------------------------------------
-| 17 | ping    | Test network connectivity between hosts |
-| 20 | telnet  |  |
-| 21 | ssh     |  |
-nslookup
-netstat
-hostname
-finger
+| ping     | Test network connectivity between hosts |
+| telnet   |  |
+| ssh      |  |
+| nslookup |  |
+| netstat  |  |
+| hostname |  |
+| finger   |  |
