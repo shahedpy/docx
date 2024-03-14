@@ -2,6 +2,7 @@
 
 | Command | Action          |
 |---------|-----------------|
+|ls       | [View](ls.md)   |
 |rsync    | [View](rsync.md)|
 
 ### Disk Managemnet
