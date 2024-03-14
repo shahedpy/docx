@@ -69,7 +69,6 @@
 
 
 -------------------------------------------------------------------------------------------------------------------------------------------
-
 | Command | Description                             |
 |---------|-----------------------------------------|
 | ls      | List directory contents                 |
@@ -96,10 +95,12 @@
 
 Networking
 ------------------------------------------------------------------------------------
+| Command | Description                              |
+|----------|-----------------------------------------|
 | ping     | Test network connectivity between hosts |
-| telnet   |  |
-| ssh      |  |
-| nslookup |  |
-| netstat  |  |
-| hostname |  |
-| finger   |  |
+| telnet   |                                         |
+| ssh      |                                         |
+| nslookup |                                         |
+| netstat  |                                         |
+| hostname |                                         |
+| finger   |                                         |
