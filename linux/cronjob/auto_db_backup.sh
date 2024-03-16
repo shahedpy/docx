@@ -14,8 +14,8 @@ LOG_DIRECTORY='/opt/backup_scripts/logs'
 LOG_FILE="$LOG_DIRECTORY/db_backup_$(date +%Y_%m_%d).log"
 
 # S3 Configurations
-BUCKET = 'dphe'
-FILE = 'pmis/databases/$BACKUP_FILE_NAME$(date +%Y_%m_%d).psql'
+BUCKET='dphe'
+FILE="pmis/databases/$BACKUP_FILE_NAME$(date +%Y_%m_%d).psql"
 
 # Create the BACKUP and LOG directory if do not exist
 mkdir -p "$BACKUP_DIRECTORY" "$LOG_DIRECTORY"
@@ -28,16 +28,16 @@ log(){
 log "Starting database backup"
 
 # Database dumping
-PGPASSWORD="$DB_PASS" pg_dump -h "$DB_HOST" -U "$DB_USER" -p "$DB_PORT" -d "$DB_NAME" > "$BACKUP_DIRECTORY/$dphe_pmis_db_$(date +%Y_%m_%d)" 2>> "$LOG_FILE"
+PGPASSWORD="$DB_PASS" pg_dump -h "$DB_HOST" -U "$DB_USER" -p "$DB_PORT" -d "$DB_NAME" > "$BACKUP_DIRECTORY/$BACKUP_FILE_NAME$(date +%Y_%m_%d).psql" 2>> "$LOG_FILE"
 if [ $? -eq 0 ]; then
-  log "Database backuped to servers local"
+  log "Database backed up to local server"
 else
   log "Error occurred during database backup."
 fi
 
 # Upload the backup file to S3
 log "Uploading backup file to S3"
-/usr/local/bin/aws s3 cp "$BACKUP_DIRECTORY/dphe_pmis_db_$(date +%Y_%m_%d).psql" "s3://$BUCKET/$FILE" 2>> "$LOG_FILE"
+/usr/local/bin/aws s3 cp "$BACKUP_DIRECTORY/$BACKUP_FILE_NAME$(date +%Y_%m_%d).psql" "s3://$BUCKET/$FILE" 2>> "$LOG_FILE"
 if [ $? -eq 0 ]; then
   log "Backup file uploaded to S3 successfully."
 else
@@ -46,7 +46,6 @@ fi
 
 # Remove the local backup file
 log "Removing local backup file..."
-rm $BACKUP_DIRECTORY/$BACKUP_FILE_NAME$(date +%Y_%m_%d).psql
-
+rm "$BACKUP_DIRECTORY/$BACKUP_FILE_NAME$(date +%Y_%m_%d).psql"
 
 log "Backup process completed successfully."
