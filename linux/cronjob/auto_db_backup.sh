@@ -47,6 +47,8 @@ fi
 
 # Remove the local backup file
 log "Removing local backup file"
+rm $BACKUP_DIRECTORY/$BACKUP_FILE_NAME.psql
+
 
 log "Database backup process completed"
 log "------------------------------"
