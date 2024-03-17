@@ -19,6 +19,10 @@ Cron jobs are managed through the crontab command. To edit the cron table for th
 ```bash
 crontab -e
 ```
+To open in nano use:
+```bash
+EDITOR=nano crontab -e
+```
 This will open the default text editor with the user's crontab file. Each line in the crontab file represents a cron job.
 
 ## 3. Syntax and Format:
