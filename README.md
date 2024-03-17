@@ -11,3 +11,4 @@ Docs
 | 07 | SQL           | [View](sql/README.md)           |
 | 08 | Abbreviations | [View](abbreviations/README.md) |
 | 09 | Skills        | [View](skills/README.md)        |
+| 10 | AWS           | [View](aws/README.md)           |
