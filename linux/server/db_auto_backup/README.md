@@ -1,6 +1,10 @@
 [< Back](../README.md) | Cronjob
 --------------------------------------------------------------------
 ## DB Auto Backup
+### Check Current Date Time
+```bash
+date
+```
 **Step 1:** Create a folder to keep shell script  
 **Step 2:** Create a `.pgpass` file to keep database password secure
 ```
