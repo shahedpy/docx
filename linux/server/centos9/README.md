@@ -1,7 +1,7 @@
 # Server Access, Setup and Management Guide (CentOS Stream 9)
 This document serves as a reference guide for server access and basic server management tasks.
 
-## Access Server Usin `pem` file
+## Access Server Using `pem` file
 ### Modify `pem` file
 ```bash
 chmod 400 file_name.pem
