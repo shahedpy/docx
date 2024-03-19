@@ -2,7 +2,6 @@
 This document serves as a reference guide for server access and basic server management tasks.
 
 ## Access Server Usin `pem` file
-### Download `pem` file
 ### Modify `pem` file
 ```bash
 chmod 400 file_name.pem
