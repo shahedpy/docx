@@ -29,7 +29,7 @@ su - username
 ```
 -->
 
-## Setup
+## Server Setup Process
 #### Upgrade & Update `Package manager`
 ```bash
 sudo dnf upgrade -y && dnf update
