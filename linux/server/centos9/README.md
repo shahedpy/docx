@@ -1,12 +1,13 @@
 # Server Access, Setup and Management Guide (CentOS Stream 9)
 This document serves as a reference guide for server access and basic server management tasks.
 
-#### Download `pem` file
-#### Modify `pem` file
+## Access Server Usin `pem` file
+### Download `pem` file
+### Modify `pem` file
 ```bash
 chmod 400 file_name.pem
 ```
-#### Login to server using `pem` file
+### Login to server using `pem` file
 ```bash
 ssh -i path-to-your-key.pem ec2-user@your-server-ip
 ```
@@ -28,6 +29,8 @@ sudo usermod -aG wheel username
 su - username
 ```
 -->
+
+## Setup
 #### Upgrade & Update `Package manager`
 ```bash
 sudo dnf upgrade -y && dnf update
