@@ -42,9 +42,10 @@ sudo dnf -y install epel-release
 ```bash
 sudo dnf -y groupinstall "Development Tools"
 ```
-#### Install `nano`
+
+#### Install `nano`, `wget` & `git`
 ```bash
-sudo dnf -y install nano
+sudo dnf install -y nano wget git
 ```
 #### Add local `ssh` to server's `authourized_keys` file
 ```bash
@@ -59,14 +60,6 @@ sudo systemctl enable nginx
 ```
 ```bash
 sudo systemctl start nginx
-```
-#### Install `git`
-```bash
-sudo dnf install git -y
-```
-#### Install `wget`
-```bash
-sudo dnf install wget -y
 ```
 #### Install devel
 ```bash
