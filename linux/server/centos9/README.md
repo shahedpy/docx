@@ -2,11 +2,11 @@
 This document serves as a reference guide for server access and basic server management tasks.
 
 ## Access Server Using `pem` file
-### Modify `pem` file
+**Modify `pem` file**
 ```bash
 chmod 400 file_name.pem
 ```
-### Login to server using `pem` file
+**Login to server using `pem` file**
 ```bash
 ssh -i path-to-your-key.pem ec2-user@your-server-ip
 ```
