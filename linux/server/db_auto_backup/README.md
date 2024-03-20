@@ -1,6 +1,4 @@
-[< Back](../README.md) | Cronjob
---------------------------------------------------------------------
-## DB Auto Backup
+# DB Auto Backup
 ### Check Current Date Time
 ```bash
 date
