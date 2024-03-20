@@ -15,6 +15,10 @@
 Cron is a time-based job scheduler in Unix-like operating systems. Cron jobs are used to schedule tasks to run periodically at fixed intervals, dates, or times. These tasks can include anything from system maintenance to running scripts or commands.
 
 ## 2. Setting Up a Cron Job:
+Check current datetime
+```bash
+date
+```
 Cron jobs are managed through the crontab command. To edit the cron table for the current user, you can use:
 ```bash
 crontab -e
