@@ -1,13 +1,13 @@
 # DB Auto Backup
-**Step 2:** Create a `.pgpass` file to keep database password secure
+**Step 1:** Create a `.pgpass` file to keep database password secure
 ```
 localhost:5432:DB_NAME:DB_USER:DB_PASS
 ```
-**Step 3:** Modify the access of the file
+**Step 2:** Modify the access of the file
 ```bash
 chmod 600 .pgpass
 ```
-**Step 4:** Write shell script in `.sh` file
+**Step 3:** Write shell script in `.sh` file
 ```bash
 # CONFIGURATION
 DB_HOST="localhost"
@@ -21,11 +21,11 @@ current_datetime=$(date +"%Y%m%d_%H%M%S")
 backup_file="/home/shahed/db_backups/ntrca_db_${current_datetime}.psql"
 PGPASSFILE=.pgpass pg_dump -h "$DB_HOST" -U "$DB_USER" -p "$DB_PORT" -d "$DB_NAME" -f "$backup_file"
 ```
-**Step 5:** Give execution permission to the file
+**Step 4:** Give execution permission to the file
 ```bash
 chmod +x backup.sh
 ```
-**Step 6:** Modify the crontab (Cron Table)
+**Step 5:** Modify the crontab (Cron Table)
 ```bash
 crontab -e
 ```
