@@ -5,7 +5,7 @@ CKEDITOR_5_CONFIGS = {
       'heading', '|',
       'bold', 'italic', 'underline', '|',
       'link', 'bulletedList', 'numberedList', 'blockQuote',
-      'imageUpload', 'insertTable'
+      'imageUpload', 'insertTable', 'code', 
     ],
   },
 }
