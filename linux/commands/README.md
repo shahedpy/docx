@@ -40,6 +40,10 @@
 ```bash
 sudo useradd [newusername]
 ```
+**Chnage Password**
+```bash
+sudo passwd [username]
+```
 
 
 ### File Management
