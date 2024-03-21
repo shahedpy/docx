@@ -12,7 +12,7 @@
 | lsblk | The `lsblk` command lists information about block devices, including their mount points.      |
 
 ### Directory Movement
-| Command        | Options                                              | Action        |
+| Command        | Description                                              | Action        |
 |----------------|------------------------------------------------------|---------------|
 |ls              |                                                      | [View](ls.md) |
 | cp             | copies a file                                        ||
@@ -55,7 +55,7 @@ sudo usermod -aG wheel [username]
 
 
 ### File Management
-| Command | Description                          |
+| Command        | Description                          |
 |----------------|--------------------------------------|
 | chmod          | change permissions of a file         |
 | chown          | change the ownership of a file       |
@@ -65,7 +65,7 @@ sudo usermod -aG wheel [username]
 | rm             | removes files/directories            |
 
 ### System Management
-| Command | Description                                                                                 |
+| Command        | Description                                                                                 |
 |----------------|---------------------------------------------------------------------------------------------|
 | apropos        | search set of database files and display result as standard output                          |
 | bcwipe         | repeatedly overwrite special patterns onto to-be-destroyed files                            |
