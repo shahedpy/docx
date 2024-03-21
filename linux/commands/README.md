@@ -36,7 +36,7 @@
 | passwd username                     | updates user authentication     |
 | userdel username                    | delete an user                  |
 
-**Addd New User**
+**Add New User**
 ```bash
 sudo useradd [newusername]
 ```
