@@ -44,6 +44,14 @@ sudo useradd [newusername]
 ```bash
 sudo passwd [username]
 ```
+**Switch User**
+```bash
+su - username
+```
+**Add user to wheel group (Which grants sudo privileges)**
+```bash
+sudo usermod -aG wheel [username]
+```
 
 
 ### File Management
