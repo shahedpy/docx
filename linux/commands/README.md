@@ -40,7 +40,7 @@
 ```bash
 sudo useradd [newusername]
 ```
-**Chnage Password**
+**Change Password**
 ```bash
 sudo passwd [username]
 ```
