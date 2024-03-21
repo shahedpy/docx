@@ -10,16 +10,6 @@ chmod 400 file_name.pem
 ```bash
 ssh -i path-to-your-key.pem ec2-user@your-server-ip
 ```
-<!--
-#### Add user to wheel group (Which grants sudo privileges)
-```bash
-sudo usermod -aG wheel username
-```
-#### Switch User
-```bash
-su - username
-```
--->
 
 ## Server Setup Process
 #### Upgrade & Update `Package manager`
