@@ -11,11 +11,6 @@ chmod 400 file_name.pem
 ssh -i path-to-your-key.pem ec2-user@your-server-ip
 ```
 <!--
-#### Add User
-#### Chnage Password
-```bash
-sudo passwd username
-```
 #### Add user to wheel group (Which grants sudo privileges)
 ```bash
 sudo usermod -aG wheel username
