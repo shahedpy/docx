@@ -1,8 +1,12 @@
 Available subcommands:
 
 [auth]
-    changepassword
-    createsuperuser
+```shell
+python manage.py changepassword
+```
+```shell
+python manage.py createsuperuser
+```
 
 [contenttypes]
     remove_stale_contenttypes
