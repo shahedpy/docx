@@ -1,14 +1,15 @@
 Docs
-------------------------------------------------------
+---------------------------------------------------
 | Description   | Action                          |
 |---------------|---------------------------------|
-| Linux         | [View](linux/README.md)         |
-| Python        | [View](python/README.md)        |
+| Abbreviations | [View](abbreviations/README.md) |
+| AWS           | [View](aws/README.md)           |
+| ckeditor      | [View](ckeditor/README.md)      |
 | Django        | [View](django/README.md)        |
 | Git           | [View](git/README.md)           |
+| Linux         | [View](linux/README.md)         |
 | Postgres      | [View](postgres/README.md)      |
+| Python        | [View](python/README.md)        |
 | Scripts       | [View](scripts/README.md)       |
-| SQL           | [View](sql/README.md)           |
-| Abbreviations | [View](abbreviations/README.md) |
 | Skills        | [View](skills/README.md)        |
-| AWS           | [View](aws/README.md)           |
+| SQL           | [View](sql/README.md)           |
