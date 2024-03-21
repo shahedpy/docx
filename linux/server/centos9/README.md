@@ -12,9 +12,6 @@ ssh -i path-to-your-key.pem ec2-user@your-server-ip
 ```
 <!--
 #### Add User
-```bash
-sudo useradd newusername
-```
 #### Chnage Password
 ```bash
 sudo passwd username
