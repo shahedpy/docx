@@ -36,6 +36,12 @@
 | passwd username                     | updates user authentication     |
 | userdel username                    | delete an user                  |
 
+**Addd New User**
+```bash
+sudo useradd [newusername]
+```
+
+
 ### File Management
 | Command | Description                          |
 |----------------|--------------------------------------|
