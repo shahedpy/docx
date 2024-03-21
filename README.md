@@ -10,6 +10,5 @@ Docs
 | Linux         | [View](linux/README.md)         |
 | Postgres      | [View](postgres/README.md)      |
 | Python        | [View](python/README.md)        |
-| Scripts       | [View](scripts/README.md)       |
 | Skills        | [View](skills/README.md)        |
 | SQL           | [View](sql/README.md)           |
