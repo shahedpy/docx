@@ -14,6 +14,10 @@ git add .
 ```git
 git commit -m '[message]'
 ```
+## Git remote add
+```git
+git remote add origin [remote-url]
+```
 
 ## Clone a specific branch
 ```git
