@@ -4,6 +4,10 @@ Git
 ```git
 git init
 ```
+## Add all to git
+```git
+git add .
+```
 ## Clone a specific branch
 ```git
 git clone -b <branchname> <remote-repo-url>
