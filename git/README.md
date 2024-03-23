@@ -1,5 +1,9 @@
-[< Back](../README.md) | Git
-------------------------------------------------------------------
+Git
+------
+## Initialize a new Git repository in the current directory.
+```git
+git init
+```
 ## Clone a specific branch
 ```git
 git clone -b <branchname> <remote-repo-url>
