@@ -252,9 +252,9 @@ sudo nano /etc/systemd/system/[project_name].service
 ```bash
 sudo systemctl daemon-reload
 ```
-**Step 38:** Restart the service 
+**Step 38:** Enable and start the service
 ```bash
-sudo systemctl restart [project_name].service
+sudo systemctl enable --now [project_name].service
 ```
 **Step 39:** Check status of the service
 ```bash
