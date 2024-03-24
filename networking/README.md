@@ -23,48 +23,48 @@ Here are some commonly used and well-known ports that are frequently encountered
   - Port: 80
   - Description: Used for unencrypted web browsing.
 
-2. HTTPS (HTTP Secure):
-Port: 443
-Description: Used for secure web browsing.
+2. **HTTPS (HTTP Secure):**
+  - Port: 443
+  - Description: Used for secure web browsing.
 
-3. FTP (File Transfer Protocol):
-Port: 21
-Description: Used for transferring files between a client and server on a network.
+3. **FTP (File Transfer Protocol):**
+  - Port: 21
+  - Description: Used for transferring files between a client and server on a network.
 
-4. SSH (Secure Shell):
-Port: 22
-Description: Provides secure, encrypted access to a remote machine for command-line interaction.
+4. **SSH (Secure Shell):**
+  - Port: 22
+  - Description: Provides secure, encrypted access to a remote machine for command-line interaction.
 
-5. SMTP (Simple Mail Transfer Protocol):
-Port: 25
-Description: Used for sending email messages between servers.
+5. **SMTP (Simple Mail Transfer Protocol):**
+  - Port: 25
+  - Description: Used for sending email messages between servers.
 
-6. POP3 (Post Office Protocol version 3):
-Port: 110
-Description: Used for retrieving email from a remote server.
+6. **POP3 (Post Office Protocol version 3):**
+  - Port: 110
+  - Description: Used for retrieving email from a remote server.
 
-7. IMAP (Internet Message Access Protocol):
-Port: 143
-Description: Used for accessing email on a remote mail server.
+7. **IMAP (Internet Message Access Protocol):**
+  - Port: 143
+  - Description: Used for accessing email on a remote mail server.
 
-8. DNS (Domain Name System):
-Port: 53
-Description: Used for translating domain names to IP addresses.
+8. **DNS (Domain Name System):**
+  - Port: 53
+  - Description: Used for translating domain names to IP addresses.
 
-9. RDP (Remote Desktop Protocol):
-Port: 3389
-Description: Allows remote access to Windows-based systems.
+9. **RDP (Remote Desktop Protocol):**
+  - Port: 3389
+  - Description: Allows remote access to Windows-based systems.
 
-10. SFTP (SSH File Transfer Protocol):
-Port: 22 (or sometimes other custom ports)
-Description: Provides secure file transfer and manipulation over a secure SSH channel.
+10. **SFTP (SSH File Transfer Protocol):**
+  - Port: 22 (or sometimes other custom ports)
+  - Description: Provides secure file transfer and manipulation over a secure SSH channel.
 
-11. MySQL Database Server:
-Port: 3306
-Description: Used for accessing MySQL databases.
+11. **MySQL Database Server:**
+  - Port: 3306
+  - Description: Used for accessing MySQL databases.
 
-12. PostgreSQL Database Server:
-Port: 5432
-Description: Used for accessing PostgreSQL databases.
+12. **PostgreSQL Database Server:**
+  - Port: 5432
+  - Description: Used for accessing PostgreSQL databases.
 
 These ports represent a subset of commonly used ports across various networking applications and services.
