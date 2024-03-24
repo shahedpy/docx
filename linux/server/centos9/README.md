@@ -244,21 +244,21 @@ uwsgi --ini uwsgi/uwsgi.ini
 ```bash
 sudo cp examples/service.example /etc/systemd/system/[project_name].service
 ```
-**Step 36:** Configure service file
+**Configure service file**
 ```bash
 sudo nano /etc/systemd/system/[project_name].service
+```
+**Enable and start the service**
+```bash
+sudo systemctl enable --now [project_name].service
+```
+**Check status of the service**
+```bash
+sudo systemctl status [project_name].service
 ```
 **Step 37:** Reload daemon
 ```bash
 sudo systemctl daemon-reload
-```
-**Step 38:** Enable and start the service
-```bash
-sudo systemctl enable --now [project_name].service
-```
-**Step 39:** Check status of the service
-```bash
-sudo systemctl status [project_name].service
 ```
 **Step 40:** Copy `nginx.example` file
 ```bash
