@@ -141,11 +141,6 @@ cat [file_name]
 ssh centos@your-server-ip
 ```
 
-## Put local `ssh` key to server [path]
-```bash
-.ssh/authorized_keys
-```
-
 ## Write `authorized_keys` file
 ```bash
 nano .ssh/authorized_keys
