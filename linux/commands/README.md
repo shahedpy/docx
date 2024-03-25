@@ -329,23 +329,7 @@ Replace the following placeholders in the command:
 username: Your username on the remote server.  
 remote_server_ip: The IP address or hostname of the remote server.  
 /path/to/source/directory: The path of the directory on the remote server that you want to copy.  
-/path/to/destination/local/directory: The path on your local machine where you want to store the copied files.  
-
-
------------------------------------
-- Deploy Running Project
-- SSL Certificate (https)
-- Multiple Project Run
-- Auto Backup > S3
-- email sending
-
-
-| SL | Name     | Action                          |
-|----|----------|---------------------------------|
-| 01 | cronjob  | [View](cronjob/README.md)       |
-
----------------------------------------------
-
+/path/to/destination/local/directory: The path on your local machine where you want to store the copied files. 
 
 ------------------------------------------------------------------------------------------------------------
 - [How to install python3.8 on centos](https://enterinit.com/install-python-3-8-on-centos-7-centos-8/)
