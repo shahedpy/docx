@@ -111,8 +111,7 @@ sudo usermod -aG wheel [username]
 
 
 
-Networking
-------------------------------------------------------------------------------------
+## Networking
 | Command | Description                              |
 |----------|-----------------------------------------|
 | ping     | Test network connectivity between hosts |
@@ -122,3 +121,9 @@ Networking
 | netstat  |                                         |
 | hostname |                                         |
 | finger   |                                         |
+
+
+## Generate `ssh` key
+```bash
+ssh-keygen -t rsa -b 4096 -f ~/.ssh/id_rsa_[project_name]
+```
