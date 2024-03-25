@@ -136,7 +136,7 @@ ssh-keygen -t rsa -b 4096 -f ~/.ssh/id_rsa_[project_name]
 cat [file_name]
 ```
 
-## Access server using `ssh` (Secure Shell) from ubuntu terminal
+## Access server using `ssh` (Secure Shell)
 ```bash
 ssh centos@your-server-ip
 ```
