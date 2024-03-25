@@ -350,4 +350,3 @@ remote_server_ip: The IP address or hostname of the remote server.
 ------------------------------------------------------------------------------------------------------------
 - [How to install python3.8 on centos](https://enterinit.com/install-python-3-8-on-centos-7-centos-8/)
 - [How to install postgres on centos](https://www.hostinger.com/tutorials/how-to-install-postgresql-on-centos-7/)
-- [How to install nginx on centos](https://www.digitalocean.com/community/tutorials/how-to-install-nginx-on-centos-7)
