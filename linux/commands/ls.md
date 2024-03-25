@@ -1,4 +1,7 @@
 # ls
+```bash
+ls -al
+```
 `-a`(all)  
 `-l`(long)  
   
