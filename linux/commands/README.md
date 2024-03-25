@@ -12,9 +12,9 @@
 | lsblk | The `lsblk` command lists information about block devices, including their mount points.      |
 
 ### Directory Movement
-| Command        | Description                                              | Action        |
+| Command        | Description                                          | Action        |
 |----------------|------------------------------------------------------|---------------|
-|ls              |                                                      | [View](ls.md) |
+| ls             | List directory contents                              | [View](ls.md) |             
 | cp             | copies a file                                        ||
 | mv             | moves a directory                                    ||
 | cd ..          | moves up one directory                               ||
@@ -89,7 +89,6 @@ sudo usermod -aG wheel [username]
 -------------------------------------------------------------------------------------------------------------------------------------------
 | Command | Description                             |
 |---------|-----------------------------------------|
-| ls      | List directory contents                 |
 | cd      | Change directory                        |
 | mkdir   | Make a new directory                    |
 | rm      | Remove files or directories             |
