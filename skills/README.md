@@ -44,6 +44,7 @@
 - Style
 - - Bootstrap
   - Material UI
+
 ## Backend
 - Technology
 - - Nodejs
@@ -53,6 +54,7 @@
   - Django
   - ASP.NET
   - Java (Spring)
+
 ## Databases
 - RDBMS
 - - MSSQL
@@ -70,6 +72,7 @@
   - Rabbit MQ
   - Zero MQ
   - SQS
+
 ## Devops
 - Infrastructure
 - - AWS
@@ -86,5 +89,47 @@
   - Docker
   - BladeCenter
   - VMWare
-  - 
+- Monitoring
+- - Prometheus
+- - Grafana
+- - Nagios
+- Container Orchestration
+- - OpenShift
+- - Rancher
+- Continuous Integration/Continuous Deployment (CI/CD)
+- - GitLab CI
+- - CircleCI
+- Version Control
+- - Git
+- - SVN
+- Configuration Management
+- - Puppet
+- - SaltStack
+- Cloud Platforms
+- - Google Cloud Platform (GCP)
+- - IBM Cloud
+- Logging
+- - Fluentd
+- - Logstash
+
 ## Mobile app dev
+- Android
+- iOS
+- Flutter
+- Xamarin
+- Swift
+- Kotlin
+
+## Miscellaneous
+- API Development and Documentation
+- Security
+- Testing
+- Scalability
+- Performance Optimization
+- Agile Methodologies
+- Microservices Architecture
+- Websockets
+- GraphQL
+- Web Servers
+- Load Balancing
+- Reverse Proxy
