@@ -60,8 +60,7 @@ A cron job follows a specific syntax:
 | | | | |
 - - - - -
 * * * * * command_to_run
-00 08 * * * /opt/backup_scripts/db_backup_script.sh
-
+0 8 * * * /opt/backup_scripts/db_backup_script.sh
 ```
 Each asterisk (*) represents a wildcard, meaning every possible value for that field.
 
