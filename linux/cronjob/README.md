@@ -34,6 +34,11 @@ Verify that the timezone has been set correctly by running:
 timedatectl
 ```
 
+## To check running cronjob run the following command:
+```shell
+crobtab -l
+``
+
 Cron jobs are managed through the crontab command. To edit the cron table for the current user, you can use:
 ```bash
 crontab -e
