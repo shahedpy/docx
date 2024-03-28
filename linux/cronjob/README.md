@@ -15,10 +15,25 @@
 Cron is a time-based job scheduler in Unix-like operating systems. Cron jobs are used to schedule tasks to run periodically at fixed intervals, dates, or times. These tasks can include anything from system maintenance to running scripts or commands.
 
 ## 2. Setting Up a Cron Job:
-Check current datetime
+### Check current datetime
 ```bash
 date
 ```
+
+### To change timezone you can follow the commands:
+Use the following command to list available timezones and locate the one for Dhaka:
+```shell
+timedatectl list-timezones | grep Dhaka
+```
+Once you've found the correct timezone (usually `Asia/Dhaka`), set it using the `timedatectl` command. Replace `Asia/Dhaka` with your desired timezone if different.
+```shell
+sudo timedatectl set-timezone Asia/Dhaka
+```
+Verify that the timezone has been set correctly by running:
+```shell
+timedatectl
+```
+
 Cron jobs are managed through the crontab command. To edit the cron table for the current user, you can use:
 ```bash
 crontab -e
