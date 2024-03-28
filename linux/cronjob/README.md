@@ -90,6 +90,7 @@ grep CRON /var/log/syslog
 ```bash
 sudo systemctl status crond
 ```
+- Start cron service if not running
 ```bash
 sudo systemctl start crond
 ```
