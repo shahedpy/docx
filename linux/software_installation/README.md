@@ -1,2 +1,6 @@
 # Software Installation
-- [git](git.md)
+
+| Software | Action        |
+|----------|---------------|
+| Git      | [View](git.md)|
+
