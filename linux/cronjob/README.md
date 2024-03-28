@@ -86,6 +86,15 @@ grep CRON /var/log/syslog
 ```
 - Ensure that the user running the cron job has the necessary permissions to execute the command or script.
 
+- Check the status of cron service
+```bash
+sudo systemctl status crond
+```
+```bash
+sudo systemctl start crond
+```
+
+
 ## 6. Best Practices:
 - Provide absolute paths for commands and scripts.
 - Use redirection (e.g., 2>&1) to capture output and errors.
