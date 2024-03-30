@@ -62,3 +62,9 @@ git remote set-url origin git@github.com:Tiger-Park-Limited/pm-fellowship.git
 ```bash
 git remote -v
 ```
+------------------------------------------------------------------------
+- `init`
+- `add`
+- `checkout`
+- `cherry`
+- `cherry-pick`
