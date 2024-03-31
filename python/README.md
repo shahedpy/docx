@@ -1,7 +1,14 @@
 [< Back](../README.md) | Python
 --------------------------------------------------
-[the official FTP server](https://www.python.org/ftp/python/)
------------------------------------------------------
+Check python version
+```
+python --version
+```
+
+the official FTP server
+```
+https://www.python.org/ftp/python/
+```
 
 1. Update your system's local repository list by running:
 ```bash
