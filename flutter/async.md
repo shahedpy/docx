@@ -1,0 +1,4 @@
+- Used to mark a function as asynchronous, enabling it to handle long-running operations (like network request, file I/O, or any other asynchronous task) without blocking the main UI thread.
+- When you mark a function with async, it means that the function will return a future.
+- Inside the function, you can use await to wait for asynchronous operations to complete without blocking the execution of the function.
+- Used to create functions 
