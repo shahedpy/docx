@@ -319,6 +319,8 @@ sudo certbot --nginx
 sudo reboot
 ```
 ----------------------------------------------------------
+## Add swap memory
+
 #### To check memory status
 ```bash
 free -h
