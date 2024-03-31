@@ -1,11 +1,11 @@
-[< Back](../README.md) | Python
---------------------------------------------------
+# Python
+
 Check python version
 ```
 python --version
 ```
 
-the official FTP server
+The official Python FTP server
 ```
 https://www.python.org/ftp/python/
 ```
