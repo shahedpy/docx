@@ -172,6 +172,7 @@ sudo usermod -aG nginx [username]
 ```bash
 sudo chmod 777 /opt
 ```
+## Setup Project
 #### Clone the project's `release` branch in `/opt` directory
 ```bash
 git clone -b <branchname> <remote-repo-url>
