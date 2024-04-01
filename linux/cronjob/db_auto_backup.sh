@@ -52,3 +52,6 @@ rm $BACKUP_DIRECTORY/$BACKUP_FILE_NAME.psql
 
 log "Database backup process completed"
 log "------------------------------"
+
+# Periodically cleaning up outdated backups
+
