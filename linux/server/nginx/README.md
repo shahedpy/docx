@@ -70,3 +70,12 @@ server {
         }
 }
 ```
+
+## Amplify
+```shell
+wget https://github.com/nginxinc/nginx-amplify-agent/raw/master/packages/install.sh
+```
+
+```shell
+API_KEY='f8d8415030c2360519b13aceadaf89ad' sh ./install.sh
+```
