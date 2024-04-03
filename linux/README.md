@@ -2,8 +2,9 @@
 -----------------------------------------------------------
 | SL | Description     | Action                           |
 |----|-----------------|----------------------------------|
-| 01 | Server          | [view](server/README.md)         |
-| 02 | Ubuntu          | [view](ubuntu/README.md)         |
-| 03 | Commands        | [view](commands/README.md)       |
-| 04 | Troubleshooting | [View](troubleshooting/README.md)|
-| 05 | Cron Job        | [View](cronjob/README.md)        |
+| 01 | Centos          | [View]                           |
+| 02 | Ubuntu          | [View](ubuntu/README.md)         |
+| 03 | Server          | [View](server/README.md)         |
+| 04 | Commands        | [View](commands/README.md)       |
+| 05 | Troubleshooting | [View](troubleshooting/README.md)|
+| 06 | Cron Job        | [View](cronjob/README.md)        |
