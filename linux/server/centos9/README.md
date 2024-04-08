@@ -71,6 +71,7 @@ sudo make install
 gdal-config --version
 ```
 Follow this link for install PostGIS: https://postgis.net/documentation/getting_started/install_red_hat/
+-----------------------------------------------------------------------------------------------------------
 #### Install `postgres 15`
 Follow this link: https://www.postgresql.org/download/linux/redhat/
 ```bash
