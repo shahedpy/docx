@@ -66,7 +66,38 @@ make
 ```bash
 sudo make install
 ```
-
+#### Install `postgres 15`
+Follow this link: https://www.postgresql.org/download/linux/redhat/
+```bash
+sudo dnf install -y https://download.postgresql.org/pub/repos/yum/reporpms/EL-9-x86_64/pgdg-redhat-repo-latest.noarch.rpm
+```
+```bash
+sudo dnf -qy module disable postgresql
+```
+```bash
+sudo dnf install -y postgresql15-server
+```
+```bash
+sudo /usr/pgsql-15/bin/postgresql-15-setup initdb
+```
+```bash
+sudo systemctl enable postgresql-15
+```
+```bash
+sudo systemctl start postgresql-15
+```
+#### Change `postgres` password
+```bash
+sudo -u postgres psql
+```
+```bash
+ALTER USER postgres WITH PASSWORD '<new-password>';
+```
+#### GDAL Installation/Version Check
+```bash
+gdal-config --version
+```
+Follow this link for install PostGIS: https://postgis.net/documentation/getting_started/install_red_hat/
 #### Install `python 3.8`
 ```bash
 wget https://www.python.org/ftp/python/3.8.15/Python-3.8.15.tgz
@@ -88,39 +119,6 @@ sudo make altinstall
 ```
 ```bash
 python3.8 --version
-```
-#### Install `postgres 15`
-Follow this link: https://www.postgresql.org/download/linux/redhat/
-```bash
-sudo dnf install -y https://download.postgresql.org/pub/repos/yum/reporpms/EL-9-x86_64/pgdg-redhat-repo-latest.noarch.rpm
-```
-```bash
-sudo dnf -qy module disable postgresql
-```
-```bash
-sudo dnf install -y postgresql15-server
-```
-```bash
-sudo /usr/pgsql-15/bin/postgresql-15-setup initdb
-```
-```bash
-sudo systemctl enable postgresql-15
-```
-```bash
-sudo systemctl start postgresql-15
-```
-
-Follow this link for install PostGIS: https://postgis.net/documentation/getting_started/install_red_hat/
-#### GDAL Installation/Version Check
-```
-gdal-config --version
-```
-#### Change `postgres` password
-```bash
-sudo -u postgres psql
-```
-```bash
-ALTER USER postgres WITH PASSWORD '<new-password>';
 ```
 #### Change owner of opt directory
 ```bash
