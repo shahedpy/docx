@@ -14,7 +14,7 @@ ssh -i path-to-your-key.pem ec2-user@your-server-ip
 ## Server Setup Process
 #### Upgrade & Update `Package manager`
 ```bash
-sudo dnf upgrade -y && dnf update
+sudo dnf -y upgrade && dnf update
 ```
 #### Enable `epel-release`
 ```bash
