@@ -25,9 +25,9 @@ sudo dnf -y install epel-release
 sudo dnf -y groupinstall "Development Tools"
 ```
 
-#### Install `nano`, `wget`, `git` & `nginx`
+#### Install `nano`, `wget`, `git`, `nginx` & `gcc`
 ```bash
-sudo dnf install -y nano wget git nginx
+sudo dnf install -y nano wget git nginx gcc
 ```
 #### Enable and start `nginx` service
 ```bash
