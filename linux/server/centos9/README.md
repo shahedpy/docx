@@ -215,58 +215,32 @@ sudo ss -tulpn
 **`-l`:** This option instructs netstat to only display listening sockets, which are the ones that are actively waiting for connections.  
 **`-p`:** This option displays the process ID and name of the program to which each socket belongs.  
 **`-n`:** This option disables the resolution of hostnames, and displays numerical addresses instead.  
-**Step 30:** Install `uwsgi`
+
+## Configure `uwsgi`
 ```bash
 pip install uwsgi
-```
-**Step 31:** Create `uwsgi` directory 
-```bash
 mkdir uwsgi
-```
-**Step 32:** Copy uwsgi.example file
-```bash
 cp examples/uwsgi.example uwsgi/uwsgi.ini
-```
-**Step 33:** Configure `uwsgi/uwsgi.ini` file
-```bash
 nano uwsgi/uwsgi.ini
-```
-**Step 34:** Run `uwsgi` command
-```bash
 uwsgi --ini uwsgi/uwsgi.ini
 ```
-**Step 35:** Copy `service.example` file
+
+## Configure `service`
 ```bash
 sudo cp examples/service.example /etc/systemd/system/[project_name].service
-```
-**Configure service file**
-```bash
 sudo nano /etc/systemd/system/[project_name].service
-```
-**Enable and start the service**
-```bash
 sudo systemctl enable --now [project_name].service
-```
-**Check status of the service**
-```bash
 sudo systemctl status [project_name].service
-```
-**Step 37:** Reload daemon
-```bash
 sudo systemctl daemon-reload
 ```
-**Step 40:** Copy `nginx.example` file
+
+## Configure `nginx`
 ```bash
 sudo cp examples/nginx.example /etc/nginx/conf.d/[project_name].conf
-```
-**Step 41:** Configure `conf` file
-```bash
 sudo nano /etc/nginx/conf.d/[project_name].conf
-```
-**Step 42:** Test `nginx`
-```bash
 sudo nginx -t
 ```
+
 **Step 43:** Add `ip/domain` to local_settings.py file
 ```bash
 nano CONFIG/local_settings.py
@@ -279,11 +253,12 @@ sudo nano /etc/selinux/config
 ```bash
 sudo reboot
 ```
+
 -------------------------------------------------------------------------------------------
 ## Domain mapping & SSL Ceritificate (https)
 **Step 46:** Map domain in domain provider [MANAGEMENT]  
 **Step 47:** Configure domain in allowed host in `local_settings.py`  
-**Step 48:** Configure domain in conf file  
+**Step 48:** Configure domain in `nginx`
 #### Run the codes
 ```bash
 sudo dnf install snapd -y
