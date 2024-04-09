@@ -19,6 +19,15 @@ swapon --show
 ```bash
 free -h
 ```
+If you don't have a swap file already, you can create one. In this example, we'll create a 4GB swap file:
+```bash
+sudo fallocate -l 4G /swapfile
+```
+If the `fallocate` command is not available, you can use `dd`:
+```bash
+sudo dd if=/dev/zero of=/swapfile bs=1M count=4096
+```
+
 ## Server Setup Process
 #### Upgrade & Update `Package manager`
 ```bash
