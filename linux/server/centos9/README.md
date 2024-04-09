@@ -11,7 +11,11 @@ chmod 400 file_name.pem
 ssh -i path-to-your-key.pem ec2-user@your-server-ip
 ```
 
-## Check memory status
+## Swap Memory
+Before adding more swap, it's a good idea to check the current swap usage on your system. You can use the following command:
+```bash
+swapon --show
+```
 ```bash
 free -h
 ```
