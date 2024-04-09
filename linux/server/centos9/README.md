@@ -183,8 +183,8 @@ python3.8 -m venv venv
 ```bash
 pip install -r requirements.txt
 ```
-#### Create database
-#### Import database
+#### Create and Import database
+
 #### Copy `local_settings` file
 ```bash
 cp examples/local_settings.example CONFIG/local_settings.py
@@ -192,7 +192,8 @@ cp examples/local_settings.example CONFIG/local_settings.py
 #### Modify local_settings.py file
 - Make debug `False`
 - Add allowed host
-- set database credentials
+- Configure database
+
 #### Create `logs` directory
 ```bash
 mkdir logs
