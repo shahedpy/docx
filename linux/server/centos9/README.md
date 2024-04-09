@@ -11,6 +11,10 @@ chmod 400 file_name.pem
 ssh -i path-to-your-key.pem ec2-user@your-server-ip
 ```
 
+## Check memory status
+```bash
+free -h
+```
 ## Server Setup Process
 #### Upgrade & Update `Package manager`
 ```bash
@@ -47,23 +51,14 @@ gdk-pixbuf2 proj-devel
 export LD_LIBRARY_PATH=/usr/lib64:$LD_LIBRARY_PATH
 ```
 #### Install GDAL
+https://gist.github.com/alanorth/9681766ed4c737adfb48a4ef549a8503
 https://gdal.org/download.html
 ```bash
 wget https://github.com/OSGeo/gdal/releases/download/v3.4.3/gdal-3.4.3.tar.gz
-```
-```bash
 tar -xzf gdal-3.4.3.tar.gz
-```
-```bash
 cd gdal-3.4.3
-```
-```bash
 ./configure
-```
-```bash
 make
-```
-```bash
 sudo make install
 ```
 **GDAL Installation/Version Check**
@@ -317,11 +312,4 @@ sudo certbot --nginx
 #### Reboot the system
 ```bash
 sudo reboot
-```
-----------------------------------------------------------
-## Add swap memory
-
-#### To check memory status
-```bash
-free -h
 ```
