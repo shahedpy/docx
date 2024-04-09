@@ -287,26 +287,12 @@ sudo reboot
 #### Run the codes
 ```bash
 sudo dnf install snapd -y
-```
-```bash
 sudo systemctl enable --now snapd.socket
-```
-```bash
 sudo ln -s /var/lib/snapd/snap /snap
-```
-```bash
 sudo snap install core
-```
-```bash
 sudo systemctl enable --now snapd.socket
-```
-```bash
 sudo snap install --classic certbot
-```
-```bash
 sudo ln -s /snap/bin/certbot /usr/bin/certbot
-```
-```bash
 sudo certbot --nginx
 ```
 #### Reboot the system
