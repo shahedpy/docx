@@ -65,7 +65,12 @@ cd /tmp
 wget https://download.osgeo.org/gdal/3.8.5/gdal-3.8.5.tar.gz
 tar xf gdal-3.8.5.tar.gz
 cd gdal-3.8.5
-./configure --prefix=/export/apps/gdal/3.8.5 --with-proj=/export/apps/proj/6.1.1
+mkdir build
+cd build
+cmake .. -DCMAKE_INSTALL_PREFIX=/export/apps/gdal/3.8.5 -DPROJ_INCLUDE_DIR=/export/apps/proj/6.1.1/include -DPROJ_LIBRARY=/export/apps/proj/6.1.1/lib/libproj.so
+make
+sudo make install
+
 make -j4
 sudo mkdir -p /export/apps/gdal/3.8.5
 sudo chown -R aorth /export/apps/gdal/3.8.5
