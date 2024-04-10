@@ -76,10 +76,7 @@ sudo mkdir -p /export/apps/gdal/3.8.5
 sudo chown -R aorth /export/apps/gdal/3.8.5
 make install
 sudo chown -R root:root /export/apps/gdal/3.8.5
-```
 
-**GDAL Installation/Version Check**
-```bash
 gdal-config --version
 ```
 
