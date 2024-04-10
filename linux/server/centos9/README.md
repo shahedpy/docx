@@ -12,48 +12,17 @@ ssh -i path-to-your-key.pem ec2-user@your-server-ip
 ```
 
 ## Swap Memory
-Before adding more swap, it's a good idea to check the current swap usage on your system. You can use the following command:
 ```bash
 swapon --show
-```
-```bash
-free -h
-```
-If you don't have a swap file already, you can create one. In this example, we'll create a 4GB swap file:
-```bash
 sudo fallocate -l 4G /swapfile
-```
-If the `fallocate` command is not available, you can use `dd`:
-```bash
-sudo dd if=/dev/zero of=/swapfile bs=1M count=4096
-```
-Ensure that only the root user can read and write to the swap file:
-```bash
 sudo chmod 600 /swapfile
-```
-Mark the file as swap space:
-```bash
 sudo mkswap /swapfile
-```
-Activate the swap file:
-```bash
 sudo swapon /swapfile
-```
-To make the swap file persistent across reboots, add the following line to the `/etc/fstab` file:
-```bash
 echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
-```
-You may want to adjust the swappiness value to control the tendency of the kernel to move processes out of physical memory and onto the swap space. Edit the `/etc/sysctl.conf` file or add a new file in the `/etc/sysctl.d/` directory:
-```bash
 sudo nano /etc/sysctl.conf
-```
-Add or modify the following line to set the swappiness value (for example, a value of 10):
-```bash
 vm.swappiness=10
-```
-Apply the changes:
-```bash
 sudo sysctl -p
+swapon --show
 ```
 
 ## Server Setup Process
