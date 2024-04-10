@@ -67,16 +67,16 @@ sudo chown -R root:root /export/apps/proj/6.1.1
 ### Install GDAL
 ```bash
 cd /tmp
-wget https://download.osgeo.org/gdal/2.4.2/gdal-2.4.2.tar.gz
-tar xf gdal-2.4.2.tar.gz
-cd gdal-2.4.2
+wget https://download.osgeo.org/gdal/3.8.5/gdal-3.8.5.tar.gz
+tar xf gdal-3.8.5.tar.gz
+cd gdal-3.8.5
 sudo yum install libzstd-devel sqlite-devel libwebp-devel hdf5-devel
-./configure --prefix=/export/apps/gdal/2.4.2 --with-proj=/export/apps/proj/6.1.1
+./configure --prefix=/export/apps/gdal/3.8.5 --with-proj=/export/apps/proj/6.1.1
 make -j4
-sudo mkdir -p /export/apps/gdal/2.4.2
-sudo chown -R aorth /export/apps/gdal/2.4.2
+sudo mkdir -p /export/apps/gdal/3.8.5
+sudo chown -R aorth /export/apps/gdal/3.8.5
 make install
-sudo chown -R root:root /export/apps/gdal/2.4.2
+sudo chown -R root:root /export/apps/gdal/3.8.5
 ```
 
 **GDAL Installation/Version Check**
