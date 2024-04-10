@@ -52,11 +52,11 @@ export LD_LIBRARY_PATH=/usr/lib64:$LD_LIBRARY_PATH
 ```
 ### Install GDAL
 - https://gist.github.com/alanorth/9681766ed4c737adfb48a4ef549a8503  
+
 **GDAL Installation/Version Check**
 ```bash
 gdal-config --version
 ```
-Follow this link for install PostGIS: https://postgis.net/documentation/getting_started/install_red_hat/
 
 ### Install `postgres 15`
 Follow this link: https://www.postgresql.org/download/linux/redhat/
@@ -75,7 +75,6 @@ sudo /usr/pgsql-15/bin/postgresql-15-setup initdb
 ```bash
 sudo systemctl enable --now postgresql-15
 ```
-
 ### Change `postgres` password
 ```bash
 sudo -u postgres psql
@@ -83,6 +82,10 @@ sudo -u postgres psql
 ```bash
 ALTER USER postgres WITH PASSWORD '<new-password>';
 ```
+
+### Install `PostGIS`
+- https://postgis.net/documentation/getting_started/install_red_hat/
+
 ### Install `python 3.8`
 ```bash
 wget https://www.python.org/ftp/python/3.8.15/Python-3.8.15.tgz
