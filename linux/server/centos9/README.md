@@ -70,13 +70,9 @@ cd build
 cmake .. -DCMAKE_INSTALL_PREFIX=/export/apps/gdal/3.8.5 -DPROJ_INCLUDE_DIR=/export/apps/proj/6.1.1/include -DPROJ_LIBRARY=/export/apps/proj/6.1.1/lib/libproj.so
 make
 sudo make install
-
-make -j4
-sudo mkdir -p /export/apps/gdal/3.8.5
-sudo chown -R aorth /export/apps/gdal/3.8.5
-make install
-sudo chown -R root:root /export/apps/gdal/3.8.5
-
+sudo find / -name gdal-config 2>/dev/null # Optional
+export PATH=/export/apps/gdal/3.8.5/bin:$PATH
+source ~/.bashrc
 gdal-config --version
 ```
 
