@@ -244,11 +244,11 @@ sudo reboot
 ```
 
 -------------------------------------------------------------------------------------------
-## Domain mapping & SSL Ceritificate (https)
-**Step 46:** Map domain in domain provider [MANAGEMENT]  
-**Step 47:** Configure domain in allowed host in `local_settings.py`  
-**Step 48:** Configure domain in `nginx`
-### Run the codes
+## Domain mapping
+- Map domain in domain provider [MANAGEMENT]  
+- Configure domain in allowed host in `local_settings.py` and `nginx`
+
+## SSL Ceritificate (https)
 ```bash
 sudo dnf install snapd -y
 sudo systemctl enable --now snapd.socket
