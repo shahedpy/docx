@@ -50,8 +50,34 @@ gdk-pixbuf2 proj-devel
 ```bash
 export LD_LIBRARY_PATH=/usr/lib64:$LD_LIBRARY_PATH
 ```
+### Install Proj
+```bash
+$ cd /tmp
+$ wget https://download.osgeo.org/proj/proj-6.1.1.tar.gz
+$ tar xf proj-6.1.1.tar.gz 
+$ cd proj-6.1.1
+$ ./configure --prefix=/export/apps/proj/6.1.1
+$ make -j4
+$ sudo mkdir -p /export/apps/proj/6.1.1
+$ sudo chown aorth /export/apps/proj/6.1.1
+$ make install
+$ sudo chown -R root:root /export/apps/proj/6.1.1
+```
+
 ### Install GDAL
-- https://gist.github.com/alanorth/9681766ed4c737adfb48a4ef549a8503  
+```bash
+$ cd /tmp
+$ wget https://download.osgeo.org/gdal/2.4.2/gdal-2.4.2.tar.gz
+$ tar xf gdal-2.4.2.tar.gz
+$ cd gdal-2.4.2
+$ sudo yum install libzstd-devel sqlite-devel libwebp-devel hdf5-devel
+$ ./configure --prefix=/export/apps/gdal/2.4.2 --with-proj=/export/apps/proj/6.1.1
+$ make -j4
+$ sudo mkdir -p /export/apps/gdal/2.4.2
+$ sudo chown -R aorth /export/apps/gdal/2.4.2
+$ make install
+$ sudo chown -R root:root /export/apps/gdal/2.4.2
+```
 
 **GDAL Installation/Version Check**
 ```bash
