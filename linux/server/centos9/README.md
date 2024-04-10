@@ -28,10 +28,8 @@ sudo ss -tulpn
 
 ## Server Setup Process
 ```bash
-sudo dnf -y upgrade && dnf update
-sudo dnf -y install epel-release
-sudo dnf -y groupinstall "Development Tools"
-sudo dnf -y install nano wget git nginx gcc cmake
+sudo dnf -y upgrade && dnf update && dnf groupinstall "Development Tools"
+sudo dnf -y epel-release install nano wget git nginx gcc cmake
 sudo systemctl enable --now nginx
 ```
 ### Add local `ssh` to server's `authourized_keys` file
