@@ -153,20 +153,12 @@ sudo usermod -aG nginx [username]
 sudo chmod 777 /opt
 ```
 ## Setup Project
-### Clone the project's `release` branch in `/opt` directory
+### Clone the project's `release` branch in `/opt` directory, rename the directory, install `venv` and install requirements in venv
 ```bash
+cd /opt/
 git clone -b <branchname> <remote-repo-url>
-```
-### Rename the repository
-```bash
-mv old_name new_name
-```
-### Create virtual environment
-```bash
+mv <old_name> <new_name>
 python3.8 -m venv venv
-```
-### Install requirements
-```bash
 pip install -r requirements.txt
 ```
 ### Create and Import database
