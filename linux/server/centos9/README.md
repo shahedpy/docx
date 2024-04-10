@@ -59,27 +59,11 @@ gdal-config --version
 ```
 
 ### Install `postgres 15`
-Follow this link: https://www.postgresql.org/download/linux/redhat/
-```bash
-sudo dnf install -y https://download.postgresql.org/pub/repos/yum/reporpms/EL-9-x86_64/pgdg-redhat-repo-latest.noarch.rpm
-```
-```bash
-sudo dnf -qy module disable postgresql
-```
-```bash
-sudo dnf install -y postgresql15-server
-```
-```bash
-sudo /usr/pgsql-15/bin/postgresql-15-setup initdb
-```
-```bash
-sudo systemctl enable --now postgresql-15
-```
+- Follow this link: https://www.postgresql.org/download/linux/redhat/
+
 ### Change `postgres` password
 ```bash
 sudo -u postgres psql
-```
-```bash
 ALTER USER postgres WITH PASSWORD '<new-password>';
 ```
 
