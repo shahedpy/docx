@@ -21,33 +21,27 @@ sudo sysctl -p
 swapon --show
 ```
 
-## Server Setup Process
-#### Upgrade & Update `Package manager`
+## Check network configurations
 ```bash
-sudo dnf -y upgrade && dnf update
-```
-#### Enable `epel-release`
-```bash
-sudo dnf -y install epel-release
-```
-#### Install `Development Tools`
-```bash
-sudo dnf -y groupinstall "Development Tools"
+sudo ss -tulpn
 ```
 
-#### Install `nano`, `wget`, `git`, `nginx` & `gcc`
+## Server Setup Process
 ```bash
+sudo dnf -y upgrade && dnf update
+sudo dnf -y install epel-release
+sudo dnf -y groupinstall "Development Tools"
 sudo dnf install -y nano wget git nginx gcc
 ```
-#### Enable and start `nginx` service
+### Enable and start `nginx` service
 ```bash
 sudo systemctl enable --now nginx
 ```
-#### Add local `ssh` to server's `authourized_keys` file
+### Add local `ssh` to server's `authourized_keys` file
 ```bash
 sudo nano .ssh/authorized_keys
 ```
-#### Install devel
+### Install devel
 ```bash
 sudo dnf -y install zlib-devel bzip2-devel openssl-devel ncurses-devel sqlite-devel readline-devel \
 tk-devel libpcap-devel xz-devel expat-devel libffi-devel python3-devel cairo cairo-devel pango pango-devel \
@@ -56,7 +50,7 @@ gdk-pixbuf2 proj-devel
 ```bash
 export LD_LIBRARY_PATH=/usr/lib64:$LD_LIBRARY_PATH
 ```
-#### Install GDAL
+### Install GDAL
 https://gist.github.com/alanorth/9681766ed4c737adfb48a4ef549a8503
 https://gdal.org/download.html
 ```bash
@@ -93,14 +87,14 @@ sudo systemctl enable postgresql-15
 ```bash
 sudo systemctl start postgresql-15
 ```
-#### Change `postgres` password
+### Change `postgres` password
 ```bash
 sudo -u postgres psql
 ```
 ```bash
 ALTER USER postgres WITH PASSWORD '<new-password>';
 ```
-#### Install `python 3.8`
+### Install `python 3.8`
 ```bash
 wget https://www.python.org/ftp/python/3.8.15/Python-3.8.15.tgz
 ```
@@ -122,31 +116,31 @@ sudo make altinstall
 ```bash
 python3.8 --version
 ```
-#### Change owner of opt directory
+### Change owner of opt directory
 ```bash
 sudo chown username:nginx /opt
 ```
-#### Change permission of opt directory
+### Change permission of opt directory
 ```bash
 sudo chmod -R 777 /opt
 ```
-#### Create a folder in `ssh` directory
+### Create a folder in `ssh` directory
 ```bash
 mkdir [project_name]
 ```
-#### Step 16: Generate server `ssh` keys
+### Step 16: Generate server `ssh` keys
 ```bash
 ssh-keygen -t rsa -b 4096 -f ~/.ssh/id_rsa_[project_name]
 ```
-#### Run `ssh` agent for user account
+### Run `ssh` agent for user account
 ```bash
 eval "$(ssh-agent -s)"
 ```
-#### Add your key to the `ssh` agent
+### Add your key to the `ssh` agent
 ```bash
 ssh-add ~/.ssh/[project_name]/id_rsa
 ```
-#### Add Agent to Config File
+### Add Agent to Config File
 ```bash
 sudo nano ~/.ssh/config
 ```
@@ -158,13 +152,13 @@ Host github.com
 Host *
     AddKeysToAgent yes
 ```
-#### Put server's `ssh` key to project's repository in github  
-#### Change `/opt` directory permission
+### Put server's `ssh` key to project's repository in github  
+### Change `/opt` directory permission
 ```bash
 sudo chown -R nginx:nginx /path/to/opt
 sudo chmod -R g+rwx /path/to/opt
 ```
-#### Add user to group nginx
+### Add user to group nginx
 ```bash
 sudo usermod -aG nginx [username]
 ```
@@ -173,56 +167,46 @@ sudo usermod -aG nginx [username]
 sudo chmod 777 /opt
 ```
 ## Setup Project
-#### Clone the project's `release` branch in `/opt` directory
+### Clone the project's `release` branch in `/opt` directory
 ```bash
 git clone -b <branchname> <remote-repo-url>
 ```
-#### Rename the repository
+### Rename the repository
 ```bash
 mv old_name new_name
 ```
-#### Create virtual environment
+### Create virtual environment
 ```bash
 python3.8 -m venv venv
 ```
-#### Install requirements
+### Install requirements
 ```bash
 pip install -r requirements.txt
 ```
-#### Create and Import database
+### Create and Import database
 
-#### Copy `local_settings` file
+### Copy `local_settings` file
 ```bash
 cp examples/local_settings.example CONFIG/local_settings.py
 ```
-#### Modify local_settings.py file
+### Modify local_settings.py file
 - Make debug `False`
 - Add allowed host
 - Configure database
 
-#### Create `logs` directory
+### Create `logs` directory
 ```bash
 mkdir logs
 ```
-#### Test local server
+### Test local server
 ```bash
 python manage.py runserver
 ```
-#### Collect Static
+### Collect Static
 ```bash
 python manage.py collectstatic
 ```
-----------------------------------------------------------------------------------------------------------------------------------------------------
-**Step 29:** Watch information about network connections, routing tables, interface statistics, masquerade connections, and other network-related information.
-```bash
-sudo ss -tulpn
-```
-**`-t`:** This option specifies that the command should display information about TCP (Transmission Control Protocol) connections.  
-**`-u`:** This option specifies that the command should display information about UDP (User Datagram Protocol) connections.  
-**`-l`:** This option instructs netstat to only display listening sockets, which are the ones that are actively waiting for connections.  
-**`-p`:** This option displays the process ID and name of the program to which each socket belongs.  
-**`-n`:** This option disables the resolution of hostnames, and displays numerical addresses instead.  
-
+-------------------------------------------------------------------------------------------
 ## Configure `uwsgi`
 ```bash
 pip install uwsgi
@@ -266,7 +250,7 @@ sudo reboot
 **Step 46:** Map domain in domain provider [MANAGEMENT]  
 **Step 47:** Configure domain in allowed host in `local_settings.py`  
 **Step 48:** Configure domain in `nginx`
-#### Run the codes
+### Run the codes
 ```bash
 sudo dnf install snapd -y
 sudo systemctl enable --now snapd.socket
@@ -277,7 +261,7 @@ sudo snap install --classic certbot
 sudo ln -s /snap/bin/certbot /usr/bin/certbot
 sudo certbot --nginx
 ```
-#### Reboot the system
+### Reboot the system
 ```bash
 sudo reboot
 ```
