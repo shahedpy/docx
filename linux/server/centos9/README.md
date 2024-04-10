@@ -42,7 +42,7 @@ sudo nano .ssh/authorized_keys
 ```bash
 sudo dnf -y install zlib-devel bzip2-devel openssl-devel ncurses-devel sqlite-devel readline-devel \
 tk-devel libpcap-devel xz-devel expat-devel libffi-devel python3-devel cairo cairo-devel pango pango-devel \
-gdk-pixbuf2 proj-devel
+gdk-pixbuf2 proj-devel libzstd-devel libwebp-devel hdf5-devel
 ```
 ```bash
 export LD_LIBRARY_PATH=/usr/lib64:$LD_LIBRARY_PATH
@@ -67,7 +67,6 @@ cd /tmp
 wget https://download.osgeo.org/gdal/3.8.5/gdal-3.8.5.tar.gz
 tar xf gdal-3.8.5.tar.gz
 cd gdal-3.8.5
-sudo yum install libzstd-devel sqlite-devel libwebp-devel hdf5-devel
 ./configure --prefix=/export/apps/gdal/3.8.5 --with-proj=/export/apps/proj/6.1.1
 make -j4
 sudo mkdir -p /export/apps/gdal/3.8.5
