@@ -90,12 +90,7 @@ ALTER USER postgres WITH PASSWORD '<new-password>';
 
 ### Install `python 3.8`
 ```bash
-wget https://www.python.org/ftp/python/3.8.15/Python-3.8.15.tgz
-tar xzf Python-3.8.15.tgz
-cd Python-3.8.15
-./configure --enable-optimizations
-make
-sudo make altinstall
+sudo cd /tmp/ && wget https://www.python.org/ftp/python/3.8.15/Python-3.8.15.tgz && tar xzf Python-3.8.15.tgz && cd Python-3.8.15 && ./configure --enable-optimizations && make && make altinstall
 python3.8 --version
 ```
 ### Change owner of opt directory
