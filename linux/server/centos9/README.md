@@ -51,7 +51,7 @@ gdk-pixbuf2 proj-devel
 export LD_LIBRARY_PATH=/usr/lib64:$LD_LIBRARY_PATH
 ```
 ### Install GDAL
-- https://gist.github.com/alanorth/9681766ed4c737adfb48a4ef549a8503
+- https://gist.github.com/alanorth/9681766ed4c737adfb48a4ef549a8503  
 **GDAL Installation/Version Check**
 ```bash
 gdal-config --version
