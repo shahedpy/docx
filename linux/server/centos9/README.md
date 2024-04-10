@@ -51,16 +51,7 @@ gdk-pixbuf2 proj-devel
 export LD_LIBRARY_PATH=/usr/lib64:$LD_LIBRARY_PATH
 ```
 ### Install GDAL
-https://gist.github.com/alanorth/9681766ed4c737adfb48a4ef549a8503
-https://gdal.org/download.html
-```bash
-wget https://github.com/OSGeo/gdal/releases/download/v3.4.3/gdal-3.4.3.tar.gz
-tar -xzf gdal-3.4.3.tar.gz
-cd gdal-3.4.3
-./configure
-make
-sudo make install
-```
+- https://gist.github.com/alanorth/9681766ed4c737adfb48a4ef549a8503
 **GDAL Installation/Version Check**
 ```bash
 gdal-config --version
