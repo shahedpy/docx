@@ -32,9 +32,6 @@ sudo dnf -y upgrade && dnf update
 sudo dnf -y install epel-release
 sudo dnf -y groupinstall "Development Tools"
 sudo dnf install -y nano wget git nginx gcc cmake
-```
-### Enable and start `nginx` service
-```bash
 sudo systemctl enable --now nginx
 ```
 ### Add local `ssh` to server's `authourized_keys` file
