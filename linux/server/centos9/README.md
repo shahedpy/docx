@@ -82,11 +82,9 @@ sudo dnf install -y postgresql15-server
 sudo /usr/pgsql-15/bin/postgresql-15-setup initdb
 ```
 ```bash
-sudo systemctl enable postgresql-15
+sudo systemctl enable --now postgresql-15
 ```
-```bash
-sudo systemctl start postgresql-15
-```
+
 ### Change `postgres` password
 ```bash
 sudo -u postgres psql
