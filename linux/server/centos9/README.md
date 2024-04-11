@@ -60,6 +60,8 @@ sudo chown -R root:root /export/apps/proj/6.1.1
 ```
 
 ### Install GDAL
+- https://gist.github.com/am2222/7dcef4b265bfc3b55fa9f5289c0eeb32
+
 ```bash
 cd /tmp
 wget https://download.osgeo.org/gdal/3.8.5/gdal-3.8.5.tar.gz
