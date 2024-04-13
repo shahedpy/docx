@@ -73,6 +73,7 @@ cmake .. -DCMAKE_INSTALL_PREFIX=/export/apps/gdal/3.8.5 -DPROJ_INCLUDE_DIR=/expo
 make
 sudo make install
 sudo find / -name gdal-config 2>/dev/null # Optional
+
 export PATH=/export/apps/gdal/3.8.5/bin:$PATH
 source ~/.bashrc
 gdal-config --version
