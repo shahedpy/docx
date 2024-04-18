@@ -6,6 +6,11 @@ This document serves as a reference guide for server access and basic server man
 chmod 400 file_name.pem
 ssh -i path-to-your-key.pem ec2-user@your-server-ip
 ```
+## Set the time
+```bash
+date
+
+```
 
 ## Swap Memory
 ```bash
