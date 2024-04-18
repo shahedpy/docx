@@ -9,7 +9,9 @@ ssh -i path-to-your-key.pem ec2-user@your-server-ip
 ## Set the time
 ```bash
 date
-
+timedatectl list-timezones | grep Dhaka
+sudo timedatectl set-timezone Asia/Dhaka
+timedatectl
 ```
 
 ## Swap Memory
