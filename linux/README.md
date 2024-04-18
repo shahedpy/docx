@@ -2,7 +2,7 @@
 
 | SL | Description     | Action                           |
 |----|-----------------|----------------------------------|
-| 01 | Centos          | [View]                           |
+| 01 | CentOS          | [View](server/centos9/README.md) |
 | 02 | Ubuntu          | [View](ubuntu/README.md)         |
 | 03 | Server          | [View](server/README.md)         |
 | 04 | Commands        | [View](commands/README.md)       |
