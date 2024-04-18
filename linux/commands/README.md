@@ -303,13 +303,16 @@ sudo nginx -t
 ```bash
 cd [/directory/path]
 ```
-
-## Check login history
+## History
+### Check login history
 ```bash
 last
 ```
-
-## Check command history
+### Check reboot history
+```bash
+last reboot
+```
+### Check command history
 ```bash
 history
 ```
