@@ -1,4 +1,4 @@
-[< Back](../README.md) | Django
+(../README.md) | Django
 --------------------------------------------------------
 ## Introduction
 This documentation will guide you through the process of setting up a Django web application. Django is a high-level Python web framework that makes it easy to build web applications quickly.
@@ -102,3 +102,11 @@ Class-based views
 Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
+
+### Template Tags
+```
+default_if_none
+```
+```
+truncatechars
+```
