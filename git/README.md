@@ -10,9 +10,12 @@ git init
 git add .
 ```
 
-## Add commit
+## Commit
 ```git
 git commit -m '[message]'
+```
+```git
+git commit --amend
 ```
 ## Git remote add
 ```git
