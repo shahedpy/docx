@@ -21,6 +21,7 @@ timedatectl
 ```bash
 swapon --show
 sudo fallocate -l 4G /swapfile
+ (If not work avobe use this) sudo dd if=/dev/zero of=/swapfile bs=1M count=4096
 sudo chmod 600 /swapfile
 sudo mkswap /swapfile
 sudo swapon /swapfile
@@ -30,6 +31,13 @@ vm.swappiness=10
 sudo sysctl -p
 swapon --show
 ```
+<details>
+    <summary>Remove Swap</summary>
+
+    swapon --show
+    sudo swapoff /swapfile
+    sudo rm /swapfile
+</details>
 
 ## Check network configurations
 ```bash
