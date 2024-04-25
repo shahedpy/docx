@@ -247,3 +247,11 @@ sudo certbot --nginx
 ```bash
 sudo reboot
 ```
+
+<details>
+    <summary>Monitor the memory</summary>
+
+    free -h
+    sudo dnf install htop -y
+    htop
+</details>
