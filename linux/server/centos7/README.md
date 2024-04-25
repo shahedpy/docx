@@ -1,26 +1,16 @@
 # Server Setup Steps (CentOS 7)
+
 #### Step 12: Install `python 3.8`
 ```bash
 wget https://www.python.org/ftp/python/3.8.15/Python-3.8.15.tgz
-```
-```bash
 tar xzf Python-3.8.15.tgz
-```
-```bash
 cd Python-3.8.15
-```
-```bash
 ./configure --enable-optimizations
-```
-```bash
 make
-```
-```bash
 sudo make altinstall
-```
-```bash
 python3.8 --version
 ```
+
 #### Step 13: Install `postgres 15`
 ```bash
 sudo yum install -y https://download.postgresql.org/pub/repos/yum/reporpms/EL-7-x86_64/pgdg-redhat-repo-latest.noarch.rpm
@@ -29,28 +19,24 @@ sudo /usr/pgsql-15/bin/postgresql-15-setup initdb
 sudo systemctl enable postgresql-15
 sudo systemctl start postgresql-15
 ```
+
 #### Step 14: Change `postgres` password
 ```bash
 sudo -u postgres psql
-```
-```bash
 ALTER USER postgres WITH PASSWORD '<new-password>';
 ```
+
 #### Step 15: Install devel
 ```bash
 sudo yum install bzip2-devel libffi-devel python3-devel
-```
-```bash
 sudo yum install cairo cairo-devel pango pango-devel gdk-pixbuf2
-```
-```bash
 export LD_LIBRARY_PATH=/usr/lib64:$LD_LIBRARY_PATH
 ```
 #### Step 16: Generate server `ssh` keys
 ```bash
 ssh-keygen -t rsa -b 4096
 ```
-#### Step 17: Put server's `ssh` key to project's repository in github  
+
 #### Step 18: Change `/opt` directory permission
 ```bash
 sudo chown -R nginx:nginx /path/to/opt
@@ -102,6 +88,7 @@ python manage.py runserver
 ```bash
 python manage.py collectstatic
 ```
+
 ----------------------------------------------------------------------------------------------------------------------------------------------------
 **Step 29:** Watch information about network connections, routing tables, interface statistics, masquerade connections, and other network-related information.
 ```bash
@@ -112,54 +99,67 @@ sudo netstat -tulpn
 **`-l`:** This option instructs netstat to only display listening sockets, which are the ones that are actively waiting for connections.  
 **`-p`:** This option displays the process ID and name of the program to which each socket belongs.  
 **`-n`:** This option disables the resolution of hostnames, and displays numerical addresses instead.  
+
 **Step 30:** Install `uwsgi`
 ```bash
 pip install uwsgi
 ```
+
 **Step 31:** Create `uwsgi` directory 
 ```bash
 mkdir uwsgi
 ```
+
 **Step 32:** Copy uwsgi.example file
 ```bash
 cp examples/uwsgi.example uwsgi/uwsgi.ini
 ```
+
 **Step 33:** Configure `uwsgi/uwsgi.ini` file
 ```bash
 nano uwsgi/uwsgi.ini
 ```
+
 **Step 34:** Run `uwsgi` command
 ```bash
 uwsgi --ini uwsgi/uwsgi.ini
 ```
+
 **Step 35:** Copy `service.example` file
 ```bash
 sudo cp examples/service.example /etc/systemd/system/[project_name].service
 ```
+
 **Step 36:** Configure service file
 ```bash
 sudo nano /etc/systemd/system/[project_name].service
 ```
+
 **Step 37:** Reload daemon
 ```bash
 sudo systemctl daemon-reload
 ```
+
 **Step 38:** Restart the service 
 ```bash
 sudo systemctl restart [project_name].service
 ```
+
 **Step 39:** Check status of the service
 ```bash
 sudo systemctl status [project_name].service
 ```
+
 **Step 40:** Copy `nginx.example` file
 ```bash
 sudo cp examples/nginx.example /etc/nginx/conf.d/[project_name].conf
 ```
+
 **Step 41:** Configure `conf` file
 ```bash
 sudo nano /etc/nginx/conf.d/[project_name].conf
 ```
+
 **Step 42:** Test `nginx`
 ```bash
 sudo nginx -t
