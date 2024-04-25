@@ -224,8 +224,7 @@ sudo reboot
 ```
 
 ## Domain mapping
-- Add `ip/domain` to local_settings.py file
-- Map domain in domain provider [MANAGEMENT]  
+- Map domain in domain provider [MANAGEMENT]
 - Configure domain in allowed host in `local_settings.py` and `nginx`
 
 ## SSL Ceritificate (https)
