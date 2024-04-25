@@ -227,22 +227,24 @@ sudo nano /etc/selinux/config
 sudo reboot
 ```
 
--------------------------------------------------------------------------------------------
-## Domain mapping
-- Map domain in domain provider [MANAGEMENT]  
-- Configure domain in allowed host in `local_settings.py` and `nginx`
+<details>
+    <summary>Domain mapping</summary>
+    - Map domain in domain provider [MANAGEMENT]  
+    - Configure domain in allowed host in `local_settings.py` and `nginx`
+</details>
 
-## SSL Ceritificate (https)
-```bash
-sudo dnf install snapd -y
-sudo systemctl enable --now snapd.socket
-sudo ln -s /var/lib/snapd/snap /snap
-sudo snap install core
-sudo systemctl enable --now snapd.socket
-sudo snap install --classic certbot
-sudo ln -s /snap/bin/certbot /usr/bin/certbot
-sudo certbot --nginx
-```
+<details>
+    <summary>SSL Ceritificate (https)</summary>
+
+    sudo dnf install snapd -y
+    sudo systemctl enable --now snapd.socket
+    sudo ln -s /var/lib/snapd/snap /snap
+    sudo snap install core
+    sudo systemctl enable --now snapd.socket
+    sudo snap install --classic certbot
+    sudo ln -s /snap/bin/certbot /usr/bin/certbot
+    sudo certbot --nginx
+</details>
 
 <details>
     <summary>Reboot the system</summary>
