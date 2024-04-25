@@ -1,11 +1,15 @@
 # Server Access, Setup and Management Guide (CentOS Stream 9)
 This document serves as a reference guide for server access and basic server management tasks.
 
-## Access Server Using `pem` file
-```bash
-chmod 400 file_name.pem
-ssh -i path-to-your-key.pem ec2-user@your-server-ip
-```
+
+<details>
+    <summary>Access Server Using `pem` file</summary>
+    ```bash
+    chmod 400 file_name.pem
+    ssh -i path-to-your-key.pem ec2-user@your-server-ip
+    ```
+</details>
+
 ## Set the time
 ```bash
 date
