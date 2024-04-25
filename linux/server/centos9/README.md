@@ -229,6 +229,7 @@ sudo reboot
 
 <details>
     <summary>Domain mapping</summary>
+
     - Map domain in domain provider [MANAGEMENT]  
     - Configure domain in allowed host in `local_settings.py` and `nginx`
 </details>
