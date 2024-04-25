@@ -1,18 +1,4 @@
-[< Back](../README.md) | Server Setup Steps (CentOS 7)
------------------------------------------------------------------------------
-#### Step 1: Download `pem` file
-#### Step 2: Modify `pem` file
-```bash
-chmod 400 file_name.pem
-```
-#### Step 3: Login to server using `pem` file
-```bash
-ssh -i path-to-your-key.pem centos@your-server-ip
-```
-#### Setp 4: Update `Package manager`
-```bash
-sudo yum update -y
-```
+# Server Setup Steps (CentOS 7)
 #### Step 5: Enable `epel-release`
 ```bash
 sudo yum install epel-release -y
