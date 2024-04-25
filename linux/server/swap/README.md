@@ -9,6 +9,7 @@ If you don't have a swap file already, you can create one. In this example, we'l
 ```bash
 sudo fallocate -l 4G /swapfile
 ```
+or  
 If the `fallocate` command is not available, you can use `dd`:
 ```bash
 sudo dd if=/dev/zero of=/swapfile bs=1M count=4096
