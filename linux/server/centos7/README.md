@@ -1,37 +1,4 @@
 # Server Setup Steps (CentOS 7)
-#### Step 6: Install `nano`
-```bash
-sudo yum install nano -y
-```
-#### Step 7: Add local `ssh` to server's `authourized_keys` file
-```bash
-sudo nano .ssh/authorized_keys
-```
-#### Step 8: Install `git`
-```bash
-sudo yum -y install git
-```
-#### Step 9: Install `nginx`
-```bash
-sudo yum install nginx
-```
-```bash
-sudo systemctl enable nginx
-```
-```bash
-sudo systemctl start nginx
-```
-```bash
-sudo systemctl status nginx
-```
-#### Step 10: Install `wget`
-```bash
-sudo yum install wget
-```
-#### Step 11: Install `Development Tools`
-```bash
-sudo yum groupinstall "Development Tools"
-```
 #### Step 12: Install `python 3.8`
 ```bash
 sudo yum install epel-release
