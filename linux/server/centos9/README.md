@@ -50,6 +50,14 @@ sudo dnf -y upgrade && dnf update && dnf groupinstall "Development Tools"
 sudo dnf -y epel-release install nano wget git nginx gcc cmake
 sudo systemctl enable --now nginx
 ```
+<details>
+    <summary>Centos 7</summary>
+    
+    sudo yum -y upgrade && yum update && yum groupinstall "Development Tools"
+    sudo yum -y epel-release install nano wget git nginx gcc cmake
+    sudo systemctl enable --now nginx
+</details>
+
 ### Add local `ssh` to server's `authourized_keys` file
 ```bash
 sudo nano .ssh/authorized_keys
