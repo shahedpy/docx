@@ -214,38 +214,31 @@ sudo nano /etc/nginx/conf.d/[project_name].conf
 sudo nginx -t
 ```
 
-**Step 43:** Add `ip/domain` to local_settings.py file
-```bash
-nano CONFIG/local_settings.py
-```
 **Step 44:** Modify selinux config [replace enforcing to permissive]
 ```bash
 sudo nano /etc/selinux/config
 ```
-**Step 45:** Reboot the system
+## Reboot the system
 ```bash
 sudo reboot
 ```
 
-<details>
-    <summary>Domain mapping</summary>
+## Domain mapping
+- Add `ip/domain` to local_settings.py file
+- Map domain in domain provider [MANAGEMENT]  
+- Configure domain in allowed host in `local_settings.py` and `nginx`
 
-    - Map domain in domain provider [MANAGEMENT]  
-    - Configure domain in allowed host in `local_settings.py` and `nginx`
-</details>
-
-<details>
-    <summary>SSL Ceritificate (https)</summary>
-
-    sudo dnf install snapd -y
-    sudo systemctl enable --now snapd.socket
-    sudo ln -s /var/lib/snapd/snap /snap
-    sudo snap install core
-    sudo systemctl enable --now snapd.socket
-    sudo snap install --classic certbot
-    sudo ln -s /snap/bin/certbot /usr/bin/certbot
-    sudo certbot --nginx
-</details>
+## SSL Ceritificate (https)
+```bash
+sudo dnf install snapd -y
+sudo systemctl enable --now snapd.socket
+sudo ln -s /var/lib/snapd/snap /snap
+sudo snap install core
+sudo systemctl enable --now snapd.socket
+sudo snap install --classic certbot
+sudo ln -s /snap/bin/certbot /usr/bin/certbot
+sudo certbot --nginx
+```
 
 <details>
     <summary>Reboot the system</summary>
@@ -256,6 +249,7 @@ sudo reboot
 <details>
     <summary>Monitor the memory</summary>
 
+    free -g
     free -h
     sudo dnf install htop -y
     htop
