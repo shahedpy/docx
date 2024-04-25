@@ -1,8 +1,4 @@
 # Server Setup Steps (CentOS 7)
-#### Step 5: Enable `epel-release`
-```bash
-sudo yum install epel-release -y
-```
 #### Step 6: Install `nano`
 ```bash
 sudo yum install nano -y
