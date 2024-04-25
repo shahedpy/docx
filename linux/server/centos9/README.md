@@ -51,7 +51,7 @@ sudo dnf -y epel-release install nano wget git nginx gcc cmake
 sudo systemctl enable --now nginx
 ```
 <details>
-    <summary>Centos 7</summary>
+    <summary>CentOS 7</summary>
     
     sudo yum -y upgrade && yum update && yum groupinstall "Development Tools"
     sudo yum -y epel-release install nano wget git nginx gcc cmake
@@ -68,6 +68,14 @@ sudo dnf -y install zlib-devel bzip2-devel openssl-devel ncurses-devel sqlite-de
 tk-devel libpcap-devel xz-devel expat-devel libffi-devel python3-devel cairo cairo-devel pango pango-devel \
 gdk-pixbuf2 proj-devel libzstd-devel libwebp-devel hdf5-devel
 ```
+<details>
+    <summary>CentOS 7</summary>
+
+    sudo yum install zlib-devel bzip2-devel openssl-devel ncurses-devel \
+    sqlite-devel readline-devel tk-devel gdbm-devel db4-devel libpcap-devel xz-devel \
+    expat-devel libffi-devel
+</details>
+
 ```bash
 export LD_LIBRARY_PATH=/usr/lib64:$LD_LIBRARY_PATH
 ```
