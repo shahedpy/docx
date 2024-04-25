@@ -3,7 +3,7 @@ This document serves as a reference guide for server access and basic server man
 
 
 <details>
-    <summary>Access Server Using `pem` file</summary>
+    <summary>## Access Server Using `pem` file</summary>
 
 ```bash
 chmod 400 file_name.pem
