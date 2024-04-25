@@ -3,8 +3,7 @@ This document serves as a reference guide for server access and basic server man
 
 
 <details>
-    <summary>## Access Server Using `pem` file</summary>
-
+    <summary>Access the server</summary>
 ```bash
 chmod 400 file_name.pem
 ssh -i path-to-your-key.pem ec2-user@your-server-ip
