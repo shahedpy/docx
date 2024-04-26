@@ -1,11 +1,13 @@
 # Web Developer Skills:
-
-## Basics:
+## Frontend
+### Basics:
 - HTML
 - CSS
 - JavaScript
+- Responsive Web Design
+  - Media Query
 
-## Frameworks:
+### Frameworks:
 - Bootstrap
 - Angular
 - React
