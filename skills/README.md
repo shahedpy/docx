@@ -137,3 +137,16 @@
 - Web Servers
 - Load Balancing
 - Reverse Proxy
+
+## Best app for learning
+- Duolingo
+- TED
+- YouTube
+- Khan Academy
+- Memrise
+- Udemy
+- Coursera
+- Linkedin
+- Lumosity
+- Codecademy
+- SoloLearn
