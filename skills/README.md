@@ -16,6 +16,8 @@
 - SQL
 - Database
 - PHP
+- python
+- Java
 
 ## Design:
 - Figma
