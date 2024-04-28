@@ -138,7 +138,7 @@ python3.8 --version
 ```
 ### Change owner of opt directory
 ```bash
-sudo chown username:nginx /opt
+sudo chown ec2-user:nginx /opt
 ```
 ### Change permission of opt directory
 ```bash
