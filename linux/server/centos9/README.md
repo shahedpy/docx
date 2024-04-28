@@ -148,7 +148,7 @@ sudo chmod -R 777 /opt
 ```bash
 mkdir [project_name]
 ```
-### Step 16: Generate server `ssh` keys
+### Generate server `ssh` keys
 ```bash
 ssh-keygen -t rsa -b 4096 -f ~/.ssh/id_rsa_[project_name]
 ```
@@ -244,7 +244,7 @@ sudo nano /etc/nginx/conf.d/[project_name].conf
 sudo nginx -t
 ```
 
-**Step 44:** Modify selinux config [replace enforcing to permissive]
+## Modify selinux config [replace enforcing to permissive]
 ```bash
 sudo nano /etc/selinux/config
 ```
