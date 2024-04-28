@@ -175,15 +175,7 @@ Host *
 ### Put server's `ssh` key to project's repository in github  
 ### Change `/opt` directory permission
 ```bash
-sudo chown -R nginx:nginx /path/to/opt
-sudo chmod -R g+rwx /path/to/opt
-```
-### Add user to group nginx
-```bash
-sudo usermod -aG nginx [username]
-```
-### Change permission
-```bash
+sudo chown -R nginx:nginx /opt
 sudo chmod 777 /opt
 ```
 ## Setup Project
