@@ -25,6 +25,11 @@ nodejs --version
 npm root
 ```
 ---------------------------------------------------------------------------------
+## Fix Broken
+```
+sudo apt --fix-broken install
+```
+---------------------------------------------------------------------------------
 ## See installed python in ubuntu
 ```bash
 compgen -c python
