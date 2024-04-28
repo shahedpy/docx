@@ -1,5 +1,4 @@
-[< Back](../README.md) | Ubuntu 22.04
----------------------------------------------------------------------------------
+# Ubuntu
 ## Install Python3.9
 ```
 https://www.linuxcapable.com/how-to-install-python-3-9-on-ubuntu-linux/
