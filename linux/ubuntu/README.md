@@ -3,32 +3,24 @@
 ```
 https://www.linuxcapable.com/how-to-install-python-3-9-on-ubuntu-linux/
 ```
----------------------------------------------------------------------------------
 ## Install pg admin
 ```
 https://www.pgadmin.org/download/pgadmin-4-apt/
 ```
----------------------------------------------------------------------------------
 ## install node js
 ```bash
 sudo apt update
-```
-```bash
 sudo apt install nodejs npm -y
-```
-```bash
 nodejs --version
 ```
 ## npm directory
 ```bash
 npm root
 ```
----------------------------------------------------------------------------------
 ## Fix Broken
 ```
 sudo apt --fix-broken install
 ```
----------------------------------------------------------------------------------
 ## See installed python in ubuntu
 ```bash
 compgen -c python
