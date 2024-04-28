@@ -1,4 +1,5 @@
-# Server Access, Setup and Management Guide (CentOS Stream 9)
+# Server Access, Setup and Management Guide
+## CentOS Stream 9
 This document serves as a reference guide for server access and basic server management tasks.
 
 
