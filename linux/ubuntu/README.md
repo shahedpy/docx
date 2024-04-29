@@ -1,8 +1,8 @@
 # Ubuntu
 
-## Update `apt` packages
+## Update and upgrade `apt` packages
 ```bash
-sudo apt-get update
+sudo apt-get update && sudo apt-get upgrade
 ```
 
 ## How to install `.deb` file
