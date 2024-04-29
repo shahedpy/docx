@@ -137,32 +137,21 @@ make &&
 sudo make altinstall && 
 python3.8 --version
 ```
-### Change owner of opt directory
+### Change owner and permission of opt directory
 ```bash
 sudo chown ec2-user:nginx /opt
-```
-### Change permission of opt directory
-```bash
 sudo chmod -R 777 /opt
 ```
 ### Create a folder in `ssh` directory
 ```bash
 mkdir [project_name]
 ```
+
 ### Generate server `ssh` keys
 ```bash
 ssh-keygen -t rsa -b 4096 -f ~/.ssh/id_rsa_[project_name]
-```
-### Run `ssh` agent for user account
-```bash
 eval "$(ssh-agent -s)"
-```
-### Add your key to the `ssh` agent
-```bash
 ssh-add ~/.ssh/[project_name]/id_rsa
-```
-### Add Agent to Config File
-```bash
 sudo nano ~/.ssh/config
 ```
 ```bash
