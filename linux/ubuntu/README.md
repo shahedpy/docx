@@ -1,4 +1,10 @@
 # Ubuntu
+
+## Update `apt` packages
+```bash
+sudo apt-get update
+```
+
 ## How to install `.deb` file
 ```bash
 sudo dpkg -i [file_name].deb
