@@ -1,4 +1,9 @@
 # Ubuntu
+## How to install `.deb` file
+```bash
+sudo dpkg -i [file_name].deb
+```
+
 ## Install Python3.9
 ```
 https://www.linuxcapable.com/how-to-install-python-3-9-on-ubuntu-linux/
