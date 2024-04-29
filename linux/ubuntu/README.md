@@ -4,6 +4,11 @@
 sudo dpkg -i [file_name].deb
 ```
 
+## Install `git`
+```bash
+sudo apt install git
+```
+
 ## Install Python3.9
 ```
 https://www.linuxcapable.com/how-to-install-python-3-9-on-ubuntu-linux/
