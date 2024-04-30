@@ -82,15 +82,15 @@ export LD_LIBRARY_PATH=/usr/lib64:$LD_LIBRARY_PATH
 ```
 ### Install Proj
 ```bash
-cd /tmp
-wget https://download.osgeo.org/proj/proj-6.1.1.tar.gz
-tar xf proj-6.1.1.tar.gz 
-cd proj-6.1.1
-./configure --prefix=/export/apps/proj/6.1.1
-make -j4
-sudo mkdir -p /export/apps/proj/6.1.1
-sudo chown aorth /export/apps/proj/6.1.1
-make install
+cd /tmp && 
+wget https://download.osgeo.org/proj/proj-6.1.1.tar.gz && 
+tar xf proj-6.1.1.tar.gz && 
+cd proj-6.1.1 && 
+./configure --prefix=/export/apps/proj/6.1.1 && 
+make -j4 && 
+sudo mkdir -p /export/apps/proj/6.1.1 && 
+sudo chown aorth /export/apps/proj/6.1.1 && 
+make install && 
 sudo chown -R root:root /export/apps/proj/6.1.1
 ```
 
