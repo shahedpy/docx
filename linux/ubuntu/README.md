@@ -44,3 +44,8 @@ sudo apt update
 ```bash
 sudo dpkg -i [file_name].deb
 ```
+
+## Flameshot
+```
+sudo snap install flameshot
+```
