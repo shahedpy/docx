@@ -12,9 +12,9 @@ sudo apt install build-essential
 sudo dpkg -i [file_name].deb
 ```
 
-## Install `git`
+## Install `git`, `venv`
 ```bash
-sudo apt install git
+sudo apt install git python3.12-venv
 ```
 
 ## Install pg admin
@@ -52,7 +52,4 @@ sudo apt-get autoremove
 sudo add-apt-repository --remove ppa:deadsnakes/ppa
 sudo apt update
 ```
-## Install venv
-```
-apt install python3.12-venv
-```
+
