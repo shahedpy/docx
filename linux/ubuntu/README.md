@@ -6,13 +6,9 @@ sudo apt-get upgrade &&
 sudo apt-get update &&
 ```
 
-## Install `git`, `venv`, `nodejs`, `npm`, `build-essential`
+## Install essential softwares
 ```bash
-sudo apt install -y git python3.12-venv nodejs npm build-essential
-```
-```
-sudo apt install codeblocks
-sudo apt install codeblocks-contrib
+sudo apt install -y git python3.12-venv nodejs npm build-essential codeblocks codeblocks-contrib g++
 ```
 
 ## Install pg admin
