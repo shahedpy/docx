@@ -4,24 +4,16 @@
 ```bash
 sudo apt-get upgrade &&
 sudo apt-get update &&
-sudo apt install build-essential
 ```
 
-## Install `git`, `venv`
+## Install `git`, `venv`, `nodejs`, `npm`, `build-essential`
 ```bash
-sudo apt install -y git python3.12-venv
+sudo apt install -y git python3.12-venv nodejs npm build-essential
 ```
 
 ## Install pg admin
 ```
 https://www.pgadmin.org/download/pgadmin-4-apt/
-```
-
-## install node js
-```bash
-sudo apt update
-sudo apt install nodejs npm -y
-nodejs --version
 ```
 
 ## npm directory
