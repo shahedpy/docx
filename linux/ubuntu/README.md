@@ -1,13 +1,8 @@
 # Ubuntu
 
-## Update and upgrade `apt` packages
+## Update, upgrade `apt` packages and install essential softwares
 ```bash
-sudo apt-get upgrade &&
-sudo apt-get update &&
-```
-
-## Install essential softwares
-```bash
+sudo apt upgrade && sudo apt update && 
 sudo apt install -y git python3.12-venv nodejs npm build-essential codeblocks codeblocks-contrib g++
 ```
 
