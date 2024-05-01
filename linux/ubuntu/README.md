@@ -14,7 +14,7 @@ sudo dpkg -i [file_name].deb
 
 ## Install `git`, `venv`
 ```bash
-sudo apt install git python3.12-venv
+sudo apt install -y git python3.12-venv
 ```
 
 ## Install pg admin
