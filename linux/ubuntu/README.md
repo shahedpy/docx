@@ -2,14 +2,9 @@
 
 ## Update and upgrade `apt` packages
 ```bash
-sudo apt-get update &&
 sudo apt-get upgrade &&
+sudo apt-get update &&
 sudo apt install build-essential
-```
-
-## How to install `.deb` file
-```bash
-sudo dpkg -i [file_name].deb
 ```
 
 ## Install `git`, `venv`
@@ -53,3 +48,7 @@ sudo add-apt-repository --remove ppa:deadsnakes/ppa
 sudo apt update
 ```
 
+## How to install `.deb` file
+```bash
+sudo dpkg -i [file_name].deb
+```
