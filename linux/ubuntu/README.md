@@ -52,7 +52,7 @@ sudo apt-get autoremove
 sudo add-apt-repository --remove ppa:deadsnakes/ppa
 sudo apt update
 ```
-## Instsll venv
+## Install venv
 ```
 apt install python3.12-venv
 ```
