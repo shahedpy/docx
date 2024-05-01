@@ -10,6 +10,10 @@ sudo apt-get update &&
 ```bash
 sudo apt install -y git python3.12-venv nodejs npm build-essential
 ```
+```
+sudo apt install codeblocks
+sudo apt install codeblocks-contrib
+```
 
 ## Install pg admin
 ```
