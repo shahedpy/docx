@@ -2,8 +2,8 @@
 
 ## Update, upgrade `apt` packages and install essential softwares
 ```bash
-sudo apt upgrade && sudo apt update && 
-sudo apt install -y git python3.12-venv nodejs npm build-essential codeblocks codeblocks-contrib g++
+sudo apt-get upgrade && sudo apt-get update && 
+sudo apt-get install -y git python3.12-venv nodejs npm build-essential codeblocks codeblocks-contrib g++ libffi-dev
 ```
 
 ## Install pg admin
