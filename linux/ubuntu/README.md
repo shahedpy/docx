@@ -44,3 +44,10 @@ sudo dpkg -i [file_name].deb
 ```
 sudo snap install flameshot
 ```
+
+## GDAL Installation
+```bash
+sudo add-apt-repository ppa:ubuntugis/ppa
+sudo apt-get update
+sudo apt-get install gdal-bin
+```
