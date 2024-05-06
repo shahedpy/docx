@@ -54,8 +54,8 @@ sudo systemctl enable --now nginx
 <details>
     <summary>CentOS 7</summary>
     
-    sudo yum -y upgrade && yum update && yum groupinstall "Development Tools"
-    sudo yum -y epel-release install nano wget git nginx gcc cmake
+    sudo yum -y upgrade && yum update && yum groupinstall "Development Tools" && 
+    sudo yum -y install epel-release nano wget git nginx gcc cmake
     sudo systemctl enable --now nginx
 </details>
 
