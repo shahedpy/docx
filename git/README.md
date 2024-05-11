@@ -65,9 +65,13 @@ git remote set-url origin git@github.com:Tiger-Park-Limited/pm-fellowship.git
 ```bash
 git remote -v
 ```
+## Cherry Pick
+```bash
+git cherry-pick <commit-hash>
+```
+
 ------------------------------------------------------------------------
 - `init`
 - `add`
 - `checkout`
 - `cherry`
-- `cherry-pick`
