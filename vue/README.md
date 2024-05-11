@@ -14,7 +14,7 @@ sudo npm install --global yarn
 
 ## Install `packages`
 ```bash
-npm instal
+npm install
 ```
 
 ## Run the server
