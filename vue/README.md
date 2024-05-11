@@ -1,13 +1,10 @@
 # Vue
 
-## Check `npm` installed on PC
+## Check `npm`, `node`, `yarn` installed on PC
 ```bash
 npm --version
-```
-
-## Check `node` installed on PC
-```bash
 npm --version
+yarn --version
 ```
 
 ## Install `packages`
