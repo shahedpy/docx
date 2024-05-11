@@ -9,7 +9,7 @@ yarn --version
 
 ## Install `yarn` if not installed
 ```bash
-npm install --global yarn
+sudo npm install --global yarn
 ```
 
 ## Install `packages`
