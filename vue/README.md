@@ -7,6 +7,11 @@ npm --version
 yarn --version
 ```
 
+## Install `yarn` if not installed
+```bash
+npm install --global yarn
+```
+
 ## Install `packages`
 ```bash
 npm instal
