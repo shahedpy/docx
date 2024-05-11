@@ -14,3 +14,13 @@ npm --version
 ```bash
 npm instal
 ```
+
+## Run the server
+```bash
+yarn serve
+```
+
+## Build while done
+```bash
+yarn build
+```
