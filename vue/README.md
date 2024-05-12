@@ -36,3 +36,8 @@ yarn add [package-name]
 ```bash
 yarn remove [package-name]
 ```
+
+## Check List of packages
+```bash
+yarn list
+```
