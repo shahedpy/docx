@@ -26,3 +26,13 @@ yarn serve
 ```bash
 yarn build
 ```
+
+## Install package
+```bash
+yarn add [package-name]
+```
+
+## Remove package
+```bash
+yarn remove [package-name]
+```
