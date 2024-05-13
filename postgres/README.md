@@ -10,6 +10,11 @@
 \c database_name
 ```
 
+## List of table in database
+```psql
+\dt
+```
+
 
 | SL | Description     | Action                  |
 |----|-----------------|-------------------------|
