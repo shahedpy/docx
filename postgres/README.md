@@ -15,6 +15,11 @@
 \dt
 ```
 
+## All tables in database
+```sql
+SELECT table_name FROM information_schema.tables WHERE table_schema='public'
+```
+
 
 | SL | Description     | Action                  |
 |----|-----------------|-------------------------|
