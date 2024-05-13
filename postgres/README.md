@@ -1,5 +1,10 @@
 # PSQL
 
+## List of database
+```psql
+\l
+```
+
 ## Use database
 ```psql
 \c database_name
