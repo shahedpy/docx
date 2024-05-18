@@ -84,8 +84,7 @@ export LD_LIBRARY_PATH=/usr/lib64:$LD_LIBRARY_PATH
 ```bash
 cd /tmp && 
 wget https://download.osgeo.org/proj/proj-6.1.1.tar.gz && 
-tar xf proj-6.1.1.tar.gz && 
-cd proj-6.1.1 && 
+tar xf proj-6.1.1.tar.gz && cd proj-6.1.1 && 
 ./configure --prefix=/export/apps/proj/6.1.1 && 
 make -j4 && 
 sudo mkdir -p /export/apps/proj/6.1.1 && 
