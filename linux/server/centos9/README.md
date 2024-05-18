@@ -88,7 +88,7 @@ tar xf proj-6.1.1.tar.gz && cd proj-6.1.1 &&
 ./configure --prefix=/export/apps/proj/6.1.1 && 
 make -j4 && 
 sudo mkdir -p /export/apps/proj/6.1.1 && 
-sudo chown aorth /export/apps/proj/6.1.1 && 
+sudo chown ec2-user /export/apps/proj/6.1.1 && 
 make install && 
 sudo chown -R root:root /export/apps/proj/6.1.1
 ```
