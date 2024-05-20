@@ -18,7 +18,7 @@ log(){
 
 log "--------------------"
 
-log "taken database backup before deployment"
+log "Taking a database backup before deployment"
 /opt/scripts/pedp4_db_backup.sh
 
 log "DEPLOYMENT PROCESS STARTED"
@@ -30,13 +30,13 @@ source venv/bin/activate
 log "Virtual environment activated"
 
 python manage.py migrate
-log "Migration applied"
+log "Migrations applied"
 
 python manage.py collectstatic --no-input
-log "static collected"
+log "Static collected"
 
 sudo systemctl restart dphe_pedp
-log "service restarted"
+log "Service restarted"
 
 log "DEPLOYED SUCCESSFULLY"
 log "--------------------"
