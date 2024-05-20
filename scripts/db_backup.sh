@@ -1,18 +1,18 @@
 #!/bin/bash
 
-# Current Datetime
-current_datetime=$(date +"%Y_%m_%d_%H_%M")
-
 # Database Configuration
 DB_HOST="localhost"
 DB_PORT="5432"
 DB_USER="postgres"
-DB_PASSWORD="Milton123#"
+DB_PASSWORD=""
 DB_NAME="dphe_pedp_db"
 
 # S3 Configuration
 S3_BUCKET="dphe"
 S3_KEY="pedp4/databases/pedp4_db_${current_datetime}.psql"
+
+# Current Datetime
+current_datetime=$(date +"%Y_%m_%d_%H_%M")
 
 # Directory Configuration
 BACKUP_FOLDER="/opt/auto_database_backups/backups"
@@ -24,7 +24,7 @@ mkdir -p "$BACKUP_FOLDER" "$LOG_FOLDER"
 
 # Function to log messages
 log() {
-  echo "$(date +"%Y-%m-%d %H:%M:%S") - $1" >> "$LOG_FILE"
+  echo "$(date +"%Y-%m-%d %H:%M:%S") - $1" | tee -a "$LOG_FILE"
 }
 
 # Create the database dump
