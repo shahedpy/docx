@@ -1,5 +1,5 @@
 ## Mathematics in Programming
 program for natural number
 
-## Architectural design patterns
+## Architectural Design Patterns
 mvt, mvvm, mvc
