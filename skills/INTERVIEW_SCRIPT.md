@@ -2,4 +2,4 @@
 program for natural number
 
 ## Architectural design patterns
-mvt
+mvt, mvvm, mvc
