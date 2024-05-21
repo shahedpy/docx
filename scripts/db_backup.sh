@@ -5,7 +5,7 @@ DB_HOST="localhost"
 DB_PORT="5432"
 DB_USER="postgres"
 DB_PASSWORD=""
-DB_NAME="dphe_pedp_db"
+DB_NAME=""
 
 # S3 Configuration
 S3_BUCKET="dphe"
@@ -16,6 +16,8 @@ current_datetime=$(date +"%Y_%m_%d_%H_%M")
 
 # Directory Configuration
 BACKUP_FOLDER="/opt/backups/"
+BACKUP_FILE="$BACKUP_FOLDER/pedp4_db_${current_datetime}.psql"
+
 LOG_FOLDER="/opt/scripts/logs"
 LOG_FILE="$LOG_FOLDER/pedp4_db_backup_$(date +%Y_%m_%d).log"
 
@@ -29,7 +31,7 @@ log() {
 
 # Create the database dump
 log "Starting database backup..."
-PGPASSWORD="$DB_PASSWORD" pg_dump -U "$DB_USER" -h "$DB_HOST" -p "$DB_PORT" -d "$DB_NAME" > "$BACKUP_FOLDER/pedp4_db_${current_datetime}.psql" 2>> "$LOG_FILE"
+PGPASSWORD="$DB_PASSWORD" pg_dump -U "$DB_USER" -h "$DB_HOST" -p "$DB_PORT" -d "$DB_NAME" > "$BACKUP_FILE" 2>> "$LOG_FILE"
 
 if [ $? -eq 0 ]; then
   log "Database backup completed successfully."
@@ -39,7 +41,7 @@ fi
 
 # Upload the backup file to S3
 log "Uploading backup file to S3..."
-/usr/local/bin/aws s3 cp "$BACKUP_FOLDER/pedp4_db_${current_datetime}.psql" "s3://$S3_BUCKET/$S3_KEY" 2>> "$LOG_FILE"
+/usr/local/bin/aws s3 cp "$BACKUP_FILE" "s3://$S3_BUCKET/$S3_KEY" 2>> "$LOG_FILE"
 
 if [ $? -eq 0 ]; then
   log "Backup file uploaded to S3 successfully."
@@ -49,6 +51,6 @@ fi
 
 # Remove the local backup file
 log "Removing local backup file..."
-rm $BACKUP_FOLDER/pedp4_db_${current_datetime}.psql
+rm $BACKUP_FILE
 
 log "Backup process completed."
