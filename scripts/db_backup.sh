@@ -15,7 +15,7 @@ S3_KEY="pedp4/databases/pedp4_db_${current_datetime}.psql"
 current_datetime=$(date +"%Y_%m_%d_%H_%M")
 
 # Directory Configuration
-BACKUP_FOLDER="/opt/backups/backups"
+BACKUP_FOLDER="/opt/backups/"
 LOG_FOLDER="/opt/scripts/logs"
 LOG_FILE="$LOG_FOLDER/pedp4_db_backup_$(date +%Y_%m_%d).log"
 
