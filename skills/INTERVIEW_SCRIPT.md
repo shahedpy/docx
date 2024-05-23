@@ -34,6 +34,11 @@ mvt, mvvm, mvc
 ## Git Knowledge
 - What is the difference between git and git
 
+## Social Engineering
+- Check Github profile
+- Check Facebook profile
+- Check Linkedin profile
+
 ## Note
 - Tailor the questions to the specific needs of your project and the level of experience you are looking for.
 - Encourage the candidate to ask questions and explain their thought process.
