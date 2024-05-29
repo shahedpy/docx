@@ -325,3 +325,8 @@ history
 ```
 rpm -qa | grep gdal
 ```
+
+### Make bootable DISK
+```
+sudo dd bs=4M if=[iso file path] of=[usb path] status=progress oflag=sync
+```
