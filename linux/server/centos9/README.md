@@ -97,12 +97,10 @@ sudo chown -R root:root /export/apps/proj/6.1.1
 - https://gist.github.com/am2222/7dcef4b265bfc3b55fa9f5289c0eeb32
 
 ```bash
-cd /tmp
-wget https://download.osgeo.org/gdal/3.8.5/gdal-3.8.5.tar.gz
-tar xf gdal-3.8.5.tar.gz
-cd gdal-3.8.5
-mkdir build
-cd build
+cd /tmp &&
+wget https://download.osgeo.org/gdal/3.8.5/gdal-3.8.5.tar.gz &&
+tar xf gdal-3.8.5.tar.gz && cd gdal-3.8.5 && mkdir build && cd build
+
 cmake .. -DCMAKE_INSTALL_PREFIX=/export/apps/gdal/3.8.5 -DPROJ_INCLUDE_DIR=/export/apps/proj/6.1.1/include -DPROJ_LIBRARY=/export/apps/proj/6.1.1/lib/libproj.so
 make
 sudo make install
