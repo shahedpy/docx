@@ -47,7 +47,7 @@ sudo ss -tulpn
 
 ## Server Setup Process
 ```bash
-sudo dnf -y upgrade && dnf update && dnf groupinstall "Development Tools" && 
+sudo dnf -y upgrade && sudo dnf update && sudo dnf groupinstall "Development Tools" && 
 sudo dnf -y install epel-release nano wget git nginx gcc cmake && 
 sudo systemctl enable --now nginx
 ```
