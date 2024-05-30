@@ -67,7 +67,7 @@ sudo nano .ssh/authorized_keys
 ```bash
 sudo dnf -y install zlib-devel bzip2-devel openssl-devel ncurses-devel sqlite-devel readline-devel \
 tk-devel libpcap-devel xz-devel expat-devel libffi-devel python3-devel cairo cairo-devel pango pango-devel \
-gdk-pixbuf2 proj-devel libzstd-devel libwebp-devel hdf5-devel
+python3-devel libcurl-devel libxml2-devel expat-devel xerces-c-devel zlib-devel cryptopp-devel
 ```
 <details>
     <summary>CentOS 7</summary>
