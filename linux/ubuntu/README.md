@@ -3,11 +3,9 @@
 ## Update, upgrade `apt` packages and install essential softwares
 ```bash
 sudo apt-get upgrade && sudo apt-get update && 
-sudo apt-get install -y git python3.12-venv nodejs npm build-essential codeblocks codeblocks-contrib g++ libffi-dev binutils gdal-bin
-
-```
-```bash
-sudo apt-get install -y zlib1g-dev libbz2-dev libssl-dev libncurses-dev libsqlite3-dev libreadline-dev \
+sudo apt-get install -y git python3.12-venv nodejs npm build-essential \
+codeblocks codeblocks-contrib g++ libffi-dev binutils gdal-bin \
+zlib1g-dev libbz2-dev libssl-dev libncurses-dev libsqlite3-dev libreadline-dev \
 tk-dev libpcap-dev liblzma-dev libexpat1-dev libffi-dev python3-dev libcairo2-dev libpango1.0-dev \
 libgdk-pixbuf2.0-dev libproj-dev libzstd-dev libwebp-dev libhdf5-dev
 ```
