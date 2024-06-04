@@ -5,6 +5,11 @@ Install Nginx in CentOS 9:
 sudo dnf install nginx -y
 ```
 
+Remove Nginx in CentOS 9:
+```bash
+sudo dnf remove nginx -y
+```
+
 Verify Nginx Configuration:
 ```bash
 sudo nginx -t
