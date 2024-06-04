@@ -9,9 +9,8 @@ zlib1g-dev libbz2-dev libssl-dev libncurses-dev libsqlite3-dev libreadline-dev \
 tk-dev libpcap-dev liblzma-dev libexpat1-dev libffi-dev python3-dev libcairo2-dev libpango1.0-dev \
 libgdk-pixbuf2.0-dev libproj-dev libzstd-dev libwebp-dev libhdf5-dev libncurses5-dev \
 libgdbm-dev libnss3-dev libssl-dev libreadline-dev &&
-sudo snap install postman && 
-sudo snap install aws-cli --classic && 
-sudo snap install flameshot
+sudo snap install postman flameshot && 
+sudo snap install aws-cli --classic
 ```
 
 ## Install pg admin
