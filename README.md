@@ -1,8 +1,8 @@
 # Docx
 
 - [Linux](linux/README.md)
-  - [CentOS]
-  - [Ubuntu]
+  - [CentOS]()
+  - [Ubuntu]()
 - [Django](django/README.md)
 - [Git](git/README.md)
 - [Abbreviations](abbreviations/README.md)
@@ -16,3 +16,4 @@
 - [Scripts](scripts/README.md)
 - [SQL](sql/README.md)
 - [Vue](vue/README.md)
+- [Nginx]()
