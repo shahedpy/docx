@@ -1,7 +1,7 @@
 # Docs
 | SL | Description   | Action                          |
 |----|---------------|---------------------------------|
-| 01 | Linux         | [View](linux/README.md)         |
+| 01 | [Linux](linux/README.md) |                      |
 | 02 | Django        | [View](django/README.md)        |
 | 03 | Git           | [View](git/README.md)           |
 | 04 | Abbreviations | [View](abbreviations/README.md) |
