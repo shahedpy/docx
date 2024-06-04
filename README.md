@@ -14,8 +14,6 @@
 - [Vue](vue/README.md)
 - [Nginx]()
 
-├── [Linux](linux/README.md)
-    ├── [CentOS]()
-    └── [Ubuntu]()
-├── sites-available
-├── sites-enabled
+├── [Linux](linux/README.md)  
+    ├── [CentOS]()  
+    └── [Ubuntu]()  
