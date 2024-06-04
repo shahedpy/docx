@@ -7,12 +7,12 @@ DB_USER="postgres"
 DB_PASSWORD=""
 DB_NAME=""
 
+# Current Datetime
+current_datetime=$(date +"%Y_%m_%d_%H_%M")
+
 # S3 Configuration
 S3_BUCKET="dphe"
 S3_KEY="pedp4/databases/pedp4_db_${current_datetime}.psql"
-
-# Current Datetime
-current_datetime=$(date +"%Y_%m_%d_%H_%M")
 
 # Directory Configuration
 BACKUP_FOLDER="/opt/backups/"
