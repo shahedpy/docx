@@ -13,5 +13,6 @@
 - [Postgres](postgres/README.md)
 - [Python](python/README.md)
 - [Skills](skills/README.md)
+- [Scripts](scripts/README.md)
 - [SQL](sql/README.md)
 - [Vue](vue/README.md)
