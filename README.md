@@ -14,6 +14,8 @@
 - [Vue](vue/README.md)
 - [Nginx]()
 
+```shell
 ├── [Linux](linux/README.md)  
     ├── [CentOS]()  
-    └── [Ubuntu]()  
+    └── [Ubuntu]()
+```
