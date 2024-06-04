@@ -1,17 +1,17 @@
-# Docs
-| SL | Description   | Action                          |
-|----|---------------|---------------------------------|
-| 01 | [Linux](linux/README.md) |                      |
-| 02 | Django        | [View](django/README.md)        |
-| 03 | Git           | [View](git/README.md)           |
-| 04 | Abbreviations | [View](abbreviations/README.md) |
-| 05 | AWS           | [View](aws/README.md)           |
-| 06 | ckeditor      | [View](ckeditor/README.md)      |
-| 07 | DRF           | [View](drf/README.md)           |
-| 08 | Networking    | [View](networking/README.md)    |
-| 08 | Postgres      | [View](postgres/README.md)      |
-| 09 | Python        | [View](python/README.md)        |
-| 10 | Skills        | [View](skills/README.md)        |
-| 11 | SQL           | [View](sql/README.md)           |
-| 12 | Vue           | [View](vue/README.md)           |
-| 13 | Scripts       | [View](scripts/)                |
+# Docx
+
+|------------------------------------------|
+| [Linux](linux/README.md)                 |                  
+| [Django](django/README.md)               |
+| [Git](git/README.md)                     |
+| [Abbreviations](abbreviations/README.md) |
+| [AWS](aws/README.md)                     |
+| [ckeditor](ckeditor/README.md)           |
+| [DRF](drf/README.md)                     |
+| [Networking](networking/README.md)       |
+| [Postgres](postgres/README.md)           |
+| [Python](python/README.md)               |
+| [Skills](skills/README.md)               |
+| [SQL](sql/README.md)                     |
+| [Vue](vue/README.md)                     |
+| [Scripts](scripts/)                      |
