@@ -1,8 +1,8 @@
 # Docx
 
 - [Linux](linux/README.md)
-    - [CentOS]()
-    - [Ubuntu]()
+    - [CentOS](linux/centos9/README.md)
+    - [Ubuntu](linux/ubuntu/README.md)
 - [Django](django/README.md)
 - [Git](git/README.md)
 - [Abbreviations](abbreviations/README.md)
