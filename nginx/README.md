@@ -1,4 +1,5 @@
 # NGINX
+An open source web server for all your needs
 
 Install Nginx in CentOS 9:
 ```bash
