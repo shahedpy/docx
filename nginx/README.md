@@ -26,3 +26,5 @@ server {
   }
 }
 ```
+
+![NGINX FLOW](nginx_flow.png)
