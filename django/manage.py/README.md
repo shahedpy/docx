@@ -31,28 +31,69 @@ diffsettings
 ```
 python manage.py dumpdata app_name.User --output users.json
 ```
+```
 flush
+```
+```
 inspectdb
+```
+```
 loaddata
+```
+```
 makemessages
+```
+```
 makemigrations
+```
+```
 migrate
+```
+```
 sendtestemail
+```
+```
 shell
+```
+```
 showmigrations
+```
+```
 sqlflush
+```
+```
 sqlmigrate
+```
+```
 sqlsequencereset
+```
+```
 squashmigrations
+```
+```
 startapp
+```
+```
 startproject
+```
+```
 test
+```
+```
 testserver
+```
 
-[sessions]
-    clearsessions
-
-[staticfiles]
-    collectstatic
-    findstatic
-    runserver
+## sessions
+```
+clearsessions
+```
+## staticfiles
+```
+collectstatic
+```
+```
+findstatic
+```
+```
+runserver
+```
