@@ -1,19 +1,29 @@
 # NGINX
 An open source web server for all your needs
 
-Install Nginx in CentOS 9:
+Install Nginx in CentOS 9
 ```bash
 sudo dnf install nginx -y
 ```
 
-Remove Nginx in CentOS 9:
+Remove Nginx in CentOS 9
 ```bash
 sudo dnf remove nginx -y
 ```
 
-Verify Nginx Configuration:
+Check NGINX version
+```bash
+nginx -v
+```
+
+Verify Nginx Configuration
 ```bash
 sudo nginx -t
+```
+
+Check current configuration
+```bash
+sudo nginx -T
 ```
 
 Nginx Configuration
