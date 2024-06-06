@@ -14,3 +14,11 @@ Verify Nginx Configuration:
 ```bash
 sudo nginx -t
 ```
+
+Nginx Configuration
+```nginx
+server {
+  listen 80;
+  server_name _;
+}
+```
