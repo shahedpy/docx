@@ -38,7 +38,7 @@ flush
 inspectdb
 ```
 ```
-loaddata
+python manage.py loaddata users.json
 ```
 ```
 makemessages
