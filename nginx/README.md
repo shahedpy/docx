@@ -20,5 +20,9 @@ Nginx Configuration
 server {
   listen 80;
   server_name _;
+
+  location / {
+    
+  }
 }
 ```
