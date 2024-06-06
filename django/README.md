@@ -152,3 +152,36 @@ Django REST framework (DRF) is a powerful and flexible toolkit for building Web 
 ### Testing Framework:
 Django comes with a built-in testing framework, which makes it straightforward to write and run tests for your application, ensuring code quality and reliability.
 These features make Django a popular choice for developers looking to build robust, scalable, and maintainable web applications quickly.
+
+
+
+```
+       +------------+            +-----------+             +------------+
+       |   Client   |  Request   |   URLs    |   Request   |   Views    |
+       | (Browser)  |----------->| (url.py)  |-----------> | (views.py) |
+       +------------+            +-----------+             +-----+------+
+                                                                      |
+                                                                      |
+                                                                      V
+       +------------+            +-----------+             +-----+------+
+       | Templates  |<-----------|   Views   |  Response   |   Models   |
+       | (.html)    |            | (views.py)|<------------| (models.py)|
+       +-----+------+            +-----------+             +-----+------+
+             |                                                    |
+             |                                                    |
+             V                                                    V
+       +-----+------+                                      +------+-----+
+       |            |                                      |            |
+       |  Response  |                                      |  Database  |
+       |   (HTML)   |                                      |            |
+       |            |                                      |            |
+       +------------+                                      +------------+
+
+                                    +------+-----+
+                                    |            |
+                                    |    Admin   |
+                                    | (admin.py) |
+                                    |            |
+                                    +------------+
+
+```
