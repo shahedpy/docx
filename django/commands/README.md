@@ -1,4 +1,4 @@
-# manage.py
+# Commands
 ## auth
 ```shell
 python manage.py changepassword
