@@ -1,6 +1,5 @@
-Available subcommands:
-
-[auth]
+# manage.py
+## auth
 ```shell
 python manage.py changepassword
 ```
@@ -8,33 +7,47 @@ python manage.py changepassword
 python manage.py createsuperuser
 ```
 
-[contenttypes]
-    remove_stale_contenttypes
+## contenttypes
+```
+remove_stale_contenttypes
+```
 
-[django]
-    check
-    compilemessages
-    createcachetable
-    dbshell
-    diffsettings
-    dumpdata
-    flush
-    inspectdb
-    loaddata
-    makemessages
-    makemigrations
-    migrate
-    sendtestemail
-    shell
-    showmigrations
-    sqlflush
-    sqlmigrate
-    sqlsequencereset
-    squashmigrations
-    startapp
-    startproject
-    test
-    testserver
+## django
+```
+check
+```
+```
+compilemessages
+```
+```
+createcachetable
+```
+```
+dbshell
+```
+```
+diffsettings
+```
+```
+python manage.py dumpdata app_name.User --output users.json
+```
+flush
+inspectdb
+loaddata
+makemessages
+makemigrations
+migrate
+sendtestemail
+shell
+showmigrations
+sqlflush
+sqlmigrate
+sqlsequencereset
+squashmigrations
+startapp
+startproject
+test
+testserver
 
 [sessions]
     clearsessions
