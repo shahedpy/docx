@@ -2,7 +2,7 @@
 
 | SL | Description     | Action                           |
 |----|-----------------|----------------------------------|
-| 01 | CentOS Stream 9 | [View](server/centos9/README.md) |
+| 01 | CentOS Stream 9 | [View](centos9/README.md) |
 | 02 | Ubuntu          | [View](ubuntu/README.md)         |
 | 03 | Install bijoy   | [View](bijoy/README.md)          |
 | 04 | Server          | [View](server/README.md)         |
