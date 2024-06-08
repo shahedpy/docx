@@ -1,1 +1,7 @@
-
+- `html`
+- `head`
+- `body`
+- `p`
+- `h1 - h6`
+- `br`
+- `style`
