@@ -2,7 +2,7 @@
 
 ## Update, upgrade `apt` packages and install essential softwares
 ```bash
-sudo apt-get upgrade && sudo apt-get update && 
+sudo apt-get upgrade -y && sudo apt-get update -y && 
 sudo apt-get install -y git wget python3.12-venv nodejs npm build-essential \
 codeblocks codeblocks-contrib g++ libffi-dev binutils gdal-bin \
 zlib1g-dev libbz2-dev libssl-dev libncurses-dev libsqlite3-dev libreadline-dev \
