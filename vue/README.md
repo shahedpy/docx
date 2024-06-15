@@ -41,3 +41,8 @@ yarn remove [package-name]
 ```bash
 yarn list
 ```
+
+## Create new project
+```
+npm create vue@latest
+```
