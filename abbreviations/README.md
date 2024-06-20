@@ -1,7 +1,19 @@
 ## A
+| Short Form | Full Form                           |
+|------------|-------------------------------------|
+| API        | Application Programming Interface   |
+| APK        | Android Application Package         |
+
 ## B
 ## C
+| Short Form | Full Form                           |
+|------------|-------------------------------------|
+| CPU        | Central Processing Unit             |
+
 ## D
+| Short Form | Full Form                           |
+|------------|-------------------------------------|
+| DNS        | Domain Name System                  |
 
 ## E
 | Short Form | Full Form                           |
@@ -22,22 +34,40 @@
 ## K
 ## L
 ## M
+| Short Form | Full Form                           |
+|------------|-------------------------------------|
+| MMS        | Multimedia Message Service          |
+
 ## N
 ## O
 ## P
 ## Q
 ## R
+| Short Form | Full Form                           |
+|------------|-------------------------------------|
+| RIP        | Routing Information Protocol        |
+
 ## S
 | Short Form | Full Form                           |
 |------------|-------------------------------------|
 | S3         | Simple Storage Service              |
+| SQL        | Structured Query Language           |
+| SMS        | Short Message Service               |
+| SIM        | Subscriber Identity Module          |
 
 ## T
 ## U
+| Short Form | Full Form                           |
+|------------|-------------------------------------|
+| USB        | Universal Serial Bus                |
+| URL        | Uniform Resource Locator            |
+
 ## V
 ## W
 | Short Form | Full Form                           |
 |------------|-------------------------------------|
+| Wifi       | Wireless Fidelity                   |
+| WWW        | World Wide Web                      |
 | W3         | World Wide Web                      |
 ## X
 ## Y
