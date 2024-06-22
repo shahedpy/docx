@@ -69,7 +69,10 @@ git remote -v
 ```bash
 git cherry-pick <commit-hash>
 ```
-
+## Revert
+```bash
+git revert <commit-hash>
+```
 ------------------------------------------------------------------------
 - `init`
 - `add`
