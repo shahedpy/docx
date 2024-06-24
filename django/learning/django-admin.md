@@ -1,3 +1,4 @@
+```django
 @admin.register(MODEL_NAME)
 class MODEL_NAMEAdmin(admin.ModelAdmin/ImportExportModelAdmin):
     list_display = (
@@ -13,3 +14,4 @@ class MODEL_NAMEAdmin(admin.ModelAdmin/ImportExportModelAdmin):
         'display_order',
     )
     date_hierarchy = 'created_at'
+```
