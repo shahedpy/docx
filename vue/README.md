@@ -46,3 +46,12 @@ yarn list
 ```
 npm create vue@latest
 ```
+
+
+
+## Tools
+- Pinia
+- Vue Router
+- Vue Test Utils
+- Vue Dev Tools
+- Awesome Vue
