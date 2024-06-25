@@ -20,5 +20,9 @@ class MODEL_NAMEAdmin(admin.ModelAdmin/ImportExportModelAdmin):
         'field_1',
         'field_2',
     )
+    list_editable = (
+        'field_1',
+        'field_2',
+    )
     date_hierarchy = 'created_at'
 ```
