@@ -16,5 +16,9 @@ class MODEL_NAMEAdmin(admin.ModelAdmin/ImportExportModelAdmin):
         'field_1',
         'field_2',
     )
+    ordering = (
+        'field_1',
+        'field_2',
+    )
     date_hierarchy = 'created_at'
 ```
