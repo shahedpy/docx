@@ -5,13 +5,16 @@ class MODEL_NAMEAdmin(admin.ModelAdmin/ImportExportModelAdmin):
         'fields',
     )
     list_filter = (
-        'created_user',
-        'is_active',
-        'parent',
+        'field_1',
+        'field_2',
     )
     search_fields = (
-        'order',
-        'display_order',
+        'field_1',
+        'field_2',
+    )
+    readonly_fields = (
+        'field_1',
+        'field_2',
     )
     date_hierarchy = 'created_at'
 ```
