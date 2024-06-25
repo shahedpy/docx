@@ -6,7 +6,7 @@
 - Division `/`
 - Modulus `%`
 
-## Assignment Operator
+### Assignment Operator
 - Assignment `=`
 - Addition Assignment `+=`
 - Subtraction Assignment `-=`
@@ -14,8 +14,11 @@
 - Division Assignment `/=`
 - Modulus Assignment `%=`
 
-## Increment/Decrement Operator
+### Increment/Decrement Operator
 - Pre Increment `++x`
 - Post Increment `x++`
 - Pre Decrement `--x`
 - Post Decrement `x--`
+
+## Escape Character
+- Escape Character `\`
