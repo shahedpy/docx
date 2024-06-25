@@ -13,3 +13,9 @@
 - Multiplication Assignment `*=`
 - Division Assignment `/=`
 - Modulus Assignment `%=`
+
+## Increment/Decrement Operator
+- Pre Increment `++x`
+- Post Increment `x++`
+- Pre Decrement `--x`
+- Post Decrement `x--`
