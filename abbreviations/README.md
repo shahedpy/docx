@@ -9,6 +9,7 @@
 | Short Form | Full Form                           |
 |------------|-------------------------------------|
 | CPU        | Central Processing Unit             |
+| CORS       | Cross-origin Resource Sharing       |
 
 ## D
 | Short Form | Full Form                           |
