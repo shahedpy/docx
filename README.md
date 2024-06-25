@@ -4,7 +4,7 @@
     - [CentOS](linux/centos9/README.md)
     - [Ubuntu](linux/ubuntu/README.md)
 - [Django](django/README.md)
-    - [Admin](django/learning/admin.md)
+    - [Django Admin](django/learning/django_admin.md)
 - [Git](git/README.md)
 - [Abbreviations](abbreviations/README.md)
 - [AWS](aws/README.md)
