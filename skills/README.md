@@ -1,23 +1,24 @@
 # Web Developer Skills:
 ## Frontend
 ### Basics:
-- HTML
-- CSS
-- JavaScript
+- HTML (html.com)
+- CSS (css-tricks.com)
+- JavaScript (javascript.info)
 - Responsive Web Design
   - Media Query
 
 ### Frameworks:
-- Bootstrap
+- Bootstrap (getbootstrap.com)
 - Angular
-- React
+- React (react-tutorial.app)
 - Vue
 
 ## Backends:
 - API
 - SQL
+- MySql (MySQL.com)
 - Database
-- PHP
+- PHP (php.net)
 - python
 - Java
 
@@ -28,7 +29,7 @@
 - Sketch
 
 ## Bonus Tools:
-- Git & GitHub
+- Git & GitHub (learngitbranching.js.org)
 - VS Code
 - NPM
 - Chrome Devtools
@@ -123,6 +124,10 @@
 - Xamarin
 - Swift
 - Kotlin
+
+## Relevent Skills
+- Algorithm (algorithm-visualizer.org)
+- API (rapidapi.com/learn)
 
 ## Miscellaneous
 - API Development and Documentation
