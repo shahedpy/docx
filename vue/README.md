@@ -55,3 +55,9 @@ npm create vue@latest
 - Vue Test Utils
 - Vue Dev Tools
 - Awesome Vue
+
+
+## Add vuetify
+```
+vue add vuetify
+```
