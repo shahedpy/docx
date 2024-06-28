@@ -55,6 +55,7 @@
 | SQL        | Structured Query Language           |
 | SMS        | Short Message Service               |
 | SIM        | Subscriber Identity Module          |
+| SaaS       | Software as a service               |
 
 ## T
 ## U
@@ -62,6 +63,7 @@
 |------------|-------------------------------------|
 | USB        | Universal Serial Bus                |
 | URL        | Uniform Resource Locator            |
+| UI         | User Interface                      |
 
 ## V
 ## W
