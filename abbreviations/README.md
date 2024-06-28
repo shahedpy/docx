@@ -64,6 +64,7 @@
 | USB        | Universal Serial Bus                |
 | URL        | Uniform Resource Locator            |
 | UI         | User Interface                      |
+| UX         | User Experience                     |
 
 ## V
 ## W
