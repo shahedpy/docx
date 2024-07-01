@@ -45,7 +45,7 @@ swapon --show
 sudo ss -tulpn
 ```
 
-## Server Setup Process
+## Install essential softwares
 ```bash
 sudo dnf -y upgrade &&
 sudo dnf -y update &&
@@ -63,11 +63,7 @@ sudo systemctl enable --now nginx
     sudo systemctl enable --now nginx
 </details>
 
-### Add local `ssh` to server's `authourized_keys` file
-```bash
-sudo nano .ssh/authorized_keys
-```
-### Install devel
+## Install devels
 ```bash
 sudo dnf -y install zlib-devel bzip2-devel openssl-devel ncurses-devel sqlite-devel readline-devel \
 tk-devel libpcap-devel xz-devel expat-devel libffi-devel python3-devel cairo cairo-devel pango pango-devel \
@@ -143,6 +139,13 @@ python3.8 --version
 sudo chown ec2-user:nginx /opt
 sudo chmod -R 777 /opt
 ```
+
+
+### Add local `ssh` to server's `authourized_keys` file
+```bash
+sudo nano .ssh/authorized_keys
+```
+
 ### Create a folder in `ssh` directory
 ```bash
 mkdir [project_name]
