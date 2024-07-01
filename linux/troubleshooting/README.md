@@ -19,5 +19,5 @@ sudo mv pgdg-redhat-all.repo pgdg-redhat-all.repo.old
 sudo rpm -Uvh https://download.postgresql.org/pub/repos/yum/reporpms/EL-9-x86_64/pgdg-redhat-repo-latest.noarch.rpm
 ```
 ```bash
-sudo dnf update -y
+sudo dnf upgrade -y && sudo dnf update -y
 ```
