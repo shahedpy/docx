@@ -148,7 +148,7 @@ mkdir [project_name]
 ```bash
 ssh-keygen -t rsa -b 4096 -f ~/.ssh/id_rsa_[project_name]
 eval "$(ssh-agent -s)"
-ssh-add ~/.ssh/id_rsa/[project_name]
+ssh-add ~/.ssh/id_rsa_[project_name]
 sudo nano ~/.ssh/config
 ```
 ```bash
