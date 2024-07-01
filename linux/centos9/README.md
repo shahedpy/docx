@@ -63,6 +63,12 @@ sudo systemctl enable --now nginx
     sudo systemctl enable --now nginx
 </details>
 
+```
+sudo dnf config-manager --set-enabled powertools
+sudo dnf config-manager --set-enabled crb
+sudo dnf install proj proj-devel gdal gdal-devel
+```
+
 ## Install devels
 ```bash
 sudo dnf -y install zlib-devel bzip2-devel openssl-devel ncurses-devel sqlite-devel readline-devel \
