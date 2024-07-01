@@ -47,14 +47,18 @@ sudo ss -tulpn
 
 ## Server Setup Process
 ```bash
-sudo dnf -y upgrade && sudo dnf update && sudo dnf groupinstall "Development Tools" && 
+sudo dnf -y upgrade &&
+sudo dnf -y update &&
+sudo dnf -y groupinstall "Development Tools" && 
 sudo dnf -y install epel-release nano wget git nginx gcc cmake && 
 sudo systemctl enable --now nginx
 ```
 <details>
     <summary>CentOS 7</summary>
     
-    sudo yum -y upgrade && yum update && yum groupinstall "Development Tools" && 
+    sudo yum -y upgrade &&
+    sudo yum -y update &&
+    sudo yum -y groupinstall "Development Tools" && 
     sudo yum -y install epel-release nano wget git nginx gcc cmake
     sudo systemctl enable --now nginx
 </details>
