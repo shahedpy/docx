@@ -1,4 +1,8 @@
 # ANGULAR
+## Check angular installation
+```
+ng --version
+```
 ## Install angular globally
 ```
 sudo npm install -g @angular/cli
