@@ -15,3 +15,7 @@ ng new <project_name>
 ```
 ng serve --open
 ```
+## Generate componet
+```
+ng generate component Header --inline-template
+```
