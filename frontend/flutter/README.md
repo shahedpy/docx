@@ -1,3 +1,8 @@
+## Install flutter
+```
+sudo snap install flutter --classic
+```
+
 **Creates a new Flutter project with the specified name**
 ```bash
 flutter create [PROJECT_NAME]
