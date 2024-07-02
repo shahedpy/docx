@@ -1,5 +1,8 @@
 # ANGULAR
-
+## Install angular globally
+```
+sudo npm install -g @angular/cli
+```
 ## Start new project
 ```
 ng new <project_name>
