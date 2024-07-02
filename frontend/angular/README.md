@@ -1,4 +1,10 @@
 # ANGULAR
+
+- What is angular?
+- Framework vs libraries
+- Features of angular
+
+
 ## Check angular installation
 ```
 ng --version
