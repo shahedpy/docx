@@ -11,3 +11,7 @@ sudo npm install -g @angular/cli
 ```
 ng new <project_name>
 ```
+## Run angular app
+```
+ng serve --open
+```
