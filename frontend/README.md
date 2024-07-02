@@ -1,9 +1,9 @@
-# Vue
+# FRONTEND
 
 ## Check `npm`, `node`, `yarn` installed on PC
 ```bash
 npm --version
-npm --version
+node --version
 yarn --version
 ```
 
