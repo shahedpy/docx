@@ -14,7 +14,7 @@ sudo npm install -g @angular/cli
 sudo npm install -g @vue/cli
 ```
 
-## Install `packages`
+## Install package in node module
 ```bash
 npm install
 ```
