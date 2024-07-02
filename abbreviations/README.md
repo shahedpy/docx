@@ -31,6 +31,9 @@
 
 ## H
 ## I
+| Short Form | Full Form            |
+|------------|----------------------|
+| IYKYK      | If you know you know |
 ## J
 ## K
 ## L
