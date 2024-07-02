@@ -7,9 +7,11 @@ node --version
 yarn --version
 ```
 
-## Install `yarn` if not installed
+## Install package globally
 ```bash
-sudo npm install --global yarn
+sudo npm install -g yarn
+sudo npm install -g @angular/cli
+sudo npm install -g @vue/cli
 ```
 
 ## Install `packages`
