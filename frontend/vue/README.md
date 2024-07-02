@@ -1,4 +1,4 @@
-# FRONTEND
+# VUE
 
 ## Check `npm`, `node`, `yarn` installed on PC
 ```bash
