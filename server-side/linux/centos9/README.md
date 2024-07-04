@@ -70,13 +70,11 @@ sudo dnf config-manager --set-enabled crb
 
 ## Install devels
 ```bash
-sudo dnf -y install bzip2-devel cairo cairo-devel expat-devel \
-gdal gdal-devel libffi-devel ncurses-devel openssl-devel \
-proj proj-devel readline-devel \
-sqlite-devel tk-devel libpcap-devel xz-devel \
-python3-devel pango pango-devel \
-libcurl-devel libxml2-devel expat-devel xerces-c-devel zlib-devel \
-cryptopp-devel zlib-devel
+sudo dnf -y install bzip2-devel cairo cairo-devel cryptopp-devel \
+expat-devel gdal gdal-devel libffi-devel libpcap-devel libcurl-devel \
+libxml2-devel ncurses-devel openssl-devel proj proj-devel python3-devel \
+pango pango-devel readline-devel sqlite-devel tk-devel \
+xz-devel xerces-c-devel zlib-devel
 ```
 <details>
     <summary>CentOS 7</summary>
