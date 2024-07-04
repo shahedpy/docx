@@ -167,6 +167,12 @@ sudo chown ec2-user:nginx /opt
 sudo chmod -R 777 /opt
 ```
 
+### Create `backups` and `scripts` folders
+```
+mkdir backups
+mkdir scripts
+```
+
 
 ### Add local `ssh` to server's `authourized_keys` file
 ```bash
