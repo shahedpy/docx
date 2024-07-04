@@ -141,6 +141,14 @@ ALTER USER postgres WITH PASSWORD '<new-password>';
 
 ### Install `PostGIS`
 - https://postgis.net/documentation/getting_started/install_red_hat/
+```
+sudo dnf -y install epel-release &&
+sudo dnf -y config-manager --set-enabled PowerTools &&
+sudo dnf config-manager --enable crb &&
+sudo crb enable &&
+sudo dnf -y install postgis34_15 &&
+sudo systemctl restart postgresql-15
+```
 
 ### Install `python 3.8`
 ```bash
