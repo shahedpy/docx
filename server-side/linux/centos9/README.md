@@ -66,12 +66,11 @@ sudo systemctl enable --now nginx
 ```
 sudo dnf config-manager --set-enabled powertools
 sudo dnf config-manager --set-enabled crb
-sudo dnf install proj proj-devel gdal gdal-devel
 ```
 
 ## Install devels
 ```bash
-sudo dnf -y install zlib-devel bzip2-devel openssl-devel ncurses-devel sqlite-devel readline-devel \
+sudo dnf -y install zlib-devel bzip2-devel openssl-devel ncurses-devel sqlite-devel readline-devel proj proj-devel gdal gdal-devel \
 tk-devel libpcap-devel xz-devel expat-devel libffi-devel python3-devel cairo cairo-devel pango pango-devel \
 python3-devel libcurl-devel libxml2-devel expat-devel xerces-c-devel zlib-devel cryptopp-devel
 ```
