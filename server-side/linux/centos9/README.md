@@ -119,6 +119,10 @@ gdal-config --version
 ```
 
 ### Install `postgres 15`
+Check architecture
+```
+uname -m
+```
 - Follow this link: https://www.postgresql.org/download/linux/redhat/
 
 ### Change `postgres` password
