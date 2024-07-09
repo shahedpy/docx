@@ -16,6 +16,7 @@
 | Short Form | Full Form                           |
 |------------|-------------------------------------|
 | DNS        | Domain Name System                  |
+| DIY        | Do it yourself |
 
 ## E
 | Short Form | Full Form                           |
