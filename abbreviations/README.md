@@ -4,6 +4,7 @@
 |------------|-------------------------------------|
 | API        | Application Programming Interface   |
 | APK        | Android Application Package         |
+| ASAP       | As soon as possible                 |
 
 ## B
 ## C
