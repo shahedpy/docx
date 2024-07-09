@@ -29,3 +29,8 @@ ng generate component Home
 ```
 ng generate component Header --inline-template
 ```
+
+## Generate service
+```
+ng generate service RESTAPIService
+```
