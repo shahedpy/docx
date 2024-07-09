@@ -23,6 +23,9 @@
 | ETA        | Estimated Time of Arrival           |
 
 ## F
+| Short Form | Full Form            |
+|------------|----------------------|
+| FYI        | For your information |
 
 ## G
 | Short Form | Full Form                           |
