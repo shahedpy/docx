@@ -11,6 +11,7 @@
 |------------|-------------------------------------|
 | CPU        | Central Processing Unit             |
 | CORS       | Cross-origin Resource Sharing       |
+| CEO        | Chief Executive Officer             |
 
 ## D
 | Short Form | Full Form                           |
