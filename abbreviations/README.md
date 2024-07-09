@@ -38,6 +38,7 @@
 | Short Form | Full Form            |
 |------------|----------------------|
 | IYKYK      | If you know you know |
+| IDK        | I don't know         |
 ## J
 ## K
 ## L
