@@ -62,9 +62,10 @@
 | SaaS       | Software as a service               |
 
 ## T
-| Short Form | Full Form |
+| Short Form | Full Form                           |
 |------------|-------------------------------------|
-| TLDR       | Too long didn't read         |
+| TLDR       | Too long didn't read                |
+| TBD        | To be determined                    |
 
 ## U
 | Short Form | Full Form                           |
