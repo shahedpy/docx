@@ -116,3 +116,18 @@ class Car {
 
 Car myCar = new Car("Toyota");
 ```
+
+### Overloading and overriding
+- Overloading occurs when a class has multiple methods with the same name but different parameters.
+- Overriding occurs when a subclass provides a specific implementation for a method that is already defined in its superclass.
+
+```java
+class MathOperations {
+  int add(int a, int b){
+    return a + b;
+  }
+  double add(double a, double b){
+    return a + b;
+  }
+}
+```
