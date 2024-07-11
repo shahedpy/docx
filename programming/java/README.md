@@ -1,5 +1,6 @@
-# OOP
-## Classes & Objects
+# Java
+## OOP
+### Classes & Objects
 - Classes are blueprint for objects. They define the properties and behaviours that objects of the class will have.
 - Objects are instance of classes. They represent real-world entities and have states and behaviours.
 
@@ -19,7 +20,7 @@ myCar.year = 2022;
 myCar.start();
 ```
 
-## Inheritence
+### Inheritence
 - Inheritence allows a class (sub class/derived class) to inherit properties and behaviors from another class (super class/base class).
 - It promotes code reusability and establishes an "is-a" relationship.
 
@@ -43,7 +44,22 @@ myDog.bark();
 ```
 
 
-## 
+### Polymorphism
+- Polymorphism allows object of different classes to be treated as objects of a common superclass.
+- It can be achieved through method overriding (runtime polymorphism) and method overloading (compile-time polymorphism).
 
-
-
+```java
+class Animanl{
+  void makeSound(){
+    System.out.println("Animal is making a sound...");
+  }
+}
+class Dog extends Animal {
+  @Override
+  void makeSound(){
+    System.out.println("Dog is barking...");
+  }
+}
+Animal myAnimal = new Dog();
+myAnimal.makeSound();
+```
