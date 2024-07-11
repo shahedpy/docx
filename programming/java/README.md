@@ -83,3 +83,20 @@ class Student {
 }
 
 ```
+
+
+### Abstraction
+- Abstraction focuses on hiding the implementation details and showing only the essential features of an object.
+- Abstract classes and interfaces are used to achieve abstraction.
+
+```
+abstract class Shape {
+  abstract void draw();
+}
+class Circle extends Shape {
+  void draw(){
+    System.out.println("Drawing a circle...");
+  }
+  
+}
+```
