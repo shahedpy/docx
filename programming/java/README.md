@@ -105,7 +105,7 @@ class Circle extends Shape {
 - Contstructors are special methods used to initialize objects. They have the same name as the class and no return type.
 - They are called automatically when an object is created.
 
-```
+```java
 class Car {
   String brand;
 
