@@ -63,3 +63,23 @@ class Dog extends Animal {
 Animal myAnimal = new Dog();
 myAnimal.makeSound();
 ```
+
+### Encapsulation
+- Encapsulation is the bundling of data (attributes) and methods that operate on the data into a single unit (class).
+- It restricts direct access to data and mandates access through methods (getters and setters).
+
+```java
+class Student {
+  private String name;
+  private int age;
+
+  public String getName(){
+    return name;
+  }
+
+  public String setName(){
+    this.name = name;
+  }
+}
+
+```
