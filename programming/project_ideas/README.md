@@ -1,0 +1,18 @@
+- Shopping Cart
+- Recipe App
+- Music Player
+- Blog App
+- Social Media App
+- To-do List App
+- Weather App
+- Calculator
+- Quiz App
+- Memory Game
+- Budget Planner
+- Marketplace App
+- Sportsnews App
+- Hospital Management
+- Link Shortener
+- Weight Tracking
+- Checkout Form
+- News Website
