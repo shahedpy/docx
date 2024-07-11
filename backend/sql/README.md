@@ -1,7 +1,5 @@
-[< Back](../README.md) | SQL Commands
-----------------------------------------------------------------------------------------
-
-Create table with three columns
+# SQL
+## Create table with three columns
 ```sql
 CREATE TABLE t (
   id INT PRIMARY KEY,
@@ -9,11 +7,10 @@ CREATE TABLE t (
   price INT DEFAULT 0
 );
 ```
-
-
-
-
 ## Search Commnad:
-```
-$sql = "SELECT * FROM `employee` WHERE CONCAT(`id`,`emp_name`,`salary`) LIKE '%Z%'";
+```sql
+SELECT *
+FROM `employee`
+WHERE CONCAT(`id`,`emp_name`,`salary`)
+LIKE '%Z%';
 ```
