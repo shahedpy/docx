@@ -7,7 +7,7 @@ CREATE TABLE t (
   price INT DEFAULT 0
 );
 ```
-## Search Commnad:
+## Search Commnad
 ```sql
 SELECT *
 FROM `employee`
