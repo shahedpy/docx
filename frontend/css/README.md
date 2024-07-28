@@ -1,9 +1,9 @@
 # CSS
 
 Units
-- %
-- rem
+- % (percentage)
+- rem (root em)
 - em
-- px
-- vh
-- vw
+- px (pixel)
+- vh (viewport height)
+- vw (viewport width)
