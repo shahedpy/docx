@@ -1,5 +1,30 @@
-Git
-------
+# Git
+
+## Configuration and Setup
+## Starting a Project
+## Changes and Staging
+## Managing Commits
+## Branches and Merging
+## Sharing and Updating Projects
+## Inspection and Comparison
+## Working with Specific Commits
+## Undoing Changes
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------------------------------------
+
 ## Initialize a new Git repository in the current directory.
 ```git
 git init
