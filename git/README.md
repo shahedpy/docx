@@ -78,3 +78,4 @@ git revert <commit-hash>
 - `add`
 - `checkout`
 - `cherry`
+- `config`
