@@ -32,3 +32,10 @@
 - File
 - Command Line
 - Args
+
+
+
+--------------------
+- python + pandas = data manipulation
+- python + scikit-learn = Machine Learning
+- python 
