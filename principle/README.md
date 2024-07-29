@@ -7,3 +7,4 @@
 - Some developers love clean code and think it's crucial. Others think it's overrated and just want their code to work.
 - Write clean code and you can sleep well at night. - James Richman
 - Clean code is not the goal, working software is!. - Volker Dusch
+- Always try to find balance. The best approach might be to write fast at first, then clean up the code later.
