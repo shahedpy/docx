@@ -33,12 +33,13 @@
 - Command Line
 - Args
 
+## Packages
+- NumPy: Used for numerical computing and working with arrays.
+- Pandas: Provides Data manipulation and analysis tools.
+- Matplotlib: Plotting and visualization based on Matplotlib.
+- SciPy: Used for scientific and technical computing.
+- scikit-learn: Machine Learning
 
-
---------------------
-- python + pandas = data manipulation
-- python + scikit-learn = Machine Learning
-- python 
 
 
 
