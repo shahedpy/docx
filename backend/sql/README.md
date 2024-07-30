@@ -6,7 +6,8 @@
 CREATE TABLE Customers (
   id int NOT NULL AUTO_INCREMENT,
   name varchar(55),
-  PRIMARY KEY (id),
+  PRIMARY KEY (id)
+);
 ```
 
 ### Foreign Key
