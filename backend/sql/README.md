@@ -2,7 +2,24 @@
 
 ## Keys
 ### Primary Key
+```sql
+CREATE TABLE Customers (
+  id int NOT NULL AUTO_INCREMENT,
+  name varchar(55),
+  PRIMARY KEY (id),
+```
+
 ### Foreign Key
+```sql
+CREATE TABLE PhoneNumbers (
+  id int NOT NULL AUTO_INCREMENT,
+  customer_id int NOT NULL,
+  number varchar(55),
+  type varchar(55),
+  PRIMARY KEY (id),
+  FOREIGN KEY (customer_id) REFERENCES Customers(id)
+);
+```
 
 
 ## Create table with three columns
