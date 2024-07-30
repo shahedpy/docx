@@ -40,8 +40,57 @@
 - SciPy: Used for scientific and technical computing.
 - scikit-learn: Machine Learning
 
+### Machine Learning
+- Numpy
+- Keras
+- Theano
+- Pandas
+- PyTorch
+- TensorFlow
+- Sci-Kit Learn
+- Matplotlib
+- Scipy
+- Seaborn
 
+### Automation Testing
+- Splinter
+- Robot
+- Behave
+- PyUnit
+- PyTest
 
+### Web Development
+- Django
+- Flask
+- Bottle
+- CherryPy
+- Pyramid
+- Web2Py
+- Tarbo-Gears
+- Cubic Web
+- Dash
+- Falcon
+
+### Image Processing
+- OpenCV
+- Mahotas
+- Scikit-Image
+- Pgmagick
+- SimpleITK
+
+### Web Scraping
+- Requests
+- Beautiful Soap
+- Scrapy
+- Selenium
+- lxml
+
+### Game Development
+- PyGame
+- PyGlet
+- PyopenGL
+- Arcade
+- Panda3D
 
 ------
 
