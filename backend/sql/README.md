@@ -1,7 +1,8 @@
 # SQL
 
-## Primary Key
-## Foreign Key
+## Keys
+### Primary Key
+### Foreign Key
 
 
 ## Create table with three columns
