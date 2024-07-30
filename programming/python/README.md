@@ -2,10 +2,16 @@
 
 ## Basic
 - Python Setup
+- Variables
+- Operator
+- Conditions
+- Chained Conditionals
+- Control FLow (If/Else)
+- Loops And Iterables
 - Tuples
 - Tokens
 - Dictionaries
-- Function
+- Functions
 - Data Types
 - Modules
 - Operations
