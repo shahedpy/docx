@@ -21,7 +21,8 @@ CREATE TABLE PhoneNumbers (
   FOREIGN KEY (customer_id) REFERENCES Customers(id)
 );
 ```
-
+## Constraint
+### Unique
 
 ## Create table with three columns
 ```sql
