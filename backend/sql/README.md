@@ -1,4 +1,9 @@
 # SQL
+
+## Primary Key
+## Foreign Key
+
+
 ## Create table with three columns
 ```sql
 CREATE TABLE t (
