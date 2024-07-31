@@ -45,3 +45,8 @@ LIKE '%Z%';
 GROUP BY
 ORDER BY
 ```
+```sql
+SELECT firstname, lastname, city, number, type 
+FROM Customers, PhoneNumbers
+WHERE Customers.id = PhoneNumbers.customer_id
+```
