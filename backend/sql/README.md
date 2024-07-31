@@ -39,3 +39,9 @@ FROM `employee`
 WHERE CONCAT(`id`,`emp_name`,`salary`)
 LIKE '%Z%';
 ```
+
+## Usefull Command
+```sql
+GROUP BY
+ORDER BY
+```
