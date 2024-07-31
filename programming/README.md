@@ -25,3 +25,22 @@
 
 ## Function/Method
 The purpose of a function is to create it once and call it multiple times when needed to perform particular tasks.
+
+
+## YouTube channel for learning
+| Programming Language | Channel Name |
+|----------------------|--------------|
+| C                    | Jacob Sorber |
+| C++                  | TheCherno |
+| Java                 | Telusko |
+| Python               | Corey Schafer |
+| JavaScript           | developerbyEd|
+| C#                   | kudevenkat|
+| GoLang               | Job Calhoun |
+| SQL                  | Joey Blue |
+| Swift                | CodeWithChris|
+| Kotlin               | Philipp Lacknerr |
+| PHP                  | ProgrammingWithGio |
+| Dart                 | Flutterfly |
+| Ruby                 | DriftingRuby |
+| TypeScript           | Hitesh Choudhary |
