@@ -1,0 +1,86 @@
+{% load cms_tag group_tags static has_group %}
+{% with request|software as software %}
+
+<!-- Top Navbar -->
+<nav class="custom-top-navbar close-top">
+    <div class="custom-top-navbar-content">
+        <div class="custom-top-navbar-logo">
+            <span class="custom-site-name">ONE DPHE</span>
+        </div>
+        <div class="custom-top-navbar-search">
+            <input type="text" placeholder="Search..." />
+        </div>
+        <div class="custom-top-navbar-right">
+            <div class="custom-user-notification">
+                <i class="fa-solid fa-bell"></i>
+                <div class="notification-dropdown">
+                    <ul>
+                        <li>Notification</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="custom-user-profile">
+                <i class="fas fa-user"></i>
+                <div class="user-profile-dropdown">
+                    <ul>
+                        <li><a href="#">Change Password</a></li>
+                        <li><a href="#">Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</nav>
+{% endwith %}
+
+<!-- JavaScript for Sidebar Functionality -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    const body = document.querySelector('body'),
+        sidebar = body.querySelector('#navbar-v2-sidebar'),
+        topNavbar = body.querySelector('.custom-top-navbar'),
+        toggle = body.querySelector(".toggle"),
+        searchBtn = body.querySelector(".search-box"),
+        modeSwitch = body.querySelector(".toggle-switch"),
+        modeText = body.querySelector(".mode-text");
+
+    toggle.addEventListener("click", () => {
+        sidebar.classList.toggle("close");
+        topNavbar.classList.toggle("close-top")
+    });
+    searchBtn.addEventListener("click", () => {
+        sidebar.classList.remove("close");
+        topNavbar.classList.remove("close-top");
+    });
+    modeSwitch.addEventListener("click", () => {
+        body.classList.toggle("dark");
+        if (body.classList.contains("dark")) {
+            modeText.innerText = "Light mode";
+        } else {
+            modeText.innerText = "Dark mode";
+        }
+    });
+
+    $(document).ready(function () {
+        $(".custom-user-profile").click(function () {
+            $(".user-profile-dropdown").toggle();
+        });
+
+        $(".custom-user-notification").click(function () {
+            $(".notification-dropdown").toggle();
+        });
+
+        $(document).click(function (event) {
+            if (!$(event.target).closest(".custom-user-profile").length) {
+                $(".user-profile-dropdown").hide();
+            }
+        });
+
+        $(document).click(function (event) {
+            if (!$(event.target).closest(".custom-user-notification").length) {
+                $(".notification-dropdown").hide();
+            }
+        });
+    });
+</script>
