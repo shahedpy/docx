@@ -1,5 +1,4 @@
 # Docx
-
-- [Frontend]()
-- [Backend]()
-- [Server-Side]()
+- [Frontend](frontend/)
+- [Backend](backend/)
+- [Server-Side](server-side/)
