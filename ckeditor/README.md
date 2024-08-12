@@ -1,4 +1,12 @@
 ```python
+CKEDITOR_CONFIGS = {
+    'default': {
+        'toolbar': 'full',
+        'extraPlugins': 'justify',
+    },
+}
+```
+```python
 CKEDITOR_5_CONFIGS = {
     'default': {
         'language': 'en',
