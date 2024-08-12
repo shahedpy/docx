@@ -29,6 +29,10 @@ ng generate component Home
 ```
 ng generate component Header --inline-template
 ```
+or
+```
+ng g c home
+```
 
 ## Generate service
 ```
