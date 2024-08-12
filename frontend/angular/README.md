@@ -34,3 +34,7 @@ ng generate component Header --inline-template
 ```
 ng generate service services/RESTAPIService
 ```
+or
+```
+ng g s services/auth
+```
