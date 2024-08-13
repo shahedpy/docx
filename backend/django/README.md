@@ -1,7 +1,8 @@
 # django
 
-- [Learning](learning/README.md)
-- [Commands](commands/README.md)
+## Topics
+- Template Tags
+- Custom Template Tags
 
 ## Tools
 ### Deployment
