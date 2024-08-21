@@ -200,6 +200,21 @@ Host github.com
 Host *
     AddKeysToAgent yes
 ```
+```
+# Project 1
+Host github-project1
+    HostName github.com
+    User git
+    IdentityFile ~/.ssh/id_rsa_project1
+
+# Project 2
+Host github-project2
+    HostName github.com
+    User git
+    IdentityFile ~/.ssh/id_rsa_project2
+```
+
+
 ### Put server's `ssh` key to project's repository in github  
 ### Change `/opt` directory permission
 ```bash
