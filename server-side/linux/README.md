@@ -185,6 +185,7 @@ mkdir [project_name]
 ```
 
 ### Generate server `ssh` keys
+#### RSA (Rivest–Shamir–Adleman)
 ```bash
 ssh-keygen -t rsa -b 4096 -f ~/.ssh/id_rsa_[project_name]
 ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519_[project_name]
