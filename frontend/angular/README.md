@@ -42,3 +42,8 @@ or
 ```
 ng g s services/auth
 ```
+
+## Test
+```
+ng test
+```
