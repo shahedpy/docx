@@ -43,6 +43,10 @@ or
 ```
 ng generate component Header --inline-template
 ```
+or
+```
+ng g c student/create --module=student
+```
 
 
 ## Generate service
