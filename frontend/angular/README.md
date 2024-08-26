@@ -32,18 +32,18 @@ ng g m student --routing
 ```
 
 ## Generate component
-
 ```
 ng generate component Home
 ```
 or
 ```
-ng generate component Header --inline-template
+ng g c home
 ```
 or
 ```
-ng g c home
+ng generate component Header --inline-template
 ```
+
 
 ## Generate service
 ```
