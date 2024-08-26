@@ -21,15 +21,22 @@ ng new <project_name>
 ```
 ng serve --open
 ```
+
 ## Generate module
-```
+```angular
 ng generate module student
 ```
+or
+```
+ng g m student --routing
+```
+
 ## Generate component
 
 ```
 ng generate component Home
 ```
+or
 ```
 ng generate component Header --inline-template
 ```
