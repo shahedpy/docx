@@ -21,7 +21,11 @@ ng new <project_name>
 ```
 ng serve --open
 ```
-## Generate componet
+## Generate module
+```
+ng generate module student
+```
+## Generate component
 
 ```
 ng generate component Home
