@@ -5,3 +5,5 @@
 - google_fonts
 - carousel_slider
 - toggle_switch
+- flutter_slidable
+  
