@@ -4,3 +4,4 @@
 - cached_network_image
 - google_fonts
 - carousel_slider
+- toggle_switch
