@@ -44,3 +44,7 @@ The purpose of a function is to create it once and call it multiple times when n
 | Dart                 | Flutterfly |
 | Ruby                 | DriftingRuby |
 | TypeScript           | Hitesh Choudhary |
+
+
+## Pseudocode
+Pseudocode is not specific to one programming language
