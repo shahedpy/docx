@@ -324,3 +324,12 @@ sudo certbot --nginx
     sudo dnf install htop -y
     htop
 </details>
+
+
+
+
+-----------------------------------------------------------
+## Mount without uuid
+```
+sudo mount -o nouuid  /dev/nvme3n1p2 /mnt/storage3
+```
