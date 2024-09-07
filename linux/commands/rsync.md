@@ -5,6 +5,10 @@ To copy a Linux server's entire directory to a local machine, we can use the `rs
 ```bash
 rsync -avz --update username@remote_server_ip:/path/to/source/media/ /path/to/destination/media/
 ```
+```bash
+rsync -avz --ignore-existing username@remote_server_ip:/path/to/source/media/ /path/to/destination/media/
+```
+
 ## Explanation of the options used:
 - `-a`: Archive mode, which preserves permissions, ownership, timestamps, and recursive copying.  
 - `-v`: Verbose mode, shows the files being copied.  
