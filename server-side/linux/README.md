@@ -228,12 +228,9 @@ Host github-project2
     IdentityFile ~/.ssh/id_rsa_project2
 ```
 
-
-### Put server's `ssh` key to project's repository in github  
 ### Change `/opt` directory permission
 ```bash
-sudo chown -R nginx:nginx /opt
-sudo chmod 777 /opt
+sudo chown -R nginx:nginx /opt && sudo chmod 777 /opt
 ```
 ## Setup Project
 ### Clone the project's `release` branch in `/opt` directory, rename the directory, install `venv` and install requirements in venv
