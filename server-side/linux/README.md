@@ -159,7 +159,9 @@ sudo systemctl restart postgresql-15
 
 ### Install `python 3.8`
 ```bash
-cd /tmp/ && wget https://www.python.org/ftp/python/3.8.15/Python-3.8.15.tgz && tar xzf Python-3.8.15.tgz && cd Python-3.8.15 && ./configure --enable-optimizations && make && sudo make altinstall && python3.8 --version
+cd /tmp/ && wget https://www.python.org/ftp/python/3.8.15/Python-3.8.15.tgz &&
+tar xzf Python-3.8.15.tgz && cd Python-3.8.15 && ./configure --enable-optimizations &&
+make && sudo make altinstall && python3.8 --version
 ```
 
 ### Change owner and permission of opt directory
