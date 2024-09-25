@@ -173,8 +173,7 @@ sudo chmod -R 777 /opt
 
 ### Create `backups` and `scripts` folders
 ```
-mkdir backups
-mkdir scripts
+cd /opt && mkdir backups && mkdir scripts
 ```
 
 
