@@ -181,11 +181,6 @@ cd /opt && mkdir backups && mkdir scripts
 sudo nano .ssh/authorized_keys
 ```
 
-### Create a folder in `ssh` directory
-```bash
-mkdir [project_name]
-```
-
 ### Generate server `ssh` keys
 #### RSA (Rivest–Shamir–Adleman)
 ```bash
