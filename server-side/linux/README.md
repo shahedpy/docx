@@ -172,7 +172,7 @@ sudo chown ec2-user:nginx /opt && sudo chmod -R 777 /opt
 
 ### Create `backups` and `scripts` folders
 ```
-cd /opt && mkdir backups && mkdir scripts
+mkdir /opt/backups && mkdir /opt/scripts
 ```
 
 
