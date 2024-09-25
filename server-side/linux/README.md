@@ -165,9 +165,9 @@ tar xzf Python-3.8.15.tgz && cd Python-3.8.15 && ./configure --enable-optimizati
 make && sudo make altinstall && python3.8 --version
 ```
 
-### Change owner and permission of opt directory
+### Change owner and permission of `opt` directory
 ```bash
-sudo chown ec2-user:nginx /opt && sudo chmod -R 777 /opt
+sudo chown -R ec2-user:nginx /opt && sudo chmod -R 777 /opt
 ```
 
 ### Create `backups` and `scripts` folders
@@ -218,10 +218,6 @@ Host github-project2
     IdentityFile ~/.ssh/id_rsa_project2
 ```
 
-### Change `/opt` directory permission
-```bash
-sudo chown -R nginx:nginx /opt && sudo chmod 777 /opt
-```
 ## Setup Project
 ### Clone the project's `release` branch in `/opt` directory, rename the directory, install `venv` and install requirements in venv
 ```bash
