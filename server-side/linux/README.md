@@ -156,7 +156,7 @@ ALTER USER postgres WITH PASSWORD '<new-password>';
 sudo -u postgres psql
 CREATE USER tigerpark WITH PASSWORD 'your_password';
 ALTER USER tigerpark WITH SUPERUSER CREATEDB CREATEROLE;
-CREATE DATABASE [db_name]
+CREATE DATABASE [db_name];
 ALTER DATABASE [db_name] OWNER TO tigerpark;
 ```
 
