@@ -143,7 +143,7 @@ ALTER USER postgres WITH PASSWORD '<new-password>';
 ---------------------------
 sudo -u postgres psql
 CREATE USER tigerpark WITH PASSWORD 'your_password';
-ALTER USER tigerpark WITH CREATEDB SUPERUSER CREATEROLE;
+ALTER USER tigerpark WITH SUPERUSER CREATEDB CREATEROLE;
 ```
 
 ### Install `PostGIS`
