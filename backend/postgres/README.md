@@ -1,7 +1,10 @@
-# PSQL
+# Postgres
 
 
 ## Access server's postgres database
+```bash
+sudo -u postgres psql
+```
 ```bash
 psql -U postgres -h localhost
 ```
