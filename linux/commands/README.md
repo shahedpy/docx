@@ -169,36 +169,6 @@ scp user@remote-ip:/path/to/remote/file.psql /path/to/local/directory
 scp -r user@remote-ip:/path/to/remote/directory /path/to/local/directory
 ```
 
-## Access server's postgres database
-```bash
-psql -U postgres -h localhost
-```
-
-## Change postgres password
-```bash
-ALTER USER postgres WITH PASSWORD 'new_password';
-```
-
-## View all databasee
-```bash
-\l
-```
-
-## Create database
-```bash
-CREATE DATABASE [database-name];
-```
-
-## Delete database
-```bash
-DROP DATABASE [database-name];
-```
-
-## Quit database
-```bash
-\q
-```
-
 ## Copy file one folder to another folder
 ```bash
 cp [source-file-location] [destination-file-location]
