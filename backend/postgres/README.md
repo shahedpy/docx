@@ -1,8 +1,11 @@
 # Postgres
 
-## Enter
-```
+## Access server's postgres database
+```bash
 sudo -u postgres psql
+```
+```bash
+psql -U postgres -h localhost
 ```
 ## Exit
 ```
@@ -53,14 +56,6 @@ psql <db_name> -c "GRANT ALL ON ALL SEQUENCES IN SCHEMA public to <user>;"
 ```
 ```
 psql <db_name> -c "GRANT ALL ON ALL FUNCTIONS IN SCHEMA public to <user>;"
-```
-
-## Access server's postgres database
-```bash
-sudo -u postgres psql
-```
-```bash
-psql -U postgres -h localhost
 ```
 
 ## Change postgres password
