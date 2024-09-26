@@ -1,5 +1,31 @@
 # PSQL
 
+
+## Access server's postgres database
+```bash
+psql -U postgres -h localhost
+```
+
+## Change postgres password
+```bash
+ALTER USER postgres WITH PASSWORD 'new_password';
+```
+
+## Create database
+```bash
+CREATE DATABASE [database-name];
+```
+
+## Delete database
+```bash
+DROP DATABASE [database-name];
+```
+
+## Quit database
+```bash
+\q
+```
+
 ## List of database
 ```psql
 \l
