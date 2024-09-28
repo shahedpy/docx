@@ -57,3 +57,11 @@ export CPLUS_INCLUDE_PATH=/usr/include/gdal
 export C_INCLUDE_PATH=/usr/include/gdal
 pip install GDAL
 ```
+
+
+
+## ZIP
+```bash
+sudo apt install libarchive-tools
+bsdtar -acvf BKSP_media_2024_09_28.zip 2024_09_28
+```
