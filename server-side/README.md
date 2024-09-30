@@ -1,3 +1,3 @@
 # Server Side
 - [Setup](setup/)
-- [Cornjob](cornjob/)
+- [Cronjob](cronjob/)
