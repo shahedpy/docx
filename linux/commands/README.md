@@ -300,3 +300,18 @@ rpm -qa | grep gdal
 ```
 sudo dd bs=4M if=[iso file path] of=[usb path] status=progress oflag=sync
 ```
+
+## View folder size:
+Use the following command to get the size of a folder and its contents:
+```bash
+du -sh /path/to/folder
+```
+-`s`: Summarizes the total size.
+-`h`: Shows sizes in a human-readable format (e.g., KB, MB, GB).
+
+## View size of each subfolder:
+If you want to see the sizes of the subdirectories within the folder, you can omit the -s option:
+```bash
+du -h /path/to/folder
+```
+These commands will give you a clear understanding of the folder sizes.
