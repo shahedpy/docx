@@ -2,14 +2,61 @@
 
 ## Topics
 - Template Tags
+  - Built-in template tags: `{% url %}`, `{% if %}`, `{% block %}`, `{% for %}`, etc.
+  - Using filters like `|date`, `|default`, `|length`.
 - Custom Template Tags
+  - Creating reusable template logic with {% custom_tag %}.
+  - Using template filters (e.g., unit_converter.py as in your case).
+  - Loading custom template tags using {% load custom_tags %}.
 
 ## Tools
-### Deployment
-https://circumeo.io/
+- Deployment
+  - [https://circumeo.io/](Circumeo): Simplifies containerized deployments.
+- Alternative tools:
+  - **Heroku** (PaaS for Django projects)
+  - **uWSGI** + **Nginx**
+  - **Docker** + **Docker Compose**
 
 ## Features
-- Password Reset (Email)
-- Password Reset (OTP)
-- PWA
-- Multi Language
+- **Password Reset (Email)**
+  - Send reset links via email.
+  - Use Django’s built-in PasswordResetView.
+
+- **Password Reset (OTP)**
+  - Implement OTP-based reset via SMS/Email.
+  - Use Django OTP libraries like django-otp.
+- **Progressive Web App (PWA)**
+  - Add service workers for offline functionality.
+  - Use django-pwa or build custom implementations.
+- Multi-Language
+  - Use Django’s built-in internationalization (I18N) system.
+  - Add gettext translations and LOCALE_PATHS.
+
+## Additional Features
+- **API Development**
+  - Use Django REST Framework (DRF) to create RESTful APIs.
+  - Implement authentication (JWT, OAuth2).
+- **Role-based Permissions**
+  - Leverage Django's Group and Permission models for fine-grained access control.
+
+- **Caching and Optimization**
+  - Implement Redis or Memcached caching strategies.
+  - Optimize queries with Django’s ORM (e.g., .select_related()).
+
+- **Asynchronous Tasks**
+  - Use Celery with Redis to handle background tasks (e.g., email notifications).
+
+- **File Storage**
+  - Integrate AWS S3 or Google Cloud Storage for media/static files.
+
+- **Search Functionality**
+  - Use Elasticsearch or Django-Haystack for advanced search.
+
+- **Monitoring and Error Tracking**
+  - Implement Sentry for real-time error tracking.
+  - Use Prometheus + Grafana for performance monitoring.
+
+- **Testing and CI/CD**
+  - Write unit tests using Django’s TestCase.
+  - Use tools like GitHub Actions or CircleCI for automated CI/CD.
+ 
