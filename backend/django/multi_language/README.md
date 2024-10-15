@@ -7,28 +7,9 @@ First, you need to install `gettext` on your machine. This is required for gener
 sudo apt-get install gettext
 ```
 
-## Step 2: Create a Django Project
-Start by creating a new Django project.
-```bash
-django-admin startproject <ProjectName>
-```
-
-## Step 3: Create a Django App
-Inside your project, create a new app.
-```bash
-python manage.py startapp <AppName>
-```
-
 ## Step 4: Configure Settings for Multilanguage Support
 Open the `settings.py` file and configure the following settings to enable language support.  
 
-1. Register your app: Add your app to the `INSTALLED_APPS` list.
-```python
-INSTALLED_APPS = [
-    # Other installed apps
-    '<AppName>',
-]
-```
 2. Configure Locale Paths: Set the `LOCALE_PATHS` to specify where Django will look for translation files.
 import os
 ```python
@@ -114,6 +95,12 @@ To add the actual translation strings for each supported language, use the makem
 ```bash
 django-admin makemessages -l en
 django-admin makemessages -l bn
+```
+
+do this if not work
+```bash
+django-admin makemessages -l en --ignore "venv/*"
+django-admin makemessages -l bn --ignore "venv/*"
 ```
 
 After running the above commands, you'll see .po files in the locale directory for each language. Open them and provide the translations.
