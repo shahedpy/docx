@@ -9,7 +9,7 @@
   - Loading custom template tags using {% load custom_tags %}.
 ## Tools
 - **Deployment**
-  - [https://circumeo.io/](Circumeo): Simplifies containerized deployments.
+  - [Circumeo](https://circumeo.io/): Simplifies containerized deployments.
 - **Alternative tools:**
   - **Heroku** (PaaS for Django projects)
   - **uWSGI** + **Nginx**
