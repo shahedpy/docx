@@ -111,9 +111,4 @@ Once you have added translations, compile the .po files into .mo files, which Dj
 ```bash
 django-admin compilemessages
 ```
-## Step 10: Run the Django Development Server
-Finally, start your Django development server to test your multilingual application.
-```bash
-python manage.py runserver
-```
 Now, you should be able to see the content in different languages by switching between them in your URLs (e.g., /en/ or /bn/).
