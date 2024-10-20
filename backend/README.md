@@ -32,4 +32,4 @@
 ### Methods:
 - **Sessions/Cookies:** Store session data on the server or client.
 - **JWT (JSON Web Tokens)** 
-- **OAuth:**
+- **OAuth:** Protocol for authorization (e.g., social login)
