@@ -19,7 +19,7 @@
 
 **CRUD Operations:** Create, Read, Update, Delete -- basic database interactions.
 
-### 3. APIS
+## 3. APIS
 **Purpose:** Enable communication between the server and client or between different services.
 ### Types:
 - **REST (REpresentational State Transfer):** Uses HTTP methods (GET, POST, PUT, PATCH, DELETE) and urls.
