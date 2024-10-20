@@ -32,12 +32,5 @@
 - **OAuth:** Protocol for authorization (e.g., social login)
 
 ## 5. WEB SERVERS
-**Purpose:** 
+**Purpose:** Serve web pages
 
-```json
-"my_array": [
-  {"name": "shahed"},
-  {"name": "hridoy"},
-  {"name": "test"},
-]
-```
