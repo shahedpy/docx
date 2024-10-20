@@ -12,3 +12,16 @@
 ## 3. Elements and Tags
 - Tags are used to create elements, which define the structure and content of the webpage. Tags are usually in pairs: an opening tag **(&lt;tag&gt;)** and a closing tag **(&lt;/tag&gt;)**.
 - Self-closing tags **(e.g., &lt;img /&gt;, &lt;br /&gt;)** do not require a closing tag.
+
+## 4. Common HTML Tags
+h1 to h6  
+p  
+a  
+img  
+ul and ol  
+...
+
+## 5. Attributes
+## 6. Forms
+## 7. Semantic HTML
+## 8. HTML5 New Features
