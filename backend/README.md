@@ -35,7 +35,7 @@
 **Purpose:** 
 
 ```json
-my_array: [
+'my_array': [
 {"name": "shahed"},
 {"name": "hridoy"},
 {"name": "test"},
