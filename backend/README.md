@@ -1,7 +1,4 @@
 # Backend
-- [django](django/)
-
-
 
 ## 1. SERVER-SIDE LANGUAGES
 **Purpose:** Handle the logic, data processing, and server operation of web applications.
@@ -33,3 +30,6 @@
 - **Sessions/Cookies:** Store session data on the server or client.
 - **JWT (JSON Web Tokens)** 
 - **OAuth:** Protocol for authorization (e.g., social login)
+
+## 5. WEB SERVERS
+**Purpose:** 
