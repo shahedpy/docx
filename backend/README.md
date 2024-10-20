@@ -12,4 +12,10 @@
 - **Java:** Robust, used for enterprise-level application with framework like spring.
 
 ## DATABASES
-**Purpose:** Store 
+**Purpose:** Store, retrive, and manage data for web applications.
+### Types:
+- **SQL (Relational):** Structured data with relations (e.g., MySQL, PostgreSQL, SQL Server).
+- **NoSQL (Non-relational):** Flexible schema for unstructured data (e.g., MongoDB, Cassandra).
+
+**CRUD Operations:** Create, Read, Update, Delete -- basic database interactions.
+
