@@ -26,3 +26,10 @@
 - **GraphQL:** A query language for APIs that allows clients to request specific data.
 - **SOAP (Simple Object Access Protocol):** Protocol for exchnaging structured information in web services.
 
+## 4. AUTHENTICATION & AUTHORIZATION
+**Authentication:** Verifies the identity of a user ()
+**Authorization:** 
+### Methods:
+- **Sessions/Cookies:** Store session data on the server or client.
+- **JWT (JSON Web Tokens)** 
+- **OAuth:**
