@@ -32,5 +32,15 @@
 - **OAuth:** Protocol for authorization (e.g., social login)
 
 ## 5. WEB SERVERS
-**Purpose:** Serve web pages
+**Purpose:** Serve web pages and handle client requests.
+### Popular Servers:
+- **Apache:** Open-source, widely used for support with PHP.
+- **Nginx:** High-performance server, often used as a reverse proxy.
+- **Node.js:** Built-in server capabilities with the HTTP module.
+
+## 6. MIDDLEWARE
+**Purpose:** Process requests and responses before reaching the server or client.
+### Examples:
+- **Express.js Middleware:** Handles tasks like logging, authentication, and error handling.
+- **Middleware in Django:** Processes requests and responses, enabling security and session management.
 
