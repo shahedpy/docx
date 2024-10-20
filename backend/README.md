@@ -44,3 +44,13 @@
 - **Express.js Middleware:** Handles tasks like logging, authentication, and error handling.
 - **Middleware in Django:** Processes requests and responses, enabling security and session management.
 
+## 7. VERSION CONTROL
+- **Git:** Track changes, collaborate on code, and manage versions **(git init, git branch, git merge).**
+- **Branching:** Work on features/bug fixes without affecting the main codebase.
+
+## 8. DEPLOYMENT
+**Purpose:** Make applications available to users.
+### Tools:
+- **Containers:** Package applications and dependencies (e.g., Docker).
+- **CI/CD Pipelines:** Automate testing, integration, and deployment (e.g., Jenkins, GitHub Actions).
+- **Cloud Services:** Host applications on cloud platforms (e.g., AWS, Azure, Google Cloud)
