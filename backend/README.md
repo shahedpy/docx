@@ -3,7 +3,7 @@
 
 
 
-## SERVER-SIDE LANGUAGES
+## 1. SERVER-SIDE LANGUAGES
 **Purpose:** Handle the logic, data processing, and server operation of web applications.
 ### Popular Languages:
 - **PHP:** Easy to learn, widely used for web development with framework like Laravel.
@@ -11,7 +11,7 @@
 - **Python:** Versatile language, popular with framework like Django and Flask.
 - **Java:** Robust, used for enterprise-level application with framework like spring.
 
-## DATABASES
+## 2. DATABASES
 **Purpose:** Store, retrive, and manage data for web applications.
 ### Types:
 - **SQL (Relational):** Structured data with relations (e.g., MySQL, PostgreSQL, SQL Server).
