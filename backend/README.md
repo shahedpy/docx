@@ -27,7 +27,7 @@
 - **SOAP (Simple Object Access Protocol):** Protocol for exchnaging structured information in web services.
 
 ## 4. AUTHENTICATION & AUTHORIZATION
-**Authentication:** Verifies the identity of a user (e.g., login systems).
+**Authentication:** Verifies the identity of a user (e.g., login systems).  
 **Authorization:** Determines user permissions (e.g., access control).
 ### Methods:
 - **Sessions/Cookies:** Store session data on the server or client.
