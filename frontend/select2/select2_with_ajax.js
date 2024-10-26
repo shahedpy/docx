@@ -1,4 +1,3 @@
-```js
 $("#profiles-thread").select2({
     minimumInputLength: 2,
     tags: [],
@@ -25,4 +24,3 @@ $("#profiles-thread").select2({
         }
     }
 });
-```
