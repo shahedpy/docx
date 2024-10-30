@@ -2,7 +2,7 @@
 ## auth
 
 ```shell
-python manage.py changepassword
+python manage.py changepassword <username>
 ```
 ```shell
 python manage.py createsuperuser
