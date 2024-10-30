@@ -1,7 +1,7 @@
 <i class="fab fa-github"></i>
 # Django Management Commands Documentation
 This guide provides an overview of commonly used Django management commands, organized by functionality. Use these commands to perform administrative tasks such as managing users, running migrations, and testing your application.
-***
+---
 ## 1. Authentication and User Management
 Commands related to user management, including creating superusers and changing passwords.
 - Create Superuser:
