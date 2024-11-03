@@ -5,3 +5,27 @@
 - Angular
 - Android
 - Flutter
+
+## Practice Project
+- ReactJS
+  - Shopping Cart
+  - Recipe App
+  - Music Player
+  - Blog App
+  - Social Media
+- JavaScript
+  - To-Do App
+  - Weather App
+  - Calculator
+  - Quiz App
+  - Memory Game
+- Angular
+  - Budget Planner
+  - Store App
+  - Sports News
+  - Hospital App
+- VueJS
+  - Link Shortener
+  - Weight Tracking
+  - Checkout Form
+  - News Website
