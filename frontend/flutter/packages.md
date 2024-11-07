@@ -1,9 +1,9 @@
 # Flutter Packages
-- share_plus
-- get
 - cached_network_image
-- google_fonts
 - carousel_slider
-- toggle_switch
+- cupertino_icons
 - flutter_slidable
-  
+- get
+- google_fonts
+- share_plus
+- toggle_switch
