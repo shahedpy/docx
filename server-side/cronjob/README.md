@@ -52,15 +52,15 @@ This will open the default text editor with the user's crontab file. Each line i
 ## 3. Syntax and Format:
 A cron job follows a specific syntax:
 ```bash
-+------------- Minute (0 - 59)
-| +----------- Hour (0 - 23)
-| | +--------- Day of the month (1 - 31)
-| | | +------- Month (1 - 12)
-| | | | +----- Day of the week (0 - 7) (Sunday is 0 or 7)
-| | | | |
-- - - - -
-* * * * * command_to_run
-0 8 * * * /opt/backup_scripts/db_backup_script.sh
+# +------------- Minute (0 - 59)
+# | +----------- Hour (0 - 23)
+# | | +--------- Day of the month (1 - 31)
+# | | | +------- Month (1 - 12)
+# | | | | +----- Day of the week (0 - 7) (Sunday is 0 or 7)
+# | | | | |
+# - - - - -
+# * * * * * command_to_run
+# 0 8 * * * /opt/backup_scripts/db_backup_script.sh
 ```
 Each asterisk (*) represents a wildcard, meaning every possible value for that field.
 
