@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+    <head>
+    </head>
+    <body>
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+        <script>
+
+        async function convertJsonToExcel(apiUrl) {
+            try {
+                const response = await fetch(apiUrl);
+                const jsonData = await response.json();
+
+                const worksheet = XLSX.utils.json_to_sheet(jsonData);
+
+                const workbook = XLSX.utils.book_new();
+                XLSX.utils.book_append_sheet(workbook, worksheet, "Sheet1");
+
+                XLSX.writeFile(workbook, "data.xlsx");
+            } catch (error) {
+                console.error("Error converting JSON to Excel:", error);
+            }
+        }
+
+        $(document).ready(function() {
+            alert("Click OK to download the Excel file");
+            const apiUrl = "https://jsonplaceholder.typicode.com/posts";
+            convertJsonToExcel(apiUrl);
+        });
+        </script>
+    </body>
+</html>
