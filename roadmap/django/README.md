@@ -14,5 +14,23 @@ Before starting with Django, it's crucial to have a solid foundation in the foll
   - Understand database management systems (DBMS) like PostgreSQL, MySQL, or SQLite.
 -------------------
 ## Django Roadmap
-- Introduction
-- Venv
+1. Introduction to Django
+  - What is Django?
+  - Features of Django (e.g., DRY principle, MTV architecture).
+  - Installing Django using pip.
+2. Setting Up the Environment
+  - Create a virtual environment using `venv`:
+  ```shell
+  python -m venv myenv
+  source myenv/bin/activate  # On Windows: myenv\Scripts\activate
+  ```
+  - Install Django in the virtual environment:
+  ```shell
+  pip install django
+  ```
+3. Creating Your First Django Project
+   - Create a new project:
+   ```shell
+   django-admin startproject myproject
+   ```
+   
