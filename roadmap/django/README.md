@@ -29,7 +29,7 @@ Before starting with Django, it's crucial to have a solid foundation in the foll
   pip install django
   ```
 3. Creating Your First Django Project
-   - Create a new project:
+  - Create a new project:
    ```shell
    django-admin startproject myproject
    ```
