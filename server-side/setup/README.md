@@ -169,7 +169,7 @@ make && sudo make altinstall && python3.8 --version
 
 ### Change owner and permission of `opt` directory
 ```bash
-sudo chown -R ec2-user:nginx /opt && sudo chmod -R 777 /opt && sudo chmod g+s /opt
+sudo chown -R ec2-user:nginx /opt && sudo chmod -R 777 /opt && sudo chmod g+s /opt && sudo chmod g+rw /opt
 ```
 
 ### Create `backups` and `scripts` folders
