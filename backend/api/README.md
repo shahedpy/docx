@@ -41,3 +41,47 @@ APIs typically work over the web using HTTP/HTTPs protocols. They use endpoints,
 - Error Handling
 - Resource Baed URI
 
+# API Security
+- SSL/TSL Encryption
+- Input Validation
+- Rate Limiting
+- Trottling
+- Access Control (Roles & Permission)
+- API Whitelistening
+- CSRF (Cross-Site Request Forgery) Protection
+
+## API Testing
+- Unit Testing
+- Security Testing
+- Integration Testing
+- Contract Testing
+- Performance Testing
+- Mocking & Stubmling
+- Load Testing
+
+## API Documentation
+- Open API (Swagger)
+- API Blueprint
+- RAML
+- Postman Collections
+- Async API
+- Readme.io
+- Stoplight
+
+## API Versioning
+- URI Versioning
+- Header
+- Query Parameter
+- Content Negotiation
+- Backward Compability
+- Deprecation Strategy
+- Semantic Version (Major/Minor/Patch)
+
+## Tools & Frameworks
+- Postman
+- Apigee
+- Swagger (openAPI)
+- AWS API Gateway
+- Insomnia
+- Express.js
+- RAML (Restful API Modeling Language)
