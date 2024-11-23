@@ -21,3 +21,8 @@ lib/
 │
 └── main.dart
 ```
+
+## Add GetX package
+```
+flutter pub add get
+```
