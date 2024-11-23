@@ -4,7 +4,13 @@
 `API` stands for `Application Programming Interface`. It is a set of rules and protocoles that allows one piece of software to interact with another. APIs define the methods and data formats that applications can use to communicate with each other. This enables different systems to exchange information and functionalities seamlessly.
 
 ## How APIs Work?
-APIs typically work over the web using HTTP/HTTPs protocols. They use endpoints, which are specific URLs, to provide access to certain functionalities or data. When a client (such as a web browser or a mobile app) sends a request to
+APIs function as a communication layer between clients (such as web browsers, mobile apps, or other applications) and servers. Here’s how it typically works:
+
+1. **Client Request:** The client sends an HTTP/HTTPS request to an API endpoint, usually via a URL.
+2. **Server Processing:** The server processes the request, performing actions like fetching data, updating records, or performing calculations.
+3. **Response:** The server sends back a structured response, often in JSON or XML format, containing the requested data or status of the operation.
+APIs follow specific protocols, such as REST, SOAP, or GraphQL, to define how data should be exchanged.
+
 
 ## Types of APIs
 - REST (Representational)
