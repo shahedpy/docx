@@ -1,6 +1,7 @@
 # Flutter Project File Structure
 
 ## File Structure Overview
+```
 lib/
 │
 ├── common/
@@ -19,3 +20,4 @@ lib/
 │   └── <state management and business logic>
 │
 └── main.dart
+```
