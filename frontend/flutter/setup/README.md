@@ -5,7 +5,11 @@
 lib/
 │
 ├── common/
-│   └── <utility files, constants, themes, etc.>
+│   └── localization/
+│       ├── app_text.dart
+│       ├── bn_bd.dart
+│       ├── en_us.dart
+│       └── language.dart
 │
 ├── router/
 │   └── <navigation and routing logic>
@@ -25,4 +29,9 @@ lib/
 ## Add GetX package
 ```
 flutter pub add get
+```
+
+common/localization/language.dart
+```dart
+
 ```
