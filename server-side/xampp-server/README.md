@@ -28,10 +28,7 @@ Step 7: Give permission to the folder created
 ```bash
 sudo chown -R $USER:$USER mysite
 ```
-open directory in vs code
-```bash
-code .
-```
+
 Run Control Panel
 ```bash
 sudo /opt/lampp/manager-linux-x64.run
