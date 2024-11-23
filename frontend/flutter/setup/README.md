@@ -31,7 +31,35 @@ lib/
 flutter pub add get
 ```
 
+common/localization/app_text.dart
+```dart
+```
+
+common/localization/bn_bd.dart
+```dart
+Map<String, String> bnBD = {
+  "welcome": "স্বাগতম"
+};
+```
+
+common/localization/en_us.dart
+```dart
+Map<String, String> enUS = {
+  "welcome": "Welcome"
+};
+```
+
 common/localization/language.dart
 ```dart
+import 'package:get/get.dart';
+import 'bn_bd.dart';
+import 'en_us.dart';
 
+class Language extends Translations {
+  @override
+  Map<String, Map<String, String>> get keys => {
+        'en_US': enUS,
+        'bn_BD': bnBD,
+      };
+}
 ```
