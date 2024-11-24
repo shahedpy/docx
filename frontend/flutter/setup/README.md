@@ -104,6 +104,7 @@ class NayaApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
+      debugShowCheckedModeBanner: false,
       translations: Language(),
       locale: const Locale("en", "US"),
       fallbackLocale: const Locale("en", "US"),
