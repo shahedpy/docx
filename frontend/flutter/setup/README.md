@@ -25,7 +25,12 @@ lib/
 │   └── <data models and business logic>
 │
 ├── view/
-│   └── <UI components and screens>
+│   └── splash/
+│       ├── component/
+│       │   ├── splash_background.dart
+│       │   └── splash_background.dart
+│       │
+│       └── splash_view.dart
 │
 ├── view_model/
 │   └── <state management and business logic>
