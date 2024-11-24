@@ -26,12 +26,16 @@
 
 ## Level Wise
 ### Beginner Level
-- Todo List App:
-  This classic starter project lets you learn the basics of state management and interaction in React.
-- Weather App:
-  Make an app that uses an API to display the weather.
-- Calculator App:
-  Reinforce your understanding of state and props by building a basic calculator.
+- Personal Portfolio Website
+- Simple Todo List App
+- Weather App
+- Calculator App
+- Quote Generator
+- Blog
+- Photo Gallery
+- Memory Game
+- BMI Calculator
+- Countdown Timer
 - Flashcard Quiz App:
   Create an app that lets user study with digital falashcard.
 - Note-taking App:
@@ -40,6 +44,7 @@
   A simple counter application to understand state management and React Hooks.
 - Recipe Finder:
   Make an app that uses an API to find and display recipes.
+
 ### Intermediate Level
 - E-commerce Storefront:
   This will test your understatnding of components, state and props, as you'll need to manage products, shopping carts, and user sessions.
@@ -51,10 +56,16 @@
   You could introduce a backend with a database to store blog posts. Implement CRUD operations in this project.
 - Chat Application:
   Use web sockets for real-time communication between clients.
-- Music Player:
+- Music Player:  
   Design a music player application that play local music files or streams them from the internet.
-- Movie Finder:
+- Movie Finder:  
   Integrate with a movie database API, display data based on user queries, and provide movie details when a movie is clicked.
+- Chat Application
+- Expense Tracker
+- Blog CMS
+- Weather Dashboard
+- Portfolio Website with CMS
+- Tic Tac Toe Game
 ### Advanced Level
 - Social Network:
   A scaled-down version of a social media platform. Implement features like posts, likes comments, and real-time updates.
@@ -69,4 +80,25 @@
 - E-learning Platform:
   Create a platform where users can enroll in courses, watch lesons, and track their progress.
 - Fitness Tracker:
-  An app that lets users track their workouts, meals, and progress over time. Integrate with a database to save and load data.
+  An app that lets users track their workouts, meals, and progress over time.
+  Integrate with a database to save and load data.
+- Real Estate Listings
+- Stock Market Dashboard
+- Task Management System
+- Online Code Editor
+- E-learning Platform
+- Fitness Tracker
+- Job Board
+- Travel Planner
+- Interactive Map
+
+### Expert Level
+- Collaborative Code Editor
+- Cryptocurrency Exchange
+- AI-Powered Chatbot
+- Augmented Reality App
+- Music Recommendation System
+- Blockchain-based Voting System
+- Healthcare Management System
+- Virtual Classroom
+- IoT Dashboard
