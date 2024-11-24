@@ -87,23 +87,33 @@ main.dart
 ```dart
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:naya/common/core/binding.dart';
+import 'package:naya/route/app_page.dart';
+import 'package:naya/view/splash_view.dart';
 
+import 'common/helper/theme_helper.dart';
 import 'common/localization/language.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(const NayaApp());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class NayaApp extends StatelessWidget {
+  const NayaApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
       translations: Language(),
       locale: const Locale("en", "US"),
-      
+      fallbackLocale: const Locale("en", "US"),
+      initialBinding: Binding(),
+      getPages: AppPage.routes,
+      theme: ThemeHelper.lightTheme,
+      darkTheme: ThemeHelper.darkTheme,
+      home: const SplashView(),
     );
   }
 }
+
 ```
