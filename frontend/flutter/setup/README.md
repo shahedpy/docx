@@ -8,6 +8,9 @@ lib/
 │   ├── core/
 │   │   └── binding.dart
 │   │
+│   ├── helper/
+│   │   └── theme_helper.dart
+│   │
 │   └── localization/
 │       ├── app_text.dart
 │       ├── bn_bd.dart
