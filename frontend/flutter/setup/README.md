@@ -5,6 +5,9 @@
 lib/
 │
 ├── common/
+│   ├── core/
+│   │   └── binding.dart
+│   │
 │   └── localization/
 │       ├── app_text.dart
 │       ├── bn_bd.dart
