@@ -34,6 +34,19 @@ lib/
 flutter pub add get
 ```
 
+common/core/binding.dart
+```dart
+import 'package:get/get.dart';
+import 'package:naya/view_model/splash_view_model.dart';
+
+class Binding extends Bindings {
+  @override
+  void dependencies() {
+    Get.lazyPut(() => SplashViewModel());
+  }
+}
+```
+
 common/localization/app_text.dart
 ```dart
 ```
