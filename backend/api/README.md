@@ -103,3 +103,10 @@ APIs follow specific protocols, such as REST, SOAP, or GraphQL, to define how da
 3. Use sub-resources for relations
   - GET /cars/711/drivers/ # returns a list of drivers for car 711
   - GET /cars/711/drivers/4 # returns driver#4 for car 711
+4. Filtering
+  - GET /cars?color=red Returns a list of red cars
+5. Sorting
+  - Allow ascending and descending sorting over multiple fields.  
+    GET /cars?sort=-manufacturer,+model
+6. Version you API
+  - /blog/api/v1
