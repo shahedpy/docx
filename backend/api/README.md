@@ -91,3 +91,15 @@ APIs follow specific protocols, such as REST, SOAP, or GraphQL, to define how da
 - Insomnia
 - Express.js
 - RAML (Restful API Modeling Language)
+
+## Best Practice for better naming
+1. Do not use verbs
+  - GET ~~/getAllCars~~ /cars
+  - POST ~~/createNewCar~~ /cars
+  - DELETE ~~/deleteAllRedCars~~ /cars
+2. Use plural nouns
+  - car**s** instead of /car
+  - user**s** instead of /user
+3. Use sub-resources for relations
+  - GET /cars/711/drivers/ # returns a list of drivers for car 711
+  - GET /cars/711/drivers/4 # returns driver#4 for car 711
