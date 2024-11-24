@@ -9,6 +9,7 @@ lib/
 │   │   └── binding.dart
 │   │
 │   ├── helper/
+|   |   ├── get_storage_helper.dart
 │   │   └── theme_helper.dart
 │   │
 │   └── localization/
