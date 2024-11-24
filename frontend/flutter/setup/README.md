@@ -39,9 +39,9 @@ lib/
 └── main.dart
 ```
 
-## Add GetX package
+## Add GetX, GetStorage packages
 ```
-flutter pub add get
+flutter pub add get get_storage
 ```
 
 common/core/binding.dart
