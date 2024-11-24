@@ -15,7 +15,8 @@ lib/
 │       └── language.dart
 │
 ├── router/
-│   └── <navigation and routing logic>
+│   ├── app_page.dart
+│   └── app_route.dart
 │
 ├── model/
 │   └── <data models and business logic>
