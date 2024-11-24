@@ -51,6 +51,10 @@ class Binding extends Bindings {
 }
 ```
 
+common/core/theme_helper.dart
+```dart
+```
+
 common/localization/app_text.dart
 ```dart
 ```
@@ -83,6 +87,7 @@ class Language extends Translations {
       };
 }
 ```
+
 main.dart
 ```dart
 import 'package:flutter/material.dart';
