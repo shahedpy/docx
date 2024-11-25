@@ -302,12 +302,22 @@ sudo snap install --classic certbot
 sudo ln -s /snap/bin/certbot /usr/bin/certbot
 sudo certbot --nginx
 ```
+-----------------------------------------------------------
+Install bangla fonts
+
+
+
 
 <details>
     <summary>Reboot the system</summary>
 
     sudo reboot
 </details>
+
+
+
+
+
 
 <details>
     <summary>Monitor the memory</summary>
