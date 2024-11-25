@@ -2,6 +2,6 @@
 - HTML
 - CSS
 - JavaScript
-- Angular
+- [Angular](/angular)
 - Android
 - Flutter
