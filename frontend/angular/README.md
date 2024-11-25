@@ -24,7 +24,7 @@ ng serve --open
 
 ## Generate module
 ```angular
-ng generate module student
+ng generate module student --routing
 ```
 or
 ```
