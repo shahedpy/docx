@@ -41,7 +41,7 @@ fi
 
 # Upload the backup file to S3
 log "Uploading backup file to S3..."
-/usr/local/bin/aws s3 cp "$BACKUP_FILE" "s3://$S3_BUCKET/$S3_KEY" 2>> "$LOG_FILE"
+aws s3 cp "$BACKUP_FILE" "s3://$S3_BUCKET/$S3_KEY" 2>> "$LOG_FILE"
 
 if [ $? -eq 0 ]; then
   log "Backup file uploaded to S3 successfully."
