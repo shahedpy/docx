@@ -62,3 +62,8 @@ ng g s services/auth
 ```
 ng test
 ```
+
+## How to install bootstrap
+```
+npm install bootstrap
+```
