@@ -1,6 +1,8 @@
 # Docx
-- [Frontend](frontend/)
-- [Backend](backend/)
-- [Server-Side](server-side/)
-- [Linux](linux/)
-- [Programming](programming/)
+| Tech Area                   | Tools & Technologies |
+|-----------------------------|----------------------|
+| [Frontend](frontend/)       | |
+| [Backend](backend/)         | |
+| [Server-Side](server-side/) | |
+| [Linux](linux/)             | |
+| [Programming](programming/) | |
