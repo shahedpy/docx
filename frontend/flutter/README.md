@@ -53,6 +53,10 @@ flutter pub upgrade
 flutter analyze -d <DEVICE_ID>
 ```
 
+gen-l10n
+```bash
+flutter gen-l10n
+```
 
 
 
