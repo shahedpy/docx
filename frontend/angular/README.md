@@ -65,5 +65,5 @@ ng test
 
 ## How to install bootstrap
 ```
-npm install bootstrap
+npm install bootstrap bootstrap-icons
 ```
