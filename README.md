@@ -3,6 +3,5 @@
 |-----------------------------|----------------------|
 | [Frontend](frontend/)       | |
 | [Backend](backend/)         | |
-| [Server-Side](server-side/) | |
-| DevOps                      | [Linux](linux/) |
+| DevOps                      | [Server-Side](server-side/) [Linux](linux/) |
 | [Programming](programming/) | |
