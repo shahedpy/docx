@@ -1,7 +1,7 @@
 # Docx
 | Tech Area             | Tools & Technologies |
 |-----------------------|----------------------|
-| [Frontend](frontend/) | [<img src="https://skillicons.dev/icons?i=angular" height="40" />](/frontend/angular/) |
+| [Frontend](frontend/) | [<img src="https://skillicons.dev/icons?i=js" height="40" />](/frontend/javascript/) [<img src="https://skillicons.dev/icons?i=angular" height="40" />](/frontend/angular/) |
 | [Backend](backend/)   | |
 | Mobile                | [<img src="https://skillicons.dev/icons?i=flutter" height="40" />](/frontend/flutter/) |
 | DevOps                | [Server-Side](server-side/) [<img src="https://skillicons.dev/icons?i=linux" height="40" />](/linux) [Docker](/docker) |
