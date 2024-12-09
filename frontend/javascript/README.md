@@ -1,4 +1,5 @@
 # JavaScript
+
 ## Manipulating Arrays
 - map
 - filter
