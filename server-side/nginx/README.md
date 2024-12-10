@@ -38,4 +38,9 @@ server {
 }
 ```
 
+Monitor Access Logs
+```bash
+tail -f access.log
+```
+
 ![NGINX FLOW](nginx_flow.png)
