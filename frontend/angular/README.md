@@ -67,3 +67,8 @@ ng test
 ```
 npm install bootstrap bootstrap-icons
 ```
+
+## if in template
+```html
+<div *ngIf="condition">Content to display</div>
+```
