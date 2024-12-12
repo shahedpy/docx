@@ -94,10 +94,28 @@ class Language extends Translations {
 ```
 router/app_page.dart
 ```dart
+import '/view/splash/splash_view.dart';
+import 'app_route.dart';
+import 'package:get/get.dart';
+
+abstract class AppPage {
+  static const initial = AppRoute.splash;
+
+  static final routes = [
+    GetPage(
+      name: AppRoute.splash,
+      page: () => const SplashView(),
+    )
+  ];
+}
+
 ```
 
 router/app_route.dart
 ```dart
+abstract class AppRoute {
+  static const String splash = '/splash';
+}
 ```
 
 main.dart
