@@ -33,7 +33,7 @@ lib/
 │       └── splash_view.dart
 │
 ├── view_model/
-│   └── <state management and business logic>
+│   └── splash_view_model.dart
 │
 └── main.dart
 ```
