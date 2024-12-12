@@ -46,7 +46,6 @@ flutter pub add get get_storage
 common/core/binding.dart
 ```dart
 import 'package:get/get.dart';
-
 import '../../view_model/splash_view_model.dart';
 
 class Binding extends Bindings {
