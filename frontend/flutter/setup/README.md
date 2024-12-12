@@ -92,6 +92,15 @@ class Language extends Translations {
       };
 }
 ```
+
+
+router/app_route.dart
+```dart
+abstract class AppRoute {
+  static const String splash = '/splash';
+}
+```
+
 router/app_page.dart
 ```dart
 import '/view/splash/splash_view.dart';
@@ -109,13 +118,6 @@ abstract class AppPage {
   ];
 }
 
-```
-
-router/app_route.dart
-```dart
-abstract class AppRoute {
-  static const String splash = '/splash';
-}
 ```
 
 main.dart
