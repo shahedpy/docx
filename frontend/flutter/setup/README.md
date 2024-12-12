@@ -28,8 +28,7 @@ lib/
 ├── view/
 │   └── splash/
 │       ├── component/
-│       │   ├── splash_background.dart
-│       │   └── splash_background.dart
+│       │   └── splash_section.dart
 │       │
 │       └── splash_view.dart
 │
