@@ -5,4 +5,4 @@
 | [Backend](backend/)   | |
 | Mobile                | [<img src="https://skillicons.dev/icons?i=flutter" height="40" />](/frontend/flutter/) |
 | DevOps                | [Server-Side](server-side/) [<img src="https://skillicons.dev/icons?i=linux" height="40" />](/linux) [Docker](/docker) |
-| Others                | [Programming](programming/)  |
+| Others                | [Programming](programming/) [<img src="https://skillicons.dev/icons?i=git,github" height="40" />](/git) |
