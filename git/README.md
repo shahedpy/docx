@@ -2,7 +2,7 @@
 Git is a powerful version control system widely used for tracking changes in source code during software development. Created by Linus Torvalds in 2005, Git has become an essential tool for developers worldwide. Understanding Git can significantly enhance your coding efficiency and collaboration.
 
 ## Table of Contents
-1. [Configuration and Setup](configuration-and-setup)
+1. [Configuration and Setup](#configuration-and-setup)
 2. [Starting a Project]()
 3. [Changes and Staging]()
 4. [Managing Commits]()
