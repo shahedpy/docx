@@ -1,23 +1,23 @@
-# Git
+# Git Documentation
 Git is a powerful version control system widely used for tracking changes in source code during software development. Created by Linus Torvalds in 2005, Git has become an essential tool for developers worldwide. Understanding Git can significantly enhance your coding efficiency and collaboration.
 
+## Table of Contents
+1. [Configuration and Setup](configuration-and-setup)
+2. [Starting a Project]()
+3. [Changes and Staging]()
+4. [Managing Commits]()
+5. [Branches and Merging]()
+6. [Sharing and Updating Projects]()
+7. [Inspection and Comparison]()
+8. [Working with Specific Commits]()
+9. [Undoing Changes]()
+
 ## Configuration and Setup
-## Starting a Project
-## Changes and Staging
-## Managing Commits
-## Branches and Merging
-## Sharing and Updating Projects
-## Inspection and Comparison
-## Working with Specific Commits
-## Undoing Changes
-
-
-----------------------------------------------------------------------------------------------------
-
-## Initialize a new Git repository in the current directory.
+Initialize a New Repository
 ```git
 git init
 ```
+
 
 ## Add all to git
 ```git
