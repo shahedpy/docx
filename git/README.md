@@ -13,16 +13,30 @@ Git is a powerful version control system widely used for tracking changes in sou
 9. [Undoing Changes]()
 
 ## Configuration and Setup
-Initialize a New Repository
+### Initialize a New Repository
 ```git
 git init
 ```
+Initializes a new Git repository in the current directory.
 
+### Change Remote URL
+```git
+git remote set-url origin [remote-url]
+```
+Updates the URL of the remote repository.
 
-## Add all to git
+### Check Remote URL
+```git
+git remote -v
+```
+Displays the current remote repository URLs.
+
+## Starting a Project
+### Add Files to Git
 ```git
 git add .
 ```
+Adds all changes in the current directory to the staging area.
 
 ## Commit
 ```git
