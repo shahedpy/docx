@@ -7,6 +7,9 @@
   - Creating reusable template logic with {% custom_tag %}.
   - Using template filters (e.g., unit_converter.py as in your case).
   - Loading custom template tags using {% load custom_tags %}.
+- **Scripting**
+  - Management Script
+
 ## Tools
 - **Deployment**
   - [Circumeo](https://circumeo.io/): Simplifies containerized deployments.
