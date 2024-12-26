@@ -1,4 +1,5 @@
-# <img src="https://skillicons.dev/icons?i=django" height="40" /> django
+<img src="https://skillicons.dev/icons?i=django" height="40" />
+# django
 ## Topics
 - **Template Tags**
   - Built-in template tags: `{% url %}`, `{% if %}`, `{% block %}`, `{% for %}`, etc.
