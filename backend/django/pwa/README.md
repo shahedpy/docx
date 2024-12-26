@@ -45,3 +45,8 @@ PWA_APP_SPLASH_SCREEN = [
 PWA_APP_DIR = 'ltr'
 PWA_APP_LANG = 'en-US'
 ```
+
+base_template.html
+```
+{% progressive_web_app_meta %}
+```
