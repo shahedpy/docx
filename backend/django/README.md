@@ -10,6 +10,8 @@
   - Loading custom template tags using {% load custom_tags %}.
 - **Scripting**
   - Management Script
+- **PWA**
+- **Password Reset**
 
 ## Tools
 - **Deployment**
