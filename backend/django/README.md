@@ -1,5 +1,3 @@
-<img src="https://skillicons.dev/icons?i=django" height="40" />
-
 # django
 
 ## Topics
