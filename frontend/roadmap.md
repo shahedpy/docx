@@ -1,12 +1,11 @@
 # Roadmap
-## Learn the Basics - HTML
+## Learn the Basics
 - HTML
   - Basics
   - Emmet
   - Forms
   - Semantic HTML
   - SEO Basics
-## Learn the Basics - CSS
 - CSS
   - Basics
   - Selectors
@@ -20,7 +19,6 @@
   - Pseudo Elements
   - Pseudo Classes
   - Animations
-## Learn the Basics - JS
 - JavaScript
   - Basic Syntax
   - DOM Manipulation
