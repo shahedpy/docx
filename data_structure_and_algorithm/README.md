@@ -27,52 +27,33 @@ In order to make manipulations in a stack, there are certain operations provided
 - **isFull():** Returns true if the queue is full, otherwise false.
 
 ### Types of Queues
-1. **Simple Queue**
-   Characteristics: Elements are inserted from the rear and removed from the front.
-   Applications:
-     Print queue management.
-     Process scheduling in operating systems.
+#### **Simple Queue**
+**Characteristics:** Elements are inserted from the rear and removed from the front.  
+**Applications:**
+- Print queue management.
+- Process scheduling in operating systems.
+#### **Double-Ended Queue (Deque)**
+**Characteristics:** Elements can be inserted or removed from both ends.
+**Applications:**
+- Storing history in web browsers.
+- Managing tasks with varying priorities.
+#### Priority Queue
+**Characteristics:** Elements are inserted with a priority. Higher priority elements are dequeued before lower priority ones.
+**Applications:**
+- Dijkstra's shortest path algorithm.
+- Event-driven simulation systems.
+#### Circular Queue
+**Characteristics:** The last position connects back to the first position, forming a circle.
+**Applications:**
+- Buffer management in data streams.
+- Traffic management in operating systems.
 
-3. Double-Ended Queue (Deque)
+## Ackermann Function
+The Ackermann function is a well-known example of a function that is not primitive recursive. It grows extremely fast and is defined as:
+**Applications:**
+- Demonstrating properties of recursion.
+- Benchmarking and stress testing recursive algorithms.
 
-Characteristics: Elements can be inserted or removed from both ends.
-
-Applications:
-
-Storing history in web browsers.
-
-Managing tasks with varying priorities.
-
-3. Priority Queue
-
-Characteristics: Elements are inserted with a priority. Higher priority elements are dequeued before lower priority ones.
-
-Applications:
-
-Dijkstra's shortest path algorithm.
-
-Event-driven simulation systems.
-
-4. Circular Queue
-
-Characteristics: The last position connects back to the first position, forming a circle.
-
-Applications:
-
-Buffer management in data streams.
-
-Traffic management in operating systems.
-
-
-
-
-
-### Simple Queue
-### Double Sided Queue
-### Priority Queue
-### Circular Queue
-
-## Ackerman
 ## Tree
 ### BST
 ### Heap
