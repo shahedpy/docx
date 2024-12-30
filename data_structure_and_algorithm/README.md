@@ -13,6 +13,12 @@ In order to make manipulations in a stack, there are certain operations provided
 [Simple Stack Visualization](https://www.cs.usfca.edu/~galles/visualization/SimpleStack.html)
 
 ## Queue
+- **Enqueue**
+- **Dequeue**
+- **Front**
+- **isEmpty**
+- **isFull**
+
 ## Ackerman
 ## Tree
 ## Graph
