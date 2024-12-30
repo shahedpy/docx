@@ -20,11 +20,11 @@ In order to make manipulations in a stack, there are certain operations provided
 
 ## Queue
 **Basic Operations on Queue:**  
-**push():** Adds an element to the rear of the queue.
-**pop():** Removes an element from the front of the queue.
-**front():** Returns the front element of the queue without removing it.
-**isEmpty():** Returns true if the queue is empty, otherwise false.
-**isFull():** Returns true if the queue is full, otherwise false.
+- **push():** Adds an element to the rear of the queue.
+- **pop():** Removes an element from the front of the queue.
+- **front():** Returns the front element of the queue without removing it.
+- **isEmpty():** Returns true if the queue is empty, otherwise false.
+- **isFull():** Returns true if the queue is full, otherwise false.
 
 ### Types of Queues
 1. **Simple Queue**
