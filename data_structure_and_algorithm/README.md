@@ -19,8 +19,18 @@ In order to make manipulations in a stack, there are certain operations provided
 - **isEmpty**
 - **isFull**
 
+### Simple Queue
+### Double Sided Queue
+### Priority Queue
+### Circular Queue
+
 ## Ackerman
 ## Tree
+### BST
+### Heap
+### Huffman coding
 ## Graph
-
+### MST
+### BFS
+### DFS
 - [Data Structure Visualization](https://www.cs.usfca.edu/~galles/visualization/Algorithms.html)
