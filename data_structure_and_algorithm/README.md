@@ -9,6 +9,8 @@ In order to make manipulations in a stack, there are certain operations provided
 - **top()** Returns the top element of the stack.
 - **isEmpty()** returns true if stack is empty else false.
 - **isFull()** returns true if the stack is full else false.
+  
+[Simple Stack Visualization](https://www.cs.usfca.edu/~galles/visualization/SimpleStack.html)
 
 ## Queue
 ## Ackerman
