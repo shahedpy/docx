@@ -72,6 +72,14 @@ The Ackermann function is a well-known example of a function that is not primiti
 - Range queries.
 
 ### Heap
+**Characteristics:**
+- A complete binary tree.
+- Two types: Max-Heap (root is the largest) and Min-Heap (root is the smallest).
+
+**Applications:**
+- Priority queues.
+- Heap sort algorithm.
+
 ### Huffman Coding Tree
 ## Graph
 ### Minimum Spanning Tree (MST)
