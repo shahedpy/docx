@@ -55,11 +55,29 @@ The Ackermann function is a well-known example of a function that is not primiti
 - Benchmarking and stress testing recursive algorithms.
 
 ## Tree
-### BST
+### Binary Search Tree (BST)
+
+**Characteristics:**
+- Left child nodes contain values less than the parent.
+- Right child nodes contain values greater than the parent.
+
+**Operations:**
+- Insert: Add a new node while maintaining BST properties.
+- Search: Find a node by value.
+- Delete: Remove a node and restructure the tree if necessary.
+
+**Applications:**
+- Searching and sorting.
+- Hierarchical data storage.
+- Range queries.
+
 ### Heap
-### Huffman coding
+### Huffman Coding Tree
 ## Graph
-### MST
-### BFS
-### DFS
+### Minimum Spanning Tree (MST)
+
+### Breadth-First Search (BFS)
+
+### Depth-First Search (DFS)
+
 - [Data Structure Visualization](https://www.cs.usfca.edu/~galles/visualization/Algorithms.html)
