@@ -93,7 +93,7 @@ The Ackermann function is a well-known example of a function that is not primiti
 
 ## Graph
 ### Minimum Spanning Tree (MST)
-**Definition:** A subset of edges that connects all vertices with the minimum total edge weight.
+**Definition:** A subset of edges that connects all vertices with the minimum total edge weight.  
 **Algorithms:**
 - Kruskal’s Algorithm.
 - Prim’s Algorithm.
@@ -101,8 +101,8 @@ The Ackermann function is a well-known example of a function that is not primiti
 - Network design (e.g., electrical grids, water supply systems).
 
 ### Breadth-First Search (BFS)
-**Description:** Explores all vertices at the current depth level before moving to the next level.
-***Applications:**
+**Description:** Explores all vertices at the current depth level before moving to the next level.  
+**Applications:**
 - Finding the shortest path in unweighted graphs.
 - Checking bipartiteness of a graph.
 
