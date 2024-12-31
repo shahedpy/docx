@@ -11,7 +11,7 @@ In order to make manipulations in a stack, there are certain operations provided
   
 [Simple Stack Visualization](https://www.cs.usfca.edu/~galles/visualization/SimpleStack.html)
 
-###Use Cases of Stack
+### Use Cases of Stack
 1. Function call management (call stack).
 2. Undo operations in text editors.
 3. Balancing of parentheses in expressions.
