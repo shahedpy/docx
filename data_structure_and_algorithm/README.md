@@ -96,7 +96,7 @@ The Ackermann function is a well-known example of a function that is not primiti
 **Definition:** A subset of edges that connects all vertices with the minimum total edge weight.  
 **Algorithms:**
 - Kruskal’s Algorithm.
-- Prim’s Algorithm.
+- Prim’s Algorithm.  
 **Applications:**
 - Network design (e.g., electrical grids, water supply systems).
 
