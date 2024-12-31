@@ -81,6 +81,16 @@ The Ackermann function is a well-known example of a function that is not primiti
 - Heap sort algorithm.
 
 ### Huffman Coding Tree
+**Purpose:** Compression of data using variable-length encoding.
+**Algorithm:**
+- Create a priority queue of nodes sorted by frequency.
+- Build a tree by merging the two least frequent nodes iteratively.
+- Assign binary codes to characters based on tree traversal.
+
+**Applications:**
+- Data compression (e.g., ZIP files).
+- Encoding for efficient transmission.
+
 ## Graph
 ### Minimum Spanning Tree (MST)
 
