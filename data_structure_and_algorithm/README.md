@@ -107,7 +107,7 @@ The Ackermann function is a well-known example of a function that is not primiti
 - Checking bipartiteness of a graph.
 
 ### Depth-First Search (DFS)
-**Description:** Explores as far as possible along each branch before backtracking.
+**Description:** Explores as far as possible along each branch before backtracking.  
 **Applications:**
 - Topological sorting.
 - Detecting cycles in graphs.
