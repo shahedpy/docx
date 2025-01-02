@@ -17,10 +17,26 @@
 - API
 - SQL
 - MySql (MySQL.com)
-- Database
 - PHP (php.net)
 - python
 - Java
+### Database
+- RDBMS
+  - MSSQL
+  - MySQL
+  - Postgres
+- NoSQL
+  - Mongo DB
+  - Casandra
+  - Elasticsearch
+- Graph
+  - NeoAI
+  - Arango DB
+- Message Queue
+  - Kafka
+  - Rabbit MQ
+  - Zero MQ
+  - SQS
 
 ## Design:
 - Figma
@@ -34,7 +50,7 @@
 - NPM
 - Chrome Devtools
   
-----------------------------------------------------------------------------------------
+
 
 ## Frontend
 - Basic
@@ -59,24 +75,6 @@
   - Django
   - ASP.NET
   - Java (Spring)
-
-## Databases
-- RDBMS
-- - MSSQL
-  - MySQL
-  - Postgres
-- NoSQL
-- - Mongo DB
-  - Casandra
-  - Elasticsearch
-- Graph
-- - NeoAI
-  - Arango DB
-- Message Queue
-- - Kafka
-  - Rabbit MQ
-  - Zero MQ
-  - SQS
 
 ## Devops
 - Infrastructure
