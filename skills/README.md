@@ -4,6 +4,14 @@
 - HTML (html.com)
 - CSS (css-tricks.com)
 - JavaScript (javascript.info)
+- Framework
+  - React
+  - Vue
+  - Angular
+  - Webpack
+- Style
+  - Bootstrap
+  - Material UI
 - Responsive Web Design
   - Media Query
 
@@ -13,13 +21,19 @@
 - React (react-tutorial.app)
 - Vue
 
-## Backends:
+## Backend
+- Nodejs
+- Redis
+- PHP
+- Ruby on rails
+- ASP.NET
+- Java (Spring)
 - API
 - SQL
 - MySql (MySQL.com)
 - PHP (php.net)
-- python
-- Java
+- python (django)
+
 ### Database
 - RDBMS
   - MSSQL
@@ -50,31 +64,6 @@
 - NPM
 - Chrome Devtools
   
-
-
-## Frontend
-- Basic
-- - HTML
-  - CSS
-  - JavaScript
-- Framework
-- - React
-  - Vue
-  - Angular
-  - Webpack
-- Style
-- - Bootstrap
-  - Material UI
-
-## Backend
-- Technology
-- - Nodejs
-  - Redis
-  - PHP
-  - Ruby on rails
-  - Django
-  - ASP.NET
-  - Java (Spring)
 
 ## Devops
 - Infrastructure
