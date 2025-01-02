@@ -40,4 +40,3 @@ sudo systemctl restart dphe_pedp
 log "Service restarted"
 
 log "DEPLOYED SUCCESSFULLY"
-log "--------------------"
