@@ -1,4 +1,4 @@
-# Web Developer Skills:
+# Web Developer Skills
 ## Frontend
 ### Basics:
 - HTML (html.com)
