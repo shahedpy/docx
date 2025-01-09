@@ -315,3 +315,8 @@ If you want to see the sizes of the subdirectories within the folder, you can om
 du -h /path/to/folder
 ```
 These commands will give you a clear understanding of the folder sizes.
+
+## check local ip
+```bash
+ip address
+```
