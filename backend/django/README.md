@@ -13,6 +13,7 @@ Django follows a “batteries included” philosophy. It provides many features,
   - Loading custom template tags using {% load custom_tags %}.
 - **Scripting**
   - Management Script
+- **Context Processor**
 - **PWA**
 - **Password Reset**
 
