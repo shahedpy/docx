@@ -9,22 +9,22 @@
 
 2. Branching
 
-| Command          | Description                       |
-|------------------|-----------------------------------|
-| git brnach ||
-| git brnach <brnach>
-| git checkout <branch>|
-| git merge <branch> ||
+| Command               | Description                         |
+|-----------------------|-------------------------------------|
+| git branch            | List, create, or delete branches    |
+| git branch <brnach>   | Create a new branch                 |
+| git checkout <branch> | Switch to a specific branch         |
+| git merge <branch>    | Merge a branch into the current one |
 
 3. Staging & Committing
 
-| Command          | Description                       |
-|------------------|-----------------------------------|
-| git add <file> ||
-| git add . ||
-| git commit -m "message" ||
-| git reset <file> ||
-| git stash ||
+| Command                 | Description                       |
+|-------------------------|-----------------------------------|
+| git add <file>          | Add files to the staging area     |
+| git add .               | Add all changes to staging        |
+| git commit -m "message" | Commit changes with a message     |
+| git reset <file>        | Unstage a file                    |
+| git stash               | Save changes for later use        |
 
 4. Collaboration
 
