@@ -57,3 +57,6 @@ Django follows a “batteries included” philosophy. It provides many features,
 - **Testing and CI/CD**
   - Write unit tests using Django’s TestCase.
   - Use tools like GitHub Actions or CircleCI for automated CI/CD. 
+## Packages
+- openpyxl
+- django-rest-framework
