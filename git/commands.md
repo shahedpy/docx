@@ -1,6 +1,5 @@
 1. Basic Commands
 
-|------------------|-----------------------------------|
 | Command          | Description                       |
 |------------------|-----------------------------------|
 | git init         | Initialize a new Git repository   |
@@ -9,7 +8,7 @@
 | git log          | View commit history               |
 
 2. Branching
-|------------------|-----------------------------------|
+
 | Command          | Description                       |
 |------------------|-----------------------------------|
 | git brnach ||
@@ -18,6 +17,7 @@
 | git merge <branch> ||
 
 3. Staging & Committing
+
 | Command          | Description                       |
 |------------------|-----------------------------------|
 | git add <file> ||
@@ -27,6 +27,7 @@
 | git stash ||
 
 4. Collaboration
+
 | Command          | Description                       |
 |------------------|-----------------------------------|
 | git pull ||
@@ -35,8 +36,8 @@
 | git remote -v ||
 | git tag ||
 
-
 5. Advanced Commands
+
 | Command          | Description                       |
 |------------------|-----------------------------------|
 | git cherry-pick ||
