@@ -1,4 +1,5 @@
 1. Basic Commands
+|------------------|-----------------------------------|
 | Command          | Description                       |
 |------------------|-----------------------------------|
 | git init         | Initialize a new Git repository   |
@@ -7,6 +8,7 @@
 | git log          | View commit history               |
 
 2. Branching
+|------------------|-----------------------------------|
 | Command          | Description                       |
 |------------------|-----------------------------------|
 | git brnach ||
