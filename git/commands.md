@@ -28,19 +28,19 @@
 
 4. Collaboration
 
-| Command          | Description                       |
-|------------------|-----------------------------------|
-| git pull ||
-| git push ||
-| git fetch ||
-| git remote -v ||
-| git tag ||
+| Command                    | Description                         |
+|----------------------------|-------------------------------------|
+| git pull <remote> <branch> | Fetch and merge changes from remote |
+| git push <remote> <branch> | Push changes to a remote repository |
+| git fetch <remote>         | Download changes without merging    |
+| git remote -v              | List remote repository connections  |
+| git tag <tagname>          | Create a new tag                    |
 
 5. Advanced Commands
 
-| Command          | Description                       |
-|------------------|-----------------------------------|
-| git cherry-pick ||
-| git bisect ||
-| git diff ||
-| git blame ||
+| Command                   | Description                       |
+|---------------------------|-----------------------------------|
+| git cherry-pick <commit>  | Apply specific commits elsewhere |
+| git bisect                | Find a commit causing an issue |
+| git diff <file>           | Show changes between commits/files |
+| git blame <file>          | Show who changed each line |
