@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Floating UI Example</title>
+  <script src="https://cdn.jsdelivr.net/npm/@floating-ui/dom@latest/dist/floating-ui.dom.min.js"></script>
+  <style>
+    .tooltip {
+      background-color: #333;
+      color: white;
+      padding: 8px;
+      border-radius: 4px;
+      position: absolute;
+      visibility: hidden;
+    }
+    button {
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<button id="target">Hover me!</button>
+<div id="tooltip" class="tooltip">Hello, I'm a tooltip!</div>
+
+<script>
+  const target = document.getElementById('target');
+  const tooltip = document.getElementById('tooltip');
+
+  target.addEventListener('mouseover', () => {
+    tooltip.style.visibility = 'visible';
+    createPopper(target, tooltip, {
+      placement: 'top',
+    });
+  });
+
+  target.addEventListener('mouseleave', () => {
+    tooltip.style.visibility = 'hidden';
+  });
+</script>
+
+</body>
+</html>
