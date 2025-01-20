@@ -12,6 +12,8 @@
   - Calculator
   - Quiz App
   - Memory Game
+  - Digital Clock
+  - Countdown Timer
 - Angular
   - Budget Planner
   - Store App
