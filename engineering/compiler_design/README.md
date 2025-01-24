@@ -1,5 +1,6 @@
 # Compiler Designer
-## Introduction to compiler
+## Introduction of Compiler Design
+Compiler design is design of a software that translates the source code written in a high-level programming language (Like C, C++, Java or Python) into the low level language like Machine code, Assembly code or Byte code.
 ## Difference between compiler and interpreter
 | Compiler | Interpreter |
 |----------|-------------|
