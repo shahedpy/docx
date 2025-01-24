@@ -5,6 +5,8 @@ Compiler design is design of a software that translates the source code written 
 | Compiler | Interpreter |
 |----------|-------------|
 | Compile whole program at a time then execute | Line by line compile & execute |
+| Generate Intermediate Code | Doesn't generate Intermediate Code |
+| Need more memory space for Intermediate Code Generation | |
 ## Compilation Steps
 - Lexical Analyzer
 - Syntax Analyzer
