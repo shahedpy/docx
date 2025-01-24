@@ -6,7 +6,9 @@ Compiler design is design of a software that translates the source code written 
 |----------|-------------|
 | Compile whole program at a time then execute | Line by line compile & execute |
 | Generate Intermediate Code | Doesn't generate Intermediate Code |
-| Need more memory space for Intermediate Code Generation | |
+| Need more memory space for Intermediate Code Generation | Less memory space need as no Intermediate code generate |
+| Faster than interpreter | Slower than Compiler |
+| Less efficient for debugging | 
 ## Compilation Steps
 - Lexical Analyzer
 - Syntax Analyzer
