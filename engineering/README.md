@@ -1,5 +1,5 @@
 # Engineering
-- [dsa/](Data Structure & Algorithms)
+- (Data Structure & Algorithms)[dsa/README.md]
 - Operating Systems
 - System Analysis and Design
 - Compiler Design
