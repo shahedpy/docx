@@ -1,6 +1,5 @@
 # Engineering
-- Data Structure
-- Algorithms
+- (Data Structure & Algorithms)[dsa]
 - Operating Systems
 - System Analysis and Design
 - Compiler Design
