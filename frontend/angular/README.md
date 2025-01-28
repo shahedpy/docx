@@ -72,3 +72,7 @@ npm install bootstrap bootstrap-icons
 ```html
 <div *ngIf="condition">Content to display</div>
 ```
+## Remove unused imports
+```bash
+ng generate @angular/core:cleanup-unused-imports
+```
