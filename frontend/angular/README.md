@@ -76,3 +76,8 @@ npm install bootstrap bootstrap-icons
 ```bash
 ng generate @angular/core:cleanup-unused-imports
 ```
+
+## Build
+```
+ng build
+```
