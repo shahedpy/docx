@@ -1,8 +1,9 @@
 ## Commonly-Used CentOS Commands
 
-| Command | Action          |
-|---------|-----------------|
-|rsync    | [View](rsync.md)|
+| Command | Action            |
+|---------|-------------------|
+|rsync    | [View](rsync.md)  |
+|history  | [View](history.md)|
 
 ### Disk Managemnet
 |Command|Description                                                                                  |
