@@ -2,10 +2,9 @@
 
 | SL | Description     | Action                           |
 |----|-----------------|----------------------------------|
-| 01 | CentOS Stream 9 | [View](centos9/README.md) |
-| 02 | Ubuntu          | [View](ubuntu/README.md)         |
-| 03 | Install bijoy   | [View](bijoy/README.md)          |
-| 04 | Server          | [View](server/README.md)         |
-| 05 | Commands        | [View](commands/README.md)       |
-| 06 | Troubleshooting | [View](troubleshooting/README.md)|
-| 07 | Cron Job        | [View](cronjob/README.md)        |
+| 01 | Ubuntu          | [View](ubuntu/README.md)         |
+| 02 | Install bijoy   | [View](bijoy/README.md)          |
+| 03 | Server          | [View](server/README.md)         |
+| 04 | Commands        | [View](commands/README.md)       |
+| 05 | Troubleshooting | [View](troubleshooting/README.md)|
+| 06 | Cron Job        | [View](cronjob/README.md)        |
