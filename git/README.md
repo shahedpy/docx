@@ -107,3 +107,8 @@ git revert <commit-hash>
 - `checkout`
 - `cherry`
 - `config`
+
+## Change editor for git
+```
+git config --global core.editor "nano"
+```
