@@ -1,7 +1,7 @@
 # Webmin
 Webmin is a web-based system administration tool for Unix-like systems (including Linux). It provides a graphical user interface that allows administrators to manage system settings, servers, and services without needing to manually edit configuration files or use command-line tools.
 
-# Installation
+## Installation
 ```
 sudo dnf update -y
 ```
@@ -33,4 +33,17 @@ sudo firewall-cmd --reload
 ```
 ```
 https://your-server-ip:10000
+```
+### Troubleshoot
+```
+sudo nano /etc/webmin/miniserv.conf
+```
+Find and modify: `ssl=1` to `ssl=0`  
+Then restart Webmin:
+```
+sudo systemctl restart webmin
+```
+Now try:
+```
+http://localhost:10000
 ```
