@@ -11,3 +11,38 @@ with open(selected_file_path) as f:
 with st.expander("Run Code"):
         exec(code)
 ```
+
+
+## Streamlit Ace
+🔥 Common Ace Themes
+Here are some popular Ace themes you can use in your Streamlit app:
+
+🌞 Light Themes
+- chrome
+- clouds
+- crimson_editor
+- dawn
+- dreamweaver
+- eclipse
+- github
+- iplastic
+- solarized_light
+- textmate
+- xcode
+
+🌚 Dark Themes
+- ambiance
+- chaos
+- clouds_midnight
+- cobalt
+- gruvbox
+- idle_fingers
+- kr_theme
+- merbivore
+- monokai (super popular!)
+- pastel_on_dark
+- solarized_dark
+- terminal
+- tomorrow_night
+- twilight
+- vibrant_ink
