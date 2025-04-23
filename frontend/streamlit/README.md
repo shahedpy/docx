@@ -1,6 +1,8 @@
 # Streamlit
 
 ```python
+st.set_page_config(layout="wide")
+
 with open(selected_file_path) as f:
         code = f.read()
         st.code(code, language="python")
