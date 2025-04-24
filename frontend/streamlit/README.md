@@ -12,6 +12,8 @@ with open(selected_file_path) as f:
 
 with st.expander("Run Code"):
         exec(code)
+
+st.dataframe(df, hide_index=True)
 ```
 
 
