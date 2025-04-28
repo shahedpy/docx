@@ -4,6 +4,7 @@
 |---------|-------------------|
 |rsync    | [View](rsync.md)  |
 |history  | [View](history.md)|
+|tail     | [View](tail.md)   |
 
 ### Disk Managemnet
 |Command|Description                                                                                  |
