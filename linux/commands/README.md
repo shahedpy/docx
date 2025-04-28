@@ -6,6 +6,8 @@
 |[history](history.md)|         |
 |[tail](tail.md)      |         |
 |free                 | -ght    |
+|chown                |         |
+|chmod                |         |
 
 ### Disk Managemnet
 |Command|Description                                                                                  |
