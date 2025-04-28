@@ -1,10 +1,11 @@
 ## Commonly-Used CentOS Commands
 
-| Command | Action            |
-|---------|-------------------|
-|rsync    | [View](rsync.md)  |
-|history  | [View](history.md)|
-|tail     | [View](tail.md)   |
+| Command || Action            |
+|---------|-|-------------------|
+|rsync    || [View](rsync.md)  |
+|history  || [View](history.md)|
+|tail     || [View](tail.md)   |
+|free     | -ght | |
 
 ### Disk Managemnet
 |Command|Description                                                                                  |
