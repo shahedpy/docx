@@ -1,14 +1,11 @@
-# Setup
-## CentOS Stream 9
+# ServerSetup
 This document serves as a reference guide for server access and basic server management tasks.
 
-
-<details>
-    <summary>Access the server</summary>
-
-    chmod 400 file_name.pem
-    ssh -i path-to-your-key.pem ec2-user@your-server-ip
-</details>
+## Access the server
+```
+chmod 400 file_name.pem
+ssh -i path-to-your-key.pem ec2-user@your-server-ip
+```
 
 ## Set the time
 ```bash
