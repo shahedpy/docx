@@ -1,4 +1,4 @@
-# ServerSetup
+# Server Setup
 This document serves as a reference guide for server access and basic server management tasks.
 
 ## Access the server
