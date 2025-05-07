@@ -1,8 +1,8 @@
 # Docx
 <table>
   <tr>
-    <td>Tech Area</td>
-    <td>Tools & Technologies</td>
+    <th>Tech Area</th>
+    <th>Tools & Technologies</th>
   </tr>
   <tr>
     <td>[Frontend](frontend/)</td>
