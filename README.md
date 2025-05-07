@@ -1,4 +1,11 @@
 # Docx
+<style>
+  .hide-table-bullet {
+    tr td ul {
+      list-type-style: none;
+    }
+  }
+</style>
 <table>
   <tr>
     <th>Tech Area</th>
