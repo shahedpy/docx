@@ -8,15 +8,15 @@
     <td><a href="/frontend/">Frontend</a></td>
     <td>
       <ul>
-        <li><a href=""></a>[JavaScript](/frontend/javascript/)</li>
-        <li><a href=""></a>[Angular](/frontend/angular/)</li>
-        <li><a href=""></a>[Flutter](/frontend/flutter/)</li>
-        <li><a href=""></a>[Streamlit](/frontend/streamlit/)</li>
+        <li><a href="/frontend/javascript/">JavaScript</a></li>
+        <li><a href="/frontend/angular/">Angular</a></li>
+        <li><a href="/frontend/flutter/">Flutter</a></li>
+        <li><a href="/frontend/streamlit/">Streamlit</a></li>
       </ul>
     </td>
   </tr>
   <tr>
-    <td><a href=""></a>[Backend](backend/)</td>
+    <td><a href="/backend/">Backend</a></td>
     <td>
       <ul>
         <li><a href=""></a>[Django](/backend/django/)</li>
