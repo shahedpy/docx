@@ -1,7 +1,4 @@
 # Docx
-|-----------------------|-----------------------------------------------------------------------------------------------------------------------------------|
-|                 | |
-|                 | <ul><li>[Git](/git)</li><li>[VS Code](/vs_code)</li><li>[Programming](programming/)</li><li>[Engineering](engineering/)</li></ul> |
 <table>
   <tr>
     <td>Tech Area</td>
@@ -41,7 +38,14 @@
   </tr>
   <tr>
     <td>Others</td>
-    <td></td>
+    <td>
+      <ul>
+        <li>[Git](/git)</li>
+        <li>[VS Code](/vs_code)</li>
+        <li>[Programming](programming/)</li>
+        <li>[Engineering](engineering/)</li>
+      </ul>
+    </td>
   </tr>
 </table>
 
