@@ -14,7 +14,7 @@
   <tr>
     <td><a href="/frontend/">Frontend</a></td>
     <td>
-      <ul style="list-style-type: none;">
+      <ul>
         <li><a href="/frontend/javascript/">JavaScript</a></li>
         <li><a href="/frontend/angular/">Angular</a></li>
         <li><a href="/frontend/flutter/">Flutter</a></li>
@@ -26,8 +26,8 @@
     <td><a href="/backend/">Backend</a></td>
     <td>
       <ul>
-        <li><a href=""></a>[Django](/backend/django/)</li>
-        <li><a href=""></a>[Postgres](/backend/postgres/)</li>
+        <li><a href="/backend/django/">Django</a></li>
+        <li><a href="/backend/postgres/">Postgres</a></li>
       </ul>
     </td>
   </tr>
@@ -35,11 +35,11 @@
     <td>DevOps</td>
     <td>
       <ul>
-        <li><a href=""></a>[Linux](linux/)</li>
-        <li><a href=""></a>[AWS](aws/)</li>
-        <li><a href=""></a>[Server-Side](server-side/)</li>
-        <li><a href=""></a>[Docker](/docker)</li>
-        <li><a href=""></a>Koyeb</li>
+        <li><a href="linux/">Linux</a></li>
+        <li><a href="aws/">AWS</a></li>
+        <li><a href="server-side/">Server-Side</a></li>
+        <li><a href="/docker">Docker</a></li>
+        <li><a href="">Koyeb</a></li>
       </ul>
     </td>
   </tr>
@@ -47,10 +47,10 @@
     <td>Others</td>
     <td>
       <ul>
-        <li><a href=""></a>[Git](/git)</li>
-        <li><a href=""></a>[VS Code](/vs_code)</li>
-        <li><a href=""></a>[Programming](programming/)</li>
-        <li><a href=""></a>[Engineering](engineering/)</li>
+        <li><a href="/git">Git</a></li>
+        <li><a href="/vs_code">VS Code</a></li>
+        <li><a href="programming/">Programming</a></li>
+        <li><a href="engineering/">Engineering</a></li>
       </ul>
     </td>
   </tr>
