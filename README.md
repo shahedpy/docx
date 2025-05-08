@@ -1,11 +1,9 @@
 # Docx
+## [Frontend](/frontend/)
+
 <table>
   <tr>
-    <th>Tech Area</th>
-    <th>Tools & Technologies</th>
-  </tr>
-  <tr>
-    <td><a href="/frontend/">Frontend</a></td>
+    <td></td>
     <td>
       <ul>
         <li><a href="/frontend/javascript/">JavaScript</a></li>
