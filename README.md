@@ -25,7 +25,7 @@
     </td>
   </tr>
   <tr>
-    <td>DevOps</td>
+    <td><a href="/devops/">DevOps</a></td>
     <td>
       <ul>
         <li><a href="linux/">Linux</a></li>
