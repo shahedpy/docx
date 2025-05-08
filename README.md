@@ -47,4 +47,8 @@
       </ul>
     </td>
   </tr>
+  <tr>
+    <td>Data Analysis</td>
+    <td></td>
+  </tr>
 </table>
