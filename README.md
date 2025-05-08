@@ -14,7 +14,7 @@
   <tr>
     <td><a href="/frontend/">Frontend</a></td>
     <td>
-      <ul>
+      <ul style="list-style-type: none;">
         <li><a href="/frontend/javascript/">JavaScript</a></li>
         <li><a href="/frontend/angular/">Angular</a></li>
         <li><a href="/frontend/flutter/">Flutter</a></li>
