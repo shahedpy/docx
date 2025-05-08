@@ -7,13 +7,13 @@
   <li><a href="/frontend/streamlit/">Streamlit</a></li>
 </ul>
 
-## <a href="/backend/">Backend</a>
+## [Backend](/backend/)
 <ul>
   <li><a href="/backend/django/">Django</a></li>
   <li><a href="/backend/postgres/">Postgres</a></li>
 </ul>
 
-## <a href="/devops/">DevOps</a>
+## [DevOps](/devops/)
 <ul>
   <li><a href="linux/">Linux</a></li>
   <li><a href="aws/">AWS</a></li>
