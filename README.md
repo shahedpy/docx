@@ -1,11 +1,9 @@
 # Docx
 ## [Frontend](/frontend/)
-<ul>
-  <li><a href="/frontend/javascript/">JavaScript</a></li>
-  <li><a href="/frontend/angular/">Angular</a></li>
-  <li><a href="/frontend/flutter/">Flutter</a></li>
-  <li><a href="/frontend/streamlit/">Streamlit</a></li>
-</ul>
+- [JavaScript](/frontend/javascript/)
+- <a href="/frontend/angular/">Angular</a>
+- <a href="/frontend/flutter/">Flutter</a>
+- <a href="/frontend/streamlit/">Streamlit</a>
 
 ## [Backend](/backend/)
 <ul>
@@ -23,12 +21,11 @@
 </ul>
 
 ## Others
-<ul>
-  <li><a href="/git">Git</a></li>
-  <li><a href="/vs_code">VS Code</a></li>
-  <li><a href="programming/">Programming</a></li>
-  <li><a href="engineering/">Engineering</a></li>
-</ul>
+- <a href="/git">Git</a>
+- <a href="/vs_code">VS Code</a>
+- <a href="programming/">Programming</a>
+- <a href="engineering/">Engineering</a>
+- [Tools](/others/tools/)
 
 ## Data Analysis
 - openpyxl
