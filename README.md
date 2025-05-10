@@ -20,7 +20,7 @@
   <li><a href="">Koyeb</a></li>
 </ul>
 
-## Others
+## [Others](/others/)
 - <a href="/git">Git</a>
 - <a href="/vs_code">VS Code</a>
 - <a href="programming/">Programming</a>
