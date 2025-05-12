@@ -2,6 +2,7 @@
 
 ## Basic
 - Python Setup
+- Virtual Environment
 - Variables
 - Operator
 - Conditions
