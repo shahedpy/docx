@@ -27,7 +27,7 @@
 - <a href="engineering/">Engineering</a>
 - [Tools](/others/tools/)
 
-## [Data Analysis](/data_analysis/))
+## [Data Analysis](/data_analysis/)
 - openpyxl
 - [Pandas](/data_analysis/pandas/)
 - NumPy
