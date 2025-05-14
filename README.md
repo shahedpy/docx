@@ -27,8 +27,8 @@
 - <a href="engineering/">Engineering</a>
 - [Tools](/others/tools/)
 
-## Data Analysis
+## [Data Analysis](/data_analysis/))
 - openpyxl
-- Pandas
+- [Pandas](/data_analysis/pandas/)
 - NumPy
 - Matplotlib / Seaborn
