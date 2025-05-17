@@ -14,7 +14,7 @@
 ## [DevOps](/devops/)
 <ul>
   <li><a href="linux/">Linux</a></li>
-  <li><a href="aws/">AWS</a></li>
+  <li><a href="devops/aws/">AWS</a></li>
   <li><a href="server-side/">Server-Side</a></li>
   <li><a href="/docker">Docker</a></li>
   <li><a href="">Koyeb</a></li>
