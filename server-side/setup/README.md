@@ -207,7 +207,7 @@ sudo nano ~/.ssh/config
 ```bash
 ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519_[project_name]
 eval "$(ssh-agent -s)"
-ssh-add ~/.ssh/id_ed25519_rsa_[project_name]
+ssh-add ~/.ssh/id_ed25519_[project_name]
 sudo nano ~/.ssh/config
 ```
 
