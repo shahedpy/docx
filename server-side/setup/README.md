@@ -199,7 +199,6 @@ sudo nano .ssh/authorized_keys
 #### RSA (Rivest–Shamir–Adleman)
 ```bash
 ssh-keygen -t rsa -b 4096 -f ~/.ssh/id_rsa_[project_name]
-ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519_[project_name]
 eval "$(ssh-agent -s)"
 ssh-add ~/.ssh/id_rsa_[project_name]
 sudo nano ~/.ssh/config
