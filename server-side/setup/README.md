@@ -84,6 +84,20 @@ xz-devel xerces-c-devel zlib-devel
 ```bash
 export LD_LIBRARY_PATH=/usr/lib64:$LD_LIBRARY_PATH
 ```
+<details>
+    <summmary>Install CMake from source</summmary>
+
+    cd /tmp
+    wget https://github.com/Kitware/CMake/releases/download/v3.27.9/cmake-3.27.9.tar.gz
+    tar -xzf cmake-3.27.9.tar.gz
+    cd cmake-3.27.9
+    ./bootstrap --prefix=/export/apps/cmake/3.27.9
+    make -j$(nproc)
+    make install
+
+    export PATH=/export/apps/cmake/3.27.9/bin:$PATH
+</details>
+
 ### Install Proj
 ```bash
 cd /tmp && 
