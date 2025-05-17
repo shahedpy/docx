@@ -85,7 +85,7 @@ xz-devel xerces-c-devel zlib-devel
 export LD_LIBRARY_PATH=/usr/lib64:$LD_LIBRARY_PATH
 ```
 <details>
-    <summmary>Install CMake from source</summmary>
+    <summary>Install CMake from source</summary>
 
     cd /tmp
     wget https://github.com/Kitware/CMake/releases/download/v3.27.9/cmake-3.27.9.tar.gz
