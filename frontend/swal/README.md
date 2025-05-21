@@ -1,0 +1,12 @@
+# Swal
+```js
+Swal.fire({
+  title: 'Welcome to PICMaC-2',
+  text: 'This is a statistical dashboard for PICMaC-2',
+  icon: 'info',
+  confirmButtonText: 'এগিয়ে যান',
+  customClass: {
+      confirmButton: 'kalpurush'
+  }
+})
+```
