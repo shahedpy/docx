@@ -11,3 +11,10 @@
 | OPTIONS| /api/main.html/1.1 | Return permitted HTTP methods in this URL | Used to get information about the possible communication options for the given URL or asterisk to refer to the enitire server. |
 | TRACE  | /api/main.html       | Responds the exact request that client sent | Usd for diagnosis purposes. It echoes the received request so that a client can see what changes or additions have been made by intermediate servers. |
 | CONNECT| www.example.com:8080 | Connect to the URL Provided | Used for making end to end connections between a client and a server, it makes a two way connection like a tunnel betwen them. |
+
+## Response Status Codes
+1. Informational responses (100 – 199)
+2. Successful responses (200 – 299)
+3. Redirection messages (300 – 399)
+4. Client error responses (400 – 499)
+5. Server error responses (500 – 599)
