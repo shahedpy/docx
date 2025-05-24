@@ -23,9 +23,12 @@
 ## [Others](/others/)
 - <a href="/git">Git</a>
 - <a href="/vs_code">VS Code</a>
-- <a href="programming/">Programming</a>
 - <a href="engineering/">Engineering</a>
 - [Tools](/others/tools/)
+
+### [Programming](/programming/">
+#### [Python]()
+- TKINTER
 
 ## [Data Analysis](/data_analysis/)
 - openpyxl
