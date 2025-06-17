@@ -1,24 +1,21 @@
 # Docx
 ## [Frontend](/frontend/)
 - [JavaScript](/frontend/javascript/)
-- <a href="/frontend/angular/">Angular</a>
-- <a href="/frontend/flutter/">Flutter</a>
-- <a href="/frontend/streamlit/">Streamlit</a>
+- [Angular](/frontend/angular/)
+- [Flutter](/frontend/flutter/)
+- [Streamlit](/frontend/streamlit/)
 
 ## [Backend](/backend/)
-<ul>
-  <li><a href="/backend/django/">Django</a></li>
-  <li><a href="/backend/postgres/">Postgres</a></li>
-</ul>
+- [Django](/backend/django/)
+- [Postgres](/backend/postgres/)
 
 ## [DevOps](/devops/)
-<ul>
-  <li><a href="linux/">Linux</a></li>
-  <li><a href="devops/aws/">AWS</a></li>
-  <li><a href="server-side/">Server-Side</a></li>
-  <li><a href="/docker">Docker</a></li>
-  <li><a href="">Koyeb</a></li>
-</ul>
+- [Linux](linux/)
+- [AWS](devops/aws/)
+- [Server-Side](server-side/)
+- [Docker](/docker)
+- [Koyeb]()
+- [Tools](devops/tools/)
 
 ## [Others](/others/)
 - <a href="/git">Git</a>
