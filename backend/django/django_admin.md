@@ -1,4 +1,4 @@
-```django
+```python
 @admin.register(MODEL_NAME)
 class MODEL_NAMEAdmin(admin.ModelAdmin/ImportExportModelAdmin):
     list_display = (
@@ -25,4 +25,5 @@ class MODEL_NAMEAdmin(admin.ModelAdmin/ImportExportModelAdmin):
         'field_2',
     )
     date_hierarchy = 'created_at'
+    raw_id_fields = ('parent',)
 ```
