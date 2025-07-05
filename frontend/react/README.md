@@ -1,5 +1,5 @@
 # React
 ## What is React?
 React is a JavaScript library created and primarily maintained by Meta (Facebook).  
-React is a library for building user interfaces. It allows you to write reusable components that can be efficiently displayed and updated when something changes.
-
+React is a library for building user interfaces. It allows you to write reusable components that can be efficiently displayed and updated when something changes.  
+For example, let's say you're building an e-commerce website, and you would like to maintain the number of items in the shopping bag as the user adds and removes items.  
