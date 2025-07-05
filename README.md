@@ -1,8 +1,9 @@
 # Docx
 ## [Frontend](/frontend/)
 - [JavaScript](/frontend/javascript/)
-- [Angular](/frontend/angular/)
+- [React](/frontend/react/)
 - [Flutter](/frontend/flutter/)
+- [Angular](/frontend/angular/)
 - [Streamlit](/frontend/streamlit/)
 
 ## [Backend](/backend/)
