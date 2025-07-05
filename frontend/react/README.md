@@ -20,3 +20,12 @@ For example, let's say you're building an e-commerce website, and you would like
 - Context
 - React Router
 
+```
+node -v
+```
+```
+npm -v
+```
+```
+npx create-react-app react-practice
+```
