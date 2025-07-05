@@ -29,3 +29,6 @@ npm -v
 ```
 npx create-react-app react-practice
 ```
+```
+cd react-practice
+```
