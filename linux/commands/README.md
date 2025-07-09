@@ -1,13 +1,13 @@
 ## Commonly-Used CentOS Commands
 
-| Command             | Options |
-|---------------------|---------|
-|[rsync](rsync.md)    |         |
-|[history](history.md)|         |
-|[tail](tail.md)      |         |
-|free                 | -ght    |
-|chown                |         |
-|chmod                |         |
+| Category | Command             | Options |Description|
+|----------|---------------------|---------|-|
+||[rsync](rsync.md)    |         |
+||[history](history.md)|         |
+||[tail](tail.md)      |         |used to output last part of a file, useful on log files|
+||free                 | -ght    |
+||chown                |         |
+||chmod                |         |
 
 ### Disk Managemnet
 |Command|Description                                                                                  |
@@ -88,7 +88,6 @@ sudo usermod -aG wheel [username]
 | ps             | list of currently running processes and their process IDs                                   |
 | man            | manual page for particular command/tool                                                     |
 | systemcl       | may be used to introspect and control the state of the "systemd" system and service manager |
-| tail           | used to output last part of a file, useful on log files                                     |
 
 
 -------------------------------------------------------------------------------------------------------------------------------------------
