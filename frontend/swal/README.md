@@ -5,6 +5,7 @@ Swal.fire({
   text: 'This is a statistical dashboard for PICMaC-2',
   html: `<b>Your html goes here.</b>`,
   icon: 'info', // warning
+  iconColor: 'purple',
   background: 'none',
   confirmButtonText: 'এগিয়ে যান',
   customClass: {
