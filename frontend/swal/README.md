@@ -8,7 +8,8 @@ Swal.fire({
   background: 'none',
   confirmButtonText: 'এগিয়ে যান',
   customClass: {
-      confirmButton: 'kalpurush'
+      confirmButton: 'kalpurush',
+      cancelButton: 'kalpurush'
   }
 })
 ```
