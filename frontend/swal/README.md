@@ -4,7 +4,7 @@ Swal.fire({
   title: 'Welcome to PICMaC-2',
   text: 'This is a statistical dashboard for PICMaC-2',
   html: `<b>Your html goes here.</b>`,
-  icon: 'info',
+  icon: 'info', // warning
   background: 'none',
   confirmButtonText: 'এগিয়ে যান',
   customClass: {
