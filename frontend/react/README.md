@@ -27,7 +27,10 @@ node -v
 npm -v
 ```
 ```
-npx create-react-app react-practice
+npx create-react-project [project-name]
+```
+```
+npx create-react-app [app-name]
 ```
 ```
 cd react-practice
