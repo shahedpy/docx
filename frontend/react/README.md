@@ -27,9 +27,6 @@ node -v
 npm -v
 ```
 ```
-npx create-react-project [project-name]
-```
-```
 npx create-react-app [app-name]
 ```
 ```
