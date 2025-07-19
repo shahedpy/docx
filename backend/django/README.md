@@ -60,3 +60,7 @@ Django follows a “batteries included” philosophy. It provides many features,
 ## Packages
 - openpyxl
 - django-rest-framework
+
+
+
+ python manage.py makemigrations contract_management --dry-run 
