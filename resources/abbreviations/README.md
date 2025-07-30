@@ -59,6 +59,10 @@
 
 ## L
 
+| Short Form | Full Form             |
+|------------|-----------------------|
+| LLM        | Large Language Models |
+
 ## M
 
 | Short Form | Full Form                           |
