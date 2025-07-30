@@ -15,7 +15,11 @@ This repository serves as a centralized knowledge base for developers, containin
 - [DevOps & Infrastructure](#-devops--infrastructure)
 - [Programming Languages](#-programming-languages)
 - [Computer Science](#-computer-science)
+- [Data Analysis](#-data-analysis)
+- [Networking](#-networking)
+- [Systems](#-systems)
 - [Tools & Utilities](#-tools--utilities)
+- [Professional Development](#-professional-development)
 - [Resources](#-resources)
 
 **📚 Quick Navigation**: See [NAVIGATION.md](NAVIGATION.md) for fast access to all topics
@@ -42,37 +46,64 @@ This repository serves as a centralized knowledge base for developers, containin
 
 ## 🔧 DevOps & Infrastructure
 
-- **[Docker](/docker/)** - Containerization and orchestration
-- **[AWS](/devops/aws/)** - Cloud services and deployment
-- **[Linux](/linux/)** - System administration and commands
-- **[Infrastructure](/devops/infrastructure/)** - Server configuration and deployment
-- **[Nginx](/devops/infrastructure/nginx/)** - Web server configuration
+| Technology | Description | Key Topics |
+|------------|-------------|------------|
+| **[Docker](/devops/containerization/docker/)** | Containerization and orchestration | Images, containers, Docker Compose |
+| **[AWS](/devops/aws/)** | Cloud services and deployment | EC2, S3, Lambda, networking |
+| **[Infrastructure](/devops/infrastructure/)** | Server configuration and deployment | Nginx, server setup, automation |
+| **[Linux](/systems/linux/)** | System administration and commands | Command line, permissions, processes |
 
 ## 💻 Programming Languages
 
-- **[Python](/programming/python/)** - Scripting, OOP, packages
-- **[Java](/programming/java/)** - OOP concepts and design patterns
-- **[C Programming](/programming/c_programming/)** - Systems programming fundamentals
+- **[Python](/programming/languages/python/)** - General purpose programming, data science
+- **[Java](/programming/languages/java/)** - Enterprise development and Android
+- **[C Programming](/programming/languages/c-programming/)** - System programming fundamentals
+- **[Programming Resources](/programming-resources/)** - Bengali tutorials and guides
+- **[Naming Conventions](/programming/naming_conventions.md)** - Code style standards
 
 ## 🎓 Computer Science
 
-- **[Data Structures & Algorithms](/computer-science/dsa/)** - Core CS concepts
-- **[Operating Systems](/computer-science/os/)** - System design and architecture  
-- **[System Analysis & Design](/computer-science/system_analysis_and_design/)** - Software engineering
+- **[Data Structures & Algorithms](/computer-science/dsa/)** - Fundamental CS concepts
+- **[Operating Systems](/computer-science/os/)** - OS concepts and system programming
 - **[Design Patterns](/computer-science/design-patterns/)** - Architectural patterns
-- **[Programming Resources](/programming_resources/)** - Bengali programming tutorials
+- **[Mathematics](/computer-science/mathematics/)** - Mathematical foundations
+- **[System Analysis & Design](/computer-science/system_analysis_and_design/)** - SDLC and design
+
+## 📊 Data Analysis
+
+- **[Pandas](/data-analysis/pandas/)** - Data manipulation and analysis
+- **[Jupyter](/data-analysis/tools/jupyter/)** - Interactive computing environments
+
+## 🌐 Networking
+
+- **[HTTP](/networking/protocols/http/)** - Web protocol fundamentals
+- **[JSON](/networking/web-technologies/json/)** - Data interchange format
+- **[Network Concepts](/networking/)** - Ports, protocols, and communication
+
+## 🖥️ Systems
+
+- **[Linux Administration](/systems/linux/)** - System management and automation
 
 ## 🛠 Tools & Utilities
 
-- **[Git](/git/)** - Version control workflows
-- **[VS Code](/vs_code/)** - Editor configuration and extensions
-- **[Development Tools](/tools/)** - Productivity utilities
+- **[VS Code](/tools/editors/vs-code/)** - Editor configuration and extensions
+- **[Git](/tools/version-control/git/)** - Version control workflows
+- **[pip](/tools/package-managers/pip/)** - Python package management
+- **[Productivity Tools](/tools/productivity/)** - CKEditor, office applications
 
-## 📊 Resources
+## 💼 Professional Development
 
-- **[Data Analysis](/data_analysis/)** - Pandas, NumPy, Matplotlib
-- **[Project Ideas](/project_ideas/)** - Practice projects and inspiration
-- **[Programming Practice](/programming/practicing_site.md)** - Coding challenge platforms
+- **[Skills Development](/professional/skills/)** - Technical and soft skills
+- **[Project Ideas](/professional/project-ideas/)** - Practice projects and inspiration
+- **[Team Collaboration](/professional/team-collaboration/)** - Team formation and workflows
+
+## � Resources
+
+- **[Templates](/resources/templates/)** - Documentation templates and standards
+- **[Troubleshooting](/resources/troubleshooting/)** - Bug fixes and common issues
+- **[Tips](/resources/tips/)** - Development tips and best practices
+- **[Abbreviations](/resources/abbreviations/)** - Technical glossary
+- **[Assets](/resources/assets/)** - Icons, graphics, and media
 
 ## 🤝 Contributing
 

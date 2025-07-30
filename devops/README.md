@@ -16,7 +16,10 @@
 ### ☁️ Cloud Services
 - **[AWS](aws/)** - Amazon Web Services configuration and best practices
 
-### 🛠️ Tools & Utilities
+### � Containerization
+- **[Docker](containerization/docker/)** - Container orchestration and deployment
+
+### �🛠️ Tools & Utilities
 - **[Tools](tools/)** - DevOps tools and productivity utilities
 
 ## 🚀 Quick Start Guides

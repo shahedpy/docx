@@ -1,4 +1,31 @@
-# Explanation of Networking Ports
+# 🌐 Networking & Protocols
+
+> Network protocols, web technologies, and communication standards
+
+## 📁 Directory Structure
+
+### 🔗 Protocols
+- **[HTTP](protocols/http/)** - Hypertext Transfer Protocol fundamentals
+
+### 🌐 Web Technologies
+- **[JSON](web-technologies/json/)** - JavaScript Object Notation handling
+
+## 🎯 Learning Path
+
+1. **Network Fundamentals**: Start with basic concepts
+2. **Protocol Deep Dives**: HTTP, TCP/IP, DNS
+3. **Web Technologies**: JSON, REST APIs, WebSockets
+4. **Security**: SSL/TLS, authentication, encryption
+
+## 🔗 Related Sections
+
+- **[Backend APIs](../backend/api/)** - API development and consumption
+- **[DevOps Networking](../devops/infrastructure/networking/)** - Infrastructure networking
+- **[Systems](../systems/)** - System administration and Linux networking
+
+## 📚 Key Concepts
+
+### Network Ports
 
 In computer networking, a port is a communication endpoint that allows different processes or services to connect and communicate with each other over a network. Ports are essential for enabling communication between devices, applications, and services within a networked environment.
 
