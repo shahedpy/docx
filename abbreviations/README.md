@@ -1,5 +1,7 @@
 # Abbreviations
+
 ## A
+
 | Short Form | Full Form                           |
 |------------|-------------------------------------|
 | API        | Application Programming Interface   |
@@ -7,7 +9,9 @@
 | ASAP       | As soon as possible                 |
 
 ## B
+
 ## C
+
 | Short Form | Full Form                           |
 |------------|-------------------------------------|
 | CPU        | Central Processing Unit             |
@@ -15,51 +19,68 @@
 | CEO        | Chief Executive Officer             |
 
 ## D
+
 | Short Form | Full Form                           |
 |------------|-------------------------------------|
 | DNS        | Domain Name System                  |
 | DIY        | Do it yourself |
 
 ## E
+
 | Short Form | Full Form                           |
 |------------|-------------------------------------|
 | ETA        | Estimated Time of Arrival           |
 
 ## F
+
 | Short Form | Full Form            |
 |------------|----------------------|
 | FYI        | For your information |
 
 ## G
+
 | Short Form | Full Form                           |
 |------------|-------------------------------------|
 | GDAL       | Geospatial Data Abstraction Library |
 | GPG        | GNU Privacy Guard                   |
 
 ## H
+
 ## I
+
 | Short Form | Full Form            |
 |------------|----------------------|
 | IYKYK      | If you know you know |
 | IDK        | I don't know         |
+
 ## J
+
 ## K
+
 ## L
+
 ## M
+
 | Short Form | Full Form                           |
 |------------|-------------------------------------|
 | MMS        | Multimedia Message Service          |
 
 ## N
+
 ## O
+
 ## P
+
 ## Q
+
 ## R
+
 | Short Form | Full Form                           |
 |------------|-------------------------------------|
 | RIP        | Routing Information Protocol        |
 
 ## S
+
 | Short Form | Full Form                           |
 |------------|-------------------------------------|
 | S3         | Simple Storage Service              |
@@ -69,12 +90,14 @@
 | SaaS       | Software as a service               |
 
 ## T
+
 | Short Form | Full Form                           |
 |------------|-------------------------------------|
 | TLDR       | Too long didn't read                |
 | TBD        | To be determined                    |
 
 ## U
+
 | Short Form | Full Form                           |
 |------------|-------------------------------------|
 | USB        | Universal Serial Bus                |
@@ -83,12 +106,17 @@
 | UX         | User Experience                     |
 
 ## V
+
 ## W
+
 | Short Form | Full Form                           |
 |------------|-------------------------------------|
 | Wifi       | Wireless Fidelity                   |
 | WWW        | World Wide Web                      |
 | W3         | World Wide Web                      |
+
 ## X
+
 ## Y
+
 ## Z
