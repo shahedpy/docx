@@ -54,6 +54,33 @@ fix_markdown() {
     echo_success "Markdown fixes applied"
 }
 
+# Function to validate directory structure
+validate_structure() {
+    echo_info "Validating repository structure..."
+    
+    # Check for main directories
+    required_dirs=(
+        "frontend" "backend" "devops" "programming" 
+        "computer-science" "tools" "data-analysis"
+    )
+    
+    for dir in "${required_dirs[@]}"; do
+        if [[ ! -d "$dir" ]]; then
+            echo_error "Missing required directory: $dir"
+            return 1
+        fi
+    done
+    
+    # Check for README files in main directories
+    for dir in "${required_dirs[@]}"; do
+        if [[ ! -f "$dir/README.md" ]]; then
+            echo_warning "Missing README.md in: $dir"
+        fi
+    done
+    
+    echo_success "Structure validation completed"
+}
+
 # Function to setup development environment
 setup() {
     echo_info "Setting up development environment..."

@@ -18,15 +18,17 @@ This repository serves as a centralized knowledge base for developers, containin
 - [Tools & Utilities](#-tools--utilities)
 - [Resources](#-resources)
 
+**📚 Quick Navigation**: See [NAVIGATION.md](NAVIGATION.md) for fast access to all topics
+
 ## 🎨 Frontend Development
 
 | Technology | Description | Resources |
 |------------|-------------|-----------|
-| **[JavaScript](/frontend/javascript/)** | Modern JS concepts and frameworks | ES6+, DOM manipulation, async programming |
-| **[React](/frontend/react/)** | Component-based UI development | Hooks, state management, routing |
-| **[Angular](/frontend/angular/)** | Full-featured framework | Components, services, routing |
+| **[JavaScript](/frontend/languages/javascript/)** | Modern JS concepts and frameworks | ES6+, DOM manipulation, async programming |
+| **[React](/frontend/frameworks/react/)** | Component-based UI development | Hooks, state management, routing |
+| **[Angular](/frontend/frameworks/angular/)** | Full-featured framework | Components, services, routing |
 | **[Flutter](/frontend/flutter/)** | Cross-platform mobile development | Dart, widgets, state management |
-| **[HTML/CSS](/frontend/html/)** | Web fundamentals | Semantic HTML, responsive design |
+| **[HTML/CSS](/frontend/languages/html/)** | Web fundamentals | Semantic HTML, responsive design |
 | **[Android](/frontend/android/)** | Native Android development | Java/Kotlin, UI components |
 
 ## ⚡ Backend Development
@@ -43,8 +45,8 @@ This repository serves as a centralized knowledge base for developers, containin
 - **[Docker](/docker/)** - Containerization and orchestration
 - **[AWS](/devops/aws/)** - Cloud services and deployment
 - **[Linux](/linux/)** - System administration and commands
-- **[Server Management](/server-side/)** - Configuration and deployment
-- **[Nginx](/server-side/nginx/)** - Web server configuration
+- **[Infrastructure](/devops/infrastructure/)** - Server configuration and deployment
+- **[Nginx](/devops/infrastructure/nginx/)** - Web server configuration
 
 ## 💻 Programming Languages
 
@@ -54,9 +56,10 @@ This repository serves as a centralized knowledge base for developers, containin
 
 ## 🎓 Computer Science
 
-- **[Data Structures & Algorithms](/engineering/dsa/)** - Core CS concepts
-- **[Operating Systems](/engineering/os/)** - System design and architecture  
-- **[System Analysis & Design](/engineering/system_analysis_and_design/)** - Software engineering
+- **[Data Structures & Algorithms](/computer-science/dsa/)** - Core CS concepts
+- **[Operating Systems](/computer-science/os/)** - System design and architecture  
+- **[System Analysis & Design](/computer-science/system_analysis_and_design/)** - Software engineering
+- **[Design Patterns](/computer-science/design-patterns/)** - Architectural patterns
 - **[Programming Resources](/programming_resources/)** - Bengali programming tutorials
 
 ## 🛠 Tools & Utilities

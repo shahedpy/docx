@@ -1,22 +1,22 @@
-# 🎨 Frontend Development
+# 📱 Frontend Development
 
-Modern frontend development encompasses a wide range of technologies and frameworks for building user interfaces and user experiences across web and mobile platforms.
+> Modern frontend development resources covering languages, frameworks, and mobile development
 
-## 📚 Technologies Covered
+## �️ Directory Structure
 
-### Web Technologies
-- **[HTML](html/)** - Semantic markup and web standards
-- **[CSS](css/)** - Styling, layouts, and responsive design
-- **[JavaScript](javascript/)** - Modern ES6+ features and DOM manipulation
+### 🌐 Languages
+- **[HTML](languages/html/)** - Semantic markup and web fundamentals
+- **[CSS](languages/css/)** - Styling, responsive design, and animations
+- **[JavaScript](languages/javascript/)** - Modern ES6+, DOM manipulation, async programming
 
-### Frameworks & Libraries
-- **[React](react/)** - Component-based UI library
-- **[Angular](angular/)** - Full-featured framework with TypeScript
-- **[Vue](vue/)** - Progressive JavaScript framework
+### ⚛️ Frameworks
+- **[React](frameworks/react/)** - Component-based development, hooks, state management
+- **[Angular](frameworks/angular/)** - Full-featured framework with TypeScript
+- **[Vue](frameworks/vue/)** - Progressive framework for building UIs
 
-### Mobile Development
-- **[Flutter](flutter/)** - Cross-platform mobile development with Dart
-- **[Android](android/)** - Native Android development
+### 📱 Mobile Development
+- **[Android](android/)** - Native Android development with Java/Kotlin
+- **[Flutter](flutter/)** - Cross-platform development with Dart
 
 ### UI Libraries & Tools
 - **[Bootstrap](bootstrap/)** - CSS framework for responsive design
