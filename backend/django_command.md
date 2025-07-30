@@ -1,4 +1,5 @@
 # django-script
+
 - DIRECTORY: `[app_name]/management/commands/[file_name.py]`
 - COMMANDT: `python manage.py [file_name]`
 
