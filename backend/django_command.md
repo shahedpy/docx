@@ -3,7 +3,6 @@
 - DIRECTORY: `[app_name]/management/commands/[file_name.py]`
 - COMMANDT: `python manage.py [file_name]`
 
-
 ```bash
 from django.core.management.base import BaseCommand
 from Core.models import SourceModel, DestinationModel
