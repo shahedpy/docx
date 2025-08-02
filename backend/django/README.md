@@ -62,5 +62,9 @@ Django follows a “batteries included” philosophy. It provides many features,
 - django-rest-framework
 
 
-
- python manage.py makemigrations contract_management --dry-run 
+```
+python manage.py makemigrations contract_management --dry-run 
+```
+```
+python manage.py check
+```
