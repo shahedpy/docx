@@ -1,7 +1,12 @@
 # TKINTER
 
 ## 1. Introduction
-Introduction to Tkinter
+**Tkinter** is the standard GUI **(Graphical User Interface)** library in Python. It provies tools to create desktop applications with windows, buttons, labels, and much more.
+
+### Why use Tkinter?
+-[] Simple and easy to use
+-[] Built-in Python library
+-[] Cross-platform
 
 ## 2. Getting Started
 Installing and Working with Tkinter
