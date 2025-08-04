@@ -60,6 +60,9 @@
 | IDK        | I don't know         |
 
 ## J
+|||
+|-|-|
+|JPG| Joint Photographic Experts Group|
 
 ## K
 
@@ -68,6 +71,7 @@
 | Short Form | Full Form             |
 |------------|-----------------------|
 | LLM        | Large Language Models |
+| LCD        | Liquid Crystal Display|
 
 ## M
 
