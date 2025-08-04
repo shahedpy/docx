@@ -19,6 +19,7 @@
 | CORS       | Cross-origin Resource Sharing       |
 | CEO        | Chief Executive Officer             |
 | CCTV       | Closed Circuit Television           |
+| CCNA       | Cisco Certified Network Associate   |
 
 ## D
 
@@ -47,6 +48,9 @@
 | GPG        | GNU Privacy Guard                   |
 
 ## H
+|||
+|-|-|
+| HDD | Hard Disk Drive |
 
 ## I
 
@@ -84,6 +88,7 @@
 | Short Form | Full Form                           |
 |------------|-------------------------------------|
 | RIP        | Routing Information Protocol        |
+| RIP        | Rest In Peace                       |
 
 ## S
 
