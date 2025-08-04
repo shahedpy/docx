@@ -17,6 +17,7 @@
 | CPU        | Central Processing Unit             |
 | CORS       | Cross-origin Resource Sharing       |
 | CEO        | Chief Executive Officer             |
+| CCTV       | Closed Circuit Television           |
 
 ## D
 
