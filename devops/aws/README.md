@@ -6,12 +6,9 @@
 | SL | Description | Action        |
 |----|-------------|---------------|
 | 01 | S3          | [View](s3.md) |
-| 02 | SES         ||
-| 03 | LightSail   ||
-| 04 |||
-| 05 |||
-| 06 |||
-| 07 |||
+| 02 | SES         | [View]() |
+| 03 | LightSail   | [View]() |
+
 
 ## Roadmap
 ### 1. Start with the Basics
