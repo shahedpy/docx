@@ -93,7 +93,7 @@ export LD_LIBRARY_PATH=/usr/lib64:$LD_LIBRARY_PATH
     cd cmake-3.27.9
     ./bootstrap --prefix=/export/apps/cmake/3.27.9
     make -j$(nproc)
-    make install
+    sudo make install
 
     export PATH=/export/apps/cmake/3.27.9/bin:$PATH
 </details>
