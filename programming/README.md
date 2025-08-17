@@ -1,6 +1,7 @@
 # Programming
 ## Operator
 ### Arithmethic Operator
+Arithmetic operators are used to perform mathematical operations between variables and values.
 - Addition `+`
 - Subtraction `-`
 - Multiplication `*`
