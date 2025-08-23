@@ -1,5 +1,7 @@
 # Android
-### Service
+## Components of Android Application
+### 1. Activities
+### 2. Services
 #### Introduction to Services
 Service can be described as long running background app without any user interface (UI). The services will be running as a separate thread, while any other activity and task is running on foreground. It can be managed by app component such as activity. While developing android app, we should be able to manage different task simultaneously. For example, playing music in background while playing games. Such simultaneous tasks are managed by services. To interact with services we need to create an activity. For example, service might interact with a content provider, music player and so on. All these tasks will be running in the background.
 
@@ -9,6 +11,8 @@ Services are used for regularly updating the data source in background. The upda
 - Unbound Services
 - Bound Services
 
+### 3. Broadcast Receivers
+### 4. Content Providers
 
 
 Switch JAVA
