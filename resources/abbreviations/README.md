@@ -20,6 +20,7 @@
 | CEO        | Chief Executive Officer             |
 | CCTV       | Closed Circuit Television           |
 | CCNA       | Cisco Certified Network Associate   |
+| CV         | Curriculum Vitae                    |
 
 ## D
 
@@ -33,6 +34,7 @@
 | Short Form | Full Form                           |
 |------------|-------------------------------------|
 | ETA        | Estimated Time of Arrival           |
+| EMI | Equated Monthly Installment |
 
 ## F
 
@@ -46,6 +48,7 @@
 |------------|-------------------------------------|
 | GDAL       | Geospatial Data Abstraction Library |
 | GPG        | GNU Privacy Guard                   |
+| GIF        | Graph Interchange Format |
 
 ## H
 |||
@@ -82,8 +85,11 @@
 ## N
 
 ## O
+| OTP | One Time Password |
+
 
 ## P
+| PDF | Portable Document Format |
 
 ## Q
 
