@@ -1,48 +1,148 @@
-# AWS
+# Amazon Web Services (AWS)
 
-## Installing AWS Cli
+Amazon Web Services (AWS) is a comprehensive cloud computing platform offering over 200 fully-featured services from data centers globally. This documentation provides a structured guide to AWS concepts, services, and practical implementations.
 
-## Services
-| SL | Description | Action        |
-|----|-------------|---------------|
-| 01 | S3          | [View](s3.md) |
-| 02 | SES         | [View]() |
-| 03 | LightSail   | [View]() |
-| 04 | IaC         ||
+## Table of Contents
+- [Getting Started](#getting-started)
+- [AWS CLI Setup](#aws-cli-setup)
+- [Core Services](#core-services)
+- [Projects & Implementations](#projects--implementations)
+- [Best Practices](#best-practices)
+- [Certification Path](#certification-path)
+- [Learning Roadmap](#learning-roadmap)
 
+## Getting Started
 
-## Roadmap
-### 1. Start with the Basics
-- What is Cloud Computing?
-- Iaas, PaaS, SaaS
-- Benefits of AWS
+### What is AWS?
+AWS is Amazon's cloud platform offering services such as compute, storage, databases, networking, analytics, machine learning, security, and more. It provides flexible, reliable, scalable, and cost-effective solutions for businesses of all sizes.
+
+### Key Concepts
+- **Regions & Availability Zones**: Geographic locations with multiple isolated data centers
+- **Global Infrastructure**: Edge locations, regional caches, and global network
+- **AWS Account**: Your central identity for accessing AWS services
+- **Service Models**: IaaS, PaaS, SaaS offerings across the platform
+
+## AWS CLI Setup
+
+The AWS Command Line Interface (CLI) enables you to interact with AWS services using commands in your command-line shell.
+
+### Installation
+```bash
+# For macOS (using Homebrew)
+brew install awscli
+
+# For Linux (Debian/Ubuntu)
+sudo apt-get update
+sudo apt-get install awscli -y
+
+# For Linux (RHEL/CentOS/Fedora)
+sudo dnf install awscli -y
+
+# Verify installation
+aws --version
+```
+
+### Configuration
+```bash
+# Basic configuration
+aws configure
+
+# Specifying profiles
+aws configure --profile myprofile
+```
+
+See detailed CLI documentation in specific service guides.
+
+## Core Services
+
+| Service | Description | Documentation |
+|---------|-------------|---------------|
+| S3 (Simple Storage Service) | Object storage with industry-leading scalability, availability, and durability | [View](s3.md) |
+| EC2 (Elastic Compute Cloud) | Secure and resizable compute capacity in the cloud | Coming soon |
+| RDS (Relational Database Service) | Set up, operate, and scale a relational database in the cloud | Coming soon |
+| Lambda | Run code without provisioning or managing servers | Coming soon |
+| IAM (Identity & Access Management) | Securely control access to AWS services and resources | Coming soon |
+| VPC (Virtual Private Cloud) | Provision a logically isolated section of the AWS Cloud | Coming soon |
+| SES (Simple Email Service) | Email sending and receiving service | Coming soon |
+| LightSail | Easy-to-use virtual private server instances | Coming soon |
+| CloudFormation | Infrastructure as Code (IaC) | Coming soon |
+
+## Projects & Implementations
+
+- Automated S3 Backups
+- Serverless Web Applications
+- High-Availability Architectures
+- CI/CD Pipelines with AWS
+- Microservices on AWS
+
+## Best Practices
+
+- Security best practices
+- Cost optimization strategies
+- Performance efficiency
+- Operational excellence
+- Reliability guidelines
+
+## Certification Path
+
+AWS offers various certification paths for different roles:
+
+1. **Foundational Level**
+   - AWS Certified Cloud Practitioner
+
+2. **Associate Level**
+   - AWS Solutions Architect - Associate
+   - AWS Developer - Associate
+   - AWS SysOps Administrator - Associate
+
+3. **Professional Level**
+   - AWS Solutions Architect - Professional
+   - AWS DevOps Engineer - Professional
+
+4. **Specialty Certifications**
+   - Security, Data Analytics, Machine Learning, etc.
+
+## Learning Roadmap
+
+### 1. Cloud Fundamentals
+- Cloud computing concepts
+- AWS Global Infrastructure
+- Service models (IaaS, PaaS, SaaS)
+- AWS pricing and account management
+
 ### 2. Core AWS Services
 - EC2 (Compute)
 - S3 (Storage)
 - RDS (Databases)
-- IAM (Acess control)
-### 3. Get Hands-On
+- IAM (Access control)
+
+### 3. Hands-On Projects
 - Launch a website using EC2
 - Host static website on S3
 - Connect EC2 with RDS
-### 4. Understand VPC & IAM
+- Implement serverless applications
+
+### 4. Networking & Security
+- VPC architecture and components
 - Subnets, Internet Gateways
-- Security Groups vs NACL
+- Security Groups vs NACLs
 - IAM roles, policies & best practices
-### 5. Learn DevOps with AWS
-- CodePipeline, CodeDeploy
+
+### 5. DevOps on AWS
+- CodePipeline, CodeBuild, CodeDeploy
 - CloudFormation (IaC)
 - Elastic Beanstalk
-### 6. Track & Monitor
+- AWS CDK
+
+### 6. Monitoring & Management
 - CloudWatch (monitoring)
 - CloudTrail (logging)
+- AWS Config
 - Trusted Advisor
-### 7. Get Certified
-- AWS Certified Cloud Practitioner
-- AWS Solutions Architect - Associate
-- AWS Developer - Associate
-### 8. Build: Projects = Job Ready
-- Portfolio Websites on EC2
-- Serverless App (Lambda + API Gateway)
-- Real-time dashboard (Kinesis + S3)
+
+### 7. Advanced Topics
+- Containerization (ECS, EKS)
+- Serverless architecture
+- Data analytics
+- Machine learning services
 
