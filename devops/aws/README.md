@@ -8,6 +8,7 @@
 | 01 | S3          | [View](s3.md) |
 | 02 | SES         | [View]() |
 | 03 | LightSail   | [View]() |
+| 04 | IaC         ||
 
 
 ## Roadmap
