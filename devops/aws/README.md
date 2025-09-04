@@ -146,3 +146,11 @@ AWS offers various certification paths for different roles:
 - Data analytics
 - Machine learning services
 
+
+
+- EC2 - Computers
+- S3 - Storage
+- RDS - databases
+- Lambda - serverless
+- CloudFront - faster websites
+
