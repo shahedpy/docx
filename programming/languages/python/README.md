@@ -115,3 +115,7 @@ https://www.python.org/ftp/python/
 ```bash
 sudo apt update
 ```
+
+## Knowledge Test
+- What is the different among tuple, dictionary and list
+- What is the different between list.append() and list.extend()
