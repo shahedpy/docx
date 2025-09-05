@@ -19,3 +19,6 @@ Switch JAVA
 ```shell
 sudo update-alternatives --config java
 ```
+
+## Integrations
+- [Firebase Realtime Database](firebase_realtime_database.md)
