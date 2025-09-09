@@ -1,6 +1,6 @@
 # PYTHON
 
-## Basic
+## Python Basic
 - Python Setup
 - Virtual Environment
 - Variables
@@ -115,3 +115,21 @@ https://www.python.org/ftp/python/
 ```bash
 sudo apt update
 ```
+
+## Knowledge Test
+- What is the different among tuple, dictionary and list
+- What is the different between list.append() and list.extend()
+
+## Roadmap
+- Month 1: Python Basics
+- Month 2: Data Structure and Algorithms
+- Month 3: Object Oriented Programming (OOP)
+- Month 4: File Handling and Exceptions
+- Month 5: Working with Libraries and Modules
+- Month 6: Web Development with Flask/Django
+- Month 7: Database Integration
+- Month 8: Data Analysis with Pandas
+- Month 9: Data Visualization
+- Month 10: Automation and Scripting
+- Month 11: Testing and Debugging
+- SUCCESS
