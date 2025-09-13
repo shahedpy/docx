@@ -1,7 +1,4 @@
 # SIP (Session Initiation Protocol)
-
-Tested
 - [twilio](https://twilio.com/)
-
 - https://www.plivo.com/sip-trunking/pricing/bd/
 - https://www.goodfirms.co/it-services/voip/bangladesh
