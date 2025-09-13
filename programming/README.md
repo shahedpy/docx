@@ -50,3 +50,7 @@ The purpose of a function is to create it once and call it multiple times when n
 
 ## Pseudocode
 Pseudocode is not specific to one programming language
+
+## Run webserver
+python -m http.server 8000
+python -m http.server 8000
