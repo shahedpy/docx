@@ -5,3 +5,4 @@
 - https://intercloud.com.bd/
 - https://www.didww.com/voice/global-sip-trunking/Bangladesh
 - https://rafusoft.com/dir/IP-Telephony-Free-Number-in-Bangladesh
+- https://frejun.com/9-leading-voip-providers-in-bangladesh-to-make-international-calls/
