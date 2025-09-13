@@ -45,6 +45,7 @@
 - Follow component-based architecture
 - Implement responsive design
 - Optimize for performance and accessibility
+- https://www.responsivebreakpoints.com/
 
 ## 🔗 External Resources
 
