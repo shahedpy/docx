@@ -1,4 +1,5 @@
 # Frontend Development
+
 > Modern frontend development resources covering languages, frameworks, and mobile development
 
 ## 🌐 Languages

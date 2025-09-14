@@ -67,6 +67,7 @@ Mostly SASS and SCSS
 - Yarn
 
 ## Pick a JavaScript Framework / Library
+
 The most popular ones
 
 - React
@@ -177,22 +178,27 @@ Some free popular service
 - Web Accessibility
 
 ## Learn about style guides
+
 A style guide is a set of standards that outline how code should be written and organized.  
 A style guide contains general rules. e.g. which quoutes to use, how many spaces to indent, where to put line breaks, etc.
 
 ## Some tools to help lint and format code
+
 - ES List
 - Standard
 - Prettier
 
 ## Optional Thing to learn
+
 - Module Bundlers
   - Webpack
   - Parcel
   - SnowPack
   - Rollup.js
   - Gulp
+
 ## Project Ideas
+
 - Real Estate App
 - Cryptocurrency App
 - Travel Companion App

@@ -2,9 +2,11 @@
 
 ## Introduction to Computer Networks
 
-Computer networks are interconnected computing devices that can exchange data and share resources with each other. This section covers fundamental concepts of networking.
+Computer networks are interconnected computing devices that can exchange data and share resources with each other. 
+This section covers fundamental concepts of networking.
 
 ### Core Concepts
+
 - **Computer Networks & Internet**: How computers connect and communicate globally
 - **Communication Rules**: Protocols and standards that enable network communication
 - **Quality of Communication**: Factors affecting data transmission quality
@@ -14,6 +16,7 @@ Computer networks are interconnected computing devices that can exchange data an
 - **Delay and Packet Loss**: Challenges in packet-switched networks and their impact
 
 ### Network Architecture
+
 - **Encapsulation Process**: How data is wrapped as it moves through network layers
 - **Addressing**: Methods for identifying devices on a network
 - **Layered Architecture**: OSI and TCP/IP models for organizing network components
@@ -22,11 +25,13 @@ Computer networks are interconnected computing devices that can exchange data an
 ## Network Applications
 
 ### Architectural Models
+
 - **Client-Server Architecture**: Centralized resources with distributed clients
 - **P2P (Peer-to-Peer) Networks**: Decentralized approach where each device acts as both client and server
 - **API and Socket Addressing**: Interfaces for application communication
 
 ### World Wide Web and HTTP
+
 - **HTTP Connections**:
   - Persistent: Multiple requests/responses over single TCP connection
   - Non-persistent: New TCP connection for each request/response
@@ -37,16 +42,19 @@ Computer networks are interconnected computing devices that can exchange data an
 ## Application Layer Protocols
 
 ### Web and Domain Services
+
 - **DNS (Domain Name System)**: Resolves domain names to IP addresses
 - **HTTP/HTTPS**: Web page transfer protocols
 
 ### Email Services
+
 - **SMTP (Simple Mail Transfer Protocol)**: Protocol for sending email
 - **POP (Post Office Protocol)**: Protocol for retrieving email
 - **POP3**: Version 3 of POP with additional features
 - **IMAP (Internet Message Access Protocol)**: Advanced protocol for email retrieval
 
 ### File Transfer
+
 - **FTP (File Transfer Protocol)**:
   - Enables file transfers between hosts
   - Requires user identification and password for authentication
@@ -62,10 +70,12 @@ Computer networks are interconnected computing devices that can exchange data an
 ## Network Layer
 
 ### IP Addressing
+
 - **IPv4 Addressing**: Class-based addressing (Class A, B, C, D, E)
 - **IPv6 Overview**: Next-generation IP addressing
 
 ### Routing
+
 - **Inter-LAN Communication**: Default gateways and routes
 - **Autonomous Systems**: Self-contained network regions
 - **Routing Processes**:
@@ -75,11 +85,13 @@ Computer networks are interconnected computing devices that can exchange data an
 ## Network Security
 
 ### Cryptography
+
 - **Symmetric Key Techniques**:
   - Mono-alphabetic Cipher: Single substitution algorithms
   - Polyalphabetic Cipher: Multiple substitution algorithms
 
 ### Security Protocols
+
 - Authentication mechanisms
 - Encryption standards
 - Secure communication channels
