@@ -1,4 +1,12 @@
-# 📱 Frontend Development
+# Frontend
+
+## 🌐 Languages
+
+- **[HTML](languages/html/)** - Semantic markup and web fundamentals
+- **[CSS](languages/css/)** - Styling, responsive design, and animations
+- **[JavaScript](languages/javascript/)** - Modern ES6+, DOM manipulation, async programming
+
+### ⚛️ Frameworksd Development
 
 > Modern frontend development resources covering languages, frameworks, and mobile development
 
@@ -10,15 +18,18 @@
 - **[JavaScript](languages/javascript/)** - Modern ES6+, DOM manipulation, async programming
 
 ### ⚛️ Frameworks
+
 - **[React](frameworks/react/)** - Component-based development, hooks, state management
 - **[Angular](frameworks/angular/)** - Full-featured framework with TypeScript
 - **[Vue](frameworks/vue/)** - Progressive framework for building UIs
 
 ### 📱 Mobile Development
+
 - **[Android](android/)** - Native Android development with Java/Kotlin
 - **[Flutter](flutter/)** - Cross-platform development with Dart
 
 ### UI Libraries & Tools
+
 - **[Bootstrap](bootstrap/)** - CSS framework for responsive design
 - **[Chart.js](chartjs/)** - Data visualization library
 - **[Select2](select2/)** - Advanced select box enhancement
@@ -45,7 +56,7 @@
 - Follow component-based architecture
 - Implement responsive design
 - Optimize for performance and accessibility
-- https://www.responsivebreakpoints.com/
+- [Responsive Breakpoints](https://www.responsivebreakpoints.com/)
 
 ## 🔗 External Resources
 
