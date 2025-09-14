@@ -2,4 +2,4 @@
 
 ## Free Mockup
 
-- [https://unblast.com/](unblast)
+- [unblast](https://unblast.com/)
