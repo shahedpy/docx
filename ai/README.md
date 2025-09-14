@@ -2,7 +2,9 @@
 
 > Comprehensive guide to modern AI technologies, architectures, and applications for developers and researchers.
 
-![AI](https://img.shields.io/badge/AI-Artificial%20Intelligence-blue) ![ML](https://img.shields.io/badge/ML-Machine%20Learning-green) ![LLM](https://img.shields.io/badge/LLM-Large%20Language%20Models-orange)
+![AI](https://img.shields.io/badge/AI-Artificial%20Intelligence-blue) 
+![ML](https://img.shields.io/badge/ML-Machine%20Learning-green) 
+![LLM](https://img.shields.io/badge/LLM-Large%20Language%20Models-orange)
 
 ## 📋 Table of Contents
 
@@ -10,7 +12,7 @@
 - [Small Language Models (SLM)](#-small-language-models-slm)
 - [Agentic AI](#-agentic-ai)
 - [Large Reasoning Models](#-large-reasoning-models)
-- [Vector Databases](#-vector-databases)
+- [Vector Databases](#️-vector-databases)
 - [RAG (Retrieval-Augmented Generation)](#-rag-retrieval-augmented-generation)
 - [MCP (Model Context Protocol)](#-mcp-model-context-protocol)
 - [MoE (Mixture of Experts)](#-moe-mixture-of-experts)
@@ -38,7 +40,7 @@ Large Language Models are neural networks trained on massive text datasets to un
 | Llama 2 | Meta | 7B-70B | Open source, commercial use |
 | Gemini | Google | Variable | Multimodal, integrated with Google services |
 
-### Applications
+### LLM Applications
 
 - **Text Generation**: Content creation, storytelling
 - **Code Generation**: Programming assistance, debugging
@@ -46,7 +48,7 @@ Large Language Models are neural networks trained on massive text datasets to un
 - **Translation**: Multilingual communication
 - **Summarization**: Document and content summarization
 
-### Implementation Example
+### LLM Implementation Example
 
 ```python
 # Using Hugging Face Transformers
@@ -69,14 +71,14 @@ def generate_response(prompt):
 
 Small Language Models are compact versions of LLMs designed for efficiency and edge deployment.
 
-### Characteristics
+### SLM Characteristics
 
 - **Fewer Parameters**: Typically under 10B parameters
 - **Edge Computing**: Can run on mobile devices and edge hardware
 - **Lower Latency**: Faster inference times
 - **Energy Efficient**: Reduced computational requirements
 
-### Use Cases
+### SLM Use Cases
 
 - **Mobile Applications**: On-device AI assistants
 - **IoT Devices**: Smart home, wearables
@@ -108,7 +110,7 @@ Agentic AI refers to AI systems that can act autonomously to achieve goals, maki
 - **Hybrid Agents**: Combine reactive and deliberative approaches
 - **Learning Agents**: Adapt behavior through experience
 
-### Applications
+### Agentic AI Applications
 
 - **Autonomous Vehicles**: Self-driving cars
 - **Trading Bots**: Financial market automation
@@ -146,7 +148,7 @@ class AIAgent:
 
 Large Reasoning Models are specialized AI systems designed to perform complex logical reasoning and problem-solving tasks.
 
-### Key Features
+### Reasoning Model Key Features
 
 - **Chain-of-Thought**: Step-by-step reasoning processes
 - **Logical Inference**: Drawing conclusions from premises
@@ -160,7 +162,7 @@ Large Reasoning Models are specialized AI systems designed to perform complex lo
 3. **Hybrid Reasoning**: Combining symbolic and neural approaches
 4. **Multi-step Reasoning**: Breaking down complex problems
 
-### Applications
+### Reasoning Model Applications
 
 - **Scientific Research**: Hypothesis generation and testing
 - **Legal Analysis**: Case law research and argumentation
@@ -188,14 +190,14 @@ Vector databases are specialized systems for storing, indexing, and querying hig
 | Chroma | Open Source | Lightweight, Python-native |
 | Qdrant | Open Source | Rust-based, filtering support |
 
-### Use Cases
+### Vector Database Use Cases
 
 - **Semantic Search**: Finding similar documents or content
 - **Recommendation Systems**: Product and content recommendations
 - **Image Search**: Visual similarity matching
 - **Anomaly Detection**: Identifying outliers in data
 
-### Implementation Example
+### Vector Database Implementation Example
 
 ```python
 import chromadb
@@ -233,7 +235,7 @@ RAG combines retrieval systems with generative models to provide accurate, conte
 
 ### RAG Pipeline
 
-```
+```text
 Query → Retrieval → Context + Query → Generation → Response
 ```
 
@@ -244,7 +246,7 @@ Query → Retrieval → Context + Query → Generation → Response
 - **Modular RAG**: Flexible, component-based architecture
 - **Self-RAG**: Model determines when to retrieve information
 
-### Implementation Example
+### RAG Implementation Example
 
 ```python
 from langchain.vectorstores import Chroma
@@ -279,7 +281,7 @@ response = qa_chain.run("What is the main topic of the documents?")
 
 MCP is a protocol for standardizing how AI models access and interact with external tools and data sources.
 
-### Key Features
+### MCP Key Features
 
 - **Standardized Interface**: Consistent API for tool integration
 - **Security**: Controlled access to external resources
@@ -293,7 +295,7 @@ MCP is a protocol for standardizing how AI models access and interact with exter
 3. **Protocol**: Standardized communication format
 4. **Transport**: How messages are sent (stdio, HTTP, etc.)
 
-### Use Cases
+### MCP Use Cases
 
 - **Tool Integration**: Connecting AI to databases, APIs, files
 - **Multi-Agent Systems**: Coordination between AI agents
@@ -329,7 +331,7 @@ MoE is an architecture that uses multiple specialized models (experts) with a ga
 
 ASI refers to hypothetical AI systems that surpass human intelligence across all domains.
 
-### Characteristics
+### ASI Characteristics
 
 - **General Intelligence**: Superior performance in all cognitive tasks
 - **Self-Improvement**: Ability to enhance own capabilities
