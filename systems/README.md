@@ -5,6 +5,7 @@
 ## 📁 Directory Structure
 
 ### 🐧 Linux Systems
+
 - **[Linux](linux/)** - Linux administration, commands, and system management
 
 ## 🎯 Learning Path
@@ -23,18 +24,21 @@
 ## 📚 Key Topics
 
 ### Linux Administration
+
 - Command line proficiency
 - File system management
 - User and permission management
 - System monitoring and troubleshooting
 
 ### Security
+
 - System hardening
 - Access control
 - Log management
 - Security best practices
 
 ### Automation
+
 - Shell scripting
 - Scheduled tasks (cron)
 - System maintenance scripts
@@ -42,4 +46,6 @@
 
 ---
 
-*Solid system administration skills are fundamental for backend development and DevOps*
+## Summary
+
+Solid system administration skills are fundamental for backend development and DevOps
