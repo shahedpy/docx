@@ -36,7 +36,9 @@
   - Closures
 
 ## Learn any CSS Framework
+
 These are the most popular ones
+
 - Bootstrap
 - Tailwind
 - Materialize
@@ -45,7 +47,9 @@ These are the most popular ones
 - Foundation
 
 ## Learn any CSS Prepocessor
+
 Mostly SASS and SCSS
+
 - SASS / SCSS
 - Postcss
 - Less
@@ -64,6 +68,7 @@ Mostly SASS and SCSS
 
 ## Pick a JavaScript Framework / Library
 The most popular ones
+
 - React
 - Vue
 - Angular
@@ -150,7 +155,9 @@ The most popular ones
 - Mocha
 
 ## Learn to deploy your websites
+
 Some free popular service
+
 - Netlify
 - Vercel
 - Firebase
@@ -177,6 +184,7 @@ A style guide contains general rules. e.g. which quoutes to use, how many spaces
 - ES List
 - Standard
 - Prettier
+
 ## Optional Thing to learn
 - Module Bundlers
   - Webpack
