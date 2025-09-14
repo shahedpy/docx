@@ -5,9 +5,11 @@
 ## 📁 Directory Structure
 
 ### 📚 Libraries
+
 - **[Pandas](pandas/)** - Data manipulation and analysis with Python
 
 ### 🛠️ Tools
+
 - **[Jupyter](tools/jupyter/)** - Interactive computing and notebook environments
 
 ## 🎯 Learning Path
@@ -27,24 +29,28 @@
 ## 📚 Key Topics
 
 ### Data Manipulation
+
 - Reading and writing data (CSV, JSON, Excel)
 - Data cleaning and preprocessing
 - Data transformation and aggregation
 - Handling missing data
 
 ### Analysis Techniques
+
 - Exploratory data analysis (EDA)
 - Statistical analysis
 - Time series analysis
 - Data mining techniques
 
 ### Visualization
+
 - Charts and graphs
 - Interactive visualizations
 - Dashboard creation
 - Reporting and presentation
 
 ### Tools & Environment
+
 - Jupyter notebooks
 - Python data science stack
 - Version control for data projects
@@ -60,4 +66,6 @@
 
 ---
 
-*Data analysis skills are essential in modern software development and decision making*
+## Summary
+
+Data analysis skills are essential in modern software development and decision making

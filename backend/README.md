@@ -66,8 +66,6 @@ Popular languages
 
 ## 7. VERSION CONTROL
 
-## 7. VERSION CONTROL
-
 - **Git:** Track changes, collaborate on code, and manage versions **(git init, git branch, git merge).**
 - **Branching:** Work on features/bug fixes without affecting the main codebase.
 

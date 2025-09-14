@@ -5,14 +5,17 @@
 ## 🗂️ Directory Structure
 
 ### 🧮 Algorithms & Data Structures
+
 - **[DSA](dsa/)** - Data Structures and Algorithms fundamentals
 - **[Mathematics](mathematics/)** - Mathematical concepts for programming
 
 ### 🖥️ Systems & Architecture
+
 - **[Operating Systems](os/)** - OS concepts and system programming
 - **[Compiler Design](compiler_design/)** - Language processing and compilation
 
 ### 🏗️ Software Engineering
+
 - **[System Analysis & Design](system_analysis_and_design/)** - SDLC and system design
 - **[Design Patterns](design-patterns/)** - Architectural and behavioral patterns
 - **[Principles](principles/)** - Programming principles and best practices
@@ -20,15 +23,18 @@
 ## 📚 Learning Paths
 
 ### Fundamentals Track
+
 1. **[Data Structures](dsa/)** - Arrays, linked lists, trees, graphs
 2. **[Algorithms](dsa/)** - Sorting, searching, dynamic programming
 3. **[Mathematics](mathematics/)** - Discrete math, complexity analysis
 
 ### Systems Track
+
 1. **[Operating Systems](os/)** - Process management, memory, file systems
 2. **[Compiler Design](compiler_design/)** - Lexical analysis, parsing, optimization
 
 ### Software Engineering Track
+
 1. **[Design Patterns](design-patterns/)** - Creational, structural, behavioral patterns
 2. **[System Design](system_analysis_and_design/)** - Architecture and scalability
 3. **[Principles](principles/)** - SOLID, DRY, clean code principles
@@ -36,6 +42,7 @@
 ## 🎯 Key Topics
 
 ### Data Structures & Algorithms
+
 - Array and string manipulation
 - Linked lists and dynamic structures
 - Trees (binary, BST, AVL, B-trees)
@@ -46,6 +53,7 @@
 - Greedy algorithms
 
 ### System Design
+
 - Scalability patterns
 - Database design
 - Distributed systems
@@ -54,6 +62,7 @@
 - Load balancing
 
 ### Software Engineering
+
 - Object-oriented design
 - Functional programming concepts
 - Code quality and maintainability

@@ -5,7 +5,9 @@
 ## 🗂️ Directory Structure
 
 ### 🏗️ Infrastructure Management
+
 **[Infrastructure](infrastructure/)**
+
 - **[Nginx](infrastructure/nginx/)** - Web server configuration and optimization
 - **[Networking](infrastructure/networking/)** - Network setup and troubleshooting
 - **[Scripts](infrastructure/scripts/)** - Automation and maintenance scripts
@@ -14,22 +16,27 @@
 - **[Project Setup](infrastructure/project-setup-on-ready-server/)** - Application deployment
 
 ### ☁️ Cloud Services
+
 - **[AWS](aws/)** - Amazon Web Services configuration and best practices
 
 ### � Containerization
+
 - **[Docker](containerization/docker/)** - Container orchestration and deployment
 
 ### �🛠️ Tools & Utilities
+
 - **[Tools](tools/)** - DevOps tools and productivity utilities
 
 ## 🚀 Quick Start Guides
 
 ### Server Setup
+
 1. Start with [Infrastructure Setup](infrastructure/setup/)
 2. Configure [Nginx](infrastructure/nginx/) for web serving
 3. Set up [Cron Jobs](infrastructure/cronjob/) for automation
 
 ### Deployment Workflow
+
 1. Prepare your [Project Setup](infrastructure/project-setup-on-ready-server/)
 2. Use [Docker](/docker/) for containerization
 3. Deploy to [AWS](aws/) cloud infrastructure
