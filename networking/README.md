@@ -6,7 +6,7 @@
 
 ### 🔗 Protocols
 
-- **[HTTP](protocols/http/)** - Hypertext Transfer Protocol fundamentals
+- **[HTTP](protocols/http.md)** - Hypertext Transfer Protocol fundamentals
 
 ### 🌐 Web Technologies
 
