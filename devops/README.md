@@ -1,6 +1,6 @@
 # 🔧 DevOps & Infrastructure
 
-## Deployment Workflow
+## 🚀 Overview
 
 1. Prepare your [Project Setup](infrastructure/project-setup-on-ready-server/)
 2. Use [Docker](containerization/docker/) for containerization
@@ -52,11 +52,11 @@
 ### Deployment Workflow
 
 1. Prepare your [Project Setup](infrastructure/project-setup-on-ready-server/)
-2. Use [Docker](/docker/) for containerization
+2. Use [Docker](containerization/docker/) for containerization
 3. Deploy to [AWS](aws/) cloud infrastructure
 
-## 🔗 Related Topics
+## � Additional Resources
 
-- [Linux](/linux/) - System administration fundamentals
-- [Backend](/backend/) - Server-side application development
-- [Tools](/tools/) - Development and productivity tools
+- [Linux](../systems/linux/) - System administration fundamentals
+- [Backend](../backend/) - Server-side application development
+- [Tools](../tools/) - Development and productivity tools
