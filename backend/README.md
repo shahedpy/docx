@@ -3,8 +3,11 @@
 ## 1. SERVER-SIDE LANGUAGES
 
 **Purpose:** Handle the logic, data processing, and server operation of web applications.
-### Popular Languages:
+
+### Popular Languages
+
 Popular languages
+
 - **PHP:** Easy to learn, widely used for web development with framework like Laravel.
 - **Node.js:** JavaScript runtime for building scalable network applications.
 - **Python:** Versatile language, popular with framework like Django and Flask.
@@ -13,7 +16,8 @@ Popular languages
 ## 2. DATABASES
 
 **Purpose:** Store, retrive, and manage data for web applications.
-### Types:
+
+### Database Types
 
 - **SQL (Relational):** Structured data with relations (e.g., MySQL, PostgreSQL, SQL Server).
 - **NoSQL (Non-relational):** Flexible schema for unstructured data (e.g., MongoDB, Cassandra).
@@ -23,7 +27,8 @@ Popular languages
 ## 3. APIS
 
 **Purpose:** Enable communication between the server and client or between different services.
-### Types:
+
+### API Types
 
 - **REST (REpresentational State Transfer):** Uses HTTP methods (GET, POST, PUT, PATCH, DELETE) and urls.
 - **GraphQL:** A query language for APIs that allows clients to request specific data.
@@ -33,16 +38,18 @@ Popular languages
 
 **Authentication:** Verifies the identity of a user (e.g., login systems).  
 **Authorization:** Determines user permissions (e.g., access control).
-### Methods:
+
+### Methods
 
 - **Sessions/Cookies:** Store session data on the server or client.
-- **JWT (JSON Web Tokens)** 
+- **JWT (JSON Web Tokens)**
 - **OAuth:** Protocol for authorization (e.g., social login)
 
 ## 5. WEB SERVERS
 
 **Purpose:** Serve web pages and handle client requests.
-### Popular Servers:
+
+### Popular Servers
 
 - **Apache:** Open-source, widely used for support with PHP.
 - **Nginx:** High-performance server, often used as a reverse proxy.
@@ -51,10 +58,13 @@ Popular languages
 ## 6. MIDDLEWARE
 
 **Purpose:** Process requests and responses before reaching the server or client.
-### Examples:
+
+### Examples
 
 - **Express.js Middleware:** Handles tasks like logging, authentication, and error handling.
 - **Middleware in Django:** Processes requests and responses, enabling security and session management.
+
+## 7. VERSION CONTROL
 
 ## 7. VERSION CONTROL
 
@@ -64,7 +74,9 @@ Popular languages
 ## 8. DEPLOYMENT
 
 **Purpose:** Make applications available to users.
-### Tools:
+
+### Tools
+
 - **Containers:** Package applications and dependencies (e.g., Docker).
 - **CI/CD Pipelines:** Automate testing, integration, and deployment (e.g., Jenkins, GitHub Actions).
 - **Cloud Services:** Host applications on cloud platforms (e.g., AWS, Azure, Google Cloud)
