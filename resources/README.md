@@ -5,24 +5,29 @@
 ## 📁 Directory Structure
 
 ### 📖 Documentation Support
+
 - **[Templates](templates/)** - README templates and documentation standards
 - **[Abbreviations](abbreviations/)** - Technical terms and glossary
 
 ### 🎨 Assets
+
 - **[SVGs](assets/svgs/)** - Icons and graphics
 
 ### 🔧 Troubleshooting & Support
+
 - **[Bug Fixes](troubleshooting/bugs/)** - Common issues and solutions
 - **[Tips](tips/)** - Development tips and tricks
 
 ## 🎯 How to Use
 
 ### For Contributors
+
 - Use **templates** to maintain consistent documentation
 - Reference **abbreviations** for technical terms
 - Follow **best practices** outlined in tips
 
 ### For Learners
+
 - Check **troubleshooting** for common issues
 - Use **tips** to improve your workflow
 - Reference **glossary** for unfamiliar terms
@@ -48,4 +53,6 @@
 
 ---
 
-*These resources support consistent, high-quality documentation across the repository*
+## Summary
+
+These resources support consistent, high-quality documentation across the repository

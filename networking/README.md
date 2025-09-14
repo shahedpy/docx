@@ -5,6 +5,7 @@
 ## 📁 Directory Structure
 
 ### 🔗 Protocols
+
 - **[HTTP](protocols/http/)** - Hypertext Transfer Protocol fundamentals
 
 ### 🌐 Web Technologies

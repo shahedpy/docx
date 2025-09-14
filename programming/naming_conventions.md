@@ -16,7 +16,7 @@ This is a brief summary of programming naming conventions and notes about how I 
 
 ### spinal-case
 
-_aka kebab-case, lisp-case, caterpillar-case_
+**Also known as:** kebab-case, lisp-case, caterpillar-case
 
 * lower-spinal-case -- Javascript filenames, CSS class / id names
 * Train-Case

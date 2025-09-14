@@ -94,7 +94,8 @@ Small Language Models are compact versions of LLMs designed for efficiency and e
 
 ## 🤖 Agentic AI
 
-Agentic AI refers to AI systems that can act autonomously to achieve goals, making decisions and taking actions in complex environments.
+Agentic AI refers to AI systems that can act autonomously to achieve goals, making decisions and taking actions in
+complex environments.
 
 ### Core Components
 
