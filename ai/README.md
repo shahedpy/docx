@@ -2,8 +2,8 @@
 
 > Comprehensive guide to modern AI technologies, architectures, and applications for developers and researchers.
 
-![AI](https://img.shields.io/badge/AI-Artificial%20Intelligence-blue) 
-![ML](https://img.shields.io/badge/ML-Machine%20Learning-green) 
+![AI](https://img.shields.io/badge/AI-Artificial%20Intelligence-blue)
+![ML](https://img.shields.io/badge/ML-Machine%20Learning-green)
 ![LLM](https://img.shields.io/badge/LLM-Large%20Language%20Models-orange)
 
 ## 📋 Table of Contents

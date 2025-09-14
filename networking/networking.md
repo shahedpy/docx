@@ -2,7 +2,7 @@
 
 ## Introduction to Computer Networks
 
-Computer networks are interconnected computing devices that can exchange data and share resources with each other. 
+Computer networks are interconnected computing devices that can exchange data and share resources with each other.
 This section covers fundamental concepts of networking.
 
 ### Core Concepts
