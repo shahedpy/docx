@@ -1,7 +1,11 @@
 # Programming
+
 ## Operator
+
 ### Arithmethic Operator
+
 Arithmetic operators are used to perform mathematical operations between variables and values.
+
 - Addition `+`
 - Subtraction `-`
 - Multiplication `*`
@@ -9,6 +13,7 @@ Arithmetic operators are used to perform mathematical operations between variabl
 - Modulus `%`
 
 ### Assignment Operator
+
 - Assignment `=`
 - Addition Assignment `+=`
 - Subtraction Assignment `-=`
@@ -17,19 +22,22 @@ Arithmetic operators are used to perform mathematical operations between variabl
 - Modulus Assignment `%=`
 
 ### Increment/Decrement Operator
+
 - Pre Increment `++x`
 - Post Increment `x++`
 - Pre Decrement `--x`
 - Post Decrement `x--`
 
 ## Escape Character
+
 - Escape Character `\`
 
 ## Function/Method
+
 The purpose of a function is to create it once and call it multiple times when needed to perform particular tasks.
 
-
 ## YouTube channel for learning
+
 | Programming Language | Channel Name |
 |----------------------|--------------|
 | C                    | Jacob Sorber |
@@ -47,11 +55,12 @@ The purpose of a function is to create it once and call it multiple times when n
 | Ruby                 | DriftingRuby |
 | TypeScript           | Hitesh Choudhary |
 
-
 ## Pseudocode
+
 Pseudocode is not specific to one programming language
 
 ## Run webserver
-```
+
+```bash
 python -m http.server 8000
 ```
