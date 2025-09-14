@@ -101,6 +101,20 @@ data-analysis/
 └── jupyter/            # Jupyter notebook resources
 ```
 
+### 🤖 Artificial Intelligence
+```
+ai/
+├── llm/                # Large Language Models
+├── slm/                # Small Language Models  
+├── vector-databases/   # Vector storage and retrieval
+├── rag/                # Retrieval-Augmented Generation
+├── agents/             # Agentic AI systems
+├── reasoning/          # Large Reasoning Models
+├── mcp/                # Model Context Protocol
+├── moe/                # Mixture of Experts
+└── research/           # AI research and papers
+```
+
 ### 🛠️ Tools & Utilities
 ```
 tools/

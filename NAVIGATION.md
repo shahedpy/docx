@@ -30,6 +30,12 @@
 - **Systems**: [Operating Systems](/computer-science/os/)
 - **Design**: [Design Patterns](/computer-science/design-patterns/) | [System Design](/computer-science/system_analysis_and_design/)
 
+### 🤖 Artificial Intelligence
+- **Language Models**: [LLM](/ai/llm/) | [Small LM](/ai/) | [RAG Systems](/ai/rag/)
+- **Vector Technology**: [Vector Databases](/ai/vector-databases/) | [Embeddings](/ai/)
+- **Agent Systems**: [Agentic AI](/ai/agents/) | [Multi-Agent](/ai/)
+- **Advanced**: [MCP](/ai/) | [MoE](/ai/) | [Reasoning Models](/ai/)
+
 ### 🛠️ Tools & Utilities
 - **Editors**: [VS Code](/tools/editors/vs-code/)
 - **Version Control**: [Git](/tools/version-control/git/)
@@ -48,11 +54,12 @@
 3. **Database**: [PostgreSQL](/backend/postgres/)
 4. **Deployment**: [Docker](/docker/) + [AWS](/devops/aws/)
 
-### Data Science?
+### Data Science & AI?
 1. [Python](/programming/languages/python/)
 2. [NumPy](/programming/languages/python/numpy/)
 3. [Pandas](/programming/languages/python/pandas/)
 4. [Data Analysis](/data-analysis/)
+5. [AI Fundamentals](/ai/) - LLMs, RAG, Vector DBs
 
 ### Mobile Development?
 1. **Cross-platform**: [Flutter](/frontend/flutter/)

@@ -16,6 +16,7 @@ This repository serves as a centralized knowledge base for developers, containin
 - [Programming Languages](#-programming-languages)
 - [Computer Science](#-computer-science)
 - [Data Analysis](#-data-analysis)
+- [Artificial Intelligence](#-artificial-intelligence)
 - [Networking](#-networking)
 - [Systems](#-systems)
 - [Tools & Utilities](#-tools--utilities)
@@ -73,6 +74,16 @@ This repository serves as a centralized knowledge base for developers, containin
 
 - **[Pandas](/data-analysis/pandas/)** - Data manipulation and analysis
 - **[Jupyter](/data-analysis/tools/jupyter/)** - Interactive computing environments
+
+## 🤖 Artificial Intelligence
+
+| Technology | Description | Key Topics |
+|------------|-------------|------------|
+| **[Large Language Models](/ai/#-large-language-models-llm)** | Neural networks for text understanding | GPT, BERT, Transformers, fine-tuning |
+| **[Vector Databases](/ai/#-vector-databases)** | High-dimensional data storage | Embeddings, similarity search, Pinecone, Chroma |
+| **[RAG Systems](/ai/#-rag-retrieval-augmented-generation)** | Retrieval-augmented generation | Knowledge retrieval, context injection |
+| **[Agentic AI](/ai/#-agentic-ai)** | Autonomous AI systems | Decision making, action execution, learning |
+| **[Model Architectures](/ai/)** | Advanced AI architectures | MoE, reasoning models, context protocols |
 
 ## 🌐 Networking
 

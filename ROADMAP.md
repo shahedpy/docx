@@ -24,6 +24,12 @@ This document outlines the planned improvements and additions to the documentati
 - [ ] Add Next.js framework documentation
 - [ ] Include GraphQL API documentation
 - [ ] Add microservices architecture patterns
+- [ ] **Expand AI/ML section**: 
+  - [ ] Add prompt engineering best practices
+  - [ ] Include fine-tuning guides for LLMs
+  - [ ] Add computer vision and image AI
+  - [ ] Create AI ethics and safety documentation
+  - [ ] Include AI development tools and platforms
 
 ### Tools & Automation
 - [ ] Implement automated link checking
@@ -42,7 +48,11 @@ This document outlines the planned improvements and additions to the documentati
 ### Technology Updates
 - [ ] Add modern JavaScript features (ES2023+)
 - [ ] Include Web3 and blockchain development
-- [ ] Add AI/ML development basics
+- [ ] **AI/ML development**: 
+  - [ ] LangChain and agent frameworks
+  - [ ] Vector database integration patterns
+  - [ ] MLOps and model deployment
+  - [ ] AI testing and evaluation frameworks
 - [ ] Include cloud-native development patterns
 
 ### Community Features
