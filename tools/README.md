@@ -18,6 +18,9 @@
 - **[CKEditor](productivity/ckeditor/)** - Rich text editor integration
 - **[Office Applications](productivity/office-applications/)** - Office tools and shortcuts
 
+### 🔍 Code Quality
+- **[Markdown Linting](linting/)** - Tools and practices for consistent markdown documentation
+
 ## 🚀 Quick Start
 
 Each tool section includes:

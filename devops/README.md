@@ -23,6 +23,10 @@
 
 - **[Docker](containerization/docker/)** - Container orchestration and deployment
 
+### 🔄 CI/CD & Automation
+
+- **[GitHub Actions](github-actions/)** - CI/CD workflows, automation, and deployment pipelines
+
 ### �🛠️ Tools & Utilities
 
 - **[Tools](tools/)** - DevOps tools and productivity utilities

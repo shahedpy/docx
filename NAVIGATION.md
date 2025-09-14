@@ -36,10 +36,16 @@
 - **Agent Systems**: [Agentic AI](/ai/agents/) | [Multi-Agent](/ai/)
 - **Advanced**: [MCP](/ai/) | [MoE](/ai/) | [Reasoning Models](/ai/)
 
-### 🛠️ Tools & Utilities
+### � DevOps & Infrastructure
+- **Cloud**: [AWS Services](/devops/aws/) | [Docker](/devops/containerization/docker/)
+- **Automation**: [GitHub Actions](/devops/github-actions/) | [Scripts](/devops/infrastructure/scripts/)
+- **Infrastructure**: [Nginx](/devops/infrastructure/nginx/) | [Setup Guides](/devops/infrastructure/setup/)
+
+### �🛠️ Tools & Utilities
 - **Editors**: [VS Code](/tools/editors/vs-code/)
 - **Version Control**: [Git](/tools/version-control/git/)
 - **Package Management**: [pip](/tools/package-managers/pip/)
+- **Code Quality**: [Markdown Linting](/tools/linting/)
 
 ## 🚀 Quick Start Guides
 

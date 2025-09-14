@@ -49,6 +49,7 @@ This repository serves as a centralized knowledge base for developers, containin
 
 | Technology | Description | Key Topics |
 |------------|-------------|------------|
+| **[GitHub Actions](/devops/github-actions/)** | CI/CD automation and workflows | Workflows, jobs, actions, deployment |
 | **[Docker](/devops/containerization/docker/)** | Containerization and orchestration | Images, containers, Docker Compose |
 | **[AWS](/devops/aws/)** | Cloud services and deployment | EC2, S3, Lambda, networking |
 | **[Infrastructure](/devops/infrastructure/)** | Server configuration and deployment | Nginx, server setup, automation |
@@ -100,6 +101,7 @@ This repository serves as a centralized knowledge base for developers, containin
 - **[VS Code](/tools/editors/vs-code/)** - Editor configuration and extensions
 - **[Git](/tools/version-control/git/)** - Version control workflows
 - **[pip](/tools/package-managers/pip/)** - Python package management
+- **[Markdown Linting](/tools/linting/)** - Documentation quality and consistency tools
 - **[Productivity Tools](/tools/productivity/)** - CKEditor, office applications
 
 ## 💼 Professional Development
