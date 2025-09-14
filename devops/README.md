@@ -1,6 +1,16 @@
 # 🔧 DevOps & Infrastructure
 
-> Infrastructure management, deployment, and operational excellence resources
+## Deployment Workflow
+
+1. Prepare your [Project Setup](infrastructure/project-setup-on-ready-server/)
+2. Use [Docker](containerization/docker/) for containerization
+3. Deploy to [AWS](aws/) cloud infrastructure
+
+## 🔗 Related Topics
+
+- [Linux](../systems/linux/) - System administration fundamentals
+- [Backend](../backend/) - Server-side development
+- [Tools](../tools/) - Development and productivity toolsement, deployment, and operational excellence resources
 
 ## 🗂️ Directory Structure
 

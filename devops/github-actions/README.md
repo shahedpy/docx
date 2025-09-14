@@ -684,7 +684,7 @@ environment: production
 
 ### Learning Resources
 
-- [GitHub Actions Tutorial](https://lab.github.com/githubtraining/github-actions:-hello-world)
+- [GitHub Actions Tutorial](https://docs.github.com/en/actions/learn-github-actions/understanding-github-actions)
 - [Awesome GitHub Actions](https://github.com/sdras/awesome-actions)
 - [GitHub Actions Examples](https://github.com/actions/starter-workflows)
 

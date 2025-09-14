@@ -4,7 +4,7 @@
 - [Scripts](scripts/)
 - [Webmin](webmin/)
 
-[<img src="https://skillicons.dev/icons?i=aws" height="40" />](aws/)
+[<img src="https://skillicons.dev/icons?i=aws" height="40" />](../aws/)
 
 ## Types of Servers
 ### 1. Web Server
