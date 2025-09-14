@@ -440,4 +440,4 @@ def batch_insert(documents, batch_size=100):
 
 ---
 
-*See also: [RAG Systems](/ai/rag/), [Large Language Models](/ai/llm/), [Embedding Models](/ai/embeddings/)*
+*See also: [RAG Systems](../rag/), [Large Language Models](../llm/), [Embedding Models](../embeddings/)*

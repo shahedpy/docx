@@ -217,7 +217,7 @@ ollama run llama2 "Explain machine learning"
 
 - [OpenAI API Documentation](https://platform.openai.com/docs)
 - [Hugging Face Transformers](https://huggingface.co/docs/transformers)
-- [Anthropic Claude Documentation](https://docs.anthropic.com/)
+- [Anthropic Claude Documentation](https://docs.anthropic.com/en/api/getting-started)
 
 ### Research Papers
 
@@ -234,4 +234,4 @@ ollama run llama2 "Explain machine learning"
 
 ---
 
-*See also: [Small Language Models](/ai/slm/), [Vector Databases](/ai/vector-databases/), [RAG Systems](/ai/rag/)*
+*See also: [Small Language Models](../slm/), [Vector Databases](../vector-databases/), [RAG Systems](../rag/)*

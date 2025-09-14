@@ -698,4 +698,4 @@ class SLMMonitor:
 
 ---
 
-*See also: [Large Language Models](/ai/llm/), [Model Optimization](/ai/optimization/), [Edge AI](/ai/edge-computing/)*
+*See also: [Large Language Models](../llm/), [Model Optimization](../optimization/), [Edge AI](../edge-computing/)*

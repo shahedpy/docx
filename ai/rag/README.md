@@ -577,4 +577,4 @@ def evaluate_generation(questions: List[str], answers: List[str], ground_truth: 
 
 ---
 
-*See also: [Vector Databases](/ai/vector-databases/), [Large Language Models](/ai/llm/), [Prompt Engineering](/ai/prompting/)*
+*See also: [Vector Databases](../vector-databases/), [Large Language Models](../llm/), [Prompt Engineering](../prompting/)*

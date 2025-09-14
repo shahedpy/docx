@@ -472,11 +472,11 @@ optimized_prompt = optimizer.evolve(generations=50)
 ### Online Resources
 - [Prompt Engineering Guide](https://www.promptingguide.ai/)
 - [OpenAI Prompt Engineering](https://platform.openai.com/docs/guides/prompt-engineering)
-- [Anthropic Prompt Library](https://docs.anthropic.com/claude/prompt-library)
-- [LangChain Prompting Guide](https://python.langchain.com/docs/modules/model_io/prompts/)
+- [Anthropic Prompt Library](https://docs.anthropic.com/en/prompt-library/library)
+- [LangChain Prompting Guide](https://python.langchain.com/docs/concepts/prompt_templates/)
 
 ### Communities
-- [r/PromptEngineering](https://reddit.com/r/PromptEngineering)
+- [r/PromptEngineering](https://www.reddit.com/r/PromptEngineering)
 - [Prompt Engineering Discord](https://discord.gg/promptengineering)
 - [LangChain Discord](https://discord.gg/langchain)
 
@@ -488,4 +488,4 @@ optimized_prompt = optimizer.evolve(generations=50)
 
 ---
 
-*See also: [Large Language Models](/ai/llm/), [RAG Systems](/ai/rag/), [Natural Language Processing](/programming/languages/python/nlp/)*
+*See also: [Large Language Models](../llm/), [RAG Systems](../rag/), [Natural Language Processing](../../programming/languages/python/nlp/)*

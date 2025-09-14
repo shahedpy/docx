@@ -255,11 +255,10 @@ class Agent:
 - [Agent-Based Modeling Resources](https://abm.world/)
 
 ### Tools and Platforms
-- [JADE Platform](https://jade.tilab.com/)
 - [SPADE Framework](https://spade-mas.readthedocs.io/)
 - [Mesa Framework](https://mesa.readthedocs.io/)
 - [NetLogo](https://ccl.northwestern.edu/netlogo/)
 
 ---
 
-*See also: [Agentic AI](/ai/agents/), [Distributed Systems](/systems/), [Artificial Intelligence](/ai/)*
+*See also: [Agentic AI](../agents/), [Distributed Systems](../../systems/), [Artificial Intelligence](../)*

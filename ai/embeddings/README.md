@@ -1013,4 +1013,4 @@ def validate_embeddings(embeddings, texts):
 
 ---
 
-*See also: [Vector Databases](/ai/vector-databases/), [RAG Systems](/ai/rag/), [Natural Language Processing](/programming/languages/python/nlp/)*
+*See also: [Vector Databases](../vector-databases/), [RAG Systems](../rag/), [Natural Language Processing](../../programming/languages/python/nlp/)*

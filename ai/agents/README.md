@@ -994,4 +994,4 @@ class AgentTester:
 
 ---
 
-*See also: [Large Language Models](/ai/llm/), [Multi-Agent Systems](/ai/multi-agent/), [Reinforcement Learning](/ai/rl/)*
+*See also: [Large Language Models](../llm/), [Multi-Agent Systems](../multi-agent/), [Reinforcement Learning](../rl/)*

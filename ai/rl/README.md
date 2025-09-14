@@ -450,9 +450,9 @@ best_params = grid_search(hyperparams, train_agent, env)
 ### Research Resources
 - [OpenAI](https://openai.com/research/)
 - [DeepMind](https://deepmind.com/research/)
-- [Reinforcement Learning and Artificial Intelligence Lab](http://rlai.ualberta.ca/)
+- [Reinforcement Learning: An Introduction](http://incompleteideas.net/book/the-book.html)
 - [arXiv RL papers](https://arxiv.org/list/cs.LG/recent)
 
 ---
 
-*See also: [Machine Learning](/programming/languages/python/machine-learning/), [Agentic AI](/ai/agents/), [Deep Learning](/ai/deep-learning/)*
+*See also: [Machine Learning](../../programming/languages/python/machine-learning/), [Agentic AI](../agents/), [Deep Learning](../deep-learning/)*
