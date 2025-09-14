@@ -386,7 +386,7 @@ markdownlint "**/*.md" --json > lint-report.json
 ### Style Guides
 
 - [Google Markdown Style Guide](https://google.github.io/styleguide/docguide/style.html)
-- [GitLab Markdown Style Guide](https://about.gitlab.com/handbook/markdown-guide/)
+- [GitLab Flavored Markdown Documentation](https://docs.gitlab.com/ee/user/markdown.html)
 - [Microsoft Writing Style Guide](https://docs.microsoft.com/en-us/style-guide/)
 
 ### Tools & Utilities
