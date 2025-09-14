@@ -71,9 +71,9 @@
 
 ## 🔗 Related Topics
 
-- [Programming Languages](/programming/) - Language-specific implementations
-- [Backend Development](/backend/) - Practical application of CS concepts
-- [DevOps](/devops/) - System operations and deployment
+- [Programming Languages](../programming/) - Language-specific implementations
+- [Backend Development](../backend/) - Practical application of CS concepts
+- [DevOps](../devops/) - System operations and deployment
 
 ## 📖 Study Resources
 
