@@ -9,6 +9,7 @@ on:
 jobs:
   quality-check:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     
     steps:
     - uses: actions/checkout@v4
@@ -26,16 +27,10 @@ jobs:
     
     - name: Generate table of contents
       run: python scripts/generate_toc.py --check-links
-    
-    - name: Check for broken links
-      uses: gaurav-nelson/github-action-markdown-link-check@v1
-      with:
-        use-quiet-mode: 'yes'
-        use-verbose-mode: 'yes'
-        config-file: '.github/markdown-link-check-config.json'
         
   lint-markdown:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     
     steps:
     - uses: actions/checkout@v4
@@ -46,3 +41,61 @@ jobs:
         config: .markdownlint.json
         files: '**/*.md'
         ignore: 'node_modules'
+
+  link-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      matrix:
+        folder: [
+          'backend',
+          'frontend', 
+          'devops',
+          'computer-science',
+          'data-analysis',
+          'ai',
+          'graphics',
+          'networking',
+          'professional',
+          'programming',
+          'resources',
+          'scripts',
+          'sip',
+          'systems',
+          'tools',
+          '.'
+        ]
+    
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+    
+    - name: Check for modified files only (PR)
+      if: github.event_name == 'pull_request'
+      uses: gaurav-nelson/github-action-markdown-link-check@v1
+      with:
+        use-quiet-mode: 'yes'
+        use-verbose-mode: 'no'
+        config-file: '.github/markdown-link-check-config.json'
+        check-modified-files-only: 'yes'
+        base-branch: 'main'
+        
+    - name: Check all files by folder (Push to main)
+      if: github.event_name == 'push' && matrix.folder != '.'
+      uses: gaurav-nelson/github-action-markdown-link-check@v1
+      with:
+        use-quiet-mode: 'yes'
+        use-verbose-mode: 'no'
+        config-file: '.github/markdown-link-check-config.json'
+        folder-path: ${{ matrix.folder }}
+        max-depth: 2
+        
+    - name: Check root files (Push to main)
+      if: github.event_name == 'push' && matrix.folder == '.'
+      uses: gaurav-nelson/github-action-markdown-link-check@v1
+      with:
+        use-quiet-mode: 'yes'
+        use-verbose-mode: 'no'
+        config-file: '.github/markdown-link-check-config.json'
+        file-path: './README.md,./CONTRIBUTING.md,./NAVIGATION.md,./ORGANIZATION_COMPLETE.md,./PROJECT_STRUCTURE.md,./ROADMAP.md'
