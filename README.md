@@ -2,7 +2,7 @@
 
 > A comprehensive collection of programming resources, tutorials, and documentation covering web development, software engineering, and computer science fundamentals.
 
-![Repository Stats](https://img.shields.io/badge/Files-131%20MD-blue) ![Languages](https://img.shields.io/badge/Languages-Multiple-green) ![License](https://img.shields.io/badge/License-MIT-yellow)
+![Repository Stats](https://img.shields.io/badge/Files-131%20MD-blue) ![Languages](https://img.shields.io/badge/Languages-Multiple-green)
 
 ## 🎯 Overview
 
