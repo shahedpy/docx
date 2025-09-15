@@ -15,7 +15,7 @@
 
 ### 📦 Package Managers
 
-- **[pip](package-managers/pip/)** - Python package management
+- **[pip](pip/)** - Python package management
 
 ### 🎯 Productivity Tools
 

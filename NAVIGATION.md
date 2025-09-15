@@ -44,7 +44,7 @@
 ### 🛠️ Tools & Utilities
 - **Editors**: [VS Code](tools/vs_code/)
 - **Version Control**: [Git](tools/git/)
-- **Package Management**: [pip](tools/package-managers/pip/)
+- **Package Management**: [pip](tools/pip/)
 - **Code Quality**: [Markdown Linting](tools/linting/)
 
 ## 🚀 Quick Start Guides

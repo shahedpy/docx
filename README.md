@@ -100,7 +100,7 @@ This repository serves as a centralized knowledge base for developers, containin
 
 - **[VS Code](tools/vs_code/)** - Editor configuration and extensions
 - **[Git](tools/git/)** - Version control workflows
-- **[pip](tools/package-managers/pip/)** - Python package management
+- **[pip](tools/pip/)** - Python package management
 - **[Markdown Linting](tools/linting/)** - Documentation quality and consistency tools
 - **[Productivity Tools](tools/productivity/)** - CKEditor, office applications
 
