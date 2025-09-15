@@ -18,9 +18,9 @@ Django follows a “batteries included” philosophy. It provides many features,
 
 ## Tools
 - **Deployment**
-  - [Circumeo](https://circumeo.io/): Simplifies containerized deployments.
-- **Alternative tools:**
   - **Heroku** (PaaS for Django projects)
+  - **Railway** (Modern deployment platform)
+  - **DigitalOcean App Platform**
   - **uWSGI** + **Nginx**
   - **Docker** + **Docker Compose**
 ## Features

@@ -1,3 +1,4 @@
+```html
 <div class="card">
 	<div class="card-body">
 		<b>Attendees</b>
@@ -35,3 +36,4 @@
 		{% endfor %}
 	</div>
 </div>
+```
