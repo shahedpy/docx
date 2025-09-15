@@ -57,7 +57,6 @@ devops/
 │   ├── webmin/         # Webmin administration
 │   └── project-setup-on-ready-server/  # Project deployment
 ├── containerization/
-│   └── docker/         # Docker containers and orchestration
 ├── cloud/
 │   └── aws/            # Amazon Web Services
 └── tools/              # DevOps tools and utilities

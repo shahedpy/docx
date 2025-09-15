@@ -50,7 +50,7 @@ This repository serves as a centralized knowledge base for developers, containin
 | Technology | Description | Key Topics |
 |------------|-------------|------------|
 | **[GitHub Actions](devops/github-actions/)** | CI/CD automation and workflows | Workflows, jobs, actions, deployment |
-| **[Docker](devops/containerization/docker/)** | Containerization and orchestration | Images, containers, Docker Compose |
+| **[Docker](devops/containerization/)** | Containerization and orchestration | Images, containers, Docker Compose |
 | **[AWS](devops/aws/)** | Cloud services and deployment | EC2, S3, Lambda, networking |
 | **[Infrastructure](devops/infrastructure/)** | Server configuration and deployment | Nginx, server setup, automation |
 | **[Linux](systems/linux/)** | System administration and commands | Command line, permissions, processes |

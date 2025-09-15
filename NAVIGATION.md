@@ -17,7 +17,7 @@
 ### 🔧 DevOps & Infrastructure
 - **Server Setup**: [Infrastructure Setup](devops/infrastructure/setup/)
 - **Web Servers**: [Nginx](devops/infrastructure/nginx/)
-- **Containerization**: [Docker](devops/containerization/docker/)
+- **Containerization**: [Docker](devops/containerization/)
 - **Cloud**: [AWS](devops/aws/)
 
 ### 💻 Programming Languages
@@ -37,7 +37,7 @@
 - **Advanced**: [MCP](ai/) | [MoE](ai/) | [Reasoning Models](ai/)
 
 ### 🔧 DevOps & Infrastructure
-- **Cloud**: [AWS Services](devops/aws/) | [Docker](devops/containerization/docker/)
+- **Cloud**: [AWS Services](devops/aws/) | [Docker](devops/containerization/)
 - **Automation**: [GitHub Actions](devops/github-actions/) | [Scripts](devops/infrastructure/scripts/)
 - **Infrastructure**: [Nginx](devops/infrastructure/nginx/) | [Setup Guides](devops/infrastructure/setup/)
 
@@ -58,7 +58,7 @@
 1. **Frontend**: [React](frontend/frameworks/react/) or [Angular](frontend/frameworks/angular/)
 2. **Backend**: [Django](backend/django/) or [Laravel](backend/laravel/)
 3. **Database**: [PostgreSQL](backend/postgres/)
-4. **Deployment**: [Docker](devops/containerization/docker/) + [AWS](devops/aws/)
+4. **Deployment**: [Docker](devops/containerization/) + [AWS](devops/aws/)
 
 ### Data Science & AI?
 1. [Python](programming/languages/python/)

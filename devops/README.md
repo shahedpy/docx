@@ -3,7 +3,7 @@
 ## 🚀 Overview
 
 1. Prepare your [Project Setup](infrastructure/project-setup-on-ready-server/)
-2. Use [Docker](containerization/docker/) for containerization
+2. Use [Docker](containerization/) for containerization
 3. Deploy to [AWS](aws/) cloud infrastructure
 
 ## 🔗 Related Topics
@@ -31,7 +31,7 @@
 
 ### � Containerization
 
-- **[Docker](containerization/docker/)** - Container orchestration and deployment
+- **[Docker](containerization/)** - Container orchestration and deployment
 
 ### 🔄 CI/CD & Automation
 
@@ -52,7 +52,7 @@
 ### Deployment Workflow
 
 1. Prepare your [Project Setup](infrastructure/project-setup-on-ready-server/)
-2. Use [Docker](containerization/docker/) for containerization
+2. Use [Docker](containerization/) for containerization
 3. Deploy to [AWS](aws/) cloud infrastructure
 
 ## � Additional Resources
