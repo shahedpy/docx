@@ -78,9 +78,9 @@ Description of another common issue and solution.
 
 ## Resources
 
-- [Official Documentation](INSERT_OFFICIAL_DOCS_URL_HERE)
-- [Tutorial](INSERT_TUTORIAL_URL_HERE)
-- [Community Forum](INSERT_FORUM_URL_HERE)
+- **Official Documentation**: `[Insert official documentation URL here]`
+- **Tutorial**: `[Insert tutorial URL here]`
+- **Community Forum**: `[Insert community forum URL here]`
 
 ## Contributing
 

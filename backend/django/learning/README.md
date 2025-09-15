@@ -61,7 +61,7 @@ Django provides a development server for testing your application. Start the ser
 ```bash
 python manage.py runserver
 ```
-Your Django project will now be accessible at http://127.0.0.1:8000/ in your web browser.
+Your Django project will now be accessible at `http://127.0.0.1:8000/` in your web browser (local development server).
 
 ## Database Setup
 
