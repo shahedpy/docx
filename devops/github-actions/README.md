@@ -708,4 +708,4 @@ environment: production
 
 ---
 
-*See also: [Docker](../containerization/docker/) | [AWS](../aws/) | [Infrastructure](../infrastructure/) | [Linting](../../tools/linting/)*
+*See also: [Docker](../containerization/) | [AWS](../aws/) | [Infrastructure](../infrastructure/) | [Linting](../../tools/linting/)*
