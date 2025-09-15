@@ -22,6 +22,10 @@
 - **[CKEditor](productivity/ckeditor/)** - Rich text editor integration
 - **[Office Applications](productivity/office-applications/)** - Office tools and shortcuts
 
+### 🌐 Development Server
+
+- **[HTTP Server](development-server/)** - Local web server for development and file serving
+
 ### 🔍 Code Quality
 
 - **[Markdown Linting](linting/)** - Tools and practices for consistent markdown documentation
