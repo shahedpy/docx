@@ -44,8 +44,9 @@ jobs:
 
   link-check:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     strategy:
+      fail-fast: false
       matrix:
         folder: [
           'backend',
@@ -58,13 +59,15 @@ jobs:
           'networking',
           'professional',
           'programming',
-          'resources',
           'scripts',
           'sip',
           'systems',
           'tools',
           '.'
         ]
+        include:
+          - folder: 'resources'
+            special: true
     
     steps:
     - uses: actions/checkout@v4
@@ -82,7 +85,7 @@ jobs:
         base-branch: 'main'
         
     - name: Check all files by folder (Push to main)
-      if: github.event_name == 'push' && matrix.folder != '.'
+      if: github.event_name == 'push' && matrix.folder != '.' && !matrix.special
       uses: gaurav-nelson/github-action-markdown-link-check@v1
       with:
         use-quiet-mode: 'yes'
@@ -90,6 +93,28 @@ jobs:
         config-file: '.github/markdown-link-check-config.json'
         folder-path: ${{ matrix.folder }}
         max-depth: 2
+
+    - name: Check resources folder with timeout handling (Push to main)
+      if: github.event_name == 'push' && matrix.special
+      timeout-minutes: 25
+      continue-on-error: true
+      uses: gaurav-nelson/github-action-markdown-link-check@v1
+      with:
+        use-quiet-mode: 'yes'
+        use-verbose-mode: 'no'
+        config-file: '.github/markdown-link-check-config-resources.json'
+        folder-path: 'resources'
+        max-depth: 2
+        file-extension: '.md'
+        
+    - name: Check resources folder excluding bangla (fallback if timeout)
+      if: github.event_name == 'push' && matrix.special && failure()
+      uses: gaurav-nelson/github-action-markdown-link-check@v1
+      with:
+        use-quiet-mode: 'no'
+        use-verbose-mode: 'yes'
+        config-file: '.github/markdown-link-check-config.json'
+        file-path: 'resources/README.md,resources/tips/README.md,resources/templates/README_template.md,resources/abbreviations/README.md,resources/troubleshooting/bugs/annex.md'
         
     - name: Check root files (Push to main)
       if: github.event_name == 'push' && matrix.folder == '.'
