@@ -122,10 +122,6 @@ This repository serves as a centralized knowledge base for developers, containin
 
 We welcome contributions! Please see our [Contributing Guidelines](CONTRIBUTING.md) for details on how to submit improvements, corrections, or new content.
 
-## 📝 License
-
-This project is open source and available under the [MIT License](LICENSE).
-
 ## 🌟 Getting Started
 
 1. **Clone the repository**
