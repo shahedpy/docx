@@ -476,7 +476,6 @@ optimized_prompt = optimizer.evolve(generations=50)
 - [LangChain Prompting Guide](https://python.langchain.com/docs/concepts/prompt_templates/)
 
 ### Communities
-- [r/PromptEngineering](https://www.reddit.com/r/PromptEngineering/)
 - [Prompt Engineering Discord](https://discord.gg/promptengineering)
 - [LangChain Discord](https://discord.gg/langchain)
 
