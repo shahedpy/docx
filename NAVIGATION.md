@@ -42,8 +42,8 @@
 - **Infrastructure**: [Nginx](devops/infrastructure/nginx/) | [Setup Guides](devops/infrastructure/setup/)
 
 ### 🛠️ Tools & Utilities
-- **Editors**: [VS Code](tools/editors/vs-code/)
-- **Version Control**: [Git](tools/version-control/git/)
+- **Editors**: [VS Code](tools/vs_code/)
+- **Version Control**: [Git](tools/git/)
 - **Package Management**: [pip](tools/package-managers/pip/)
 - **Code Quality**: [Markdown Linting](tools/linting/)
 
@@ -86,8 +86,8 @@
 ## 🔧 Development Setup
 
 ### Essential Tools
-1. **Editor**: [VS Code setup](tools/editors/vs-code/)
-2. **Version Control**: [Git configuration](tools/version-control/git/)
+1. **Editor**: [VS Code setup](tools/vs_code/)
+2. **Version Control**: [Git configuration](tools/git/)
 3. **Environment**: [Linux basics](systems/linux/) if needed
 
 ### Common Workflows

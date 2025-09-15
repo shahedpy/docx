@@ -6,12 +6,12 @@
 
 ### 📝 Editors & IDEs
 
-- **[VS Code](editors/vs-code/)** - Configuration, extensions, and productivity tips
+- **[VS Code](vs_code/)** - Configuration, extensions, and productivity tips
 - **[Vim](../devops/infrastructure/vim/)** - Text editor configuration (see DevOps section)
 
 ### 🔄 Version Control
 
-- **[Git](version-control/git/)** - Git workflows, commands, and best practices
+- **[Git](git/)** - Git workflows, commands, and best practices
 
 ### 📦 Package Managers
 

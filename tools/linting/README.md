@@ -406,4 +406,4 @@ markdownlint "**/*.md" --json > lint-report.json
 
 ---
 
-*See also: [GitHub Actions](../../devops/github-actions/) | [VS Code](../editors/vs-code/) | [Version Control](../version-control/git/)*
+*See also: [GitHub Actions](../../devops/github-actions/) | [VS Code](../vs_code/) | [Version Control](../git/)*

@@ -118,10 +118,8 @@ ai/
 ### 🛠️ Tools & Utilities
 ```
 tools/
-├── editors/
-│   └── vs-code/        # VS Code configuration and extensions
-├── version-control/
-│   └── git/            # Git workflows and commands
+├── vs_code/        # VS Code configuration and extensions
+├── git/            # Git workflows and commands
 ├── package-managers/
 │   └── pip/            # Python package management
 └── productivity/
