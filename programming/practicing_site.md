@@ -1,4 +1,4 @@
-# Practicing Site
+# Practicing Sites
 
 - LeetCode
 - HackerRank
