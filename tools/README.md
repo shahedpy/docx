@@ -24,7 +24,7 @@
 
 ### 🌐 Development Server
 
-- **[HTTP Server](development-server/)** - Local web server for development and file serving
+- **[HTTP Server](development_server/)** - Local web server for development and file serving
 
 ### 🔍 Code Quality
 
