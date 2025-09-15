@@ -78,9 +78,9 @@ Description of another common issue and solution.
 
 ## Resources
 
-- [Official Documentation](https://example.com)
-- [Tutorial](https://example.com/tutorial)
-- [Community Forum](https://example.com/forum)
+- [Official Documentation](INSERT_OFFICIAL_DOCS_URL_HERE)
+- [Tutorial](INSERT_TUTORIAL_URL_HERE)
+- [Community Forum](INSERT_FORUM_URL_HERE)
 
 ## Contributing
 

@@ -8,7 +8,7 @@
 | 04   | Print the first N natural numbers in reverse order                   | [View](04_natural_numbers_in_reverse_order.c)    |
 | 05   | Check if a number is prime or not                                    | [View](05_prime_number.c)                        |
 | 06   | Calculate the sum of all even numbers between 1 and N                | [View](06_sum_of_even_numbers.c)                 |
-| 07   | Print a right-angled triangle of asterisks                           | [View](07_right_angled_triangle_of_asterisks.c) |
+| 07   | Print a right-angled triangle of asterisks                           | [View](07_right_angled_triangle_%20of_asterisks.c) |
 | 08   | Check if a character is a vowel or consonant                         | [View](08_vowel_or_consonant.c)                  |
 | 09   | Calculate the sum of digits of a number                              | [View](09_sum_of_digits_of_a_number.c)           |
 | 10   | Problem: Print the Fibonacci series up to N terms                    | [View](10_fibonacci.c)                           |

@@ -992,4 +992,4 @@ pip install mlflow wandb  # Experiment tracking
 
 ---
 
-*See also: [Deep Learning](../../../../ai/deep-learning/), [Data Science](../../data-science/), [Statistics](../../../mathematics/statistics/)*
+*See also: [Deep Learning](../../../../ai/deep-learning/), [Data Analysis](../../../../data-analysis/), [Mathematics](../../../../computer-science/mathematics/)*

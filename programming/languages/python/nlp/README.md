@@ -969,4 +969,4 @@ python -m spacy download en_core_web_sm
 
 ---
 
-*See also: [Machine Learning](../machine-learning/), [Deep Learning](../../../../ai/deep-learning/), [Text Mining](../text-mining/)*
+*See also: [Machine Learning](../machine-learning/), [Deep Learning](../../../../ai/deep-learning/)*

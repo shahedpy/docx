@@ -29,94 +29,94 @@ This repository serves as a centralized knowledge base for developers, containin
 
 | Technology | Description | Resources |
 |------------|-------------|-----------|
-| **[JavaScript](/frontend/languages/javascript/)** | Modern JS concepts and frameworks | ES6+, DOM manipulation, async programming |
-| **[React](/frontend/frameworks/react/)** | Component-based UI development | Hooks, state management, routing |
-| **[Angular](/frontend/frameworks/angular/)** | Full-featured framework | Components, services, routing |
-| **[Flutter](/frontend/flutter/)** | Cross-platform mobile development | Dart, widgets, state management |
-| **[HTML/CSS](/frontend/languages/html/)** | Web fundamentals | Semantic HTML, responsive design |
-| **[Android](/frontend/android/)** | Native Android development | Java/Kotlin, UI components |
+| **[JavaScript](frontend/languages/javascript/)** | Modern JS concepts and frameworks | ES6+, DOM manipulation, async programming |
+| **[React](frontend/frameworks/react/)** | Component-based UI development | Hooks, state management, routing |
+| **[Angular](frontend/frameworks/angular/)** | Full-featured framework | Components, services, routing |
+| **[Flutter](frontend/flutter/)** | Cross-platform mobile development | Dart, widgets, state management |
+| **[HTML/CSS](frontend/languages/html/)** | Web fundamentals | Semantic HTML, responsive design |
+| **[Android](frontend/android/)** | Native Android development | Java/Kotlin, UI components |
 
 ## ⚡ Backend Development
 
 | Technology | Description | Key Topics |
 |------------|-------------|------------|
-| **[Django](/backend/django/)** | Python web framework | Models, views, templates, REST APIs |
-| **[PostgreSQL](/backend/postgres/)** | Relational database | Queries, optimization, administration |
-| **[Laravel](/backend/laravel/)** | PHP framework | MVC, Eloquent ORM, authentication |
-| **[APIs](/backend/api/)** | API development | REST, JSON, authentication |
+| **[Django](backend/django/)** | Python web framework | Models, views, templates, REST APIs |
+| **[PostgreSQL](backend/postgres/)** | Relational database | Queries, optimization, administration |
+| **[Laravel](backend/laravel/)** | PHP framework | MVC, Eloquent ORM, authentication |
+| **[APIs](backend/api/)** | API development | REST, JSON, authentication |
 
 ## 🔧 DevOps & Infrastructure
 
 | Technology | Description | Key Topics |
 |------------|-------------|------------|
-| **[GitHub Actions](/devops/github-actions/)** | CI/CD automation and workflows | Workflows, jobs, actions, deployment |
-| **[Docker](/devops/containerization/docker/)** | Containerization and orchestration | Images, containers, Docker Compose |
-| **[AWS](/devops/aws/)** | Cloud services and deployment | EC2, S3, Lambda, networking |
-| **[Infrastructure](/devops/infrastructure/)** | Server configuration and deployment | Nginx, server setup, automation |
-| **[Linux](/systems/linux/)** | System administration and commands | Command line, permissions, processes |
+| **[GitHub Actions](devops/github-actions/)** | CI/CD automation and workflows | Workflows, jobs, actions, deployment |
+| **[Docker](devops/containerization/docker/)** | Containerization and orchestration | Images, containers, Docker Compose |
+| **[AWS](devops/aws/)** | Cloud services and deployment | EC2, S3, Lambda, networking |
+| **[Infrastructure](devops/infrastructure/)** | Server configuration and deployment | Nginx, server setup, automation |
+| **[Linux](systems/linux/)** | System administration and commands | Command line, permissions, processes |
 
 ## 💻 Programming Languages
 
-- **[Python](/programming/languages/python/)** - General purpose programming, data science
-- **[Java](/programming/languages/java/)** - Enterprise development and Android
-- **[C Programming](/programming/languages/c-programming/)** - System programming fundamentals
-- **[Programming Resources](/programming-resources/)** - Bengali tutorials and guides
-- **[Naming Conventions](/programming/naming_conventions.md)** - Code style standards
+- **[Python](programming/languages/python/)** - General purpose programming, data science
+- **[Java](programming/languages/java/)** - Enterprise development and Android
+- **[C Programming](programming/languages/c/)** - System programming fundamentals
+- **[Programming Resources](resources/)** - Bengali tutorials and guides
+- **[Naming Conventions](programming/naming_conventions.md)** - Code style standards
 
 ## 🎓 Computer Science
 
-- **[Data Structures & Algorithms](/computer-science/dsa/)** - Fundamental CS concepts
-- **[Operating Systems](/computer-science/os/)** - OS concepts and system programming
-- **[Design Patterns](/computer-science/design-patterns/)** - Architectural patterns
-- **[Mathematics](/computer-science/mathematics/)** - Mathematical foundations
-- **[System Analysis & Design](/computer-science/system_analysis_and_design/)** - SDLC and design
+- **[Data Structures & Algorithms](computer-science/dsa/)** - Fundamental CS concepts
+- **[Operating Systems](computer-science/os/)** - OS concepts and system programming
+- **[Design Patterns](computer-science/design-patterns/)** - Architectural patterns
+- **[Mathematics](computer-science/mathematics/)** - Mathematical foundations
+- **[System Analysis & Design](computer-science/system_analysis_and_design/)** - SDLC and design
 
 ## 📊 Data Analysis
 
-- **[Pandas](/data-analysis/pandas/)** - Data manipulation and analysis
-- **[Jupyter](/data-analysis/tools/jupyter/)** - Interactive computing environments
+- **[Pandas](data-analysis/pandas/)** - Data manipulation and analysis
+- **[Jupyter](data-analysis/tools/jupyter/)** - Interactive computing environments
 
 ## 🤖 Artificial Intelligence
 
 | Technology | Description | Key Topics |
 |------------|-------------|------------|
-| **[Large Language Models](/ai/#-large-language-models-llm)** | Neural networks for text understanding | GPT, BERT, Transformers, fine-tuning |
-| **[Vector Databases](/ai/#-vector-databases)** | High-dimensional data storage | Embeddings, similarity search, Pinecone, Chroma |
-| **[RAG Systems](/ai/#-rag-retrieval-augmented-generation)** | Retrieval-augmented generation | Knowledge retrieval, context injection |
-| **[Agentic AI](/ai/#-agentic-ai)** | Autonomous AI systems | Decision making, action execution, learning |
-| **[Model Architectures](/ai/)** | Advanced AI architectures | MoE, reasoning models, context protocols |
+| **[Large Language Models](ai/#-large-language-models-llm)** | Neural networks for text understanding | GPT, BERT, Transformers, fine-tuning |
+| **[Vector Databases](ai/#-vector-databases)** | High-dimensional data storage | Embeddings, similarity search, Pinecone, Chroma |
+| **[RAG Systems](ai/#-rag-retrieval-augmented-generation)** | Retrieval-augmented generation | Knowledge retrieval, context injection |
+| **[Agentic AI](ai/#-agentic-ai)** | Autonomous AI systems | Decision making, action execution, learning |
+| **[Model Architectures](ai/)** | Advanced AI architectures | MoE, reasoning models, context protocols |
 
 ## 🌐 Networking
 
-- **[HTTP](/networking/protocols/http/)** - Web protocol fundamentals
-- **[JSON](/networking/web-technologies/json/)** - Data interchange format
-- **[Network Concepts](/networking/)** - Ports, protocols, and communication
+- **[HTTP](networking/protocols/http.md)** - Web protocol fundamentals
+- **[JSON](networking/web-technologies/json/)** - Data interchange format
+- **[Network Concepts](networking/)** - Ports, protocols, and communication
 
 ## 🖥️ Systems
 
-- **[Linux Administration](/systems/linux/)** - System management and automation
+- **[Linux Administration](systems/linux/)** - System management and automation
 
 ## 🛠 Tools & Utilities
 
-- **[VS Code](/tools/editors/vs-code/)** - Editor configuration and extensions
-- **[Git](/tools/version-control/git/)** - Version control workflows
-- **[pip](/tools/package-managers/pip/)** - Python package management
-- **[Markdown Linting](/tools/linting/)** - Documentation quality and consistency tools
-- **[Productivity Tools](/tools/productivity/)** - CKEditor, office applications
+- **[VS Code](tools/editors/vs-code/)** - Editor configuration and extensions
+- **[Git](tools/version-control/git/)** - Version control workflows
+- **[pip](tools/package-managers/pip/)** - Python package management
+- **[Markdown Linting](tools/linting/)** - Documentation quality and consistency tools
+- **[Productivity Tools](tools/productivity/)** - CKEditor, office applications
 
 ## 💼 Professional Development
 
-- **[Skills Development](/professional/skills/)** - Technical and soft skills
-- **[Project Ideas](/professional/project-ideas/)** - Practice projects and inspiration
-- **[Team Collaboration](/professional/team-collaboration/)** - Team formation and workflows
+- **[Skills Development](professional/skills/)** - Technical and soft skills
+- **[Project Ideas](professional/project-ideas/)** - Practice projects and inspiration
+- **[Team Collaboration](professional/team-collaboration/)** - Team formation and workflows
 
 ## � Resources
 
-- **[Templates](/resources/templates/)** - Documentation templates and standards
-- **[Troubleshooting](/resources/troubleshooting/)** - Bug fixes and common issues
-- **[Tips](/resources/tips/)** - Development tips and best practices
-- **[Abbreviations](/resources/abbreviations/)** - Technical glossary
-- **[Assets](/resources/assets/)** - Icons, graphics, and media
+- **[Templates](resources/templates/)** - Documentation templates and standards
+- **[Troubleshooting](resources/troubleshooting/)** - Bug fixes and common issues
+- **[Tips](resources/tips/)** - Development tips and best practices
+- **[Abbreviations](resources/abbreviations/)** - Technical glossary
+- **[Assets](resources/assets/)** - Icons, graphics, and media
 
 ## 🤝 Contributing
 
