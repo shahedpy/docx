@@ -472,7 +472,7 @@ optimized_prompt = optimizer.evolve(generations=50)
 ### Online Resources
 - [Prompt Engineering Guide](https://www.promptingguide.ai/)
 - [OpenAI Prompt Engineering](https://platform.openai.com/docs/guides/prompt-engineering)
-- [Anthropic Prompt Library](https://docs.anthropic.com/claude/prompt-library)
+- Anthropic Prompt Library `docs.anthropic.com/claude/prompt-library`
 - [LangChain Prompting Guide](https://python.langchain.com/docs/concepts/prompt_templates/)
 
 ### Communities
