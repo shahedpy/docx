@@ -117,13 +117,14 @@ ai/
 ### 🛠️ Tools & Utilities
 ```
 tools/
-├── vs_code/        # VS Code configuration and extensions
-├── git/            # Git workflows and commands
-├── package-managers/
-│   └── pip/            # Python package management
+├── development_server/ # Local development server setup
+├── postman/            # Postman API testing
+├── vs_code/            # VS Code configuration and extensions
+├── git/                # Git workflows and commands
+├── pip/                # Python package management
 └── productivity/
-    ├── ckeditor/       # Rich text editor
-    └── office-application/  # Office tools and shortcuts
+    ├── ckeditor.md            # Rich text editor
+    └── office-application/    # Office tools and shortcuts
 ```
 
 ### 📚 Resources & Learning
