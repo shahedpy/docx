@@ -47,6 +47,6 @@ Each tool section includes:
 
 ---
 
-## Summary
+## Additional Tools
 
-Choose the right tools for your development workflow
+- linktr.ee
