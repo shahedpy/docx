@@ -1,9 +1,11 @@
 # API
 
 ## What is API?
+
 `API` stands for `Application Programming Interface`. It is a set of rules and protocoles that allows one piece of software to interact with another. APIs define the methods and data formats that applications can use to communicate with each other. This enables different systems to exchange information and functionalities seamlessly.
 
 ## How APIs Work?
+
 APIs function as a communication layer between clients (such as web browsers, mobile apps, or other applications) and servers. Here’s how it typically works:
 
 1. **Client Request:** The client sends an HTTP/HTTPS request to an API endpoint, usually via a URL.
@@ -13,6 +15,7 @@ APIs follow specific protocols, such as REST, SOAP, or GraphQL, to define how da
 
 
 ## Types of APIs
+
 - REST (Representational)
 - gRPC
 - SOAP
@@ -21,6 +24,7 @@ APIs follow specific protocols, such as REST, SOAP, or GraphQL, to define how da
 - OpenAPI(swagger)
 
 ## API Methods
+
 - GET
 - POST
 - PUT
@@ -28,15 +32,24 @@ APIs follow specific protocols, such as REST, SOAP, or GraphQL, to define how da
 - DELETE
 - HEAD
 - OPTIONS
+- CONNECT
+- TRACE
+
 
 ## Authentication
-- JWT (JSON web token)
+
 - API Keys
 - Basic Authentication
 - Bearer Token
 - OAuth 2.0
 - OpenID Connect
 - HMAC (Hashed-Based Message Authentication Code)
+
+### JWT (JSON web token)
+
+- A JWT (or JSON Web Token) is an open standard used to share security information between two parties: a client and a server.
+- Each JWT contains encoded JSON objects, including set of claims.
+
 
 ## API Design Principles
 - Statelessness

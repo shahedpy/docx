@@ -1,2 +1,0 @@
-- A JWT (or JSON Web Token) is an open standard used to share security information between two parties: a client and a server.
-- Each JWT contains encoded JSON objects, including set of claims.
