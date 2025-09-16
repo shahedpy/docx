@@ -24,11 +24,13 @@
 - **Python**: [Basics](programming/languages/python/) | [NumPy](programming/languages/python/numpy/) | [Pandas](programming/languages/python/pandas/)
 - **Java**: [Fundamentals](programming/languages/java/)
 - **C**: [Systems Programming](programming/languages/c/)
+- **Programming Fundamentals**: [Core Concepts](programming/) | [Best Practices](programming/) | [OOP](programming/oop.md)
 
 ### 🎓 Computer Science
 - **Algorithms**: [Data Structures & Algorithms](computer-science/dsa/)
 - **Systems**: [Operating Systems](computer-science/os/)
 - **Design**: [Design Patterns](computer-science/design-patterns/) | [System Design](computer-science/system_analysis_and_design/)
+- **Fundamentals**: [CS Overview](computer-science/) | [Mathematics](computer-science/mathematics/)
 
 ### 🤖 Artificial Intelligence
 - **Language Models**: [LLM](ai/llm/) | [Small LM](ai/) | [RAG Systems](ai/rag/)
@@ -52,6 +54,16 @@
 - **Version Control**: [Git](tools/git/)
 - **Package Management**: [pip](tools/pip/)
 - **Code Quality**: [Markdown Linting](tools/linting/)
+- **Development Tools**: [Overview](tools/) | [Productivity](tools/productivity/)
+
+## 🎨 Visual & Communication
+
+### Graphics & Design
+- **Design Resources**: [Graphics Overview](graphics/) | [Mockups](graphics/) | [PNG Assets](graphics/)
+- **Design Tools**: [Figma](graphics/) | [Photoshop](graphics/) | [Vector Graphics](graphics/)
+
+### Communication Protocols
+- **VoIP & SIP**: [SIP Protocol](sip/) | [VoIP Providers](sip/) | [Bangladesh Services](sip/)
 
 ## 🚀 Quick Start Guides
 

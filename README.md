@@ -23,6 +23,7 @@ This repository serves as a centralized knowledge base for developers, containin
 - [Tools & Utilities](#-tools--utilities)
 - [Professional Development](#-professional-development)
 - [Resources](#-resources)
+- [Additional Sections](#-additional-sections)
 
 **📚 Quick Navigation**: See [NAVIGATION.md](NAVIGATION.md) for fast access to all topics
 
@@ -61,16 +62,17 @@ This repository serves as a centralized knowledge base for developers, containin
 - **[Python](programming/languages/python/)** - General purpose programming, data science
 - **[Java](programming/languages/java/)** - Enterprise development and Android
 - **[C Programming](programming/languages/c/)** - System programming fundamentals
-- **[Programming Resources](resources/)** - Bengali tutorials and guides
+- **[Programming Fundamentals](programming/)** - Core concepts, operators, and best practices
 - **[Naming Conventions](programming/naming_conventions.md)** - Code style standards
 
 ## 🎓 Computer Science
 
-- **[Data Structures & Algorithms](computer-science/dsa/)** - Fundamental CS concepts
+- **[Data Structures & Algorithms](computer-science/dsa/)** - Fundamental CS concepts and complexity analysis
 - **[Operating Systems](computer-science/os/)** - OS concepts and system programming
-- **[Design Patterns](computer-science/design-patterns/)** - Architectural patterns
-- **[Mathematics](computer-science/mathematics/)** - Mathematical foundations
-- **[System Analysis & Design](computer-science/system_analysis_and_design/)** - SDLC and design
+- **[Design Patterns](computer-science/design-patterns/)** - Architectural and behavioral patterns
+- **[Mathematics](computer-science/mathematics/)** - Mathematical foundations for computing
+- **[System Analysis & Design](computer-science/system_analysis_and_design/)** - SDLC and architecture
+- **[CS Fundamentals](computer-science/)** - Comprehensive computer science topics
 
 ## 📊 Data Analysis
 
@@ -127,6 +129,12 @@ This repository serves as a centralized knowledge base for developers, containin
 - **[Tips](resources/tips/)** - Development tips and best practices
 - **[Abbreviations](resources/abbreviations/)** - Technical glossary
 - **[Assets](resources/assets/)** - Icons, graphics, and media
+- **[Programming Resources](resources/)** - Bengali tutorials and comprehensive guides
+
+## 🎨 Additional Sections
+
+- **[Graphics & Design](graphics/)** - Visual design resources, mockups, and design tools
+- **[SIP Protocol](sip/)** - VoIP communication and Session Initiation Protocol resources
 
 ## 🤝 Contributing
 

@@ -43,31 +43,108 @@
 
 ### Data Structures & Algorithms
 
-- Array and string manipulation
-- Linked lists and dynamic structures
-- Trees (binary, BST, AVL, B-trees)
-- Graphs and graph algorithms
-- Hash tables and hashing
-- Sorting and searching algorithms
-- Dynamic programming
-- Greedy algorithms
+#### Fundamental Data Structures
+- **Arrays and Strings** - Memory layout, manipulation, and optimization
+- **Linked Lists** - Singly, doubly, and circular linked structures
+- **Stacks and Queues** - LIFO and FIFO data structures
+- **Trees** - Binary trees, BST, AVL, Red-Black, B-trees
+- **Graphs** - Directed, undirected, weighted, and graph representations
+- **Hash Tables** - Collision resolution, load factors, and performance
 
-### System Design
+#### Algorithm Categories
+- **Sorting Algorithms** - Quick sort, merge sort, heap sort, radix sort
+- **Searching Algorithms** - Binary search, DFS, BFS, A* search
+- **Dynamic Programming** - Memoization, tabulation, optimization problems
+- **Greedy Algorithms** - Activity selection, fractional knapsack, MST
+- **Divide and Conquer** - Problem decomposition and recursive solutions
+- **Graph Algorithms** - Shortest path, minimum spanning tree, topological sort
 
-- Scalability patterns
-- Database design
-- Distributed systems
-- Microservices architecture
-- Caching strategies
-- Load balancing
+#### Complexity Analysis
+- **Time Complexity** - Big O, Omega, and Theta notation
+- **Space Complexity** - Memory usage analysis and optimization
+- **Amortized Analysis** - Average-case performance over sequences
+- **Comparative Analysis** - Algorithm selection and trade-offs
 
-### Software Engineering
+### System Design & Architecture
 
-- Object-oriented design
-- Functional programming concepts
-- Code quality and maintainability
-- Testing strategies
-- Refactoring techniques
+#### Scalability Patterns
+- **Horizontal vs Vertical Scaling** - Scale-out vs scale-up strategies
+- **Load Balancing** - Distribution algorithms and failover mechanisms
+- **Caching Strategies** - Memory caching, distributed caching, CDNs
+- **Database Scaling** - Sharding, replication, and partitioning
+- **Microservices Architecture** - Service decomposition and communication
+
+#### Distributed Systems
+- **Consensus Algorithms** - Raft, Paxos, Byzantine fault tolerance
+- **CAP Theorem** - Consistency, availability, and partition tolerance
+- **Event Sourcing** - Event-driven architecture and state reconstruction
+- **Message Queues** - Asynchronous communication and reliability
+- **Data Consistency** - ACID properties, eventual consistency, transactions
+
+#### Performance Optimization
+- **Profiling and Benchmarking** - Performance measurement and analysis
+- **Memory Management** - Garbage collection, memory leaks, optimization
+- **I/O Optimization** - Disk access patterns, buffering, async operations
+- **Network Optimization** - Protocol selection, compression, latency reduction
+
+### Software Engineering Principles
+
+#### Object-Oriented Design
+- **SOLID Principles** - Single responsibility, open-closed, Liskov substitution
+- **Design Patterns** - Creational, structural, and behavioral patterns
+- **Inheritance vs Composition** - Code reuse strategies and relationships
+- **Polymorphism** - Method overriding, interface implementation
+- **Encapsulation** - Data hiding and access control
+
+#### Functional Programming Concepts
+- **Pure Functions** - Side-effect-free programming and referential transparency
+- **Higher-Order Functions** - Functions as first-class citizens
+- **Immutability** - Immutable data structures and state management
+- **Function Composition** - Building complex operations from simple functions
+- **Monads and Functors** - Abstract data types and functional patterns
+
+#### Code Quality & Maintainability
+- **Clean Code Principles** - Readable, self-documenting code
+- **Refactoring Techniques** - Code improvement without behavior changes
+- **Testing Strategies** - Unit testing, integration testing, TDD, BDD
+- **Documentation Standards** - API documentation, code comments, specifications
+- **Version Control** - Git workflows, branching strategies, collaboration
+
+### Computer Systems
+
+#### Operating System Concepts
+- **Process Management** - Scheduling algorithms, context switching, IPC
+- **Memory Management** - Virtual memory, paging, segmentation
+- **File Systems** - Directory structures, journaling, permissions
+- **Concurrency** - Threads, synchronization, deadlock prevention
+- **Device Management** - I/O systems, device drivers, interrupt handling
+
+#### Computer Architecture
+- **CPU Architecture** - Instruction sets, pipeline design, cache hierarchies
+- **Memory Hierarchy** - Registers, cache levels, main memory, storage
+- **Parallel Computing** - Multi-core processing, GPU computing, SIMD
+- **Network Architecture** - OSI model, TCP/IP stack, network protocols
+
+### Mathematical Foundations
+
+#### Discrete Mathematics
+- **Set Theory** - Sets, relations, functions, cardinality
+- **Graph Theory** - Graph properties, algorithms, and applications
+- **Combinatorics** - Permutations, combinations, counting principles
+- **Number Theory** - Prime numbers, modular arithmetic, cryptographic applications
+- **Boolean Algebra** - Logic gates, Boolean functions, circuit design
+
+#### Probability & Statistics
+- **Probability Theory** - Random variables, distributions, expectation
+- **Statistical Analysis** - Hypothesis testing, regression, correlation
+- **Bayesian Statistics** - Prior/posterior probabilities, Bayes' theorem
+- **Machine Learning Math** - Linear algebra, calculus, optimization
+
+#### Computational Complexity
+- **P vs NP Problem** - Computational complexity classes
+- **NP-Complete Problems** - Reduction, satisfiability, traveling salesman
+- **Approximation Algorithms** - Near-optimal solutions for hard problems
+- **Randomized Algorithms** - Monte Carlo and Las Vegas algorithms
 
 ## 🔗 Related Topics
 
