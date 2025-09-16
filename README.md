@@ -17,6 +17,7 @@ This repository serves as a centralized knowledge base for developers, containin
 - [Computer Science](#-computer-science)
 - [Data Analysis](#-data-analysis)
 - [Artificial Intelligence](#-artificial-intelligence)
+- [Cybersecurity](#-cybersecurity)
 - [Networking](#-networking)
 - [Systems](#-systems)
 - [Tools & Utilities](#-tools--utilities)
@@ -85,6 +86,15 @@ This repository serves as a centralized knowledge base for developers, containin
 | **[RAG Systems](ai/#-rag-retrieval-augmented-generation)** | Retrieval-augmented generation | Knowledge retrieval, context injection |
 | **[Agentic AI](ai/#-agentic-ai)** | Autonomous AI systems | Decision making, action execution, learning |
 | **[Model Architectures](ai/)** | Advanced AI architectures | MoE, reasoning models, context protocols |
+
+## 🔒 Cybersecurity
+
+| Domain | Description | Key Topics |
+|--------|-------------|------------|
+| **[Password Security](cybersecurity/password-cracking/)** | Password assessment tools | Brutus, John the Ripper, Hydra, Aircrack-ng |
+| **[Penetration Testing](cybersecurity/penetration-testing/)** | Security assessment methodologies | OWASP, NIST, vulnerability scanning |
+| **[Network Security](cybersecurity/network-security/)** | Network protection strategies | Firewalls, IDS/IPS, VPN, monitoring |
+| **[Cryptography](cybersecurity/cryptography/)** | Encryption and security protocols | AES, RSA, TLS/SSL, digital signatures |
 
 ## 🌐 Networking
 

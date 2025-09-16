@@ -114,7 +114,16 @@ ai/
 └── research/           # AI research and papers
 ```
 
-### 🛠️ Tools & Utilities
+### � Cybersecurity
+```
+cybersecurity/
+├── password-cracking/  # Password security assessment tools
+├── penetration-testing/ # Security testing methodologies
+├── network-security/   # Network protection strategies
+└── cryptography/       # Encryption and security protocols
+```
+
+### �🛠️ Tools & Utilities
 ```
 tools/
 ├── development_server/ # Local development server setup

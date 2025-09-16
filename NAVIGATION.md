@@ -36,6 +36,12 @@
 - **Agent Systems**: [Agentic AI](ai/agents/) | [Multi-Agent](ai/)
 - **Advanced**: [MCP](ai/) | [MoE](ai/) | [Reasoning Models](ai/)
 
+### 🔐 Cybersecurity
+- **Password Security**: [Password Cracking Tools](cybersecurity/password-cracking/)
+- **Testing**: [Penetration Testing](cybersecurity/penetration-testing/)
+- **Network Protection**: [Network Security](cybersecurity/network-security/)
+- **Encryption**: [Cryptography](cybersecurity/cryptography/)
+
 ### 🔧 DevOps & Infrastructure
 - **Cloud**: [AWS Services](devops/aws/) | [Docker](devops/containerization/)
 - **Automation**: [GitHub Actions](devops/github-actions/) | [Scripts](devops/infrastructure/scripts/)
@@ -114,7 +120,3 @@
 - DevOps and deployment
 - Performance optimization
 - Architecture patterns
-
----
-
-*Use this index to quickly jump to any topic. Each section contains detailed tutorials, examples, and best practices.*
