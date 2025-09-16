@@ -1,136 +1,170 @@
 # Web Developer Skills
+
 ## Frontend
-### Basics:
+
+### Core Technologies
+
 - HTML (html.com)
 - CSS (css-tricks.com)
 - JavaScript (javascript.info)
-- Framework
-  - React
-  - Vue
-  - Angular
-  - Webpack
-- Style
-  - Bootstrap
-  - Material UI
-- Responsive Web Design
-  - Media Query
 
-### Frameworks:
-- Bootstrap (getbootstrap.com)
-- Angular
+### Frameworks & Libraries
+
 - React (react-tutorial.app)
 - Vue
+- Angular
+- Webpack
+
+### CSS Frameworks & UI Libraries
+
+- Bootstrap (getbootstrap.com)
+- Material UI
+
+### Design Concepts
+
+- Responsive Web Design
+- Media Queries
 
 ## Backend
-- Nodejs
-- Redis
-- PHP
-- Ruby on rails
-- ASP.NET
-- Java (Spring)
-- API
-- SQL
-- MySql (MySQL.com)
+
+### Languages & Frameworks
+
+- Node.js
 - PHP (php.net)
-- python (django)
+- Python (Django)
+- Ruby on Rails
+- Java (Spring)
+- ASP.NET
+
+### Database Technologies
+
+- Redis
+- SQL
+- MySQL (MySQL.com)
+
+### API Development
+
+- RESTful APIs
+- GraphQL
 
 ### Database
+
 - RDBMS
   - MSSQL
   - MySQL
-  - Postgres
+  - PostgreSQL
 - NoSQL
-  - Mongo DB
-  - Casandra
+  - MongoDB
+  - Cassandra
   - Elasticsearch
 - Graph
-  - NeoAI
-  - Arango DB
+  - Neo4j
+  - ArangoDB
 - Message Queue
   - Kafka
-  - Rabbit MQ
-  - Zero MQ
+  - RabbitMQ
+  - ZeroMQ
   - SQS
 
-## Design:
+## Design & UI/UX
+
 - Figma
 - Adobe XD
 - Photoshop
 - Sketch
 
-## Bonus Tools:
+## Development Tools
+
 - Git & GitHub (learngitbranching.js.org)
 - VS Code
 - NPM
-- Chrome Devtools
-  
+- Chrome DevTools
 
-## Devops
-- Infrastructure
-- - AWS
-  - Nginx
-  - Azure
-  - ELK
-- Automation
-- - Ansible
-  - Jenkins
-  - Chef
-  - Selenium
-- Virtualization
-- - Kubernetes
-  - Docker
-  - BladeCenter
-  - VMWare
-- Monitoring
-- - Prometheus
-- - Grafana
-- - Nagios
-- Container Orchestration
-- - OpenShift
-- - Rancher
-- Continuous Integration/Continuous Deployment (CI/CD)
-- - GitLab CI
-- - CircleCI
-- Version Control
-- - Git
-- - SVN
-- Configuration Management
-- - Puppet
-- - SaltStack
-- Cloud Platforms
-- - Google Cloud Platform (GCP)
-- - IBM Cloud
-- Logging
-- - Fluentd
-- - Logstash
+## DevOps
 
-## Mobile app dev
+### Infrastructure
+
+- AWS
+- Nginx
+- Azure
+- ELK Stack
+
+### Automation
+- Ansible
+- Jenkins
+- Chef
+- Selenium
+
+### Virtualization
+- Kubernetes
+- Docker
+- BladeCenter
+- VMware
+
+### Monitoring
+- Prometheus
+- Grafana
+- Nagios
+
+### Container Orchestration
+- OpenShift
+- Rancher
+
+### Continuous Integration/Continuous Deployment (CI/CD)
+- GitLab CI
+- CircleCI
+
+### Version Control
+- Git
+- SVN
+
+### Configuration Management
+- Puppet
+- SaltStack
+
+### Cloud Platforms
+- Google Cloud Platform (GCP)
+- IBM Cloud
+
+### Logging
+- Fluentd
+- Logstash
+
+## Mobile App Development
+### Native Development
 - Android
 - iOS
-- Flutter
-- Xamarin
 - Swift
 - Kotlin
 
-## Relevent Skills
+### Cross-Platform
+- Flutter
+- Xamarin
+
+## Relevant Skills
 - Algorithm (algorithm-visualizer.org)
 - API (rapidapi.com/learn)
 
-## Miscellaneous
+## Additional Skills
+### Development Practices
 - API Development and Documentation
-- Security
 - Testing
-- Scalability
+- Security
 - Performance Optimization
 - Agile Methodologies
+
+### Architecture & Infrastructure
 - Microservices Architecture
-- Websockets
-- GraphQL
-- Web Servers
+- Scalability
 - Load Balancing
 - Reverse Proxy
+- Web Servers
 
-## Best app for learning
+### Modern Technologies
+- WebSockets
+- GraphQL
+
+## Best Apps for Learning
 - Duolingo
 - TED
 - YouTube
