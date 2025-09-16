@@ -2,7 +2,7 @@
 
 ## What is API?
 
-`API` stands for `Application Programming Interface`. It is a set of rules and protocoles that allows one piece of software to interact with another. APIs define the methods and data formats that applications can use to communicate with each other. This enables different systems to exchange information and functionalities seamlessly.
+`API` stands for `Application Programming Interface`. It is a set of rules and protocols that allows one piece of software to interact with another. APIs define the methods and data formats that applications can use to communicate with each other. This enables different systems to exchange information and functionalities seamlessly.
 
 ## How APIs Work?
 
@@ -16,12 +16,12 @@ APIs follow specific protocols, such as REST, SOAP, or GraphQL, to define how da
 
 ## Types of APIs
 
-- REST (Representational)
+- REST (Representational State Transfer)
 - gRPC
 - SOAP
-- Websocket APIs
+- WebSocket APIs
 - GraphQL
-- OpenAPI(swagger)
+- OpenAPI (Swagger)
 
 ## API Methods
 
@@ -45,10 +45,10 @@ APIs follow specific protocols, such as REST, SOAP, or GraphQL, to define how da
 - OpenID Connect
 - HMAC (Hashed-Based Message Authentication Code)
 
-### JWT (JSON web token)
+### JWT (JSON Web Token)
 
 - A JWT (or JSON Web Token) is an open standard used to share security information between two parties: a client and a server.
-- Each JWT contains encoded JSON objects, including set of claims.
+- Each JWT contains encoded JSON objects, including a set of claims.
 
 
 ## API Design Principles
@@ -58,15 +58,15 @@ APIs follow specific protocols, such as REST, SOAP, or GraphQL, to define how da
 - Idempotency
 - Pagination
 - Error Handling
-- Resource Baed URI
+- Resource-Based URI
 
 # API Security
-- SSL/TSL Encryption
+- SSL/TLS Encryption
 - Input Validation
 - Rate Limiting
-- Trottling
-- Access Control (Roles & Permission)
-- API Whitelistening
+- Throttling
+- Access Control (Roles & Permissions)
+- API Whitelisting
 - CSRF (Cross-Site Request Forgery) Protection
 
 ## API Testing
@@ -75,51 +75,51 @@ APIs follow specific protocols, such as REST, SOAP, or GraphQL, to define how da
 - Integration Testing
 - Contract Testing
 - Performance Testing
-- Mocking & Stubmling
+- Mocking & Stubbing
 - Load Testing
 
 ## API Documentation
-- Open API (Swagger)
+- OpenAPI (Swagger)
 - API Blueprint
 - RAML
 - Postman Collections
-- Async API
+- AsyncAPI
 - Readme.io
 - Stoplight
 
 ## API Versioning
 - URI Versioning
-- Header
+- Header Versioning
 - Query Parameter
 - Content Negotiation
-- Backward Compability
+- Backward Compatibility
 - Deprecation Strategy
-- Semantic Version (Major/Minor/Patch)
+- Semantic Versioning (Major/Minor/Patch)
 
 ## Tools & Frameworks
 - Postman
 - Apigee
-- Swagger (openAPI)
+- Swagger (OpenAPI)
 - AWS API Gateway
 - Insomnia
 - Express.js
-- RAML (Restful API Modeling Language)
+- RAML (RESTful API Modeling Language)
 
-## Best Practice for better naming
+## Best Practices for Better Naming
 1. Do not use verbs
-  - GET ~~/getAllCars~~ /cars
-  - POST ~~/createNewCar~~ /cars
-  - DELETE ~~/deleteAllRedCars~~ /cars
+   - GET ~~/getAllCars~~ /cars
+   - POST ~~/createNewCar~~ /cars
+   - DELETE ~~/deleteAllRedCars~~ /cars
 2. Use plural nouns
-  - car**s** instead of /car
-  - user**s** instead of /user
+   - car**s** instead of /car
+   - user**s** instead of /user
 3. Use sub-resources for relations
-  - GET /cars/711/drivers/ # returns a list of drivers for car 711
-  - GET /cars/711/drivers/4 # returns driver#4 for car 711
+   - GET /cars/711/drivers/ # returns a list of drivers for car 711
+   - GET /cars/711/drivers/4 # returns driver #4 for car 711
 4. Filtering
-  - GET /cars?color=red Returns a list of red cars
+   - GET /cars?color=red Returns a list of red cars
 5. Sorting
-  - Allow ascending and descending sorting over multiple fields.  
-    GET /cars?sort=-manufacturer,+model
-6. Version you API
-  - /blog/api/v1
+   - Allow ascending and descending sorting over multiple fields.  
+     GET /cars?sort=-manufacturer,+model
+6. Version your API
+   - /blog/api/v1
