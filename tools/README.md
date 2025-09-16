@@ -19,7 +19,7 @@
 
 ### 🎯 Productivity Tools
 
-- **[CKEditor](productivity/ckeditor/)** - Rich text editor integration
+- **[CKEditor](productivity/ckeditor.md)** - Rich text editor integration
 - **[Office Applications](productivity/office-applications/)** - Office tools and shortcuts
 
 ### 🌐 Development Server
