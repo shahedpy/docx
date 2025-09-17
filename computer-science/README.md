@@ -44,6 +44,7 @@
 ### Data Structures & Algorithms
 
 #### Fundamental Data Structures
+
 - **Arrays and Strings** - Memory layout, manipulation, and optimization
 - **Linked Lists** - Singly, doubly, and circular linked structures
 - **Stacks and Queues** - LIFO and FIFO data structures
@@ -52,6 +53,7 @@
 - **Hash Tables** - Collision resolution, load factors, and performance
 
 #### Algorithm Categories
+
 - **Sorting Algorithms** - Quick sort, merge sort, heap sort, radix sort
 - **Searching Algorithms** - Binary search, DFS, BFS, A* search
 - **Dynamic Programming** - Memoization, tabulation, optimization problems
@@ -60,6 +62,7 @@
 - **Graph Algorithms** - Shortest path, minimum spanning tree, topological sort
 
 #### Complexity Analysis
+
 - **Time Complexity** - Big O, Omega, and Theta notation
 - **Space Complexity** - Memory usage analysis and optimization
 - **Amortized Analysis** - Average-case performance over sequences
@@ -68,6 +71,7 @@
 ### System Design & Architecture
 
 #### Scalability Patterns
+
 - **Horizontal vs Vertical Scaling** - Scale-out vs scale-up strategies
 - **Load Balancing** - Distribution algorithms and failover mechanisms
 - **Caching Strategies** - Memory caching, distributed caching, CDNs
@@ -75,6 +79,7 @@
 - **Microservices Architecture** - Service decomposition and communication
 
 #### Distributed Systems
+
 - **Consensus Algorithms** - Raft, Paxos, Byzantine fault tolerance
 - **CAP Theorem** - Consistency, availability, and partition tolerance
 - **Event Sourcing** - Event-driven architecture and state reconstruction
@@ -82,6 +87,7 @@
 - **Data Consistency** - ACID properties, eventual consistency, transactions
 
 #### Performance Optimization
+
 - **Profiling and Benchmarking** - Performance measurement and analysis
 - **Memory Management** - Garbage collection, memory leaks, optimization
 - **I/O Optimization** - Disk access patterns, buffering, async operations
@@ -90,6 +96,7 @@
 ### Software Engineering Principles
 
 #### Object-Oriented Design
+
 - **SOLID Principles** - Single responsibility, open-closed, Liskov substitution
 - **Design Patterns** - Creational, structural, and behavioral patterns
 - **Inheritance vs Composition** - Code reuse strategies and relationships
@@ -97,6 +104,7 @@
 - **Encapsulation** - Data hiding and access control
 
 #### Functional Programming Concepts
+
 - **Pure Functions** - Side-effect-free programming and referential transparency
 - **Higher-Order Functions** - Functions as first-class citizens
 - **Immutability** - Immutable data structures and state management
@@ -104,6 +112,7 @@
 - **Monads and Functors** - Abstract data types and functional patterns
 
 #### Code Quality & Maintainability
+
 - **Clean Code Principles** - Readable, self-documenting code
 - **Refactoring Techniques** - Code improvement without behavior changes
 - **Testing Strategies** - Unit testing, integration testing, TDD, BDD
@@ -113,6 +122,7 @@
 ### Computer Systems
 
 #### Operating System Concepts
+
 - **Process Management** - Scheduling algorithms, context switching, IPC
 - **Memory Management** - Virtual memory, paging, segmentation
 - **File Systems** - Directory structures, journaling, permissions
@@ -120,6 +130,7 @@
 - **Device Management** - I/O systems, device drivers, interrupt handling
 
 #### Computer Architecture
+
 - **CPU Architecture** - Instruction sets, pipeline design, cache hierarchies
 - **Memory Hierarchy** - Registers, cache levels, main memory, storage
 - **Parallel Computing** - Multi-core processing, GPU computing, SIMD
@@ -128,6 +139,7 @@
 ### Mathematical Foundations
 
 #### Discrete Mathematics
+
 - **Set Theory** - Sets, relations, functions, cardinality
 - **Graph Theory** - Graph properties, algorithms, and applications
 - **Combinatorics** - Permutations, combinations, counting principles
@@ -135,12 +147,14 @@
 - **Boolean Algebra** - Logic gates, Boolean functions, circuit design
 
 #### Probability & Statistics
+
 - **Probability Theory** - Random variables, distributions, expectation
 - **Statistical Analysis** - Hypothesis testing, regression, correlation
 - **Bayesian Statistics** - Prior/posterior probabilities, Bayes' theorem
 - **Machine Learning Math** - Linear algebra, calculus, optimization
 
 #### Computational Complexity
+
 - **P vs NP Problem** - Computational complexity classes
 - **NP-Complete Problems** - Reduction, satisfiability, traveling salesman
 - **Approximation Algorithms** - Near-optimal solutions for hard problems
