@@ -13,7 +13,8 @@
 
 ### What is SIP?
 
-Session Initiation Protocol (SIP) is a communication protocol used for initiating, maintaining, and terminating real-time communication sessions including voice, video, and messaging applications.
+Session Initiation Protocol (SIP) is a communication protocol used for initiating, maintaining, and 
+terminating real-time communication sessions including voice, video, and messaging applications.
 
 ### Key Concepts
 
@@ -67,8 +68,10 @@ Session Initiation Protocol (SIP) is a communication protocol used for initiatin
 
 ### Local VoIP Services
 
-- **[VoIP Providers in Bangladesh](https://www.goodfirms.co/it-services/voip/bangladesh)** - Comprehensive provider directory
-- **[Leading VoIP Providers](https://frejun.com/9-leading-voip-providers-in-bangladesh-to-make-international-calls/)** - Top 9 providers for international calls
+- **[VoIP Providers in Bangladesh](https://www.goodfirms.co/it-services/voip/bangladesh)** - 
+  Comprehensive provider directory
+- **[Leading VoIP Providers](https://frejun.com/9-leading-voip-providers-in-bangladesh-to-make-international-calls/)** - 
+  Top 9 providers for international calls
 - **[IP Telephony Free Numbers](https://rafusoft.com/dir/IP-Telephony-Free-Number-in-Bangladesh)** - Free number services in Bangladesh
 
 ### Regulatory Considerations
@@ -91,7 +94,7 @@ Session Initiation Protocol (SIP) is a communication protocol used for initiatin
 
 #### API Integration
 
-```
+```bash
 # Example SIP configuration
 sip_endpoint = "sip.provider.com"
 username = "your_username"

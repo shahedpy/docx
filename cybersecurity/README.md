@@ -239,5 +239,5 @@ knowledge base offers practical insights into protecting and testing digital sys
 
 ---
 
- > **Note**: This documentation is intended for educational purposes and authorized security testing only. 
+ > **Note**: This documentation is intended for educational purposes and authorized security testing only.
  > Always ensure proper authorization and legal compliance before conducting any security assessments.
