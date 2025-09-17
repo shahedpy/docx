@@ -15,7 +15,7 @@
 ### Language Categories
 
 - **[System Programming](languages/c/)** - C, C++, Rust
-- **[Web Development](languages/javascript/)** - JavaScript, TypeScript, PHP
+- **[Web Development](../frontend/languages/javascript/)** - JavaScript, TypeScript, PHP
 - **[Enterprise](languages/java/)** - Java, C#, Scala
 - **[Data Science](languages/python/)** - Python, R, Julia
 - **[Mobile](../frontend/flutter/)** - Dart, Swift, Kotlin

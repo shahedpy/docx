@@ -57,7 +57,7 @@ terminating real-time communication sessions including voice, video, and messagi
 - API-driven communication platform
 - Scalable infrastructure
 
-#### **[Intercloud](https://intercloud.com.bd/)**
+#### Intercloud
 
 - Local Bangladesh provider
 - Regional connectivity solutions
