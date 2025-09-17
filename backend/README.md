@@ -43,12 +43,14 @@
 ## 🗄️ Databases
 
 ### **[PostgreSQL](postgres/)**
+
 - Advanced relational database system
 - Complex queries and optimization
 - JSON support and advanced features
 - Performance tuning and administration
 
 ### **[SQL](sql/)**
+
 - Structured Query Language fundamentals
 - Database design and normalization
 - Query optimization and indexing
@@ -57,23 +59,27 @@
 ### Database Types and Use Cases
 
 #### Relational Databases (SQL)
+
 - **PostgreSQL** - Advanced features, JSON support
 - **MySQL** - Popular, widely supported
 - **SQLite** - Lightweight, embedded database
 - **SQL Server** - Enterprise Microsoft solution
 
 #### NoSQL Databases
+
 - **MongoDB** - Document-based, flexible schema
 - **Redis** - In-memory key-value store
 - **Cassandra** - Distributed, high-availability
 - **Elasticsearch** - Search and analytics engine
 
 ### CRUD Operations
+
 Create, Read, Update, Delete - fundamental database interactions for data management.
 
 ## 🔌 APIs & Services
 
 ### **[API Development](api/)**
+
 - RESTful API design principles
 - JSON data interchange
 - Authentication and security
@@ -82,18 +88,21 @@ Create, Read, Update, Delete - fundamental database interactions for data manage
 ### API Types and Patterns
 
 #### REST (REpresentational State Transfer)
+
 - HTTP methods: GET, POST, PUT, PATCH, DELETE
 - Resource-based URLs and stateless design
 - JSON/XML data exchange
 - Status codes and error handling
 
 #### GraphQL
+
 - Query language for APIs
 - Client-specified data fetching
 - Single endpoint for multiple operations
 - Strong typing and introspection
 
 #### SOAP (Simple Object Access Protocol)
+
 - Protocol for structured information exchange
 - XML-based messaging
 - Enterprise integration patterns
@@ -104,18 +113,21 @@ Create, Read, Update, Delete - fundamental database interactions for data manage
 ### Web Servers
 
 #### **Apache HTTP Server**
+
 - Open-source, widely used
 - Excellent PHP support
 - Module-based architecture
 - Virtual hosting capabilities
 
 #### **Nginx**
+
 - High-performance reverse proxy
 - Load balancing and caching
 - Static file serving
 - SSL/TLS termination
 
 #### **Node.js**
+
 - JavaScript runtime environment
 - Built-in HTTP server capabilities
 - Non-blocking I/O operations
@@ -124,24 +136,28 @@ Create, Read, Update, Delete - fundamental database interactions for data manage
 ### Server-Side Languages
 
 #### **Python**
+
 - Versatile and readable syntax
 - Django and Flask frameworks
 - Data science and AI integration
 - Large ecosystem of libraries
 
 #### **PHP**
+
 - Web-focused scripting language
 - Laravel and Symfony frameworks
 - Easy deployment and hosting
 - WordPress and CMS integration
 
 #### **Node.js/JavaScript**
+
 - Full-stack JavaScript development
 - Express.js framework
 - Real-time applications
 - Microservices architecture
 
 #### **Java**
+
 - Enterprise-level applications
 - Spring framework ecosystem
 - Strong typing and performance
@@ -152,12 +168,14 @@ Create, Read, Update, Delete - fundamental database interactions for data manage
 ### Authentication & Authorization
 
 #### Authentication Methods
+
 - **Sessions/Cookies** - Server-side session management
 - **JWT (JSON Web Tokens)** - Stateless token-based auth
 - **OAuth 2.0** - Third-party authorization protocol
 - **Multi-factor Authentication** - Enhanced security layers
 
 #### Authorization Patterns
+
 - Role-based access control (RBAC)
 - Permission-based systems
 - Resource-level authorization
@@ -166,12 +184,14 @@ Create, Read, Update, Delete - fundamental database interactions for data manage
 ### Middleware & Processing
 
 #### Express.js Middleware
+
 - Request/response processing pipeline
 - Logging, authentication, error handling
 - Custom middleware development
 - Third-party middleware integration
 
 #### Django Middleware
+
 - Request/response processing layers
 - Security and session management
 - Custom middleware creation
@@ -180,12 +200,14 @@ Create, Read, Update, Delete - fundamental database interactions for data manage
 ### Version Control & Collaboration
 
 #### Git Fundamentals
+
 - Repository initialization and management
 - Branching strategies and workflows
 - Merge conflicts and resolution
 - Collaborative development practices
 
 #### Development Workflow
+
 - Feature branch development
 - Code review processes
 - Continuous integration setup
@@ -194,18 +216,21 @@ Create, Read, Update, Delete - fundamental database interactions for data manage
 ### Deployment & Infrastructure
 
 #### Containerization
+
 - **Docker** - Application packaging and deployment
 - Container orchestration
 - Multi-environment consistency
 - Microservices deployment
 
 #### Cloud Services
+
 - **AWS** - Amazon Web Services platform
 - **Azure** - Microsoft cloud platform
 - **Google Cloud** - Google's cloud infrastructure
 - Serverless and Function-as-a-Service
 
 #### CI/CD Pipelines
+
 - Automated testing and integration
 - **GitHub Actions** - Workflow automation
 - **Jenkins** - Build and deployment automation
