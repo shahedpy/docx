@@ -4,22 +4,24 @@
 
 ## 📋 Table of Contents
 
-- [Design Assets](#-design-assets)
-- [Graphics Tools](#️-graphics-tools)
-- [Design Principles](#-design-principles)
-- [File Formats](#-file-formats)
-- [Resources](#-resources)
+- [Design Assets](#design-assets)
+- [Graphics Tools](#graphics-tools)
+- [Design Principles](#design-principles)
+- [File Formats](#file-formats)
+- [Resources](#resources)
 
 ## 🖼️ Design Assets
 
 ### Free Graphics Resources
 
 #### Mockup Resources
+
 - **unblast** - High-quality free mockups and design resources
 - Mockup templates for web and mobile applications
 - Device mockups for presentations
 
 #### PNG Resources
+
 - **pngegg** - Transparent PNG images and icons
 - **pngplay** - Free PNG graphics and clipart
 - **pngtree** - Vector graphics and PNG images
@@ -41,12 +43,14 @@
 ### Design Software
 
 #### Professional Tools
+
 - **Adobe Creative Suite** - Photoshop, Illustrator, InDesign
 - **Figma** - Collaborative interface design
 - **Sketch** - Mac-based design tool
 - **Canva** - Web-based design platform
 
 #### Open Source Alternatives
+
 - **GIMP** - Photo editing and manipulation
 - **Inkscape** - Vector graphics editor
 - **Blender** - 3D modeling and animation

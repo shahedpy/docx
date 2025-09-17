@@ -6,7 +6,6 @@
 
 - [SIP Fundamentals](#-sip-fundamentals)
 - [SIP Providers](#-sip-providers)
-- [Implementation](#-implementation)
 - [Bangladesh-Specific Resources](#-bangladesh-specific-resources)
 - [Technical Implementation](#-technical-implementation)
 
@@ -35,12 +34,14 @@ Session Initiation Protocol (SIP) is a communication protocol used for initiatin
 ### International Providers
 
 #### **[Twilio](https://twilio.com/)**
+
 - Cloud communications platform
 - Programmable SIP trunking
 - Global coverage and reliability
 - Developer-friendly APIs
 
 #### **[DIDWW Global SIP Trunking](https://www.didww.com/voice/global-sip-trunking/Bangladesh)**
+
 - Global SIP trunking services
 - International number coverage
 - High-quality voice termination
@@ -49,12 +50,14 @@ Session Initiation Protocol (SIP) is a communication protocol used for initiatin
 ### Regional Providers
 
 #### **[Plivo SIP Trunking](https://www.plivo.com/sip-trunking/pricing/bd/)**
+
 - Cost-effective SIP solutions
 - Bangladesh pricing and coverage
 - API-driven communication platform
 - Scalable infrastructure
 
 #### **[Intercloud](https://intercloud.com.bd/)**
+
 - Local Bangladesh provider
 - Regional connectivity solutions
 - Enterprise-grade services
@@ -87,6 +90,7 @@ Session Initiation Protocol (SIP) is a communication protocol used for initiatin
 ### Development Integration
 
 #### API Integration
+
 ```
 # Example SIP configuration
 sip_endpoint = "sip.provider.com"
@@ -96,6 +100,7 @@ domain = "your_domain.com"
 ```
 
 #### Programming Languages
+
 - **Python** - SIP libraries (pjsua, sipvicious)
 - **JavaScript** - WebRTC and SIP.js
 - **Java** - JAIN SIP API

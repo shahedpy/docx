@@ -4,7 +4,9 @@
 
 ## 🎯 Overview
 
-This section provides comprehensive coverage of cybersecurity topics, from basic security principles to advanced penetration testing techniques. Whether you're a security professional, developer, or system administrator, this knowledge base offers practical insights into protecting and testing digital systems.
+This section provides comprehensive coverage of cybersecurity topics, from basic security principles to advanced
+penetration testing techniques. Whether you're a security professional, developer, or system administrator, this
+knowledge base offers practical insights into protecting and testing digital systems.
 
 ## 📁 Directory Structure
 
@@ -101,6 +103,7 @@ This section provides comprehensive coverage of cybersecurity topics, from basic
 - Network segmentation
 
 ### 3. **System Security**
+
 - Operating system hardening
 - Access control mechanisms
 - Endpoint protection
@@ -236,4 +239,5 @@ This section provides comprehensive coverage of cybersecurity topics, from basic
 
 ---
 
-> **Note**: This documentation is intended for educational purposes and authorized security testing only. Always ensure proper authorization and legal compliance before conducting any security assessments.
+ > **Note**: This documentation is intended for educational purposes and authorized security testing only. 
+ > Always ensure proper authorization and legal compliance before conducting any security assessments.

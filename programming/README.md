@@ -6,7 +6,7 @@
 
 - [Programming Languages](#-programming-languages)
 - [Core Concepts](#-core-concepts)
-- [Programming Principles](#-programming-principles)
+- [Programming Principles](#️-programming-principles)
 - [Best Practices](#-best-practices)
 - [Learning Resources](#-learning-resources)
 
@@ -32,6 +32,7 @@
 ### Operators
 
 #### Arithmetic Operators
+
 Arithmetic operators are used to perform mathematical operations between variables and values.
 
 - Addition `+`
@@ -139,8 +140,6 @@ The purpose of a function is to create it once and call it multiple times when n
 
 - Escape Character `\`
 - Common escape sequences: `\n`, `\t`, `\"`, `\'`, `\\`
-
-### Educational Content
 
 ### Educational Content
 
