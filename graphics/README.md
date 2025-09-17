@@ -4,8 +4,8 @@
 
 ## 📋 Table of Contents
 
-- [Design Assets](#-design-assets)
-- [Graphics Tools](#-graphics-tools)
+- [Design Assets](#️-design-assets)
+- [Graphics Tools](#️-graphics-tools)
 - [Design Principles](#-design-principles)
 - [File Formats](#-file-formats)
 - [Resources](#-resources)
