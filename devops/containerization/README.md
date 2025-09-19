@@ -59,3 +59,25 @@ CMD ["python", "manage.py", "runserver", "0.0.0.0:8000"]
 EXPOSE 8000
 
 ```
+
+### `docker-compose.yml`
+
+```docker
+version: '3.9'
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    ports:
+      - "8000:8000"
+
+    volumes:
+      - .:/app
+```
+
+```bash
+docker compose build
+```
