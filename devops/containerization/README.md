@@ -79,5 +79,15 @@ services:
 ```
 
 ```bash
+# Stop old containers
+docker compose down
+
+# Build fresh
 docker compose build --no-cache
+
+# Start containers in detached mode
+docker compose up -d
+
+# Check logs (optional)
+docker compose logs -f web
 ```
