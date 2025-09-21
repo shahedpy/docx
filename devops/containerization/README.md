@@ -82,6 +82,10 @@ services:
 # Stop old containers
 docker compose down
 
+docker compose build
+
+docker-compose run web python manage.py migrate
+
 # Build fresh
 docker compose build --no-cache
 
