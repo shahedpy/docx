@@ -1,3 +1,6 @@
+# PDF Generation in Django using WeasyPrint
+
+```python
 # DJANGO IMPORTS
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.views.generic import View
@@ -25,3 +28,4 @@ class CertificateDownloadView(LoginRequiredMixin, View):
         # download directly without showing in browser
         response['Content-Disposition'] = 'attachment; filename="enlistment_certificate.pdf"'
         return response
+```
