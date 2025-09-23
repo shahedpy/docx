@@ -1,6 +1,40 @@
 # PYTHON
 
+## Applications and Use Cases
+
+- Desktop Applications
+- Mobile App Development
+- Web Development
+- API Creation
+- IoT (Internet of Things)
+- Cybersecurity (Ethical Hacking)
+- Game Development
+- Data Science
+- Machine Learning
+- Automation/Scripting
+- Network Programming
+- Web Scraping
+- GUI Development
+- Scientific Computing
+- Education
+- Natural Language Processing (NLP)
+- Cloud Computing
+- DevOps
+- Robotics
+- Embedded Systems
+- Blockchain Development
+- Augmented Reality (AR) and Virtual Reality (VR)
+- Bioinformatics
+- Financial Technology (FinTech)
+- Geospatial Analysis
+- Audio and Video Processing
+- Chatbots and Conversational AI
+- Testing and Quality Assurance
+- System Administration
+- Data Visualization
+
 ## Python Basic
+
 - Python Setup
 - Virtual Environment
 - Variables
@@ -24,6 +58,7 @@
 - List
 
 ## OOPS
+
 - Class
 - Object
 - Method
@@ -33,6 +68,7 @@
 - Exception Handling
 
 ## Scripting
+
 - Regression
 - Expresssion
 - String
@@ -41,13 +77,23 @@
 - Args
 
 ## Packages
+
 - NumPy: Used for numerical computing and working with arrays.
 - Pandas: Provides Data manipulation and analysis tools.
 - Matplotlib: Plotting and visualization based on Matplotlib.
 - SciPy: Used for scientific and technical computing.
 - scikit-learn: Machine Learning
 
+### GUI Development
+
+- PyQt5
+- Tkinter
+- Kivy
+- WxPython
+- PySide2
+
 ### Machine Learning
+
 - Numpy
 - Keras
 - Theano
@@ -60,6 +106,7 @@
 - Seaborn
 
 ### Automation Testing
+
 - Splinter
 - Robot
 - Behave
@@ -67,6 +114,7 @@
 - PyTest
 
 ### Web Development
+
 - Django
 - Flask
 - Bottle
@@ -79,6 +127,8 @@
 - Falcon
 
 ### Image Processing
+
+- PIL/Pillow
 - OpenCV
 - Mahotas
 - Scikit-Image
@@ -86,18 +136,34 @@
 - SimpleITK
 
 ### Web Scraping
+
 - Requests
-- Beautiful Soap
+- Beautiful Soup
 - Scrapy
 - Selenium
 - lxml
 
 ### Game Development
+
 - PyGame
 - PyGlet
-- PyopenGL
+- PyOpenGL
 - Arcade
 - Panda3D
+- PyKyra
+
+## Data Visualization
+
+- Matplotlib
+- Plotly
+- Seaborn
+- Bokeh
+- ggplot
+- Altair
+- Geoplotlib
+- Folium
+- Missingno
+- Yellowbrick
 
 ------
 
