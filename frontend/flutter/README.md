@@ -1,5 +1,7 @@
 # Flutter
+
 ## Install flutter
+
 ```
 sudo snap install flutter --classic
 ```
@@ -58,6 +60,10 @@ gen-l10n
 flutter gen-l10n
 ```
 
+**Get a list of connected devices**
+```bash
+flutter devices
+```
 
 
 
