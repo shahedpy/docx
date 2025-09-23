@@ -1,3 +1,4 @@
+```python
 class EventStatus(AbstractBaseFields):
   status_code = models.PositiveIntegerField()
   status = models.CharField(
@@ -103,3 +104,4 @@ class Attendee(AbstractBaseFields):
     blank=True, null=True
   )
 
+```

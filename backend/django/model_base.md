@@ -1,3 +1,4 @@
+```python
 from django.db import models
 
 class AbstractBaseFields(models.Model):
@@ -7,4 +8,4 @@ class AbstractBaseFields(models.Model):
     null=True,
     blank=True
   )
-  
+```  
