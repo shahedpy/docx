@@ -33,16 +33,17 @@
 - System Administration
 - Data Visualization
 
-## Python Basic
+## Basic
 
 - Python Setup
-- Virtual Environment
 - Variables
-- Operator
+- Operators
 - Conditions
 - Chained Conditionals
 - Control FLow (If/Else)
 - Loops And Iterables
+- Basic Data Structures
+- Mutable vs Immutable
 - Tuples
 - Tokens
 - Dictionaries
@@ -56,6 +57,37 @@
 - Sorting
 - Searching
 - List
+- File (I/O)
+
+## Intermediate
+
+- OOPs
+- Regular Expressions
+- Data Structures
+- Comprehensions
+- Lambda Functions
+- Map, Filter, Reduce
+- Collections
+- *args and **kwargs
+- Inheritance
+- Dunder Methods
+- PIP
+- Virtual Environment
+- Modules and Packages
+- File Handling
+- Error and Exception Handling
+- Async IO
+
+## Advanced
+- Decorators
+- Generators
+- Context Managers
+- Metaclasses
+- Parallelism and Concurrency
+- Testing
+- Packages
+- Cython
+
 
 ## OOPS
 
