@@ -100,3 +100,7 @@ docker compose logs -f web
 # To seeimage
 docker image list
 ```
+
+```bash
+sudoo docker pull hello-world
+```
