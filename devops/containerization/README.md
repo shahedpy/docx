@@ -97,8 +97,11 @@ docker compose up -d
 # Check logs (optional)
 docker compose logs -f web
 
-# To seeimage
+# To see images
 docker image list
+
+# To see containers
+docker ps
 ```
 
 ```bash
