@@ -107,5 +107,8 @@ docker ps
 docker pull hello-world
 
 # Run docker container
-docker run hellow-world
+docker run hello-world
+
+# Pull tomcat
+docker pull tomcat
 ```
