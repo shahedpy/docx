@@ -107,5 +107,5 @@ docker ps
 docker pull hello-world
 
 # Run docker container
-docker run 
+docker run hellow-world
 ```
