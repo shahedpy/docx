@@ -203,6 +203,10 @@ docker run hello-world
 # Run Tomcat server with port mapping
 docker pull tomcat
 docker run -it --rm -d -p 8888:8080 --name tomcat-server tomcat
+
+# Run Nginx server with port mapping
+docker pull nginx
+docker run -it --rm -d -p 8888:80 --name nginx-server nginx
 ```
 
 #### Development Workflow Example
