@@ -111,4 +111,6 @@ docker run hello-world
 
 # Pull tomcat
 docker pull tomcat
+
+docker run -it --rm -d -p 8888:8080 tomcat
 ```
