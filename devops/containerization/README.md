@@ -102,8 +102,10 @@ docker image list
 
 # To see containers
 docker ps
-```
 
-```bash
-sudoo docker pull hello-world
+# Pull container
+docker pull hello-world
+
+# Run docker container
+docker run 
 ```
