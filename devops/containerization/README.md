@@ -189,6 +189,9 @@ docker compose run web python manage.py migrate
 
 # Execute command in running container
 docker compose exec <service-name> <command>
+
+# Example: Run Django migrations in running container
+docker compose exec web python manage.py migrate
 ```
 
 ### Examples
