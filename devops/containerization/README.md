@@ -94,4 +94,7 @@ docker compose up -d
 
 # Check logs (optional)
 docker compose logs -f web
+
+# To seeimage
+docker image list
 ```
