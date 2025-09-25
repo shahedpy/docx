@@ -12,6 +12,8 @@ Docker is an open-source platform that automates the deployment, scaling, and ma
 # Update packages
 sudo yum update -y
 
+sudo dnf install -y dnf-plugins-core
+
 # Install required tools
 sudo yum install -y yum-utils device-mapper-persistent-data lvm2
 
