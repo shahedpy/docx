@@ -13,7 +13,6 @@ Docker is an open-source platform that automates the deployment, scaling, and ma
 sudo yum update -y
 
 sudo dnf install -y dnf-plugins-core
-sudo https://download.docker.com/linux/centos/docker-ce.repo
 
 # Install required tools
 sudo yum install -y yum-utils device-mapper-persistent-data lvm2
@@ -33,12 +32,6 @@ docker --version
 
 # Check status
 sudo systemctl status docker
-```
-
-```bash
-sudo yum update -y
-sudo dnf install -y dnf-plugins-core
-sudo dnf config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
 ```
 
 ### `Dockerfile`
