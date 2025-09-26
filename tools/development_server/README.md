@@ -10,11 +10,6 @@ A lightweight web server solution for serving static files during development. P
 
 ### Basic Usage
 
-```bash
-# Start server on default port 8000
-python -m http.server 8000
-```
-
 ### Access Your Files
 
 Once the server is running, open your browser and navigate to:
@@ -26,15 +21,12 @@ http://localhost:8000
 
 ### Custom Port
 
-```bash
-# Start server on custom port
-python -m http.server 3000
-python -m http.server 9000
-```
-
 ### Specific Directory
 
 ```bash
+# Start server on default port 8000
+python -m http.server 8000
+
 # Serve files from a specific directory
 cd /path/to/your/project
 python -m http.server 8000
