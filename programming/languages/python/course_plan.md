@@ -1,1 +1,3 @@
-
+- Python program & Web Development Foundation (1-6 week)
+- HTML, CSS, JS Basic, SQL (DB) (7-12 week)
+- 
