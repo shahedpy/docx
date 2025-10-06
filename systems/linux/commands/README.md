@@ -5,11 +5,13 @@
 ||[rsync](rsync.md)    |         |
 ||[history](history.md)|         |
 ||[tail](tail.md)      |         |used to output last part of a file, useful on log files|
+||[systemctl](systemctl.md) |         |used to introspect and control the state of the "systemd" system and service manager|
 ||free                 | -ght    |
 ||chown                |         |
 ||chmod                |         |
 ||wc|||
-### Disk Managemnet
+
+### Disk Management
 |Command|Description                                                                                  |
 |-------|---------------------------------------------------------------------------------------------|
 | du    | The `du` command provides information on disk space usage for a specific directory or file. |
@@ -87,8 +89,6 @@ sudo usermod -aG wheel [username]
 | kill           | terminate a running process                                                                 |
 | ps             | list of currently running processes and their process IDs                                   |
 | man            | manual page for particular command/tool                                                     |
-| systemctl      | may be used to introspect and control the state of the "systemd" system and service manager |
-| systemctl --type=service --state=running | list all running services |
 
 
 -------------------------------------------------------------------------------------------------------------------------------------------
@@ -234,39 +234,9 @@ sudo cp -r service.example /etc/systemd/system/[project-name].service
 sudo nano /etc/systemd/system/[project-name].service
 ```
 
-## Enable the service file
-```bash
-sudo systemctl enable [project-name].service
-```
-
-## Reload the system service
-```bash
-sudo systemctl daemon-reload
-```
-
-## Restart the service
-```bash
-sudo systemctl restart [project-name].service
-```
-
-## Check status of service
-```bash
-sudo systemctl status [project-name].service
-```
-
 ## Install nginx
 ```bash
 sudo yum install nginx
-```
-
-## Check status of nginx
-```bash
-sudo systemctl status nginx
-```
-
-## Restart nginx
-```bash
-sudo systemctl restart nginx
 ```
 
 ## Test nginx syntax
