@@ -1,40 +1,55 @@
 # systemctl
 
-## Enable the service file
+## Enable a Service
 
 ```bash
-sudo systemctl enable [project-name].service
+sudo systemctl enable [service-name]
 ```
 
-## Restart nginx
+## Disable a Service
 
 ```bash
-sudo systemctl restart nginx
+sudo systemctl disable [service-name]
 ```
 
-## Restart the service
+## Start a Service
 
 ```bash
-sudo systemctl restart [project-name].service
+sudo systemctl start [service-name]
 ```
 
-## List all running services
+## Restart a Service
+
 ```bash
-systemctl --type=service --state=running
+sudo systemctl restart [service-name]
 ```
 
-## Reload the system service
+## Stop a Service
+
+```bash
+sudo systemctl stop [service-name]
+```
+
+## Reload System Services
+
 ```bash
 sudo systemctl daemon-reload
 ```
 
-## Check status of nginx
+## Check Status of a Service
+
 ```bash
-sudo systemctl status nginx
+sudo systemctl status [service-name]
 ```
 
-## Check status of service
+## List All Running Services
 
 ```bash
-sudo systemctl status [project-name].service
+systemctl --type=service --state=running
+```
+
+## List All Services
+
+```bash
+systemctl --type=service
 ```
