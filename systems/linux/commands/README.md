@@ -87,7 +87,8 @@ sudo usermod -aG wheel [username]
 | kill           | terminate a running process                                                                 |
 | ps             | list of currently running processes and their process IDs                                   |
 | man            | manual page for particular command/tool                                                     |
-| systemcl       | may be used to introspect and control the state of the "systemd" system and service manager |
+| systemctl      | may be used to introspect and control the state of the "systemd" system and service manager |
+| systemctl --type=service --state=running | list all running services |
 
 
 -------------------------------------------------------------------------------------------------------------------------------------------
