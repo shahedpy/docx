@@ -25,8 +25,6 @@ This repository serves as a centralized knowledge base for developers, containin
 - [Resources](#-resources)
 - [Additional Sections](#-additional-sections)
 
-**📚 Quick Navigation**: See [NAVIGATION.md](NAVIGATION.md) for fast access to all topics
-
 ## 🎨 Frontend Development
 
 | Technology | Description | Resources |
