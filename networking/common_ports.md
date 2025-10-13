@@ -28,6 +28,7 @@
 - 30000-32767 : Kubernetes NodePort services
 
 ## 4. Databases (common in projects)
+
 - 3306 : MySQL/MariaDB
 - 5432 : PostgreSQL
 - 27017 : MongoDB
