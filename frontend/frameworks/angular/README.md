@@ -46,80 +46,93 @@ cd <project_name>
 ng serve --open
 ```
 
-## Generate module
-```angular
-ng generate module student --routing
-```
-or
-```
-ng g m student --routing
-```
+## Update & Integrations
 
-## Generate component
-```bash
-ng generate component Home
-
-```
-```
-# ng g c home
-```
-or
-```
-ng generate component Header --inline-template
-```
-or
-```
-ng g c student/create --module=student
-```
-
-
-## Generate service
-```
-ng generate service services/RESTAPIService
-```
-or
-```
-ng g s services/auth
-```
-
-## Test
-```
-ng test
-```
-
-## How to install bootstrap
-```
-npm install bootstrap bootstrap-icons
-```
-
-## if in template
-
-```html
-<div *ngIf="condition">Content to display</div>
-```
-## Remove unused imports
-
-```bash
-ng generate @angular/core:cleanup-unused-imports
-```
-
-## Build
-
-```
-ng build
-```
-
-## custom host/port
-
-```
-ng serve --host 0.0.0.0 --port 8080 --open
-```
+### Update Angular Core & CLI
 
 ```bash
 ng update @angular/core @angular/cli
 ```
 
+### Add Firebase (AngularFire)
+
 ```bash
 ng add @angular/fire
 ```
 
+## Modules & Components
+
+## Generate a Module (with Routing)
+
+```angular
+ng generate module student --routing
+# or
+ng g m student --routing
+```
+
+## Generate a Component
+
+```bash
+ng generate component <component_name>
+# or
+ng g c <component_name>
+```
+With inline template:
+```
+ng g c <header> --inline-template
+```
+Within a specific module:
+```
+ng g c student/create --module=student
+```
+## Services
+
+### Generate a Service
+
+```bash
+ng generate service <service_name>
+# or
+ng g s services/auth
+```
+
+## Testing
+
+```bash
+ng test
+```
+## Styling
+
+### Install Bootstrap & Bootstrap Icons
+
+```
+npm install bootstrap bootstrap-icons
+```
+
+## Template Tips
+
+### Conditional Rendering
+
+```html
+<div *ngIf="condition">Content to display</div>
+```
+
+## Code Cleanup
+
+## Remove Unused Imports
+
+```bash
+ng generate @angular/core:cleanup-unused-imports
+```
+
+## Build & Deploy
+
+### Build the Application
+```
+ng build
+```
+
+### Custom Host and Port
+
+```
+ng serve --host 0.0.0.0 --port 8080 --open
+```
