@@ -1,4 +1,4 @@
-# ANGULAR
+# Angular
 
 - What is angular?
 - Framework vs libraries
