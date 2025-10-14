@@ -3,8 +3,7 @@
 - [Cronjob](cronjob/)
 - [Scripts](scripts/)
 - [Webmin](webmin/)
-
-[<img src="https://skillicons.dev/icons?i=aws" height="40" />](../aws/)
+- [AWS](../aws/)
 
 ## Types of Servers
 ### 1. Web Server
