@@ -6,7 +6,8 @@
 
 
 ## Check angular installation
-```
+
+```bash
 ng --version
 ```
 ## Install angular globally
@@ -32,12 +33,12 @@ ng g m student --routing
 ```
 
 ## Generate component
-```
+```bash
 ng generate component Home
+
 ```
-or
 ```
-ng g c home
+# ng g c home
 ```
 or
 ```
@@ -69,15 +70,24 @@ npm install bootstrap bootstrap-icons
 ```
 
 ## if in template
+
 ```html
 <div *ngIf="condition">Content to display</div>
 ```
 ## Remove unused imports
+
 ```bash
 ng generate @angular/core:cleanup-unused-imports
 ```
 
 ## Build
+
 ```
 ng build
+```
+
+## custom host/port
+
+```
+ng serve --host 0.0.0.0 --port 8080 --open
 ```
