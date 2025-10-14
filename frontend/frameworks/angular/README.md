@@ -96,3 +96,12 @@ ng build
 ```
 ng serve --host 0.0.0.0 --port 8080 --open
 ```
+
+```bash
+ng update @angular/core @angular/cli
+```
+
+```bash
+ng add @angular/fire
+```
+
