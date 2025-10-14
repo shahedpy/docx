@@ -1,6 +1,11 @@
 # Angular
 
-- What is angular?
+## Introduction
+
+### What is angular?
+
+Angular is a TypeScript-based front-end framework for building scalable, maintainable, and dynamic web applications.
+
 - Framework vs libraries
 - Features of angular
 
