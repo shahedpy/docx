@@ -43,7 +43,13 @@ sudo npm install -g @angular/cli
 ```bash
 ng new <project_name>
 cd <project_name>
+ng serve
+
+# open in browser automatically
 ng serve --open
+
+# custom port
+ng serve --host 0.0.0.0 --port 8080 --open
 ```
 
 ## Update & Integrations
@@ -129,10 +135,4 @@ ng generate @angular/core:cleanup-unused-imports
 ### Build the Application
 ```
 ng build
-```
-
-### Custom Host and Port
-
-```
-ng serve --host 0.0.0.0 --port 8080 --open
 ```
