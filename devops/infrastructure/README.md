@@ -14,7 +14,8 @@ Ex: Apache, `Nginx`
 
 ### 2. Mail Server
 
-Sends, receives & stores emails. Ex: Microsoft Exchange, Postfix
+Sends, receives & stores emails.  
+Ex: Microsoft Exchange, Postfix
 
 ### 3. File Server
 
