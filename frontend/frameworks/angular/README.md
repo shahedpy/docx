@@ -6,25 +6,43 @@
 
 Angular is a TypeScript-based front-end framework for building scalable, maintainable, and dynamic web applications.
 
-- Framework vs libraries
-- Features of angular
+### Framework vs libraries
 
+| Framework                                       | Library                                    |
+| ----------------------------------------------- | ------------------------------------------ |
+| Complete solution with structure and tools      | Focuses on specific tasks or functionality |
+| Opinionated (defines how you should build apps) | Flexible and used within frameworks        |
+| Example: Angular                                | Example: React, jQuery                     |
 
-## Check angular installation
+### Key Features of Angular
+
+- Two-way data binding
+- Dependency Injection
+- Modular architecture
+- TypeScript-based
+- CLI (Command Line Interface) support
+- Directives and components
+- Routing and navigation
+
+## Installation & Setup
+
+### Check Angular Installation
 
 ```bash
 ng --version
 ```
-## Install angular globally
-```
+
+## Install Angular CLI Globally
+
+```bash
 sudo npm install -g @angular/cli
 ```
-## Start new project
-```
+
+## Create a New Angular Project and Run
+
+```bash
 ng new <project_name>
-```
-## Run angular app
-```
+cd <project_name>
 ng serve --open
 ```
 
