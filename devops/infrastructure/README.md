@@ -9,7 +9,7 @@
 
 ### 1. Web Server
 
-Delivers websites to browsers e.g (HTML, CSS, JS).
+Delivers websites to browsers e.g (HTML, CSS, JS).  
 Ex: Apache, `Nginx`
 
 ### 2. Mail Server
@@ -22,7 +22,8 @@ Stores and `shares file` across the network. Used in organizations for centraliz
 
 ### 4. Database Server
 
-Manages and serves `databases`. Ex: MySQL, MongoDB, PostgreSQL
+Manages and serves `databases`.  
+Ex: MySQL, MongoDB, PostgreSQL
 
 ### 5. Proxy Server
 
