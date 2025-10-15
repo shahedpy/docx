@@ -297,3 +297,8 @@ docker container prune
 # Remove unused images
 docker image prune
 ```
+
+
+
+
+https://youtube.com/shorts/HOsXUS1238s?si=n3wqDuf2T7ZC8TJ4
