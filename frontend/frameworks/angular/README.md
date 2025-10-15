@@ -66,6 +66,12 @@ ng update @angular/core @angular/cli
 ng add @angular/fire
 ```
 
+### Add PWA Support
+
+```bash
+ng add @angular/pwa
+```
+
 ## Modules & Components
 
 ## Generate a Module (with Routing)
