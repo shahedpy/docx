@@ -1,22 +1,28 @@
-## Commonly-Used CentOS Commands
+## Linux Commands
 
-| Category | Command             | Options |Description|
-|----------|---------------------|---------|-|
-||[rsync](rsync.md)    |         |
-||[history](history.md)|         |
-||[tail](tail.md)      |         |used to output last part of a file, useful on log files|
-||[systemctl](systemctl.md) |         |used to introspect and control the state of the "systemd" system and service manager|
-||free                 | -ght    |
-||chown                |         |
-||chmod                |         |
-||wc|||
+| Category | Command                   | Options | Description|
+|----------|---------------------------|---------|------------|
+|          | [rsync](rsync.md)         |         | used to synchronize files and directories between two locations |
+|          | [history](history.md).    |         | used to display the command history |
+|          | [tail](tail.md)           |         | used to output last part of a file, useful on log files|
+|          | [systemctl](systemctl.md) |         | used to introspect and control the state of the "systemd" system and service manager|
+|          | free                      | -ght    | used to display free and used memory in the system |
+|          | chown                     |         | used to change the ownership of a file or directory |
+|          | chmod                     |         | used to change the permissions of a file or directory |
+|          | wc                        |         | used to count the number of lines, words, and characters in a file |
+
+## Ubuntu/Debian Commands
+
+| Category | Command                   | Options | Description|
+|----------|---------------------------|---------|------------|
+|          | [apt](apt.md)             |         | used to handle packages in Debian and Ubuntu systems |
 
 ### Disk Management
 |Command|Description                                                                                  |
 |-------|---------------------------------------------------------------------------------------------|
 | du    | The `du` command provides information on disk space usage for a specific directory or file. |
 | df    | The `df` command displays information about disk space usage on all mounted filesystems.    |
-| lsblk | The `lsblk` command lists information about block devices, including their mount points.      |
+| lsblk | The `lsblk` command lists information about block devices, including their mount points.    |
 
 ### Directory Movement
 | Command        | Description                                          | Action        |
