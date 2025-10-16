@@ -251,7 +251,7 @@ class Agent:
 
 ### Online Resources
 - [Foundation for Intelligent Physical Agents (FIPA)](http://www.fipa.org/)
-- [Multi-Agent Systems Research Group](https://mas.group/)
+- Multi-Agent Systems Research Group
 - [Agent-Based Modeling Resources](https://abm.world/)
 
 ### Tools and Platforms

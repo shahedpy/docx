@@ -26,9 +26,9 @@ PostGIS extends PostgreSQL with powerful spatial capabilities, enabling you to s
 
 ## 4. Raster Functions
 
-- ST_Value(raster, x, y): Retrieves the value of a raster at a specific point.
-- ST_Clip(raster, geom): Clips a raster using a geometry.
-- ST_Union(rasterA, rasterB): Merges two rasters into one.
+- **ST_Value(raster, x, y):** Retrieves the value of a raster at a specific point.
+- **ST_Clip(raster, geom):** Clips a raster using a geometry.
+- **ST_Union(rasterA, rasterB):** Merges two rasters into one.
 
 ## 5. Aggregation Functions
 
