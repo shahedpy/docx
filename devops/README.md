@@ -23,7 +23,7 @@
 - **[Scripts](infrastructure/scripts/)** - Automation and maintenance scripts
 - **[Setup](infrastructure/setup/)** - Server setup and configuration guides
 - **[Cron Jobs](infrastructure/cronjob/)** - Scheduled task management
-- **[Project Setup](infrastructure/project-setup-on-ready-server/)** - Application deployment
+- **Project Setup** - Application deployment
 
 ### ☁️ Cloud Services
 
@@ -55,7 +55,7 @@
 2. Use [Docker](containerization/) for containerization
 3. Deploy to [AWS](aws/) cloud infrastructure
 
-## � Additional Resources
+## Additional Resources
 
 - [Linux](../systems/linux/) - System administration fundamentals
 - [Backend](../backend/) - Server-side application development
