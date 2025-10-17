@@ -2,7 +2,7 @@
 
 ## 🚀 Overview
 
-1. Prepare your [Project Setup](infrastructure/project-setup-on-ready-server/)
+1. Prepare your Project Setup
 2. Use [Docker](containerization/) for containerization
 3. Deploy to [AWS](aws/) cloud infrastructure
 
