@@ -54,8 +54,7 @@ devops/
 │   ├── scripts/        # Automation scripts
 │   ├── setup/          # Server setup guides
 │   ├── vim/            # Vim editor configuration
-│   ├── webmin/         # Webmin administration
-│   └── project-setup-on-ready-server/  # Project deployment
+│   └── webmin/         # Webmin administration
 ├── containerization/
 ├── cloud/
 │   └── aws/            # Amazon Web Services
@@ -114,7 +113,7 @@ ai/
 └── research/           # AI research and papers
 ```
 
-### � Cybersecurity
+### Cybersecurity
 ```
 cybersecurity/
 ├── password-cracking/  # Password security assessment tools
@@ -123,7 +122,7 @@ cybersecurity/
 └── cryptography/       # Encryption and security protocols
 ```
 
-### �🛠️ Tools & Utilities
+### 🛠️ Tools & Utilities
 ```
 tools/
 ├── development_server/ # Local development server setup
