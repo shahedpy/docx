@@ -42,6 +42,8 @@ sudo npm install -g @angular/cli
 
 ```bash
 ng new <project_name>
+# or
+ng new <project_name> --style scss
 cd <project_name>
 ng serve
 
