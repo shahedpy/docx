@@ -26,8 +26,5 @@ exclude_patterns = []
 # html_theme = 'alabaster'
 html_theme = "sphinx_rtd_theme"
 html_static_path = ['_static']
-html_theme_options = {
-    'display_version': False,
-}
 html_show_sphinx = False
 html_show_sourcelink = False
