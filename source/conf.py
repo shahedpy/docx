@@ -6,7 +6,7 @@
 # -- Project information -----------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
-project = 'docx'
+project = 'DOCX'
 copyright = '2025, Shahed Mohammad Hridoy'
 author = 'Shahed Mohammad Hridoy'
 release = '1.0'
@@ -27,3 +27,7 @@ exclude_patterns = []
 # html_theme = 'alabaster'
 html_theme = "sphinx_rtd_theme"
 html_static_path = ['_static']
+html_theme_options = {
+    'display_version': False,
+}
+html_show_sphinx = False
