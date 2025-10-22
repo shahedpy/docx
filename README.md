@@ -153,3 +153,9 @@ We welcome contributions! Please see our [Contributing Guidelines](CONTRIBUTING.
 ---
 
 *Last updated: July 2025 | Total files: 131 MD files*
+
+
+## To build the documentation, run the following command in the terminal:
+```bash
+make html
+```
