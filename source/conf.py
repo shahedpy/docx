@@ -28,3 +28,7 @@ html_theme = "sphinx_rtd_theme"
 html_static_path = ['_static']
 html_show_sphinx = False
 html_show_sourcelink = False
+
+# GitHub Pages configuration
+html_baseurl = 'https://shahedpy.github.io/docx/'
+html_extra_path = ['_static/.nojekyll']
