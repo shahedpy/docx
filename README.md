@@ -159,3 +159,14 @@ We welcome contributions! Please see our [Contributing Guidelines](CONTRIBUTING.
 ```bash
 make html
 ```
+
+## To build PDF documentation, use:
+```bash
+make latexpdf
+```
+
+## Note for macOS users:
+If you encounter issues related to LaTeX while building the documentation, you may need to install BasicTeX. You can do this using Homebrew with the following command:
+```bash
+brew install basictex
+```
