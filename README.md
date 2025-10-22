@@ -156,17 +156,13 @@ We welcome contributions! Please see our [Contributing Guidelines](CONTRIBUTING.
 
 
 ## To build the documentation, run the following command in the terminal:
+
 ```bash
 make html
 ```
 
-## To build PDF documentation, use:
+## To build the PDF version of the documentation, run the following command in the terminal:
+
 ```bash
 make latexpdf
-```
-
-## Note for macOS users:
-If you encounter issues related to LaTeX while building the documentation, you may need to install BasicTeX. You can do this using Homebrew with the following command:
-```bash
-brew install basictex
 ```
