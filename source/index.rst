@@ -1,9 +1,8 @@
-Welcome to Docx’s Documentation!
+DOCX
 ===============================
 
-This documentation covers the **Docx** Django project.
+This documentation covers the minimal documentation of computer science.
 
-Contents:
 ---------
 
 .. toctree::
@@ -11,5 +10,3 @@ Contents:
    :caption: Contents:
 
    web
-   usage
-   api
