@@ -167,7 +167,8 @@ knowledge base offers practical insights into protecting and testing digital sys
 - **[TryHackMe](https://tryhackme.com)** - Hands-on cybersecurity training
 - **[Hack The Box](https://hackthebox.eu)** - Penetration testing practice
 - **[OverTheWire](https://overthewire.org)** - Security wargames
-- **[VulnHub](https://vulnhub.com)** - Vulnerable virtual machines
+- **[VulnLab](https://vulnlab.com)** - Vulnerable virtual machines for learning
+- **[PentesterLab](https://pentesterlab.com)** - Web application security exercises
 
 ### News & Intelligence
 
