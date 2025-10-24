@@ -17,8 +17,16 @@ Welcome to DOCX - A comprehensive technical documentation repository covering pr
 
    web/web
 
+.. toctree::
+   :maxdepth: 2
+   :caption: 🔧 DevOps & Infrastructure
+   :hidden:
+
+   devops/devops
+
 Contents
 --------
 
 * :doc:`programming/programming` - Programming fundamentals, languages, and OOP concepts
 * :doc:`web/web` - Overview of web development technologies
+* :doc:`devops/devops` - DevOps, infrastructure, containerization, and CI/CD
