@@ -9,8 +9,7 @@ Frontend development involves creating the user-facing part of web applications 
 
    angular
 
-Key Topics
-----------
+.. rubric:: Key Topics
 
 **Languages & Core Technologies**
 
