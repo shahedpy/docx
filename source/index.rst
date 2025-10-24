@@ -9,7 +9,7 @@ DOCX
 
 .. toctree::
    :maxdepth: 2
-   :caption: 🌐 Web
+   :caption: 🌐 Web Development
 
    web/frontend
    web/backend

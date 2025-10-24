@@ -29,6 +29,13 @@ html_static_path = ['_static']
 html_show_sphinx = False
 html_show_sourcelink = False
 
+# Theme options
+html_theme_options = {
+    'navigation_depth': 4,
+    'collapse_navigation': False,
+    'includehidden': True,
+}
+
 # GitHub Pages configuration
 html_baseurl = 'https://shahedpy.github.io/docx/'
 html_extra_path = ['_static/.nojekyll']
