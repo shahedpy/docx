@@ -34,7 +34,10 @@ html_show_sourcelink = False
 html_theme_options = {
     'navigation_depth': 4,
     'collapse_navigation': False,
+    'sticky_navigation': True,
     'includehidden': True,
+    'titles_only': False,
+    'prev_next_buttons_location': 'both',
 }
 
 # GitHub Pages configuration
