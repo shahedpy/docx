@@ -101,4 +101,4 @@ Key Topics
 
 .. seealso::
    
-   See :doc:`frontend` for frontend development topics and :doc:`../programming/index` for general programming concepts.
+   See :doc:`../frontend/frontend` for frontend development topics and :doc:`../../programming/programming` for general programming concepts.

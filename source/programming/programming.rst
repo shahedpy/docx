@@ -25,4 +25,4 @@ Topics Covered
 
 .. seealso::
    
-   Check out the :doc:`../web/backend` section for backend programming topics including APIs, frameworks, and databases.
+   Check out the :doc:`../web/backend/backend` section for backend programming topics including APIs, frameworks, and databases.
