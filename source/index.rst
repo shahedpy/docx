@@ -8,22 +8,20 @@ Welcome to DOCX - A comprehensive technical documentation repository covering pr
    :caption: 💻 Programming
    :hidden:
 
-   programming/index
+   programming/programming
 
 .. toctree::
    :maxdepth: 2
    :caption: 🌐 Web Development
    :hidden:
 
-   web/frontend
-   web/backend
+   web/web
 
 Contents
 --------
 
-* :doc:`programming/index` - Programming fundamentals, languages, and OOP concepts
-* :doc:`web/frontend` - Frontend development technologies and frameworks
-* :doc:`web/backend` - Backend development, APIs, databases, and server-side technologies
+* :doc:`programming/programming` - Programming fundamentals, languages, and OOP concepts
+* :doc:`web/web` - Overview of web development technologies
 
 Quick Links
 -----------
