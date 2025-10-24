@@ -8,6 +8,8 @@ Frontend development involves creating the user-facing part of web applications 
    :hidden:
 
    angular
+   react
+   angular_vs_react
 
 .. rubric:: Key Topics
 
