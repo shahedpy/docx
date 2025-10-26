@@ -8,6 +8,26 @@ Programming is writing computer code to create a program to solve a problem. Pro
 
 To tell a computer to do something, a program must be written to tell it exactly what to do and how to do it. If an algorithm has been designed, the computer program will follow this algorithm, step-by-step, which will tell the computer exactly what it should do.
 
+Variables and Data Types
+------------------------
+
+Variables are used to store data that can be used and manipulated throughout a program. Each variable has a specific data type that defines the kind of data it can hold. Common data types include:
+
+- **Integer**: Whole numbers (e.g., -1, 0, 1, 2).
+- **Float**: Decimal numbers (e.g., 3.14, -0.001).
+- **String**: A sequence of characters (e.g., "Hello, World!").
+- **Boolean**: Represents true or false values.
+
+Naming Conventions
+------------------
+
+Consistent naming conventions improve code readability and maintainability. Here are some common practices:
+
+- **Variables**: Use meaningful names (e.g., `totalCount` instead of `x`).
+- **Constants**: Use uppercase letters with underscores (e.g., `MAX_SIZE`).
+- **Functions**: Use verbs and camelCase (e.g., `calculateTotal()`).
+- **Classes**: Use nouns and PascalCase (e.g., `ShoppingCart`).
+
 Types of Programming Languages
 ------------------------------
 
