@@ -5,14 +5,14 @@ Welcome to DOCX - A comprehensive technical documentation repository covering pr
 
 .. toctree::
    :maxdepth: 2
-   :caption: 💻 Programming
+   :caption: Programming
 
    programming/intro
    programming/oop
 
 .. toctree::
    :maxdepth: 2
-   :caption: 🌐 Web Development
+   :caption: Web Development
 
    web/intro
    web/frontend
@@ -20,6 +20,6 @@ Welcome to DOCX - A comprehensive technical documentation repository covering pr
 
 .. toctree::
    :maxdepth: 2
-   :caption: 🔧 DevOps & Infrastructure
+   :caption: DevOps & Infrastructure
 
    devops/devops
