@@ -9,6 +9,7 @@ Welcome to DOCX - A comprehensive technical documentation repository covering pr
    :hidden:
 
    programming/programming
+   programming/oop
 
 .. toctree::
    :maxdepth: 2
