@@ -15,11 +15,11 @@ Welcome to DOCX - A comprehensive technical documentation repository covering pr
    :caption: 🌐 Web Development
 
    web/intro
-   web/Frontend
+   web/frontend
    web/backend
 
 .. toctree::
    :maxdepth: 2
    :caption: 🔧 DevOps & Infrastructure
 
-   devops/intro
+   devops/devops
