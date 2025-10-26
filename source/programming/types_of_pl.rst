@@ -1,5 +1,5 @@
 Types of Programming Languages
-==============================
+------------------------------
 Programming languages can be grouped into several paradigms, each emphasizing different ways of structuring logic and solving problems.
 
 1. Imperative Programming
