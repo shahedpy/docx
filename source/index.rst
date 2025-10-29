@@ -20,6 +20,12 @@ Welcome to DOCX - A comprehensive technical documentation repository covering pr
 
 .. toctree::
    :maxdepth: 2
+   :caption: Mobile Development
+
+   mobile/intro
+
+.. toctree::
+   :maxdepth: 2
    :caption: DevOps & Infrastructure
 
    devops/devops
