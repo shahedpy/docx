@@ -26,6 +26,12 @@ Welcome to DOCX - A comprehensive technical documentation repository covering pr
 
 .. toctree::
    :maxdepth: 2
+   :caption: Networking
+
+   networking/intro
+
+.. toctree::
+   :maxdepth: 2
    :caption: DevOps & Infrastructure
 
-   devops/devops
+   devops/intro
