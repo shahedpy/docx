@@ -103,7 +103,7 @@ xz-devel xerces-c-devel zlib-devel
     sudo dnf -y install xz-devel
     sudo dnf -y install xerces-c-devel
     sudo dnf -y install zlib-devel
-</details>details>
+</details>
 
 
 ```bash
