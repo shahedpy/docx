@@ -77,6 +77,7 @@ xz-devel xerces-c-devel zlib-devel
 
 <details>
     <summary>Install separately</summary>
+
     sudo dnf -y install bzip2-devel
     sudo dnf -y install cairo
     sudo dnf -y install cairo-devel
