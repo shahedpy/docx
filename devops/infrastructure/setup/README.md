@@ -71,7 +71,7 @@ sudo dnf -y install bzip2-devel cairo cairo-devel cryptopp-devel \
 expat-devel gdal gdal-devel libffi-devel libpcap-devel libcurl-devel \
 libxml2-devel ncurses-devel openssl-devel proj proj-devel python3-devel \
 pango pango-devel readline-devel sqlite sqlite-devel tk-devel \
-xz-devel xerces-c-devel zlib-devel postgresql-devel
+xz-devel xerces-c-devel zlib-devel
 ```
 
 
