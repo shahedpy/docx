@@ -74,38 +74,6 @@ pango pango-devel readline-devel sqlite sqlite-devel tk-devel \
 xz-devel xerces-c-devel zlib-devel
 ```
 
-
-<details>
-    <summary>Install separately</summary>
-
-    sudo dnf -y install bzip2-devel
-    sudo dnf -y install cairo
-    sudo dnf -y install cairo-devel
-    sudo dnf -y install cryptopp-devel
-    sudo dnf -y install expat-devel
-    sudo dnf -y install gdal
-    sudo dnf -y install gdal-devel
-    sudo dnf -y install libffi-devel
-    sudo dnf -y install libpcap-devel
-    sudo dnf -y install libcurl-devel
-    sudo dnf -y install libxml2-devel
-    sudo dnf -y install ncurses-devel
-    sudo dnf -y install openssl-devel
-    sudo dnf -y install proj
-    sudo dnf -y install proj-devel
-    sudo dnf -y install python3-devel
-    sudo dnf -y install pango
-    sudo dnf -y install pango-devel
-    sudo dnf -y install readline-devel
-    sudo dnf -y install sqlite
-    sudo dnf -y install sqlite-devel
-    sudo dnf -y install tk-devel
-    sudo dnf -y install xz-devel
-    sudo dnf -y install xerces-c-devel
-    sudo dnf -y install zlib-devel
-</details>
-
-
 ```bash
 export LD_LIBRARY_PATH=/usr/lib64:$LD_LIBRARY_PATH
 ```
