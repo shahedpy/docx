@@ -4,27 +4,6 @@
 
 ![Repository Stats](https://img.shields.io/badge/Files-131%20MD-blue) ![Languages](https://img.shields.io/badge/Languages-Multiple-green)
 
-## 🎯 Overview
-
-This repository serves as a centralized knowledge base for developers, containing well-organized documentation, code examples, and learning resources across multiple programming domains.
-
-## 📋 Table of Contents
-
-- [Frontend Development](#-frontend-development)
-- [Backend Development](#-backend-development) 
-- [DevOps & Infrastructure](#-devops--infrastructure)
-- [Programming Languages](#-programming-languages)
-- [Computer Science](#-computer-science)
-- [Data Analysis](#-data-analysis)
-- [Artificial Intelligence](#-artificial-intelligence)
-- [Cybersecurity](#-cybersecurity)
-- [Networking](#-networking)
-- [Systems](#-systems)
-- [Tools & Utilities](#-tools--utilities)
-- [Professional Development](#-professional-development)
-- [Resources](#-resources)
-- [Additional Sections](#-additional-sections)
-
 ## 🎨 Frontend Development
 
 | Technology | Description | Resources |
