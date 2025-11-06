@@ -380,3 +380,7 @@ Install bangla fonts
 ```
 sudo mount -o nouuid  /dev/nvme3n1p2 /mnt/storage3
 ```
+
+```
+tail -f /path/to/access.log
+```
