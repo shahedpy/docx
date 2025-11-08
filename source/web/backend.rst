@@ -21,7 +21,8 @@ Django
     cd <project_name>
     python3 -m venv venv
     source venv/bin/activate
+    pip install --upgrade pip
     pip install django
-    django-admin startproject <project_name> .
+    django-admin startproject config .
     python manage.py runserver
 
