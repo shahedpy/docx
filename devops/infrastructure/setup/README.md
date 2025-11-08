@@ -188,15 +188,7 @@ mkdir /opt/backups && mkdir /opt/scripts
 sudo nano .ssh/authorized_keys
 ```
 
-### Generate server `ssh` keys
-#### RSA (Rivest–Shamir–Adleman)
-```bash
-ssh-keygen -t rsa -b 4096 -f ~/.ssh/id_rsa_[project_name]
-eval "$(ssh-agent -s)"
-ssh-add ~/.ssh/id_rsa_[project_name]
-sudo nano ~/.ssh/config
-```
-#### ED25519
+### Generate server `ssh` keys `ED25519`
 ```bash
 ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519_[project_name]
 eval "$(ssh-agent -s)"
