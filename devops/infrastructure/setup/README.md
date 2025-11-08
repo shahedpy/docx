@@ -205,12 +205,7 @@ Host github.com
 Host *
     AddKeysToAgent yes
 ```
------------------------------
-```bash
-eval "$(ssh-agent -s)"
-ssh-add ~/.ssh/id_rsa_project1
-ssh-add ~/.ssh/id_rsa_project2
-```
+
 ```bash
 # Project 1
 Host github-project1
