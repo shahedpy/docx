@@ -16,6 +16,7 @@ Databases are essential for storing and managing data in backend applications. C
 Django
 ------
 .. code-block:: bash
+
     mkdir <project_name>
     cd <project_name>
     python3 -m venv venv
