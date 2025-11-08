@@ -12,3 +12,15 @@ API stands for Application Programming Interface. It is a set of rules and proto
 Databases
 ---------
 Databases are essential for storing and managing data in backend applications. Common types of databases include relational databases (e.g., MySQL, PostgreSQL) and NoSQL databases (e.g., MongoDB, Redis).
+
+Django
+------
+.. code-block:: bash
+    mkdir <project_name>
+    cd <project_name>
+    python3 -m venv venv
+    source venv/bin/activate
+    pip install django
+    django-admin startproject <project_name> .
+    python manage.py runserver
+
