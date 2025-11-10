@@ -102,7 +102,6 @@
 ## � Resources
 
 - **[Templates](resources/templates/)** - Documentation templates and standards
-- **[Troubleshooting](resources/troubleshooting/)** - Bug fixes and common issues
 - **[Tips](resources/tips/)** - Development tips and best practices
 - **[Abbreviations](resources/abbreviations/)** - Technical glossary
 - **[Assets](resources/assets/)** - Icons, graphics, and media
