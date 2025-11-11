@@ -36,6 +36,8 @@ sudo apt-get update
 sudo apt-get install awscli -y
 
 # For Linux (RHEL/CentOS/Fedora)
+sudo dnf upgrade -y
+sudo dnf update -y
 sudo dnf install awscli -y
 
 # Verify installation
