@@ -109,6 +109,6 @@ After running the above commands, you'll see .po files in the locale directory f
 Once you have added translations, compile the .po files into .mo files, which Django uses for runtime translation.
 
 ```bash
-django-admin compilemessages
+django-admin compilemessages --ignore=venv
 ```
 Now, you should be able to see the content in different languages by switching between them in your URLs (e.g., /en/ or /bn/).
