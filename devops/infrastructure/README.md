@@ -33,3 +33,6 @@ Acts as a `gateway` between user & internet. Adds privacy, spedd and security.
 ### 6. Game Server
 
 Hosts multiplayer `online games`. Syncs players and game states in real-time.
+
+
+https://www.digitalocean.com/community/tutorials/initial-server-setup-with-centos-7
