@@ -112,26 +112,6 @@
 - **[Graphics & Design](graphics/)** - Visual design resources, mockups, and design tools
 - **[SIP Protocol](sip/)** - VoIP communication and Session Initiation Protocol resources
 
-## 🤝 Contributing
-
-We welcome contributions! Please see our [Contributing Guidelines](CONTRIBUTING.md) for details on how to submit improvements, corrections, or new content.
-
-## 🌟 Getting Started
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/shahedpy/docx.git
-   cd docx
-   ```
-
-2. **Explore the topics** that interest you
-3. **Contribute** by improving existing content or adding new resources
-4. **Share** with fellow developers
-
----
-
-*Last updated: July 2025 | Total files: 131 MD files*
-
 
 ## To build the documentation, run the following command in the terminal:
 
