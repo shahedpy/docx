@@ -15,7 +15,8 @@ Welcome to DOCX - A comprehensive technical documentation repository covering pr
    :caption: Web Development
 
    web/intro
-   web/frontend
+   web/frontend/intro
+   web/frontend/frameworks/index
    web/backend
 
 .. toctree::

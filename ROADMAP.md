@@ -120,6 +120,3 @@ This roadmap will be reviewed and updated quarterly based on:
 - Contributor availability and interests
 
 ---
-
-*Last updated: July 2025*  
-*Next review: October 2025*
