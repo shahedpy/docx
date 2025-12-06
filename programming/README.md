@@ -144,7 +144,7 @@ The purpose of a function is to create it once and call it multiple times when n
 ### Educational Content
 
 | Programming Language  | Channel Name        |
-|----------------------|--------------------|
+|----------------------|---------------------|
 | C                     | Jacob Sorber        |
 | C++                   | TheCherno           |
 | Java                  | Telusko             |

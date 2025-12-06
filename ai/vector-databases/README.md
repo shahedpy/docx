@@ -423,7 +423,7 @@ def batch_insert(documents, batch_size=100):
 
 - [Pinecone Documentation](https://docs.pinecone.io/)
 - [Weaviate Documentation](https://weaviate.io/developers/weaviate)
-- [Milvus Documentation](https://milvus.io/docs)
+- [Milvus Documentation](https://github.com/milvus-io/milvus)
 - [Chroma Documentation](https://docs.trychroma.com/getting-started)
 
 ### Benchmarks and Comparisons

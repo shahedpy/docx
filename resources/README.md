@@ -15,7 +15,6 @@
 
 ### 🔧 Troubleshooting & Support
 
-- **[Bug Fixes](troubleshooting/bugs/)** - Common issues and solutions
 - **[Tips](tips/)** - Development tips and tricks
 
 ## 🎯 How to Use
