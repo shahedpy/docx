@@ -33,12 +33,12 @@ Large Language Models are neural networks trained on massive text datasets to un
 
 ### Popular LLMs
 
-| Model | Developer | Parameters | Key Features |
-|-------|-----------|------------|--------------|
-| GPT-4 | OpenAI | ~1.76T | Multimodal, reasoning, coding |
-| Claude | Anthropic | ~100B | Constitutional AI, safety-focused |
-| Llama 2 | Meta | 7B-70B | Open source, commercial use |
-| Gemini | Google | Variable | Multimodal, integrated with Google services |
+|Model|Developer|Parameters|Key Features|
+|---|---|---|---|
+|GPT-4|OpenAI|~1.76T|Multimodal, reasoning, coding|
+|Claude|Anthropic|~100B|Constitutional AI, safety-focused|
+|Llama 2|Meta|7B-70B|Open source, commercial use|
+|Gemini|Google|Variable|Multimodal, integrated with Google services|
 
 ### LLM Applications
 
@@ -183,13 +183,13 @@ Vector databases are specialized systems for storing, indexing, and querying hig
 
 ### Popular Vector Databases
 
-| Database | Type | Key Features |
-|----------|------|--------------|
-| Pinecone | Cloud | Managed service, real-time updates |
-| Weaviate | Open Source | GraphQL API, hybrid search |
-| Milvus | Open Source | Distributed, high performance |
-| Chroma | Open Source | Lightweight, Python-native |
-| Qdrant | Open Source | Rust-based, filtering support |
+|Database|Type|Key Features|
+|---|---|---|
+|Pinecone|Cloud|Managed service, real-time updates|
+|Weaviate|Open Source|GraphQL API, hybrid search|
+|Milvus|Open Source|Distributed, high performance|
+|Chroma|Open Source|Lightweight, Python-native|
+|Qdrant|Open Source|Rust-based, filtering support|
 
 ### Vector Database Use Cases
 
