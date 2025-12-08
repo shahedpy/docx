@@ -93,12 +93,6 @@ To add the actual translation strings for each supported language, use the makem
 
 1. Generate translation files:
 ```bash
-django-admin makemessages -l en
-django-admin makemessages -l bn
-```
-
-do this if not work
-```bash
 django-admin makemessages -l en --ignore "venv/*"
 django-admin makemessages -l bn --ignore "venv/*"
 ```
