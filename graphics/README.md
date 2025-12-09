@@ -16,7 +16,6 @@
 
 #### Mockup Resources
 
-- **unblast** - High-quality free mockups and design resources
 - Mockup templates for web and mobile applications
 - Device mockups for presentations
 
