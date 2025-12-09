@@ -3,7 +3,7 @@ name: Documentation Quality Check
 on:
   push:
     branches:
-      - main
+      - release
 
 jobs:
   quality-check:
@@ -81,9 +81,9 @@ jobs:
         use-verbose-mode: 'no'
         config-file: '.github/markdown-link-check-config.json'
         check-modified-files-only: 'yes'
-        base-branch: 'main'
+        base-branch: 'release'
         
-    - name: Check all files by folder (Push to main)
+    - name: Check all files by folder (Push to release)
       if: github.event_name == 'push' && matrix.folder != '.' && !matrix.special
       uses: gaurav-nelson/github-action-markdown-link-check@v1
       with:
@@ -93,7 +93,7 @@ jobs:
         folder-path: ${{ matrix.folder }}
         max-depth: 2
 
-    - name: Check resources folder with timeout handling (Push to main)
+    - name: Check resources folder with timeout handling (Push to release)
       if: github.event_name == 'push' && matrix.special
       timeout-minutes: 25
       continue-on-error: true
@@ -115,7 +115,7 @@ jobs:
         config-file: '.github/markdown-link-check-config.json'
         file-path: 'resources/README.md,resources/tips/README.md,resources/templates/README_template.md,resources/abbreviations/README.md,resources/troubleshooting/bugs/annex.md'
         
-    - name: Check root files (Push to main)
+    - name: Check root files (Push to release)
       if: github.event_name == 'push' && matrix.folder == '.'
       uses: gaurav-nelson/github-action-markdown-link-check@v1
       with:
