@@ -42,6 +42,34 @@ sudo systemctl daemon-reload
 sudo systemctl status [service-name]
 ```
 
+## View cgroup resource usage for services
+
+`systemd-cgtop` shows CPU/memory and I/O usage for active cgroups (services) in real-time. It's useful to get a quick picture of resource usage by unit-managed processes.
+
+```bash
+systemd-cgtop
+```
+
+You can also filter the output using grep to find a specific service:
+
+```bash
+systemd-cgtop | grep [service-name]
+```
+
+## Show the main PID of a service
+
+To find the main process ID for a systemd service (useful for per-PID monitoring):
+
+```bash
+systemctl show -p MainPID [service-name]
+```
+
+If you want to monitor the exact PID in `top` or similar tools, use the PID returned above. For example:
+
+```bash
+top -p 12345
+```
+
 ## List All Running Services
 
 ```bash
