@@ -11,6 +11,7 @@
 |          | chmod                     |         | used to change the permissions of a file or directory |
 |          | wc                        |         | used to count the number of lines, words, and characters in a file |
 
+
 ## Ubuntu/Debian Commands
 
 | Category | Command                   | Options | Description|
@@ -137,9 +138,6 @@ sudo usermod -aG wheel [username]
 ssh-keygen -t rsa -b 4096 -f ~/.ssh/id_rsa_[project_name]
 ```
 
-
-
-
 ## Read `file`
 ```bash
 cat [file_name]
@@ -204,34 +202,9 @@ pip install -r requirements.txt
 sudo netstat -tulpn
 ```
 
-## Install uwsgi
-```bash
-pip install uwsgi
-```
-
-## Read uwsgi file
-```bash
-nano [project-name]/examples/uwsgi.example
-```
-
 ## Rename a directory
 ```bash
 mv [old-name] [new-name]
-```
-
-## Copy uwsgi.example
-```bash
-cp examples/uwsgi.example uwsgi/uwsgi.ini
-```
-
-## Create uwsgi connection
-```bash
-uwsgi --ini uwsgi/uwsgi.ini
-```
-
-## Copy service.example file to system's service
-```bash
-sudo cp -r service.example /etc/systemd/system/[project-name].service
 ```
 
 ## Modify the service file
