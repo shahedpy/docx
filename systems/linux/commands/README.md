@@ -28,7 +28,7 @@
 | Command        | Description                                          | Action        |
 |----------------|------------------------------------------------------|---------------|
 | ls             | List directory contents                              | [View](ls.md) |             
-| cp             | copies a file                                        ||
+| cp             | Copy files or directories                            ||
 | mv             | moves a directory                                    ||
 | cd ..          | moves up one directory                               ||
 | cd ~           | moves to home directory                              ||
@@ -105,7 +105,6 @@ sudo usermod -aG wheel [username]
 | rm      | Remove files or directories             |
 | mv      | Move or rename files or directories     |
 | chmod   | Change files or directories permission  |
-| cp      | Copy files or directories               |
 | chown   | Change file or directory ownership      |
 | grep    | Search for a pattern in files           |
 | top     | Display system processes                |
