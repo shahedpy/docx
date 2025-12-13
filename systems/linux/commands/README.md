@@ -1,16 +1,16 @@
 ## Linux Commands
 
-| Category | Command                   | Options | Description|
-|----------|---------------------------|---------|------------|
-|          | [rsync](rsync.md)         |         | used to synchronize files and directories between two locations |
-|          | [history](history.md).    |         | used to display the command history |
-|          | [tail](tail.md)           |         | used to output last part of a file, useful on log files|
-|          | [systemctl](systemctl.md) |         | used to introspect and control the state of the "systemd" system and service manager|
-|          | free                      | -ght    | used to display free and used memory in the system |
-|          | chown                     |         | used to change the ownership of a file or directory |
-|          | chmod                     |         | used to change the permissions of a file or directory |
-|          | wc                        |         | used to count the number of lines, words, and characters in a file |
-
+| Category           | Command                   | Options | Description|
+|--------------------|---------------------------|---------|------------|
+|                    | [rsync](rsync.md)         |         | used to synchronize files and directories between two locations |
+|                    | [history](history.md).    |         | used to display the command history |
+|                    | [tail](tail.md)           |         | used to output last part of a file, useful on log files|
+|                    | [systemctl](systemctl.md) |         | used to introspect and control the state of the "systemd" system and service manager|
+|                    | free                      | -ght    | used to display free and used memory in the system |
+|                    | chown                     |         | used to change the ownership of a file or directory |
+|                    | chmod                     |         | used to change the permissions of a file or directory |
+|                    | wc                        |         | used to count the number of lines, words, and characters in a file |
+| Directory Movement | cp                        |         | Copy files or directories |
 
 ## Ubuntu/Debian Commands
 
@@ -29,7 +29,6 @@
 | Command        | Description                                          | Action        |
 |----------------|------------------------------------------------------|---------------|
 | ls             | List directory contents                              | [View](ls.md) |             
-| cp             | Copy files or directories                            ||
 | mv             | moves a directory                                    ||
 | cd ..          | moves up one directory                               ||
 | cd ~           | moves to home directory                              ||
