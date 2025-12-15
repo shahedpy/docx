@@ -36,11 +36,13 @@
 
 ## 💻 Programming Languages
 
-- **[Python](programming/languages/python/)** - General purpose programming, data science
-- **[Java](programming/languages/java/)** - Enterprise development and Android
-- **[C Programming](programming/languages/c/)** - System programming fundamentals
-- **[Programming Fundamentals](programming/)** - Core concepts, operators, and best practices
-- **[Naming Conventions](programming/naming_conventions.md)** - Code style standards
+| Technology | Description | Key Topics |
+|------------|-------------|------------|
+| **[Python](programming/languages/python/)** | General purpose programming, data science||
+| **[Java](programming/languages/java/)** | Enterprise development and Android||
+| **[C Programming](programming/languages/c/)** | System programming fundamentals||
+| **[Programming Fundamentals](programming/)** | Core concepts, operators, and best practices||
+| **[Naming Conventions](programming/naming_conventions.md)** | Code style standards||
 
 ## 🎓 Computer Science
 
