@@ -3,7 +3,7 @@
 | Category           | Command                   | Options | Description|
 |--------------------|---------------------------|---------|------------|
 |                    | [rsync](rsync.md)         |         | used to synchronize files and directories between two locations |
-|                    | [history](history.md).    |         | used to display the command history |
+|                    | [history](history.md)     |         | used to display the command history |
 |                    | [tail](tail.md)           |         | used to output last part of a file, useful on log files|
 |                    | [systemctl](systemctl.md) |         | used to introspect and control the state of the "systemd" system and service manager|
 |                    | free                      | -ght    | used to display free and used memory in the system |
