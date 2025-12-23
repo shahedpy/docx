@@ -1,6 +1,6 @@
 # S3 Lifecycle
 
-## Apply the Lifecycle Policy
+## Setting Up Lifecycle Policies
 ```bash
 aws s3api put-bucket-lifecycle-configuration --bucket dphe --lifecycle-configuration file://lifecycle.json
 ```
