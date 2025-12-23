@@ -360,8 +360,3 @@ aws s3 rm s3://dphe/smart_billing/databases/ --recursive --exclude "*" --include
 
 aws s3 rm s3://roadsandhighways/one_rhd/databases/ --recursive --exclude "*" --include "one_rhd_db_2025_03_*.psql"
 ```
-
-## Get bucket lifecycle configuration
-```bash
-aws s3api get-bucket-lifecycle-configuration --bucket dphe
-```
