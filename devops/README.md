@@ -1,5 +1,9 @@
 # 🔧 DevOps & Infrastructure
 
+## What is DevOps?
+
+DevOps is a set of practices that combines software developmne(Dev) and IT operations (Ops).
+
 ## 🚀 Overview
 
 1. Prepare your Project Setup
