@@ -44,12 +44,15 @@
 
 ## 🎓 Computer Science
 
-- **[Data Structures & Algorithms](computer-science/dsa/)** - Fundamental CS concepts and complexity analysis
-- **[Operating Systems](computer-science/os/)** - OS concepts and system programming
-- **[Design Patterns](computer-science/design-patterns/)** - Architectural and behavioral patterns
-- **[Mathematics](computer-science/mathematics/)** - Mathematical foundations for computing
-- **[System Analysis & Design](computer-science/system_analysis_and_design/)** - SDLC and architecture
-- **[CS Fundamentals](computer-science/)** - Comprehensive computer science topics
+
+| Technology | Description | Key Topics |
+|------------|-------------|------------|
+| **[Data Structures & Algorithms](computer-science/dsa/)** | Fundamental CS concepts and complexity analysis ||
+| **[Operating Systems](computer-science/os/)** | OS concepts and system programming ||
+| **[Design Patterns](computer-science/design-patterns/)** | Architectural and behavioral patterns ||
+| **[Mathematics](computer-science/mathematics/)** | Mathematical foundations for computing ||
+| **[System Analysis & Design](computer-science/system_analysis_and_design/)** | SDLC and architecture ||
+| **[CS Fundamentals](computer-science/)** | Comprehensive computer science topics ||
 
 ## 📊 Data Analysis
 
