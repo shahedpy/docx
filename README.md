@@ -56,8 +56,10 @@
 
 ## 📊 Data Analysis
 
-- **[Pandas](data-analysis/pandas/)** - Data manipulation and analysis
-- **[Jupyter](data-analysis/tools/jupyter/)** - Interactive computing environments
+| Technology | Description | Key Topics |
+|------------|-------------|------------|
+|- **[Pandas](data-analysis/pandas/)** | Data manipulation and analysis ||
+|- **[Jupyter](data-analysis/tools/jupyter/)** | Interactive computing environments ||
 
 ## 🤖 Artificial Intelligence
 
