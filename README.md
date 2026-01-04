@@ -73,8 +73,8 @@
 
 ## 🔒 Cybersecurity
 
-| Domain | Description | Key Topics |
-|--------|-------------|------------|
+| Technology | Description | Key Topics |
+|------------|-------------|------------|
 | **[Password Security](cybersecurity/password-cracking/)** | Password assessment tools | Brutus, John the Ripper, Hydra, Aircrack-ng |
 | **[Penetration Testing](cybersecurity/penetration-testing/)** | Security assessment methodologies | OWASP, NIST, vulnerability scanning |
 | **[Network Security](cybersecurity/network-security/)** | Network protection strategies | Firewalls, IDS/IPS, VPN, monitoring |
@@ -82,21 +82,27 @@
 
 ## 🌐 Networking
 
-- **[HTTP](networking/protocols/http.md)** - Web protocol fundamentals
-- **[JSON](networking/web-technologies/json/)** - Data interchange format
-- **[Network Concepts](networking/)** - Ports, protocols, and communication
+| Technology | Description | Key Topics |
+|------------|-------------|------------|
+| **[HTTP](networking/protocols/http.md)** | Web protocol fundamentals||
+| **[JSON](networking/web-technologies/json/)** | Data interchange format||
+| **[Network Concepts](networking/)** | Ports, protocols, and communication||
 
 ## 🖥️ Systems
 
-- **[Linux Administration](systems/linux/)** - System management and automation
+| Technology | Description | Key Topics |
+|------------|-------------|------------|
+| **[Linux Administration](systems/linux/)** | System management and automation||
 
 ## 🛠 Tools & Utilities
 
-- **[VS Code](tools/vs_code/)** - Editor configuration and extensions
-- **[Git](tools/git/)** - Version control workflows
-- **[pip](tools/pip/)** - Python package management
-- **[Markdown Linting](tools/linting/)** - Documentation quality and consistency tools
-- **[Productivity Tools](tools/productivity/)** - CKEditor, office applications
+| Technology | Description | Key Topics |
+|------------|-------------|------------|
+| **[VS Code](tools/vs_code/)** | Editor configuration and extensions||
+| **[Git](tools/git/)** | Version control workflows||
+| **[pip](tools/pip/)** | Python package management||
+| **[Markdown Linting](tools/linting/)** | Documentation quality and consistency tools||
+| **[Productivity Tools](tools/productivity/)** | CKEditor, office applications||
 
 ## 💼 Professional Development
 
