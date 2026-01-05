@@ -143,6 +143,7 @@ AWS offers various certification paths for different roles:
 - Trusted Advisor
 
 ### 7. Advanced Topics
+
 - Containerization (ECS, EKS)
 - Serverless architecture
 - Data analytics
