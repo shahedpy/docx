@@ -1,16 +1,27 @@
 # Troubleshooting Guide
 
+## Problem: 1
 psql:Downloads/dphe_pedp_db_2025_11_10_11_42.psql:2957213: error: invalid command \unrestrict
 ```
 sed -i '' '/\\unrestrict/d' Downloads/dphe_pedp_db_2025_11_10_11_42.psql
 ```
 ---
+
+## Problem: 2
 if not installing requirements
 ```
-pip install 'setuptools<60'
+# First, upgrade pip to the latest version
+pip install --upgrade pip
+
+# Install the required build tools
+pip install --upgrade setuptools wheel cffi
+
+# Then try installing requirements again
+pip install -r requirements.txt
 ```
 ---
-## Problem
+
+## Problem: 3
 ```bash
 sudo dnf update
 ```
