@@ -16,6 +16,7 @@ Welcome to DOCX - A comprehensive technical documentation repository covering pr
 
    web/intro
    web/frontend/intro
+   web/frontend/html/intro
    web/frontend/frameworks/index
    web/backend
 
