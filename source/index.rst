@@ -14,7 +14,8 @@ Welcome to DOCX - A comprehensive technical documentation repository covering pr
    :maxdepth: 3
    :caption: Web Development
 
-   web/intro
+   web/frontend/intro
+   web/backend
 
 .. toctree::
    :maxdepth: 3
