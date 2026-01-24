@@ -1,5 +1,5 @@
-Introduction
-============
+Programming Fundamentals
+========================
 
 What is Programming?
 --------------------

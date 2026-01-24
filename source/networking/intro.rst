@@ -1,5 +1,5 @@
-Introduction
-============
+Networking Fundamentals
+=======================
 
 Internet Protocol (IP)
 ----------------------
