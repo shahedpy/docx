@@ -68,3 +68,10 @@ python manage.py makemigrations contract_management --dry-run
 ```
 python manage.py check
 ```
+
+```
+# coverage reports
+    coverage run manage.py test
+    coverage xml -o coverage.xml
+    coverage report
+```
