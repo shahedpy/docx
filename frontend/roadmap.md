@@ -157,14 +157,18 @@ The most popular ones
 
 ## Learn to deploy your websites
 
-Some free popular service
+Some free popular services
 
-- Netlify
 - Vercel
+- Netlify
+- Render
+- Railway
+- Fly.io
 - Firebase
 - Github Pages
 - Heroku
-- Render
+- InfinityFree
+- AwardSpace
 
 ## Other important topics you should know
 

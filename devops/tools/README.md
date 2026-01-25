@@ -1,6 +1,10 @@
 # Tools
 ## Deployment
-- [render](https://render.com/)
-- [railway](https://railway.com/)
-- [fly](https://fly.io/)
-- [pythonanywhere](https://www.pythonanywhere.com/)
+- [Vercel](https://vercel.com/)
+- [Netlify](https://www.netlify.com/)
+- [Render](https://render.com/)
+- [Railway](https://railway.com/)
+- [Fly.io](https://fly.io/)
+- [PythonAnywhere](https://www.pythonanywhere.com/)
+- [InfinityFree](https://www.infinityfree.com/)
+- [AwardSpace](https://www.awardspace.com/)
