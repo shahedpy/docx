@@ -33,13 +33,7 @@ sudo dnf update
 make a copy of previous repo file
 ```bash
 cd /etc/yum.repos.d/
-```
-```bash
 sudo mv pgdg-redhat-all.repo pgdg-redhat-all.repo.old
-```
-```bash
 sudo rpm -Uvh https://download.postgresql.org/pub/repos/yum/reporpms/EL-9-x86_64/pgdg-redhat-repo-latest.noarch.rpm
-```
-```bash
 sudo dnf upgrade -y && sudo dnf update -y
 ```
