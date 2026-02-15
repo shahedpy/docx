@@ -22,10 +22,6 @@ flutter analyze
 ```bash
 flutter test
 ```
-**Builds and runs the Flutter application in debug mode on the connected device or emulator.**
-```bash
-flutter run
-```
 **Builds the Flutter project for deployment, producing an APK (Android) or IPA (iOS) file depending on the target platform.**
 ```bash
 flutter build
@@ -60,14 +56,8 @@ gen-l10n
 flutter gen-l10n
 ```
 
-**Get a list of connected devices**
-```bash
-flutter devices
-```
-
-
-
 ## Tools
+
 - <a href="https://www.flutterflow.io/">flutterflow</a>
 - <a href="https://shorebird.dev/">shorebird</a>
 
