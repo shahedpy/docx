@@ -19,12 +19,6 @@ Welcome to DOCX - A comprehensive technical documentation repository covering pr
 
 .. toctree::
    :maxdepth: 3
-   :caption: Mobile Development
-
-   mobile/intro
-
-.. toctree::
-   :maxdepth: 3
    :caption: Networking
 
    networking/intro
