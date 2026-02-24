@@ -8,7 +8,6 @@ Welcome to DOCX - A comprehensive technical documentation repository covering pr
    :caption: Programming
 
    programming/intro
-   programming/oop
 
 .. toctree::
    :maxdepth: 3
