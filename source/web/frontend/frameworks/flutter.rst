@@ -87,3 +87,14 @@ Add a package to your `dev_dependencies`:
    flutter pub add --dev <package>
 
 
+<<<<<<< HEAD
+=======
+Build APK
+---------
+
+Build a release APK for Android (optimized and signed with your release keystore if configured):
+
+.. code-block:: bash
+
+   flutter build apk --release
+>>>>>>> 8e389709a535012afc257b59d67a2063db53c759
