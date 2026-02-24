@@ -124,14 +124,23 @@
 - **[SIP Protocol](sip/)** - VoIP communication and Session Initiation Protocol resources
 
 
-## To build the documentation, run the following command in the terminal:
+## 📚 Documentation Generation
 
 ```bash
-make html
+make html               # Build HTML documentation
+make singlehtml         # Build single-page HTML documentation
+make epub               # Build ePub documentation
+make mobi               # Build MOBI documentation
+make json               # Build JSON documentation
+make xml                # Build XML documentation
+make text               # Build plain text documentation
+make man                # Build Unix manual pages
+make info               # Build GNU info documentation
+make latexpdf           # Build PDF documentation using LaTeX
 ```
 
-## To build the PDF version of the documentation, run the following command in the terminal:
+## Run python server
 
 ```bash
-make latexpdf
+python -m http.server 8000 --directory build/html
 ```
