@@ -12,10 +12,14 @@ Welcome to DOCX - A comprehensive technical documentation repository covering pr
 
 .. toctree::
    :maxdepth: 3
-   :caption: Web Development
+   :caption: Frontend
 
-   web/frontend/intro
-   web/backend
+   frontend/intro
+
+.. toctree::
+   :maxdepth: 3
+   :caption: Backend
+   backend/intro
 
 .. toctree::
    :maxdepth: 3
