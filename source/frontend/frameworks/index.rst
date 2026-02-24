@@ -1,14 +1,11 @@
-Frontend Frameworks
-===================
+Frameworks
+==========
 
-This section covers popular frontend frameworks and how to get started with them.
+Modern frontend frameworks and UI libraries.
 
 .. toctree::
-   :maxdepth: 1
+   :maxdepth: 2
 
-   intro
-   react
    angular
+   react
    flutter
-
-
