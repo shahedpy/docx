@@ -7,7 +7,7 @@
 ## Basic Recursive Command
 
 ```bash
-wget -r -p https://shahedpy.me
+wget -r -p <WEBSITE>
 ```
 
 ### Option Breakdown
