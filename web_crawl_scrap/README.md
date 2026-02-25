@@ -34,3 +34,12 @@ wget -O path/to/local.copy http://www.brainpickings.org/
 
 - `-O` → Save output to specific filename
 
+
+
+```
+wget -r -np -nH --cut-dirs=1 -R "index.html*" https://ex-coders.com/
+```
+
+```
+wget -m -np https://ex-coders.com/
+```
