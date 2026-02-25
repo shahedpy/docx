@@ -17,3 +17,7 @@ Enables crawling of links found within the page and downloads them recursively.
 
 - `-p` → Download all page requisites  
 Downloads all assets required to properly display the page (CSS, JS, images, fonts, etc.).
+
+```
+wget -r -p -U Mozilla <WEBSITE>
+```
