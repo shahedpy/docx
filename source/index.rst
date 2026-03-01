@@ -26,6 +26,7 @@ This documentation is structured in a modular and scalable format for continuous
    frontend/index
    backend/index
    networking/index
+   devops/index
 
 
 ---
