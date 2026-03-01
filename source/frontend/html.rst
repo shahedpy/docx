@@ -1,9 +1,6 @@
 HTML
 ======
 
-HTML Tags Reference
-===================
-
 Document Structure
 -------------------
 
