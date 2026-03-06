@@ -14,4 +14,5 @@ Explore the different frontend technologies and best practices in the subsection
    react
    vue
    flutter
+   resources
    
