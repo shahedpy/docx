@@ -1,5 +1,5 @@
-Frontend Design Resources
-=========================
+Resources
+=========
 
 A curated set of useful resources for mockups, icons, typography, and color palettes.
 
