@@ -195,7 +195,19 @@ eval "$(ssh-agent -s)"
 ssh-add ~/.ssh/id_ed25519_[project_name]
 sudo nano ~/.ssh/config
 ```
+```
+nano ~/.bashrc
+```
+```
+# Start ssh-agent and load keys automatically
+if ! pgrep -u "$USER" ssh-agent > /dev/null; then
+    eval "$(ssh-agent -s)"
+fi
 
+# Add your project keys
+ssh-add -q ~/.ssh/id_ed25519_tiger_one 2>/dev/null
+ssh-add -q ~/.ssh/id_ed25519_project2 2>/dev/null
+```
 
 ```bash
 Host github.com
