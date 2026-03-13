@@ -196,7 +196,6 @@ ssh-add ~/.ssh/id_ed25519_[project_name]
 sudo nano ~/.ssh/config
 ```
 
-
 ```bash
 Host github.com
     IdentityFile ~/.ssh/id_rsa_pmis

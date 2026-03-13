@@ -1,4 +1,4 @@
-# Amazon Web Services (AWS)
+# AWS (Amazon Web Services)
 
 Amazon Web Services (AWS) is a comprehensive cloud computing platform offering over 200 fully-featured services from data centers globally. This documentation provides a structured guide to AWS concepts, services, and practical implementations.
 
@@ -110,17 +110,17 @@ See detailed CLI documentation in specific service guides.
 
 ## Core Services
 
-| Service | Description | Documentation |
-|---------|-------------|---------------|
-| S3 (Simple Storage Service) | Object storage with industry-leading scalability, availability, and durability | [View](s3.md) |
-| EC2 (Elastic Compute Cloud) | Secure and resizable compute capacity in the cloud | Coming soon |
-| RDS (Relational Database Service) | Set up, operate, and scale a relational database in the cloud | Coming soon |
-| Lambda | Run code without provisioning or managing servers | Coming soon |
-| IAM (Identity & Access Management) | Securely control access to AWS services and resources | Coming soon |
-| VPC (Virtual Private Cloud) | Provision a logically isolated section of the AWS Cloud | Coming soon |
-| SES (Simple Email Service) | Email sending and receiving service | Coming soon |
-| LightSail | Easy-to-use virtual private server instances | Coming soon |
-| CloudFormation | Infrastructure as Code (IaC) | Coming soon |
+| Service | Description |
+|---------|-------------|
+| [S3 (Simple Storage Service)](s3/) | Object storage with industry-leading scalability, availability, and durability |
+| EC2 (Elastic Compute Cloud) | Secure and resizable compute capacity in the cloud |
+| RDS (Relational Database Service) | Set up, operate, and scale a relational database in the cloud |
+| Lambda | Run code without provisioning or managing servers |
+| IAM (Identity & Access Management) | Securely control access to AWS services and resources |
+| VPC (Virtual Private Cloud) | Provision a logically isolated section of the AWS Cloud |
+| SES (Simple Email Service) | Email sending and receiving service |
+| LightSail | Easy-to-use virtual private server instances |
+| CloudFormation | Infrastructure as Code (IaC) |
 
 ## Projects & Implementations
 
