@@ -160,36 +160,42 @@ AWS offers various certification paths for different roles:
 ## Learning Roadmap
 
 ### 1. Cloud Fundamentals
+
 - Cloud computing concepts
 - AWS Global Infrastructure
 - Service models (IaaS, PaaS, SaaS)
 - AWS pricing and account management
 
 ### 2. Core AWS Services
+
 - EC2 (Compute)
 - S3 (Storage)
 - RDS (Databases)
 - IAM (Access control)
 
 ### 3. Hands-On Projects
+
 - Launch a website using EC2
 - Host static website on S3
 - Connect EC2 with RDS
 - Implement serverless applications
 
 ### 4. Networking & Security
+
 - VPC architecture and components
 - Subnets, Internet Gateways
 - Security Groups vs NACLs
 - IAM roles, policies & best practices
 
 ### 5. DevOps on AWS
+
 - CodePipeline, CodeBuild, CodeDeploy
 - CloudFormation (IaC)
 - Elastic Beanstalk
 - AWS CDK
 
 ### 6. Monitoring & Management
+
 - CloudWatch (monitoring)
 - CloudTrail (logging)
 - AWS Config
@@ -201,9 +207,6 @@ AWS offers various certification paths for different roles:
 - Serverless architecture
 - Data analytics
 - Machine learning services
-
-
-
 - EC2 - Computers
 - S3 - Storage
 - RDS - databases
