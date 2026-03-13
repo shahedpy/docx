@@ -1,4 +1,4 @@
-# Amazon Web Services (AWS)
+# AWS (Amazon Web Services)
 
 Amazon Web Services (AWS) is a comprehensive cloud computing platform offering over 200 fully-featured services from data centers globally. This documentation provides a structured guide to AWS concepts, services, and practical implementations.
 
