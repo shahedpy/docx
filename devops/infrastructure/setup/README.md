@@ -21,20 +21,7 @@ sudo dnf -y upgrade &&
 sudo dnf -y update &&
 sudo dnf -y groupinstall "Development Tools" && 
 sudo dnf -y install epel-release nano wget git nginx gcc cmake && 
-sudo systemctl enable --now nginx
-```
-<details>
-    <summary>CentOS 7</summary>
-    
-    sudo yum -y upgrade &&
-    sudo yum -y update &&
-    sudo yum -y groupinstall "Development Tools" && 
-    sudo yum -y install epel-release nano wget git nginx gcc cmake
-    sudo systemctl enable --now nginx
-</details>
-
-```
-sudo dnf config-manager --set-enabled powertools
+sudo systemctl enable --now nginx &&
 sudo dnf config-manager --set-enabled crb
 ```
 
