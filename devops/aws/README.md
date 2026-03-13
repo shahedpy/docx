@@ -44,14 +44,67 @@ sudo dnf install awscli -y
 aws --version
 ```
 
-### Configuration
-```bash
-# Basic configuration
+### Configuring AWS CLI
+
+~~~bash
+# Interactive configuration
 aws configure
 
-# Specifying profiles
+# Configure a specific profile
 aws configure --profile myprofile
-```
+
+# List configured profiles
+aws configure list-profiles
+~~~
+
+When prompted, enter:
+- AWS Access Key ID
+- AWS Secret Access Key
+- Default region (e.g., us-east-1, ap-southeast-1)
+- Default output format (json, text, or table)
+
+#### Manual Configuration
+
+**Credentials file**:
+~~~bash
+# Edit credentials file
+nano ~/.aws/credentials
+
+# Add your credentials
+[default]
+aws_access_key_id = YOUR_ACCESS_KEY
+aws_secret_access_key = YOUR_SECRET_KEY
+
+# You can also create profiles
+[project1]
+aws_access_key_id = ANOTHER_ACCESS_KEY
+aws_secret_access_key = ANOTHER_SECRET_KEY
+~~~
+
+**Config file**:
+~~~bash
+# Edit config file
+nano ~/.aws/config
+
+# Add your configuration
+[default]
+region = us-east-1
+output = json
+
+[profile project1]
+region = eu-west-1
+output = text
+~~~
+
+**Common AWS Regions**:
+- us-east-1 (N. Virginia)
+- us-east-2 (Ohio)
+- us-west-1 (N. California)
+- us-west-2 (Oregon)
+- eu-west-1 (Ireland)
+- eu-central-1 (Frankfurt)
+- ap-southeast-1 (Singapore)
+- ap-southeast-2 (Sydney)
 
 See detailed CLI documentation in specific service guides.
 
