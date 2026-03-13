@@ -59,7 +59,7 @@ See detailed CLI documentation in specific service guides.
 
 | Service | Description | Documentation |
 |---------|-------------|---------------|
-| S3 (Simple Storage Service) | Object storage with industry-leading scalability, availability, and durability | [View](s3.md) |
+| S3 (Simple Storage Service) | Object storage with industry-leading scalability, availability, and durability | [View](s3/) |
 | EC2 (Elastic Compute Cloud) | Secure and resizable compute capacity in the cloud | Coming soon |
 | RDS (Relational Database Service) | Set up, operate, and scale a relational database in the cloud | Coming soon |
 | Lambda | Run code without provisioning or managing servers | Coming soon |
