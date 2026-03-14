@@ -17,7 +17,6 @@ timedatectl
 
 ## Install essential softwares
 ```bash
-sudo dnf -y upgrade &&
 sudo dnf -y update &&
 sudo dnf -y groupinstall "Development Tools" && 
 sudo dnf -y install epel-release nano wget git nginx gcc cmake && 
