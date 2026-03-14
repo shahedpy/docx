@@ -16,12 +16,14 @@ timedatectl
 ```
 
 ## Install essential softwares
+
 ```bash
-sudo dnf -y update &&
-sudo dnf -y groupinstall "Development Tools" && 
-sudo dnf -y install epel-release nano wget git nginx gcc cmake && 
-sudo systemctl enable --now nginx &&
-sudo dnf config-manager --set-enabled crb
+sudo dnf -y update && \
+sudo dnf -y install epel-release && \
+sudo dnf config-manager --set-enabled crb && \
+sudo dnf -y groupinstall "Development Tools" && \
+sudo dnf -y install nano wget git nginx gcc cmake && \
+sudo systemctl enable --now nginx
 ```
 
 ## Swap Memory
