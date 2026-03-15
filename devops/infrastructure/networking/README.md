@@ -161,3 +161,11 @@ sudo firewall-cmd --zone=public --add-port=443/tcp --permanent
 sudo firewall-cmd --reload
 sudo firewall-cmd --list-all
 ```
+
+Enable `8080` port
+```bash
+ss -tulpn | grep 8080
+sudo firewall-cmd --permanent --add-port=8080/tcp
+sudo firewall-cmd --reload
+sudo firewall-cmd --list-ports
+```
