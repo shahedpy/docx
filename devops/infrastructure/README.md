@@ -4,6 +4,7 @@
 - [Cronjob](cronjob/)
 - [Scripts](scripts/)
 - [Webmin](webmin/)
+- [Troubleshoot](troubleshoot/)
 
 ## Types of Servers
 
