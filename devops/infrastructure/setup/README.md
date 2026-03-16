@@ -192,19 +192,20 @@ Host github.com
 Host *
     AddKeysToAgent yes
 ```
-
 ```bash
-# Project 1
-Host github-project1
+# TigerOne
+Host github-tiger-one
     HostName github.com
     User git
-    IdentityFile ~/.ssh/id_rsa_project1
+    IdentityFile ~/.ssh/id_ed25519_tiger_one
+    AddKeysToAgent yes
 
-# Project 2
-Host github-project2
+# My Rajshahi
+Host github-my-rajshahi
     HostName github.com
     User git
-    IdentityFile ~/.ssh/id_rsa_project2
+    IdentityFile ~/.ssh/id_ed25519_my_rajshahi
+    AddKeysToAgent yes
 ```
 
 ## Setup Project
