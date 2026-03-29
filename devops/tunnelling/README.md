@@ -4,9 +4,7 @@
 
 ```bash
 autossh -V
-
 # or
-
 autossh -V
 ```
 
@@ -21,7 +19,7 @@ autossh -V
 
 ### Manual Installation
 
-```
+```bash
 cd /tmp/ && 
 wget https://github.com/Autossh/autossh/archive/refs/heads/main.tar.gz && 
 tar -xzf main.tar.gz && 
