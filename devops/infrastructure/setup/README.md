@@ -178,7 +178,7 @@ sudo nano .ssh/authorized_keys
 
 ### Generate server `ssh` keys `ED25519`
 ```bash
-ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519_[project_name]
+ssh-keygen -t ed25519 -a 100 -C "shahed@tiger-park.com" -f ~/.ssh/id_ed25519_[project_name]
 eval "$(ssh-agent -s)"
 ssh-add ~/.ssh/id_ed25519_[project_name]
 sudo nano ~/.ssh/config
