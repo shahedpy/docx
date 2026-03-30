@@ -30,7 +30,7 @@
 | **[Docker](devops/containerization/)** | Containerization and orchestration | Images, containers, Docker Compose |
 | **[AWS](devops/aws/)** | Cloud services and deployment | EC2, S3, Lambda, networking |
 | **[Infrastructure](devops/infrastructure/)** | Server configuration and deployment | Nginx, server setup, automation |
-| **[Scripts](devops/scripts/)**|||
+| **[Infrastructure/Scripts](devops/infrastructure/scripts/)**|||
 | **[Linux](systems/linux/)** | System administration and commands | Command line, permissions, processes |
 
 ## 💻 Programming Languages
