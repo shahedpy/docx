@@ -1,22 +1,25 @@
 DOCX
 ====
 
-Welcome to **DOCX** — a comprehensive technical documentation repository covering:
+DOCX is a technical knowledge base that organizes core software engineering topics
+into a consistent, maintainable documentation structure.
 
-- Programming Fundamentals
-- Frontend Development
-- Backend Development
+Scope
+-----
+
+This documentation currently includes:
+
+- Programming fundamentals
+- Frontend development
+- Backend development
 - Networking
-- Web Technologies
-- Frameworks
-- DevOps & System Design (upcoming)
+- DevOps
 
-This documentation is structured in a modular and scalable format for continuous growth.
+Each section is designed to provide practical reference material, clear conceptual
+explanations, and a structure that supports continuous expansion.
 
----
-
-📚 Documentation Structure
-===========================
+Documentation Structure
+-----------------------
 
 .. toctree::
    :maxdepth: 3
@@ -28,35 +31,22 @@ This documentation is structured in a modular and scalable format for continuous
    networking/index
    devops/index
 
-
----
-
-🔎 Quick Navigation
-===================
+Quick Navigation
+----------------
 
 .. contents::
    :depth: 2
    :local:
 
+Project Goals
+-------------
 
----
+- Maintain accurate and practical technical guidance
+- Keep content organized and easy to navigate
+- Support learners from foundational to intermediate levels
+- Provide a consistent documentation pattern across domains
 
-🚀 About This Project
-=====================
+Release
+-------
 
-DOCX is designed to be:
-
-- Structured
-- Beginner-friendly
-- Technically accurate
-- Industry-aligned
-- Easy to expand and maintain
-
-Each section follows a consistent architecture to ensure clarity and scalability.
-
----
-
-📦 Version
-==========
-
-Current Release: **1.0**
+Current release: **1.0**

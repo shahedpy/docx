@@ -1,9 +1,11 @@
 Backend Development
 ===================
 
-Server-side architecture, APIs, databases, and frameworks.
+Backend development focuses on server-side architecture, API design, data modeling,
+and application reliability.
 
-Backend development covers server-side programming, databases, APIs, and application architecture.
+This section provides practical references for building, integrating, and maintaining
+production-oriented backend systems.
 
 .. toctree::
    :maxdepth: 2

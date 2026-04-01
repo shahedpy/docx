@@ -1,9 +1,11 @@
 Frontend Development
 ====================
 
-This section introduces frontend development topics including HTML, CSS, JavaScript, frameworks, and modern tooling.
+Frontend development covers user interface implementation, client-side architecture,
+and modern framework ecosystems.
 
-Explore the different frontend technologies and best practices in the subsections below.
+This section introduces foundational web technologies and widely used frontend
+frameworks, with emphasis on maintainable patterns and best practices.
 
 .. toctree::
    :maxdepth: 2
