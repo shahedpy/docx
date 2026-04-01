@@ -49,11 +49,3 @@ Self-directed AI systems capable of independent task execution and decision-maki
 2. **For General Use**: Try ChatGPT or Gemini for conversational AI needs
 3. **For Specialized Tasks**: Explore ElevenLabs for voice generation
 4. **For Advanced Automation**: Consider AgentVerse or Auto-GPT for autonomous workflows
-
-## Contributing
-
-Feel free to contribute by:
-- Adding new generative AI agents and platforms
-- Updating descriptions and links
-- Improving categorization and organization
-- Adding usage examples and tutorials

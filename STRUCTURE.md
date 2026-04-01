@@ -26,11 +26,9 @@ docx/
 ├── tools/
 ├── web_crawl_scrap/
 ├── CNAME
-├── CONTRIBUTING.md
 ├── LICENSE
 ├── Makefile
 ├── README.md
-├── ROADMAP.md
 ├── make.bat
 └── requirements.txt
 ```

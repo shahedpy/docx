@@ -82,10 +82,6 @@ Description of another common issue and solution.
 - **Tutorial**: `[Insert tutorial URL here]`
 - **Community Forum**: `[Insert community forum URL here]`
 
-## Contributing
-
-Instructions for contributing to this section.
-
 ---
 
 *Last updated: [Date]*

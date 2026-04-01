@@ -65,13 +65,6 @@
 3. [cybersecurity/penetration-testing](cybersecurity/penetration-testing/)
 4. [cybersecurity/password-cracking](cybersecurity/password-cracking/)
 
-## Navigation & Contribution
-
-- Contribution guidelines: [CONTRIBUTING.md](CONTRIBUTING.md)
-- Growth priorities and upcoming topics: [ROADMAP.md](ROADMAP.md)
-- Sphinx source docs: [source](source/)
-- Generated docs output: [build/html](build/html)
-
 ## Additional / Emerging
 
 - [graphics](graphics/) for visual design and assets.

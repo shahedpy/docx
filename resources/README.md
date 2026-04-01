@@ -17,25 +17,10 @@
 
 - **[Tips](tips/)** - Development tips and tricks
 
-## 🎯 How to Use
-
-### For Contributors
-
-- Use **templates** to maintain consistent documentation
-- Reference **abbreviations** for technical terms
-- Follow **best practices** outlined in tips
-
-### For Learners
-
-- Check **troubleshooting** for common issues
-- Use **tips** to improve your workflow
-- Reference **glossary** for unfamiliar terms
-
 ## 🔗 Related Sections
 
 - **[Professional Development](../professional/)** - Career and skills
 - **[Tools](../tools/)** - Development utilities
-- **[Documentation](../CONTRIBUTING.md)** - Contributing guidelines
 
 ## 📋 Templates Available
 
