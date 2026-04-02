@@ -12,6 +12,7 @@ continuous integration and delivery, orchestration, and monitoring.
     :caption: DevOps Topics
 
     centos
+    centos_django_deploy
     docker
     kubernetes
     ci_cd
