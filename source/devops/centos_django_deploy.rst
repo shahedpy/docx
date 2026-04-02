@@ -15,22 +15,6 @@ Set permissions on your SSH private key and connect to the server:
     chmod 400 file_name.pem
     ssh -i path-to-your-key.pem ec2-user@your-server-ip
 
-Generate SSH Keys (ED25519)
----------------------------
-
-Generate a dedicated SSH key on the server and add it to the SSH agent:
-
-.. code-block:: bash
-
-    ssh-keygen -t ed25519 -a 100 -C "shahed@aws-server" -f ~/.ssh/id_ed25519_[project_name]
-    eval "$(ssh-agent -s)"
-    ssh-add ~/.ssh/id_ed25519_[project_name]
-
-Optional: add your local public key to the server authorized keys:
-
-.. code-block:: bash
-
-    nano ~/.ssh/authorized_keys
 
 Initial System Setup
 --------------------
@@ -41,11 +25,25 @@ Update packages:
 
     sudo dnf -y update
 
+Enable the extra package repositories and install build tools:
+
+.. code-block:: bash
+
+    sudo dnf -y install epel-release
+    sudo dnf config-manager --set-enabled crb
+    sudo dnf -y groupinstall "Development Tools"
+
 Install base tools:
 
 .. code-block:: bash
 
-    sudo dnf -y install git curl wget nano firewalld policycoreutils-python-utils
+    sudo dnf -y install nano wget git nginx gcc cmake curl firewalld policycoreutils-python-utils
+
+Enable Nginx at boot and start it now:
+
+.. code-block:: bash
+
+    sudo systemctl enable --now nginx
 
 Enable and start firewall:
 
@@ -68,21 +66,22 @@ Add this line at the bottom (replace ``username``):
 
     username ALL=(ALL) NOPASSWD: ALL
 
-Create a Django App User
-------------------------
+Generate SSH Keys (ED25519)
+---------------------------
 
-Create a dedicated system user for running the application:
-
-.. code-block:: bash
-
-    sudo useradd --system --create-home --shell /bin/bash django
-
-Prepare app directories:
+Generate a dedicated SSH key on the server and add it to the SSH agent:
 
 .. code-block:: bash
 
-    sudo mkdir -p /var/www/myproject
-    sudo chown -R django:django /var/www/myproject
+    ssh-keygen -t ed25519 -a 100 -C "shahed@aws-server" -f ~/.ssh/id_ed25519_[project_name]
+    eval "$(ssh-agent -s)"
+    ssh-add ~/.ssh/id_ed25519_[project_name]
+
+Optional: add your local public key to the server authorized keys:
+
+.. code-block:: bash
+
+    sudo nano ~/.ssh/authorized_keys
 
 Install Python and Build Dependencies
 -------------------------------------
@@ -193,14 +192,8 @@ Enable and start Gunicorn:
     sudo systemctl enable --now gunicorn
     sudo systemctl status gunicorn
 
-Install and Configure Nginx
----------------------------
-
-Install Nginx:
-
-.. code-block:: bash
-
-    sudo dnf -y install nginx
+Configure Nginx
+---------------
 
 Create Nginx server config:
 
@@ -234,7 +227,6 @@ Test and start Nginx:
 .. code-block:: bash
 
     sudo nginx -t
-    sudo systemctl enable --now nginx
 
 Firewall and SELinux
 --------------------

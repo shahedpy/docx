@@ -14,7 +14,6 @@ frameworks, with emphasis on maintainable patterns and best practices.
    html
    angular
    react
-   vue
    flutter
    resources
    
