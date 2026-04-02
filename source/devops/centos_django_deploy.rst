@@ -24,7 +24,7 @@ Install base tools:
 
 .. code-block:: bash
 
-    sudo dnf -y install git curl wget vim firewalld policycoreutils-python-utils
+    sudo dnf -y install git curl wget nano firewalld policycoreutils-python-utils
 
 Enable and start firewall:
 
@@ -39,7 +39,7 @@ Open the sudoers file safely:
 
 .. code-block:: bash
 
-    sudo EDITOR=vim visudo
+    sudo EDITOR=nano visudo
 
 Add this line at the bottom (replace ``username``):
 
@@ -109,7 +109,7 @@ Create an environment file:
 
 .. code-block:: bash
 
-    vim /var/www/myproject/.env
+    nano /var/www/myproject/.env
 
 Example values:
 
@@ -141,7 +141,7 @@ Create a systemd unit file:
 
 .. code-block:: bash
 
-    sudo vim /etc/systemd/system/gunicorn.service
+    sudo nano /etc/systemd/system/gunicorn.service
 
 Use this template (replace ``myproject`` and ``config.wsgi``):
 
@@ -185,7 +185,7 @@ Create Nginx server config:
 
 .. code-block:: bash
 
-    sudo vim /etc/nginx/conf.d/myproject.conf
+    sudo nano /etc/nginx/conf.d/myproject.conf
 
 Example configuration:
 
