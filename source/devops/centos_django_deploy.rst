@@ -11,6 +11,16 @@ Prerequisites
 2. A non-root user with sudo access.
 3. A domain name pointed to your server (optional but recommended).
 
+Access the Server
+-----------------
+
+Set permissions on your SSH private key and connect to the server:
+
+.. code-block:: bash
+
+    chmod 400 file_name.pem
+    ssh -i path-to-your-key.pem ec2-user@your-server-ip
+
 Initial System Setup
 --------------------
 
