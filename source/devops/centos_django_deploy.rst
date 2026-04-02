@@ -4,12 +4,6 @@ CentOS Server Preparation for Django Deployment
 This guide prepares a fresh CentOS server to run a Django project in production
 using Gunicorn and Nginx.
 
-Prerequisites
--------------
-
-1. A CentOS server (CentOS Stream/RHEL-compatible workflow).
-2. A non-root user with sudo access.
-3. A domain name pointed to your server (optional but recommended).
 
 Access the Server
 -----------------
@@ -31,7 +25,6 @@ Generate a dedicated SSH key on the server and add it to the SSH agent:
     ssh-keygen -t ed25519 -a 100 -C "shahed@aws-server" -f ~/.ssh/id_ed25519_[project_name]
     eval "$(ssh-agent -s)"
     ssh-add ~/.ssh/id_ed25519_[project_name]
-    nano ~/.ssh/config
 
 Optional: add your local public key to the server authorized keys:
 
