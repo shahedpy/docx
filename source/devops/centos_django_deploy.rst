@@ -90,6 +90,14 @@ Install Python and Build Dependencies
 
     sudo dnf -y install python3 python3-pip python3-devel gcc
 
+If you need Python 3.8.15 specifically, build it from source:
+
+.. code-block:: bash
+
+    cd /tmp/ && wget https://www.python.org/ftp/python/3.8.15/Python-3.8.15.tgz &&
+    tar xzf Python-3.8.15.tgz && cd Python-3.8.15 && ./configure --enable-optimizations &&
+    make && sudo make altinstall && python3.8 --version
+
 If your project uses PostgreSQL client libraries, also install:
 
 .. code-block:: bash
