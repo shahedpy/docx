@@ -41,7 +41,7 @@ DevOps is a set of practices that combines software developmne(Dev) and IT opera
 
 - **[GitHub Actions](github-actions/)** - CI/CD workflows, automation, and deployment pipelines
 
-### �🛠️ Tools & Utilities
+### 🛠️ Tools & Utilities
 
 - **[Tools](tools/)** - DevOps tools and productivity utilities
 
