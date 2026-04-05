@@ -33,7 +33,7 @@ DevOps is a set of practices that combines software developmne(Dev) and IT opera
 
 - **[AWS](aws/)** - Amazon Web Services configuration and best practices
 
-### � Containerization
+### Containerization
 
 - **[Docker](containerization/)** - Container orchestration and deployment
 
