@@ -77,6 +77,20 @@ Generate a dedicated SSH key on the server and add it to the SSH agent:
     eval "$(ssh-agent -s)"
     ssh-add ~/.ssh/id_ed25519_[project_name]
 
+Optional: configure SSH for GitHub key selection:
+
+.. code-block:: bash
+
+    nano ~/.ssh/config
+
+.. code-block:: text
+
+    Host *
+       AddKeysToAgent yes
+    Host github.com
+        IdentityFile ~/.ssh/id_rsa_pmis
+        # IdentityFile ~/.ssh/id_rsa_
+
 Optional: add your local public key to the server authorized keys:
 
 .. code-block:: bash
@@ -252,36 +266,3 @@ Allow Nginx to connect to Gunicorn through socket/proxy:
 .. code-block:: bash
 
     sudo setsebool -P httpd_can_network_connect 1
-
-HTTPS with Let's Encrypt (Recommended)
---------------------------------------
-
-Install Certbot for Nginx:
-
-.. code-block:: bash
-
-    sudo dnf -y install certbot python3-certbot-nginx
-
-Issue certificate:
-
-.. code-block:: bash
-
-    sudo certbot --nginx -d example.com -d www.example.com
-
-Final Verification
-------------------
-
-1. Confirm services are running:
-
-.. code-block:: bash
-
-    sudo systemctl status gunicorn
-    sudo systemctl status nginx
-
-2. Open your domain in a browser.
-3. Check logs if needed:
-
-.. code-block:: bash
-
-    sudo journalctl -u gunicorn -f
-    sudo tail -f /var/log/nginx/error.log
