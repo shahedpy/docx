@@ -274,3 +274,32 @@ Allow Nginx to connect to uWSGI through socket/proxy:
 .. code-block:: bash
 
     sudo setsebool -P httpd_can_network_connect 1
+
+Validate Server Health
+----------------------
+
+After deployment, verify the core service layers before handing traffic to the
+application.
+
+.. code-block:: bash
+
+    sudo systemctl status nginx
+    sudo systemctl status uwsgi-myproject
+    sudo journalctl -u uwsgi-myproject -n 50 --no-pager
+    curl -I http://127.0.0.1/
+
+Check resource pressure and availability:
+
+.. code-block:: bash
+
+    uptime
+    free -h
+    df -h
+    top
+
+If your application exposes a dedicated health endpoint, use it for automated
+checks and load balancer probes:
+
+.. code-block:: bash
+
+    curl -f https://example.com/health/
