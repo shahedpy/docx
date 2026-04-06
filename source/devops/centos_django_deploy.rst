@@ -2,7 +2,7 @@ CentOS Server Preparation for Django Deployment
 ===============================================
 
 This guide prepares a fresh CentOS server to run a Django project in production
-using Gunicorn and Nginx.
+using uWSGI and Nginx.
 
 
 Access the Server
@@ -142,7 +142,7 @@ Create virtual environment and install dependencies:
     source venv/bin/activate
     pip install --upgrade pip
     pip install -r requirements.txt
-    pip install gunicorn
+    pip install uwsgi
 
 Configure Django Environment
 ----------------------------
@@ -176,21 +176,21 @@ Run Django Production Tasks
     python manage.py collectstatic --noinput
     python manage.py check --deploy
 
-Configure Gunicorn Service
---------------------------
+Configure uWSGI Service
+-----------------------
 
 Create a systemd unit file:
 
 .. code-block:: bash
 
-    sudo nano /etc/systemd/system/gunicorn.service
+    sudo nano /etc/systemd/system/uwsgi-myproject.service
 
 Use this template (replace ``myproject`` and ``config.wsgi``):
 
 .. code-block:: ini
 
     [Unit]
-    Description=Gunicorn daemon for Django project
+    Description=uWSGI daemon for Django project
     After=network.target
 
     [Service]
@@ -198,21 +198,32 @@ Use this template (replace ``myproject`` and ``config.wsgi``):
     Group=nginx
     WorkingDirectory=/var/www/myproject
     EnvironmentFile=/var/www/myproject/.env
-    ExecStart=/var/www/myproject/venv/bin/gunicorn \
-        --workers 3 \
-        --bind unix:/run/gunicorn.sock \
-        config.wsgi:application
+    RuntimeDirectory=uwsgi
+    RuntimeDirectoryMode=0755
+    ExecStart=/var/www/myproject/venv/bin/uwsgi \
+        --master \
+        --processes 3 \
+        --chdir /var/www/myproject \
+        --module config.wsgi:application \
+        --home /var/www/myproject/venv \
+        --socket /run/uwsgi/myproject.sock \
+        --chmod-socket=660 \
+        --vacuum \
+        --die-on-term
+    Restart=always
+    KillSignal=SIGQUIT
+    Type=simple
 
     [Install]
     WantedBy=multi-user.target
 
-Enable and start Gunicorn:
+Enable and start uWSGI:
 
 .. code-block:: bash
 
     sudo systemctl daemon-reload
-    sudo systemctl enable --now gunicorn
-    sudo systemctl status gunicorn
+    sudo systemctl enable --now uwsgi-myproject
+    sudo systemctl status uwsgi-myproject
 
 Configure Nginx
 ---------------
@@ -236,11 +247,8 @@ Example configuration:
         }
 
         location / {
-            proxy_set_header Host $host;
-            proxy_set_header X-Real-IP $remote_addr;
-            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-            proxy_set_header X-Forwarded-Proto $scheme;
-            proxy_pass http://unix:/run/gunicorn.sock;
+            include uwsgi_params;
+            uwsgi_pass unix:/run/uwsgi/myproject.sock;
         }
     }
 
@@ -261,7 +269,7 @@ Allow HTTP/HTTPS:
     sudo firewall-cmd --permanent --add-service=https
     sudo firewall-cmd --reload
 
-Allow Nginx to connect to Gunicorn through socket/proxy:
+Allow Nginx to connect to uWSGI through socket/proxy:
 
 .. code-block:: bash
 
