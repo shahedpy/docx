@@ -1,5 +1,5 @@
-CentOS Server Preparation for Django Deployment
-===============================================
+CentOS Server Preparation
+=========================
 
 This guide prepares a fresh CentOS server to run a Django project in production
 using uWSGI and Nginx.

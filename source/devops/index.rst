@@ -11,5 +11,5 @@ continuous integration and delivery, orchestration, and monitoring.
     :maxdepth: 2
     :caption: DevOps Topics
 
-    centos_django_deploy
+    centos
     server_health_checks
