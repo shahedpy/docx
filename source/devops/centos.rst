@@ -58,6 +58,7 @@ Allow HTTP and HTTPS through the firewall:
     sudo firewall-cmd --permanent --add-service=http
     sudo firewall-cmd --permanent --add-service=https
     sudo firewall-cmd --reload
+    sudo firewall-cmd --list-all
 
 Optional: Passwordless Sudo
 ---------------------------
@@ -276,6 +277,7 @@ Allow HTTP/HTTPS:
     sudo firewall-cmd --permanent --add-service=http
     sudo firewall-cmd --permanent --add-service=https
     sudo firewall-cmd --reload
+    sudo firewall-cmd --list-all
 
 Allow Nginx to connect to uWSGI through socket/proxy:
 
