@@ -106,23 +106,16 @@ Optional: add your local public key to the server authorized keys:
 
     sudo nano ~/.ssh/authorized_keys
 
-Install Python and Build Dependencies
--------------------------------------
+Install Dependencies
+--------------------
 
 .. code-block:: bash
-
-    sudo dnf -y install python3 python3-pip python3-devel gcc
-
-Install additional native dependencies if your project needs image, GIS, XML,
-cryptography, or compression support:
-
-.. code-block:: bash
-
+ 
     sudo dnf -y install bzip2-devel cairo cairo-devel cryptopp-devel \
     expat-devel gdal gdal-devel libffi-devel libpcap-devel libcurl-devel \
     libxml2-devel ncurses-devel openssl-devel proj proj-devel python3-devel \
     pango pango-devel readline-devel sqlite sqlite-devel tk-devel \
-    xz-devel xerces-c-devel zlib-devel
+    xz-devel xerces-c-devel zlib-devel gcc python3 python3-pip
 
 If you need Python 3.8.15 specifically, build it from source:
 
