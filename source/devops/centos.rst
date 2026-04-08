@@ -51,6 +51,14 @@ Enable and start firewall:
 
     sudo systemctl enable --now firewalld
 
+Allow HTTP and HTTPS through the firewall:
+
+.. code-block:: bash
+
+    sudo firewall-cmd --permanent --add-service=http
+    sudo firewall-cmd --permanent --add-service=https
+    sudo firewall-cmd --reload
+
 Optional: Passwordless Sudo
 ---------------------------
 
