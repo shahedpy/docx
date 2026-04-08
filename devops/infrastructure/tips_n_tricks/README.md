@@ -4,7 +4,7 @@
 
 1. Connect a server(192.168.1.95) and forward to another server(192.168.1.161)
 
-> uwsgi
+> uwsgi (.95)
 ```bash
 [uwsgi]
 
@@ -23,7 +23,7 @@ protocol        = uwsgi
 vacuum          = true
 ```
 
-> nginx
+>  (.161)
 ```shell
 
 ```
