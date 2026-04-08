@@ -113,6 +113,17 @@ Install Python and Build Dependencies
 
     sudo dnf -y install python3 python3-pip python3-devel gcc
 
+Install additional native dependencies if your project needs image, GIS, XML,
+cryptography, or compression support:
+
+.. code-block:: bash
+
+    sudo dnf -y install bzip2-devel cairo cairo-devel cryptopp-devel \
+    expat-devel gdal gdal-devel libffi-devel libpcap-devel libcurl-devel \
+    libxml2-devel ncurses-devel openssl-devel proj proj-devel python3-devel \
+    pango pango-devel readline-devel sqlite sqlite-devel tk-devel \
+    xz-devel xerces-c-devel zlib-devel
+
 If you need Python 3.8.15 specifically, build it from source:
 
 .. code-block:: bash
@@ -127,31 +138,6 @@ If your project uses PostgreSQL client libraries, also install:
 
     sudo dnf -y install postgresql-devel
 
-Deploy Project Code
--------------------
-
-Switch to your app user:
-
-.. code-block:: bash
-
-    sudo -iu django
-
-Clone and enter project directory:
-
-.. code-block:: bash
-
-    cd /var/www/myproject
-    git clone <your_repo_url> .
-
-Create virtual environment and install dependencies:
-
-.. code-block:: bash
-
-    python3 -m venv venv
-    source venv/bin/activate
-    pip install --upgrade pip
-    pip install -r requirements.txt
-    pip install uwsgi
 
 Configure Django Environment
 ----------------------------
