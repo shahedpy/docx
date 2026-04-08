@@ -2,9 +2,9 @@
 
 ## Examples
 
-1. Connect a server(192.168.1.95) and forward to another server(192.168.1.161)
+1. Connect a server(192.168.1.95 - nginx) and forward to another server(192.168.1.161 - uwsgi)
 
-> uwsgi (.95)
+> uwsgi (.161)
 ```bash
 [uwsgi]
 
@@ -23,7 +23,9 @@ protocol        = uwsgi
 vacuum          = true
 ```
 
->  (.161)
+open `8002` port
+
+> nginx (.95)
 ```shell
 
 ```
