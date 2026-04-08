@@ -1,9 +1,10 @@
-# uWsgi
+# Tips & Tricks
 
 ## Examples
 
 1. Connect a server(192.168.1.95) and forward to another server(192.168.1.161)
 
+> uwsgi
 ```bash
 [uwsgi]
 
@@ -22,3 +23,7 @@ protocol        = uwsgi
 vacuum          = true
 ```
 
+> nginx
+```shell
+
+```
