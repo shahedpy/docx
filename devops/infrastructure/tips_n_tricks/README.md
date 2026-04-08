@@ -1,30 +1,44 @@
 # Tips & Tricks
 
-## Examples
+## Reverse Proxy Setup: Nginx (.95) -> uWSGI + Nginx Static Host (.161)
 
-1. Connect a server(192.168.1.95 - nginx) and forward to another server(192.168.1.161 - uwsgi)
+This example shows how to route public traffic from one server to an app server in a private network.
 
-> uwsgi (.161)
-```bash
+### Topology
+
+- Entry server: `192.168.1.95` (Nginx, public domain)
+- App server: `192.168.1.161` (uWSGI + Nginx for static/media)
+- Domain: `myrajshahi.gov.bd`
+
+### Network Requirements
+
+Open these ports on `192.168.1.161`:
+
+- `8002` for uWSGI
+- `8080` for static/media Nginx
+
+### 1. uWSGI config on `.161`
+
+```ini
 [uwsgi]
+chdir      = /opt/MY-RAJSHAHI
+module     = config.wsgi
+home       = /opt/MY-RAJSHAHI/venv
+master     = true
+processes  = 10
 
-chdir           = /opt/MY-RAJSHAHI
-module          = config.wsgi
-home            = /opt/MY-RAJSHAHI/venv
-master          = true
-processes       = 10
+# Alternative unix socket setup:
+# socket       = /opt/MY-RAJSHAHI/uwsgi/uwsgi.sock
+# chmod-socket = 666
 
-#socket          = /opt/MY-RAJSHAHI/uwsgi/uwsgi.sock
-#chmod-socket    = 666
-
-socket          = 0.0.0.0:8002
-protocol        = uwsgi
-
-vacuum          = true
+socket     = 0.0.0.0:8002
+protocol   = uwsgi
+vacuum     = true
 ```
 
-> nginx (.161)
-```shell
+### 2. Static/media Nginx config on `.161`
+
+```nginx
 server {
     listen 8080;
     server_name _;
@@ -32,16 +46,16 @@ server {
     location /my-rajshahi-media/ {
         alias /opt/MY-RAJSHAHI/media/;
     }
+
     location /my-rajshahi-static/ {
         alias /opt/MY-RAJSHAHI/staticfiles/;
     }
 }
 ```
 
-open `8080`, `8002` port from `.161` server
+### 3. Public Nginx reverse proxy on `.95`
 
-> nginx (.95)
-```shell
+```nginx
 server {
     server_name myrajshahi.gov.bd;
 
@@ -49,6 +63,7 @@ server {
         include uwsgi_params;
         uwsgi_pass 192.168.1.161:8002;
     }
+
     location /static/ {
         proxy_pass http://192.168.1.161:8080/my-rajshahi-static/;
     }
@@ -58,3 +73,11 @@ server {
     }
 }
 ```
+
+### Quick Verification
+
+After reloading Nginx/uWSGI:
+
+- Open `http://myrajshahi.gov.bd/` and confirm app response
+- Open a known static file URL under `/static/`
+- Open a known media file URL under `/media/`
