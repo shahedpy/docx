@@ -83,8 +83,6 @@ Generate a dedicated SSH key on the server and add it to the SSH agent:
 .. code-block:: bash
 
     ssh-keygen -t ed25519 -a 100 -C "shahed@aws-server" -f ~/.ssh/id_ed25519_[project_name]
-    eval "$(ssh-agent -s)"
-    ssh-add ~/.ssh/id_ed25519_[project_name]
 
 Optional: configure SSH for GitHub key selection:
 
@@ -96,9 +94,10 @@ Optional: configure SSH for GitHub key selection:
 
     Host *
        AddKeysToAgent yes
-    Host github.com
-        IdentityFile ~/.ssh/id_rsa_pmis
-        # IdentityFile ~/.ssh/id_rsa_
+    Host github-[project_name]
+       HostName github.com
+       User git
+       IdentityFile ~/.ssh/id_rsa_[project_name]
 
 Optional: add your local public key to the server authorized keys:
 
