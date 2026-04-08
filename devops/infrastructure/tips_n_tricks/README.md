@@ -23,9 +23,38 @@ protocol        = uwsgi
 vacuum          = true
 ```
 
-open `8002` port
+> nginx (.161)
+```shell
+server {
+    listen 8080;
+    server_name _;
+
+    location /my-rajshahi-media/ {
+        alias /opt/MY-RAJSHAHI/media/;
+    }
+    location /my-rajshahi-static/ {
+        alias /opt/MY-RAJSHAHI/staticfiles/;
+    }
+}
+```
+
+open `8080`, `8002` port from `.161` server
 
 > nginx (.95)
 ```shell
+server {
+    server_name myrajshahi.gov.bd;
 
+    location / {
+        include uwsgi_params;
+        uwsgi_pass 192.168.1.161:8002;
+    }
+    location /static/ {
+        proxy_pass http://192.168.1.161:8080/my-rajshahi-static/;
+    }
+
+    location /media/ {
+        proxy_pass http://192.168.1.161:8080/my-rajshahi-media/;
+    }
+}
 ```
