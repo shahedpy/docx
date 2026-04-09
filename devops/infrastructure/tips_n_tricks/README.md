@@ -17,6 +17,28 @@ Open these ports on `192.168.1.161`:
 - `8002` for uWSGI
 - `8080` for static/media Nginx
 
+Check listening ports on `.161`:
+
+```bash
+sudo ss -lntp | grep -E ':8002|:8080'
+```
+
+Check connectivity from `.95` to `.161`:
+
+```bash
+nc -zv 192.168.1.161 8002
+nc -zv 192.168.1.161 8080
+```
+
+Open ports with firewalld (RHEL/CentOS/Rocky):
+
+```bash
+sudo firewall-cmd --permanent --add-port=8002/tcp
+sudo firewall-cmd --permanent --add-port=8080/tcp
+sudo firewall-cmd --reload
+sudo firewall-cmd --list-ports
+```
+
 ### 1. uWSGI config on `.161`
 
 ```ini
