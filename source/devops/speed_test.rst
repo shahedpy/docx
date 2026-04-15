@@ -23,6 +23,12 @@ Run the default internet speed test.
 
 	speedtest
 
+Run a speed test against a specific server.
+
+.. code-block:: bash
+
+	speedtest -s <SERVER_ID>
+
 List Available Test Servers
 ---------------------------
 
