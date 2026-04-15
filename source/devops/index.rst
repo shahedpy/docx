@@ -13,3 +13,4 @@ continuous integration and delivery, orchestration, and monitoring.
 
     centos
     server_health_checks
+    speed_test
