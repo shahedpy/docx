@@ -12,5 +12,6 @@ continuous integration and delivery, orchestration, and monitoring.
     :caption: DevOps Topics
 
     centos
+    aws
     server_health_checks
     speed_test
