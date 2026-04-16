@@ -8,6 +8,111 @@ API stands for Application Programming Interface. It defines rules and formats
 that allow different software systems to communicate with each other.
 
 
+Types of APIs
+-------------
+
+Open APIs
+~~~~~~~~~
+
+Also called public APIs. These APIs are publicly available and can be accessed
+with minimal restrictions.
+
+Partner APIs
+~~~~~~~~~~~~
+
+These APIs are shared with specific business partners and usually require
+authorization, contracts, or licensing.
+
+Internal APIs
+~~~~~~~~~~~~~
+
+Also called private APIs. Organizations build these for internal systems and
+teams to improve reuse, integration, and productivity.
+
+Composite APIs
+~~~~~~~~~~~~~~
+
+Composite APIs combine multiple service or data calls into a single request to
+reduce round trips and improve performance.
+
+
+Web Service API Styles
+----------------------
+
+SOAP
+~~~~
+
+Uses XML-based messaging with strict standards and contracts (commonly WSDL).
+
+REST
+~~~~
+
+Uses HTTP methods such as GET, POST, PUT, PATCH, and DELETE to work with
+resources.
+
+JSON-RPC
+~~~~~~~~
+
+A lightweight remote procedure call protocol that uses JSON for request and
+response payloads.
+
+XML-RPC
+~~~~~~~
+
+A remote procedure call protocol that uses XML for payload formatting and is
+typically transported over HTTP.
+
+
+Examples of Popular APIs
+------------------------
+
+- Razorpay API
+- Google Maps API
+- Spotify API
+- Twitter API (X API)
+- Weather API
+- PayPal API
+- Paytm API
+- HubSpot API
+- YouTube API
+- Amazon API
+- Travel Booking API
+- Stock Market API
+
+
+API Testing Tools
+-----------------
+
+Postman
+~~~~~~~
+
+Postman is one of the most widely used tools for manual and automated API
+testing. It supports request collections, environments, scripting, and API
+documentation.
+
+Ping API
+~~~~~~~~
+
+Ping API is an API testing platform that supports request validation and
+automated test scripts.
+
+vREST
+~~~~~
+
+vREST is an online API testing and mocking tool for REST/HTTP APIs. It can be
+used for automated testing, recording, and specification workflows.
+
+
+Key Features of APIs
+--------------------
+
+- Provide access to valuable data, services, or business functionality.
+- Support product and platform business models.
+- Are flexible and can be adopted quickly by developers.
+- Can be managed and measured with monitoring and analytics.
+- Offer strong developer support through docs, SDKs, and tooling.
+
+
 API Design Best Practices
 -------------------------
 
