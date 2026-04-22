@@ -7,5 +7,14 @@ Some notes on AWS. This is a work in progress and will be updated as I learn mor
     :maxdepth: 2
     :caption: AWS Topics
 
-    aws_lightsail
-    aws_s3
+    aws/lightsail
+    aws/s3
+    aws/ec2
+    aws/iam
+    aws/vpc
+    aws/elb
+    aws/cloudwatch
+    aws/cloudtrail
+    aws/ecs_eks
+    aws/route53
+    aws/secret_manager
