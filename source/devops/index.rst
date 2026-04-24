@@ -15,3 +15,4 @@ continuous integration and delivery, orchestration, and monitoring.
     aws
     server_health_checks
     speed_test
+    docker

@@ -1,0 +1,215 @@
+Docker
+======
+Docker is a platform that lets developers package applications and their dependencies
+into lightweight, portable containers. A container runs the same way on a laptop,
+staging server, or production host as long as Docker is available.
+
+This page covers the most common Docker tasks: installing Docker, running and
+managing containers, building images, and using Docker Compose for multi-service
+applications.
+
+Install Docker
+--------------
+
+The following commands install Docker Engine on a Fedora, CentOS, or RHEL based
+system.
+
+.. code-block:: bash
+
+    sudo dnf install -y dnf-plugins-core
+    sudo dnf config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
+    sudo dnf install -y docker-ce docker-ce-cli containerd.io docker-compose-plugin
+    sudo systemctl enable --now docker
+
+If you want to run Docker without typing ``sudo`` every time, add your user to
+the ``docker`` group and log out and back in:
+
+.. code-block:: bash
+
+    sudo usermod -aG docker $USER
+    newgrp docker
+
+Verify the Installation
+-----------------------
+
+Check that Docker is working:
+
+.. code-block:: bash
+
+    docker --version
+    docker info
+    docker run hello-world
+
+Common Container Commands
+-------------------------
+
+Download an image from Docker Hub:
+
+.. code-block:: bash
+
+    docker pull nginx:latest
+
+Run a container in detached mode and map a port:
+
+.. code-block:: bash
+
+    docker run -d --name web -p 8080:80 nginx:latest
+
+List running containers:
+
+.. code-block:: bash
+
+    docker ps
+
+List all containers, including stopped ones:
+
+.. code-block:: bash
+
+    docker ps -a
+
+View container logs:
+
+.. code-block:: bash
+
+    docker logs web
+
+Open a shell inside a running container:
+
+.. code-block:: bash
+
+    docker exec -it web /bin/sh
+
+Stop and remove a container:
+
+.. code-block:: bash
+
+    docker stop web
+    docker rm web
+
+Build Images with a Dockerfile
+------------------------------
+
+Docker images are created from a Dockerfile. A Dockerfile describes the base
+image, files to copy, dependencies to install, and the command to run.
+
+Example Dockerfile for a small Python application:
+
+.. code-block:: dockerfile
+
+    FROM python:3.12-slim
+
+    WORKDIR /app
+
+    COPY requirements.txt .
+    RUN pip install --no-cache-dir -r requirements.txt
+
+    COPY . .
+
+    CMD ["python", "app.py"]
+
+Build the image:
+
+.. code-block:: bash
+
+    docker build -t myapp:latest .
+
+Run the image:
+
+.. code-block:: bash
+
+    docker run --rm myapp:latest
+
+Docker Compose
+--------------
+
+Docker Compose is useful when an application needs multiple services, such as a
+web app and a database.
+
+Example ``compose.yaml`` file:
+
+.. code-block:: yaml
+
+    services:
+      web:
+        build: .
+        ports:
+          - "8000:8000"
+        depends_on:
+          - db
+
+      db:
+        image: postgres:16
+        environment:
+          POSTGRES_DB: appdb
+          POSTGRES_USER: appuser
+          POSTGRES_PASSWORD: secret
+        volumes:
+          - postgres_data:/var/lib/postgresql/data
+
+    volumes:
+      postgres_data:
+
+Start the stack:
+
+.. code-block:: bash
+
+    docker compose up -d
+
+Stop the stack:
+
+.. code-block:: bash
+
+    docker compose down
+
+Volumes and Networks
+--------------------
+
+Volumes store data outside the container lifecycle:
+
+.. code-block:: bash
+
+    docker volume create app_data
+    docker run -v app_data:/var/lib/app myimage
+
+Docker also creates networks so containers can communicate with each other:
+
+.. code-block:: bash
+
+    docker network ls
+    docker network inspect bridge
+
+Useful Maintenance Commands
+---------------------------
+
+Remove unused containers, networks, images, and build cache:
+
+.. code-block:: bash
+
+    docker system prune
+
+Show image history:
+
+.. code-block:: bash
+
+    docker history myapp:latest
+
+Inspect a container or image in JSON format:
+
+.. code-block:: bash
+
+    docker inspect web
+
+Best Practices
+--------------
+
+Keep images small by using minimal base images and cleaning up build artifacts.
+
+Use ``.dockerignore`` to avoid copying unnecessary files into build contexts.
+
+Prefer pinned image tags instead of ``latest`` for reproducible deployments.
+
+Run one main process per container when possible.
+
+Store persistent data in volumes instead of inside the container filesystem.
+
+
