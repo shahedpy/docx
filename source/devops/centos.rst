@@ -245,6 +245,21 @@ Test and start Nginx:
 
     sudo nginx -t
 
+Install Certbot (Let's Encrypt)
+-------------------------------
+
+Install Certbot using Snap and issue certificates with the Nginx plugin:
+
+.. code-block:: bash
+
+    sudo dnf install snapd -y
+    sudo systemctl enable --now snapd.socket
+    sudo ln -s /var/lib/snapd/snap /snap
+    sudo snap install core
+    sudo snap install --classic certbot
+    sudo ln -s /snap/bin/certbot /usr/bin/certbot
+    sudo certbot --nginx
+
 Firewall and SELinux
 --------------------
 
