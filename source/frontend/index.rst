@@ -12,6 +12,7 @@ frameworks, with emphasis on maintainable patterns and best practices.
    :caption: Frontend Topics
 
    html
+   javascript
    angular
    react
    flutter
