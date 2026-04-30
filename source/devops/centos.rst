@@ -57,6 +57,7 @@ Allow HTTP and HTTPS through the firewall:
 
     sudo firewall-cmd --permanent --add-service=http
     sudo firewall-cmd --permanent --add-service=https
+    sudo firewall-cmd --permanent --add-port=8000/tcp
     sudo firewall-cmd --reload
     sudo firewall-cmd --list-all
 
@@ -269,6 +270,7 @@ Allow HTTP/HTTPS:
 
     sudo firewall-cmd --permanent --add-service=http
     sudo firewall-cmd --permanent --add-service=https
+    sudo firewall-cmd --permanent --add-port=8000/tcp
     sudo firewall-cmd --reload
     sudo firewall-cmd --list-all
 
