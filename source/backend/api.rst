@@ -301,3 +301,58 @@ Minimum baseline:
 - Apply rate limiting to prevent abuse.
 - Validate and sanitize input to reduce injection and parsing risks.
 
+
+API Caching
+~~~~~~~~~~~
+
+Caching reduces database pressure and improves response times for hot paths.
+
+- Use the cache-aside pattern with Redis or an equivalent cache store.
+- Keep short TTLs for user-specific or frequently changing data.
+- Use longer TTLs for stable reference data and configuration.
+- Invalidate or refresh cache entries when source data changes.
+
+
+Rate Limiting and Retry Logic
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Rate limiting protects your service, while retry logic protects callers.
+
+- Use token bucket or sliding window limits for API traffic.
+- Return ``429 Too Many Requests`` with a ``Retry-After`` header when throttling.
+- Add exponential backoff with jitter for client retries.
+- Use circuit breakers for unstable downstream dependencies.
+
+
+Streaming and Server-Sent Events
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Use streaming when clients need incremental updates instead of polling.
+
+- Use Server-Sent Events (SSE) for one-way server-to-client updates.
+- Use reactive streams when the backend emits data over time.
+- Keep backpressure in mind so slow clients do not overwhelm the service.
+- Prefer streaming for live feeds, AI responses, and dashboard updates.
+
+
+API State Management
+~~~~~~~~~~~~~~~~~~~~
+
+Stateful workflows need protection against duplicates and partial failure.
+
+- Make write operations idempotent where possible.
+- Use idempotency keys for payment, order, and webhook endpoints.
+- Use the saga pattern for multi-step distributed workflows.
+- Store enough state to resume or compensate after a failure.
+
+
+API Monitoring
+~~~~~~~~~~~~~~
+
+If you cannot measure an API, you cannot operate it reliably.
+
+- Track latency, error rate, and request throughput.
+- Expose metrics with Micrometer or a similar instrumentation library.
+- Scrape metrics into Prometheus and visualize them in Grafana.
+- Add distributed tracing with OpenTelemetry and Jaeger when requests cross services.
+
