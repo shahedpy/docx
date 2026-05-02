@@ -11,6 +11,7 @@ continuous integration and delivery, orchestration, and monitoring.
     :maxdepth: 2
     :caption: DevOps Topics
 
+    linux/systemd
     centos
     aws
     server_health_checks
