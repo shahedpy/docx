@@ -196,6 +196,11 @@ Colors
 - `Color Hunt <https://colorhunt.co/>`_
 - `Adobe Color <https://color.adobe.com/>`_
 
+PNGs
+-----
+
+- `pngimg.com<https://pngimg.com/>`_
+
 Stock Photos
 ------------
 
