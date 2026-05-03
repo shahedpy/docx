@@ -1,0 +1,35 @@
+It Starts With a URL
+====================
+
+A URL (Uniform Resource Locator) tells the browser what to request and where to request it from.
+
+URL structure
+-------------
+
+Example:
+
+.. code-block:: text
+
+   https://example.com/path?q=1
+
+Parts:
+
+- **Protocol (scheme)**: ``https``
+- **Domain (host)**: ``example.com``
+- **Path**: ``/path``
+- **Query string**: ``q=1``
+
+What happens after typing a URL
+-------------------------------
+
+1. Browser parses the URL.
+2. Browser checks cache and policy rules.
+3. DNS lookup begins for the domain.
+4. Connection setup starts to resolved IP.
+5. HTTP request is sent for the target resource.
+
+Key point
+---------
+
+Browsers do not talk to domain names directly on the network layer.
+They resolve domains to IP addresses first.
