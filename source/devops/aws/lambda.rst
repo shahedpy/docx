@@ -1,6 +1,5 @@
 Lambda
 ======
 
-Execute code without provisioning or managing servers.
-
-Billed only for actual execution time.
+- Execute code without provisioning or managing servers (serverless).
+- Billed only for actual execution time.

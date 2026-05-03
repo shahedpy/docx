@@ -1,4 +1,4 @@
 CloudWatch
 ==========
 
-Notes on Amazon CloudWatch.
+- Monitoring and observability service: metrics, logs, alarms, dashboards.

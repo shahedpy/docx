@@ -1,4 +1,4 @@
 Route 53
 ========
 
-Notes on Amazon Route 53.
+- Managed DNS service to route domain traffic to AWS resources.

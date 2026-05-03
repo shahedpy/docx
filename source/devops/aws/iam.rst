@@ -1,4 +1,5 @@
 IAM
 ===
 
-Notes on AWS Identity and Access Management.
+- Manage users, roles, policies and permissions.
+- Apply security best practices such as least privilege.
