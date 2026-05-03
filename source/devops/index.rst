@@ -11,9 +11,9 @@ continuous integration and delivery, orchestration, and monitoring.
     :maxdepth: 2
     :caption: DevOps Topics
 
-    linux/systemd
+    linux/index
     centos
-    aws
+    aws/index
     server_health_checks
     speed_test
     docker

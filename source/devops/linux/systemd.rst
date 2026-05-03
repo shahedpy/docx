@@ -1,4 +1,4 @@
-(Systemd Services)
+Systemd Services
 ===================
 
 The following are common systemd services and a short description of each.
