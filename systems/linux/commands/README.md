@@ -41,13 +41,17 @@
 |-------------------------------------|---------------------------------|
 | alias                               | creates an alias                |
 | useradd                             | adds a new user                 |
+| adduser                             | adds a new user (interactive)   |
 | sudo                                | admin privileges                |
 | who                                 | shows currently logged on users |
+| whoami                              | shows current logged-in user    |
+| id                                  | display user ID and group info  |
 | groupadd                            | create new group                |
 | uname                               | print system info               |
 | awk -F':' '{ print $1}' /etc/passwd | userlist                        |
 | passwd username                     | updates user authentication     |
 | userdel username                    | delete an user                  |
+| deluser username                    | delete an user (interactive)    |
 
 **Add New User**
 ```bash
@@ -76,6 +80,12 @@ sudo usermod -aG wheel [username]
 | diff           | compare two files against each other |
 | du             | displays disk usage of a directory   |
 | rm             | removes files/directories            |
+| touch          | create a new file or update timestamp |
+| cat            | display file content                 |
+| echo           | print text to standard output or file |
+| cp             | copy files or directories            |
+| mv             | move or rename files                 |
+| rmdir          | remove empty directories             |
 
 ### System Management
 | Command        | Description                                                                                 |
@@ -92,8 +102,11 @@ sudo usermod -aG wheel [username]
 | ifdown         | manually take down an interface                                                             |
 | iftop          | shows bandwidth usage of interface                                                          |
 | ifup           | brings interface back up                                                                    |
-| kill           | terminate a running process                                                                 |
+| kill           | terminate a running process by ID                                                           |
+| pkill          | terminate a running process by name                                                         |
 | ps             | list of currently running processes and their process IDs                                   |
+| ps aux         | detailed list of all running processes                                                      |
+| top            | display running processes in real-time                                                      |
 | man            | manual page for particular command/tool                                                     |
 
 
@@ -120,16 +133,18 @@ sudo usermod -aG wheel [username]
 
 
 
-## Networking
-| Command | Description                              |
-|----------|-----------------------------------------|
-| ping     | Test network connectivity between hosts |
-| telnet   |                                         |
-| ssh      |                                         |
-| nslookup |                                         |
-| netstat  |                                         |
-| hostname |                                         |
-| finger   |                                         |
+## Networking & Connectivity
+| Command | Description                              | Usage |
+|---------|------------------------------------------|-------|
+| ping    | Test network connectivity between hosts  | `ping -c 4 google.com` |
+| telnet  | Connect to remote server                 |       |
+| ssh     | Secure Shell - connect to remote system  | `ssh user@host` |
+| nslookup| Query DNS records                        |       |
+| netstat | Display network statistics and connections | `netstat -tulnp` |
+| ip      | Show/configure network interfaces        | `ip a` |
+| hostname| Display or set system hostname           |       |
+| finger  | Display user information                 |       |
+| wget    | Download files from the internet         | `wget http://example.com/file.zip` |
 
 
 ## Generate `ssh` key
@@ -246,6 +261,128 @@ history
 ### Check a software installed or not
 ```
 rpm -qa | grep gdal
+```
+
+## Practical Tasks & Examples
+
+### 1. File and Directory Operations
+```bash
+# Create a directory named linux_lab and navigate into it
+mkdir linux_lab && cd linux_lab
+
+# Create three files
+touch file1.txt file2.txt file3.txt
+
+# Write content to a file (overwrites existing content)
+echo "Hello, Linux" > file1.txt
+
+# Append text to a file
+echo "This is line 2" >> file1.txt
+
+# Display file content
+cat file1.txt
+
+# Copy a file
+cp file1.txt backup.txt
+
+# Rename or move a file
+mv file1.txt newfile.txt
+
+# Remove a file
+rm newfile.txt
+
+# Remove an empty directory
+rmdir linux_lab
+```
+
+### 2. File Permissions & Ownership
+```bash
+# Check file permissions
+ls -l file1.txt
+
+# Change file permissions (755 = owner full access, others read+execute)
+chmod 755 file1.txt
+
+# Change file permissions (600 = owner read+write only)
+chmod 600 file1.txt
+
+# Change file ownership
+sudo chown student:student file1.txt
+
+# Run command with admin privileges
+sudo apt update
+```
+
+### 3. Process Management
+```bash
+# View all running processes
+ps aux
+
+# Find a specific process (e.g., Firefox)
+ps aux | grep firefox
+
+# Monitor system processes in real-time
+top
+
+# Kill a process by ID
+kill -9 1234
+
+# Kill a process by name
+pkill firefox
+```
+
+### 4. User Management
+```bash
+# Check current logged-in user
+whoami
+
+# Display user ID and groups
+id
+
+# See all logged-in users
+who
+
+# Create a new user
+sudo adduser new_user
+
+# Change user password
+sudo passwd new_user
+
+# Delete a user
+sudo deluser new_user
+```
+
+### 5. Networking
+```bash
+# View network interfaces
+ip a
+
+# Test internet connectivity
+ping -c 4 google.com
+
+# List open ports and running services
+netstat -tulnp
+
+# Download a file from internet
+wget http://example.com/file.zip
+```
+
+### 6. Working Directory
+```bash
+# Check current directory
+pwd
+
+# List files with details
+ls -la
+
+# Change to a specific directory
+cd /home/student/Documents
+
+# Go to home directory
+cd ~
+
+# Go up one directory
+cd ..
 ```
 
 ### Make bootable DISK
