@@ -8,6 +8,79 @@ API stands for Application Programming Interface. It defines rules and formats
 that allow different software systems to communicate with each other.
 
 
+What Is a REST API?
+-------------------
+
+REST API stands for Representational State Transfer Application Programming
+Interface.
+
+A REST API lets two computer systems talk over the internet using HTTP. It is
+used to request, create, update, or delete data on a server in a structured
+way.
+
+
+Real-Life Example
+~~~~~~~~~~~~~~~~~
+
+Think of a restaurant:
+
+- You are the client asking for food.
+- The waiter acts like the REST API and carries your request to the kitchen.
+- The kitchen is the server that prepares the dish.
+- The waiter brings the response back to you.
+
+In this example, the waiter is the bridge between the client and the server.
+
+
+How REST Works
+~~~~~~~~~~~~~~
+
+REST APIs use HTTP methods to work with resources:
+
+- ``GET`` to retrieve data
+- ``POST`` to create new data
+- ``PUT`` to replace or update data
+- ``PATCH`` to update part of the data
+- ``DELETE`` to remove data
+
+They usually exchange data in JSON format and use resource-oriented URLs such
+as ``/users`` or ``/users/1``.
+
+
+Code Example
+~~~~~~~~~~~~
+
+Fetching data from a REST API:
+
+.. code-block:: javascript
+   :linenos:
+
+   fetch("https://api.example.com/users/1")
+     .then(response => response.json())
+     .then(data => console.log(data));
+
+This code fetches user data from an API and logs the response to the console.
+
+
+REST Methods
+~~~~~~~~~~~~
+
+- ``GET``: Retrieve data. Example: Get all users → ``/users``
+- ``POST``: Create new data. Example: Add a new user → ``/users``
+- ``PUT``: Update entire data. Example: Update user → ``/users/1``
+- ``PATCH``: Update partial data. Example: Edit email only → ``/users/1``
+- ``DELETE``: Delete data. Example: Remove user → ``/users/1``
+
+
+Now You Know
+~~~~~~~~~~~~
+
+REST APIs are the bridge between frontend and backend.
+
+They help applications talk to servers in a clean, efficient, and scalable
+way.
+
+
 Types of APIs
 -------------
 
