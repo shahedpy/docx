@@ -13,6 +13,7 @@ continuous integration and delivery, orchestration, and monitoring.
 
     linux/index
     centos
+    ubuntu
     aws/index
     server_health_checks
     speed_test
