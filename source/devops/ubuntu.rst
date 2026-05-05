@@ -36,6 +36,24 @@ This grants the new account sudo privileges:
 
     sudo usermod -aG sudo username
 
+Configure sudoers for passwordless sudo (optional)
+---------------------------------------------------
+
+To allow a user to run sudo commands without entering a password:
+
+.. code-block:: bash
+
+    sudo EDITOR=nano visudo
+
+Then add the following line at the end of the file:
+
+.. code-block:: bash
+
+    username ALL=(ALL) NOPASSWD: ALL
+
+.. warning::
+   Replace ``username`` with the actual username. Be careful when editing the sudoers file, as syntax errors can lock you out of sudo access.
+
 Switch to the new user
 ----------------------
 
