@@ -51,7 +51,7 @@ Then add the following line at the end of the file:
 
     username ALL=(ALL) NOPASSWD: ALL
 
-.. warning::
+.. note::
    Replace ``username`` with the actual username. Be careful when editing the sudoers file, as syntax errors can lock you out of sudo access.
 
 Switch to the new user
