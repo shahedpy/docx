@@ -90,3 +90,13 @@ Install nginx and enable it to start on boot:
 
     sudo apt install nginx -y
     sudo systemctl enable --now nginx
+
+Install Firewalld
+-----------------
+
+Install firewalld and enable it to start on boot:
+
+.. code-block:: bash
+
+    sudo apt install firewalld -y
+    sudo systemctl enable --now firewalld
