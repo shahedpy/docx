@@ -80,3 +80,13 @@ If the upgrade includes kernel or critical packages, reboot the server:
 .. code-block:: bash
 
     sudo reboot
+
+Install Nginx
+-------------
+
+Install nginx and enable it to start on boot:
+
+.. code-block:: bash
+
+    sudo apt install nginx -y
+    sudo systemctl enable --now nginx
