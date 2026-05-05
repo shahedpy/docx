@@ -81,22 +81,20 @@ If the upgrade includes kernel or critical packages, reboot the server:
 
     sudo reboot
 
-Install Nginx
--------------
-
-Install nginx and enable it to start on boot:
+Install base tools:
 
 .. code-block:: bash
 
-    sudo apt install nginx -y
+    sudo apt install nano wget git nginx firewalld -y
+
+Enable nginx to start on boot:
+
+.. code-block:: bash
+
     sudo systemctl enable --now nginx
 
-Install Firewalld
------------------
-
-Install firewalld and enable it to start on boot:
+Enable firewalld to start on boot:
 
 .. code-block:: bash
 
-    sudo apt install firewalld -y
     sudo systemctl enable --now firewalld
