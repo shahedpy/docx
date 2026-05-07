@@ -12,6 +12,7 @@ production-oriented backend systems.
    :caption: Backend Topics
 
    database
+   postgres
    django
    api
    drf
