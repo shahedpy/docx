@@ -98,3 +98,20 @@ Enable firewalld to start on boot:
 .. code-block:: bash
 
     sudo systemctl enable --now firewalld
+
+Install development and optional dependencies
+----------------------------------------------
+
+To install a comprehensive set of development libraries and tools:
+
+.. code-block:: bash
+
+    sudo apt update
+    sudo apt install -y \
+      libbz2-dev libcairo2 libcairo2-dev libcrypto++-dev \
+      libexpat1-dev gdal-bin libgdal-dev libffi-dev \
+      libpcap-dev libcurl4-openssl-dev libxml2-dev \
+      libncurses-dev libssl-dev proj-bin libproj-dev \
+      python3-dev libpango-1.0-0 libpango1.0-dev \
+      libreadline-dev sqlite3 libsqlite3-dev tk-dev \
+      liblzma-dev libxerces-c-dev zlib1g-dev
