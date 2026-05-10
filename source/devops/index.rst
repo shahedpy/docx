@@ -18,3 +18,4 @@ continuous integration and delivery, orchestration, and monitoring.
     server_health_checks
     speed_test
     docker
+    git
