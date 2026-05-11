@@ -172,6 +172,35 @@ Tips
 - When collaborating, prefer `git pull --rebase` for a cleaner history
   (team policy dependent).
 
+Basic Git Concepts Every Developer Should Know
+---------------------------------------------
+
+1. **Repository** - A project's tracked codebase with full version history.
+2. **Commit** - A snapshot of your code at a specific point in time.
+3. **Branch** - A parallel version of your codebase for isolated development.
+4. **Merge** - Combines changes from one branch into another.
+5. **Rebase** - Rewrites commit history to create a linear project history.
+6. **HEAD** - A reference to the current checked-out commit in your repo.
+7. **Detached HEAD** - When you're no longer on a branch, just viewing a specific commit.
+8. **Staging Area (Index)** - Where changes are prepared before committing.
+9. **Reset** - Moves HEAD and optionally unstages or deletes changes.
+10. **Revert** - Creates a new commit that undoes the changes of a previous commit.
+11. **Cherry-Pick** - Applies a specific commit from one branch onto another.
+12. **Stash** - Temporarily saves uncommitted changes to switch context.
+13. **Conflict** - Happens when Git can't automatically merge two changes.
+14. **.gitignore** - Lists files and directories that Git should not track.
+15. **Tag** - A named pointer to a specific commit (often used for releases).
+16. **Remote** - A link to a repository hosted elsewhere (e.g., GitHub).
+17. **Fetch vs Pull** - `fetch` downloads changes, `pull` does fetch + merge.
+18. **Push** - Uploads your local commits to a remote repo.
+19. **Fork** - Creates a personal copy of someone else's repo (common in open source).
+20. **Upstream vs Origin** - `origin` is your remote, `upstream` is the original source (if forked).
+21. **Blame** - Shows who last modified each line of a file.
+22. **Bisect** - Finds the exact commit that introduced a bug via binary search.
+23. **Worktree** - Allows multiple working directories from a single Git repo.
+24. **Hooks** - Scripts that run automatically on Git actions (e.g., pre-commit).
+25. **Reflog** - A history of where your HEAD and branches have pointed - a lifesaver for recovering lost work.
+
 References
 ----------
 
