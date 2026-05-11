@@ -1,15 +1,5 @@
 # DOCX
 
-> A comprehensive collection of programming resources, tutorials, and references across software engineering, computer science, and modern AI.
-
-## Quick Start
-
-- Start with [Frontend Development](frontend/README.md) for UI, web apps, and mobile interfaces.
-- Start with [Backend Development](backend/README.md) for APIs, databases, and server-side frameworks.
-- Start with [Artificial Intelligence](ai/README.md) for LLMs, RAG, embeddings, and agentic systems.
-- Start with [DevOps & Infrastructure](devops/README.md) for CI/CD, deployment, and cloud topics.
-- Browse the complete folder map in [STRUCTURE.md](STRUCTURE.md).
-
 ## Main Categories
 
 | Category | Focus Area | Entry Point |
