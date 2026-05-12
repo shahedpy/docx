@@ -29,6 +29,12 @@ The following are common systemd services and a short description of each.
 Common Linux Commands
 =====================
 
+Show the operating system release information:
+
+.. code-block:: bash
+
+	cat /etc/os-release
+
 List block devices, partitions, and mount points:
 
 .. code-block:: bash
