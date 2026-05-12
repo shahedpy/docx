@@ -1,8 +1,23 @@
 Linux
 =====
 
+Common Linux Commands
+---------------------
+
+Show the operating system release information:
+
+.. code-block:: bash
+
+	cat /etc/os-release
+
+List block devices, partitions, and mount points:
+
+.. code-block:: bash
+
+	lsblk
+
 Systemd Services
-===================
+----------------
 
 The following are common systemd services and a short description of each.
 
@@ -25,18 +40,3 @@ The following are common systemd services and a short description of each.
 - ``systemd-udevd`` -- Handle events from peripheral devices
 - ``systemd-timedated`` -- Manage system time settings
 - ``systemd-boot`` -- Simple UEFI boot manager
-
-Common Linux Commands
-=====================
-
-Show the operating system release information:
-
-.. code-block:: bash
-
-	cat /etc/os-release
-
-List block devices, partitions, and mount points:
-
-.. code-block:: bash
-
-	lsblk
