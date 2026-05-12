@@ -1,3 +1,6 @@
+Linux
+=====
+
 Systemd Services
 ===================
 
@@ -23,3 +26,11 @@ The following are common systemd services and a short description of each.
 - ``systemd-timedated`` -- Manage system time settings
 - ``systemd-boot`` -- Simple UEFI boot manager
 
+Common Linux Commands
+=====================
+
+List block devices, partitions, and mount points:
+
+.. code-block:: bash
+
+	lsblk
