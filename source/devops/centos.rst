@@ -16,6 +16,33 @@ Set permissions on your SSH private key and connect to the server:
     ssh -i path-to-your-key.pem ec2-user@your-server-ip
 
 
+Create a new user
+-----------------
+
+Create a new user for managing the application (replace ``username``):
+
+.. code-block:: bash
+
+    sudo adduser username
+    sudo passwd username
+    sudo usermod -aG wheel username
+
+Optional: Passwordless Sudo
+---------------------------
+
+Open the sudoers file safely:
+
+.. code-block:: bash
+
+    sudo EDITOR=nano visudo
+
+Add this line at the bottom (replace ``username``):
+
+.. code-block:: text
+
+    %wheel ALL=(ALL) NOPASSWD:ALL
+
+
 Initial System Setup
 --------------------
 
@@ -50,32 +77,6 @@ Enable and start firewall:
 .. code-block:: bash
 
     sudo systemctl enable --now firewalld
-
-Create a new user
------------------
-
-Create a new user for managing the application (replace ``username``):
-
-.. code-block:: bash
-
-    sudo adduser username
-    sudo passwd username
-    sudo usermod -aG wheel username
-
-Optional: Passwordless Sudo
----------------------------
-
-Open the sudoers file safely:
-
-.. code-block:: bash
-
-    sudo EDITOR=nano visudo
-
-Add this line at the bottom (replace ``username``):
-
-.. code-block:: text
-
-    username ALL=(ALL) NOPASSWD: ALL
 
 Generate SSH Keys (ED25519)
 ---------------------------
