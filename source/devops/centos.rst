@@ -133,6 +133,17 @@ If your project uses PostgreSQL client libraries, also install:
 
     sudo dnf -y install postgresql-devel
 
+Install PostgreSQL
+------------------
+
+Verify the architecture of the server:
+.. code-block:: bash
+    uname -m
+
+Official downloads and installation instructions for PostgreSQL on Red Hat/CentOS:
+
+`PostgreSQL for Red Hat <https://www.postgresql.org/download/linux/redhat/>`_
+
 
 Configure Django Environment
 ----------------------------
