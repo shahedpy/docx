@@ -81,6 +81,20 @@ Enable and start firewall:
 Generate SSH Keys (ED25519)
 ---------------------------
 
+Create the .ssh directory if it doesn't exist and set proper permissions:
+
+.. code-block:: bash
+    mkdir -p ~/.ssh
+    ls -ld ~/.ssh
+    sudo chown -R username:username ~/.ssh
+    chmod 700 ~/.ssh
+
+Add your local public key to the server authorized keys:
+
+.. code-block:: bash
+
+    sudo nano ~/.ssh/authorized_keys
+
 Generate a dedicated SSH key on the server and add it to the SSH agent:
 
 .. code-block:: bash
@@ -101,12 +115,6 @@ Optional: configure SSH for GitHub key selection:
        HostName github.com
        User git
        IdentityFile ~/.ssh/id_rsa_[project_name]
-
-Optional: add your local public key to the server authorized keys:
-
-.. code-block:: bash
-
-    sudo nano ~/.ssh/authorized_keys
 
 Install Dependencies
 --------------------
