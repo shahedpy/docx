@@ -51,16 +51,6 @@ Enable and start firewall:
 
     sudo systemctl enable --now firewalld
 
-Allow HTTP and HTTPS through the firewall:
-
-.. code-block:: bash
-
-    sudo firewall-cmd --permanent --add-service=http
-    sudo firewall-cmd --permanent --add-service=https
-    sudo firewall-cmd --permanent --add-port=8000/tcp
-    sudo firewall-cmd --reload
-    sudo firewall-cmd --list-all
-
 Optional: Passwordless Sudo
 ---------------------------
 
@@ -264,7 +254,7 @@ Install Certbot using Snap and issue certificates with the Nginx plugin:
 Firewall and SELinux
 --------------------
 
-Allow HTTP/HTTPS:
+Allow HTTP and HTTPS through the firewall:
 
 .. code-block:: bash
 
