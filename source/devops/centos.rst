@@ -51,6 +51,17 @@ Enable and start firewall:
 
     sudo systemctl enable --now firewalld
 
+Create a new user
+-----------------
+
+Create a new user for managing the application (replace ``username``):
+
+.. code-block:: bash
+
+    sudo adduser username
+    sudo passwd username
+    sudo usermod -aG wheel username
+
 Optional: Passwordless Sudo
 ---------------------------
 
