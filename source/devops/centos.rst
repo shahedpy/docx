@@ -64,7 +64,7 @@ Install base tools:
 
 .. code-block:: bash
 
-    sudo dnf -y install nano wget git nginx gcc cmake curl firewalld policycoreutils-python-utils
+    sudo dnf -y install nano wget git nginx rsync gcc cmake curl firewalld policycoreutils-python-utils
 
 Enable Nginx at boot and start it now:
 
