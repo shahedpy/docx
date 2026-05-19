@@ -18,14 +18,14 @@ Drop an existing database:
 
 .. code-block:: bash
 
-   dropdb one_rhd_db
+   dropdb <database_name>
 
 
 Create a new database:
 
 .. code-block:: bash
 
-   createdb one_rhd_db
+   createdb <database_name>
 
 
 Database Backup and Restore
@@ -35,4 +35,4 @@ Restore a database from a PostgreSQL dump file:
 
 .. code-block:: bash
 
-   psql one_rhd_db -f [path_to_dump_file].sql
+   psql <database_name> -f [path_to_dump_file].sql
