@@ -19,3 +19,4 @@ continuous integration and delivery, orchestration, and monitoring.
     speed_test
     docker
     git
+    sftp
