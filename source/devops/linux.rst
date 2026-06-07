@@ -1,8 +1,9 @@
-Linux
+=====
+Linux 
 =====
 
 User and Group Management
--------------------------
+=========================
 
 To create a new user:
 
@@ -52,9 +53,14 @@ To delete a user account:
 
 	sudo userdel username
 
+To remove a user's mail spool (if it exists):
+
+.. code-block:: bash
+	sudo rm /var/mail/username
+
 
 Common Linux Commands
----------------------
+=====================
 
 Show the operating system release information:
 .. code-block:: bash
