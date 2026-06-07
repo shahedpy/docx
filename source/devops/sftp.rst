@@ -59,11 +59,13 @@ Add at the end:
         AllowTcpForwarding no
         X11Forwarding no
         PermitTTY no
+        PasswordAuthentication no
 
 
 Repeat for each client.
 
 Restart SSH:
+
 .. code-block:: bash
 
     sudo systemctl restart sshd
