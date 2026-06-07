@@ -57,6 +57,17 @@ Add your public key
     sudo nano /home/client1/.ssh/authorized_keys
     sudo nano /home/client2/.ssh/authorized_keys
 
+Set permissions
+
+.. code-block:: bash
+
+    sudo chown -R client1:client1 /home/client1/.ssh
+    sudo chown -R client2:client2 /home/client2/.ssh
+    sudo chmod 700 /home/client1/.ssh
+    sudo chmod 700 /home/client2/.ssh
+    sudo chmod 600 /home/client1/.ssh/authorized_keys
+    sudo chmod 600 /home/client2/.ssh/authorized_keys
+
 Step 4 — Configure SFTP
 =======================
 
