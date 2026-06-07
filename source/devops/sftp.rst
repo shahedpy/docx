@@ -1,7 +1,9 @@
-SFTP
-----
+===========
+SFTP Backup
+===========
 
 Step 1 — Create standardized directory layout
+=============================================
 
 .. code-block:: bash
 
@@ -27,6 +29,7 @@ Fix ownership:
     sudo chown client2:client2 /backup/client2/data
 
 Step 2 — Create backup users
+============================
 
 For each client:
 
