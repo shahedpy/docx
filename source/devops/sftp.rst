@@ -40,8 +40,17 @@ Fix ownership:
     sudo chown root:root /backup/client2
     sudo chown client2:client2 /backup/client2/data
 
-Step 3 — Lock users into their directory (CHROOT)
-=================================================
+Step 3 — Add SSH keys
+====================
+
+Generate SSH key in client machine then add public key to server:
+
+.. code-block:: bash
+
+    sudo nano /home/rcc/.ssh/authorized_keys
+
+Step 4 — Configure SFTP
+=======================
 
 Edit SSH config:
 
