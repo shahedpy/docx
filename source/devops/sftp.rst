@@ -1,0 +1,37 @@
+SFTP
+----
+
+Step 1 — Create standardized directory layout
+
+.. code-block:: bash
+
+    sudo mkdir -p /backup
+    sudo chown root:root /backup
+    sudo chmod 755 /backup
+
+Create per-client structure:
+
+.. code-block:: bash
+
+    sudo mkdir -p /backup/client1/data
+    sudo mkdir -p /backup/client2/data
+
+Fix ownership:
+
+.. code-block:: bash
+
+    sudo chown root:root /backup/client1
+    sudo chown client1:client1 /backup/client1/data
+
+    sudo chown root:root /backup/client2
+    sudo chown client2:client2 /backup/client2/data
+
+Step 2 — Create backup users
+
+For each client:
+
+.. code-block:: bash
+
+    sudo useradd -m -s /usr/sbin/nologin client1
+    sudo passwd -l client1
+
