@@ -79,7 +79,7 @@ Edit SSH config:
 
 Add at the end:
 
-.. code-block:: ssh
+.. code-block:: bash
 
     Match User client1
         ChrootDirectory /backup/client1
@@ -89,8 +89,13 @@ Add at the end:
         PermitTTY no
         PasswordAuthentication no
 
-
-Repeat for each client.
+    Match User client2
+        ChrootDirectory /backup/client2
+        ForceCommand internal-sftp
+        AllowTcpForwarding no
+        X11Forwarding no
+        PermitTTY no
+        PasswordAuthentication no
 
 Restart SSH:
 
@@ -106,3 +111,5 @@ Restart SSH:
         User username
         IdentityFile ~/.ssh/id_ed25519_[project_name]
         IdentitiesOnly yes
+        PasswordAuthentication no
+        StrictHostKeyChecking no
