@@ -2,7 +2,19 @@
 SFTP Backup
 ===========
 
-Step 1 — Create standardized directory layout
+Step 1 — Create backup users
+============================
+
+For each client:
+
+.. code-block:: bash
+
+    sudo useradd -m -s /usr/sbin/nologin client1
+    sudo passwd -l client1
+
+Repeat for each client.
+
+Step 2 — Create standardized directory layout
 =============================================
 
 .. code-block:: bash
@@ -27,14 +39,3 @@ Fix ownership:
 
     sudo chown root:root /backup/client2
     sudo chown client2:client2 /backup/client2/data
-
-Step 2 — Create backup users
-============================
-
-For each client:
-
-.. code-block:: bash
-
-    sudo useradd -m -s /usr/sbin/nologin client1
-    sudo passwd -l client1
-
