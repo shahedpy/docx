@@ -39,3 +39,31 @@ Fix ownership:
 
     sudo chown root:root /backup/client2
     sudo chown client2:client2 /backup/client2/data
+
+Step 3 — Lock users into their directory (CHROOT)
+=================================================
+
+Edit SSH config:
+
+.. code-block:: bash
+
+    sudo nano /etc/ssh/sshd_config
+
+Add at the end:
+
+.. code-block:: ssh
+
+    Match User client1
+        ChrootDirectory /backup/client1
+        ForceCommand internal-sftp
+        AllowTcpForwarding no
+        X11Forwarding no
+        PermitTTY no
+
+
+Repeat for each client.
+
+Restart SSH:
+.. code-block:: bash
+
+    sudo systemctl restart sshd
