@@ -69,3 +69,12 @@ Restart SSH:
 .. code-block:: bash
 
     sudo systemctl restart sshd
+
+
+.. code-block:: bash
+
+    Host NAME
+        HostName IP
+        User username
+        IdentityFile ~/.ssh/id_ed25519_[project_name]
+        IdentitiesOnly yes
