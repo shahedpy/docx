@@ -47,7 +47,8 @@ Generate SSH key in client machine then add public key to server:
 
 .. code-block:: bash
 
-    sudo nano /home/rcc/.ssh/authorized_keys
+    sudo nano /home/client1/.ssh/authorized_keys
+    sudo nano /home/client2/.ssh/authorized_keys
 
 Step 4 — Configure SFTP
 =======================
