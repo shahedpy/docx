@@ -1,19 +1,46 @@
 Linux
 =====
 
+User and Group Management
+-------------------------
+
+To create a new user:
+.. code-block:: bash
+	sudo useradd -m username
+
+To create a new group:
+.. code-block:: bash
+	sudo groupadd groupname
+
+To add a user to a group:
+.. code-block:: bash
+	sudo usermod -aG groupname username
+
+To create a new user with a specific home directory and shell:
+.. code-block:: bash
+	sudo useradd -m -d /backup/username -s /bin/bash username
+
+To set a password for the new user:
+.. code-block:: bash
+	sudo passwd username
+
+To lock a user account (prevent login):
+.. code-block:: bash
+	sudo passwd -l username
+
+To unlock a user account:
+.. code-block:: bash
+	sudo passwd -u username
+
 Common Linux Commands
 ---------------------
 
 Show the operating system release information:
-
 .. code-block:: bash
-
 	cat /etc/os-release
 
 List block devices, partitions, and mount points:
-
 .. code-block:: bash
-
 	lsblk
 
 Systemd Services
