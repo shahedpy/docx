@@ -43,7 +43,14 @@ Fix ownership:
 Step 3 — Add SSH keys
 ====================
 
-Generate SSH key in client machine then add public key to server:
+Create SSH directory
+
+.. code-block:: bash
+
+    sudo mkdir -p /home/client1/.ssh
+    sudo mkdir -p /home/client2/.ssh
+
+Add your public key
 
 .. code-block:: bash
 
