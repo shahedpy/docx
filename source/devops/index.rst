@@ -20,3 +20,4 @@ continuous integration and delivery, orchestration, and monitoring.
     docker
     git
     sftp
+    tools
