@@ -103,6 +103,7 @@ Restart SSH:
 
     sudo systemctl restart sshd
 
+Configure client SSH:
 
 .. code-block:: bash
 
@@ -113,3 +114,36 @@ Restart SSH:
         IdentitiesOnly yes
         PasswordAuthentication no
         StrictHostKeyChecking no
+
+Step 5 — Test connection
+=======================
+
+Test SFTP connection:
+.. code-block:: bash
+
+    sftp NAME
+
+Useful SFTP commands:
+=====================
+
+- ``ls``: List files in the current directory.
+- ``cd``: Change directory.
+- ``put``: Upload a file to the server.
+- ``get``: Download a file from the server.
+- ``exit``: Close the SFTP session.
+- ``help``: Display available commands.
+- ``help [command]``: Display help for a specific command.
+- ``?``: Display help for all commands.
+- ``? [command]``: Display help for a specific command.
+- ``pwd``: Print the current directory on the server.
+- ``mkdir``: Create a new directory on the server.
+- ``rmdir``: Remove a directory on the server.
+- ``rm``: Delete a file on the server.
+- ``rename``: Rename a file on the server.
+- ``chmod``: Change file permissions on the server.
+- ``chown``: Change file ownership on the server.
+- ``chgrp``: Change file group ownership on the server.
+- ``ln``: Create a symbolic link on the server.
+- ``df``: Display disk space usage on the server.
+- ``!``: Execute a local shell command.
+- ``! [command]``: Execute a local shell command without leaving the SFTP session.
