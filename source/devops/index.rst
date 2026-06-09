@@ -16,7 +16,6 @@ continuous integration and delivery, orchestration, and monitoring.
     ubuntu
     aws/index
     server_health_checks
-    speed_test
     docker
     git
     sftp
