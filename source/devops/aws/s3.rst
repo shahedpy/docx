@@ -1,5 +1,45 @@
+===
 S3
-==
+===
 
-- Object storage service for files, media, and backups.
-- Built for high durability and virtually unlimited scale.
+List buckets:
+
+.. code-block:: bash
+
+    # All buckets 
+    aws s3 ls
+
+    # Files in a bucket/directory
+    aws s3 ls s3://my-bucket
+
+Delete an object from a bucket:
+
+.. code-block:: bash
+
+    aws s3 rm s3://my-bucket/my-object
+
+Delete a directory from a bucket:
+
+.. code-block:: bash
+
+    aws s3 rm s3://my-bucket/my-directory --recursive
+
+Copy an object from one bucket to another:
+
+.. code-block:: bash
+
+    aws s3 cp s3://source-bucket/my-object s3://destination-bucket/my-object
+    # --recursive flag for copying directories
+
+Sync a local directory to a bucket:
+
+.. code-block:: bash
+
+    aws s3 sync /local/directory s3://my-bucket/my-directory
+    # --exclude "*.tmp" to exclude certain files
+    # --include "*.jpg" to include certain files
+    # --exclude "*" --include "*.jpg" to include only certain files
+    # --delete to delete files in the destination that are not in the source
+    # --exclude "my-directory/exclude/*" to exclude certain directories
+    # --include "my-directory/include/*" to include certain directories
+    # --exclude "my-directory/exclude/*" --include "my-directory/include/*" to include only certain directories
