@@ -99,3 +99,113 @@ Cleaning & Repairing
    flutter clean # Deletes the build/ and .dart_tool/ directories, which can help resolve build issues.
    flutter pub cache repair # Repairs the Pub cache by re-downloading all packages, which can help resolve issues with corrupted packages.
    flutter pub cache clear # Clears the Pub cache, which can help resolve issues with corrupted packages but will require re-downloading all packages when needed again.
+
+Top Flutter Widgets
+-------------------
+
+- Container: A versatile widget that can be used for layout, styling, and positioning of child widgets.
+- Row: A widget that arranges its children in a horizontal line.
+- Column: A widget that arranges its children in a vertical line.
+- Stack: A widget that allows you to stack its children on top of each other.
+- Stacked: A widget that allows you to stack its children on top of each other, similar to Stack, but with additional features for controlling the layout and positioning of the children.
+- ListView: A scrollable list of widgets that can be arranged vertically or horizontally.
+- GridView: A scrollable grid of widgets that can be arranged in a two-dimensional layout.
+- Scaffold: A widget that provides a basic structure for a screen, including an app bar, body, and floating action button.
+- AppBar: A widget that provides a material design app bar, which typically contains a title and actions.
+- Text: A widget that displays a string of text with a single style.
+- Image: A widget that displays an image from various sources, such as assets, network, or file.
+- Icon: A widget that displays a material design icon.
+- ElevatedButton: A widget that represents a material design elevated button, which can be used for user interactions.
+- TextField: A widget that allows the user to enter and edit text.
+- GestureDetector: A widget that detects gestures, such as taps, drags, and swipes, and allows you to respond to them with custom behavior.
+- FutureBuilder: A widget that builds itself based on the latest snapshot of interaction with a Future, which is useful for handling asynchronous data.
+- StreamBuilder: A widget that builds itself based on the latest snapshot of interaction with a Stream, which is useful for handling real-time data.
+- AnimatedContainer: A widget that automatically animates changes to its properties, such as size, color, and alignment, over a specified duration.
+- Hero: A widget that provides a hero animation between two screens, allowing for smooth transitions of shared elements.
+- CustomPaint: A widget that provides a canvas on which to draw custom graphics, allowing for highly customizable and complex visual designs.
+- ClipRRect: A widget that clips its child using a rounded rectangle, which can be used to create rounded corners on images or other widgets.
+- Opacity: A widget that makes its child partially transparent, allowing you to control the visibility of the child widget.
+- SizedBox: A widget that has a specific size and can be used to create space between widgets or to constrain the size of a child widget.
+- Padding: A widget that insets its child by a specified amount of padding, which can be used to create space around a widget.
+- Align: A widget that aligns its child within itself and optionally sizes itself based on the child's size, which can be used to control the position of a child widget within its parent.
+- Flexible: A widget that controls how a child of a Row, Column, or Flex flexes, allowing you to create flexible layouts that adapt to different screen sizes and orientations.
+- Expanded: A widget that expands a child of a Row, Column, or Flex to fill the available space, which is a shorthand for Flexible with flex set to 1.
+- Wrap: A widget that displays its children in multiple horizontal or vertical runs, which is useful for creating responsive layouts that adapt to different screen sizes.
+- ListTile: A widget that represents a single fixed-height row that typically contains some text and an optional leading or trailing icon, which is commonly used in lists.
+- Card: A widget that represents a material design card, which can be used to create visually distinct sections of content.
+- Divider: A widget that creates a horizontal or vertical line to separate content, which can be used to visually divide sections of a layout.
+- Checkbox: A widget that represents a material design checkbox, which can be used for user input and selection.
+- Radio: A widget that represents a material design radio button, which can be used for user input and selection in a group of options.
+- Switch: A widget that represents a material design switch, which can be used for user input and selection of a binary option.
+- Slider: A widget that represents a material design slider, which can be used for user input and selection of a value from a range.
+- DataTable: A widget that displays data in a tabular format, which can be used for presenting structured data in rows and columns.
+- PaginatedDataTable: A widget that displays data in a paginated tabular format, which is useful for presenting large datasets that require pagination.
+- ExpansionTile: A widget that represents a single-line ListTile with a trailing expansion arrow, which can be used to create expandable and collapsible sections of content.
+- Stepper: A widget that displays progress through a sequence of steps, which can be used for multi-step forms or processes.
+- ReorderableListView: A widget that allows the user to reorder items in a list by dragging and dropping, which is useful for creating customizable lists.
+- Draggable: A widget that can be dragged by the user, which can be used to create interactive and dynamic user interfaces.
+- DragTarget: A widget that receives data when a Draggable widget is dropped onto it, which can be used to create drag-and-drop interactions.
+- Dismissible: A widget that can be dismissed by swiping, which is commonly used in lists to allow users to remove items with a swipe gesture.
+- RepaintBoundary: A widget that creates a separate layer for its child, which can improve performance by reducing the number of widgets that need to be repainted when changes occur.
+- AbsorbPointer: A widget that prevents its child from receiving pointer events, which can be used to disable user interactions with a widget while still allowing it to be visible.
+- IgnorePointer: A widget that prevents its child from receiving pointer events and also prevents it from being hit-tested, which can be used to make a widget completely non-interactive.
+- Offstage: A widget that lays out its child but does not paint it or make it available for hit testing, which can be used to hide a widget while still keeping it in the layout.
+- Visibility: A widget that controls whether its child is visible or hidden, which can be used to show or hide a widget based on certain conditions.
+- LayoutBuilder: A widget that builds itself based on the constraints passed by its parent, which can be used to create responsive layouts that adapt to different screen sizes and orientations.
+- MediaQuery: A widget that provides information about the size and orientation of the screen, which can be used to create responsive layouts that adapt to different screen sizes and orientations.
+- Theme: A widget that provides theme data to its descendants, which can be used to customize the appearance of the app and maintain a consistent look and feel across different screens.
+- ThemeData: A class that holds the color and typography values for a material design theme, which can be used to customize the appearance of the app.
+- ColorScheme: A class that defines a set of 13 colors that can be used to create a consistent color scheme for a material design app, which can be used to customize the appearance of the app.
+- Typography: A class that defines the text styles for a material design theme, which can be used to customize the appearance of text in the app.
+- IconData: A class that holds the data for a material design icon, which can be used to display icons in the app.
+- IconDataProperty: A class that holds the data for a material design icon property, which can be used to customize the appearance of icons in the app.
+- Placeholder: A widget that draws a box that represents where other widgets will one day be added, which can be used during development to visualize the layout of the app before the actual content is added.
+- AspectRatio: A widget that attempts to size the child to a specific aspect ratio, which can be used to maintain a consistent aspect ratio for images or other content.
+- Chip: A widget that represents a material design chip, which can be used to display information in a compact form, such as tags or categories.
+- ToggleButtons: A widget that represents a group of toggle buttons, which can be used for user input and selection of multiple options.
+- Tooltip: A widget that displays a message when the user hovers over or long-presses on a widget, which can be used to provide additional information about a widget or its functionality.
+- ProgressIndicator: A widget that represents a material design progress indicator, which can be used to indicate that a task is in progress or to show the progress of a task.
+- TimePicker: A widget that allows the user to select a time, which can be used for scheduling or setting time-related preferences in the app.
+- DatePicker: A widget that allows the user to select a date, which can be used for scheduling or setting date-related preferences in the app.
+- DateRangePicker: A widget that allows the user to select a range of dates, which can be used for scheduling or setting date-related preferences in the app.
+- DropdownButton: A widget that represents a material design dropdown button, which can be used for user input and selection of a single option from a list of options.
+- DropdownMenuItem: A widget that represents an item in a DropdownButton, which can be used to define the options available in a dropdown menu.
+- PopupMenuButton: A widget that represents a material design popup menu button, which can be used to display a menu of options when the user taps on the button.
+- PopupMenuItem: A widget that represents an item in a PopupMenuButton, which can be used to define the options available in a popup menu.
+- AlertDialog: A widget that represents a material design alert dialog, which can be used to display important information or prompt the user for a decision.
+- SimpleDialog: A widget that represents a material design simple dialog, which can be used to display a list of options for the user to choose from.
+- Dialog: A widget that represents a material design dialog, which can be used to create custom dialog boxes with a specific layout and content.
+- BottomSheet: A widget that represents a material design bottom sheet, which can be used to display additional content or options from the bottom of the screen.
+- SnackBar: A widget that represents a material design snack bar, which can be used to display brief messages at the bottom of the screen, often used for notifications or feedback after an action is performed.
+- Banner: A widget that represents a material design banner, which can be used to display a message at the top of the screen, often used for important announcements or warnings.
+- Divider: A widget that creates a horizontal or vertical line to separate content, which can be used to visually divide sections of a layout.
+- SizedBox: A widget that has a specific size and can be used to create space between widgets or to constrain the size of a child widget.
+- Spacer: A widget that creates an adjustable, empty space in a Flex container, which can be used to control the spacing between widgets in a Row, Column, or Flex.
+- Flexible: A widget that controls how a child of a Row, Column, or Flex flexes, allowing you to create flexible layouts that adapt to different screen sizes and orientations.
+- Expanded: A widget that expands a child of a Row, Column, or Flex to fill the available space, which is a shorthand for Flexible with flex set to 1.
+- Wrap: A widget that displays its children in multiple horizontal or vertical runs, which is useful for creating responsive layouts that adapt to different screen sizes.
+- Flow: A widget that implements the flow layout algorithm, which can be used to create custom layouts that are not easily achieved with other layout widgets.
+- RichText: A widget that displays text with multiple styles, which can be used to create complex text layouts with different fonts, colors, and other styling options.
+- TextSpan: A class that represents a segment of text with a single style, which can be used to create complex text layouts with different styles for different segments of text.
+- WidgetSpan: A class that represents a segment of text that contains a widget, which can be used to include widgets within a RichText layout.
+- CustomMultiChildLayout: A widget that uses a delegate to control the layout of multiple children, which can be used to create highly customized layouts that are not easily achieved with other layout widgets.
+- CustomSingleChildLayout: A widget that uses a delegate to control the layout of a single child, which can be used to create highly customized layouts for a single widget.
+- PageView: A widget that allows the user to swipe between different pages of content, which can be used for onboarding screens, tutorials, or any situation where you want to present multiple pages of content in a swipeable format.
+- Drawer: A widget that represents a material design drawer, which can be used to create a navigation menu that slides in from the side of the screen.
+- NavigationRail: A widget that represents a material design navigation rail, which can be used to create a navigation menu that is displayed vertically on the side of the screen, typically used for larger screens such as tablets and desktops.
+- BottomNavigationBar: A widget that represents a material design bottom navigation bar, which can be used to create a navigation menu that is displayed at the bottom of the screen, typically used for mobile devices.
+- TabBar: A widget that represents a material design tab bar, which can be used to create a navigation menu that is displayed at the top of the screen and allows the user to switch between different tabs of content.
+- TabBarView: A widget that represents a material design tab bar view, which can be used in conjunction with TabBar to display the content for each tab when it is selected.
+- DefaultTabController: A widget that provides a default tab controller for TabBar and TabBarView, which can be used to manage the state of the tabs and their content.
+- NestedScrollView: A widget that allows you to create a scrollable view that contains multiple scrollable children, which can be used to create complex scrolling layouts with nested scroll views.
+- SliverAppBar: A widget that represents a material design app bar that can be used in a CustomScrollView, which can be configured to expand, collapse, and float as the user scrolls.
+- SliverList: A widget that represents a sliver that displays multiple box children in a linear array, which can be used in a CustomScrollView to create a scrollable list of items.
+- SliverGrid: A widget that represents a sliver that displays multiple box children in a grid, which can be used in a CustomScrollView to create a scrollable grid of items.
+- SliverToBoxAdapter: A widget that represents a sliver that contains a single box child, which can be used in a CustomScrollView to include a non-sliver widget within the scrollable area.
+- SliverFillRemaining: A widget that represents a sliver that fills the remaining space in the viewport, which can be used in a CustomScrollView to create a scrollable area that fills the remaining space after other slivers have been laid out.
+- RadioListTile: A widget that represents a material design radio list tile, which can be used to create a list of radio buttons with associated labels.
+- Form: A widget that represents a material design form, which can be used to group multiple form fields together and manage their state.
+- TextField: A widget that allows the user to enter and edit text, which can be used for user input in forms or other situations where text input is required.
+- TextFormField: A widget that combines a TextField with form validation capabilities, which can be used in a Form to create form fields that validate user input and display error messages when the input is invalid.
+- FloatingActionButton: 
+- IconButton: 
