@@ -17,6 +17,5 @@ continuous integration and delivery, orchestration, and monitoring.
     aws/index
     server_health_checks
     docker
-    git
     sftp
     tools
