@@ -28,6 +28,7 @@ Documentation Structure
    programming/index
    tools/index
    frontend/index
+   mobile_app/index
    backend/index
    fullstack/index
    networking/index
