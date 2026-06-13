@@ -13,6 +13,7 @@ frameworks, with emphasis on maintainable patterns and best practices.
 
    html
    javascript
+   web_api
    angular
    react
    flutter
