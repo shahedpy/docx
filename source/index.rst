@@ -29,6 +29,7 @@ Documentation Structure
    tools/index
    frontend/index
    backend/index
+   fullstack/index
    networking/index
    devops/index
 
