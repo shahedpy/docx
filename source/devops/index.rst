@@ -1,3 +1,4 @@
+======
 DevOps
 ======
 
@@ -12,6 +13,7 @@ continuous integration and delivery, orchestration, and monitoring.
     :caption: DevOps Topics
 
     linux
+    nginx
     centos
     ubuntu
     aws/index
