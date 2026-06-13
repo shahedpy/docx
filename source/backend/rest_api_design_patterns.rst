@@ -1,0 +1,240 @@
+
+REST API Design Patterns Worth Knowing
+======================================
+
+Good API design is about making things predictable, scalable, secure, and easy for developers to use.
+
+1. Use Nouns, Not Verbs
+=======================
+
+Your endpoint paths should describe resources, not actions. HTTP methods already define the action.
+
+**Bad:**
+
+.. code-block:: text
+
+   /getUsers
+   /createPost
+
+**Good:**
+
+.. code-block:: text
+
+   /users
+   /posts
+
+Best Practices:
+
+* Use plural nouns consistently (``/users`` instead of ``/user`` for collections).
+* Nest resources logically (``/users/{id}/posts``).
+* Let HTTP methods act as the verbs.
+
+2. Version Your API from Day One
+================================
+
+Start versioning immediately to avoid breaking existing clients later.
+
+Example:
+
+.. code-block:: text
+
+   /v1/users
+
+Best Practices:
+
+* Use URL-based versioning when possible.
+* Never modify a published endpoint in a breaking way.
+* Introduce a new version instead.
+* Deprecate older versions before removing them.
+
+3. Use HTTP Methods Correctly
+=============================
+
+Each HTTP method has a specific purpose.
+
++---------+----------------------------------+
+| Method  | Purpose                          |
++=========+==================================+
+| GET     | Retrieve data                    |
++---------+----------------------------------+
+| POST    | Create a new resource            |
++---------+----------------------------------+
+| PUT     | Replace an entire resource       |
++---------+----------------------------------+
+| PATCH   | Update specific fields           |
++---------+----------------------------------+
+| DELETE  | Remove a resource                |
++---------+----------------------------------+
+
+Guidelines:
+
+* GET must never modify server state.
+* POST should return ``201 Created`` when successful.
+* PATCH updates partial fields.
+* PUT replaces the full resource.
+
+4. Consistent Error Responses
+=============================
+
+Every error response should follow the same structure.
+
+Example:
+
+.. code-block:: json
+
+   {
+     "status": "error",
+     "code": "USER_NOT_FOUND",
+     "message": "User not found",
+     "requestId": "abc123"
+   }
+
+Best Practices:
+
+* Always include status, message, and error code.
+* Include a request ID for debugging.
+* Never return ``200 OK`` when an operation failed.
+
+5. Paginate Every List Endpoint
+===============================
+
+Returning unlimited records does not scale.
+
+Recommended Response:
+
+.. code-block:: json
+
+   {
+     "data": [...],
+     "totalCount": 500,
+     "nextCursor": "xyz",
+     "hasMore": true
+   }
+
+Best Practices:
+
+* Prefer cursor-based pagination for large datasets.
+* Return pagination metadata.
+* Enforce maximum page sizes.
+* Default page size should typically be between 20 and 50 items.
+
+6. Design for Idempotency
+=========================
+
+An idempotent request produces the same result whether executed once or multiple times.
+
+Naturally Idempotent Methods:
+
+* GET
+* PUT
+* DELETE
+
+Non-Idempotent Methods:
+
+* POST
+* PATCH
+
+Best Practices:
+
+* Use idempotency keys for payments and order creation.
+* Store results for a limited duration.
+* Return cached responses for duplicate retries.
+
+7. Rate Limiting Is Not Optional
+================================
+
+Protect public APIs from abuse and excessive traffic.
+
+Best Practices:
+
+* Return ``429 Too Many Requests`` when limits are exceeded.
+* Include ``Retry-After`` headers.
+* Expose rate limit information through headers.
+* Apply limits per endpoint according to computational cost.
+* Implement rate limiting at the gateway level when possible.
+
+8. Use Status Codes Properly
+============================
+
+HTTP status codes are a shared language between APIs and consumers.
+
+Common Status Codes:
+
++------+------------------------------------------+
+| Code | Meaning                                  |
++======+==========================================+
+| 200  | Successful request                       |
++------+------------------------------------------+
+| 201  | Resource created                         |
++------+------------------------------------------+
+| 204  | No content returned                      |
++------+------------------------------------------+
+| 401  | Authentication required                  |
++------+------------------------------------------+
+| 403  | Access forbidden                         |
++------+------------------------------------------+
+| 422  | Validation error                         |
++------+------------------------------------------+
+| 429  | Too many requests                        |
++------+------------------------------------------+
+
+Guidelines:
+
+* Use ``201 Created`` after successful resource creation.
+* Use ``204 No Content`` after successful deletion when no body is returned.
+* Use ``401`` for missing or invalid authentication.
+* Use ``403`` when authentication succeeds but access is denied.
+* Use ``422`` for validation failures.
+
+9. Authentication vs Authorization
+==================================
+
+Authentication answers:
+
+   Who are you?
+
+Authorization answers:
+
+   What are you allowed to do?
+
+Best Practices:
+
+* Protect endpoints with JWTs, session tokens, or equivalent mechanisms.
+* Use role-based access control (RBAC).
+* Always verify authorization after authentication.
+* Prevent users from accessing resources they do not own.
+
+10. Wrap Responses in an Envelope
+=================================
+
+Use a consistent outer response structure across the API.
+
+Example:
+
+.. code-block:: json
+
+   {
+     "success": true,
+     "data": {...},
+     "metadata": {...}
+   }
+
+Benefits:
+
+* Predictable responses.
+* Easier frontend integration.
+* Cleaner pagination and metadata handling.
+* Reduced debugging effort.
+
+Summary
+=======
+
+Follow these principles to build APIs that are:
+
+* Consistent
+* Predictable
+* Scalable
+* Secure
+* Easy to maintain
+
+Well-designed APIs reduce integration friction and provide a better developer experience for everyone.
