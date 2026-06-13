@@ -5,7 +5,7 @@ REST API Design Patterns Worth Knowing
 Good API design is about making things predictable, scalable, secure, and easy for developers to use.
 
 1. Use Nouns, Not Verbs
-=======================
+-----------------------
 
 Your endpoint paths should describe resources, not actions. HTTP methods already define the action.
 
@@ -30,7 +30,7 @@ Best Practices:
 * Let HTTP methods act as the verbs.
 
 2. Version Your API from Day One
-================================
+--------------------------------
 
 Start versioning immediately to avoid breaking existing clients later.
 
@@ -48,7 +48,7 @@ Best Practices:
 * Deprecate older versions before removing them.
 
 3. Use HTTP Methods Correctly
-=============================
+-----------------------------
 
 Each HTTP method has a specific purpose.
 
@@ -74,7 +74,7 @@ Guidelines:
 * PUT replaces the full resource.
 
 4. Consistent Error Responses
-=============================
+-----------------------------
 
 Every error response should follow the same structure.
 
@@ -96,7 +96,7 @@ Best Practices:
 * Never return ``200 OK`` when an operation failed.
 
 5. Paginate Every List Endpoint
-===============================
+-------------------------------
 
 Returning unlimited records does not scale.
 
@@ -119,7 +119,7 @@ Best Practices:
 * Default page size should typically be between 20 and 50 items.
 
 6. Design for Idempotency
-=========================
+-------------------------
 
 An idempotent request produces the same result whether executed once or multiple times.
 
@@ -141,7 +141,7 @@ Best Practices:
 * Return cached responses for duplicate retries.
 
 7. Rate Limiting Is Not Optional
-================================
+--------------------------------
 
 Protect public APIs from abuse and excessive traffic.
 
@@ -154,7 +154,7 @@ Best Practices:
 * Implement rate limiting at the gateway level when possible.
 
 8. Use Status Codes Properly
-============================
+----------------------------
 
 HTTP status codes are a shared language between APIs and consumers.
 
@@ -187,7 +187,7 @@ Guidelines:
 * Use ``422`` for validation failures.
 
 9. Authentication vs Authorization
-==================================
+----------------------------------
 
 Authentication answers:
 
@@ -205,7 +205,7 @@ Best Practices:
 * Prevent users from accessing resources they do not own.
 
 10. Wrap Responses in an Envelope
-=================================
+---------------------------------
 
 Use a consistent outer response structure across the API.
 
@@ -227,7 +227,7 @@ Benefits:
 * Reduced debugging effort.
 
 Summary
-=======
+-------
 
 Follow these principles to build APIs that are:
 
