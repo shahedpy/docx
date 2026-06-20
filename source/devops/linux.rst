@@ -1,5 +1,5 @@
 =====
-Linux 
+Linux
 =====
 
 User and Group Management
@@ -56,19 +56,24 @@ To delete a user account:
 To remove a user's mail spool (if it exists):
 
 .. code-block:: bash
-	sudo rm /var/mail/username
+
+    sudo rm /var/mail/username
 
 
 Common Linux Commands
 =====================
 
 Show the operating system release information:
+
 .. code-block:: bash
-	cat /etc/os-release
+
+    cat /etc/os-release
 
 List block devices, partitions, and mount points:
+
 .. code-block:: bash
-	lsblk
+
+    lsblk
 
 Systemd Services
 ----------------

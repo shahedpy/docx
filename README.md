@@ -1,80 +1,31 @@
 # DOCX
 
+DOCX is a Sphinx documentation project for practical software engineering notes.
+The long-term goal is to keep the canonical documentation under `source/` in
+reStructuredText (`.rst`) format.
+
+## Current Canonical Entry Points
+
+- [Main docs home](source/index.rst)
+- [Project overview](source/README.rst)
+- [Project structure](source/STRUCTURE.rst)
+
 ## Main Categories
 
-| Category | Focus Area | Entry Point |
-|----------|------------|-------------|
-| Frontend Development | Web UI, frameworks, and mobile tooling | [frontend/README.md](frontend/README.md) |
-| Backend Development | APIs, auth, frameworks, SQL, and data layers | [backend/README.md](backend/README.md) |
-| Artificial Intelligence | LLM, RAG, embeddings, multi-agent, and optimization | [ai/README.md](ai/README.md) |
-| DevOps & Infrastructure | CI/CD, cloud, containers, and server operations | [devops/README.md](devops/README.md) |
-| Programming | Language guides, OOP, naming conventions, and practice | [programming/README.md](programming/README.md) |
-| Computer Science | DSA, OS, design patterns, math, and systems design | [computer-science/README.md](computer-science/README.md) |
-| Cybersecurity | Crypto, pentesting, password security, network security | [cybersecurity/README.md](cybersecurity/README.md) |
-| Networking | Protocols, OSI, web technologies, and common ports | [networking/README.md](networking/README.md) |
-| Data Analysis | Data processing and notebook-based workflows | [data-analysis/README.md](data-analysis/README.md) |
-| Systems | Linux fundamentals and system-level administration | [systems/README.md](systems/README.md) |
-| Tools & Utilities | Git, VS Code, linting, productivity, and development tooling | [tools/README.md](tools/README.md) |
-| Professional Development | Project ideas, skills growth, and collaboration | [professional/README.md](professional/README.md) |
-| Resources | Templates, tips, assets, and supplementary references | [resources/README.md](resources/README.md) |
+| Category | Entry Point |
+|----------|-------------|
+| Programming | [source/programming/index.rst](source/programming/index.rst) |
+| Tools | [source/tools/index.rst](source/tools/index.rst) |
+| Frontend | [source/frontend/index.rst](source/frontend/index.rst) |
+| Backend | [source/backend/index.rst](source/backend/index.rst) |
+| Networking | [source/networking/index.rst](source/networking/index.rst) |
+| DevOps | [source/devops/index.rst](source/devops/index.rst) |
+| AI | [source/ai/index.rst](source/ai/index.rst) |
+| Ideas | [source/ideas/index.rst](source/ideas/index.rst) |
 
-## Learning Paths
+## Migration Notes
 
-### Frontend Path
-
-1. [frontend/languages](frontend/languages/)
-2. [frontend/frameworks](frontend/frameworks/)
-3. [frontend/web](frontend/web/)
-
-### Backend Path
-
-1. [backend/api](backend/api/)
-2. [backend/django](backend/django/)
-3. [backend/drf](backend/drf/)
-4. [backend/postgres](backend/postgres/)
-
-### DevOps Path
-
-1. [devops/containerization](devops/containerization/)
-2. [devops/github-actions](devops/github-actions/)
-3. [devops/infrastructure](devops/infrastructure/)
-4. [devops/aws](devops/aws/)
-
-### AI Path
-
-1. [ai/llm](ai/llm/)
-2. [ai/embeddings](ai/embeddings/)
-3. [ai/rag](ai/rag/)
-4. [ai/multi-agent](ai/multi-agent/)
-
-### Security Path
-
-1. [cybersecurity/cryptography](cybersecurity/cryptography/)
-2. [cybersecurity/network-security](cybersecurity/network-security/)
-3. [cybersecurity/penetration-testing](cybersecurity/penetration-testing/)
-4. [cybersecurity/password-cracking](cybersecurity/password-cracking/)
-
-## Additional / Emerging
-
-- [sip](sip/) for Session Initiation Protocol and VoIP resources.
-
-## Documentation Generation
-
-```bash
-make html
-make singlehtml
-make epub
-make mobi
-make json
-make xml
-make text
-make man
-make info
-make latexpdf
-```
-
-## Run Local Documentation Server
-
-```bash
-python -m http.server 8000 --directory build/html
-```
+- New documentation should be added under `source/`.
+- Existing Markdown files in the legacy tree can be migrated gradually.
+- Keep the Sphinx toctrees aligned with the files that actually exist under
+  `source/` so the build stays clean.

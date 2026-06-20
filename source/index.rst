@@ -1,8 +1,8 @@
 DOCX
 ====
 
-DOCX is a technical knowledge base that organizes core software engineering topics
-into a consistent, maintainable documentation structure.
+DOCX is a technical knowledge base organized as a Sphinx documentation project.
+The canonical source lives under `source/` and is written in reStructuredText.
 
 Scope
 -----
@@ -14,6 +14,9 @@ This documentation currently includes:
 - Backend development
 - Networking
 - DevOps
+- Artificial intelligence
+- Tools and workflows
+- Ideas and supporting notes
 
 Each section is designed to provide practical reference material, clear conceptual
 explanations, and a structure that supports continuous expansion.
@@ -33,6 +36,8 @@ Documentation Structure
    devops/index
    ai/index
    ideas/index
+   README
+   STRUCTURE
 
 Quick Navigation
 ----------------
@@ -48,6 +53,7 @@ Project Goals
 - Keep content organized and easy to navigate
 - Support learners from foundational to intermediate levels
 - Provide a consistent documentation pattern across domains
+- Favor `source/*.rst` over legacy Markdown files for new content
 
 Release
 -------

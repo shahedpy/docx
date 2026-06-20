@@ -19,7 +19,6 @@ Some notes on AWS. This is a work in progress and will be updated as I learn mor
     route53
     secret_manager
     lambda
-    ecs
     dynamo_db
     rds
     efs

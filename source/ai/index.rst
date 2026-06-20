@@ -1,11 +1,17 @@
-===========================
-Artificial Intelligence(AI)
-===========================
+Artificial Intelligence
+=======================
 
-What is **RAG**?
-----------------
-RAG = Retrival-Augmented Generation
+This section collects practical notes on modern AI workflows, model usage, and
+deployment-adjacent concepts.
 
-RAG is a technique that allows an AI model to search external knowledge sources before generating an answer.
-Instead of relying only on its training data, the AI first retrives relevant information and then generates a response using that information.
+Core Topics
+-----------
 
+Planned coverage includes:
+
+- Large language models
+- Retrieval-augmented generation
+- Embeddings and vector search
+- Multi-agent systems
+- Prompting and optimization
+- Applied deep learning
