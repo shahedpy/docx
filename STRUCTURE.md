@@ -198,7 +198,6 @@ tools/
 
 ```text
 professional/
-├── project-ideas/
 ├── skills/
 ├── team-collaboration/
 └── README.md

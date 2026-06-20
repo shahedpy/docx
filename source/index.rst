@@ -28,11 +28,11 @@ Documentation Structure
    programming/index
    tools/index
    frontend/index
-   mobile_app/index
    backend/index
    networking/index
    devops/index
    ai/index
+   ideas/index
 
 Quick Navigation
 ----------------

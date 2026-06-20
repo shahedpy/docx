@@ -12,10 +12,6 @@
 
 - **[Team Collaboration](team-collaboration/)** - Team formation, assessment, and workflows
 
-### 💡 Project Ideas
-
-- **[Project Ideas](project-ideas/)** - Practice projects and inspiration for skill building
-
 ## 🎯 Learning Path
 
 1. **Skill Assessment**: Evaluate current capabilities
