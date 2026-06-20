@@ -4,7 +4,7 @@
 
 | Category | Focus Area | Entry Point |
 |----------|------------|-------------|
-| Frontend Development | Web UI, frameworks, components, and mobile tooling | [frontend/README.md](frontend/README.md) |
+| Frontend Development | Web UI, frameworks, and mobile tooling | [frontend/README.md](frontend/README.md) |
 | Backend Development | APIs, auth, frameworks, SQL, and data layers | [backend/README.md](backend/README.md) |
 | Artificial Intelligence | LLM, RAG, embeddings, multi-agent, and optimization | [ai/README.md](ai/README.md) |
 | DevOps & Infrastructure | CI/CD, cloud, containers, and server operations | [devops/README.md](devops/README.md) |
@@ -24,8 +24,7 @@
 
 1. [frontend/languages](frontend/languages/)
 2. [frontend/frameworks](frontend/frameworks/)
-3. [frontend/components](frontend/components/)
-4. [frontend/web](frontend/web/)
+3. [frontend/web](frontend/web/)
 
 ### Backend Path
 

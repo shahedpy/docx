@@ -41,7 +41,6 @@ frontend/
 ├── android/
 ├── bootstrap/
 ├── chartjs/
-├── components/
 ├── emoji/
 ├── flutter/
 ├── frameworks/
