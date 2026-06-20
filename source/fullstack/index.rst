@@ -1,5 +1,0 @@
-Fullstack
-=========
-
-Fullstack Project Ideas
------------------------

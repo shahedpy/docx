@@ -30,9 +30,9 @@ Documentation Structure
    frontend/index
    mobile_app/index
    backend/index
-   fullstack/index
    networking/index
    devops/index
+   ai/index
 
 Quick Navigation
 ----------------
