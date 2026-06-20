@@ -36,8 +36,7 @@ Documentation Structure
    devops/index
    ai/index
    ideas/index
-   README
-   STRUCTURE
+   resources/index
 
 Quick Navigation
 ----------------
