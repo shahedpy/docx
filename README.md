@@ -57,7 +57,6 @@
 
 ## Additional / Emerging
 
-- [graphics](graphics/) for visual design and assets.
 - [sip](sip/) for Session Initiation Protocol and VoIP resources.
 
 ## Documentation Generation

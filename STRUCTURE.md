@@ -14,7 +14,6 @@ docx/
 ├── data-analysis/
 ├── devops/
 ├── frontend/
-├── graphics/
 ├── networking/
 ├── professional/
 ├── programming/
