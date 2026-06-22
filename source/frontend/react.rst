@@ -7,6 +7,9 @@ To create a new React application, you can use the Create React App tool, which 
 
     npx create-react-app my-app
 
+    # Or, if you prefer using npm:
+    npm create vite@latest bdix-tester
+
 
 .. container::
    :list-style: none
