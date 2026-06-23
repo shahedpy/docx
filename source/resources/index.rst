@@ -1,9 +1,8 @@
-=========
 Resources
 =========
 
 Coding Websites
----------------
+~~~~~~~~~~~~~~~
 
 - `https://quickref.me/` **QuickRef** -A quick reference for various programming languages and tools.
 - `https://git.gaozih.com/` **Gaozih Git** - A personal Git repository hosting various projects and resources.
