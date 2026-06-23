@@ -15,3 +15,9 @@ Planned coverage includes:
 - Multi-agent systems
 - Prompting and optimization
 - Applied deep learning
+
+.. toctree::
+    :maxdepth: 2
+    :caption: AI Topics
+    
+    vector_database
