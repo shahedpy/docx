@@ -1,9 +1,8 @@
-=========
-Resources
-=========
+Tools & Resources
+=================
 
 Coding Websites
-~~~~~~~~~~~~~~~
+---------------
 
 - `QuickRef <https://quickref.me/>`__  -A quick reference for various programming languages and tools.
 - `Gaozih Git <https://git.gaozih.com/>`__ - A personal Git repository hosting various projects and resources.
@@ -22,10 +21,56 @@ Coding Websites
 - `Frontend Practice <https://www.frontendpractice.com/>`__ - A platform for practicing frontend development skills through coding challenges and projects.
 
 5 Websites that will level up your UI Design
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+--------------------------------------------
 
 - `Craftwork <https://craftwork.design/>`__ **Craftwork** - A collection of high-quality design resources, including UI kits, icons, and illustrations.
 - `Landing Love <https://www.landing.love/>`__ **Landing Love** - A showcase of beautifully designed landing pages for inspiration.
 - `SaaSpo <https://saaspo.com/>`__ **SaaSpo** - A collection of SaaS product design inspiration and resources.
 - `Navbar Gallery <https://www.navbar.gallery/>`__ **Navbar Gallery** - A gallery of creative and unique navigation bar designs for web applications.
 - `CTA Gallery <https://www.cta.gallery/>`__ **CTA Gallery** - A collection of well-designed call-to-action (CTA) buttons and elements for web design inspiration.
+
+Underrated Websites
+-------------------
+
+- `Staying Fun <https://staying.fun/en>`__
+- `IT Tools <https://it-tools.tech/>`__
+- `Free for Dev <https://free-for.dev/>`__
+- `Exercism <https://exercism.org/>`__
+- `Git Diagram <https://gitdiagram.com/>`__
+- `Uiverse <https://uiverse.io/>`__
+- `Goal Kicker <https://goalkicker.com/>`__
+- `Easing Wizard <https://easingwizard.com/>`__
+- `QuickRef <https://quickref.me/>`__
+- `CSS Loaders <https://css-loaders.com/>`__
+- `Smol CSS <https://smolcss.dev/>`__
+- `Learn Anything <https://learn-anything.xyz/>`__
+
+Underrated GitHub Repos for Developers
+--------------------------------------
+
+- Coolify: Self-hosted PaaS, like Railway/Vercel.
+- Papercups: Open-source customer support platform.
+- Trigger.dev: Dev-first workflow automation for developers.
+- Hoppscotch: Open-source API development suite.
+- PocketBase: Open-source backend for web and mobile apps.
+- n8n: Open-source workflow automation tool for everyone.
+- S3 Browser: GUI tool for Amazon S3.
+
+Free Hosting Services for Developers
+------------------------------------
+
+- Fly.io: Run your applications close to your users with global edge deployment.
+- Google Cloud: Deploy production-ready applications on Google's enterprise infrastructure.
+- Koyeb: Deploy web apps, APIs, and backend with a generous free tier.
+- Cloudflare Pages: Ultra-fast hosting flatform designed for modern frontend frameworks.
+- Awardspace: A beginner-friendly hosting platform for portfolios, blogs, and simple websites.
+- Heroku: Quickly deploy and manage web applications without worrying about servers.
+- Netlify: Perfect for hosting static websites, React apps, and frontend projects.
+- Freehostia: Reliable free hosting for personal websites, portfolios, and small projects.
+- Surge: Publish static websites instantly using a simple command-line tool.
+- InfinityFree: Free web hosting with support for PHP websites and custom domains.
+- GoogieHost: Free cPanel hosting with useful tools for beginners and students.
+- Render: Host full-stack applications, APIs, databases, and background workers for free.
+- Vercel: The go-to platform for deploying Next.js, React, and modern web applications.
+- Firebase: Build, host, and scale mobile or web apps with Google's powerful backend services.
+- Github Pages: Host portfolios, documentation sites, and static websites directly from GitHub.
