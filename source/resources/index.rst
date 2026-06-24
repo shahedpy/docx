@@ -44,6 +44,8 @@ Underrated Websites
 - `CSS Loaders <https://css-loaders.com/>`__
 - `Smol CSS <https://smolcss.dev/>`__
 - `Learn Anything <https://learn-anything.xyz/>`__
+- `HTML Rev <https://htmlrev.com/>`__
+- `SVG Repo <https://www.svgrepo.com/>`__
 
 Underrated GitHub Repos for Developers
 --------------------------------------
