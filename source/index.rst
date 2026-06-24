@@ -29,7 +29,7 @@ Documentation Structure
    :caption: Core Topics
 
    programming/index
-   tools/index
+   git/index
    frontend/index
    backend/index
    networking/index
