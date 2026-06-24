@@ -58,6 +58,15 @@ Underrated GitHub Repos for Developers
 - n8n: Open-source workflow automation tool for everyone.
 - S3 Browser: GUI tool for Amazon S3.
 
+Hidden Developer Websites
+-------------------------
+
+- `Ray.so <https://ray.so/>`__ - Create beautiful images of your code snippets for sharing on social media or documentation.
+- `Whimsical <https://whimsical.com/>`__ - A collaborative platform for creating diagrams, flowcharts, and wireframes.
+- `Hoppscotch <https://hoppscotch.io/>`__ - An open-source API development suite.
+- `Mockaroo <https://www.mockaroo.com/>`__ - Generate realistic test data for your applications.
+- `Diffchecker <https://www.diffchecker.com/>`__ - Compare text and find differences between files.
+
 Free Hosting Services for Developers
 ------------------------------------
 
