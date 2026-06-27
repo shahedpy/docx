@@ -69,7 +69,7 @@ Running & Building the App
 --------------------------
 
 .. code-block:: bash
-   .. code-block:: bash
+
    flutter run # Run the app on the default (first available) connected or emulated device.
    # --release builds the app in release mode, which is optimized for performance and does not include debugging information. This is the mode you should use when distributing your app to users.
    # --debug builds the app in debug mode, which includes debugging information and is not optimized for performance. This is the default mode when running the app without specifying a build mode.
