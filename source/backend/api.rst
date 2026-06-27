@@ -164,6 +164,7 @@ Examples of Popular APIs
 - Amazon API
 - Travel Booking API
 - Stock Market API
+- Random User Generator API (https://randomuser.me/)
 
 
 API Testing Tools
