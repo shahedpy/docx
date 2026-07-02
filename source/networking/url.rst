@@ -33,3 +33,20 @@ Key point
 
 Browsers do not talk to domain names directly on the network layer.
 They resolve domains to IP addresses first.
+
+Types Of Domain Name
+--------------------
+- .com - Commercial
+- .net - Network
+- .edu - Educational
+- .org - Organization
+- .mil - Military
+- .gov - Government
+- .info - Information
+- .infra - Infrastructure
+- .int - International
+- .mobi - Mobile
+- .travel - Travel
+- .jobs - Jobs
+- .ca - Canada
+- .coop - Cooperative
