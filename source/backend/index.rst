@@ -40,10 +40,18 @@ Roadmap
    :maxdepth: 2
    :caption: Backend Topics
 
+   overview
    database
    postgres
+   ../postgres/index
+   ../sql/index
+   ../authentication/index
    django
+   ../django/index
+   ../fastapi/index
+   ../laravel/index
    api
    rest_api_design_patterns
    drf
    question
+   ../filter

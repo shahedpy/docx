@@ -1,4 +1,5 @@
-# Authentication
+Authentication
+==============
 
 - Password-based authentication
 - HTTP Basic Access Authentication
