@@ -34,16 +34,6 @@ Python Frameworks
   - Authentication and permissions
   - Browsable API interface
 
-PHP Frameworks
-~~~~~~~~~~~~~~
-
-- `Laravel <laravel/>`__ - Elegant PHP framework with expressive syntax
-
-  - MVC architecture
-  - Eloquent ORM
-  - Blade templating engine
-  - Authentication and authorization
-
 Other Frameworks
 ~~~~~~~~~~~~~~~~
 
@@ -180,9 +170,18 @@ Server-Side Languages
 ^^^^^^^
 
 - Web-focused scripting language
-- Laravel and Symfony frameworks
 - Easy deployment and hosting
 - WordPress and CMS integration
+
+PHP Frameworks
+~~~~~~~~~~~~~~
+
+- Laravel - Elegant PHP framework with expressive syntax
+
+  - MVC architecture
+  - Eloquent ORM
+  - Blade templating engine
+  - Authentication and authorization
 
 **Node.js/JavaScript**
 ^^^^^^^^^^^^^^^^^^^^^^

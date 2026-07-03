@@ -46,6 +46,7 @@ Roadmap
    django
    api
    rest_api_design_patterns
+   shipping_checklist
    drf
    question
 
@@ -57,5 +58,4 @@ Related Guides
 - :doc:`Authentication <../authentication/index>`
 - :doc:`Django <../django/index>`
 - :doc:`FastAPI <../fastapi/index>`
-- :doc:`Laravel <../laravel/index>`
 - :doc:`Django Query Filters <../filter>`

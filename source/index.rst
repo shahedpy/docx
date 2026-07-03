@@ -30,7 +30,6 @@ Web Development
    backend/index
    django/index
    fastapi/index
-   laravel/index
    authentication/index
    filter
 
