@@ -1,50 +1,69 @@
 DOCX
 ====
 
-DOCX is a technical knowledge base organized as a Sphinx documentation project.
-The canonical source lives under `source/` and is written in reStructuredText.
+DOCX is a technical knowledge base for programming, web development,
+infrastructure, data, and practical engineering workflows.
 
-Scope
------
+Use this page as the main map. Start with the broad topic area, then drill into
+the pages listed in each section.
 
-This documentation currently includes:
-
-- Programming fundamentals
-- Frontend development
-- Backend development
-- Networking
-- DevOps
-- Artificial intelligence
-- Tools and workflows
-- Ideas and supporting notes
-
-Each section is designed to provide practical reference material, clear conceptual
-explanations, and a structure that supports continuous expansion.
-
-Documentation Structure
------------------------
+Core Learning
+-------------
 
 .. toctree::
-   :maxdepth: 3
-   :caption: Core Topics
+   :maxdepth: 2
+   :caption: Core Learning
+
 
    programming/index
    dsa/index
    git/index
+
+Web Development
+---------------
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Web Development
+
    frontend/index
    backend/index
+   django/index
+   fastapi/index
+   laravel/index
+   authentication/index
+   filter
+
+Data
+----
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Data
+
+   sql/index
+   postgres/index
+
+Infrastructure
+--------------
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Infrastructure
+
    networking/index
    devops/index
+
+AI, Ideas, And Resources
+------------------------
+
+.. toctree::
+   :maxdepth: 2
+   :caption: AI, Ideas, And Resources
+
    ai/index
    ideas/index
    resources/index
-
-Quick Navigation
-----------------
-
-.. contents::
-   :depth: 2
-   :local:
 
 Project Goals
 -------------

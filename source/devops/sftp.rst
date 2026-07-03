@@ -41,7 +41,7 @@ Fix ownership:
     sudo chown client2:client2 /backup/client2/data
 
 Step 3 — Add SSH keys
-====================
+=====================
 
 Create SSH directory
 
@@ -116,7 +116,7 @@ Configure client SSH:
         StrictHostKeyChecking no
 
 Step 5 — Test connection
-=======================
+========================
 
 Test SFTP connection:
 .. code-block:: bash

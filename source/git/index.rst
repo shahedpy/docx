@@ -174,7 +174,7 @@ Tips
   (team policy dependent).
 
 Basic Git Concepts Every Developer Should Know
----------------------------------------------
+----------------------------------------------
 
 1. **Repository** - A project's tracked codebase with full version history.
 2. **Commit** - A snapshot of your code at a specific point in time.

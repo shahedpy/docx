@@ -38,20 +38,24 @@ Roadmap
 
 .. toctree::
    :maxdepth: 2
-   :caption: Backend Topics
+   :caption: Backend Foundations
 
    overview
    database
    postgres
-   ../postgres/index
-   ../sql/index
-   ../authentication/index
    django
-   ../django/index
-   ../fastapi/index
-   ../laravel/index
    api
    rest_api_design_patterns
    drf
    question
-   ../filter
+
+Related Guides
+--------------
+
+- :doc:`SQL <../sql/index>`
+- :doc:`PostgreSQL <../postgres/index>`
+- :doc:`Authentication <../authentication/index>`
+- :doc:`Django <../django/index>`
+- :doc:`FastAPI <../fastapi/index>`
+- :doc:`Laravel <../laravel/index>`
+- :doc:`Django Query Filters <../filter>`

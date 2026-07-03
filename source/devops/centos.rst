@@ -84,6 +84,7 @@ Generate SSH Keys (ED25519)
 Create the .ssh directory if it doesn't exist and set proper permissions:
 
 .. code-block:: bash
+
     mkdir -p ~/.ssh
     ls -ld ~/.ssh
     sudo chown -R username:username ~/.ssh
@@ -145,7 +146,9 @@ Install PostgreSQL
 ------------------
 
 Verify the architecture of the server:
+
 .. code-block:: bash
+
     uname -m
 
 Official downloads and installation instructions for PostgreSQL on Red Hat/CentOS:

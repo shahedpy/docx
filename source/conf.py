@@ -32,7 +32,7 @@ html_show_sourcelink = False
 
 # Theme options
 html_theme_options = {
-    'navigation_depth': 2,
+    'navigation_depth': 3,
     'collapse_navigation': False,
     'sticky_navigation': True,
     'includehidden': True,

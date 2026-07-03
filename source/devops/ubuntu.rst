@@ -119,7 +119,9 @@ To install a comprehensive set of development libraries and tools:
 Install GDAL
 ----------------
 To install GDAL, which is a translator library for raster and vector geospatial data formats:
+
 .. code-block:: bash
+
     sudo add-apt-repository ppa:ubuntugis/ppa
     sudo apt-get update
     sudo apt install gdal-bin libgdal-dev -y
@@ -128,11 +130,15 @@ To install GDAL, which is a translator library for raster and vector geospatial 
 Install postgres
 ----------------
 To install PostgreSQL and its contrib package:
+
 .. code-block:: bash
+
     sudo apt install postgresql postgresql-contrib -y
 
 Install postgis
 ----------------
 To install PostGIS, which adds spatial capabilities to PostgreSQL:
+
 .. code-block:: bash
+
     sudo apt install postgis postgresql-14-postgis-3 -y

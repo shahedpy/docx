@@ -12,7 +12,7 @@ continuous integration and delivery, orchestration, and monitoring.
     :maxdepth: 2
     :caption: DevOps Topics
 
-    linux
+    linux/index
     nginx
     centos
     ubuntu

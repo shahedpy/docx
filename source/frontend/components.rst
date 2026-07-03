@@ -1,27 +1,32 @@
-# Must-Have Components List
+Must-Have Components List
+=========================
 
-## Layout Components
+Layout Components
+-----------------
 - Header/Navbar
 - Footer
 - Sidebar
 - Container/Wrapper
 - Grid/Column
 
-## Form Components
+Form Components
+---------------
 - Input/TextField
 - Checkbox/Radio Button
 - Select/Dropdown
 - Textarea
 - Form Validation/Error Message
 
-## Navigation Components
+Navigation Components
+---------------------
 - Breadcrumbs
 - Pagination
 - Tabs
 - Link
 - Menu
 
-## UI Components
+UI Components
+-------------
 - Button
 - Modal/Popup
 - Card
@@ -29,14 +34,16 @@
 - Tabs
 - Tooltip
 
-## Data Display Components
+Data Display Components
+-----------------------
 - Table
 - List
 - Avatar/User Profile
 - Badge/Label
 - Progress Bar
 
-## Feedback Components
+Feedback Components
+-------------------
 - Loader/Spinner
 - Alert/Notification
 - Toast Message

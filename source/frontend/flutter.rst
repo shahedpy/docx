@@ -4,7 +4,9 @@ Flutter
 
 Version & Info
 --------------
+
 .. code-block:: bash
+
    dart --version # Displays the Dart SDK version and other related information.
    flutter --version # Displays the Flutter version and other related information.
    flutter doctor # Checks your environment and displays a report of the status of your Flutter installation, including any missing dependencies or issues that need to be addressed.
