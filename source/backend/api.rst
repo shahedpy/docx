@@ -33,6 +33,7 @@ Why APIs Matter
 - Share data securely
 - Save development time
 - Power modern apps
+
 Almost every app uses API
 
 What Is a REST API?
@@ -83,6 +84,13 @@ REST Methods
 - ``PUT``: Update entire data. Example: Update user → ``/users/1``
 - ``PATCH``: Update partial data. Example: Edit email only → ``/users/1``
 - ``DELETE``: Delete data. Example: Remove user → ``/users/1``
+
+Additional HTTP methods:
+
+- ``HEAD``: Retrieve response headers without the response body.
+- ``OPTIONS``: Discover communication options supported by the server.
+- ``CONNECT``: Establish a tunnel, commonly used through proxies.
+- ``TRACE``: Echo the received request for diagnostics; usually disabled in production.
 
 
 Now You Know
@@ -148,6 +156,29 @@ XML-RPC
 A remote procedure call protocol that uses XML for payload formatting and is
 typically transported over HTTP.
 
+GraphQL
+~~~~~~~
+
+Lets clients request exactly the fields they need through a typed schema and a
+single query endpoint.
+
+gRPC
+~~~~
+
+Uses Protocol Buffers and HTTP/2 for efficient service-to-service
+communication.
+
+WebSocket APIs
+~~~~~~~~~~~~~~
+
+Keep a persistent two-way connection open for real-time communication.
+
+OpenAPI
+~~~~~~~
+
+Describes HTTP APIs in a machine-readable format that can generate
+documentation, clients, servers, and tests.
+
 
 Examples of Popular APIs
 ------------------------
@@ -189,6 +220,26 @@ vREST
 vREST is an online API testing and mocking tool for REST/HTTP APIs. It can be
 used for automated testing, recording, and specification workflows.
 
+Common testing types:
+
+- Unit testing
+- Integration testing
+- Contract testing
+- Security testing
+- Performance testing
+- Load testing
+- Mocking and stubbing
+
+
+API Documentation Formats
+-------------------------
+
+- OpenAPI / Swagger
+- API Blueprint
+- RAML
+- Postman Collections
+- AsyncAPI
+
 
 Key Features of APIs
 --------------------
@@ -210,7 +261,7 @@ Prefer resources over action-oriented naming.
 
 Bad:
 
-.. code-block:: http
+.. code-block:: text
      :linenos:
 
      GET /getUsers
@@ -221,7 +272,7 @@ Bad:
 
 Good:
 
-.. code-block:: http
+.. code-block:: text
      :linenos:
 
      GET /users
@@ -268,7 +319,7 @@ Use predictable naming for endpoints, parameters, and payloads.
 
 Good:
 
-.. code-block:: http
+.. code-block:: text
      :linenos:
 
      /users
@@ -278,7 +329,7 @@ Good:
 
 Bad:
 
-.. code-block:: http
+.. code-block:: text
      :linenos:
 
      /getUserData
@@ -288,6 +339,20 @@ Bad:
      /fetchCommentsForPost
 
 URL hierarchy should reflect resource relationships.
+
+Filtering and Sorting
+~~~~~~~~~~~~~~~~~~~~~
+
+Use query parameters for filtering and sorting collection endpoints.
+
+.. code-block:: text
+     :linenos:
+
+     GET /cars?color=red
+     GET /cars?sort=-manufacturer,+model
+
+The first example filters cars by color. The second sorts by manufacturer in
+descending order and model in ascending order.
 
 Versioning Strategy
 ~~~~~~~~~~~~~~~~~~~
@@ -299,29 +364,29 @@ Version APIs from the beginning.
      :widths: 28 32 20 20
 
      * - Strategy
-         - Example
-         - Pros
-         - Cons
+       - Example
+       - Pros
+       - Cons
      * - URI Versioning
-         - ``/api/v1/products``
-         - Simple and explicit
-         - URL can become noisy over time
+       - ``/api/v1/products``
+       - Simple and explicit
+       - URL can become noisy over time
      * - Query Parameter Versioning
-         - ``/api/products?version=1``
-         - Easy to implement
-         - Less common in public APIs
+       - ``/api/products?version=1``
+       - Easy to implement
+       - Less common in public APIs
      * - Header Versioning
-         - ``Accept: application/vnd.company.v1+json``
-         - Clean URLs
-         - Harder to test manually
+       - ``Accept: application/vnd.company.v1+json``
+       - Clean URLs
+       - Harder to test manually
      * - Content-Negotiation Versioning
-         - ``Content-Type: application/vnd.company.v2+json``
-         - Flexible for enterprise systems
-         - More complex to implement
+       - ``Content-Type: application/vnd.company.v2+json``
+       - Flexible for enterprise systems
+       - More complex to implement
 
 Common example:
 
-.. code-block:: http
+.. code-block:: text
      :linenos:
 
      /api/v1/products
@@ -334,14 +399,14 @@ Avoid returning very large result sets in one response.
 
 Offset-based pagination:
 
-.. code-block:: http
+.. code-block:: text
      :linenos:
 
      GET /products?page=1&limit=20
 
 Cursor-based pagination (preferred for large datasets):
 
-.. code-block:: http
+.. code-block:: text
      :linenos:
 
      GET /products?cursor=abc123&limit=20
@@ -383,10 +448,23 @@ Authentication and Security
 Minimum baseline:
 
 - Use HTTPS to protect data in transit.
+- Support appropriate authentication schemes such as API keys, Basic
+  Authentication, Bearer tokens, OAuth 2.0, OpenID Connect, or HMAC signatures.
 - Use JWT for stateless authentication where appropriate.
 - Use OAuth 2.0 for third-party integrations.
 - Apply rate limiting to prevent abuse.
+- Apply throttling for burst control and quota management.
+- Use access control with roles and permissions.
+- Restrict high-risk APIs with allowlists when appropriate.
+- Protect browser-facing state-changing endpoints from CSRF.
 - Validate and sanitize input to reduce injection and parsing risks.
+
+JWT
+^^^
+
+JSON Web Token is an open standard for sharing security claims between a client
+and a server. A JWT contains encoded JSON claims and is often used for stateless
+authentication.
 
 
 API Caching
@@ -443,3 +521,14 @@ If you cannot measure an API, you cannot operate it reliably.
 - Scrape metrics into Prometheus and visualize them in Grafana.
 - Add distributed tracing with OpenTelemetry and Jaeger when requests cross services.
 
+
+API Tools and Frameworks
+------------------------
+
+- Postman
+- Insomnia
+- Swagger / OpenAPI
+- Apigee
+- AWS API Gateway
+- Express.js
+- RAML
