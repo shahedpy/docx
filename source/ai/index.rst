@@ -21,3 +21,4 @@ Planned coverage includes:
     :caption: AI Topics
     
     vector_database
+    ollama
