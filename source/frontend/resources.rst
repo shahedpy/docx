@@ -254,3 +254,11 @@ Learning & Tutorials
 * `The Futur <https://thefutur.com/>`_
 * `Adobe Creative Cloud Tutorials <https://helpx.adobe.com/creative-cloud/tutorials-explore.html>`_
 * `DesignCourse <https://www.designcourse.com/>`_
+
+Background
+----------
+* `Background Supply <https://www.background.supply/>`_
+* `Backgrounds Supply <https://www.backgrounds.supply/>`_
+* `Gradientora <https://gradientora.com/>`_
+* `Grainient <https://grainient.supply/>`_
+* `Gradients FM <https://www.gradients.fm/>`_
