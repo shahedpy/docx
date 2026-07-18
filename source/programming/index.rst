@@ -6,4 +6,5 @@ Programming Fundamentals
    :caption: Programming Languages
 
    fundamentals
+   engineering_concepts
    python

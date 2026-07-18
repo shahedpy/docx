@@ -173,6 +173,13 @@ WebSocket APIs
 
 Keep a persistent two-way connection open for real-time communication.
 
+Webhooks
+~~~~~~~~
+
+Automatically send data from one system to another when an event occurs.
+Webhooks are commonly used for payment confirmations, repository events,
+delivery updates, and notifications from third-party services.
+
 OpenAPI
 ~~~~~~~
 

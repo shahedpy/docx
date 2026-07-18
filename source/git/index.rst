@@ -148,6 +148,21 @@ Branching Workflow
 - Merge branch into current: `git merge feature/my-feature`
 - Rebase: `git rebase main` (use with care)
 
+Git Rebase
+----------
+
+Git rebase moves or replays commits onto a new base commit. It is often used to
+update a feature branch with the latest changes from ``main`` while keeping a
+linear history.
+
+.. code-block:: bash
+
+    git checkout feature/my-feature
+    git fetch origin
+    git rebase origin/main
+
+Use rebase carefully on shared branches because it rewrites commit history.
+
 Remote basics
 -------------
 

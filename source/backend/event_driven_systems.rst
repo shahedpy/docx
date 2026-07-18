@@ -1,0 +1,68 @@
+Event-Driven Systems
+====================
+
+Event-driven systems communicate through events, queues, and background
+workers instead of doing every task directly inside the request path.
+
+Queue
+-----
+
+A queue stores tasks or messages to be processed asynchronously.
+
+Queues are useful for work that is slow, retryable, or not required before the
+user receives a response.
+
+Examples:
+
+- Sending email.
+- Processing uploaded files.
+- Charging invoices.
+- Generating reports.
+
+Pub/Sub
+-------
+
+Pub/sub lets publishers send messages to topics while subscribers receive
+messages from the topics they care about.
+
+Unlike a simple queue, pub/sub is often used when one event should notify many
+independent consumers.
+
+Event
+-----
+
+An event represents something that happened in the system.
+
+Examples:
+
+- ``UserSignedUp``
+- ``PaymentSucceeded``
+- ``OrderShipped``
+- ``PasswordResetRequested``
+
+Events should describe facts that already happened, not commands asking
+something to happen.
+
+Worker
+------
+
+A worker processes background jobs from a queue or event stream.
+
+Workers usually run outside the web request process so slow jobs do not block
+users. They should be retry-safe because background jobs can fail halfway
+through and run again.
+
+Cron Job
+--------
+
+A cron job runs scheduled tasks automatically.
+
+Typical uses:
+
+- Nightly cleanup.
+- Periodic billing.
+- Sending reminders.
+- Syncing external data.
+- Refreshing materialized reports.
+
+Cron jobs are time-based. Queues and event streams are activity-based.

@@ -14,6 +14,7 @@ and global delivery through CDNs.
    dns
    tcp_ip
    http
+   load_balancing
    quick_reference
    server_request_lifecycle
    cdn

@@ -20,5 +20,6 @@ Planned coverage includes:
     :maxdepth: 2
     :caption: AI Topics
     
+    ai_engineering_concepts
     vector_database
     ollama

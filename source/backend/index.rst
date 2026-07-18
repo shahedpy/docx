@@ -42,6 +42,10 @@ Roadmap
 
    overview
    database
+   caching
+   system_design
+   event_driven_systems
+   architecture_patterns
    postgres
    django
    api

@@ -29,6 +29,52 @@ Foreign Key
      FOREIGN KEY (customer_id) REFERENCES Customers(id)
    );
 
+Index
+~~~~~
+
+An index speeds up database queries by giving the database a faster lookup path
+for selected columns.
+
+.. code:: sql
+
+   CREATE INDEX idx_customers_name
+   ON Customers (name);
+
+Indexes improve read performance, but they add storage cost and make writes a
+little slower because the index must also be updated.
+
+Transaction
+~~~~~~~~~~~
+
+A transaction groups database operations so they either all succeed or all fail.
+
+.. code:: sql
+
+   START TRANSACTION;
+
+   UPDATE accounts
+   SET balance = balance - 100
+   WHERE id = 1;
+
+   UPDATE accounts
+   SET balance = balance + 100
+   WHERE id = 2;
+
+   COMMIT;
+
+If one step fails, the transaction can be rolled back so the database does not
+keep partial changes.
+
+ACID
+~~~~
+
+ACID describes the reliability guarantees expected from database transactions.
+
+- **Atomicity** - All operations in a transaction succeed, or none are kept.
+- **Consistency** - Data moves from one valid state to another valid state.
+- **Isolation** - Concurrent transactions do not corrupt each other's results.
+- **Durability** - Committed data survives crashes and restarts.
+
 Constraint
 ----------
 
