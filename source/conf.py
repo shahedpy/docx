@@ -17,7 +17,7 @@ release = '1.0'
 extensions = []
 
 templates_path = ['_templates']
-exclude_patterns = []
+exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store', '**/.DS_Store']
 
 
 # -- Options for HTML output -------------------------------------------------

@@ -1,6 +1,8 @@
 pagination
 ==========
 
+Full pagination component:
+
 .. code:: text
 
    {% load humanize %}
@@ -143,3 +145,11 @@ pagination
    }
    </style>
    {% endif %}
+
+Serial Number Snippet
+---------------------
+
+Use this helper when displaying table serial numbers across paginated results.
+
+.. literalinclude:: templates/serial_number_with_pagination.html
+   :language: django

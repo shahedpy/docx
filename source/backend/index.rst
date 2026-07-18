@@ -47,8 +47,9 @@ Roadmap
    event_driven_systems
    architecture_patterns
    postgres
-   django
+   django/index
    api
+   query_filters
    rest_api_design_patterns
    shipping_checklist
    drf
@@ -60,6 +61,6 @@ Related Guides
 - :doc:`SQL <../sql/index>`
 - :doc:`PostgreSQL <../postgres/index>`
 - :doc:`Authentication <../authentication/index>`
-- :doc:`Django <../django/index>`
+- :doc:`Django <django/index>`
 - :doc:`FastAPI <../fastapi/index>`
-- :doc:`Django Query Filters <../filter>`
+- :doc:`Django Query Filters <query_filters>`

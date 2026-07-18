@@ -1,5 +1,5 @@
-Django
-======
+Django Quick Start
+==================
 
 Overview
 --------

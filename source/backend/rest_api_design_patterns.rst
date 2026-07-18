@@ -105,7 +105,12 @@ Recommended Response:
 .. code-block:: json
 
    {
-     "data": [...],
+     "data": [
+       {
+         "id": 1,
+         "name": "Example"
+       }
+     ],
      "totalCount": 500,
      "nextCursor": "xyz",
      "hasMore": true
@@ -215,8 +220,12 @@ Example:
 
    {
      "success": true,
-     "data": {...},
-     "metadata": {...}
+     "data": {
+       "id": 1
+     },
+     "metadata": {
+       "requestId": "abc123"
+     }
    }
 
 Benefits:

@@ -1,5 +1,8 @@
-Filter
-======
+Django Query Filters
+====================
+
+Example of combining request context, user context, and ``Q`` objects to build
+a constrained Django queryset.
 
 .. code:: python
 

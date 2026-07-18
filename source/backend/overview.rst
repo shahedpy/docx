@@ -20,7 +20,7 @@
 Python Frameworks
 ~~~~~~~~~~~~~~~~~
 
-- `Django <django/>`__ - Full-featured web framework with ORM, admin,
+- :doc:`Django <django/index>` - Full-featured web framework with ORM, admin,
   and templating
 
   - Models, views, templates, REST APIs

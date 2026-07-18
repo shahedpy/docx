@@ -7,13 +7,19 @@ infrastructure, data, and practical engineering workflows.
 Use this page as the main map. Start with the broad topic area, then drill into
 the pages listed in each section.
 
+Project
+-------
+
+.. toctree::
+   :maxdepth: 1
+   :caption: Project
+
 Core Learning
 -------------
 
 .. toctree::
    :maxdepth: 2
    :caption: Core Learning
-
 
    programming/index
    dsa/index
@@ -28,10 +34,17 @@ Web Development
 
    frontend/index
    backend/index
-   django/index
    fastapi/index
    authentication/index
-   filter
+
+Tools
+-----
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Tools
+
+   tools/index
 
 Data
 ----

@@ -1,7 +1,7 @@
-django
+Django
 ======
 
-What is django?
+What is Django?
 ---------------
 
 | Django is a high-level Python web framework that promotes swift
@@ -132,6 +132,7 @@ Tools
    :maxdepth: 2
    :caption: Django Topics
 
+   quick_start
    admin
    admin_form
    clear_logs
@@ -149,6 +150,7 @@ Tools
    pdf
    pwa
    roadmap/index
+   rest_framework/index
    sso/index
    standard/index
    survey_model

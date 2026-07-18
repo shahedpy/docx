@@ -4,6 +4,11 @@ Implementing Multilanguage Support in a Django Application
 This guide will help you add multilingual support to your Django project
 using the built-in gettext module.
 
+Example Project Archive
+-----------------------
+
+- :download:`Download the example project archive <assets/project.zip>`
+
 Install gettext
 ---------------
 
