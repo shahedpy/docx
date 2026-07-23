@@ -11,6 +11,11 @@ A load balancer distributes incoming traffic across multiple backend servers.
 This improves reliability because one unhealthy or overloaded server does not
 have to handle every request.
 
+The load balancer is the entry point for a pool of application servers. It
+usually performs health checks, removes failing instances from rotation, and
+forwards each request to a healthy instance. The application can then scale
+horizontally by adding more instances behind the balancer.
+
 Common responsibilities:
 
 - Spread requests across app instances.
@@ -24,6 +29,10 @@ Common balancing strategies:
 - **Least connections** sends traffic to the server with the fewest active
   connections.
 - **Weighted routing** sends more traffic to larger or healthier servers.
+
+Load balancing works best when application instances are stateless. Shared
+sessions, uploaded files, and other state should be stored in a shared system
+or the routing strategy must deliberately account for that state.
 
 Reverse Proxy
 -------------

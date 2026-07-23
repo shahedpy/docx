@@ -3,6 +3,12 @@ CDNs: Why the Internet Feels Fast
 
 A CDN (Content Delivery Network) is a distributed network of edge servers that cache and serve content close to users.
 
+CDNs are especially useful for static content such as images, videos, CSS,
+JavaScript, fonts, and downloadable files. They reduce the distance between a
+user and the serving location, which lowers latency and reduces work for the
+origin server. Dynamic requests may also be routed through a CDN, but caching
+them requires careful cache-control and privacy rules.
+
 How CDN delivery works
 ----------------------
 
@@ -17,6 +23,7 @@ Benefits
 - Lower latency by reducing geographic distance.
 - Better availability during traffic spikes.
 - Additional resilience against some volumetric attacks.
+- Reduced bandwidth and request load at the origin server.
 
 Example
 -------

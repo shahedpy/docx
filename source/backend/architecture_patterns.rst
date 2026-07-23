@@ -14,6 +14,13 @@ Benefits include independent scaling, smaller ownership boundaries, and easier
 technology specialization. Costs include network complexity, distributed
 debugging, and harder data consistency.
 
+Compared with a monolith, microservices usually mean multiple codebases or
+deployable services, each responsible for a focused capability. This can make
+it possible to scale or deploy one capability independently, but it also adds
+service discovery, observability, deployment, and data-ownership work. Use
+microservices when independent boundaries provide a clear benefit; do not
+split a system into services only because the system is growing.
+
 Monolith
 --------
 
@@ -46,6 +53,18 @@ A circuit breaker prevents repeated failures from cascading through a system.
 When an upstream service fails repeatedly, the circuit opens and new calls fail
 fast or use fallback behavior. After a cooldown, the system tries a limited
 number of calls again before fully closing the circuit.
+
+The usual states are:
+
+- **Closed** — requests flow normally while failures are monitored.
+- **Open** — requests are blocked or fail fast after the failure threshold is
+  reached.
+- **Half-open** — a small number of test requests are allowed after a delay;
+  success closes the circuit and failure opens it again.
+
+Circuit breakers reduce pressure on an unhealthy dependency and help prevent
+cascading failures. They should be combined with timeouts, bounded retries,
+fallbacks, and useful metrics.
 
 Idempotency
 -----------

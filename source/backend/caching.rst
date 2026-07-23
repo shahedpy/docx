@@ -32,6 +32,21 @@ Common approaches:
 - **Versioned keys** create new keys when the data shape or source version
   changes.
 
+Cache-Aside Flow
+----------------
+
+The cache-aside pattern is a common way to read data:
+
+1. The application checks the cache.
+2. On a cache hit, it returns the cached value.
+3. On a cache miss, it reads from the database or another source of truth.
+4. It stores the result in the cache and returns it to the caller.
+
+Caching reduces latency and database load, but cached data can become stale.
+Choose an expiration and invalidation strategy that matches the freshness
+requirements of the feature. Protect against stampedes when many requests can
+miss the same key at once.
+
 Redis
 -----
 

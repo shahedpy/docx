@@ -4,6 +4,43 @@ System Design Concepts
 System design focuses on shaping software so it can handle real traffic,
 failure, growth, and operational constraints.
 
+What Is System Design?
+----------------------
+
+System design is the process of deciding how an application is split into
+components, how those components communicate, and how the system behaves as
+usage and failure conditions change. It is broader than writing individual
+features: it considers scalability, reliability, performance, maintainability,
+and the operational cost of running the system.
+
+Client–Server Model
+-------------------
+
+Most web applications use a client–server model:
+
+1. A client, such as a browser or mobile application, sends a request.
+2. The request travels across the network to a server.
+3. The server validates and processes the request, possibly using a cache,
+   database, or another service.
+4. The server returns a response to the client.
+
+Keeping this boundary clear lets clients focus on presentation and interaction
+while servers own business rules, data access, and shared resources. A reverse
+proxy or load balancer may sit between the client and the application servers.
+
+Core Design Goals
+-----------------
+
+Useful system designs balance several goals:
+
+- **Scalability** — handle more users or work by adding resources.
+- **Reliability** — continue working correctly when components fail.
+- **Performance** — respond within an acceptable latency budget.
+- **Maintainability** — remain understandable and changeable as the system
+  grows.
+- **Efficiency** — use compute, storage, network, and operational resources
+  responsibly.
+
 Horizontal Scaling
 ------------------
 

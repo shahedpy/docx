@@ -9,6 +9,12 @@ Queue
 
 A queue stores tasks or messages to be processed asynchronously.
 
+In a typical queue flow, a producer sends a message to the queue and a
+consumer or worker receives and processes it later. The producer and consumer
+do not need to be online at the same time, so a temporary outage or traffic
+spike does not necessarily lose the work. The queue should define delivery,
+acknowledgement, retry, and dead-letter behavior explicitly.
+
 Queues are useful for work that is slow, retryable, or not required before the
 user receives a response.
 
@@ -51,6 +57,12 @@ A worker processes background jobs from a queue or event stream.
 Workers usually run outside the web request process so slow jobs do not block
 users. They should be retry-safe because background jobs can fail halfway
 through and run again.
+
+Queues are useful for email notifications, payment processing, order
+fulfillment, image processing, and other work that does not need to complete
+before the initial response. They improve decoupling and burst handling, but
+they also introduce eventual consistency and operational concerns such as
+duplicate delivery and poison messages.
 
 Cron Job
 --------
