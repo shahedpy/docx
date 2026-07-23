@@ -209,7 +209,49 @@ Best Practices:
 * Always verify authorization after authentication.
 * Prevent users from accessing resources they do not own.
 
-10. Wrap Responses in an Envelope
+10. Validate All Input at the API Boundary
+-------------------------------------------
+
+Never trust values received from a client. Validate input before applying
+business logic or writing to a database.
+
+Validate at least:
+
+* Required fields.
+* Data types and allowed values.
+* Email, URL, phone-number, and other format constraints.
+* Minimum and maximum lengths or numeric ranges.
+* Business rules, such as whether a requested transition is allowed.
+
+Return a structured client error that identifies the invalid fields without
+revealing internal implementation details.
+
+.. code-block:: json
+
+   {
+     "status": "error",
+     "code": "VALIDATION_ERROR",
+     "message": "The request contains invalid fields.",
+     "fields": {
+       "email": "Enter a valid email address.",
+       "age": "Age must be greater than 0."
+     }
+   }
+
+11. Secure the API
+------------------
+
+Protect data in transit and limit access to sensitive operations.
+
+* Use HTTPS for every environment that handles real data.
+* Choose an authentication scheme appropriate to the client, such as API
+  keys, bearer tokens, OAuth 2.0, or OpenID Connect.
+* Apply authorization checks after authentication, including object-level
+  access checks.
+* Rate-limit public and high-cost endpoints.
+* Avoid returning secrets or unnecessary internal fields in responses.
+
+12. Wrap Responses in an Envelope
 ---------------------------------
 
 Use a consistent outer response structure across the API.
@@ -235,6 +277,21 @@ Benefits:
 * Cleaner pagination and metadata handling.
 * Reduced debugging effort.
 
+13. Provide Clear API Documentation
+-----------------------------------
+
+Document each endpoint so consumers can understand and test the API without
+reading its implementation. Include:
+
+* The endpoint and supported HTTP methods.
+* Authentication requirements.
+* Parameters, request-body fields, and validation rules.
+* Successful and failed response examples.
+* Status codes and pagination or rate-limit behavior.
+
+OpenAPI/Swagger specifications can generate interactive documentation,
+client libraries, and contract tests from the same API description.
+
 Summary
 -------
 
@@ -244,6 +301,7 @@ Follow these principles to build APIs that are:
 * Predictable
 * Scalable
 * Secure
+* Well documented
 * Easy to maintain
 
 Well-designed APIs reduce integration friction and provide a better developer experience for everyone.
