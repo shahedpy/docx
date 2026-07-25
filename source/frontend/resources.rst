@@ -149,6 +149,7 @@ Icons
 * `Iconscout <https://iconscout.com/>`_
 * `Feather Icons <https://feathericons.com/>`_
 * `Material Design Icons <https://fonts.google.com/icons>`_
+* `SVG Repo <https://www.svgrepo.com/>`_ - Free SVG icons and vectors for web and app projects.
 
 Typography
 ----------
@@ -187,7 +188,8 @@ Colors
 
 * `Muzli Colors <https://colors.muz.li/>`_
 * `Khroma <https://www.khroma.co/>`_
-* `Coolors <https://coolors.co/>`_
+* `Coolors <https://coolors.co/>`_ - A fast color palette generator with explore and export options.
+* `Happy Hues <https://www.happyhues.co/>`_ - Color palettes shown in real UI examples.
 * `Color Hunt <https://colorhunt.co/>`_
 * `Adobe Color <https://color.adobe.com/>`_
 
@@ -262,3 +264,4 @@ Background
 * `Gradientora <https://gradientora.com/>`_
 * `Grainient <https://grainient.supply/>`_
 * `Gradients FM <https://www.gradients.fm/>`_
+* `Pattern Monster <https://pattern.monster/>`_ - A repeatable SVG pattern generator.
