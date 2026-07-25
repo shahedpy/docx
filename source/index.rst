@@ -59,12 +59,12 @@ AI And Practice
    ai/index
    ideas/index
 
-Reference
----------
+Tools
+-----
 
 .. toctree::
    :maxdepth: 2
-   :caption: Reference
+   :caption: Tools
 
    git/index
    tools/index
