@@ -3,125 +3,31 @@ name: Documentation Quality Check
 on:
   pull_request:
     branches:
-      - release
+      - main
   push:
     branches:
-      - release
+      - main
+
+permissions:
+  contents: read
 
 jobs:
-  quality-check:
+  validate:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    
-    steps:
-    - uses: actions/checkout@v4
-    
-    - name: Set up Python
-      uses: actions/setup-python@v4
-      with:
-        python-version: '3.9'
-    
-    - name: Make scripts executable
-      run: chmod +x scripts/*.py
-    
-    - name: Check documentation quality
-      run: python scripts/check_quality.py --verbose
-    
-    - name: Generate table of contents
-      run: python scripts/generate_toc.py --check-links
-        
-  lint-markdown:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    
-    steps:
-    - uses: actions/checkout@v4
-    
-    - name: Lint markdown files
-      uses: articulate/actions-markdownlint@v1
-      with:
-        config: .markdownlint.json
-        files: '**/*.md'
-        ignore: 'node_modules'
 
-  link-check:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        folder: [
-          'backend',
-          'frontend', 
-          'devops',
-          'computer-science',
-          'data-analysis',
-          'ai',
-          'networking',
-          'professional',
-          'programming',
-          'scripts',
-          'sip',
-          'systems',
-          'tools',
-          '.'
-        ]
-        include:
-          - folder: 'resources'
-            special: true
-    
     steps:
-    - uses: actions/checkout@v4
-      with:
-        fetch-depth: 0
-    
-    - name: Check for modified files only (PR)
-      if: github.event_name == 'pull_request'
-      uses: gaurav-nelson/github-action-markdown-link-check@v1
-      with:
-        use-quiet-mode: 'yes'
-        use-verbose-mode: 'no'
-        config-file: '.github/markdown-link-check-config.json'
-        check-modified-files-only: 'yes'
-        base-branch: 'release'
-        
-    - name: Check all files by folder (Push to release)
-      if: github.event_name == 'push' && matrix.folder != '.' && !matrix.special
-      uses: gaurav-nelson/github-action-markdown-link-check@v1
-      with:
-        use-quiet-mode: 'yes'
-        use-verbose-mode: 'no'
-        config-file: '.github/markdown-link-check-config.json'
-        folder-path: ${{ matrix.folder }}
-        max-depth: 2
+      - name: Checkout
+        uses: actions/checkout@v4
 
-    - name: Check resources folder with timeout handling (Push to release)
-      if: github.event_name == 'push' && matrix.special
-      timeout-minutes: 25
-      continue-on-error: true
-      uses: gaurav-nelson/github-action-markdown-link-check@v1
-      with:
-        use-quiet-mode: 'yes'
-        use-verbose-mode: 'no'
-        config-file: '.github/markdown-link-check-config.json'
-        folder-path: 'resources'
-        max-depth: 2
-        file-extension: '.md'
-        
-    - name: Check resources folder excluding bangla (fallback if timeout)
-      if: github.event_name == 'push' && matrix.special && failure()
-      uses: gaurav-nelson/github-action-markdown-link-check@v1
-      with:
-        use-quiet-mode: 'no'
-        use-verbose-mode: 'yes'
-        config-file: '.github/markdown-link-check-config.json'
-        file-path: 'resources/README.md,resources/tips/README.md,resources/templates/README_template.md,resources/abbreviations/README.md,resources/troubleshooting/bugs/annex.md'
-        
-    - name: Check root files (Push to release)
-      if: github.event_name == 'push' && matrix.folder == '.'
-      uses: gaurav-nelson/github-action-markdown-link-check@v1
-      with:
-        use-quiet-mode: 'yes'
-        use-verbose-mode: 'no'
-        config-file: '.github/markdown-link-check-config.json'
-        file-path: './README.md,./PROJECT_STRUCTURE.md,'
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Validate documentation
+        run: bash dev.sh validate

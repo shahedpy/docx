@@ -8,6 +8,8 @@ This section provides practical references for building, integrating, and mainta
 production-oriented backend systems.
 
 Roadmap
+-------
+
 1. Terminal Basics
 2. How the Internet Works
 3. HTTP/HTTPS
@@ -46,14 +48,12 @@ Roadmap
    system_design
    event_driven_systems
    architecture_patterns
-   postgres
    django/index
    api
    query_filters
    rest_api_design_patterns
    shipping_checklist
-   drf
-   question
+   interview_questions
 
 Related Guides
 --------------

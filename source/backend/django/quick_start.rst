@@ -13,8 +13,8 @@ Quick Start
 
 .. code-block:: bash
 
-    mkdir <project_name>
-    cd <project_name>
+    mkdir PROJECT_NAME
+    cd PROJECT_NAME
     python3 -m venv venv
     source venv/bin/activate
     pip install --upgrade pip

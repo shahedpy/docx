@@ -41,5 +41,5 @@ html_theme_options = {
 }
 
 # GitHub Pages configuration
-html_baseurl = 'https://shahedpy.github.io/docx/'
+html_baseurl = 'https://docx.shahedpy.me/'
 html_extra_path = ['_static/.nojekyll']

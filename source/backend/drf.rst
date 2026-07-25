@@ -1,15 +1,8 @@
-===========================
-Django REST Framework (DRF)
-===========================
+:orphan:
 
-Model
-=====
+Django REST Framework
+=====================
 
-Serializer
-==========
+The Django REST Framework notes have moved into the canonical Django section.
 
-View
-====
-
-URL
-====
+See :doc:`django/rest_framework/index`.

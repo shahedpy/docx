@@ -18,7 +18,6 @@ continuous integration and delivery, orchestration, and monitoring.
     ubuntu
     aws/index
     server_health_checks
-    tunneling
     docker
     development_workflow
     sftp

@@ -49,11 +49,20 @@ To unlock a user account:
 
 To delete a user account:
 
+.. warning::
+
+    Confirm the username before continuing. Removing an account can prevent
+    access to files and services that still depend on its numeric user ID.
+
 .. code-block:: bash
 
-	sudo userdel username
+    sudo userdel username
 
 To remove a user's mail spool (if it exists):
+
+.. warning::
+
+    This permanently deletes the selected user's local mail spool.
 
 .. code-block:: bash
 

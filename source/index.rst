@@ -4,15 +4,8 @@ DOCX
 DOCX is a technical knowledge base for programming, web development,
 infrastructure, data, and practical engineering workflows.
 
-Use this page as the main map. Start with the broad topic area, then drill into
-the pages listed in each section.
-
-Project
--------
-
-.. toctree::
-   :maxdepth: 1
-   :caption: Project
+Use this page as the main map. Choose a broad topic area, then use its section
+landing page to find a focused guide.
 
 Core Learning
 -------------
@@ -23,28 +16,18 @@ Core Learning
 
    programming/index
    dsa/index
-   git/index
 
-Web Development
----------------
+Application Development
+-----------------------
 
 .. toctree::
    :maxdepth: 2
-   :caption: Web Development
+   :caption: Application Development
 
    frontend/index
    backend/index
    fastapi/index
    authentication/index
-
-Tools
------
-
-.. toctree::
-   :maxdepth: 2
-   :caption: Tools
-
-   tools/index
 
 Data
 ----
@@ -66,15 +49,25 @@ Infrastructure
    networking/index
    devops/index
 
-AI, Ideas, And Resources
-------------------------
+AI And Practice
+---------------
 
 .. toctree::
    :maxdepth: 2
-   :caption: AI, Ideas, And Resources
+   :caption: AI And Practice
 
    ai/index
    ideas/index
+
+Reference
+---------
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Reference
+
+   git/index
+   tools/index
    resources/index
 
 Project Goals
@@ -84,7 +77,7 @@ Project Goals
 - Keep content organized and easy to navigate
 - Support learners from foundational to intermediate levels
 - Provide a consistent documentation pattern across domains
-- Favor `source/*.rst` over legacy Markdown files for new content
+- Keep canonical content under ``source/``
 
 Release
 -------

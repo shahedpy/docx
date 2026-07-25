@@ -14,11 +14,21 @@ List buckets:
 
 Delete an object from a bucket:
 
+.. warning::
+
+    Verify the bucket and object key before continuing. This removes the
+    current object from the bucket.
+
 .. code-block:: bash
 
     aws s3 rm s3://my-bucket/my-object
 
 Delete a directory from a bucket:
+
+.. warning::
+
+    ``--recursive`` removes every matching object under the prefix. List the
+    prefix first and confirm that it does not contain data that must be kept.
 
 .. code-block:: bash
 
@@ -46,8 +56,12 @@ Sync a local directory to a bucket:
 
 Delete a bucket:
 
+.. warning::
+
+    The ``--force`` option removes all objects before deleting the bucket.
+    Confirm the bucket name and retention requirements before using it.
+
 .. code-block:: bash
 
     aws s3 rb s3://my-bucket
     # --force flag to delete all objects in the bucket before deleting the bucket
-

@@ -65,7 +65,7 @@ Run a speed test against a specific server.
 
 .. code-block:: bash
 
-	speedtest -s <SERVER_ID>
+	speedtest -s SERVER_ID
 
 List nearby and available Speedtest servers.
 

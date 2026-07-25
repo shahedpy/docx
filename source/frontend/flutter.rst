@@ -32,13 +32,13 @@ Dependencies
    flutter pub get
    flutter pub upgrade
    flutter pub outdated
-   flutter pub add <package>
-   flutter pub add --dev <package> # Add a package to your `dev_dependencies`:
-   flutter pub remove <package>
+   flutter pub add PACKAGE_NAME
+   flutter pub add --dev PACKAGE_NAME # Add a package to your `dev_dependencies`:
+   flutter pub remove PACKAGE_NAME
    flutter pub cache repair
    flutter pub cache clear
-   flutter pub cache add <package>
-   flutter pub cache remove <package>
+   flutter pub cache add PACKAGE_NAME
+   flutter pub cache remove PACKAGE_NAME
    flutter pub cache list
    
 Hot Reload & Restart

@@ -1,5 +1,0 @@
-- Python program & Web Development Foundation (1-6 week)
-- HTML, CSS, JS Basic, SQL (DB) (7-12 week)
-- Backend DJANGO, DJANGO RF, (13-21 week)
-- Frontend (22-29 week)
-- Full Stack (30-31 week)

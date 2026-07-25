@@ -1,178 +1,184 @@
-Postgres
-========
+PostgreSQL Operations
+=====================
 
-Access server’s postgres database
----------------------------------
+Overview
+--------
 
-.. code:: bash
+This page is the canonical reference for routine PostgreSQL connection, role,
+database, permission, backup, and restore tasks.
+
+Replace uppercase example values such as ``DB_NAME`` and ``DB_USER`` before
+running a command. Use a role with only the privileges required for the task.
+
+Connect to PostgreSQL
+---------------------
+
+Open ``psql`` as the local ``postgres`` operating-system user:
+
+.. code-block:: bash
 
    sudo -u postgres psql
 
-.. code:: bash
+Connect over TCP with an explicit role, database, and host:
 
-   psql -U postgres -h localhost
+.. code-block:: bash
 
-Exit
-----
+   psql -U DB_USER -d DB_NAME -h DB_HOST
 
-::
+Inside ``psql``, inspect the current connection or exit:
 
+.. code-block:: psql
+
+   \conninfo
    \q
 
-Login
------
+Manage Roles
+------------
 
-::
+List roles:
 
-   sudo -i -u postgres
+.. code-block:: psql
 
-Change postgres password
-------------------------
+   \du
 
-::
+Create an application login role:
 
-   ALTER USER postgres PASSWORD 'somepassword';
+.. code-block:: sql
 
-Logout
-------
-
-::
-
-   exit
-
-Create Database
----------------
-
-::
-
-   CREATE DATABASE <db_name>;
-
-Database List
--------------
-
-::
-
-   \l
-
-Create Role
------------
-
-::
-
-   CREATE ROLE <role_name> WITH ENCRYPTED PASSWORD '<password>';
-
-Grant
------
-
-::
-
-   GRANT ALL PRIVILEGES ON DATABASE "<database_name>" to <username>;
-
-Change Password
----------------
-
-::
-
-   \password
-
-Login Permission
-----------------
-
-::
-
-   ALTER ROLE "<role_name>" WITH LOGIN;
-
-Different Permisson on db to user
----------------------------------
-
-::
-
-   psql <db_name> -c "GRANT ALL ON ALL TABLES IN SCHEMA public to <user>;"
-
-::
-
-   psql <db_name> -c "GRANT ALL ON ALL SEQUENCES IN SCHEMA public to <user>;"
-
-::
-
-   psql <db_name> -c "GRANT ALL ON ALL FUNCTIONS IN SCHEMA public to <user>;"
+   CREATE ROLE app_user
+   WITH LOGIN PASSWORD 'YOUR_DATABASE_PASSWORD';
 
 .. _change-postgres-password-1:
 
-Change postgres password
-------------------------
+Change a Role Password
+~~~~~~~~~~~~~~~~~~~~~~
 
-.. code:: bash
+Use ``\password`` to avoid placing the new password in shell history or a SQL
+script:
 
-   ALTER USER postgres WITH PASSWORD 'new_password';
+.. code-block:: psql
+
+   \password app_user
+
+Manage Databases
+----------------
 
 .. _create-database-1:
 
-Create database
----------------
+Create a Database
+~~~~~~~~~~~~~~~~~
 
-.. code:: bash
+Create a database owned by the application role:
 
-   CREATE DATABASE [database-name];
+.. code-block:: sql
 
-Delete database
----------------
+   CREATE DATABASE app_database OWNER app_user;
 
-.. code:: bash
+The equivalent command-line workflow is:
 
-   DROP DATABASE [database-name];
+.. code-block:: bash
 
-Quit database
--------------
+   createdb --owner=app_user app_database
 
-.. code:: bash
+List and select databases:
 
-   \q
+.. code-block:: psql
 
-List of database
-----------------
+   \l
+   \c app_database
 
-.. code:: psql
+Delete a Database
+~~~~~~~~~~~~~~~~~
+
+.. warning::
+
+   Deleting a database permanently removes its objects and data. Confirm the
+   target name and verify that a usable backup exists before continuing.
+
+Use the interactive option to require confirmation:
+
+.. code-block:: bash
+
+   dropdb --interactive DB_NAME
+
+Verify that the database is no longer listed:
+
+.. code-block:: psql
 
    \l
 
-Use database
+Manage Permissions
+------------------
+
+Grant the application role access to a database and its ``public`` schema:
+
+.. code-block:: sql
+
+   GRANT CONNECT ON DATABASE app_database TO app_user;
+   GRANT USAGE ON SCHEMA public TO app_user;
+   GRANT SELECT, INSERT, UPDATE, DELETE
+   ON ALL TABLES IN SCHEMA public
+   TO app_user;
+   GRANT USAGE, SELECT, UPDATE
+   ON ALL SEQUENCES IN SCHEMA public
+   TO app_user;
+
+Inspect database and object privileges:
+
+.. code-block:: psql
+
+   \l
+   \dp
+
+Back Up and Restore
+-------------------
+
+Create a plain-text SQL dump:
+
+.. code-block:: bash
+
+   pg_dump -d DB_NAME -f DB_NAME.sql
+
+Create an empty restore target from ``template0``:
+
+.. code-block:: bash
+
+   createdb -T template0 RESTORED_DB_NAME
+
+Restore the dump and stop on the first SQL error:
+
+.. code-block:: bash
+
+   psql -X --set ON_ERROR_STOP=on -d RESTORED_DB_NAME -f DB_NAME.sql
+
+Verification
 ------------
 
-.. code:: psql
+Connect to the restored database and list its tables:
 
-   \c database_name
+.. code-block:: bash
 
-List of table in database
--------------------------
+   psql -d RESTORED_DB_NAME
 
-.. code:: psql
+.. code-block:: psql
 
+   \conninfo
    \dt
 
-All tables in database
-----------------------
+Related Topics
+--------------
 
-.. code:: sql
-
-   SELECT table_name FROM information_schema.tables WHERE table_schema='public'
-
-::
-
-   CREATE USER newuser WITH PASSWORD 'password';
-   CREATE DATABASE newdatabase;
-   ALTER DATABASE newdatabase OWNER TO newuser;
-   GRANT ALL PRIVILEGES ON DATABASE newdatabase TO newuser;
-
-== =============== ====================================
-SL Description     Action
-== =============== ====================================
-01 Remove postgres `View <remove_postgres/index>`__
-== =============== ====================================
+- :doc:`PostGIS <post_gis>`
+- :doc:`Uninstall PostgreSQL on RHEL-family Linux <uninstall_from_rhel>`
+- `Official PostgreSQL client reference
+  <https://www.postgresql.org/docs/current/reference-client.html>`__
+- `Official PostgreSQL backup and restore guide
+  <https://www.postgresql.org/docs/current/backup.html>`__
 
 .. toctree::
    :maxdepth: 2
-   :caption: Postgres Topics
+   :caption: PostgreSQL Topics
+   :hidden:
 
    post_gis
-   remove_postgres/index
+   uninstall_from_rhel

@@ -138,7 +138,7 @@ Tools
    clear_logs
    commands/index
    db_model_functions
-   django_command
+   custom_management_command
    event_model
    gis/index
    grouper

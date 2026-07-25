@@ -238,7 +238,7 @@ Related Guides
 - :doc:`API <api>`
 - :doc:`REST API Design Patterns <rest_api_design_patterns>`
 - :doc:`Database <database>`
-- :doc:`PostgreSQL <postgres>`
+- :doc:`PostgreSQL <../postgres/index>`
 - :doc:`Authentication <../authentication/index>`
 - :doc:`Docker <../devops/docker>`
 - :doc:`Server Health Checks <../devops/server_health_checks>`

@@ -1,56 +1,60 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
-# Repository Organization Validation Script
-# Checks for common organizational issues after reorganization
+set -euo pipefail
 
-echo "🔍 Repository Organization Validation"
-echo "====================================="
+error_count=0
 
-# Check for consistent naming (kebab-case)
-echo ""
-echo "📏 Checking naming conventions..."
-find . -maxdepth 1 -type d ! -name ".*" ! -name "scripts" | while read dir; do
-    dirname=$(basename "$dir")
-    if [[ "$dirname" == *"_"* ]]; then
-        echo "⚠️  Warning: Directory '$dirname' uses underscores (should be kebab-case)"
-    fi
-done
+require_file() {
+    local path="$1"
 
-# Check for README files in main sections
-echo ""
-echo "📚 Checking for README files..."
-main_sections=("tools" "networking" "systems" "resources" "professional" "data-analysis")
-for section in "${main_sections[@]}"; do
-    if [ -d "$section" ]; then
-        if [ -f "$section/README.md" ]; then
-            echo "✅ $section/README.md exists"
-        else
-            echo "❌ Missing $section/README.md"
-        fi
+    if [[ -f "$path" ]]; then
+        printf 'ok  %s\n' "$path"
     else
-        echo "❌ Section '$section' not found"
+        printf 'missing  %s\n' "$path"
+        error_count=$((error_count + 1))
     fi
+}
+
+printf 'Repository structure\n'
+printf '%s\n' '--------------------'
+
+require_file "README.md"
+require_file "source/index.rst"
+require_file "source/conf.py"
+require_file "Makefile"
+require_file "requirements.txt"
+
+canonical_sections=(
+    "ai"
+    "authentication"
+    "backend"
+    "devops"
+    "dsa"
+    "fastapi"
+    "frontend"
+    "git"
+    "ideas"
+    "networking"
+    "postgres"
+    "programming"
+    "resources"
+    "sql"
+    "tools"
+)
+
+for section in "${canonical_sections[@]}"; do
+    require_file "source/$section/index.rst"
 done
 
-# Check for orphaned files (common after reorganization)
-echo ""
-echo "🔍 Checking for potential orphaned content..."
-if [ -d "others" ]; then
-    echo "⚠️  'others/' directory still exists - content may need reorganization"
+rst_count=$(find source -type f -name '*.rst' | wc -l | tr -d ' ')
+source_count=$(find source -type f | wc -l | tr -d ' ')
+
+printf '\nRST documents: %s\n' "$rst_count"
+printf 'Source files: %s\n' "$source_count"
+
+if ((error_count > 0)); then
+    printf '\nOrganization validation failed with %s issue(s).\n' "$error_count"
+    exit 1
 fi
 
-if [ -d "server-side" ]; then
-    echo "⚠️  'server-side/' directory still exists - should be moved to devops/infrastructure/"
-fi
-
-# Count total directories for metrics
-echo ""
-echo "📊 Repository metrics..."
-total_dirs=$(find . -type d ! -path "./.git*" | wc -l)
-readme_count=$(find . -name "README.md" | wc -l)
-echo "📁 Total directories: $total_dirs"
-echo "📄 README files: $readme_count"
-
-echo ""
-echo "✅ Organization validation complete!"
-echo "💡 Run this script periodically to maintain organization standards"
+printf '\nOrganization validation passed.\n'

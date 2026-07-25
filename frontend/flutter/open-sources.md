@@ -1,5 +1,0 @@
-- [BlackHole](https://github.com/VN0/BlackHole)
-- [SkypeClone](https://github.com/ronak99/skype-clone)
-- [Natrium](https://github.com/appditto/natrium_wallet_flutter)
-- [FlutterGram](https://github.com/mdanics/fluttergram)
-- [Fwitter](https://github.com/TheAlphamerc/flutter_twitter_clone)

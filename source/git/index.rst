@@ -44,7 +44,7 @@ Copies an existing remote repository to your local machine.
 
 .. code-block:: bash
 
-    git clone <repo-url>
+    git clone REPOSITORY_URL
 
 **03. git status**
 
@@ -62,7 +62,7 @@ them for the next commit.
 
 .. code-block:: bash
 
-    git add <file>
+    git add FILE_PATH
     git add -A  # stage all changes
 
 **05. git commit**
@@ -81,7 +81,7 @@ like GitHub or GitLab.
 
 .. code-block:: bash
 
-    git push origin <branch>
+    git push origin BRANCH_NAME
 
 **07. git pull**
 
@@ -90,7 +90,7 @@ with your local branch.
 
 .. code-block:: bash
 
-    git pull origin <branch>
+    git pull origin BRANCH_NAME
 
 **08. git branch**
 
@@ -100,8 +100,8 @@ A branch is a pointer to a specific commit.
 .. code-block:: bash
 
     git branch              # list branches
-    git branch <branch>     # create branch
-    git branch -d <branch>  # delete branch
+    git branch BRANCH_NAME     # create branch
+    git branch -d BRANCH_NAME  # delete branch
 
 **09. git checkout**
 
@@ -110,8 +110,8 @@ discarding any uncommitted changes.
 
 .. code-block:: bash
 
-    git checkout <branch>
-    git checkout -b <branch>  # create and switch
+    git checkout BRANCH_NAME
+    git checkout -b BRANCH_NAME  # create and switch
 
 **10. git merge**
 
@@ -120,7 +120,7 @@ commit if there are no conflicts.
 
 .. code-block:: bash
 
-    git merge <branch>
+    git merge BRANCH_NAME
 
 **11. git diff**
 

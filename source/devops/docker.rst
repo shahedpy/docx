@@ -183,6 +183,12 @@ Useful Maintenance Commands
 
 Remove unused containers, networks, images, and build cache:
 
+.. warning::
+
+    Review the objects reported by Docker before confirming. Pruned objects
+    may be required by stopped workloads and are not recoverable through
+    Docker.
+
 .. code-block:: bash
 
     docker system prune
@@ -211,5 +217,4 @@ Prefer pinned image tags instead of ``latest`` for reproducible deployments.
 Run one main process per container when possible.
 
 Store persistent data in volumes instead of inside the container filesystem.
-
 

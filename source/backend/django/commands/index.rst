@@ -1,176 +1,118 @@
-# Django Management Commands Documentation This guide provides an
-overview of commonly used Django management commands, organized by
-functionality. Use these commands to perform administrative tasks such
-as managing users, running migrations, and testing your application.
+Django Management Command Reference
+===================================
 
-1. Authentication and User Management
--------------------------------------
-
-Commands related to user management, including creating superusers and
-changing passwords. - Create Superuser:
-
-.. code:: shell
-
-   python manage.py createsuperuser
-
-- 
-
-  - Creates an admin user with superuser privileges.
-
-- Change User Password:
-
-.. code:: shell
-
-   python manage.py changepassword <username>
-
-- 
-
-  - Prompts to change the password for a specific user.
-
-2. Database Operations
-----------------------
-
-3. Data Import and Export
--------------------------
-
-4. Server and Application Management
-------------------------------------
-
-5. Content Types Management
----------------------------
-
-6. Testing and Debugging
-------------------------
-
-7. Sessions Management
-----------------------
-
-8. Static Files Management
---------------------------
-
-9. Internationalization
------------------------
-
-contenttypes
-------------
-
-::
-
-   remove_stale_contenttypes
-
-django
-------
-
-::
-
-   check
-
-::
-
-   compilemessages
-
-::
-
-   createcachetable
-
-::
-
-   dbshell
-
-::
-
-   diffsettings
-
-::
-
-   python manage.py dumpdata app_name.User --output users.json
-
-::
-
-   flush
-
-::
-
-   inspectdb
-
-::
-
-   python manage.py loaddata users.json
-
-::
-
-   makemessages
-
-::
-
-   makemigrations
-
-::
-
-   migrate
-
-::
-
-   sendtestemail
-
-::
-
-   shell
-
-::
-
-   showmigrations
-
-::
-
-   sqlflush
-
-::
-
-   sqlmigrate
-
-::
-
-   sqlsequencereset
-
-::
-
-   squashmigrations
-
-::
-
-   startapp
-
-::
-
-   startproject
-
-::
-
-   test
-
-::
-
-   testserver
-
-sessions
+Overview
 --------
 
-::
+Run project-aware commands through ``python manage.py`` from the directory
+that contains ``manage.py``.
 
-   clearsessions
+Use ``python manage.py help`` to list installed commands and
+``python manage.py help COMMAND_NAME`` to inspect a command's arguments.
 
-staticfiles
------------
+Users and Authentication
+------------------------
 
-::
+Create an administrative user or change a user's password:
 
-   collectstatic
+.. code-block:: bash
 
-::
+   python manage.py createsuperuser
+   python manage.py changepassword USERNAME
 
-   findstatic
+Project Inspection
+------------------
 
-::
+Check the project, compare active settings with Django defaults, or test email
+delivery:
 
-   runserver
+.. code-block:: bash
+
+   python manage.py check
+   python manage.py diffsettings
+   python manage.py sendtestemail RECIPIENT@example.com
+
+Migrations and Database Operations
+----------------------------------
+
+Create, apply, inspect, and combine migrations:
+
+.. code-block:: bash
+
+   python manage.py makemigrations
+   python manage.py migrate
+   python manage.py showmigrations
+   python manage.py sqlmigrate APP_LABEL MIGRATION_NAME
+   python manage.py squashmigrations APP_LABEL START_MIGRATION END_MIGRATION
+
+Inspect or connect to the configured database:
+
+.. code-block:: bash
+
+   python manage.py inspectdb
+   python manage.py dbshell
+   python manage.py sqlflush
+   python manage.py sqlsequencereset APP_LABEL
+
+.. warning::
+
+   ``flush`` removes all data from the configured database while preserving
+   the schema and migration history. Verify the active settings and database
+   before running it.
+
+.. code-block:: bash
+
+   python manage.py flush
+
+Data Import and Export
+----------------------
+
+Export and restore fixture data:
+
+.. code-block:: bash
+
+   python manage.py dumpdata APP_LABEL.ModelName --output OUTPUT_FILE.json
+   python manage.py loaddata OUTPUT_FILE.json
+
+Development and Testing
+-----------------------
+
+Create projects or applications, open a shell, run the development server, and
+execute tests:
+
+.. code-block:: bash
+
+   django-admin startproject PROJECT_NAME
+   python manage.py startapp APP_NAME
+   python manage.py shell
+   python manage.py runserver
+   python manage.py test
+   python manage.py testserver FIXTURE_NAME
+
+Static Files, Sessions, and Caches
+----------------------------------
+
+.. code-block:: bash
+
+   python manage.py collectstatic
+   python manage.py findstatic STATIC_FILE
+   python manage.py clearsessions
+   python manage.py createcachetable
+
+Content Types and Translations
+------------------------------
+
+Remove stale content types and manage translation message files:
+
+.. code-block:: bash
+
+   python manage.py remove_stale_contenttypes
+   python manage.py makemessages --locale LOCALE_CODE
+   python manage.py compilemessages
+
+Related Topics
+--------------
+
+- :doc:`Create a Custom Django Management Command <../custom_management_command>`
+- `Official django-admin command reference
+  <https://docs.djangoproject.com/en/stable/ref/django-admin/>`__

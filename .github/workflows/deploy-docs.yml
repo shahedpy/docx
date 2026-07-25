@@ -1,9 +1,6 @@
 name: Deploy Sphinx Documentation to GitHub Pages
 
 on:
-  pull_request:
-    branches:
-      - main
   push:
     branches:
       - main
@@ -39,8 +36,7 @@ jobs:
           pip install -r requirements.txt
 
       - name: Build documentation
-        run: |
-          make html
+        run: make html SPHINXOPTS="-W --keep-going"
 
       - name: Setup Pages
         uses: actions/configure-pages@v4

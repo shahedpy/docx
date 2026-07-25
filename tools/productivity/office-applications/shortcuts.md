@@ -1,3 +1,0 @@
-- `Ctrl` + `B` : Bold Text
-- `Ctrl` + `I` : Italic Text
-- `Ctrl` + `U` : Underline Text
