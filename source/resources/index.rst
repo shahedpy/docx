@@ -1,6 +1,21 @@
 Tools & Resources
 =================
 
+This section is the canonical directory for public development resources,
+learning references, AI tools, web utilities, and public datasets. The
+frontend section keeps the related visual design directory; see
+:doc:`Frontend Design Resources <../frontend/resources>`.
+
+.. toctree::
+   :maxdepth: 1
+   :caption: Resource Directories
+
+   development
+   ai
+   learning
+   utilities
+   public-data
+
 Coding Websites
 ---------------
 
@@ -40,12 +55,9 @@ Underrated Websites
 - `Uiverse <https://uiverse.io/>`__
 - `Goal Kicker <https://goalkicker.com/>`__
 - `Easing Wizard <https://easingwizard.com/>`__
-- `QuickRef <https://quickref.me/>`__
 - `CSS Loaders <https://css-loaders.com/>`__
 - `Smol CSS <https://smolcss.dev/>`__
-- `Learn Anything <https://learn-anything.xyz/>`__
 - `HTML Rev <https://htmlrev.com/>`__
-- `SVG Repo <https://www.svgrepo.com/>`__
 
 Underrated GitHub Repos for Developers
 --------------------------------------

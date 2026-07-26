@@ -1,0 +1,152 @@
+.. _web-utilities-resources:
+
+Web Utilities and Productivity Tools
+====================================
+
+Public browser-based utilities and productivity services for common development, documentation, design, and file-processing tasks.
+
+Developer utilities
+-------------------
+
+* `AppsGeyser: Free App Maker | Create an App Without Code <https://appsgeyser.com/>`__
+* `Code to go <https://codetogo.io/>`__
+* `Free PHP Projects & Ideas with Source Codes for Students | mayurik <https://mayurik.com/>`__
+* `invoice-generator · GitHub Topics <https://github.com/topics/invoice-generator?l=python>`__
+* `Locofy.ai - ship your products 5-10x faster — with low code <https://www.locofy.ai/>`__
+* `Rishabhsaini0204/Invoice_Generator_In_Django_With_Source_Code-Free <https://github.com/Rishabhsaini0204/Invoice_Generator_In_Django_With_Source_Code-Free>`__
+
+Documentation tools
+-------------------
+
+* `Create and publish online user manuals » Manula.com <https://www.manula.com/>`__
+* `Create Online User Manuals <https://www.paperturn.com/create-online-user-guides>`__
+* `Create product guides, user manuals, and step-by-step instructions <https://objects.to/>`__
+* `Create User Manual Online | Docsie <https://www.docsie.io/try_docsie/ga/create_user_manual>`__
+* `Digital Guide Maker. Make a Manual Online. Try for free. - Flipsnack <https://www.flipsnack.com/digital-guide>`__
+* `Dokit - Create better User Guides, Manuals & Work Instructions <https://dokit.io/>`__
+* `Online Manual Creator <https://www.paperturn.com/online-manual-creator>`__
+
+Data and format tools
+---------------------
+
+* `Best JSON Formatter and JSON Validator: Online JSON Formatter <https://jsonformatter.org/>`__
+* `JSON to Table Converter - Convert Complex JSON to HTML Table Online | Free Tool <https://jsontotable.org/>`__
+
+Image and media tools
+---------------------
+
+* `Clippa - Online Video Editor <https://editor.gemoo.com/edit>`__
+* `Free AI Photo Editor – Edit Photos Online, No Sign-Up <https://ezremove.ai/ai-photo-editor>`__
+* `Image Edit & Mockup - Gemoo <https://gemoo.com/tools/image-editor>`__
+* `Image to Text (Extract Text From Image) <https://www.imagetotext.info/>`__
+* `IMGMAK - Image hosting <https://imgmak.com/>`__
+* `Media.io - Online Free Video Editor, Converter, Compressor <https://www.media.io/>`__
+* `Online photo effects, online text effect, frame effect <https://en.ephoto360.com/>`__
+* `Online Video Editor | Video Creator | InVideo <https://invideo.io/>`__
+* `Zamzar - video converter, audio converter, image converter, eBook converter <https://www.zamzar.com/>`__
+
+Website analysis and testing
+----------------------------
+
+* `50 Free Coming Soon Under Construction HTML Website Templates 2023 - freshDesignweb <https://freshdesignweb.com/free-coming-soon-templates>`__
+* `6 Tools to Download an Entire Website for Offline Reading <https://www.makeuseof.com/tag/how-do-i-download-an-entire-website-for-offline-reading>`__
+* `Cyotek WebCopy - Copy websites locally for offline browsing • Cyotek <https://www.cyotek.com/cyotek-webcopy>`__
+* `Download HTTrack Website Copier 3.49-2 - HTTrack Website Copier - Free Software Offline Browser (GNU GPL) <https://www.httrack.com/page/2/en/index.html>`__
+* `Free Website Templates & Wordpress Themes at Themezy! <https://www.themezy.com/>`__
+* `Heurio - The Simple Way to Collaborate on Websites <https://www.heurio.co/>`__
+* `How to Download a Website for Offline Viewing - DYNO Mapper <https://dynomapper.com/blog/inventory-content/how-to-download-a-website-for-offline-viewing>`__
+* `Merlin | One-click access to ChatGPT /GPT-4 on all Websites <https://merlin.foyer.work/>`__
+* `Most Reliable App & Cross Browser Testing Platform | BrowserStack <https://www.browserstack.com/>`__
+* `PDF Tools for Documents and Web Pages - PrintFriendly <https://www.printfriendly.com/>`__
+* `PentestGPT - Autonomous Penetration Testing <https://pentestgpt.com/>`__
+* `Responsively App - A web developer's browser <https://responsively.app/>`__
+* `SaveWeb2ZIP - Website Copier Online Tool <https://saveweb2zip.com/en>`__
+
+Browser extensions
+------------------
+
+* `Compose AI: Automate Your Writing <https://www.compose.ai/>`__
+* `ContentBot - AI Writer - AI Content for Founders and Content Marketers <https://contentbot.ai/>`__
+* `Equatio - Math made digital - Chrome ওয়েব স্টোর <https://chrome.google.com/webstore/detail/equatio-math-made-digital/hjngolefdpdnooamgdldlkjgmdcmcjnc>`__
+* `HyperWrite – Your personal AI writing assistant <https://www.hyperwriteai.com/>`__
+* `VisBug - Microsoft Edge Addons <https://microsoftedge.microsoft.com/addons/detail/visbug/kdmdoinnkaeognnpegpkepdnggeaodkn>`__
+* `Workona Tab Manager | Best Chrome, Edge, & Firefox Extension <https://workona.com/tab-manager>`__
+
+Productivity tools
+------------------
+
+* `Edit Pad - Online Text Editor & Wordpad (Notepad) for Notes <https://www.editpad.org/>`__
+* `Text To Handwriting Converter - Create Assignments Now <https://texttohandwriting.com/>`__
+
+General web utilities
+---------------------
+
+* `[FREE] YouTube Tags Generator - TunePocket <https://www.tunepocket.com/youtube-tags-generator>`__
+* `All Online Tools in One Box | 10015 Tools <https://10015.io/>`__
+* `Animated Backgrounds <https://animatedbackgrounds.me/>`__
+* `BrandBuilder. Brand & Logo Design <https://brandbuilder.ai/>`__
+* `Bytez - open source AI <https://bytez.com/>`__
+* `Can I use... Support tables for HTML5, CSS3, etc <https://caniuse.com/>`__
+* `Can't Unsee <https://cantunsee.space/>`__
+* `Colors HSL <https://www.w3schools.com/colors/colors_hsl.asp>`__
+* `CompressX <https://compressx.app/>`__
+* `Convertio — File Converter <https://convertio.co/>`__
+* `Create An Invoice Generator Using Python, Jinja2 & Weasyprint | by M. Hammad Hassan | Medium <https://medium.com/@hammad.ai/create-an-invoice-generator-using-python-jinja2-weasyprint-48ef1f450ac5>`__
+* `Create multiple user type model in Django (patient,doctor and admin) - YouTube <https://www.youtube.com/watch?v=_---NP1xQe8>`__
+* `CSS Zen Garden: The Beauty of CSS Design <http://www.csszengarden.com/>`__
+* `Cyotek • Home of WebCopy, CopyTools and Gif Animator <https://www.cyotek.com/>`__
+* `Dashboard | Instant Web Tools <https://instantwebtools.net/>`__
+* `diagrams.net <https://app.diagrams.net/>`__
+* `Django Multiuser Registration and Login based on Role - YouTube <https://www.youtube.com/watch?v=bTFRbAuU5Uo>`__
+* `Download Free WordPress Themes on ThemeForest <https://themeforest.net/lp/free-wordpress-themes>`__
+* `eLearning 23 – All in one learning platform for education & training <http://elearning23.com/>`__
+* `FilePizza • Your files, delivered. <https://file.pizza/>`__
+* `FontForge Open Source Font Editor <https://fontforge.org/en-US>`__
+* `Free Premium Responsive WordPress Themes/Plugins at Theme Freesia <https://themefreesia.com/>`__
+* `Free Resume Builder - Create & Download Easily | Resume.com <https://www.resume.com/>`__
+* `Free Web Site Downloaders - SnapFiles <https://www.snapfiles.com/freeware/downloader/fwoffline.html>`__
+* `Frontpage -- Terms of Service; Didn't Read <https://tosdr.org/>`__
+* `Generate unique SVG design assets | Haikei <https://haikei.app/>`__
+* `Genspark - Your All-in-One AI Workspace <https://www.genspark.ai/>`__
+* `Get Waves – Create SVG waves for your next design <https://getwaves.io/>`__
+* `Glyphr Studio v2 <https://www.glyphrstudio.com/app>`__
+* `Gradient Backgrounds – 🌈 The Best Gradient Sites All in One Place <https://cssgradient.io/gradient-backgrounds>`__
+* `HackMD - Collaborative Markdown Knowledge Base <https://hackmd.io/>`__
+* `Home - Goblin Tools <https://goblin.tools/>`__
+* `Home | Coding Coach <https://codingcoach.io/>`__
+* `Homepage - Teta <https://teta.so/>`__
+* `HubSpot Academy - Homepage <https://academy.hubspot.com/>`__
+* `iLovePDF | Online PDF tools for PDF lovers <https://www.ilovepdf.com/>`__
+* `Instantly Compare AI Answers | Accurate AI Aggregator <https://www.eye2.ai/>`__
+* `Intelligent Diagramming | Lucidchart <https://www.lucidchart.com/pages>`__
+* `loading.io - Your SVG + GIF + PNG Ajax Loading Icons and Animation Generator <https://loading.io/>`__
+* `Magician for Figma <https://magician.design/>`__
+* `Mathway | Algebra Problem Solver <https://www.mathway.com/Algebra>`__
+* `MyTools - Online tools for small problems <https://mytools.com/>`__
+* `Napkin AI - The visual AI for business storytelling <https://www.napkin.ai/>`__
+* `Node-Based UIs in React - React Flow <https://reactflow.dev/>`__
+* `OmkarPathak/Django-Invoice-Generator: A minimal Invoice Generator using Django <https://github.com/OmkarPathak/Django-Invoice-Generator>`__
+* `OMR_Scanner <https://odhyyon.com/Product/OMR_Scanner>`__
+* `Online Tools <https://emn178.github.io/online-tools>`__
+* `Online Whiteboard | Lucidspark | PPC | Lucidspark <https://lucidspark.com/landing/create/whiteboard-software>`__
+* `Organizational Chart - What is an Organization Chart? Definition, Types, Tips, Tutorial, and Examples <https://www.smartdraw.com/organizational-chart>`__
+* `PaperMe - Custom Paper Generator <https://paperme.pixzens.com/en>`__
+* `PDF to JPG online converter - Convert PDF to JPG for FREE <https://pdf2jpg.net/>`__
+* `practical-tutorials/project-based-learning: Curated list of project-based tutorials <https://github.com/practical-tutorials/project-based-learning>`__
+* `Product Demo | CleverTap <https://clevertap.com/ppc/live-product-demo>`__
+* `Raybo.org <https://raybo.org/>`__
+* `Rezi <https://rezi.one/>`__
+* `SAVEE <https://savee.it/>`__
+* `Shields.io <https://shields.io/>`__
+* `Site Ripper v2 <https://siteripper-production.up.railway.app/>`__
+* `Specificity Calculator <https://specificity.keegan.st/>`__
+* `The W3C Markup Validation Service <https://validator.w3.org/>`__
+* `ToolFK Online Tools - all in one tool <https://www.toolfk.com/>`__
+* `University Assignment Lab Report & Project Report Cover Page Generator | UniReportz <https://unireportz.com/>`__
+* `UX Project Checklist <http://uxchecklist.github.io/>`__
+* `Virtual x86 <https://copy.sh/v86>`__
+* `Vysor <https://www.vysor.io/>`__
+* `White screen | Online Tool <https://www.whitescreen.online/>`__
+* `zawad2221/E-prescription: Electronic Prescription Web Application <https://github.com/zawad2221/E-prescription>`__
+* `ZilSoft Prescription <https://zilsoft.net/dental/ps.php>`__
+* `ZType – Typing Game - Type to Shoot <https://zty.pe/>`__
