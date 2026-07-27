@@ -11,7 +11,6 @@ frontend section keeps the related visual design directory; see
    :caption: Resource Directories
 
    development
-   ai
    learning
    utilities
    public-data

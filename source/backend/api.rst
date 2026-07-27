@@ -190,19 +190,11 @@ documentation, clients, servers, and tests.
 Examples of Popular APIs
 ------------------------
 
-- Razorpay API
-- Google Maps API
-- Spotify API
-- Twitter API (X API)
-- Weather API
-- PayPal API
-- Paytm API
-- HubSpot API
-- YouTube API
-- Amazon API
-- Travel Booking API
-- Stock Market API
-- Random User Generator API (https://randomuser.me/)
+Common external APIs include payment APIs, map APIs, messaging APIs, AI APIs,
+video APIs, weather APIs, and developer-platform APIs.
+
+For a focused reference based on frequently used product integrations, see
+:ref:`third-party-api-examples`.
 
 
 API Testing Tools

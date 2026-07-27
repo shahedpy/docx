@@ -1,5 +1,3 @@
-.. _ai-resources:
-
 AI Resources
 ============
 
@@ -136,6 +134,7 @@ Images and design
 
 * `(PDF) Artificial Intelligence (AI) Applications. Τhe most important technology we ever develop and we must ensure it is safe and beneficial to human civilization I <https://www.researchgate.net/publication/369914014_Artificial_Intelligence_AI_Applications_The_most_important_technology_we_ever_develop_and_we_must_ensure_it_is_safe_and_beneficial_to_human_civilization_I>`__
 * `12000+ Free GPT Image 2 Prompts 2026 - AI Image Prompt Templates & Examples - YouMind <https://youmind.com/gpt-image-2-prompts/explore>`__
+* `AIDesigner <https://www.aidesigner.ai/>`__ - AI design platform for website UI, app screens, images, logos, brand kits, and marketing graphics.
 * `AI Avatar Generator FREE: Create amazing Profile Pictures from existing photos <https://ai-avatar-generator.com/>`__
 * `AI image generation for teams - You can easily generate AI logo, AI book covers, AI posters and more - Stockimg AI <https://stockimg.ai/>`__
 * `AI Image Generator: AI Picture & Video Maker to Create AI Art Photos Animation | Deep Dream Generator DDG <https://deepdreamgenerator.com/>`__
@@ -192,6 +191,7 @@ Video
 * `Synthesia | #1 AI Video Generation Platform <https://www.synthesia.io/>`__
 * `Translate videos with just 1-Click <https://www.translate.video/>`__
 * `VIGGLE <https://www.viggle.ai/>`__
+* `Wan Video <https://wan.video/>`__ - AI video generation and editing tool with image generation, sequential image, video edit, and video reference workflows.
 * `Wisecut | Automatic Video Editor <https://www.wisecut.video/>`__
 
 Audio and voice

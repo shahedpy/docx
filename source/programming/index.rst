@@ -7,4 +7,5 @@ Programming Fundamentals
 
    fundamentals
    engineering_concepts
+   code_quality_warning_signs
    python

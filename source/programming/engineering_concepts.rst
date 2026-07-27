@@ -1,4 +1,4 @@
-50 Engineering Concepts Every Developer Should Know
+55 Engineering Concepts Every Developer Should Know
 ===================================================
 
 This guide collects the engineering concepts that form a practical foundation
@@ -79,17 +79,22 @@ Architecture
 AI Engineering
 --------------
 
-41. **Embedding** - A numerical representation of data for similarity search. See :doc:`../ai/ai_engineering_concepts`.
-42. **Vector Database** - Stores and searches embeddings efficiently. See :doc:`../ai/vector_database`.
-43. **RAG** - Combines retrieval with an LLM to improve answers. See :doc:`../ai/ai_engineering_concepts`.
-44. **Context Window** - The amount of information an LLM can process at once. See :doc:`../ai/ai_engineering_concepts`.
-45. **MCP** - A standard for connecting AI models with external tools and data sources. See :doc:`../ai/ai_engineering_concepts`.
+41. **Tokens** - The text units a language model reads and generates. See :doc:`../ai/ai_engineering_concepts`.
+42. **Embedding** - A numerical representation of data for similarity search. See :doc:`../ai/ai_engineering_concepts`.
+43. **Vector Database** - Stores and searches embeddings efficiently. See :doc:`../ai/vector_database`.
+44. **RAG** - Combines retrieval with an LLM to improve answers. See :doc:`../ai/ai_engineering_concepts`.
+45. **Fine-Tuning** - Further trains a model on examples for stable behavior. See :doc:`../ai/ai_engineering_concepts`.
+46. **Prompt Engineering** - Improves model output with better instructions, examples, and context. See :doc:`../ai/ai_engineering_concepts`.
+47. **Context Window** - The amount of information an LLM can process at once. See :doc:`../ai/ai_engineering_concepts`.
+48. **Hallucination** - An incorrect or unsupported model output stated confidently. See :doc:`../ai/ai_engineering_concepts`.
+49. **MCP** - A standard for connecting AI models with external tools and data sources. See :doc:`../ai/ai_engineering_concepts`.
+50. **AI Agent** - A system that uses models, tools, memory, and control logic to work toward a goal. See :doc:`../ai/ai_engineering_concepts`.
 
 Development
 -----------
 
-46. **CI/CD** - Automates testing and deployment. See :doc:`../devops/development_workflow`.
-47. **Docker** - Packages applications into portable containers. See :doc:`../devops/docker`.
-48. **Kubernetes** - Manages containerized applications at scale. See :doc:`../devops/development_workflow`.
-49. **Git Rebase** - Moves or combines commits to create a cleaner Git history. See :doc:`../git/index`.
-50. **Semantic Versioning** - Uses ``MAJOR.MINOR.PATCH`` to communicate changes. See :doc:`../devops/development_workflow`.
+51. **CI/CD** - Automates testing and deployment. See :doc:`../devops/development_workflow`.
+52. **Docker** - Packages applications into portable containers. See :doc:`../devops/docker`.
+53. **Kubernetes** - Manages containerized applications at scale. See :doc:`../devops/development_workflow`.
+54. **Git Rebase** - Moves or combines commits to create a cleaner Git history. See :doc:`../git/index`.
+55. **Semantic Versioning** - Uses ``MAJOR.MINOR.PATCH`` to communicate changes. See :doc:`../devops/development_workflow`.

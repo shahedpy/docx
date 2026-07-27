@@ -10,6 +10,7 @@ Design Inspiration
 * `Behance <https://www.behance.net/>`_
 * `Awwwards <https://www.awwwards.com/>`_
 * `SiteInspire <https://www.siteinspire.com/>`_
+* `Netfolio <https://www.netfolio.io/websites>`_ - A directory of website examples and templates for design inspiration.
 * `Muzli <https://muz.li/>`_
 * `Designspiration <https://www.designspiration.com/>`_
 * `Pinterest <https://www.pinterest.com/>`_
@@ -29,6 +30,7 @@ Design Inspiration
 Mockups
 -------
 
+* `Mokkit <https://mokkit.co/>`_ - Create polished screenshot and video mockups for product visuals.
 * `Freepik <https://www.freepik.com/>`_
 * `Unblast <https://unblast.com/>`_
 * `Previewed <https://previewed.app/>`_
@@ -117,9 +119,11 @@ Design Systems
 Design Tools
 ------------
 
+* `AIDesigner <https://www.aidesigner.ai/>`_ - Generate website UI, mobile app screens, brand assets, logos, and marketing graphics from prompts.
 * `Canva <https://www.canva.com/>`_
 * `Figma <https://www.figma.com/>`_
 * `Adobe Express <https://www.adobe.com/express/>`_
+* `Reframe <https://thereframe.app/en>`_ - Turn voice or scripts into carousel slides for social posts.
 * `Pixlr <https://pixlr.com/>`_
 * `VistaCreate <https://create.vista.com/>`_
 * `Lunacy <https://icons8.com/lunacy>`_

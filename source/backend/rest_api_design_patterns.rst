@@ -145,6 +145,9 @@ Best Practices:
 * Store results for a limited duration.
 * Return cached responses for duplicate retries.
 
+For the detailed payment flow, storage fields, and concurrency safeguards, see
+:ref:`backend-idempotency`.
+
 7. Rate Limiting Is Not Optional
 --------------------------------
 

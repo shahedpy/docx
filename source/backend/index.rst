@@ -50,6 +50,7 @@ Roadmap
    architecture_patterns
    django/index
    api
+   third_party_api_examples
    query_filters
    rest_api_design_patterns
    shipping_checklist

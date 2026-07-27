@@ -23,3 +23,4 @@ Planned coverage includes:
     ai_engineering_concepts
     vector_database
     ollama
+    resources
