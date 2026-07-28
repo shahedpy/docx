@@ -7,6 +7,18 @@ software practices.
 This page covers core language-model concepts that are useful when designing,
 building, debugging, or evaluating AI applications.
 
+Large Language Model
+--------------------
+
+A large language model (LLM) learns statistical patterns from large amounts of
+data and generates sequences of tokens. LLMs can support tasks such as
+question answering, summarization, code generation, classification, and
+structured data extraction.
+
+The model is the language-processing engine, not the complete application.
+Production AI systems often combine an LLM with instructions, retrieval,
+tools, validation, permissions, and application code.
+
 Tokens
 ------
 
@@ -173,6 +185,26 @@ At a high level:
 MCP is useful for real-time data lookups, enterprise data access, tool use,
 workflow automation, and agent applications that need controlled access to
 external systems.
+
+Reusable AI Skills
+------------------
+
+Some AI agent platforms use the term **skill** for a reusable way of completing
+a task. A skill can package:
+
+- Task instructions and decision rules
+- Examples of expected input and output
+- Reference material or templates
+- Scripts and tool definitions
+- Validation and completion checks
+
+Skills make repeated work more consistent and keep specialized guidance out of
+one-off prompts. The term is platform-dependent: a skill is not a capability
+learned automatically by the model, and it is not a universal AI protocol.
+
+MCP and skills solve different problems. MCP standardizes access to external
+tools and data, while a skill describes how an agent should perform a type of
+work. A skill may use one or more MCP tools.
 
 AI Agents
 ---------

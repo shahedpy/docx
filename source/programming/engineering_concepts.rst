@@ -1,4 +1,4 @@
-55 Engineering Concepts Every Developer Should Know
+57 Engineering Concepts Every Developer Should Know
 ===================================================
 
 This guide collects the engineering concepts that form a practical foundation
@@ -89,12 +89,14 @@ AI Engineering
 48. **Hallucination** - An incorrect or unsupported model output stated confidently. See :doc:`../ai/ai_engineering_concepts`.
 49. **MCP** - A standard for connecting AI models with external tools and data sources. See :doc:`../ai/ai_engineering_concepts`.
 50. **AI Agent** - A system that uses models, tools, memory, and control logic to work toward a goal. See :doc:`../ai/ai_engineering_concepts`.
+51. **Large Language Model (LLM)** - A model that learns language patterns and generates token sequences. See :doc:`../ai/ai_engineering_concepts`.
+52. **Reusable AI Skill** - Packaged instructions and resources for performing a repeated agent task. See :doc:`../ai/ai_engineering_concepts`.
 
 Development
 -----------
 
-51. **CI/CD** - Automates testing and deployment. See :doc:`../devops/development_workflow`.
-52. **Docker** - Packages applications into portable containers. See :doc:`../devops/docker`.
-53. **Kubernetes** - Manages containerized applications at scale. See :doc:`../devops/development_workflow`.
-54. **Git Rebase** - Moves or combines commits to create a cleaner Git history. See :doc:`../git/index`.
-55. **Semantic Versioning** - Uses ``MAJOR.MINOR.PATCH`` to communicate changes. See :doc:`../devops/development_workflow`.
+53. **CI/CD** - Automates testing and deployment. See :doc:`../devops/development_workflow`.
+54. **Docker** - Packages applications into portable containers. See :doc:`../devops/docker`.
+55. **Kubernetes** - Manages containerized applications at scale. See :doc:`../devops/development_workflow`.
+56. **Git Rebase** - Moves or combines commits to create a cleaner Git history. See :doc:`../git/index`.
+57. **Semantic Versioning** - Uses ``MAJOR.MINOR.PATCH`` to communicate changes. See :doc:`../devops/development_workflow`.
