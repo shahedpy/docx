@@ -4,6 +4,16 @@ Internet Protocol (IP)
 The Internet Protocol is the core network-layer protocol in the TCP/IP model.
 It is connectionless and best-effort, meaning delivery is attempted without a strict guarantee.
 
+Visual Summary
+--------------
+
+.. figure:: assets/ip-addressing-routing-map.svg
+   :alt: IP addressing and routing map showing private host addresses, a router with a public address, Internet routing, and destination delivery
+   :align: center
+   :width: 100%
+
+   How IP addresses identify interfaces while routers move packets across networks.
+
 Main tasks
 ----------
 

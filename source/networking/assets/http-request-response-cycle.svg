@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="430" viewBox="0 0 960 430" role="img" aria-labelledby="title desc">
+  <title id="title">HTTP request and response cycle</title>
+  <desc id="desc">The client sends an HTTP request with method, path, headers, and optional body. The server returns a response with status, headers, and body. HTTPS wraps this exchange in TLS.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#334155"/>
+    </marker>
+    <style>
+      .bg { fill: #f8fafc; }
+      .box { fill: #ffffff; stroke: #cbd5e1; stroke-width: 2; rx: 14; }
+      .client { fill: #0f766e; }
+      .server { fill: #1d4ed8; }
+      .tls { fill: #fff7ed; stroke: #b45309; stroke-width: 2; rx: 14; }
+      .title { font: 700 24px Arial, Helvetica, sans-serif; fill: #0f172a; }
+      .label { font: 700 18px Arial, Helvetica, sans-serif; fill: #0f172a; }
+      .small { font: 14px Arial, Helvetica, sans-serif; fill: #334155; }
+      .tiny { font: 12px Arial, Helvetica, sans-serif; fill: #475569; }
+      .white { font: 700 13px Arial, Helvetica, sans-serif; fill: #ffffff; }
+      .mono { font: 14px Menlo, Consolas, monospace; fill: #0f172a; }
+      .arrow { stroke: #334155; stroke-width: 2.4; fill: none; marker-end: url(#arrow); }
+      .return { stroke: #0f766e; stroke-width: 2.4; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect class="bg" width="960" height="430" rx="18"/>
+  <text class="title" x="48" y="44">HTTP Is A Structured Conversation</text>
+  <text class="small" x="48" y="70">A request asks for work; a response reports what happened and returns data.</text>
+
+  <g transform="translate(54 134)">
+    <rect class="box" x="0" y="0" width="180" height="158"/>
+    <rect class="client" x="24" y="24" width="72" height="28" rx="6"/>
+    <text class="white" x="39" y="43">Client</text>
+    <text class="label" x="24" y="84">Browser</text>
+    <text class="tiny" x="24" y="110">Creates request</text>
+    <text class="tiny" x="24" y="132">Reads response</text>
+  </g>
+
+  <g transform="translate(310 94)">
+    <rect class="tls" x="0" y="0" width="340" height="236"/>
+    <text class="label" x="26" y="36">HTTPS transport</text>
+    <text class="tiny" x="26" y="58">TLS encrypts HTTP in transit</text>
+    <path class="arrow" d="M34 96 H300"/>
+    <text class="mono" x="42" y="86">GET /index.html</text>
+    <text class="tiny" x="42" y="118">method + path + headers + optional body</text>
+    <path class="return" d="M306 164 H40"/>
+    <text class="mono" x="116" y="154">HTTP/1.1 200 OK</text>
+    <text class="tiny" x="86" y="186">status + headers + response body</text>
+  </g>
+
+  <g transform="translate(726 134)">
+    <rect class="box" x="0" y="0" width="180" height="158"/>
+    <rect class="server" x="24" y="24" width="72" height="28" rx="6"/>
+    <text class="white" x="38" y="43">Server</text>
+    <text class="label" x="24" y="84">Application</text>
+    <text class="tiny" x="24" y="110">Routes request</text>
+    <text class="tiny" x="24" y="132">Builds response</text>
+  </g>
+
+  <line class="arrow" x1="234" y1="213" x2="310" y2="213"/>
+  <line class="arrow" x1="650" y1="213" x2="726" y2="213"/>
+</svg>

@@ -3,6 +3,16 @@ TCP/IP: How Data Actually Travels
 
 After DNS resolution, communication happens over TCP/IP.
 
+Visual Summary
+--------------
+
+.. figure:: assets/tcp-ip-packet-flow.svg
+   :alt: TCP splits data into ordered segments while IP routes packets across networks before TCP reassembles the stream
+   :align: center
+   :width: 100%
+
+   How TCP reliability and IP routing work together to move data between endpoints.
+
 Roles
 -----
 

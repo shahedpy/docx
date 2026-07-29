@@ -1,6 +1,16 @@
 Quick Reference
 ===============
 
+Visual Summary
+--------------
+
+.. figure:: assets/http-quick-reference-map.svg
+   :alt: HTTP method intent map and status code category map for quick API reference
+   :align: center
+   :width: 100%
+
+   A compact map of common HTTP verbs and status code categories.
+
 HTTP Verbs
 ----------
 

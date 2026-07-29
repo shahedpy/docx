@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="430" viewBox="0 0 960 430" role="img" aria-labelledby="title desc">
+  <title id="title">Load balancer and reverse proxy flow</title>
+  <desc id="desc">Client traffic enters a front layer that can route by host or path, terminate TLS, check health, and send requests to healthy backend instances that use shared state.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#334155"/>
+    </marker>
+    <style>
+      .bg { fill: #f8fafc; }
+      .box { fill: #ffffff; stroke: #cbd5e1; stroke-width: 2; rx: 14; }
+      .front { fill: #0f766e; }
+      .app { fill: #eff6ff; stroke: #1d4ed8; stroke-width: 2; rx: 10; }
+      .state { fill: #fff7ed; stroke: #b45309; stroke-width: 2; rx: 10; }
+      .title { font: 700 24px Arial, Helvetica, sans-serif; fill: #0f172a; }
+      .label { font: 700 17px Arial, Helvetica, sans-serif; fill: #0f172a; }
+      .small { font: 14px Arial, Helvetica, sans-serif; fill: #334155; }
+      .tiny { font: 12px Arial, Helvetica, sans-serif; fill: #475569; }
+      .white { font: 700 13px Arial, Helvetica, sans-serif; fill: #ffffff; }
+      .arrow { stroke: #334155; stroke-width: 2.4; fill: none; marker-end: url(#arrow); }
+      .health { stroke: #0f766e; stroke-width: 2; fill: none; stroke-dasharray: 6 6; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect class="bg" width="960" height="430" rx="18"/>
+  <text class="title" x="48" y="44">One Front Door, Many Healthy Backends</text>
+  <text class="small" x="48" y="70">The front layer can act as a reverse proxy, a load balancer, or both.</text>
+
+  <g transform="translate(54 156)">
+    <rect class="box" x="0" y="0" width="146" height="94"/>
+    <text class="label" x="30" y="42">Client</text>
+    <text class="tiny" x="30" y="64">Request enters</text>
+  </g>
+  <line class="arrow" x1="200" y1="203" x2="274" y2="203"/>
+
+  <g transform="translate(274 126)">
+    <rect class="box" x="0" y="0" width="220" height="154"/>
+    <rect class="front" x="24" y="24" width="98" height="28" rx="6"/>
+    <text class="white" x="39" y="43">Front layer</text>
+    <text class="label" x="24" y="82">Proxy or LB</text>
+    <text class="tiny" x="24" y="108">Route by host/path</text>
+    <text class="tiny" x="24" y="128">Health-check instances</text>
+  </g>
+
+  <path class="arrow" d="M494 168 C540 116, 594 112, 640 126"/>
+  <path class="arrow" d="M494 203 H640"/>
+  <path class="arrow" d="M494 238 C540 290, 594 294, 640 280"/>
+
+  <g transform="translate(640 92)">
+    <rect class="app" x="0" y="0" width="150" height="58"/>
+    <text class="label" x="28" y="29">App A</text>
+    <text class="tiny" x="28" y="47">healthy</text>
+  </g>
+  <g transform="translate(640 174)">
+    <rect class="app" x="0" y="0" width="150" height="58"/>
+    <text class="label" x="28" y="29">App B</text>
+    <text class="tiny" x="28" y="47">healthy</text>
+  </g>
+  <g transform="translate(640 256)">
+    <rect class="app" x="0" y="0" width="150" height="58"/>
+    <text class="label" x="28" y="29">App C</text>
+    <text class="tiny" x="28" y="47">removed if failing</text>
+  </g>
+
+  <path class="health" d="M392 126 C456 74, 648 62, 712 92"/>
+  <text class="tiny" x="468" y="86">health checks</text>
+
+  <g transform="translate(808 146)">
+    <rect class="state" x="0" y="0" width="104" height="64"/>
+    <text class="label" x="24" y="30">Cache</text>
+    <text class="tiny" x="24" y="48">shared</text>
+    <rect class="state" x="0" y="86" width="104" height="64"/>
+    <text class="label" x="18" y="116">DB/File</text>
+    <text class="tiny" x="24" y="134">shared</text>
+  </g>
+  <line class="arrow" x1="790" y1="203" x2="808" y2="178"/>
+  <line class="arrow" x1="790" y1="203" x2="808" y2="264"/>
+</svg>

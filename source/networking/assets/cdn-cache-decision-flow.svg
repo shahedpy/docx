@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="430" viewBox="0 0 960 430" role="img" aria-labelledby="title desc">
+  <title id="title">CDN cache decision flow</title>
+  <desc id="desc">A user request routes to a nearby CDN edge. On cache hit the edge returns content immediately. On cache miss the edge fetches from origin, stores the response when cacheable, and returns it to the user.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#334155"/>
+    </marker>
+    <style>
+      .bg { fill: #f8fafc; }
+      .box { fill: #ffffff; stroke: #cbd5e1; stroke-width: 2; rx: 14; }
+      .edge { fill: #eff6ff; stroke: #1d4ed8; stroke-width: 2; rx: 14; }
+      .hit { fill: #ecfdf5; stroke: #0f766e; stroke-width: 2; rx: 10; }
+      .miss { fill: #fff7ed; stroke: #b45309; stroke-width: 2; rx: 10; }
+      .title { font: 700 24px Arial, Helvetica, sans-serif; fill: #0f172a; }
+      .label { font: 700 17px Arial, Helvetica, sans-serif; fill: #0f172a; }
+      .small { font: 14px Arial, Helvetica, sans-serif; fill: #334155; }
+      .tiny { font: 12px Arial, Helvetica, sans-serif; fill: #475569; }
+      .arrow { stroke: #334155; stroke-width: 2.4; fill: none; marker-end: url(#arrow); }
+      .fast { stroke: #0f766e; stroke-width: 2.4; fill: none; marker-end: url(#arrow); }
+      .origin { stroke: #b45309; stroke-width: 2.4; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect class="bg" width="960" height="430" rx="18"/>
+  <text class="title" x="48" y="44">CDN Edge Chooses Cache Hit Or Origin Fetch</text>
+  <text class="small" x="48" y="70">Static assets are fastest when the edge can answer without contacting origin.</text>
+
+  <g transform="translate(56 158)">
+    <rect class="box" x="0" y="0" width="134" height="86"/>
+    <text class="label" x="30" y="38">User</text>
+    <text class="tiny" x="30" y="60">Requests asset</text>
+  </g>
+  <line class="arrow" x1="190" y1="201" x2="254" y2="201"/>
+
+  <g transform="translate(254 122)">
+    <rect class="edge" x="0" y="0" width="210" height="158"/>
+    <text class="label" x="28" y="40">Nearest Edge</text>
+    <text class="tiny" x="28" y="66">Mumbai, Singapore,</text>
+    <text class="tiny" x="28" y="84">Frankfurt, etc.</text>
+    <line x1="28" y1="108" x2="182" y2="108" stroke="#94a3b8" stroke-width="2"/>
+    <text class="tiny" x="28" y="134">Check cache key</text>
+  </g>
+
+  <path class="fast" d="M464 170 C534 116, 612 112, 680 132"/>
+  <g transform="translate(680 104)">
+    <rect class="hit" x="0" y="0" width="214" height="74"/>
+    <text class="label" x="28" y="34">Cache Hit</text>
+    <text class="tiny" x="28" y="54">Return from edge</text>
+  </g>
+  <path class="fast" d="M680 140 C534 84, 220 88, 124 158"/>
+
+  <path class="origin" d="M464 232 C534 286, 612 290, 680 270"/>
+  <g transform="translate(680 238)">
+    <rect class="miss" x="0" y="0" width="214" height="86"/>
+    <text class="label" x="28" y="34">Cache Miss</text>
+    <text class="tiny" x="28" y="54">Fetch origin</text>
+    <text class="tiny" x="28" y="70">Store if cacheable</text>
+  </g>
+  <path class="origin" d="M680 304 C552 374, 318 360, 360 280"/>
+  <text class="tiny" x="430" y="354">origin is skipped on future hits until TTL or revalidation</text>
+</svg>

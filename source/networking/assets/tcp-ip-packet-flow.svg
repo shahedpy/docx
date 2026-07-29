@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="430" viewBox="0 0 960 430" role="img" aria-labelledby="title desc">
+  <title id="title">TCP/IP packet flow</title>
+  <desc id="desc">TCP turns an ordered byte stream into numbered segments, IP routes packets across networks, and TCP acknowledges, retransmits, and reassembles the stream.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#334155"/>
+    </marker>
+    <style>
+      .bg { fill: #f8fafc; }
+      .panel { fill: #ffffff; stroke: #cbd5e1; stroke-width: 2; rx: 14; }
+      .tcp { fill: #0f766e; }
+      .ip { fill: #1d4ed8; }
+      .warn { fill: #b45309; }
+      .seg { fill: #ecfdf5; stroke: #0f766e; stroke-width: 2; rx: 8; }
+      .pkt { fill: #eff6ff; stroke: #1d4ed8; stroke-width: 2; rx: 8; }
+      .title { font: 700 24px Arial, Helvetica, sans-serif; fill: #0f172a; }
+      .label { font: 700 17px Arial, Helvetica, sans-serif; fill: #0f172a; }
+      .small { font: 14px Arial, Helvetica, sans-serif; fill: #334155; }
+      .tiny { font: 12px Arial, Helvetica, sans-serif; fill: #475569; }
+      .white { font: 700 13px Arial, Helvetica, sans-serif; fill: #ffffff; }
+      .mono { font: 13px Menlo, Consolas, monospace; fill: #0f172a; }
+      .arrow { stroke: #334155; stroke-width: 2.4; fill: none; marker-end: url(#arrow); }
+      .loss { stroke: #b45309; stroke-width: 2.2; fill: none; stroke-dasharray: 7 7; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect class="bg" width="960" height="430" rx="18"/>
+  <text class="title" x="48" y="44">TCP Provides Reliability; IP Provides Routing</text>
+  <text class="small" x="48" y="70">The protocols cooperate, but they solve different problems.</text>
+
+  <g transform="translate(48 114)">
+    <rect class="panel" x="0" y="0" width="196" height="196"/>
+    <rect class="tcp" x="22" y="24" width="58" height="28" rx="6"/>
+    <text class="white" x="38" y="43">TCP</text>
+    <text class="label" x="22" y="82">Sender</text>
+    <text class="tiny" x="22" y="106">Split byte stream</text>
+    <rect class="seg" x="22" y="128" width="44" height="36"/>
+    <rect class="seg" x="76" y="128" width="44" height="36"/>
+    <rect class="seg" x="130" y="128" width="44" height="36"/>
+    <text class="mono" x="36" y="151">1</text>
+    <text class="mono" x="90" y="151">2</text>
+    <text class="mono" x="144" y="151">3</text>
+  </g>
+
+  <line class="arrow" x1="244" y1="212" x2="306" y2="212"/>
+
+  <g transform="translate(306 94)">
+    <rect class="panel" x="0" y="0" width="300" height="236"/>
+    <rect class="ip" x="24" y="24" width="42" height="28" rx="6"/>
+    <text class="white" x="38" y="43">IP</text>
+    <text class="label" x="24" y="82">Networks route packets</text>
+    <path class="arrow" d="M46 144 C94 86, 176 86, 226 144"/>
+    <path class="arrow" d="M46 166 C118 166, 160 166, 236 166"/>
+    <path class="loss" d="M46 188 C110 248, 196 248, 250 188"/>
+    <circle class="pkt" cx="46" cy="166" r="17"/>
+    <circle class="pkt" cx="156" cy="112" r="17"/>
+    <circle class="pkt" cx="254" cy="166" r="17"/>
+    <circle class="warn" cx="166" cy="244" r="17"/>
+    <text class="white" x="162" y="249">3</text>
+    <text class="tiny" x="112" y="216">lost segment is resent</text>
+  </g>
+
+  <line class="arrow" x1="606" y1="212" x2="668" y2="212"/>
+
+  <g transform="translate(668 114)">
+    <rect class="panel" x="0" y="0" width="244" height="196"/>
+    <rect class="tcp" x="22" y="24" width="58" height="28" rx="6"/>
+    <text class="white" x="38" y="43">TCP</text>
+    <text class="label" x="22" y="82">Receiver</text>
+    <text class="tiny" x="22" y="106">Acknowledge and reorder</text>
+    <rect class="seg" x="22" y="128" width="44" height="36"/>
+    <rect class="seg" x="76" y="128" width="44" height="36"/>
+    <rect class="seg" x="130" y="128" width="44" height="36"/>
+    <text class="mono" x="36" y="151">1</text>
+    <text class="mono" x="90" y="151">2</text>
+    <text class="mono" x="144" y="151">3</text>
+    <text class="tiny" x="22" y="180">Complete ordered stream</text>
+  </g>
+</svg>

@@ -3,6 +3,16 @@ DNS: The Internet's Phone Book
 
 DNS (Domain Name System) maps human-readable domains to IP addresses.
 
+Visual Summary
+--------------
+
+.. figure:: assets/dns-resolution-chain.svg
+   :alt: DNS resolver cache check followed by root, TLD, authoritative nameserver, returned record, and cached answer
+   :align: center
+   :width: 100%
+
+   How a resolver finds and caches the IP address for a domain name.
+
 Resolution path
 ---------------
 

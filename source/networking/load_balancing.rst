@@ -4,6 +4,16 @@ Load Balancing And Reverse Proxies
 Load balancers and reverse proxies sit in front of backend services. They
 receive client traffic first, then decide where each request should go.
 
+Visual Summary
+--------------
+
+.. figure:: assets/load-balancer-reverse-proxy-flow.svg
+   :alt: Client traffic enters a reverse proxy or load balancer, health checks select healthy application instances, and shared systems hold state
+   :align: center
+   :width: 100%
+
+   How a front layer routes requests to healthy backend instances while shared systems keep state outside the app servers.
+
 Load Balancer
 -------------
 

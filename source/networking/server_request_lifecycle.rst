@@ -3,6 +3,16 @@ What Happens on the Server
 
 When a request reaches infrastructure, multiple layers may participate before a response is returned.
 
+Visual Summary
+--------------
+
+.. figure:: assets/server-request-lifecycle.svg
+   :alt: Request path through edge or load balancer, web server, application logic, cache, database, response building, and observability
+   :align: center
+   :width: 100%
+
+   The server-side layers that process a request and produce a response.
+
 Typical path
 ------------
 

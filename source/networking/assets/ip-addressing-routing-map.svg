@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="430" viewBox="0 0 960 430" role="img" aria-labelledby="title desc">
+  <title id="title">IP addressing and routing map</title>
+  <desc id="desc">Private hosts send packets through a router or NAT gateway with a public address. Internet routers forward packets toward a destination interface. CIDR prefixes describe network ranges.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#334155"/>
+    </marker>
+    <style>
+      .bg { fill: #f8fafc; }
+      .box { fill: #ffffff; stroke: #cbd5e1; stroke-width: 2; rx: 14; }
+      .private { fill: #ecfdf5; stroke: #0f766e; stroke-width: 2; rx: 12; }
+      .public { fill: #eff6ff; stroke: #1d4ed8; stroke-width: 2; rx: 12; }
+      .route { fill: #fff7ed; stroke: #b45309; stroke-width: 2; rx: 12; }
+      .note { fill: #f5f3ff; stroke: #7c3aed; stroke-width: 2; rx: 10; }
+      .title { font: 700 24px Arial, Helvetica, sans-serif; fill: #0f172a; }
+      .label { font: 700 17px Arial, Helvetica, sans-serif; fill: #0f172a; }
+      .small { font: 14px Arial, Helvetica, sans-serif; fill: #334155; }
+      .tiny { font: 12px Arial, Helvetica, sans-serif; fill: #475569; }
+      .mono { font: 13px Menlo, Consolas, monospace; fill: #0f172a; }
+      .arrow { stroke: #334155; stroke-width: 2.4; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect class="bg" width="960" height="430" rx="18"/>
+  <text class="title" x="48" y="44">IP Addresses Identify Interfaces; Routers Choose Paths</text>
+  <text class="small" x="48" y="70">IP is best-effort delivery: routers forward packets toward the destination prefix.</text>
+
+  <g transform="translate(48 126)">
+    <rect class="private" x="0" y="0" width="188" height="116"/>
+    <text class="label" x="24" y="36">Private LAN</text>
+    <text class="mono" x="24" y="64">192.168.1.23</text>
+    <text class="tiny" x="24" y="86">Not Internet-routable</text>
+  </g>
+  <line class="arrow" x1="236" y1="184" x2="306" y2="184"/>
+
+  <g transform="translate(306 126)">
+    <rect class="public" x="0" y="0" width="168" height="116"/>
+    <text class="label" x="24" y="36">Router/NAT</text>
+    <text class="mono" x="24" y="64">203.0.113.10</text>
+    <text class="tiny" x="24" y="86">Public-facing IP</text>
+  </g>
+  <line class="arrow" x1="474" y1="184" x2="544" y2="184"/>
+
+  <g transform="translate(544 108)">
+    <rect class="route" x="0" y="0" width="190" height="152"/>
+    <text class="label" x="24" y="38">Internet Routers</text>
+    <text class="tiny" x="24" y="64">Forward by prefix</text>
+    <text class="tiny" x="24" y="84">May choose different</text>
+    <text class="tiny" x="24" y="102">physical paths</text>
+    <text class="mono" x="24" y="130">198.51.100.0/24</text>
+  </g>
+  <line class="arrow" x1="734" y1="184" x2="804" y2="184"/>
+
+  <g transform="translate(804 126)">
+    <rect class="public" x="0" y="0" width="108" height="116"/>
+    <text class="label" x="22" y="36">Host</text>
+    <text class="mono" x="22" y="64">198.51.</text>
+    <text class="mono" x="22" y="82">100.42</text>
+  </g>
+
+  <g transform="translate(74 296)">
+    <rect class="note" x="0" y="0" width="236" height="70"/>
+    <text class="label" x="22" y="31">IPv4</text>
+    <text class="tiny" x="22" y="51">32-bit addresses, dotted decimal</text>
+  </g>
+  <g transform="translate(362 296)">
+    <rect class="note" x="0" y="0" width="236" height="70"/>
+    <text class="label" x="22" y="31">IPv6</text>
+    <text class="tiny" x="22" y="51">128-bit addresses, hex groups</text>
+  </g>
+  <g transform="translate(650 296)">
+    <rect class="note" x="0" y="0" width="236" height="70"/>
+    <text class="label" x="22" y="31">CIDR</text>
+    <text class="tiny" x="22" y="51">Prefix notation for route ranges</text>
+  </g>
+</svg>

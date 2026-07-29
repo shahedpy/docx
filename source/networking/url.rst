@@ -3,6 +3,16 @@ It Starts With a URL
 
 A URL (Uniform Resource Locator) tells the browser what to request and where to request it from.
 
+Visual Summary
+--------------
+
+.. figure:: assets/url-breakdown-and-request-start.svg
+   :alt: URL parts broken into scheme, host, path, and query, followed by browser parsing, DNS lookup, connection setup, and HTTP request
+   :align: center
+   :width: 100%
+
+   How URL parts guide the browser from parsing to the first HTTP request.
+
 URL structure
 -------------
 

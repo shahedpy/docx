@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="430" viewBox="0 0 960 430" role="img" aria-labelledby="title desc">
+  <title id="title">Server request lifecycle</title>
+  <desc id="desc">A request moves from edge or load balancer to web server, application logic, cache and database, then returns as a response while observability collects signals across each layer.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#334155"/>
+    </marker>
+    <style>
+      .bg { fill: #f8fafc; }
+      .box { fill: #ffffff; stroke: #cbd5e1; stroke-width: 2; rx: 14; }
+      .edge { fill: #0f766e; }
+      .app { fill: #1d4ed8; }
+      .data { fill: #fff7ed; stroke: #b45309; stroke-width: 2; rx: 10; }
+      .obs { fill: #f5f3ff; stroke: #7c3aed; stroke-width: 2; rx: 10; }
+      .title { font: 700 24px Arial, Helvetica, sans-serif; fill: #0f172a; }
+      .label { font: 700 17px Arial, Helvetica, sans-serif; fill: #0f172a; }
+      .small { font: 14px Arial, Helvetica, sans-serif; fill: #334155; }
+      .tiny { font: 12px Arial, Helvetica, sans-serif; fill: #475569; }
+      .white { font: 700 13px Arial, Helvetica, sans-serif; fill: #ffffff; }
+      .arrow { stroke: #334155; stroke-width: 2.4; fill: none; marker-end: url(#arrow); }
+      .return { stroke: #0f766e; stroke-width: 2.4; fill: none; marker-end: url(#arrow); }
+      .trace { stroke: #7c3aed; stroke-width: 2; fill: none; stroke-dasharray: 6 6; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect class="bg" width="960" height="430" rx="18"/>
+  <text class="title" x="48" y="44">Inside The Server-Side Request Path</text>
+  <text class="small" x="48" y="70">Each layer should be observable so latency and errors can be located quickly.</text>
+
+  <g transform="translate(46 136)">
+    <rect class="box" x="0" y="0" width="132" height="82"/>
+    <rect class="edge" x="22" y="18" width="58" height="26" rx="6"/>
+    <text class="white" x="37" y="36">Edge</text>
+    <text class="tiny" x="22" y="64">LB or gateway</text>
+  </g>
+  <line class="arrow" x1="178" y1="177" x2="230" y2="177"/>
+  <g transform="translate(230 136)">
+    <rect class="box" x="0" y="0" width="132" height="82"/>
+    <text class="label" x="22" y="36">Web</text>
+    <text class="tiny" x="22" y="58">Nginx/Caddy</text>
+  </g>
+  <line class="arrow" x1="362" y1="177" x2="414" y2="177"/>
+  <g transform="translate(414 136)">
+    <rect class="box" x="0" y="0" width="132" height="82"/>
+    <rect class="app" x="22" y="18" width="58" height="26" rx="6"/>
+    <text class="white" x="38" y="36">App</text>
+    <text class="tiny" x="22" y="64">Business logic</text>
+  </g>
+  <path class="arrow" d="M546 177 C596 118, 652 118, 700 136"/>
+  <path class="arrow" d="M546 177 C596 236, 652 236, 700 218"/>
+  <g transform="translate(700 110)">
+    <rect class="data" x="0" y="0" width="154" height="62"/>
+    <text class="label" x="26" y="30">Cache</text>
+    <text class="tiny" x="26" y="48">fast repeated reads</text>
+  </g>
+  <g transform="translate(700 204)">
+    <rect class="data" x="0" y="0" width="154" height="62"/>
+    <text class="label" x="26" y="30">Database</text>
+    <text class="tiny" x="26" y="48">persistent source</text>
+  </g>
+
+  <path class="return" d="M778 266 C762 336, 168 336, 112 218"/>
+  <text class="tiny" x="396" y="328">response build, compression, cache headers</text>
+
+  <g transform="translate(188 282)">
+    <rect class="obs" x="0" y="0" width="188" height="48"/>
+    <text class="label" x="22" y="29">Logs</text>
+  </g>
+  <g transform="translate(396 282)">
+    <rect class="obs" x="0" y="0" width="188" height="48"/>
+    <text class="label" x="22" y="29">Metrics</text>
+  </g>
+  <g transform="translate(604 282)">
+    <rect class="obs" x="0" y="0" width="188" height="48"/>
+    <text class="label" x="22" y="29">Traces</text>
+  </g>
+  <path class="trace" d="M480 218 V282"/>
+</svg>

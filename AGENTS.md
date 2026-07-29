@@ -24,6 +24,7 @@ When adding or editing documentation, always prioritize:
 4. Avoiding duplicate content
 5. Preserving useful existing information
 6. Keeping related topics together
+7. Improving comprehension with purposeful infographics
 
 Do not create a new page or section before checking whether the topic already exists elsewhere in the documentation.
 
@@ -50,6 +51,9 @@ Before creating or adding any topic:
    - Become a completely new page
 
 4. Only create a new page when no suitable existing location is available.
+
+5. Plan an infographic that explains the new topic's main workflow, architecture,
+   sequence, comparison, or decision path.
 
 Example searches:
 
@@ -138,6 +142,11 @@ Overview
 --------
 
 Briefly explain what the page covers and when it is useful.
+
+Visual Summary
+--------------
+
+Add an infographic that helps readers understand the topic at a glance.
 
 Prerequisites
 -------------
@@ -326,6 +335,64 @@ An image may contain incomplete or misleading information. Treat it as source ma
 
 ---
 
+## Infographics for New Topics
+
+Every new documentation topic must include at least one purposeful infographic.
+This applies to both new pages and substantial new sections added to existing
+pages.
+
+The infographic should make the topic easier to understand by showing the most
+useful visual model, such as:
+
+- A step-by-step workflow
+- A system or component architecture
+- A request, data, or deployment flow
+- A decision tree
+- A lifecycle or sequence
+- A concise comparison of related options
+
+Do not use a decorative image as the required infographic. The visual must
+explain information from the topic, and it must not replace the written
+instructions, commands, verification steps, or warnings.
+
+When adding an infographic:
+
+1. Verify every label, relationship, command, and technical claim.
+2. Keep the layout focused, with minimal text and a clear reading order.
+3. Make labels legible on both desktop and mobile screens.
+4. Use sufficient color contrast and do not rely on color alone to communicate
+   meaning.
+5. Store the image in an ``assets`` directory close to the canonical topic,
+   following the existing local structure.
+6. Use a lowercase, descriptive filename such as
+   ``nginx-health-check-flow.svg``.
+7. Prefer SVG for diagrams and PNG or WebP for raster artwork.
+8. Add meaningful alternative text and a short caption that describes what the
+   visual explains.
+9. Do not include secrets, private data, promotional text, watermarks, or
+   copyrighted source artwork without permission.
+10. Render the page and confirm that the infographic is sharp, correctly sized,
+    not clipped, and understandable without relying on the caption alone.
+
+For reStructuredText pages, use the ``figure`` directive:
+
+```rst
+.. figure:: assets/nginx-health-check-flow.svg
+   :alt: Request flow through Nginx to the health check endpoint
+   :align: center
+   :width: 100%
+
+   How an incoming health check request reaches the Nginx endpoint.
+```
+
+For MyST Markdown pages, use the equivalent figure or image syntax supported by
+the project and include the same alternative text and caption.
+
+If related pages reference the same canonical topic, reuse or reference the
+canonical infographic instead of creating conflicting copies.
+
+---
+
 ## Sphinx Formatting
 
 Use valid reStructuredText unless the project page explicitly uses Markdown through MyST.
@@ -486,6 +553,8 @@ Before completing any documentation change, verify that:
 - Related pages use references instead of duplicate content.
 - Terminology is consistent.
 - The page is understandable without the original image or conversation.
+- Every new topic includes an accurate, readable infographic with alternative
+  text and a caption.
 - The documentation builds without warnings.
 
 ---
@@ -535,6 +604,8 @@ Before finalizing a change:
 - [ ] Added or updated the correct `toctree`
 - [ ] Used cross-references where appropriate
 - [ ] Verified commands and code examples
+- [ ] Added a purposeful infographic for every new topic
+- [ ] Verified infographic accuracy, legibility, alternative text, and caption
 - [ ] Removed secrets and private information
 - [ ] Ran the Sphinx build
 - [ ] Resolved relevant build warnings
@@ -556,6 +627,9 @@ Do not:
 - Include credentials or sensitive information.
 - Break existing Sphinx labels or references.
 - Add pages that are not included in navigation.
+- Add a new topic without a purposeful infographic.
+- Use decorative, inaccurate, unreadable, or inaccessible visuals as
+  infographics.
 - Rewrite the entire documentation structure unnecessarily.
 - Create files such as `notes.rst`, `misc.rst`, or `random.rst` as dumping grounds.
 

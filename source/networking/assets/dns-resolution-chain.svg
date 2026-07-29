@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="430" viewBox="0 0 960 430" role="img" aria-labelledby="title desc">
+  <title id="title">DNS resolution chain</title>
+  <desc id="desc">A DNS resolver checks cache first, then follows referrals from root to TLD to authoritative nameserver, receives a record, and caches the answer for its TTL.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#334155"/>
+    </marker>
+    <style>
+      .bg { fill: #f8fafc; }
+      .box { fill: #ffffff; stroke: #cbd5e1; stroke-width: 2; rx: 14; }
+      .cache { fill: #ecfdf5; stroke: #0f766e; }
+      .dns { fill: #eff6ff; stroke: #1d4ed8; }
+      .answer { fill: #fff7ed; stroke: #b45309; }
+      .title { font: 700 24px Arial, Helvetica, sans-serif; fill: #0f172a; }
+      .label { font: 700 17px Arial, Helvetica, sans-serif; fill: #0f172a; }
+      .small { font: 14px Arial, Helvetica, sans-serif; fill: #334155; }
+      .tiny { font: 12px Arial, Helvetica, sans-serif; fill: #475569; }
+      .arrow { stroke: #334155; stroke-width: 2.4; fill: none; marker-end: url(#arrow); }
+      .miss { stroke: #b45309; stroke-width: 2; fill: none; stroke-dasharray: 7 7; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect class="bg" width="960" height="430" rx="18"/>
+  <text class="title" x="48" y="44">DNS Resolves Names By Following Referrals</text>
+  <text class="small" x="48" y="70">Cache answers are used first; cache misses walk the hierarchy.</text>
+
+  <g transform="translate(48 130)">
+    <rect class="box" x="0" y="0" width="142" height="86"/>
+    <text class="label" x="24" y="36">Browser</text>
+    <text class="tiny" x="24" y="58">Needs IP for</text>
+    <text class="tiny" x="24" y="74">example.com</text>
+  </g>
+  <line class="arrow" x1="190" y1="173" x2="244" y2="173"/>
+  <g transform="translate(244 118)">
+    <rect class="box cache" x="0" y="0" width="160" height="110"/>
+    <text class="label" x="24" y="38">Resolver</text>
+    <text class="tiny" x="24" y="62">Check local cache</text>
+    <text class="tiny" x="24" y="84">Return immediately</text>
+    <text class="tiny" x="24" y="100">on cache hit</text>
+  </g>
+
+  <path class="miss" d="M404 173 C450 173, 450 104, 492 104"/>
+  <text class="tiny" x="420" y="139">cache miss</text>
+
+  <g transform="translate(492 72)">
+    <rect class="box dns" x="0" y="0" width="128" height="64"/>
+    <text class="label" x="32" y="32">Root</text>
+    <text class="tiny" x="24" y="50">Find .com</text>
+  </g>
+  <line class="arrow" x1="620" y1="104" x2="674" y2="104"/>
+  <g transform="translate(674 72)">
+    <rect class="box dns" x="0" y="0" width="128" height="64"/>
+    <text class="label" x="40" y="32">TLD</text>
+    <text class="tiny" x="22" y="50">Find domain</text>
+  </g>
+  <path class="arrow" d="M738 136 C738 188, 628 188, 628 238"/>
+  <g transform="translate(540 238)">
+    <rect class="box dns" x="0" y="0" width="176" height="72"/>
+    <text class="label" x="22" y="34">Authoritative</text>
+    <text class="tiny" x="22" y="54">Returns A or AAAA</text>
+  </g>
+  <line class="arrow" x1="716" y1="274" x2="770" y2="274"/>
+  <g transform="translate(770 238)">
+    <rect class="box answer" x="0" y="0" width="142" height="72"/>
+    <text class="label" x="24" y="34">Record</text>
+    <text class="tiny" x="24" y="54">IP + TTL</text>
+  </g>
+  <path class="arrow" d="M770 300 C650 386, 356 386, 324 228"/>
+  <text class="tiny" x="458" y="358">cache answer until TTL expires</text>
+</svg>
