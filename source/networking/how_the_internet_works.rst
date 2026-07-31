@@ -4,9 +4,6 @@ How the Internet Actually Works
 When you open a website, several systems coordinate within milliseconds.
 The process is not magic, it is layered engineering.
 
-Visual Summary
---------------
-
 .. figure:: assets/internet-request-flow.svg
    :alt: High-level web request flow from URL entry through DNS, connection setup, HTTP, application processing, and browser rendering
    :align: center

@@ -1,9 +1,6 @@
 SSO
 ===
 
-Visual Summary
---------------
-
 .. figure:: assets/sso-topic-map.svg
    :alt: Single Sign-On Across Django Apps showing Protected Django app, SSO redirect, Single login, Signed assertion, Application session
    :align: center

@@ -1,9 +1,6 @@
 Server Health Check Operations
 ==============================
 
-Visual Summary
---------------
-
 .. figure:: assets/server-health-check-operations-topic-map.svg
    :alt: Server Health Triage showing Health symptom, System overview, Memory and storage, Network, Decision
    :align: center

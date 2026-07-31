@@ -1,9 +1,6 @@
 Uninstall PostgreSQL on RHEL-Family Linux
 =========================================
 
-Visual Summary
---------------
-
 .. figure:: assets/uninstall-postgresql-on-rhel-family-linux-topic-map.svg
    :alt: Safely Remove PostgreSQL from RHEL showing Identify installation, Back up, Stop service, Remove packages, Optional cleanup
    :align: center

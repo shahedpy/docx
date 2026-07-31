@@ -2,9 +2,6 @@
 Linux
 =====
 
-Visual Summary
---------------
-
 .. figure:: assets/linux-topic-map.svg
    :alt: Linux Administration Model showing Identity, Files and commands, Processes, Systemd
    :align: center

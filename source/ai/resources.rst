@@ -1,9 +1,6 @@
 AI Resources
 ============
 
-Visual Summary
---------------
-
 .. figure:: assets/ai-resources-topic-map.svg
    :alt: Choose an AI Tool by Output showing Code, Text, Media, Productivity
    :align: center

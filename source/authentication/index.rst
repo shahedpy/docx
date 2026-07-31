@@ -1,9 +1,6 @@
 Authentication
 ==============
 
-Visual Summary
---------------
-
 .. figure:: assets/authentication-topic-map.svg
    :alt: Authentication and Authorization showing Login request, Identity check, Session or JWT, OAuth flow, Protected resource
    :align: center

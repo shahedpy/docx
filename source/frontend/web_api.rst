@@ -1,9 +1,6 @@
 Web APIs
 =========
 
-Visual Summary
---------------
-
 .. figure:: assets/web-apis-topic-map.svg
    :alt: Browser Web APIs showing Network, Location and device, Storage, User integration
    :align: center

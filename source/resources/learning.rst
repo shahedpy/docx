@@ -3,9 +3,6 @@
 Learning and Career Resources
 =============================
 
-Visual Summary
---------------
-
 .. figure:: assets/learning-and-career-resources-topic-map.svg
    :alt: Turn Learning Resources into Skill showing Goal, Learn, Practice, Evidence
    :align: center

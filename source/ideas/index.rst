@@ -1,9 +1,6 @@
 Project Ideas
 =============
 
-Visual Summary
---------------
-
 .. figure:: assets/project-ideas-topic-map.svg
    :alt: Turn a Project Idea into an MVP showing Select domain, Define user outcome, Limit the MVP, Build and test, Extend
    :align: center

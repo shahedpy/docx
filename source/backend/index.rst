@@ -1,9 +1,6 @@
 Backend Development
 ===================
 
-Visual Summary
---------------
-
 .. figure:: assets/backend-development-roadmap-topic-map.svg
    :alt: Backend Request Path showing Client, API layer, Domain logic, Data and services, Response
    :align: center

@@ -1,9 +1,6 @@
 Developer Tools
 ===============
 
-Visual Summary
---------------
-
 .. figure:: assets/developer-tools-topic-map.svg
    :alt: Adopt a Developer Tool showing Problem, Select tool, Configure, Run, Verify
    :align: center

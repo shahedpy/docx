@@ -1,9 +1,6 @@
 Django Query Filters
 ====================
 
-Visual Summary
---------------
-
 .. figure:: assets/django-query-filters-topic-map.svg
    :alt: Constrain a Django QuerySet showing Request office, User context, Q predicates, Record filters, Ordered QuerySet
    :align: center

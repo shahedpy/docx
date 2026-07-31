@@ -1,9 +1,6 @@
 django admin
 ============
 
-Visual Summary
---------------
-
 .. figure:: assets/django-admin-topic-map.svg
    :alt: Configure a Django Admin List showing Registered model, Visible data, Find records, Edit efficiently
    :align: center

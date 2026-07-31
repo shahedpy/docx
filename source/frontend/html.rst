@@ -1,9 +1,6 @@
 HTML
 ======
 
-Visual Summary
---------------
-
 .. figure:: assets/html-topic-map.svg
    :alt: Semantic HTML Document Tree showing html, head, body, Semantic regions, Interactive content
    :align: center

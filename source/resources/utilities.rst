@@ -3,9 +3,6 @@
 Web Utilities and Productivity Tools
 ====================================
 
-Visual Summary
---------------
-
 .. figure:: assets/web-utilities-and-productivity-tools-topic-map.svg
    :alt: Choose a Web Utility Safely showing Input, Task, Local or trusted tool, Online utility, Verify output
    :align: center

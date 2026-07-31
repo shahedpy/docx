@@ -2,9 +2,6 @@
 REST API Design Patterns Worth Knowing
 ======================================
 
-Visual Summary
---------------
-
 .. figure:: assets/rest-api-design-patterns-worth-knowing-topic-map.svg
    :alt: A Predictable REST Contract showing Resource URL, HTTP method, Request controls, Result, Status code
    :align: center

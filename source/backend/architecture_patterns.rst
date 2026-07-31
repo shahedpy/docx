@@ -1,9 +1,6 @@
 Architecture Patterns
 =====================
 
-Visual Summary
---------------
-
 .. figure:: assets/architecture-patterns-topic-map.svg
    :alt: Backend Architecture Trade-offs showing Monolith, Microservices, Circuit breaker, Idempotency
    :align: center

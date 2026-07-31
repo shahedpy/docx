@@ -1,9 +1,6 @@
 Backend Shipping Checklist
 ==========================
 
-Visual Summary
---------------
-
 .. figure:: assets/backend-shipping-checklist-topic-map.svg
    :alt: Backend Release Gates showing Request path, Security, Scale, Operations, Release
    :align: center

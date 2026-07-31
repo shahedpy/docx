@@ -1,9 +1,6 @@
 Django Management Command Reference
 ===================================
 
-Visual Summary
---------------
-
 .. figure:: assets/django-management-command-reference-topic-map.svg
    :alt: Django Management Commands showing Database, Development, Application data, Assets and locale
    :align: center

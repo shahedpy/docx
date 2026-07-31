@@ -1,9 +1,6 @@
 Database
 ========
 
-Visual Summary
---------------
-
 .. figure:: assets/database-topic-map.svg
    :alt: Choose a Database by Data Shape showing Application data, Selection, Relational SQL, NoSQL, Operational fit
    :align: center

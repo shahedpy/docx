@@ -3,9 +3,6 @@
 Code Quality Warning Signs
 ==========================
 
-Visual Summary
---------------
-
 .. figure:: assets/code-quality-warning-signs-topic-map.svg
    :alt: Code Review Warning-Sign Triage showing Changed code, Review, Warning signs, Healthy code, Decision
    :align: center

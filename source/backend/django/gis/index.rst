@@ -1,9 +1,6 @@
 GIS
 ===
 
-Visual Summary
---------------
-
 .. figure:: assets/gis-topic-map.svg
    :alt: Convert a Line into a Polygon showing LineString, Inspect endpoints, Close the ring, Build Polygon, Validate
    :align: center

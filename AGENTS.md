@@ -8,7 +8,7 @@ Live website:
 
 - https://docx.shahedpy.me
 
-The documentation contains notes about recurring technical tasks, commands, troubleshooting steps, development workflows, server administration, and topics collected from sources such as Instagram post images.
+The documentation contains reusable guidance for recurring technical tasks, commands, troubleshooting, development workflows, and server administration.
 
 The primary goal of this project is to maintain a clear, searchable, well-organized personal knowledge base.
 
@@ -51,9 +51,7 @@ Before creating or adding any topic:
 
 4. Only create a new page when no suitable existing location is available.
 
-5. Plan or update an infographic that explains the new topic's main workflow,
-   architecture, sequence, comparison, or decision path. Follow the
-   Infographic Standards section below.
+5. Determine whether a visual summary would materially improve the topic. Create or update one only when it adds explanatory value.
 
 Example searches:
 
@@ -213,6 +211,21 @@ Design the infographic for scanning:
 - Align boxes, arrows, and labels to a consistent grid.
 - Keep connector paths simple. Avoid crossing arrows when a cleaner layout is
   possible.
+- For loop diagrams with four large cards arranged in a rectangle, keep the
+  vertical side arrows in the outer gutters, not on top of the card borders.
+  Leave enough clearance that the arrow shaft and arrowhead are visibly separate
+  from the adjacent card stroke.
+- For horizontal step-card diagrams, center the numbered badge horizontally near
+  the top of each card instead of placing it in the upper-left corner.
+- For hub-and-spoke diagrams with a central box, vertically center the center
+  label within the box. When the label uses multiple lines, center the whole text
+  group, not only the first line.
+- Keep all text fully inside its shape. For diamond decision nodes, place labels
+  near the widest part of the diamond or widen the diamond so long labels and
+  supporting text do not touch or cross the angled edges.
+- Make arrows between nodes unambiguous. Do not let arrowheads disappear into,
+  overlap, or sit flush against shape borders; shorten or reposition connectors
+  so the direction is clear.
 - Use 2-4 purposeful colors with strong contrast. Do not rely on color alone to
   communicate meaning.
 - Avoid decorative gradients, background clutter, vague icons, and ornamental
@@ -257,8 +270,11 @@ Before finalizing an infographic:
 2. Inspect the rendered result, not only the source code.
 3. Check bounds, spacing, text wrapping, arrow direction, connector clearance,
    contrast, and mobile legibility.
-4. Confirm the caption and alt text still match the final graphic.
-5. Remove duplicated information if the graphic merely repeats nearby headings.
+4. Check that numbered badges follow the diagram type: centered on horizontal
+   step cards, consistently placed on loop cards, and present for every numbered
+   step.
+5. Confirm the caption and alt text still match the final graphic.
+6. Remove duplicated information if the graphic merely repeats nearby headings.
 
 Do not create an infographic that is only decoration. If the visual does not
 make the page easier to understand, improve the concept or omit the graphic.
@@ -616,7 +632,7 @@ Check for:
 - Broken formatting
 - Incorrect code-block indentation
 
-Do not consider the task complete when the documentation build fails.
+Do not report the task as successfully completed while the documentation build has errors caused by the change. Report unrelated pre-existing failures separately.
 
 ---
 

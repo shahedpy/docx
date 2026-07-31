@@ -1,9 +1,6 @@
 Django Quick Start
 ==================
 
-Visual Summary
---------------
-
 .. figure:: assets/django-quick-start-topic-map.svg
    :alt: Django Quick Start showing Environment, startproject, startapp, migrate, runserver
    :align: center

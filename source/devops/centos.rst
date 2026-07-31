@@ -1,9 +1,6 @@
 CentOS Server Preparation
 =========================
 
-Visual Summary
---------------
-
 .. figure:: assets/centos-server-preparation-topic-map.svg
    :alt: Prepare a CentOS Django Server showing Access and users, Base system, Application data, Serving stack, Health validation
    :align: center

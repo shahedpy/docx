@@ -2,9 +2,6 @@
 SFTP Backup
 ===========
 
-Visual Summary
---------------
-
 .. figure:: assets/sftp-backup-topic-map.svg
    :alt: Isolated SFTP Backup Path showing Backup client, sshd Match block, Chroot, Writable data dir, Test and operate
    :align: center

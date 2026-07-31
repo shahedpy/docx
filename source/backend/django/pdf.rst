@@ -1,9 +1,6 @@
 PDF Generation in Django using WeasyPrint
 =========================================
 
-Visual Summary
---------------
-
 .. figure:: assets/pdf-generation-in-django-using-weasyprint-topic-map.svg
    :alt: Generate a PDF from a Django View showing Authenticated GET, Template context, HTML string, WeasyPrint, HttpResponse
    :align: center

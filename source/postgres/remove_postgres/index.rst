@@ -3,9 +3,6 @@
 Uninstall PostgreSQL
 ====================
 
-Visual Summary
---------------
-
 .. figure:: assets/uninstall-postgresql-topic-map.svg
    :alt: PostgreSQL Removal Safety Path showing Inventory, Backup, Stop, Uninstall, Verify
    :align: center

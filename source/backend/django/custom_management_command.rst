@@ -1,9 +1,6 @@
 Create a Custom Django Management Command
 =========================================
 
-Visual Summary
---------------
-
 .. figure:: assets/create-a-custom-django-management-command-topic-map.svg
    :alt: Custom Django Command Execution showing Command module, Command class, handle(), manage.py, Output
    :align: center

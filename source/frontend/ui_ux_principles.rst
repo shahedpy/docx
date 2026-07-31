@@ -3,9 +3,6 @@
 UI/UX Principles for Application Interfaces
 ============================================
 
-Visual Summary
---------------
-
 .. figure:: assets/ui-ux-principles-for-application-interfaces-topic-map.svg
    :alt: Usable Interface Feedback Loop showing User goal, Hierarchy, Consistent interaction, Feedback and review
    :align: center

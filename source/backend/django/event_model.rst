@@ -1,9 +1,6 @@
 Event Model
 ===========
 
-Visual Summary
---------------
-
 .. figure:: assets/event-model-topic-map.svg
    :alt: Event and Attendee Data Model showing Event, Event context, Attendee, Attendee context, Relationship
    :align: center

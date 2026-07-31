@@ -1,9 +1,6 @@
 Development Workflow Concepts
 =============================
 
-Visual Summary
---------------
-
 .. figure:: assets/development-workflow-concepts-topic-map.svg
    :alt: Modern Development Workflow showing Git change, CI/CD, Docker, Kubernetes
    :align: center

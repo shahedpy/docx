@@ -1,9 +1,6 @@
 FastAPI
 =======
 
-Visual Summary
---------------
-
 .. figure:: assets/fastapi-topic-map.svg
    :alt: Run a FastAPI Application showing Virtual environment, Dependencies, Environment, Uvicorn, Request path
    :align: center

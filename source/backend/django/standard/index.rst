@@ -1,9 +1,6 @@
 Following Standard
 ==================
 
-Visual Summary
---------------
-
 .. figure:: assets/following-standard-topic-map.svg
    :alt: Singular Domain Naming in Django showing Application, Model, Database rows, Consistency
    :align: center

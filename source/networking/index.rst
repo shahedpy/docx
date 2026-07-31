@@ -1,9 +1,6 @@
 Networking Fundamentals
 =======================
 
-Visual Summary
---------------
-
 .. figure:: assets/networking-fundamentals-topic-map.svg
    :alt: How Network Layers Deliver a Web Request showing Application, Transport, Internet, Link and infrastructure
    :align: center

@@ -3,9 +3,6 @@
 Django REST Framework
 =====================
 
-Visual Summary
---------------
-
 .. figure:: assets/django-rest-framework-topic-map.svg
    :alt: Django REST Framework Request Path showing Request, Serializer, View, ORM, Response
    :align: center

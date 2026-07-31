@@ -1,9 +1,6 @@
 Django
 ======
 
-Visual Summary
---------------
-
 .. figure:: assets/django-topic-map.svg
    :alt: From Python Environment to Django Server showing Virtual environment, Install Django, Project and app, Database setup, Development server
    :align: center

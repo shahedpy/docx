@@ -1,9 +1,6 @@
 Django REST Framework
 =====================
 
-Visual Summary
---------------
-
 .. figure:: assets/django-rest-framework-topic-map.svg
    :alt: Django REST Framework Validation Path showing API request, Serializer, Cross-field rule, View and ORM, API response
    :align: center

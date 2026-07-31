@@ -3,9 +3,6 @@
 Public Data and Geospatial Resources
 ====================================
 
-Visual Summary
---------------
-
 .. figure:: assets/public-data-and-geospatial-resources-topic-map.svg
    :alt: Public and Geospatial Data Workflow showing Question, Source, Evaluate, Prepare, Use
    :align: center

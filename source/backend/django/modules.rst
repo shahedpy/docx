@@ -1,9 +1,6 @@
 Popular Django Modules
 ======================
 
-Visual Summary
---------------
-
 .. figure:: assets/popular-django-modules-topic-map.svg
    :alt: Django Ecosystem by Responsibility showing APIs and auth, Admin and content, Data and search, Operations
    :align: center

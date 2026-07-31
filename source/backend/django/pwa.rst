@@ -1,9 +1,6 @@
 PWA (Progressive Web Apps)
 ==========================
 
-Visual Summary
---------------
-
 .. figure:: assets/pwa-progressive-web-apps-topic-map.svg
    :alt: Add PWA Metadata to Django showing Install django-pwa, INSTALLED_APPS, PWA settings, Template tag, Browser
    :align: center

@@ -9,9 +9,6 @@ user and the serving location, which lowers latency and reduces work for the
 origin server. Dynamic requests may also be routed through a CDN, but caching
 them requires careful cache-control and privacy rules.
 
-Visual Summary
---------------
-
 .. figure:: assets/cdn-cache-decision-flow.svg
    :alt: User request routes to the nearest CDN edge, returns immediately on cache hit, or fetches and stores content from origin on cache miss
    :align: center

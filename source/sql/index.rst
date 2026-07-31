@@ -1,9 +1,6 @@
 SQL
 ===
 
-Visual Summary
---------------
-
 .. figure:: assets/sql-topic-map.svg
    :alt: Relational Integrity and Performance showing Primary key, Foreign key, Index, Transaction
    :align: center

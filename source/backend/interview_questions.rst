@@ -1,9 +1,6 @@
 Backend and System Design Interview Questions
 =============================================
 
-Visual Summary
---------------
-
 .. figure:: assets/backend-and-system-design-interview-questions-topic-map.svg
    :alt: Reason Through a Backend System showing Protocol and API, Data path, Scale path, Operations
    :align: center

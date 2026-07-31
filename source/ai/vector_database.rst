@@ -1,9 +1,6 @@
 Vector Database
 ===============
 
-Visual Summary
---------------
-
 .. figure:: assets/vector-database-topic-map.svg
    :alt: Semantic Search with a Vector Database showing Source content, Embedding model, Vector database, Query vector, Nearest neighbors
    :align: center

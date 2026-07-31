@@ -3,9 +3,6 @@ HTTP: The Language of the Web
 
 HTTP is the application-layer protocol used by browsers and servers to exchange resources.
 
-Visual Summary
---------------
-
 .. figure:: assets/http-request-response-cycle.svg
    :alt: HTTP client sends method, path, headers, and optional body to a server, then receives status, headers, and body in response
    :align: center

@@ -1,9 +1,6 @@
 Docker
 ======
 
-Visual Summary
---------------
-
 .. figure:: assets/docker-topic-map.svg
    :alt: From Dockerfile to Running Service showing Dockerfile, Build image, Run container, Attach runtime, Compose and operate
    :align: center

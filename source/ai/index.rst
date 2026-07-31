@@ -1,9 +1,6 @@
 Artificial Intelligence
 =======================
 
-Visual Summary
---------------
-
 .. figure:: assets/artificial-intelligence-topic-map.svg
    :alt: The AI Application Loop showing Data, Model, Inference, Evaluation
    :align: center

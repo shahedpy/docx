@@ -1,9 +1,6 @@
 Caching
 =======
 
-Visual Summary
---------------
-
 .. figure:: assets/caching-topic-map.svg
    :alt: Cache-Aside Read Path showing Read request, Cache lookup, Cache hit, Cache miss, Fill and return
    :align: center

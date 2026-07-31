@@ -1,9 +1,6 @@
 Clear Logs
 ==========
 
-Visual Summary
---------------
-
 .. figure:: assets/clear-logs-topic-map.svg
    :alt: Delete Django Admin Log Entries showing Open shell, Import LogEntry, Select all logs, Delete, Verify
    :align: center

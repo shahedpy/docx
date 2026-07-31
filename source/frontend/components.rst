@@ -1,9 +1,6 @@
 Must-Have Components List
 =========================
 
-Visual Summary
---------------
-
 .. figure:: assets/must-have-components-list-topic-map.svg
    :alt: Application Interface Building Blocks showing Layout and navigation, Input, Data display, Feedback
    :align: center

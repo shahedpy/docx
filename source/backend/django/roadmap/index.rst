@@ -1,9 +1,6 @@
 Django Roadmap: A Comprehensive Guide
 =====================================
 
-Visual Summary
---------------
-
 .. figure:: assets/django-roadmap-a-comprehensive-guide-topic-map.svg
    :alt: Django Learning Roadmap showing Prerequisites, Django basics, Application data, Web interfaces, Production
    :align: center

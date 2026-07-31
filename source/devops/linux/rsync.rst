@@ -1,9 +1,6 @@
 Rsync
 =====
 
-Visual Summary
---------------
-
 .. figure:: assets/rsync-topic-map.svg
    :alt: Rsync Transfers Only Differences showing Source tree, Compare, Transfer, Destination, Verify
    :align: center

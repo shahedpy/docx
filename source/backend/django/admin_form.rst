@@ -1,9 +1,6 @@
 Admin Form
 ==========
 
-Visual Summary
---------------
-
 .. figure:: assets/admin-form-topic-map.svg
    :alt: Custom Form Inside Django Admin showing SiteConfig model, SiteAdminForm, Form initialization, SiteAdmin, Admin screen
    :align: center

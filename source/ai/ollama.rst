@@ -1,9 +1,6 @@
 Ollama
 ======
 
-Visual Summary
---------------
-
 .. figure:: assets/ollama-topic-map.svg
    :alt: Run a Model Locally with Ollama showing Choose model, ollama pull, ollama run, Prompt, Response
    :align: center

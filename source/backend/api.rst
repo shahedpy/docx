@@ -2,9 +2,6 @@
 API
 ===
 
-Visual Summary
---------------
-
 .. figure:: assets/api-topic-map.svg
    :alt: API Request and Response showing Client, HTTP request, API logic, Data or service, HTTP response
    :align: center

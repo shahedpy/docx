@@ -1,9 +1,6 @@
 Programming Fundamentals
 ========================
 
-Visual Summary
---------------
-
 .. figure:: assets/programming-fundamentals-topic-map.svg
    :alt: How a Program Produces a Result showing Input, Representation, Control and functions, Output, Verification
    :align: center

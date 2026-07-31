@@ -1,9 +1,6 @@
 System Design Concepts
 ======================
 
-Visual Summary
---------------
-
 .. figure:: assets/system-design-concepts-topic-map.svg
    :alt: Scaling a Client-Server System showing Vertical scale, Horizontal scale, Replication, Sharding
    :align: center

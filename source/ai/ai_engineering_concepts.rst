@@ -1,9 +1,6 @@
 AI Engineering Concepts
 =======================
 
-Visual Summary
---------------
-
 .. figure:: assets/ai-engineering-concepts-topic-map.svg
    :alt: Retrieval-Augmented LLM Request showing User query, Embedding, Vector search, Context + prompt, LLM response
    :align: center

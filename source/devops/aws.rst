@@ -3,9 +3,6 @@
 AWS
 ===
 
-Visual Summary
---------------
-
 .. figure:: assets/aws-topic-map.svg
    :alt: A Small AWS Application Stack showing Networking and delivery, Compute, Storage and data, Security and operations
    :align: center

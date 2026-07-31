@@ -1,9 +1,6 @@
 ECS
 ===
 
-Visual Summary
---------------
-
 .. figure:: assets/ecs-topic-map.svg
    :alt: Amazon ECS Service Runtime showing Container image, Task definition, ECS service, Fargate or EC2, Load balancer
    :align: center

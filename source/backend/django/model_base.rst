@@ -1,9 +1,6 @@
 Model Base
 ==========
 
-Visual Summary
---------------
-
 .. figure:: assets/model-base-topic-map.svg
    :alt: Reusable Django Model Fields showing AbstractBaseFields, Meta.abstract, Concrete model A, Concrete model B, Database
    :align: center

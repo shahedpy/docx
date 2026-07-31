@@ -3,9 +3,6 @@
 PostgreSQL
 ==========
 
-Visual Summary
---------------
-
 .. figure:: assets/postgresql-topic-map.svg
    :alt: PostgreSQL Operational Path showing Connect, Roles, Database, Backup, Restore and verify
    :align: center

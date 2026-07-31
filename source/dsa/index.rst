@@ -1,9 +1,6 @@
 Data Structures and Algorithms
 ==============================
 
-Visual Summary
---------------
-
 .. figure:: assets/data-structures-and-algorithms-topic-map.svg
    :alt: Data Structures and Algorithms Practice Loop showing Problem constraints, Data structure, Algorithm, Analyze and test
    :align: center

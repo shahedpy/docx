@@ -1,9 +1,6 @@
 PostGIS
 =======
 
-Visual Summary
---------------
-
 .. figure:: assets/postgis-topic-map.svg
    :alt: PostGIS Spatial Query Path showing Spatial value, SRID, Spatial relation, Measure or combine, Output
    :align: center

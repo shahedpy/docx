@@ -2,9 +2,6 @@
 Flutter
 =======
 
-Visual Summary
---------------
-
 .. figure:: assets/flutter-topic-map.svg
    :alt: Flutter Development Loop showing Project and packages, Widget code, Run and reload, Test and build
    :align: center

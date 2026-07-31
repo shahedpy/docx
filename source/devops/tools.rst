@@ -2,9 +2,6 @@
 DevOps Tools
 ============
 
-Visual Summary
---------------
-
 .. figure:: assets/devops-tools-topic-map.svg
    :alt: Two Small DevOps Diagnostic Tools showing tmux session, tmux panes, Speedtest CLI, Diagnosis
    :align: center

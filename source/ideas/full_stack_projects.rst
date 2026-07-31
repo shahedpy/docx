@@ -3,9 +3,6 @@
 Full-Stack Project Ideas by Difficulty
 ======================================
 
-Visual Summary
---------------
-
 .. figure:: assets/full-stack-project-ideas-by-difficulty-topic-map.svg
    :alt: Project Scope by Difficulty showing Beginner, Intermediate, Advanced, Review
    :align: center

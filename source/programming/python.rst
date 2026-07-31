@@ -1,9 +1,6 @@
 Python
 ======
 
-Visual Summary
---------------
-
 .. figure:: assets/python-topic-map.svg
    :alt: Python Import Resolution showing Import statement, Search path, Module load, Namespace binding, Use and verify
    :align: center

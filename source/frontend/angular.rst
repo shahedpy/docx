@@ -1,9 +1,6 @@
 Angular
 =======
 
-Visual Summary
---------------
-
 .. figure:: assets/angular-topic-map.svg
    :alt: Angular UI Library Choices showing Angular Material, PrimeNG, NG-ZORRO, Spartan/UI
    :align: center

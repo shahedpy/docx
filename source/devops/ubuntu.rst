@@ -1,9 +1,6 @@
 Ubuntu Server Preparation
 =========================
 
-Visual Summary
---------------
-
 .. figure:: assets/ubuntu-server-preparation-topic-map.svg
    :alt: Prepare an Ubuntu Data Server showing Administrative access, Patch system, Dependencies, Database, Verify
    :align: center

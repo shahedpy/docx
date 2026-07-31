@@ -1,9 +1,6 @@
 Event-Driven Systems
 ====================
 
-Visual Summary
---------------
-
 .. figure:: assets/event-driven-systems-topic-map.svg
    :alt: Asynchronous Event Processing showing Producer, Queue or topic, Worker, Side effect, Outcome
    :align: center

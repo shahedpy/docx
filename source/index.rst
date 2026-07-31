@@ -1,9 +1,6 @@
 DOCX
 ====
 
-Visual Summary
---------------
-
 .. figure:: assets/docx-topic-map.svg
    :alt: Personal Knowledge Capture Loop showing Capture, Consolidate, Verify, Publish and retrieve
    :align: center

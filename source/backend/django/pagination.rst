@@ -1,9 +1,6 @@
 pagination
 ==========
 
-Visual Summary
---------------
-
 .. figure:: assets/pagination-topic-map.svg
    :alt: Server-Side Pagination Controls showing Filtered QuerySet, Paginator, page_obj, Responsive controls, Serial number
    :align: center

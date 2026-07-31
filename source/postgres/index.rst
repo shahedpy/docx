@@ -1,9 +1,6 @@
 PostgreSQL Operations
 =====================
 
-Visual Summary
---------------
-
 .. figure:: assets/postgresql-operations-topic-map.svg
    :alt: PostgreSQL Operations Lifecycle showing Connect, Roles and privileges, Database changes, Backup and restore
    :align: center

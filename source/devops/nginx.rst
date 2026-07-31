@@ -2,9 +2,6 @@
 Nginx
 =====
 
-Visual Summary
---------------
-
 .. figure:: assets/nginx-topic-map.svg
    :alt: Nginx Load-Balancing Request showing Client request, Nginx, Backend A, Backend B, Response
    :align: center

@@ -1,9 +1,6 @@
 Fundamentals of Programming
 ===========================
 
-Visual Summary
---------------
-
 .. figure:: assets/fundamentals-of-programming-topic-map.svg
    :alt: From Problem to Executable Program showing Problem, Variables and types, Algorithm, Programming language, Execution
    :align: center

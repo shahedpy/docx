@@ -1,9 +1,6 @@
 Grouper
 =======
 
-Visual Summary
---------------
-
 .. figure:: assets/grouper-topic-map.svg
    :alt: Group Attendees in a Django Template showing Attendees, regroup, group.grouper, group.list, Profile cards
    :align: center

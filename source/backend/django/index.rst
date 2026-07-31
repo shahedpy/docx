@@ -1,9 +1,6 @@
 Django
 ======
 
-Visual Summary
---------------
-
 .. figure:: assets/django-topic-map.svg
    :alt: Django Request Lifecycle showing Browser request, URL dispatcher, View, Model or template, Response
    :align: center

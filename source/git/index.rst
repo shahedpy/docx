@@ -2,9 +2,6 @@
 Git
 ===
 
-Visual Summary
---------------
-
 .. figure:: assets/git-topic-map.svg
    :alt: Git Change Lifecycle showing Working tree, Staging area, Commit, Branch and rebase, Remote
    :align: center

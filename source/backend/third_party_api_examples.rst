@@ -3,9 +3,6 @@
 Third-Party API Examples
 ========================
 
-Visual Summary
---------------
-
 .. figure:: assets/third-party-api-examples-topic-map.svg
    :alt: Safe Third-Party API Integration showing Application, Credentials, Provider API, Response or webhook, Resilience
    :align: center

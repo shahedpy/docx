@@ -1,9 +1,6 @@
 ⚡ Backend Development
 ======================
 
-Visual Summary
---------------
-
 .. figure:: assets/backend-development-topic-map.svg
    :alt: Backend Application Stack showing Framework, API services, Data, Runtime
    :align: center

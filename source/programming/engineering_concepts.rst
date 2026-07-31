@@ -1,9 +1,6 @@
 57 Engineering Concepts Every Developer Should Know
 ===================================================
 
-Visual Summary
---------------
-
 .. figure:: assets/57-engineering-concepts-every-developer-should-know-topic-map.svg
    :alt: One Request Connects Many Engineering Concepts showing Network and identity, Application, Data and async work, Operations and intelligence
    :align: center

@@ -1,9 +1,6 @@
 JavaScript
 ==========
 
-Visual Summary
---------------
-
 .. figure:: assets/javascript-topic-map.svg
    :alt: Hide Select2 Search for a Small List showing Select element, Initialize Select2, Set placeholder, Disable search, Dropdown
    :align: center

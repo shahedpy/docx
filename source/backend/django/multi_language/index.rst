@@ -1,9 +1,6 @@
 Implementing Multilanguage Support in a Django Application
 ==========================================================
 
-Visual Summary
---------------
-
 .. figure:: assets/implementing-multilanguage-support-in-a-django-applica-topic-map.svg
    :alt: Django Translation Pipeline showing Mark text, makemessages, Translate, compilemessages, Localized response
    :align: center

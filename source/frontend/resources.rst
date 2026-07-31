@@ -1,9 +1,6 @@
 Resources
 =========
 
-Visual Summary
---------------
-
 .. figure:: assets/resources-topic-map.svg
    :alt: Frontend Design Asset Workflow showing Inspiration, Design system, Assets, Mockup, Implementation review
    :align: center

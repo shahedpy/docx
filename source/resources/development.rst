@@ -3,9 +3,6 @@
 Development Resources
 =====================
 
-Visual Summary
---------------
-
 .. figure:: assets/development-resources-topic-map.svg
    :alt: Choose a Development Resource showing Development need, Classify, Language and framework, Platform and data, Validate
    :align: center

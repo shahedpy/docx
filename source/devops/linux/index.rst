@@ -1,9 +1,6 @@
 Linux
 =====
 
-Visual Summary
---------------
-
 .. figure:: assets/linux-topic-map.svg
    :alt: Linux Operations at a Glance showing Users and permissions, Processes and services, Filesystems, Rsync over SSH
    :align: center

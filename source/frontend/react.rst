@@ -1,9 +1,6 @@
 React
 ======
 
-Visual Summary
---------------
-
 .. figure:: assets/react-topic-map.svg
    :alt: React State-to-UI Cycle showing Props and state, Components and JSX, Reconciliation, DOM and events
    :align: center

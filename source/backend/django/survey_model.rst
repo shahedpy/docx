@@ -1,9 +1,6 @@
 Survey Model
 ============
 
-Visual Summary
---------------
-
 .. figure:: assets/survey-model-topic-map.svg
    :alt: Survey Response Data Model showing Survey, Question, Choice, Response, Relationships
    :align: center

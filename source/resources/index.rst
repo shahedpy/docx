@@ -1,9 +1,6 @@
 Tools & Resources
 =================
 
-Visual Summary
---------------
-
 .. figure:: assets/tools-resources-topic-map.svg
    :alt: Evaluate a Developer Resource showing Need, Discover, Evaluate, Try, Keep or discard
    :align: center
