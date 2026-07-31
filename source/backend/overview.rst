@@ -21,6 +21,7 @@
 - `Server Technologies <#️-server-technologies>`__
 - `Development Topics <#-development-topics>`__
 - `Best Practices <#-best-practices>`__
+- `Framework Choice <#framework-choice>`__
 
 🚀 Web Frameworks
 -----------------
@@ -332,7 +333,70 @@ Security Considerations
 Framework Choice
 ----------------
 
-Every framework solves a different problem.
+.. figure:: assets/backend-framework-comparison.svg
+   :alt: Comparison of Express.js, FastAPI, NestJS, ASP.NET Core, Laravel, Django, and Spring Boot by language, structure, and selection signal
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Choose a framework by matching its conventions and ecosystem to the project.
+
+Every framework solves a different problem. Compare the programming language,
+amount of built-in structure, team experience, deployment environment, and
+required ecosystem before comparing benchmark results.
+
+.. list-table:: Backend Framework Comparison
+   :header-rows: 1
+   :widths: 16 14 28 42
+
+   * - Framework
+     - Language
+     - Development style
+     - Strong selection signal
+   * - **Express.js**
+     - JavaScript or TypeScript
+     - Minimal routing and middleware with few imposed conventions
+     - Choose it when a Node.js service needs flexibility and the team is
+       prepared to select its own libraries and project structure.
+   * - **FastAPI**
+     - Python
+     - API-first development with type-driven validation and generated OpenAPI
+       documentation
+     - Choose it for Python APIs, including data and machine-learning services,
+       that benefit from typed request models and asynchronous I/O.
+   * - **NestJS**
+     - TypeScript
+     - Opinionated modules, controllers, providers, and dependency injection
+     - Choose it when a Node.js team wants consistent architecture across a
+       larger application or codebase.
+   * - **ASP.NET Core**
+     - C#
+     - Cross-platform middleware pipeline with built-in dependency injection
+       and the wider .NET ecosystem
+     - Choose it for .NET services that need strong tooling, cloud integration,
+       and support for large application teams.
+   * - **Laravel**
+     - PHP
+     - Full-stack MVC framework with Eloquent ORM and an integrated application
+       ecosystem
+     - Choose it for PHP applications that benefit from productive conventions,
+       server-rendered features, queues, and common business workflows.
+   * - **Django**
+     - Python
+     - Batteries-included web framework with ORM, authentication, forms,
+       templates, and an administration site
+     - Choose it for data-backed Python web applications that can reuse its
+       built-in application and content-management features.
+   * - **Spring Boot**
+     - Java or Kotlin
+     - Convention-based setup for the Spring ecosystem with dependency
+       injection, data access, security, and operational integrations
+     - Choose it for JVM services that need the Spring ecosystem and established
+       enterprise integration patterns.
+
+Use the matrix to shortlist candidates, then validate the choice with a small
+prototype that includes one representative endpoint, authentication, database
+access, error handling, tests, and the intended deployment target.
 
 There is no universal "best" framework.
 

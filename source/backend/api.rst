@@ -247,6 +247,154 @@ API Documentation Formats
 - Postman Collections
 - AsyncAPI
 
+.. _read-api-documentation:
+
+How to Read API Documentation
+-----------------------------
+
+.. figure:: assets/api-documentation-reading-flow.svg
+   :alt: Six-step flow for reading API documentation from operation and authentication through request, response, limits, and pagination or versioning
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Read the contract in a fixed order before writing integration code.
+
+Start with the API reference rather than guessing from an SDK example. A useful
+reference page should tell you what to call, how to authenticate, what to send,
+what can come back, and how the service constrains repeated requests.
+
+1. Identify the Operation
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Record both the HTTP method and the endpoint path. The same path can support
+different operations depending on the method.
+
+.. code-block:: text
+
+   GET  /v1/messages       # list messages
+   POST /v1/messages       # create a message
+   GET  /v1/messages/{id}  # retrieve one message
+
+Next, separate the URL into its documented components:
+
+- The **base URL** identifies the API host, such as
+  ``https://api.example.com``.
+- A **path parameter** selects a resource and replaces a placeholder such as
+  ``{message_id}``.
+- A **query parameter** modifies a request, commonly for filtering, sorting,
+  pagination, or optional behavior.
+
+For example, in
+``https://api.example.com/v1/messages/123?include=author``, ``123`` is a path
+parameter and ``include=author`` is a query parameter.
+
+2. Confirm Authentication
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Find the exact credential type, header name, token prefix, and required scope.
+Common mechanisms include API keys and OAuth 2.0 access tokens. ``Bearer`` is
+an HTTP authorization scheme used to carry a token; OAuth 2.0 is one way that
+such a token may be issued.
+
+Never copy a real credential into source code or documentation. Load secrets
+from an environment variable or a managed secret store.
+
+3. Build the Request
+~~~~~~~~~~~~~~~~~~~~
+
+Keep request metadata in headers and the operation's input in the body. Match
+the documented field names, nesting, required fields, types, and content type.
+
+The Python ``requests`` library sets ``Content-Type: application/json`` when
+the ``json`` argument is used, so it does not need to be added manually in this
+example:
+
+.. code-block:: python
+
+   import os
+
+   import requests
+
+   response = requests.post(
+       "https://api.example.com/v1/messages",
+       headers={"Authorization": f"Bearer {os.environ['API_ACCESS_TOKEN']}"},
+       json={"message": "Hello"},
+       timeout=30,
+   )
+
+4. Inspect the Response Contract
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Read all three parts of a documented response:
+
+- The **status code** identifies the outcome category.
+- The **headers** carry metadata such as content type, request identifiers,
+  caching instructions, and sometimes rate-limit information.
+- The **body** contains the documented representation or error details.
+
+Treat every ``2xx`` response as a possible successful outcome rather than
+assuming that success always means ``200``. Before parsing JSON, confirm that a
+body is expected and that its content type is JSON. A ``204 No Content``
+response, for example, has no response body.
+
+.. code-block:: python
+
+   content_type = response.headers.get("Content-Type", "")
+
+   if 200 <= response.status_code < 300:
+       data = response.json() if "application/json" in content_type else None
+   else:
+       request_id = response.headers.get("X-Request-ID", "not provided")
+       raise RuntimeError(
+           f"API request failed with {response.status_code}; request ID: {request_id}"
+       )
+
+When troubleshooting, classify the status code first:
+
+- ``4xx`` usually means the request, credentials, permissions, or selected
+  resource needs attention.
+- ``429 Too Many Requests`` means the caller must slow down.
+- ``5xx`` means the provider could not complete an otherwise valid request.
+
+5. Check Limits and Retry Rules
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Look for quotas, burst limits, request-size limits, timeouts, and retry rules.
+Rate-limit header names such as ``X-RateLimit-Remaining`` are conventions, not
+universal standards, so follow the provider's reference. When a response
+includes ``Retry-After``, use it to decide when to retry.
+
+Retry only transient failures, use exponential backoff with random jitter, cap
+the number of attempts, and set a timeout for every request. Do not retry
+validation errors or authentication failures without changing the request.
+
+6. Follow Pagination and Versioning
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Collection endpoints rarely return every record in one response. Check the
+documented default and maximum page sizes, then follow the advertised next-page
+link or cursor until it is absent. Offset pagination is simple, while cursor
+pagination is usually more stable when records can be inserted during
+iteration.
+
+API versions may appear in the URL path, a query parameter, a custom header, or
+a versioned media type. When the provider supports explicit version selection,
+pin the intended version and plan for its deprecation policy.
+
+Final Checklist
+~~~~~~~~~~~~~~~
+
+Before implementing an endpoint, confirm:
+
+- Method, base URL, path, and parameters
+- Authentication scheme, credential location, and scopes
+- Required headers and exact request-body schema
+- Success and error status codes and response schemas
+- Rate limits, timeout guidance, and retry behavior
+- Pagination fields and termination condition
+- API version and deprecation policy
+
 
 Key Features of APIs
 --------------------
