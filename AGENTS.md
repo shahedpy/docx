@@ -374,6 +374,45 @@ When adding an infographic:
 10. Render the page and confirm that the infographic is sharp, correctly sized,
     not clipped, and understandable without relying on the caption alone.
 
+### SVG Construction and Visual Quality
+
+When creating or editing an SVG infographic, treat the rendered image as the
+source of truth. A syntactically valid SVG is not complete until its layout has
+been visually inspected.
+
+1. Define an explicit ``viewBox`` and keep every shape, stroke, marker, and
+   label inside it with visible outer padding. Account for stroke width and
+   arrowhead size when calculating the bounds.
+2. Use stable coordinates and dimensions for cards, nodes, rails, and text
+   regions. Do not rely on text wrapping that may vary between SVG renderers.
+3. Give each label enough horizontal and vertical space for its longest line.
+   Keep text clear of borders, dashed lines, arrows, icons, and other labels.
+4. Route connectors through intentional whitespace. Lines must not pass behind
+   cards or through text unless that overlap is explicitly part of the design.
+5. Place arrow tips at the target edge, point them in the direction of travel,
+   and leave enough path length for the marker to render cleanly. Curved return
+   arrows must approach their destination smoothly without a sharp final turn.
+6. Control SVG drawing order deliberately. Draw background connectors before
+   foreground nodes when the nodes should cover the lines, and draw visible
+   return paths above panels when the entire path must remain visible.
+7. When labels sit near a line, move them into a separate row or create a real
+   gap in the line. Do not place text directly over a dashed or solid line and
+   depend on the background color to hide the overlap.
+8. Reuse CSS classes, markers, and a small, accessible color palette. Keep
+   meaning understandable through labels and shape or position, not color
+   alone.
+9. Use common system font fallbacks and test that headings, labels, and body
+   text remain inside their containers at the rendered size.
+10. Render the SVG to a bitmap and inspect it at full size and at the size used
+    by the documentation. Check every edge, arrowhead, connector, label, dashed
+    line, and card for clipping, overlap, weak contrast, or awkward alignment.
+11. After embedding the SVG, build the Sphinx page and inspect the rendered
+    desktop and narrow/mobile layouts. Revise the SVG until both are legible.
+
+Do not approve an SVG based only on its XML structure or browser preview at one
+zoom level. The final rendered asset must have no clipped elements, hidden
+lines, misdirected arrowheads, overlapping text, or accidental collisions.
+
 For reStructuredText pages, use the ``figure`` directive:
 
 ```rst
@@ -606,6 +645,8 @@ Before finalizing a change:
 - [ ] Verified commands and code examples
 - [ ] Added a purposeful infographic for every new topic
 - [ ] Verified infographic accuracy, legibility, alternative text, and caption
+- [ ] Rendered each SVG and checked bounds, arrows, connectors, text clearance,
+      alignment, and desktop/mobile legibility
 - [ ] Removed secrets and private information
 - [ ] Ran the Sphinx build
 - [ ] Resolved relevant build warnings
