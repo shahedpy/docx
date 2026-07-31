@@ -5,11 +5,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/django-query-filters-topic-map.svg
-   :alt: Topic map of the key areas covered by Django Query Filters
+   :alt: Constrain a Django QuerySet showing Request office, User context, Q predicates, Record filters, Ordered QuerySet
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Django Query Filters.
+   Every predicate narrows the same QuerySet before the database returns records.
 
 Example of combining request context, user context, and ``Q`` objects to build
 a constrained Django queryset.

@@ -6,11 +6,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/devops-tools-topic-map.svg
-   :alt: Topic map of the key areas covered by DevOps Tools
+   :alt: Two Small DevOps Diagnostic Tools showing tmux session, tmux panes, Speedtest CLI, Diagnosis
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in DevOps Tools.
+   tmux protects the workflow; speed tests provide one signal when investigating connectivity.
 
 TMUX
 ----

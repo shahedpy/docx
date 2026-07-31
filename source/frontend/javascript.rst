@@ -5,11 +5,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/javascript-topic-map.svg
-   :alt: Topic map of the key areas covered by JavaScript
+   :alt: Hide Select2 Search for a Small List showing Select element, Initialize Select2, Set placeholder, Disable search, Dropdown
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in JavaScript.
+   Hiding search is appropriate when scanning the complete list is faster than typing a query.
 
 Select2
 --------

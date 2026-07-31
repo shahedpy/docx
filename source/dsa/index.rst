@@ -5,11 +5,13 @@ Visual Summary
 --------------
 
 .. figure:: assets/data-structures-and-algorithms-topic-map.svg
-   :alt: Topic map of the key areas covered by Data Structures and Algorithms
+   :alt: Data Structures and Algorithms Practice Loop showing Problem constraints, Data structure, Algorithm, Analyze and test
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Data Structures and Algorithms.
+   Repeat with progressively harder problems and explain why the chosen structure fits the
+   operations.
 
 Overview
 --------

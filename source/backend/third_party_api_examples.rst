@@ -7,11 +7,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/third-party-api-examples-topic-map.svg
-   :alt: Topic map of the key areas covered by Third-Party API Examples
+   :alt: Safe Third-Party API Integration showing Application, Credentials, Provider API, Response or webhook, Resilience
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Third-Party API Examples.
+   Keep provider details behind an adapter so failures and vendor changes remain contained.
 
 Overview
 --------

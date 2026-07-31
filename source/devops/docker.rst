@@ -5,11 +5,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/docker-topic-map.svg
-   :alt: Topic map of the key areas covered by Docker
+   :alt: From Dockerfile to Running Service showing Dockerfile, Build image, Run container, Attach runtime, Compose and operate
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Docker.
+   Rebuild images for code changes and preserve durable data outside the container filesystem.
 
 Docker is a platform that lets developers package applications and their dependencies
 into lightweight, portable containers. A container runs the same way on a laptop,

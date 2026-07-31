@@ -5,11 +5,13 @@ Visual Summary
 --------------
 
 .. figure:: assets/django-rest-framework-topic-map.svg
-   :alt: Topic map of the key areas covered by Django REST Framework
+   :alt: Django REST Framework Validation Path showing API request, Serializer, Cross-field rule, View and ORM, API response
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Django REST Framework.
+   Put reusable input rules in serializers so every endpoint receives the same validation
+   behavior.
 
 Reusable Django REST Framework snippets and validation patterns.
 

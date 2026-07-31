@@ -5,11 +5,13 @@ Visual Summary
 --------------
 
 .. figure:: assets/must-have-components-list-topic-map.svg
-   :alt: Topic map of the key areas covered by Must-Have Components List
+   :alt: Application Interface Building Blocks showing Layout and navigation, Input, Data display, Feedback
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Must-Have Components List.
+   A complete interface supports orientation, input, understanding, and feedback for every user
+   task.
 
 Layout Components
 -----------------

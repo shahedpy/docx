@@ -5,11 +5,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/database-topic-map.svg
-   :alt: Topic map of the key areas covered by Database
+   :alt: Choose a Database by Data Shape showing Application data, Selection, Relational SQL, NoSQL, Operational fit
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Database.
+   The best database matches the consistency model and queries the application actually needs.
 
 Overview
 --------

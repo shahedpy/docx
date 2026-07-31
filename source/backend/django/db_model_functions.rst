@@ -5,11 +5,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/django-db-models-functions-topic-map.svg
-   :alt: Topic map of the key areas covered by django.db.models.functions
+   :alt: Database Functions Through Django ORM showing QuerySet, Length expression, ORM compiler, Database, Result
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in django.db.models.functions.
+   Database functions avoid loading every row into Python just to compute a query value.
 
 .. code:: py
 

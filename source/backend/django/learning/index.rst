@@ -5,11 +5,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/django-topic-map.svg
-   :alt: Topic map of the key areas covered by Django
+   :alt: From Python Environment to Django Server showing Virtual environment, Install Django, Project and app, Database setup, Development server
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Django.
+   A project holds configuration; apps group reusable application features.
 
 Python web framework
 

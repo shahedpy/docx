@@ -5,11 +5,13 @@ Visual Summary
 --------------
 
 .. figure:: assets/popular-django-modules-topic-map.svg
-   :alt: Topic map of the key areas covered by Popular Django Modules
+   :alt: Django Ecosystem by Responsibility showing APIs and auth, Admin and content, Data and search, Operations
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Popular Django Modules.
+   Choose a maintained package for one responsibility and verify compatibility with the project
+   version.
 
 - Django
 - Django REST framework

@@ -5,11 +5,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/following-standard-topic-map.svg
-   :alt: Topic map of the key areas covered by Following Standard
+   :alt: Singular Domain Naming in Django showing Application, Model, Database rows, Consistency
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Following Standard.
+   Consistent singular names reduce ambiguity between a type, an instance, and a collection.
 
 - Don’t use plural name for app name
 - Don’t use plural name for model

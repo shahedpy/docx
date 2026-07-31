@@ -5,11 +5,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/implementing-multilanguage-support-in-a-django-applica-topic-map.svg
-   :alt: Topic map of the key areas covered by Implementing Multilanguage Support in a Django Application
+   :alt: Django Translation Pipeline showing Mark text, makemessages, Translate, compilemessages, Localized response
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Implementing Multilanguage Support in a Django Application.
+   Locale middleware and language selection determine which compiled catalog Django uses.
 
 This guide will help you add multilingual support to your Django project
 using the built-in gettext module.

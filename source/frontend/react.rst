@@ -5,11 +5,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/react-topic-map.svg
-   :alt: Topic map of the key areas covered by React
+   :alt: React State-to-UI Cycle showing Props and state, Components and JSX, Reconciliation, DOM and events
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in React.
+   Immutable updates give React a new state value to render and reconcile predictably.
 
 To create a new React application, you can use the Create React App tool, which sets up a modern web development environment with no configuration. You can create a new React app by running the following command in your terminal:
 

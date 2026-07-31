@@ -5,11 +5,13 @@ Visual Summary
 --------------
 
 .. figure:: assets/linux-topic-map.svg
-   :alt: Topic map of the key areas covered by Linux
+   :alt: Linux Operations at a Glance showing Users and permissions, Processes and services, Filesystems, Rsync over SSH
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Linux.
+   The focused rsync workflow builds on the same paths, users, keys, and permissions as local
+   Linux work.
 
 Linux notes are split into a general command reference and focused workflow
 pages.

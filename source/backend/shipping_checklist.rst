@@ -5,11 +5,13 @@ Visual Summary
 --------------
 
 .. figure:: assets/backend-shipping-checklist-topic-map.svg
-   :alt: Topic map of the key areas covered by Backend Shipping Checklist
+   :alt: Backend Release Gates showing Request path, Security, Scale, Operations, Release
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Backend Shipping Checklist.
+   A production-ready backend is secure, observable, recoverable, and tested under realistic
+   load.
 
 Use this checklist before shipping a backend service. It follows the usual
 request path from frontend to response, then expands into security,

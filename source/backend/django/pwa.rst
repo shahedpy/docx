@@ -5,11 +5,13 @@ Visual Summary
 --------------
 
 .. figure:: assets/pwa-progressive-web-apps-topic-map.svg
-   :alt: Topic map of the key areas covered by PWA (Progressive Web Apps)
+   :alt: Add PWA Metadata to Django showing Install django-pwa, INSTALLED_APPS, PWA settings, Template tag, Browser
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in PWA (Progressive Web Apps).
+   Icons, scope, start URL, and display mode define how the installed application appears and
+   launches.
 
 Install django-pwa package
 

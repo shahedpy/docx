@@ -5,11 +5,13 @@ Visual Summary
 --------------
 
 .. figure:: assets/django-roadmap-a-comprehensive-guide-topic-map.svg
-   :alt: Topic map of the key areas covered by Django Roadmap: A Comprehensive Guide
+   :alt: Django Learning Roadmap showing Prerequisites, Django basics, Application data, Web interfaces, Production
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Django Roadmap: A Comprehensive Guide.
+   Each stage depends on the concepts to its left; build and deploy small projects while
+   progressing.
 
 | Before starting with Django, it’s crucial to have a solid foundation
   in the following areas: ## Prerequisites 1. Python

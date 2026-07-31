@@ -5,11 +5,13 @@ Visual Summary
 --------------
 
 .. figure:: assets/python-topic-map.svg
-   :alt: Topic map of the key areas covered by Python
+   :alt: Python Import Resolution showing Import statement, Search path, Module load, Namespace binding, Use and verify
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Python.
+   Packages organize modules under dotted names; avoiding wildcard imports keeps ownership
+   visible.
 
 This page collects practical Python language and project-organization notes.
 

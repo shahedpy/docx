@@ -5,11 +5,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/frontend-development-topic-map.svg
-   :alt: Topic map of the key areas covered by Frontend Development
+   :alt: Frontend Application Runtime showing Document, Presentation, Behavior, Browser services
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Frontend Development.
+   Accessibility, performance, and feedback must be designed across every frontend layer.
 
 Frontend development covers user interface implementation, client-side architecture,
 and modern framework ecosystems.

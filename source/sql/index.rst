@@ -5,11 +5,13 @@ Visual Summary
 --------------
 
 .. figure:: assets/sql-topic-map.svg
-   :alt: Topic map of the key areas covered by SQL
+   :alt: Relational Integrity and Performance showing Primary key, Foreign key, Index, Transaction
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in SQL.
+   Constraints protect valid data; indexes accelerate access; transactions protect multi-step
+   changes.
 
 Keys
 ----

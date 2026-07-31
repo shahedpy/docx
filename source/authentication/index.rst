@@ -5,11 +5,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/authentication-topic-map.svg
-   :alt: Topic map of the key areas covered by Authentication
+   :alt: Authentication and Authorization showing Login request, Identity check, Session or JWT, OAuth flow, Protected resource
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Authentication.
+   Authentication establishes identity; authorization evaluates permissions for each resource.
 
 Authentication verifies who a user is. Authorization determines what that user
 is allowed to access after identity is known.

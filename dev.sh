@@ -8,7 +8,7 @@ fi
 
 case "${1:-}" in
   validate)
-    "$SPHINXBUILD" -b html -W --keep-going source build/html-strict
+    "$SPHINXBUILD" -b html -W --keep-going -E source build/html-strict
     ;;
   *)
     echo "Usage: $0 validate" >&2

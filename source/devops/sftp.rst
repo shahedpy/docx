@@ -6,11 +6,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/sftp-backup-topic-map.svg
-   :alt: Topic map of the key areas covered by SFTP Backup
+   :alt: Isolated SFTP Backup Path showing Backup client, sshd Match block, Chroot, Writable data dir, Test and operate
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in SFTP Backup.
+   The chroot root stays owned by root; only the nested data directory is client-writable.
 
 Step 1 — Create backup users
 ============================

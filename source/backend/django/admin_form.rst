@@ -5,11 +5,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/admin-form-topic-map.svg
-   :alt: Topic map of the key areas covered by Admin Form
+   :alt: Custom Form Inside Django Admin showing SiteConfig model, SiteAdminForm, Form initialization, SiteAdmin, Admin screen
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Admin Form.
+   Assigning form on ModelAdmin makes the custom validation and field settings active in admin.
 
 .. code:: python
 

@@ -7,11 +7,13 @@ Visual Summary
 --------------
 
 .. figure:: assets/web-utilities-and-productivity-tools-topic-map.svg
-   :alt: Topic map of the key areas covered by Web Utilities and Productivity Tools
+   :alt: Choose a Web Utility Safely showing Input, Task, Local or trusted tool, Online utility, Verify output
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Web Utilities and Productivity Tools.
+   Convenience does not justify exposing secrets, personal data, or confidential files to an
+   unknown service.
 
 Public browser-based utilities and productivity services for common development, documentation, design, and file-processing tasks.
 

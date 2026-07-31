@@ -5,11 +5,13 @@ Visual Summary
 --------------
 
 .. figure:: assets/angular-topic-map.svg
-   :alt: Topic map of the key areas covered by Angular
+   :alt: Angular UI Library Choices showing Angular Material, PrimeNG, NG-ZORRO, Spartan/UI
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Angular.
+   Choose one primary library based on design language, component coverage, and customization
+   needs.
 
 UI Component Libraries
 ----------------------

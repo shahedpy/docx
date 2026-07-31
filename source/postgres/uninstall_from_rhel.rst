@@ -5,11 +5,13 @@ Visual Summary
 --------------
 
 .. figure:: assets/uninstall-postgresql-on-rhel-family-linux-topic-map.svg
-   :alt: Topic map of the key areas covered by Uninstall PostgreSQL on RHEL-Family Linux
+   :alt: Safely Remove PostgreSQL from RHEL showing Identify installation, Back up, Stop service, Remove packages, Optional cleanup
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Uninstall PostgreSQL on RHEL-Family Linux.
+   Package removal and data-directory deletion are separate decisions; keep the backup until
+   restore is proven.
 
 Overview
 --------

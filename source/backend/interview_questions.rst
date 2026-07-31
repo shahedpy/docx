@@ -5,11 +5,13 @@ Visual Summary
 --------------
 
 .. figure:: assets/backend-and-system-design-interview-questions-topic-map.svg
-   :alt: Topic map of the key areas covered by Backend and System Design Interview Questions
+   :alt: Reason Through a Backend System showing Protocol and API, Data path, Scale path, Operations
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Backend and System Design Interview Questions.
+   Strong system-design answers connect requirements to concrete trade-offs across the full
+   request path.
 
 Use these prompts to test whether you can explain a concept, discuss its
 trade-offs, and apply it to a realistic system.

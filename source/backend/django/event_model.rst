@@ -5,11 +5,13 @@ Visual Summary
 --------------
 
 .. figure:: assets/event-model-topic-map.svg
-   :alt: Topic map of the key areas covered by Event Model
+   :alt: Event and Attendee Data Model showing Event, Event context, Attendee, Attendee context, Relationship
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Event Model.
+   SET_NULL preserves an event when optional related context is removed; attendee rows cascade
+   with the event.
 
 .. code:: python
 

@@ -5,11 +5,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/django-topic-map.svg
-   :alt: Topic map of the key areas covered by Django
+   :alt: Django Request Lifecycle showing Browser request, URL dispatcher, View, Model or template, Response
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Django.
+   Middleware can inspect or modify the request and response around the view.
 
 What is Django?
 ---------------

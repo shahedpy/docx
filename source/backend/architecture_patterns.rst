@@ -5,11 +5,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/architecture-patterns-topic-map.svg
-   :alt: Topic map of the key areas covered by Architecture Patterns
+   :alt: Backend Architecture Trade-offs showing Monolith, Microservices, Circuit breaker, Idempotency
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Architecture Patterns.
+   Choose deployment boundaries separately from resilience and duplicate-request controls.
 
 Architecture patterns help teams decide how application code is organized, how
 services communicate, and how failures are contained.

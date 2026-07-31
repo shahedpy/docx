@@ -5,11 +5,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/fundamentals-of-programming-topic-map.svg
-   :alt: Topic map of the key areas covered by Fundamentals of Programming
+   :alt: From Problem to Executable Program showing Problem, Variables and types, Algorithm, Programming language, Execution
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Fundamentals of Programming.
+   Naming and data types make the algorithm's intent easier to understand and verify.
 
 What is Programming?
 --------------------

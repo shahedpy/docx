@@ -5,11 +5,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/ubuntu-server-preparation-topic-map.svg
-   :alt: Topic map of the key areas covered by Ubuntu Server Preparation
+   :alt: Prepare an Ubuntu Data Server showing Administrative access, Patch system, Dependencies, Database, Verify
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Ubuntu Server Preparation.
+   Verify each layer before continuing so package or permission failures stay easy to locate.
 
 Prerequisites
 -------------

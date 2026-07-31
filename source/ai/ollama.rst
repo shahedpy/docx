@@ -5,11 +5,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/ollama-topic-map.svg
-   :alt: Topic map of the key areas covered by Ollama
+   :alt: Run a Model Locally with Ollama showing Choose model, ollama pull, ollama run, Prompt, Response
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Ollama.
+   Pull once, then run and prompt the local model without a hosted inference service.
 
 Running Models
 --------------

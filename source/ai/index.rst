@@ -5,11 +5,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/artificial-intelligence-topic-map.svg
-   :alt: Topic map of the key areas covered by Artificial Intelligence
+   :alt: The AI Application Loop showing Data, Model, Inference, Evaluation
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Artificial Intelligence.
+   Evaluation results guide changes to data, prompts, retrieval, or the model.
 
 This section collects practical notes on modern AI workflows, model usage, and
 deployment-adjacent concepts.

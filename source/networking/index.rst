@@ -5,11 +5,13 @@ Visual Summary
 --------------
 
 .. figure:: assets/networking-fundamentals-topic-map.svg
-   :alt: Topic map of the key areas covered by Networking Fundamentals
+   :alt: How Network Layers Deliver a Web Request showing Application, Transport, Internet, Link and infrastructure
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Networking Fundamentals.
+   A website request succeeds only when name resolution, routing, transport, and application
+   protocols all align.
 
 This section explains how web requests move from browser to server and back,
 from URL parsing and DNS to transport protocols, HTTP, backend processing,

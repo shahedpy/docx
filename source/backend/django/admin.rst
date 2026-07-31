@@ -5,11 +5,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/django-admin-topic-map.svg
-   :alt: Topic map of the key areas covered by django admin
+   :alt: Configure a Django Admin List showing Registered model, Visible data, Find records, Edit efficiently
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in django admin.
+   Admin options control what staff can see, search, and edit without building a separate UI.
 
 .. code:: python
 

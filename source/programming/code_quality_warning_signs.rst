@@ -7,11 +7,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/code-quality-warning-signs-topic-map.svg
-   :alt: Topic map of the key areas covered by Code Quality Warning Signs
+   :alt: Code Review Warning-Sign Triage showing Changed code, Review, Warning signs, Healthy code, Decision
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Code Quality Warning Signs.
+   Fix the underlying ambiguity or risk rather than merely changing the code's appearance.
 
 Overview
 --------

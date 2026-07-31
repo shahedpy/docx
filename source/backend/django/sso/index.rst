@@ -5,11 +5,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/sso-topic-map.svg
-   :alt: Topic map of the key areas covered by SSO
+   :alt: Single Sign-On Across Django Apps showing Protected Django app, SSO redirect, Single login, Signed assertion, Application session
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in SSO.
+   Every client must validate the SSO response before trusting the claimed identity.
 
 What Is Django?
 ---------------

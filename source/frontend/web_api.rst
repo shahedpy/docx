@@ -5,11 +5,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/web-apis-topic-map.svg
-   :alt: Topic map of the key areas covered by Web APIs
+   :alt: Browser Web APIs showing Network, Location and device, Storage, User integration
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Web APIs.
+   Check support, permissions, privacy, and failure states before relying on a browser API.
 
 1. Fetch API
 ------------

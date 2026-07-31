@@ -5,11 +5,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/caching-topic-map.svg
-   :alt: Topic map of the key areas covered by Caching
+   :alt: Cache-Aside Read Path showing Read request, Cache lookup, Cache hit, Cache miss, Fill and return
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Caching.
+   Invalidation or expiration keeps cached values from remaining stale indefinitely.
 
 Caching stores data that is expensive or slow to compute so future requests can
 return faster.

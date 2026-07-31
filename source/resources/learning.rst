@@ -7,11 +7,13 @@ Visual Summary
 --------------
 
 .. figure:: assets/learning-and-career-resources-topic-map.svg
-   :alt: Topic map of the key areas covered by Learning and Career Resources
+   :alt: Turn Learning Resources into Skill showing Goal, Learn, Practice, Evidence
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Learning and Career Resources.
+   Career resources help most after repeated practice produces demonstrable work and clear
+   gaps.
 
 Public courses, tutorials, practice sites, educational media, and career resources for technical learning.
 

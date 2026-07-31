@@ -5,11 +5,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/project-ideas-topic-map.svg
-   :alt: Topic map of the key areas covered by Project Ideas
+   :alt: Turn a Project Idea into an MVP showing Select domain, Define user outcome, Limit the MVP, Build and test, Extend
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Project Ideas.
+   A small finished workflow teaches more than a large list of disconnected features.
 
 This page collects practice project ideas by language and by difficulty level.
 It is intended as a quick reference for choosing what to build next.

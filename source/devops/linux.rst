@@ -6,11 +6,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/linux-topic-map.svg
-   :alt: Topic map of the key areas covered by Linux
+   :alt: Linux Administration Model showing Identity, Files and commands, Processes, Systemd
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Linux.
+   Permissions and service state explain most day-to-day Linux administration outcomes.
 
 User and Group Management
 =========================

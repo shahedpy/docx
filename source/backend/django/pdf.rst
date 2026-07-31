@@ -5,11 +5,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/pdf-generation-in-django-using-weasyprint-topic-map.svg
-   :alt: Topic map of the key areas covered by PDF Generation in Django using WeasyPrint
+   :alt: Generate a PDF from a Django View showing Authenticated GET, Template context, HTML string, WeasyPrint, HttpResponse
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in PDF Generation in Django using WeasyPrint.
+   The Content-Disposition header controls whether the browser downloads the generated PDF.
 
 .. code:: python
 

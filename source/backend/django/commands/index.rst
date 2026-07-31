@@ -5,11 +5,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/django-management-command-reference-topic-map.svg
-   :alt: Topic map of the key areas covered by Django Management Command Reference
+   :alt: Django Management Commands showing Database, Development, Application data, Assets and locale
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Django Management Command Reference.
+   Management commands run with the project's settings and installed applications loaded.
 
 Overview
 --------

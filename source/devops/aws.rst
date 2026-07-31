@@ -7,11 +7,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/aws-topic-map.svg
-   :alt: Topic map of the key areas covered by AWS
+   :alt: A Small AWS Application Stack showing Networking and delivery, Compute, Storage and data, Security and operations
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in AWS.
+   AWS workloads combine scoped services; security and monitoring cross every layer.
 
 This compatibility page preserves the previous AWS URL.
 

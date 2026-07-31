@@ -5,11 +5,13 @@ Visual Summary
 --------------
 
 .. figure:: assets/system-design-concepts-topic-map.svg
-   :alt: Topic map of the key areas covered by System Design Concepts
+   :alt: Scaling a Client-Server System showing Vertical scale, Horizontal scale, Replication, Sharding
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in System Design Concepts.
+   Rate limiting protects shared capacity while the system scales compute and data
+   independently.
 
 System design focuses on shaping software so it can handle real traffic,
 failure, growth, and operational constraints.

@@ -6,11 +6,13 @@ Visual Summary
 --------------
 
 .. figure:: assets/nginx-topic-map.svg
-   :alt: Topic map of the key areas covered by Nginx
+   :alt: Nginx Load-Balancing Request showing Client request, Nginx, Backend A, Backend B, Response
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Nginx.
+   Health checks and multiple upstreams keep one failed server from becoming the only request
+   path.
 
 Load Balancer
 --------------

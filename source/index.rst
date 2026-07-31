@@ -5,11 +5,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/docx-topic-map.svg
-   :alt: Topic map of the key areas covered by DOCX
+   :alt: Personal Knowledge Capture Loop showing Capture, Consolidate, Verify, Publish and retrieve
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in DOCX.
+   Using the documentation reveals gaps that feed the next capture and improvement cycle.
 
 DOCX is a technical knowledge base for programming, web development,
 infrastructure, data, and practical engineering workflows.

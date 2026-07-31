@@ -5,11 +5,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/ecs-topic-map.svg
-   :alt: Topic map of the key areas covered by ECS
+   :alt: Amazon ECS Service Runtime showing Container image, Task definition, ECS service, Fargate or EC2, Load balancer
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in ECS.
+   Task IAM roles give containers scoped AWS permissions without embedding long-lived keys.
 
 Amazon Elastic Container Service (ECS) is used to run and manage containers on
 AWS.

@@ -7,11 +7,13 @@ Visual Summary
 --------------
 
 .. figure:: assets/development-resources-topic-map.svg
-   :alt: Topic map of the key areas covered by Development Resources
+   :alt: Choose a Development Resource showing Development need, Classify, Language and framework, Platform and data, Validate
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Development Resources.
+   Start from the problem and technology boundary, then prefer maintained primary
+   documentation.
 
 Public documentation, libraries, examples, repositories, and services for software development. Links to personal profiles, private projects, and account pages are intentionally omitted.
 

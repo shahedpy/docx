@@ -5,11 +5,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/backend-development-roadmap-topic-map.svg
-   :alt: Topic map of the key areas covered by Backend Development
+   :alt: Backend Request Path showing Client, API layer, Domain logic, Data and services, Response
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Backend Development.
+   Reliable backends make every boundary observable, secure, and testable.
 
 Backend development focuses on server-side architecture, API design, data modeling,
 and application reliability.

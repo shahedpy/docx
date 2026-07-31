@@ -6,11 +6,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/flutter-topic-map.svg
-   :alt: Topic map of the key areas covered by Flutter
+   :alt: Flutter Development Loop showing Project and packages, Widget code, Run and reload, Test and build
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Flutter.
+   Hot reload shortens UI iteration; release builds still require analysis and tests.
 
 Version & Info
 --------------

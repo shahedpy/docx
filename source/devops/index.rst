@@ -6,11 +6,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/devops-topic-map.svg
-   :alt: Topic map of the key areas covered by DevOps
+   :alt: DevOps Delivery Feedback Loop showing Plan and code, Build and test, Deploy, Observe
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in DevOps.
+   Operational feedback returns to planning so the next change improves speed and reliability.
 
 DevOps combines development and operations practices to improve delivery speed,
 service reliability, and collaboration across the software lifecycle.

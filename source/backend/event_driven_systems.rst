@@ -5,11 +5,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/event-driven-systems-topic-map.svg
-   :alt: Topic map of the key areas covered by Event-Driven Systems
+   :alt: Asynchronous Event Processing showing Producer, Queue or topic, Worker, Side effect, Outcome
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Event-Driven Systems.
+   Queues distribute work; pub/sub delivers the same event to multiple interested consumers.
 
 Event-driven systems communicate through events, queues, and background
 workers instead of doing every task directly inside the request path.

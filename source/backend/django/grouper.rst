@@ -5,11 +5,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/grouper-topic-map.svg
-   :alt: Topic map of the key areas covered by Grouper
+   :alt: Group Attendees in a Django Template showing Attendees, regroup, group.grouper, group.list, Profile cards
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Grouper.
+   The template groups presentation data without changing the underlying QuerySet records.
 
 .. code:: html
 

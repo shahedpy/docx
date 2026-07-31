@@ -5,11 +5,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/aws-topic-map.svg
-   :alt: Topic map of the key areas covered by AWS
+   :alt: A Small AWS Application Stack showing Networking and delivery, Compute, Storage and data, Security and operations
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in AWS.
+   IAM and observability apply across every layer rather than living at one edge of the system.
 
 This section groups AWS services by the job they perform. Detailed command
 references are included only where the documentation contains an actionable

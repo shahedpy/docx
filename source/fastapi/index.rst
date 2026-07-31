@@ -5,11 +5,13 @@ Visual Summary
 --------------
 
 .. figure:: assets/fastapi-topic-map.svg
-   :alt: Topic map of the key areas covered by FastAPI
+   :alt: Run a FastAPI Application showing Virtual environment, Dependencies, Environment, Uvicorn, Request path
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in FastAPI.
+   Reload is a development convenience; production should use an appropriate managed server
+   configuration.
 
 How to run
 ----------

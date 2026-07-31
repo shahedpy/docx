@@ -7,11 +7,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/ui-ux-principles-for-application-interfaces-topic-map.svg
-   :alt: Topic map of the key areas covered by UI/UX Principles for Application Interfaces
+   :alt: Usable Interface Feedback Loop showing User goal, Hierarchy, Consistent interaction, Feedback and review
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in UI/UX Principles for Application Interfaces.
+   Simplicity is achieved by clarifying the task, not by hiding necessary information.
 
 Overview
 --------

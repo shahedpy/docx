@@ -5,11 +5,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/ai-engineering-concepts-topic-map.svg
-   :alt: Topic map of the key areas covered by AI Engineering Concepts
+   :alt: Retrieval-Augmented LLM Request showing User query, Embedding, Vector search, Context + prompt, LLM response
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in AI Engineering Concepts.
+   RAG reduces unsupported answers by supplying relevant source context at inference time.
 
 AI engineering combines model behavior, retrieval, tool access, and production
 software practices.

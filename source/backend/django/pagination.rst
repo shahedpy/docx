@@ -5,11 +5,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/pagination-topic-map.svg
-   :alt: Topic map of the key areas covered by pagination
+   :alt: Server-Side Pagination Controls showing Filtered QuerySet, Paginator, page_obj, Responsive controls, Serial number
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in pagination.
+   Keeping non-page query parameters prevents filters from disappearing during navigation.
 
 Full pagination component:
 

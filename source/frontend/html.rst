@@ -5,11 +5,13 @@ Visual Summary
 --------------
 
 .. figure:: assets/html-topic-map.svg
-   :alt: Topic map of the key areas covered by HTML
+   :alt: Semantic HTML Document Tree showing html, head, body, Semantic regions, Interactive content
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in HTML.
+   Semantic elements make structure understandable to browsers, assistive technology, and
+   developers.
 
 Document Structure
 -------------------

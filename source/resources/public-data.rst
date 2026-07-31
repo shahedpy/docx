@@ -7,11 +7,13 @@ Visual Summary
 --------------
 
 .. figure:: assets/public-data-and-geospatial-resources-topic-map.svg
-   :alt: Topic map of the key areas covered by Public Data and Geospatial Resources
+   :alt: Public and Geospatial Data Workflow showing Question, Source, Evaluate, Prepare, Use
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Public Data and Geospatial Resources.
+   Geospatial results are only comparable when coordinate systems, boundaries, and dates are
+   understood.
 
 Public datasets, maps, geographic references, and informational services. Employee, administrative, results-entry, and internal government systems are intentionally omitted.
 

@@ -5,11 +5,13 @@ Visual Summary
 --------------
 
 .. figure:: assets/ai-resources-topic-map.svg
-   :alt: Topic map of the key areas covered by AI Resources
+   :alt: Choose an AI Tool by Output showing Code, Text, Media, Productivity
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in AI Resources.
+   The useful distinction is the output and workflow required, not the number of available
+   tools.
 
 Public tools and references for artificial intelligence workflows. Direct account, workspace, and sign-in URLs are intentionally omitted.
 

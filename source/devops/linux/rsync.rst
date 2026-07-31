@@ -5,11 +5,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/rsync-topic-map.svg
-   :alt: Topic map of the key areas covered by Rsync
+   :alt: Rsync Transfers Only Differences showing Source tree, Compare, Transfer, Destination, Verify
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Rsync.
+   A trailing slash changes whether rsync copies the source directory or only its contents.
 
 Rsync is a file synchronization tool commonly used for copying files between
 local and remote systems.

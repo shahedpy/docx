@@ -6,11 +6,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/api-topic-map.svg
-   :alt: Topic map of the key areas covered by API
+   :alt: API Request and Response showing Client, HTTP request, API logic, Data or service, HTTP response
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in API.
+   REST uses resource URLs and HTTP methods to express the requested operation.
 
 What Is an API?
 ---------------

@@ -5,11 +5,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/programming-fundamentals-topic-map.svg
-   :alt: Topic map of the key areas covered by Programming Fundamentals
+   :alt: How a Program Produces a Result showing Input, Representation, Control and functions, Output, Verification
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Programming Fundamentals.
+   Clear programs make data, control flow, side effects, and expected results easy to trace.
 
 .. toctree::
    :maxdepth: 2

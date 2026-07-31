@@ -24,7 +24,6 @@ When adding or editing documentation, always prioritize:
 4. Avoiding duplicate content
 5. Preserving useful existing information
 6. Keeping related topics together
-7. Improving comprehension with purposeful infographics
 
 Do not create a new page or section before checking whether the topic already exists elsewhere in the documentation.
 
@@ -52,8 +51,9 @@ Before creating or adding any topic:
 
 4. Only create a new page when no suitable existing location is available.
 
-5. Plan an infographic that explains the new topic's main workflow, architecture,
-   sequence, comparison, or decision path.
+5. Plan or update an infographic that explains the new topic's main workflow,
+   architecture, sequence, comparison, or decision path. Follow the
+   Infographic Standards section below.
 
 Example searches:
 
@@ -143,11 +143,6 @@ Overview
 
 Briefly explain what the page covers and when it is useful.
 
-Visual Summary
---------------
-
-Add an infographic that helps readers understand the topic at a glance.
-
 Prerequisites
 -------------
 
@@ -175,6 +170,98 @@ Add Sphinx references to related documentation.
 ```
 
 Do not add empty sections merely to follow the template. Include only sections that improve the page.
+
+---
+
+## Infographic Standards
+
+Every new or substantially updated topic should include or refresh a visual
+summary unless the page is too short or an existing infographic already covers
+the same concept.
+
+The infographic must teach one clear idea. Before creating it, decide which
+question it answers:
+
+- What happens first, next, and last?
+- Which option should be chosen under which condition?
+- How do components, layers, or responsibilities relate?
+- What trade-off or comparison matters most?
+- Which mental model helps the page become easier to remember?
+
+Choose the visual structure that fits the concept:
+
+- Use a **flow** for request paths, deployments, lifecycles, pipelines, and
+  step-by-step processes.
+- Use a **decision tree** or **branch** for troubleshooting, conditional
+  commands, routing choices, and yes/no checks.
+- Use **layers** for stacks, infrastructure boundaries, runtime architecture,
+  and responsibility separation.
+- Use a **comparison matrix** for trade-offs, alternatives, pros and cons, or
+  feature differences.
+- Use a **relationship diagram** for database models, ownership, dependencies,
+  and parent-child links.
+- Use a **topic map** only for overview pages where the goal is navigation or
+  conceptual grouping.
+
+Design the infographic for scanning:
+
+- Limit the main diagram to 4-7 primary nodes unless the topic truly requires
+  more detail.
+- Use short node labels and concise supporting text. Rewrite long text instead
+  of shrinking it until it is hard to read.
+- Keep a clear reading order, usually left-to-right or top-to-bottom.
+- Align boxes, arrows, and labels to a consistent grid.
+- Keep connector paths simple. Avoid crossing arrows when a cleaner layout is
+  possible.
+- Use 2-4 purposeful colors with strong contrast. Do not rely on color alone to
+  communicate meaning.
+- Avoid decorative gradients, background clutter, vague icons, and ornamental
+  shapes that do not explain the topic.
+- Include a useful title, a short caption, and one takeaway when it helps the
+  reader remember the concept.
+
+Prefer SVG for diagrams and topic maps. Store SVG files in the page's local
+`assets/` directory and use lowercase, descriptive file names such as
+`dns-resolution-chain.svg` or `django-query-filters-topic-map.svg`.
+
+Embed infographics with a `Visual Summary` section near the top of the page when
+that fits the existing page structure:
+
+```rst
+Visual Summary
+--------------
+
+.. figure:: assets/example-workflow.svg
+   :alt: Short description of the workflow, components, and outcome
+   :align: center
+   :width: 100%
+
+   One sentence explaining what the reader should learn from the diagram.
+```
+
+SVG files must be self-contained and accessible:
+
+- Include a `viewBox` so the graphic scales cleanly.
+- Include `<title>` and `<desc>` elements that describe the visual.
+- Use real text elements for labels whenever practical.
+- Escape special characters in text.
+- Avoid external fonts, remote images, scripts, and hidden dependencies.
+- Keep text within the canvas bounds at desktop and mobile widths.
+
+When using `scripts/generate_content_infographics.py`, update the page
+specification and regenerate the SVG instead of hand-editing generated assets.
+
+Before finalizing an infographic:
+
+1. Render the SVG or page preview.
+2. Inspect the rendered result, not only the source code.
+3. Check bounds, spacing, text wrapping, arrow direction, connector clearance,
+   contrast, and mobile legibility.
+4. Confirm the caption and alt text still match the final graphic.
+5. Remove duplicated information if the graphic merely repeats nearby headings.
+
+Do not create an infographic that is only decoration. If the visual does not
+make the page easier to understand, improve the concept or omit the graphic.
 
 ---
 
@@ -332,103 +419,6 @@ When documenting content from an image:
 8. Add only information that is useful for future reference.
 
 An image may contain incomplete or misleading information. Treat it as source material, not as authoritative documentation.
-
----
-
-## Infographics for New Topics
-
-Every new documentation topic must include at least one purposeful infographic.
-This applies to both new pages and substantial new sections added to existing
-pages.
-
-The infographic should make the topic easier to understand by showing the most
-useful visual model, such as:
-
-- A step-by-step workflow
-- A system or component architecture
-- A request, data, or deployment flow
-- A decision tree
-- A lifecycle or sequence
-- A concise comparison of related options
-
-Do not use a decorative image as the required infographic. The visual must
-explain information from the topic, and it must not replace the written
-instructions, commands, verification steps, or warnings.
-
-When adding an infographic:
-
-1. Verify every label, relationship, command, and technical claim.
-2. Keep the layout focused, with minimal text and a clear reading order.
-3. Make labels legible on both desktop and mobile screens.
-4. Use sufficient color contrast and do not rely on color alone to communicate
-   meaning.
-5. Store the image in an ``assets`` directory close to the canonical topic,
-   following the existing local structure.
-6. Use a lowercase, descriptive filename such as
-   ``nginx-health-check-flow.svg``.
-7. Prefer SVG for diagrams and PNG or WebP for raster artwork.
-8. Add meaningful alternative text and a short caption that describes what the
-   visual explains.
-9. Do not include secrets, private data, promotional text, watermarks, or
-   copyrighted source artwork without permission.
-10. Render the page and confirm that the infographic is sharp, correctly sized,
-    not clipped, and understandable without relying on the caption alone.
-
-### SVG Construction and Visual Quality
-
-When creating or editing an SVG infographic, treat the rendered image as the
-source of truth. A syntactically valid SVG is not complete until its layout has
-been visually inspected.
-
-1. Define an explicit ``viewBox`` and keep every shape, stroke, marker, and
-   label inside it with visible outer padding. Account for stroke width and
-   arrowhead size when calculating the bounds.
-2. Use stable coordinates and dimensions for cards, nodes, rails, and text
-   regions. Do not rely on text wrapping that may vary between SVG renderers.
-3. Give each label enough horizontal and vertical space for its longest line.
-   Keep text clear of borders, dashed lines, arrows, icons, and other labels.
-4. Route connectors through intentional whitespace. Lines must not pass behind
-   cards or through text unless that overlap is explicitly part of the design.
-5. Place arrow tips at the target edge, point them in the direction of travel,
-   and leave enough path length for the marker to render cleanly. Curved return
-   arrows must approach their destination smoothly without a sharp final turn.
-6. Control SVG drawing order deliberately. Draw background connectors before
-   foreground nodes when the nodes should cover the lines, and draw visible
-   return paths above panels when the entire path must remain visible.
-7. When labels sit near a line, move them into a separate row or create a real
-   gap in the line. Do not place text directly over a dashed or solid line and
-   depend on the background color to hide the overlap.
-8. Reuse CSS classes, markers, and a small, accessible color palette. Keep
-   meaning understandable through labels and shape or position, not color
-   alone.
-9. Use common system font fallbacks and test that headings, labels, and body
-   text remain inside their containers at the rendered size.
-10. Render the SVG to a bitmap and inspect it at full size and at the size used
-    by the documentation. Check every edge, arrowhead, connector, label, dashed
-    line, and card for clipping, overlap, weak contrast, or awkward alignment.
-11. After embedding the SVG, build the Sphinx page and inspect the rendered
-    desktop and narrow/mobile layouts. Revise the SVG until both are legible.
-
-Do not approve an SVG based only on its XML structure or browser preview at one
-zoom level. The final rendered asset must have no clipped elements, hidden
-lines, misdirected arrowheads, overlapping text, or accidental collisions.
-
-For reStructuredText pages, use the ``figure`` directive:
-
-```rst
-.. figure:: assets/nginx-health-check-flow.svg
-   :alt: Request flow through Nginx to the health check endpoint
-   :align: center
-   :width: 100%
-
-   How an incoming health check request reaches the Nginx endpoint.
-```
-
-For MyST Markdown pages, use the equivalent figure or image syntax supported by
-the project and include the same alternative text and caption.
-
-If related pages reference the same canonical topic, reuse or reference the
-canonical infographic instead of creating conflicting copies.
 
 ---
 
@@ -592,8 +582,7 @@ Before completing any documentation change, verify that:
 - Related pages use references instead of duplicate content.
 - Terminology is consistent.
 - The page is understandable without the original image or conversation.
-- Every new topic includes an accurate, readable infographic with alternative
-  text and a caption.
+- Each infographic has accurate alt text, a useful caption, and readable text.
 - The documentation builds without warnings.
 
 ---
@@ -643,10 +632,12 @@ Before finalizing a change:
 - [ ] Added or updated the correct `toctree`
 - [ ] Used cross-references where appropriate
 - [ ] Verified commands and code examples
-- [ ] Added a purposeful infographic for every new topic
-- [ ] Verified infographic accuracy, legibility, alternative text, and caption
+- [ ] Created, updated, or intentionally omitted an infographic based on the
+      topic's main workflow, relationship, comparison, or decision path
 - [ ] Rendered each SVG and checked bounds, arrows, connectors, text clearance,
       alignment, and desktop/mobile legibility
+- [ ] Confirmed infographic alt text, caption, title, and description match the
+      final visual
 - [ ] Removed secrets and private information
 - [ ] Ran the Sphinx build
 - [ ] Resolved relevant build warnings
@@ -668,9 +659,6 @@ Do not:
 - Include credentials or sensitive information.
 - Break existing Sphinx labels or references.
 - Add pages that are not included in navigation.
-- Add a new topic without a purposeful infographic.
-- Use decorative, inaccurate, unreadable, or inaccessible visuals as
-  infographics.
 - Rewrite the entire documentation structure unnecessarily.
 - Create files such as `notes.rst`, `misc.rst`, or `random.rst` as dumping grounds.
 

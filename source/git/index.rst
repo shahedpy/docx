@@ -6,11 +6,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/git-topic-map.svg
-   :alt: Topic map of the key areas covered by Git
+   :alt: Git Change Lifecycle showing Working tree, Staging area, Commit, Branch and rebase, Remote
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Git.
+   git status and git diff reveal what will change before a commit or integration step.
 
 Overview
 --------

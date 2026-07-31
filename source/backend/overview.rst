@@ -5,11 +5,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/backend-development-topic-map.svg
-   :alt: Topic map of the key areas covered by ⚡ Backend Development
+   :alt: Backend Application Stack showing Framework, API services, Data, Runtime
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in ⚡ Backend Development.
+   The layers cooperate to turn an incoming request into a durable, observable result.
 
    Server-side programming, databases, APIs, and infrastructure for web
    applications

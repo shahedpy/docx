@@ -5,11 +5,13 @@ Visual Summary
 --------------
 
 .. figure:: assets/clear-logs-topic-map.svg
-   :alt: Topic map of the key areas covered by Clear Logs
+   :alt: Delete Django Admin Log Entries showing Open shell, Import LogEntry, Select all logs, Delete, Verify
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Clear Logs.
+   This is destructive: deleting LogEntry rows removes audit history and cannot be undone
+   without a backup.
 
 .. code:: bash
 

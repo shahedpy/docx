@@ -5,11 +5,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/django-quick-start-topic-map.svg
-   :alt: Topic map of the key areas covered by Django Quick Start
+   :alt: Django Quick Start showing Environment, startproject, startapp, migrate, runserver
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Django Quick Start.
+   Run framework checks and migrations before treating the development server as ready.
 
 Overview
 --------

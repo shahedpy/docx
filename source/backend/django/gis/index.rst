@@ -5,11 +5,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/gis-topic-map.svg
-   :alt: Topic map of the key areas covered by GIS
+   :alt: Convert a Line into a Polygon showing LineString, Inspect endpoints, Close the ring, Build Polygon, Validate
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in GIS.
+   A polygon exterior is a closed linear ring, so its first and last coordinates must match.
 
 Django GIS notes and geospatial helper snippets.
 

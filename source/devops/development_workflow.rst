@@ -5,11 +5,13 @@ Visual Summary
 --------------
 
 .. figure:: assets/development-workflow-concepts-topic-map.svg
-   :alt: Topic map of the key areas covered by Development Workflow Concepts
+   :alt: Modern Development Workflow showing Git change, CI/CD, Docker, Kubernetes
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Development Workflow Concepts.
+   A failed test or production signal returns to the next source change instead of becoming
+   manual drift.
 
 Modern development workflows combine automation, packaging, deployment, and
 release discipline.

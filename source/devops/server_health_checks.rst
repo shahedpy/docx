@@ -5,11 +5,13 @@ Visual Summary
 --------------
 
 .. figure:: assets/server-health-check-operations-topic-map.svg
-   :alt: Topic map of the key areas covered by Server Health Check Operations
+   :alt: Server Health Triage showing Health symptom, System overview, Memory and storage, Network, Decision
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Server Health Check Operations.
+   Correlate checks across CPU, memory, disk, network, and service logs before changing the
+   server.
 
 Server health checks help confirm that the operating system, runtime services,
 application process, and dependencies are functioning as expected.

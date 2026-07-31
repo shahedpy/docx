@@ -5,11 +5,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/developer-tools-topic-map.svg
-   :alt: Topic map of the key areas covered by Developer Tools
+   :alt: Adopt a Developer Tool showing Problem, Select tool, Configure, Run, Verify
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Developer Tools.
+   Document the command, configuration, and verification step for tools worth keeping.
 
 This section collects tool-oriented references and points to the canonical
 guides that already live in nearby sections.

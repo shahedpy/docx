@@ -7,11 +7,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/full-stack-project-ideas-by-difficulty-topic-map.svg
-   :alt: Topic map of the key areas covered by Full-Stack Project Ideas by Difficulty
+   :alt: Project Scope by Difficulty showing Beginner, Intermediate, Advanced, Review
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Full-Stack Project Ideas by Difficulty.
+   Choose the smallest difficulty level that introduces the skill you intend to practice.
 
 Overview
 --------

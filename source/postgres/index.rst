@@ -5,11 +5,13 @@ Visual Summary
 --------------
 
 .. figure:: assets/postgresql-operations-topic-map.svg
-   :alt: Topic map of the key areas covered by PostgreSQL Operations
+   :alt: PostgreSQL Operations Lifecycle showing Connect, Roles and privileges, Database changes, Backup and restore
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in PostgreSQL Operations.
+   A backup is trustworthy only after a restore test confirms that data and permissions are
+   usable.
 
 Overview
 --------

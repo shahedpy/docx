@@ -5,11 +5,13 @@ Visual Summary
 --------------
 
 .. figure:: assets/survey-model-topic-map.svg
-   :alt: Topic map of the key areas covered by Survey Model
+   :alt: Survey Response Data Model showing Survey, Question, Choice, Response, Relationships
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Survey Model.
+   Keep response records linked to the question and selected or entered answer for later
+   analysis.
 
 .. code:: python
 

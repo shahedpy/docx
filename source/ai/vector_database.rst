@@ -5,11 +5,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/vector-database-topic-map.svg
-   :alt: Topic map of the key areas covered by Vector Database
+   :alt: Semantic Search with a Vector Database showing Source content, Embedding model, Vector database, Query vector, Nearest neighbors
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Vector Database.
+   Metadata keeps every similarity result connected to its original source.
 
 What Is a Vector Database?
 --------------------------

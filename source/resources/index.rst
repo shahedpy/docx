@@ -5,11 +5,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/tools-resources-topic-map.svg
-   :alt: Topic map of the key areas covered by Tools & Resources
+   :alt: Evaluate a Developer Resource showing Need, Discover, Evaluate, Try, Keep or discard
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in Tools & Resources.
+   A shorter vetted collection is more useful than a long list of unverified links.
 
 This section is the canonical directory for public development resources,
 learning references, AI tools, web utilities, and public datasets. The

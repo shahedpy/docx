@@ -6,11 +6,12 @@ Visual Summary
 --------------
 
 .. figure:: assets/rest-api-design-patterns-worth-knowing-topic-map.svg
-   :alt: Topic map of the key areas covered by REST API Design Patterns Worth Knowing
+   :alt: A Predictable REST Contract showing Resource URL, HTTP method, Request controls, Result, Status code
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in REST API Design Patterns Worth Knowing.
+   A client should be able to predict endpoint behavior from the contract alone.
 
 Good API design is about making things predictable, scalable, secure, and easy for developers to use.
 

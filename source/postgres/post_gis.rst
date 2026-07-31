@@ -5,11 +5,13 @@ Visual Summary
 --------------
 
 .. figure:: assets/postgis-topic-map.svg
-   :alt: Topic map of the key areas covered by PostGIS
+   :alt: PostGIS Spatial Query Path showing Spatial value, SRID, Spatial relation, Measure or combine, Output
    :align: center
    :width: 100%
+   :class: topic-infographic
 
-   Key concepts and workflows covered in PostGIS.
+   Compare or measure geometries in compatible coordinate systems and validate them before
+   analysis.
 
 PostGIS extends PostgreSQL with powerful spatial capabilities, enabling
 you to store, query, and manipulate geospatial data. Below are some
