@@ -211,21 +211,36 @@ Design the infographic for scanning:
 - Align boxes, arrows, and labels to a consistent grid.
 - Keep connector paths simple. Avoid crossing arrows when a cleaner layout is
   possible.
+- Treat diagrams with the same card geometry and connector pattern as one
+  layout family. Search the entire repository by SVG structure, classes, marker
+  IDs, and path patterns before fixing a single example, then apply the shared
+  correction to every matching diagram.
 - For loop diagrams with four large cards arranged in a rectangle, keep the
   vertical side arrows in the outer gutters, not on top of the card borders.
   Leave enough clearance that the arrow shaft and arrowhead are visibly separate
   from the adjacent card stroke.
-- For horizontal step-card diagrams, center the numbered badge horizontally near
-  the top of each card instead of placing it in the upper-left corner.
+- For numbered card diagrams, include a badge for every numbered step and center
+  it horizontally near the top of its card. Apply this consistently to
+  horizontal steps, two-column grids, loops, and branch cards. Place diamond
+  badges near the top center with enough clearance from the angled edges. Derive
+  the badge center from the node geometry (`x + width / 2`) and use that same
+  coordinate for the numeral instead of maintaining independent visual offsets.
 - For hub-and-spoke diagrams with a central box, vertically center the center
   label within the box. When the label uses multiple lines, center the whole text
   group, not only the first line.
-- Keep all text fully inside its shape. For diamond decision nodes, place labels
-  near the widest part of the diamond or widen the diamond so long labels and
-  supporting text do not touch or cross the angled edges.
-- Make arrows between nodes unambiguous. Do not let arrowheads disappear into,
-  overlap, or sit flush against shape borders; shorten or reposition connectors
-  so the direction is clear.
+- Keep all text fully inside its shape with visible inner padding on every side.
+  Do not place the final text baseline on the bottom border. Center every
+  multiline group as a unit, and ensure nested `<tspan>` elements use the same
+  center coordinate as their parent text element. Rewrite or rewrap copy before
+  reducing it to an unreadable font size.
+- For diamond decision nodes, place labels and supporting text near the widest
+  part of the diamond. Widen the diamond when necessary so no line approaches or
+  crosses an angled edge, and reconnect adjacent paths to the resized boundary.
+- Make arrows between nodes unambiguous. The shaft and arrowhead must share one
+  center axis, the head must visibly join the shaft, and the tip must reach the
+  target boundary without the marker body being hidden beneath the target fill.
+  Leave a sufficiently long terminal segment before each arrowhead so direction
+  remains obvious, especially where one decision branches to multiple targets.
 - Use 2-4 purposeful colors with strong contrast. Do not rely on color alone to
   communicate meaning.
 - Avoid decorative gradients, background clutter, vague icons, and ornamental
@@ -261,20 +276,47 @@ SVG files must be self-contained and accessible:
 - Avoid external fonts, remote images, scripts, and hidden dependencies.
 - Keep text within the canvas bounds at desktop and mobile widths.
 
+Implement connectors as reusable SVG geometry:
+
+- Use one SVG `<line>` or `<path>` with `marker-end` for each directed
+  connector. Do not construct a shaft and triangle as separately positioned
+  elements; independent coordinates drift at browser zoom levels and on
+  high-DPI displays.
+- Give each marker an explicit padded `viewBox`, centered `refY`, and a `refX`
+  at the arrow tip. Use `markerUnits="userSpaceOnUse"` when a consistent visual
+  size is required across connector stroke widths.
+- Use a line cap that does not protrude beneath the marker. Keep the marker path,
+  connector stroke, and endpoint in the same coordinate system instead of
+  compensating with diagram-specific pixel offsets.
+- Draw connector routes consistently on both sides of symmetric layouts. For
+  branch diagrams, each outgoing route must leave the decision node clearly and
+  terminate at the receiving card with a fully visible arrowhead.
+
 When using `scripts/generate_content_infographics.py`, update the page
 specification and regenerate the SVG instead of hand-editing generated assets.
+For changes shared by existing SVG families, update the appropriate reusable
+normalizer, such as `scripts/svg_connectors.py` or
+`scripts/svg_infographic_layout.py`, and regenerate with its `--write` option.
+Keep the corresponding read-only validation in `dev.sh validate` so future
+diagrams cannot silently reintroduce the old layout.
 
 Before finalizing an infographic:
 
-1. Render the SVG or page preview.
-2. Inspect the rendered result, not only the source code.
-3. Check bounds, spacing, text wrapping, arrow direction, connector clearance,
-   contrast, and mobile legibility.
-4. Check that numbered badges follow the diagram type: centered on horizontal
-   step cards, consistently placed on loop cards, and present for every numbered
-   step.
-5. Confirm the caption and alt text still match the final graphic.
-6. Remove duplicated information if the graphic merely repeats nearby headings.
+1. Render every affected SVG in the layout family, not only the reported
+   example, and inspect the rendered result rather than only the source code.
+2. Check desktop, tablet, and mobile widths. Test browser zoom at 80%, 100%,
+   125%, and 150%, and inspect at high device-pixel ratios when browser tooling
+   is available. If a live browser is unavailable, render equivalent SVG scales
+   and explicitly report that limitation instead of claiming a browser test.
+3. Check bounds, inner text padding, text wrapping, arrow direction, connector
+   clearance, arrowhead visibility, contrast, and mobile legibility.
+4. Confirm every numbered step has one badge and that every badge numeral is
+   centered within both its circle and its card or node.
+5. Confirm arrowheads share the shaft axis, meet the shaft without a gap or
+   excess overlap, remain outside target fills, and do not unexpectedly cover
+   card borders.
+6. Confirm the caption and alt text still match the final graphic.
+7. Remove duplicated information if the graphic merely repeats nearby headings.
 
 Do not create an infographic that is only decoration. If the visual does not
 make the page easier to understand, improve the concept or omit the graphic.
@@ -607,6 +649,13 @@ Before completing any documentation change, verify that:
 
 After changing documentation, run the available Sphinx build command.
 
+For this repository, prefer the complete validation command because it also
+checks reusable SVG connector and layout invariants:
+
+```bash
+./dev.sh validate
+```
+
 Common commands include:
 
 ```bash
@@ -631,6 +680,9 @@ Check for:
 - Pages missing from a `toctree`
 - Broken formatting
 - Incorrect code-block indentation
+- SVG connector or marker regressions
+- Missing, duplicated, or off-center numbered badges
+- Text touching or crossing card and decision-node borders
 
 Do not report the task as successfully completed while the documentation build has errors caused by the change. Report unrelated pre-existing failures separately.
 
@@ -651,7 +703,13 @@ Before finalizing a change:
 - [ ] Created, updated, or intentionally omitted an infographic based on the
       topic's main workflow, relationship, comparison, or decision path
 - [ ] Rendered each SVG and checked bounds, arrows, connectors, text clearance,
-      alignment, and desktop/mobile legibility
+      alignment, and desktop/tablet/mobile legibility
+- [ ] Checked affected infographic families at 80%, 100%, 125%, and 150% zoom
+      when browser tooling was available
+- [ ] Confirmed every numbered node has one centered badge and all text retains
+      visible inner padding
+- [ ] Confirmed arrowheads remain joined, centered, visible, and clearly aimed at
+      their receiving nodes
 - [ ] Confirmed infographic alt text, caption, title, and description match the
       final visual
 - [ ] Removed secrets and private information
