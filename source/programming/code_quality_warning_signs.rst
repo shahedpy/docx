@@ -3,6 +3,16 @@
 Code Quality Warning Signs
 ==========================
 
+Visual Summary
+--------------
+
+.. figure:: assets/code-quality-warning-signs-topic-map.svg
+   :alt: Topic map of the key areas covered by Code Quality Warning Signs
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in Code Quality Warning Signs.
+
 Overview
 --------
 

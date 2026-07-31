@@ -2,6 +2,16 @@
 DevOps Tools
 ============
 
+Visual Summary
+--------------
+
+.. figure:: assets/devops-tools-topic-map.svg
+   :alt: Topic map of the key areas covered by DevOps Tools
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in DevOps Tools.
+
 TMUX
 ----
 

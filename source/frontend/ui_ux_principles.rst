@@ -3,6 +3,16 @@
 UI/UX Principles for Application Interfaces
 ============================================
 
+Visual Summary
+--------------
+
+.. figure:: assets/ui-ux-principles-for-application-interfaces-topic-map.svg
+   :alt: Topic map of the key areas covered by UI/UX Principles for Application Interfaces
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in UI/UX Principles for Application Interfaces.
+
 Overview
 --------
 

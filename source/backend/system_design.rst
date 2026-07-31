@@ -1,6 +1,16 @@
 System Design Concepts
 ======================
 
+Visual Summary
+--------------
+
+.. figure:: assets/system-design-concepts-topic-map.svg
+   :alt: Topic map of the key areas covered by System Design Concepts
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in System Design Concepts.
+
 System design focuses on shaping software so it can handle real traffic,
 failure, growth, and operational constraints.
 

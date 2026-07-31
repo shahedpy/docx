@@ -1,6 +1,16 @@
 Authentication
 ==============
 
+Visual Summary
+--------------
+
+.. figure:: assets/authentication-topic-map.svg
+   :alt: Topic map of the key areas covered by Authentication
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in Authentication.
+
 Authentication verifies who a user is. Authorization determines what that user
 is allowed to access after identity is known.
 

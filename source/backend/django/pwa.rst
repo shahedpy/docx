@@ -1,6 +1,16 @@
 PWA (Progressive Web Apps)
 ==========================
 
+Visual Summary
+--------------
+
+.. figure:: assets/pwa-progressive-web-apps-topic-map.svg
+   :alt: Topic map of the key areas covered by PWA (Progressive Web Apps)
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in PWA (Progressive Web Apps).
+
 Install django-pwa package
 
 ::

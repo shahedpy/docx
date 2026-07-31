@@ -1,6 +1,16 @@
 AI Engineering Concepts
 =======================
 
+Visual Summary
+--------------
+
+.. figure:: assets/ai-engineering-concepts-topic-map.svg
+   :alt: Topic map of the key areas covered by AI Engineering Concepts
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in AI Engineering Concepts.
+
 AI engineering combines model behavior, retrieval, tool access, and production
 software practices.
 

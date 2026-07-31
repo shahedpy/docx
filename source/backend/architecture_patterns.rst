@@ -1,6 +1,16 @@
 Architecture Patterns
 =====================
 
+Visual Summary
+--------------
+
+.. figure:: assets/architecture-patterns-topic-map.svg
+   :alt: Topic map of the key areas covered by Architecture Patterns
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in Architecture Patterns.
+
 Architecture patterns help teams decide how application code is organized, how
 services communicate, and how failures are contained.
 

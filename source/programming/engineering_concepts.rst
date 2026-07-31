@@ -1,6 +1,16 @@
 57 Engineering Concepts Every Developer Should Know
 ===================================================
 
+Visual Summary
+--------------
+
+.. figure:: assets/57-engineering-concepts-every-developer-should-know-topic-map.svg
+   :alt: Topic map of the key areas covered by 57 Engineering Concepts Every Developer Should Know
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in 57 Engineering Concepts Every Developer Should Know.
+
 This guide collects the engineering concepts that form a practical foundation
 for backend, infrastructure, data, AI, and development workflows.
 

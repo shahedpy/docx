@@ -1,5 +1,16 @@
 Docker
 ======
+
+Visual Summary
+--------------
+
+.. figure:: assets/docker-topic-map.svg
+   :alt: Topic map of the key areas covered by Docker
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in Docker.
+
 Docker is a platform that lets developers package applications and their dependencies
 into lightweight, portable containers. A container runs the same way on a laptop,
 staging server, or production host as long as Docker is available.
@@ -217,4 +228,3 @@ Prefer pinned image tags instead of ``latest`` for reproducible deployments.
 Run one main process per container when possible.
 
 Store persistent data in volumes instead of inside the container filesystem.
-

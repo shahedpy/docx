@@ -1,6 +1,16 @@
 AI Resources
 ============
 
+Visual Summary
+--------------
+
+.. figure:: assets/ai-resources-topic-map.svg
+   :alt: Topic map of the key areas covered by AI Resources
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in AI Resources.
+
 Public tools and references for artificial intelligence workflows. Direct account, workspace, and sign-in URLs are intentionally omitted.
 
 General AI tools

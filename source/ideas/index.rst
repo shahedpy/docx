@@ -1,6 +1,16 @@
 Project Ideas
 =============
 
+Visual Summary
+--------------
+
+.. figure:: assets/project-ideas-topic-map.svg
+   :alt: Topic map of the key areas covered by Project Ideas
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in Project Ideas.
+
 This page collects practice project ideas by language and by difficulty level.
 It is intended as a quick reference for choosing what to build next.
 

@@ -1,6 +1,16 @@
 SQL
 ===
 
+Visual Summary
+--------------
+
+.. figure:: assets/sql-topic-map.svg
+   :alt: Topic map of the key areas covered by SQL
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in SQL.
+
 Keys
 ----
 

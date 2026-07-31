@@ -1,6 +1,16 @@
 Event-Driven Systems
 ====================
 
+Visual Summary
+--------------
+
+.. figure:: assets/event-driven-systems-topic-map.svg
+   :alt: Topic map of the key areas covered by Event-Driven Systems
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in Event-Driven Systems.
+
 Event-driven systems communicate through events, queues, and background
 workers instead of doing every task directly inside the request path.
 

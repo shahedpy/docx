@@ -1,6 +1,16 @@
 Data Structures and Algorithms
 ==============================
 
+Visual Summary
+--------------
+
+.. figure:: assets/data-structures-and-algorithms-topic-map.svg
+   :alt: Topic map of the key areas covered by Data Structures and Algorithms
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in Data Structures and Algorithms.
+
 Overview
 --------
 

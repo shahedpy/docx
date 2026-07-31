@@ -2,6 +2,16 @@
 Git
 ===
 
+Visual Summary
+--------------
+
+.. figure:: assets/git-topic-map.svg
+   :alt: Topic map of the key areas covered by Git
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in Git.
+
 Overview
 --------
 

@@ -1,6 +1,16 @@
 Backend Development
 ===================
 
+Visual Summary
+--------------
+
+.. figure:: assets/backend-development-roadmap-topic-map.svg
+   :alt: Topic map of the key areas covered by Backend Development
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in Backend Development.
+
 Backend development focuses on server-side architecture, API design, data modeling,
 and application reliability.
 

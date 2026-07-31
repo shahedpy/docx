@@ -2,6 +2,16 @@
 Nginx
 =====
 
+Visual Summary
+--------------
+
+.. figure:: assets/nginx-topic-map.svg
+   :alt: Topic map of the key areas covered by Nginx
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in Nginx.
+
 Load Balancer
 --------------
 

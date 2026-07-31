@@ -1,6 +1,16 @@
 HTML
 ======
 
+Visual Summary
+--------------
+
+.. figure:: assets/html-topic-map.svg
+   :alt: Topic map of the key areas covered by HTML
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in HTML.
+
 Document Structure
 -------------------
 

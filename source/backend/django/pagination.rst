@@ -1,6 +1,16 @@
 pagination
 ==========
 
+Visual Summary
+--------------
+
+.. figure:: assets/pagination-topic-map.svg
+   :alt: Topic map of the key areas covered by pagination
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in pagination.
+
 Full pagination component:
 
 .. code:: text

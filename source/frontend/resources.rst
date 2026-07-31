@@ -1,6 +1,16 @@
 Resources
 =========
 
+Visual Summary
+--------------
+
+.. figure:: assets/resources-topic-map.svg
+   :alt: Topic map of the key areas covered by Resources
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in Resources.
+
 A curated collection of frontend design and content resources.
 
 Design Inspiration

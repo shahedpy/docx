@@ -3,6 +3,16 @@
 Web Utilities and Productivity Tools
 ====================================
 
+Visual Summary
+--------------
+
+.. figure:: assets/web-utilities-and-productivity-tools-topic-map.svg
+   :alt: Topic map of the key areas covered by Web Utilities and Productivity Tools
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in Web Utilities and Productivity Tools.
+
 Public browser-based utilities and productivity services for common development, documentation, design, and file-processing tasks.
 
 Developer utilities

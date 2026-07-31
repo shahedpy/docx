@@ -1,6 +1,16 @@
 CentOS Server Preparation
 =========================
 
+Visual Summary
+--------------
+
+.. figure:: assets/centos-server-preparation-topic-map.svg
+   :alt: Topic map of the key areas covered by CentOS Server Preparation
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in CentOS Server Preparation.
+
 This guide prepares a fresh CentOS server to run a Django project in production
 using uWSGI and Nginx.
 

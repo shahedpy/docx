@@ -3,6 +3,16 @@
 Full-Stack Project Ideas by Difficulty
 ======================================
 
+Visual Summary
+--------------
+
+.. figure:: assets/full-stack-project-ideas-by-difficulty-topic-map.svg
+   :alt: Topic map of the key areas covered by Full-Stack Project Ideas by Difficulty
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in Full-Stack Project Ideas by Difficulty.
+
 Overview
 --------
 

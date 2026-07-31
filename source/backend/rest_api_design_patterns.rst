@@ -2,6 +2,16 @@
 REST API Design Patterns Worth Knowing
 ======================================
 
+Visual Summary
+--------------
+
+.. figure:: assets/rest-api-design-patterns-worth-knowing-topic-map.svg
+   :alt: Topic map of the key areas covered by REST API Design Patterns Worth Knowing
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in REST API Design Patterns Worth Knowing.
+
 Good API design is about making things predictable, scalable, secure, and easy for developers to use.
 
 1. Use Nouns, Not Verbs

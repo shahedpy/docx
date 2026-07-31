@@ -1,6 +1,16 @@
 Tools & Resources
 =================
 
+Visual Summary
+--------------
+
+.. figure:: assets/tools-resources-topic-map.svg
+   :alt: Topic map of the key areas covered by Tools & Resources
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in Tools & Resources.
+
 This section is the canonical directory for public development resources,
 learning references, AI tools, web utilities, and public datasets. The
 frontend section keeps the related visual design directory; see

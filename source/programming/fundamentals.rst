@@ -1,6 +1,16 @@
 Fundamentals of Programming
 ===========================
 
+Visual Summary
+--------------
+
+.. figure:: assets/fundamentals-of-programming-topic-map.svg
+   :alt: Topic map of the key areas covered by Fundamentals of Programming
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in Fundamentals of Programming.
+
 What is Programming?
 --------------------
 

@@ -1,6 +1,16 @@
 Backend and System Design Interview Questions
 =============================================
 
+Visual Summary
+--------------
+
+.. figure:: assets/backend-and-system-design-interview-questions-topic-map.svg
+   :alt: Topic map of the key areas covered by Backend and System Design Interview Questions
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in Backend and System Design Interview Questions.
+
 Use these prompts to test whether you can explain a concept, discuss its
 trade-offs, and apply it to a realistic system.
 

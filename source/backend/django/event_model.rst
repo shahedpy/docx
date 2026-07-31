@@ -1,6 +1,16 @@
 Event Model
 ===========
 
+Visual Summary
+--------------
+
+.. figure:: assets/event-model-topic-map.svg
+   :alt: Topic map of the key areas covered by Event Model
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in Event Model.
+
 .. code:: python
 
    class EventStatus(AbstractBaseFields):

@@ -3,6 +3,16 @@
 Learning and Career Resources
 =============================
 
+Visual Summary
+--------------
+
+.. figure:: assets/learning-and-career-resources-topic-map.svg
+   :alt: Topic map of the key areas covered by Learning and Career Resources
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in Learning and Career Resources.
+
 Public courses, tutorials, practice sites, educational media, and career resources for technical learning.
 
 Courses and tutorials

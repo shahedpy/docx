@@ -1,6 +1,16 @@
 ⚡ Backend Development
 ======================
 
+Visual Summary
+--------------
+
+.. figure:: assets/backend-development-topic-map.svg
+   :alt: Topic map of the key areas covered by ⚡ Backend Development
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in ⚡ Backend Development.
+
    Server-side programming, databases, APIs, and infrastructure for web
    applications
 

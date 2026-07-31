@@ -1,6 +1,16 @@
 Must-Have Components List
 =========================
 
+Visual Summary
+--------------
+
+.. figure:: assets/must-have-components-list-topic-map.svg
+   :alt: Topic map of the key areas covered by Must-Have Components List
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in Must-Have Components List.
+
 Layout Components
 -----------------
 - Header/Navbar

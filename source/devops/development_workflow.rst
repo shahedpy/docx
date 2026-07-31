@@ -1,6 +1,16 @@
 Development Workflow Concepts
 =============================
 
+Visual Summary
+--------------
+
+.. figure:: assets/development-workflow-concepts-topic-map.svg
+   :alt: Topic map of the key areas covered by Development Workflow Concepts
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in Development Workflow Concepts.
+
 Modern development workflows combine automation, packaging, deployment, and
 release discipline.
 

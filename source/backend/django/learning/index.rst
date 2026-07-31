@@ -1,6 +1,16 @@
 Django
 ======
 
+Visual Summary
+--------------
+
+.. figure:: assets/django-topic-map.svg
+   :alt: Topic map of the key areas covered by Django
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in Django.
+
 Python web framework
 
 Introduction

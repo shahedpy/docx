@@ -1,6 +1,16 @@
 PostGIS
 =======
 
+Visual Summary
+--------------
+
+.. figure:: assets/postgis-topic-map.svg
+   :alt: Topic map of the key areas covered by PostGIS
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in PostGIS.
+
 PostGIS extends PostgreSQL with powerful spatial capabilities, enabling
 you to store, query, and manipulate geospatial data. Below are some
 commonly used PostGIS functions categorized by their purpose:

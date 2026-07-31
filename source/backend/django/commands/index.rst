@@ -1,6 +1,16 @@
 Django Management Command Reference
 ===================================
 
+Visual Summary
+--------------
+
+.. figure:: assets/django-management-command-reference-topic-map.svg
+   :alt: Topic map of the key areas covered by Django Management Command Reference
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in Django Management Command Reference.
+
 Overview
 --------
 

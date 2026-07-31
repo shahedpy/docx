@@ -1,6 +1,16 @@
 JavaScript
 ==========
 
+Visual Summary
+--------------
+
+.. figure:: assets/javascript-topic-map.svg
+   :alt: Topic map of the key areas covered by JavaScript
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in JavaScript.
+
 Select2
 --------
 

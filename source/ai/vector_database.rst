@@ -1,6 +1,16 @@
 Vector Database
 ===============
 
+Visual Summary
+--------------
+
+.. figure:: assets/vector-database-topic-map.svg
+   :alt: Topic map of the key areas covered by Vector Database
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in Vector Database.
+
 What Is a Vector Database?
 --------------------------
 

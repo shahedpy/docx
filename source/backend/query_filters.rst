@@ -1,6 +1,16 @@
 Django Query Filters
 ====================
 
+Visual Summary
+--------------
+
+.. figure:: assets/django-query-filters-topic-map.svg
+   :alt: Topic map of the key areas covered by Django Query Filters
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in Django Query Filters.
+
 Example of combining request context, user context, and ``Q`` objects to build
 a constrained Django queryset.
 

@@ -1,6 +1,16 @@
 Django Quick Start
 ==================
 
+Visual Summary
+--------------
+
+.. figure:: assets/django-quick-start-topic-map.svg
+   :alt: Topic map of the key areas covered by Django Quick Start
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in Django Quick Start.
+
 Overview
 --------
 

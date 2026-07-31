@@ -1,6 +1,16 @@
 SSO
 ===
 
+Visual Summary
+--------------
+
+.. figure:: assets/sso-topic-map.svg
+   :alt: Topic map of the key areas covered by SSO
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in SSO.
+
 What Is Django?
 ---------------
 

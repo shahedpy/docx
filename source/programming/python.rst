@@ -1,6 +1,16 @@
 Python
 ======
 
+Visual Summary
+--------------
+
+.. figure:: assets/python-topic-map.svg
+   :alt: Topic map of the key areas covered by Python
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in Python.
+
 This page collects practical Python language and project-organization notes.
 
 Modules and Packages

@@ -1,6 +1,16 @@
 Popular Django Modules
 ======================
 
+Visual Summary
+--------------
+
+.. figure:: assets/popular-django-modules-topic-map.svg
+   :alt: Topic map of the key areas covered by Popular Django Modules
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in Popular Django Modules.
+
 - Django
 - Django REST framework
 - Django Tenants

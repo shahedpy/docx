@@ -3,6 +3,16 @@
 Public Data and Geospatial Resources
 ====================================
 
+Visual Summary
+--------------
+
+.. figure:: assets/public-data-and-geospatial-resources-topic-map.svg
+   :alt: Topic map of the key areas covered by Public Data and Geospatial Resources
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in Public Data and Geospatial Resources.
+
 Public datasets, maps, geographic references, and informational services. Employee, administrative, results-entry, and internal government systems are intentionally omitted.
 
 Bangladesh public information

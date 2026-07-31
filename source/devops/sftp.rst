@@ -2,6 +2,16 @@
 SFTP Backup
 ===========
 
+Visual Summary
+--------------
+
+.. figure:: assets/sftp-backup-topic-map.svg
+   :alt: Topic map of the key areas covered by SFTP Backup
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in SFTP Backup.
+
 Step 1 — Create backup users
 ============================
 

@@ -1,6 +1,16 @@
 Implementing Multilanguage Support in a Django Application
 ==========================================================
 
+Visual Summary
+--------------
+
+.. figure:: assets/implementing-multilanguage-support-in-a-django-applica-topic-map.svg
+   :alt: Topic map of the key areas covered by Implementing Multilanguage Support in a Django Application
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in Implementing Multilanguage Support in a Django Application.
+
 This guide will help you add multilingual support to your Django project
 using the built-in gettext module.
 

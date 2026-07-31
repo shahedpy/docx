@@ -1,6 +1,16 @@
 PDF Generation in Django using WeasyPrint
 =========================================
 
+Visual Summary
+--------------
+
+.. figure:: assets/pdf-generation-in-django-using-weasyprint-topic-map.svg
+   :alt: Topic map of the key areas covered by PDF Generation in Django using WeasyPrint
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in PDF Generation in Django using WeasyPrint.
+
 .. code:: python
 
    # DJANGO IMPORTS

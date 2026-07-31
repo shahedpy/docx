@@ -1,6 +1,16 @@
 Grouper
 =======
 
+Visual Summary
+--------------
+
+.. figure:: assets/grouper-topic-map.svg
+   :alt: Topic map of the key areas covered by Grouper
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in Grouper.
+
 .. code:: html
 
    <div class="card">

@@ -2,6 +2,16 @@
 Flutter
 =======
 
+Visual Summary
+--------------
+
+.. figure:: assets/flutter-topic-map.svg
+   :alt: Topic map of the key areas covered by Flutter
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in Flutter.
+
 Version & Info
 --------------
 

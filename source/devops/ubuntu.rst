@@ -1,6 +1,16 @@
 Ubuntu Server Preparation
 =========================
 
+Visual Summary
+--------------
+
+.. figure:: assets/ubuntu-server-preparation-topic-map.svg
+   :alt: Topic map of the key areas covered by Ubuntu Server Preparation
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in Ubuntu Server Preparation.
+
 Prerequisites
 -------------
 

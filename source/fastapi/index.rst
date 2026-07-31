@@ -1,6 +1,16 @@
 FastAPI
 =======
 
+Visual Summary
+--------------
+
+.. figure:: assets/fastapi-topic-map.svg
+   :alt: Topic map of the key areas covered by FastAPI
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in FastAPI.
+
 How to run
 ----------
 

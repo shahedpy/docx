@@ -1,6 +1,16 @@
 Admin Form
 ==========
 
+Visual Summary
+--------------
+
+.. figure:: assets/admin-form-topic-map.svg
+   :alt: Topic map of the key areas covered by Admin Form
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in Admin Form.
+
 .. code:: python
 
    class SiteAdminForm(forms.ModelForm):

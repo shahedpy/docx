@@ -2,6 +2,16 @@
 Linux
 =====
 
+Visual Summary
+--------------
+
+.. figure:: assets/linux-topic-map.svg
+   :alt: Topic map of the key areas covered by Linux
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in Linux.
+
 User and Group Management
 =========================
 

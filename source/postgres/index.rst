@@ -1,6 +1,16 @@
 PostgreSQL Operations
 =====================
 
+Visual Summary
+--------------
+
+.. figure:: assets/postgresql-operations-topic-map.svg
+   :alt: Topic map of the key areas covered by PostgreSQL Operations
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in PostgreSQL Operations.
+
 Overview
 --------
 

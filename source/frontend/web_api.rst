@@ -1,6 +1,16 @@
 Web APIs
 =========
 
+Visual Summary
+--------------
+
+.. figure:: assets/web-apis-topic-map.svg
+   :alt: Topic map of the key areas covered by Web APIs
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in Web APIs.
+
 1. Fetch API
 ------------
 

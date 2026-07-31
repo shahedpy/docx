@@ -1,6 +1,16 @@
 Backend Shipping Checklist
 ==========================
 
+Visual Summary
+--------------
+
+.. figure:: assets/backend-shipping-checklist-topic-map.svg
+   :alt: Topic map of the key areas covered by Backend Shipping Checklist
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in Backend Shipping Checklist.
+
 Use this checklist before shipping a backend service. It follows the usual
 request path from frontend to response, then expands into security,
 scalability, and production readiness.

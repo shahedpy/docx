@@ -1,6 +1,16 @@
 DOCX
 ====
 
+Visual Summary
+--------------
+
+.. figure:: assets/docx-topic-map.svg
+   :alt: Topic map of the key areas covered by DOCX
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in DOCX.
+
 DOCX is a technical knowledge base for programming, web development,
 infrastructure, data, and practical engineering workflows.
 

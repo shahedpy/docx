@@ -1,6 +1,16 @@
 Angular
 =======
 
+Visual Summary
+--------------
+
+.. figure:: assets/angular-topic-map.svg
+   :alt: Topic map of the key areas covered by Angular
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in Angular.
+
 UI Component Libraries
 ----------------------
 

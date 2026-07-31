@@ -1,6 +1,16 @@
 Caching
 =======
 
+Visual Summary
+--------------
+
+.. figure:: assets/caching-topic-map.svg
+   :alt: Topic map of the key areas covered by Caching
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in Caching.
+
 Caching stores data that is expensive or slow to compute so future requests can
 return faster.
 

@@ -1,6 +1,16 @@
 django admin
 ============
 
+Visual Summary
+--------------
+
+.. figure:: assets/django-admin-topic-map.svg
+   :alt: Topic map of the key areas covered by django admin
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in django admin.
+
 .. code:: python
 
    @admin.register(MODEL_NAME)

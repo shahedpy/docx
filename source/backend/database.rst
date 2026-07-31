@@ -1,6 +1,16 @@
 Database
 ========
 
+Visual Summary
+--------------
+
+.. figure:: assets/database-topic-map.svg
+   :alt: Topic map of the key areas covered by Database
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in Database.
+
 Overview
 --------
 

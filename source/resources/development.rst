@@ -3,6 +3,16 @@
 Development Resources
 =====================
 
+Visual Summary
+--------------
+
+.. figure:: assets/development-resources-topic-map.svg
+   :alt: Topic map of the key areas covered by Development Resources
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in Development Resources.
+
 Public documentation, libraries, examples, repositories, and services for software development. Links to personal profiles, private projects, and account pages are intentionally omitted.
 
 General programming

@@ -1,6 +1,16 @@
 Create a Custom Django Management Command
 =========================================
 
+Visual Summary
+--------------
+
+.. figure:: assets/create-a-custom-django-management-command-topic-map.svg
+   :alt: Topic map of the key areas covered by Create a Custom Django Management Command
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in Create a Custom Django Management Command.
+
 Overview
 --------
 

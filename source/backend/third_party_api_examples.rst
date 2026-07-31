@@ -3,6 +3,16 @@
 Third-Party API Examples
 ========================
 
+Visual Summary
+--------------
+
+.. figure:: assets/third-party-api-examples-topic-map.svg
+   :alt: Topic map of the key areas covered by Third-Party API Examples
+   :align: center
+   :width: 100%
+
+   Key concepts and workflows covered in Third-Party API Examples.
+
 Overview
 --------
 
