@@ -248,8 +248,15 @@ Design the infographic for scanning:
   communicate meaning.
 - Avoid decorative gradients, background clutter, vague icons, and ornamental
   shapes that do not explain the topic.
-- Include a useful title, a short caption, and one takeaway when it helps the
-  reader remember the concept.
+- Include a useful title, and use the Sphinx figure caption for the takeaway
+  when the page already has one. Do not duplicate the same takeaway or summary
+  as footer text inside the SVG; embedded takeaway text is only appropriate
+  when it adds information that is not already in the nearby caption or page
+  text.
+- For topic maps and compact overview diagrams, keep the SVG focused on the
+  map itself. If no embedded takeaway is needed, crop the `viewBox` and
+  background rectangle to the actual diagram content instead of leaving a blank
+  footer area.
 
 Prefer SVG for diagrams and topic maps. Store SVG files in the page's local
 `assets/` directory and use lowercase, descriptive file names such as
@@ -316,7 +323,10 @@ Before finalizing an infographic:
    excess overlap, remain outside target fills, and do not unexpectedly cover
    card borders.
 6. Confirm the caption and alt text still match the final graphic.
-7. Remove duplicated information if the graphic merely repeats nearby headings.
+7. Remove duplicated information if the graphic merely repeats nearby headings,
+   captions, or page text.
+8. Confirm the SVG canvas is sized to the final content and does not preserve
+   unused space for removed footer or takeaway text.
 
 Do not create an infographic that is only decoration. If the visual does not
 make the page easier to understand, improve the concept or omit the graphic.
