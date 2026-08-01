@@ -173,9 +173,12 @@ Do not add empty sections merely to follow the template. Include only sections t
 
 ## Infographic Standards
 
-Every new or substantially updated topic should include or refresh a visual
-summary unless the page is too short or an existing infographic already covers
-the same concept.
+Create or update an infographic only when it communicates the topic more
+clearly than structured text, a code example, or a simple table.
+
+Do not add a visual solely because a topic was substantially updated.
+For small changes, preserve the existing visual unless the underlying concept,
+workflow, or relationships changed.
 
 The infographic must teach one clear idea. Before creating it, decide which
 question it answers:
@@ -251,9 +254,6 @@ Design the infographic for scanning:
 Prefer SVG for diagrams and topic maps. Store SVG files in the page's local
 `assets/` directory and use lowercase, descriptive file names such as
 `dns-resolution-chain.svg` or `django-query-filters-topic-map.svg`.
-
-Embed infographics with a `Visual Summary` section near the top of the page when
-that fits the existing page structure:
 
 ```rst
 Visual Summary

@@ -13,6 +13,8 @@ DevOps
 DevOps combines development and operations practices to improve delivery speed,
 service reliability, and collaboration across the software lifecycle.
 
+DevOps = culture + practices + automation + continuous feedback.
+
 This section covers core DevOps domains including infrastructure, automation,
 continuous integration and delivery, orchestration, and monitoring.
 
