@@ -2,7 +2,7 @@
 DevOps
 ======
 
-.. figure:: assets/devops-topic-map.svg
+.. figure:: assets/devops.jpg
    :alt: DevOps Delivery Feedback Loop showing Plan and code, Build and test, Deploy, Observe
    :align: center
    :width: 100%
