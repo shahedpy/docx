@@ -13,6 +13,29 @@ This section groups AWS services by the job they perform. Detailed command
 references are included only where the documentation contains an actionable
 workflow.
 
+Learning Roadmap
+----------------
+
+Learn AWS in layers:
+
+1. **Accounts and IAM** - Users, roles, policies, least privilege, MFA, and
+   billing alerts.
+2. **Networking** - VPCs, subnets, route tables, security groups, NAT, and
+   load balancers.
+3. **Compute** - EC2, Lambda, ECS/Fargate, and when each runtime model fits.
+4. **Storage** - S3 for objects, EBS for instance block storage, and EFS for
+   shared files.
+5. **Databases** - RDS for relational workloads and DynamoDB for key-value or
+   document-style access patterns.
+6. **Delivery** - Route 53, CloudFront, and Elastic Load Balancing for DNS,
+   edge delivery, and traffic distribution.
+7. **Messaging and events** - SQS, SNS, and EventBridge for asynchronous
+   systems.
+8. **Security operations** - KMS, Secrets Manager, CloudTrail, and AWS Config.
+9. **Observability** - CloudWatch metrics, logs, alarms, and dashboards.
+10. **Infrastructure as code** - Terraform, CloudFormation, or CDK for
+    repeatable environments.
+
 Compute and Containers
 ----------------------
 
@@ -37,11 +60,23 @@ Networking and Delivery
 - **VPC** isolates resources in a configurable virtual network.
 - **Elastic Load Balancing** distributes traffic across targets.
 - **Route 53** provides managed DNS and traffic routing.
+- **CloudFront** caches and delivers content through edge locations.
+
+Messaging and Integration
+-------------------------
+
+- **SQS** queues messages so producers and consumers can work independently.
+- **SNS** broadcasts notifications to subscribers.
+- **EventBridge** routes events between AWS services, applications, and SaaS
+  integrations.
+- **API Gateway** exposes managed HTTP and WebSocket APIs in front of services
+  such as Lambda or private backends.
 
 Security and Operations
 -----------------------
 
 - **IAM** controls identities, roles, policies, and permissions.
+- **KMS** manages encryption keys.
 - **CloudWatch** collects metrics and logs and supports alarms and dashboards.
 - **CloudTrail** records account activity for auditing.
 - **Secrets Manager** stores and rotates application secrets.

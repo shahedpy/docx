@@ -46,6 +46,29 @@ Roadmap
 26. Microservices
 27. Scalability
 
+Python Backend API Track
+------------------------
+
+Use this track when the goal is backend API development with Python:
+
+1. Python fundamentals, functions, OOP, and file handling.
+2. Git and GitHub for version control, branches, and pull requests.
+3. HTML, CSS, and Bootstrap basics for server-rendered pages and admin-facing
+   UI work.
+4. Django fundamentals: project structure, URLs, views, templates, ORM,
+   migrations, forms, authentication, and admin.
+5. Database work with SQLite for local practice, then PostgreSQL or MySQL for
+   production-oriented projects.
+6. A complete Django project with authentication, media/static files, carts or
+   workflow state, and deployment notes.
+7. Docker and cloud deployment basics.
+8. Django REST Framework for serializers, permissions, viewsets, routers,
+   filtering, pagination, JWT, and browsable API workflows.
+9. FastAPI for typed request and response models, dependency injection,
+   middleware, token authentication, and async-ready endpoints.
+10. Portfolio projects that include tests, API documentation, environment
+    variables, logging, and a clear deployment path.
+
 .. toctree::
    :maxdepth: 2
    :caption: Backend Foundations

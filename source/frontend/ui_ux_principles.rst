@@ -67,6 +67,26 @@ Do not rely on color alone to communicate importance or state. The document
 structure and focus order should remain meaningful for keyboard and assistive
 technology users.
 
+Readability and Display Text
+----------------------------
+
+Not every piece of text has the same job. Body copy, labels, form errors,
+navigation, and primary actions must remain easy to read. Display text, brand
+marks, posters, and hero treatments can sometimes use lower readability to
+create mood, rhythm, or visual identity.
+
+Use intentional readability reduction only when:
+
+- The text is decorative or secondary.
+- The primary task remains clear without decoding it.
+- Important information is repeated in readable text nearby.
+- Contrast, text size, and spacing still meet accessibility expectations.
+- The effect supports the message instead of making the interface harder to
+  use.
+
+When a user needs to decide, buy, submit, recover from an error, or understand
+a system state, prioritize clarity over visual drama.
+
 Feedback
 --------
 

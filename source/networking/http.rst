@@ -20,10 +20,62 @@ Request-response model
 Common status codes
 -------------------
 
-- ``200``: success
-- ``301`` or ``302``: redirect
-- ``404``: resource not found
-- ``500``: internal server error
+.. list-table::
+   :header-rows: 1
+
+   * - Code
+     - Meaning
+     - Common Use
+   * - ``200 OK``
+     - Request succeeded
+     - Return a normal response body
+   * - ``201 Created``
+     - Resource was created
+     - Return after successful ``POST``
+   * - ``204 No Content``
+     - Request succeeded without a body
+     - Return after delete or update operations that do not need a body
+   * - ``301 Moved Permanently``
+     - Permanent redirect
+     - Tell clients and search engines to use a new URL
+   * - ``302 Found``
+     - Temporary redirect
+     - Redirect without declaring the move permanent
+   * - ``304 Not Modified``
+     - Cached copy is still valid
+     - Save bandwidth for conditional requests
+   * - ``400 Bad Request``
+     - Invalid request
+     - Return for malformed input or missing required fields
+   * - ``401 Unauthorized``
+     - Authentication is required or invalid
+     - Return when the caller must log in or provide a valid token
+   * - ``403 Forbidden``
+     - Caller is known but not allowed
+     - Return when authorization fails
+   * - ``404 Not Found``
+     - Resource does not exist
+     - Return when the selected path or resource ID is unknown
+   * - ``409 Conflict``
+     - Request conflicts with current state
+     - Return for duplicate writes, stale versions, or state transitions that
+       cannot be applied
+   * - ``422 Unprocessable Content``
+     - Syntax is valid but semantic validation failed
+     - Return for field-level validation errors when your framework uses this
+       convention
+   * - ``429 Too Many Requests``
+     - Rate limit exceeded
+     - Ask clients to slow down, often with a ``Retry-After`` header
+   * - ``500 Internal Server Error``
+     - Unexpected server failure
+     - Return for unhandled server-side errors
+   * - ``502 Bad Gateway``
+     - Invalid upstream response
+     - Return when a proxy cannot use the upstream response
+   * - ``503 Service Unavailable``
+     - Service cannot handle the request now
+     - Return during overload, maintenance, or temporary dependency failure
 
 HTTP vs HTTPS
 -------------

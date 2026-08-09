@@ -57,6 +57,33 @@ They are commonly used in:
 - Recommendation systems
 - Image and document similarity search
 
+RAG over Structured Data
+------------------------
+
+Use a vector database for semantic retrieval from unstructured or lightly
+structured content. When the knowledge source is already structured, such as a
+spreadsheet, SQL table, analytics warehouse, or operational database, combine
+retrieval with schema-aware querying instead of embedding every row blindly.
+
+Practical patterns:
+
+- Retrieve table, column, metric, and business-rule descriptions with vector
+  search, then query the structured source through SQL or an API.
+- Keep source permissions in front of the query layer so the model cannot
+  access rows the user is not allowed to see.
+- Validate generated SQL against an allowlist of tables, columns, and read-only
+  operations before execution.
+- Prefer parameterized queries and structured filters over string-built query
+  fragments.
+- Return row identifiers, query summaries, or citations so the answer can be
+  audited.
+- Use aggregation in the database for counts, sums, averages, and grouping
+  rather than asking the model to calculate from many raw rows.
+
+Structured-data RAG is strongest when the model explains or composes the query
+plan while the database remains responsible for filtering, joining, and
+calculating exact values.
+
 Core Concepts
 -------------
 

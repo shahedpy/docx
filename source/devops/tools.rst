@@ -10,6 +10,30 @@ DevOps Tools
 
    tmux protects the workflow; speed tests provide one signal when investigating connectivity.
 
+Tool Categories
+---------------
+
+Use tools by responsibility rather than by popularity:
+
+- **Terminal workflow** - ``tmux`` keeps long-running sessions alive and makes
+  multi-pane server work easier to manage.
+- **Version control** - Git and hosted platforms such as GitHub or GitLab keep
+  code history, reviews, and releases traceable.
+- **CI/CD** - GitHub Actions, GitLab CI, Jenkins, or similar systems run tests,
+  checks, builds, and deployments automatically.
+- **Containers** - Docker packages an application with its runtime
+  dependencies.
+- **Orchestration** - Kubernetes schedules containers, restarts failed
+  workloads, exposes services, and supports rolling updates.
+- **Configuration management** - Ansible applies repeatable server and package
+  configuration.
+- **Infrastructure as code** - Terraform records infrastructure changes in
+  reviewable files.
+- **Cloud platforms** - AWS, Azure, and Google Cloud provide managed compute,
+  storage, networking, databases, and identity services.
+- **Observability** - Prometheus, Grafana, OpenTelemetry, Sentry, or a hosted
+  monitoring platform help diagnose failures and capacity pressure.
+
 TMUX
 ----
 

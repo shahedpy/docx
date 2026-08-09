@@ -34,6 +34,105 @@ HTTP Status Codes (categories)
 - 4xx : Client Errors
 - 5xx : Server Errors
 
+Common Protocols and Ports
+--------------------------
+
+.. list-table::
+   :header-rows: 1
+
+   * - Protocol
+     - Default Port
+     - Purpose
+   * - FTP
+     - ``21``
+     - Legacy file transfer
+   * - SSH
+     - ``22``
+     - Secure remote shell and tunneling
+   * - Telnet
+     - ``23``
+     - Legacy plaintext remote login; avoid on modern networks
+   * - SMTP
+     - ``25``
+     - Mail transfer between servers
+   * - DNS
+     - ``53``
+     - Domain name resolution
+   * - HTTP
+     - ``80``
+     - Plaintext web traffic
+   * - POP3
+     - ``110``
+     - Mail retrieval from a mailbox
+   * - HTTPS
+     - ``443``
+     - HTTP over TLS
+
+TCP provides reliable ordered delivery. UDP sends datagrams without the same
+connection and retransmission guarantees, which makes it useful for protocols
+that handle loss or timing differently.
+
+Network Devices
+---------------
+
+- **Router** - Connects different networks and forwards packets toward the
+  next hop.
+- **Switch** - Connects devices inside the same local network and forwards
+  frames using MAC addresses.
+- **Hub** - Broadcasts incoming frames to all ports; mostly historical.
+- **Access point** - Provides wireless access to a LAN.
+- **Firewall** - Filters traffic according to security rules.
+- **Modem** - Converts the ISP link into a network connection the local router
+  can use.
+- **Gateway** - Translates or forwards traffic between different networks or
+  protocols.
+- **Proxy server** - Makes requests on behalf of clients and can apply
+  filtering, caching, or logging.
+- **Load balancer** - Distributes traffic across multiple backend servers.
+
+Routing vs Switching
+--------------------
+
+.. list-table::
+   :header-rows: 1
+
+   * - Routing
+     - Switching
+   * - Connects different networks
+     - Connects devices within the same network
+   * - Uses IP addresses and routing tables
+     - Uses MAC addresses and switching tables
+   * - Commonly performed by routers or layer 3 switches
+     - Commonly performed by switches
+   * - Chooses a path between networks
+     - Forwards frames inside a LAN
+
+LAN Concepts
+------------
+
+- **LAN** covers a local network such as an office or home.
+- **WAN** connects networks across larger geographic areas.
+- **VLAN** splits one physical switching environment into separate logical
+  networks.
+- **Trunking** carries traffic for multiple VLANs over one link, commonly with
+  ``802.1Q`` tagging.
+- **EtherChannel** bundles multiple physical links into one logical link.
+- **STP** prevents switching loops by blocking redundant paths when needed.
+- **ACL** filters traffic by source, destination, port, protocol, or other
+  match rules depending on the device.
+
+Common Server Roles
+-------------------
+
+- **Web server** serves HTTP/HTTPS content.
+- **Application server** runs business logic.
+- **Database server** stores and queries application data.
+- **DNS server** resolves names to addresses.
+- **Mail server** sends, receives, or stores email.
+- **Proxy server** mediates client requests to other services.
+- **File server** stores shared files.
+- **Print server** manages shared printers.
+
 Quick tips
 ----------
 

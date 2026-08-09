@@ -28,11 +28,26 @@ Public and private addressing
 -----------------------------
 
 - **Public** addresses are globally routable.
-- **Private (RFC 1918)** addresses are used internally and are not Internet-routable:
+- **Private (RFC 1918)** addresses are used internally and are not
+  Internet-routable:
 
   - ``10.0.0.0/8``
   - ``172.16.0.0/12``
   - ``192.168.0.0/16``
+
+Addresses such as ``192.168.1.1`` are private LAN addresses, not public
+Internet addresses. A home or office router usually translates private client
+addresses to a public address through NAT.
+
+Static and dynamic addressing
+-----------------------------
+
+- **Static** addresses are assigned deliberately and remain stable until an
+  administrator changes them. Servers, routers, printers, and other important
+  infrastructure often use static addressing or DHCP reservations.
+- **Dynamic** addresses are assigned automatically, usually by DHCP, and may
+  change over time. Laptops, phones, and other client devices commonly use
+  dynamic addressing.
 
 Legacy address classes
 ----------------------

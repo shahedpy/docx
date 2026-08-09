@@ -55,11 +55,76 @@ application design.
 Common Authentication Methods
 -----------------------------
 
-- Password-based authentication
-- HTTP Basic Access Authentication
-- Session-cookie authentication
-- Token-based authentication
-- API Keys: A Simple Token Approach
-- One-Time Passwords (OTP)
-- Time-Based One-Time Password (TOTP)
-- Federated identity and Single Sign-On (SSO)
+Password Authentication
+~~~~~~~~~~~~~~~~~~~~~~~
+
+Password authentication verifies a secret known by the user. Store passwords
+with a password-hashing algorithm designed for credential storage, enforce
+reasonable rate limits, and offer password reset and multi-factor
+authentication for sensitive systems.
+
+HTTP Basic Authentication
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Basic authentication sends a username and password in the ``Authorization``
+header using Base64 encoding. It must only be used over HTTPS. It is simple,
+but it is usually a poor fit for browser applications because credentials are
+sent with every request.
+
+Session-Cookie Authentication
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Session authentication stores a session identifier in a cookie and keeps the
+session state on the server or in a signed cookie. It works well for browser
+applications when paired with secure cookie flags and CSRF protection for
+state-changing requests.
+
+Token-Based Authentication
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Token authentication gives the client a token after login. The client includes
+that token in later requests, commonly as:
+
+.. code-block:: text
+
+   Authorization: Bearer ACCESS_TOKEN
+
+JWT is a common token format, but every token still needs validation,
+expiration handling, revocation strategy, and careful storage.
+
+API Key Authentication
+~~~~~~~~~~~~~~~~~~~~~~
+
+API keys identify an application, script, or integration. They are useful for
+server-to-server access and simple developer APIs, but they usually do not
+represent an end user by themselves. Store API keys as secrets and rotate them
+when exposure is suspected.
+
+OAuth 2.0
+~~~~~~~~~
+
+OAuth 2.0 lets a user or system grant limited access without sharing the
+user's password with the client application. It is commonly used for "sign in
+with" flows, third-party integrations, and scoped API access.
+
+OpenID Connect
+~~~~~~~~~~~~~~
+
+OpenID Connect adds an identity layer on top of OAuth 2.0. Use it when the
+client needs to verify the user's identity, not only receive delegated access
+to an API.
+
+One-Time Passwords and TOTP
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+One-time passwords add a second proof during login. TOTP generates short-lived
+codes from a shared secret and current time. OTP and TOTP are usually used as
+multi-factor authentication, not as the only authentication mechanism.
+
+Federated Identity and SSO
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Federated identity lets users authenticate through an external identity
+provider. Single Sign-On centralizes login across multiple applications and
+reduces repeated password prompts, but each application still needs its own
+authorization rules.

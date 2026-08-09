@@ -171,6 +171,91 @@ References
 Small Language Examples
 -----------------------
 
+Python Developer Learning Path
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Use this order when building Python skill from fundamentals toward practical
+application work:
+
+1. Set up Python, a virtual environment, ``pip``, and an editor.
+2. Learn variables, built-in data types, operators, input, and output.
+3. Practice conditionals, loops, boolean logic, and small command-line
+   programs.
+4. Work with lists, tuples, sets, dictionaries, strings, slicing, and
+   comprehensions.
+5. Write functions with clear parameters, return values, and small testable
+   responsibilities.
+6. Learn classes, objects, inheritance, encapsulation, and common special
+   methods.
+7. Read and write ``.txt``, ``.csv``, and ``.json`` files with context
+   managers.
+8. Handle exceptions deliberately and add logging where failures need to be
+   diagnosed later.
+9. Use Git, branches, pull requests, and readable ``README`` files for project
+   collaboration.
+10. Build a small API, automation script, scraper, or dashboard, then add tests
+    and deployment notes.
+
+Functions
+~~~~~~~~~
+
+A function is a reusable block of code that performs one focused task. Good
+functions make programs easier to read, test, and reuse.
+
+.. code-block:: python
+
+   def calculate_total(price: float, quantity: int, tax_rate: float = 0.0) -> float:
+       subtotal = price * quantity
+       return subtotal + (subtotal * tax_rate)
+
+   total = calculate_total(25.0, 2, tax_rate=0.08)
+   print(total)
+
+Prefer function names that describe the result or action. Keep side effects,
+such as file writes or network calls, obvious from the name or surrounding
+code.
+
+Common function patterns:
+
+- Use positional arguments for required values.
+- Use keyword arguments for optional values that need clarity.
+- Return data instead of printing when another part of the program needs the
+  result.
+- Keep the function small enough that its input, output, and failure cases are
+  easy to see.
+
+Classes
+~~~~~~~
+
+A class defines a reusable blueprint for objects that combine related data and
+behavior.
+
+.. code-block:: python
+
+   class BankAccount:
+       def __init__(self, owner: str, balance: float = 0.0) -> None:
+           self.owner = owner
+           self.balance = balance
+
+       def deposit(self, amount: float) -> None:
+           if amount <= 0:
+               raise ValueError("Deposit amount must be positive")
+           self.balance += amount
+
+       def withdraw(self, amount: float) -> None:
+           if amount > self.balance:
+               raise ValueError("Insufficient balance")
+           self.balance -= amount
+
+   account = BankAccount("Asha", 100.0)
+   account.deposit(50.0)
+   account.withdraw(25.0)
+   print(account.balance)
+
+Use classes when state and behavior naturally belong together. For simple data
+containers, consider ``dataclasses.dataclass`` before writing boilerplate
+methods manually.
+
 Swap Values without a Temporary Variable
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

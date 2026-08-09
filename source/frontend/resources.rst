@@ -18,6 +18,8 @@ Design Inspiration
 * `Behance <https://www.behance.net/>`_
 * `Awwwards <https://www.awwwards.com/>`_
 * `SiteInspire <https://www.siteinspire.com/>`_
+* `Design Vault <https://designvault.io/>`_ - Real product and interface
+  examples for UI pattern inspiration.
 * `Netfolio <https://www.netfolio.io/websites>`_ - A directory of website examples and templates for design inspiration.
 * `Muzli <https://muz.li/>`_
 * `Designspiration <https://www.designspiration.com/>`_
@@ -39,6 +41,8 @@ Mockups
 -------
 
 * `Mokkit <https://mokkit.co/>`_ - Create polished screenshot and video mockups for product visuals.
+* `BrandBird <https://brandbird.app/>`_ - Create branded product, social, and
+  marketing visuals.
 * `Freepik <https://www.freepik.com/>`_
 * `Unblast <https://unblast.com/>`_
 * `Previewed <https://previewed.app/>`_
@@ -130,6 +134,8 @@ Design Tools
 * `AIDesigner <https://www.aidesigner.ai/>`_ - Generate website UI, mobile app screens, brand assets, logos, and marketing graphics from prompts.
 * `Canva <https://www.canva.com/>`_
 * `Figma <https://www.figma.com/>`_
+* `Shortcuts.design <https://shortcuts.design/>`_ - Search keyboard shortcuts
+  for popular design tools.
 * `Adobe Express <https://www.adobe.com/express/>`_
 * `Reframe <https://thereframe.app/en>`_ - Turn voice or scripts into carousel slides for social posts.
 * `Pixlr <https://pixlr.com/>`_
@@ -195,6 +201,8 @@ Colors
 ------
 
 * `Muzli Colors <https://colors.muz.li/>`_
+* `Colors Visualizer <https://colors-visualizer.vercel.app/>`_ - Preview color
+  palettes against real interface layouts.
 * `Khroma <https://www.khroma.co/>`_
 * `Coolors <https://coolors.co/>`_ - A fast color palette generator with explore and export options.
 * `Happy Hues <https://www.happyhues.co/>`_ - Color palettes shown in real UI examples.

@@ -32,6 +32,62 @@ Project Setup & Management
    flutter upgrade
    flutter downgrade
 
+Firebase Setup
+--------------
+
+Use FlutterFire when a Flutter app needs Firebase services such as
+Authentication, Cloud Firestore, Realtime Database, Cloud Messaging,
+Crashlytics, or Remote Config.
+
+Install the Firebase CLI and FlutterFire CLI:
+
+.. code-block:: bash
+
+   npm install -g firebase-tools
+   dart pub global activate flutterfire_cli
+
+Configure Firebase from the Flutter project directory:
+
+.. code-block:: bash
+
+   firebase login
+   flutter pub add firebase_core
+   flutterfire configure
+
+The configuration command generates ``lib/firebase_options.dart`` for the
+selected platforms. Re-run it when adding a new platform or a Firebase product
+that needs platform-specific configuration.
+
+Initialize Firebase before using other Firebase plugins:
+
+.. code-block:: dart
+
+   import 'package:flutter/material.dart';
+   import 'package:firebase_core/firebase_core.dart';
+   import 'firebase_options.dart';
+
+   Future<void> main() async {
+     WidgetsFlutterBinding.ensureInitialized();
+     await Firebase.initializeApp(
+       options: DefaultFirebaseOptions.currentPlatform,
+     );
+     runApp(const MyApp());
+   }
+
+Common package examples:
+
+.. code-block:: bash
+
+   flutter pub add firebase_auth
+   flutter pub add cloud_firestore
+   flutter pub add firebase_messaging
+   flutter pub add firebase_crashlytics
+
+References:
+
+- `Firebase for Flutter setup
+  <https://firebase.google.com/docs/flutter/setup>`__
+
 Dependencies
 ------------
 

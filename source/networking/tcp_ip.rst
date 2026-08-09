@@ -16,6 +16,44 @@ Roles
 - **IP (Internet Protocol)** handles addressing and routing packets across networks.
 - **TCP (Transmission Control Protocol)** provides reliable, ordered byte delivery between endpoints.
 
+TCP/IP model
+------------
+
+The TCP/IP model is commonly described in four layers:
+
+.. list-table::
+   :header-rows: 1
+
+   * - Layer
+     - Responsibility
+     - Examples
+   * - Application
+     - Application protocols and user-facing data
+     - HTTP, DNS, SMTP, SSH
+   * - Transport
+     - End-to-end delivery between processes
+     - TCP, UDP
+   * - Internet
+     - Addressing and routing between networks
+     - IP, ICMP
+   * - Network access
+     - Local link delivery over physical or wireless media
+     - Ethernet, Wi-Fi
+
+Encapsulation and decapsulation
+-------------------------------
+
+When data is sent, each layer adds the information it needs:
+
+1. Application data starts as the message the program wants to send.
+2. TCP or UDP wraps it as a transport segment or datagram.
+3. IP wraps that transport data as a packet with source and destination
+   addresses.
+4. The network-access layer wraps the packet as a frame for the local link.
+
+The receiver processes those wrappers in reverse order until the original
+application data reaches the receiving program.
+
 TCP behavior
 ------------
 

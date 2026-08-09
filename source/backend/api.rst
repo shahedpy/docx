@@ -44,6 +44,42 @@ Why APIs Matter
 
 Almost every app uses API
 
+Core API Concepts at a Glance
+-----------------------------
+
+Use these concepts as a quick checklist when designing or reading an API:
+
+- **Endpoint** - The URL path that identifies a resource or operation.
+- **HTTP method** - The action intent, such as ``GET``, ``POST``, ``PUT``,
+  ``PATCH``, or ``DELETE``.
+- **Request and response** - The request carries method, URL, headers, query
+  parameters, and optional body; the response carries a status code, headers,
+  and optional body.
+- **Status code** - The numeric result category and outcome detail.
+- **Authentication** - Proves who the caller is.
+- **Authorization** - Decides what the caller can access.
+- **Access token** - A credential presented with a request, commonly as a
+  bearer token.
+- **OAuth 2.0** - Delegated authorization for third-party or identity-provider
+  flows.
+- **Rate limiting and throttling** - Protect capacity by restricting request
+  volume or smoothing bursts.
+- **Pagination** - Splits large collections into pages or cursors.
+- **Caching** - Reuses safe responses or expensive computed data.
+- **Idempotency** - Makes repeated identical writes safe where duplicate
+  effects would be harmful.
+- **Webhook** - Lets a provider send an event notification to your system.
+- **API versioning** - Keeps old clients working while the contract evolves.
+- **OpenAPI** - Describes HTTP APIs in a machine-readable format.
+- **REST vs GraphQL** - REST exposes resource URLs; GraphQL exposes a typed
+  query schema.
+- **API gateway** - Central entry point for routing, authentication,
+  throttling, logging, or policy enforcement.
+- **Microservices** - Smaller independently deployed services that communicate
+  over APIs or events.
+- **Error handling** - Uses consistent status codes and response bodies so
+  clients can recover predictably.
+
 What Is a REST API?
 -------------------
 

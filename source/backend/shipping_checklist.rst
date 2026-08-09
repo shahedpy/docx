@@ -112,6 +112,24 @@ Add protection before the service is exposed to real users.
 - SQL injection protection through parameterized queries and ORM query APIs
 - Request size limits for JSON, files, and form submissions
 
+Security Documentation and Audit Artifacts
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Keep lightweight records that make security decisions reviewable:
+
+- Access rights and permissions matrix
+- Data classification register
+- Network device or cloud asset inventory
+- IP allowlist and blocklist tracker when allowlists are used
+- Incident response log and incident priority checklist
+- Backup and recovery test log
+- Encryption key ownership and rotation record
+- Patch and update tracker
+- Secure coding checklist
+- Application risk assessment matrix
+- Authentication and authorization control review
+- Cloud security configuration baseline
+
 Secrets and Environment
 ~~~~~~~~~~~~~~~~~~~~~~~
 

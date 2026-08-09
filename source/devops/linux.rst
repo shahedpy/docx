@@ -92,6 +92,140 @@ List block devices, partitions, and mount points:
 
     lsblk
 
+File and Directory Basics
+-------------------------
+
+Use these commands for everyday navigation and file management:
+
+.. code-block:: bash
+
+    pwd
+    ls
+    cd /path/to/directory
+    mkdir project
+    touch notes.txt
+    cp notes.txt notes-backup.txt
+    mv notes-backup.txt archive-notes.txt
+    rmdir empty-directory
+
+View and filter file content:
+
+.. code-block:: bash
+
+    cat notes.txt
+    head notes.txt
+    tail notes.txt
+    grep "pattern" notes.txt
+    sort names.txt
+    uniq sorted-names.txt
+    wc notes.txt
+    diff old.conf new.conf
+
+.. warning::
+
+    ``rm`` permanently removes files unless the filesystem or backup system can
+    recover them. Verify the path before running it.
+
+.. code-block:: bash
+
+    rm old-file.txt
+
+Permissions and Ownership
+-------------------------
+
+Change file permissions and ownership only when you understand which user or
+service needs access.
+
+.. code-block:: bash
+
+    chmod 640 app.conf
+    chown appuser:appgroup app.conf
+    chgrp appgroup shared-file.txt
+
+Process and System Checks
+-------------------------
+
+Use these commands to inspect running processes and disk usage:
+
+.. code-block:: bash
+
+    ps aux
+    top
+    df -h
+    du -sh /var/log
+    free -h
+    uname -a
+
+Terminate a process by ID:
+
+.. warning::
+
+    Killing the wrong process can interrupt users or services. Check the PID
+    and process name first with ``ps`` or ``top``.
+
+.. code-block:: bash
+
+    kill PROCESS_ID
+
+Network and Remote Access
+-------------------------
+
+Common network and remote-copy checks:
+
+.. code-block:: bash
+
+    ip address
+    ping example.com
+    ssh user@example.com
+    scp local-file.txt user@example.com:/tmp/
+    rsync -av ./site/ user@example.com:/var/www/site/
+    curl https://example.com
+    wget https://example.com/file.tar.gz
+
+APT Package Management
+----------------------
+
+On Debian and Ubuntu systems, ``apt`` manages packages from configured
+repositories.
+
+Search and inspect packages:
+
+.. code-block:: bash
+
+    apt search PACKAGE_NAME
+    apt show PACKAGE_NAME
+
+Update package metadata and install a package:
+
+.. code-block:: bash
+
+    sudo apt update
+    sudo apt install PACKAGE_NAME
+
+Remove packages:
+
+.. warning::
+
+    ``remove`` uninstalls a package, while ``purge`` also removes its package
+    configuration files. Check the package name before continuing.
+
+.. code-block:: bash
+
+    sudo apt remove PACKAGE_NAME
+    sudo apt purge PACKAGE_NAME
+
+Upgrade installed packages:
+
+.. warning::
+
+    Package upgrades can restart services or change runtime behavior. Review
+    planned changes before upgrading production servers.
+
+.. code-block:: bash
+
+    sudo apt upgrade
+    sudo apt autoremove
+
 Systemd Services
 ----------------
 
