@@ -1,15 +1,6 @@
 CentOS Server Preparation
 =========================
 
-.. figure:: assets/centos-server-preparation-topic-map.svg
-   :alt: Prepare a CentOS Django Server showing Access and users, Base system, Application data, Serving stack, Health validation
-   :align: center
-   :width: 100%
-   :class: topic-infographic
-
-   A production host is ready only when access, services, policy, and end-to-end health all
-   pass.
-
 This guide prepares a fresh CentOS server to run a Django project in production
 using uWSGI and Nginx.
 
