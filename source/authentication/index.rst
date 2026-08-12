@@ -1,3 +1,5 @@
+.. _authentication:
+
 Authentication
 ==============
 
@@ -128,3 +130,60 @@ Federated identity lets users authenticate through an external identity
 provider. Single Sign-On centralizes login across multiple applications and
 reduces repeated password prompts, but each application still needs its own
 authorization rules.
+
+.. _authentication-account-verification:
+
+Account Verification and Recovery
+---------------------------------
+
+Email verification proves that the user can receive messages at an address;
+it does not prove a real-world identity. Require it only when that property is
+important to the product, such as notifications, recovery, or abuse controls.
+
+Use the same defensive design for email-verification and password-reset links:
+
+- Generate a random, high-entropy token with a cryptographically secure random
+  number generator.
+- Bind the token to one user and one purpose.
+- Store a hash of the token rather than the usable token when practical.
+- Give the token a short expiration and accept it only once.
+- Invalidate older tokens after successful use or a newer request.
+- Rate-limit requests and avoid responses that reveal whether an account
+  exists.
+- Send links only over HTTPS and avoid placing secrets in analytics or logs.
+- Re-authenticate or rotate sessions after sensitive recovery operations.
+
+Changing an account's email address is a sensitive action. Confirm the current
+credential or another strong factor, notify the old address, and verify the new
+address before treating it as trusted.
+
+Role and Permission Authorization
+---------------------------------
+
+Role-based access control maps roles such as ``viewer``, ``editor``, and
+``administrator`` to permissions. It is a useful starting point, but ownership,
+organization membership, resource state, or other attributes may also be
+required for a decision.
+
+Apply these rules at the server boundary:
+
+- Deny access by default and grant only the minimum required permission.
+- Check authorization on every request, even when the user interface hides the
+  action.
+- Check access to the specific object, not only the route or broad role.
+- Keep policy decisions in a shared authorization layer instead of scattering
+  role-name checks throughout handlers.
+- Test each role against allowed and forbidden actions, including access to
+  another user's object.
+- Log policy failures with enough context to investigate them, without logging
+  credentials or sensitive object content.
+
+References
+----------
+
+- `OWASP Authentication Cheat Sheet
+  <https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html>`__
+- `OWASP Forgot Password Cheat Sheet
+  <https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html>`__
+- `OWASP Authorization Cheat Sheet
+  <https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html>`__

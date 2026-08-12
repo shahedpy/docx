@@ -34,6 +34,8 @@ Design Inspiration
 * `UI Garage <https://uigarage.net/>`_
 * `CodePen <https://codepen.io/>`_
 * `Frontend Mentor <https://www.frontendmentor.io/>`_
+* `CodeFronts <https://codefronts.com/>`_ - Copy-ready vanilla CSS
+  components, layouts, motion examples, and generators.
 * `CSS-Tricks <https://css-tricks.com/>`_
 * `GitHub Trending <https://github.com/trending>`_
 
@@ -132,8 +134,17 @@ Design Tools
 ------------
 
 * `AIDesigner <https://www.aidesigner.ai/>`_ - Generate website UI, mobile app screens, brand assets, logos, and marketing graphics from prompts.
+* `Penpot <https://penpot.app/>`_ - Open-source interface design,
+  prototyping, design-system, and developer-handoff platform.
+* `MockFlow <https://mockflow.com/>`_ - Wireframing, whiteboarding, and
+  interface-flow tools for early product design.
 * `Canva <https://www.canva.com/>`_
 * `Figma <https://www.figma.com/>`_
+* `Website Prompts <https://websiteprompts.ai/>`_ - Example prompts and
+  generated references for AI website builders; review generated output for
+  accessibility, correctness, and originality.
+* `Zawa <https://zawa.ai/>`_ - AI-assisted brand kits, social graphics,
+  product imagery, and video assets. Formerly X-Design.
 * `Shortcuts.design <https://shortcuts.design/>`_ - Search keyboard shortcuts
   for popular design tools.
 * `Adobe Express <https://www.adobe.com/express/>`_
@@ -179,6 +190,10 @@ Typography
 * `Lost Type Co. <https://losttype.com/>`_
 * `The League of Moveable Type <https://www.theleagueofmoveabletype.com/>`_
 * `Fontesk <https://fontesk.com/>`_
+* `Typewolf <https://www.typewolf.com/>`_ - Typography examples, font
+  recommendations, and pairing references.
+* `Pangram Pangram <https://pangrampangram.com/>`_ - Type foundry with fonts
+  available to try before licensing.
 
 Bangla Typography
 -----------------
@@ -208,6 +223,16 @@ Colors
 * `Happy Hues <https://www.happyhues.co/>`_ - Color palettes shown in real UI examples.
 * `Color Hunt <https://colorhunt.co/>`_
 * `Adobe Color <https://color.adobe.com/>`_
+* `BrandColors <https://brandcolors.net/>`_ - Reference for published brand
+  color values; confirm current brand guidelines before production use.
+
+Motion Design
+-------------
+
+* `Magic Animator <https://magicanimator.com/>`_ - AI-assisted animation for
+  designs with video, GIF, and Lottie-oriented export workflows.
+* `Keyshape <https://www.keyshapeapp.com/>`_ - Desktop editor for animated 2D
+  vector graphics.
 
 PNGs
 ----
@@ -232,6 +257,8 @@ Stock Photos
 * `Foodiesfeed <https://www.foodiesfeed.com/>`_
 * `ISO Republic <https://isorepublic.com/>`_
 * `Negative Space <https://negativespace.co/>`_
+* `Neurascapes <https://neurascapes.com/>`_ - Curated AI-generated image
+  collections with prompts; check the collection license before reuse.
 
 Stock Videos
 ------------
@@ -269,6 +296,16 @@ Learning & Tutorials
 * `The Futur <https://thefutur.com/>`_
 * `Adobe Creative Cloud Tutorials <https://helpx.adobe.com/creative-cloud/tutorials-explore.html>`_
 * `DesignCourse <https://www.designcourse.com/>`_
+* `Flux Academy <https://www.flux-academy.com/>`_ - Web design, Figma,
+  Webflow, portfolio, and client-work courses.
+* `Interaction Design Foundation <https://ixdf.org/>`_ - UX and UI courses,
+  reference material, and community learning.
+* `Refactoring UI <https://www.refactoringui.com/>`_ - Practical interface
+  design guidance for developers.
+* `Learn UI Design <https://www.learnui.design/>`_ - Structured visual and UI
+  design course material.
+* `Smashing Magazine <https://www.smashingmagazine.com/>`_ - Articles and
+  guides for web designers and frontend developers.
 
 Background
 ----------
