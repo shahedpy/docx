@@ -46,6 +46,7 @@ Use this sequence for a practical DevOps learning path:
 
     linux/index
     nginx
+    troubleshoot-nginx-public-ip-firewall
     centos
     ubuntu
     aws/index

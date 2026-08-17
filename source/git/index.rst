@@ -13,224 +13,295 @@ Git
 Overview
 --------
 
-Git is a distributed version control system widely used for source code
-management. This document provides a concise reference for common Git
-commands, branching workflows, and best practices.
+Git is a distributed version control system. This page is a practical command
+reference for recording work, collaborating through branches, inspecting
+history, and recovering from mistakes.
 
 Installation
 ------------
 
-- macOS: `brew install git`
-- Debian/Ubuntu: `sudo apt install git`
-- CentOS/RHEL: `sudo yum install git`
-- Windows: Install via Git for Windows (https://git-scm.com/downloads)
+.. code-block:: bash
 
-Configuring Git
----------------
+   # macOS with Homebrew
+   brew install git
 
-Set your name and email once per machine:
+   # Debian or Ubuntu
+   sudo apt install git
+
+Install Git for Windows from https://git-scm.com/downloads/win. Verify any
+installation with:
 
 .. code-block:: bash
 
-    git config --global user.name "Your Name"
-    git config --global user.email "you@example.com"
+   git --version
 
-Essential Git Commands
-----------------------
-
-**01. git init**
-
-Creates a new local repository in the current directory.
-
-.. code-block:: bash
-
-    git init
-
-**02. git clone**
-
-Copies an existing remote repository to your local machine.
-
-.. code-block:: bash
-
-    git clone REPOSITORY_URL
-
-**03. git status**
-
-Shows the state of your working directory and staging area, displaying
-modified files and changes ready to be committed.
-
-.. code-block:: bash
-
-    git status
-
-**04. git add**
-
-Adds changes in your working directory to the staging area, preparing
-them for the next commit.
-
-.. code-block:: bash
-
-    git add FILE_PATH
-    git add -A  # stage all changes
-
-**05. git commit**
-
-Records the changes in the staging area as a new snapshot in the local
-repository, along with a message describing the changes.
-
-.. code-block:: bash
-
-    git commit -m "message"
-
-**06. git push**
-
-Uploads the local changes to the remote repository, usually on a platform
-like GitHub or GitLab.
-
-.. code-block:: bash
-
-    git push origin BRANCH_NAME
-
-**07. git pull**
-
-Downloads the latest commits from a remote repository and merges them
-with your local branch.
-
-.. code-block:: bash
-
-    git pull origin BRANCH_NAME
-
-**08. git branch**
-
-Lists, creates, renames, or deletes branches in your local repository.
-A branch is a pointer to a specific commit.
-
-.. code-block:: bash
-
-    git branch              # list branches
-    git branch BRANCH_NAME     # create branch
-    git branch -d BRANCH_NAME  # delete branch
-
-**09. git checkout**
-
-Switches your working directory to a different branch or commit,
-discarding any uncommitted changes.
-
-.. code-block:: bash
-
-    git checkout BRANCH_NAME
-    git checkout -b BRANCH_NAME  # create and switch
-
-**10. git merge**
-
-Combines the changes from one branch into another branch, creating a new
-commit if there are no conflicts.
-
-.. code-block:: bash
-
-    git merge BRANCH_NAME
-
-**11. git diff**
-
-Shows the differences between two commits, branches, files, or the
-working directory and staging area.
-
-.. code-block:: bash
-
-    git diff
-
-**12. git log**
-
-Shows the history of commits in the current branch, along with their
-messages, authors, and dates.
-
-.. code-block:: bash
-
-    git log
-
-Branching Workflow
-------------------
-
-- Create and switch: `git checkout -b feature/my-feature`
-- Switch: `git checkout main`
-- Merge branch into current: `git merge feature/my-feature`
-- Rebase: `git rebase main` (use with care)
-
-Git Rebase
-----------
-
-Git rebase moves or replays commits onto a new base commit. It is often used to
-update a feature branch with the latest changes from ``main`` while keeping a
-linear history.
-
-.. code-block:: bash
-
-    git checkout feature/my-feature
-    git fetch origin
-    git rebase origin/main
-
-Use rebase carefully on shared branches because it rewrites commit history.
-
-Remote basics
+Configuration
 -------------
 
-- List remotes: `git remote -v`
-- Add remote: `git remote add origin <url>`
-- Fetch: `git fetch`
-- Push a new branch: `git push -u origin feature/my-feature`
+Set the identity recorded in new commits:
 
-Common workflows
-----------------
+.. code-block:: bash
 
-- Feature branching: create short-lived feature branches and open pull
-  requests for review.
-- Trunk-based: keep short-lived branches or work directly on the main
-  branch with feature flags for large changes.
+   git config --global user.name "Your Name"
+   git config --global user.email "you@example.com"
 
-Tips
-----
+Inspect the effective configuration and where each value came from:
 
-- Use small, atomic commits with clear messages.
-- Use `.gitignore` to exclude build artifacts and sensitive files.
-- Use `git log --oneline --graph --decorate` to visualize history.
-- When collaborating, prefer `git pull --rebase` for a cleaner history
-  (team policy dependent).
+.. code-block:: bash
 
-Basic Git Concepts Every Developer Should Know
-----------------------------------------------
+   git config --list --show-origin
 
-1. **Repository** - A project's tracked codebase with full version history.
-2. **Commit** - A snapshot of your code at a specific point in time.
-3. **Branch** - A parallel version of your codebase for isolated development.
-4. **Merge** - Combines changes from one branch into another.
-5. **Rebase** - Rewrites commit history to create a linear project history.
-6. **HEAD** - A reference to the current checked-out commit in your repo.
-7. **Detached HEAD** - When you're no longer on a branch, just viewing a specific commit.
-8. **Staging Area (Index)** - Where changes are prepared before committing.
-9. **Reset** - Moves HEAD and optionally unstages or deletes changes.
-10. **Revert** - Creates a new commit that undoes the changes of a previous commit.
-11. **Cherry-Pick** - Applies a specific commit from one branch onto another.
-12. **Stash** - Temporarily saves uncommitted changes to switch context.
-13. **Conflict** - Happens when Git can't automatically merge two changes.
-14. **.gitignore** - Lists files and directories that Git should not track.
-15. **Tag** - A named pointer to a specific commit (often used for releases).
-16. **Remote** - A link to a repository hosted elsewhere (e.g., GitHub).
-17. **Fetch vs Pull** - `fetch` downloads changes, `pull` does fetch + merge.
-18. **Push** - Uploads your local commits to a remote repo.
-19. **Fork** - Creates a personal copy of someone else's repo (common in open source).
-20. **Upstream vs Origin** - `origin` is your remote, `upstream` is the original source (if forked).
-21. **Blame** - Shows who last modified each line of a file.
-22. **Bisect** - Finds the exact commit that introduced a bug via binary search.
-23. **Worktree** - Allows multiple working directories from a single Git repo.
-24. **Hooks** - Scripts that run automatically on Git actions (e.g., pre-commit).
-25. **Reflog** - A history of where your HEAD and branches have pointed - a lifesaver for recovering lost work.
+Create or Copy a Repository
+---------------------------
+
+.. code-block:: bash
+
+   git init
+   git clone REPOSITORY_URL
+
+Run ``git init`` inside a new project directory, or use ``git clone`` to copy
+an existing repository and its history.
+
+Daily Change Workflow
+---------------------
+
+Inspect, stage, verify, and commit a focused change:
+
+.. code-block:: bash
+
+   git status --short
+   git diff
+   git add FILE_PATH
+   git diff --cached
+   git commit -m "Describe the completed change"
+
+``git diff`` shows unstaged changes. ``git diff --cached`` shows exactly what
+the next commit will contain. Use ``git add -p`` when a file contains unrelated
+changes that should become separate commits.
+
+Branches and Integration
+------------------------
+
+Use ``git switch`` for branches and ``git restore`` for file content. This
+separates two jobs that older workflows handled with ``git checkout``.
+
+.. code-block:: bash
+
+   git branch
+   git switch -c feature/search
+   git switch main
+   git merge feature/search
+   git branch -d feature/search
+
+Git normally refuses to switch when doing so would overwrite local changes; a
+plain branch switch does not silently discard them.
+
+Abort a merge with unresolved conflicts and return to the pre-merge state:
+
+.. code-block:: bash
+
+   git merge --abort
+
+Rebase a private feature branch onto the current remote ``main``:
+
+.. code-block:: bash
+
+   git fetch origin
+   git switch feature/search
+   git rebase origin/main
+
+Continue or abort after resolving conflicts:
+
+.. code-block:: bash
+
+   git add FILE_PATH
+   git rebase --continue
+
+   # Or abandon the entire rebase.
+   git rebase --abort
+
+Rebase rewrites commit IDs. Do not rebase a shared branch unless the team has
+agreed to rewrite that history.
+
+Temporarily Store Uncommitted Work
+----------------------------------
+
+Stash tracked changes when a short context switch is necessary:
+
+.. code-block:: bash
+
+   git stash push -m "WIP search form"
+   git stash list
+   git stash show --patch stash@{0}
+   git stash apply stash@{0}
+
+``apply`` keeps the stash until it has been verified. Remove it explicitly
+after confirming the changes were restored:
+
+.. code-block:: bash
+
+   git stash drop stash@{0}
+
+Add ``--include-untracked`` to ``git stash push`` only when untracked files
+also need to be stored.
+
+Inspect History and Changes
+---------------------------
+
+.. code-block:: bash
+
+   git log --oneline --graph --decorate --all
+   git show COMMIT_ID
+   git diff main...feature/search
+   git blame FILE_PATH
+   git reflog
+
+Use ``git log`` to understand branch history, ``git show`` to inspect one
+object, and the three-dot diff to review changes introduced by a branch since
+its merge base. ``git reflog`` records recent local reference movements and is
+often the first recovery tool after a mistaken reset or rebase.
+
+Undo Changes Safely
+-------------------
+
+Unstage a file while keeping its working-tree changes:
+
+.. code-block:: bash
+
+   git restore --staged FILE_PATH
+
+Create a new commit that reverses a published commit:
+
+.. code-block:: bash
+
+   git revert COMMIT_ID
+
+Amend the most recent local commit after staging the correction:
+
+.. code-block:: bash
+
+   git add FILE_PATH
+   git commit --amend
+
+Amending changes the commit ID. Avoid amending a commit that collaborators
+have already based work on.
+
+.. warning::
+
+   ``git restore FILE_PATH`` discards unstaged changes in that file.
+   ``git reset --hard`` discards tracked working-tree and staged changes.
+   Inspect ``git status``, ``git diff``, and ``git diff --cached`` first, and
+   save work in a commit or stash when it may be needed later.
+
+To discard a known file's unstaged changes after verification:
+
+.. code-block:: bash
+
+   git diff -- FILE_PATH
+   git restore FILE_PATH
+
+Preview untracked files and directories before deleting any of them:
+
+.. code-block:: bash
+
+   git clean -nd
+
+.. warning::
+
+   ``git clean -fd`` permanently deletes the untracked paths shown by the dry
+   run. Git cannot recover files it never tracked.
+
+Remotes and Collaboration
+-------------------------
+
+.. code-block:: bash
+
+   git remote -v
+   git remote add origin REPOSITORY_URL
+   git fetch origin
+   git push --set-upstream origin feature/search
+   git pull --rebase origin main
+
+``fetch`` downloads remote commits without modifying the current branch.
+``pull`` fetches and then integrates; whether it merges or rebases depends on
+the command and configuration.
+
+If a rebased private branch must replace its remote history, prefer:
+
+.. code-block:: bash
+
+   git push --force-with-lease
+
+``--force-with-lease`` refuses the update when the remote branch moved in a way
+the local repository has not observed. It is safer than ``--force``, but it
+still rewrites remote history.
+
+Tags and Releases
+-----------------
+
+Create an annotated tag and push it explicitly:
+
+.. code-block:: bash
+
+   git tag -a v1.2.0 -m "Release v1.2.0"
+   git show v1.2.0
+   git push origin v1.2.0
+
+Debug with Bisect
+-----------------
+
+``git bisect`` uses binary search to find the commit that introduced a bug:
+
+.. code-block:: bash
+
+   git bisect start
+   git bisect bad
+   git bisect good KNOWN_GOOD_COMMIT
+
+Test the checked-out revision and mark it with ``git bisect good`` or
+``git bisect bad``. Finish with:
+
+.. code-block:: bash
+
+   git bisect reset
+
+Work on Multiple Branches
+-------------------------
+
+A worktree adds another working directory backed by the same repository:
+
+.. code-block:: bash
+
+   git worktree add ../project-hotfix -b hotfix/login main
+   git worktree list
+
+Remove a worktree through Git after its work has been committed or otherwise
+saved:
+
+.. code-block:: bash
+
+   git worktree remove ../project-hotfix
+
+Core Concepts
+-------------
+
+- **Working tree** - The files currently checked out for editing.
+- **Staging area** - The proposed contents of the next commit.
+- **Commit** - An immutable snapshot with parent history and metadata.
+- **Branch** - A movable name pointing to a commit.
+- **HEAD** - The currently checked-out branch or commit.
+- **Remote-tracking branch** - A local record such as ``origin/main`` of the
+  last fetched remote state.
+- **Merge** - Combines histories, sometimes with a merge commit.
+- **Rebase** - Replays commits on a new base and creates new commit IDs.
+- **Reflog** - A local record of recent reference positions used for recovery.
 
 References
 ----------
 
-- Official Git docs: https://git-scm.com/docs
-- Pro Git book: https://git-scm.com/book/en/v2
-
-
-- https://gitmastery.me/
-- https://learngitbranching.js.org/
+- `Official Git documentation <https://git-scm.com/docs>`__
+- `git switch <https://git-scm.com/docs/git-switch>`__
+- `git restore <https://git-scm.com/docs/git-restore>`__
+- `git revert <https://git-scm.com/docs/git-revert>`__
+- `Pro Git book <https://git-scm.com/book/en/v2>`__
+- `Learn Git Branching <https://learngitbranching.js.org/>`__

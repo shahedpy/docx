@@ -196,6 +196,133 @@ application work:
 10. Build a small API, automation script, scraper, or dashboard, then add tests
     and deployment notes.
 
+Python Language Quick Reference
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Mutable and Immutable Objects
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Mutable objects can change in place. Lists, dictionaries, sets, and most class
+instances are mutable. Immutable objects cannot change after creation;
+integers, floats, booleans, strings, bytes, frozensets, and tuples are common
+examples.
+
+.. code-block:: python
+
+   names = ["Asha", "Rafi"]
+   names.append("Mina")          # Changes the existing list.
+
+   greeting = "hello"
+   greeting = greeting.upper()  # Binds a new string to the name.
+
+A tuple is immutable, but it may contain a mutable object. Set elements and
+dictionary keys must be hashable, which normally excludes mutable containers
+such as lists and sets.
+
+Assignment, Equality, and Identity
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+``=`` binds a name to an object. ``==`` compares values, while ``is`` compares
+object identity.
+
+.. code-block:: python
+
+   first = [1, 2]
+   second = [1, 2]
+   alias = first
+
+   assert first == second
+   assert first is not second
+   assert alias is first
+
+Use ``is None`` and ``is not None`` for ``None`` checks. Do not use ``is`` to
+compare strings, numbers, or other values merely because a small example seems
+to work; interpreter caching is an implementation detail.
+
+Slicing
+^^^^^^^
+
+The form ``sequence[start:stop:step]`` includes ``start`` and excludes
+``stop``. Omitted bounds use the beginning or end of the sequence.
+
+.. code-block:: python
+
+   values = [0, 1, 2, 3, 4]
+
+   assert values[1:4] == [1, 2, 3]
+   assert values[:2] == [0, 1]
+   assert values[::2] == [0, 2, 4]
+   assert values[::-1] == [4, 3, 2, 1, 0]
+
+Iterables, Iterators, and Generators
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+An iterable can create an iterator. An iterator returns one value at a time
+through ``__next__()`` and raises ``StopIteration`` when exhausted. A generator
+is an iterator produced by a function containing ``yield`` or by a generator
+expression.
+
+.. code-block:: python
+
+   def countdown(start: int):
+       while start > 0:
+           yield start
+           start -= 1
+
+   numbers = countdown(3)
+   assert iter(numbers) is numbers
+   assert next(numbers) == 3
+
+Generators evaluate lazily, which is useful for streams and large inputs, but
+they are normally consumed only once.
+
+Small Functions and Lambdas
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+A ``lambda`` creates a single-expression anonymous function. Use it for short
+callbacks; use ``def`` when the behavior needs a name, annotations,
+documentation, or multiple statements.
+
+.. code-block:: python
+
+   products = [
+       {"name": "Mouse", "price": 25},
+       {"name": "Keyboard", "price": 50},
+   ]
+
+   products.sort(key=lambda product: product["price"])
+
+Object-Oriented Terms
+^^^^^^^^^^^^^^^^^^^^^
+
+- **Encapsulation** keeps related state and behavior behind a clear interface.
+  A leading underscore marks a non-public name by convention; it is not a
+  security boundary.
+- **Inheritance** lets a subclass reuse or specialize behavior from a base
+  class. Prefer composition when the relationship is not truly "is a".
+- **Polymorphism** allows different objects to support the same operation.
+  Python often uses duck typing: callers depend on supported behavior rather
+  than a specific class hierarchy.
+- **Dynamic typing** means a name is not restricted to one declared runtime
+  type. Type hints improve tooling and review but are not enforced by the
+  interpreter by default.
+
+Packages, Style, and Memory
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- ``python -m pip install PACKAGE_NAME`` installs a package into the active
+  interpreter environment. Prefer a virtual environment and record project
+  dependencies.
+- PEP 8 is the standard Python style guide. Automated formatters and linters
+  can enforce a consistent project policy.
+- Python manages object lifetime automatically. CPython primarily uses
+  reference counting and also detects reference cycles; other Python
+  implementations may use different garbage-collection strategies.
+- CPython commonly compiles source to bytecode executed by its virtual
+  machine. Performance differences from languages such as C depend on the
+  implementation, workload, libraries, and runtime behavior, not a simple
+  "compiled versus interpreted" label.
+
 Functions
 ~~~~~~~~~
 
@@ -265,3 +392,10 @@ Swap Values without a Temporary Variable
    b = 20
 
    a, b = b, a
+
+Language References
+-------------------
+
+- `Python data model <https://docs.python.org/3/reference/datamodel.html>`__
+- `Built-in functions <https://docs.python.org/3/library/functions.html>`__
+- `PEP 8 style guide <https://peps.python.org/pep-0008/>`__

@@ -159,6 +159,175 @@ to reason about like this:
    ORDER BY employee_count DESC
    LIMIT 10;
 
+Advanced Query Patterns
+-----------------------
+
+These examples assume tables such as ``employees``, ``departments``, and
+``orders``. Common table expressions and window functions require a database
+version that supports them, such as MySQL 8.0 or newer. Add a stable tie-breaker
+to window ordering whenever repeatable results matter.
+
+Find Duplicate Values
+~~~~~~~~~~~~~~~~~~~~~
+
+Group by the candidate key and keep only repeated values:
+
+.. code-block:: sql
+
+   SELECT email, COUNT(*) AS occurrence_count
+   FROM employees
+   GROUP BY email
+   HAVING COUNT(*) > 1;
+
+Decide how ``NULL`` should be treated before using this to clean data. Prevent
+future duplicates with a unique constraint when the business rule requires
+one value per row.
+
+Compare a Row with Its Group
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A correlated subquery can compare each employee with the average for that
+employee's department:
+
+.. code-block:: sql
+
+   SELECT e.id, e.name, e.department_id, e.salary
+   FROM employees AS e
+   WHERE e.salary > (
+     SELECT AVG(peer.salary)
+     FROM employees AS peer
+     WHERE peer.department_id = e.department_id
+   );
+
+Find Rows without a Related Record
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Use ``NOT EXISTS`` for an anti-join. This example finds departments with no
+employees:
+
+.. code-block:: sql
+
+   SELECT d.id, d.name
+   FROM departments AS d
+   WHERE NOT EXISTS (
+     SELECT 1
+     FROM employees AS e
+     WHERE e.department_id = d.id
+   );
+
+``NOT EXISTS`` avoids the surprising ``NULL`` behavior that can make ``NOT IN``
+return no rows.
+
+Return the Top Rows per Group
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Rank rows inside each department, then filter the ranked result:
+
+.. code-block:: sql
+
+   WITH ranked_employees AS (
+     SELECT
+       e.id,
+       e.name,
+       e.department_id,
+       e.salary,
+       ROW_NUMBER() OVER (
+         PARTITION BY e.department_id
+         ORDER BY e.salary DESC, e.id ASC
+       ) AS salary_rank
+     FROM employees AS e
+   )
+   SELECT id, name, department_id, salary
+   FROM ranked_employees
+   WHERE salary_rank <= 3
+   ORDER BY department_id, salary_rank;
+
+``ROW_NUMBER`` returns exactly three rows when a department has at least three
+employees. Use ``DENSE_RANK`` instead when every employee tied at the third
+salary should be included.
+
+Calculate a Running Total
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Aggregate orders by day first, then apply a window function to the daily
+results:
+
+.. code-block:: sql
+
+   WITH daily_sales AS (
+     SELECT DATE(created_at) AS order_date, SUM(total_amount) AS daily_total
+     FROM orders
+     GROUP BY DATE(created_at)
+   )
+   SELECT
+     order_date,
+     daily_total,
+     SUM(daily_total) OVER (
+       ORDER BY order_date
+       ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+     ) AS running_total
+   FROM daily_sales
+   ORDER BY order_date;
+
+Calculate Month-over-Month Growth
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Use ``LAG`` to read the previous month's total. ``NULLIF`` prevents division
+by zero:
+
+.. code-block:: sql
+
+   WITH monthly_sales AS (
+     SELECT
+       DATE_FORMAT(created_at, '%Y-%m-01') AS month_start,
+       SUM(total_amount) AS revenue
+     FROM orders
+     GROUP BY DATE_FORMAT(created_at, '%Y-%m-01')
+   ),
+   sales_with_previous AS (
+     SELECT
+       month_start,
+       revenue,
+       LAG(revenue) OVER (ORDER BY month_start) AS previous_revenue
+     FROM monthly_sales
+   )
+   SELECT
+     month_start,
+     revenue,
+     previous_revenue,
+     ROUND(
+       100 * (revenue - previous_revenue) / NULLIF(previous_revenue, 0),
+       2
+     ) AS growth_percent
+   FROM sales_with_previous
+   ORDER BY month_start;
+
+The first month has no previous value, so its growth percentage is ``NULL``.
+
+Find the Second-Highest Distinct Value
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+This form ignores duplicate rows at the highest salary:
+
+.. code-block:: sql
+
+   SELECT MAX(salary) AS second_highest_salary
+   FROM employees
+   WHERE salary < (SELECT MAX(salary) FROM employees);
+
+The result is ``NULL`` when no lower distinct salary exists.
+
+Verification
+~~~~~~~~~~~~
+
+- Build a small fixture containing duplicates, ties, ``NULL`` values, missing
+  relationships, and empty groups.
+- State whether ties should produce a fixed row count or include every tie.
+- Include a unique column in window ``ORDER BY`` clauses for deterministic
+  output.
+- Run ``EXPLAIN`` and inspect scanned rows, join order, and index usage before
+  applying a query to production data.
+
 Indexes
 -------
 
@@ -232,3 +401,11 @@ ACID describes the reliability guarantees expected from database transactions.
 - **Consistency** - Data moves from one valid state to another valid state.
 - **Isolation** - Concurrent transactions do not corrupt each other's results.
 - **Durability** - Committed data survives crashes and restarts.
+
+References
+----------
+
+- `MySQL window function concepts
+  <https://dev.mysql.com/doc/refman/8.4/en/window-functions-usage.html>`__
+- `MySQL common table expressions
+  <https://dev.mysql.com/doc/refman/8.4/en/with.html>`__

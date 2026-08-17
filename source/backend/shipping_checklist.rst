@@ -87,6 +87,12 @@ Make identity explicit and consistent across the app.
 - Firebase Auth
 - Session-cookie authentication
 - JWT-based authentication
+- Email verification for account flows that depend on a reachable address;
+  see :ref:`authentication-account-verification`
+- Password-reset and verification tokens that are single-use, expire quickly,
+  and are stored safely
+- Role- or permission-based authorization enforced on the server for every
+  protected action
 
 Validation
 ~~~~~~~~~~
@@ -183,6 +189,10 @@ Store user files outside the application server.
 - AWS S3 for general object storage
 - UploadThing for application-level upload flows
 - Signed URLs for direct upload and controlled downloads
+- Server-generated object keys instead of trusting user-supplied paths
+- File type, size, and count limits enforced independently of the filename
+- Malware scanning or quarantine for untrusted files when the risk warrants it
+- Private-by-default access and explicit retention or deletion rules
 
 Production Readiness
 --------------------
