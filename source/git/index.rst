@@ -3,12 +3,13 @@ Git
 ===
 
 .. figure:: assets/git-topic-map.svg
-   :alt: Git Change Lifecycle showing Working tree, Staging area, Commit, Branch and rebase, Remote
+   :alt: Safe Git change workflow showing inspect, stage, verify, commit, and synchronize steps
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   git status and git diff reveal what will change before a commit or integration step.
+   Inspect both unstaged and staged changes before recording a commit and
+   sharing it with a remote.
 
 Overview
 --------

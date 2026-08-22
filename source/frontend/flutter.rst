@@ -3,12 +3,13 @@ Flutter
 =======
 
 .. figure:: assets/flutter-topic-map.svg
-   :alt: Flutter Development Loop showing Project and packages, Widget code, Run and reload, Test and build
+   :alt: Flutter app lifecycle from project configuration and development through device testing, release validation, and store delivery
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Hot reload shortens UI iteration; release builds still require analysis and tests.
+   Hot reload accelerates development, but a releasable app must also pass
+   production, signing, test, and store-delivery checks.
 
 Version & Info
 --------------
