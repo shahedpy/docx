@@ -2,14 +2,6 @@
 DevOps Tools
 ============
 
-.. figure:: assets/devops-tools-topic-map.svg
-   :alt: Two Small DevOps Diagnostic Tools showing tmux session, tmux panes, Speedtest CLI, Diagnosis
-   :align: center
-   :width: 100%
-   :class: topic-infographic
-
-   tmux protects the workflow; speed tests provide one signal when investigating connectivity.
-
 Tool Categories
 ---------------
 

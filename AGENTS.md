@@ -299,13 +299,9 @@ Implement connectors as reusable SVG geometry:
   branch diagrams, each outgoing route must leave the decision node clearly and
   terminate at the receiving card with a fully visible arrowhead.
 
-When using `scripts/generate_content_infographics.py`, update the page
-specification and regenerate the SVG instead of hand-editing generated assets.
-For changes shared by existing SVG families, update the appropriate reusable
-normalizer, such as `scripts/svg_connectors.py` or
-`scripts/svg_infographic_layout.py`, and regenerate with its `--write` option.
-Keep the corresponding read-only validation in `dev.sh validate` so future
-diagrams cannot silently reintroduce the old layout.
+Edit SVG assets directly. When a correction applies to a shared layout family,
+inspect and update every matching infographic so the family remains
+consistent.
 
 Before finalizing an infographic:
 
@@ -659,8 +655,7 @@ Before completing any documentation change, verify that:
 
 After changing documentation, run the available Sphinx build command.
 
-For this repository, prefer the complete validation command because it also
-checks reusable SVG connector and layout invariants:
+For this repository, prefer the strict Sphinx validation command:
 
 ```bash
 ./dev.sh validate

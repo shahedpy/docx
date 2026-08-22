@@ -1,14 +1,6 @@
 AI Engineering Concepts
 =======================
 
-.. figure:: assets/ai-engineering-concepts-topic-map.svg
-   :alt: Retrieval-Augmented LLM Request showing User query, Embedding, Vector search, Context + prompt, LLM response
-   :align: center
-   :width: 100%
-   :class: topic-infographic
-
-   RAG reduces unsupported answers by supplying relevant source context at inference time.
-
 AI engineering combines model behavior, retrieval, tool access, and production
 software practices.
 
@@ -83,6 +75,14 @@ RAG
 RAG means retrieval-augmented generation. It retrieves relevant context from a
 knowledge source and gives that context to a language model before generating
 an answer.
+
+.. figure:: assets/ai-engineering-concepts-topic-map.svg
+   :alt: Retrieval-Augmented LLM Request showing User query, Embedding, Vector search, Context + prompt, LLM response
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   RAG reduces unsupported answers by supplying relevant source context at inference time.
 
 RAG helps when a model needs current, private, or domain-specific information
 that was not reliably available during training.

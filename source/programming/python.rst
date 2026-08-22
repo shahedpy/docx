@@ -1,15 +1,6 @@
 Python
 ======
 
-.. figure:: assets/python-topic-map.svg
-   :alt: Python Import Resolution showing Import statement, Search path, Module load, Namespace binding, Use and verify
-   :align: center
-   :width: 100%
-   :class: topic-infographic
-
-   Packages organize modules under dotted names; avoiding wildcard imports keeps ownership
-   visible.
-
 This page collects practical Python language and project-organization notes.
 
 Modules and Packages
@@ -93,6 +84,15 @@ as scripts should use absolute imports.
 
 How Imports Work
 ~~~~~~~~~~~~~~~~
+
+.. figure:: assets/python-topic-map.svg
+   :alt: Python Import Resolution showing Import statement, Search path, Module load, Namespace binding, Use and verify
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Packages organize modules under dotted names; avoiding wildcard imports keeps ownership
+   visible.
 
 At a high level, an import:
 

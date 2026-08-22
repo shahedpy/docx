@@ -12,7 +12,6 @@ infrastructure, data, networking, and AI.
 ```text
 .
 ├── source/        Sphinx documentation and static assets
-├── scripts/       Repository validation utilities
 ├── Makefile       Sphinx build entry point
 └── requirements.txt
 ```

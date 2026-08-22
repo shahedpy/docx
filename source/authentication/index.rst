@@ -4,7 +4,7 @@ Authentication
 ==============
 
 .. figure:: assets/authentication-topic-map.svg
-   :alt: Authentication and Authorization showing Login request, Identity check, Session or JWT, OAuth flow, Protected resource
+   :alt: Authentication and authorization flow from an access request through local or provider identity verification to a permission check
    :align: center
    :width: 100%
    :class: topic-infographic
