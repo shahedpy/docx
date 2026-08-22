@@ -157,6 +157,104 @@ Running & Building the App
    # --flavor is used to specify a custom build configuration, which can be defined in the project's build files (e.g., build.gradle for Android or Xcode project for iOS).
    # --target is used to specify the main entry point file of the application, which defaults to lib/main.dart if not provided.
 
+.. _flutter-app-release-checklist:
+
+App Release Checklist
+---------------------
+
+Use this checklist before submitting a Flutter app to Google Play or the App
+Store.
+
+1. **Confirm the production environment.** Verify that the release
+   configuration uses the production API URL and production service settings.
+   Check for development values such as ``localhost``, staging domains, test
+   credentials, debug flags, and sandbox payment configuration. Run a release
+   build on a physical device and smoke-test sign-in, API requests, payments,
+   notifications, and deep links that the app uses.
+
+2. **Increase the version name and build number.** Update ``version`` in
+   ``pubspec.yaml`` before every store upload. The value before ``+`` is the
+   user-visible version name; the value after ``+`` is the internal build
+   number.
+
+   .. code-block:: yaml
+
+      version: 1.4.0+42
+
+   Flutter maps these values to Android ``versionName`` and ``versionCode`` and
+   to the corresponding iOS version and build values. Ensure the build number
+   is valid for a new upload and has not already been used for that release.
+
+3. **Verify signing credentials.** For Android, confirm that
+   ``android/key.properties`` references the correct JKS keystore, key alias,
+   store password, and key password, and that the release Gradle configuration
+   uses that signing configuration. Inspect the certificate without printing
+   passwords:
+
+   .. code-block:: bash
+
+      keytool -list -v \
+        -keystore /path/to/upload-keystore.jks \
+        -alias YOUR_KEY_ALIAS
+
+   Keep the JKS file and ``key.properties`` private and backed up. Do not commit
+   either file or replace the upload key for an existing app without following
+   the store's key-recovery process. For iOS, confirm the bundle identifier,
+   distribution certificate, and provisioning profile in Xcode.
+
+4. **Run the release checks.** Resolve analysis and test failures before
+   producing the store artifacts.
+
+   .. code-block:: bash
+
+      flutter pub get
+      flutter analyze
+      flutter test
+
+5. **Generate the Android App Bundle.** Build the signed production AAB, then
+   upload it to the appropriate Google Play track. Use an internal testing track
+   for final verification before promoting the release to production.
+
+   .. code-block:: bash
+
+      flutter build appbundle --release
+
+   Flutter writes the bundle under
+   ``build/app/outputs/bundle/release/``.
+
+6. **Archive and distribute the iOS app.** Create the Xcode archive and IPA:
+
+   .. code-block:: bash
+
+      flutter build ipa --release
+
+   Flutter writes the archive under ``build/ios/archive/`` and the IPA under
+   ``build/ios/ipa/``. Open the archive in Xcode, select **Validate App**, fix
+   any reported problems, and then select **Distribute App**. After the upload
+   is processed in App Store Connect, verify the build through TestFlight.
+
+7. **Write the release notes.** Summarize user-visible features, improvements,
+   and bug fixes in clear language. Update the store listing, screenshots,
+   privacy details, review notes, and reviewer test credentials when the
+   release changes them. Never put production credentials in public release
+   notes.
+
+8. **Submit the release for review.** In Google Play Console, select the tested
+   AAB, complete the release details, review warnings, and send the changes for
+   review. In App Store Connect, select the processed build and complete all
+   required metadata, click **Add for Review**, inspect the draft submission,
+   and then click **Submit for Review**. Confirm that the resulting status shows
+   that the submission is waiting for review.
+
+References:
+
+- `Build and release an Android app
+  <https://docs.flutter.dev/deployment/android>`__
+- `Build and release an iOS app
+  <https://docs.flutter.dev/deployment/ios>`__
+- `Submit an app to App Review
+  <https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-app>`__
+
 Cleaning & Repairing
 --------------------
 
