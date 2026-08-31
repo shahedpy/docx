@@ -108,6 +108,12 @@ Use these commands for everyday navigation and file management:
     mv notes-backup.txt archive-notes.txt
     rmdir empty-directory
 
+Bulk rename files using regular expressions:
+
+.. code-block:: bash
+
+    rename 's/\.txt$/\.log/' *.txt
+
 View and filter file content:
 
 .. code-block:: bash
@@ -121,6 +127,18 @@ View and filter file content:
     wc notes.txt
     diff old.conf new.conf
 
+Number lines in a file:
+
+.. code-block:: bash
+
+    nl example.txt
+
+Shuffle lines in a file or select random entries:
+
+.. code-block:: bash
+
+    shuf list.txt
+
 .. warning::
 
     ``rm`` permanently removes files unless the filesystem or backup system can
@@ -129,6 +147,17 @@ View and filter file content:
 .. code-block:: bash
 
     rm old-file.txt
+
+Securely delete files by overwriting them multiple times:
+
+.. warning::
+
+    This command permanently overwrites the file contents before deleting it,
+    making recovery extremely difficult.
+
+.. code-block:: bash
+
+    shred -u filename
 
 Permissions and Ownership
 -------------------------
@@ -155,6 +184,30 @@ Use these commands to inspect running processes and disk usage:
     du -sh /var/log
     free -h
     uname -a
+
+Show running processes as a tree structure:
+
+.. code-block:: bash
+
+    pstree
+
+Show a list of last logged-in users:
+
+.. code-block:: bash
+
+    last
+
+Monitor data transfer progress with a visual progress bar:
+
+.. code-block:: bash
+
+    pv bigfile.iso > /mnt/usb/bigfile.iso
+
+Automatically terminate a command after a specified duration:
+
+.. code-block:: bash
+
+    timeout 10s ping google.com
 
 Terminate a process by ID:
 
@@ -250,3 +303,18 @@ The following are common systemd services and a short description of each.
 - ``systemd-udevd`` -- Handle events from peripheral devices
 - ``systemd-timedated`` -- Manage system time settings
 - ``systemd-boot`` -- Simple UEFI boot manager
+
+Shell Shortcuts and Utilities
+-----------------------------
+
+Open the default editor to edit the current command line:
+
+.. code-block:: text
+
+    Press Ctrl+x then e in terminal
+
+Repeat the last command with sudo privileges:
+
+.. code-block:: bash
+
+    sudo !!
