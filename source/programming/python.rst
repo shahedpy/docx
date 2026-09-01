@@ -351,6 +351,35 @@ Common function patterns:
 - Keep the function small enough that its input, output, and failure cases are
   easy to see.
 
+Arbitrary Arguments (``*args`` and ``**kwargs``)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Python allows functions to accept an arbitrary number of arguments using ``*args`` and ``**kwargs``.
+
+- ``*args`` allows a function to accept any number of positional arguments. The arguments are stored as a tuple.
+- ``**kwargs`` allows a function to accept any number of keyword arguments. The arguments are stored as a dictionary.
+
+.. code-block:: python
+
+   def add(*args):
+       # args is a tuple, e.g. (10, 20, 30, 40)
+       return sum(args)
+
+   def student(**kwargs):
+       # kwargs is a dict, e.g. {'name': 'Kiran', 'age': 21}
+       for key, value in kwargs.items():
+           print(f"{key}: {value}")
+
+You can use both in the same function. When used together, ``*args`` must come before ``**kwargs``.
+
+.. code-block:: python
+
+   def demo(*args, **kwargs):
+       print("Positional arguments:", args)
+       print("Keyword arguments:", kwargs)
+
+   demo(10, 20, name="Kiran", city="Chennai")
+
 Classes
 ~~~~~~~
 
