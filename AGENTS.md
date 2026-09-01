@@ -283,6 +283,19 @@ SVG files must be self-contained and accessible:
 - Avoid external fonts, remote images, scripts, and hidden dependencies.
 - Keep text within the canvas bounds at desktop and mobile widths.
 
+SVG source formatting:
+
+- Keep each structural SVG element, including connectors, groups, shapes, and
+  text blocks, on its own source line. Do not pack multiple elements onto one
+  line.
+- Wrap long attribute lists and text content across multiple indented lines
+  when a source line becomes unwieldy. Preserve the existing geometry, text,
+  and accessibility semantics during formatting-only changes.
+- Keep a `<text>` element and its nested `<tspan>` run together when inserting
+  line breaks would add whitespace text nodes or change rendered positioning.
+- Apply this formatting consistently to every SVG asset and to every member of
+  a matching infographic layout family.
+
 Implement connectors as reusable SVG geometry:
 
 - Use one SVG `<line>` or `<path>` with `marker-end` for each directed
