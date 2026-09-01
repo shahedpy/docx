@@ -298,6 +298,8 @@ Implement connectors as reusable SVG geometry:
 - Draw connector routes consistently on both sides of symmetric layouts. For
   branch diagrams, each outgoing route must leave the decision node clearly and
   terminate at the receiving card with a fully visible arrowhead.
+- Add HTML comments above connector paths and lines explaining what they connect
+  (e.g., `<!-- Arrow 1 to 2 -->`).
 
 Edit SVG assets directly. When a correction applies to a shared layout family,
 inspect and update every matching infographic so the family remains
