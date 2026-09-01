@@ -175,412 +175,170 @@ Do not add empty sections merely to follow the template. Include only sections t
 
 ## Infographic Standards
 
-Create or update an infographic only when it communicates the topic more clearly than structured text, a code example, or a simple table.
+Create or update an infographic only when it explains the topic better than structured text, code, or a simple table. Preserve the information and purpose of an existing graphic, but redesign its composition when the current layout is generic, repetitive, unreadable, or visually misleading.
 
-Do not add a visual solely because a topic was substantially updated.
+The default is a subject-driven illustration or concept-led composition, not a flowchart. A process diagram is appropriate only when sequence, routing, branching, dependencies, hierarchy, lifecycle behavior, or another structural relationship is genuinely the subject.
 
-For small changes, preserve the existing visual unless the underlying concept, workflow, relationships, or quality of the visual itself requires redesign.
+### Concept, composition, and family review
 
-The default visual language is a **creative illustration or concept-led infographic, not a flowchart**.
+Before drawing or editing an SVG, write down:
 
-Each graphic should make the meaning of the topic visible through a focal subject, visual metaphor, symbolic composition, objects, an environment, or a small visual story.
+* The single idea the graphic should make memorable.
+* The focal subject or visual metaphor.
+* What the reader should notice first, second, and last.
+* Which relationships need visual encoding and which labels can be omitted or shortened.
+* Whether the composition is an illustration, an annotated object, a cutaway, a landscape, a comparison tableau, a relationship map, or a genuinely necessary process diagram.
 
-It must not merely arrange the page's text inside boxes.
+Do not start with a fixed collection of cards, columns, nodes, numbered points, or connectors and then decorate it. Build the layout around the subject. Do not create one text card for every bullet in the documentation.
 
-### Concept First
+When several SVGs are updated together, inspect them as a collection. Share typography, accessibility, technical quality, and visual polish, but deliberately vary the visual concept, silhouette, focal object, scale, reading path, and composition. Changing only colors, labels, or icons does not make a repeated template specific to a new topic.
 
-Before creating a graphic, identify the single idea it should make memorable:
+### Root causes to prevent
 
-* What object, scene, metaphor, or visual relationship best represents the idea?
-* What should the reader notice first, second, and last?
-* Which details can be shown visually instead of written as labels?
-* Is a structured diagram genuinely necessary, or would an illustration, annotated object, editorial composition, or conceptual scene explain it better?
+These failures are layout-system failures, not isolated pixel mistakes:
 
-Do not begin an SVG by creating containers and filling them with content.
+* Markers, headings, and descriptions were positioned independently, so a valid coordinate did not guarantee a visible point-to-label relationship.
+* Marker positions were estimated from fixed Y values instead of calculated from the actual path or curve.
+* A fixed five-step skeleton reserved space for points that did not exist, stretching the last segment to the goal.
+* Labels were placed in whichever empty region was available, or alternated mechanically, without considering the local curve, nearby labels, or the optical grouping of the step.
+* Text areas, inner padding, line wrapping, and transformed dimensions were not defined before placing copy, allowing text to escape a card, illustration, connector, or canvas.
+* Local nudges were applied after the composition had already become too dense, instead of changing the path, point positions, text blocks, illustration scale, or canvas.
+* SVGs were treated as complete after source inspection or a single render, so visual regressions survived into similar assets.
+* A successful composition was reused as a template for unrelated topics, producing generic and repetitive graphics.
 
-Start with the topic's meaning and choose the visual concept first.
+Every new SVG and every update to an existing SVG must address these causes explicitly.
 
-### Creative SVG Generation Brief
+### Layout and alignment rules
 
-* Before drawing any SVG, explicitly decide on a visual concept or metaphor for the topic.
+Before placing any geometry, inventory the actual visual elements:
 
-* Do not begin by creating cards, boxes, nodes, columns, panels, or connectors and then decorate them afterward.
+* Count the actual numbered points or concept anchors.
+* Identify the corresponding heading and description for every point.
+* Identify the start element, goal/end element, central illustration, icons, path segments, and connectors.
+* Estimate the text width, line count, and safe area required by each block.
+* Mark the minimum clearances from paths, markers, icons, other text, and canvas edges.
 
-* Start from the subject itself: an object, environment, scene, metaphor, technical illustration, cutaway, symbolic composition, or another subject-driven visual idea.
+#### Point, path, and text grouping
 
-* Build the layout around that visual concept rather than around the source text structure.
+For every numbered step or concept anchor:
 
-* Treat a layout dominated by rounded rectangles, evenly spaced cards, numbered nodes, arrows, repeated containers, or dashboard-like tiles as a failed default composition unless those structures are genuinely necessary to explain the topic.
+1. Treat the point, heading, and description as one coordinated visual group.
+2. Keep the heading and description together; do not let the heading visually attach to one point while the description appears to belong to another.
+3. Position the marker on the actual path or intended visual anchor. For a curved path, calculate the marker center from the curve at the selected position; do not use an approximate fixed Y coordinate.
+4. Keep the marker, its text group, and any leader line in the same coordinate system. A leader line is appropriate when text cannot sit beside the point without crowding.
+5. Maintain intentional optical clearance between the marker, path, heading, description, and neighboring groups.
+6. Keep the sequence readable along the actual path. The reader must be able to identify the next point and its text without tracing ambiguous or crossing relationships.
 
-* If the first design naturally becomes a flowchart, card grid, node map, or repeated panel layout without a subject-driven reason, reconsider the visual concept and redesign it before finalizing.
+A marker that is mathematically near a path but visually detached fails this rule. A label that is technically close but optically associated with a different point also fails this rule.
 
-* For existing SVGs, do not preserve a weak flowchart-style, card-heavy, or template-like composition merely because it already exists.
+#### Dynamic spacing and goal placement
 
-* When updating an existing infographic, evaluate whether its overall visual concept should be redesigned. Preserve the useful information and purpose, not necessarily the original composition.
+Spacing must respond to the content that is actually present:
 
-* Favor distinctive compositions such as:
+* Distribute points from the real number of points, not from a fixed five-point or template layout.
+* Recalculate path curvature, point positions, and text positions together when a point is added or removed.
+* Do not reserve a gap for a missing or nonexistent step.
+* Let intervals vary when text length, curve direction, illustration scale, or local readability requires it; equal intervals are not mandatory.
+* Keep the final point and goal/end element in an intentional relationship. The final segment must feel like completion, not an empty placeholder run.
+* Move or resize the goal, path, marker group, or viewBox when the final gap is too long or the composition is cramped.
+* Use content-aware spacing for central illustrations and radial anchors as well. Do not place an outer point so close to the central subject that its connector or label feels compressed.
+* Check both point-to-point gaps and the final point-to-goal gap after every structural change.
 
-  * Annotated illustrations
-  * Exploded views
-  * Layered landscapes
-  * Cutaways
-  * Ecosystems
-  * Editorial compositions
-  * Comparison tableaus
-  * Symbolic collages
-  * Technical objects in context
-  * Metaphorical scenes
-  * Environment-based illustrations
-  * Object-centered technical illustrations
+#### Optical label placement and containment
 
-* Use varied scale, depth, framing, silhouettes, icons, patterns, textures, lighting, and visual accents where they clarify the concept.
+Choose the placement of each complete text block—above, below, left, or right—by inspecting:
 
-* Combine visual elements deliberately rather than decorating an otherwise generic layout.
+* The local path shape and slope.
+* The available safe area and inner padding.
+* The neighboring point groups and text blocks.
+* The size and line count of the heading and description.
+* The reading path and overall visual balance.
 
-* Let visuals carry the explanation.
+Do not place text only because an empty coordinate region exists. Do not force every label above the path, below the path, or into a mechanical alternating pattern.
 
-* Use text sparingly for titles, essential labels, and short callouts.
+* Prefer below the point or local path segment when side or upper placement is crowded, detached, or visually awkward.
+* For a point on an upper arc, consider placing its text below it when that creates the stronger group.
+* For a point on a lower arc, consider placing its text above it only when the heading and description remain clear and associated.
+* Keep the heading and description in one block with consistent baseline spacing.
+* Never place text directly on a road or path merely because the coordinates technically fit.
+* Keep text away from connector strokes, anchor points, icons, decorative shapes, and the central illustration unless intentional overlap is part of the concept.
 
-* Never create one text card for every bullet point in the documentation.
+Every text block needs a defined safe zone. Its measured or conservatively estimated bounds must remain fully inside that zone with visible inner padding. Rewrap long text before shrinking it. Keep multiline tspans centered on the same intended center coordinate when centered alignment is required. Do not allow any line to run beyond its card, illustration area, path-side label zone, or canvas.
 
-* Vary composition, color balance, focal point, reading path, and illustration style between topics.
+If a clean placement cannot be achieved with the current arrangement, change the composition: rewrap or shorten the copy, widen or move the block, adjust the path or marker, scale or move the illustration, add a leader, or resize the viewBox. Do not solve a structural collision with a series of arbitrary small nudges.
 
-* The result should feel modern, polished, purposeful, and specific to the subject rather than like a repeated template.
+#### Icons and decorative marks
 
-### Visual Consistency Does Not Mean Layout Repetition
+Icons must have semantic purpose and clean silhouettes. Remove stray strokes, construction lines, or interior shapes that resemble letters or arbitrary symbols. For example, a cloud should be a clean cloud silhouette unless an internal symbol clearly communicates a related concept.
 
-Consistency across infographics means consistent:
+### Visual structure and styling
 
-* Quality
-* Typography
-* Accessibility
-* Technical correctness
-* Visual polish
-* Readability
-* Overall design language
+Use illustration as the default:
 
-Consistency does **not** mean reusing the same:
+* Use a scene, metaphor, annotated object, cutaway, symbolic composition, or technical object in context for concepts and overviews.
+* Use layers or an exploded view when boundaries or parts are the important relationship.
+* Use a comparison tableau for alternatives and trade-offs.
+* Use a relationship map only when ownership, dependency, hierarchy, or parent-child structure is the idea.
+* Use a timeline, flow, decision tree, or branch only when order or conditional logic is the idea.
 
-* Composition
-* Card arrangement
-* Scene structure
-* Object placement
-* Number of panels
-* Reading path
-* Visual metaphor
-* Silhouette
-* Illustration layout
+Keep visuals responsible for as much meaning as possible. Use concise labels, short descriptions, meaningful shapes, and deliberate depth, scale, texture, lighting, and color. Do not add effects or decoration that compete with the subject.
 
-Do not use one successful SVG as a template for unrelated topics.
+### SVG accessibility and source requirements
 
-Each topic must receive its own visual concept based on its meaning.
+SVG files must be self-contained and accessible:
 
-Reusing the same arrangement while changing only labels, icons, colors, titles, or objects is considered a **repeated design**.
-
-When improving multiple existing SVGs:
-
-1. Evaluate them as a collection before editing.
-2. Identify graphics that share substantially the same composition.
-3. Deliberately differentiate repeated designs.
-4. Choose a subject-driven concept for each graphic.
-5. Avoid making adjacent or related graphics look like variations of the same template unless they intentionally belong to a true visual series.
-
-Do not preserve an existing layout merely for consistency when that layout is:
-
-* Generic
-* Repetitive
-* Card-heavy
-* Flowchart-like
-* Box-grid based
-* Visually similar to unrelated SVGs
-* Primarily text arranged inside containers
-
-Preserve the **information and purpose**, not necessarily the composition.
-
-Before finalizing a redesigned SVG, compare it with nearby and related infographics.
-
-If the silhouette, major object placement, panel structure, reading path, or overall composition is substantially similar to another graphic without a subject-driven reason, redesign it with a different visual concept.
-
-The guiding rule is:
-
-**Same design language, different visual concepts.**
-
-### Color, Depth, and Styling
-
-Use a cohesive, accessible palette with strong contrast.
-
-A restrained palette is useful, but do not force every graphic into:
-
-* The same number of colors
-* The same card geometry
-* The same background treatment
-* The same accent placement
-* The same visual hierarchy
-
-Gradients, shadows, texture, lighting, patterns, and depth are allowed when they support the concept and remain readable.
-
-Do not add visual effects merely as decoration.
-
-### Avoid Flowcharts by Default
-
-Avoid these structures by default:
-
-* Flowcharts
-* Process diagrams
-* Node-and-arrow layouts
-* Box grids
-* Card-heavy compositions
-* Repeated dashboard panels
-* Generic mind maps
-* Text-first diagrams
-
-Use them only when sequence, branching, routing, dependencies, hierarchy, lifecycle behavior, or another explicit structural relationship is genuinely the subject.
-
-When a process diagram is genuinely required:
-
-* Keep it subordinate to the concept.
-* Use the fewest necessary nodes.
-* Add meaningful visual context.
-* Use objects or illustrations where appropriate.
-* Consider a hybrid illustrated composition before using a plain chain of boxes and arrows.
-
-Do not add arrows merely to make a graphic appear organized.
-
-### Choose the Visual Structure Based on the Subject
-
-Use illustration as the default.
-
-* Use a scene, metaphor, annotated object, cutaway, or symbolic composition for concepts, technologies, principles, and explanatory overviews.
-
-* Use layers, an exploded view, or a visual stack when boundaries or parts are the important relationship.
-
-* Use a comparison tableau or visual juxtaposition for alternatives and trade-offs.
-
-* Use a relationship map only when ownership, dependencies, hierarchy, or parent-child links are the idea being taught.
-
-* Use a timeline, flow, decision tree, or branch only when order, routing, conditional logic, or lifecycle behavior is the idea being taught.
-
-* Use a topic map only when navigation or conceptual grouping is genuinely the purpose.
-
-Do not treat any one structure as the default format for every overview page.
-
-### Design for Scanning Without Becoming Schematic
-
-* Establish a clear focal point and reading path through composition, contrast, scale, depth, and whitespace.
-
-* The reading path does not have to be left-to-right or top-to-bottom.
-
-* Keep copy concise and readable.
-
-* Rewrite or rewrap text before reducing it to an unreadable size.
-
-* Never let text carry an idea that could be shown visually.
-
-* Use shapes, icons, objects, and connectors as meaningful visual language, not interchangeable containers.
-
-* Do not add ornamental elements that compete with the subject.
-
-* Keep labels centered within their visual context with visible inner padding.
-
-* Keep all text fully inside its intended shape or visual area.
-
-* Do not place the final text baseline directly on a border.
-
-* Center multiline text groups as a unit.
-
-* Ensure nested `<tspan>` elements use the same intended center coordinate as their parent text element when centered text is required.
-
-* Rewrite or rewrap copy before reducing font size excessively.
-
-* Include a useful SVG title.
-
-* Use the Sphinx figure caption for the primary takeaway when the page already contains one.
-
-* Do not duplicate the same takeaway or summary as footer text inside the SVG.
-
-Embedded takeaway text is appropriate only when it adds information that is not already present in the nearby caption or page text.
-
-Example:
-
-```rst
-Visual Summary
---------------
-
-.. figure:: assets/example-illustration.svg
-   :alt: Short description of the subject, visual concept, and outcome
-   :align: center
-   :width: 100%
-
-   One sentence explaining what the reader should learn from the graphic.
-```
-
-### SVG Accessibility and Technical Requirements
-
-SVG files must be self-contained and accessible.
-
-* Include a `viewBox` so the graphic scales cleanly.
-* Include `<title>` and `<desc>` elements that accurately describe the visual.
+* Include a viewBox and preserve responsive scaling.
+* Include a useful title and an accurate desc element.
 * Use real text elements for labels whenever practical.
-* Escape special characters in text.
-* Avoid external fonts.
-* Avoid remote images.
-* Avoid scripts.
-* Avoid hidden external dependencies.
-* Keep text within the canvas bounds at desktop, tablet, and mobile widths.
+* Escape special characters in XML text.
+* Avoid remote images, external fonts, scripts, and hidden dependencies.
+* Keep all text and geometry inside the viewBox at every supported size.
+* Keep structural SVG elements, connectors, shapes, and text blocks readable in source, with unrelated elements on separate lines.
+* Keep each text element and its nested tspans together when source line breaks could change rendered whitespace or positioning.
+* Keep alt text and the Sphinx figure caption aligned with the final visual. Do not duplicate a nearby takeaway as footer text inside the SVG unless it adds new information.
 
-### SVG Source Formatting
+### Connector rules
 
-* Keep each structural SVG element, including connectors, groups, shapes, and text blocks, on its own source line.
+Use connectors only when they communicate a real relationship.
 
-* Do not pack multiple unrelated SVG elements onto one line.
+* Use one SVG line or path with marker-end for each directed connector.
+* Do not build a connector shaft and arrow triangle as separately positioned elements.
+* Keep the connector, marker, endpoint, and target in the same coordinate system.
+* Give arrow markers an explicit padded viewBox, a centered refY, a correctly positioned refX, and markerUnits="userSpaceOnUse" when consistent size is required.
+* Use a line cap that does not protrude underneath an arrowhead.
+* Ensure arrowheads meet the shaft, share its axis, remain outside target fills, and do not cover target borders.
+* Add an HTML comment above each connector explaining what it connects.
+* In a branch diagram, route every outgoing connector clearly to its receiving element.
 
-* Wrap long attribute lists and text content across multiple indented lines when a source line becomes unwieldy.
+### Editing existing SVG families
 
-* Preserve existing geometry, text, and accessibility semantics during formatting-only changes.
+Edit SVG assets directly. When a correction applies to a shared technical family, identify every affected member and inspect all of them. Apply the rule consistently while preserving each graphic's subject-specific concept and composition.
 
-* Keep a `<text>` element and its nested `<tspan>` together when inserting source line breaks would create whitespace text nodes or alter rendered positioning.
+Do not force unrelated SVGs into identical layouts. Do not preserve a weak flowchart, box grid, or repeated composition merely because it already exists. Preserve useful information and relationships, not accidental geometry.
 
-* Apply source-formatting conventions consistently across SVG assets.
+### Mandatory render and validation workflow
 
-Formatting consistency does not require identical visual composition.
+Before considering an SVG complete:
 
-### Connector and Arrow Rules
+1. Review the source and identify its concept, actual point count, point-to-text pairings, safe zones, path/goal relationship, and neighboring family members.
+2. Render every affected SVG at desktop, tablet, and mobile-equivalent widths.
+3. Inspect the rendered output, not only the coordinates. Inspect every numbered point or concept anchor at full size and in a collection view.
+4. For every group, confirm that the marker is on its actual path or anchor, the heading and description belong to it, and no text overlaps a marker, path, icon, connector, neighboring group, or canvas boundary.
+5. Confirm that text is wrapped and fully contained within its intended zone with visible inner padding.
+6. Check point-to-point spacing, central-illustration clearance, final-point-to-goal spacing, optical balance, reading order, and empty space caused by missing steps.
+7. If any relationship is ambiguous or crowded, change the composition and rerender. Do not declare completion because the coordinates are technically valid.
+8. Rerender after every adjustment and continue until no obvious visual alignment, containment, spacing, or grouping issue remains.
+9. Run XML/accessibility checks, git diff --check, and the repository's strict Sphinx validation command: ./dev.sh validate.
+10. If browser tooling is available, test 80%, 100%, 125%, and 150% zoom plus high device-pixel-ratio rendering. If browser tooling is unavailable, render equivalent SVG scales, inspect them explicitly, and report that limitation rather than claiming browser coverage.
 
-If the subject genuinely requires connectors, implement them as reusable SVG geometry.
+The final review must also confirm:
 
-Do not add arrows merely to make an illustration look organized.
-
-* Use one SVG `<line>` or `<path>` with `marker-end` for each directed connector.
-
-* Do not construct a connector shaft and arrow triangle as separately positioned elements.
-
-Independent coordinates can drift at browser zoom levels and on high-DPI displays.
-
-* Give each marker an explicit padded `viewBox`, centered `refY`, and a `refX` positioned correctly at the arrow tip.
-
-* Use `markerUnits="userSpaceOnUse"` when a consistent visual marker size is required across connector stroke widths.
-
-* Use a line cap that does not protrude underneath the marker.
-
-* Keep marker paths, connector strokes, and endpoints in the same coordinate system instead of compensating with diagram-specific pixel offsets.
-
-* Draw connector routes consistently on both sides of intentionally symmetric layouts.
-
-* For branch diagrams, each outgoing route must leave the decision node clearly and terminate at the receiving element with a fully visible arrowhead.
-
-* Add HTML comments above connector paths and lines explaining what they connect.
-
-Example:
-
-```svg
-<!-- Arrow 1 to 2 -->
-```
-
-### Editing Existing SVG Families
-
-Edit SVG assets directly.
-
-When a correction applies to an intentionally shared visual family, inspect every affected infographic.
-
-Keep shared:
-
-* Typography
-* Accessibility
-* Technical quality
-* Rendering behavior
-* Visual polish
-* Relevant style conventions
-
-consistent.
-
-Do **not** force identical:
-
-* Compositions
-* Object placements
-* Panel structures
-* Visual metaphors
-* Reading paths
-
-unless those similarities are genuinely required by the subject or the graphics intentionally form a true visual series.
-
-A technical fix shared by multiple SVGs should not become a reason to make their creative compositions identical.
-
-### Infographic Validation
-
-Before finalizing an infographic:
-
-1. Render every affected SVG, including related members of an intentionally shared visual family when applicable.
-
-2. Inspect the rendered result rather than only reviewing the SVG source code.
-
-3. Check desktop, tablet, and mobile widths.
-
-4. Test browser zoom at:
-
-   * 80%
-   * 100%
-   * 125%
-   * 150%
-
-5. Inspect at high device-pixel ratios when browser tooling is available.
-
-6. If a live browser is unavailable, render equivalent SVG scales and explicitly report that limitation instead of claiming a browser test.
-
-7. Check:
-
-   * Canvas bounds
-   * Text wrapping
-   * Focal hierarchy
-   * Visual clarity
-   * Contrast
-   * Inner padding
-   * Mobile legibility
-   * Alignment
-   * Reading path
-   * Visual balance
-
-8. Confirm that the composition represents the topic itself.
-
-9. Confirm that visual storytelling, metaphor, illustration, or another subject-driven concept is used where appropriate.
-
-10. Confirm that the graphic is not a generic:
-
-    * Flowchart
-    * Box grid
-    * Card layout
-    * Node map
-    * Text-filled template
-
-11. Compare the SVG with nearby and related graphics.
-
-12. Confirm that unrelated SVGs do not reuse substantially the same composition without a subject-driven reason.
-
-13. If the graphic uses numbered steps, badges, decision nodes, or connectors, confirm that each one is genuinely necessary.
-
-14. Confirm that numbered elements are aligned, readable, and visually integrated.
-
-15. Confirm that arrowheads:
-
-    * Share the shaft axis
-    * Meet the shaft without a gap
-    * Do not excessively overlap the shaft
-    * Remain outside target fills
-    * Do not cover target borders
-    * Clearly point to the intended receiving element
-
-16. Confirm that the caption and alt text still match the final graphic.
-
-17. Remove duplicated information when the graphic merely repeats nearby headings, captions, or page text.
-
-18. Confirm that the SVG canvas is sized to the final content.
-
-19. Remove unused canvas space left behind by deleted footer text, takeaway text, panels, or other removed elements.
-
-Do not create an infographic that is only decoration.
-
-If the visual does not make the page easier to understand, improve the concept or omit the graphic.
-
----
+* The composition represents the topic and is not merely decorative.
+* The graphic is not an unjustified flowchart, box grid, card layout, node map, or text-filled template.
+* Related graphics share quality and technical conventions without repeating an unrelated composition.
+* The title, desc, alt text, and caption match the final visual.
+* No unnecessary canvas space remains after deleted or moved content.
+* The documentation build has no warnings caused by the change.
 
 ## Title Guidelines
 
