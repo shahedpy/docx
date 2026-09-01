@@ -180,98 +180,95 @@ Do not add a visual solely because a topic was substantially updated.
 For small changes, preserve the existing visual unless the underlying concept,
 workflow, or relationships changed.
 
-The infographic must teach one clear idea. Before creating it, decide which
-question it answers:
+The default visual language is a creative illustration or concept-led
+infographic, not a flowchart. Each graphic should make the meaning of the topic
+visible through a focal subject, visual metaphor, symbolic composition, objects,
+an environment, or a small visual story. It must not merely arrange the page's
+text inside boxes.
 
-- What happens first, next, and last?
-- Which option should be chosen under which condition?
-- How do components, layers, or responsibilities relate?
-- What trade-off or comparison matters most?
-- Which mental model helps the page become easier to remember?
+Before creating a graphic, identify the single idea it should make memorable:
 
-Choose the visual structure that fits the concept:
+- What object, scene, metaphor, or visual relationship best represents the idea?
+- What should the reader notice first, second, and last?
+- Which details can be shown visually instead of written as labels?
+- Is a structured diagram genuinely necessary, or would an illustration,
+  annotated object, editorial composition, or conceptual scene explain it
+  better?
 
-- Use a **flow** for request paths, deployments, lifecycles, pipelines, and
-  step-by-step processes.
-- Use a **decision tree** or **branch** for troubleshooting, conditional
-  commands, routing choices, and yes/no checks.
-- Use **layers** for stacks, infrastructure boundaries, runtime architecture,
-  and responsibility separation.
-- Use a **comparison matrix** for trade-offs, alternatives, pros and cons, or
-  feature differences.
-- Use a **relationship diagram** for database models, ownership, dependencies,
-  and parent-child links.
-- Use a **topic map** only for overview pages where the goal is navigation or
-  conceptual grouping.
+Creative SVG generation brief:
 
-Design the infographic for scanning:
+- Favor distinctive compositions such as an annotated illustration, exploded
+  view, layered landscape, cutaway, ecosystem, dashboard-like editorial panel,
+  comparison tableau, symbolic collage, technical object in context, or a
+  metaphorical scene.
+- Use varied scale, depth, framing, silhouettes, icons, patterns, textures,
+  lighting, and visual accents where they clarify the concept. Combine these
+  deliberately rather than decorating an otherwise empty layout.
+- Let visuals carry the explanation. Use text sparingly for titles, essential
+  labels, and short callouts; never create one text card for every bullet point.
+- Vary composition, color balance, focal point, and illustration style between
+  topics. The result should feel modern, polished, purposeful, and specific to
+  the subject rather than like a repeated template.
+- Use a cohesive, accessible palette with strong contrast. A restrained palette
+  is useful, but do not force every graphic into the same number of colors or
+  card geometry. Gradients, shadows, texture, and depth are allowed when they
+  support the concept and remain readable.
+- Avoid flowcharts, process diagrams, node-and-arrow layouts, box grids, and
+  card-heavy compositions by default. Use them only when sequence, branching,
+  routing, dependencies, or another explicit structure is the subject itself.
+- When a process diagram is genuinely required, keep it subordinate to the
+  concept: add meaningful objects or context, use the fewest necessary nodes,
+  and consider a hybrid illustrated composition before using a plain chain of
+  boxes and arrows.
 
-- Limit the main diagram to 4-7 primary nodes unless the topic truly requires
-  more detail.
-- Use short node labels and concise supporting text. Rewrite long text instead
-  of shrinking it until it is hard to read.
-- Keep a clear reading order, usually left-to-right or top-to-bottom.
-- Align boxes, arrows, and labels to a consistent grid.
-- Keep connector paths simple. Avoid crossing arrows when a cleaner layout is
-  possible.
-- Treat diagrams with the same card geometry and connector pattern as one
-  layout family. Search the entire repository by SVG structure, classes, marker
-  IDs, and path patterns before fixing a single example, then apply the shared
-  correction to every matching diagram.
-- For loop diagrams with four large cards arranged in a rectangle, keep the
-  vertical side arrows in the outer gutters, not on top of the card borders.
-  Leave enough clearance that the arrow shaft and arrowhead are visibly separate
-  from the adjacent card stroke.
-- For numbered card diagrams, include a badge for every numbered step and center
-  it horizontally near the top of its card. Apply this consistently to
-  horizontal steps, two-column grids, loops, and branch cards. Place diamond
-  badges near the top center with enough clearance from the angled edges. Derive
-  the badge center from the node geometry (`x + width / 2`) and use that same
-  coordinate for the numeral instead of maintaining independent visual offsets.
-- For hub-and-spoke diagrams with a central box, vertically center the center
-  label within the box. When the label uses multiple lines, center the whole text
-  group, not only the first line.
+Choose a visual structure that fits the subject, with illustration as the
+default:
+
+- Use a scene, metaphor, annotated object, cutaway, or symbolic composition for
+  concepts, technologies, principles, and explanatory overviews.
+- Use layers, an exploded view, or a visual stack when boundaries or parts are
+  the important relationship.
+- Use a comparison tableau or visual juxtaposition for alternatives and
+  trade-offs.
+- Use a relationship map only when ownership, dependencies, hierarchy, or
+  parent-child links are the idea being taught.
+- Use a timeline, flow, decision tree, or branch only when order, routing,
+  conditional logic, or lifecycle behavior is the idea being taught.
+- Use a topic map only when navigation or conceptual grouping is genuinely the
+  purpose; do not treat it as the default format for every overview page.
+
+Design the graphic for scanning without making it schematic:
+
+- Establish a clear focal point and reading path through composition, contrast,
+  scale, and whitespace. The reading path does not have to be left-to-right or
+  top-to-bottom.
+- Keep copy concise and readable. Rewrite or rewrap text before reducing it to
+  an unreadable size, and never let text carry an idea that could be shown.
+- Use shapes, icons, objects, and connectors as meaningful visual language, not
+  as interchangeable containers. Do not add ornamental elements that compete
+  with the subject.
+- Keep labels centered within their visual context, with visible inner padding.
 - Keep all text fully inside its shape with visible inner padding on every side.
   Do not place the final text baseline on the bottom border. Center every
   multiline group as a unit, and ensure nested `<tspan>` elements use the same
   center coordinate as their parent text element. Rewrite or rewrap copy before
   reducing it to an unreadable font size.
-- For diamond decision nodes, place labels and supporting text near the widest
-  part of the diamond. Widen the diamond when necessary so no line approaches or
-  crosses an angled edge, and reconnect adjacent paths to the resized boundary.
-- Make arrows between nodes unambiguous. The shaft and arrowhead must share one
-  center axis, the head must visibly join the shaft, and the tip must reach the
-  target boundary without the marker body being hidden beneath the target fill.
-  Leave a sufficiently long terminal segment before each arrowhead so direction
-  remains obvious, especially where one decision branches to multiple targets.
-- Use 2-4 purposeful colors with strong contrast. Do not rely on color alone to
-  communicate meaning.
-- Avoid decorative gradients, background clutter, vague icons, and ornamental
-  shapes that do not explain the topic.
 - Include a useful title, and use the Sphinx figure caption for the takeaway
   when the page already has one. Do not duplicate the same takeaway or summary
   as footer text inside the SVG; embedded takeaway text is only appropriate
   when it adds information that is not already in the nearby caption or page
   text.
-- For topic maps and compact overview diagrams, keep the SVG focused on the
-  map itself. If no embedded takeaway is needed, crop the `viewBox` and
-  background rectangle to the actual diagram content instead of leaving a blank
-  footer area.
-
-Prefer SVG for diagrams and topic maps. Store SVG files in the page's local
-`assets/` directory and use lowercase, descriptive file names such as
-`dns-resolution-chain.svg` or `django-query-filters-topic-map.svg`.
 
 ```rst
 Visual Summary
 --------------
 
-.. figure:: assets/example-workflow.svg
-   :alt: Short description of the workflow, components, and outcome
+.. figure:: assets/example-illustration.svg
+   :alt: Short description of the subject, visual concept, and outcome
    :align: center
    :width: 100%
 
-   One sentence explaining what the reader should learn from the diagram.
+   One sentence explaining what the reader should learn from the graphic.
 ```
 
 SVG files must be self-contained and accessible:
@@ -296,7 +293,8 @@ SVG source formatting:
 - Apply this formatting consistently to every SVG asset and to every member of
   a matching infographic layout family.
 
-Implement connectors as reusable SVG geometry:
+If the subject genuinely requires connectors, implement them as reusable SVG
+geometry. Do not add arrows merely to make an illustration look organized:
 
 - Use one SVG `<line>` or `<path>` with `marker-end` for each directed
   connector. Do not construct a shaft and triangle as separately positioned
@@ -310,7 +308,7 @@ Implement connectors as reusable SVG geometry:
   compensating with diagram-specific pixel offsets.
 - Draw connector routes consistently on both sides of symmetric layouts. For
   branch diagrams, each outgoing route must leave the decision node clearly and
-  terminate at the receiving card with a fully visible arrowhead.
+  terminate at the receiving element with a fully visible arrowhead.
 - Add HTML comments above connector paths and lines explaining what they connect
   (e.g., `<!-- Arrow 1 to 2 -->`).
 
@@ -326,13 +324,15 @@ Before finalizing an infographic:
    125%, and 150%, and inspect at high device-pixel ratios when browser tooling
    is available. If a live browser is unavailable, render equivalent SVG scales
    and explicitly report that limitation instead of claiming a browser test.
-3. Check bounds, inner text padding, text wrapping, arrow direction, connector
-   clearance, arrowhead visibility, contrast, and mobile legibility.
-4. Confirm every numbered step has one badge and that every badge numeral is
-   centered within both its circle and its card or node.
-5. Confirm arrowheads share the shaft axis, meet the shaft without a gap or
-   excess overlap, remain outside target fills, and do not unexpectedly cover
-   card borders.
+3. Check bounds, text wrapping, focal hierarchy, visual clarity, contrast,
+   inner padding, and mobile legibility.
+4. Confirm that the composition represents the topic itself, uses visual
+   storytelling or metaphor where appropriate, and is not a generic flowchart,
+   box grid, or text-filled template.
+5. If the graphic uses numbered steps, badges, decision nodes, or connectors,
+   confirm that each is necessary, aligned, readable, and visually integrated.
+   Arrowheads must share the shaft axis, meet the shaft without a gap or excess
+   overlap, remain outside target fills, and avoid covering borders.
 6. Confirm the caption and alt text still match the final graphic.
 7. Remove duplicated information if the graphic merely repeats nearby headings,
    captions, or page text.
@@ -700,9 +700,9 @@ Check for:
 - Pages missing from a `toctree`
 - Broken formatting
 - Incorrect code-block indentation
-- SVG connector or marker regressions
-- Missing, duplicated, or off-center numbered badges
-- Text touching or crossing card and decision-node borders
+- SVG connector or marker regressions when connectors are used
+- Missing, duplicated, or off-center numbered badges when numbered nodes are used
+- Text touching or crossing illustration, label, or diagram boundaries
 
 Do not report the task as successfully completed while the documentation build has errors caused by the change. Report unrelated pre-existing failures separately.
 
@@ -720,16 +720,16 @@ Before finalizing a change:
 - [ ] Added or updated the correct `toctree`
 - [ ] Used cross-references where appropriate
 - [ ] Verified commands and code examples
-- [ ] Created, updated, or intentionally omitted an infographic based on the
-      topic's main workflow, relationship, comparison, or decision path
-- [ ] Rendered each SVG and checked bounds, arrows, connectors, text clearance,
-      alignment, and desktop/tablet/mobile legibility
+- [ ] Created, updated, or intentionally omitted a graphic based on the
+      topic's meaning, choosing an illustrative composition by default
+- [ ] Rendered each SVG and checked bounds, focal hierarchy, text clearance,
+      composition, contrast, alignment, and desktop/tablet/mobile legibility
 - [ ] Checked affected infographic families at 80%, 100%, 125%, and 150% zoom
       when browser tooling was available
-- [ ] Confirmed every numbered node has one centered badge and all text retains
-      visible inner padding
-- [ ] Confirmed arrowheads remain joined, centered, visible, and clearly aimed at
-      their receiving nodes
+- [ ] If numbered nodes or badges are used, confirmed they are necessary and
+      centered with visible inner padding
+- [ ] If connectors are used, confirmed arrowheads remain joined, centered,
+      visible, and clearly aimed at their receiving elements
 - [ ] Confirmed infographic alt text, caption, title, and description match the
       final visual
 - [ ] Removed secrets and private information
