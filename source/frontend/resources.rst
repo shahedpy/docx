@@ -48,6 +48,7 @@ Mockups
 * `Freepik <https://www.freepik.com/>`_
 * `Unblast <https://unblast.com/>`_
 * `Previewed <https://previewed.app/>`_
+* `App Mockup Templates | Mockup Generator | Perfect for your app <https://previewed.app/mockups>`__
 * `Mockup World <https://www.mockupworld.co/>`_
 * `Figma Community <https://www.figma.com/community>`_
 * `Sketch App Sources <https://www.sketchappsources.com/>`_
@@ -68,6 +69,51 @@ Mockups
 * `Mockup Photos <https://mockupphotos.com/>`_
 * `Dimmy.club <https://dimmy.club/>`_
 * `Pixelbuddha Mockups <https://pixelbuddha.net/mockups>`_
+* `5000+ Best Free High Quality Mockup PSD Files - Good Mockups <https://goodmockups.com/>`__
+* `Angle 4 - 7600+ Device Mockups for Figma, Sketch and XD <https://angle.sh/>`__
+* `Anthony Boyd Graphics <https://www.anthonyboyd.graphics/>`__
+* `Best Free Mockups to Download <https://unblast.com/mockups>`__
+* `Create Smartphone Mockups with Smartmockups <https://smartmockups.com/create/mobile-app-mockups>`__
+* `Create Social Media Content In Seconds - designstripe <https://designstripe.com/>`__
+* `Creatsy | A Creative Market Shop <https://creativemarket.com/creatsy>`__
+* `Design Resources | Mockups and UIUX | Asylab <https://www.asylab.com/>`__
+* `Free and customizable mockup templates <https://www.canva.com/templates/s/mockup>`__
+* `Free Macbook Mockup Generator Online - Mockey AI <https://mockey.ai/macbook-mockup-generator>`__
+* `Free Mockups [PSD, Sketch, Figma] <https://www.ls.graphics/free-mockups>`__
+* `Free Premium Mockups - Instant Download - Mockups-Design.com <https://mockups-design.com/>`__
+* `Free PSD. +12,800 Photoshop Templates | PSD Repo <https://psdrepo.com/>`__
+* `Free Showcase Screen MacBook Pro Mockup | Mockuptree <https://mockuptree.com/free/showcase-screen-macbook-pro-mockup>`__
+* `Free Stock Photos, PNGs, Templates & Mockups | rawpixel <https://www.rawpixel.com/>`__
+* `Hazard Mockups <https://www.hazardmockups.com/>`__
+* `Inspired Free Design Resources for Creatives. | Pixeden Club <https://www.pixeden.com/free>`__
+* `MacBook Pro Showcase Screen Scene Psd Mockup | Pixeden Club <https://www.pixeden.com/psd-mock-up-templates/macbook-pro-showcase-screen-scene-psd-mockup-1>`__
+* `Make Mockups, Logos, Videos and Designs in Seconds <https://placeit.net/>`__
+* `Minimal Mockups <https://www.minimalmockups.com/>`__
+* `Mobile App Presentation Mockup Template – Pika <https://pika.style/templates/mobile-app-presentation-template>`__
+* `Mobile Mockup Generator – Kapwing <https://www.kapwing.com/mobile-mockup>`__
+* `MockRocket – Jaw-dropping 3D app mockups & animations <https://mockrocket.io/>`__
+* `Mockup Generator | Try + 40k Mockups for Free | Placeit <https://placeit.net/c/mockups>`__
+* `MockUPhone <https://mockuphone.com/>`__
+* `Mockups — UI8 <https://ui8.net/category/mockups>`__
+* `Online Mockup, Wireframe & UI Prototyping Tool · Moqups <https://moqups.com/>`__
+* `Phone Mockup Generator | Free 3D Mobile Device Mockups <https://phonemockup.online/>`__
+* `Pika – Create beautiful mockups from screenshots <https://pika.style/>`__
+* `Pixel Surplus | Resources for Creators <https://pixelsurplus.com/>`__
+* `Premium & Free Psd Mock-Up Templates | Pixeden Club <https://www.pixeden.com/psd-mock-up-templates>`__
+* `Premium and free mockups psd - Creatoom <https://creatoom.com/>`__
+* `PSD Mockups & Graphic Design Freebies — Mr.Mockup <https://mrmockup.com/>`__
+* `Screely - Generate Website Mockups <https://screely.com/>`__
+* `Screenshot.Rocks | Create beautiful mobile or browser screenshots and mockups <https://screenshot.rocks/>`__
+* `Shots - Create Amazing Mockups <https://shots.so/>`__
+* `shotsnapp - Create beautiful device mockup presentation <https://shotsnapp.com/>`__
+* `SomeOther Studio | Photo-Realistic Mock-ups <https://www.someother.studio/>`__
+* `Stock Photos, Pictures & Royalty Free Videos | Shutterstock <https://www.shutterstock.com/explore/asia-stock-assets>`__
+* `Supply Family | Mockups, Fonts, Graphics, and more <https://supply.family/>`__
+* `The All-in-One Video Creators Platform | Motion Array <https://motionarray.com/>`__
+* `The Mockup Club – Best Free Mockups <https://themockup.club/>`__
+* `uimock — Present designs like a 😎 <https://www.uimock.app/>`__
+* `Vexus - Premium 3D Mockups for Spline – Vexus Digital <https://vexus.digital/>`__
+* `Wannathis: 3D illustrations and Characters for design projects <https://wannathis.one/>`__
 
 Illustrations
 -------------
@@ -552,56 +598,6 @@ Graphics and media
 * `UI and UX Design Courses Online | Designlab <https://designlab.com/>`__
 * `Vectary - Build interactive 3D and AR solutions online <https://www.vectary.com/>`__
 * `Xnapper – Snap beautiful screenshots instantly <https://xnapper.com/>`__
-
-Mockups
-~~~~~~~
-
-* `5000+ Best Free High Quality Mockup PSD Files - Good Mockups <https://goodmockups.com/>`__
-* `Angle 4 - 7600+ Device Mockups for Figma, Sketch and XD <https://angle.sh/>`__
-* `Anthony Boyd Graphics <https://www.anthonyboyd.graphics/>`__
-* `App Mockup Templates | Mockup Generator | Perfect for your app <https://previewed.app/mockups>`__
-* `Best Free Mockups to Download <https://unblast.com/mockups>`__
-* `Create Smartphone Mockups with Smartmockups <https://smartmockups.com/create/mobile-app-mockups>`__
-* `Create Social Media Content In Seconds - designstripe <https://designstripe.com/>`__
-* `Creatsy | A Creative Market Shop <https://creativemarket.com/creatsy>`__
-* `Design Resources | Mockups and UIUX | Asylab <https://www.asylab.com/>`__
-* `Free and customizable mockup templates <https://www.canva.com/templates/s/mockup>`__
-* `Free Macbook Mockup Generator Online - Mockey AI <https://mockey.ai/macbook-mockup-generator>`__
-* `Free Mockups [PSD, Sketch, Figma] <https://www.ls.graphics/free-mockups>`__
-* `Free Premium Mockups - Instant Download - Mockups-Design.com <https://mockups-design.com/>`__
-* `Free PSD. +12,800 Photoshop Templates | PSD Repo <https://psdrepo.com/>`__
-* `Free Showcase Screen MacBook Pro Mockup | Mockuptree <https://mockuptree.com/free/showcase-screen-macbook-pro-mockup>`__
-* `Free Stock Photos, PNGs, Templates & Mockups | rawpixel <https://www.rawpixel.com/>`__
-* `Hazard Mockups <https://www.hazardmockups.com/>`__
-* `Inspired Free Design Resources for Creatives. | Pixeden Club <https://www.pixeden.com/free>`__
-* `MacBook Pro Showcase Screen Scene Psd Mockup | Pixeden Club <https://www.pixeden.com/psd-mock-up-templates/macbook-pro-showcase-screen-scene-psd-mockup-1>`__
-* `Make Mockups, Logos, Videos and Designs in Seconds <https://placeit.net/>`__
-* `Minimal Mockups <https://www.minimalmockups.com/>`__
-* `Mobile App Presentation Mockup Template – Pika <https://pika.style/templates/mobile-app-presentation-template>`__
-* `Mobile Mockup Generator – Kapwing <https://www.kapwing.com/mobile-mockup>`__
-* `MockRocket – Jaw-dropping 3D app mockups & animations <https://mockrocket.io/>`__
-* `Mockup Generator | Try + 40k Mockups for Free | Placeit <https://placeit.net/c/mockups>`__
-* `MockUPhone <https://mockuphone.com/>`__
-* `Mockups — UI8 <https://ui8.net/category/mockups>`__
-* `Online Mockup, Wireframe & UI Prototyping Tool · Moqups <https://moqups.com/>`__
-* `Phone Mockup Generator | Free 3D Mobile Device Mockups <https://phonemockup.online/>`__
-* `Pika – Create beautiful mockups from screenshots <https://pika.style/>`__
-* `Pixel Surplus | Resources for Creators <https://pixelsurplus.com/>`__
-* `Premium & Free Psd Mock-Up Templates | Pixeden Club <https://www.pixeden.com/psd-mock-up-templates>`__
-* `Premium and free mockups psd - Creatoom <https://creatoom.com/>`__
-* `PSD Mockups & Graphic Design Freebies — Mr.Mockup <https://mrmockup.com/>`__
-* `Screely - Generate Website Mockups <https://screely.com/>`__
-* `Screenshot.Rocks | Create beautiful mobile or browser screenshots and mockups <https://screenshot.rocks/>`__
-* `Shots - Create Amazing Mockups <https://shots.so/>`__
-* `shotsnapp - Create beautiful device mockup presentation <https://shotsnapp.com/>`__
-* `SomeOther Studio | Photo-Realistic Mock-ups <https://www.someother.studio/>`__
-* `Stock Photos, Pictures & Royalty Free Videos | Shutterstock <https://www.shutterstock.com/explore/asia-stock-assets>`__
-* `Supply Family | Mockups, Fonts, Graphics, and more <https://supply.family/>`__
-* `The All-in-One Video Creators Platform | Motion Array <https://motionarray.com/>`__
-* `The Mockup Club – Best Free Mockups <https://themockup.club/>`__
-* `uimock — Present designs like a 😎 <https://www.uimock.app/>`__
-* `Vexus - Premium 3D Mockups for Spline – Vexus Digital <https://vexus.digital/>`__
-* `Wannathis: 3D illustrations and Characters for design projects <https://wannathis.one/>`__
 
 Illustrations
 ~~~~~~~~~~~~~
