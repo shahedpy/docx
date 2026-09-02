@@ -53,5 +53,6 @@ Use this sequence for a practical DevOps learning path:
     server_health_checks
     docker
     development_workflow
+    github
     sftp
     tools
