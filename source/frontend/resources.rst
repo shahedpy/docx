@@ -1,16 +1,6 @@
 Resources
 =========
 
-.. figure:: assets/resources-topic-map.svg
-   :alt: Frontend Design Asset Workflow showing Inspiration, Design system, Assets, Mockup, Implementation review
-   :align: center
-   :width: 100%
-   :class: topic-infographic
-
-   Reuse a coherent system of assets and patterns instead of mixing unrelated visual styles.
-
-A curated collection of frontend design and content resources.
-
 Design Inspiration
 ------------------
 
