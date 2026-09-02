@@ -38,6 +38,18 @@ Design Inspiration
   components, layouts, motion examples, and generators.
 * `CSS-Tricks <https://css-tricks.com/>`_
 * `GitHub Trending <https://github.com/trending>`_
+* `App Store Screenshot Design Inspiration | before.click <https://before.click/>`__
+* `Browse iOS Apps | Mobbin <https://mobbin.com/browse/ios/apps>`__
+* `Browse Web Apps | Mobbin <https://mobbin.com/browse/web/apps>`__
+* `Case Study Club – Curated UX Case Study Gallery <https://www.casestudy.club/>`__
+* `Curated web design inspiration catalog <https://www.curated.design/>`__
+* `Daily UI Design Challenge, Inspiration, and Resources <https://www.dailyui.co/>`__
+* `Dark Mode Design 🌘 Handpicked website inspiration <https://www.darkmodedesign.com/>`__
+* `Godly — Astronomically good web design inspiration <https://godly.website/>`__
+* `High Quality UI Design Inspiration Library <https://uibits.co/>`__
+* `Page Collective - landing page design inspiration <https://pagecollective.com/>`__
+* `Screenlane - Web & mobile UI design inspiration <https://screenlane.com/>`__
+* `Search by Muzli <https://search.muz.li/>`__
 
 Mockups
 -------
@@ -505,21 +517,6 @@ Design tools
 * `Zeplin · Deliver on the promise of design <https://zeplin.io/>`__
 * `স্ক্যান হওয়া ২ লাখ ৫০ হাজার ম্যাপ <https://mouzamapbd.xyz/>`__
 
-Design inspiration
-~~~~~~~~~~~~~~~~~~
-
-* `App Store Screenshot Design Inspiration | before.click <https://before.click/>`__
-* `Browse iOS Apps | Mobbin <https://mobbin.com/browse/ios/apps>`__
-* `Browse Web Apps | Mobbin <https://mobbin.com/browse/web/apps>`__
-* `Case Study Club – Curated UX Case Study Gallery <https://www.casestudy.club/>`__
-* `Curated web design inspiration catalog <https://www.curated.design/>`__
-* `Daily UI Design Challenge, Inspiration, and Resources <https://www.dailyui.co/>`__
-* `Dark Mode Design 🌘 Handpicked website inspiration <https://www.darkmodedesign.com/>`__
-* `Godly — Astronomically good web design inspiration <https://godly.website/>`__
-* `High Quality UI Design Inspiration Library <https://uibits.co/>`__
-* `Page Collective - landing page design inspiration <https://pagecollective.com/>`__
-* `Screenlane - Web & mobile UI design inspiration <https://screenlane.com/>`__
-* `Search by Muzli <https://search.muz.li/>`__
 
 Graphics and media
 ~~~~~~~~~~~~~~~~~~
