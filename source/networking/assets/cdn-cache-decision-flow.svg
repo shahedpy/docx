@@ -24,6 +24,8 @@
       .center-small { font: 13px Arial, Helvetica, sans-serif; fill: #e6f6f5; }
       .rule { fill: none; stroke: #7557d9; stroke-width: 2; stroke-opacity: .22; stroke-linecap: round; }
       .dot { fill: #ee9b45; stroke: #ffffff; stroke-width: 4; }
+      /* Keep each node and its complete text block in one coordinate system. */
+      .journey-point { text-anchor: middle; }
       .paper { fill: #ffffff; fill-opacity: .88; stroke: #7557d9; stroke-opacity: .23; stroke-width: 1.5; }
     </style>
   </defs>
@@ -36,21 +38,29 @@
 <path d="M90 300 C150 250 205 245 250 275 C340 325 420 350 490 330 C580 300 650 190 730 220 C820 250 880 325 950 300 C1015 275 1070 240 1110 225" fill="none" stroke="#7557d9" stroke-opacity=".75" stroke-width="4" stroke-dasharray="2 15" stroke-linecap="round"/>
 <g transform="translate(86 300) scale(0.75)"><path d="M-50 22 H48 C69 22 73 -9 51 -15 C47 -41 6 -48 -11 -25 C-39 -37 -62 -14 -50 22Z" fill="#7557d9" opacity=".87"/></g>
 <g transform="translate(1110 225) scale(0.75)"><path d="M-50 22 H48 C69 22 73 -9 51 -15 C47 -41 6 -48 -11 -25 C-39 -37 -62 -14 -50 22Z" fill="#7557d9" opacity=".87"/></g>
-<circle cx="250" cy="275" r="25" fill="#fbf8f2" stroke="#7557d9" stroke-width="5"/>
-<text x="250" y="282" class="micro" text-anchor="middle">1</text>
-<text x="250" y="196" class="label" text-anchor="middle"><tspan x="250" dy="0">User</tspan></text>
-<text x="250" y="227" class="detail" text-anchor="middle"><tspan x="250" dy="0">Requests asset</tspan></text>
-<circle cx="490" cy="330" r="25" fill="#fbf8f2" stroke="#7557d9" stroke-width="5"/>
-<text x="490" y="337" class="micro" text-anchor="middle">2</text>
-<text x="490" y="391" class="label" text-anchor="middle"><tspan x="490" dy="0">Nearest Edge</tspan></text>
-<text x="490" y="420" class="detail" text-anchor="middle"><tspan x="490" dy="0">Mumbai, Singapore,</tspan><tspan x="490" dy="16">Frankfurt, etc. Check cache</tspan><tspan x="490" dy="16">key</tspan></text>
-<circle cx="730" cy="220" r="25" fill="#fbf8f2" stroke="#7557d9" stroke-width="5"/>
-<text x="730" y="227" class="micro" text-anchor="middle">3</text>
-<text x="730" y="141" class="label" text-anchor="middle"><tspan x="730" dy="0">Cache Hit</tspan></text>
-<text x="730" y="172" class="detail" text-anchor="middle"><tspan x="730" dy="0">Return from edge</tspan></text>
-<circle cx="950" cy="300" r="25" fill="#fbf8f2" stroke="#7557d9" stroke-width="5"/>
-<text x="950" y="307" class="micro" text-anchor="middle">4</text>
-<text x="950" y="361" class="label" text-anchor="middle"><tspan x="950" dy="0">Cache Miss</tspan></text>
-<text x="950" y="390" class="detail" text-anchor="middle"><tspan x="950" dy="0">Fetch origin Store if</tspan><tspan x="950" dy="16">cacheable</tspan></text>
+<g class="journey-point journey-point-above" transform="translate(250 275)">
+    <circle cx="0" cy="0" r="25" fill="#fbf8f2" stroke="#7557d9" stroke-width="5"/>
+    <text x="0" y="7" class="micro journey-number" text-anchor="middle">1</text>
+    <text x="0" y="-78" class="label journey-label" text-anchor="middle"><tspan x="0" dy="0">User</tspan></text>
+    <text x="0" y="-48" class="detail journey-detail" text-anchor="middle"><tspan x="0" dy="0">Requests asset</tspan></text>
+  </g>
+<g class="journey-point journey-point-below" transform="translate(490 330)">
+    <circle cx="0" cy="0" r="25" fill="#fbf8f2" stroke="#7557d9" stroke-width="5"/>
+    <text x="0" y="7" class="micro journey-number" text-anchor="middle">2</text>
+    <text x="0" y="61" class="label journey-label" text-anchor="middle"><tspan x="0" dy="0">Nearest Edge</tspan></text>
+    <text x="0" y="91" class="detail journey-detail" text-anchor="middle"><tspan x="0" dy="0">Mumbai, Singapore,</tspan><tspan x="0" dy="16">Frankfurt, etc. Check cache</tspan><tspan x="0" dy="16">key</tspan></text>
+  </g>
+<g class="journey-point journey-point-above" transform="translate(730 220)">
+    <circle cx="0" cy="0" r="25" fill="#fbf8f2" stroke="#7557d9" stroke-width="5"/>
+    <text x="0" y="7" class="micro journey-number" text-anchor="middle">3</text>
+    <text x="0" y="-78" class="label journey-label" text-anchor="middle"><tspan x="0" dy="0">Cache Hit</tspan></text>
+    <text x="0" y="-48" class="detail journey-detail" text-anchor="middle"><tspan x="0" dy="0">Return from edge</tspan></text>
+  </g>
+<g class="journey-point journey-point-below" transform="translate(950 300)">
+    <circle cx="0" cy="0" r="25" fill="#fbf8f2" stroke="#7557d9" stroke-width="5"/>
+    <text x="0" y="7" class="micro journey-number" text-anchor="middle">4</text>
+    <text x="0" y="61" class="label journey-label" text-anchor="middle"><tspan x="0" dy="0">Cache Miss</tspan></text>
+    <text x="0" y="91" class="detail journey-detail" text-anchor="middle"><tspan x="0" dy="0">Fetch origin Store if</tspan><tspan x="0" dy="16">cacheable</tspan></text>
+  </g>
   </g>
 </svg>

@@ -24,6 +24,8 @@
       .center-small { font: 13px Arial, Helvetica, sans-serif; fill: #e6f6f5; }
       .rule { fill: none; stroke: #2e6de0; stroke-width: 2; stroke-opacity: .22; stroke-linecap: round; }
       .dot { fill: #df6c77; stroke: #ffffff; stroke-width: 4; }
+      /* Keep each node and its complete text block in one coordinate system. */
+      .journey-point { text-anchor: middle; }
       .paper { fill: #ffffff; fill-opacity: .88; stroke: #2e6de0; stroke-opacity: .23; stroke-width: 1.5; }
     </style>
   </defs>
@@ -36,13 +38,17 @@
 <path d="M90 300 C180 245 290 250 380 315 C500 390 660 335 780 250 C900 180 1020 210 1110 225" fill="none" stroke="#2e6de0" stroke-opacity=".75" stroke-width="4" stroke-dasharray="2 15" stroke-linecap="round"/>
 <g transform="translate(86 300) scale(0.75)"><path d="M-50 22 H48 C69 22 73 -9 51 -15 C47 -41 6 -48 -11 -25 C-39 -37 -62 -14 -50 22Z" fill="#2e6de0" opacity=".87"/></g>
 <g transform="translate(1110 225) scale(0.75)"><path d="M-50 22 H48 C69 22 73 -9 51 -15 C47 -41 6 -48 -11 -25 C-39 -37 -62 -14 -50 22Z" fill="#2e6de0" opacity=".87"/></g>
-<circle cx="380" cy="315" r="25" fill="#f7f9fd" stroke="#2e6de0" stroke-width="5"/>
-<text x="380" y="322" class="micro" text-anchor="middle">1</text>
-<text x="380" y="236" class="label" text-anchor="middle"><tspan x="380" dy="0">TCP</tspan></text>
-<text x="380" y="267" class="detail" text-anchor="middle"><tspan x="380" dy="0">Sender Split byte stream</tspan></text>
-<circle cx="780" cy="250" r="25" fill="#f7f9fd" stroke="#2e6de0" stroke-width="5"/>
-<text x="780" y="257" class="micro" text-anchor="middle">2</text>
-<text x="780" y="311" class="label" text-anchor="middle"><tspan x="780" dy="0">IP</tspan></text>
-<text x="780" y="340" class="detail" text-anchor="middle"><tspan x="780" dy="0">Networks route packets lost</tspan><tspan x="780" dy="16">segment is resent</tspan></text>
+<g class="journey-point journey-point-above" transform="translate(380 315)">
+    <circle cx="0" cy="0" r="25" fill="#f7f9fd" stroke="#2e6de0" stroke-width="5"/>
+    <text x="0" y="7" class="micro journey-number" text-anchor="middle">1</text>
+    <text x="0" y="-78" class="label journey-label" text-anchor="middle"><tspan x="0" dy="0">TCP</tspan></text>
+    <text x="0" y="-48" class="detail journey-detail" text-anchor="middle"><tspan x="0" dy="0">Sender Split byte stream</tspan></text>
+  </g>
+<g class="journey-point journey-point-below" transform="translate(780 250)">
+    <circle cx="0" cy="0" r="25" fill="#f7f9fd" stroke="#2e6de0" stroke-width="5"/>
+    <text x="0" y="7" class="micro journey-number" text-anchor="middle">2</text>
+    <text x="0" y="61" class="label journey-label" text-anchor="middle"><tspan x="0" dy="0">IP</tspan></text>
+    <text x="0" y="91" class="detail journey-detail" text-anchor="middle"><tspan x="0" dy="0">Networks route packets lost</tspan><tspan x="0" dy="16">segment is resent</tspan></text>
+  </g>
   </g>
 </svg>
