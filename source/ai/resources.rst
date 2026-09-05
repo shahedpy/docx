@@ -28,11 +28,13 @@ General AI tools
 * `Brancher.ai <https://www.brancher.ai/>`__
 * `Builder.io: Design to Shipped. Faster. <https://www.builder.io/>`__
 * `Captions | Your AI-powered creative studio <https://www.captions.ai/>`__
+* `ChatGPT <https://chatgpt.com/>`__
 * `Cody - Business AI Employee Trained on Your Knowledge Base <https://meetcody.ai/>`__
 * `Collov AI | The Future of Interior Design With AI <https://collov.ai/>`__
 * `Cover Letter AI - Leverage AI to help you excel in your career <https://coverletter-ai.com/>`__
 * `Create stunning visuals in seconds with AI. <https://clipdrop.co/>`__
 * `DALL·E 2 <https://openai.com/dall-e-2>`__
+* `DeepL Translator <https://www.deepl.com/en>`__
 * `Durable AI Website Builder and Small Business Software <https://durable.co/>`__
 * `Empower Students to Do Their Best, Original Work | Turnitin <https://www.turnitin.com/>`__
 * `File Converter - FreeConvert.com <https://www.freeconvert.com/>`__

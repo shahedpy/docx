@@ -19,6 +19,7 @@ Developer utilities
 
 * `AppsGeyser: Free App Maker | Create an App Without Code <https://appsgeyser.com/>`__
 * `Code to go <https://codetogo.io/>`__
+* `ExplainShell <https://explainshell.com/>`__ - Explain the parts of a shell command.
 * `Free PHP Projects & Ideas with Source Codes for Students | mayurik <https://mayurik.com/>`__
 * `invoice-generator · GitHub Topics <https://github.com/topics/invoice-generator?l=python>`__
 * `Locofy.ai - ship your products 5-10x faster — with low code <https://www.locofy.ai/>`__
@@ -52,7 +53,20 @@ Image and media tools
 * `Media.io - Online Free Video Editor, Converter, Compressor <https://www.media.io/>`__
 * `Online photo effects, online text effect, frame effect <https://en.ephoto360.com/>`__
 * `Online Video Editor | Video Creator | InVideo <https://invideo.io/>`__
+* `TinyPNG <https://tinypng.com/>`__ - Compress PNG and JPEG images.
 * `Zamzar - video converter, audio converter, image converter, eBook converter <https://www.zamzar.com/>`__
+
+Security and privacy checks
+---------------------------
+
+* `Have I Been Pwned? <https://haveibeenpwned.com/>`__ - Check whether an email address appears in known data breaches.
+* `10 Minute Mail <https://10minutemail.com/>`__ - Create a temporary email address for short-lived sign-ups.
+* `VirusTotal <https://www.virustotal.com/gui/home/upload>`__ - Scan files, URLs, domains, and IP addresses with multiple security engines.
+
+.. warning::
+
+   Do not submit passwords, private keys, confidential documents, or other
+   sensitive data to public scanning and disposable-email services.
 
 Website analysis and testing
 ----------------------------
@@ -66,6 +80,7 @@ Website analysis and testing
 * `How to Download a Website for Offline Viewing - DYNO Mapper <https://dynomapper.com/blog/inventory-content/how-to-download-a-website-for-offline-viewing>`__
 * `Merlin | One-click access to ChatGPT /GPT-4 on all Websites <https://merlin.foyer.work/>`__
 * `Most Reliable App & Cross Browser Testing Platform | BrowserStack <https://www.browserstack.com/>`__
+* `Downdetector <https://downdetector.com/>`__ - Check reports of outages and service disruptions.
 * `PDF Tools for Documents and Web Pages - PrintFriendly <https://www.printfriendly.com/>`__
 * `PentestGPT - Autonomous Penetration Testing <https://pentestgpt.com/>`__
 * `Responsively App - A web developer's browser <https://responsively.app/>`__
@@ -85,7 +100,15 @@ Productivity tools
 ------------------
 
 * `Edit Pad - Online Text Editor & Wordpad (Notepad) for Notes <https://www.editpad.org/>`__
+* `Notion <https://www.notion.com/>`__ - Organize notes, documents, databases, and team workspaces.
 * `Text To Handwriting Converter - Create Assignments Now <https://texttohandwriting.com/>`__
+* `Trello <https://trello.com/>`__ - Manage work with boards, lists, and cards.
+
+Network and file tools
+----------------------
+
+* `Fast.com <https://fast.com/>`__ - Quickly measure the apparent download speed of an internet connection.
+* `Smallpdf <https://smallpdf.com/>`__ - Convert, compress, merge, and edit PDF files online.
 
 General web utilities
 ---------------------
@@ -143,6 +166,7 @@ General web utilities
 * `PDF to JPG online converter - Convert PDF to JPG for FREE <https://pdf2jpg.net/>`__
 * `practical-tutorials/project-based-learning: Curated list of project-based tutorials <https://github.com/practical-tutorials/project-based-learning>`__
 * `Product Demo | CleverTap <https://clevertap.com/ppc/live-product-demo>`__
+* `JustPaste.it <https://justpaste.it/>`__ - Publish and share text or other pasted content.
 * `Raybo.org <https://raybo.org/>`__
 * `Rezi <https://rezi.one/>`__
 * `SAVEE <https://savee.it/>`__
@@ -156,6 +180,13 @@ General web utilities
 * `Virtual x86 <https://copy.sh/v86>`__
 * `Vysor <https://www.vysor.io/>`__
 * `White screen | Online Tool <https://www.whitescreen.online/>`__
+* `Wolfram|Alpha <https://www.wolframalpha.com/>`__ - Compute answers and explore mathematical and factual queries.
 * `zawad2221/E-prescription: Electronic Prescription Web Application <https://github.com/zawad2221/E-prescription>`__
 * `ZilSoft Prescription <https://zilsoft.net/dental/ps.php>`__
 * `ZType – Typing Game - Type to Shoot <https://zty.pe/>`__
+
+Web discovery and archives
+--------------------------
+
+* `Internet Archive <https://archive.org/>`__ - Access archived web pages, books, media, and public digital collections.
+* `SimilarSites <https://similarsites.com/>`__ - Discover websites related to a given site.
