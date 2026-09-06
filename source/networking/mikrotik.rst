@@ -32,6 +32,17 @@ every model uses the same port layout or default address.
 Change the administrator password before exposing the management interface to
 an untrusted network. Prefer management through a trusted LAN or VPN.
 
+Console History and Screen
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+From an interactive RouterOS console, clear the command history with:
+
+.. code-block:: bash
+
+   /console clear-history
+
+Clear the visible console screen with ``Ctrl + L``.
+
 Configuration Backups
 ---------------------
 
@@ -108,6 +119,11 @@ Review interfaces, addresses, routes, leases, and firewall rules:
    /ip dhcp-client print
    /ip dhcp-server lease print
    /ip firewall filter print
+
+Inspect the configured NAT rules separately:
+
+.. code-block:: bash
+
    /ip firewall nat print
 
 Test connectivity from the router, then from a LAN client:
