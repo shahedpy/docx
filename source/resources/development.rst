@@ -109,6 +109,7 @@ General programming
 * `mapcn - Beautiful maps made simple <https://www.mapcn.dev/>`__
 * `Mockoops <https://mockoops.mohitya.dev/>`__
 * `Modulor <https://modulor.design/>`__
+* `Mr Digitals Code Editor <https://mrdigitals.com/code-editor/>`__ - A browser-based editor for writing and previewing HTML, CSS, and JavaScript with live output.
 * `Museum of Websites – Kapwing <https://www.kapwing.com/museum-of-websites>`__
 * `n8n Community - Connect, Learn, and Share Automation Insights - n8n <https://community.n8n.io/>`__
 * `Nanosoft | Leading Software Development Company in Bangladesh <http://www.nanoit.biz/>`__
