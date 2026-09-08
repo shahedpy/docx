@@ -96,6 +96,7 @@ General programming
 * `Iconoir | Free Icons <https://iconoir.com/>`__
 * `Introduction <https://flatpickr.js.org/>`__
 * `Kaggle: Your Machine Learning and Data Science Community <https://www.kaggle.com/>`__
+* `Kexsio - Live Web Components and Animation Examples <https://kexsio.com/>`__
 * `Learn To Code The Fast And Easy Way | Codemy.com <https://codemy.com/>`__
 * `Learn to Hack <https://www.hacksplaining.com/>`__
 * `Learn where you code - SideGuide <https://courses.sideguide.dev/>`__
@@ -118,6 +119,7 @@ General programming
 * `npmx - Package Browser for the npm Registry <https://npmx.dev/>`__
 * `Open Port Check Tool - Test Port Forwarding on Your Router <https://www.yougetsignal.com/tools/open-ports>`__
 * `Open Weaver - Build your ideas with Open Source - learn, experiment and showcase <https://community.openweaver.com/>`__
+* `Overleaf, Online LaTeX Editor <https://www.overleaf.com/>`__
 * `Our e-books – CodeWithCurious <https://codewithcurious.com/our-ebooks>`__
 * `PageSpeed Insights <https://pagespeed.web.dev/>`__
 * `paperdraw.dev <https://paperdraw.dev/>`__

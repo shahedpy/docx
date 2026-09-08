@@ -34,6 +34,7 @@ Design Inspiration
 * `Case Study Club – Curated UX Case Study Gallery <https://www.casestudy.club/>`__
 * `Curated web design inspiration catalog <https://www.curated.design/>`__
 * `Daily UI Design Challenge, Inspiration, and Resources <https://www.dailyui.co/>`__
+* `Design Spells · Design details that feel like magic <https://designspells.com/>`__
 * `Dark Mode Design 🌘 Handpicked website inspiration <https://www.darkmodedesign.com/>`__
 * `Godly — Astronomically good web design inspiration <https://godly.website/>`__
 * `High Quality UI Design Inspiration Library <https://uibits.co/>`__
