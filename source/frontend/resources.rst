@@ -187,6 +187,9 @@ Design Tools
   prototyping, design-system, and developer-handoff platform.
 * `MockFlow <https://mockflow.com/>`_ - Wireframing, whiteboarding, and
   interface-flow tools for early product design.
+* `M3E Canvas <https://lnkiai.github.io/m3e-canvas/>`_ - Browser-based Material
+  3 Expressive screen editor for sketching interfaces, connecting screen
+  flows, and exporting prompts for AI coding tools.
 * `Canva <https://www.canva.com/>`_
 * `Figma <https://www.figma.com/>`_
 * `Website Prompts <https://websiteprompts.ai/>`_ - Example prompts and
