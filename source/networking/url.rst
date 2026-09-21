@@ -1,5 +1,5 @@
-It Starts With a URL
-====================
+URLs: Scheme, host, path, and query
+===================================
 
 A URL (Uniform Resource Locator) tells the browser what to request and where to request it from.
 
@@ -41,8 +41,8 @@ Key point
 Browsers do not talk to domain names directly on the network layer.
 They resolve domains to IP addresses first.
 
-Types Of Domain Name
---------------------
+Top-level domains
+-----------------
 - .com - Commercial
 - .net - Network
 - .edu - Educational

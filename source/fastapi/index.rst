@@ -1,5 +1,8 @@
-FastAPI
-=======
+Build and verify a FastAPI inventory API
+========================================
+
+.. meta::
+   :description: Build, run, verify, and prepare a small FastAPI inventory API for production.
 
 .. figure:: assets/fastapi-topic-map.svg
    :alt: Run a FastAPI Application showing Virtual environment, Dependencies, Environment, Uvicorn, Request path
@@ -7,8 +10,15 @@ FastAPI
    :width: 100%
    :class: topic-infographic
 
-   Reload is a development convenience; production should use an appropriate managed server
-   configuration.
+Reload is a development convenience; production should use an appropriate managed server
+configuration.
+
+Goal: Build a working API, run it locally, and verify its generated
+documentation.
+
+Audience: Python developers who understand basic HTTP.
+
+Time: 15-20 minutes.
 
 Overview
 --------
@@ -157,6 +167,12 @@ Expected behavior:
 - Valid requests return JSON matching the declared response model.
 - Invalid data, such as a non-positive price, returns ``422``.
 - An unknown item ID returns ``404``.
+
+Expected response for the first request:
+
+.. code-block:: json
+
+   {"message": "Inventory API"}
 
 Organize a Larger Application
 -----------------------------

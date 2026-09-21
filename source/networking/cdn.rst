@@ -1,4 +1,4 @@
-CDNs: Why the Internet Feels Fast
+CDNs: Caching content at the edge
 =================================
 
 A CDN (Content Delivery Network) is a distributed network of edge servers that cache and serve content close to users.

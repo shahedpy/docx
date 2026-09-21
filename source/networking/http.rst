@@ -1,5 +1,5 @@
-HTTP: The Language of the Web
-=============================
+HTTP: Requests, responses, and status codes
+===========================================
 
 HTTP is the application-layer protocol used by browsers and servers to exchange resources.
 
