@@ -17,17 +17,23 @@ is allowed to access after identity is known.
 Core Concepts
 -------------
 
+.. _authentication-authentication:
+
 Authentication
 ~~~~~~~~~~~~~~
 
 Authentication confirms identity, usually through a password, token, passkey,
 single sign-on provider, or another credential.
 
+.. _authentication-authorization:
+
 Authorization
 ~~~~~~~~~~~~~
 
 Authorization decides what an authenticated user can do. It is commonly based
 on roles, permissions, ownership, organization membership, or policy rules.
+
+.. _authentication-jwt:
 
 JWT
 ~~~
@@ -38,6 +44,8 @@ claims between systems, often for stateless authentication.
 JWTs should be signed, validated on every request, and kept short-lived when
 used for sensitive access.
 
+.. _authentication-oauth:
+
 OAuth
 ~~~~~
 
@@ -46,6 +54,8 @@ account or identity provider.
 
 OAuth is commonly used for "sign in with" flows and third-party integrations,
 but the application still needs to verify scopes and permissions.
+
+.. _authentication-session:
 
 Session
 ~~~~~~~

@@ -10,6 +10,8 @@ SQL
    Constraints protect valid data; indexes accelerate access; transactions protect multi-step
    changes.
 
+.. _sql-keys:
+
 Keys
 ----
 
@@ -328,6 +330,8 @@ Verification
 - Run ``EXPLAIN`` and inspect scanned rows, join order, and index usage before
   applying a query to production data.
 
+.. _sql-indexes:
+
 Indexes
 -------
 
@@ -341,6 +345,8 @@ for selected columns.
 
 Indexes improve read performance, but they add storage cost and make writes a
 little slower because the index must also be updated.
+
+.. _sql-views:
 
 Views
 -----
@@ -370,6 +376,8 @@ Query Optimization Checklist
 - Break very complex reporting queries into smaller steps or materialized
   views when the database and workload justify it.
 
+.. _sql-transaction:
+
 Transaction
 -----------
 
@@ -391,6 +399,8 @@ A transaction groups database operations so they either all succeed or all fail.
 
 If one step fails, the transaction can be rolled back so the database does not
 keep partial changes.
+
+.. _sql-acid:
 
 ACID
 ----

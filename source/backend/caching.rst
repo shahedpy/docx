@@ -12,6 +12,8 @@ Caching
 Caching stores data that is expensive or slow to compute so future requests can
 return faster.
 
+.. _backend-cache:
+
 Cache
 -----
 
@@ -25,6 +27,8 @@ Good cache candidates include:
 - Expensive database query results.
 - Computed dashboards and reports.
 - Session or rate limit metadata.
+
+.. _backend-cache-invalidation:
 
 Cache Invalidation
 ------------------
@@ -56,6 +60,8 @@ Choose an expiration and invalidation strategy that matches the freshness
 requirements of the feature. Protect against stampedes when many requests can
 miss the same key at once.
 
+.. _backend-redis:
+
 Redis
 -----
 
@@ -65,6 +71,8 @@ leaderboards, counters, and distributed locks.
 Redis is popular because reads and writes are fast, data structures are useful,
 and expiration can be built into each key.
 
+.. _backend-ttl:
+
 TTL
 ---
 
@@ -73,6 +81,8 @@ expires.
 
 Short TTLs reduce stale data but increase recomputation. Long TTLs reduce load
 but can serve outdated data for longer.
+
+.. _backend-cache-miss:
 
 Cache Miss
 ----------

@@ -12,6 +12,8 @@ Architecture Patterns
 Architecture patterns help teams decide how application code is organized, how
 services communicate, and how failures are contained.
 
+.. _architecture-microservices:
+
 Microservices
 -------------
 
@@ -29,6 +31,8 @@ service discovery, observability, deployment, and data-ownership work. Use
 microservices when independent boundaries provide a clear benefit; do not
 split a system into services only because the system is growing.
 
+.. _architecture-monolith:
+
 Monolith
 --------
 
@@ -38,6 +42,8 @@ unit.
 Monoliths are often easier to build, test, and operate at the beginning of a
 product. They become painful when boundaries are unclear, deployments are slow,
 or unrelated teams block each other.
+
+.. _architecture-feature-flag:
 
 Feature Flag
 ------------
@@ -52,6 +58,8 @@ Feature flags support:
 - Hiding incomplete work in production.
 
 Remove old flags after rollout so they do not become permanent complexity.
+
+.. _architecture-circuit-breaker:
 
 Circuit Breaker
 ---------------
@@ -74,6 +82,7 @@ Circuit breakers reduce pressure on an unhealthy dependency and help prevent
 cascading failures. They should be combined with timeouts, bounded retries,
 fallbacks, and useful metrics.
 
+.. _architecture-idempotency:
 .. _backend-idempotency:
 
 Idempotency

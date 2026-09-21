@@ -12,6 +12,8 @@ Event-Driven Systems
 Event-driven systems communicate through events, queues, and background
 workers instead of doing every task directly inside the request path.
 
+.. _event-driven-queue:
+
 Queue
 -----
 
@@ -33,6 +35,8 @@ Examples:
 - Charging invoices.
 - Generating reports.
 
+.. _event-driven-pub-sub:
+
 Pub/Sub
 -------
 
@@ -41,6 +45,8 @@ messages from the topics they care about.
 
 Unlike a simple queue, pub/sub is often used when one event should notify many
 independent consumers.
+
+.. _event-driven-event:
 
 Event
 -----
@@ -57,6 +63,8 @@ Examples:
 Events should describe facts that already happened, not commands asking
 something to happen.
 
+.. _event-driven-worker:
+
 Worker
 ------
 
@@ -71,6 +79,8 @@ fulfillment, image processing, and other work that does not need to complete
 before the initial response. They improve decoupling and burst handling, but
 they also introduce eventual consistency and operational concerns such as
 duplicate delivery and poison messages.
+
+.. _event-driven-cron-job:
 
 Cron Job
 --------

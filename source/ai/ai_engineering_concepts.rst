@@ -7,6 +7,8 @@ software practices.
 This page covers core language-model concepts that are useful when designing,
 building, debugging, or evaluating AI applications.
 
+.. _ai-large-language-model:
+
 Large Language Model
 --------------------
 
@@ -18,6 +20,8 @@ structured data extraction.
 The model is the language-processing engine, not the complete application.
 Production AI systems often combine an LLM with instructions, retrieval,
 tools, validation, permissions, and application code.
+
+.. _ai-tokens:
 
 Tokens
 ------
@@ -34,6 +38,8 @@ Token count matters because it affects:
 
 One word is not always one token. For example, a short word may be one token,
 while a long or uncommon word may be split into multiple tokens.
+
+.. _ai-embedding:
 
 Embedding
 ---------
@@ -69,6 +75,8 @@ Common vector database use cases include:
 - Similarity matching across text, images, or documents
 - Deduplication
 
+.. _ai-rag:
+
 RAG
 ---
 
@@ -101,6 +109,8 @@ support tools, policy assistants, and applications that need up-to-date answers.
 Common data sources include PDFs, documents, FAQs, SQL or NoSQL databases,
 websites, knowledge bases, APIs, internal tools, chat history, and user data.
 
+.. _ai-fine-tuning-prompt-engineering:
+
 Fine-Tuning vs Prompt Engineering
 ---------------------------------
 
@@ -128,6 +138,8 @@ Use fine-tuning when:
 - The model must consistently follow a specific style or format.
 - Prompting alone cannot reliably produce the desired behavior.
 
+.. _ai-context-window:
+
 Context Window
 --------------
 
@@ -148,6 +160,8 @@ When designing an AI application, account for every item that consumes context:
 
 Older or less relevant information may need to be summarized, removed, or
 retrieved again when the context window fills up.
+
+.. _ai-hallucinations:
 
 Hallucinations
 --------------
@@ -173,6 +187,8 @@ Reduce hallucinations by:
 - Verifying important facts with reliable external sources or tools.
 - Allowing the model to say when it does not know.
 
+.. _ai-mcp:
+
 MCP
 ---
 
@@ -194,6 +210,8 @@ MCP is useful for real-time data lookups, enterprise data access, tool use,
 workflow automation, and agent applications that need controlled access to
 external systems.
 
+.. _ai-reusable-skills:
+
 Reusable AI Skills
 ------------------
 
@@ -213,6 +231,8 @@ learned automatically by the model, and it is not a universal AI protocol.
 MCP and skills solve different problems. MCP standardizes access to external
 tools and data, while a skill describes how an agent should perform a type of
 work. A skill may use one or more MCP tools.
+
+.. _ai-agents:
 
 AI Agents
 ---------

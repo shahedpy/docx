@@ -9,6 +9,8 @@ Vector Database
 
    Metadata keeps every similarity result connected to its original source.
 
+.. _ai-vector-database:
+
 What Is a Vector Database?
 --------------------------
 

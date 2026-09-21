@@ -9,6 +9,8 @@ API Fundamentals and Integration
 
    REST uses resource URLs and HTTP methods to express the requested operation.
 
+.. _api-what-is-an-api:
+
 What Is an API?
 ---------------
 
@@ -88,6 +90,8 @@ Interface.
 A REST API lets two computer systems talk over the internet using HTTP. It is
 used to request, create, update, or delete data on a server in a structured
 way.
+
+.. _api-how-rest-works:
 
 How REST Works
 --------------
@@ -179,6 +183,8 @@ XML-RPC
 A remote procedure call protocol that uses XML for payload formatting and is
 typically transported over HTTP.
 
+.. _api-graphql:
+
 GraphQL
 ~~~~~~~
 
@@ -191,10 +197,14 @@ gRPC
 Uses Protocol Buffers and HTTP/2 for efficient service-to-service
 communication.
 
+.. _api-websocket:
+
 WebSocket APIs
 ~~~~~~~~~~~~~~
 
 Keep a persistent two-way connection open for real-time communication.
+
+.. _api-webhooks:
 
 Webhooks
 ~~~~~~~~

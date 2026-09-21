@@ -50,6 +50,8 @@ Useful system designs balance several goals:
 - **Efficiency** — use compute, storage, network, and operational resources
   responsibly.
 
+.. _system-design-horizontal-scaling:
+
 Horizontal Scaling
 ------------------
 
@@ -60,6 +62,8 @@ machines.
 Horizontal scaling works best when services are stateless or when shared state
 is stored outside the application process.
 
+.. _system-design-vertical-scaling:
+
 Vertical Scaling
 ----------------
 
@@ -68,6 +72,8 @@ disk speed, or network capacity.
 
 Vertical scaling is simple to start with, but every machine has a practical
 limit. It can also create a larger single point of failure.
+
+.. _system-design-replication:
 
 Replication
 -----------
@@ -84,6 +90,8 @@ Common goals:
 Replication introduces consistency tradeoffs because replicas may lag behind
 the primary data source.
 
+.. _system-design-sharding:
+
 Sharding
 --------
 
@@ -95,6 +103,8 @@ spreads data evenly.
 
 Good sharding requires avoiding hot shards, planning cross-shard queries, and
 knowing how data will be rebalanced later.
+
+.. _system-design-rate-limiting:
 
 Rate Limiting
 -------------

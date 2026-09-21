@@ -13,6 +13,8 @@ Development Workflow Concepts
 Modern development workflows combine automation, packaging, deployment, and
 release discipline.
 
+.. _development-workflow-ci-cd:
+
 CI/CD
 -----
 
@@ -38,6 +40,8 @@ Docker packages applications and dependencies into portable containers.
 Containers make local development, CI, staging, and production more consistent.
 See :doc:`docker` for the dedicated Docker guide.
 
+.. _development-workflow-kubernetes:
+
 Kubernetes
 ----------
 
@@ -54,6 +58,8 @@ Core objects:
 - **ConfigMap and Secret** - Provide configuration and sensitive values.
 - **Ingress** - Routes external HTTP traffic into the cluster.
 
+.. _development-workflow-git-rebase:
+
 Git Rebase
 ----------
 
@@ -62,6 +68,8 @@ Git rebase moves or combines commits to create a cleaner project history.
 It is useful for updating a feature branch on top of the latest main branch or
 cleaning local commits before review. Avoid rebasing shared branches unless the
 team expects it.
+
+.. _development-workflow-semantic-versioning:
 
 Semantic Versioning
 -------------------
