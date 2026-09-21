@@ -33,13 +33,18 @@ html_show_sourcelink = False
 # Theme options
 html_theme_options = {
     'navigation_depth': 3,
-    'collapse_navigation': False,
+    'collapse_navigation': True,
     'sticky_navigation': True,
     'includehidden': True,
-    'titles_only': False,
+    'titles_only': True,
     'prev_next_buttons_location': 'both',
 }
 
 # GitHub Pages configuration
 html_baseurl = 'https://docx.shahedpy.me/'
 html_extra_path = ['_static/.nojekyll']
+
+# External checking is opt-in; keep ordinary builds deterministic and offline.
+linkcheck_timeout = 10
+linkcheck_retries = 1
+linkcheck_workers = 10

@@ -1,16 +1,32 @@
 #!/usr/bin/env bash
 set -euo pipefail
+cd "$(dirname "$0")"
 
 case "${1:-}" in
   validate)
+    mkdir -p build
+    output=$(mktemp -d build/.html-strict.XXXXXX)
+    trap 'rm -rf -- "$output"' EXIT
     if [[ -x "venv/bin/python" ]]; then
-      venv/bin/python -m sphinx -b html -W --keep-going -E source build/html-strict
+      venv/bin/python -m sphinx -b html -n -W --keep-going -E source "$output"
+      venv/bin/python scripts/validate_docs.py "$output"
     else
-      "${SPHINXBUILD:-sphinx-build}" -b html -W --keep-going -E source build/html-strict
+      "${SPHINXBUILD:-sphinx-build}" -b html -n -W --keep-going -E source "$output"
+      "${PYTHON:-python3}" scripts/validate_docs.py "$output"
+    fi
+    rm -rf -- build/html-strict
+    mv -- "$output" build/html-strict
+    echo "Validated site: build/html-strict/"
+    ;;
+  linkcheck)
+    if [[ -x "venv/bin/python" ]]; then
+      venv/bin/python -m sphinx -b linkcheck source build/linkcheck
+    else
+      "${SPHINXBUILD:-sphinx-build}" -b linkcheck source build/linkcheck
     fi
     ;;
   *)
-    echo "Usage: $0 validate" >&2
+    echo "Usage: $0 {validate|linkcheck}" >&2
     exit 2
     ;;
 esac

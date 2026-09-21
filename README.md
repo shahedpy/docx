@@ -56,7 +56,19 @@ Run the complete local validation:
 ./dev.sh validate
 ```
 
-The generated site is written to `build/html/`.
+`make html` writes to `build/html/`. Strict validation uses a fresh build,
+checks local HTML links and anchors plus SVG metadata, and writes the verified
+site to `build/html-strict/`. This prevents removed pages from surviving in the
+validation output.
+
+Check external links separately when network access is available:
+
+```bash
+./dev.sh linkcheck
+```
+
+Review `build/linkcheck/output.txt`; authentication, bot blocking, rate limits,
+and temporary outages need investigation before removing a saved reference.
 
 ## Add or reorganize content
 
