@@ -30,7 +30,7 @@ Roadmap
 10. MongoDB
 11. Redis
 12. ORMs
-13. REST
+13. Resource modeling
 14. GraphQL
 15. Authentication & Authorization
 16. JWT
@@ -82,7 +82,6 @@ Use this track when the goal is backend API development with Python:
    django/index
    api
    third_party_api_examples
-   query_filters
    rest_api_design_patterns
    shipping_checklist
    interview_questions
@@ -95,4 +94,4 @@ Related Guides
 - :doc:`Authentication <../authentication/index>`
 - :doc:`Django <django/index>`
 - :doc:`FastAPI <../fastapi/index>`
-- :doc:`Django Query Filters <query_filters>`
+- :doc:`Django Query Filters <django/query_filters>`

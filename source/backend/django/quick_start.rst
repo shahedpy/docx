@@ -1,3 +1,5 @@
+.. _django-quick-start:
+
 Django Quick Start
 ==================
 
@@ -9,23 +11,125 @@ Django Quick Start
 
    Run framework checks and migrations before treating the development server as ready.
 
-Overview
---------
 
-Django is a high-level Python web framework focused on rapid development,
-clean architecture, and secure defaults.
+Create a local Django project, register an application, initialize its
+database, and verify the development server. These examples use Django 5.2
+and Python 3.10 or newer; use a supported Python release compatible with your
+project's pinned Django version.
 
+Create the Environment
+----------------------
 
-Quick Start
------------
+On macOS or Linux:
 
 .. code-block:: bash
 
-    mkdir PROJECT_NAME
-    cd PROJECT_NAME
-    python3 -m venv venv
-    source venv/bin/activate
-    pip install --upgrade pip
-    pip install django
-    django-admin startproject CONFIG .
-    python manage.py runserver
+   mkdir myproject
+   cd myproject
+   python3 -m venv .venv
+   source .venv/bin/activate
+
+On Windows Command Prompt, activate the environment with:
+
+.. code-block:: bat
+
+   .venv\Scripts\activate.bat
+
+Install Django and create the project and application:
+
+.. code-block:: bash
+
+   python -m pip install --upgrade pip
+   python -m pip install "Django>=5.2,<5.3"
+   django-admin startproject config .
+   python manage.py startapp core
+
+Add ``"core.apps.CoreConfig"`` to ``INSTALLED_APPS`` in ``config/settings.py``.
+A project holds site configuration; an app groups a reusable feature.
+
+Initialize the Database
+------------------------
+
+The generated settings use SQLite for local development. Apply the built-in
+migrations and create an admin account before starting the server:
+
+.. code-block:: bash
+
+   python manage.py migrate
+   python manage.py createsuperuser
+   python manage.py check
+   python manage.py runserver
+
+Visit ``http://127.0.0.1:8000/`` and ``http://127.0.0.1:8000/admin/``. The
+built-in server is for development. Stop it with ``Ctrl+C``.
+
+After adding or changing an installed app's models, run
+``python manage.py makemigrations`` and ``python manage.py migrate``. For
+reusable timestamp fields, see :doc:`model_base`.
+
+Route URLs to Views
+-------------------
+
+In ``core/views.py``:
+
+.. code-block:: python
+
+   from django.http import HttpResponse
+   from django.views import View
+
+
+   def home(request):
+       return HttpResponse("Hello from Django")
+
+
+   class HomeView(View):
+       def get(self, request):
+           return HttpResponse("Hello from a class-based view")
+
+In ``core/urls.py``, connect both view styles:
+
+.. code-block:: python
+
+   from django.urls import path
+
+   from . import views
+
+   urlpatterns = [
+       path("", views.home, name="home"),
+       path("class-view/", views.HomeView.as_view(), name="class-home"),
+   ]
+
+Include the app routes from ``config/urls.py`` while retaining admin routes:
+
+.. code-block:: python
+
+   from django.contrib import admin
+   from django.urls import include, path
+
+   urlpatterns = [
+       path("admin/", admin.site.urls),
+       path("", include("core.urls")),
+   ]
+
+The same ``include()`` pattern can mount another app under a prefix, such as
+``path("blog/", include("blog.urls"))`` when that app exists.
+
+Template Filters
+----------------
+
+Use ``default_if_none`` for a fallback only when a value is ``None`` and
+``truncatechars`` to limit displayed text:
+
+.. code-block:: django
+
+   {{ profile.bio|default_if_none:"No biography"|truncatechars:80 }}
+
+Verification and Next Steps
+---------------------------
+
+- Check that both example routes return the expected text.
+- Run :doc:`commands/index` for migrations, tests, and other project tasks.
+- Use :doc:`admin` for model registration and admin customization.
+- See :doc:`roadmap/index` for the learning sequence and :doc:`index` for
+  Django features and related guides.
+- `Django tutorial <https://docs.djangoproject.com/en/5.2/intro/tutorial01/>`__

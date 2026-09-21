@@ -1,13 +1,6 @@
-Following Standard
-==================
+:orphan:
 
-.. figure:: assets/following-standard-topic-map.svg
-   :alt: Singular Domain Naming in Django showing Application, Model, Database rows, Consistency
-   :align: center
-   :width: 100%
-   :class: topic-infographic
+Django Model and Application Naming
+===================================
 
-   Consistent singular names reduce ambiguity between a type, an instance, and a collection.
-
-- Don’t use plural name for app name
-- Don’t use plural name for model
+This URL is retained for existing bookmarks. See :ref:`django-model-naming`.
