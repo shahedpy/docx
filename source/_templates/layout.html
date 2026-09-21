@@ -1,0 +1,49 @@
+{% extends "!layout.html" %}
+
+{% block extrahead %}
+  {{ super() }}
+  <meta property="og:title" content="{{ title|striptags|e }} — {{ project|e }}" />
+  <meta property="og:description" content="Practical technical guides for learning, building, and operating software systems." />
+  <meta property="og:type" content="article" />
+{% endblock %}
+
+{% block extrabody %}
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  {{ super() }}
+{% endblock %}
+
+{% block mobile_nav %}
+  <button
+    type="button"
+    class="mobile-nav-toggle"
+    data-toggle="wy-nav-top"
+    aria-label="Open navigation"
+    aria-expanded="false"
+  >
+    <span class="fa fa-bars" aria-hidden="true"></span>
+  </button>
+  <a href="{{ pathto(master_doc) }}">{{ project }}</a>
+{% endblock %}
+
+{% block content %}
+  {%- if theme_style_external_links|tobool %}
+  <div class="rst-content style-external-links">
+  {%- else %}
+  <div class="rst-content">
+  {%- endif %}
+    {% include "breadcrumbs.html" %}
+    <div role="main" id="main-content" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+      {%- block document %}
+      <div itemprop="articleBody">
+        {% block body %}{% endblock %}
+      </div>
+      {%- if self.comments()|trim %}
+        <div class="articleComments">
+          {%- block comments %}{% endblock %}
+        </div>
+      {%- endif %}
+      {%- endblock %}
+    </div>
+    {% include "footer.html" %}
+  </div>
+{% endblock %}

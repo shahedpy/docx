@@ -7,7 +7,7 @@
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
 project = 'DOCX'
-copyright = '2025, Shahed Mohammad Hridoy'
+copyright = '2025–2026, Shahed Mohammad Hridoy'
 author = 'Shahed Mohammad Hridoy'
 release = '1.0'
 
@@ -27,8 +27,16 @@ exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store', '**/.DS_Store']
 html_theme = "sphinx_rtd_theme"
 html_static_path = ['_static']
 html_css_files = ['custom.css']
+html_js_files = ['custom.js']
 html_show_sphinx = False
 html_show_sourcelink = False
+html_last_updated_fmt = '%Y-%m-%d'
+html_meta = {
+    'description': (
+        'Practical technical guides for programming, web development, '
+        'infrastructure, data, networking, AI, and developer workflows.'
+    ),
+}
 
 # Theme options
 html_theme_options = {
@@ -38,6 +46,7 @@ html_theme_options = {
     'includehidden': True,
     'titles_only': True,
     'prev_next_buttons_location': 'both',
+    'style_external_links': True,
 }
 
 # GitHub Pages configuration
