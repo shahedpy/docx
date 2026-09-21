@@ -1,5 +1,5 @@
-django admin
-============
+Django Admin Configuration
+==========================
 
 .. figure:: assets/django-admin-topic-map.svg
    :alt: Configure a Django Admin List showing Registered model, Visible data, Find records, Edit efficiently
@@ -9,22 +9,137 @@ django admin
 
    Admin options control what staff can see, search, and edit without building a separate UI.
 
-.. code:: python
 
-   @admin.register(MODEL_NAME)
-   # ImportExportModelAdmin
-   class MODEL_NAMEAdmin(admin.ModelAdmin/ImportExportModelAdmin):
-       list_display = ('field_1', 'field_2')
-       list_filter = ('field_1', 'field_2')
-       search_fields = ('field_1', 'field_2', 'field_3__parent_field')
-       readonly_fields = ('field_1', 'field_2')
-       ordering = ('field_1', 'field_2')
-       list_editable = ('field_1', 'field_2')
-       date_hierarchy = 'created_at'
-       raw_id_fields = ('field_1',)
+Configure record lists, custom forms, and admin audit-log maintenance in
+``admin.py``. The examples assume the named fields exist on your models.
 
-       list_display_links = ('id',)
-       list_editable = ('site',)
+Configure the Record List
+-------------------------
+
+.. code-block:: python
+
+   from django.contrib import admin
+
+   from .models import Item
+
+
+   @admin.register(Item)
+   class ItemAdmin(admin.ModelAdmin):
+       list_display = ("id", "name", "site", "is_active", "created_at")
+       list_display_links = ("id", "name")
+       list_editable = ("site", "is_active")
+       list_filter = ("site", "is_active")
+       search_fields = ("name", "site__name")
+       readonly_fields = ("created_at",)
+       ordering = ("name", "id")
+       date_hierarchy = "created_at"
+       raw_id_fields = ("site",)
+       list_select_related = ("site",)
        list_per_page = 20
        list_max_show_all = 100
-       list_select_related = ('site', 'smart_item')
+
+Editable columns must appear in ``list_display`` and must not also be links
+or read-only fields. ``raw_id_fields`` is useful for large related tables;
+``list_select_related`` avoids a separate query for each displayed relation.
+
+If the project uses ``django-import-export``, import ``ImportExportModelAdmin``
+from ``import_export.admin`` and use it instead of ``admin.ModelAdmin`` as the
+base class. Do not combine class names with a slash.
+
+.. _django-admin-custom-form:
+
+Customize an Admin Form
+-----------------------
+
+.. figure:: assets/admin-form-topic-map.svg
+   :alt: Custom Form Inside Django Admin showing SiteConfig model, SiteAdminForm, Form initialization, SiteAdmin, Admin screen
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Assigning form on ModelAdmin makes the custom validation and field settings active in admin.
+
+
+Use a ``ModelForm`` when the admin needs field or validation customization.
+The model must also permit an empty ``title`` (for example, ``blank=True``);
+changing the form alone does not remove model validation.
+
+.. code-block:: python
+
+   from django import forms
+   from django.contrib import admin
+
+   from .models import SiteConfig
+
+
+   class SiteAdminForm(forms.ModelForm):
+       class Meta:
+           model = SiteConfig
+           fields = "__all__"
+
+       def __init__(self, *args, **kwargs):
+           super().__init__(*args, **kwargs)
+           self.fields["title"].required = False
+
+
+   @admin.register(SiteConfig)
+   class SiteAdmin(admin.ModelAdmin):
+       list_display = ("pk", "name", "title", "short_name", "domain", "is_active")
+       form = SiteAdminForm
+       list_editable = ("name", "short_name", "domain", "is_active")
+       list_display_links = ("pk",)
+
+.. _django-admin-clear-logs:
+
+Delete Django Admin Log Entries
+-------------------------------
+
+.. figure:: assets/clear-logs-topic-map.svg
+   :alt: Delete Django Admin Log Entries showing Open shell, Import LogEntry, Select all logs, Delete, Verify
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   This is destructive: deleting LogEntry rows removes audit history and cannot be undone
+   without a backup.
+
+
+.. warning::
+
+   This permanently removes Django admin audit history from the configured
+   database. Check the active environment and retain a backup or export if
+   that history is required. It does not clear application or system logs.
+
+Open the project shell:
+
+.. code-block:: bash
+
+   python manage.py shell
+
+Inspect the target database and row count before running the deletion:
+
+.. code-block:: python
+
+   from django.contrib.admin.models import LogEntry
+   from django.db import connection
+
+   print(connection.settings_dict["NAME"])
+   print(LogEntry.objects.count())
+
+After verifying the target, delete the entries and confirm the remaining count:
+
+.. code-block:: python
+
+   LogEntry.objects.all().delete()
+   print(LogEntry.objects.count())
+
+Verification
+------------
+
+Run ``python manage.py check``, then open the admin list and edit form using a
+staff account. Verify filtering, permissions, editable columns, and validation.
+
+References
+----------
+
+- `Django ModelAdmin options <https://docs.djangoproject.com/en/5.2/ref/contrib/admin/>`__

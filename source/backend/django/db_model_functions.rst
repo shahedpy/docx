@@ -1,14 +1,6 @@
-django.db.models.functions
-==========================
+:orphan:
 
-.. figure:: assets/django-db-models-functions-topic-map.svg
-   :alt: Database Functions Through Django ORM showing QuerySet, Length expression, ORM compiler, Database, Result
-   :align: center
-   :width: 100%
-   :class: topic-infographic
+Django Database Functions
+=========================
 
-   Database functions avoid loading every row into Python just to compute a query value.
-
-.. code:: py
-
-   from django.db.models.functions import Length
+This URL is retained for existing bookmarks. See :ref:`django-database-functions`.

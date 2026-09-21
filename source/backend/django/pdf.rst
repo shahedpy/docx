@@ -9,7 +9,12 @@ PDF Generation in Django using WeasyPrint
 
    The Content-Disposition header controls whether the browser downloads the generated PDF.
 
-.. code:: python
+Render trusted templates and enforce access to the requested document. Install
+WeasyPrint and its platform dependencies in the application environment. Use a
+base URL so relative stylesheet and image URLs can resolve; verify those URLs
+are accessible to the renderer. Do not render arbitrary untrusted HTML or URLs.
+
+.. code-block:: python
 
    # DJANGO IMPORTS
    from django.contrib.auth.mixins import LoginRequiredMixin
@@ -28,8 +33,8 @@ PDF Generation in Django using WeasyPrint
                'user': request.user,
            }
 
-           html_string = render_to_string(template_name, context)
-           html = HTML(string=html_string)
+           html_string = render_to_string(template_name, context, request=request)
+           html = HTML(string=html_string, base_url=request.build_absolute_uri("/"))
 
            pdf = html.write_pdf()
 

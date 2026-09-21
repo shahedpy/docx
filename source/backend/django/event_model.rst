@@ -10,7 +10,21 @@ Event Model
    SET_NULL preserves an event when optional related context is removed; attendee rows cascade
    with the event.
 
-.. code:: python
+This is a project-specific schema excerpt. It depends on ``AbstractBaseFields``
+(:doc:`model_base`), the related domain models, ``EventManager``,
+``media_upload_path``, and ``PhoneNumberField`` from ``django-phonenumber-field``.
+Import or implement these in the target project before using the example. The
+legacy ``modifiers`` relation is retained for compatibility; migrate existing
+data before removing it. Validate that an event's end time follows its start.
+
+.. code-block:: python
+
+   import uuid
+
+   from django.db import models
+   from django.utils.translation import gettext_lazy as _
+   from phonenumber_field.modelfields import PhoneNumberField
+
 
    class EventStatus(AbstractBaseFields):
      status_code = models.PositiveIntegerField()

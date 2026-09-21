@@ -10,7 +10,7 @@ Implementing Multilanguage Support in a Django Application
    Locale middleware and language selection determine which compiled catalog Django uses.
 
 This guide will help you add multilingual support to your Django project
-using the built-in gettext module.
+using Django's translation utilities and GNU gettext tools.
 
 Example Project Archive
 -----------------------
@@ -34,13 +34,11 @@ Open the ``settings.py`` file and configure the following settings to
 enable language support.
 
 Configure Locale Paths: Set the ``LOCALE_PATHS`` to specify where Django
-will look for translation files. import os
+will look for translation files.
 
 .. code:: python
 
-   LOCALE_PATHS = [
-       os.path.join(BASE_DIR, 'locale'),
-   ]
+   LOCALE_PATHS = [BASE_DIR / 'locale']
 
 Add Supported Languages: Define the languages you want to support in the
 ``LANGUAGES`` setting.
@@ -61,18 +59,24 @@ switching.
 .. code:: python
 
    MIDDLEWARE = [
-       # Other middleware
+       # Keep the rest of the generated middleware in its existing order.
+       'django.middleware.security.SecurityMiddleware',
+       'django.contrib.sessions.middleware.SessionMiddleware',
        'django.middleware.locale.LocaleMiddleware',
-       # Remaining middleware
+       'django.middleware.common.CommonMiddleware',
+       'django.middleware.csrf.CsrfViewMiddleware',
+       'django.contrib.auth.middleware.AuthenticationMiddleware',
+       'django.contrib.messages.middleware.MessageMiddleware',
+       'django.middleware.clickjacking.XFrameOptionsMiddleware',
    ]
 
-Set Language Options: Ensure that the ``USE_I18N`` and ``USE_L10N``
-options are set to ``True``.
+Place ``LocaleMiddleware`` after ``SessionMiddleware`` and before
+``CommonMiddleware``. Enable translation with ``USE_I18N``. ``USE_L10N`` was
+removed in Django 5.0; localized formatting is enabled by default.
 
 .. code:: python
 
    USE_I18N = True
-   USE_L10N = True
 
 Create Locale Directory
 -----------------------
@@ -91,7 +95,7 @@ In your app, create an HTML template that will use translations.
 
 **home.html:**
 
-.. code:: html
+.. code-block:: django
 
    {% load i18n %}
 
@@ -119,8 +123,8 @@ translations.
 Define URLs
 -----------
 
-Configure the URLs of your project to support multilingual patterns
-using i18n_patterns.
+Configure the project URLconf using ``i18n_patterns``. This example assumes
+the application is named ``core``.
 
 **urls.py:**
 
@@ -129,7 +133,7 @@ using i18n_patterns.
    from django.conf.urls.i18n import i18n_patterns
    from django.contrib import admin
    from django.urls import path
-   from <AppName>.views import home
+   from core.views import home
 
    urlpatterns = i18n_patterns(
        path('', home, name='home'),
@@ -163,3 +167,9 @@ directory for each language. Open them and provide the translations.
 
 Now, you should be able to see the content in different languages by
 switching between them in your URLs (e.g., /en/ or /bn/).
+
+References
+----------
+
+- `Django translation and middleware order <https://docs.djangoproject.com/en/5.2/topics/i18n/translation/>`__
+- `Django 5.0 removed settings <https://docs.djangoproject.com/en/5.2/releases/5.0/#features-removed-in-5-0>`__

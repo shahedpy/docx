@@ -1,5 +1,5 @@
-pagination
-==========
+Django Pagination with Preserved Filters
+========================================
 
 .. figure:: assets/pagination-topic-map.svg
    :alt: Server-Side Pagination Controls showing Filtered QuerySet, Paginator, page_obj, Responsive controls, Serial number
@@ -9,9 +9,16 @@ pagination
 
    Keeping non-page query parameters prevents filters from disappearing during navigation.
 
+This Bootstrap 4 template requires Django 5.1 or newer, a paginated ordered
+queryset, ``django.contrib.humanize``, and the request context processor.
+``querystring`` encodes query parameters and preserves repeated filter values.
+The controls assume ``page_obj``, ``is_paginated``, and ``request`` are in the
+context. On older Django versions, build the query string from a copied
+``QueryDict`` in the view or a custom template tag.
+
 Full pagination component:
 
-.. code:: text
+.. code-block:: django
 
    {% load humanize %}
    {% if is_paginated %}
@@ -34,15 +41,18 @@ Full pagination component:
        <!-- Go to Page Form - Center on desktop, full width on mobile -->
        <div class="col-12 col-md-4 mb-2 mb-md-0 text-center">
            <form method="GET" class="page-navigation-form d-inline-flex align-items-center flex-wrap justify-content-center" style="gap: 6px;">
-               {% for k, v in request.GET.items %}
-                   {% if k != 'page' %}
-                       <input type="hidden" name="{{ k }}" value="{{ v }}">
+               {% for key, values in request.GET.lists %}
+                   {% if key != 'page' %}
+                       {% for value in values %}
+                           <input type="hidden" name="{{ key }}" value="{{ value }}">
+                       {% endfor %}
                    {% endif %}
                {% endfor %}
                <label for="page_input" class="mb-0 small">Page</label>
                <input type="number" id="page_input" name="page" min="1" max="{{ page_obj.paginator.num_pages }}" 
                       value="{{ page_obj.number }}" class="form-control form-control-sm page-number-input" style="width: 70px; min-width: 60px;">
                <small class="text-muted">of {{ page_obj.paginator.num_pages|intcomma }}</small>
+               <button type="submit" class="btn btn-sm btn-primary">Go</button>
            </form>
        </div>
        
@@ -51,7 +61,7 @@ Full pagination component:
            <ul class="pagination justify-content-center justify-content-md-end mb-0 flex-wrap">
                {% if page_obj.has_previous %}
                    <li class="page-item">
-                       <a class="page-link" href="?page={{page_obj.previous_page_number}}{% for k, v in request.GET.items %}{% if k != 'page' %}&{{ k }}={{ v }}{% endif %}{% endfor %}">
+                       <a class="page-link" href="{% querystring page=page_obj.previous_page_number %}">
                            <span class="d-none d-sm-inline">Previous</span>
                            <span class="d-sm-none">&laquo;</span>
                        </a>
@@ -68,7 +78,7 @@ Full pagination component:
                <!-- Always show first page -->
                {% if page_obj.paginator.num_pages > 1 %}
                    <li class="page-item {% if page_obj.number == 1 %}active{% endif %}">
-                       <a class="page-link" href="?page=1{% for k, v in request.GET.items %}{% if k != 'page' %}&{{ k }}={{ v }}{% endif %}{% endfor %}">1</a>
+                       <a class="page-link" href="{% querystring page=1 %}">1</a>
                    </li>
                {% endif %}
                
@@ -77,22 +87,17 @@ Full pagination component:
                    <li class="page-item disabled d-none d-sm-inline-block"><span class="page-link">...</span></li>
                {% endif %}
                
-               <!-- Show pages around current page (fewer on mobile) -->
+               <!-- Show up to two neighboring pages on each side -->
                {% for num in page_obj.paginator.page_range %}
                    {% if num != 1 and num != page_obj.paginator.num_pages %}
                        {% if num == page_obj.number %}
                            <li class="page-item active">
-                               <a class="page-link" href="?page={{ num }}{% for k, v in request.GET.items %}{% if k != 'page' %}&{{ k }}={{ v }}{% endif %}{% endfor %}">{{ num|intcomma }}</a>
+                               <a class="page-link" href="{% querystring page=num %}">{{ num|intcomma }}</a>
                            </li>
-                       {% elif num > page_obj.number|add:'-2' and num < page_obj.number|add:'2' %}
-                           <!-- Show 2 pages on each side on desktop -->
-                           <li class="page-item d-none d-sm-inline-block">
-                               <a class="page-link" href="?page={{ num }}{% for k, v in request.GET.items %}{% if k != 'page' %}&{{ k }}={{ v }}{% endif %}{% endfor %}">{{ num|intcomma }}</a>
-                           </li>
-                       {% elif num > page_obj.number|add:'-1' and num < page_obj.number|add:'1' %}
-                           <!-- Show 1 page on each side on mobile -->
-                           <li class="page-item d-sm-none">
-                               <a class="page-link" href="?page={{ num }}{% for k, v in request.GET.items %}{% if k != 'page' %}&{{ k }}={{ v }}{% endif %}{% endfor %}">{{ num|intcomma }}</a>
+                       {% elif num >= page_obj.number|add:'-2' and num <= page_obj.number|add:'2' %}
+                           <!-- Neighbors remain available on mobile. -->
+                           <li class="page-item">
+                               <a class="page-link" href="{% querystring page=num %}">{{ num|intcomma }}</a>
                            </li>
                        {% endif %}
                    {% endif %}
@@ -106,13 +111,13 @@ Full pagination component:
                <!-- Always show last page (if more than 1 page) -->
                {% if page_obj.paginator.num_pages > 1 %}
                    <li class="page-item {% if page_obj.number == page_obj.paginator.num_pages %}active{% endif %}">
-                       <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}{% for k, v in request.GET.items %}{% if k != 'page' %}&{{ k }}={{ v }}{% endif %}{% endfor %}">{{ page_obj.paginator.num_pages|intcomma }}</a>
+                       <a class="page-link" href="{% querystring page=page_obj.paginator.num_pages %}">{{ page_obj.paginator.num_pages|intcomma }}</a>
                    </li>
                {% endif %}
                
                {% if page_obj.has_next %}
                    <li class="page-item">
-                       <a class="page-link" href="?page={{ page_obj.next_page_number }}{% for k, v in request.GET.items %}{% if k != 'page' %}&{{ k }}={{ v }}{% endif %}{% endfor %}">
+                       <a class="page-link" href="{% querystring page=page_obj.next_page_number %}">
                            <span class="d-none d-sm-inline">Next</span>
                            <span class="d-sm-none">&raquo;</span>
                        </a>
@@ -161,3 +166,12 @@ Use this helper when displaying table serial numbers across paginated results.
 
 .. literalinclude:: templates/serial_number_with_pagination.html
    :language: django
+
+Verification
+------------
+
+Test the first, middle, and last page, a one-page result, invalid page numbers,
+and filters containing spaces, ``&``, and repeated keys. Confirm the Go form
+and all links preserve filters. Test with a narrow viewport and keyboard input.
+
+- `Django querystring tag <https://docs.djangoproject.com/en/5.2/ref/templates/builtins/#querystring>`__

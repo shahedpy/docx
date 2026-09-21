@@ -1,5 +1,5 @@
-Grouper
-=======
+Group Attendees in Django Templates
+===================================
 
 .. figure:: assets/grouper-topic-map.svg
    :alt: Group Attendees in a Django Template showing Attendees, regroup, group.grouper, group.list, Profile cards
@@ -9,12 +9,26 @@ Grouper
 
    The template groups presentation data without changing the underlying QuerySet records.
 
-.. code:: html
+``regroup`` groups adjacent values; it does not sort them. Supply an ordered
+queryset from the view so attendees of the same type form one group:
+
+.. code-block:: python
+
+   context["attendees"] = object.event_attendee.select_related(
+       "attendee_type", "citizen"
+   ).order_by("attendee_type_id", "pk")
+
+Here ``object`` is the event loaded by the view. The template assumes the
+project's Bootstrap styles and profile fields are available.
+
+.. code-block:: django
+
+   {% load static %}
 
    <div class="card">
        <div class="card-body">
            <b>Attendees</b>
-           {% regroup object.event_attendee.all by attendee_type as attendee_groups %}
+           {% regroup attendees by attendee_type as attendee_groups %}
            {% for group in attendee_groups %}
            <p><b>{{ group.grouper }}</b></p>
            <div class="row">
