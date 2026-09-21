@@ -1,6 +1,5 @@
-===
-API
-===
+API Fundamentals and Integration
+================================
 
 .. figure:: assets/api-topic-map.svg
    :alt: API Request and Response showing Client, HTTP request, API logic, Data or service, HTTP response
@@ -31,7 +30,7 @@ How it Works
 ------------
 - User makes a request
 - API receives the request
-- Server processed it
+- Server processes it
 - Database is queried
 - Response is sent back
 
@@ -42,7 +41,7 @@ Why APIs Matter
 - Save development time
 - Power modern apps
 
-Almost every app uses API
+Many applications expose or consume APIs.
 
 Core API Concepts at a Glance
 -----------------------------
@@ -114,37 +113,17 @@ Fetching data from a REST API:
    :linenos:
 
    fetch("https://api.example.com/users/1")
-     .then(response => response.json())
-     .then(data => console.log(data));
+     .then(response => {
+       if (!response.ok) throw new Error(`HTTP ${response.status}`);
+       return response.json();
+     })
+     .then(data => console.log(data))
+     .catch(error => console.error(error));
 
 This code fetches user data from an API and logs the response to the console.
 
 
-REST Methods
-~~~~~~~~~~~~
-
-- ``GET``: Retrieve data. Example: Get all users → ``/users``
-- ``POST``: Create new data. Example: Add a new user → ``/users``
-- ``PUT``: Update entire data. Example: Update user → ``/users/1``
-- ``PATCH``: Update partial data. Example: Edit email only → ``/users/1``
-- ``DELETE``: Delete data. Example: Remove user → ``/users/1``
-
-Additional HTTP methods:
-
-- ``HEAD``: Retrieve response headers without the response body.
-- ``OPTIONS``: Discover communication options supported by the server.
-- ``CONNECT``: Establish a tunnel, commonly used through proxies.
-- ``TRACE``: Echo the received request for diagnostics; usually disabled in production.
-
-
-Now You Know
-~~~~~~~~~~~~
-
-REST APIs are the bridge between frontend and backend.
-
-They help applications talk to servers in a clean, efficient, and scalable
-way.
-
+For method semantics and status codes, see :doc:`../networking/http`.
 
 Types of APIs
 -------------
@@ -379,7 +358,9 @@ response, for example, has no response body.
    content_type = response.headers.get("Content-Type", "")
 
    if 200 <= response.status_code < 300:
-       data = response.json() if "application/json" in content_type else None
+       media_type = content_type.partition(";")[0].strip().lower()
+       has_json = media_type == "application/json" or media_type.endswith("+json")
+       data = response.json() if response.content and has_json else None
    else:
        request_id = response.headers.get("X-Request-ID", "not provided")
        raise RuntimeError(
@@ -391,7 +372,8 @@ When troubleshooting, classify the status code first:
 - ``4xx`` usually means the request, credentials, permissions, or selected
   resource needs attention.
 - ``429 Too Many Requests`` means the caller must slow down.
-- ``5xx`` means the provider could not complete an otherwise valid request.
+- ``5xx`` means the server or an upstream dependency failed; it does not
+  prove the request itself was valid.
 
 5. Check Limits and Retry Rules
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -401,7 +383,8 @@ Rate-limit header names such as ``X-RateLimit-Remaining`` are conventions, not
 universal standards, so follow the provider's reference. When a response
 includes ``Retry-After``, use it to decide when to retry.
 
-Retry only transient failures, use exponential backoff with random jitter, cap
+Retry only operations that are safe to repeat (or protected by idempotency),
+and only for transient failures. Use exponential backoff with random jitter, cap
 the number of attempts, and set a timeout for every request. Do not retry
 validation errors or authentication failures without changing the request.
 
@@ -445,273 +428,8 @@ Key Features of APIs
 API Design Best Practices
 -------------------------
 
-Resource-Based Endpoints
-~~~~~~~~~~~~~~~~~~~~~~~~
-
-Prefer resources over action-oriented naming.
-
-Bad:
-
-.. code-block:: text
-     :linenos:
-
-     GET /getUsers
-     POST /createUser
-     GET /getUser/{id}
-     PUT /updateUser/{id}
-     DELETE /deleteUser/{id}
-
-Good:
-
-.. code-block:: text
-     :linenos:
-
-     GET /users
-     POST /users
-     GET /users/{id}
-     PUT /users/{id}
-     DELETE /users/{id}
-
-Use Proper HTTP Methods
-~~~~~~~~~~~~~~~~~~~~~~~
-
-================ =====================================================
-Method           Purpose
-================ =====================================================
-GET              Retrieve data
-POST             Create a new resource
-PUT              Replace or update an existing resource
-PATCH            Partially update an existing resource
-DELETE           Remove a resource
-================ =====================================================
-
-Use Correct Status Codes
-~~~~~~~~~~~~~~~~~~~~~~~~
-
-Do not always return ``200``. Choose a status code that matches the outcome.
-
-========================= ================================================
-Status Code               Meaning
-========================= ================================================
-200 OK                    Request was successful
-201 Created               Resource was created successfully
-204 No Content            Request was successful, no response body
-400 Bad Request           Request is invalid or cannot be processed
-401 Unauthorized          Authentication is required
-403 Forbidden             Authenticated, but not allowed
-404 Not Found             Requested resource does not exist
-500 Internal Server Error Unexpected server-side failure
-========================= ================================================
-
-Consistent Naming and URL Structure
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Use predictable naming for endpoints, parameters, and payloads.
-
-Good:
-
-.. code-block:: text
-     :linenos:
-
-     /users
-     /users/{id}
-     /users/{id}/posts
-     /users/{id}/comments
-
-Bad:
-
-.. code-block:: text
-     :linenos:
-
-     /getUserData
-     /createNewUser
-     /updateUserInfo
-     /deleteUserAccount
-     /fetchCommentsForPost
-
-URL hierarchy should reflect resource relationships.
-
-Filtering and Sorting
-~~~~~~~~~~~~~~~~~~~~~
-
-Use query parameters for filtering and sorting collection endpoints.
-
-.. code-block:: text
-     :linenos:
-
-     GET /cars?color=red
-     GET /cars?sort=-manufacturer,+model
-
-The first example filters cars by color. The second sorts by manufacturer in
-descending order and model in ascending order.
-
-Versioning Strategy
-~~~~~~~~~~~~~~~~~~~
-
-Version APIs from the beginning.
-
-.. list-table::
-     :header-rows: 1
-     :widths: 28 32 20 20
-
-     * - Strategy
-       - Example
-       - Pros
-       - Cons
-     * - URI Versioning
-       - ``/api/v1/products``
-       - Simple and explicit
-       - URL can become noisy over time
-     * - Query Parameter Versioning
-       - ``/api/products?version=1``
-       - Easy to implement
-       - Less common in public APIs
-     * - Header Versioning
-       - ``Accept: application/vnd.company.v1+json``
-       - Clean URLs
-       - Harder to test manually
-     * - Content-Negotiation Versioning
-       - ``Content-Type: application/vnd.company.v2+json``
-       - Flexible for enterprise systems
-       - More complex to implement
-
-Common example:
-
-.. code-block:: text
-     :linenos:
-
-     /api/v1/products
-     /api/v2/products
-
-Pagination
-~~~~~~~~~~
-
-Avoid returning very large result sets in one response.
-
-Offset-based pagination:
-
-.. code-block:: text
-     :linenos:
-
-     GET /products?page=1&limit=20
-
-Cursor-based pagination (preferred for large datasets):
-
-.. code-block:: text
-     :linenos:
-
-     GET /products?cursor=abc123&limit=20
-
-Standard Response Format
-~~~~~~~~~~~~~~~~~~~~~~~~
-
-Keep response structure consistent across success and error cases.
-
-Success example:
-
-.. code-block:: json
-     :linenos:
-
-     {
-         "status": "success",
-         "data": {
-             "id": 1,
-             "name": "Product Name",
-             "price": 19.99
-         },
-         "message": null
-     }
-
-Error example:
-
-.. code-block:: json
-     :linenos:
-
-     {
-         "status": "error",
-         "data": null,
-         "message": "Product not found"
-     }
-
-Authentication and Security
-~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Minimum baseline:
-
-- Use HTTPS to protect data in transit.
-- Support appropriate authentication schemes such as API keys, Basic
-  Authentication, Bearer tokens, OAuth 2.0, OpenID Connect, or HMAC signatures.
-- Use JWT for stateless authentication where appropriate.
-- Use OAuth 2.0 for third-party integrations.
-- Apply rate limiting to prevent abuse.
-- Apply throttling for burst control and quota management.
-- Use access control with roles and permissions.
-- Restrict high-risk APIs with allowlists when appropriate.
-- Protect browser-facing state-changing endpoints from CSRF.
-- Validate and sanitize input to reduce injection and parsing risks.
-
-JWT
-^^^
-
-JSON Web Token is an open standard for sharing security claims between a client
-and a server. A JWT contains encoded JSON claims and is often used for stateless
-authentication.
-
-
-API Caching
-~~~~~~~~~~~
-
-Caching reduces database pressure and improves response times for hot paths.
-
-- Use the cache-aside pattern with Redis or an equivalent cache store.
-- Keep short TTLs for user-specific or frequently changing data.
-- Use longer TTLs for stable reference data and configuration.
-- Invalidate or refresh cache entries when source data changes.
-
-
-Rate Limiting and Retry Logic
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Rate limiting protects your service, while retry logic protects callers.
-
-- Use token bucket or sliding window limits for API traffic.
-- Return ``429 Too Many Requests`` with a ``Retry-After`` header when throttling.
-- Add exponential backoff with jitter for client retries.
-- Use circuit breakers for unstable downstream dependencies.
-
-
-Streaming and Server-Sent Events
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Use streaming when clients need incremental updates instead of polling.
-
-- Use Server-Sent Events (SSE) for one-way server-to-client updates.
-- Use reactive streams when the backend emits data over time.
-- Keep backpressure in mind so slow clients do not overwhelm the service.
-- Prefer streaming for live feeds, AI responses, and dashboard updates.
-
-
-API State Management
-~~~~~~~~~~~~~~~~~~~~
-
-Stateful workflows need protection against duplicates and partial failure.
-
-- Make write operations idempotent where possible.
-- Use idempotency keys for payment, order, and webhook endpoints.
-- Use the saga pattern for multi-step distributed workflows.
-- Store enough state to resume or compensate after a failure.
-
-
-API Monitoring
-~~~~~~~~~~~~~~
-
-If you cannot measure an API, you cannot operate it reliably.
-
-- Track latency, error rate, and request throughput.
-- Expose metrics with Micrometer or a similar instrumentation library.
-- Scrape metrics into Prometheus and visualize them in Grafana.
-- Add distributed tracing with OpenTelemetry and Jaeger when requests cross services.
-
+See :doc:`rest_api_design_patterns` for resource naming, methods, status codes,
+versioning, pagination, response formats, security, and operational patterns.
 
 API Tools and Frameworks
 ------------------------

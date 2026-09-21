@@ -37,10 +37,11 @@ Best Practices:
 * Nest resources logically (``/users/{id}/posts``).
 * Let HTTP methods act as the verbs.
 
-2. Version Your API from Day One
---------------------------------
+2. Plan API Compatibility and Versioning
+----------------------------------------
 
-Start versioning immediately to avoid breaking existing clients later.
+Define compatibility and deprecation rules before clients depend on the API.
+Choose a versioning mechanism when incompatible changes need to coexist.
 
 Example:
 
@@ -76,8 +77,10 @@ Each HTTP method has a specific purpose.
 
 Guidelines:
 
-* GET must never modify server state.
-* POST should return ``201 Created`` when successful.
+* GET must be safe: it must not request a state-changing action. Incidental
+  logging and metrics are compatible with safe methods.
+* Return ``201 Created`` when POST creates a resource; other operations may
+  use ``200``, ``202``, or ``204`` as appropriate.
 * PATCH updates partial fields.
 * PUT replaces the full resource.
 
@@ -134,7 +137,8 @@ Best Practices:
 6. Design for Idempotency
 -------------------------
 
-An idempotent request produces the same result whether executed once or multiple times.
+Idempotency means repeating a request has the same intended server-side
+effect as making it once; response codes and bodies can differ.
 
 Naturally Idempotent Methods:
 
@@ -142,7 +146,7 @@ Naturally Idempotent Methods:
 * PUT
 * DELETE
 
-Non-Idempotent Methods:
+Methods without a general idempotency guarantee:
 
 * POST
 * PATCH
@@ -156,7 +160,7 @@ Best Practices:
 For the detailed payment flow, storage fields, and concurrency safeguards, see
 :ref:`backend-idempotency`.
 
-7. Rate Limiting Is Not Optional
+7. Set Appropriate Rate Limits
 --------------------------------
 
 Protect public APIs from abuse and excessive traffic.
@@ -199,8 +203,9 @@ Guidelines:
 * Use ``201 Created`` after successful resource creation.
 * Use ``204 No Content`` after successful deletion when no body is returned.
 * Use ``401`` for missing or invalid authentication.
-* Use ``403`` when authentication succeeds but access is denied.
-* Use ``422`` for validation failures.
+* Use ``403`` when the server refuses access; this does not always imply
+  successful authentication.
+* Use ``400`` or ``422`` for validation failures according to the API contract.
 
 9. Authentication vs Authorization
 ----------------------------------
@@ -262,10 +267,11 @@ Protect data in transit and limit access to sensitive operations.
 * Rate-limit public and high-cost endpoints.
 * Avoid returning secrets or unnecessary internal fields in responses.
 
-12. Wrap Responses in an Envelope
----------------------------------
+12. Choose a Consistent Response Shape
+--------------------------------------
 
-Use a consistent outer response structure across the API.
+An envelope is one useful convention when metadata must accompany data; it is
+not a REST requirement. Follow the client contract and omit a body for ``204``.
 
 Example:
 
@@ -303,8 +309,8 @@ reading its implementation. Include:
 OpenAPI/Swagger specifications can generate interactive documentation,
 client libraries, and contract tests from the same API description.
 
-Summary
--------
+Related Operational Patterns
+----------------------------
 
 Follow these principles to build APIs that are:
 
@@ -316,3 +322,146 @@ Follow these principles to build APIs that are:
 * Easy to maintain
 
 Well-designed APIs reduce integration friction and provide a better developer experience for everyone.
+
+Filtering and Sorting
+---------------------
+
+Use query parameters for filtering and sorting collection endpoints.
+
+.. code-block:: text
+     :linenos:
+
+     GET /cars?color=red
+     GET /cars?sort=-manufacturer,model
+
+These example conventions filter cars by color and sort by manufacturer
+descending, then model ascending. Document your API's own sort syntax.
+
+Versioning Strategy
+-------------------
+
+Use one documented versioning scheme consistently.
+
+.. list-table::
+     :header-rows: 1
+     :widths: 28 32 20 20
+
+     * - Strategy
+       - Example
+       - Pros
+       - Cons
+     * - URI Versioning
+       - ``/api/v1/products``
+       - Simple and explicit
+       - URL can become noisy over time
+     * - Query Parameter Versioning
+       - ``/api/products?version=1``
+       - Easy to implement
+       - Less common in public APIs
+     * - Header Versioning
+       - ``X-API-Version: 1``
+       - Clean URLs
+       - Harder to test manually
+     * - Content-Negotiation Versioning
+       - ``Accept: application/vnd.company.v2+json``
+       - Flexible for enterprise systems
+       - More complex to implement
+
+Common example:
+
+.. code-block:: text
+     :linenos:
+
+     /api/v1/products
+     /api/v2/products
+
+Pagination Request Examples
+---------------------------
+
+Avoid returning very large result sets in one response.
+
+Offset-based pagination:
+
+.. code-block:: text
+     :linenos:
+
+     GET /products?page=1&limit=20
+
+Cursor-based pagination (preferred for large datasets):
+
+.. code-block:: text
+     :linenos:
+
+     GET /products?cursor=abc123&limit=20
+
+Success and Error Envelope Examples
+-----------------------------------
+
+Keep response structure consistent across success and error cases.
+
+Success example:
+
+.. code-block:: json
+     :linenos:
+
+     {
+         "status": "success",
+         "data": {
+             "id": 1,
+             "name": "Product Name",
+             "price": 19.99
+         },
+         "message": null
+     }
+
+Error example:
+
+.. code-block:: json
+     :linenos:
+
+     {
+         "status": "error",
+         "data": null,
+         "message": "Product not found"
+     }
+
+Streaming and Server-Sent Events
+--------------------------------
+
+Use streaming when clients need incremental updates instead of polling.
+
+- Use Server-Sent Events (SSE) for one-way server-to-client updates.
+- Use reactive streams when the backend emits data over time.
+- Keep backpressure in mind so slow clients do not overwhelm the service.
+- Prefer streaming for live feeds, AI responses, and dashboard updates.
+
+API State Management
+--------------------
+
+Stateful workflows need protection against duplicates and partial failure.
+
+- Make write operations idempotent where possible.
+- Use idempotency keys for payment, order, and webhook endpoints.
+- Use the saga pattern for multi-step distributed workflows.
+- Store enough state to resume or compensate after a failure.
+
+API Monitoring
+--------------
+
+If you cannot measure an API, you cannot operate it reliably.
+
+- Track latency, error rate, and request throughput.
+- Expose metrics with Micrometer or a similar instrumentation library.
+- Scrape metrics into Prometheus and visualize them in Grafana.
+- Add distributed tracing with OpenTelemetry and Jaeger when requests cross services.
+
+Related Guides
+--------------
+
+- :doc:`API fundamentals and reading a contract <api>`
+- :doc:`HTTP methods and status codes <../networking/http>`
+- :doc:`Authentication, tokens, OAuth, and authorization <../authentication/index>`
+- :doc:`Caching and invalidation <caching>`
+- :doc:`Rate limiting <system_design>`
+- :ref:`backend-idempotency`
+- `HTTP semantics <https://www.rfc-editor.org/rfc/rfc9110.html>`__

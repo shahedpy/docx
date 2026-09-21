@@ -35,7 +35,8 @@ changes.
 Common approaches:
 
 - **TTL-based expiration** lets data expire automatically after a set time.
-- **Write-through invalidation** updates or deletes cache entries during writes.
+- **Write-through caching** updates the cache as part of a write;
+  **write invalidation** instead deletes affected entries so reads reload them.
 - **Event-based invalidation** clears cache entries after a domain event.
 - **Versioned keys** create new keys when the data shape or source version
   changes.
@@ -78,13 +79,5 @@ Cache Miss
 
 A cache miss happens when requested data is not found in the cache.
 
-Typical flow:
-
-1. Application checks the cache.
-2. Cache miss occurs.
-3. Application loads data from the source of truth.
-4. Application stores the result in cache.
-5. Response is returned to the caller.
-
-The matching successful case is a cache hit, where the cache has the data and
-the source of truth does not need to be queried.
+See the cache-aside flow above for miss handling. The matching successful case
+is a cache hit, where cached data can satisfy the request.

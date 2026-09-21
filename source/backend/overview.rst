@@ -1,5 +1,5 @@
-⚡ Backend Development
-======================
+Backend Technologies and Framework Selection
+============================================
 
 .. figure:: assets/backend-development-topic-map.svg
    :alt: Backend Application Stack showing Framework, API services, Data, Runtime
@@ -9,22 +9,15 @@
 
    The layers cooperate to turn an incoming request into a durable, observable result.
 
-   Server-side programming, databases, APIs, and infrastructure for web
-   applications
+Server-side programming, databases, APIs, and infrastructure for web
+applications.
 
-📋 Table of Contents
---------------------
+.. contents:: On this page
+   :local:
+   :depth: 2
 
-- `Web Frameworks <#-web-frameworks>`__
-- `Databases <#️-databases>`__
-- `APIs & Services <#-apis--services>`__
-- `Server Technologies <#️-server-technologies>`__
-- `Development Topics <#-development-topics>`__
-- `Best Practices <#-best-practices>`__
-- `Framework Choice <#framework-choice>`__
-
-🚀 Web Frameworks
------------------
+Web Frameworks
+--------------
 
 Python Frameworks
 ~~~~~~~~~~~~~~~~~
@@ -36,7 +29,7 @@ Python Frameworks
   - User authentication and authorization
   - Admin interface and content management
 
-- `Django REST Framework <drf/>`__ - Powerful toolkit for building Web
+- :doc:`Django REST framework <django/rest_framework/index>` - Powerful toolkit for building Web
   APIs
 
   - Serialization and validation
@@ -46,25 +39,29 @@ Python Frameworks
 Other Frameworks
 ~~~~~~~~~~~~~~~~
 
-- `FastAPI <fastapi/>`__ - Modern Python web framework for building APIs
+- :doc:`FastAPI <../fastapi/index>` - Modern Python web framework for building APIs
 
   - High performance and type hints
   - Automatic API documentation
   - Async support
 
-🗄️ Databases
-------------
+Databases
+---------
 
-`PostgreSQL <postgres/>`__
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+PostgreSQL
+~~~~~~~~~~
+
+See :doc:`../postgres/index` for operations and backups.
 
 - Advanced relational database system
 - Complex queries and optimization
 - JSON support and advanced features
 - Performance tuning and administration
 
-`SQL <sql/>`__
-~~~~~~~~~~~~~~
+SQL
+~~~
+
+See :doc:`../sql/index` for queries and constraints.
 
 - Structured Query Language fundamentals
 - Database design and normalization
@@ -96,11 +93,13 @@ CRUD Operations
 Create, Read, Update, Delete - fundamental database interactions for
 data management.
 
-🔌 APIs & Services
-------------------
+APIs and Services
+-----------------
 
-`API Development <api/>`__
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+API Development
+~~~~~~~~~~~~~~~
+
+See :doc:`api` for the API reference.
 
 - RESTful API design principles
 - JSON data interchange
@@ -134,8 +133,8 @@ SOAP (Simple Object Access Protocol)
 - Enterprise integration patterns
 - WS-\* standards compliance
 
-🖥️ Server Technologies
-----------------------
+Server Technologies
+-------------------
 
 Web Servers
 ~~~~~~~~~~~
@@ -208,8 +207,8 @@ PHP Frameworks
 - Strong typing and performance
 - Cross-platform compatibility
 
-🔧 Development Topics
----------------------
+Development Topics
+------------------
 
 Authentication & Authorization
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -295,8 +294,8 @@ CI/CD Pipelines
 - **Jenkins** - Build and deployment automation
 - Quality gates and deployments
 
-📏 Best Practices
------------------
+Best Practices
+--------------
 
 Code Quality
 ~~~~~~~~~~~~
@@ -403,16 +402,12 @@ There is no universal "best" framework.
 The right choice depends on your language, project requirements, and team.
 
 
-🔗 Related Sections
--------------------
+Related Sections
+----------------
 
-- `Frontend Development <../frontend/>`__ - Client-side development
-- `DevOps <../devops/>`__ - Infrastructure and deployment
-- `Computer Science <../computer-science/>`__ - Fundamental algorithms
+- :doc:`Frontend Development <../frontend/index>` - Client-side development
+- :doc:`DevOps <../devops/index>` - Infrastructure and deployment
+- :doc:`Data Structures and Algorithms <../dsa/index>` - Fundamental algorithms
   and concepts
-- `Cybersecurity <../cybersecurity/>`__ - Security practices and
+- :doc:`Authentication and Authorization <../authentication/index>` - Security practices and
   protocols
-
---------------
-
-*Build robust, scalable, and secure server-side applications.*
