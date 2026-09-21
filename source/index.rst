@@ -1,93 +1,95 @@
 DOCX
 ====
 
-.. figure:: assets/docx-topic-map.svg
-   :alt: Personal Knowledge Capture Loop showing Capture, Consolidate, Verify, Publish and retrieve
-   :align: center
-   :width: 100%
-   :class: topic-infographic
+Find the right guide
+--------------------
 
-   Using the documentation reveals gaps that feed the next capture and improvement cycle.
+DOCX is a practical technical knowledge base for learning, building, and
+operating software systems.
 
-DOCX is a technical knowledge base for programming, web development,
-infrastructure, data, and practical engineering workflows.
+Start with a task, search by a concept or error message, or browse a technical
+area below. Each section landing page explains where to go next.
 
-Use this page as the main map. Choose a broad topic area, then use its section
-landing page to find a focused guide.
+.. container:: start-here
 
-Core Learning
--------------
+   * :doc:`Learn the foundations <programming/index>` - Build a durable base in
+     programming, data structures, and networking.
+   * :doc:`Build an application <backend/index>` - Work through frontend, backend,
+     APIs, authentication, and framework guides.
+   * :doc:`Work with data <sql/index>` - Learn SQL, PostgreSQL, querying, and data
+     operations.
+   * :doc:`Deploy and operate systems <devops/index>` - Find Linux, Docker,
+     networking, and production operations guidance.
+   * :doc:`Build with AI <ai/index>` - Explore AI engineering concepts, tools, and
+     practical workflows.
+   * :doc:`Practice with projects <ideas/index>` - Choose a project sized for your
+     current skills and goals.
+
+Learn
+-----
 
 .. toctree::
-   :maxdepth: 2
-   :caption: Core Learning
+   :maxdepth: 1
 
    programming/index
    dsa/index
+   networking/index
 
-Application Development
------------------------
+Build applications
+------------------
 
 .. toctree::
-   :maxdepth: 2
-   :caption: Application Development
+   :maxdepth: 1
 
    frontend/index
    backend/index
    fastapi/index
    authentication/index
 
-Data
-----
+Work with data
+--------------
 
 .. toctree::
-   :maxdepth: 2
-   :caption: Data
+   :maxdepth: 1
 
    sql/index
    postgres/index
 
-Infrastructure
---------------
+Deploy and operate
+------------------
 
 .. toctree::
-   :maxdepth: 2
-   :caption: Infrastructure
+   :maxdepth: 1
 
-   networking/index
    devops/index
 
-AI And Practice
----------------
+Build with AI
+-------------
 
 .. toctree::
-   :maxdepth: 2
-   :caption: AI And Practice
+   :maxdepth: 1
 
    ai/index
-   ideas/index
 
-Tools
------
+Practice with projects
+----------------------
 
 .. toctree::
-   :maxdepth: 2
-   :caption: Tools
+   :maxdepth: 1
+
+   ideas/index
+
+Workflows and resources
+-----------------------
+
+.. toctree::
+   :maxdepth: 1
 
    git/index
    tools/index
    resources/index
 
-Project Goals
--------------
+.. toctree::
+   :hidden:
 
-- Maintain accurate and practical technical guidance
-- Keep content organized and easy to navigate
-- Support learners from foundational to intermediate levels
-- Provide a consistent documentation pattern across domains
-- Keep canonical content under ``source/``
-
-Release
--------
-
-Current release: **1.0**
+   about
