@@ -1,4 +1,4 @@
-57 Engineering Concepts Every Developer Should Know
+Engineering Concepts Every Developer Should Know
 ===================================================
 
 .. figure:: assets/57-engineering-concepts-every-developer-should-know-topic-map.svg
