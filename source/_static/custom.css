@@ -125,28 +125,54 @@
     text-decoration: underline;
 }
 
-/* Keep information-dense topic diagrams readable on narrow screens. */
+/* Keep topic diagrams legible without forcing the article to overflow. */
 a.topic-infographic {
     display: block;
-    max-width: 1100px;
-    overflow-x: auto;
-    padding-bottom: 0.4rem;
+    position: relative;
+    max-width: 100%;
     margin-left: auto;
     margin-right: auto;
 }
 
+a.topic-infographic::after {
+    content: "Open full size";
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    padding: 0.3rem 0.55rem;
+    border: 1px solid rgba(15, 23, 42, 0.18);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.94);
+    color: #334155;
+    font-size: 0.75rem;
+    font-weight: 650;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1);
+}
+
+.document .figure img {
+    max-width: 100%;
+    height: auto;
+}
+
 a.topic-infographic > img {
     width: 100% !important;
-    min-width: 960px;
-    max-width: 1100px;
+    max-width: 100%;
     height: auto;
+}
+
+.topic-infographic + .caption {
+    max-width: 52rem;
+    margin: 0.65rem auto 1.6rem;
+    color: #475569;
+    font-size: 0.92rem;
+    text-align: center;
 }
 
 /* Reader-first homepage entry points. */
 .start-here {
     margin: 1.5rem 0 2.25rem;
 }
-.start-here ul {
+.rst-content .start-here ul {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.8rem 1rem;
@@ -154,7 +180,10 @@ a.topic-infographic > img {
     margin: 0;
     padding: 0;
 }
-.start-here li {
+.rst-content .start-here li::marker {
+    content: "";
+}
+.rst-content .start-here li {
     min-height: 5.25rem;
     padding: 1rem 1.1rem;
     border: 1px solid #d9e2ec;
@@ -162,13 +191,13 @@ a.topic-infographic > img {
     border-radius: 0.35rem;
     background: #f8fafc;
 }
-.start-here li a {
+.rst-content .start-here li a {
     display: block;
     margin-bottom: 0.35rem;
     font-size: 1.05rem;
     font-weight: 700;
 }
-.start-here li p {
+.rst-content .start-here li p {
     margin: 0;
 }
 
@@ -237,6 +266,53 @@ a.topic-infographic > img {
     padding: 0.8rem 1rem;
     border-left: 4px solid #2563eb;
     background: #eff6ff;
+}
+
+/* Optional local outline for long reference pages. */
+.page-content-grid {
+    min-width: 0;
+}
+.page-outline {
+    display: none;
+}
+.page-outline-title {
+    margin: 0 0 0.7rem;
+    color: #0f172a;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+.page-outline ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.page-outline li {
+    margin: 0 0 0.55rem;
+    line-height: 1.3;
+}
+.page-outline a {
+    color: #475569;
+    font-size: 0.86rem;
+}
+
+@media screen and (min-width: 1180px) {
+    .page-content-grid:has(.page-outline:not([hidden])) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 12.5rem;
+        gap: 2.5rem;
+        align-items: start;
+    }
+    .page-outline:not([hidden]) {
+        display: block;
+        position: sticky;
+        top: 1.6rem;
+        max-height: calc(100vh - 3.2rem);
+        overflow-y: auto;
+        padding-left: 1rem;
+        border-left: 1px solid #dbe4ee;
+    }
 }
 #search-results li {
     margin-bottom: 1.5rem;

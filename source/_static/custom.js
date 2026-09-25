@@ -119,18 +119,19 @@
 
   function enhanceSearchResults() {
     var results = document.getElementById("search-results");
-    if (!results || results.dataset.enhanced) {
+    if (!results) {
       return;
     }
 
     var query = new URLSearchParams(window.location.search).get("q") || "";
     var list = results.querySelector("ul");
-    if (!list) {
+    var items = list && list.querySelectorAll(":scope > li");
+    if (!list || !items.length) {
       var main = document.querySelector('[role="main"]');
       var empty = main && Array.from(main.querySelectorAll("p")).find(function (paragraph) {
         return /search did not match/i.test(paragraph.textContent);
       });
-      if (empty) {
+      if (empty && !main.querySelector(".search-suggestions")) {
         empty.textContent = "No results for \"" + query +
           "\". Try a shorter phrase, a tool name, or a command or error message.";
         var suggestions = document.createElement("p");
@@ -140,13 +141,12 @@
           "<a href=\"search.html?q=PostgreSQL\">PostgreSQL</a> · " +
           "<a href=\"search.html?q=HTTP\">HTTP</a>";
         empty.insertAdjacentElement("afterend", suggestions);
-        results.dataset.enhanced = "true";
       }
       return;
     }
 
     var seen = new Set();
-    list.querySelectorAll(":scope > li").forEach(function (item) {
+    items.forEach(function (item) {
       var link = item.querySelector("a");
       if (!link) {
         return;
@@ -158,23 +158,66 @@
         return;
       }
       seen.add(key);
+      if (item.dataset.searchEnhanced) {
+        return;
+      }
+      item.dataset.searchEnhanced = "true";
       var path = document.createElement("small");
       path.className = "search-path";
       path.textContent = humanizePath(href);
       link.insertAdjacentElement("afterend", path);
     });
-    results.dataset.enhanced = "true";
   }
 
   function markExternalLinks() {
-    document.querySelectorAll('a[href^="http"]').forEach(function (link) {
-      if (link.hostname !== window.location.hostname) {
+    document.querySelectorAll("a[href]").forEach(function (link) {
+      var url;
+      try {
+        url = new URL(link.href, window.location.href);
+      } catch (error) {
+        return;
+      }
+      if (/^https?:$/.test(url.protocol) && url.hostname !== window.location.hostname) {
         link.classList.add("external-link");
         if (!link.getAttribute("aria-label")) {
           link.setAttribute("aria-label", link.textContent.trim() + " (opens external site)");
         }
+      } else {
+        link.classList.remove("external-link", "external");
+        link.removeAttribute("target");
       }
     });
+  }
+
+  function addPageOutline() {
+    var outline = document.querySelector(".page-outline");
+    var list = outline && outline.querySelector("ol");
+    var article = document.querySelector("#main-content [itemprop='articleBody']");
+    if (!outline || !list || !article) {
+      return;
+    }
+
+    var headings = Array.from(article.querySelectorAll("h2")).map(function (heading) {
+      var section = heading.closest("section[id], .section[id]");
+      return { heading: heading, id: heading.id || (section && section.id) };
+    }).filter(function (entry) {
+      return entry.id && entry.heading.textContent.trim().toLowerCase() !== "contents";
+    });
+    if (headings.length < 3) {
+      return;
+    }
+
+    headings.forEach(function (entry) {
+      var item = document.createElement("li");
+      var link = document.createElement("a");
+      var label = entry.heading.cloneNode(true);
+      label.querySelectorAll(".headerlink").forEach(function (anchor) { anchor.remove(); });
+      link.href = "#" + entry.id;
+      link.textContent = label.textContent.trim();
+      item.appendChild(link);
+      list.appendChild(item);
+    });
+    outline.hidden = false;
   }
 
   function initialize() {
@@ -184,6 +227,7 @@
     normalizeSearchQueries();
     markExternalLinks();
     enhanceSearchResults();
+    addPageOutline();
 
     var results = document.getElementById("search-results");
     if (results) {

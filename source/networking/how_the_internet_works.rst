@@ -8,6 +8,7 @@ The process is not magic, it is layered engineering.
    :alt: High-level web request flow from URL entry through DNS, connection setup, HTTP, application processing, and browser rendering
    :align: center
    :width: 100%
+   :class: topic-infographic
 
    How a browser request moves through the main Internet layers before the page is rendered.
 

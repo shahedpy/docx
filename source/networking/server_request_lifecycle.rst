@@ -7,6 +7,7 @@ When a request reaches infrastructure, multiple layers may participate before a 
    :alt: Request path through edge or load balancer, web server, application logic, cache, database, response building, and observability
    :align: center
    :width: 100%
+   :class: topic-infographic
 
    The server-side layers that process a request and produce a response.
 

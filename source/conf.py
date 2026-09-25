@@ -30,7 +30,6 @@ html_css_files = ['custom.css']
 html_js_files = ['custom.js']
 html_show_sphinx = False
 html_show_sourcelink = False
-html_last_updated_fmt = '%Y-%m-%d'
 html_meta = {
     'description': (
         'Practical technical guides for programming, web development, '

@@ -8,6 +8,7 @@ It is connectionless and best-effort, meaning delivery is attempted without a st
    :alt: IP addressing and routing map showing private host addresses, a router with a public address, Internet routing, and destination delivery
    :align: center
    :width: 100%
+   :class: topic-infographic
 
    How IP addresses identify interfaces while routers move packets across networks.
 

@@ -32,17 +32,23 @@
   <div class="rst-content">
   {%- endif %}
     {% include "breadcrumbs.html" %}
-    <div role="main" id="main-content" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
-      {%- block document %}
-      <div itemprop="articleBody">
-        {% block body %}{% endblock %}
-      </div>
-      {%- if self.comments()|trim %}
-        <div class="articleComments">
-          {%- block comments %}{% endblock %}
+    <div class="page-content-grid">
+      <div role="main" id="main-content" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+        {%- block document %}
+        <div itemprop="articleBody">
+          {% block body %}{% endblock %}
         </div>
-      {%- endif %}
-      {%- endblock %}
+        {%- if self.comments()|trim %}
+          <div class="articleComments">
+            {%- block comments %}{% endblock %}
+          </div>
+        {%- endif %}
+        {%- endblock %}
+      </div>
+      <nav class="page-outline" aria-label="On this page" hidden>
+        <p class="page-outline-title">On this page</p>
+        <ol></ol>
+      </nav>
     </div>
     {% include "footer.html" %}
   </div>

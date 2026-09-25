@@ -13,6 +13,7 @@ them requires careful cache-control and privacy rules.
    :alt: User request routes to the nearest CDN edge, returns immediately on cache hit, or fetches and stores content from origin on cache miss
    :align: center
    :width: 100%
+   :class: topic-infographic
 
    How a CDN edge decides between serving cached content and fetching from origin.
 

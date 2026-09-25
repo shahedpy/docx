@@ -7,6 +7,7 @@ After DNS resolution, communication happens over TCP/IP.
    :alt: TCP splits data into ordered segments while IP routes packets across networks before TCP reassembles the stream
    :align: center
    :width: 100%
+   :class: topic-infographic
 
    How TCP reliability and IP routing work together to move data between endpoints.
 

@@ -5,6 +5,7 @@ Quick Reference
    :alt: HTTP method intent map and status code category map for quick API reference
    :align: center
    :width: 100%
+   :class: topic-infographic
 
    A compact map of common HTTP verbs and status code categories.
 

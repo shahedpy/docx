@@ -15,63 +15,49 @@ and application reliability.
 This section provides practical references for building, integrating, and maintaining
 production-oriented backend systems.
 
-Roadmap
--------
+Choose a path
+-------------
 
-1. Terminal Basics
-2. How the Internet Works
-3. HTTP/HTTPS
-4. DNS
-5. SSH
-6. Pick One Language (Node.js, Python, Go, etc.)
-7. REST APIs
-8. SQL Basics
-9. PostgreSQL
-10. MongoDB
-11. Redis
-12. ORMs
-13. Resource modeling
-14. GraphQL
-15. Authentication & Authorization
-16. JWT
-17. Rate Limiting
-18. Git
-19. Docker
-20. CI/CD
-21. Linux Basics
-22. Cloud Basics
-23. Caching
-24. Message Queues
-25. Load Balancing
-26. Microservices
-27. Scalability
+.. container:: start-here
 
-Python Backend API Track
-------------------------
+   * :doc:`Learn the request path <overview>`
+     Understand how frameworks,
+     application logic, data stores, and infrastructure cooperate.
+   * :doc:`Design an API <api>`
+     Work with resources, methods, status codes,
+     authentication, pagination, and errors.
+   * :doc:`Choose an architecture <architecture_patterns>`
+     Compare boundaries,
+     deployment units, failure handling, and consistency trade-offs.
+   * :doc:`Prepare a release <shipping_checklist>`
+     Verify security, data,
+     performance, observability, deployment, and rollback readiness.
 
-Use this track when the goal is backend API development with Python:
+Backend learning path
+---------------------
 
-1. Python fundamentals, functions, OOP, and file handling.
-2. Git and GitHub for version control, branches, and pull requests.
-3. HTML, CSS, and Bootstrap basics for server-rendered pages and admin-facing
-   UI work.
-4. Django fundamentals: project structure, URLs, views, templates, ORM,
-   migrations, forms, authentication, and admin.
-5. Database work with SQLite for local practice, then PostgreSQL or MySQL for
-   production-oriented projects.
-6. A complete Django project with authentication, media/static files, carts or
-   workflow state, and deployment notes.
-7. Docker and cloud deployment basics.
-8. Django REST Framework for serializers, permissions, viewsets, routers,
-   filtering, pagination, JWT, and browsable API workflows.
-9. FastAPI for typed request and response models, dependency injection,
-   middleware, token authentication, and async-ready endpoints.
-10. Portfolio projects that include tests, API documentation, environment
-    variables, logging, and a clear deployment path.
+Follow the stages in order when you are learning. If you are solving a production
+problem, jump directly to the relevant guide.
+
+1. Build foundations with :doc:`programming concepts <../programming/index>`,
+   :doc:`networking <../networking/index>`, and :doc:`Git <../git/index>`.
+2. Learn :doc:`SQL <../sql/index>`, :doc:`PostgreSQL <../postgres/index>`, and
+   how to :doc:`choose a database <database>` from query and consistency needs.
+3. Trace the :doc:`backend request path <overview>` and design a predictable
+   :doc:`API contract <api>`.
+4. Build with :doc:`Django <django/index>` or :doc:`FastAPI <../fastapi/index>`,
+   then apply :doc:`authentication and authorization <../authentication/index>`.
+5. Add :doc:`caching <caching>`, :doc:`event-driven work <event_driven_systems>`,
+   and :doc:`third-party integrations <third_party_api_examples>` only when the
+   system requires them.
+6. Validate the design with :doc:`system design concepts <system_design>` and
+   the :doc:`backend shipping checklist <shipping_checklist>` before deployment.
+
+Browse backend guides
+---------------------
 
 .. toctree::
-   :maxdepth: 2
-   :caption: Backend Foundations
+   :maxdepth: 1
 
    overview
    database

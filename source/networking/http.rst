@@ -7,6 +7,7 @@ HTTP is the application-layer protocol used by browsers and servers to exchange 
    :alt: HTTP client sends method, path, headers, and optional body to a server, then receives status, headers, and body in response
    :align: center
    :width: 100%
+   :class: topic-infographic
 
    The HTTP request-response exchange, with TLS protecting HTTPS traffic in transit.
 

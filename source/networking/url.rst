@@ -7,6 +7,7 @@ A URL (Uniform Resource Locator) tells the browser what to request and where to 
    :alt: URL parts broken into scheme, host, path, and query, followed by browser parsing, DNS lookup, connection setup, and HTTP request
    :align: center
    :width: 100%
+   :class: topic-infographic
 
    How URL parts guide the browser from parsing to the first HTTP request.
 
