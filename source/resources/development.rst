@@ -42,7 +42,6 @@ General programming
 * `BrowserFrame | Wrap screenshots in browser frames <https://browserframe.com/>`__
 * `Build your AI startup in hours using our customizable demo apps <https://anotherwrapper.com/>`__
 * `BuiltWith Technology Lookup <https://builtwith.com/>`__
-* `C Programming Variables and Constants - Trytoprogram <http://www.trytoprogram.com/c-programming/c-programming-variables-and-constants>`__
 * `c++ - Object Oriented Library Management System - Code Review Stack Exchange <https://codereview.stackexchange.com/questions/250850/object-oriented-library-management-system>`__
 * `Cartesian coordinates - Math Insight <https://mathinsight.org/cartesian_coordinates>`__
 * `catgdp.com <https://www.catgdp.com/>`__
@@ -490,7 +489,6 @@ DevOps, hosting, and open source
 * `Debian (Ubuntu is based on Debian) <http://www.debian.org/>`__
 * `Develop and deploy websites and apps in record time | Netlify <https://www.netlify.com/>`__
 * `HostAroma | Domain and SSD Web Hosting in Bangladesh <https://www.hostaroma.com/>`__
-* `How to understand your NGINX server configuration | Blog <https://apiconnections.co/blog/2022-05-31-nginx-super-user-config>`__
 * `Make a Support Request to the Ubuntu Community <https://answers.launchpad.net/ubuntu/+addquestion>`__
 * `Online Log Parser & Viewer with Timeline Graph <https://devutils.lol/tools/log-parser>`__
 * `Software Lab Simulation 21-2: Linux Commands Flashcards | Quizlet <https://quizlet.com/756542578/software-lab-simulation-21-2-linux-commands-flash-cards>`__

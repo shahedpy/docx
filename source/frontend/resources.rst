@@ -596,7 +596,6 @@ Illustrations
 * `2500+ High Quality Illustrations & Animations Pack <https://www.pixeltrue.com/packs>`__
 * `3dicons - Open source 3D icon library <https://3dicons.co/>`__
 * `7,400,000+ free and premium vector icons, illustrations and 3D illustrations <https://www.iconfinder.com/>`__
-* `Animatly | Animated Icons & Illustrations for Web, App, and PowerPoint <https://animatly.io/>`__
 * `Bootstrap Carousel Archives - Coding Yaar <https://codingyaar.com/bootstrap/bootstrap-carousel>`__
 * `Dimensions | Database of Dimensioned Drawings <https://www.dimensions.com/>`__
 * `Download Royalty-Free Vector Illustrations Getillustrations <https://www.getillustrations.com/>`__
