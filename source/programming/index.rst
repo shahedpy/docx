@@ -14,7 +14,7 @@ Programming Fundamentals
    :caption: Programming Languages
 
    fundamentals
+   python
    build_real_projects
    engineering_concepts
    code_quality_warning_signs
-   python

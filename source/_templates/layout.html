@@ -1,5 +1,13 @@
 {% extends "!layout.html" %}
 
+{% block htmltitle %}
+  {# GitHub Pages serves this file for the original missing URL, which may be nested. #}
+  {% if pagename == '404' %}
+  <base href="/" />
+  {% endif %}
+  {{ super() }}
+{% endblock %}
+
 {% block extrahead %}
   {{ super() }}
   <meta property="og:title" content="{{ title|striptags|e }} — {{ project|e }}" />
