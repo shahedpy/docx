@@ -2,119 +2,21 @@
   <title id="title">Configure a Django Admin List</title>
   <desc id="desc">A Django Admin architecture diagram with four configuration areas: Registered Model, Visible Data, Find Records, and Edit Efficiently.</desc>
   <defs>
-    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f0ebff"/>
-      <stop offset="0.58" stop-color="#faf8ff"/>
-      <stop offset="1" stop-color="#fffaf3"/>
-    </linearGradient>
-    <linearGradient id="central-header" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#6750c9"/>
-      <stop offset="1" stop-color="#46328f"/>
-    </linearGradient>
-    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
-      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#3d2b87" flood-opacity=".16"/>
-    </filter>
-    <filter id="small-shadow" x="-20%" y="-20%" width="140%" height="150%">
-      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#3d2b87" flood-opacity=".10"/>
-    </filter>
+    <linearGradient id="surface" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#ECFDF5"/></linearGradient>
+    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#065F46" flood-opacity=".09"/></filter>
+    <marker id="arrow" viewBox="-1 -1 12 12" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#087F5B"/></marker>
     <style>
-      .title { font: 700 34px Arial, Helvetica, sans-serif; fill: #27243a; letter-spacing: .1px; }
-      .subtitle { font: 16px Arial, Helvetica, sans-serif; fill: #605b73; }
-      .label { font: 700 18px Arial, Helvetica, sans-serif; fill: #29263c; }
-      .detail { font: 16px Arial, Helvetica, sans-serif; fill: #4f4a61; }
-      .center { font: 700 25px Arial, Helvetica, sans-serif; fill: #29263c; }
-      .connector { fill: none; stroke: #6f5bd3; stroke-width: 2.5; stroke-opacity: .62; stroke-linecap: round; stroke-linejoin: round; }
-      .card { fill: #ffffff; stroke: #7565ce; stroke-width: 1.5; stroke-opacity: .42; }
-      .anchor { fill: #f28d2f; stroke: #ffffff; stroke-width: 5; }
-      .icon-ring { fill: #fff4e9; stroke: #f28d2f; stroke-width: 1.5; }
-      .icon-stroke { fill: none; stroke: #e77c1f; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-      .code-stroke { fill: none; stroke: #6750c9; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+      text{font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.title{font-size:34px;font-weight:760;fill:#0F172A;letter-spacing:-.5px}.eyebrow{font-size:12px;font-weight:750;letter-spacing:1.7px}.label{font-size:18px;font-weight:720;fill:#172033}.label-sm{font-size:15px;font-weight:720;fill:#172033}.detail{font-size:14px;font-weight:450;fill:#526176}.detail-sm{font-size:12.5px;font-weight:470;fill:#526176}.terminal-note{font-size:12px;font-weight:470;fill:#94A3B8}.event-white{font-size:11px;font-weight:500;fill:#DBEAFE}.micro{font-size:11px;font-weight:760;fill:#065F46;letter-spacing:1px}.num{font-size:12px;font-weight:800;fill:#FFF}.connector{fill:none;stroke:#087F5B;stroke-width:3;stroke-linecap:butt;stroke-linejoin:round;opacity:.82}.connector.dashed{stroke-dasharray:8 8;opacity:.6}.guide{fill:none;stroke:#087F5B;stroke-width:2;opacity:.12}.card{fill:#FFF;stroke:#D8E2EC;stroke-width:1.5;filter:url(#shadow)}.soft{fill:#ECFDF5;stroke:#087F5B;stroke-width:1.5}.subject-icon{fill:currentColor}.subject-icon .i-line{fill:none;stroke:#FFF;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}.subject-icon .i-dot{fill:#FFF}.plain-icon .i-line{stroke:#087F5B}.plain-icon .i-dot{fill:#087F5B}
     </style>
   </defs>
-
-  <rect width="1200" height="675" rx="24" fill="url(#background)"/>
-  <path d="M42 134 H1158" stroke="#7565ce" stroke-opacity=".14"/>
-
-  <text x="600" y="59" class="title" text-anchor="middle">Configure a Django Admin List</text>
-  <text x="600" y="89" class="subtitle" text-anchor="middle">Turn Django model data into a practical, searchable, and editable admin interface</text>
-
-  <!-- Connectors stay behind the concept groups and terminate at their anchors. -->
-  <path d="M440 285 H405 L370 230" class="connector"/>
-  <path d="M760 285 H795 L830 230" class="connector"/>
-  <path d="M440 395 H405 L370 450" class="connector"/>
-  <path d="M760 395 H795 L830 450" class="connector"/>
-
-  <g filter="url(#small-shadow)">
-    <rect x="70" y="155" width="300" height="150" rx="22" class="card"/>
-    <rect x="830" y="155" width="300" height="150" rx="22" class="card"/>
-    <rect x="70" y="375" width="300" height="150" rx="22" class="card"/>
-    <rect x="830" y="375" width="300" height="150" rx="22" class="card"/>
-  </g>
-
-  <circle cx="370" cy="230" r="11" class="anchor"/>
-  <circle cx="830" cy="230" r="11" class="anchor"/>
-  <circle cx="370" cy="450" r="11" class="anchor"/>
-  <circle cx="830" cy="450" r="11" class="anchor"/>
-
-  <!-- Registered Model icon: a model cube. -->
-  <g transform="translate(116 205)" aria-hidden="true">
-    <circle r="30" class="icon-ring"/>
-    <path d="M-15 -7 0 -16 15 -7 0 2Z M-15 -7V10L0 19 15 10V-7 M0 2V19" class="icon-stroke"/>
-  </g>
-  <text x="160" y="211" class="label">Registered Model</text>
-  <text x="106" y="251" class="detail">
-    <tspan x="106" dy="0">Bind the model to a</tspan>
-    <tspan x="106" dy="23">ModelAdmin class.</tspan>
-  </text>
-
-  <!-- Visible Data icon: a compact admin table. -->
-  <g transform="translate(876 205)" aria-hidden="true">
-    <circle r="30" class="icon-ring"/>
-    <rect x="-15" y="-14" width="30" height="28" rx="2" class="icon-stroke"/>
-    <path d="M-15 -5H15 M-15 3H15 M-5 -5V14 M5 -5V14" class="icon-stroke"/>
-  </g>
-  <text x="920" y="211" class="label">Visible Data</text>
-  <text x="866" y="251" class="detail">
-    <tspan x="866" dy="0">Configure list_display, links,</tspan>
-    <tspan x="866" dy="23">ordering, and pagination.</tspan>
-  </text>
-
-  <!-- Find Records icon: a search lens. -->
-  <g transform="translate(116 425)" aria-hidden="true">
-    <circle r="30" class="icon-ring"/>
-    <circle cx="-4" cy="-5" r="10" class="icon-stroke"/>
-    <path d="M4 3 14 13" class="icon-stroke"/>
-  </g>
-  <text x="160" y="431" class="label">Find Records</text>
-  <text x="106" y="471" class="detail">
-    <tspan x="106" dy="0">Use filters, search fields,</tspan>
-    <tspan x="106" dy="23">and date hierarchy.</tspan>
-  </text>
-
-  <!-- Edit Efficiently icon: an editable field. -->
-  <g transform="translate(876 425)" aria-hidden="true">
-    <circle r="30" class="icon-ring"/>
-    <path d="M-14 11H-5L12 -6 3 -15 -14 2Z M3 -15 12 -6 M-14 11 -15 2" class="icon-stroke"/>
-  </g>
-  <text x="920" y="431" class="label">Edit Efficiently</text>
-  <text x="866" y="471" class="detail">
-    <tspan x="866" dy="0">Configure readonly fields,</tspan>
-    <tspan x="866" dy="23">editable fields, raw IDs, and</tspan>
-    <tspan x="866" dy="23">select-related options.</tspan>
-  </text>
-
-  <g filter="url(#shadow)">
-    <rect x="440" y="215" width="320" height="250" rx="28" fill="#ffffff" stroke="#7565ce" stroke-width="2" stroke-opacity=".52"/>
-    <rect x="470" y="245" width="260" height="130" rx="16" fill="#fbfaff" stroke="#d6cef7" stroke-width="1.5"/>
-    <path d="M470 261 Q470 245 486 245 H714 Q730 245 730 261 V274 H470Z" fill="url(#central-header)"/>
-    <circle cx="490" cy="259" r="4" fill="#ffd08b"/>
-    <circle cx="505" cy="259" r="4" fill="#ffffff" fill-opacity=".8"/>
-    <circle cx="520" cy="259" r="4" fill="#8fe0bd"/>
-    <path d="M510 306 525 318 510 330 M541 332 H579" class="code-stroke"/>
-    <path d="M600 302 H687 M600 318 H666 M600 334 H679" stroke="#bcb4d2" stroke-width="5" stroke-linecap="round"/>
-    <rect x="505" y="351" width="205" height="1" fill="#e2dded"/>
-    <circle cx="520" cy="360" r="5" fill="#7565ce"/>
-    <path d="M540 360 H594 M610 360 H658 M674 360 H694" stroke="#c6bfd6" stroke-width="4" stroke-linecap="round"/>
-    <text x="600" y="418" class="center" text-anchor="middle">Django Admin</text>
-  </g>
+  <rect width="1200" height="675" rx="24" fill="url(#surface)"/>
+  <path d="M0 116H1200" stroke="#087F5B" stroke-width="1" opacity=".08"/>
+  <text x="64" y="37" class="eyebrow" fill="#087F5B">DJANGO  /  SYSTEM MAP</text>
+  <text x="64" y="78" class="title" text-anchor="start"><tspan x="64" dy="0">Configure a Django Admin List</tspan></text>
+  <rect x="488" y="273" width="224" height="174" rx="34" fill="#ECFDF5" stroke="#087F5B" stroke-width="2"/><g transform="translate(600 332) scale(1.2)" class="subject-icon" style="color:#087F5B"><circle cx="0" cy="0" r="20"/><circle cx="0" cy="0" r="6" class="i-dot"/></g><text x="600" y="400" class="label-sm" text-anchor="middle"><tspan x="600" dy="0">Configure a Django Admin</tspan><tspan x="600" dy="17">List</tspan></text><!-- Configure a Django Admin List connects to Registered model -->
+<path d="M600 274L600.0 244.0" class="connector" marker-end="url(#arrow)"/><g><rect x="488" y="110" width="224" height="120" rx="18" class="card"/><g transform="translate(523 144) scale(0.6)" class="subject-icon" style="color:#087F5B"><ellipse cx="0" cy="-10" rx="18" ry="7"/><path d="M-18-10v22c0 9 36 9 36 0v-22M-18 1c0 9 36 9 36 0" class="i-line"/></g><text x="552" y="148" class="label-sm" text-anchor="start"><tspan x="552" dy="0">Registered model</tspan></text><text x="600" y="194" class="detail-sm" text-anchor="middle"><tspan x="600" dy="0">Connect the model to</tspan><tspan x="600" dy="15">ModelAdmin</tspan></text></g><!-- Configure a Django Admin List connects to Visible data -->
+<path d="M712 360L904.0 360.0" class="connector" marker-end="url(#arrow)"/><g><rect x="918" y="300" width="224" height="120" rx="18" class="card"/><g transform="translate(953 334) scale(0.6)" class="subject-icon" style="color:#087F5B"><ellipse cx="0" cy="-10" rx="18" ry="7"/><path d="M-18-10v22c0 9 36 9 36 0v-22M-18 1c0 9 36 9 36 0" class="i-line"/></g><text x="982" y="338" class="label-sm" text-anchor="start"><tspan x="982" dy="0">Visible data</tspan></text><text x="1030" y="384" class="detail-sm" text-anchor="middle"><tspan x="1030" dy="0">Choose columns with</tspan><tspan x="1030" dy="15">list_display</tspan></text></g><!-- Configure a Django Admin List connects to Find records -->
+<path d="M600 446L600.0 476.0" class="connector" marker-end="url(#arrow)"/><g><rect x="488" y="490" width="224" height="120" rx="18" class="card"/><g transform="translate(523 524) scale(0.6)" class="subject-icon" style="color:#087F5B"><circle cx="-4" cy="-4" r="13"/><path d="M6 6l12 12" class="i-line"/></g><text x="552" y="528" class="label-sm" text-anchor="start"><tspan x="552" dy="0">Find records</tspan></text><text x="600" y="574" class="detail-sm" text-anchor="middle"><tspan x="600" dy="0">Add search, filters, and</tspan><tspan x="600" dy="15">ordering</tspan></text></g><!-- Configure a Django Admin List connects to Edit efficiently -->
+<path d="M488 360L296.0 360.0" class="connector" marker-end="url(#arrow)"/><g><rect x="58" y="300" width="224" height="120" rx="18" class="card"/><g transform="translate(93 334) scale(0.6)" class="subject-icon" style="color:#087F5B"><circle cx="0" cy="0" r="20"/><circle cx="0" cy="0" r="6" class="i-dot"/></g><text x="122" y="338" class="label-sm" text-anchor="start"><tspan x="122" dy="0">Edit efficiently</tspan></text><text x="170" y="384" class="detail-sm" text-anchor="middle"><tspan x="170" dy="0">Use links, editable fields,</tspan><tspan x="170" dy="15">and actions</tspan></text></g>
+  <g transform="translate(64 632)"><rect width="1072" height="1" fill="#D8E1EB"/><circle cx="6" cy="20" r="4" fill="#087F5B"/><text x="18" y="25" class="detail-sm">Keep framework behavior explicit from request to persistence.</text><text x="1072" y="25" class="micro" text-anchor="end">DOCX KNOWLEDGE MAP</text></g>
 </svg>

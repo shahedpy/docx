@@ -1,65 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
   <title id="title">Backend Architecture Trade-offs</title>
   <desc id="desc">Backend Architecture Trade-offs. Monolith: One deployable application and data boundary; Microservices: Independent services with network coordination; Circuit breaker: Stop repeated calls to a failing dependency; Idempotency: Repeat a request without repeating its effect</desc>
   <defs>
-    <linearGradient id="wash" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#e2f2e6" stop-opacity=".92"/>
-      <stop offset="1" stop-color="#fbfaf6" stop-opacity="0"/>
-    </linearGradient>
-    <radialGradient id="glow" cx="50%" cy="45%" r="65%">
-      <stop offset="0" stop-color="#2f8965" stop-opacity=".22"/>
-      <stop offset="1" stop-color="#2f8965" stop-opacity="0"/>
-    </radialGradient>
-    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
-      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#1f6148" flood-opacity=".14"/>
-    </filter>
+    <linearGradient id="surface" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EFF8FF"/></linearGradient>
+    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#174A77" flood-opacity=".09"/></filter>
+    <marker id="arrow" viewBox="-1 -1 12 12" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#0F6CBD"/></marker>
     <style>
-      .title { font: 700 29px Arial, Helvetica, sans-serif; fill: #26362e; letter-spacing: .1px; }
-      .subtitle { font: 15px Arial, Helvetica, sans-serif; fill: #66766d; }
-      .eyebrow { font: 700 11px Arial, Helvetica, sans-serif; fill: #2f8965; letter-spacing: 2px; }
-      .label { font: 700 17px Arial, Helvetica, sans-serif; fill: #26362e; }
-      .detail { font: 13px Arial, Helvetica, sans-serif; fill: #66766d; }
-      .micro { font: 700 12px Arial, Helvetica, sans-serif; fill: #1f6148; }
-      .center { font: 700 22px Arial, Helvetica, sans-serif; fill: #ffffff; }
-      .center-small { font: 13px Arial, Helvetica, sans-serif; fill: #e6f6f5; }
-      .rule { fill: none; stroke: #2f8965; stroke-width: 2; stroke-opacity: .22; stroke-linecap: round; }
-      .leader { fill: none; stroke: #2f8965; stroke-width: 2; stroke-opacity: .3; stroke-linecap: round; }
-      .dot { fill: #d88b43; stroke: #ffffff; stroke-width: 4; }
-      .paper { fill: #ffffff; fill-opacity: .88; stroke: #2f8965; stroke-opacity: .23; stroke-width: 1.5; }
+      text{font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.title{font-size:34px;font-weight:760;fill:#0F172A;letter-spacing:-.5px}.eyebrow{font-size:12px;font-weight:750;letter-spacing:1.7px}.label{font-size:18px;font-weight:720;fill:#172033}.label-sm{font-size:15px;font-weight:720;fill:#172033}.detail{font-size:14px;font-weight:450;fill:#526176}.detail-sm{font-size:12.5px;font-weight:470;fill:#526176}.terminal-note{font-size:12px;font-weight:470;fill:#94A3B8}.event-white{font-size:11px;font-weight:500;fill:#DBEAFE}.micro{font-size:11px;font-weight:760;fill:#174A77;letter-spacing:1px}.num{font-size:12px;font-weight:800;fill:#FFF}.connector{fill:none;stroke:#0F6CBD;stroke-width:3;stroke-linecap:butt;stroke-linejoin:round;opacity:.82}.connector.dashed{stroke-dasharray:8 8;opacity:.6}.guide{fill:none;stroke:#0F6CBD;stroke-width:2;opacity:.12}.card{fill:#FFF;stroke:#D8E2EC;stroke-width:1.5;filter:url(#shadow)}.soft{fill:#EFF8FF;stroke:#0F6CBD;stroke-width:1.5}.subject-icon{fill:currentColor}.subject-icon .i-line{fill:none;stroke:#FFF;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}.subject-icon .i-dot{fill:#FFF}.plain-icon .i-line{stroke:#0F6CBD}.plain-icon .i-dot{fill:#0F6CBD}
     </style>
   </defs>
-  <rect width="1200" height="600" rx="18" fill="#fbfaf6"/>
-  <g transform="translate(0 0) scale(1)">
-    <rect width="1200" height="600" rx="20" fill="url(#wash)"/>
-    <text x="600" y="46" class="title" text-anchor="middle"><tspan x="600" dy="0">Backend Architecture Trade-offs</tspan></text>
-    <text x="600" y="68" class="subtitle" text-anchor="middle"><tspan x="600" dy="0">Deployment structure and failure controls solve different problems</tspan></text>
-    <path d="M185 300 C330 165 430 205 600 300 C770 395 880 430 1030 300" class="rule" stroke-width="12" opacity=".32"/>
-<ellipse cx="600" cy="310" rx="220" ry="130" fill="#e2f2e6" opacity=".8"/>
-<g transform="translate(600 300) scale(1.25)"><path d="M-50 -36 L-15 -50 L18 -35 L53 -47 V34 L18 47 L-15 32 L-50 44Z" fill="#e2f2e6" stroke="#2f8965" stroke-width="4"/><path d="M-15 -50 V32 M18 -35 V47" stroke="#2f8965" stroke-opacity=".5" stroke-width="3"/><path d="M4 -21 C-19 -21 -19 15 4 30 C27 15 27 -21 4 -21Z" fill="#d88b43"/><circle cx="4" cy="2" r="7" fill="#fff"/></g>
-<text x="600" y="390" class="micro" text-anchor="middle"><tspan x="600" dy="0">shared structure</tspan></text>
-<circle cx="180" cy="185" r="32" fill="#2f8965" opacity=".15"/>
-<circle cx="180" cy="185" r="8" fill="#d88b43"/>
-<!-- Leader from the upper-left point to its text block -->
-<line x1="180" y1="217" x2="180" y2="226" class="leader"/>
-<text x="180" y="245" class="label" text-anchor="middle"><tspan x="180" dy="0">Monolith</tspan></text>
-<text x="180" y="279" class="detail" text-anchor="middle"><tspan x="180" dy="0">One deployable application and data</tspan><tspan x="180" dy="16">boundary</tspan></text>
-<circle cx="180" cy="450" r="32" fill="#2f8965" opacity=".15"/>
-<circle cx="180" cy="450" r="8" fill="#d88b43"/>
-<!-- Leader from the lower-left point to its text block -->
-<line x1="180" y1="408" x2="180" y2="418" class="leader"/>
-<text x="180" y="362" class="label" text-anchor="middle"><tspan x="180" dy="0">Microservices</tspan></text>
-<text x="180" y="385" class="detail" text-anchor="middle"><tspan x="180" dy="0">Independent services with network</tspan><tspan x="180" dy="16">coordination</tspan></text>
-<circle cx="1020" cy="185" r="32" fill="#2f8965" opacity=".15"/>
-<circle cx="1020" cy="185" r="8" fill="#d88b43"/>
-<!-- Leader from the upper-right point to its text block -->
-<line x1="1020" y1="217" x2="1020" y2="226" class="leader"/>
-<text x="1020" y="245" class="label" text-anchor="middle"><tspan x="1020" dy="0">Circuit breaker</tspan></text>
-<text x="1020" y="279" class="detail" text-anchor="middle"><tspan x="1020" dy="0">Stop repeated calls to a failing</tspan><tspan x="1020" dy="16">dependency</tspan></text>
-<circle cx="1020" cy="450" r="32" fill="#2f8965" opacity=".15"/>
-<circle cx="1020" cy="450" r="8" fill="#d88b43"/>
-<!-- Leader from the lower-right point to its text block -->
-<line x1="1020" y1="408" x2="1020" y2="418" class="leader"/>
-<text x="1020" y="362" class="label" text-anchor="middle"><tspan x="1020" dy="0">Idempotency</tspan></text>
-<text x="1020" y="385" class="detail" text-anchor="middle"><tspan x="1020" dy="0">Repeat a request without repeating its</tspan><tspan x="1020" dy="16">effect</tspan></text>
-  </g>
+  <rect width="1200" height="675" rx="24" fill="url(#surface)"/>
+  <path d="M0 116H1200" stroke="#0F6CBD" stroke-width="1" opacity=".08"/>
+  <text x="64" y="37" class="eyebrow" fill="#0F6CBD">BACKEND  /  ARCHITECTURE COMPARISON</text>
+  <text x="64" y="78" class="title" text-anchor="start"><tspan x="64" dy="0">Backend Architecture Trade-offs</tspan></text>
+  <text x="600" y="151" class="micro" text-anchor="middle">CHOOSE A DEPLOYMENT BOUNDARY</text><g><rect x="64" y="174" width="474" height="232" rx="24" class="card"/><text x="94" y="214" class="label">Monolith</text><text x="94" y="244" class="detail-sm" text-anchor="start"><tspan x="94" dy="0">One deployable application and data boundary</tspan></text><rect x="108" y="286" width="386" height="78" rx="16" fill="#EFF8FF" stroke="#0F6CBD" stroke-width="2"/><path d="M237 286V364M365 286V364" stroke="#0F6CBD" opacity=".35"/><text x="172" y="321" class="label-sm" text-anchor="middle">Web</text><text x="301" y="321" class="label-sm" text-anchor="middle">Domain</text><text x="430" y="321" class="label-sm" text-anchor="middle">Data</text><text x="301" y="347" class="micro" text-anchor="middle">ONE DEPLOYABLE UNIT</text></g><g><rect x="662" y="174" width="474" height="232" rx="24" class="card"/><text x="692" y="214" class="label">Microservices</text><text x="692" y="244" class="detail-sm" text-anchor="start"><tspan x="692" dy="0">Independent services with network coordination</tspan></text><path d="M824 309H852M960 309H988M770 336L815 346M906 336L887 346M1042 336L905 367" stroke="#0F6CBD" stroke-width="2" opacity=".42"/><rect x="716" y="282" width="108" height="54" rx="13" class="soft"/><rect x="852" y="282" width="108" height="54" rx="13" class="soft"/><rect x="988" y="282" width="108" height="54" rx="13" class="soft"/><rect x="797" y="346" width="108" height="42" rx="13" class="soft"/><text x="770" y="315" class="label-sm" text-anchor="middle">Service A</text><text x="906" y="315" class="label-sm" text-anchor="middle">Service B</text><text x="1042" y="315" class="label-sm" text-anchor="middle">Service C</text><text x="851" y="372" class="micro" text-anchor="middle">NETWORK</text></g><text x="600" y="452" class="micro" text-anchor="middle">APPLY REQUEST-SAFETY AND RESILIENCE CONTROLS IN EITHER SHAPE</text><g><rect x="64" y="478" width="520" height="112" rx="20" fill="#EFF8FF" stroke="#0F6CBD"/><g transform="translate(108 534)"><g transform="translate(0 0) scale(0.68)" class="subject-icon" style="color:#0F6CBD"><path d="M0-22l18 7v13c0 12-7 19-18 24C-11 17-18 10-18-2v-13z"/><path d="M-8 0l6 6L10-8" class="i-line"/></g></g><text x="148" y="518" class="label-sm" text-anchor="start"><tspan x="148" dy="0">Circuit breaker</tspan></text><text x="148" y="548" class="detail-sm" text-anchor="start"><tspan x="148" dy="0">Stop repeated calls to a failing dependency</tspan></text></g><g><rect x="616" y="478" width="520" height="112" rx="20" fill="#EFF8FF" stroke="#0F6CBD"/><g transform="translate(660 534)"><g transform="translate(0 0) scale(0.68)" class="subject-icon" style="color:#0F6CBD"><circle cx="0" cy="0" r="20"/><circle cx="0" cy="0" r="6" class="i-dot"/></g></g><text x="700" y="518" class="label-sm" text-anchor="start"><tspan x="700" dy="0">Idempotency</tspan></text><text x="700" y="548" class="detail-sm" text-anchor="start"><tspan x="700" dy="0">Repeat a request without repeating its effect</tspan></text></g>
+  <g transform="translate(64 632)"><rect width="1072" height="1" fill="#D8E1EB"/><circle cx="6" cy="20" r="4" fill="#0F6CBD"/><text x="18" y="25" class="detail-sm">Trace each boundary from input to verified behavior.</text><text x="1072" y="25" class="micro" text-anchor="end">DOCX KNOWLEDGE MAP</text></g>
 </svg>

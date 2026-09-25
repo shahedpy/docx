@@ -85,7 +85,7 @@ knowledge source and gives that context to a language model before generating
 an answer.
 
 .. figure:: assets/ai-engineering-concepts-topic-map.svg
-   :alt: Retrieval-Augmented LLM Request showing User query, Embedding, Vector search, Context + prompt, LLM response
+   :alt: Retrieval-Augmented LLM request showing user query, query embedding, vector search, retrieved context, prompt and LLM, and grounded response
    :align: center
    :width: 100%
    :class: topic-infographic
