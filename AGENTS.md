@@ -320,6 +320,34 @@ Common failures include:
 
 Every new SVG and every update to an existing SVG must explicitly avoid these problems.
 
+## Surgical SVG Edit Scope
+
+Treat explicit constraints such as "only", "inside", "preserve", and "do not
+change" as hard scope boundaries.
+
+Before editing a narrowly scoped SVG request, record:
+
+- The exact element or group that may change.
+- The surrounding elements that must remain unchanged.
+- The existing visual treatment that the change must match.
+- The invariants that must remain stable, including viewBox, card geometry,
+  text positions, connector endpoints, colors, and layout.
+
+For a surgical edit:
+
+- Modify only the named element and the minimum local attributes required.
+- Do not reflow, rename, restyle, or reposition neighboring elements.
+- Do not redesign the composition because a local element is being edited.
+- Inspect related SVGs when useful, but do not edit other files unless the user
+  requests family-wide changes or the reported defect clearly blocks the
+  requested result.
+- Review the diff after editing and confirm that it contains only the intended
+  file and element-level changes.
+
+When a request says that an icon, connector, label, or badge is the only target,
+the final visual review must verify that every other named element remains in
+its original position and treatment.
+
 ---
 
 # Pre-Layout Inventory
@@ -553,6 +581,12 @@ Arrow markers should have:
 - a correctly positioned `refX`
 - appropriate marker dimensions
 - `markerUnits="userSpaceOnUse"` when consistent visible size is required
+- `markerUnits="strokeWidth"` when the arrowhead should scale predictably with
+  the connector stroke
+
+Do not choose marker dimensions from source values alone. Render the complete
+connector and confirm that the shaft remains visible, the arrowhead is neither
+oversized nor a tiny fragment, and the marker terminates at the target boundary.
 
 Use line caps that do not visually protrude underneath the arrowhead.
 
@@ -563,6 +597,25 @@ Arrowheads must:
 - point directly toward the intended target
 - remain outside target fills
 - avoid covering target borders
+
+## Paired Branch Connectors
+
+When two or more connectors leave the same decision node as a matched branch:
+
+- Design the paths as a pair before finalizing either path.
+- Use the same stroke, marker, cap, join, and general curvature treatment.
+- Start the branches from visually balanced points on the source shape.
+- Use mirrored or deliberately corresponding control points when the layout is
+  symmetric.
+- Keep the branch labels close to their own paths and clearly separated from
+  the shafts and arrowheads.
+- Check the full path, not only its endpoint: a branch that is technically
+  valid can still look tighter, flatter, or more awkward than its counterpart.
+- End each arrow at the actual target boundary, choosing an entry point that
+  does not crowd target text or icons.
+
+Render both branches together at full and reduced sizes. Do not approve one
+branch in isolation when the user asks for a matched pair.
 
 Add an HTML comment above important connectors explaining what they connect.
 
@@ -669,6 +722,26 @@ A problem discovered in one infographic should be treated as a possible family-l
 # Icon Rules
 
 Icons must have semantic purpose.
+
+## Existing Badge and Icon Treatment
+
+Before creating or replacing an icon, inspect the other icons in the same
+infographic and identify the established treatment:
+
+- Badge shape and size.
+- Badge fill and contrast behavior.
+- Icon fill or stroke color.
+- Icon scale, visual weight, and internal padding.
+- Center point and alignment relative to the card or concept label.
+
+Reuse the existing badge geometry and icon transform when the request asks for
+consistency. Do not introduce an unbadged icon into a repeated badge system or
+invent a new circle size when a matching example already exists.
+
+For inverse-contrast treatments, preserve the symbol, dimensions, spacing, and
+alignment, then swap only the badge and icon colors required for legibility.
+Keep the icon fully inside its badge and keep the badge comfortably inside its
+parent card, node, or diamond.
 
 Use icons that:
 
@@ -1450,6 +1523,10 @@ Before finalizing a change:
 - [ ] Checked contrast
 - [ ] Checked alignment
 - [ ] Checked icon consistency
+- [ ] Reused the established badge treatment for repeated icons
+- [ ] Confirmed inverse-contrast badges preserve symbol size and alignment
+- [ ] Confirmed paired branch connectors use corresponding geometry
+- [ ] Confirmed an explicitly scoped edit did not alter unrelated elements or files
 - [ ] Checked desktop rendering
 - [ ] Checked tablet rendering
 - [ ] Checked mobile-equivalent rendering
@@ -1515,6 +1592,10 @@ Do not:
 - Hide arrows behind cards.
 - Use tiny arrows that are difficult to recognize.
 - Use arrowheads without enough visible shaft.
+- Replace a repeated icon with a different badge treatment without checking the
+  neighboring icons first.
+- Expand a surgical icon, label, connector, or badge request into an unrelated
+  layout or family-wide redesign.
 - Place connectors through text.
 - Place connectors through icons.
 - Consider an SVG finished without rendering it.

@@ -1,23 +1,154 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
   <title id="title">CDN cache decision flow</title>
-  <desc id="desc">A user request routes to a nearby CDN edge. On cache hit the edge returns content immediately. On cache miss the edge fetches from origin, stores the response when cacheable, and returns it to the user.</desc>
+  <desc id="desc">A request reaches a CDN edge and is checked for a fresh cacheable response. A cache hit returns the cached response directly to the client. A cache miss fetches from the origin, stores the response in cache, and then returns it to the client.</desc>
   <defs>
-    <linearGradient id="surface" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EEF2FF"/></linearGradient>
-    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#312E81" flood-opacity=".09"/></filter>
-    <marker id="arrow" viewBox="-1 -1 12 12" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#4F46E5"/></marker>
+    <linearGradient id="surface" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#EEF2FF"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%">
+      <feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#312E81" flood-opacity=".09"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="4.5" markerHeight="4.5" markerUnits="strokeWidth" orient="auto">
+      <path d="M1 1L11 6L1 11L4.5 6Z" fill="#4F46E5"/>
+    </marker>
     <style>
-      text{font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.title{font-size:34px;font-weight:760;fill:#0F172A;letter-spacing:-.5px}.eyebrow{font-size:12px;font-weight:750;letter-spacing:1.7px}.label{font-size:18px;font-weight:720;fill:#172033}.label-sm{font-size:15px;font-weight:720;fill:#172033}.detail{font-size:14px;font-weight:450;fill:#526176}.detail-sm{font-size:12.5px;font-weight:470;fill:#526176}.terminal-note{font-size:12px;font-weight:470;fill:#94A3B8}.event-white{font-size:11px;font-weight:500;fill:#DBEAFE}.micro{font-size:11px;font-weight:760;fill:#312E81;letter-spacing:1px}.num{font-size:12px;font-weight:800;fill:#FFF}.connector{fill:none;stroke:#4F46E5;stroke-width:3;stroke-linecap:butt;stroke-linejoin:round;opacity:.82}.connector.dashed{stroke-dasharray:8 8;opacity:.6}.guide{fill:none;stroke:#4F46E5;stroke-width:2;opacity:.12}.card{fill:#FFF;stroke:#D8E2EC;stroke-width:1.5;filter:url(#shadow)}.soft{fill:#EEF2FF;stroke:#4F46E5;stroke-width:1.5}.subject-icon{fill:currentColor}.subject-icon .i-line{fill:none;stroke:#FFF;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}.subject-icon .i-dot{fill:#FFF}.plain-icon .i-line{stroke:#4F46E5}.plain-icon .i-dot{fill:#4F46E5}
+      text{font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+      .title{font-size:34px;font-weight:760;fill:#0F172A;letter-spacing:-.5px}
+      .eyebrow{font-size:12px;font-weight:750;letter-spacing:1.7px}
+      .label{font-size:18px;font-weight:720;fill:#172033}
+      .label-sm{font-size:15px;font-weight:720;fill:#172033}
+      .detail{font-size:14px;font-weight:450;fill:#526176}
+      .detail-sm{font-size:12.5px;font-weight:470;fill:#526176}
+      .event-white{font-size:12px;font-weight:500;fill:#EEF2FF}
+      .micro{font-size:11px;font-weight:760;fill:#312E81;letter-spacing:1px}
+      .connector{fill:none;stroke:#4F46E5;stroke-width:3.25;stroke-linecap:round;stroke-linejoin:round;opacity:.86}
+      .card{fill:#FFF;stroke:#D8E2EC;stroke-width:1.5;filter:url(#shadow)}
+      .subject-icon{fill:currentColor}
+      .subject-icon .i-line{fill:none;stroke:#FFF;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+      .subject-icon .i-dot{fill:#FFF}
     </style>
   </defs>
+
   <rect width="1200" height="675" rx="24" fill="url(#surface)"/>
   <path d="M0 116H1200" stroke="#4F46E5" stroke-width="1" opacity=".08"/>
   <text x="64" y="37" class="eyebrow" fill="#4F46E5">NETWORKING  /  DECISION FLOW</text>
   <text x="64" y="78" class="title" text-anchor="start"><tspan x="64" dy="0">CDN cache decision flow</tspan></text>
-  <path d="M92 351H1105" class="guide" stroke-dasharray="6 9"/><g><rect x="64" y="266" width="205" height="170" rx="16" class="card"/><g transform="translate(238 297) scale(0.62)" class="subject-icon" style="color:#4F46E5"><path d="M-16-20h22l10 10v30h-32z"/><path d="M6-20v10h10M-8 0H8M-8 8H8" class="i-line"/></g><text x="86" y="334" class="label-sm" text-anchor="start"><tspan x="86" dy="0">Edge request</tspan></text><text x="86" y="373" class="detail-sm" text-anchor="start"><tspan x="86" dy="0">A nearby CDN edge</tspan><tspan x="86" dy="17">receives the request</tspan></text></g><!-- Edge request reaches Cached? -->
-<path d="M269 351H354" class="connector" marker-end="url(#arrow)"/><g><path d="M460 245L566 351 460 457 354 351Z" fill="#FFF" stroke="#4F46E5" stroke-width="2.5" filter="url(#shadow)"/><g transform="translate(460 315) scale(0.72)" class="subject-icon" style="color:#4F46E5"><ellipse cx="0" cy="-10" rx="18" ry="7"/><path d="M-18-10v22c0 9 36 9 36 0v-22M-18 1c0 9 36 9 36 0" class="i-line"/></g><text x="460" y="365" class="label-sm" text-anchor="middle"><tspan x="460" dy="0">Cached?</tspan></text><text x="460" y="402" class="detail-sm" text-anchor="middle"><tspan x="460" dy="0">Check for a fresh</tspan><tspan x="460" dy="16">cacheable response</tspan></text></g><!-- Cached? yes path to HIT -->
-<path d="M535 276Q610 198 680 238" class="connector" marker-end="url(#arrow)"/><!-- Cached? no path to MISS -->
-<path d="M535 426Q610 508 680 466" class="connector" marker-end="url(#arrow)"/><text x="597" y="207" class="micro" text-anchor="middle">HIT</text><text x="597" y="514" class="micro" text-anchor="middle">MISS</text><g><rect x="680" y="164" width="220" height="150" rx="16" class="card"/><g transform="translate(869 195) scale(0.62)" class="subject-icon" style="color:#4F46E5"><circle cx="0" cy="0" r="20"/><circle cx="0" cy="0" r="6" class="i-dot"/></g><text x="702" y="232" class="label-sm" text-anchor="start"><tspan x="702" dy="0">HIT</tspan></text><text x="702" y="271" class="detail-sm" text-anchor="start"><tspan x="702" dy="0">Return content directly</tspan><tspan x="702" dy="17">from the edge</tspan></text></g><g><rect x="680" y="390" width="220" height="150" rx="16" class="card"/><g transform="translate(869 421) scale(0.62)" class="subject-icon" style="color:#4F46E5"><circle cx="0" cy="0" r="20"/><circle cx="0" cy="0" r="6" class="i-dot"/></g><text x="702" y="458" class="label-sm" text-anchor="start"><tspan x="702" dy="0">MISS</tspan></text><text x="702" y="497" class="detail-sm" text-anchor="start"><tspan x="702" dy="0">Fetch the response from</tspan><tspan x="702" dy="17">the origin</tspan></text></g><!-- HIT converges on Store + return -->
-<path d="M900 239Q975 239 1012 306" class="connector" marker-end="url(#arrow)"/><!-- MISS converges on Store + return -->
-<path d="M900 465Q975 465 1012 396" class="connector" marker-end="url(#arrow)"/><g><rect x="988" y="304" width="148" height="96" rx="48" fill="#4F46E5"/><g transform="translate(1018 352) scale(0.55)" class="subject-icon" style="color:#FFF"><circle cx="0" cy="0" r="20"/><circle cx="0" cy="0" r="6" class="i-dot"/></g><text x="1062" y="347" font-size="15" font-weight="720" fill="#FFF" text-anchor="middle">Store + return</text></g>
-  <g transform="translate(64 632)"><rect width="1072" height="1" fill="#D8E1EB"/><circle cx="6" cy="20" r="4" fill="#4F46E5"/><text x="18" y="25" class="detail-sm">Trace names, connections, packets, and responses end to end.</text><text x="1072" y="25" class="micro" text-anchor="end">DOCX KNOWLEDGE MAP</text></g>
+
+  <!-- Edge request -> Cached? -->
+  <path d="M274 351H328" class="connector" marker-end="url(#arrow)"/>
+
+  <!-- Cached? -> HIT branch -->
+  <path
+    d="M538 281 H575 Q590 281 590 266 V224 Q590 209 605 209 H630"
+    class="connector"
+    marker-end="url(#arrow)"
+  />
+
+  <!-- Cached? -> MISS branch -->
+    <path
+    d="M538 421 H575 Q590 421 590 436 V429 Q590 444 605 444 H630"
+    class="connector"
+    marker-end="url(#arrow)"
+  />
+
+  <!-- HIT -> Return response -->
+  <path d="M850 209H930" class="connector" marker-end="url(#arrow)"/>
+
+  <!-- MISS -> Store in cache -->
+  <path d="M850 444H930" class="connector" marker-end="url(#arrow)"/>
+
+  <!-- Store in cache -> Return response -->
+  <path d="M1033 388V266" class="connector" marker-end="url(#arrow)"/>
+
+  <g>
+    <rect x="64" y="270" width="210" height="162" rx="16" class="card"/>
+    <g transform="translate(243 301) scale(0.62)" class="subject-icon" style="color:#4F46E5">
+      <path d="M-16-20h22l10 10v30h-32z"/>
+      <path d="M6-20v10h10M-8 0H8M-8 8H8" class="i-line"/>
+    </g>
+    <text x="86" y="336" class="label-sm" text-anchor="start"><tspan x="86" dy="0">Edge request</tspan></text>
+    <text x="86" y="375" class="detail-sm" text-anchor="start">
+      <tspan x="86" dy="0">A nearby CDN edge</tspan>
+      <tspan x="86" dy="17">receives the request</tspan>
+    </text>
+  </g>
+
+  <g>
+    <path d="M458 227L588 351 458 475 328 351Z" fill="#FFF" stroke="#4F46E5" stroke-width="2.5" filter="url(#shadow)"/>
+    <circle cx="458" cy="301" r="18" fill="#4F46E5"/>
+    <g transform="translate(458 301) scale(0.48)" class="subject-icon" style="color:#FFF">
+      <ellipse cx="0" cy="-10" rx="18" ry="7"/>
+      <path d="M-18-10v22c0 9 36 9 36 0v-22M-18 1c0 9 36 9 36 0" class="i-line"/>
+    </g>
+    <text x="458" y="356" class="label-sm" text-anchor="middle"><tspan x="458" dy="0">Cached?</tspan></text>
+    <text x="458" y="389" class="detail-sm" text-anchor="middle">
+      <tspan x="458" dy="0">Check for a fresh</tspan>
+      <tspan x="458" dy="16">cacheable response</tspan>
+    </text>
+  </g>
+
+  <text x="600" y="200" class="micro" text-anchor="middle">HIT</text>
+  <text x="600" y="460" class="micro" text-anchor="middle">MISS</text>
+
+  <g>
+    <rect x="630" y="150" width="220" height="118" rx="16" class="card"/>
+    <circle cx="820" cy="181" r="18" fill="#4F46E5"/>
+    <g transform="translate(820 181) scale(0.48)" class="subject-icon" style="color:#FFF">
+      <path d="M-11 0l7 7 15-17" class="i-line"/>
+    </g>
+    <text x="652" y="208" class="label-sm" text-anchor="start"><tspan x="652" dy="0">Cached response</tspan></text>
+    <text x="652" y="235" class="detail-sm" text-anchor="start">
+      <tspan x="652" dy="0">Return content directly</tspan>
+      <tspan x="652" dy="17">from the edge</tspan>
+    </text>
+  </g>
+
+  <g>
+    <rect x="630" y="385" width="220" height="118" rx="16" class="card"/>
+    <circle cx="820" cy="416" r="18" fill="#4F46E5"/>
+    <g transform="translate(820 416) scale(0.48)" class="subject-icon" style="color:#FFF">
+      <path d="M-16-10h32v20h-32zM-10-17h20v7h-20zM-9-3h5M2-3h5M-9 5h5M2 5h5" class="i-line"/>
+    </g>
+    <text x="652" y="443" class="label-sm" text-anchor="start"><tspan x="652" dy="0">Origin fetch</tspan></text>
+    <text x="652" y="470" class="detail-sm" text-anchor="start">
+      <tspan x="652" dy="0">Fetch a fresh response</tspan>
+      <tspan x="652" dy="17">from the origin</tspan>
+    </text>
+  </g>
+
+  <g>
+    <rect x="930" y="385" width="206" height="118" rx="16" class="card"/>
+    <circle cx="1106" cy="416" r="18" fill="#4F46E5"/>
+    <g transform="translate(1106 416) scale(0.48)" class="subject-icon" style="color:#FFF">
+      <ellipse cx="0" cy="-10" rx="18" ry="7"/>
+      <path d="M-18-10v22c0 9 36 9 36 0v-22M-18 1c0 9 36 9 36 0" class="i-line"/>
+    </g>
+    <text x="952" y="443" class="label-sm" text-anchor="start"><tspan x="952" dy="0">Store in cache</tspan></text>
+    <text x="952" y="470" class="detail-sm" text-anchor="start">
+      <tspan x="952" dy="0">Save the origin response</tspan>
+      <tspan x="952" dy="17">when it is cacheable</tspan>
+    </text>
+  </g>
+
+  <g>
+    <rect x="930" y="150" width="206" height="116" rx="18" fill="#4F46E5"/>
+    <circle cx="1106" cy="181" r="18" fill="#FFF"/>
+    <g transform="translate(1106 181) scale(0.48)">
+      <path d="M-16-20h22l10 10v30h-32z" fill="#4F46E5"/>
+      <path d="M6-20v10h10M-8 0H8M-8 8H8" fill="none" stroke="#4F46E5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="952" y="208" class="label-sm" fill="#FFF" text-anchor="start"><tspan x="952" dy="0" fill="#FFF">Return response</tspan></text>
+    <text x="952" y="235" class="event-white" text-anchor="start">
+      <tspan x="952" dy="0">Send content to</tspan>
+      <tspan x="952" dy="16">the client</tspan>
+    </text>
+  </g>
+
+  <g transform="translate(64 632)">
+    <rect width="1072" height="1" fill="#D8E1EB"/>
+    <circle cx="6" cy="20" r="4" fill="#4F46E5"/>
+    <text x="18" y="25" class="detail-sm">Trace names, connections, packets, and responses end to end.</text>
+    <text x="1072" y="25" class="micro" text-anchor="end">DOCX KNOWLEDGE MAP</text>
+  </g>
 </svg>
