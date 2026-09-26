@@ -14,6 +14,8 @@ Programming Fundamentals
    :caption: Programming Languages
 
    fundamentals
+   structured_programming
+   object_oriented_programming
    python
    build_real_projects
    engineering_concepts

@@ -39,7 +39,10 @@ Consistent naming conventions improve code readability and maintainability. Here
 Types of Programming Languages
 ------------------------------
 
-Programming languages can be grouped into several paradigms, each emphasizing different ways of structuring logic and solving problems.
+Programming languages can be grouped into several paradigms, each emphasizing
+different ways of structuring logic and solving problems. These categories can
+overlap: a language can support structured, procedural, object-oriented, and
+functional techniques at the same time.
 
 1. Imperative Programming
     - Focuses on describing how a program operates.
@@ -59,18 +62,26 @@ Programming languages can be grouped into several paradigms, each emphasizing di
     - Organizes code into "objects" that contain data and methods.
     - Promotes code reusability and modularity.
     - Examples: Python, Ruby, Java, C++, C#, Visual Basic .NET, etc.
+    - See :doc:`Object-Oriented Programming Language <object_oriented_programming>`
+      for the core concepts and trade-offs.
 
 5. Procedural Programming
     - Based on the concept of procedure calls.
     - Structures the program as a sequence of procedures or routines.
     - Examples: Pascal, C, Fortran, C#, etc.
 
-6. Scripting Programming Languages
+6. Structured Programming
+    - Organizes control flow around sequence, selection, and iteration.
+    - Favors clear blocks and predictable control flow over unrestricted jumps.
+    - See :doc:`Structured Programming Language <structured_programming>` for
+      details and examples.
+
+7. Scripting Programming Languages
     - Designed for automating tasks and manipulating data.
     - Often interpreted rather than compiled.
     - Examples: JavaScript, PHP, Perl, Ruby, etc.
 
-7. Logic Programming Languages
+8. Logic Programming Languages
     - Based on formal logic.
     - Programs consist of a set of sentences in logical form, expressing facts and rules about some problem domain.
     - Examples: PROLOG, Datalog, Absys, ALF, etc.
