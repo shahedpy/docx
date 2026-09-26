@@ -90,6 +90,17 @@ Open a shell inside a running container:
 
     docker exec -it web /bin/sh
 
+Run a temporary interactive Ubuntu shell with the current directory mounted at
+``/workspace``:
+
+.. code-block:: bash
+
+    docker run --rm -it \
+        --platform linux/amd64 \
+        -v "$PWD:/workspace" \
+        -w /workspace \
+        ubuntu:22.04 bash
+
 Stop and remove a container:
 
 .. code-block:: bash
