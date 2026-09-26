@@ -6,26 +6,32 @@ This repository contains my personal documentation website built with Sphinx.
 
 Live website:
 
-* https://docx.shahedpy.me
+- https://docx.shahedpy.me
 
-The documentation contains reusable guidance for recurring technical tasks, commands, troubleshooting, development workflows, and server administration.
+The documentation contains reusable guidance for recurring technical tasks, commands, troubleshooting, development workflows, architecture concepts, programming topics, networking, databases, DevOps, and server administration.
 
-The primary goal of this project is to maintain a clear, searchable, well-organized personal knowledge base.
+The primary goal of this project is to maintain a clear, searchable, accurate, visually polished, and well-organized personal knowledge base.
 
 ---
 
 ## Core Principles
 
-When adding or editing documentation, always prioritize:
+When adding, editing, reorganizing, or reviewing documentation, always prioritize:
 
 1. Readability
 2. Discoverability
-3. Consistent structure
-4. Avoiding duplicate content
-5. Preserving useful existing information
-6. Keeping related topics together
+3. Technical accuracy
+4. Consistent structure
+5. Avoiding duplicate content
+6. Preserving useful existing information
+7. Keeping related topics together
+8. Maintaining visual consistency without making every page identical
+9. Verifying rendered output instead of trusting source code alone
+10. Improving the existing knowledge base instead of unnecessarily expanding it
 
-Do not create a new page or section before checking whether the topic already exists elsewhere in the documentation.
+Do not create a new page, section, infographic, or duplicate explanation before checking whether the topic already exists elsewhere in the documentation.
+
+The documentation should remain useful independently of the original conversation, screenshot, social-media post, or prompt that caused a topic to be added.
 
 ---
 
@@ -35,25 +41,36 @@ Before creating or adding any topic:
 
 1. Search the entire repository for:
 
-   * The proposed title
-   * Important keywords
-   * Alternative spellings
-   * Related commands
-   * Similar technical concepts
+   - The proposed title
+   - Important keywords
+   - Alternative spellings
+   - Related commands
+   - Similar technical concepts
+   - Existing graphics covering the same concept
+   - Existing terminology that should be reused
 
-2. Inspect the existing table of contents and nearby related pages.
+2. Inspect:
+
+   - The existing table of contents
+   - Nearby related pages
+   - Existing canonical pages
+   - Related SVG or infographic assets
 
 3. Determine whether the content should:
 
-   * Update an existing section
-   * Extend an existing page
-   * Be merged with a similar topic
-   * Become a new subsection
-   * Become a completely new page
+   - Update an existing section
+   - Extend an existing page
+   - Be merged with a similar topic
+   - Become a new subsection
+   - Become a completely new page
+   - Replace or improve an existing infographic
+   - Require no visual at all
 
 4. Only create a new page when no suitable existing location is available.
 
-5. Determine whether a visual summary would materially improve the topic. Create or update one only when it adds explanatory value.
+5. Determine whether a visual summary would materially improve understanding.
+
+6. Create or update an infographic only when it contributes explanatory value beyond what text, code, or a simple table already provides.
 
 Example searches:
 
@@ -62,9 +79,11 @@ rg -i "django deployment"
 rg -i "nginx"
 rg -i "postgres.*backup"
 rg -i "networkmanager|nmcli"
+rg -i "retrieval augmented|rag"
+rg -i "vector search|embedding"
 ```
 
-Do not rely only on exact title matches. Search using related terminology.
+Do not rely only on exact title matches. Search using related terminology and concepts.
 
 ---
 
@@ -74,19 +93,22 @@ Duplicate or near-duplicate topics must not be added in different locations.
 
 Before adding content, compare it with existing documentation for:
 
-* Similar titles
-* Repeated explanations
-* Identical commands
-* Slightly reworded troubleshooting steps
-* The same task documented under multiple categories
+- Similar titles
+- Repeated explanations
+- Identical commands
+- Slightly reworded troubleshooting steps
+- The same task documented under multiple categories
+- Infographics explaining the same concept
+- Similar diagrams that differ only in wording or colors
 
 If duplicate content is found:
 
-* Keep the most complete version.
-* Merge useful details into one canonical section.
-* Remove unnecessary repetition.
-* Add a cross-reference from another relevant page when needed.
-* Do not maintain two independent copies of the same instructions.
+- Keep the most complete version.
+- Merge useful details into one canonical section.
+- Remove unnecessary repetition.
+- Add a cross-reference from another relevant page when useful.
+- Do not maintain two independent copies of the same instructions.
+- Do not create multiple infographics that communicate the same idea unless each one serves a genuinely different purpose.
 
 Use Sphinx references instead of copying the same content.
 
@@ -104,12 +126,12 @@ Each topic should have one primary or canonical location.
 
 Examples:
 
-* Django deployment instructions belong in the Django or Deployment section.
-* Nginx configuration belongs in the Server or Nginx section.
-* PostgreSQL commands belong in the Database or PostgreSQL section.
-* Flutter build issues belong in the Flutter section.
-* Linux networking commands belong in the Networking section.
-* Git commands belong in the Git section.
+- Django deployment instructions belong in the Django or Deployment section.
+- Nginx configuration belongs in the Server or Nginx section.
+- PostgreSQL commands belong in the Database or PostgreSQL section.
+- Flutter build issues belong in the Flutter section.
+- Linux networking commands belong in the Networking section.
+- Git commands belong in the Git section.
 
 Other pages may link to the canonical topic, but they should not repeat the full content.
 
@@ -169,185 +191,808 @@ Related Topics
 Add Sphinx references to related documentation.
 ```
 
-Do not add empty sections merely to follow the template. Include only sections that improve the page.
+Do not add empty sections merely to follow the template.
+
+Include only sections that improve the page.
 
 ---
 
-## Infographic Standards
+# Infographic and SVG Standards
 
-Create or update an infographic only when it explains the topic better than structured text, code, or a simple table. Preserve the information and purpose of an existing graphic, but redesign its composition when the current layout is generic, repetitive, unreadable, or visually misleading.
+## Purpose
 
-The default is a subject-driven illustration or concept-led composition, not a flowchart. A process diagram is appropriate only when sequence, routing, branching, dependencies, hierarchy, lifecycle behavior, or another structural relationship is genuinely the subject.
+Create or update an infographic only when it explains a topic better than structured text, code, or a simple table.
 
-### Concept, composition, and family review
+Preserve the information and purpose of an existing graphic, but redesign its composition when the current layout is:
 
-Before drawing or editing an SVG, write down:
+- Generic
+- Repetitive
+- Unreadable
+- Visually misleading
+- Poorly aligned
+- Too dense
+- Excessively empty
+- Difficult to follow
+- Suffering from unclear connectors
+- Allowing text to overflow
+- Built from a weak reusable template
 
-* The single idea the graphic should make memorable.
-* The focal subject or visual metaphor.
-* What the reader should notice first, second, and last.
-* Which relationships need visual encoding and which labels can be omitted or shortened.
-* Whether the composition is an illustration, an annotated object, a cutaway, a landscape, a comparison tableau, a relationship map, or a genuinely necessary process diagram.
+The default visual approach should be subject-driven.
 
-Do not start with a fixed collection of cards, columns, nodes, numbered points, or connectors and then decorate it. Build the layout around the subject. Do not create one text card for every bullet in the documentation.
+Do not automatically turn every topic into:
 
-When several SVGs are updated together, inspect them as a collection. Share typography, accessibility, technical quality, and visual polish, but deliberately vary the visual concept, silhouette, focal object, scale, reading path, and composition. Changing only colors, labels, or icons does not make a repeated template specific to a new topic.
+- A flowchart
+- A row of cards
+- A grid of boxes
+- A node graph
+- A numbered timeline
+- A repeated template
 
-### Root causes to prevent
+A process diagram is appropriate only when sequence, routing, branching, dependency, lifecycle behavior, hierarchy, or another structural relationship is genuinely part of the subject.
 
-These failures are layout-system failures, not isolated pixel mistakes:
+---
 
-* Markers, headings, and descriptions were positioned independently, so a valid coordinate did not guarantee a visible point-to-label relationship.
-* Marker positions were estimated from fixed Y values instead of calculated from the actual path or curve.
-* A fixed five-step skeleton reserved space for points that did not exist, stretching the last segment to the goal.
-* Labels were placed in whichever empty region was available, or alternated mechanically, without considering the local curve, nearby labels, or the optical grouping of the step.
-* Text areas, inner padding, line wrapping, and transformed dimensions were not defined before placing copy, allowing text to escape a card, illustration, connector, or canvas.
-* Local nudges were applied after the composition had already become too dense, instead of changing the path, point positions, text blocks, illustration scale, or canvas.
-* SVGs were treated as complete after source inspection or a single render, so visual regressions survived into similar assets.
-* A successful composition was reused as a template for unrelated topics, producing generic and repetitive graphics.
+## Concept and Composition Review
 
-Every new SVG and every update to an existing SVG must address these causes explicitly.
+Before drawing or editing an SVG, determine:
 
-### Layout and alignment rules
+- The single idea the graphic should make memorable.
+- The primary visual subject or metaphor.
+- What the reader should notice first.
+- What the reader should notice second.
+- What the reader should notice last.
+- Which relationships need visual encoding.
+- Which labels can be shortened or omitted.
+- Whether the composition should be:
+  - an illustration
+  - an annotated object
+  - a cutaway
+  - an exploded view
+  - a landscape
+  - a comparison tableau
+  - a relationship map
+  - a timeline
+  - a process diagram
+  - a decision tree
+  - another topic-specific composition
 
-Before placing any geometry, inventory the actual visual elements:
+Do not start from a fixed collection of cards, columns, nodes, numbered points, or connectors and then decorate it.
 
-* Count the actual numbered points or concept anchors.
-* Identify the corresponding heading and description for every point.
-* Identify the start element, goal/end element, central illustration, icons, path segments, and connectors.
-* Estimate the text width, line count, and safe area required by each block.
-* Mark the minimum clearances from paths, markers, icons, other text, and canvas edges.
+Build the layout around the subject.
 
-#### Point, path, and text grouping
+Do not create one text card for every bullet in the documentation.
+
+---
+
+## Infographic Family Review
+
+When several SVGs are created or updated together, inspect them as a collection.
+
+They may share:
+
+- Typography
+- Accent colors
+- Accessibility conventions
+- Border treatment
+- Icon family
+- Technical quality
+- Visual polish
+
+However, deliberately vary where appropriate:
+
+- Visual concept
+- Silhouette
+- Focal object
+- Scale
+- Reading path
+- Composition
+- Illustration style
+- Diagram structure
+
+Changing only colors, labels, or icons does not make a repeated template specific to a new topic.
+
+Visual consistency does not mean identical layouts.
+
+---
+
+## Root Causes to Prevent
+
+Treat visual problems as layout-system problems, not isolated pixel mistakes.
+
+Common failures include:
+
+- Markers, headings, and descriptions being positioned independently.
+- Marker positions being estimated instead of calculated from the actual path.
+- A fixed number of steps being assumed when fewer or more steps actually exist.
+- Labels being placed wherever empty space happens to exist.
+- Mechanical alternating label placement.
+- Text width and line count not being considered before placing a container.
+- Boxes being sized before their content is measured.
+- Text blocks not having defined safe areas.
+- Arrow space not being reserved between nodes.
+- Arrowheads being hidden behind adjacent cards.
+- Connectors being too short to communicate direction.
+- Connector strokes being too thin at actual display size.
+- Local coordinate nudges being used instead of fixing the underlying layout.
+- SVGs being considered finished after source inspection without rendering.
+- A successful design being reused as a template for unrelated subjects.
+- Fixing a defect in one graphic while leaving the same defect in related graphics.
+
+Every new SVG and every update to an existing SVG must explicitly avoid these problems.
+
+---
+
+# Pre-Layout Inventory
+
+Before placing geometry, inventory the actual visual elements.
+
+Determine:
+
+- The real number of steps or concept anchors.
+- The heading associated with every step.
+- The description associated with every step.
+- The start element.
+- The destination or goal element.
+- The central illustration, if any.
+- All icons.
+- All paths.
+- All directed connectors.
+- All secondary connectors.
+- Estimated text widths.
+- Expected line counts.
+- Safe areas.
+- Minimum clearances.
+- Required internal padding.
+- Available connector space.
+- Canvas boundaries.
+
+Do not begin final coordinate placement until these requirements are understood.
+
+---
+
+# Point, Path, and Text Grouping
 
 For every numbered step or concept anchor:
 
 1. Treat the point, heading, and description as one coordinated visual group.
-2. Keep the heading and description together; do not let the heading visually attach to one point while the description appears to belong to another.
-3. Position the marker on the actual path or intended visual anchor. For a curved path, calculate the marker center from the curve at the selected position; do not use an approximate fixed Y coordinate.
-4. Keep the marker, its text group, and any leader line in the same coordinate system. A leader line is appropriate when text cannot sit beside the point without crowding.
-5. Maintain intentional optical clearance between the marker, path, heading, description, and neighboring groups.
-6. Keep the sequence readable along the actual path. The reader must be able to identify the next point and its text without tracing ambiguous or crossing relationships.
 
-A marker that is mathematically near a path but visually detached fails this rule. A label that is technically close but optically associated with a different point also fails this rule.
+2. Keep the heading and description together.
 
-#### Dynamic spacing and goal placement
+3. Do not let a heading appear associated with one point while its description visually belongs to another.
 
-Spacing must respond to the content that is actually present:
+4. Position markers on their actual intended path or visual anchor.
 
-* Distribute points from the real number of points, not from a fixed five-point or template layout.
-* Recalculate path curvature, point positions, and text positions together when a point is added or removed.
-* Do not reserve a gap for a missing or nonexistent step.
-* Let intervals vary when text length, curve direction, illustration scale, or local readability requires it; equal intervals are not mandatory.
-* Keep the final point and goal/end element in an intentional relationship. The final segment must feel like completion, not an empty placeholder run.
-* Move or resize the goal, path, marker group, or viewBox when the final gap is too long or the composition is cramped.
-* Use content-aware spacing for central illustrations and radial anchors as well. Do not place an outer point so close to the central subject that its connector or label feels compressed.
-* Check both point-to-point gaps and the final point-to-goal gap after every structural change.
+5. For curved paths, calculate or deliberately place the marker relative to the curve rather than using unrelated fixed coordinates.
 
-#### Optical label placement and containment
+6. Keep markers, labels, leaders, and connectors in compatible coordinate systems.
 
-Choose the placement of each complete text block—above, below, left, or right—by inspecting:
+7. Use a leader line when the label cannot sit near the point without creating crowding.
 
-* The local path shape and slope.
-* The available safe area and inner padding.
-* The neighboring point groups and text blocks.
-* The size and line count of the heading and description.
-* The reading path and overall visual balance.
+8. Maintain intentional clearance between:
 
-Do not place text only because an empty coordinate region exists. Do not force every label above the path, below the path, or into a mechanical alternating pattern.
+   - marker
+   - path
+   - heading
+   - description
+   - icon
+   - neighboring groups
 
-* Prefer below the point or local path segment when side or upper placement is crowded, detached, or visually awkward.
-* For a point on an upper arc, consider placing its text below it when that creates the stronger group.
-* For a point on a lower arc, consider placing its text above it only when the heading and description remain clear and associated.
-* Keep the heading and description in one block with consistent baseline spacing.
-* Never place text directly on a road or path merely because the coordinates technically fit.
-* Keep text away from connector strokes, anchor points, icons, decorative shapes, and the central illustration unless intentional overlap is part of the concept.
+9. Preserve a readable sequence.
 
-Every text block needs a defined safe zone. Its measured or conservatively estimated bounds must remain fully inside that zone with visible inner padding. Rewrap long text before shrinking it. Keep multiline tspans centered on the same intended center coordinate when centered alignment is required. Do not allow any line to run beyond its card, illustration area, path-side label zone, or canvas.
+The reader must be able to identify the next point without tracing ambiguous relationships.
 
-If a clean placement cannot be achieved with the current arrangement, change the composition: rewrap or shorten the copy, widen or move the block, adjust the path or marker, scale or move the illustration, add a leader, or resize the viewBox. Do not solve a structural collision with a series of arbitrary small nudges.
+A marker that is mathematically near a path but visually detached fails this rule.
 
-#### Icons and decorative marks
+A label that is technically close but appears associated with another element also fails.
 
-Icons must have semantic purpose and clean silhouettes. Remove stray strokes, construction lines, or interior shapes that resemble letters or arbitrary symbols. For example, a cloud should be a clean cloud silhouette unless an internal symbol clearly communicates a related concept.
+---
 
-### Visual structure and styling
+# Dynamic Spacing
 
-Use illustration as the default:
+Spacing must respond to the content that actually exists.
 
-* Use a scene, metaphor, annotated object, cutaway, symbolic composition, or technical object in context for concepts and overviews.
-* Use layers or an exploded view when boundaries or parts are the important relationship.
-* Use a comparison tableau for alternatives and trade-offs.
-* Use a relationship map only when ownership, dependency, hierarchy, or parent-child structure is the idea.
-* Use a timeline, flow, decision tree, or branch only when order or conditional logic is the idea.
+- Distribute points based on the real number of points.
+- Do not reserve space for nonexistent steps.
+- Recalculate positions when steps are added or removed.
+- Equal spacing is not mandatory when content lengths differ.
+- Longer labels may require larger intervals.
+- Large illustrations may require asymmetric spacing.
+- The final step and destination must form an intentional visual relationship.
+- Avoid excessively long empty connector segments.
+- Avoid compressed final segments.
+- Adjust the path, target, markers, illustration, or viewBox when necessary.
 
-Keep visuals responsible for as much meaning as possible. Use concise labels, short descriptions, meaningful shapes, and deliberate depth, scale, texture, lighting, and color. Do not add effects or decoration that compete with the subject.
+Check both:
 
-### SVG accessibility and source requirements
+- Point-to-point spacing
+- Final-point-to-goal spacing
 
-SVG files must be self-contained and accessible:
+after every structural change.
 
-* Include a viewBox and preserve responsive scaling.
-* Include a useful title and an accurate desc element.
-* Use real text elements for labels whenever practical.
-* Escape special characters in XML text.
-* Avoid remote images, external fonts, scripts, and hidden dependencies.
-* Keep all text and geometry inside the viewBox at every supported size.
-* Keep structural SVG elements, connectors, shapes, and text blocks readable in source, with unrelated elements on separate lines.
-* Keep each text element and its nested tspans together when source line breaks could change rendered whitespace or positioning.
-* Keep alt text and the Sphinx figure caption aligned with the final visual. Do not duplicate a nearby takeaway as footer text inside the SVG unless it adds new information.
+---
 
-### Connector rules
+# Text Containment Rules
 
-Use connectors only when they communicate a real relationship.
+Text containment is mandatory.
 
-* Use one SVG line or path with marker-end for each directed connector.
-* Do not build a connector shaft and arrow triangle as separately positioned elements.
-* Keep the connector, marker, endpoint, and target in the same coordinate system.
-* Give arrow markers an explicit padded viewBox, a centered refY, a correctly positioned refX, and markerUnits="userSpaceOnUse" when consistent size is required.
-* Use a line cap that does not protrude underneath an arrowhead.
-* Ensure arrowheads meet the shaft, share its axis, remain outside target fills, and do not cover target borders.
-* Add an HTML comment above each connector explaining what it connects.
-* In a branch diagram, route every outgoing connector clearly to its receiving element.
+No infographic is complete while any text:
 
-### Editing existing SVG families
+- Leaves its intended container
+- Touches a border
+- Is visibly cramped
+- Overlaps another element
+- Crosses a connector
+- Crosses an icon
+- Is clipped
+- Extends beyond the viewBox
+- Becomes unreadable after responsive scaling
 
-Edit SVG assets directly. When a correction applies to a shared technical family, identify every affected member and inspect all of them. Apply the rule consistently while preserving each graphic's subject-specific concept and composition.
+Every text block must have a defined safe zone.
 
-Do not force unrelated SVGs into identical layouts. Do not preserve a weak flowchart, box grid, or repeated composition merely because it already exists. Preserve useful information and relationships, not accidental geometry.
+## Required behavior
 
-### Mandatory render and validation workflow
+- Estimate or measure text width before final placement.
+- Estimate expected line count.
+- Reserve visible inner padding.
+- Wrap text intentionally.
+- Rewrap long text before reducing font size.
+- Increase or rebalance the container before making text excessively small.
+- Keep headings and descriptions visually grouped.
+- Use consistent line-height.
+- Keep centered multiline `tspan` elements aligned to the same intended center.
+- Keep text fully inside cards, illustration regions, or label zones.
+
+For repeated process cards:
+
+- Headings should normally remain around one or two lines.
+- Descriptions should normally remain around two or three concise lines.
+- If content requires more room, adjust the card instead of allowing overflow.
+
+Never solve a structural text problem by repeatedly moving individual text elements by a few pixels.
+
+Change the layout.
+
+Possible structural fixes include:
+
+- Rewrap the copy.
+- Shorten unnecessary wording without changing meaning.
+- Widen the container.
+- Increase container height.
+- Move the text block.
+- Move the illustration.
+- Change the path.
+- Resize the viewBox.
+- Add a leader line.
+- Redistribute neighboring elements.
+
+---
+
+# Card and Node Rules
+
+When a diagram uses repeated cards or nodes, related cards should be intentionally consistent.
+
+Review:
+
+- Height
+- Width
+- Corner radius
+- Border
+- Shadow
+- Internal padding
+- Icon position
+- Heading position
+- Description position
+- Vertical rhythm
+
+Use identical dimensions when the content supports them.
+
+Small content-aware differences are acceptable when they improve readability.
+
+Do not force every card to identical dimensions if doing so causes overflow or excessive empty space.
+
+Keep repeated-card gaps visually consistent.
+
+Most importantly, reserve enough horizontal or vertical space for connectors.
+
+Do not make cards so wide that the arrows between them become tiny fragments.
+
+---
+
+# Arrow and Connector Rules
+
+Connectors are functional visual elements.
+
+They must clearly communicate relationships and direction.
+
+## General connector requirements
+
+- Use connectors only when they communicate a real relationship.
+- Every directed connector must have an obvious direction.
+- Arrowheads must be clearly visible at normal display size.
+- Arrowheads must remain visible after responsive scaling.
+- Connector strokes must have sufficient contrast.
+- Connector strokes must have sufficient visual weight.
+- Keep connector styling consistent across comparable relationships.
+- Keep sufficient empty space around the connector.
+- Do not allow arrows to disappear into card borders.
+- Do not allow connectors to run underneath cards.
+- Do not allow connectors to run underneath text.
+- Do not allow connectors to run through icons.
+- Do not make arrows so short that only the arrowhead is visible.
+- Do not let arrowheads become tiny purple or colored fragments between cards.
+- Do not use weak or ambiguous connector geometry.
+
+If cards are too close together for a clear arrow, move or resize the cards.
+
+Do not squeeze the arrow into the remaining gap.
+
+## Directed SVG connectors
+
+Prefer one SVG `line` or `path` with `marker-end` for each directed connection.
+
+Do not construct a connector using:
+
+- one independently positioned line for the shaft
+- plus a separately positioned polygon or triangle for the arrowhead
+
+unless there is a compelling technical reason.
+
+Keep:
+
+- connector
+- marker
+- endpoint
+- target
+
+in compatible coordinate systems.
+
+Arrow markers should have:
+
+- an explicit padded `viewBox`
+- a centered `refY`
+- a correctly positioned `refX`
+- appropriate marker dimensions
+- `markerUnits="userSpaceOnUse"` when consistent visible size is required
+
+Use line caps that do not visually protrude underneath the arrowhead.
+
+Arrowheads must:
+
+- meet the shaft cleanly
+- share the shaft axis
+- point directly toward the intended target
+- remain outside target fills
+- avoid covering target borders
+
+Add an HTML comment above important connectors explaining what they connect.
+
+Example:
+
+```xml
+<!-- Query embedding -> Vector search -->
+<path
+  d="..."
+  marker-end="url(#arrow)"
+/>
+```
+
+---
+
+# Horizontal Process-Flow Rules
+
+For diagrams containing a sequence of horizontal process cards:
+
+- Keep connectors horizontally centered relative to their cards.
+- Keep arrows inside the clear gap between cards.
+- Preserve enough gap to show both the shaft and arrowhead clearly.
+- Use consistent arrow style across the entire sequence.
+- Ensure the complete flow can be recognized immediately without reading every label.
+
+For a flow such as:
+
+```text
+Step A
+→ Step B
+→ Step C
+→ Step D
+```
+
+the arrows should visually form a continuous sequence.
+
+They must not appear as disconnected decorative marks.
+
+---
+
+# Curved and Dashed Connector Rules
+
+Curved or dashed connectors may be used for:
+
+- secondary relationships
+- supporting data
+- external inputs
+- optional flows
+- feedback paths
+
+However:
+
+- The path must remain easy to follow.
+- The curve must not collide with cards.
+- The curve must not collide with labels.
+- The endpoint must be clear.
+- The arrowhead must remain clearly visible.
+- A secondary connector may be visually lighter than the main flow, but not ambiguous.
+- The path should terminate at the receiving concept rather than at an arbitrary empty coordinate.
+
+When a secondary source feeds a process step, the visual should make that dependency obvious.
+
+---
+
+# Connector Problem Propagation Rule
+
+Whenever an arrow, connector, marker, label, overflow, clipping, spacing, alignment, or icon-consistency problem is discovered in one infographic:
+
+1. Fix the reported infographic.
+
+2. Search the repository for other infographics that use:
+
+   - the same SVG pattern
+   - the same connector implementation
+   - the same marker definition
+   - the same card layout
+   - the same copied structure
+   - the same design family
+
+3. Render and inspect the related graphics.
+
+4. Fix the same defect wherever it occurs.
+
+5. Do not wait for the user to report every affected page individually.
+
+This applies especially to:
+
+- unclear arrowheads
+- tiny connector gaps
+- connectors hidden behind cards
+- disconnected arrow shafts
+- text overflow
+- clipped text
+- insufficient card padding
+- repeated icon inconsistency
+- bad label placement
+- incorrect responsive behavior
+- excessive empty canvas space
+
+A problem discovered in one infographic should be treated as a possible family-level regression.
+
+---
+
+# Icon Rules
+
+Icons must have semantic purpose.
+
+Use icons that:
+
+- represent the concept clearly
+- belong to the same visual family
+- use compatible stroke or fill styles
+- use consistent visual weight
+- use consistent dimensions
+- align consistently across repeated cards
+
+Remove:
+
+- stray strokes
+- construction lines
+- accidental shapes
+- arbitrary internal symbols
+- visually inconsistent icons
+
+For example, a cloud should remain a clean cloud silhouette unless an internal symbol communicates a meaningful related concept.
+
+Do not mix noticeably different icon styles in one infographic.
+
+---
+
+# Visual Structure and Styling
+
+Use illustration as the default when appropriate.
+
+Possible approaches:
+
+- Scene
+- Metaphor
+- Annotated object
+- Cutaway
+- Symbolic composition
+- Technical object in context
+- Layered view
+- Exploded view
+- Comparison tableau
+- Relationship map
+- Timeline
+- Process flow
+- Decision tree
+
+Use:
+
+- layers when boundaries or components matter
+- comparison layouts for alternatives and trade-offs
+- relationship maps for ownership, hierarchy, dependency, or parent-child relationships
+- flows only when order matters
+
+Keep visuals responsible for as much meaning as possible.
+
+Use:
+
+- concise labels
+- short descriptions
+- meaningful shapes
+- deliberate scale
+- deliberate depth
+- controlled texture
+- controlled color
+- deliberate hierarchy
+
+Do not add decorative effects that compete with the subject.
+
+---
+
+# Typography Rules for Infographics
+
+Use a consistent professional sans-serif typography system unless the project intentionally defines another family.
+
+Maintain hierarchy between:
+
+1. Category or eyebrow label
+2. Infographic title
+3. Section label
+4. Card or concept title
+5. Description
+6. Footer or metadata
+
+Do not introduce a visibly different display font merely for one title if it conflicts with the established project typography.
+
+For related graphics, keep typography visually consistent even when compositions differ.
+
+Ensure:
+
+- headings remain readable
+- body text has sufficient contrast
+- descriptions are not excessively small
+- multiline text has comfortable line-height
+- font weights do not become unnecessarily heavy
+
+The infographic should look like part of the documentation system, not a disconnected poster.
+
+---
+
+# SVG Accessibility and Source Requirements
+
+SVG files must be self-contained and accessible.
+
+Required:
+
+- Include a valid `viewBox`.
+- Preserve responsive scaling.
+- Include a useful `<title>`.
+- Include an accurate `<desc>`.
+- Use real text elements for labels whenever practical.
+- Escape special XML characters.
+- Avoid remote images.
+- Avoid external fonts.
+- Avoid scripts.
+- Avoid hidden dependencies.
+- Keep all text inside the viewBox.
+- Keep all geometry inside the viewBox.
+- Keep connectors readable in source.
+- Keep unrelated structural elements on separate lines.
+- Keep text elements and their nested `tspan` elements together when source line breaks could alter rendering.
+
+Keep:
+
+- SVG title
+- SVG description
+- page alt text
+- Sphinx figure caption
+
+aligned with the final visual.
+
+Do not duplicate nearby explanatory text inside the SVG footer unless the footer contributes genuinely new information.
+
+---
+
+# Responsive SVG Rules
+
+An SVG should remain understandable after scaling.
+
+Check at approximately:
+
+- 100% available width
+- 75% available width
+- 50% available width
+
+Also inspect desktop-, tablet-, and mobile-equivalent rendered widths.
+
+At every tested size verify:
+
+- No text overflow
+- No clipped text
+- No element leaves the viewBox
+- No card overlaps another card
+- No connector disappears
+- Arrowheads remain visible
+- Flow direction remains obvious
+- Icons remain recognizable
+- Text remains readable
+- Labels remain attached to the correct concept
+- Padding remains visually sufficient
+
+Do not assume an SVG is responsive merely because it has a `viewBox`.
+
+---
+
+# Editing Existing SVG Families
+
+Edit SVG assets directly when practical.
+
+When a correction applies to a shared technical family:
+
+1. Identify every affected member.
+2. Inspect all members.
+3. Apply the technical correction consistently.
+4. Preserve each graphic's subject-specific concept.
+5. Preserve useful content.
+6. Do not force unrelated SVGs into identical layouts.
+
+Do not preserve:
+
+- a weak flowchart
+- a poor box grid
+- a repetitive card layout
+- an unclear arrow system
+- a broken template
+
+merely because it already exists.
+
+Preserve useful information and relationships, not accidental geometry.
+
+---
+
+# Mandatory Render and Validation Workflow
 
 Before considering an SVG complete:
 
-1. Review the source and identify its concept, actual point count, point-to-text pairings, safe zones, path/goal relationship, and neighboring family members.
-2. Render every affected SVG at desktop, tablet, and mobile-equivalent widths.
-3. Inspect the rendered output, not only the coordinates. Inspect every numbered point or concept anchor at full size and in a collection view.
-4. For every group, confirm that the marker is on its actual path or anchor, the heading and description belong to it, and no text overlaps a marker, path, icon, connector, neighboring group, or canvas boundary.
-5. Confirm that text is wrapped and fully contained within its intended zone with visible inner padding.
-6. Check point-to-point spacing, central-illustration clearance, final-point-to-goal spacing, optical balance, reading order, and empty space caused by missing steps.
-7. If any relationship is ambiguous or crowded, change the composition and rerender. Do not declare completion because the coordinates are technically valid.
-8. Rerender after every adjustment and continue until no obvious visual alignment, containment, spacing, or grouping issue remains.
-9. Run XML/accessibility checks, git diff --check, and the repository's strict Sphinx validation command: ./dev.sh validate.
-10. If browser tooling is available, test 80%, 100%, 125%, and 150% zoom plus high device-pixel-ratio rendering. If browser tooling is unavailable, render equivalent SVG scales, inspect them explicitly, and report that limitation rather than claiming browser coverage.
+1. Review the source.
 
-The final review must also confirm:
+2. Identify:
+   - visual concept
+   - point count
+   - text pairings
+   - card contents
+   - safe zones
+   - connector relationships
+   - final destination
+   - neighboring infographic family members
 
-* The composition represents the topic and is not merely decorative.
-* The graphic is not an unjustified flowchart, box grid, card layout, node map, or text-filled template.
-* Related graphics share quality and technical conventions without repeating an unrelated composition.
-* The title, desc, alt text, and caption match the final visual.
-* No unnecessary canvas space remains after deleted or moved content.
-* The documentation build has no warnings caused by the change.
+3. Render every affected SVG.
+
+4. Inspect the rendered output rather than only reading XML.
+
+5. Inspect at full size.
+
+6. Inspect at reduced sizes.
+
+7. For every concept group, verify:
+   - marker belongs to the correct point
+   - heading belongs to the correct marker
+   - description belongs to the correct heading
+   - text does not overlap
+   - text remains contained
+
+8. For every connector, verify:
+   - shaft is visible
+   - arrowhead is visible
+   - arrowhead is joined correctly
+   - direction is obvious
+   - connector does not pass behind cards
+   - connector does not collide with text
+   - connector terminates at the intended destination
+
+9. Check:
+   - point-to-point spacing
+   - card-to-card spacing
+   - illustration clearance
+   - text padding
+   - final-point-to-goal spacing
+   - optical balance
+   - reading order
+   - accidental empty areas
+   - clipping
+
+10. If any relationship appears ambiguous or crowded, change the composition.
+
+11. Rerender after every meaningful layout adjustment.
+
+12. Continue until no obvious:
+   - alignment
+   - containment
+   - connector
+   - spacing
+   - grouping
+   - clipping
+   - typography
+   - icon
+   problem remains.
+
+13. Run XML/accessibility checks.
+
+14. Run:
+
+```bash
+git diff --check
+```
+
+15. Run the repository's strict validation command:
+
+```bash
+./dev.sh validate
+```
+
+16. If browser tooling is available, inspect at:
+
+   - 80% zoom
+   - 100% zoom
+   - 125% zoom
+   - 150% zoom
+   - high device-pixel-ratio rendering where practical
+
+17. If browser tooling is unavailable, render equivalent SVG scales and inspect them manually.
+
+Do not claim browser coverage if browser testing was not performed.
+
+---
+
+# Final Infographic Review
+
+The final infographic review must confirm:
+
+- The composition represents the topic.
+- The graphic is not merely decorative.
+- The chosen diagram type is justified by the subject.
+- The graphic is not an unjustified flowchart.
+- The graphic is not an unjustified card grid.
+- The graphic is not an unjustified node map.
+- Related graphics share technical quality without unnecessarily repeating composition.
+- Text is fully contained.
+- Arrow direction is obvious.
+- Arrowheads are clearly visible.
+- Connector shafts are not hidden.
+- Icons are consistent.
+- Cards have sufficient padding.
+- Visual hierarchy is clear.
+- The title matches the final visual.
+- The description matches the final visual.
+- Alt text matches the final visual.
+- Caption matches the final visual.
+- Unnecessary empty canvas space has been removed.
+- No content extends beyond the viewBox.
+- The documentation build has no warnings caused by the change.
+
+An SVG is not complete merely because its XML is valid.
+
+It must also look correct when rendered.
+
+---
 
 ## Title Guidelines
 
 Titles must be:
 
-* Specific
-* Searchable
-* Descriptive
-* Consistent with existing naming conventions
+- Specific
+- Searchable
+- Descriptive
+- Stable as the content grows
+- Consistent with existing naming conventions
 
 Prefer:
 
@@ -356,6 +1001,8 @@ Restart a Network Interface with nmcli
 Configure an Nginx Health Check Endpoint
 Delete a PostgreSQL Record with Foreign Key Dependencies
 Deploy a Django Application with uWSGI
+Retrieval-Augmented Generation
+Database Replication Strategies
 ```
 
 Avoid vague titles such as:
@@ -369,6 +1016,22 @@ New Topic
 Notes
 ```
 
+Avoid embedding counts in titles when the number is likely to change.
+
+For example, prefer:
+
+```text
+Engineering Concepts Every Developer Should Know
+```
+
+instead of:
+
+```text
+57 Engineering Concepts Every Developer Should Know
+```
+
+when the collection may grow later.
+
 Do not create multiple titles that describe the same task differently.
 
 ---
@@ -379,12 +1042,12 @@ Write documentation in clear, direct English.
 
 Use:
 
-* Short paragraphs
-* Descriptive headings
-* Numbered steps for procedures
-* Bullet lists for related items
-* Code blocks for commands
-* Notes and warnings only when useful
+- Short paragraphs
+- Descriptive headings
+- Numbered steps for procedures
+- Bullet lists for related items
+- Code blocks for commands
+- Notes and warnings only when useful
 
 Prefer direct instructions:
 
@@ -399,6 +1062,10 @@ Now we are going to restart the Nginx service.
 ```
 
 Avoid repeating the same explanation before and after a command.
+
+Avoid filler.
+
+Prefer clarity over stylistic flourish.
 
 ---
 
@@ -415,10 +1082,10 @@ sudo systemctl status nginx
 
 For destructive or high-risk commands:
 
-* Explain what the command changes.
-* Include a warning.
-* Provide a verification command.
-* Avoid unsafe placeholders that could cause accidental deletion.
+- Explain what the command changes.
+- Include a warning.
+- Provide a verification command.
+- Avoid unsafe placeholders that could cause accidental deletion.
 
 Example:
 
@@ -429,7 +1096,7 @@ Example:
    before running it.
 ```
 
-Do not include shell prompts unless they are needed to explain the environment.
+Do not include shell prompts unless needed to explain the environment.
 
 Prefer:
 
@@ -449,12 +1116,13 @@ Instead of:
 
 Code examples should:
 
-* Be complete enough to understand
-* Use consistent indentation
-* Include the correct language identifier
-* Avoid unrelated code
-* Preserve important context
-* Use placeholders for secrets and environment-specific values
+- Be complete enough to understand.
+- Use consistent indentation.
+- Include the correct language identifier.
+- Avoid unrelated code.
+- Preserve important context.
+- Use placeholders for secrets.
+- Use placeholders for environment-specific values.
 
 Example:
 
@@ -466,12 +1134,20 @@ location = /health {
 }
 ```
 
-Never include real passwords, tokens, private keys, or confidential credentials.
+Never include real:
+
+- Passwords
+- Tokens
+- API keys
+- Private keys
+- Secret credentials
+- Confidential connection strings
 
 Use placeholders:
 
 ```text
 YOUR_DATABASE_PASSWORD
+YOUR_API_KEY
 YOUR_SERVER_IP
 YOUR_DOMAIN
 ```
@@ -480,22 +1156,31 @@ YOUR_DOMAIN
 
 ## Image-Based Topic Workflow
 
-Some topics may be created from Instagram posts, screenshots, or other images.
+Some topics may originate from:
+
+- Screenshots
+- Instagram posts
+- Social-media graphics
+- Diagrams
+- Photos
+- Existing infographics
 
 When documenting content from an image:
 
 1. Extract the underlying concept, not only the visible caption.
-2. Correct spelling, formatting, and technical inaccuracies.
-3. Verify commands and code before adding them.
-4. Rewrite the content in the documentation's established style.
-5. Search for an existing related topic before creating a new section.
-6. Do not mention Instagram unless the source itself is relevant.
-7. Do not copy promotional, decorative, or engagement-focused text.
-8. Add only information that is useful for future reference.
+2. Correct spelling and formatting.
+3. Verify technical claims.
+4. Verify commands and code.
+5. Rewrite the content in the documentation's established style.
+6. Search for an existing related topic.
+7. Do not mention the original social platform unless the source itself matters.
+8. Do not copy promotional or engagement-focused text.
+9. Add only information useful for future reference.
+10. Create a replacement infographic only if it improves comprehension.
 
 An image may contain incomplete or misleading information.
 
-Treat it as source material, not as authoritative documentation.
+Treat it as source material, not authoritative documentation.
 
 ---
 
@@ -558,11 +1243,11 @@ See :ref:`nginx-health-check`.
 When adding a new page:
 
 1. Add it to the most relevant `toctree`.
-2. Keep the navigation order logical.
+2. Keep navigation order logical.
 3. Place related topics next to each other.
 4. Avoid adding the same page to multiple unrelated `toctree` sections.
-5. Check that the page is reachable from the main navigation.
-6. Do not create deeply nested navigation without a clear need.
+5. Confirm the page is reachable from main navigation.
+6. Avoid deeply nested navigation without a clear need.
 
 Example:
 
@@ -588,6 +1273,7 @@ Prefer:
 configure-nginx-health-check.rst
 restart-network-interface.rst
 postgresql-delete-dependent-records.rst
+retrieval-augmented-generation.rst
 ```
 
 Avoid:
@@ -608,21 +1294,23 @@ Do not create a new file when the content can be added cleanly to an existing pa
 
 When updating an existing page:
 
-* Preserve correct and useful information.
-* Improve unclear wording.
-* Fix outdated commands when verified.
-* Merge repeated sections.
-* Remove obsolete duplication.
-* Keep the page focused on its primary topic.
-* Avoid rewriting unrelated sections without a reason.
-* Preserve existing Sphinx labels unless they are incorrect.
+- Preserve correct and useful information.
+- Improve unclear wording.
+- Fix outdated commands when verified.
+- Merge repeated sections.
+- Remove obsolete duplication.
+- Keep the page focused on its primary topic.
+- Avoid rewriting unrelated sections without a reason.
+- Preserve existing Sphinx labels unless incorrect.
+- Preserve stable URLs and references when practical.
+- Review associated infographics when page content changes materially.
 
-If moving a section to another page:
+If moving a section:
 
 1. Move the complete relevant content.
 2. Add an appropriate Sphinx label at the destination.
-3. Replace the old duplicated content with a reference when useful.
-4. Confirm that no internal references are broken.
+3. Replace old duplicated content with a reference when useful.
+4. Confirm no internal references are broken.
 
 ---
 
@@ -649,22 +1337,27 @@ The relationship should help the reader complete or understand the task.
 
 ## Readability Checks
 
-Before completing any documentation change, verify that:
+Before completing any documentation change, verify:
 
-* The title clearly describes the topic.
-* The topic is in the correct category.
-* No equivalent section already exists.
-* Steps are in the correct order.
-* Commands are separated from explanations.
-* Long paragraphs are divided where appropriate.
-* Repeated text has been removed.
-* Related pages use references instead of duplicate content.
-* Terminology is consistent.
-* The page is understandable without the original image or conversation.
-* Each infographic has accurate alt text, a useful caption, and readable text.
-* Infographic compositions are subject-driven rather than template-driven.
-* Unrelated SVGs do not unnecessarily repeat the same visual composition.
-* The documentation builds without warnings caused by the change.
+- The title clearly describes the topic.
+- The title will remain sensible if the page grows.
+- The topic is in the correct category.
+- No equivalent section already exists.
+- Steps are in the correct order.
+- Commands are separated from explanations.
+- Long paragraphs are divided where appropriate.
+- Repeated text has been removed.
+- Related pages use references instead of duplicate content.
+- Terminology is consistent.
+- The page is understandable without the original image or conversation.
+- Each infographic has accurate alt text.
+- Each infographic has a useful caption.
+- Infographic text is readable.
+- Infographic compositions are subject-driven.
+- Unrelated SVGs do not unnecessarily repeat the same composition.
+- Arrows and connectors are clearly visible.
+- No infographic text escapes its intended container.
+- The documentation builds without warnings caused by the change.
 
 ---
 
@@ -672,19 +1365,19 @@ Before completing any documentation change, verify that:
 
 After changing documentation, run the available Sphinx build command.
 
-For this repository, prefer the strict Sphinx validation command:
+For this repository, prefer:
 
 ```bash
 ./dev.sh validate
 ```
 
-Common commands include:
+Other common commands may include:
 
 ```bash
 make html
 ```
 
-Or:
+or:
 
 ```bash
 sphinx-build -b html source build/html
@@ -694,20 +1387,29 @@ Use the command supported by this repository.
 
 Check for:
 
-* Build errors
-* Sphinx warnings
-* Missing references
-* Duplicate labels
-* Invalid directives
-* Pages missing from a `toctree`
-* Broken formatting
-* Incorrect code-block indentation
-* SVG connector or marker regressions when connectors are used
-* Missing, duplicated, or off-center numbered badges when numbered nodes are used
-* Text touching or crossing illustration, label, or diagram boundaries
-* SVG content extending outside the `viewBox`
-* Unreadable text at smaller viewport sizes
-* Unintentionally repeated infographic compositions
+- Build errors
+- Sphinx warnings
+- Missing references
+- Duplicate labels
+- Invalid directives
+- Pages missing from a `toctree`
+- Broken formatting
+- Incorrect code-block indentation
+- SVG connector regressions
+- Marker regressions
+- Missing numbered badges
+- Duplicated numbered badges
+- Off-center numbered badges
+- Text touching diagram boundaries
+- Text crossing illustration boundaries
+- Text crossing connectors
+- Text outside cards
+- SVG content outside the `viewBox`
+- Unreadable text at smaller viewport sizes
+- Hidden arrowheads
+- Tiny or ambiguous arrows
+- Connectors passing underneath nodes
+- Unintentionally repeated infographic compositions
 
 Do not report the task as successfully completed while the documentation build has errors caused by the change.
 
@@ -715,83 +1417,167 @@ Report unrelated pre-existing failures separately.
 
 ---
 
-## Final Review Checklist
+# Final Review Checklist
 
 Before finalizing a change:
 
-* [ ] Searched for existing related content
-* [ ] Confirmed the canonical topic location
-* [ ] Avoided creating duplicate documentation
-* [ ] Used a clear and searchable title
-* [ ] Followed the existing Sphinx format
-* [ ] Added or updated the correct `toctree`
-* [ ] Used cross-references where appropriate
-* [ ] Verified commands and code examples
-* [ ] Created, updated, or intentionally omitted a graphic based on the topic's meaning
-* [ ] Chose an illustrative or concept-led composition by default
-* [ ] Defined the SVG's visual concept before constructing its layout
-* [ ] Confirmed that the SVG was not built by default from cards, boxes, nodes, or repeated panels
-* [ ] Compared redesigned SVGs with nearby and related infographics
-* [ ] Confirmed that unrelated graphics do not unnecessarily reuse the same composition
-* [ ] Preserved information rather than blindly preserving weak existing layouts
-* [ ] Rendered each affected SVG
-* [ ] Checked bounds, focal hierarchy, text clearance, composition, contrast, and alignment
-* [ ] Checked desktop, tablet, and mobile legibility
-* [ ] Checked affected infographic families at 80%, 100%, 125%, and 150% zoom when browser tooling was available
-* [ ] If numbered nodes or badges are used, confirmed they are necessary and centered with visible inner padding
-* [ ] If connectors are used, confirmed arrowheads remain joined, centered, visible, and clearly aimed at their receiving elements
-* [ ] Confirmed infographic alt text, caption, title, and description match the final visual
-* [ ] Removed duplicated text already explained by the page or figure caption
-* [ ] Removed unnecessary empty canvas space
-* [ ] Removed secrets and private information
-* [ ] Ran the Sphinx build
-* [ ] Resolved relevant build warnings
-* [ ] Reviewed the rendered page for readability
+## Documentation
+
+- [ ] Searched for existing related content
+- [ ] Confirmed the canonical topic location
+- [ ] Avoided duplicate documentation
+- [ ] Used a clear and searchable title
+- [ ] Avoided unstable numeric counts in titles when appropriate
+- [ ] Followed existing Sphinx formatting
+- [ ] Added or updated the correct `toctree`
+- [ ] Used cross-references where appropriate
+- [ ] Verified commands and code examples
+- [ ] Removed secrets and private information
+
+## Infographics
+
+- [ ] Created, updated, or intentionally omitted a graphic based on explanatory value
+- [ ] Chose a subject-driven composition
+- [ ] Defined the visual concept before constructing the layout
+- [ ] Confirmed the SVG was not automatically built from generic cards or nodes
+- [ ] Compared redesigned SVGs with nearby and related graphics
+- [ ] Confirmed unrelated graphics do not unnecessarily reuse the same composition
+- [ ] Preserved information rather than blindly preserving weak geometry
+- [ ] Rendered every affected SVG
+- [ ] Checked all text bounds
+- [ ] Checked internal padding
+- [ ] Checked focal hierarchy
+- [ ] Checked contrast
+- [ ] Checked alignment
+- [ ] Checked icon consistency
+- [ ] Checked desktop rendering
+- [ ] Checked tablet rendering
+- [ ] Checked mobile-equivalent rendering
+- [ ] Checked approximately 100%, 75%, and 50% display widths
+- [ ] Checked 80%, 100%, 125%, and 150% zoom when browser tooling was available
+- [ ] Confirmed no text is clipped
+- [ ] Confirmed no text leaves its card or label area
+- [ ] Confirmed no text touches container borders
+- [ ] Confirmed no connector is hidden behind a card
+- [ ] Confirmed every arrowhead is clearly visible
+- [ ] Confirmed arrows communicate direction immediately
+- [ ] Confirmed connector shafts and arrowheads remain joined
+- [ ] Confirmed secondary connectors remain understandable
+- [ ] Confirmed numbered badges are centered when used
+- [ ] Confirmed alt text matches the final visual
+- [ ] Confirmed caption matches the final visual
+- [ ] Confirmed SVG title and description match the final visual
+- [ ] Removed unnecessary empty canvas space
+- [ ] Checked related SVGs for the same defect whenever one regression was found
+
+## Validation
+
+- [ ] Ran `git diff --check`
+- [ ] Ran the Sphinx build
+- [ ] Ran `./dev.sh validate`
+- [ ] Resolved relevant warnings
+- [ ] Reviewed the rendered page
+- [ ] Did not declare success based only on syntactically valid source
 
 ---
 
-## Prohibited Behaviors
+# Prohibited Behaviors
 
 Do not:
 
-* Add the same topic to multiple pages.
-* Create a new page without searching the repository.
-* Copy image text without reviewing or rewriting it.
-* Invent commands, configuration options, or technical facts.
-* Add unverified solutions as confirmed fixes.
-* Place unrelated tasks on the same page.
-* Use vague page titles.
-* Include credentials or sensitive information.
-* Break existing Sphinx labels or references.
-* Add pages that are not included in navigation.
-* Rewrite the entire documentation structure unnecessarily.
-* Create files such as `notes.rst`, `misc.rst`, or `random.rst` as dumping grounds.
-* Generate an infographic solely because content was updated.
-* Default to flowcharts, card grids, node maps, or text-filled boxes for visual summaries.
-* Use one SVG composition as a template for unrelated topics.
-* Treat changing colors, labels, or icons as sufficient differentiation when the underlying composition remains the same.
-* Preserve a poor existing SVG layout merely because it already exists.
-* Interpret visual consistency as a requirement for identical layouts.
+- Add the same topic to multiple pages.
+- Create a new page without searching the repository.
+- Copy image text without reviewing it.
+- Invent commands.
+- Invent configuration options.
+- Invent technical facts.
+- Add unverified solutions as confirmed fixes.
+- Place unrelated tasks on the same page.
+- Use vague page titles.
+- Use unstable numeric counts in titles when the number is expected to change.
+- Include credentials or sensitive information.
+- Break existing Sphinx labels without a reason.
+- Break internal references.
+- Add pages that are absent from navigation.
+- Rewrite the entire documentation structure unnecessarily.
+- Create files such as `notes.rst`, `misc.rst`, or `random.rst` as dumping grounds.
+- Generate an infographic solely because content changed.
+- Default to a flowchart for every topic.
+- Default to card grids.
+- Default to node maps.
+- Create one text box for every bullet.
+- Reuse one SVG composition as a template for unrelated topics.
+- Treat changing colors, labels, or icons as sufficient visual differentiation.
+- Preserve a poor SVG layout merely because it exists.
+- Interpret consistency as identical layouts.
+- Allow text to overflow its box.
+- Allow text to touch a card border.
+- Hide arrows behind cards.
+- Use tiny arrows that are difficult to recognize.
+- Use arrowheads without enough visible shaft.
+- Place connectors through text.
+- Place connectors through icons.
+- Consider an SVG finished without rendering it.
+- Fix only one SVG when the same defect clearly exists across a shared SVG family.
+- Claim responsive or browser verification that was not actually performed.
 
 ---
 
-## Decision Rule for New Content
+# Decision Rule for New Content
 
 Use this decision order:
 
 1. **Does the exact topic already exist?**
+
    Update the existing topic.
 
 2. **Does a closely related topic exist?**
+
    Add a subsection or merge the content there.
 
 3. **Does the content belong to an existing category page?**
+
    Add it to that page.
 
 4. **Is the topic large and independent enough for a separate page?**
+
    Create a new page and add it to the appropriate `toctree`.
 
 5. **Does the topic overlap multiple pages?**
+
    Keep one canonical explanation and add cross-references elsewhere.
 
+6. **Would an infographic materially improve understanding?**
+
+   Create or update one using the infographic standards above.
+
+7. **Does an existing infographic already explain the concept?**
+
+   Improve that graphic instead of adding another one when possible.
+
+8. **Was a visual defect discovered in one infographic?**
+
+   Search related infographics for the same defect and correct the affected family.
+
 When uncertain, prefer improving an existing page over creating a new one.
+
+---
+
+# Completion Rule
+
+A documentation task is complete only when:
+
+1. The content is in the correct canonical location.
+2. Duplicate information has been avoided.
+3. Technical content has been verified as far as the task allows.
+4. Formatting follows repository conventions.
+5. Associated visuals are accurate and readable.
+6. Any affected SVG has been rendered and visually inspected.
+7. Text remains contained at supported sizes.
+8. Arrows and connectors remain clearly visible and understandable.
+9. Related infographics have been checked when a reusable visual defect was discovered.
+10. Relevant validation commands pass or unrelated pre-existing failures are clearly identified.
+
+Source correctness alone is not sufficient.
+
+Rendered quality is part of correctness.
