@@ -17,6 +17,7 @@ Public courses, tutorials, practice sites, educational media, and career resourc
 Courses and tutorials
 ---------------------
 
+* `AlgoMaster <https://algomaster.io/>`__ - A pattern-based learning platform for software engineering interviews, covering data structures and algorithms, system design, low-level design, concurrency, and behavioral interviews.
 * `Academind - High Quality Learning Materials <https://academind.com/>`__
 * `Amazing Transparent Login Form Just By Using HTML & CSS <https://www.darkcode.info/2018/12/amazing-transparent-login-form-just-by.html>`__
 * `Android Basics with Compose course | Android Developers <https://developer.android.com/courses/android-basics-compose/course>`__

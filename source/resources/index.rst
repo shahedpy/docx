@@ -65,6 +65,7 @@ Underrated Websites
 - `CSS Loaders <https://css-loaders.com/>`__
 - `Smol CSS <https://smolcss.dev/>`__
 - `HTML Rev <https://htmlrev.com/>`__
+- `Lamp <https://kamran.fyi/lamp>`__
 
 Underrated GitHub Repos for Developers
 --------------------------------------
