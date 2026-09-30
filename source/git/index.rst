@@ -219,6 +219,7 @@ Remotes and Collaboration
 
    git remote -v
    git remote add origin REPOSITORY_URL
+   git remote set-url origin HOST:USERNAME/REPOSITORY.git
    git fetch origin
    git push --set-upstream origin feature/search
    git pull --rebase origin main
