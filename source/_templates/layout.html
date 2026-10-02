@@ -20,6 +20,24 @@
   {{ super() }}
 {% endblock %}
 
+{% block menu %}
+  {%- set root_document = root_doc|default(master_doc) %}
+  <ul class="current">
+    <li class="toctree-l1{% if pagename == root_document %} current{% endif %}">
+      <a href="{{ pathto(root_document) }}">Table of Contents</a>
+    </li>
+  </ul>
+  {%- set navigation_tree = toctree(maxdepth=theme_navigation_depth|int,
+                                    collapse=theme_collapse_navigation|tobool,
+                                    includehidden=theme_includehidden|tobool,
+                                    titles_only=theme_titles_only|tobool) %}
+  {%- if navigation_tree %}
+    {{ navigation_tree }}
+  {%- else %}
+    <div class="local-toc">{{ toc }}</div>
+  {%- endif %}
+{% endblock %}
+
 {% block mobile_nav %}
   <button
     type="button"
@@ -30,7 +48,8 @@
   >
     <span class="fa fa-bars" aria-hidden="true"></span>
   </button>
-  <a href="{{ pathto(master_doc) }}">{{ project }}</a>
+  {%- set root_document = root_doc|default(master_doc) %}
+  <a href="{{ pathto(root_document) }}">{{ project }}</a>
 {% endblock %}
 
 {% block content %}

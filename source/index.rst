@@ -1,38 +1,7 @@
-DOCX
-====
+Table of Contents
+=================
 
-Find the right guide
---------------------
-
-DOCX is a practical technical knowledge base for learning, building, and
-operating software systems.
-
-Start with a task, search by a concept or error message, or browse a technical
-area below. Each section landing page explains where to go next.
-
-Prefer a complete map? Open the :doc:`Table of Contents (সূচিপত্র) <contents>`
-to browse the knowledge base by subject and outcome.
-
-.. container:: start-here
-
-   * :doc:`Learn the foundations <programming/index>`
-     Build a durable base in
-     programming, data structures, and networking.
-   * :doc:`Build an application <backend/index>`
-     Work through frontend, backend,
-     APIs, authentication, and framework guides.
-   * :doc:`Work with data <sql/index>`
-     Learn SQL, PostgreSQL, querying, and data
-     operations.
-   * :doc:`Deploy and operate systems <devops/index>`
-     Find Linux, Docker,
-     networking, and production operations guidance.
-   * :doc:`Build with AI <ai/index>`
-     Explore AI engineering concepts, tools, and
-     practical workflows.
-   * :doc:`Practice with projects <ideas/index>`
-     Choose a project sized for your
-     current skills and goals.
+.. include:: _includes/table-of-contents.inc
 
 .. toctree::
    :caption: Learn
@@ -95,5 +64,4 @@ to browse the knowledge base by subject and outcome.
    :caption: About
    :hidden:
 
-   contents
    about
