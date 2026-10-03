@@ -3,13 +3,14 @@ Git
 ===
 
 .. figure:: assets/git-topic-map.svg
-   :alt: Safe Git change workflow showing inspect, stage, verify, commit, and synchronize steps
+   :alt: Git add moves selected changes from the working tree to the index. git diff --staged
+         reviews that exact snapshot; git commit records it in local history. Fetch integrates
+         remote knowledge and push publishes local branch history to a remote repository.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Inspect both unstaged and staged changes before recording a commit and
-   sharing it with a remote.
+   Review the selected snapshot before making a commit.
 
 Overview
 --------
