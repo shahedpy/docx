@@ -5,10 +5,15 @@ Build and verify a FastAPI inventory API
    :description: Build, run, verify, and prepare a small FastAPI inventory API for production.
 
 .. figure:: assets/fastapi-topic-map.svg
-   :alt: Run a FastAPI Application showing Virtual environment, Dependencies, Environment, Uvicorn, Request path
+   :alt: A virtual environment contains dependencies and environment configuration. Uvicorn accepts
+         HTTP and loads main:app, calling FastAPI through ASGI. Requests pass middleware, typed
+         validation, and route logic before response serialization. OpenAPI powers interactive docs;
+         development reload is not a production setting.
    :align: center
    :width: 100%
    :class: topic-infographic
+
+   An isolated environment runs the ASGI application and its typed endpoints.
 
 Reload is a development convenience; production should use an appropriate managed server
 configuration.
