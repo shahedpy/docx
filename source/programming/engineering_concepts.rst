@@ -2,13 +2,15 @@ Engineering Concepts Every Developer Should Know
 ===================================================
 
 .. figure:: assets/57-engineering-concepts-every-developer-should-know-topic-map.svg
-   :alt: One Request Connects Many Engineering Concepts showing Network and identity, Application, Data and async work, Operations and intelligence
+   :alt: A browser request uses DNS, HTTPS, and identity to reach an application API. The
+         application accesses data/cache, publishes asynchronous work, and can call AI or external
+         services. Deployment and monitoring surround the complete workload. These concepts connect
+         through actual request and dependency relationships.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Engineering concepts become useful when their relationships in a real request are
-   understood.
+   A request connects protocol, application, data, and operational concerns.
 
 This guide collects the engineering concepts that form a practical foundation
 for backend, infrastructure, data, AI, and development workflows.

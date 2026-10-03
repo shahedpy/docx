@@ -2,12 +2,15 @@ Fundamentals of Programming
 ===========================
 
 .. figure:: assets/fundamentals-of-programming-topic-map.svg
-   :alt: From Problem to Executable Program showing Problem, Variables and types, Algorithm, Programming language, Execution
+   :alt: A problem specification asks for the sum of two values. Named numeric variables feed an
+         addition algorithm expressed in Python. Execution produces a numeric result. The example
+         links problem, representation, algorithm, language, and runtime without an arbitrary wavy
+         path.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Naming and data types make the algorithm's intent easier to understand and verify.
+   Programming expresses an algorithm for a concrete input and result.
 
 What is Programming?
 --------------------

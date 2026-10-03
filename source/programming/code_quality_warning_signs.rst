@@ -4,12 +4,15 @@ Code Quality Warning Signs
 ==========================
 
 .. figure:: assets/code-quality-warning-signs-topic-map.svg
-   :alt: Code Review Warning-Sign Triage showing Changed code, Review, Warning signs, Healthy code, Decision
+   :alt: A code-review comparison contrasts a hardcoded unexplained value and missing failure
+         behavior with a named configuration and explicit handling. Review checks focused purpose,
+         data shape, secrets and environment assumptions, and meaningful tests. Refactor risks or
+         document a justified trade-off.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Fix the underlying ambiguity or risk rather than merely changing the code's appearance.
+   Readable intent and controlled failure matter more than surface appearance.
 
 Overview
 --------

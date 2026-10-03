@@ -86,13 +86,15 @@ How Imports Work
 ~~~~~~~~~~~~~~~~
 
 .. figure:: assets/python-topic-map.svg
-   :alt: Python Import Resolution showing Import statement, Search path, Module load, Namespace binding, Use and verify
+   :alt: An import request first checks sys.modules. A cached module is reused. Otherwise finders
+         locate a module specification, typically using sys.path or a package path, and a loader
+         initializes the module. The module enters the cache and the requested name is bound in the
+         caller; errors interrupt the path.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Packages organize modules under dotted names; avoiding wildcard imports keeps ownership
-   visible.
+   Python reuses loaded modules before asking finders and loaders.
 
 At a high level, an import:
 
@@ -234,6 +236,16 @@ object identity.
    assert first == second
    assert first is not second
    assert alias is first
+
+.. figure:: assets/python-object-identity.svg
+   :alt: first and alias both reference the same list object. second references a distinct list with
+         equal values. first == second is true, first is second is false, and alias is first is
+         true. Mutating the shared object is visible through both first and alias.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Assignment binds names to objects; it does not copy the object.
 
 Use ``is None`` and ``is not None`` for ``None`` checks. Do not use ``is`` to
 compare strings, numbers, or other values merely because a small example seems

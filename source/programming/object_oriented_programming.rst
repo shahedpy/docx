@@ -95,6 +95,17 @@ This small Python class encapsulates balance changes behind methods:
        def balance(self):
            return self._balance
 
+.. figure:: assets/object-state-and-methods.svg
+   :alt: A caller uses deposit and withdraw methods on a BankAccount object. The methods validate
+         positive amounts and available funds before changing the internal balance. The object
+         exposes a read-only balance property; Python leading underscores are a convention rather
+         than a security barrier.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   A BankAccount owns the rules that preserve its balance.
+
 The caller uses ``deposit`` and ``withdraw`` rather than changing the balance
 directly. The class owns the rules for valid balance changes, which keeps the
 invariant in one place. The underscore in ``_balance`` is a Python convention
