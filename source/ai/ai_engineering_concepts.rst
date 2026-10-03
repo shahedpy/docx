@@ -85,12 +85,14 @@ knowledge source and gives that context to a language model before generating
 an answer.
 
 .. figure:: assets/ai-engineering-concepts-topic-map.svg
-   :alt: Retrieval-Augmented LLM request showing user query, query embedding, vector search, retrieved context, prompt and LLM, and grounded response
+   :alt: A query is embedded, matched against indexed document chunks, and combined with retrieved
+         passages in an LLM prompt. Document ingestion feeds the index independently. The answer
+         retains source links.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   RAG reduces unsupported answers by supplying relevant source context at inference time.
+   Retrieve evidence before generating an answer.
 
 RAG helps when a model needs current, private, or domain-specific information
 that was not reliably available during training.
@@ -123,6 +125,16 @@ is fast to test and easy to change.
 
 Fine-tuning trains a model further on a dataset so it learns a stable pattern,
 style, or task. It requires high-quality examples and more operational work.
+
+.. figure:: assets/prompting-and-fine-tuning.svg
+   :alt: Prompt engineering places instructions, examples, and context into each request to a model.
+         Fine-tuning uses a dataset of examples in a training step to produce adapted model
+         parameters. Both approaches require evaluation, and neither guarantees fresh facts.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Request-time instructions and model training act at different points.
 
 Use prompt engineering when:
 
@@ -157,6 +169,17 @@ When designing an AI application, account for every item that consumes context:
 - System and developer instructions
 - Retrieved documents or tool results
 - The model's response
+
+.. figure:: assets/context-window-budget.svg
+   :alt: A schematic context strip separates the request and instructions, conversation, retrieved documents/tool
+         results, and reserved generated output. No proportions or model limits are implied. If
+         input is too large, trim, summarize, or retrieve selectively while preserving room for a
+         useful answer.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Relevant input and reserved output share a finite token budget.
 
 Older or less relevant information may need to be summarized, removed, or
 retrieved again when the context window fills up.

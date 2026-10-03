@@ -2,12 +2,14 @@ Artificial Intelligence
 =======================
 
 .. figure:: assets/artificial-intelligence-topic-map.svg
-   :alt: The AI Application Loop showing Data, Model, Inference, Evaluation
+   :alt: Examples and labels inform training or model selection. A model receives application input
+         to produce a prediction or generated output. Evaluation feeds changes to data, prompts,
+         retrieval, or the model.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Evaluation results guide changes to data, prompts, retrieval, or the model.
+   Separate model development from application inference.
 
 This section collects practical notes on modern AI workflows, model usage, and
 deployment-adjacent concepts.

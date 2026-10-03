@@ -2,13 +2,13 @@ AI Resources
 ============
 
 .. figure:: assets/ai-resources-topic-map.svg
-   :alt: Choose an AI Tool by Output showing Code, Text, Media, Productivity
+   :alt: An output landscape shows code in an editor, prose in a document, media on a canvas, and
+         tasks in a planner. These are alternative tool capabilities, not sequential steps.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   The useful distinction is the output and workflow required, not the number of available
-   tools.
+   Choose by the artifact you need to produce.
 
 Public tools and references for artificial intelligence workflows. Direct account, workspace, and sign-in URLs are intentionally omitted.
 

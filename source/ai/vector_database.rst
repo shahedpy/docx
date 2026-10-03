@@ -2,12 +2,14 @@ Vector Database
 ===============
 
 .. figure:: assets/vector-database-topic-map.svg
-   :alt: Semantic Search with a Vector Database showing Source content, Embedding model, Vector database, Query vector, Nearest neighbors
+   :alt: Document chunks are embedded and stored with source metadata. A separate query embedding
+         searches the same vector space. A schematic two-dimensional projection highlights nearby
+         chunks, which are returned with their sources.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Metadata keeps every similarity result connected to its original source.
+   Index documents once; embed each query with a compatible model.
 
 .. _ai-vector-database:
 

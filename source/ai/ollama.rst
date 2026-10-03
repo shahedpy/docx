@@ -2,12 +2,14 @@ Ollama
 ======
 
 .. figure:: assets/ollama-topic-map.svg
-   :alt: Run a Model Locally with Ollama showing Choose model, ollama pull, ollama run, Prompt, Response
+   :alt: A remote registry provides model layers through ollama pull. On the local machine, the
+         Ollama runtime loads those files, accepts a CLI or application prompt, and generates
+         response tokens.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Pull once, then run and prompt the local model without a hosted inference service.
+   Model files and inference live on the local host.
 
 Running Models
 --------------
