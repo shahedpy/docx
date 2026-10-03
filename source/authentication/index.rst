@@ -4,12 +4,14 @@ Authentication
 ==============
 
 .. figure:: assets/authentication-topic-map.svg
-   :alt: Authentication and authorization flow from an access request through local or provider identity verification to a permission check
+   :alt: A client presents a credential. The application verifies identity locally or with an
+         identity provider, then evaluates a resource policy. An allowed request reaches the
+         resource; denied requests return an authentication or authorization error.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Authentication establishes identity; authorization evaluates permissions for each resource.
+   Identity verification and permission checks are separate decisions.
 
 Authentication verifies who a user is. Authorization determines what that user
 is allowed to access after identity is known.
@@ -103,6 +105,17 @@ that token in later requests, commonly as:
 
 JWT is a common token format, but every token still needs validation,
 expiration handling, revocation strategy, and careful storage.
+
+.. figure:: assets/session-and-bearer-token-state.svg
+   :alt: A server-backed session sends a cookie identifier that the application resolves in a
+         session store. A JWT bearer example sends a signed token in an Authorization header and
+         validates signature and claims. Sessions can instead use signed cookies, and bearer tokens
+         can be opaque; every design needs secure storage, expiry, and revocation strategy.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Credential format and storage location are separate design choices.
 
 API Key Authentication
 ~~~~~~~~~~~~~~~~~~~~~~
