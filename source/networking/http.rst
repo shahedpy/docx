@@ -4,12 +4,14 @@ HTTP: Requests, responses, and status codes
 HTTP is the application-layer protocol used by browsers and servers to exchange resources.
 
 .. figure:: assets/http-request-response-cycle.svg
-   :alt: HTTP client sends method, path, headers, and optional body to a server, then receives status, headers, and body in response
+   :alt: A browser sends an HTTP request with method, path, headers, and optional body. An origin
+         server returns a response with status, headers, and body. HTTPS protects this exchange with
+         TLS; the displayed request and response lines are HTTP/1.1 examples.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   The HTTP request-response exchange, with TLS protecting HTTPS traffic in transit.
+   Request and response messages travel in opposite directions.
 
 Request-response model
 ----------------------

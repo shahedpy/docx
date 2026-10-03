@@ -4,12 +4,15 @@ DNS: The Internet's Phone Book
 DNS (Domain Name System) maps human-readable domains to IP addresses.
 
 .. figure:: assets/dns-resolution-chain.svg
-   :alt: DNS resolver cache check followed by root, TLD, authoritative nameserver, returned record, and cached answer
+   :alt: A client asks a recursive resolver for a DNS record. A valid cache entry can answer
+         immediately. Otherwise, the resolver separately queries root for a TLD referral, TLD for an
+         authoritative referral, and the authoritative server for the record. The resolver caches
+         the answer according to TTL and replies to the client.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   How a resolver finds and caches the IP address for a domain name.
+   On a cache miss, the resolver makes each query and follows referrals.
 
 Resolution path
 ---------------

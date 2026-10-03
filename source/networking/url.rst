@@ -4,12 +4,14 @@ URLs: Scheme, host, path, and query
 A URL (Uniform Resource Locator) tells the browser what to request and where to request it from.
 
 .. figure:: assets/url-breakdown-and-request-start.svg
-   :alt: URL parts broken into scheme, host, path, and query, followed by browser parsing, DNS lookup, connection setup, and HTTP request
+   :alt: A URL is divided into scheme, host, port, path, query, and fragment. Scheme and port select
+         the connection, the host is used for DNS, path and query form the HTTP request target, and
+         the fragment is handled locally after retrieval rather than sent to the server.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   How URL parts guide the browser from parsing to the first HTTP request.
+   The fragment stays in the browser; the path and query identify the request.
 
 URL structure
 -------------

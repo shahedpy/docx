@@ -5,12 +5,14 @@ When you open a website, several systems coordinate within milliseconds.
 The process is not magic, it is layered engineering.
 
 .. figure:: assets/internet-request-flow.svg
-   :alt: High-level web request flow from URL entry through DNS, connection setup, HTTP, application processing, and browser rendering
+   :alt: A browser parses a URL and queries DNS before connecting to the destination. A secure
+         connection reaches a CDN edge or origin. HTTP responses return resources for browser
+         rendering. TCP plus TLS is the typical HTTP/1.1 or HTTP/2 path; HTTP/3 uses QUIC instead.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   How a browser request moves through the main Internet layers before the page is rendered.
+   Resolve the destination, connect, exchange HTTP, then render resources.
 
 High-level flow
 ---------------

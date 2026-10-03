@@ -2,12 +2,15 @@ Quick Reference
 ===============
 
 .. figure:: assets/http-quick-reference-map.svg
-   :alt: HTTP method intent map and status code category map for quick API reference
+   :alt: A two-sided HTTP reference contrasts request methods and response status classes. GET
+         reads, POST creates or triggers work, PUT replaces, PATCH modifies, and DELETE removes.
+         Response categories include informational 1xx, successful 2xx, redirection 3xx, client
+         errors 4xx, and server errors 5xx.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   A compact map of common HTTP verbs and status code categories.
+   Methods describe the request; status categories describe the response.
 
 HTTP Verbs
 ----------

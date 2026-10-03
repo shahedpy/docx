@@ -5,12 +5,14 @@ The Internet Protocol is the core network-layer protocol in the TCP/IP model.
 It is connectionless and best-effort, meaning delivery is attempted without a strict guarantee.
 
 .. figure:: assets/ip-addressing-routing-map.svg
-   :alt: IP addressing and routing map showing private host addresses, a router with a public address, Internet routing, and destination delivery
+   :alt: A private IPv4 host sends packets through a LAN router performing NAT to a public address.
+         Internet routers forward based on destination prefixes toward a destination interface. The
+         sample 203.0.113.0/24 and 198.51.100.0/24 addresses are documentation-only ranges.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   How IP addresses identify interfaces while routers move packets across networks.
+   Addresses identify interfaces; routers forward toward destination prefixes.
 
 Main tasks
 ----------

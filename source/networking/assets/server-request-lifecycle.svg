@@ -1,22 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
   <title id="title">Server request lifecycle</title>
-  <desc id="desc">A request moves from edge or load balancer to web server, application logic, cache and database, then returns as a response while observability collects signals across each layer.</desc>
+  <desc id="desc">An edge or load balancer forwards dynamic traffic to a web server and application. The web server can serve static assets directly. Application logic checks authentication, applies domain rules, and accesses cache or database as needed. A response returns through the serving path while logs and metrics span all components.</desc>
   <defs>
     <linearGradient id="surface" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EEF2FF"/></linearGradient>
-    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#312E81" flood-opacity=".09"/></filter>
-    <marker id="arrow" viewBox="-1 -1 12 12" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#4F46E5"/></marker>
-    <style>
-      text{font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.title{font-size:34px;font-weight:760;fill:#0F172A;letter-spacing:-.5px}.eyebrow{font-size:12px;font-weight:750;letter-spacing:1.7px}.label{font-size:18px;font-weight:720;fill:#172033}.label-sm{font-size:15px;font-weight:720;fill:#172033}.detail{font-size:14px;font-weight:450;fill:#526176}.detail-sm{font-size:12.5px;font-weight:470;fill:#526176}.terminal-note{font-size:12px;font-weight:470;fill:#94A3B8}.event-white{font-size:11px;font-weight:500;fill:#DBEAFE}.micro{font-size:11px;font-weight:760;fill:#312E81;letter-spacing:1px}.num{font-size:12px;font-weight:800;fill:#FFF}.connector{fill:none;stroke:#4F46E5;stroke-width:3;stroke-linecap:butt;stroke-linejoin:round;opacity:.82}.connector.dashed{stroke-dasharray:8 8;opacity:.6}.guide{fill:none;stroke:#4F46E5;stroke-width:2;opacity:.12}.card{fill:#FFF;stroke:#D8E2EC;stroke-width:1.5;filter:url(#shadow)}.soft{fill:#EEF2FF;stroke:#4F46E5;stroke-width:1.5}.subject-icon{fill:currentColor}.subject-icon .i-line{fill:none;stroke:#FFF;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}.subject-icon .i-dot{fill:#FFF}.plain-icon .i-line{stroke:#4F46E5}.plain-icon .i-dot{fill:#4F46E5}
-    </style>
+    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#4F46E5" flood-opacity=".09"/></filter>
+    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="#4F46E5"/></marker>
+    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="#64748B"/></marker>
   </defs>
-  <rect width="1200" height="675" rx="24" fill="url(#surface)"/>
-  <path d="M0 116H1200" stroke="#4F46E5" stroke-width="1" opacity=".08"/>
-  <text x="64" y="37" class="eyebrow" fill="#4F46E5">NETWORKING  /  TRANSFORMATION PATH</text>
-  <text x="64" y="78" class="title" text-anchor="start"><tspan x="64" dy="0">Server request lifecycle</tspan></text>
-  <path d="M64 356H1136" stroke="#4F46E5" stroke-width="1" opacity=".08"/><text x="64" y="148" class="micro">INPUT → TRANSFORMATION → VERIFIED OUTPUT</text><g><circle cx="92" cy="286" r="28" fill="#FFF" stroke="#4F46E5" stroke-width="4" filter="url(#shadow)"/><g transform="translate(92 286) scale(0.56)" class="subject-icon" style="color:#4F46E5"><circle cx="0" cy="0" r="20"/><circle cx="0" cy="0" r="6" class="i-dot"/></g><line x1="92" y1="258" x2="92" y2="234" stroke="#4F46E5" stroke-width="2"/><text x="92" y="176" class="label-sm" text-anchor="middle"><tspan x="92" dy="0">Edge</tspan></text><text x="92" y="214" class="detail-sm" text-anchor="middle"><tspan x="92" dy="0">Proxy or load balancer</tspan><tspan x="92" dy="15">accepts traffic</tspan></text></g><!-- Edge transforms into Web server -->
-<path d="M120 286C180 286 258 424 318 424" class="connector" marker-end="url(#arrow)"/><g><circle cx="346" cy="424" r="28" fill="#FFF" stroke="#4F46E5" stroke-width="4" filter="url(#shadow)"/><g transform="translate(346 424) scale(0.56)" class="subject-icon" style="color:#4F46E5"><circle cx="0" cy="0" r="20"/><circle cx="0" cy="0" r="6" class="i-dot"/></g><line x1="346" y1="452" x2="346" y2="476" stroke="#4F46E5" stroke-width="2"/><text x="346" y="500" class="label-sm" text-anchor="middle"><tspan x="346" dy="0">Web server</tspan></text><text x="346" y="539" class="detail-sm" text-anchor="middle"><tspan x="346" dy="0">Static handling and</tspan><tspan x="346" dy="15">application forwarding</tspan></text></g><!-- Web server transforms into Application -->
-<path d="M374 424C434 424 512 286 572 286" class="connector" marker-end="url(#arrow)"/><g><circle cx="600" cy="286" r="28" fill="#FFF" stroke="#4F46E5" stroke-width="4" filter="url(#shadow)"/><g transform="translate(600 286) scale(0.56)" class="subject-icon" style="color:#4F46E5"><circle cx="0" cy="0" r="20"/><circle cx="0" cy="0" r="6" class="i-dot"/></g><line x1="600" y1="258" x2="600" y2="234" stroke="#4F46E5" stroke-width="2"/><text x="600" y="176" class="label-sm" text-anchor="middle"><tspan x="600" dy="0">Application</tspan></text><text x="600" y="214" class="detail-sm" text-anchor="middle"><tspan x="600" dy="0">Authentication and domain</tspan><tspan x="600" dy="15">logic</tspan></text></g><!-- Application transforms into Data -->
-<path d="M628 286C688 286 766 424 826 424" class="connector" marker-end="url(#arrow)"/><g><circle cx="854" cy="424" r="28" fill="#FFF" stroke="#4F46E5" stroke-width="4" filter="url(#shadow)"/><g transform="translate(854 424) scale(0.56)" class="subject-icon" style="color:#4F46E5"><ellipse cx="0" cy="-10" rx="18" ry="7"/><path d="M-18-10v22c0 9 36 9 36 0v-22M-18 1c0 9 36 9 36 0" class="i-line"/></g><line x1="854" y1="452" x2="854" y2="476" stroke="#4F46E5" stroke-width="2"/><text x="854" y="500" class="label-sm" text-anchor="middle"><tspan x="854" dy="0">Data</tspan></text><text x="854" y="539" class="detail-sm" text-anchor="middle"><tspan x="854" dy="0">Cache and database access</tspan></text></g><!-- Data transforms into Response -->
-<path d="M882 424C942 424 1020 286 1080 286" class="connector" marker-end="url(#arrow)"/><g><circle cx="1108" cy="286" r="28" fill="#FFF" stroke="#4F46E5" stroke-width="4" filter="url(#shadow)"/><g transform="translate(1108 286) scale(0.56)" class="subject-icon" style="color:#4F46E5"><path d="M-16-20h22l10 10v30h-32z"/><path d="M6-20v10h10M-8 0H8M-8 8H8" class="i-line"/></g><line x1="1108" y1="258" x2="1108" y2="234" stroke="#4F46E5" stroke-width="2"/><text x="1108" y="176" class="label-sm" text-anchor="middle"><tspan x="1108" dy="0">Response</tspan></text><text x="1108" y="214" class="detail-sm" text-anchor="middle"><tspan x="1108" dy="0">Result returns through</tspan><tspan x="1108" dy="15">the same boundary</tspan></text></g>
-  <g transform="translate(64 632)"><rect width="1072" height="1" fill="#D8E1EB"/><circle cx="6" cy="20" r="4" fill="#4F46E5"/><text x="18" y="25" class="detail-sm">Trace names, connections, packets, and responses end to end.</text><text x="1072" y="25" class="micro" text-anchor="end">DOCX KNOWLEDGE MAP</text></g>
+  <rect width="1200" height="720" rx="24" fill="url(#surface)"/>
+  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="#4F46E5" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">NETWORKING / SERVER REQUEST LIFECYCLE</tspan></text>
+  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="#0F172A" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">Server request lifecycle</tspan></text>
+  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">Data access is a branch of application work; the response returns to the client.</tspan></text>
+  <rect x="60" y="240" width="225" height="235" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="82" y="260" width="181" height="24" rx="5" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/>
+  <circle cx="247" cy="272" r="3" fill="#4F46E5" stroke="none" stroke-width="2"/>
+  <path d="M92 272h127" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="82" y="290" width="181" height="24" rx="5" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/>
+  <circle cx="247" cy="302" r="3" fill="#4F46E5" stroke="none" stroke-width="2"/>
+  <path d="M92 302h127" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linejoin="round"/>
+  <text x="82" y="339" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="181" data-safe-height="30"><tspan x="82" dy="0">Edge / LB</tspan></text>
+  <text x="82" y="377" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="181" data-safe-height="108"><tspan x="82" dy="0">Accept traffic</tspan></text>
+  <rect x="360" y="240" width="225" height="235" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="382" y="260" width="181" height="24" rx="5" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/>
+  <circle cx="547" cy="272" r="3" fill="#4F46E5" stroke="none" stroke-width="2"/>
+  <path d="M392 272h127" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="382" y="290" width="181" height="24" rx="5" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/>
+  <circle cx="547" cy="302" r="3" fill="#4F46E5" stroke="none" stroke-width="2"/>
+  <path d="M392 302h127" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linejoin="round"/>
+  <text x="382" y="339" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="181" data-safe-height="30"><tspan x="382" dy="0">Web server</tspan></text>
+  <text x="382" y="377" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="181" data-safe-height="108"><tspan x="382" dy="0">Static or proxy</tspan></text>
+  <rect x="660" y="240" width="225" height="235" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="682" y="260" width="181" height="24" rx="5" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/>
+  <circle cx="847" cy="272" r="3" fill="#4F46E5" stroke="none" stroke-width="2"/>
+  <path d="M692 272h127" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="682" y="290" width="181" height="24" rx="5" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/>
+  <circle cx="847" cy="302" r="3" fill="#4F46E5" stroke="none" stroke-width="2"/>
+  <path d="M692 302h127" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linejoin="round"/>
+  <text x="682" y="339" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="181" data-safe-height="30"><tspan x="682" dy="0">Application</tspan></text>
+  <text x="682" y="377" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="181" data-safe-height="108"><tspan x="682" dy="0">Auth + domain logic</tspan></text>
+  <path d="M975 211v123c0 35 165 35 165 0V211Z" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2" filter="url(#shadow)"/>
+  <ellipse cx="1057.5" cy="211" rx="82.5" ry="26" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+  <text x="1057.5" y="263" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="middle" data-safe-width="125" data-safe-height="30"><tspan x="1057.5" dy="0">Cache</tspan></text>
+  <path d="M975 466v123c0 35 165 35 165 0V466Z" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2" filter="url(#shadow)"/>
+  <ellipse cx="1057.5" cy="466" rx="82.5" ry="26" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+  <text x="1057.5" y="518" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="middle" data-safe-width="125" data-safe-height="30"><tspan x="1057.5" dy="0">Database</tspan></text>
+  <!-- Edge forwards dynamic request to web server -->
+  <path d="M285 345H360" fill="none" stroke="#4F46E5" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <!-- Web server proxies dynamic request to application -->
+  <path d="M585 345H660" fill="none" stroke="#4F46E5" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <!-- Application can read cache -->
+  <path d="M885 310H930V270H975" fill="none" stroke="#4F46E5" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <!-- Application can query database -->
+  <path d="M885 420H930V530H975" fill="none" stroke="#4F46E5" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <!-- Application response returns through serving path -->
+  <path d="M770 475V600H175V475" fill="none" stroke="#4F46E5" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="495" y="580" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="#4F46E5" text-anchor="middle" data-safe-width="610" data-safe-height="23"><tspan x="495" dy="0">Return status, headers, and body</tspan></text>
+  <path d="M60 630H1140" fill="none" stroke="#D8E2EC" stroke-width="1" stroke-linejoin="round"/>
+  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Log timing, errors, and dependency calls across the path; static content may bypass application logic.</tspan></text>
 </svg>

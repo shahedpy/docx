@@ -10,12 +10,15 @@ origin server. Dynamic requests may also be routed through a CDN, but caching
 them requires careful cache-control and privacy rules.
 
 .. figure:: assets/cdn-cache-decision-flow.svg
-   :alt: User request routes to the nearest CDN edge, returns immediately on cache hit, or fetches and stores content from origin on cache miss
+   :alt: A browser requests content from a CDN edge. If a usable fresh entry is present, the edge
+         returns it directly. On a miss, the edge fetches from the origin and may store the response
+         when policy permits. Both cases return content to the client; not every response is
+         cacheable.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   How a CDN edge decides between serving cached content and fetching from origin.
+   A fresh reusable cache entry avoids the origin round trip.
 
 How CDN delivery works
 ----------------------

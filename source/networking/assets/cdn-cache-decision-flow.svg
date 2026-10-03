@@ -1,154 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
   <title id="title">CDN cache decision flow</title>
-  <desc id="desc">A request reaches a CDN edge and is checked for a fresh cacheable response. A cache hit returns the cached response directly to the client. A cache miss fetches from the origin, stores the response in cache, and then returns it to the client.</desc>
+  <desc id="desc">A browser requests content from a CDN edge. If a usable fresh entry is present, the edge returns it directly. On a miss, the edge fetches from the origin and may store the response when policy permits. Both cases return content to the client; not every response is cacheable.</desc>
   <defs>
-    <linearGradient id="surface" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#FFFFFF"/>
-      <stop offset="1" stop-color="#EEF2FF"/>
-    </linearGradient>
-    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%">
-      <feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#312E81" flood-opacity=".09"/>
-    </filter>
-    <marker id="arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="4.5" markerHeight="4.5" markerUnits="strokeWidth" orient="auto">
-      <path d="M1 1L11 6L1 11L4.5 6Z" fill="#4F46E5"/>
-    </marker>
-    <style>
-      text{font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-      .title{font-size:34px;font-weight:760;fill:#0F172A;letter-spacing:-.5px}
-      .eyebrow{font-size:12px;font-weight:750;letter-spacing:1.7px}
-      .label{font-size:18px;font-weight:720;fill:#172033}
-      .label-sm{font-size:15px;font-weight:720;fill:#172033}
-      .detail{font-size:14px;font-weight:450;fill:#526176}
-      .detail-sm{font-size:12.5px;font-weight:470;fill:#526176}
-      .event-white{font-size:12px;font-weight:500;fill:#EEF2FF}
-      .micro{font-size:11px;font-weight:760;fill:#312E81;letter-spacing:1px}
-      .connector{fill:none;stroke:#4F46E5;stroke-width:3.25;stroke-linecap:round;stroke-linejoin:round;opacity:.86}
-      .card{fill:#FFF;stroke:#D8E2EC;stroke-width:1.5;filter:url(#shadow)}
-      .subject-icon{fill:currentColor}
-      .subject-icon .i-line{fill:none;stroke:#FFF;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
-      .subject-icon .i-dot{fill:#FFF}
-    </style>
+    <linearGradient id="surface" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EEF2FF"/></linearGradient>
+    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#4F46E5" flood-opacity=".09"/></filter>
+    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="#4F46E5"/></marker>
+    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="#64748B"/></marker>
   </defs>
-
-  <rect width="1200" height="675" rx="24" fill="url(#surface)"/>
-  <path d="M0 116H1200" stroke="#4F46E5" stroke-width="1" opacity=".08"/>
-  <text x="64" y="37" class="eyebrow" fill="#4F46E5">NETWORKING  /  DECISION FLOW</text>
-  <text x="64" y="78" class="title" text-anchor="start"><tspan x="64" dy="0">CDN cache decision flow</tspan></text>
-
-  <!-- Edge request -> Cached? -->
-  <path d="M274 351H328" class="connector" marker-end="url(#arrow)"/>
-
-  <!-- Cached? -> HIT branch -->
-  <path
-    d="M538 281 H575 Q590 281 590 266 V224 Q590 209 605 209 H630"
-    class="connector"
-    marker-end="url(#arrow)"
-  />
-
-  <!-- Cached? -> MISS branch -->
-    <path
-    d="M538 421 H575 Q590 421 590 436 V429 Q590 444 605 444 H630"
-    class="connector"
-    marker-end="url(#arrow)"
-  />
-
-  <!-- HIT -> Return response -->
-  <path d="M850 209H930" class="connector" marker-end="url(#arrow)"/>
-
-  <!-- MISS -> Store in cache -->
-  <path d="M850 444H930" class="connector" marker-end="url(#arrow)"/>
-
-  <!-- Store in cache -> Return response -->
-  <path d="M1033 388V266" class="connector" marker-end="url(#arrow)"/>
-
-  <g>
-    <rect x="64" y="270" width="210" height="162" rx="16" class="card"/>
-    <g transform="translate(243 301) scale(0.62)" class="subject-icon" style="color:#4F46E5">
-      <path d="M-16-20h22l10 10v30h-32z"/>
-      <path d="M6-20v10h10M-8 0H8M-8 8H8" class="i-line"/>
-    </g>
-    <text x="86" y="336" class="label-sm" text-anchor="start"><tspan x="86" dy="0">Edge request</tspan></text>
-    <text x="86" y="375" class="detail-sm" text-anchor="start">
-      <tspan x="86" dy="0">A nearby CDN edge</tspan>
-      <tspan x="86" dy="17">receives the request</tspan>
-    </text>
-  </g>
-
-  <g>
-    <path d="M458 227L588 351 458 475 328 351Z" fill="#FFF" stroke="#4F46E5" stroke-width="2.5" filter="url(#shadow)"/>
-    <circle cx="458" cy="301" r="18" fill="#4F46E5"/>
-    <g transform="translate(458 301) scale(0.48)" class="subject-icon" style="color:#FFF">
-      <ellipse cx="0" cy="-10" rx="18" ry="7"/>
-      <path d="M-18-10v22c0 9 36 9 36 0v-22M-18 1c0 9 36 9 36 0" class="i-line"/>
-    </g>
-    <text x="458" y="356" class="label-sm" text-anchor="middle"><tspan x="458" dy="0">Cached?</tspan></text>
-    <text x="458" y="389" class="detail-sm" text-anchor="middle">
-      <tspan x="458" dy="0">Check for a fresh</tspan>
-      <tspan x="458" dy="16">cacheable response</tspan>
-    </text>
-  </g>
-
-  <text x="600" y="200" class="micro" text-anchor="middle">HIT</text>
-  <text x="600" y="460" class="micro" text-anchor="middle">MISS</text>
-
-  <g>
-    <rect x="630" y="150" width="220" height="118" rx="16" class="card"/>
-    <circle cx="820" cy="181" r="18" fill="#4F46E5"/>
-    <g transform="translate(820 181) scale(0.48)" class="subject-icon" style="color:#FFF">
-      <path d="M-11 0l7 7 15-17" class="i-line"/>
-    </g>
-    <text x="652" y="208" class="label-sm" text-anchor="start"><tspan x="652" dy="0">Cached response</tspan></text>
-    <text x="652" y="235" class="detail-sm" text-anchor="start">
-      <tspan x="652" dy="0">Return content directly</tspan>
-      <tspan x="652" dy="17">from the edge</tspan>
-    </text>
-  </g>
-
-  <g>
-    <rect x="630" y="385" width="220" height="118" rx="16" class="card"/>
-    <circle cx="820" cy="416" r="18" fill="#4F46E5"/>
-    <g transform="translate(820 416) scale(0.48)" class="subject-icon" style="color:#FFF">
-      <path d="M-16-10h32v20h-32zM-10-17h20v7h-20zM-9-3h5M2-3h5M-9 5h5M2 5h5" class="i-line"/>
-    </g>
-    <text x="652" y="443" class="label-sm" text-anchor="start"><tspan x="652" dy="0">Origin fetch</tspan></text>
-    <text x="652" y="470" class="detail-sm" text-anchor="start">
-      <tspan x="652" dy="0">Fetch a fresh response</tspan>
-      <tspan x="652" dy="17">from the origin</tspan>
-    </text>
-  </g>
-
-  <g>
-    <rect x="930" y="385" width="206" height="118" rx="16" class="card"/>
-    <circle cx="1106" cy="416" r="18" fill="#4F46E5"/>
-    <g transform="translate(1106 416) scale(0.48)" class="subject-icon" style="color:#FFF">
-      <ellipse cx="0" cy="-10" rx="18" ry="7"/>
-      <path d="M-18-10v22c0 9 36 9 36 0v-22M-18 1c0 9 36 9 36 0" class="i-line"/>
-    </g>
-    <text x="952" y="443" class="label-sm" text-anchor="start"><tspan x="952" dy="0">Store in cache</tspan></text>
-    <text x="952" y="470" class="detail-sm" text-anchor="start">
-      <tspan x="952" dy="0">Save the origin response</tspan>
-      <tspan x="952" dy="17">when it is cacheable</tspan>
-    </text>
-  </g>
-
-  <g>
-    <rect x="930" y="150" width="206" height="116" rx="18" fill="#4F46E5"/>
-    <circle cx="1106" cy="181" r="18" fill="#FFF"/>
-    <g transform="translate(1106 181) scale(0.48)">
-      <path d="M-16-20h22l10 10v30h-32z" fill="#4F46E5"/>
-      <path d="M6-20v10h10M-8 0H8M-8 8H8" fill="none" stroke="#4F46E5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
-    <text x="952" y="208" class="label-sm" fill="#FFF" text-anchor="start"><tspan x="952" dy="0" fill="#FFF">Return response</tspan></text>
-    <text x="952" y="235" class="event-white" text-anchor="start">
-      <tspan x="952" dy="0">Send content to</tspan>
-      <tspan x="952" dy="16">the client</tspan>
-    </text>
-  </g>
-
-  <g transform="translate(64 632)">
-    <rect width="1072" height="1" fill="#D8E1EB"/>
-    <circle cx="6" cy="20" r="4" fill="#4F46E5"/>
-    <text x="18" y="25" class="detail-sm">Trace names, connections, packets, and responses end to end.</text>
-    <text x="1072" y="25" class="micro" text-anchor="end">DOCX KNOWLEDGE MAP</text>
-  </g>
+  <rect width="1200" height="720" rx="24" fill="url(#surface)"/>
+  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="#4F46E5" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">NETWORKING / CDN CACHE DECISION FLOW</tspan></text>
+  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="#0F172A" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">CDN cache decision flow</tspan></text>
+  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">A fresh reusable cache entry avoids the origin round trip.</tspan></text>
+  <rect x="60" y="250" width="245" height="285" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="61" y="251" width="243" height="38" rx="15" fill="#EEF2FF" stroke="none" stroke-width="1.5"/>
+  <circle cx="78" cy="269" r="4" fill="#4F46E5" stroke="none" stroke-width="2"/>
+  <circle cx="93" cy="269" r="4" fill="#4F46E5" stroke="none" stroke-width="2"/>
+  <circle cx="108" cy="269" r="4" fill="#4F46E5" stroke="none" stroke-width="2"/>
+  <text x="132" y="276" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="155" data-safe-height="28"><tspan x="132" dy="0">Client</tspan></text>
+  <text x="82" y="329" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="201" data-safe-height="218"><tspan x="82" dy="0">Request content</tspan><tspan x="82" dy="27"></tspan><tspan x="82" dy="27">Receive response</tspan></text>
+  <rect x="425" y="205" width="315" height="330" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="447" y="225" width="271" height="24" rx="5" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/>
+  <circle cx="702" cy="237" r="3" fill="#4F46E5" stroke="none" stroke-width="2"/>
+  <path d="M457 237h217" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="447" y="255" width="271" height="24" rx="5" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/>
+  <circle cx="702" cy="267" r="3" fill="#4F46E5" stroke="none" stroke-width="2"/>
+  <path d="M457 267h217" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linejoin="round"/>
+  <text x="447" y="304" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="271" data-safe-height="30"><tspan x="447" dy="0">CDN edge</tspan></text>
+  <text x="447" y="342" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="271" data-safe-height="203"><tspan x="447" dy="0">Check cache key + freshness</tspan><tspan x="447" dy="26"></tspan><tspan x="447" dy="26">HIT: return cached data</tspan><tspan x="447" dy="26">MISS: fetch origin</tspan></text>
+  <rect x="885" y="250" width="255" height="285" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="907" y="270" width="211" height="24" rx="5" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/>
+  <circle cx="1102" cy="282" r="3" fill="#4F46E5" stroke="none" stroke-width="2"/>
+  <path d="M917 282h157" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="907" y="300" width="211" height="24" rx="5" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/>
+  <circle cx="1102" cy="312" r="3" fill="#4F46E5" stroke="none" stroke-width="2"/>
+  <path d="M917 312h157" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linejoin="round"/>
+  <text x="907" y="349" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="211" data-safe-height="30"><tspan x="907" dy="0">Origin</tspan></text>
+  <text x="907" y="387" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="211" data-safe-height="158"><tspan x="907" dy="0">Generate or serve</tspan><tspan x="907" dy="26">fresh content</tspan></text>
+  <!-- Client request reaches CDN edge -->
+  <path d="M305 330H425" fill="none" stroke="#4F46E5" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="365" y="305" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="#4F46E5" text-anchor="middle" data-safe-width="105" data-safe-height="23"><tspan x="365" dy="0">Request</tspan></text>
+  <!-- CDN returns either cached or fetched content -->
+  <path d="M425 470H305" fill="none" stroke="#4F46E5" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="365" y="445" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="#4F46E5" text-anchor="middle" data-safe-width="125" data-safe-height="23"><tspan x="365" dy="0">Response</tspan></text>
+  <!-- Cache miss causes an origin fetch -->
+  <path d="M740 330H885" fill="none" stroke="#4F46E5" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="812" y="305" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="#4F46E5" text-anchor="middle" data-safe-width="100" data-safe-height="23"><tspan x="812" dy="0">MISS</tspan></text>
+  <!-- Origin response returns to edge and may be cached -->
+  <path d="M885 470H740" fill="none" stroke="#4F46E5" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="812" y="445" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="#4F46E5" text-anchor="middle" data-safe-width="145" data-safe-height="23"><tspan x="812" dy="0">Policy + TTL</tspan></text>
+  <path d="M60 630H1140" fill="none" stroke="#D8E2EC" stroke-width="1" stroke-linejoin="round"/>
+  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Cacheability, cache key, TTL, and revalidation rules determine whether an edge may reuse a response.</tspan></text>
 </svg>

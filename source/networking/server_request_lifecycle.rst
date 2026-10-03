@@ -4,12 +4,15 @@ What Happens on the Server
 When a request reaches infrastructure, multiple layers may participate before a response is returned.
 
 .. figure:: assets/server-request-lifecycle.svg
-   :alt: Request path through edge or load balancer, web server, application logic, cache, database, response building, and observability
+   :alt: An edge or load balancer forwards dynamic traffic to a web server and application. The web
+         server can serve static assets directly. Application logic checks authentication, applies
+         domain rules, and accesses cache or database as needed. A response returns through the
+         serving path while logs and metrics span all components.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   The server-side layers that process a request and produce a response.
+   Data access is a branch of application work; the response returns to the client.
 
 Typical path
 ------------
