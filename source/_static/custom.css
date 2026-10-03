@@ -179,9 +179,8 @@ a.topic-infographic {
 
 a.topic-infographic::after {
     content: "Open full size";
-    position: absolute;
-    right: 0.75rem;
-    bottom: 0.75rem;
+    display: table;
+    margin: 0.5rem 0 0 auto;
     padding: 0.3rem 0.55rem;
     border: 1px solid rgba(15, 23, 42, 0.18);
     border-radius: 999px;
@@ -201,6 +200,24 @@ a.topic-infographic > img {
     width: 100% !important;
     max-width: 100%;
     height: auto;
+}
+
+/* Pan detailed diagrams on narrow screens instead of shrinking labels below
+   reading size. The image link still opens the complete SVG for zooming. */
+@media (max-width: 600px) {
+    a.topic-infographic {
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+    }
+
+    a.topic-infographic > img {
+        width: 840px !important;
+        max-width: none;
+    }
+
+    a.topic-infographic::after {
+        content: "Scroll diagram or open full size";
+    }
 }
 
 .topic-infographic + .caption {
