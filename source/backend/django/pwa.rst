@@ -1,15 +1,6 @@
 PWA (Progressive Web Apps)
 ==========================
 
-.. figure:: assets/pwa-progressive-web-apps-topic-map.svg
-   :alt: Add PWA Metadata to Django showing Install django-pwa, INSTALLED_APPS, PWA settings, Template tag, Browser
-   :align: center
-   :width: 100%
-   :class: topic-infographic
-
-   Icons, scope, start URL, and display mode define how the installed application appears and
-   launches.
-
 Install django-pwa package
 
 ::
@@ -25,6 +16,17 @@ settings.py
    'pwa',
 
    ]
+
+.. figure:: assets/pwa-progressive-web-apps-topic-map.svg
+   :alt: django-pwa is installed and enabled in INSTALLED_APPS. Settings define app name, icons,
+         scope, start URL, and display. Template metadata links the browser to PWA resources.
+         Installation and offline behavior depend on valid browser criteria and service-worker
+         configuration, not metadata alone.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Django serves app metadata; the browser uses it to describe an installation.
 
 Settings
 

@@ -2,12 +2,15 @@ SSO
 ===
 
 .. figure:: assets/sso-topic-map.svg
-   :alt: Single Sign-On Across Django Apps showing Protected Django app, SSO redirect, Single login, Signed assertion, Application session
+   :alt: A browser without a local app session is redirected to an identity provider. The provider
+         authenticates the user once and returns an identity response for validation. Each Django
+         application creates its own session; another app can reuse the provider login without
+         sharing the first app session cookie.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Every client must validate the SSO response before trusting the claimed identity.
+   One identity provider can establish separate local sessions in each app.
 
 What Is Django?
 ---------------

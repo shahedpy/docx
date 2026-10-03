@@ -2,13 +2,14 @@ Reusable Django Model Fields
 ============================
 
 .. figure:: assets/model-base-topic-map.svg
-   :alt: Reusable Django Model Fields showing AbstractBaseFields, Meta.abstract, Concrete model A, Concrete model B, Database
+   :alt: AbstractBaseFields declares display_order and created with Meta.abstract=True. Concrete
+         subclasses inherit those fields and add their own. Migrations create tables for concrete
+         models only, with the inherited columns physically present in each table.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Abstract model inheritance removes duplicated field declarations across related models.
-
+   Abstract fields are copied into concrete tables; the base has no table.
 
 Put shared fields in an abstract model. Django copies those fields into each
 concrete subclass without creating a separate table for the abstract base.
@@ -43,13 +44,14 @@ Model and Application Naming
 ----------------------------
 
 .. figure:: standard/assets/following-standard-topic-map.svg
-   :alt: Singular Domain Naming in Django showing Application, Model, Database rows, Consistency
+   :alt: A project application contains a singular Category model class. Category.objects.all yields
+         a collection of category instances mapped to database rows. Singular application names are
+         a project convention, while plural app names are valid in Django.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Consistent singular names reduce ambiguity between a type, an instance, and a collection.
-
+   A model class names one entity; a QuerySet represents a collection.
 
 Use singular model class names such as ``Category`` because each instance
 represents one record. Prefer consistent application names; singular app names

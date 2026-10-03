@@ -2,14 +2,15 @@ Django Survey Models
 ====================
 
 .. figure:: assets/survey-model-topic-map.svg
-   :alt: Survey Response Data Model showing Survey, Question, Choice, Response, Relationships
+   :alt: Survey has many Questions, and each Question has many Choices. Response stores foreign keys
+         to both Question and Choice. Validate that the choice belongs to that question. Question
+         deletion cascades responses; PROTECT prevents deleting a selected choice while responses
+         reference it.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Keep response records linked to the question and selected or entered answer for later
-   analysis.
-
+   Keep every selected choice linked to its own question.
 
 A minimal single-choice survey links questions to a survey, choices to a
 question, and responses to a selected choice. This example replaces an

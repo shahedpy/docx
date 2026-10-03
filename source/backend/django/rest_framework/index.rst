@@ -2,13 +2,15 @@ Django REST Framework
 =====================
 
 .. figure:: assets/django-rest-framework-topic-map.svg
-   :alt: Django REST Framework Validation Path showing API request, Serializer, Cross-field rule, View and ORM, API response
+   :alt: A DRF serializer validates JSON fields and contractor-share rules. Invalid input yields
+         structured errors. Valid data reaches a save service that locks the contract, rechecks the
+         aggregate, and writes atomically. The API then serializes a response; serializer checks
+         alone do not prevent concurrent over-allocation.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Put reusable input rules in serializers so every endpoint receives the same validation
-   behavior.
+   Input validation and transactional save checks protect different boundaries.
 
 Reusable Django REST Framework snippets and validation patterns.
 

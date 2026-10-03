@@ -2,12 +2,14 @@ Implementing Multilanguage Support in a Django Application
 ==========================================================
 
 .. figure:: assets/implementing-multilanguage-support-in-a-django-applica-topic-map.svg
-   :alt: Django Translation Pipeline showing Mark text, makemessages, Translate, compilemessages, Localized response
+   :alt: Translation-marked source strings are extracted by makemessages into PO catalogs.
+         Translators supply msgstr values, then compilemessages creates MO catalogs. Locale
+         selection chooses a compiled catalog when Django renders a localized response.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Locale middleware and language selection determine which compiled catalog Django uses.
+   Source strings become locale catalogs used at response time.
 
 This guide will help you add multilingual support to your Django project
 using Django's translation utilities and GNU gettext tools.

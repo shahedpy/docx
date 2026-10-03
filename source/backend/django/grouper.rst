@@ -2,12 +2,14 @@ Group Attendees in Django Templates
 ===================================
 
 .. figure:: assets/grouper-topic-map.svg
-   :alt: Group Attendees in a Django Template showing Attendees, regroup, group.grouper, group.list, Profile cards
+   :alt: An ordered attendee list with type A, A, B becomes two template groups. group.grouper
+         supplies each heading and group.list supplies the attendees shown beneath it. Display uses
+         citizen profile data when available, otherwise fallback name and image.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   The template groups presentation data without changing the underlying QuerySet records.
+   regroup combines adjacent equal values; the view must order them first.
 
 ``regroup`` groups adjacent values; it does not sort them. Supply an ordered
 queryset from the view so attendees of the same type form one group:

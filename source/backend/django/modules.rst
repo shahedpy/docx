@@ -2,13 +2,14 @@ Popular Django Modules
 ======================
 
 .. figure:: assets/popular-django-modules-topic-map.svg
-   :alt: Django Ecosystem by Responsibility showing APIs and auth, Admin and content, Data and search, Operations
+   :alt: A Django application cutaway separates the API and authentication edge, admin/content
+         interface, data/search integrations, and background operations. Package examples are
+         grouped by responsibility without implying every application needs all of them.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Choose a maintained package for one responsibility and verify compatibility with the project
-   version.
+   Attach optional packages to the responsibility they implement.
 
 - Django
 - Django REST framework

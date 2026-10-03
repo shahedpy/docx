@@ -2,12 +2,14 @@ PDF Generation in Django using WeasyPrint
 =========================================
 
 .. figure:: assets/pdf-generation-in-django-using-weasyprint-topic-map.svg
-   :alt: Generate a PDF from a Django View showing Authenticated GET, Template context, HTML string, WeasyPrint, HttpResponse
+   :alt: An authenticated Django GET combines template and context into an HTML string. WeasyPrint
+         renders it using an appropriate base URL for assets. HttpResponse returns PDF bytes with
+         application/pdf and an attachment Content-Disposition header.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   The Content-Disposition header controls whether the browser downloads the generated PDF.
+   Render trusted HTML, convert it to PDF bytes, then send the attachment.
 
 Render trusted templates and enforce access to the requested document. Install
 WeasyPrint and its platform dependencies in the application environment. Use a

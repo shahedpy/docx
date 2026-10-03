@@ -2,12 +2,14 @@ Django Pagination with Preserved Filters
 ========================================
 
 .. figure:: assets/pagination-topic-map.svg
-   :alt: Server-Side Pagination Controls showing Filtered QuerySet, Paginator, page_obj, Responsive controls, Serial number
+   :alt: An ordered filtered QuerySet is split by Paginator into page objects. A browser table
+         displays one bounded slice and controls link to other pages while preserving non-page query
+         parameters. Serial numbering adds the page start offset to the row position.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Keeping non-page query parameters prevents filters from disappearing during navigation.
+   Keep filters stable while the page number changes.
 
 This Bootstrap 4 template requires Django 5.1 or newer, a paginated ordered
 queryset, ``django.contrib.humanize``, and the request context processor.

@@ -2,12 +2,14 @@ Django Query Filters and Database Functions
 ===========================================
 
 .. figure:: ../assets/django-query-filters-topic-map.svg
-   :alt: Constrain a Django QuerySet showing Request office, User context, Q predicates, Record filters, Ordered QuerySet
+   :alt: A request office and user office/designation provide scope inputs to Q predicates. Record
+         filters restrict active, current, unverified rows with an employee. Database ordering by
+         designation yields the constrained QuerySet.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Every predicate narrows the same QuerySet before the database returns records.
+   Build the predicates before evaluating the ordered QuerySet.
 
 Example of combining request context, user context, and ``Q`` objects to build
 a constrained Django queryset.
@@ -44,13 +46,14 @@ Calculate Values in the Database
 ---------------------------------
 
 .. figure:: assets/django-db-models-functions-topic-map.svg
-   :alt: Database Functions Through Django ORM showing QuerySet, Length expression, ORM compiler, Database, Result
+   :alt: A Django QuerySet annotates a name field with Length. The ORM compiles the expression to
+         backend-specific SQL; the database computes it on rows. The returned QuerySet exposes the
+         calculated length for annotation, filtering, or ordering.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Database functions avoid loading every row into Python just to compute a query value.
-
+   An ORM expression becomes a database-side calculation.
 
 Use ``Length`` to annotate a text field without loading every row into Python.
 This assumes a project model named ``Item`` with a ``name`` field:

@@ -2,12 +2,14 @@ Django Management Command Reference
 ===================================
 
 .. figure:: assets/django-management-command-reference-topic-map.svg
-   :alt: Django Management Commands showing Database, Development, Application data, Assets and locale
+   :alt: A project-aware command dispatcher accepts python manage.py COMMAND and routes to database
+         operations, development checks, authentication/data tasks, or static-file and translation
+         tasks. Categories are alternatives, not a sequence.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Management commands run with the project's settings and installed applications loaded.
+   manage.py loads the project settings and installed applications.
 
 Overview
 --------

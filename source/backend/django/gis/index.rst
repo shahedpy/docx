@@ -45,12 +45,14 @@ Line To Polygon Helper
 ----------------------
 
 .. figure:: assets/gis-topic-map.svg
-   :alt: Convert a Line into a Polygon showing LineString, Inspect endpoints, Close the ring, Build Polygon, Validate
+   :alt: An open LineString follows four vertices. Appending the first coordinate closes the ring. A
+         Polygon fills that closed boundary. The example requires enough distinct points and a
+         non-self-intersecting ring; preserve its spatial reference and validate the geometry.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   A polygon exterior is a closed linear ring, so its first and last coordinates must match.
+   Closing a boundary is necessary, but geometry validity still needs checking.
 
 .. literalinclude:: examples/line_to_polygon.py
    :language: python

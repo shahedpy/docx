@@ -2,13 +2,14 @@ Event Model
 ===========
 
 .. figure:: assets/event-model-topic-map.svg
-   :alt: Event and Attendee Data Model showing Event, Event context, Attendee, Attendee context, Relationship
+   :alt: One event can be linked to many attendees; an attendee may have no event because the
+         example permits null. Deleting an event cascades linked attendees. Optional event and
+         attendee context uses SET_NULL, preserving the referencing row if context is removed.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   SET_NULL preserves an event when optional related context is removed; attendee rows cascade
-   with the event.
+   Foreign keys connect attendees to events and optional domain context.
 
 This is a project-specific schema excerpt. It depends on ``AbstractBaseFields``
 (:doc:`model_base`), the related domain models, ``EventManager``,

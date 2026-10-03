@@ -2,12 +2,14 @@ Create a Custom Django Management Command
 =========================================
 
 .. figure:: assets/create-a-custom-django-management-command-topic-map.svg
-   :alt: Custom Django Command Execution showing Command module, Command class, handle(), manage.py, Output
+   :alt: An installed app contains management/commands/COMMAND_NAME.py. Its Command class subclasses
+         BaseCommand and implements handle. python manage.py COMMAND_NAME loads project settings,
+         finds the module, runs handle, and reports output for verification.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Keeping task logic in a command makes operational work repeatable and testable.
+   Django discovers commands by module name and calls handle().
 
 Overview
 --------

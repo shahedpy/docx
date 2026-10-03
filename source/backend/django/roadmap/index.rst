@@ -2,14 +2,14 @@ Django Learning Roadmap
 =======================
 
 .. figure:: assets/django-roadmap-a-comprehensive-guide-topic-map.svg
-   :alt: Django Learning Roadmap showing Prerequisites, Django basics, Application data, Web interfaces, Production
+   :alt: A Django learning route starts with Python, HTTP, HTML, and SQL. Environment and MTV basics
+         support data models and migrations, then URLs, views, templates, forms, authentication, and
+         APIs. Production skills add testing, security, deployment, caching, and background jobs.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Each stage depends on the concepts to its left; build and deploy small projects while
-   progressing.
-
+   Build a working slice at each stage, then verify it from a clean setup.
 
 Prerequisites
 -------------

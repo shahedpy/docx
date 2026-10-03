@@ -4,13 +4,14 @@ Django Quick Start
 ==================
 
 .. figure:: assets/django-quick-start-topic-map.svg
-   :alt: Django Quick Start showing Environment, startproject, startapp, migrate, runserver
+   :alt: Inside a virtual environment, install Django and create project configuration. Create and
+         register the feature app, apply migrations, then run a development server and verify it in
+         a browser. The directory illustration separates project settings from application code.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Run framework checks and migrations before treating the development server as ready.
-
+   Create a project, register an app, migrate, and verify a development server.
 
 Create a local Django project, register an application, initialize its
 database, and verify the development server. These examples use Django 5.2

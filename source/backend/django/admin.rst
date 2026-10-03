@@ -1,20 +1,21 @@
 Django Admin Configuration
 ==========================
 
-.. figure:: assets/django-admin-topic-map.svg
-   :alt: Configure a Django Admin List showing Registered model, Visible data, Find records, Edit efficiently
-   :align: center
-   :width: 100%
-   :class: topic-infographic
-
-   Admin options control what staff can see, search, and edit without building a separate UI.
-
-
 Configure record lists, custom forms, and admin audit-log maintenance in
 ``admin.py``. The examples assume the named fields exist on your models.
 
 Configure the Record List
 -------------------------
+
+.. figure:: assets/django-admin-topic-map.svg
+   :alt: Registering a model with ModelAdmin creates a configurable admin list. An annotated browser
+         list identifies displayed columns, search and filters, row links and editable fields, and
+         related-object access. Configuration and permissions define what staff can view and edit.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   ModelAdmin options shape the staff-facing record list.
 
 .. code-block:: python
 
@@ -52,13 +53,14 @@ Customize an Admin Form
 -----------------------
 
 .. figure:: assets/admin-form-topic-map.svg
-   :alt: Custom Form Inside Django Admin showing SiteConfig model, SiteAdminForm, Form initialization, SiteAdmin, Admin screen
+   :alt: SiteConfig supplies model fields to SiteAdminForm. The form marks title as optional, while
+         the model must permit blank values too. SiteAdmin selects that form, which renders a
+         staff-facing edit screen and saves validated data.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Assigning form on ModelAdmin makes the custom validation and field settings active in admin.
-
+   Model rules and the custom form both control admin validation.
 
 Use a ``ModelForm`` when the admin needs field or validation customization.
 The model must also permit an empty ``title`` (for example, ``blank=True``);
@@ -95,14 +97,14 @@ Delete Django Admin Log Entries
 -------------------------------
 
 .. figure:: assets/clear-logs-topic-map.svg
-   :alt: Delete Django Admin Log Entries showing Open shell, Import LogEntry, Select all logs, Delete, Verify
+   :alt: In a project shell, inspect the active database and LogEntry row count. After reviewing the
+         target and retaining required history, delete the chosen audit records. Count again to
+         verify removal. Deletion is permanent without a backup.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   This is destructive: deleting LogEntry rows removes audit history and cannot be undone
-   without a backup.
-
+   This removes database audit rows, not application or system log files.
 
 .. warning::
 

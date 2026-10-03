@@ -2,13 +2,15 @@ Django
 ======
 
 .. figure:: assets/django-topic-map.svg
-   :alt: Django Request Lifecycle showing Browser request, URL dispatcher, View, Model or template, Response
+   :alt: A browser request crosses middleware and URL routing to reach a view. The view can use the
+         ORM or render a template with context, then creates an HTML, JSON, redirect, or error
+         response that returns through middleware. Data and templates are dependencies rather than a
+         mandatory combined step.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Middleware can inspect or modify the request and response around the view.
-
+   Routing selects a view; the view chooses data access and output.
 
 Django is a Python web framework with URL routing, views, templates, forms,
 an ORM, migrations, authentication, and an administration site. Its built-in
