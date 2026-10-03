@@ -1,15 +1,6 @@
 PostGIS
 =======
 
-.. figure:: assets/postgis-topic-map.svg
-   :alt: PostGIS Spatial Query Path showing Spatial value, SRID, Spatial relation, Measure or combine, Output
-   :align: center
-   :width: 100%
-   :class: topic-infographic
-
-   Compare or measure geometries in compatible coordinate systems and validate them before
-   analysis.
-
 PostGIS extends PostgreSQL with powerful spatial capabilities, enabling
 you to store, query, and manipulate geospatial data. Below are some
 commonly used PostGIS functions categorized by their purpose:
@@ -29,6 +20,17 @@ commonly used PostGIS functions categorized by their purpose:
 
 2. Spatial Relationships
 ------------------------
+
+.. figure:: assets/postgis-topic-map.svg
+   :alt: A polygon region contains one point and excludes another. An overlapping polygon
+         illustrates intersection. PostGIS tests containment, intersection, or distance after
+         confirming compatible spatial reference systems. Measurements depend on geometry/geography
+         and coordinate units; outputs can be geometry, GeoJSON, WKT, or scalars.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Use compatible coordinates before testing or measuring geometry.
 
 - **ST_Intersects(geomA, geomB):** Checks if two geometries intersect.
 - **ST_Contains(geomA, geomB):** Checks if one geometry contains

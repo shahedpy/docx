@@ -1,15 +1,6 @@
 PostgreSQL Operations
 =====================
 
-.. figure:: assets/postgresql-operations-topic-map.svg
-   :alt: PostgreSQL Operations Lifecycle showing Connect, Roles and privileges, Database changes, Backup and restore
-   :align: center
-   :width: 100%
-   :class: topic-infographic
-
-   A backup is trustworthy only after a restore test confirms that data and permissions are
-   usable.
-
 Overview
 --------
 
@@ -141,6 +132,17 @@ Inspect database and object privileges:
 
 Back Up and Restore
 -------------------
+
+.. figure:: assets/postgresql-operations-topic-map.svg
+   :alt: An administrator connects under a database role with limited privileges. PostgreSQL holds
+         the working database. A backup exports recoverable data to an archive; a restore imports it
+         into a separate test database. Verification checks rows, permissions, and usability rather
+         than merely backup-file existence.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   A backup becomes trustworthy when a restore test succeeds.
 
 Create a plain-text SQL dump:
 
