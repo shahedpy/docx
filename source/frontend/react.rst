@@ -1,14 +1,6 @@
 React
 ======
 
-.. figure:: assets/react-topic-map.svg
-   :alt: React State-to-UI Cycle showing Props and state, Components and JSX, Reconciliation, DOM and events
-   :align: center
-   :width: 100%
-   :class: topic-infographic
-
-   Immutable updates give React a new state value to render and reconcile predictably.
-
 To create a new React application, you can use the Create React App tool, which sets up a modern web development environment with no configuration. You can create a new React app by running the following command in your terminal:
 
 .. code-block:: bash
@@ -18,6 +10,20 @@ To create a new React application, you can use the Create React App tool, which 
     # Or, if you prefer using npm:
     npm create vite@latest bdix-tester
 
+
+Rendering and State
+-------------------
+
+.. figure:: assets/react-topic-map.svg
+   :alt: A browser interaction queues a state update. React renders components using props and state
+         to calculate the next UI tree, then commits necessary DOM changes. The browser displays the
+         result. The loop is driven by specific state updates, not an undifferentiated feedback
+         orbit.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   An interaction updates state, which describes the next UI.
 
 - React.createElement: A method to create a React element.
 - JSX: A syntax extension for JavaScript that allows you to write HTML-like code in your React components.

@@ -2,12 +2,15 @@ Frontend Development
 ====================
 
 .. figure:: assets/frontend-development-topic-map.svg
-   :alt: Frontend Application Runtime showing Document, Presentation, Behavior, Browser services
+   :alt: A browser cutaway shows semantic HTML structure, CSS presentation, and JavaScript state and
+         events applied to the same page. Browser APIs connect application behavior to network,
+         storage, media, and permissions. These are cooperating responsibilities, not a strict
+         layered request sequence.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Accessibility, performance, and feedback must be designed across every frontend layer.
+   HTML, CSS, and JavaScript cooperate inside the browser.
 
 Frontend development covers user interface implementation, client-side architecture,
 and modern framework ecosystems.

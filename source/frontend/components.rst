@@ -2,13 +2,14 @@ Must-Have Components List
 =========================
 
 .. figure:: assets/must-have-components-list-topic-map.svg
-   :alt: Application Interface Building Blocks showing Layout and navigation, Input, Data display, Feedback
+   :alt: An annotated browser interface groups the navigation shell, a labeled input with action, a
+         results table, and a status message. These demonstrate layout, input, data display, and
+         feedback in context rather than isolated generic component cards.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   A complete interface supports orientation, input, understanding, and feedback for every user
-   task.
+   Common components work together on an actual application screen.
 
 Layout Components
 -----------------

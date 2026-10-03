@@ -1,15 +1,6 @@
 Angular
 =======
 
-.. figure:: assets/angular-topic-map.svg
-   :alt: Angular UI Library Choices showing Angular Material, PrimeNG, NG-ZORRO, Spartan/UI
-   :align: center
-   :width: 100%
-   :class: topic-infographic
-
-   Choose one primary library based on design language, component coverage, and customization
-   needs.
-
 Overview
 --------
 
@@ -251,6 +242,16 @@ native async handling, and tooling:
 
 UI Component Libraries
 ----------------------
+
+.. figure:: assets/angular-topic-map.svg
+   :alt: An Angular component surface is annotated with Material, PrimeNG, NG-ZORRO, and Spartan/UI
+         choices. A comparison matrix states their design approach. They are alternatives for a
+         primary UI library rather than stages in a render pipeline.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Compare design language, component coverage, and customization.
 
 Angular Material
 ~~~~~~~~~~~~~~~~

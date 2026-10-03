@@ -2,12 +2,15 @@ Web APIs
 =========
 
 .. figure:: assets/web-apis-topic-map.svg
-   :alt: Browser Web APIs showing Network, Location and device, Storage, User integration
+   :alt: JavaScript runs inside a browser. Fetch crosses to a server; localStorage and
+         sessionStorage provide origin-scoped storage. Device APIs expose location or speech where
+         supported. Clipboard and notifications integrate with the operating system, subject to
+         permission and browser restrictions.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Check support, permissions, privacy, and failure states before relying on a browser API.
+   Browser capabilities connect page code to data, devices, and the operating system.
 
 1. Fetch API
 ------------

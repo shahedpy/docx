@@ -4,6 +4,16 @@ Resources
 Design Inspiration
 ------------------
 
+.. figure:: assets/resources-topic-map.svg
+   :alt: A design workbench places inspiration references, design tokens, and licensed assets beside
+         a browser mockup. These inputs converge on one interface rather than forming an arbitrary
+         wave. Implementation review checks responsiveness, accessibility, and consistency.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Compose a realistic screen from patterns, tokens, and licensed assets.
+
 * `Dribbble <https://dribbble.com/>`_
 * `Behance <https://www.behance.net/>`_
 * `Awwwards <https://www.awwwards.com/>`_

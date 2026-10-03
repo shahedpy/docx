@@ -2,13 +2,15 @@ HTML
 ======
 
 .. figure:: assets/html-topic-map.svg
-   :alt: Semantic HTML Document Tree showing html, head, body, Semantic regions, Interactive content
+   :alt: The html root branches to head and body. Head contains metadata and linked resources. Body
+         contains a nested browser layout with header, navigation, main/section/article, and footer.
+         Interactive content such as forms, tables, links, and media belongs in the appropriate
+         region.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Semantic elements make structure understandable to browsers, assistive technology, and
-   developers.
+   Document structure is a hierarchy; semantic regions live inside body.
 
 Document Structure
 -------------------

@@ -4,12 +4,14 @@ UI/UX Principles for Application Interfaces
 ============================================
 
 .. figure:: assets/ui-ux-principles-for-application-interfaces-topic-map.svg
-   :alt: Usable Interface Feedback Loop showing User goal, Hierarchy, Consistent interaction, Feedback and review
+   :alt: An annotated form illustrates a clear task heading, visible field label, high-contrast
+         primary action, and a validation message explaining how to recover. The UI hierarchy
+         supports the user goal; review checks whether real users understand and complete the task.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Simplicity is achieved by clarifying the task, not by hiding necessary information.
+   Use hierarchy, consistent controls, and actionable feedback.
 
 Overview
 --------

@@ -2,15 +2,6 @@
 Flutter
 =======
 
-.. figure:: assets/flutter-topic-map.svg
-   :alt: Flutter app lifecycle from project configuration and development through device testing, release validation, and store delivery
-   :align: center
-   :width: 100%
-   :class: topic-infographic
-
-   Hot reload accelerates development, but a releasable app must also pass
-   production, signing, test, and store-delivery checks.
-
 Version & Info
 --------------
 
@@ -134,6 +125,17 @@ Testing & Analysis
 
 Running & Building the App
 --------------------------
+
+.. figure:: assets/flutter-topic-map.svg
+   :alt: Flutter project configuration supports Dart code, widget composition, state, and
+         navigation. A device feedback loop uses run and hot reload during development. Release
+         validation checks tests, analysis, version, production settings, and signing before
+         Android/iOS artifacts are delivered to stores.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Iterate on devices before preparing signed release artifacts.
 
 .. code-block:: bash
 
