@@ -2,12 +2,15 @@ Tools & Resources
 =================
 
 .. figure:: assets/tools-resources-topic-map.svg
-   :alt: Evaluate a Developer Resource showing Need, Discover, Evaluate, Try, Keep or discard
+   :alt: A browser directory lists development, learning, AI, utilities, and public data as distinct
+         destinations. An evaluation sheet checks need, maintenance, licensing, privacy, quality,
+         and fit before a small trial. Useful resources stay in one canonical category; unsuitable
+         ones are discarded.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   A shorter vetted collection is more useful than a long list of unverified links.
+   Keep a small set of vetted resources organized by the work they support.
 
 This section is the canonical directory for public development resources,
 learning references, AI tools, web utilities, and public datasets. The

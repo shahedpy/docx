@@ -4,13 +4,15 @@ Public Data and Geospatial Resources
 ====================================
 
 .. figure:: assets/public-data-and-geospatial-resources-topic-map.svg
-   :alt: Public and Geospatial Data Workflow showing Question, Source, Evaluate, Prepare, Use
+   :alt: A source table with place, value, and date combines with geographic boundaries on a map.
+         Preparation joins compatible identifiers and transforms coordinates where needed.
+         Evaluation checks authority, time period, coverage, license, CRS, and format before
+         analysis and citation.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Geospatial results are only comparable when coordinate systems, boundaries, and dates are
-   understood.
+   A map is meaningful only when the data and geography are comparable.
 
 Public datasets, maps, geographic references, and informational services. Employee, administrative, results-entry, and internal government systems are intentionally omitted.
 

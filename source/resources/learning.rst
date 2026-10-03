@@ -4,13 +4,14 @@ Learning and Career Resources
 =============================
 
 .. figure:: assets/learning-and-career-resources-topic-map.svg
-   :alt: Turn Learning Resources into Skill showing Goal, Learn, Practice, Evidence
+   :alt: A learning resource feeds a practice workspace. Exercises and a small working project
+         produce evidence in a portfolio, including results and explained decisions. Review of that
+         evidence exposes the next skill gap and informs the next concrete learning goal.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Career resources help most after repeated practice produces demonstrable work and clear
-   gaps.
+   Learning becomes evidence through practice and explanation.
 
 Public courses, tutorials, practice sites, educational media, and career resources for technical learning.
 

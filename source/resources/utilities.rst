@@ -4,13 +4,14 @@ Web Utilities and Productivity Tools
 ====================================
 
 .. figure:: assets/web-utilities-and-productivity-tools-topic-map.svg
-   :alt: Choose a Web Utility Safely showing Input, Task, Local or trusted tool, Online utility, Verify output
+   :alt: A file-processing task has two possible execution boundaries: a local trusted tool, or an
+         online utility whose data handling and limits have been reviewed. Both paths require output
+         verification. Online upload is not an obligatory step after local processing.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Convenience does not justify exposing secrets, personal data, or confidential files to an
-   unknown service.
+   Select the processing boundary before uploading the input.
 
 Public browser-based utilities and productivity services for common development, documentation, design, and file-processing tasks.
 

@@ -4,13 +4,15 @@ Development Resources
 =====================
 
 .. figure:: assets/development-resources-topic-map.svg
-   :alt: Choose a Development Resource showing Development need, Classify, Language and framework, Platform and data, Validate
+   :alt: A development directory groups resources by application stack, browser/mobile code,
+         data/API needs, and infrastructure. A focused documentation browser illustrates selecting a
+         primary reference for the current task. These categories are lookup destinations, not
+         stages in one workflow.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Start from the problem and technology boundary, then prefer maintained primary
-   documentation.
+   Find the reference closest to the implementation boundary.
 
 Public documentation, libraries, examples, repositories, and services for software development. Links to personal profiles, private projects, and account pages are intentionally omitted.
 
