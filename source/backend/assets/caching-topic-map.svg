@@ -1,26 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
   <title id="title">Cache-Aside Read Path</title>
-  <desc id="desc">Cache-Aside Read Path. Read request: The application looks up a cache key; Cache lookup: Check whether a fresh value exists; Cache hit: Use the cached value; Cache miss: Read the source of truth and populate the cache with a TTL; Return value: Send the selected value to the caller.</desc>
+  <desc id="desc">An application first looks up a key in cache. A hit returns the value. A miss causes the application to query the source database, store the result in cache with a TTL, and return it. The cache does not directly query the database.</desc>
   <defs>
     <linearGradient id="surface" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EFF8FF"/></linearGradient>
-    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#174A77" flood-opacity=".09"/></filter>
-    <marker id="arrow" viewBox="-1 -1 12 12" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#0F6CBD"/></marker>
-    <style>
-      text{font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.title{font-size:34px;font-weight:760;fill:#0F172A;letter-spacing:-.5px}.eyebrow{font-size:12px;font-weight:750;letter-spacing:1.7px}.label{font-size:18px;font-weight:720;fill:#172033}.label-sm{font-size:15px;font-weight:720;fill:#172033}.detail{font-size:14px;font-weight:450;fill:#526176}.detail-sm{font-size:12.5px;font-weight:470;fill:#526176}.terminal-note{font-size:12px;font-weight:470;fill:#94A3B8}.event-white{font-size:11px;font-weight:500;fill:#DBEAFE}.micro{font-size:11px;font-weight:760;fill:#174A77;letter-spacing:1px}.num{font-size:12px;font-weight:800;fill:#FFF}.connector{fill:none;stroke:#0F6CBD;stroke-width:3;stroke-linecap:butt;stroke-linejoin:round;opacity:.82}.connector.dashed{stroke-dasharray:8 8;opacity:.6}.guide{fill:none;stroke:#0F6CBD;stroke-width:2;opacity:.12}.card{fill:#FFF;stroke:#D8E2EC;stroke-width:1.5;filter:url(#shadow)}.soft{fill:#EFF8FF;stroke:#0F6CBD;stroke-width:1.5}.subject-icon{fill:currentColor}.subject-icon .i-line{fill:none;stroke:#FFF;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}.subject-icon .i-dot{fill:#FFF}.plain-icon .i-line{stroke:#0F6CBD}.plain-icon .i-dot{fill:#0F6CBD}
-    </style>
+    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#0F6CBD" flood-opacity=".09"/></filter>
+    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="#0F6CBD"/></marker>
+    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="#64748B"/></marker>
   </defs>
-  <rect width="1200" height="675" rx="24" fill="url(#surface)"/>
-  <path d="M0 116H1200" stroke="#0F6CBD" stroke-width="1" opacity=".08"/>
-  <text x="64" y="37" class="eyebrow" fill="#0F6CBD">BACKEND  /  CACHE-ASIDE DECISION</text>
-  <text x="64" y="78" class="title" text-anchor="start"><tspan x="64" dy="0">Cache-Aside Read Path</tspan></text>
-  <path d="M50 354H1140" class="guide" stroke-dasharray="6 9"/><g><rect x="48" y="276" width="178" height="156" rx="16" class="card"/><g transform="translate(195 307) scale(0.62)" class="subject-icon" style="color:#0F6CBD"><path d="M-16-20h22l10 10v30h-32z"/><path d="M6-20v10h10M-8 0H8M-8 8H8" class="i-line"/></g><text x="70" y="344" class="label-sm" text-anchor="start"><tspan x="70" dy="0">Read request</tspan></text><text x="70" y="383" class="detail-sm" text-anchor="start"><tspan x="70" dy="0">The application</tspan><tspan x="70" dy="17">looks up a cache</tspan><tspan x="70" dy="17">key</tspan></text></g><!-- Read request reaches cache lookup -->
-<path d="M226 354H262" class="connector" marker-end="url(#arrow)"/><g><rect x="262" y="276" width="178" height="156" rx="18" class="card"/><g transform="translate(351 316) scale(0.78)" class="subject-icon" style="color:#0F6CBD"><ellipse cx="0" cy="-10" rx="18" ry="7"/><path d="M-18-10v22c0 9 36 9 36 0v-22M-18 1c0 9 36 9 36 0" class="i-line"/></g><text x="351" y="365" class="label-sm" text-anchor="middle"><tspan x="351" dy="0">Cache lookup</tspan></text><text x="351" y="400" class="detail-sm" text-anchor="middle"><tspan x="351" dy="0">Check whether a fresh</tspan><tspan x="351" dy="16">value exists</tspan></text></g><!-- Cache lookup checks freshness -->
-<path d="M440 354H470" class="connector" marker-end="url(#arrow)"/><g><path d="M548 276L626 354 548 432 470 354Z" fill="#FFF" stroke="#0F6CBD" stroke-width="2.5" filter="url(#shadow)"/><g transform="translate(548 326) scale(0.62)" class="subject-icon" style="color:#0F6CBD"><circle cx="0" cy="0" r="20"/><path d="M-10 0l7 7 14-17" class="i-line"/></g><text x="548" y="372" class="label-sm" text-anchor="middle">Fresh value?</text></g><!-- Fresh cache entry follows the hit path -->
-<path d="M603 299Q650 226 710 239" class="connector" marker-end="url(#arrow)"/><!-- Missing or stale entry follows the miss path -->
-<path d="M603 409Q650 486 710 470" class="connector" marker-end="url(#arrow)"/><text x="658" y="210" class="micro" text-anchor="middle">HIT</text><text x="658" y="513" class="micro" text-anchor="middle">MISS</text><g><rect x="710" y="176" width="206" height="128" rx="16" class="card"/><g transform="translate(885 207) scale(0.62)" class="subject-icon" style="color:#0F6CBD"><ellipse cx="0" cy="-10" rx="18" ry="7"/><path d="M-18-10v22c0 9 36 9 36 0v-22M-18 1c0 9 36 9 36 0" class="i-line"/></g><text x="732" y="244" class="label-sm" text-anchor="start"><tspan x="732" dy="0">Cache hit</tspan></text><text x="732" y="283" class="detail-sm" text-anchor="start"><tspan x="732" dy="0">Use the cached value</tspan></text></g><g><rect x="710" y="410" width="206" height="128" rx="16" class="card"/><g transform="translate(745 442) scale(0.58)" class="subject-icon" style="color:#0F6CBD"><ellipse cx="0" cy="-10" rx="18" ry="7"/><path d="M-18-10v22c0 9 36 9 36 0v-22M-18 1c0 9 36 9 36 0" class="i-line"/></g><text x="775" y="446" class="label-sm" text-anchor="start"><tspan x="775" dy="0">Read data source</tspan></text><text x="730" y="482" class="detail-sm" text-anchor="start"><tspan x="730" dy="0">Read the source of truth </tspan></text></g><!-- Database value populates the cache -->
-<path d="M916 474H948" class="connector" marker-end="url(#arrow)"/><g><rect x="948" y="420" width="150" height="108" rx="16" class="soft"/><g transform="translate(976 451) scale(0.5)" class="subject-icon" style="color:#0F6CBD"><ellipse cx="0" cy="-10" rx="18" ry="7"/><path d="M-18-10v22c0 9 36 9 36 0v-22M-18 1c0 9 36 9 36 0" class="i-line"/></g><text x="1000" y="455" class="label-sm">Populate cache</text><text x="1023" y="490" class="detail-sm" text-anchor="middle">store with a TTL</text></g><!-- Cache hit returns the cached value -->
-<path d="M916 240Q1022 240 1062 318" class="connector" marker-end="url(#arrow)"/><!-- Filled cache path returns the source value -->
-<path d="M1098 474Q1137 431 1126 392" class="connector" marker-end="url(#arrow)"/><g><rect x="1042" y="314" width="112" height="80" rx="40" fill="#0F6CBD"/><text x="1098" y="349" font-size="14" font-weight="760" fill="#FFF" text-anchor="middle">Return</text><text x="1098" y="369" font-size="12" fill="#DBEAFE" text-anchor="middle">value</text></g>
-  <g transform="translate(64 632)"><rect width="1072" height="1" fill="#D8E1EB"/><circle cx="6" cy="20" r="4" fill="#0F6CBD"/><text x="18" y="25" class="detail-sm">Trace each boundary from input to verified behavior.</text>
-  </g>
+  <rect width="1200" height="720" rx="24" fill="url(#surface)"/>
+  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="#0F6CBD" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">BACKEND / CACHE-ASIDE READ PATH</tspan></text>
+  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="#0F172A" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">Cache-Aside Read Path</tspan></text>
+  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">The application checks the cache and reloads missing values from the source.</tspan></text>
+  <rect x="60" y="265" width="225" height="230" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="61" y="266" width="223" height="38" rx="15" fill="#EFF8FF" stroke="none" stroke-width="1.5"/>
+  <circle cx="78" cy="284" r="4" fill="#0F6CBD" stroke="none" stroke-width="2"/>
+  <circle cx="93" cy="284" r="4" fill="#0F6CBD" stroke="none" stroke-width="2"/>
+  <circle cx="108" cy="284" r="4" fill="#0F6CBD" stroke="none" stroke-width="2"/>
+  <text x="132" y="291" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="135" data-safe-height="28"><tspan x="132" dy="0">Caller</tspan></text>
+  <text x="82" y="344" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="181" data-safe-height="163"><tspan x="82" dy="0">Read a value</tspan></text>
+  <rect x="400" y="230" width="300" height="290" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="422" y="250" width="256" height="24" rx="5" fill="#EFF8FF" stroke="#0F6CBD" stroke-width="1.5"/>
+  <circle cx="662" cy="262" r="3" fill="#0F6CBD" stroke="none" stroke-width="2"/>
+  <path d="M432 262h202" fill="none" stroke="#0F6CBD" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="422" y="280" width="256" height="24" rx="5" fill="#EFF8FF" stroke="#0F6CBD" stroke-width="1.5"/>
+  <circle cx="662" cy="292" r="3" fill="#0F6CBD" stroke="none" stroke-width="2"/>
+  <path d="M432 292h202" fill="none" stroke="#0F6CBD" stroke-width="2" stroke-linejoin="round"/>
+  <text x="422" y="329" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="256" data-safe-height="30"><tspan x="422" dy="0">Application</tspan></text>
+  <text x="422" y="367" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="256" data-safe-height="163"><tspan x="422" dy="0">1 Look up cache key</tspan><tspan x="422" dy="26">3 On miss, load data</tspan><tspan x="422" dy="26">4 Set cache + return</tspan></text>
+  <path d="M855 216v138c0 35 285 35 285 0V216Z" fill="#FFFFFF" stroke="#0F6CBD" stroke-width="2" filter="url(#shadow)"/>
+  <ellipse cx="997.5" cy="216" rx="142.5" ry="26" fill="#EFF8FF" stroke="#0F6CBD" stroke-width="2"/>
+  <text x="997.5" y="268" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="middle" data-safe-width="245" data-safe-height="30"><tspan x="997.5" dy="0">Cache</tspan></text>
+  <text x="997.5" y="304" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="middle" data-safe-width="245" data-safe-height="88"><tspan x="997.5" dy="0">2 Hit → use value</tspan><tspan x="997.5" dy="26">Miss → application reloads</tspan></text>
+  <path d="M855 456v138c0 35 285 35 285 0V456Z" fill="#FFFFFF" stroke="#0F6CBD" stroke-width="2" filter="url(#shadow)"/>
+  <ellipse cx="997.5" cy="456" rx="142.5" ry="26" fill="#EFF8FF" stroke="#0F6CBD" stroke-width="2"/>
+  <text x="997.5" y="508" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="middle" data-safe-width="245" data-safe-height="30"><tspan x="997.5" dy="0">Database</tspan></text>
+  <text x="997.5" y="544" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="middle" data-safe-width="245" data-safe-height="88"><tspan x="997.5" dy="0">Source of truth</tspan></text>
+  <!-- Caller requests a value -->
+  <path d="M285 350H400" fill="none" stroke="#0F6CBD" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <!-- Application checks cache -->
+  <path d="M700 300H765V285H855" fill="none" stroke="#0F6CBD" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <!-- Cache result returns to application -->
+  <path d="M855 210H795V175H550V230" fill="none" stroke="#0F6CBD" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)" stroke-dasharray="8 7"/>
+  <!-- Application reads database on cache miss -->
+  <path d="M700 450H765V520H855" fill="none" stroke="#0F6CBD" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="780" y="553" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="#0F6CBD" text-anchor="middle" data-safe-width="150" data-safe-height="23"><tspan x="780" dy="0">Miss only</tspan></text>
+  <path d="M60 630H1140" fill="none" stroke="#D8E2EC" stroke-width="1" stroke-linejoin="round"/>
+  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Store returned data with an appropriate TTL; use invalidation when source data changes.</tspan></text>
 </svg>

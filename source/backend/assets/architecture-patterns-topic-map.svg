@@ -1,19 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
   <title id="title">Backend Architecture Trade-offs</title>
-  <desc id="desc">Backend Architecture Trade-offs. Monolith: One deployable application and data boundary; Microservices: Independent services with network coordination; Circuit breaker: Stop repeated calls to a failing dependency; Idempotency: Repeat a request without repeating its effect</desc>
+  <desc id="desc">A monolith contains web, domain, and data access modules in one deployable unit. Microservices are separate deployable services that communicate over a network and own their data. Circuit breakers and idempotency are independent controls applicable to either shape.</desc>
   <defs>
     <linearGradient id="surface" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EFF8FF"/></linearGradient>
-    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#174A77" flood-opacity=".09"/></filter>
-    <marker id="arrow" viewBox="-1 -1 12 12" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#0F6CBD"/></marker>
-    <style>
-      text{font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.title{font-size:34px;font-weight:760;fill:#0F172A;letter-spacing:-.5px}.eyebrow{font-size:12px;font-weight:750;letter-spacing:1.7px}.label{font-size:18px;font-weight:720;fill:#172033}.label-sm{font-size:15px;font-weight:720;fill:#172033}.detail{font-size:14px;font-weight:450;fill:#526176}.detail-sm{font-size:12.5px;font-weight:470;fill:#526176}.terminal-note{font-size:12px;font-weight:470;fill:#94A3B8}.event-white{font-size:11px;font-weight:500;fill:#DBEAFE}.micro{font-size:11px;font-weight:760;fill:#174A77;letter-spacing:1px}.num{font-size:12px;font-weight:800;fill:#FFF}.connector{fill:none;stroke:#0F6CBD;stroke-width:3;stroke-linecap:butt;stroke-linejoin:round;opacity:.82}.connector.dashed{stroke-dasharray:8 8;opacity:.6}.guide{fill:none;stroke:#0F6CBD;stroke-width:2;opacity:.12}.card{fill:#FFF;stroke:#D8E2EC;stroke-width:1.5;filter:url(#shadow)}.soft{fill:#EFF8FF;stroke:#0F6CBD;stroke-width:1.5}.subject-icon{fill:currentColor}.subject-icon .i-line{fill:none;stroke:#FFF;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}.subject-icon .i-dot{fill:#FFF}.plain-icon .i-line{stroke:#0F6CBD}.plain-icon .i-dot{fill:#0F6CBD}
-    </style>
+    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#0F6CBD" flood-opacity=".09"/></filter>
+    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="#0F6CBD"/></marker>
+    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="#64748B"/></marker>
   </defs>
-  <rect width="1200" height="675" rx="24" fill="url(#surface)"/>
-  <path d="M0 116H1200" stroke="#0F6CBD" stroke-width="1" opacity=".08"/>
-  <text x="64" y="37" class="eyebrow" fill="#0F6CBD">BACKEND  /  ARCHITECTURE COMPARISON</text>
-  <text x="64" y="78" class="title" text-anchor="start"><tspan x="64" dy="0">Backend Architecture Trade-offs</tspan></text>
-  <text x="600" y="151" class="micro" text-anchor="middle">CHOOSE A DEPLOYMENT BOUNDARY</text><g><rect x="64" y="174" width="474" height="232" rx="24" class="card"/><text x="94" y="214" class="label">Monolith</text><text x="94" y="244" class="detail-sm" text-anchor="start"><tspan x="94" dy="0">One deployable application and data boundary</tspan></text><rect x="108" y="286" width="386" height="78" rx="16" fill="#EFF8FF" stroke="#0F6CBD" stroke-width="2"/><path d="M237 286V364M365 286V364" stroke="#0F6CBD" opacity=".35"/><text x="172" y="321" class="label-sm" text-anchor="middle">Web</text><text x="301" y="321" class="label-sm" text-anchor="middle">Domain</text><text x="430" y="321" class="label-sm" text-anchor="middle">Data</text><text x="301" y="347" class="micro" text-anchor="middle">ONE DEPLOYABLE UNIT</text></g><g><rect x="662" y="174" width="474" height="232" rx="24" class="card"/><text x="692" y="214" class="label">Microservices</text><text x="692" y="244" class="detail-sm" text-anchor="start"><tspan x="692" dy="0">Independent services with network coordination</tspan></text><path d="M824 309H852M960 309H988M770 336L815 346M906 336L887 346M1042 336L905 367" stroke="#0F6CBD" stroke-width="2" opacity=".42"/><rect x="716" y="282" width="108" height="54" rx="13" class="soft"/><rect x="852" y="282" width="108" height="54" rx="13" class="soft"/><rect x="988" y="282" width="108" height="54" rx="13" class="soft"/><rect x="797" y="346" width="108" height="42" rx="13" class="soft"/><text x="770" y="315" class="label-sm" text-anchor="middle">Service A</text><text x="906" y="315" class="label-sm" text-anchor="middle">Service B</text><text x="1042" y="315" class="label-sm" text-anchor="middle">Service C</text><text x="851" y="372" class="micro" text-anchor="middle">NETWORK</text></g><text x="600" y="452" class="micro" text-anchor="middle">APPLY REQUEST-SAFETY AND RESILIENCE CONTROLS IN EITHER SHAPE</text><g><rect x="64" y="478" width="520" height="112" rx="20" fill="#EFF8FF" stroke="#0F6CBD"/><g transform="translate(108 534)"><g transform="translate(0 0) scale(0.68)" class="subject-icon" style="color:#0F6CBD"><path d="M0-22l18 7v13c0 12-7 19-18 24C-11 17-18 10-18-2v-13z"/><path d="M-8 0l6 6L10-8" class="i-line"/></g></g><text x="148" y="518" class="label-sm" text-anchor="start"><tspan x="148" dy="0">Circuit breaker</tspan></text><text x="148" y="548" class="detail-sm" text-anchor="start"><tspan x="148" dy="0">Stop repeated calls to a failing dependency</tspan></text></g><g><rect x="616" y="478" width="520" height="112" rx="20" fill="#EFF8FF" stroke="#0F6CBD"/><g transform="translate(660 534)"><g transform="translate(0 0) scale(0.68)" class="subject-icon" style="color:#0F6CBD"><circle cx="0" cy="0" r="20"/><circle cx="0" cy="0" r="6" class="i-dot"/></g></g><text x="700" y="518" class="label-sm" text-anchor="start"><tspan x="700" dy="0">Idempotency</tspan></text><text x="700" y="548" class="detail-sm" text-anchor="start"><tspan x="700" dy="0">Repeat a request without repeating its effect</tspan></text></g>
-  <g transform="translate(64 632)"><rect width="1072" height="1" fill="#D8E1EB"/><circle cx="6" cy="20" r="4" fill="#0F6CBD"/><text x="18" y="25" class="detail-sm">Trace each boundary from input to verified behavior.</text>
-  </g>
+  <rect width="1200" height="720" rx="24" fill="url(#surface)"/>
+  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="#0F6CBD" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">BACKEND / BACKEND ARCHITECTURE TRADE-OFFS</tspan></text>
+  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="#0F172A" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">Backend Architecture Trade-offs</tspan></text>
+  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">Deployment boundaries determine how components communicate.</tspan></text>
+  <rect x="60" y="190" width="490" height="355" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="85" y="230" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#0F6CBD" text-anchor="start" data-safe-width="440" data-safe-height="30"><tspan x="85" dy="0">MONOLITH</tspan></text>
+  <rect x="90" y="267" width="430" height="90" rx="16" fill="#EFF8FF" stroke="#0F6CBD" stroke-width="1.5"/>
+  <text x="115" y="308" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="380" data-safe-height="30"><tspan x="115" dy="0">Web · domain · data access</tspan></text>
+  <path d="M180 421v68c0 35 245 35 245 0V421Z" fill="#FFFFFF" stroke="#0F6CBD" stroke-width="2" filter="url(#shadow)"/>
+  <ellipse cx="302.5" cy="421" rx="122.5" ry="26" fill="#EFF8FF" stroke="#0F6CBD" stroke-width="2"/>
+  <text x="302.5" y="473" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="middle" data-safe-width="205" data-safe-height="30"><tspan x="302.5" dy="0">Shared database</tspan></text>
+  <!-- Monolith modules access their database -->
+  <path d="M305 357V395" fill="none" stroke="#0F6CBD" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <rect x="650" y="190" width="490" height="355" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="675" y="230" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#0F6CBD" text-anchor="start" data-safe-width="440" data-safe-height="30"><tspan x="675" dy="0">MICROSERVICES</tspan></text>
+  <rect x="680" y="268" width="170" height="145" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="702" y="288" width="126" height="24" rx="5" fill="#EFF8FF" stroke="#0F6CBD" stroke-width="1.5"/>
+  <circle cx="812" cy="300" r="3" fill="#0F6CBD" stroke="none" stroke-width="2"/>
+  <path d="M712 300h72" fill="none" stroke="#0F6CBD" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="702" y="318" width="126" height="24" rx="5" fill="#EFF8FF" stroke="#0F6CBD" stroke-width="1.5"/>
+  <circle cx="812" cy="330" r="3" fill="#0F6CBD" stroke="none" stroke-width="2"/>
+  <path d="M712 330h72" fill="none" stroke="#0F6CBD" stroke-width="2" stroke-linejoin="round"/>
+  <text x="702" y="367" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="126" data-safe-height="30"><tspan x="702" dy="0">Service A</tspan></text>
+  <path d="M680 490v6c0 35 170 35 170 0V490Z" fill="#FFFFFF" stroke="#0F6CBD" stroke-width="2" filter="url(#shadow)"/>
+  <ellipse cx="765.0" cy="490" rx="85.0" ry="26" fill="#EFF8FF" stroke="#0F6CBD" stroke-width="2"/>
+  <rect x="940" y="268" width="170" height="145" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="962" y="288" width="126" height="24" rx="5" fill="#EFF8FF" stroke="#0F6CBD" stroke-width="1.5"/>
+  <circle cx="1072" cy="300" r="3" fill="#0F6CBD" stroke="none" stroke-width="2"/>
+  <path d="M972 300h72" fill="none" stroke="#0F6CBD" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="962" y="318" width="126" height="24" rx="5" fill="#EFF8FF" stroke="#0F6CBD" stroke-width="1.5"/>
+  <circle cx="1072" cy="330" r="3" fill="#0F6CBD" stroke="none" stroke-width="2"/>
+  <path d="M972 330h72" fill="none" stroke="#0F6CBD" stroke-width="2" stroke-linejoin="round"/>
+  <text x="962" y="367" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="126" data-safe-height="30"><tspan x="962" dy="0">Service B</tspan></text>
+  <path d="M940 490v6c0 35 170 35 170 0V490Z" fill="#FFFFFF" stroke="#0F6CBD" stroke-width="2" filter="url(#shadow)"/>
+  <ellipse cx="1025.0" cy="490" rx="85.0" ry="26" fill="#EFF8FF" stroke="#0F6CBD" stroke-width="2"/>
+  <!-- Independently deployed services communicate over a network -->
+  <path d="M850 341H940" fill="none" stroke="#0F6CBD" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="895" y="316" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="#0F6CBD" text-anchor="middle" data-safe-width="85" data-safe-height="23"><tspan x="895" dy="0">Network</tspan></text>
+  <!-- Service A owns its data -->
+  <path d="M765 413V464" fill="none" stroke="#0F6CBD" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <!-- Service B owns its data -->
+  <path d="M1025 413V464" fill="none" stroke="#0F6CBD" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M60 630H1140" fill="none" stroke="#D8E2EC" stroke-width="1" stroke-linejoin="round"/>
+  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Either architecture can use circuit breakers for failing calls and idempotency for safe retries.</tspan></text>
 </svg>

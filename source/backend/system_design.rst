@@ -1,15 +1,6 @@
 System Design Concepts
 ======================
 
-.. figure:: assets/system-design-concepts-topic-map.svg
-   :alt: Scaling a Client-Server System showing Vertical scale, Horizontal scale, Replication, Sharding
-   :align: center
-   :width: 100%
-   :class: topic-infographic
-
-   Rate limiting protects shared capacity while the system scales compute and data
-   independently.
-
 System design focuses on shaping software so it can handle real traffic,
 failure, growth, and operational constraints.
 
@@ -54,6 +45,17 @@ Useful system designs balance several goals:
 
 Horizontal Scaling
 ------------------
+
+.. figure:: assets/system-design-concepts-topic-map.svg
+   :alt: Four concrete system sketches compare a larger machine for vertical scaling, parallel
+         instances behind a load balancer for horizontal scaling, copies of the same data for
+         replication, and disjoint key ranges for sharding. These are alternatives or complementary
+         techniques, not successive layers.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Compute scaling, replication, and partitioning solve different problems.
 
 Horizontal scaling adds more servers or instances to handle increased traffic.
 Instead of making one machine larger, the system spreads work across many

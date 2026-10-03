@@ -2,13 +2,14 @@ Backend and System Design Interview Questions
 =============================================
 
 .. figure:: assets/backend-and-system-design-interview-questions-topic-map.svg
-   :alt: Reason Through a Backend System showing Protocol and API, Data path, Scale path, Operations
+   :alt: A client calls an API, which reaches data storage and asynchronous workers. Four
+         annotations map interview questions to protocol and identity, data access, scaling, and
+         operational recovery. These are design viewpoints, not stacked runtime layers.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Strong system-design answers connect requirements to concrete trade-offs across the full
-   request path.
+   Explain a design by tracing a request and its failure cases.
 
 Use these prompts to test whether you can explain a concept, discuss its
 trade-offs, and apply it to a realistic system.

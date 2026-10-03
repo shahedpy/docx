@@ -2,12 +2,15 @@ Backend Technologies and Framework Selection
 ============================================
 
 .. figure:: assets/backend-development-topic-map.svg
-   :alt: Backend Application Stack showing Framework, API services, Data, Runtime
+   :alt: A reverse proxy forwards a request to an application runtime. Inside the runtime, framework
+         routing and middleware call application logic and API integrations. Logic accesses SQL or
+         NoSQL storage and cache. Runtime infrastructure supports the application rather than being
+         the final request step.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   The layers cooperate to turn an incoming request into a durable, observable result.
+   A framework runs inside infrastructure and coordinates services.
 
 Server-side programming, databases, APIs, and infrastructure for web
 applications.
@@ -333,12 +336,14 @@ Framework Choice
 ----------------
 
 .. figure:: assets/backend-framework-comparison.svg
-   :alt: Comparison of Express.js, FastAPI, NestJS, ASP.NET Core, Laravel, Django, and Spring Boot by language, structure, and selection signal
+   :alt: A comparison matrix for Express.js, FastAPI, NestJS, ASP.NET Core, Laravel, Django, and
+         Spring Boot showing language, structure, and the strongest reason to shortlist each
+         framework.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Choose a framework by matching its conventions and ecosystem to the project.
+   Compare language, structure, and the capabilities your project needs.
 
 Every framework solves a different problem. Compare the programming language,
 amount of built-in structure, team experience, deployment environment, and

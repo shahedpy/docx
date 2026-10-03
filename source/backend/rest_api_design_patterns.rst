@@ -3,12 +3,14 @@ REST API Design Patterns Worth Knowing
 ======================================
 
 .. figure:: assets/rest-api-design-patterns-worth-knowing-topic-map.svg
-   :alt: A Predictable REST Contract showing Resource URL, HTTP method, Request controls, Result, Status code
+   :alt: A request contains a resource URL, method, parameters, headers, and body. The API applies
+         validation, pagination, rate limits, and idempotency where appropriate. A response contains
+         a meaningful status and consistent representation or error shape.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   A client should be able to predict endpoint behavior from the contract alone.
+   Resource names, methods, and results form one predictable HTTP contract.
 
 Good API design is about making things predictable, scalable, secure, and easy for developers to use.
 

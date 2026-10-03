@@ -2,13 +2,14 @@ Backend Shipping Checklist
 ==========================
 
 .. figure:: assets/backend-shipping-checklist-topic-map.svg
-   :alt: Backend Release Gates showing Request path, Security, Scale, Operations, Release
+   :alt: A release checklist groups concrete checks for request behavior, access and secrets, data
+         and scaling, operational visibility, and deployment verification with rollback. A
+         deployment artifact reaches production only after the relevant gates pass.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   A production-ready backend is secure, observable, recoverable, and tested under realistic
-   load.
+   Release readiness spans behavior, security, operations, and recovery.
 
 Use this checklist before shipping a backend service. It follows the usual
 request path from frontend to response, then expands into security,

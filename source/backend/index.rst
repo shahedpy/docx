@@ -2,12 +2,14 @@ Backend Development
 ===================
 
 .. figure:: assets/backend-development-roadmap-topic-map.svg
-   :alt: Backend Request Path showing Client, API layer, Domain logic, Data and services, Response
+   :alt: A client request passes through routing, authentication, and validation, then domain logic.
+         Domain logic accesses data stores, caches, queues, or external services. Serialized status
+         and data return through the API boundary.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Reliable backends make every boundary observable, secure, and testable.
+   Follow the request across API, domain, and dependency boundaries.
 
 Backend development focuses on server-side architecture, API design, data modeling,
 and application reliability.

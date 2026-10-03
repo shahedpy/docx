@@ -2,12 +2,15 @@ Event-Driven Systems
 ====================
 
 .. figure:: assets/event-driven-systems-topic-map.svg
-   :alt: Asynchronous Event Processing showing Producer, Queue or topic, Worker, Side effect, Outcome
+   :alt: A producer publishes an event to a broker queue or topic. A worker consumes it and performs
+         a side effect. Success acknowledges the message; bounded retries handle transient failure
+         and persistent failure goes to a dead-letter path. Delivery may repeat, so side effects
+         need idempotency.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Queues distribute work; pub/sub delivers the same event to multiple interested consumers.
+   An event decouples the producer from independently executed work.
 
 Event-driven systems communicate through events, queues, and background
 workers instead of doing every task directly inside the request path.
@@ -45,6 +48,17 @@ messages from the topics they care about.
 
 Unlike a simple queue, pub/sub is often used when one event should notify many
 independent consumers.
+
+.. figure:: assets/queue-and-pubsub-delivery.svg
+   :alt: A work queue assigns each message to one worker from a competing group, subject to the
+         broker delivery and retry policy. A pub/sub topic fans an event out to independent
+         subscriptions, each of which receives its own delivery. These topologies solve different
+         distribution needs.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Competing workers divide work; independent subscribers each receive an event.
 
 .. _event-driven-event:
 

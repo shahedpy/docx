@@ -1,14 +1,6 @@
 Architecture Patterns
 =====================
 
-.. figure:: assets/architecture-patterns-topic-map.svg
-   :alt: Backend Architecture Trade-offs showing Monolith, Microservices, Circuit breaker, Idempotency
-   :align: center
-   :width: 100%
-   :class: topic-infographic
-
-   Choose deployment boundaries separately from resilience and duplicate-request controls.
-
 Architecture patterns help teams decide how application code is organized, how
 services communicate, and how failures are contained.
 
@@ -35,6 +27,17 @@ split a system into services only because the system is growing.
 
 Monolith
 --------
+
+.. figure:: assets/architecture-patterns-topic-map.svg
+   :alt: A monolith contains web, domain, and data access modules in one deployable unit.
+         Microservices are separate deployable services that communicate over a network and own
+         their data. Circuit breakers and idempotency are independent controls applicable to either
+         shape.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Deployment boundaries determine how components communicate.
 
 A monolith is an application where most features run together as one deployable
 unit.
@@ -77,6 +80,16 @@ The usual states are:
   reached.
 - **Half-open** — a small number of test requests are allowed after a delay;
   success closes the circuit and failure opens it again.
+
+.. figure:: assets/circuit-breaker-states.svg
+   :alt: Closed allows calls and monitors failures. A failure threshold opens the circuit, blocking
+         calls or using fallback. After cooldown, half-open allows limited probes. Successful probes
+         close the circuit; failed probes reopen it.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Protect an unhealthy dependency while allowing controlled recovery probes.
 
 Circuit breakers reduce pressure on an unhealthy dependency and help prevent
 cascading failures. They should be combined with timeouts, bounded retries,
@@ -123,11 +136,26 @@ Typical flow:
 
 1. The client creates a unique idempotency key, such as a UUID v4.
 2. The client sends the payment request with the key in a request header.
-3. The server checks whether the key already exists in its idempotency store.
-4. If the key exists, the server returns the stored response and does not
-   create a new charge.
-5. If the key does not exist, the server processes the payment, stores the
-   response with the key, and returns the response.
+3. The server atomically claims the key in its idempotency store and records
+   a fingerprint of the request. A separate check followed by insertion is
+   unsafe when requests arrive concurrently.
+4. For an existing key, the server checks the fingerprint. A different payload
+   is rejected; a completed matching request replays the saved response;
+   an in-progress request follows the endpoint's wait or conflict policy.
+5. For a newly claimed key, the server coordinates the payment with the
+   provider, durably records the outcome, and returns the response. Recovery
+   must reconcile interrupted operations without creating another charge.
+
+.. figure:: assets/idempotent-payment-retries.svg
+   :alt: A first payment request atomically claims an idempotency key and records a completed
+         result. A retry with the same key and payload replays the saved response without charging
+         again. A different payload is rejected, and an in-progress request must be handled
+         according to policy. Durable records and downstream coordination are needed for recovery.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Reuse the key and the same payload for a retry of the same action.
 
 Example request:
 

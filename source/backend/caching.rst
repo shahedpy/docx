@@ -1,14 +1,6 @@
 Caching
 =======
 
-.. figure:: assets/caching-topic-map.svg
-   :alt: Cache-Aside Read Path showing Read request, Cache lookup, Cache hit, Cache miss, Fill and return
-   :align: center
-   :width: 100%
-   :class: topic-infographic
-
-   Invalidation or expiration keeps cached values from remaining stale indefinitely.
-
 Caching stores data that is expensive or slow to compute so future requests can
 return faster.
 
@@ -47,6 +39,16 @@ Common approaches:
 
 Cache-Aside Flow
 ----------------
+
+.. figure:: assets/caching-topic-map.svg
+   :alt: An application first looks up a key in cache. A hit returns the value. A miss causes the
+         application to query the source database, store the result in cache with a TTL, and return
+         it. The cache does not directly query the database.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   The application checks the cache and reloads missing values from the source.
 
 The cache-aside pattern is a common way to read data:
 

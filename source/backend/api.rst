@@ -2,12 +2,14 @@ API Fundamentals and Integration
 ================================
 
 .. figure:: assets/api-topic-map.svg
-   :alt: API Request and Response showing Client, HTTP request, API logic, Data or service, HTTP response
+   :alt: A client sends a method, URL, headers, and optional body to an API. The API validates
+         input, executes logic, and accesses a database or service when needed. A status and
+         structured response return to the client.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   REST uses resource URLs and HTTP methods to express the requested operation.
+   An API exposes operations and returns a defined result.
 
 .. _api-what-is-an-api:
 
@@ -278,12 +280,14 @@ How to Read API Documentation
 -----------------------------
 
 .. figure:: assets/api-documentation-reading-flow.svg
-   :alt: Six-step flow for reading API documentation from operation and authentication through request, response, limits, and pagination or versioning
+   :alt: A documentation page anchors six checks: operation and authentication, request
+         construction, response contract, rate and retry rules, and pagination and versioning.
+         Request and response examples connect those checks to the actual API exchange.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Read the contract in a fixed order before writing integration code.
+   Turn the operation contract into a verified client call.
 
 Start with the API reference rather than guessing from an SDK example. A useful
 reference page should tell you what to call, how to authenticate, what to send,

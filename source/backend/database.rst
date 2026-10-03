@@ -2,12 +2,14 @@ Database
 ========
 
 .. figure:: assets/database-topic-map.svg
-   :alt: Choose a Database by Data Shape showing Application data, Selection, Relational SQL, NoSQL, Operational fit
+   :alt: A relational table with keys and joins is contrasted with documents, key-value records,
+         graphs, and wide-column families. The comparison does not imply that NoSQL lacks
+         transactions or that every SQL application has the same scaling needs.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   The best database matches the consistency model and queries the application actually needs.
+   Choose from data relationships and access patterns, then test operational fit.
 
 Overview
 --------

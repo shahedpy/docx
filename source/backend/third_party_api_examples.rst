@@ -4,12 +4,14 @@ Third-Party API Examples
 ========================
 
 .. figure:: assets/third-party-api-examples-topic-map.svg
-   :alt: Safe Third-Party API Integration showing Application, Credentials, Provider API, Response or webhook, Resilience
+   :alt: Application code loads scoped credentials and calls a provider API with timeouts and safe
+         retry rules. The synchronous response returns to the application. Separately, an inbound
+         provider webhook must pass signature and payload validation before it updates data.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Keep provider details behind an adapter so failures and vendor changes remain contained.
+   External calls and inbound webhooks cross a trust boundary.
 
 Overview
 --------
