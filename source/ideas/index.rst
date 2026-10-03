@@ -2,12 +2,14 @@ Project Ideas
 =============
 
 .. figure:: assets/project-ideas-topic-map.svg
-   :alt: Turn a Project Idea into an MVP showing Select domain, Define user outcome, Limit the MVP, Build and test, Extend
+   :alt: A broad idea narrows to a concrete user problem. A highlighted vertical slice connects
+         interface, behavior, and storage for one workflow. Testing that slice establishes a usable
+         MVP before additional features or complexity are added.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   A small finished workflow teaches more than a large list of disconnected features.
+   An MVP is one complete user outcome across the application.
 
 This page collects practice project ideas by language and by difficulty level.
 It is intended as a quick reference for choosing what to build next.

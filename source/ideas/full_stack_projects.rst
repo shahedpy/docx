@@ -4,12 +4,14 @@ Full-Stack Project Ideas by Difficulty
 ======================================
 
 .. figure:: assets/full-stack-project-ideas-by-difficulty-topic-map.svg
-   :alt: Project Scope by Difficulty showing Beginner, Intermediate, Advanced, Review
+   :alt: Three application cross-sections compare a beginner CRUD app with one database, an
+         intermediate app with roles and an external API, and an advanced app with events, queues,
+         payments, search, and observability. Shared review criteria span all scopes.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Choose the smallest difficulty level that introduces the skill you intend to practice.
+   Difficulty grows with integration, state, and operational responsibility.
 
 Overview
 --------
