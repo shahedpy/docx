@@ -7,13 +7,14 @@ task; maintenance notes and publishing details live on this page instead of
 the documentation home.
 
 .. figure:: assets/docx-topic-map.svg
-   :alt: Documentation maintenance loop showing capture, consolidation, verification, publishing, and retrieval
+   :alt: Raw notes and commands consolidate into canonical RST pages. Sphinx builds a searchable
+         website after validation. Reusing the guidance reveals gaps that feed the next
+         documentation edit.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Capture a real task, verify the result, publish the guidance, and use it to
-   identify the next gap.
+   Keep one verified source, then make it easy to retrieve.
 
 Maintenance principles
 ----------------------
