@@ -2,12 +2,15 @@ Rsync
 =====
 
 .. figure:: assets/rsync-topic-map.svg
-   :alt: Rsync Transfers Only Differences showing Source tree, Compare, Transfer, Destination, Verify
+   :alt: Source and destination file blocks are compared. For a delta transfer, unchanged
+         destination blocks can be reused while changed data crosses SSH and reconstructs the
+         destination file. Local or whole-file modes can send full files instead. A dry-run previews
+         planned changes.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   A trailing slash changes whether rsync copies the source directory or only its contents.
+   Compare source and destination, then transfer the required data.
 
 Rsync is a file synchronization tool commonly used for copying files between
 local and remote systems.

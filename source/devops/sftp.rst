@@ -2,14 +2,6 @@
 SFTP Backup
 ===========
 
-.. figure:: assets/sftp-backup-topic-map.svg
-   :alt: Isolated SFTP Backup Path showing Backup client, sshd Match block, Chroot, Writable data dir, Test and operate
-   :align: center
-   :width: 100%
-   :class: topic-infographic
-
-   The chroot root stays owned by root; only the nested data directory is client-writable.
-
 Step 1 — Create backup users
 ============================
 
@@ -24,6 +16,16 @@ Repeat for each client.
 
 Step 2 — Create standardized directory layout
 =============================================
+
+.. figure:: assets/sftp-backup-topic-map.svg
+   :alt: An SSH-key-authenticated backup client reaches sshd. A Match block forces internal-sftp and
+         disables shell and forwarding access. The account is confined to /backup/client, owned by
+         root. The nested data directory is owned by the client and is the upload destination.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   The chroot root is owned by root; only its data directory is writable.
 
 .. code-block:: bash
 

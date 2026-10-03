@@ -2,12 +2,14 @@ Ubuntu Server Preparation
 =========================
 
 .. figure:: assets/ubuntu-server-preparation-topic-map.svg
-   :alt: Prepare an Ubuntu Data Server showing Administrative access, Patch system, Dependencies, Database, Verify
+   :alt: A server cutaway separates administrative identity and sudo access, operating-system
+         updates, development/GDAL dependencies, and PostgreSQL/PostGIS. Setup order and
+         verification are annotated without implying that permissions are a data-processing stage.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Verify each layer before continuing so package or permission failures stay easy to locate.
+   Prepare the host before installing the spatial database services.
 
 Prerequisites
 -------------

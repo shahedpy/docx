@@ -2,8 +2,10 @@
 DevOps
 ======
 
-.. figure:: assets/devops.jpg
-   :alt: DevOps Delivery Feedback Loop showing Plan and code, Build and test, Deploy, Observe
+.. figure:: assets/devops.svg
+   :alt: An infinity loop joins development and operations through Plan, Code, Build, Test,
+         Release, Deploy, Operate, and Monitor. Matching illustrated callouts describe each stage.
+         Monitoring informs the next planning cycle.
    :align: center
    :width: 100%
    :class: topic-infographic

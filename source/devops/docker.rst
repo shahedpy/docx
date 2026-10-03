@@ -3,14 +3,6 @@
 Docker
 ======
 
-.. figure:: assets/docker-topic-map.svg
-   :alt: From Dockerfile to Running Service showing Dockerfile, Build image, Run container, Attach runtime, Compose and operate
-   :align: center
-   :width: 100%
-   :class: topic-infographic
-
-   Rebuild images for code changes and preserve durable data outside the container filesystem.
-
 Docker is a platform that lets developers package applications and their dependencies
 into lightweight, portable containers. A container runs the same way on a laptop,
 staging server, or production host as long as Docker is available.
@@ -110,6 +102,17 @@ Stop and remove a container:
 
 Build Images with a Dockerfile
 ------------------------------
+
+.. figure:: assets/docker-topic-map.svg
+   :alt: A Dockerfile builds a layered image. Docker starts containers from that image on a host.
+         Runtime configuration attaches networks, environment variables, and port mappings. A named
+         volume stores durable data separately from the container writable layer; Compose
+         coordinates multiple services.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   An image is an artifact; a container is a running process using it.
 
 Docker images are created from a Dockerfile. A Dockerfile describes the base
 image, files to copy, dependencies to install, and the command to run.

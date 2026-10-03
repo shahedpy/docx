@@ -3,12 +3,15 @@ Linux
 =====
 
 .. figure:: assets/linux-topic-map.svg
-   :alt: Linux Administration Model showing Identity, Files and commands, Processes, Systemd
+   :alt: A Linux shell runs under a user and group identity. Permission checks control access to
+         files and privileged operations. Commands inspect and modify filesystem paths; processes
+         execute work and systemd manages service lifecycle. These responsibilities interact rather
+         than forming a four-step stack.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Permissions and service state explain most day-to-day Linux administration outcomes.
+   Identity and permissions govern files, processes, and service administration.
 
 User and Group Management
 =========================

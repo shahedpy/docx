@@ -1,21 +1,23 @@
 Server Health Check Operations
 ==============================
 
-.. figure:: assets/server-health-check-operations-topic-map.svg
-   :alt: Server Health Triage showing Health symptom, System overview, Memory and storage, Network, Decision
-   :align: center
-   :width: 100%
-   :class: topic-infographic
-
-   Correlate checks across CPU, memory, disk, network, and service logs before changing the
-   server.
-
 Server health checks help confirm that the operating system, runtime services,
 application process, and dependencies are functioning as expected.
 
 
 System Overview
 ---------------
+
+.. figure:: assets/server-health-check-operations-topic-map.svg
+   :alt: A server health console collects system overview, memory and storage, and networking checks
+         around the same symptom. CPU, process, service, RAM, disk, inode, I/O, interface, DNS,
+         route, and socket evidence help locate the bottleneck. These are parallel diagnostic areas,
+         not yes/no branches.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Correlate measurements before deciding what to change.
 
 Start with a quick snapshot of the server state.
 

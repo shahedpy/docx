@@ -2,13 +2,15 @@ Development Workflow Concepts
 =============================
 
 .. figure:: assets/development-workflow-concepts-topic-map.svg
-   :alt: Modern Development Workflow showing Git change, CI/CD, Docker, Kubernetes
+   :alt: Git records a reviewed change and CI builds and tests it. A container image is a versioned
+         artifact. Kubernetes schedules running containers and monitors deployment health. Test
+         failures and production signals inform the next source change; containerization and
+         orchestration are workflow choices, not universal requirements.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   A failed test or production signal returns to the next source change instead of becoming
-   manual drift.
+   A source change becomes a tested artifact, then a managed deployment.
 
 Modern development workflows combine automation, packaging, deployment, and
 release discipline.

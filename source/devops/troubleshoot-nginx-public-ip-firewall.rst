@@ -12,12 +12,15 @@ Visual Summary
 --------------
 
 .. figure:: assets/nginx-public-ip-troubleshooting-flow.svg
-   :alt: Request Troubleshooting Flow showing client request traversing WAN, router, firewall, Nginx, uWSGI, and Django backend
+   :alt: An external client connects to public port 8601. The router forwards traffic to LAN server
+         192.168.1.161:8601. firewalld blocks the incoming request, so it never reaches Nginx, the
+         uWSGI socket, or Django. Those downstream components work only after the correct firewall
+         policy permits traffic.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   A request from the public internet must pass through the router port forwarding and the server's local firewalld policies to reach Nginx.
+   The reported failure stops at the server firewall, before Nginx.
 
 Problem
 -------

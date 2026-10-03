@@ -3,13 +3,15 @@ Nginx
 =====
 
 .. figure:: assets/nginx-topic-map.svg
-   :alt: Nginx Load-Balancing Request showing Client request, Nginx, Backend A, Backend B, Response
+   :alt: A browser connects to Nginx. Nginx proxies a request to one selected application upstream;
+         two servers show traffic distribution. A separate response path returns through Nginx to
+         the client. Upstream selection and failure handling depend on the configured balancing
+         policy and checks.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Health checks and multiple upstreams keep one failed server from becoming the only request
-   path.
+   Nginx selects an upstream; the selected upstream returns the response.
 
 Load Balancer
 --------------

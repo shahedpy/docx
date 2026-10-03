@@ -2,12 +2,15 @@ AWS
 ===
 
 .. figure:: assets/aws-topic-map.svg
-   :alt: A Small AWS Application Stack showing Networking and delivery, Compute, Storage and data, Security and operations
+   :alt: DNS and CDN lead to a public load balancer. A VPC boundary contains private application
+         compute and its database. Application roles can access S3 object storage. IAM, secrets,
+         logging, metrics, and backups apply across the workload; the sketch is illustrative rather
+         than a required AWS architecture.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   IAM and observability apply across every layer rather than living at one edge of the system.
+   An example web workload separates public entry points from private runtime.
 
 This section groups AWS services by the job they perform. Detailed command
 references are included only where the documentation contains an actionable
