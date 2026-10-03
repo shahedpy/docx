@@ -2,13 +2,15 @@ Data Structures and Algorithms
 ==============================
 
 .. figure:: assets/data-structures-and-algorithms-topic-map.svg
-   :alt: Data Structures and Algorithms Practice Loop showing Problem constraints, Data structure, Algorithm, Analyze and test
+   :alt: Concrete array cells, a FIFO queue, and a tree illustrate access patterns. A problem
+         specification selects the relevant structure and algorithm. Complexity and edge-case
+         testing determine whether the choice fits; these alternatives are not stages in one
+         algorithm.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Repeat with progressively harder problems and explain why the chosen structure fits the
-   operations.
+   Choose a structure for the operations your problem actually needs.
 
 Overview
 --------
