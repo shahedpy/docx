@@ -2,6 +2,8 @@
     /* Matches the shared text rule used by the infographic SVGs. */
     --font-primary: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont,
         "Segoe UI", sans-serif;
+    --page-gutter: clamp(0.875rem, 2vw, 2.5rem);
+    --prose-width: 75ch;
 }
 
 body {
@@ -40,21 +42,64 @@ textarea,
     font-family: inherit !important;
 }
 
-.wy-nav-content {
-    max-width: 1200px;
+/* Fill the space beside the theme's 300px sidebar. Keep its mobile
+   breakpoint and slide-out navigation geometry under theme control. */
+.wy-nav-content-wrap .wy-nav-content {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 1.618rem var(--page-gutter);
+    padding-left: max(var(--page-gutter), env(safe-area-inset-left));
+    padding-right: max(var(--page-gutter), env(safe-area-inset-right));
+}
+
+.wy-nav-top {
+    padding-left: max(var(--page-gutter), env(safe-area-inset-left));
+    padding-right: max(var(--page-gutter), env(safe-area-inset-right));
+}
+
+/* Constrain prose, not the article: tables, code, grids and figures can
+   occupy the entire column, including when nested in a list or section. */
+.document,
+.wy-breadcrumbs,
+.page-outline,
+footer {
+    overflow-wrap: anywhere;
+}
+
+.document p:not(.admonition-title, .caption, .caption p):not(:has(img, svg, object, iframe)) {
+    max-width: var(--prose-width);
+}
+
+/* Simple lists also need a readable measure. Do not cap list items that
+   contain wide blocks or a nested list, since those must remain fluid. */
+.document li:not(:has(p, ul, ol, dl, div, pre, table, figure, img, svg)) {
+    max-width: var(--prose-width);
+}
+
+/* Table values should remain intact within the locally scrolling wrapper. */
+.document .wy-table-responsive code.literal {
+    white-space: nowrap;
+    overflow-wrap: normal;
+}
+
+/* Keep wide content scrollable locally rather than stretching the page. */
+.document .wy-table-responsive,
+.document div[class*="highlight"],
+.document pre {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.document .wy-table-responsive,
+.document pre {
+    overscroll-behavior-x: contain;
 }
 
 .sidebar li.current > a,
 .sidebar li.active > a {
     background-color: #dcdcdc !important; /* light gray */
     color: #000 !important;               /* dark text */
-}
-
-/* Optional: Add some reasonable padding for very wide screens */
-@media screen and (min-width: 1400px) {
-    .wy-nav-content {
-        padding: 1.618em 3em;
-    }
 }
 
 /* Top bar */
@@ -168,10 +213,30 @@ textarea,
     text-decoration: underline;
 }
 
-/* Keep topic diagrams legible without forcing the article to overflow. */
+/* Allow the article grid item and Sphinx figure wrappers to shrink with their
+   content column. Fit images rather than hiding overflow and clipping them. */
+.document,
+.document figure,
+.document .figure {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.document {
+    container: article / inline-size;
+}
+
+/* Long inline URLs in diagram explanations also need to fit narrow columns.
+   Preformatted code examples keep the theme's existing scrolling behavior. */
+.document p code.literal {
+    overflow-wrap: anywhere;
+}
+
 a.topic-infographic {
     display: block;
     position: relative;
+    width: 100%;
+    min-width: 0;
     max-width: 100%;
     margin-left: auto;
     margin-right: auto;
@@ -196,27 +261,69 @@ a.topic-infographic::after {
     height: auto;
 }
 
+/* Sphinx embeds SVG figures as <img>, not inline <svg>. Scope the rules to
+   article diagrams so navigation icons and other theme SVGs keep their size. */
+.document img[src$=".svg"],
+.document figure > svg,
+.document .figure > svg,
+.document svg.topic-infographic,
 a.topic-infographic > img {
+    display: block;
     width: 100% !important;
+    min-width: 0;
     max-width: 100%;
     height: auto;
 }
 
-/* Pan detailed diagrams on narrow screens instead of shrinking labels below
-   reading size. The image link still opens the complete SVG for zooming. */
-@media (max-width: 600px) {
-    a.topic-infographic {
-        overflow-x: auto;
-        overscroll-behavior-x: contain;
-    }
+.infographic-text {
+    display: none;
+    margin: 0 0 1.5rem;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid #d9e2ec;
+    border-radius: 0.35rem;
+    background: #f8fafc;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
 
-    a.topic-infographic > img {
-        width: 840px !important;
-        max-width: none;
-    }
+.infographic-text summary {
+    color: #334155;
+    cursor: pointer;
+    font-weight: 650;
+}
 
-    a.topic-infographic::after {
-        content: "Scroll diagram or open full size";
+.infographic-text summary:focus-visible {
+    outline: 2px solid #0b5fff;
+    outline-offset: 3px;
+}
+
+.infographic-text[open] summary {
+    margin-bottom: 0.75rem;
+}
+
+.infographic-text p,
+.infographic-text li {
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.infographic-text > :last-child {
+    margin-bottom: 0;
+}
+
+/* Dense artwork remains a complete, proportional overview. Its generated
+   text view provides readable labels whenever the article column is narrow,
+   including tablets with a sidebar. The media query is a mobile fallback for
+   browsers without container-query support. */
+@media screen and (max-width: 768px) {
+    .infographic-text {
+        display: block;
+    }
+}
+
+@container article (max-width: 600px) {
+    .infographic-text {
+        display: block;
     }
 }
 
@@ -234,7 +341,7 @@ a.topic-infographic > img {
 }
 .rst-content .start-here ul {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
     gap: 0.8rem 1rem;
     list-style: none;
     margin: 0;
@@ -360,12 +467,13 @@ a.topic-infographic > img {
 @media screen and (min-width: 1180px) {
     .page-content-grid:has(.page-outline:not([hidden])) {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) 12.5rem;
-        gap: 2.5rem;
+        grid-template-columns: minmax(0, 1fr) clamp(12.5rem, 14vw, 16rem);
+        gap: clamp(1.25rem, 2vw, 2.5rem);
         align-items: start;
     }
     .page-outline:not([hidden]) {
         display: block;
+        min-width: 0;
         position: sticky;
         top: 1.6rem;
         max-height: calc(100vh - 3.2rem);
@@ -402,7 +510,7 @@ a.topic-infographic > img {
 }
 
 @media screen and (max-width: 700px) {
-    .start-here ul {
+    .rst-content .start-here ul {
         grid-template-columns: 1fr;
     }
 }

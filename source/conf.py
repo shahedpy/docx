@@ -14,7 +14,11 @@ release = '1.0'
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
 
-extensions = []
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).parent / '_ext'))
+extensions = ['infographics']
 
 templates_path = ['_templates']
 exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store', '**/.DS_Store']
