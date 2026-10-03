@@ -62,21 +62,16 @@ Browse backend guides
    :maxdepth: 1
 
    overview
-   database
-   caching
-   system_design
-   event_driven_systems
-   architecture_patterns
    django/index
    api
    third_party_api_examples
    rest_api_design_patterns
    shipping_checklist
-   interview_questions
 
 Related Guides
 --------------
 
+- :doc:`System Design <../system_design/index>`
 - :doc:`SQL <../sql/index>`
 - :doc:`PostgreSQL <../postgres/index>`
 - :doc:`Authentication <../authentication/index>`

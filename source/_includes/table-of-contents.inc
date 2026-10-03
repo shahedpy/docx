@@ -12,6 +12,9 @@ Start by outcome
    * :doc:`Build a web application <backend/index>`
      Frontend, backend, APIs,
      authentication, Django, and FastAPI guidance.
+   * :doc:`Design a scalable system <system_design/index>`
+     Architecture, data choices,
+     caching, asynchronous processing, and system design practice.
    * :doc:`Design and query data <sql/index>`
      Relational concepts, SQL,
      PostgreSQL operations, and geospatial data.
@@ -35,13 +38,19 @@ Learn the foundations
 - :doc:`Networking <networking/index>` - URLs, DNS, TCP/IP, HTTP, routing,
   proxies, load balancing, and request lifecycles.
 
+Design systems
+--------------
+
+- :doc:`System Design <system_design/index>` - Design concepts, architecture
+  patterns, databases, caching, events, and interview questions.
+
 Build applications
 ------------------
 
 - :doc:`Frontend development <frontend/index>` - HTML, React, Angular, Flutter,
   browser APIs, interface components, and UI/UX principles.
-- :doc:`Backend development <backend/index>` - Architecture, data access,
-  caching, events, API contracts, integrations, and release readiness.
+- :doc:`Backend development <backend/index>` - Frameworks, API contracts,
+  integrations, and release readiness.
 - :doc:`Django <backend/django/index>` - Framework fundamentals, ORM patterns,
   admin, REST Framework, GIS, authentication, and application recipes.
 - :doc:`FastAPI <fastapi/index>` - A verified path from environment setup to a

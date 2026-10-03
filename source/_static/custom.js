@@ -39,7 +39,8 @@
       });
     });
 
-    var current = document.querySelector(".wy-menu-vertical li.current > a");
+    var current = document.querySelector(".wy-menu-vertical a.current") ||
+      document.querySelector(".wy-menu-vertical li.current > a");
     if (current) {
       current.setAttribute("aria-current", "page");
     }

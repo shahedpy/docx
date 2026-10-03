@@ -26,6 +26,7 @@ independent copies.
 | --- | --- |
 | Programming | [`source/programming/index.rst`](source/programming/index.rst) |
 | Data structures and algorithms | [`source/dsa/index.rst`](source/dsa/index.rst) |
+| System Design | [`source/system_design/index.rst`](source/system_design/index.rst) |
 | Frontend | [`source/frontend/index.rst`](source/frontend/index.rst) |
 | Backend | [`source/backend/index.rst`](source/backend/index.rst) |
 | SQL | [`source/sql/index.rst`](source/sql/index.rst) |

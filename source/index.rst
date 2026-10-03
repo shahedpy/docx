@@ -13,6 +13,13 @@ Table of Contents
    networking/index
 
 .. toctree::
+   :caption: Design systems
+   :maxdepth: 1
+   :hidden:
+
+   system_design/index
+
+.. toctree::
    :caption: Build applications
    :maxdepth: 1
    :hidden:
