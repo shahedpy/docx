@@ -1,19 +1,21 @@
 SQL
 ===
 
-.. figure:: assets/sql-topic-map.svg
-   :alt: Relational Integrity and Performance showing Primary key, Foreign key, Index, Transaction
-   :align: center
-   :width: 100%
-   :class: topic-infographic
-
-   Constraints protect valid data; indexes accelerate access; transactions protect multi-step
-   changes.
-
 .. _sql-keys:
 
 Keys
 ----
+
+.. figure:: assets/sql-topic-map.svg
+   :alt: Customers has a primary key and PhoneNumbers has its own primary key plus a foreign key to
+         Customers. Matching example rows make the relation visible. An index adds a lookup
+         structure with write/storage costs, while a transaction groups related changes for commit
+         or rollback.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Keys relate rows; indexes and transactions solve separate concerns.
 
 Primary Key
 ~~~~~~~~~~~
@@ -150,6 +152,17 @@ to reason about like this:
 7. ``DISTINCT`` removes duplicate result rows.
 8. ``ORDER BY`` sorts the final result.
 9. ``LIMIT`` or ``OFFSET`` returns the requested slice.
+
+.. figure:: assets/sql-logical-query-order.svg
+   :alt: A simple SELECT is reasoned about as FROM/JOIN with ON, then WHERE row filtering, GROUP BY
+         aggregation and HAVING group filtering, SELECT projection and DISTINCT, then ORDER BY and
+         LIMIT/OFFSET. This is logical processing, not a promise about the optimizer physical
+         execution plan.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Written clause order differs from the logical order used to reason about a query.
 
 .. code:: sql
 
