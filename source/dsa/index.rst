@@ -12,6 +12,15 @@ Data Structures and Algorithms
 
    Choose a structure for the operations your problem actually needs.
 
+.. toctree::
+   :maxdepth: 1
+   :caption: Core topics
+
+   data_structures
+   searching
+   sorting
+   graph_algorithms
+
 Overview
 --------
 
@@ -75,30 +84,6 @@ Record whether a bound is average, amortized, or worst case.
      - Algorithm-specific space and stability
 
 Binary Search Practice
------------------------
+----------------------
 
-Return the index of a target in an ascending sorted sequence, or ``None``:
-
-.. code-block:: python
-
-   def binary_search(values, target):
-       low, high = 0, len(values)
-       while low < high:
-           middle = (low + high) // 2
-           if values[middle] < target:
-               low = middle + 1
-           elif values[middle] > target:
-               high = middle
-           else:
-               return middle
-       return None
-
-   assert binary_search([], 3) is None
-   assert binary_search([1], 1) == 0
-   assert binary_search([1, 3, 5, 7], 7) == 3
-   assert binary_search([1, 3, 5, 7], 4) is None
-
-The interval is half-open: ``low`` is included and ``high`` is excluded.
-Each iteration removes at least one candidate. With duplicate values this
-version returns any matching index. The search uses O(log n) time and O(1)
-extra space; sorting the input first has a separate cost.
+The worked example and its edge cases are in :doc:`Searching <searching>`.
