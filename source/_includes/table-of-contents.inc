@@ -42,7 +42,7 @@ Design systems
 --------------
 
 - :doc:`System Design <system_design/index>` - Design concepts, architecture
-  patterns, databases, caching, events, and interview questions.
+  patterns, databases, caching, events, and backend reference topics.
 
 Build applications
 ------------------

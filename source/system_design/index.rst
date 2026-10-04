@@ -31,8 +31,10 @@ Asynchronous processing
 
    ../backend/event_driven_systems
 
-Interview practice
-------------------
+.. _interview-practice:
+
+Learning and reference
+----------------------
 
 .. toctree::
    :maxdepth: 1
