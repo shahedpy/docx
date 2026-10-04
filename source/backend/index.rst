@@ -56,7 +56,7 @@ problem, jump directly to the relevant guide.
    before deployment.
 6. After operating a working application, study :doc:`database choices <database>`,
    :doc:`caching <caching>`, :doc:`event-driven work <event_driven_systems>`,
-   and :doc:`system design <../system_design/index>`.
+   and :doc:`system design <../system_analysis_and_design/system_design>`.
 
 Browse backend guides
 ---------------------
@@ -76,7 +76,7 @@ Browse backend guides
 Related Guides
 --------------
 
-- :doc:`System Design <../system_design/index>`
+- :doc:`System Design <../system_analysis_and_design/system_design>`
 - :doc:`SQL <../sql/index>`
 - :doc:`PostgreSQL <../postgres/index>`
 - :doc:`Authentication <../authentication/index>`

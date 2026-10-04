@@ -69,4 +69,4 @@ Check each diagram against the :doc:`requirements <system_analysis>`:
 4. Do the diagram and written rules agree after changes?
 
 Use the resulting boundaries to guide :doc:`system architecture
-<../system_design/index>` and :doc:`API design <../backend/api>`.
+<system_design>` and :doc:`API design <../backend/api>`.

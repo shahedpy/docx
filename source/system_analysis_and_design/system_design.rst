@@ -5,8 +5,8 @@ Design systems around traffic, data, component boundaries, and failure.
 Use these guides to compare trade-offs and explain how a system behaves as it
 grows.
 
-Start with :doc:`system analysis <../system_analysis_and_design/system_analysis>`
-and :doc:`modeling <../system_analysis_and_design/modeling>` to define the
+Start with :doc:`system analysis <system_analysis>`
+and :doc:`modeling <modeling>` to define the
 problem and boundaries. Then follow the :doc:`backend application path
 <../backend/index>` and learn :doc:`SQL <../sql/index>`,
 :doc:`networking <../networking/index>`, and basic :doc:`operations

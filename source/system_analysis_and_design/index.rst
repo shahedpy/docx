@@ -12,7 +12,7 @@ when new constraints or evidence appear.
 2. :doc:`Model the system <modeling>`. Choose diagrams that answer specific
    questions about users, data movement, data relationships, or component
    interactions.
-3. :doc:`Design the system <../system_design/index>`. Set architecture and
+3. :doc:`Design the system <system_design>`. Set architecture and
    data boundaries, design APIs and asynchronous work, and account for
    scale, reliability, and security.
 4. :doc:`Practice with design questions <../backend/interview_questions>`.
@@ -23,7 +23,7 @@ when new constraints or evidence appear.
 
    system_analysis
    modeling
-   ../system_design/index
+   system_design
 
 Related foundations
 -------------------

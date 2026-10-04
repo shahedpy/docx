@@ -97,6 +97,6 @@ decision and its verification method. For the booking example:
      - Test a request before, at, and after the cutoff.
 
 Continue with :doc:`modeling <modeling>` to express boundaries and data
-relationships, then :doc:`System Design <../system_design/index>` for
+relationships, then :doc:`System Design <system_design>` for
 architecture and detailed trade-offs. For delivery process choices, see
 :doc:`SDLC models <../software_engineering/sdlc_models>`.
