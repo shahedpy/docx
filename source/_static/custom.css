@@ -4,6 +4,7 @@
         "Segoe UI", sans-serif;
     --page-gutter: clamp(0.875rem, 2vw, 2.5rem);
     --prose-width: 75ch;
+    --infographic-max-width: 70rem;
 }
 
 body {
@@ -237,7 +238,7 @@ a.topic-infographic {
     position: relative;
     width: 100%;
     min-width: 0;
-    max-width: 100%;
+    max-width: var(--infographic-max-width);
     margin-left: auto;
     margin-right: auto;
 }
@@ -273,6 +274,15 @@ a.topic-infographic > img {
     min-width: 0;
     max-width: 100%;
     height: auto;
+}
+
+/* Keep the actual artwork at a comfortable reading size on wide desktop
+   content columns. The image remains fluid below the cap, including when
+   the RTD sidebar reduces the available article width. */
+.document img.topic-infographic,
+.document svg.topic-infographic {
+    max-width: var(--infographic-max-width);
+    margin-inline: auto;
 }
 
 .infographic-text {
