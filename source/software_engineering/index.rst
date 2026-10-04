@@ -32,5 +32,5 @@ Related Topics
 --------------
 
 - :doc:`Programming Fundamentals <../programming/index>`
-- :doc:`System Design <../system_design/index>`
+- :doc:`System Analysis and Design <../system_analysis_and_design/index>`
 - :doc:`DevOps <../devops/index>`

@@ -1,6 +1,6 @@
 DOCX is a guided route from basic programming through building and operating
-applications to system design. Follow the stages in order for a first pass;
-use the section links when you need a focused reference.
+applications to system analysis and design. Follow the stages in order for a
+first pass; use the section links when you need a focused reference.
 
 Recommended learning path
 -------------------------
@@ -25,10 +25,10 @@ Recommended learning path
 6. **Deploy and observe it.** Follow :doc:`DevOps <devops/index>` from Linux
    and delivery workflows through containers, reverse proxies, deployment,
    and health checks.
-7. **Design for growth and failure.** Study :doc:`System Design
-   <system_design/index>` after seeing a working application and its
-   operational constraints. Compare data choices, caching, asynchronous
-   work, and architecture patterns.
+7. **Analyze and design systems.** Study :doc:`System Analysis and Design
+   <system_analysis_and_design/index>` to move from a problem and its
+   requirements through models and architecture. Then compare data choices,
+   caching, asynchronous work, and failure handling.
 8. **Explore advanced applications.** Apply those foundations to
    :doc:`AI engineering <ai/index>`.
 
@@ -46,8 +46,8 @@ Browse by goal
      Relational concepts, SQL, PostgreSQL operations, and geospatial data.
    * :doc:`Operate a production system <devops/index>`
      Linux, containers, Nginx, AWS, deployment, and troubleshooting.
-   * :doc:`Design a scalable system <system_design/index>`
-     Architecture, caching, asynchronous processing, and design practice.
+   * :doc:`Analyze and design a system <system_analysis_and_design/index>`
+     Requirements, models, architecture, scaling, and design practice.
    * :doc:`Build an AI-enabled workflow <ai/index>`
      Models, retrieval, vector databases, and evaluation.
    * :doc:`Choose a practice project <ideas/index>`

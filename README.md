@@ -34,7 +34,7 @@ independent copies.
 | PostgreSQL | [`source/postgres/index.rst`](source/postgres/index.rst) |
 | Backend | [`source/backend/index.rst`](source/backend/index.rst) |
 | DevOps | [`source/devops/index.rst`](source/devops/index.rst) |
-| System design | [`source/system_design/index.rst`](source/system_design/index.rst) |
+| System analysis and design | [`source/system_analysis_and_design/index.rst`](source/system_analysis_and_design/index.rst) |
 | AI | [`source/ai/index.rst`](source/ai/index.rst) |
 | Project practice | [`source/ideas/index.rst`](source/ideas/index.rst) |
 | Tools and resources | [`source/tools/index.rst`](source/tools/index.rst) |

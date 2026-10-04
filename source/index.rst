@@ -44,11 +44,11 @@ Table of Contents
    devops/index
 
 .. toctree::
-   :caption: Scale and design systems
+   :caption: Analyze and design systems
    :maxdepth: 1
    :hidden:
 
-   system_design/index
+   system_analysis_and_design/index
 
 .. toctree::
    :caption: Advanced applications
