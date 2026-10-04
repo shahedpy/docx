@@ -8,7 +8,8 @@ Start by outcome
 
    * :doc:`Understand core concepts <programming/index>`
      Programming models,
-     Python, data structures, algorithms, networking, and engineering vocabulary.
+     Python, software development methods, data structures, algorithms,
+     networking, and engineering vocabulary.
    * :doc:`Build a web application <backend/index>`
      Frontend, backend, APIs,
      authentication, Django, and FastAPI guidance.
@@ -33,6 +34,8 @@ Learn the foundations
 
 - :doc:`Programming <programming/index>` - Fundamentals, Python, code quality,
   and durable engineering concepts.
+- :doc:`Software Engineering <software_engineering/index>` - Software development
+  life cycle models, Agile methods, and choosing a delivery approach.
 - :doc:`Data structures and algorithms <dsa/index>` - Choosing structures,
   analyzing complexity, and practicing problem solving.
 - :doc:`Networking <networking/index>` - URLs, DNS, TCP/IP, HTTP, routing,

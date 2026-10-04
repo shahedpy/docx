@@ -9,6 +9,7 @@ Table of Contents
    :hidden:
 
    programming/index
+   software_engineering/index
    dsa/index
    networking/index
 
