@@ -46,6 +46,7 @@ Data and format tools
 Image and media tools
 ---------------------
 
+* `1HD - Watch Movies Online - Free Movies Streaming Site <https://1hd.to/>`__
 * `Clippa - Online Video Editor <https://editor.gemoo.com/edit>`__
 * `Free AI Photo Editor – Edit Photos Online, No Sign-Up <https://ezremove.ai/ai-photo-editor>`__
 * `Image Edit & Mockup - Gemoo <https://gemoo.com/tools/image-editor>`__
@@ -72,7 +73,6 @@ Security and privacy checks
 Website analysis and testing
 ----------------------------
 
-* `50 Free Coming Soon Under Construction HTML Website Templates 2023 - freshDesignweb <https://freshdesignweb.com/free-coming-soon-templates>`__
 * `6 Tools to Download an Entire Website for Offline Reading <https://www.makeuseof.com/tag/how-do-i-download-an-entire-website-for-offline-reading>`__
 * `Cyotek WebCopy - Copy websites locally for offline browsing • Cyotek <https://www.cyotek.com/cyotek-webcopy>`__
 * `Download HTTrack Website Copier 3.49-2 - HTTrack Website Copier - Free Software Offline Browser (GNU GPL) <https://www.httrack.com/page/2/en/index.html>`__
@@ -172,7 +172,6 @@ General web utilities
 * `Rezi <https://rezi.one/>`__
 * `SAVEE <https://savee.it/>`__
 * `Shields.io <https://shields.io/>`__
-* `Site Ripper v2 <https://siteripper-production.up.railway.app/>`__
 * `Specificity Calculator <https://specificity.keegan.st/>`__
 * `The W3C Markup Validation Service <https://validator.w3.org/>`__
 * `ToolFK Online Tools - all in one tool <https://www.toolfk.com/>`__
@@ -191,3 +190,13 @@ Web discovery and archives
 
 * `Internet Archive <https://archive.org/>`__ - Access archived web pages, books, media, and public digital collections.
 * `SimilarSites <https://similarsites.com/>`__ - Discover websites related to a given site.
+
+Unavailable Saved References
+----------------------------
+
+These URLs returned HTTP 404 or 410 on 4 October 2026. The original bookmarks
+are retained as non-clickable text until a working replacement is verified.
+A missing GitHub repository may have become private rather than been deleted.
+
+* 50 Free Coming Soon Under Construction HTML Website Templates 2023 - freshDesignweb — ``https://freshdesignweb.com/free-coming-soon-templates``
+* Site Ripper v2 — ``https://siteripper-production.up.railway.app/``

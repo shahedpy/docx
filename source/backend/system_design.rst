@@ -4,8 +4,10 @@ System Design Concepts
 System design focuses on shaping software so it can handle real traffic,
 failure, growth, and operational constraints.
 
-What Is System Design?
-----------------------
+.. _what-is-system-design:
+
+System Design Scope
+-------------------
 
 System design is the process of deciding how an application is split into
 components, how those components communicate, and how the system behaves as
@@ -125,3 +127,40 @@ Common strategies:
 - Leaky buckets.
 
 Return ``429 Too Many Requests`` when a caller exceeds the allowed limit.
+
+Requirements and Capacity Estimates
+-----------------------------------
+
+Before selecting infrastructure, record the main operations, data ownership,
+expected traffic, latency target, availability target, retention, and recovery
+needs. Separate hard requirements from estimates that need measurement.
+
+For a planning example, 1 million requests per day average about 11.6 requests
+per second. A measured peak can be much higher; record an explicit peak factor
+instead of provisioning only for the average. Estimate storage from records
+per day × average record size × retention, then account for indexes, replicas,
+backups, and headroom. These calculations guide load tests, not guaranteed
+server capacity.
+
+Define a latency budget across the network, proxy, application, and data calls.
+Track percentiles such as p95 and p99 rather than relying only on the mean.
+State whether the target covers successful requests, all requests, or a specific
+operation.
+
+Consistency and Failure Boundaries
+-----------------------------------
+
+Choose consistency per operation. A stale product description may be acceptable;
+an inventory reservation needs protection against concurrent overselling.
+Document the source of truth, transaction boundary, replica lag tolerance, and
+what happens when a dependency is unavailable.
+
+- Set timeouts within the caller's overall deadline.
+- Retry only retryable failures, with a bounded budget, backoff, and jitter.
+- Make repeated writes safe through idempotency or database constraints.
+- Bound queues and concurrent work so overload does not consume every resource.
+- Define degraded behavior and test restore or failover procedures.
+
+Use :doc:`architecture_patterns` for circuit breakers and idempotency,
+:doc:`database` for database trade-offs, :doc:`event_driven_systems` for delivery
+semantics, and :doc:`shipping_checklist` for release and operational checks.

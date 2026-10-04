@@ -1,6 +1,9 @@
 SQL
 ===
 
+Examples use MySQL-style SQL, including ``AUTO_INCREMENT`` and ``DATE_FORMAT``.
+Check dialect and version support before adapting them to PostgreSQL or SQLite.
+
 .. _sql-keys:
 
 Keys
@@ -258,8 +261,9 @@ Rank rows inside each department, then filter the ranked result:
    ORDER BY department_id, salary_rank;
 
 ``ROW_NUMBER`` returns exactly three rows when a department has at least three
-employees. Use ``DENSE_RANK`` instead when every employee tied at the third
-salary should be included.
+employees. Use ``RANK`` ordered only by salary to include ties at the third row, or
+``DENSE_RANK`` ordered only by salary to select the top three distinct salaries.
+Keeping ``id`` in the ranking order would break salary ties.
 
 Calculate a Running Total
 ~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -410,8 +414,11 @@ A transaction groups database operations so they either all succeed or all fail.
 
    COMMIT;
 
-If one step fails, the transaction can be rolled back so the database does not
-keep partial changes.
+This illustrates grouping only. A real transfer must verify both accounts,
+permissions, amount, currency, and sufficient funds; lock or conditionally
+update the relevant rows, check affected-row counts, and roll back on failure.
+Application code must handle errors and issue ``ROLLBACK``; a failed statement
+does not universally roll back the whole transaction automatically.
 
 .. _sql-acid:
 
@@ -422,8 +429,25 @@ ACID describes the reliability guarantees expected from database transactions.
 
 - **Atomicity** - All operations in a transaction succeed, or none are kept.
 - **Consistency** - Data moves from one valid state to another valid state.
-- **Isolation** - Concurrent transactions do not corrupt each other's results.
+- **Isolation** - Controls visibility and interference between concurrent
+  transactions; the chosen level determines which anomalies remain possible.
 - **Durability** - Committed data survives crashes and restarts.
+
+Isolation and Schema Design
+---------------------------
+
+Isolation levels differ between database engines. Read Committed generally
+prevents dirty reads, but repeated queries can observe newer committed data.
+Serializable provides behavior equivalent to some serial execution, often at
+the cost of blocking or transaction retries. Use the engine's documentation,
+constraints, and two-session tests to validate the operation's invariant.
+
+Normalize relational schemas to avoid update anomalies: keep one fact in one
+canonical place and connect entities through keys. For example, store a
+customer's address with the customer and reference that customer from orders,
+unless an order deliberately stores a historical shipping-address snapshot.
+Denormalize only for a measured access pattern and define how copies stay in
+sync. Constraints protect data regardless of which application writes it.
 
 References
 ----------
@@ -432,3 +456,4 @@ References
   <https://dev.mysql.com/doc/refman/8.4/en/window-functions-usage.html>`__
 - `MySQL common table expressions
   <https://dev.mysql.com/doc/refman/8.4/en/with.html>`__
+- `PostgreSQL transaction isolation <https://www.postgresql.org/docs/current/transaction-iso.html>`__

@@ -1,5 +1,7 @@
-What Happens on the Server
-==========================
+.. _what-happens-on-the-server:
+
+Server Request Lifecycle
+========================
 
 When a request reaches infrastructure, multiple layers may participate before a response is returned.
 

@@ -1,5 +1,7 @@
-Resources
-=========
+.. _resources:
+
+Frontend Design Resources
+=========================
 
 Design Inspiration
 ------------------
@@ -77,7 +79,7 @@ Mockups
 * `Artboard Studio <https://artboard.studio/>`_
 * `ShotSnap <https://shotsnap.com/>`_
 * `MockupBro <https://mockupbro.com/>`_
-* `Renderforest Mockup Maker <https://www.renderforest.com/mockup-maker>`_
+* `Renderforest Mockup Maker <https://www.renderforest.com/mockups>`_
 * `Mockup Mark <https://mockupmark.com/>`_
 * `Mockup Photos <https://mockupphotos.com/>`_
 * `Dimmy.club <https://dimmy.club/>`_
@@ -146,7 +148,6 @@ Illustrations
 * `Icons8 Illustrations <https://icons8.com/illustrations>`_
 * `Lordicon <https://lordicon.com/>`_
 * `Iconscout Illustrations <https://iconscout.com/illustrations>`_
-* `Iconmonstr Illustrations <https://iconmonstr.com/illustrations/>`_
 * `Pixeltrue Illustrations <https://www.pixeltrue.com/illustrations>`_
 * `SVG Repo Illustrations <https://www.svgrepo.com/illustrations/>`_
 * `Storyset <https://storyset.com/>`_
@@ -186,7 +187,7 @@ Design Systems
 * `Material Design for Bootstrap <https://mdbootstrap.com/>`_
 * `Material Design for Angular <https://material.angular.io/>`_
 * `Material Design for Svelte <https://svelte-material-ui.com/>`_
-* `Material Design for Lit <https://lit.dev/components/material/>`_
+* `Material Web components <https://material-web.dev/>`_
 * `Material Design for Web Components <https://webcomponents.org/>`_
 
 Design Tools
@@ -334,7 +335,6 @@ Stock Videos
 * `Vidsplay <https://www.vidsplay.com/>`_
 * `Clipstill <https://clipstill.com/>`_
 * `Motion Places <https://www.motionplaces.com/>`_
-* `Splitshire Videos <https://www.splitshire.com/category/videos/>`_
 * `Mazwai <https://mazwai.com/>`_
 * `Distill <https://www.wedistill.io/>`_
 
@@ -433,7 +433,6 @@ Design tools
 * `Floating UI - Create tooltips, popovers, dropdowns, and more <https://floating-ui.com/>`__
 * `FluidUI.com - Create Web and Mobile Prototypes in Minutes <https://www.fluidui.com/>`__
 * `Flutter Web: Getting started with Responsive Design | by Souvik Biswas | Flutter Community | Medium <https://medium.com/flutter-community/flutter-web-getting-started-with-responsive-design-adaba39de192>`__
-* `Founder Foundry - #1 Resource Hub for First-time Founders <https://www.founderfoundry.com/>`__
 * `Fountn | Design Resources for Creatives – Figma UI Kits, Articles & More <https://fountn.design/>`__
 * `Framer — Success starts with a site <https://www.framer.com/>`__
 * `Free Textures, Tutorials, and More <https://texturelabs.org/>`__
@@ -529,7 +528,6 @@ Graphics and media
 * `Adobe Express <https://express.adobe.com/tools/remove-background>`__
 * `Adobe Firefly (Beta) <https://firefly.adobe.com/>`__
 * `AI Avatar - Create Custom AI Avatars in Minutes | Picsart <https://picsart.com/ai-avatar>`__
-* `AI Avatar Generator: Create Avatar Picture Online | Fotor <https://www.fotor.com/features/ai-avatar-generator>`__
 * `AI Image Enhancer: Enhance images for free online <https://www.canva.com/features/image-enhancer>`__
 * `AI Image Enhancer: Enhance Photo Quality & Resolution <https://vanceai.com/image-enhancer>`__
 * `AI Image Enlarger | Enlarge Image Without Losing Quality! <https://imglarger.com/>`__
@@ -639,7 +637,7 @@ Icons
 * `A beautiful library with SVG logos - Svgl <https://svgl.app/>`__
 * `Ai Logo Maker - Generate your free logo online in minutes!LogoAi.com <https://www.logoai.com/logo-maker>`__
 * `AI Logo Maker | Easily Make a Unique Logo | Tailor Brands <https://www.tailorbrands.com/logo-maker>`__
-* `App - CSS Icons <https://css.gg/app>`__
+* `App - CSS Icons <https://css.gg/>`__
 * `Basicons - Basic icons for product design & development <https://basicons.xyz/>`__
 * `ByteDance IconPark <https://iconpark.oceanengine.com/home>`__
 * `Cool Text Graphics & Logo Generator <https://cooltext.com/>`__
@@ -660,7 +658,7 @@ Icons
 * `Heroicons <https://heroicons.com/>`__
 * `Icon Font Generator — Iconly <https://iconly.io/>`__
 * `Iconbuddy — 200K+ open source free svg icons <https://iconbuddy.app/>`__
-* `IconKitchen <https://icon.kitchen/i/H4sIAAAAAAAAA6tWKkvMKU0tVrKqVkpJLMoOyUjNTVWySkvMKU6t1VHKzU8pzQHJRisl5qUU5WemKOkoZeYXA8ny1CSl2FoApT8%2BHkAAAAA%3D>`__
+* `IconKitchen <https://icon.kitchen/>`__
 * `Logo Design & Brand Identity Platform for Entrepreneurs | Looka <https://looka.com/>`__
 * `Logo Maker | Create Free Logos in Minutes | Canva <https://www.canva.com/create/logos>`__
 * `Logo Maker | Make a Free Logo Online | LogoMaker.com <https://www.logomaker.com/>`__
@@ -720,7 +718,6 @@ Colors, gradients, and backgrounds
 * `Fresh Background Gradients | WebGradients.com 💎 <https://webgradients.com/>`__
 * `Generate Mesh Gradients | Customize & Free Export PNG <https://meshgradient.in/>`__
 * `Gradient buttons <https://gradientbuttons.colorion.co/>`__
-* `Gradient Colors Collection <https://gradientscss.vercel.app/>`__
 * `Hero Patterns | Free repeatable SVG background patterns for your web projects <https://heropatterns.com/>`__
 * `Huemint - AI color palette generator <https://huemint.com/>`__
 * `Login Form 16 by Colorlib - Free HTML Login Form 2024 - Colorlib <https://colorlib.com/wp/template/login-form-v16>`__
@@ -798,7 +795,6 @@ Templates and UI examples
 * `Jewel Theme - Innovative WordPress Solutions <https://jeweltheme.com/>`__
 * `Jobs | Ynex - Svelte Admin & Dashboard Template <https://projects.spruko.com/svelte/ynex/preview/dashboards/jobs>`__
 * `Let's Geocycle <https://www.geocycle.com/>`__
-* `Metronic Live preview | Keenthemes <https://preview.keenthemes.com/metronic/demo1/index.html>`__
 * `Microsoft Access Online IDE, Compiler, Interpreter & Code Editor <https://codeanywhere.com/databases/Microsoft%20Access>`__
 * `nashe.dev - Tinashe - Nashe <https://sur.ly/i/nashe.dev>`__
 * `NFT | Ynex - Svelte Admin & Dashboard Template <https://projects.spruko.com/svelte/ynex/preview/dashboards/nft>`__
@@ -853,7 +849,6 @@ UI components and design systems
 * `Dashboard Template · Bootstrap v5.3 <https://getbootstrap.com/docs/5.3/examples/dashboard>`__
 * `Design Systems Database: Surf among top‑notch Design Systems <https://designsystems.surf/>`__
 * `Dropdowns · Bootstrap v5.3 <https://getbootstrap.com/docs/5.3/examples/dropdowns>`__
-* `Epic Bootstrap <https://epicbootstrap.com/>`__
 * `Examples · Bootstrap v5.3 <https://getbootstrap.com/docs/5.3/examples>`__
 * `Features · Bootstrap v5.3 <https://getbootstrap.com/docs/5.3/examples/features>`__
 * `Fixed top navbar example · Bootstrap v5.3 <https://getbootstrap.com/docs/5.3/examples/navbar-fixed>`__
@@ -908,7 +903,6 @@ UI components and design systems
 * `Tailwind CSS Animate <https://tailwindcss-animate.vercel.app/>`__
 * `Tailwind CSS Animations Plugin: Community-Powered Animation Magic <https://tailwindcss-animations.vercel.app/>`__
 * `Tailwind CSS UI Components Library - PrebuiltUI <https://prebuiltui.com/>`__
-* `Top 15 Free Bootstrap Admin Dashboard Templates 2022 | Akveo Blog <https://www.akveo.com/blog/top-15-free-bootstrap-admin-dashboard-templates-2021>`__
 * `Top navbar example · Bootstrap v5.3 <https://getbootstrap.com/docs/5.3/examples/navbar-static>`__
 * `Untitled UI — Figma UI Kit and Design System <https://www.untitledui.com/>`__
 * `Vue Argon Dashboard 2: Free Vue.js and Bootstrap 5 Admin Template @ Creative Tim @ Creative Tim <https://www.creative-tim.com/product/vue-argon-dashboard>`__
@@ -921,3 +915,18 @@ UX and accessibility
 * `WebAIM: Contrast Checker <https://webaim.org/resources/contrastchecker>`__
 
 .. END GENERATED PUBLIC BOOKMARKS
+
+Unavailable Saved References
+----------------------------
+
+These URLs returned HTTP 404 or 410 on 4 October 2026. The original bookmarks
+are retained as non-clickable text until a working replacement is verified.
+A missing GitHub repository may have become private rather than been deleted.
+
+* Iconmonstr Illustrations — ``https://iconmonstr.com/illustrations/``
+* Splitshire Videos — ``https://www.splitshire.com/category/videos/``
+* Founder Foundry - #1 Resource Hub for First-time Founders — ``https://www.founderfoundry.com/``
+* AI Avatar Generator: Create Avatar Picture Online | Fotor — ``https://www.fotor.com/features/ai-avatar-generator``
+* Gradient Colors Collection — ``https://gradientscss.vercel.app/``
+* Epic Bootstrap — ``https://epicbootstrap.com/``
+* Top 15 Free Bootstrap Admin Dashboard Templates 2022 | Akveo Blog — ``https://www.akveo.com/blog/top-15-free-bootstrap-admin-dashboard-templates-2021``

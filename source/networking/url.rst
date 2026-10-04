@@ -53,7 +53,7 @@ Top-level domains
 - .mil - Military
 - .gov - Government
 - .info - Information
-- .infra - Infrastructure
+- .arpa - Internet infrastructure
 - .int - International
 - .mobi - Mobile
 - .travel - Travel

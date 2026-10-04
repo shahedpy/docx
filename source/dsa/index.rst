@@ -45,3 +45,60 @@ Related Topics
 - :doc:`Programming Fundamentals <../programming/fundamentals>`
 - :doc:`Python <../programming/python>`
 - :doc:`Engineering Concepts <../programming/engineering_concepts>`
+
+Complexity Reference
+--------------------
+
+Big O describes growth as input size increases, not an exact execution time.
+Record whether a bound is average, amortized, or worst case.
+
+.. list-table:: Typical operations
+   :header-rows: 1
+
+   * - Operation
+     - Time
+     - Condition
+   * - Array indexing
+     - O(1)
+     - Direct access by index
+   * - Linear search
+     - O(n)
+     - May inspect every element
+   * - Binary search
+     - O(log n)
+     - Sorted random-access sequence
+   * - Hash-table lookup
+     - O(1) average; O(n) worst case
+     - Depends on hashing and collisions
+   * - Efficient comparison sorting
+     - O(n log n)
+     - Algorithm-specific space and stability
+
+Binary Search Practice
+-----------------------
+
+Return the index of a target in an ascending sorted sequence, or ``None``:
+
+.. code-block:: python
+
+   def binary_search(values, target):
+       low, high = 0, len(values)
+       while low < high:
+           middle = (low + high) // 2
+           if values[middle] < target:
+               low = middle + 1
+           elif values[middle] > target:
+               high = middle
+           else:
+               return middle
+       return None
+
+   assert binary_search([], 3) is None
+   assert binary_search([1], 1) == 0
+   assert binary_search([1, 3, 5, 7], 7) == 3
+   assert binary_search([1, 3, 5, 7], 4) is None
+
+The interval is half-open: ``low`` is included and ``high`` is excluded.
+Each iteration removes at least one candidate. With duplicate values this
+version returns any matching index. The search uses O(log n) time and O(1)
+extra space; sorting the input first has a separate cost.

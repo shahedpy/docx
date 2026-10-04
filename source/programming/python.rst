@@ -411,6 +411,8 @@ behavior.
            self.balance += amount
 
        def withdraw(self, amount: float) -> None:
+           if amount <= 0:
+               raise ValueError("Withdrawal amount must be positive")
            if amount > self.balance:
                raise ValueError("Insufficient balance")
            self.balance -= amount

@@ -12,8 +12,10 @@ Fundamentals of Programming
 
    Programming expresses an algorithm for a concrete input and result.
 
-What is Programming?
---------------------
+.. _what-is-programming:
+
+Programming
+-----------
 
 Programming is writing computer code to create a program to solve a problem. Programs are created to implement algorithms. Algorithms can be represented as pseudocode or a flow chart, and programming is the translation of these into a computer program.
 
@@ -22,10 +24,10 @@ To tell a computer to do something, a program must be written to tell it exactly
 Variables and Data Types
 ------------------------
 
-Variables are used to store data that can be used and manipulated throughout a program. Each variable has a specific data type that defines the kind of data it can hold. Common data types include:
+Variables are used to store data that can be used and manipulated throughout a program. Values have types. Statically typed languages constrain variable types; dynamically typed languages such as Python allow a name to refer to values of different types. Common data types include:
 
 - **Integer**: Whole numbers (e.g., -1, 0, 1, 2).
-- **Float**: Decimal numbers (e.g., 3.14, -0.001).
+- **Float**: Approximate floating-point numbers (e.g., 3.14, -0.001).
 - **String**: A sequence of characters (e.g., "Hello, World!").
 - **Boolean**: Represents true or false values.
 
@@ -36,7 +38,7 @@ Consistent naming conventions improve code readability and maintainability. Here
 
 - **Variables**: Use meaningful names (e.g., `totalCount` instead of `x`).
 - **Constants**: Use uppercase letters with underscores (e.g., `MAX_SIZE`).
-- **Functions**: Use verbs and camelCase (e.g., `calculateTotal()`).
+- **Functions**: Use verbs and follow the language convention: ``calculate_total()`` in Python or ``calculateTotal()`` in JavaScript.
 - **Classes**: Use nouns and PascalCase (e.g., `ShoppingCart`).
 
 Types of Programming Languages

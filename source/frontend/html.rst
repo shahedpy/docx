@@ -109,7 +109,6 @@ Media
 * ``<svg>`` - Scalable vector graphics
 * ``<embed>`` - Embedded content
 * ``<object>`` - Embedded object
-* ``<param>`` - Object parameters
 * ``<iframe>`` - Inline frame
 
 Text Content
@@ -144,9 +143,12 @@ Scripting
 * ``<noscript>`` - Fallback for disabled scripts
 * ``<template>`` - Template for dynamic content
 
-Deprecated Tags
-----------------
+.. _deprecated-tags:
 
+Obsolete Elements
+-----------------
+
+* ``<param>`` - Obsolete object parameters
 * ``<acronym>`` - Deprecated, use ``<abbr>`` instead
 * ``<applet>`` - Deprecated, use ``<object>`` or ``<embed>`` instead
 * ``<basefont>`` - Deprecated
@@ -158,6 +160,11 @@ Deprecated Tags
 * ``<frameset>`` - Deprecated
 * ``<noframes>`` - Deprecated
 * ``<strike>`` - Deprecated, use ``<del>`` or CSS instead
+* ``<tt>`` - Deprecated, use CSS instead
+
+Additional Standard Elements
+----------------------------
+
 * ``<bdi>`` - Bidirectional isolation
 * ``<bdo>`` - Bidirectional override
 * ``<rp>`` - Ruby parenthesis
@@ -170,6 +177,8 @@ Deprecated Tags
 * ``<meter>`` - Scalar gauge
 * ``<progress>`` - Progress indicator
 * ``<output>`` - Output of a calculation
-* ``<tt>`` - Deprecated, use CSS instead
-* ``<u>`` - Underline text
+* ``<u>`` - Non-textual annotation; avoid making it look like a hyperlink
 * ``<wbr>`` - Word break opportunity
+
+See the `HTML Living Standard element index
+<https://html.spec.whatwg.org/multipage/indices.html#elements-3>`__ for status and semantics.

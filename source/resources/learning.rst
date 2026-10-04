@@ -37,7 +37,6 @@ Courses and tutorials
 * `DigitalDefynd - Find the Best + Free Courses Online <https://digitaldefynd.com/>`__
 * `DigitalOcean | The Cloud for Builders <https://www.digitalocean.com/>`__
 * `Django Rest Framework - Courses - codingforentrepreneurs.com <https://www.codingforentrepreneurs.com/courses/django-rest-framework>`__
-* `Django REST Framework Tutorial (Examples, Demo) <https://tests4geeks.com/blog/django-rest-framework-tutorial>`__
 * `Download Study Notes and Lecture Notes. | NotesVilla <https://www.notesvilla.com/>`__
 * `Excel Easy: #1 Excel tutorial on the net <https://www.excel-easy.com/>`__
 * `Find the best online Programming courses and Tutorials - Hackr.io <https://hackr.io/>`__
@@ -70,7 +69,6 @@ Courses and tutorials
 * `MOOC.org | Massive Open Online Courses | An edX Site <https://www.mooc.org/>`__
 * `Oclemy/flutter_listview_php_mysql: Flutter PHP MySQL tutorial. How to populate a listview with images and text from mysql database. <https://github.com/Oclemy/flutter_listview_php_mysql>`__
 * `oyerohabib/departmentMS: A full-stack web application for managing academic departments, including courses, materials, and user management with different roles (students, lecturers, and a... <https://github.com/oyerohabib/departmentMS>`__
-* `Phone verification flow with OTP using WhatsApp API - Arengu Tutorials <https://www.arengu.com/tutorials/phone-verification-flow-with-otp-using-whatsapp-api>`__
 * `PHP - The Wrong Way <https://phpthewrongway.com/>`__
 * `PHP Mysql, Wordpress, Magento, NodeJS, Andoid, IOS Project Training in Ahmedabad, Gujarat. | Akashsir.com <https://www.akashsir.com/>`__
 * `PHP: The Right Way <https://phptherightway.com/>`__
@@ -79,7 +77,6 @@ Courses and tutorials
 * `React Tutorial <https://react-tutorial.app/>`__
 * `Reso Coder - Flutter & Dart App Development Tutorials <https://resocoder.com/>`__
 * `ResoCoder/flutter-awesome-notifications-tutorial <https://github.com/ResoCoder/flutter-awesome-notifications-tutorial>`__
-* `REST API Authentication Example in PHP - JWT Tutorial <https://www.codeofaninja.com/rest-api-authentication-example-php-jwt-tutorial>`__
 * `SHxKM/django-ajax-search: source code for my tutorial implementing as-you-type/incremental search <https://github.com/SHxKM/django-ajax-search>`__
 * `Simplilearn | Online Courses - Bootcamp & Certification Platform <https://www.simplilearn.com/>`__
 * `Skillslash - Project Based Learning Platform. <https://skillslash.com/>`__
@@ -115,7 +112,6 @@ Technical videos
 * `Create HTML Data Entry Form for Google Sheets | Application Form To Google Sheet with Email | D30 - YouTube <https://www.youtube.com/watch?v=wMBeXU3Kmeg>`__
 * `DevOps from Zero to Hero: Build and Deploy a Production API - YouTube <https://www.youtube.com/watch?v=H5FAxTBuNM8&t=1s>`__
 * `Django 4.0 Crash Course | Build a Real Estate Website - YouTube <https://www.youtube.com/watch?v=Lx5-XtMGDsA>`__
-* `dmasieh/Django-Music-Player: Django Music Player App practice, made from TheNewBoston's youtube tutorial <https://github.com/dmasieh/Django-Music-Player>`__
 * `ElevenLabs Conversational AI V2: Build Voice Agents That Control Your Website + More - YouTube <https://www.youtube.com/watch?v=wlJDF6rXpmM>`__
 * `Flutter Firebase Cloud Messaging (iOS) | Push Notification | iOS Push Notification | FCM | iOS - YouTube <https://www.youtube.com/watch?v=Hg1ZJjWzRxs>`__
 * `Flutter Getx State Management Tutorial | GetBuilder | Obx | Update | Dependency Injection | Routing - YouTube <https://www.youtube.com/watch?v=uki8BS7xEug>`__
@@ -180,7 +176,6 @@ Educational media
 Career and remote work
 ----------------------
 
-* `CrackedDevs | Find Remote Coding Jobs <https://www.crackeddevs.com/>`__
 * `Fiverr - Freelance Services Marketplace <https://www.fiverr.com/>`__
 * `Guru.com - Find and Hire Expert Freelancers <https://www.guru.com/>`__
 * `Hire Freelancers & Find Freelance Jobs Online | Freelancer <https://www.freelancer.com/>`__
@@ -197,3 +192,16 @@ Books and references
 * `Google Books <https://books.google.com.bd/>`__
 * `How to Use Jupyter Notebook: A Beginner’s Tutorial – Dataquest <https://www.dataquest.io/blog/jupyter-notebook-tutorial>`__
 * `PostgreSQL Integration with Jupyter Notebook | by Andrei Teleron | Analytics Vidhya | Medium <https://medium.com/analytics-vidhya/postgresql-integration-with-jupyter-notebook-deb97579a38d>`__
+
+Unavailable Saved References
+----------------------------
+
+These URLs returned HTTP 404 or 410 on 4 October 2026. The original bookmarks
+are retained as non-clickable text until a working replacement is verified.
+A missing GitHub repository may have become private rather than been deleted.
+
+* Django REST Framework Tutorial (Examples, Demo) — ``https://tests4geeks.com/blog/django-rest-framework-tutorial``
+* Phone verification flow with OTP using WhatsApp API - Arengu Tutorials — ``https://www.arengu.com/tutorials/phone-verification-flow-with-otp-using-whatsapp-api``
+* REST API Authentication Example in PHP - JWT Tutorial — ``https://www.codeofaninja.com/rest-api-authentication-example-php-jwt-tutorial``
+* dmasieh/Django-Music-Player: Django Music Player App practice, made from TheNewBoston's youtube tutorial — ``https://github.com/dmasieh/Django-Music-Player``
+* CrackedDevs | Find Remote Coding Jobs — ``https://www.crackeddevs.com/``

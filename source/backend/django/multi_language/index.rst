@@ -19,6 +19,18 @@ Example Project Archive
 
 - :download:`Download the example project archive <assets/project.zip>`
 
+The archive contains source and translation catalogs, without a database or
+bytecode caches. Create an isolated environment, install its requirements, then
+generate a local secret and initialize the database:
+
+.. code-block:: bash
+
+   export DJANGO_SECRET_KEY="$(python -c 'import secrets; print(secrets.token_urlsafe(50))')"
+   python manage.py migrate
+   python manage.py runserver
+
+This is a local learning project with ``DEBUG=True``, not a production deployment.
+
 Install gettext
 ---------------
 

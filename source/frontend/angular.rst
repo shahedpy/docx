@@ -5,9 +5,8 @@ Overview
 --------
 
 Angular is a comprehensive, enterprise-ready web application framework built on TypeScript.
-Modern Angular introduces a reactive renaissance centered on fine-grained reactivity with
-Signals, standalone component architectures, built-in control flow syntax, non-destructive hydration,
-and a streamlined zoneless runtime.
+Its built-in features include routing, forms, HTTP clients, dependency injection,
+signals, standalone components, and server rendering with hydration.
 
 
 Project Setup
@@ -22,16 +21,18 @@ Create a new Angular project using the official Angular CLI:
 
    # Start the local development server with hot reload
    cd my-app
-   ng serve
+   npm start
 
 
-Why Angular in 2026?
---------------------
+.. _why-angular-in-2026:
+
+Framework Capabilities
+----------------------
 
 - **Enterprise Ready**: Backed and maintained by Google, battle-tested at large enterprise scale with strict TypeScript end-to-end.
 - **Full Framework**: Comprehensive, cohesive toolkit covering routing, forms, HTTP client, server-side rendering, and internationalization (i18n) out of the box without decision fatigue.
 - **Modern Developer Experience (DX)**: Declarative template control flow, standalone components by default, deferrable views, and reactivity without RxJS boilerplate for standard state.
-- **Active Community & Ecosystem**: 1M+ active developers, regular releases, and automated codebase migrations via ``ng update``.
+- **Upgrade tooling**: ``ng update`` supports dependency updates and code migrations; review changes and run the project checks after upgrading.
 
 
 Core Modern Features
@@ -40,16 +41,14 @@ Core Modern Features
 Signals API
 ~~~~~~~~~~~
 
-Signals provide a reactive primitive built directly into the Angular core. They offer fine-grained,
-synchronous reactivity, eliminating the need to re-render entire component trees or rely strictly
-on Zone.js for dirty checking.
+Signals hold reactive values. ``computed`` derives a value from other signals;
+``effect`` runs side effects when its tracked dependencies change. Reading a
+signal in a template lets Angular track that dependency and schedule updates.
+Signals complement RxJS, which remains useful for event streams.
 
-Key Benefits:
-
-- **Fine-grained Reactivity**: Views update specifically where the signal is read rather than checking every bound property across components.
-- **Zone.js Independence**: Paves the way for fully zoneless Angular applications with faster execution and cleaner stack traces.
-- **Better Performance**: Predictable change propagation without scheduling full-app digest cycles.
-- **Reactivity Without Complexity**: Simple getter-style syntax (``count()``) that removes complex subscription lifecycle management.
+Zoneless change detection is the default in Angular 21 and later. Older projects
+may need explicit configuration and dependency compatibility checks; signals
+alone do not switch an application to zoneless operation.
 
 .. code-block:: typescript
 
@@ -190,55 +189,28 @@ Key Benefits:
 
 - **No Content Flickering**: Preserves server-rendered layout and user focus during hydration.
 - **Faster Time-to-Interactive (TTI)**: Reduces CPU work needed to re-evaluate and re-render the page on the client.
-- **Enhanced SEO & Web Vitals**: Dramatically improves Largest Contentful Paint (LCP) and Cumulative Layout Shift (CLS).
+- **Web Vitals**: Reusing server-rendered DOM can reduce rendering work and layout shifts; measure the result for the application.
 
 
-Performance Benchmarks
-----------------------
+.. _performance-benchmarks:
 
-The combination of standalone architecture, hydration, and fine-grained reactivity yields substantial
-performance improvements:
+Performance Verification
+------------------------
 
-.. list-table::
-   :widths: 30 70
-   :header-rows: 1
+Measure a representative production build before attributing improvements to
+signals, standalone components, or hydration. Record bundle size, rendering
+work, and Core Web Vitals with the same device, network, route, and dataset.
+There is no fixed percentage improvement that applies to every Angular app.
 
-   * - Metric
-     - Details
-   * - **40% Faster Initial Load**
-     - Full application non-destructive hydration retains server-rendered HTML and minimizes client rendering overhead.
-   * - **3x Better Change Detection**
-     - Fine-grained Signals notify dependent views directly instead of traversing the entire component tree with Zone.js.
-   * - **60% Smaller Bundle Size**
-     - Standalone components enable aggressive dead-code elimination and modular tree-shaking across build tools.
+.. _roadmap-20252026:
 
+Version Compatibility
+---------------------
 
-Roadmap (2025–2026)
--------------------
-
-The Angular roadmap advances the modern development paradigm with dedicated focus on zoneless execution,
-native async handling, and tooling:
-
-.. list-table::
-   :widths: 20 30 50
-   :header-rows: 1
-
-   * - Timeline
-     - Feature
-     - Impact
-   * - **Q2 2025**
-     - **Signals-based Forms**
-     - Reimagined form validation and control values powered directly by native Signals.
-   * - **Q3 2025**
-     - **Resource API**
-     - Built-in asynchronous data fetching primitive (``resource`` / ``rxResource``) integrated with Signals and loaders.
-   * - **Q4 2025**
-     - **Angular DevTools v2**
-     - Next-generation debugging extension featuring signal graph inspection, hydration debugging, and performance profiling.
-   * - **2026**
-     - **Full Zoneless Angular**
-     - Optional Zone.js runtime out of the box, offering cleaner call stacks, smaller runtime footprint, and higher throughput.
-
+Check ``ng version`` and the installed major release before adopting an API.
+Use Angular's version compatibility table for Node.js, TypeScript, and RxJS
+requirements. Consult the official roadmap for current feature status rather
+than treating projected dates as release guarantees.
 
 UI Component Libraries
 ----------------------
@@ -324,3 +296,12 @@ Key Features:
 
 Website:
 https://www.spartan-ui.dev/
+
+References
+----------
+
+- `Angular signals <https://angular.dev/guide/signals>`__
+- `Zoneless change detection <https://angular.dev/guide/zoneless>`__
+- `Hydration <https://angular.dev/guide/hydration>`__
+- `Version compatibility <https://angular.dev/reference/versions>`__
+- `Official roadmap <https://angular.dev/roadmap>`__

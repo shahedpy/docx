@@ -19,7 +19,8 @@ High-level flow
 
 1. You enter a URL.
 2. DNS resolves the domain to an IP address.
-3. The browser connects using TCP/IP.
+3. The browser establishes a connection: TCP plus TLS for HTTPS over
+   HTTP/1.1 or HTTP/2, or QUIC over UDP for HTTP/3.
 4. The browser sends an HTTP request.
 5. Servers process application logic and data.
 6. A CDN may serve cached assets closer to you.

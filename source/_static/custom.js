@@ -39,22 +39,26 @@
       });
     });
 
-    var current = document.querySelector(".wy-menu-vertical a.current") ||
-      document.querySelector(".wy-menu-vertical li.current > a");
+    var current = Array.from(document.querySelectorAll(".wy-menu-vertical a[href]")).find(function (link) {
+      var url = new URL(link.href, window.location.href);
+      return url.pathname === window.location.pathname && !url.hash;
+    });
     if (current) {
       current.setAttribute("aria-current", "page");
     }
 
     var mobileToggle = document.querySelector(".mobile-nav-toggle");
-    if (mobileToggle) {
-      mobileToggle.addEventListener("click", function () {
-        window.setTimeout(function () {
-          var side = document.querySelector(".wy-nav-side");
-          var open = side && side.classList.contains("shift");
-          mobileToggle.setAttribute("aria-expanded", open ? "true" : "false");
-          mobileToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
-        }, 0);
-      });
+    var side = document.querySelector(".wy-nav-side");
+    if (mobileToggle && side) {
+      side.id = side.id || "site-navigation";
+      mobileToggle.setAttribute("aria-controls", side.id);
+      function syncMobileNavigation() {
+        var open = side.classList.contains("shift");
+        mobileToggle.setAttribute("aria-expanded", open ? "true" : "false");
+        mobileToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+      }
+      new MutationObserver(syncMobileNavigation).observe(side, { attributes: true, attributeFilter: ["class"] });
+      syncMobileNavigation();
     }
   }
 
@@ -70,15 +74,21 @@
       button.className = "copy-button";
       button.textContent = "Copy";
       button.setAttribute("aria-label", "Copy code example");
-      button.addEventListener("click", function () {
+      button.setAttribute("aria-live", "polite");
+      wrapper.classList.add("has-copy-button");
+      button.addEventListener("click", async function () {
         var text = pre.textContent.replace(/\n$/, "");
-        navigator.clipboard.writeText(text).then(function () {
+        try {
+          if (!navigator.clipboard) {
+            throw new Error("Clipboard unavailable");
+          }
+          await navigator.clipboard.writeText(text);
           button.textContent = "Copied";
           window.setTimeout(function () { button.textContent = "Copy"; }, 1400);
-        }).catch(function () {
+        } catch (error) {
           button.textContent = "Copy failed";
           window.setTimeout(function () { button.textContent = "Copy"; }, 1800);
-        });
+        }
       });
       wrapper.appendChild(button);
     });
@@ -194,7 +204,7 @@
     var outline = document.querySelector(".page-outline");
     var list = outline && outline.querySelector("ol");
     var article = document.querySelector("#main-content [itemprop='articleBody']");
-    if (!outline || !list || !article) {
+    if (!outline || !list || !article || article.querySelector(".contents")) {
       return;
     }
 

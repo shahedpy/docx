@@ -1,6 +1,7 @@
-=====
-Linux
-=====
+.. _linux:
+
+Linux Command Reference
+=======================
 
 .. figure:: assets/linux-topic-map.svg
    :alt: A Linux shell runs under a user and group identity. Permission checks control access to
@@ -14,7 +15,7 @@ Linux
    Identity and permissions govern files, processes, and service administration.
 
 User and Group Management
-=========================
+-------------------------
 
 To create a new user:
 
@@ -46,7 +47,7 @@ To set a password for the new user:
 
 	sudo passwd username
 
-To lock a user account (prevent login):
+To lock password authentication for a user (SSH keys may still work):
 
 .. code-block:: bash
 
@@ -81,7 +82,7 @@ To remove a user's mail spool (if it exists):
 
 
 Common Linux Commands
-=====================
+---------------------
 
 Show the operating system release information:
 
@@ -96,7 +97,7 @@ List block devices, partitions, and mount points:
     lsblk
 
 File and Directory Basics
--------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Use these commands for everyday navigation and file management:
 
@@ -111,7 +112,8 @@ Use these commands for everyday navigation and file management:
     mv notes-backup.txt archive-notes.txt
     rmdir empty-directory
 
-Bulk rename files using regular expressions:
+With the Perl-based ``rename`` utility, rename files using a regular
+expression. The util-linux command with the same name uses different syntax:
 
 .. code-block:: bash
 
@@ -151,19 +153,20 @@ Shuffle lines in a file or select random entries:
 
     rm old-file.txt
 
-Securely delete files by overwriting them multiple times:
+Overwrite a file before removing it:
 
 .. warning::
 
-    This command permanently overwrites the file contents before deleting it,
-    making recovery extremely difficult.
+    This destroys the selected file. Overwriting does not guarantee erasure
+    on SSDs, snapshots, journaled or copy-on-write filesystems, or backups.
+    Use the storage system's documented sanitization procedure when required.
 
 .. code-block:: bash
 
     shred -u filename
 
 Permissions and Ownership
--------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Change file permissions and ownership only when you understand which user or
 service needs access.
@@ -175,7 +178,7 @@ service needs access.
     chgrp appgroup shared-file.txt
 
 Process and System Checks
--------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Use these commands to inspect running processes and disk usage:
 
@@ -224,7 +227,7 @@ Terminate a process by ID:
     kill PROCESS_ID
 
 Network and Remote Access
--------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Common network and remote-copy checks:
 
@@ -239,7 +242,7 @@ Common network and remote-copy checks:
     wget https://example.com/file.tar.gz
 
 APT Package Management
-----------------------
+~~~~~~~~~~~~~~~~~~~~~~
 
 On Debian and Ubuntu systems, ``apt`` manages packages from configured
 repositories.
@@ -283,7 +286,7 @@ Upgrade installed packages:
     sudo apt autoremove
 
 Systemd Services
-----------------
+~~~~~~~~~~~~~~~~
 
 The following are common systemd services and a short description of each.
 
@@ -308,7 +311,7 @@ The following are common systemd services and a short description of each.
 - ``systemd-boot`` -- Simple UEFI boot manager
 
 Shell Shortcuts and Utilities
------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Open the default editor to edit the current command line:
 

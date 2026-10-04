@@ -1662,3 +1662,23 @@ A documentation task is complete only when:
 Source correctness alone is not sufficient.
 
 Rendered quality is part of correctness.
+
+
+## Audit Regression Conventions
+
+- Preserve stable page paths and existing fragment IDs when changing titles.
+  Add an explicit target for a renamed heading when the old fragment is useful.
+- Keep normal pages reachable from the root toctree. Use ``:orphan:`` only for
+  intentional compatibility pages or special routes, and link compatibility
+  pages to their canonical replacement. The generated navigation manifest is
+  checked by strict validation.
+- Keep diagram text alternatives available at every viewport width. Generate
+  them from the SVG source so labels cannot drift between two copies.
+- Reserve space for controls added by JavaScript; copy buttons must not cover
+  code. Check unavailable browser APIs and keep navigation state accessible.
+- Inspect downloadable practice archives as published content. Preserve source
+  and useful fixtures; exclude credentials, bytecode caches, and runtime state.
+  Document a reproducible setup and verify it in an isolated environment.
+- Classify external-link failures before changing references. A 403, timeout,
+  or rate limit does not prove that a resource is gone. Preserve unavailable
+  references as clearly labeled archival text when no verified replacement exists.

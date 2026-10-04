@@ -15,7 +15,6 @@ Public tools and references for artificial intelligence workflows. Direct accoun
 General AI tools
 ----------------
 
-* `1HD - Watch Movies Online - Free Movies Streaming Site <https://1hd.to/>`__
 * `AI Anime Picture Generator - Anime AI <https://animeai.app/>`__
 * `AI Chat <https://deepai.org/chat>`__
 * `AI-Powered WhatsApp Marketing Software | Connectly <https://www.connectly.ai/>`__
@@ -23,8 +22,6 @@ General AI tools
 * `App & Web Design Made Easy | Powered By AI | Uizard <https://uizard.io/>`__
 * `AutoDraw <https://www.autodraw.com/>`__
 * `AutoGPT <https://autogpt.net/>`__
-* `Best AI Prompts: PromptPal <https://www.promptpal.net/>`__
-* `Bizway | AI Business Plan Generator <https://www.bizway.io/>`__
 * `Brancher.ai <https://www.brancher.ai/>`__
 * `Builder.io: Design to Shipped. Faster. <https://www.builder.io/>`__
 * `Captions | Your AI-powered creative studio <https://www.captions.ai/>`__
@@ -70,7 +67,7 @@ General AI tools
 * `Pricing - Replit <https://replit.com/pricing>`__
 * `Replit: the collaborative browser based IDE - Replit <https://replit.com/>`__
 * `RoomGPT <https://www.roomgpt.io/>`__
-* `Rows - The AI Analyst Platform <https://rows.com/thor-6f6d7c8d>`__
+* `Rows product reference <https://rows.com/product>`__
 * `Sales Software | Best Sales Leads & Tools | Seamless AI <https://seamless.ai/>`__
 * `Scribe | Create Step-by-Step Guides — Fast. <https://scribehow.com/>`__
 * `Smoothex/BabyGPT: A basic AI chat using the OpenAI API and its GPT-3 models <https://github.com/Smoothex/BabyGPT>`__
@@ -92,7 +89,7 @@ Coding
 ------
 
 * `AI assistant for software developers | Tabnine <https://www.tabnine.com/>`__
-* `BLACKBOX AI <https://www.useblackbox.io/>`__
+* `BLACKBOX AI <https://www.blackbox.ai/>`__
 * `Bolt AI builder: Websites, apps & prototypes <https://bolt.new/>`__
 * `Build Full Apps from Plain Text- No Coding Required. Rocket.new <https://www.rocket.new/>`__
 * `Code Wiki <https://codewiki.google/>`__
@@ -109,7 +106,7 @@ Text and writing
 ----------------
 
 * `100% [FREE] AI Writer | ToolBaz.com <https://toolbaz.com/writer/ai-writer>`__
-* `; <https://www.copy.ai/>`__
+* `Copy.ai <https://www.copy.ai/>`__
 * `AI Content Generator - Auto Article Writer - Copymatic <https://copymatic.ai/ai-content-generator>`__
 * `AI Content Solutions | Copysmith <https://copysmith.ai/>`__
 * `AI Copywriter & Chatbot - Copymatic <https://copymatic.ai/>`__
@@ -137,7 +134,6 @@ Text and writing
 * `Supernormal - AI That Writes Your Meeting Notes <https://supernormal.com/>`__
 * `Tugan.ai - Say Goodbye To Your Copywriter And Ghostwriter <https://www.tugan.ai/>`__
 * `Wordtune: Free AI Writing Assistant | Write Better Today <https://www.wordtune.com/>`__
-* `World's Best AI Writer | Free AI Writing Generator <https://freequillbot.com/ai-writer>`__
 * `Writesonic - Best AI Writer, Copywriting & Paraphrasing Tool <https://writesonic.com/>`__
 
 Images and design
@@ -230,7 +226,6 @@ Presentations
 * `Presentation Software | Basic to Beautiful in Minutes with Beautiful.ai <https://www.beautiful.ai/>`__
 * `Presentations.AI - ChatGPT for Presentations <https://www.presentations.ai/>`__
 * `SlideSpeak - Your AI to create presentations powered by ChatGPT <https://slidespeak.co/>`__
-* `Tome - AI-powered storytelling <https://tome.app/>`__
 
 Meetings and productivity
 -------------------------
@@ -238,7 +233,6 @@ Meetings and productivity
 * `Accelerate Revenue | Kronologic <https://www.kronologic.com/>`__
 * `AI-Powered Meeting Recorder for Zoom and Google Meet - tl;dv <https://tldv.io/>`__
 * `Avoma - AI Meeting Assistant with Conversation Intelligence <https://www.avoma.com/>`__
-* `Channel <https://www.usechannel.com/>`__
 * `Clara <https://claralabs.com/>`__
 * `Clockwise - Time Management For Teams <https://www.getclockwise.com/>`__
 * `Fathom - Never take notes on a Zoom call again <https://fathom.video/>`__
@@ -248,7 +242,6 @@ Meetings and productivity
 * `Meetup - We are what we do <https://www.meetup.com/>`__
 * `Motion | Manage calendars, meetings, projects & tasks in one app <https://www.usemotion.com/>`__
 * `Notes by Dubber <https://www.dubber.net/notes>`__
-* `Summarize Meetings Notes in just 1 click <https://www.instaminutes.com/>`__
 * `Trevor AI: Plan Your Day, one Task at a Time <https://trevorai.com/>`__
 
 Directories and learning
@@ -265,3 +258,17 @@ Legal
 * `DoNotPay - The World's First Robot Lawyer <https://donotpay.com/>`__
 * `Ferret | Relationship Intelligence in your pocket <https://www.ferret.ai/>`__
 * `Spellbook - AI Contract Drafting & Review <https://www.spellbook.legal/>`__
+
+Unavailable Saved References
+----------------------------
+
+These URLs returned HTTP 404 or 410 on 4 October 2026. The original bookmarks
+are retained as non-clickable text until a working replacement is verified.
+A missing GitHub repository may have become private rather than been deleted.
+
+* Best AI Prompts: PromptPal — ``https://www.promptpal.net/``
+* Bizway | AI Business Plan Generator — ``https://www.bizway.io/``
+* World's Best AI Writer | Free AI Writing Generator — ``https://freequillbot.com/ai-writer``
+* Tome - AI-powered storytelling — ``https://tome.app/``
+* Channel — ``https://www.usechannel.com/``
+* Summarize Meetings Notes in just 1 click — ``https://www.instaminutes.com/``

@@ -13,8 +13,10 @@ API Fundamentals and Integration
 
 .. _api-what-is-an-api:
 
-What Is an API?
----------------
+.. _what-is-an-api:
+
+Application Programming Interfaces
+----------------------------------
 
 API stands for **Application Programming Interface**. It allows two applications to communicate with each other.
 
@@ -83,8 +85,10 @@ Use these concepts as a quick checklist when designing or reading an API:
 - **Error handling** - Uses consistent status codes and response bodies so
   clients can recover predictably.
 
-What Is a REST API?
--------------------
+.. _what-is-a-rest-api:
+
+REST APIs
+---------
 
 REST API stands for Representational State Transfer Application Programming
 Interface.

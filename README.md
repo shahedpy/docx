@@ -58,13 +58,13 @@ Run the complete local validation:
 ```
 
 `make html` writes to `build/html/`. Strict validation uses a fresh build,
-checks local HTML links and anchors plus SVG metadata, and writes the verified
+checks local HTML links, anchors, heading semantics, navigation reachability,
+and SVG metadata and references, and writes the verified
 site to `build/html-strict/`. This prevents removed pages from surviving in the
 validation output.
 
-SVG figures fit their content column at every screen width. In narrow content
-columns, a collapsible "Read diagram text" view exposes descriptions and labels
-at normal reading size. The `infographics` Sphinx extension generates this view
+SVG figures fit their content column at every screen width. A collapsible "Read diagram text" view exposes descriptions and labels
+at normal reading size on all devices. The `infographics` Sphinx extension generates this view
 directly from each SVG; edit the SVG rather than maintaining a separate
 transcription.
 

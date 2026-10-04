@@ -60,3 +60,6 @@ html_extra_path = ['_static/.nojekyll']
 linkcheck_timeout = 10
 linkcheck_retries = 1
 linkcheck_workers = 10
+# The linkcheck builder does not generate the HTML search route. The strict
+# HTML validator checks this local target in the built website instead.
+linkcheck_ignore = [r'^search\.html$']

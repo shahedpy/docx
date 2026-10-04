@@ -43,8 +43,10 @@ JWT
 JWT stands for JSON Web Token. It is a compact token format used to share
 claims between systems, often for stateless authentication.
 
-JWTs should be signed, validated on every request, and kept short-lived when
-used for sensitive access.
+Signed JWT payloads are readable; signing does not encrypt them. Validate the
+signature with an explicit algorithm allowlist and trusted keys, plus issuer,
+audience, expiry, and other required claims. Use short lifetimes and plan key
+rotation and revocation. Do not put secrets in token claims.
 
 .. _authentication-oauth:
 
@@ -54,8 +56,9 @@ OAuth
 OAuth lets users grant an application limited access through an existing
 account or identity provider.
 
-OAuth is commonly used for "sign in with" flows and third-party integrations,
-but the application still needs to verify scopes and permissions.
+OAuth delegates authorization. For login, use an identity protocol such as
+OpenID Connect, which adds identity validation to OAuth. Scopes limit delegated
+access; the application still enforces its resource permissions.
 
 .. _authentication-session:
 

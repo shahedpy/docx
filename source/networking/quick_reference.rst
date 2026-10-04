@@ -1,5 +1,7 @@
-Quick Reference
-===============
+.. _quick-reference:
+
+Networking Quick Reference
+==========================
 
 .. figure:: assets/http-quick-reference-map.svg
    :alt: A two-sided HTTP reference contrasts request methods and response status classes. GET

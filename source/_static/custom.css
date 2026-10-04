@@ -97,12 +97,6 @@ footer {
     overscroll-behavior-x: contain;
 }
 
-.sidebar li.current > a,
-.sidebar li.active > a {
-    background-color: #dcdcdc !important; /* light gray */
-    color: #000 !important;               /* dark text */
-}
-
 /* Top bar */
 .wy-nav-top {
     background: linear-gradient(90deg, #0f172a, #0b1220);
@@ -136,23 +130,31 @@ footer {
 .wy-menu-vertical {
     list-style: none;
 }
-.wy-menu-vertical li.toclevel-1 > a {
+.wy-menu-vertical li.toctree-l1 > a {
     display: flex;
     align-items: center;
     gap: 10px;
     padding: 10px 12px;
     border-radius: 8px;
     color: #cfe6ff;
-    transition: background 160ms ease, transform 160ms ease;
+    transition: background 160ms ease;
 }
-.wy-menu-vertical li.toclevel-1 > a:hover,
+.wy-menu-vertical li.toctree-l1 > a:hover,
 .wy-menu-vertical li.toctree-l1.current > a {
     background: rgba(255,255,255,0.03);
-    transform: translateX(3px);
 }
 .wy-menu-vertical .toctree-l2 a {
     padding-left: 28px;
-    color: #9fb9dd;
+    color: #cfe6ff;
+}
+
+/* Expanded RTD branches have light backgrounds; use dark text there. */
+.wy-menu-vertical li.current a,
+.wy-menu-vertical li.current > a {
+    color: #334155;
+}
+.wy-menu-vertical li.toctree-l1.current > a {
+    background: #fcfcfc;
 }
 
 /* Active marker */
@@ -223,10 +225,6 @@ footer {
     max-width: 100%;
 }
 
-.document {
-    container: article / inline-size;
-}
-
 /* Long inline URLs in diagram explanations also need to fit narrow columns.
    Preformatted code examples keep the theme's existing scrolling behavior. */
 .document p code.literal {
@@ -286,7 +284,7 @@ a.topic-infographic > img {
 }
 
 .infographic-text {
-    display: none;
+    display: block;
     margin: 0 0 1.5rem;
     padding: 0.65rem 0.8rem;
     border: 1px solid #d9e2ec;
@@ -321,21 +319,8 @@ a.topic-infographic > img {
     margin-bottom: 0;
 }
 
-/* Dense artwork remains a complete, proportional overview. Its generated
-   text view provides readable labels whenever the article column is narrow,
-   including tablets with a sidebar. The media query is a mobile fallback for
-   browsers without container-query support. */
-@media screen and (max-width: 768px) {
-    .infographic-text {
-        display: block;
-    }
-}
-
-@container article (max-width: 600px) {
-    .infographic-text {
-        display: block;
-    }
-}
+/* Keep the collapsed text alternative available to keyboard and screen-reader
+   users at every width, including when magnification makes labels too small. */
 
 .topic-infographic + .caption {
     max-width: 52rem;
@@ -390,6 +375,8 @@ a.topic-infographic > img {
     padding: 0.35rem 0.55rem;
 }
 .mobile-nav-toggle:focus-visible,
+.wy-nav-side a:focus-visible,
+.wy-nav-side button:focus-visible,
 .copy-button:focus-visible,
 .skip-link:focus-visible {
     outline: 3px solid #fbbf24;
@@ -414,6 +401,9 @@ a.topic-infographic > img {
 /* Code examples should be immediately reusable. */
 .highlight {
     position: relative;
+}
+.highlight.has-copy-button pre {
+    padding-top: 2.8rem;
 }
 .copy-button {
     position: absolute;

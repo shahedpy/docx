@@ -3,7 +3,7 @@ SFTP Backup
 ===========
 
 Step 1 — Create backup users
-============================
+----------------------------
 
 For each client:
 
@@ -12,10 +12,13 @@ For each client:
     sudo useradd -m -s /usr/sbin/nologin client1
     sudo passwd -l client1
 
+Password locking disables password login. Some SSH/PAM policies reject locked
+accounts entirely; verify public-key login with the host policy before rollout.
+
 Repeat for each client.
 
 Step 2 — Create standardized directory layout
-=============================================
+---------------------------------------------
 
 .. figure:: assets/sftp-backup-topic-map.svg
    :alt: An SSH-key-authenticated backup client reaches sshd. A Match block forces internal-sftp and
@@ -47,11 +50,15 @@ Fix ownership:
     sudo chown root:root /backup/client1
     sudo chown client1:client1 /backup/client1/data
 
+    sudo chmod 755 /backup/client1
+
     sudo chown root:root /backup/client2
     sudo chown client2:client2 /backup/client2/data
+    sudo chmod 755 /backup/client2
+    sudo chmod 700 /backup/client1/data /backup/client2/data
 
 Step 3 — Add SSH keys
-=====================
+---------------------
 
 Create SSH directory
 
@@ -79,7 +86,7 @@ Set permissions
     sudo chmod 600 /home/client2/.ssh/authorized_keys
 
 Step 4 — Configure SFTP
-=======================
+-----------------------
 
 Edit SSH config:
 
@@ -87,54 +94,69 @@ Edit SSH config:
 
     sudo nano /etc/ssh/sshd_config
 
-Add at the end:
+Add at the end. ``DisableForwarding`` blocks all SSH forwarding types:
 
-.. code-block:: bash
+.. code-block:: text
 
     Match User client1
         ChrootDirectory /backup/client1
         ForceCommand internal-sftp
+        DisableForwarding yes
         AllowTcpForwarding no
         X11Forwarding no
         PermitTTY no
         PasswordAuthentication no
+        KbdInteractiveAuthentication no
 
     Match User client2
         ChrootDirectory /backup/client2
         ForceCommand internal-sftp
+        DisableForwarding yes
         AllowTcpForwarding no
         X11Forwarding no
         PermitTTY no
         PasswordAuthentication no
+        KbdInteractiveAuthentication no
 
-Restart SSH:
-
-.. code-block:: bash
-
-    sudo systemctl restart sshd
-
-Configure client SSH:
+Validate the configuration before reloading SSH. Keep the current admin
+session open until a second connection succeeds. The service is usually
+``sshd`` on RHEL-family systems and ``ssh`` on Ubuntu:
 
 .. code-block:: bash
 
-    Host NAME
-        HostName IP
-        User username
-        IdentityFile ~/.ssh/id_ed25519_[project_name]
+    sudo sshd -t
+    sudo systemctl reload sshd
+
+Configure ``~/.ssh/config`` on the client. Verify the server host-key
+fingerprint through a trusted channel and add its verified key to
+``~/.ssh/known_hosts`` before connecting:
+
+.. code-block:: text
+
+    Host backup-client1
+        HostName YOUR_SERVER_IP
+        User client1
+        IdentityFile ~/.ssh/id_ed25519_backup
         IdentitiesOnly yes
         PasswordAuthentication no
-        StrictHostKeyChecking no
+        KbdInteractiveAuthentication no
+        StrictHostKeyChecking yes
 
 Step 5 — Test connection
-========================
+------------------------
 
 Test SFTP connection:
+
 .. code-block:: bash
 
-    sftp NAME
+    sftp backup-client1
+
+Inside SFTP, upload to ``/data`` and download the same file to verify it. The
+chroot root must reject uploads. Check that ``ssh backup-client1`` cannot start
+a shell and that the server logs contain no chroot permission errors.
 
 Useful SFTP commands:
-=====================
+---------------------
 
 - ``ls``: List files in the current directory.
 - ``cd``: Change directory.
@@ -157,3 +179,5 @@ Useful SFTP commands:
 - ``df``: Display disk space usage on the server.
 - ``!``: Execute a local shell command.
 - ``! [command]``: Execute a local shell command without leaving the SFTP session.
+
+Reference: `OpenSSH server configuration <https://man.openbsd.org/sshd_config>`__.

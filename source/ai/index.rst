@@ -17,14 +17,10 @@ deployment-adjacent concepts.
 Core Topics
 -----------
 
-Planned coverage includes:
-
-- Large language models
-- Retrieval-augmented generation
-- Embeddings and vector search
-- Multi-agent systems
-- Prompting and optimization
-- Applied deep learning
+The engineering guide covers language models, retrieval, prompting, model
+evaluation, and agent concepts. The vector database guide expands semantic
+search; Ollama provides a local model workflow. The resources directory keeps
+external references separate from reusable engineering guidance.
 
 .. toctree::
     :maxdepth: 2

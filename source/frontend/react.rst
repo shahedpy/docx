@@ -1,14 +1,24 @@
 React
 ======
 
-To create a new React application, you can use the Create React App tool, which sets up a modern web development environment with no configuration. You can create a new React app by running the following command in your terminal:
+Project Setup
+-------------
+
+Create React App is deprecated for new projects. For a small client-side
+practice app, use Vite with its React template. For routing, server rendering,
+and integrated data loading, compare the frameworks in React's official
+setup guide. Use a Node.js version supported by the selected tool.
 
 .. code-block:: bash
 
-    npx create-react-app my-app
+   npm create vite@latest my-app -- --template react
+   cd my-app
+   npm install
+   npm run dev
 
-    # Or, if you prefer using npm:
-    npm create vite@latest bdix-tester
+Verify a production build with ``npm run build`` and preview it locally with
+``npm run preview``. The preview server is for checking the build, not production
+hosting.
 
 
 Rendering and State
@@ -44,7 +54,7 @@ Rendering and State
 - Accessibility: Ensuring that React applications are usable by people with disabilities.
 - Lazy loading: A technique for loading resources only when they are needed.
 - Forms: Handling user input and form submission in React applications.
-- Functional state: Managing state using functional programming principles in React.
+- Functional state updates: Pass an updater such as ``setCount(count => count + 1)`` when the next state depends on the previous state.
 - Effect hook: A hook for handling side effects in functional components.
 - Component lifecycle: The series of stages that a React component goes through from creation to destruction.
 - Advanced State: More complex patterns for managing and manipulating state in React applications.
@@ -60,9 +70,9 @@ Rendering and State
 - React Server Components: Components that can run on the server and be rendered on the client.
 - Client-Server Boundary: The line between client-side and server-side code in a React application.
 - "use client" directive: A directive for specifying that a component should run on the client.
-- "use server" directive: A directive for specifying that a component should run on the server.
-- use() hook: A hook for using other hooks within a React component.
-- Async components: Components that can handle asynchronous operations.
+- "use server" directive: Marks Server Functions callable from a client in a compatible framework; it does not mark a Server Component.
+- ``use`` API: Reads a resource such as a Promise or context during rendering; it does not call other hooks.
+- Async components: Server Components can use ``async``/``await`` in a compatible framework; client components use supported data-loading and Suspense patterns.
 - React DevTools: A browser extension for debugging React applications.
 - React Profiler: A tool for measuring the performance of React components.
 - React Testing Library: A library for testing React components.
@@ -75,3 +85,11 @@ Rendering and State
 - React Native navigation: Libraries and techniques for handling navigation in React Native applications, such as React Navigation and React Native Navigation.
 - React Native performance optimization: Techniques for improving the performance of React Native applications, such as using FlatList for rendering large lists and optimizing image loading.
 - React Native testing: Tools and techniques for testing React Native applications, such as Jest and React Native Testing Library.
+
+References
+----------
+
+- `React project setup <https://react.dev/learn/creating-a-react-app>`__
+- `Create React App deprecation <https://react.dev/blog/2025/02/14/sunsetting-create-react-app>`__
+- `React use API <https://react.dev/reference/react/use>`__
+- `Server Functions directive <https://react.dev/reference/rsc/use-server>`__

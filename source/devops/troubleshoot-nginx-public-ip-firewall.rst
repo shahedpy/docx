@@ -31,7 +31,7 @@ Environment
 -----------
 
 * **Server LAN IP:** ``192.168.1.161``
-* **Public IP:** ``27.147.227.252``
+* **Public IP:** ``203.0.113.10`` (documentation example; replace it)
 * **Application/Nginx Port:** ``8601``
 * **Web Server:** Nginx
 * **Application Server:** uWSGI (listening on socket ``/opt/TPL-PORTFOLIO/uwsgi/uwsgi.sock``)
@@ -64,7 +64,7 @@ Symptoms
 
    .. code-block:: bash
 
-      curl -v http://27.147.227.252:8601/
+      curl -v http://203.0.113.10:8601/
 
 Diagnosis
 ---------
@@ -107,6 +107,10 @@ The router port forwarding and Nginx binding configuration are fully operational
 Solution
 --------
 
+First run ``sudo firewall-cmd --get-active-zones`` and identify the zone for
+the receiving interface. The example below assumes it is ``public``; substitute
+the actual zone. Exposing the port allows external clients to reach the service.
+
 1. Add TCP port ``8601`` permanently to the public zone:
 
    .. code-block:: bash
@@ -144,7 +148,7 @@ Verification
 
    .. code-block:: bash
 
-      curl -v http://27.147.227.252:8601/
+      curl -v http://203.0.113.10:8601/
 
 Useful Commands
 ---------------

@@ -192,7 +192,6 @@ Django and Python
 * `10 Python Libraries So Addictive, You’ll Build Projects Just to Use Them Again | by Sizan Mahmud | Dec, 2025 | Medium <https://medium.com/@sizanmahmud08/10-python-libraries-so-addictive-youll-build-projects-just-to-use-them-again-52d0aa230eaf>`__
 * `15+ Django Projects With Source Code - InterviewBit <https://www.interviewbit.com/blog/django-projects>`__
 * `7 Best Python Frameworks For Web Development in 2023 <https://www.monocubed.com/blog/top-python-frameworks>`__
-* `A Guide to Build a URL Shortener App with Django <https://geekflare.com/build-url-shortener-app-in-django>`__
 * `Adding multiple languages in Django | Djangowaves <https://djangowaves.com/tutorial/multiple-languages-in-Django>`__
 * `Adding single sign-on to your Django web application using OIDC <https://fusionauth.io/blog/single-sign-on-django-fusionauth>`__
 * `Awesome Django | A curated list of awesome things related to Django. Maintained by William Vincent and Jeff Triplett <https://awesomedjango.org/>`__
@@ -461,7 +460,6 @@ APIs and data
 * `My Blogs: What is an API? Full Form, Meaning, Definition, Types & Example <https://artsofcoding.blogspot.com/2022/12/what-is-api-full-form-meaning.html>`__
 * `Online API Testing Tool | Test Your API Online <https://reqbin.com/>`__
 * `PokéAPI <https://pokeapi.co/>`__
-* `Rapid API Learn <https://rapidapi.com/learn>`__
 * `Reqres - A hosted REST-API ready to respond to your AJAX requests <https://reqres.in/>`__
 * `The Screenshot API for developers <https://screenshotone.com/>`__
 * `Weather API - OpenWeatherMap <https://openweathermap.org/api>`__
@@ -502,7 +500,6 @@ Open-source repositories
 ------------------------
 
 * `0xcm1k3/invoicingApp_flutter_getx <https://github.com/0xcm1k3/invoicingApp_flutter_getx>`__
-* `19+ Library Management System Project Ideas For Students - Top Project Ideas <https://topprojectideas.com/library-management-system-project-ideas>`__
 * `4jean/lav_sms: Laravel School Management System (LAVSMS) <https://github.com/4jean/lav_sms>`__
 * `7s9n/small_sms_api: Small School Management System API based on FastAPI framework. <https://github.com/7s9n/small_sms_api>`__
 * `Aafiya-H/Django-Resume-Builder <https://github.com/Aafiya-H/Django-Resume-Builder>`__
@@ -521,7 +518,6 @@ Open-source repositories
 * `alamin589/drf-websocket-chatapp <https://github.com/alamin589/drf-websocket-chatapp>`__
 * `alamin589/ecommerce <https://github.com/alamin589/ecommerce>`__
 * `alamin589/js <https://github.com/alamin589/js>`__
-* `alamin589/school-management-system <https://github.com/alamin589/school-management-system>`__
 * `alxlion/bereal-flutter: A BeReal clone made with Flutter <https://github.com/alxlion/bereal-flutter>`__
 * `AmirEspahbodi/learning-managenet-system: learning management system written in python/django <https://github.com/AmirEspahbodi/learning-managenet-system>`__
 * `AmitRoy7781/ACM-ICPC-Dhaka-Regional: ACM ICPC Dhaka Regionals Problem Solutions <https://github.com/AmitRoy7781/ACM-ICPC-Dhaka-Regional>`__
@@ -664,7 +660,6 @@ Open-source repositories
 * `jpadilla/django-rest-framework-jwt: JSON Web Token Authentication support for Django REST Framework <https://github.com/jpadilla/django-rest-framework-jwt>`__
 * `justboil/admin-one-tailwind: Admin One - Free Tailwind admin dashboard template <https://github.com/justboil/admin-one-tailwind>`__
 * `justdjango/django-ecommerce: An e-commerce website built with Django <https://github.com/justdjango/django-ecommerce>`__
-* `kabirnayeem99/du_marketing_sms: Dhaka University Marketing Department School Management Software - User Application. <https://github.com/kabirnayeem99/du_marketing_sms>`__
 * `Kamona-WD/kwd-dashboard: Fully responsive dashboard template built with tailwindcss & alpinejs <https://github.com/Kamona-WD/kwd-dashboard>`__
 * `kanriapp/kanri: 🪐 Modern offline Kanban board app for Windows, MacOS and Linux made with Tauri and Nuxt. Built with simplicity and user experience in mind. <https://github.com/kanriapp/kanri>`__
 * `kevinastone/django-api-rest-and-angular: An example repository of combining Django Rest Framework with AngularJS <https://github.com/kevinastone/django-api-rest-and-angular>`__
@@ -679,7 +674,7 @@ Open-source repositories
 * `Madhav52/Water-Billing-Mobile-App: Utility (Water) Billing App (Khanepani) Android and iOS App Using Flutter and Dart <https://github.com/Madhav52/Water-Billing-Mobile-App>`__
 * `mahmoudai1/school-management-system: School Management System developed by PHP and MySQL. <https://github.com/mahmoudai1/school-management-system>`__
 * `masoodazhar/intelexcel-school-management-system: fully featured school management system <https://github.com/masoodazhar/intelexcel-school-management-system>`__
-* `Material 3 <https://flutter.github.io/samples/web/material_3_demo>`__
+* `Flutter Material 3 sample source <https://github.com/flutter/samples/tree/main/material_3_demo>`__
 * `Mazharul-DotnetDev/SchoolManagementSystem: A comprehensive school management system showcasing a culmination of skills acquired through a 1.2-year scholarship program. This repository fea... <https://github.com/Mazharul-DotnetDev/SchoolManagementSystem>`__
 * `meerhamzadev/Library-Management-System: A fully functional C++-based GUI application to manage the library's routine tasks. <https://github.com/meerhamzadev/Library-Management-System>`__
 * `Mehedi-Ahmed/School_Management: School Management System Based on Bangladesh <https://github.com/Mehedi-Ahmed/School_Management>`__
@@ -705,7 +700,6 @@ Open-source repositories
 * `onyia314/school: A school management software <https://github.com/onyia314/school>`__
 * `PablocFonseca/streamlit-aggrid-examples: Examples Repository for streamlit-aggrid <https://github.com/PablocFonseca/streamlit-aggrid-examples>`__
 * `paduel/streamlit_finance_chart: This app is a simple example of using Strealit to create a financial data web app. <https://github.com/paduel/streamlit_finance_chart>`__
-* `paljs/gatsby-admin-template: Free admin dashboard template based on Gatsby with @paljs/ui component package <https://github.com/paljs/gatsby-admin-template>`__
 * `phoenix-tech-solutions/waypoint: Find your way at IA: talk to Birdie! | Chatbot utilizing RAG to help students with school-related queries <https://github.com/phoenix-tech-solutions/waypoint>`__
 * `piyushkadam96k/School-management-system: A small Flask-based School ERP app with core features for class management, students, exams, attendance, fees, and result exports. <https://github.com/piyushkadam96k/School-management-system>`__
 * `plotly/dash-sample-apps: Open-source demos hosted on Dash Gallery <https://github.com/plotly/dash-sample-apps>`__
@@ -715,9 +709,7 @@ Open-source repositories
 * `public-apis/public-apis: A collective list of free APIs <https://github.com/public-apis/public-apis>`__
 * `raihanM95/Smart-School: Through the smart school system every student can get individual subject result and all the information of his school in online. Teachers can easily entry marks an... <https://github.com/raihanM95/Smart-School>`__
 * `rajansh87/School-Management-System: My Python 2.7 GUI based Project <https://github.com/rajansh87/School-Management-System>`__
-* `Rakib01/whatsapp_messaging <https://github.com/Rakib01/whatsapp_messaging>`__
 * `rayed/django_crud: Django CRUD Example Apps <https://github.com/rayed/django_crud>`__
-* `rayusamBoy/Laravel_tenancy_sms: The multi-tenant, progressive web app School Management System (SMS); a Laravel web application that streamlines administration for various institutions. <https://github.com/rayusamBoy/Laravel_tenancy_sms>`__
 * `realpython/materials <https://github.com/realpython/materials>`__
 * `RedstoneMedia/auto-iserv: A Library that can be used to create tools to automate Iserv without an API key <https://github.com/RedstoneMedia/auto-iserv>`__
 * `Responsive Image Breakpoints Generator by Cloudinary <https://www.responsivebreakpoints.com/>`__
@@ -728,7 +720,6 @@ Open-source repositories
 * `SafdarJamal/quiz-app: 🏆 QuizApp is a free and open-source quiz application that lets you play fully customized quizzes right in the browser. <https://github.com/SafdarJamal/quiz-app>`__
 * `sajib1066/event-calendar: Django-based Event Calendar application. <https://github.com/sajib1066/event-calendar>`__
 * `sakship31/News-Aggregator: Django project to scrape a news website using Beautiful soup and display in our template. <https://github.com/sakship31/News-Aggregator>`__
-* `SamirPaulb/student-management-system: Student management system Project in Python with SQLite Database <https://github.com/SamirPaulb/student-management-system>`__
 * `sbis04/events_demo: Scheduling and managing Google Meet events using Calendar API in Flutter <https://github.com/sbis04/events_demo>`__
 * `ShadowMonarchX/School-Management-System: A full-stack web app for managing students, teachers, classes, attendance, exams, fees, and school administration efficiently. <https://github.com/ShadowMonarchX/School-Management-System>`__
 * `sherryjamali/School-Management-Software-PHP: 100% FREE all-in-one simple to use complete school management software. <https://github.com/sherryjamali/School-Management-Software-PHP>`__
@@ -797,7 +788,6 @@ Project examples and ideas
 * `Best and complete e-commerce website with admin panel and source code for free - YouTube <https://www.youtube.com/watch?v=6-nYiT68xMQ>`__
 * `Best C++ Projects <https://careerkarma.com/blog/c-plus-plus-projects>`__
 * `Best School Management Software in Bangladesh <https://edufy.com.bd/blog/best-school-management-software-in-bangladesh-a-comprehensive-guide-for-2025>`__
-* `Best School Management Software in Bangladesh 2025 <https://www.edufinems.com/blog/school-management/best-school-management-software-in-bangladesh-2025>`__
 * `C++ Projects Ideas: The Ultimate 2024 Guide - Code With C <https://www.codewithc.com/c-projects-ideas-the-ultimate-2024-guide>`__
 * `Carbon | Create and share beautiful images of your source code <https://carbon.now.sh/>`__
 * `Change profile picture - Updated with input! <https://codepen.io/azazy/pen/EgdXxG>`__
@@ -935,3 +925,21 @@ Templates and components
 * `UpConstruction Bootstrap Template - Index <https://bootstrapmade.com/demo/templates/UpConstruction>`__
 * `Vesperr Bootstrap Template - Index <https://bootstrapmade.com/demo/templates/Vesperr>`__
 * `Yummy Bootstrap Template - Index <https://bootstrapmade.com/demo/templates/Yummy>`__
+
+Unavailable Saved References
+----------------------------
+
+These URLs returned HTTP 404 or 410 on 4 October 2026. The original bookmarks
+are retained as non-clickable text until a working replacement is verified.
+A missing GitHub repository may have become private rather than been deleted.
+
+* A Guide to Build a URL Shortener App with Django — ``https://geekflare.com/build-url-shortener-app-in-django``
+* Rapid API Learn — ``https://rapidapi.com/learn``
+* 19+ Library Management System Project Ideas For Students - Top Project Ideas — ``https://topprojectideas.com/library-management-system-project-ideas``
+* alamin589/school-management-system — ``https://github.com/alamin589/school-management-system``
+* kabirnayeem99/du_marketing_sms: Dhaka University Marketing Department School Management Software - User Application. — ``https://github.com/kabirnayeem99/du_marketing_sms``
+* paljs/gatsby-admin-template: Free admin dashboard template based on Gatsby with @paljs/ui component package — ``https://github.com/paljs/gatsby-admin-template``
+* Rakib01/whatsapp_messaging — ``https://github.com/Rakib01/whatsapp_messaging``
+* rayusamBoy/Laravel_tenancy_sms: The multi-tenant, progressive web app School Management System (SMS); a Laravel web application that streamlines administration for various institutions. — ``https://github.com/rayusamBoy/Laravel_tenancy_sms``
+* SamirPaulb/student-management-system: Student management system Project in Python with SQLite Database — ``https://github.com/SamirPaulb/student-management-system``
+* Best School Management Software in Bangladesh 2025 — ``https://www.edufinems.com/blog/school-management/best-school-management-software-in-bangladesh-2025``

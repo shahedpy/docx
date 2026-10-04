@@ -57,7 +57,7 @@ To allow a user to run sudo commands without entering a password:
 
 Then add the following line at the end of the file:
 
-.. code-block:: bash
+.. code-block:: text
 
     username ALL=(ALL) NOPASSWD: ALL
 
@@ -103,11 +103,28 @@ Enable nginx to start on boot:
 
     sudo systemctl enable --now nginx
 
-Enable firewalld to start on boot:
+Use one firewall manager. Do not enable firewalld alongside an active UFW
+configuration. Ensure SSH is permitted in the active zone and keep console
+access available before changing firewall state:
 
 .. code-block:: bash
 
+    # On a fresh host with firewalld stopped, prepare its permanent default zone.
+    sudo firewall-offline-cmd --add-service=ssh
+    sudo firewall-offline-cmd --add-service=http
+    sudo firewall-offline-cmd --add-service=https
     sudo systemctl enable --now firewalld
+    sudo firewall-cmd --get-active-zones
+    # Replace public with the zone receiving the server interface.
+    FIREWALL_ZONE=public
+    sudo firewall-cmd --zone="$FIREWALL_ZONE" --add-service=ssh
+    sudo firewall-cmd --zone="$FIREWALL_ZONE" --permanent --add-service=ssh
+    sudo firewall-cmd --zone="$FIREWALL_ZONE" --permanent --add-service=http
+    sudo firewall-cmd --zone="$FIREWALL_ZONE" --permanent --add-service=https
+    sudo firewall-cmd --reload
+
+Use ``firewall-offline-cmd`` only while firewalld is stopped. For an existing
+running firewall, begin with the active-zone check and preserve its policy.
 
 Install development and optional dependencies
 ----------------------------------------------
@@ -132,8 +149,6 @@ To install GDAL, which is a translator library for raster and vector geospatial 
 
 .. code-block:: bash
 
-    sudo add-apt-repository ppa:ubuntugis/ppa
-    sudo apt-get update
     sudo apt install gdal-bin libgdal-dev -y
     ogrinfo --version
 
@@ -151,4 +166,15 @@ To install PostGIS, which adds spatial capabilities to PostgreSQL:
 
 .. code-block:: bash
 
-    sudo apt install postgis postgresql-14-postgis-3 -y
+    pg_lsclusters
+    apt search postgresql | grep postgis
+
+Install the ``postgresql-VERSION-postgis-3`` package matching the actual server
+major version, plus ``postgis`` for its command-line tools. Do not assume version
+14 on a newer Ubuntu release. In the selected application database, enable and
+verify the extension with an account permitted to create it:
+
+.. code-block:: sql
+
+    CREATE EXTENSION IF NOT EXISTS postgis;
+    SELECT PostGIS_Full_Version();

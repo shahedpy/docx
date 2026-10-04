@@ -1,5 +1,11 @@
-Popular Django Modules
-======================
+.. _popular-django-modules:
+
+Django Package Directory
+========================
+
+This is a reference inventory, not an installation checklist. Check each
+package's maintenance, license, security history, and compatibility with the
+project before adopting it. Names alone do not establish current suitability.
 
 .. figure:: assets/popular-django-modules-topic-map.svg
    :alt: A Django application cutaway separates the API and authentication edge, admin/content
@@ -34,14 +40,8 @@ Popular Django Modules
 - Django Rest Framework Bulk
 - Django Rest Framework Recursion
 - Django Rest Framework Nested Routers
-- Django Rest Framework Auth Token
-- Django Rest Framework Pagination
-- Django Rest Framework Throttling
-- Django Rest Framework Versioning
 - Django Rest Framework Extensions
 - Django Rest Framework Spectacular
-- Django Rest Framework Simple History
-- Django Rest Framework JSON Web Token
 - Wagtail
 - Mezzanine
 - Oscar
@@ -68,3 +68,15 @@ Popular Django Modules
 - Django CORS Headers
 - Django Environ
 - Django Two-Factor Authentication
+
+Built-in DRF Features
+---------------------
+
+Token authentication (``rest_framework.authtoken``), pagination, throttling,
+and versioning are DRF features rather than four separate third-party modules.
+Django Simple History is a separate history package, not a built-in DRF module.
+The JWT/JSON Web Token entries referred to the same older integration; compare
+its maintenance with SimpleJWT before using either.
+
+- `Django REST framework documentation <https://www.django-rest-framework.org/>`__
+- :doc:`rest_framework/index`

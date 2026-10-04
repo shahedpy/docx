@@ -25,8 +25,10 @@ How CDN delivery works
 
 1. User requests an asset.
 2. Request is routed to a nearby edge location.
-3. If cached, edge returns content immediately (cache hit).
-4. If not cached, edge fetches from origin and stores it (cache miss).
+3. A fresh entry permitted by the cache policy is returned directly.
+4. On a miss or stale entry, the edge fetches or revalidates with the origin,
+   then stores the response only when policy permits. Private responses need
+   explicit controls to avoid sharing user data.
 
 Benefits
 --------

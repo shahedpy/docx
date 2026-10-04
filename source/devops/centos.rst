@@ -2,7 +2,10 @@ CentOS Server Preparation
 =========================
 
 This guide prepares a fresh CentOS server to run a Django project in production
-using uWSGI and Nginx.
+using uWSGI and Nginx. CentOS Linux 7 and 8 are end-of-life; use a supported
+RHEL-family release. Repository names, package availability, and SELinux policy
+vary by distribution. The CRB command below applies to compatible version 9
+hosts, not every CentOS or RHEL release.
 
 
 Access the Server
@@ -40,7 +43,7 @@ Add this line at the bottom (replace ``username``):
 
 .. code-block:: text
 
-    %wheel ALL=(ALL) NOPASSWD:ALL
+    username ALL=(ALL) NOPASSWD:ALL
 
 
 Initial System Setup
@@ -72,11 +75,30 @@ Enable Nginx at boot and start it now:
 
     sudo systemctl enable --now nginx
 
-Enable and start firewall:
+.. _centos-firewall:
+
+Ensure the active firewall zone permits administrative SSH before changing
+firewall state. Keep console access and a second SSH session available. Once
+firewalld is active, verify the zone and add the web services before Certbot:
 
 .. code-block:: bash
 
+    # On a fresh host with firewalld stopped, prepare its permanent default zone.
+    sudo firewall-offline-cmd --add-service=ssh
+    sudo firewall-offline-cmd --add-service=http
+    sudo firewall-offline-cmd --add-service=https
     sudo systemctl enable --now firewalld
+    sudo firewall-cmd --get-active-zones
+    # Replace public with the zone receiving the server interface.
+    FIREWALL_ZONE=public
+    sudo firewall-cmd --zone="$FIREWALL_ZONE" --add-service=ssh
+    sudo firewall-cmd --zone="$FIREWALL_ZONE" --permanent --add-service=ssh
+    sudo firewall-cmd --zone="$FIREWALL_ZONE" --permanent --add-service=http
+    sudo firewall-cmd --zone="$FIREWALL_ZONE" --permanent --add-service=https
+    sudo firewall-cmd --reload
+
+Use ``firewall-offline-cmd`` only while firewalld is stopped. For an existing
+running firewall, begin with the active-zone check and preserve its policy.
 
 Generate SSH Keys (ED25519)
 ---------------------------
@@ -85,6 +107,7 @@ Create the .ssh directory if it doesn't exist and set proper permissions:
 
 .. code-block:: bash
 
+    sudo -iu username
     mkdir -p ~/.ssh
     ls -ld ~/.ssh
     sudo chown -R username:username ~/.ssh
@@ -94,7 +117,8 @@ Add your local public key to the server authorized keys:
 
 .. code-block:: bash
 
-    sudo nano ~/.ssh/authorized_keys
+    nano ~/.ssh/authorized_keys
+    chmod 600 ~/.ssh/authorized_keys
 
 Generate a dedicated SSH key on the server and add it to the SSH agent:
 
@@ -115,7 +139,7 @@ Optional: configure SSH for GitHub key selection:
     Host github-[project_name]
        HostName github.com
        User git
-       IdentityFile ~/.ssh/id_rsa_[project_name]
+       IdentityFile ~/.ssh/id_ed25519_[project_name]
 
 Install Dependencies
 --------------------
@@ -128,13 +152,13 @@ Install Dependencies
     pango pango-devel readline-devel sqlite sqlite-devel tk-devel \
     xz-devel xerces-c-devel zlib-devel gcc python3 python3-pip
 
-If you need Python 3.8.15 specifically, build it from source:
+Use a currently supported Python release compatible with the application and
+Django version. Python 3.8 is end-of-life; do not use its old source-build recipe
+for a new server. Confirm the interpreter before creating the virtual environment:
 
 .. code-block:: bash
 
-    cd /tmp/ && wget https://www.python.org/ftp/python/3.8.15/Python-3.8.15.tgz &&
-    tar xzf Python-3.8.15.tgz && cd Python-3.8.15 && ./configure --enable-optimizations &&
-    make && sudo make altinstall && python3.8 --version
+    python3 --version
 
 If your project uses PostgreSQL client libraries, also install:
 
@@ -159,6 +183,17 @@ Official downloads and installation instructions for PostgreSQL on Red Hat/CentO
 Configure Django Environment
 ----------------------------
 
+Before this step, deploy the project checkout to ``/var/www/myproject``, create
+its ``venv`` with the supported interpreter, and install the project requirements
+including uWSGI. The service below requires a dedicated ``django`` account:
+
+.. code-block:: bash
+
+    sudo useradd --system --home-dir /var/www/myproject --shell /sbin/nologin django
+    sudo chown -R django:nginx /var/www/myproject
+
+Run this once when provisioning the account. Keep deployed code read-only to the
+service in a hardened deployment; grant write access only to required data paths.
 Create an environment file:
 
 .. code-block:: bash
@@ -170,12 +205,17 @@ Example values:
 .. code-block:: text
 
     DEBUG=False
-    SECRET_KEY=change-me
+    SECRET_KEY=YOUR_GENERATED_SECRET_KEY
     ALLOWED_HOSTS=example.com,www.example.com
-    DATABASE_URL=postgres://user:password@127.0.0.1:5432/dbname
+    DATABASE_URL=postgres://YOUR_DATABASE_USER:YOUR_DATABASE_PASSWORD@127.0.0.1:5432/YOUR_DATABASE_NAME
 
 Make sure your Django settings load these values (for example with
-``python-decouple`` or ``django-environ``).
+``python-decouple`` or ``django-environ``). Protect the file:
+
+.. code-block:: bash
+
+    sudo chown django:nginx /var/www/myproject/.env
+    sudo chmod 600 /var/www/myproject/.env
 
 Run Django Production Tasks
 ---------------------------
@@ -184,9 +224,9 @@ Run Django Production Tasks
 
     cd /var/www/myproject
     source venv/bin/activate
-    python manage.py migrate
-    python manage.py collectstatic --noinput
-    python manage.py check --deploy
+    sudo -u django venv/bin/python manage.py migrate
+    sudo -u django venv/bin/python manage.py collectstatic --noinput
+    sudo -u django venv/bin/python manage.py check --deploy
 
 Configure uWSGI Service
 -----------------------
@@ -269,6 +309,7 @@ Test and start Nginx:
 .. code-block:: bash
 
     sudo nginx -t
+    sudo systemctl reload nginx
 
 Install Certbot (Let's Encrypt)
 -------------------------------
@@ -288,17 +329,15 @@ Install Certbot using Snap and issue certificates with the Nginx plugin:
 Firewall and SELinux
 --------------------
 
-Allow HTTP and HTTPS through the firewall:
+HTTP and HTTPS were enabled during :ref:`initial firewall setup <centos-firewall>`.
+Verify the same active zone:
 
 .. code-block:: bash
 
-    sudo firewall-cmd --permanent --add-service=http
-    sudo firewall-cmd --permanent --add-service=https
-    sudo firewall-cmd --permanent --add-port=8000/tcp
-    sudo firewall-cmd --reload
-    sudo firewall-cmd --list-all
+    sudo firewall-cmd --zone="$FIREWALL_ZONE" --list-all
 
-Allow Nginx to connect to uWSGI through socket/proxy:
+For a TCP upstream, allow Nginx outbound network connections when required by
+SELinux policy. This boolean does not fix UNIX-socket labels or permissions:
 
 .. code-block:: bash
 
@@ -315,7 +354,7 @@ application.
     sudo systemctl status nginx
     sudo systemctl status uwsgi-myproject
     sudo journalctl -u uwsgi-myproject -n 50 --no-pager
-    curl -I http://127.0.0.1/
+    curl -I -H "Host: example.com" http://127.0.0.1/
 
 Check resource pressure and availability:
 

@@ -1,6 +1,7 @@
 """Generate readable mobile text views from the canonical SVG figure assets."""
 
 from html import escape
+import json
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
@@ -58,4 +59,22 @@ def add_diagram_text(app, doctree, _docname):
 
 def setup(app):
     app.connect("doctree-resolved", add_diagram_text)
+    app.connect("build-finished", write_navigation_manifest)
     return {"version": "1.0", "parallel_read_safe": True, "parallel_write_safe": True}
+
+
+def write_navigation_manifest(app, exception):
+    """Expose resolved navigation without requiring validators to unpickle it."""
+    if exception is not None or app.builder.format != "html":
+        return
+    manifest = {
+        "root": app.config.root_doc,
+        "documents": sorted(app.env.found_docs),
+        "children": app.env.toctree_includes,
+        "orphans": sorted(
+            name for name, metadata in app.env.metadata.items() if "orphan" in metadata
+        ),
+    }
+    (Path(app.outdir) / "navigation.json").write_text(
+        json.dumps(manifest, indent=2, sort_keys=True), encoding="utf-8"
+    )

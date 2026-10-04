@@ -18,7 +18,7 @@ Project Setup & Management
 .. code-block:: bash
    
    flutter create my_app
-   flutter create -platform-android,ios,web my_app
+   flutter create --platforms=android,ios,web my_app
    flutter channel
    flutter channel stable
    flutter upgrade
@@ -94,16 +94,14 @@ Dependencies
    flutter pub cache repair
    flutter pub cache clear
    flutter pub cache add PACKAGE_NAME
-   flutter pub cache remove PACKAGE_NAME
-   flutter pub cache list
    
 Hot Reload & Restart
 --------------------
 
-.. code-block:: bash
-
-   r # Hot reload: updates the app's code and UI without restarting the app, preserving the app's state.
-   R # Hot restart: restarts the app and reinitializes the state, useful for changes that require a full restart (e.g., changes to the main function or global variables).
+While ``flutter run`` is active in a terminal, press ``r`` for hot reload or
+``R`` for hot restart. These are interactive keys, not shell commands. Reload
+preserves state; restart reinitializes it. Some native or initialization changes
+require stopping and rebuilding the application.
 
 Devices & Emulators
 ----------------------------
@@ -121,7 +119,7 @@ Testing & Analysis
 
    flutter test
    flutter analyze
-   flutter format .
+   dart format .
 
 Running & Building the App
 --------------------------
@@ -143,7 +141,6 @@ Running & Building the App
    # --release builds the app in release mode, which is optimized for performance and does not include debugging information. This is the mode you should use when distributing your app to users.
    # --debug builds the app in debug mode, which includes debugging information and is not optimized for performance. This is the default mode when running the app without specifying a build mode.
    # --profile builds the app in profile mode, which is optimized for performance and includes profiling information. This mode is useful for analyzing the performance of your app while still allowing you to debug it.
-   # --mode <mode> is used to specify the build mode (debug, profile, or release) for the application when running it.
    # --flavor <flavor> is used to specify a custom build configuration, which can be defined in the project's build files (e.g., build.gradle for Android or Xcode project for iOS) when running the app.
    # --target <target file> is used to specify the main entry point file of the application, which defaults to lib/main.dart if not provided when running the app.
    # -d <device id> specifies the target device to run the app on (use `flutter devices` to get the device id).
@@ -155,8 +152,7 @@ Running & Building the App
    flutter build windows
    flutter build macos
    flutter build linux
-   # --profile, --debug, and --release are used to specify the build mode for the application. The default mode is debug if not specified.
-   # --mode is used to specify the build mode (debug, profile, or release) for the application.
+   # Builds normally default to release; use supported --debug or --profile flags when needed.
    # --flavor is used to specify a custom build configuration, which can be defined in the project's build files (e.g., build.gradle for Android or Xcode project for iOS).
    # --target is used to specify the main entry point file of the application, which defaults to lib/main.dart if not provided.
 
@@ -322,19 +318,19 @@ Top Flutter Widgets
 - MediaQuery: A widget that provides information about the size and orientation of the screen, which can be used to create responsive layouts that adapt to different screen sizes and orientations.
 - Theme: A widget that provides theme data to its descendants, which can be used to customize the appearance of the app and maintain a consistent look and feel across different screens.
 - ThemeData: A class that holds the color and typography values for a material design theme, which can be used to customize the appearance of the app.
-- ColorScheme: A class that defines a set of 13 colors that can be used to create a consistent color scheme for a material design app, which can be used to customize the appearance of the app.
+- ColorScheme: Defines semantic Material color roles used to theme the application.
 - Typography: A class that defines the text styles for a material design theme, which can be used to customize the appearance of text in the app.
 - IconData: A class that holds the data for a material design icon, which can be used to display icons in the app.
-- IconDataProperty: A class that holds the data for a material design icon property, which can be used to customize the appearance of icons in the app.
+- IconDataProperty: A diagnostics property for inspecting IconData; it is not a UI widget.
 - Placeholder: A widget that draws a box that represents where other widgets will one day be added, which can be used during development to visualize the layout of the app before the actual content is added.
 - AspectRatio: A widget that attempts to size the child to a specific aspect ratio, which can be used to maintain a consistent aspect ratio for images or other content.
 - Chip: A widget that represents a material design chip, which can be used to display information in a compact form, such as tags or categories.
 - ToggleButtons: A widget that represents a group of toggle buttons, which can be used for user input and selection of multiple options.
 - Tooltip: A widget that displays a message when the user hovers over or long-presses on a widget, which can be used to provide additional information about a widget or its functionality.
 - ProgressIndicator: A widget that represents a material design progress indicator, which can be used to indicate that a task is in progress or to show the progress of a task.
-- TimePicker: A widget that allows the user to select a time, which can be used for scheduling or setting time-related preferences in the app.
-- DatePicker: A widget that allows the user to select a date, which can be used for scheduling or setting date-related preferences in the app.
-- DateRangePicker: A widget that allows the user to select a range of dates, which can be used for scheduling or setting date-related preferences in the app.
+- showTimePicker: Opens a Material time-picker dialog and returns the selected time.
+- showDatePicker: Opens a Material date-picker dialog and returns the selected date.
+- showDateRangePicker: Opens a Material dialog for selecting a date range.
 - DropdownButton: A widget that represents a material design dropdown button, which can be used for user input and selection of a single option from a list of options.
 - DropdownMenuItem: A widget that represents an item in a DropdownButton, which can be used to define the options available in a dropdown menu.
 - PopupMenuButton: A widget that represents a material design popup menu button, which can be used to display a menu of options when the user taps on the button.
@@ -345,12 +341,7 @@ Top Flutter Widgets
 - BottomSheet: A widget that represents a material design bottom sheet, which can be used to display additional content or options from the bottom of the screen.
 - SnackBar: A widget that represents a material design snack bar, which can be used to display brief messages at the bottom of the screen, often used for notifications or feedback after an action is performed.
 - Banner: A widget that represents a material design banner, which can be used to display a message at the top of the screen, often used for important announcements or warnings.
-- Divider: A widget that creates a horizontal or vertical line to separate content, which can be used to visually divide sections of a layout.
-- SizedBox: A widget that has a specific size and can be used to create space between widgets or to constrain the size of a child widget.
 - Spacer: A widget that creates an adjustable, empty space in a Flex container, which can be used to control the spacing between widgets in a Row, Column, or Flex.
-- Flexible: A widget that controls how a child of a Row, Column, or Flex flexes, allowing you to create flexible layouts that adapt to different screen sizes and orientations.
-- Expanded: A widget that expands a child of a Row, Column, or Flex to fill the available space, which is a shorthand for Flexible with flex set to 1.
-- Wrap: A widget that displays its children in multiple horizontal or vertical runs, which is useful for creating responsive layouts that adapt to different screen sizes.
 - Flow: A widget that implements the flow layout algorithm, which can be used to create custom layouts that are not easily achieved with other layout widgets.
 - RichText: A widget that displays text with multiple styles, which can be used to create complex text layouts with different fonts, colors, and other styling options.
 - TextSpan: A class that represents a segment of text with a single style, which can be used to create complex text layouts with different styles for different segments of text.
@@ -372,7 +363,9 @@ Top Flutter Widgets
 - SliverFillRemaining: A widget that represents a sliver that fills the remaining space in the viewport, which can be used in a CustomScrollView to create a scrollable area that fills the remaining space after other slivers have been laid out.
 - RadioListTile: A widget that represents a material design radio list tile, which can be used to create a list of radio buttons with associated labels.
 - Form: A widget that represents a material design form, which can be used to group multiple form fields together and manage their state.
-- TextField: A widget that allows the user to enter and edit text, which can be used for user input in forms or other situations where text input is required.
 - TextFormField: A widget that combines a TextField with form validation capabilities, which can be used in a Form to create form fields that validate user input and display error messages when the input is invalid.
-- FloatingActionButton: 
-- IconButton: 
+- FloatingActionButton: A prominent button for the screen's primary action.
+- IconButton: An icon-based action; provide a tooltip and an accessible label.
+
+For current commands and platform flags, use ``flutter COMMAND --help`` and
+the `Flutter CLI reference <https://docs.flutter.dev/reference/flutter-cli>`__.

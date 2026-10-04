@@ -1,5 +1,7 @@
-Build and verify a FastAPI inventory API
-========================================
+.. _build-and-verify-a-fastapi-inventory-api:
+
+FastAPI Inventory API
+=====================
 
 .. meta::
    :description: Build, run, verify, and prepare a small FastAPI inventory API for production.
@@ -67,6 +69,8 @@ Create ``main.py``:
 
 .. code-block:: python
 
+   from itertools import count
+   from threading import Lock
    from typing import Annotated
 
    from fastapi import FastAPI, HTTPException, Query, status
@@ -85,6 +89,8 @@ Create ``main.py``:
 
 
    items: dict[int, Item] = {}
+   item_ids = count(1)
+   items_lock = Lock()
 
 
    @app.get("/")
@@ -94,9 +100,9 @@ Create ``main.py``:
 
    @app.post("/items", response_model=Item, status_code=status.HTTP_201_CREATED)
    def create_item(payload: ItemCreate) -> Item:
-       item_id = len(items) + 1
-       item = Item(id=item_id, **payload.model_dump())
-       items[item_id] = item
+       with items_lock:
+           item = Item(id=next(item_ids), **payload.model_dump())
+           items[item.id] = item
        return item
 
 
@@ -105,7 +111,8 @@ Create ``main.py``:
        search: Annotated[str | None, Query(max_length=50)] = None,
        limit: Annotated[int, Query(ge=1, le=100)] = 20,
    ) -> list[Item]:
-       result = list(items.values())
+       with items_lock:
+           result = list(items.values())
        if search:
            result = [item for item in result if search.lower() in item.name.lower()]
        return result[:limit]
@@ -113,7 +120,8 @@ Create ``main.py``:
 
    @app.get("/items/{item_id}", response_model=Item)
    def get_item(item_id: int) -> Item:
-       item = items.get(item_id)
+       with items_lock:
+           item = items.get(item_id)
        if item is None:
            raise HTTPException(status_code=404, detail="Item not found")
        return item
@@ -125,7 +133,10 @@ This example shows the three main sources of request data:
 - ``payload`` is a JSON request body validated by Pydantic.
 
 The in-memory dictionary is for demonstration only. Use a database for data
-that must survive process restarts or be shared between workers.
+that must survive process restarts or be shared between workers. The lock
+protects this process's shared state across FastAPI's synchronous handler
+threads. Production handlers need database-generated IDs and transactions;
+a Python lock does not coordinate multiple processes.
 
 Run the Development Server
 --------------------------

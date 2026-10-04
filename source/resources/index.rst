@@ -45,8 +45,10 @@ Coding Websites
 - `30 Seconds of Code <https://www.30secondsofcode.org/>`__ - A collection of short code snippets for various programming languages and tools.
 - `Frontend Practice <https://www.frontendpractice.com/>`__ - A platform for practicing frontend development skills through coding challenges and projects.
 
-5 Websites that will level up your UI Design
---------------------------------------------
+.. _websites-that-will-level-up-your-ui-design:
+
+UI Design Resources
+-------------------
 
 - `Craftwork <https://craftwork.design/>`__ **Craftwork** - A collection of high-quality design resources, including UI kits, icons, and illustrations.
 - `Landing Love <https://www.landing.love/>`__ **Landing Love** - A showcase of beautifully designed landing pages for inspiration.

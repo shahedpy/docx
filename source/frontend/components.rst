@@ -1,5 +1,7 @@
-Must-Have Components List
-=========================
+.. _must-have-components-list:
+
+Application Interface Components
+================================
 
 .. figure:: assets/must-have-components-list-topic-map.svg
    :alt: An annotated browser interface groups the navigation shell, a labeled input with action, a

@@ -54,8 +54,9 @@ Common status codes
      - Authentication is required or invalid
      - Return when the caller must log in or provide a valid token
    * - ``403 Forbidden``
-     - Caller is known but not allowed
-     - Return when authorization fails
+     - Server refuses access
+     - Return when authorization or another access policy denies the request;
+       successful authentication is not implied
    * - ``404 Not Found``
      - Resource does not exist
      - Return when the selected path or resource ID is unknown

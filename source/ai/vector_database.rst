@@ -13,15 +13,19 @@ Vector Database
 
 .. _ai-vector-database:
 
-What Is a Vector Database?
---------------------------
+.. _what-is-a-vector-database:
+
+Vector Databases
+----------------
 
 A vector database stores and manages vector embeddings.
 
 Instead of searching only by exact keywords, it compares vectors, finds
 similar meaning, and returns the closest matches.
 
-What Are Vectors?
+.. _what-are-vectors:
+
+Vector Embeddings
 -----------------
 
 Vectors are lists of numbers that represent meaning.

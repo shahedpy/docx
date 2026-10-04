@@ -14,8 +14,9 @@ applications.
 Install Docker
 --------------
 
-The following commands install Docker Engine on a Fedora, CentOS, or RHEL based
-system.
+The following commands use the CentOS repository and DNF 4 syntax. For Fedora,
+RHEL, or DNF 5 hosts, use the distribution-specific instructions in the
+`Docker Engine installation guide <https://docs.docker.com/engine/install/>`__.
 
 .. code-block:: bash
 
@@ -25,7 +26,8 @@ system.
     sudo systemctl enable --now docker
 
 If you want to run Docker without typing ``sudo`` every time, add your user to
-the ``docker`` group and log out and back in:
+the ``docker`` group and log out and back in. Membership grants root-level
+control of the host; use it only for trusted administrators:
 
 .. code-block:: bash
 
@@ -167,12 +169,17 @@ Example ``compose.yaml`` file:
         environment:
           POSTGRES_DB: appdb
           POSTGRES_USER: appuser
-          POSTGRES_PASSWORD: secret
+          POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
         volumes:
           - postgres_data:/var/lib/postgresql/data
 
     volumes:
       postgres_data:
+
+Set ``POSTGRES_PASSWORD`` in your local environment or an uncommitted Compose
+``.env`` file before starting this example. ``depends_on`` sets startup order;
+it does not wait for database readiness without a configured health condition.
+The application should retry initial connections with a bounded timeout.
 
 Start the stack:
 
