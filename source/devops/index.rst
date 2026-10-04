@@ -3,14 +3,15 @@ DevOps
 ======
 
 .. figure:: assets/devops.svg
-   :alt: An infinity loop joins development and operations through Plan, Code, Build, Test,
-         Release, Deploy, Operate, and Monitor. Matching illustrated callouts describe each stage.
-         Monitoring informs the next planning cycle.
+   :alt: Four illustrated stages move from Plan and Code through Build and Test,
+         Release and Deploy, then Operate and Monitor. Production feedback returns
+         to the next plan.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Operational feedback returns to planning so the next change improves speed and reliability.
+   A shared delivery loop carries changes into production and brings operational
+   feedback back to planning.
 
 DevOps combines development and operations practices to improve delivery speed,
 service reliability, and collaboration across the software lifecycle.
