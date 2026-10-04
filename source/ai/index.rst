@@ -27,6 +27,6 @@ external references separate from reusable engineering guidance.
     :caption: AI Topics
     
     ai_engineering_concepts
-    vector_database
     ollama
+    vector_database
     resources

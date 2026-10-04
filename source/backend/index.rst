@@ -22,15 +22,15 @@ Choose a path
 
 .. container:: start-here
 
-   * :doc:`Learn the request path <overview>`
+   * :doc:`Learn the request path <../networking/server_request_lifecycle>`
      Understand how frameworks,
      application logic, data stores, and infrastructure cooperate.
    * :doc:`Design an API <api>`
      Work with resources, methods, status codes,
      authentication, pagination, and errors.
-   * :doc:`Choose an architecture <architecture_patterns>`
-     Compare boundaries,
-     deployment units, failure handling, and consistency trade-offs.
+   * :doc:`Choose a framework <overview>`
+     Compare server runtimes,
+     data access, and framework responsibilities.
    * :doc:`Prepare a release <shipping_checklist>`
      Verify security, data,
      performance, observability, deployment, and rollback readiness.
@@ -43,17 +43,20 @@ problem, jump directly to the relevant guide.
 
 1. Build foundations with :doc:`programming concepts <../programming/index>`,
    :doc:`networking <../networking/index>`, and :doc:`Git <../git/index>`.
-2. Learn :doc:`SQL <../sql/index>`, :doc:`PostgreSQL <../postgres/index>`, and
-   how to :doc:`choose a database <database>` from query and consistency needs.
-3. Trace the :doc:`backend request path <overview>` and design a predictable
-   :doc:`API contract <api>`.
-4. Build with :doc:`Django <django/index>` or :doc:`FastAPI <../fastapi/index>`,
-   then apply :doc:`authentication and authorization <../authentication/index>`.
-5. Add :doc:`caching <caching>`, :doc:`event-driven work <event_driven_systems>`,
-   and :doc:`third-party integrations <third_party_api_examples>` only when the
-   system requires them.
-6. Validate the design with :doc:`system design concepts <system_design>` and
-   the :doc:`backend shipping checklist <shipping_checklist>` before deployment.
+2. Learn :doc:`SQL <../sql/index>` and :doc:`PostgreSQL <../postgres/index>`
+   before working through ORM-backed examples.
+3. Trace the :doc:`backend request path <overview>`, learn
+   :doc:`API fundamentals <api>`, and refine contracts with
+   :doc:`REST design patterns <rest_api_design_patterns>`.
+4. Understand :doc:`authentication and authorization <../authentication/index>`.
+   Build a working API with :doc:`Django <django/index>` or
+   :doc:`FastAPI <../fastapi/index>`.
+5. Add :doc:`third-party integrations <third_party_api_examples>` only when
+   the application needs them. Use the :doc:`shipping checklist <shipping_checklist>`
+   before deployment.
+6. After operating a working application, study :doc:`database choices <database>`,
+   :doc:`caching <caching>`, :doc:`event-driven work <event_driven_systems>`,
+   and :doc:`system design <../system_design/index>`.
 
 Browse backend guides
 ---------------------
@@ -62,10 +65,12 @@ Browse backend guides
    :maxdepth: 1
 
    overview
-   django/index
    api
-   third_party_api_examples
    rest_api_design_patterns
+   ../authentication/index
+   django/index
+   ../fastapi/index
+   third_party_api_examples
    shipping_checklist
 
 Related Guides

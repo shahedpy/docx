@@ -4,6 +4,26 @@ SQL
 Examples use MySQL-style SQL, including ``AUTO_INCREMENT`` and ``DATE_FORMAT``.
 Check dialect and version support before adapting them to PostgreSQL or SQLite.
 
+Relational model
+----------------
+
+A relational table stores rows (records) in named columns (fields).
+A schema defines the columns and their data types. Keys identify rows
+and connect related tables; queries read or change the stored data.
+Learn the common types below before creating tables and constraints.
+
+Common Data Types
+-----------------
+
+- ``INT`` stores whole numbers.
+- ``DECIMAL(p, s)`` stores exact decimal values, such as money.
+- ``VARCHAR(n)`` stores variable-length text up to ``n`` characters.
+- ``CHAR(n)`` stores fixed-length text.
+- ``DATE`` stores a calendar date.
+- ``DATETIME`` stores date and time.
+- ``BOOLEAN`` stores true/false values, often represented internally as
+  database-specific numeric or boolean types.
+
 .. _sql-keys:
 
 Keys
@@ -85,18 +105,6 @@ Create a table:
      created_at datetime NOT NULL,
      PRIMARY KEY (id)
    );
-
-Common Data Types
------------------
-
-- ``INT`` stores whole numbers.
-- ``DECIMAL(p, s)`` stores exact decimal values, such as money.
-- ``VARCHAR(n)`` stores variable-length text up to ``n`` characters.
-- ``CHAR(n)`` stores fixed-length text.
-- ``DATE`` stores a calendar date.
-- ``DATETIME`` stores date and time.
-- ``BOOLEAN`` stores true/false values, often represented internally as
-  database-specific numeric or boolean types.
 
 CRUD Operations
 ---------------

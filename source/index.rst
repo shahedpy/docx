@@ -4,39 +4,37 @@ Table of Contents
 .. include:: _includes/table-of-contents.inc
 
 .. toctree::
-   :caption: Learn
+   :caption: Fundamentals
    :maxdepth: 1
    :hidden:
 
    programming/index
-   software_engineering/index
+   git/index
    dsa/index
-   networking/index
+   software_engineering/index
 
 .. toctree::
-   :caption: Design systems
+   :caption: Web and network basics
    :maxdepth: 1
    :hidden:
 
-   system_design/index
+   networking/index
+   frontend/index
+
+.. toctree::
+   :caption: Data foundations
+   :maxdepth: 1
+   :hidden:
+
+   sql/index
+   postgres/index
 
 .. toctree::
    :caption: Build applications
    :maxdepth: 1
    :hidden:
 
-   frontend/index
    backend/index
-   fastapi/index
-   authentication/index
-
-.. toctree::
-   :caption: Work with data
-   :maxdepth: 1
-   :hidden:
-
-   sql/index
-   postgres/index
 
 .. toctree::
    :caption: Deploy and operate
@@ -46,7 +44,14 @@ Table of Contents
    devops/index
 
 .. toctree::
-   :caption: Build with AI
+   :caption: Scale and design systems
+   :maxdepth: 1
+   :hidden:
+
+   system_design/index
+
+.. toctree::
+   :caption: Advanced applications
    :maxdepth: 1
    :hidden:
 
@@ -60,11 +65,10 @@ Table of Contents
    ideas/index
 
 .. toctree::
-   :caption: Workflows and resources
+   :caption: Tools and resources
    :maxdepth: 1
    :hidden:
 
-   git/index
    tools/index
    resources/index
 

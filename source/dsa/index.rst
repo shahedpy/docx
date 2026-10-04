@@ -30,12 +30,17 @@ used to search, transform, and reason about that information.
 Study Order
 -----------
 
-1. Analyze time and space complexity with Big O notation.
-2. Learn arrays, strings, linked lists, stacks, and queues.
-3. Practice hash tables, sets, trees, heaps, and graphs.
-4. Implement searching, sorting, traversal, and recursion.
-5. Study problem-solving patterns such as two pointers, sliding windows,
-   divide and conquer, greedy algorithms, and dynamic programming.
+1. Read the :ref:`complexity reference <dsa-complexity-reference>` below so
+   you can compare time and space costs.
+2. Learn arrays, strings, linked lists, stacks, queues, hash tables, trees,
+   heaps, and graphs in :doc:`data_structures`.
+3. Practice :doc:`linear and binary search <searching>`, then
+   :doc:`sorting <sorting>` and its stability and space trade-offs.
+4. Study :doc:`graph_algorithms` for traversal before heuristic search and
+   minimum spanning trees.
+
+Recursion, two pointers, sliding windows, divide and conquer, and dynamic
+programming are useful next topics, but do not yet have dedicated guides here.
 
 Practice Workflow
 -----------------
@@ -54,6 +59,8 @@ Related Topics
 - :doc:`Programming Fundamentals <../programming/fundamentals>`
 - :doc:`Python <../programming/python>`
 - :doc:`Engineering Concepts <../programming/engineering_concepts>`
+
+.. _dsa-complexity-reference:
 
 Complexity Reference
 --------------------

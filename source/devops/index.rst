@@ -26,36 +26,35 @@ Learning Roadmap
 
 Use this sequence for a practical DevOps learning path:
 
-1. Linux commands, filesystem layout, permissions, processes, and networking
-   basics.
-2. Shell scripting for repeatable local and server automation.
-3. Git and GitHub for collaboration, branching, pull requests, and release
-   history.
-4. CI/CD with tools such as GitHub Actions, GitLab CI, or Jenkins.
-5. Docker for packaging applications and their runtime dependencies.
-6. Kubernetes for orchestration, scaling, service discovery, and rollout
-   control.
-7. Configuration management with tools such as Ansible.
-8. Infrastructure as code with Terraform or a cloud-native equivalent.
-9. Cloud fundamentals across compute, storage, networking, IAM, and managed
-   databases.
-10. Python or another scripting language for custom automation and operational
-    tooling.
-11. Observability with logs, metrics, traces, dashboards, and alerts.
+1. Start with :doc:`Git <../git/index>` and
+   :doc:`networking <../networking/index>`, then learn Linux files,
+   permissions, processes, and services in :doc:`linux/index`.
+2. Use :doc:`development_workflow` to connect version control, CI/CD, and
+   repeatable releases. Add shell or Python automation when a task repeats.
+3. Package an application with :doc:`docker` and learn reverse proxy setup
+   with :doc:`nginx`.
+4. Apply those concepts in the :doc:`ubuntu` or :doc:`centos` server
+   preparation guide, then learn :doc:`aws/index` for cloud infrastructure.
+5. Verify deployments with :doc:`server_health_checks` and work through
+   targeted troubleshooting and backup guides as needed.
+
+Kubernetes, infrastructure as code, and deeper observability are useful next
+topics after the deployment and health-check basics; this section currently
+covers them as concepts rather than complete tutorials.
 
 .. toctree::
     :maxdepth: 2
     :caption: DevOps Topics
 
     linux/index
+    development_workflow
+    docker
     nginx
-    troubleshoot-nginx-public-ip-firewall
-    centos
     ubuntu
+    centos
     aws/index
     server_health_checks
-    docker
-    development_workflow
-    github
+    troubleshoot-nginx-public-ip-firewall
     sftp
+    github
     tools

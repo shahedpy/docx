@@ -13,12 +13,11 @@ Programming Fundamentals
 
 .. toctree::
    :maxdepth: 2
-   :caption: Programming Languages
+   :caption: Programming Topics
 
    fundamentals
    structured_programming
    object_oriented_programming
    python
    build_real_projects
-   engineering_concepts
    code_quality_warning_signs

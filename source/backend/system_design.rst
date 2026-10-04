@@ -43,6 +43,25 @@ Useful system designs balance several goals:
 - **Efficiency** — use compute, storage, network, and operational resources
   responsibly.
 
+Requirements and Capacity Estimates
+-----------------------------------
+
+Before selecting infrastructure, record the main operations, data ownership,
+expected traffic, latency target, availability target, retention, and recovery
+needs. Separate hard requirements from estimates that need measurement.
+
+For a planning example, 1 million requests per day average about 11.6 requests
+per second. A measured peak can be much higher; record an explicit peak factor
+instead of provisioning only for the average. Estimate storage from records
+per day × average record size × retention, then account for indexes, replicas,
+backups, and headroom. These calculations guide load tests, not guaranteed
+server capacity.
+
+Define a latency budget across the network, proxy, application, and data calls.
+Track percentiles such as p95 and p99 rather than relying only on the mean.
+State whether the target covers successful requests, all requests, or a specific
+operation.
+
 .. _system-design-horizontal-scaling:
 
 Horizontal Scaling
@@ -127,25 +146,6 @@ Common strategies:
 - Leaky buckets.
 
 Return ``429 Too Many Requests`` when a caller exceeds the allowed limit.
-
-Requirements and Capacity Estimates
------------------------------------
-
-Before selecting infrastructure, record the main operations, data ownership,
-expected traffic, latency target, availability target, retention, and recovery
-needs. Separate hard requirements from estimates that need measurement.
-
-For a planning example, 1 million requests per day average about 11.6 requests
-per second. A measured peak can be much higher; record an explicit peak factor
-instead of provisioning only for the average. Estimate storage from records
-per day × average record size × retention, then account for indexes, replicas,
-backups, and headroom. These calculations guide load tests, not guaranteed
-server capacity.
-
-Define a latency budget across the network, proxy, application, and data calls.
-Track percentiles such as p95 and p99 rather than relying only on the mean.
-State whether the target covers successful requests, all requests, or a specific
-operation.
 
 Consistency and Failure Boundaries
 -----------------------------------

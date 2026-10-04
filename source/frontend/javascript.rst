@@ -1,22 +1,6 @@
 JavaScript
 ==========
 
-Select2
---------
-
-Load jQuery and Select2 before this snippet. Hide the search box in a single
-select when fewer than five options are available:
-
-.. code-block:: javascript
-
-   $("#id_payment_status").select2({
-       placeholder: "Payment Status",
-       minimumResultsForSearch: 5,
-   });
-
-Use ``Infinity`` to hide search regardless of the option count. See the
-`Select2 search documentation <https://select2.org/searching>`__.
-
 Runtime Fundamentals
 --------------------
 
@@ -75,6 +59,22 @@ Attach behavior to an existing element and insert untrusted text with
 
 For network requests, storage, and permission-controlled browser capabilities,
 see :doc:`web_api`.
+
+Select2
+--------
+
+Load jQuery and Select2 before this snippet. Hide the search box in a single
+select when fewer than five options are available:
+
+.. code-block:: javascript
+
+   $("#id_payment_status").select2({
+       placeholder: "Payment Status",
+       minimumResultsForSearch: 5,
+   });
+
+Use ``Infinity`` to hide search regardless of the option count. See the
+`Select2 search documentation <https://select2.org/searching>`__.
 
 References
 ----------

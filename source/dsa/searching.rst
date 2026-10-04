@@ -60,45 +60,9 @@ version returns any matching index, not necessarily the first one.
 Greedy Best-First Search
 ------------------------
 
-For a graph with a goal, greedy best-first search explores the frontier
-vertex with the smallest heuristic estimate ``h(vertex)`` of remaining cost.
-A min-heap orders the frontier. The heuristic guides the search but does not
-guarantee a shortest path, even when edge weights are available. Use
-breadth-first search for shortest paths in an unweighted graph, or a suitable
-cost-aware algorithm for weighted shortest paths.
-
-This example returns a path if it reaches the goal. It marks vertices when
-they are removed from the heap, so a vertex is expanded at most once:
-
-.. code-block:: python
-
-   from heapq import heappop, heappush
-
-   def greedy_best_first(graph, start, goal, heuristic):
-       frontier = [(heuristic[start], start, [start])]
-       visited = set()
-       while frontier:
-           _, vertex, path = heappop(frontier)
-           if vertex in visited:
-               continue
-           if vertex == goal:
-               return path
-           visited.add(vertex)
-           for neighbor in graph.get(vertex, ()):
-               if neighbor not in visited:
-                   heappush(frontier, (heuristic[neighbor], neighbor,
-                                       path + [neighbor]))
-       return None
-
-   graph = {"A": ["B", "C"], "B": ["E"], "C": ["D"], "D": ["E"]}
-   estimate = {"A": 3, "B": 1, "C": 2, "D": 1, "E": 0}
-   assert greedy_best_first(graph, "A", "E", estimate) == ["A", "B", "E"]
-
-Every reachable vertex needs a heuristic value. On finite graphs the visited
-set prevents cycles; duplicate frontier entries may still consume memory.
-Without graph-specific assumptions, exploration can reach O(V + E) vertices
-and the heap can cost O(log E) per push or pop. Path copying in this teaching
-example also adds work and memory; store parent pointers for larger graphs.
+Greedy best-first search uses a graph, a priority queue, and a
+heuristic. Study graph representation and traversal first, then see
+:ref:`the worked graph search example <graph-greedy-best-first-search>`.
 
 See :doc:`Graph Algorithms <graph_algorithms>` for breadth-first and
 depth-first traversal.

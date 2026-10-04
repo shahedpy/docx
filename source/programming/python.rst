@@ -3,6 +3,272 @@ Python
 
 This page collects practical Python language and project-organization notes.
 
+Small Language Examples
+-----------------------
+
+Python Developer Learning Path
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Use this order when building Python skill from fundamentals toward practical
+application work:
+
+1. Set up Python, a virtual environment, ``pip``, and an editor.
+2. Learn variables, built-in data types, operators, input, and output.
+3. Practice conditionals, loops, boolean logic, and small command-line
+   programs.
+4. Work with lists, tuples, sets, dictionaries, strings, slicing, and
+   comprehensions.
+5. Write functions with clear parameters, return values, and small testable
+   responsibilities.
+6. Learn classes, objects, inheritance, encapsulation, and common special
+   methods.
+7. Read and write ``.txt``, ``.csv``, and ``.json`` files with context
+   managers.
+8. Handle exceptions deliberately and add logging where failures need to be
+   diagnosed later.
+9. Use Git, branches, pull requests, and readable ``README`` files for project
+   collaboration.
+10. Build a small API, automation script, scraper, or dashboard, then add tests
+    and deployment notes.
+
+Functions
+~~~~~~~~~
+
+A function is a reusable block of code that performs one focused task. Good
+functions make programs easier to read, test, and reuse.
+
+.. code-block:: python
+
+   def calculate_total(price: float, quantity: int, tax_rate: float = 0.0) -> float:
+       subtotal = price * quantity
+       return subtotal + (subtotal * tax_rate)
+
+   total = calculate_total(25.0, 2, tax_rate=0.08)
+   print(total)
+
+Prefer function names that describe the result or action. Keep side effects,
+such as file writes or network calls, obvious from the name or surrounding
+code.
+
+Common function patterns:
+
+- Use positional arguments for required values.
+- Use keyword arguments for optional values that need clarity.
+- Return data instead of printing when another part of the program needs the
+  result.
+- Keep the function small enough that its input, output, and failure cases are
+  easy to see.
+
+Arbitrary Arguments (``*args`` and ``**kwargs``)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Python allows functions to accept an arbitrary number of arguments using ``*args`` and ``**kwargs``.
+
+- ``*args`` allows a function to accept any number of positional arguments. The arguments are stored as a tuple.
+- ``**kwargs`` allows a function to accept any number of keyword arguments. The arguments are stored as a dictionary.
+
+.. code-block:: python
+
+   def add(*args):
+       # args is a tuple, e.g. (10, 20, 30, 40)
+       return sum(args)
+
+   def student(**kwargs):
+       # kwargs is a dict, e.g. {'name': 'Kiran', 'age': 21}
+       for key, value in kwargs.items():
+           print(f"{key}: {value}")
+
+You can use both in the same function. When used together, ``*args`` must come before ``**kwargs``.
+
+.. code-block:: python
+
+   def demo(*args, **kwargs):
+       print("Positional arguments:", args)
+       print("Keyword arguments:", kwargs)
+
+   demo(10, 20, name="Kiran", city="Chennai")
+
+Classes
+~~~~~~~
+
+A class defines a reusable blueprint for objects that combine related data and
+behavior.
+
+.. code-block:: python
+
+   class BankAccount:
+       def __init__(self, owner: str, balance: float = 0.0) -> None:
+           self.owner = owner
+           self.balance = balance
+
+       def deposit(self, amount: float) -> None:
+           if amount <= 0:
+               raise ValueError("Deposit amount must be positive")
+           self.balance += amount
+
+       def withdraw(self, amount: float) -> None:
+           if amount <= 0:
+               raise ValueError("Withdrawal amount must be positive")
+           if amount > self.balance:
+               raise ValueError("Insufficient balance")
+           self.balance -= amount
+
+   account = BankAccount("Asha", 100.0)
+   account.deposit(50.0)
+   account.withdraw(25.0)
+   print(account.balance)
+
+Use classes when state and behavior naturally belong together. For simple data
+containers, consider ``dataclasses.dataclass`` before writing boilerplate
+methods manually.
+
+Swap Values without a Temporary Variable
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+   a = 10
+   b = 20
+
+   a, b = b, a
+
+Python Language Quick Reference
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Mutable and Immutable Objects
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Mutable objects can change in place. Lists, dictionaries, sets, and most class
+instances are mutable. Immutable objects cannot change after creation;
+integers, floats, booleans, strings, bytes, frozensets, and tuples are common
+examples.
+
+.. code-block:: python
+
+   names = ["Asha", "Rafi"]
+   names.append("Mina")          # Changes the existing list.
+
+   greeting = "hello"
+   greeting = greeting.upper()  # Binds a new string to the name.
+
+A tuple is immutable, but it may contain a mutable object. Set elements and
+dictionary keys must be hashable, which normally excludes mutable containers
+such as lists and sets.
+
+Assignment, Equality, and Identity
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+``=`` binds a name to an object. ``==`` compares values, while ``is`` compares
+object identity.
+
+.. code-block:: python
+
+   first = [1, 2]
+   second = [1, 2]
+   alias = first
+
+   assert first == second
+   assert first is not second
+   assert alias is first
+
+.. figure:: assets/python-object-identity.svg
+   :alt: first and alias both reference the same list object. second references a distinct list with
+         equal values. first == second is true, first is second is false, and alias is first is
+         true. Mutating the shared object is visible through both first and alias.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Assignment binds names to objects; it does not copy the object.
+
+Use ``is None`` and ``is not None`` for ``None`` checks. Do not use ``is`` to
+compare strings, numbers, or other values merely because a small example seems
+to work; interpreter caching is an implementation detail.
+
+Slicing
+^^^^^^^
+
+The form ``sequence[start:stop:step]`` includes ``start`` and excludes
+``stop``. Omitted bounds use the beginning or end of the sequence.
+
+.. code-block:: python
+
+   values = [0, 1, 2, 3, 4]
+
+   assert values[1:4] == [1, 2, 3]
+   assert values[:2] == [0, 1]
+   assert values[::2] == [0, 2, 4]
+   assert values[::-1] == [4, 3, 2, 1, 0]
+
+Iterables, Iterators, and Generators
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+An iterable can create an iterator. An iterator returns one value at a time
+through ``__next__()`` and raises ``StopIteration`` when exhausted. A generator
+is an iterator produced by a function containing ``yield`` or by a generator
+expression.
+
+.. code-block:: python
+
+   def countdown(start: int):
+       while start > 0:
+           yield start
+           start -= 1
+
+   numbers = countdown(3)
+   assert iter(numbers) is numbers
+   assert next(numbers) == 3
+
+Generators evaluate lazily, which is useful for streams and large inputs, but
+they are normally consumed only once.
+
+Small Functions and Lambdas
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+A ``lambda`` creates a single-expression anonymous function. Use it for short
+callbacks; use ``def`` when the behavior needs a name, annotations,
+documentation, or multiple statements.
+
+.. code-block:: python
+
+   products = [
+       {"name": "Mouse", "price": 25},
+       {"name": "Keyboard", "price": 50},
+   ]
+
+   products.sort(key=lambda product: product["price"])
+
+Object-Oriented Terms
+^^^^^^^^^^^^^^^^^^^^^
+
+- **Encapsulation** keeps related state and behavior behind a clear interface.
+  A leading underscore marks a non-public name by convention; it is not a
+  security boundary.
+- **Inheritance** lets a subclass reuse or specialize behavior from a base
+  class. Prefer composition when the relationship is not truly "is a".
+- **Polymorphism** allows different objects to support the same operation.
+  Python often uses duck typing: callers depend on supported behavior rather
+  than a specific class hierarchy.
+- **Dynamic typing** means a name is not restricted to one declared runtime
+  type. Type hints improve tooling and review but are not enforced by the
+  interpreter by default.
+
+Packages, Style, and Memory
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- ``python -m pip install PACKAGE_NAME`` installs a package into the active
+  interpreter environment. Prefer a virtual environment and record project
+  dependencies.
+- PEP 8 is the standard Python style guide. Automated formatters and linters
+  can enforce a consistent project policy.
+- Python manages object lifetime automatically. CPython primarily uses
+  reference counting and also detects reference cycles; other Python
+  implementations may use different garbage-collection strategies.
+- CPython commonly compiles source to bytecode executed by its virtual
+  machine. Performance differences from languages such as C depend on the
+  implementation, workload, libraries, and runtime behavior, not a simple
+  "compiled versus interpreted" label.
+
 Modules and Packages
 --------------------
 
@@ -169,272 +435,6 @@ References
   <https://docs.python.org/3/tutorial/modules.html>`__
 - `Python language reference: The import system
   <https://docs.python.org/3/reference/import.html>`__
-
-Small Language Examples
------------------------
-
-Python Developer Learning Path
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Use this order when building Python skill from fundamentals toward practical
-application work:
-
-1. Set up Python, a virtual environment, ``pip``, and an editor.
-2. Learn variables, built-in data types, operators, input, and output.
-3. Practice conditionals, loops, boolean logic, and small command-line
-   programs.
-4. Work with lists, tuples, sets, dictionaries, strings, slicing, and
-   comprehensions.
-5. Write functions with clear parameters, return values, and small testable
-   responsibilities.
-6. Learn classes, objects, inheritance, encapsulation, and common special
-   methods.
-7. Read and write ``.txt``, ``.csv``, and ``.json`` files with context
-   managers.
-8. Handle exceptions deliberately and add logging where failures need to be
-   diagnosed later.
-9. Use Git, branches, pull requests, and readable ``README`` files for project
-   collaboration.
-10. Build a small API, automation script, scraper, or dashboard, then add tests
-    and deployment notes.
-
-Python Language Quick Reference
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Mutable and Immutable Objects
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Mutable objects can change in place. Lists, dictionaries, sets, and most class
-instances are mutable. Immutable objects cannot change after creation;
-integers, floats, booleans, strings, bytes, frozensets, and tuples are common
-examples.
-
-.. code-block:: python
-
-   names = ["Asha", "Rafi"]
-   names.append("Mina")          # Changes the existing list.
-
-   greeting = "hello"
-   greeting = greeting.upper()  # Binds a new string to the name.
-
-A tuple is immutable, but it may contain a mutable object. Set elements and
-dictionary keys must be hashable, which normally excludes mutable containers
-such as lists and sets.
-
-Assignment, Equality, and Identity
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-``=`` binds a name to an object. ``==`` compares values, while ``is`` compares
-object identity.
-
-.. code-block:: python
-
-   first = [1, 2]
-   second = [1, 2]
-   alias = first
-
-   assert first == second
-   assert first is not second
-   assert alias is first
-
-.. figure:: assets/python-object-identity.svg
-   :alt: first and alias both reference the same list object. second references a distinct list with
-         equal values. first == second is true, first is second is false, and alias is first is
-         true. Mutating the shared object is visible through both first and alias.
-   :align: center
-   :width: 100%
-   :class: topic-infographic
-
-   Assignment binds names to objects; it does not copy the object.
-
-Use ``is None`` and ``is not None`` for ``None`` checks. Do not use ``is`` to
-compare strings, numbers, or other values merely because a small example seems
-to work; interpreter caching is an implementation detail.
-
-Slicing
-^^^^^^^
-
-The form ``sequence[start:stop:step]`` includes ``start`` and excludes
-``stop``. Omitted bounds use the beginning or end of the sequence.
-
-.. code-block:: python
-
-   values = [0, 1, 2, 3, 4]
-
-   assert values[1:4] == [1, 2, 3]
-   assert values[:2] == [0, 1]
-   assert values[::2] == [0, 2, 4]
-   assert values[::-1] == [4, 3, 2, 1, 0]
-
-Iterables, Iterators, and Generators
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-An iterable can create an iterator. An iterator returns one value at a time
-through ``__next__()`` and raises ``StopIteration`` when exhausted. A generator
-is an iterator produced by a function containing ``yield`` or by a generator
-expression.
-
-.. code-block:: python
-
-   def countdown(start: int):
-       while start > 0:
-           yield start
-           start -= 1
-
-   numbers = countdown(3)
-   assert iter(numbers) is numbers
-   assert next(numbers) == 3
-
-Generators evaluate lazily, which is useful for streams and large inputs, but
-they are normally consumed only once.
-
-Small Functions and Lambdas
-^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-A ``lambda`` creates a single-expression anonymous function. Use it for short
-callbacks; use ``def`` when the behavior needs a name, annotations,
-documentation, or multiple statements.
-
-.. code-block:: python
-
-   products = [
-       {"name": "Mouse", "price": 25},
-       {"name": "Keyboard", "price": 50},
-   ]
-
-   products.sort(key=lambda product: product["price"])
-
-Object-Oriented Terms
-^^^^^^^^^^^^^^^^^^^^^
-
-- **Encapsulation** keeps related state and behavior behind a clear interface.
-  A leading underscore marks a non-public name by convention; it is not a
-  security boundary.
-- **Inheritance** lets a subclass reuse or specialize behavior from a base
-  class. Prefer composition when the relationship is not truly "is a".
-- **Polymorphism** allows different objects to support the same operation.
-  Python often uses duck typing: callers depend on supported behavior rather
-  than a specific class hierarchy.
-- **Dynamic typing** means a name is not restricted to one declared runtime
-  type. Type hints improve tooling and review but are not enforced by the
-  interpreter by default.
-
-Packages, Style, and Memory
-^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-- ``python -m pip install PACKAGE_NAME`` installs a package into the active
-  interpreter environment. Prefer a virtual environment and record project
-  dependencies.
-- PEP 8 is the standard Python style guide. Automated formatters and linters
-  can enforce a consistent project policy.
-- Python manages object lifetime automatically. CPython primarily uses
-  reference counting and also detects reference cycles; other Python
-  implementations may use different garbage-collection strategies.
-- CPython commonly compiles source to bytecode executed by its virtual
-  machine. Performance differences from languages such as C depend on the
-  implementation, workload, libraries, and runtime behavior, not a simple
-  "compiled versus interpreted" label.
-
-Functions
-~~~~~~~~~
-
-A function is a reusable block of code that performs one focused task. Good
-functions make programs easier to read, test, and reuse.
-
-.. code-block:: python
-
-   def calculate_total(price: float, quantity: int, tax_rate: float = 0.0) -> float:
-       subtotal = price * quantity
-       return subtotal + (subtotal * tax_rate)
-
-   total = calculate_total(25.0, 2, tax_rate=0.08)
-   print(total)
-
-Prefer function names that describe the result or action. Keep side effects,
-such as file writes or network calls, obvious from the name or surrounding
-code.
-
-Common function patterns:
-
-- Use positional arguments for required values.
-- Use keyword arguments for optional values that need clarity.
-- Return data instead of printing when another part of the program needs the
-  result.
-- Keep the function small enough that its input, output, and failure cases are
-  easy to see.
-
-Arbitrary Arguments (``*args`` and ``**kwargs``)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Python allows functions to accept an arbitrary number of arguments using ``*args`` and ``**kwargs``.
-
-- ``*args`` allows a function to accept any number of positional arguments. The arguments are stored as a tuple.
-- ``**kwargs`` allows a function to accept any number of keyword arguments. The arguments are stored as a dictionary.
-
-.. code-block:: python
-
-   def add(*args):
-       # args is a tuple, e.g. (10, 20, 30, 40)
-       return sum(args)
-
-   def student(**kwargs):
-       # kwargs is a dict, e.g. {'name': 'Kiran', 'age': 21}
-       for key, value in kwargs.items():
-           print(f"{key}: {value}")
-
-You can use both in the same function. When used together, ``*args`` must come before ``**kwargs``.
-
-.. code-block:: python
-
-   def demo(*args, **kwargs):
-       print("Positional arguments:", args)
-       print("Keyword arguments:", kwargs)
-
-   demo(10, 20, name="Kiran", city="Chennai")
-
-Classes
-~~~~~~~
-
-A class defines a reusable blueprint for objects that combine related data and
-behavior.
-
-.. code-block:: python
-
-   class BankAccount:
-       def __init__(self, owner: str, balance: float = 0.0) -> None:
-           self.owner = owner
-           self.balance = balance
-
-       def deposit(self, amount: float) -> None:
-           if amount <= 0:
-               raise ValueError("Deposit amount must be positive")
-           self.balance += amount
-
-       def withdraw(self, amount: float) -> None:
-           if amount <= 0:
-               raise ValueError("Withdrawal amount must be positive")
-           if amount > self.balance:
-               raise ValueError("Insufficient balance")
-           self.balance -= amount
-
-   account = BankAccount("Asha", 100.0)
-   account.deposit(50.0)
-   account.withdraw(25.0)
-   print(account.balance)
-
-Use classes when state and behavior naturally belong together. For simple data
-containers, consider ``dataclasses.dataclass`` before writing boilerplate
-methods manually.
-
-Swap Values without a Temporary Variable
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. code-block:: python
-
-   a = 10
-   b = 20
-
-   a, b = b, a
 
 Language References
 -------------------

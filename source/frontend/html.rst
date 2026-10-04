@@ -12,6 +12,37 @@ HTML
 
    Document structure is a hierarchy; semantic regions live inside body.
 
+Start with a document
+---------------------
+
+An HTML document has a head for metadata and a body for content. Use semantic
+elements to describe the role of each region instead of choosing elements
+only for their default appearance:
+
+.. code-block:: html
+
+   <!doctype html>
+   <html lang="en">
+     <head>
+       <meta charset="utf-8">
+       <title>Orders</title>
+     </head>
+     <body>
+       <header><h1>Orders</h1></header>
+       <main>
+         <p>Review recent orders.</p>
+         <a href="/orders/new">Create an order</a>
+       </main>
+     </body>
+   </html>
+
+The ``lang`` attribute identifies the document language. The link's ``href``
+identifies its destination. Use a real ``button`` for an action and a labeled
+form control for input. After the structure is clear, continue with
+:doc:`CSS <css>` for presentation and :doc:`JavaScript <javascript>` for
+behavior. The element lists below are a reference rather than a required
+memorization sequence.
+
 Document Structure
 -------------------
 

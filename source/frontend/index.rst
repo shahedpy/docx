@@ -15,19 +15,22 @@ Frontend Development
 Frontend development covers user interface implementation, client-side architecture,
 and modern framework ecosystems.
 
-This section introduces foundational web technologies and widely used frontend
-frameworks, with emphasis on maintainable patterns and best practices.
+Start with HTML, CSS, JavaScript, and browser APIs. Then study interface
+principles and components before choosing a framework. Flutter is a separate
+cross-platform application path that benefits from the same interface
+principles.
 
 .. toctree::
    :maxdepth: 2
    :caption: Frontend Topics
 
    html
+   css
    javascript
+   web_api
    ui_ux_principles
    components
-   web_api
-   angular
    react
+   angular
    flutter
    resources

@@ -14,73 +14,6 @@ Linux Command Reference
 
    Identity and permissions govern files, processes, and service administration.
 
-User and Group Management
--------------------------
-
-To create a new user:
-
-.. code-block:: bash
-
-	sudo useradd -m username
-
-To create a new group:
-
-.. code-block:: bash
-
-	sudo groupadd groupname
-
-To add a user to a group:
-
-.. code-block:: bash
-
-	sudo usermod -aG groupname username
-
-To create a new user with a specific home directory and shell:
-
-.. code-block:: bash
-
-	sudo useradd -m -d /backup/username -s /bin/bash username
-
-To set a password for the new user:
-
-.. code-block:: bash
-
-	sudo passwd username
-
-To lock password authentication for a user (SSH keys may still work):
-
-.. code-block:: bash
-
-	sudo passwd -l username
-
-To unlock a user account:
-
-.. code-block:: bash
-
-	sudo passwd -u username
-
-To delete a user account:
-
-.. warning::
-
-    Confirm the username before continuing. Removing an account can prevent
-    access to files and services that still depend on its numeric user ID.
-
-.. code-block:: bash
-
-    sudo userdel username
-
-To remove a user's mail spool (if it exists):
-
-.. warning::
-
-    This permanently deletes the selected user's local mail spool.
-
-.. code-block:: bash
-
-    sudo rm /var/mail/username
-
-
 Common Linux Commands
 ---------------------
 
@@ -164,6 +97,73 @@ Overwrite a file before removing it:
 .. code-block:: bash
 
     shred -u filename
+
+User and Group Management
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+To create a new user:
+
+.. code-block:: bash
+
+	sudo useradd -m username
+
+To create a new group:
+
+.. code-block:: bash
+
+	sudo groupadd groupname
+
+To add a user to a group:
+
+.. code-block:: bash
+
+	sudo usermod -aG groupname username
+
+To create a new user with a specific home directory and shell:
+
+.. code-block:: bash
+
+	sudo useradd -m -d /backup/username -s /bin/bash username
+
+To set a password for the new user:
+
+.. code-block:: bash
+
+	sudo passwd username
+
+To lock password authentication for a user (SSH keys may still work):
+
+.. code-block:: bash
+
+	sudo passwd -l username
+
+To unlock a user account:
+
+.. code-block:: bash
+
+	sudo passwd -u username
+
+To delete a user account:
+
+.. warning::
+
+    Confirm the username before continuing. Removing an account can prevent
+    access to files and services that still depend on its numeric user ID.
+
+.. code-block:: bash
+
+    sudo userdel username
+
+To remove a user's mail spool (if it exists):
+
+.. warning::
+
+    This permanently deletes the selected user's local mail spool.
+
+.. code-block:: bash
+
+    sudo rm /var/mail/username
+
 
 Permissions and Ownership
 ~~~~~~~~~~~~~~~~~~~~~~~~~

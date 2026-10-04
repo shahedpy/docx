@@ -12,9 +12,10 @@ Networking Fundamentals
 
    Each network layer adds its own addressing or delivery information.
 
-This section explains how web requests move from browser to server and back,
-from URL parsing and DNS to transport protocols, HTTP, backend processing,
-and global delivery through CDNs.
+This section explains how web requests move from browser to server and back.
+Begin with URLs, addressing, and transport, then learn DNS, HTTP, and the
+server request lifecycle. Load balancing, CDNs, and router administration
+build on that path.
 
 .. toctree::
    :maxdepth: 2
@@ -22,12 +23,12 @@ and global delivery through CDNs.
 
    how_the_internet_works
    url
-   dns
-   tcp_ip
-   http
-   load_balancing
-   quick_reference
-   mikrotik
-   server_request_lifecycle
-   cdn
    ip
+   tcp_ip
+   dns
+   http
+   server_request_lifecycle
+   load_balancing
+   cdn
+   mikrotik
+   quick_reference

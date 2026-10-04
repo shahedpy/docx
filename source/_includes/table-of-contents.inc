@@ -1,107 +1,70 @@
-Use this page as the stable map of DOCX. Choose the outcome you need first;
-each linked section then exposes its complete set of focused guides.
+DOCX is a guided route from basic programming through building and operating
+applications to system design. Follow the stages in order for a first pass;
+use the section links when you need a focused reference.
 
-Start by outcome
-----------------
+Recommended learning path
+-------------------------
+
+1. **Learn to write and change code.** Start with :doc:`Programming
+   <programming/index>`, then :doc:`Git <git/index>`. Study
+   :doc:`data structures and algorithms <dsa/index>` and
+   :doc:`software engineering <software_engineering/index>` as you build
+   small programs.
+2. **Understand a web request.** Follow :doc:`Networking <networking/index>`
+   from URLs and addressing through DNS, HTTP, and the server request path.
+3. **Build in the browser.** Learn :doc:`HTML <frontend/html>`,
+   :doc:`CSS <frontend/css>`, :doc:`JavaScript <frontend/javascript>`, and
+   :doc:`browser APIs <frontend/web_api>` before choosing a framework in
+   :doc:`Frontend development <frontend/index>`.
+4. **Model and query data.** Learn :doc:`SQL <sql/index>` before working
+   through :doc:`PostgreSQL <postgres/index>` operations and ORM examples.
+5. **Build an application.** Trace the :doc:`backend request path
+   <backend/overview>`, learn :doc:`API fundamentals <backend/api>` and
+   :doc:`authentication <authentication/index>`, then build with
+   :doc:`Django <backend/django/index>` or :doc:`FastAPI <fastapi/index>`.
+6. **Deploy and observe it.** Follow :doc:`DevOps <devops/index>` from Linux
+   and delivery workflows through containers, reverse proxies, deployment,
+   and health checks.
+7. **Design for growth and failure.** Study :doc:`System Design
+   <system_design/index>` after seeing a working application and its
+   operational constraints. Compare data choices, caching, asynchronous
+   work, and architecture patterns.
+8. **Explore advanced applications.** Apply those foundations to
+   :doc:`AI engineering <ai/index>`.
+
+Use :doc:`project ideas <ideas/index>` throughout the path to practice a
+complete workflow at a suitable difficulty level.
+
+Browse by goal
+--------------
 
 .. container:: start-here
 
-   * :doc:`Understand core concepts <programming/index>`
-     Programming models,
-     Python, software development methods, data structures, algorithms,
-     networking, and engineering vocabulary.
    * :doc:`Build a web application <backend/index>`
-     Frontend, backend, APIs,
-     authentication, Django, and FastAPI guidance.
-   * :doc:`Design a scalable system <system_design/index>`
-     Architecture, data choices,
-     caching, asynchronous processing, and system design practice.
+     Frontend, backend, APIs, authentication, Django, and FastAPI.
    * :doc:`Design and query data <sql/index>`
-     Relational concepts, SQL,
-     PostgreSQL operations, and geospatial data.
+     Relational concepts, SQL, PostgreSQL operations, and geospatial data.
    * :doc:`Operate a production system <devops/index>`
-     Linux, containers,
-     Nginx, AWS, deployment workflows, and operational troubleshooting.
+     Linux, containers, Nginx, AWS, deployment, and troubleshooting.
+   * :doc:`Design a scalable system <system_design/index>`
+     Architecture, caching, asynchronous processing, and design practice.
    * :doc:`Build an AI-enabled workflow <ai/index>`
-     AI engineering, local
-     models, retrieval, vector databases, and evaluated tool choices.
+     Models, retrieval, vector databases, and evaluation.
    * :doc:`Choose a practice project <ideas/index>`
-     Project scopes organized
-     by difficulty, platform, and learning outcome.
+     Project scopes grouped by difficulty and learning outcome.
 
-Learn the foundations
----------------------
+Reference and further reading
+-----------------------------
 
-- :doc:`Programming <programming/index>` - Fundamentals, Python, code quality,
-  and durable engineering concepts.
-- :doc:`Software Engineering <software_engineering/index>` - Software development
-  life cycle models, Agile methods, and choosing a delivery approach.
-- :doc:`Data structures and algorithms <dsa/index>` - Choosing structures,
-  analyzing complexity, and practicing problem solving.
-- :doc:`Networking <networking/index>` - URLs, DNS, TCP/IP, HTTP, routing,
-  proxies, load balancing, and request lifecycles.
-
-Design systems
---------------
-
-- :doc:`System Design <system_design/index>` - Design concepts, architecture
-  patterns, databases, caching, events, and backend reference topics.
-
-Build applications
-------------------
-
-- :doc:`Frontend development <frontend/index>` - HTML, React, Angular, Flutter,
-  browser APIs, interface components, and UI/UX principles.
-- :doc:`Backend development <backend/index>` - Frameworks, API contracts,
-  integrations, and release readiness.
-- :doc:`Django <backend/django/index>` - Framework fundamentals, ORM patterns,
-  admin, REST Framework, GIS, authentication, and application recipes.
-- :doc:`FastAPI <fastapi/index>` - A verified path from environment setup to a
-  running typed API.
-- :doc:`Authentication and authorization <authentication/index>` - Identity,
-  sessions, tokens, OAuth, and access-control boundaries.
-
-Work with data
---------------
-
-- :doc:`SQL <sql/index>` - Keys, joins, constraints, indexes, transactions,
-  views, and practical query patterns.
-- :doc:`PostgreSQL <postgres/index>` - Roles, databases, backup and restore,
-  operational commands, PostGIS, and safe removal guidance.
-
-Deploy and operate
-------------------
-
-- :doc:`DevOps <devops/index>` - Linux, Docker, Nginx, SFTP, health checks,
-  deployment workflows, and cloud operations.
-- :doc:`AWS <devops/aws/index>` - Core service selection, ECS runtime concepts,
-  and S3 operations.
-- :doc:`Linux operations <devops/linux/index>` - Files, permissions, services,
-  processes, storage, and rsync-based transfer.
-
-Build with AI
--------------
-
-- :doc:`Artificial intelligence <ai/index>` - A practical application model and
-  the complete AI section.
-- :doc:`AI engineering concepts <ai/ai_engineering_concepts>` - Retrieval,
-  embeddings, context, evaluation, and grounded generation.
-- :doc:`Ollama <ai/ollama>` - Selecting, downloading, and running a model locally.
-- :doc:`Vector databases <ai/vector_database>` - Chunking, embeddings, storage,
-  and semantic retrieval.
-- :doc:`AI resources <ai/resources>` - Tools grouped by the work they help produce.
-
-Practice and improve your workflow
-----------------------------------
-
-- :doc:`Project ideas <ideas/index>` - Select a realistic project and reduce it
-  to a complete minimum viable product.
-- :doc:`Git <git/index>` - Inspect, stage, verify, commit, and synchronize changes
-  safely.
-- :doc:`Developer tools <tools/index>` - Evaluate tools by problem, platform,
-  maintenance, and operational risk.
-- :doc:`Resource directories <resources/index>` - Curated development, learning,
-  public-data, and utility resources.
+- :doc:`Django <backend/django/index>` and :doc:`FastAPI <fastapi/index>`:
+  framework-specific paths after API and data foundations.
+- :doc:`AWS <devops/aws/index>` and :doc:`Linux operations
+  <devops/linux/index>`: focused infrastructure guides.
+- :doc:`Engineering concepts <programming/engineering_concepts>` and
+  :doc:`system design practice <backend/interview_questions>`: synthesis
+  after the core path.
+- :doc:`Developer tools <tools/index>` and :doc:`resource directories
+  <resources/index>`: optional references for each stage.
 
 If you already know a command, error message, or API name, use the
 `documentation search <search.html>`__ instead of browsing the hierarchy.

@@ -21,10 +21,8 @@ code.
    :maxdepth: 1
    :caption: Getting Started
 
-   quick_start
    roadmap/index
-   commands/index
-   custom_management_command
+   quick_start
 
 .. toctree::
    :maxdepth: 1
@@ -34,7 +32,6 @@ code.
    query_filters
    event_model
    survey_model
-   gis/index
 
 .. toctree::
    :maxdepth: 1
@@ -45,7 +42,6 @@ code.
    pagination
    multi_language/index
    pdf
-   pwa
 
 .. toctree::
    :maxdepth: 1
@@ -53,6 +49,15 @@ code.
 
    rest_framework/index
    sso/index
+
+.. toctree::
+   :maxdepth: 1
+   :caption: Specialized Topics and Reference
+
+   gis/index
+   pwa
+   commands/index
+   custom_management_command
    modules
 
 Framework Features

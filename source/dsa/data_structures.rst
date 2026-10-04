@@ -77,7 +77,7 @@ A **graph** has vertices connected by edges. Edges can be directed or
 undirected and can carry weights. An adjacency list uses O(V + E) space and
 is usually a good choice for sparse graphs. An adjacency matrix uses O(V²)
 space but checks whether an edge exists in O(1). See :doc:`Graph Algorithms
-<graph_algorithms>` for traversals and minimum spanning trees, and
-:doc:`Searching <searching>` for greedy best-first search.
+<graph_algorithms>` for traversals and minimum spanning trees, and :ref:`greedy best-first search
+<graph-greedy-best-first-search>` for heuristic-guided traversal.
 
 ``V`` is the number of vertices and ``E`` the number of edges.

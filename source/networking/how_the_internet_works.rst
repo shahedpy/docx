@@ -46,4 +46,8 @@ Why this matters
 Next topics
 -----------
 
-Continue with URL, DNS, TCP/IP, HTTP, server lifecycle, and CDN pages in this section.
+Continue with :doc:`URLs <url>`, :doc:`IP addressing <ip>`,
+:doc:`TCP/IP <tcp_ip>`, :doc:`DNS <dns>`, and :doc:`HTTP <http>`.
+Then follow the :doc:`server request lifecycle <server_request_lifecycle>`
+before studying :doc:`load balancing <load_balancing>` and
+:doc:`CDNs <cdn>`.

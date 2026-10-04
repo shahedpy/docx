@@ -25,15 +25,18 @@ independent copies.
 | Area | Canonical entry point |
 | --- | --- |
 | Programming | [`source/programming/index.rst`](source/programming/index.rst) |
+| Git | [`source/git/index.rst`](source/git/index.rst) |
 | Data structures and algorithms | [`source/dsa/index.rst`](source/dsa/index.rst) |
-| System Design | [`source/system_design/index.rst`](source/system_design/index.rst) |
+| Software engineering | [`source/software_engineering/index.rst`](source/software_engineering/index.rst) |
+| Networking | [`source/networking/index.rst`](source/networking/index.rst) |
 | Frontend | [`source/frontend/index.rst`](source/frontend/index.rst) |
-| Backend | [`source/backend/index.rst`](source/backend/index.rst) |
 | SQL | [`source/sql/index.rst`](source/sql/index.rst) |
 | PostgreSQL | [`source/postgres/index.rst`](source/postgres/index.rst) |
-| Networking | [`source/networking/index.rst`](source/networking/index.rst) |
+| Backend | [`source/backend/index.rst`](source/backend/index.rst) |
 | DevOps | [`source/devops/index.rst`](source/devops/index.rst) |
+| System design | [`source/system_design/index.rst`](source/system_design/index.rst) |
 | AI | [`source/ai/index.rst`](source/ai/index.rst) |
+| Project practice | [`source/ideas/index.rst`](source/ideas/index.rst) |
 | Tools and resources | [`source/tools/index.rst`](source/tools/index.rst) |
 
 ## Build locally

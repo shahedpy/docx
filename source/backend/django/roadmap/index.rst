@@ -17,7 +17,9 @@ Prerequisites
 - :doc:`Python <../../../programming/python>`: variables, loops, functions,
   classes, modules, and standard-library tools such as ``os``, ``datetime``,
   and ``json``.
-- HTML/CSS for page structure and presentation, plus JavaScript and DOM basics.
+- :doc:`HTML <../../../frontend/html>` and :doc:`CSS <../../../frontend/css>`
+  for page structure and presentation, plus :doc:`JavaScript and DOM basics
+  <../../../frontend/javascript>`.
 - :doc:`HTTP <../../../networking/http>` requests, responses, status codes,
   and :doc:`API concepts <../../api>`.
 - :doc:`SQL <../../../sql/index>` tables, queries, joins, and relationships;

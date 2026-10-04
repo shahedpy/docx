@@ -5,14 +5,20 @@ Design systems around traffic, data, component boundaries, and failure.
 Use these guides to compare trade-offs and explain how a system behaves as it
 grows.
 
-Foundations and architecture
-----------------------------
+Before starting, follow the :doc:`backend application path <../backend/index>`
+and learn :doc:`SQL <../sql/index>`, :doc:`networking <../networking/index>`,
+and basic :doc:`operations <../devops/index>`. These guides use those
+concepts to reason about scale and failure.
+
+.. _foundations-and-architecture:
+
+Design foundations
+------------------
 
 .. toctree::
    :maxdepth: 1
 
    ../backend/system_design
-   ../backend/architecture_patterns
 
 Data and performance
 --------------------
@@ -23,22 +29,28 @@ Data and performance
    ../backend/database
    ../backend/caching
 
-Asynchronous processing
------------------------
+.. _asynchronous-processing:
+
+Distributed behavior and architecture
+-------------------------------------
 
 .. toctree::
    :maxdepth: 1
 
    ../backend/event_driven_systems
+   ../backend/architecture_patterns
 
 .. _interview-practice:
 
-Learning and reference
+.. _learning-and-reference:
+
+Synthesis and practice
 ----------------------
 
 .. toctree::
    :maxdepth: 1
 
+   ../programming/engineering_concepts
    ../backend/interview_questions
 
 Related Guides
