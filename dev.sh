@@ -2,6 +2,12 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
+run_tests() {
+  if [[ -d tests ]]; then
+    "$@" -m unittest discover -s tests
+  fi
+}
+
 case "${1:-}" in
   validate)
     mkdir -p build
@@ -10,11 +16,11 @@ case "${1:-}" in
     if [[ -x "venv/bin/python" ]]; then
       venv/bin/python -m sphinx -b html -n -W --keep-going -E source "$output"
       venv/bin/python scripts/validate_docs.py "$output"
-      venv/bin/python -m unittest discover -s tests
+      run_tests venv/bin/python
     else
       "${SPHINXBUILD:-sphinx-build}" -b html -n -W --keep-going -E source "$output"
       "${PYTHON:-python3}" scripts/validate_docs.py "$output"
-      "${PYTHON:-python3}" -m unittest discover -s tests
+      run_tests "${PYTHON:-python3}"
     fi
     rm -rf -- build/html-strict
     mv -- "$output" build/html-strict
