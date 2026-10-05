@@ -3,7 +3,6 @@
     --font-primary: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont,
         "Segoe UI", sans-serif;
     --page-gutter: clamp(0.875rem, 2vw, 2.5rem);
-    --prose-width: 75ch;
     --infographic-max-width: 70rem;
 }
 
@@ -59,23 +58,29 @@ textarea,
     padding-right: max(var(--page-gutter), env(safe-area-inset-right));
 }
 
-/* Constrain prose, not the article: tables, code, grids and figures can
-   occupy the entire column, including when nested in a list or section. */
+/* Let prose use the article column. Break only otherwise unbreakable content
+   at the edge instead of treating every character as a possible wrap point. */
 .document,
 .wy-breadcrumbs,
 .page-outline,
 footer {
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
+    word-break: normal;
 }
 
-.document p:not(.admonition-title, .caption, .caption p):not(:has(img, svg, object, iframe)) {
-    max-width: var(--prose-width);
+/* The theme allows paragraph links to wrap at any character. Prefer normal
+   line-breaking opportunities and split a long URL only when it cannot fit. */
+.rst-content .document a {
+    overflow-wrap: break-word;
+    word-break: normal;
 }
 
-/* Simple lists also need a readable measure. Do not cap list items that
-   contain wide blocks or a nested list, since those must remain fluid. */
-.document li:not(:has(p, ul, ol, dl, div, pre, table, figure, img, svg)) {
-    max-width: var(--prose-width);
+/* Inline code participates in the surrounding line and wraps only when an
+   otherwise unbreakable token is wider than the available content width. */
+.rst-content .document code.literal {
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: normal;
 }
 
 /* Table values should remain intact within the locally scrolling wrapper. */
@@ -223,12 +228,6 @@ footer {
 .document .figure {
     min-width: 0;
     max-width: 100%;
-}
-
-/* Long inline URLs in diagram explanations also need to fit narrow columns.
-   Preformatted code examples keep the theme's existing scrolling behavior. */
-.document p code.literal {
-    overflow-wrap: anywhere;
 }
 
 a.topic-infographic {

@@ -64,6 +64,67 @@ Inspect or connect to the configured database:
    python manage.py sqlflush
    python manage.py sqlsequencereset APP_LABEL
 
+Run Raw SQL in the Django Shell
+-------------------------------
+
+Open the project shell from the directory containing ``manage.py``. Django's
+``connection`` object connects to the default database configured by the
+project settings:
+
+.. code-block:: bash
+
+   python manage.py shell
+
+Use ``connection.cursor()`` to execute SQL and fetch results. Check the active
+database and inspect the target row count before changing data:
+
+.. code-block:: python
+
+   from django.db import connection
+
+   print(f"Database: {connection.settings_dict['NAME']}")
+
+   with connection.cursor() as cursor:
+       cursor.execute('SELECT COUNT(*) FROM "distribution_distributionline"')
+       print(f"Rows before: {cursor.fetchone()[0]}")
+
+To delete every row from that table, run the following after confirming the
+database and target table:
+
+.. warning::
+
+   This permanently deletes all rows from the selected table. It does not use
+   Django's ORM deletion collector or send model delete signals. Database
+   constraints still apply, so a delete may fail if related rows prevent it.
+
+.. code-block:: python
+
+   with connection.cursor() as cursor:
+       cursor.execute('DELETE FROM "distribution_distributionline"')
+       print(f"Deleted {cursor.rowcount} distribution line rows")
+
+For queries that use values, pass them separately as parameters. Keep the
+``%s`` placeholder unquoted; do not build SQL by interpolating values into the
+query string:
+
+.. code-block:: python
+
+   line_id = 123
+   with connection.cursor() as cursor:
+       cursor.execute(
+           'DELETE FROM "distribution_distributionline" WHERE id = %s',
+           [line_id],
+       )
+
+When a model is available, prefer its ORM for ordinary data changes; ORM
+deletion also applies Django's configured related-object behavior and sends
+``pre_delete`` and ``post_delete`` signals. The table name and identifier
+quoting in these SQL examples depend on the schema and database backend.
+
+See `Performing raw SQL queries in Django
+<https://docs.djangoproject.com/en/5.2/topics/db/sql/>`__ for cursor usage,
+parameter handling, and other raw query options.
+
 .. warning::
 
    ``flush`` removes all data from the configured database while preserving
