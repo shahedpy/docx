@@ -6,8 +6,9 @@ Recommended learning path
 -------------------------
 
 1. **Learn to write and change code.** Start with :doc:`Programming
-   <programming/index>`, then :doc:`Git <git/index>`. Study
-   :doc:`data structures and algorithms <dsa/index>` and
+   <programming/index>`, then learn :doc:`Git <git/index>` and
+   :doc:`GitHub <devops/github>` for hosted repositories and collaboration.
+   Continue with :doc:`data structures and algorithms <dsa/index>` and
    :doc:`software engineering <software_engineering/index>` as you build
    small programs.
 2. **Understand a web request.** Follow :doc:`Networking <networking/index>`

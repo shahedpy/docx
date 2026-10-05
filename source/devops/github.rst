@@ -2,9 +2,9 @@
 GitHub
 ======
 
-GitHub supports repository collaboration, automation, and cloud development
-workflows. This page explains pull request collaboration and issue linking, and
-collects practical GitHub CLI commands for managing Codespaces.
+GitHub hosts Git repositories and supports development collaboration through
+pull requests and issue linking. This page also includes GitHub CLI commands
+for managing Codespaces.
 
 .. _github-pull-requests:
 

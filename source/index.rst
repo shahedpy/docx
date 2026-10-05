@@ -10,6 +10,7 @@ Table of Contents
 
    programming/index
    git/index
+   devops/github
    dsa/index
    software_engineering/index
 
