@@ -27,6 +27,28 @@ repositories and adds collaboration features such as issues, pull requests,
 and Actions. Push sends local commits to GitHub; fetch or pull brings remote
 history back. Git can also be used with another host or without a remote.
 
+.. list-table:: Git and GitHub comparison
+   :header-rows: 1
+   :widths: 20 40 40
+
+   * - Aspect
+     - Git
+     - GitHub
+   * - What it is
+     - A distributed version control system.
+     - A hosted platform for Git repositories and collaboration.
+   * - Main role
+     - Tracks file changes, branches, and commit history.
+     - Stores remote repositories and provides tools such as pull requests,
+       issues, and Actions.
+   * - Where it works
+     - On your computer; local work does not require a network connection.
+     - On GitHub's hosted service, which you access over a network.
+   * - Can it be used alone?
+     - Yes. Git can manage a local repository without GitHub or another host.
+     - GitHub hosts Git repositories; Git is used to manage their version
+       history.
+
 .. figure:: assets/git-vs-github.svg
    :alt: Git tracks working files, staged changes, and commit history locally. GitHub hosts a shared repository and adds issues, pull requests, and Actions. Push sends commits to GitHub; fetch or pull brings remote history back to Git.
    :align: center

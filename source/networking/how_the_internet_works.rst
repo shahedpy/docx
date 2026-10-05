@@ -33,7 +33,7 @@ The browser or mobile application is the client. It initiates a request and
 renders the response. The server receives that request, applies application
 logic, accesses shared data or services when needed, and sends the result back.
 This client–server boundary is the basis of most web applications. See
-:doc:`../backend/system_design` for the design considerations behind this
+:doc:`../system_analysis_and_design/system_design` for the design considerations behind this
 model.
 
 Why this matters

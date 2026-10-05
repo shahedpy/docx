@@ -1,7 +1,7 @@
 Django Query Filters and Database Functions
 ===========================================
 
-.. figure:: ../assets/django-query-filters-topic-map.svg
+.. figure:: assets/django-query-filters-topic-map.svg
    :alt: A request office and user office/designation provide scope inputs to Q predicates. Record
          filters restrict active, current, unverified rows with an employee. Database ordering by
          designation yields the constrained QuerySet.

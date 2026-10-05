@@ -50,12 +50,13 @@ problem, jump directly to the relevant guide.
    :doc:`REST design patterns <rest_api_design_patterns>`.
 4. Understand :doc:`authentication and authorization <../authentication/index>`.
    Build a working API with :doc:`Django <django/index>` or
-   :doc:`FastAPI <../fastapi/index>`.
+   :doc:`FastAPI <fastapi/index>`.
 5. Add :doc:`third-party integrations <third_party_api_examples>` only when
    the application needs them. Use the :doc:`shipping checklist <shipping_checklist>`
    before deployment.
-6. After operating a working application, study :doc:`database choices <database>`,
-   :doc:`caching <caching>`, :doc:`event-driven work <event_driven_systems>`,
+6. After operating a working application, study :doc:`database choices <../system_analysis_and_design/database>`,
+   :doc:`caching <../system_analysis_and_design/caching>`,
+   :doc:`event-driven work <../system_analysis_and_design/event_driven_systems>`,
    and :doc:`system design <../system_analysis_and_design/system_design>`.
 
 Browse backend guides
@@ -69,7 +70,7 @@ Browse backend guides
    rest_api_design_patterns
    ../authentication/index
    django/index
-   ../fastapi/index
+   fastapi/index
    third_party_api_examples
    shipping_checklist
 
@@ -81,5 +82,5 @@ Related Guides
 - :doc:`PostgreSQL <../postgres/index>`
 - :doc:`Authentication <../authentication/index>`
 - :doc:`Django <django/index>`
-- :doc:`FastAPI <../fastapi/index>`
+- :doc:`FastAPI <fastapi/index>`
 - :doc:`Django Query Filters <django/query_filters>`

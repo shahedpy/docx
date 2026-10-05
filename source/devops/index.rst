@@ -54,6 +54,6 @@ covers them as concepts rather than complete tutorials.
     centos
     aws/index
     server_health_checks
-    troubleshoot-nginx-public-ip-firewall
+    troubleshoot_nginx_public_ip_firewall
     sftp
     tools

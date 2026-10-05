@@ -24,7 +24,7 @@ frontend section keeps the related visual design directory; see
    development
    learning
    utilities
-   public-data
+   public_data
 
 Coding Websites
 ---------------

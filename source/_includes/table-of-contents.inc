@@ -22,7 +22,7 @@ Recommended learning path
 5. **Build an application.** Trace the :doc:`backend request path
    <backend/overview>`, learn :doc:`API fundamentals <backend/api>` and
    :doc:`authentication <authentication/index>`, then build with
-   :doc:`Django <backend/django/index>` or :doc:`FastAPI <fastapi/index>`.
+   :doc:`Django <backend/django/index>` or :doc:`FastAPI <backend/fastapi/index>`.
 6. **Deploy and observe it.** Follow :doc:`DevOps <devops/index>` from Linux
    and delivery workflows through containers, reverse proxies, deployment,
    and health checks.
@@ -57,12 +57,12 @@ Browse by goal
 Reference and further reading
 -----------------------------
 
-- :doc:`Django <backend/django/index>` and :doc:`FastAPI <fastapi/index>`:
+- :doc:`Django <backend/django/index>` and :doc:`FastAPI <backend/fastapi/index>`:
   framework-specific paths after API and data foundations.
 - :doc:`AWS <devops/aws/index>` and :doc:`Linux operations
   <devops/linux/index>`: focused infrastructure guides.
 - :doc:`Engineering concepts <programming/engineering_concepts>` and
-  :doc:`system design practice <backend/interview_questions>`: synthesis
+  :doc:`system design practice <system_analysis_and_design/interview_questions>`: synthesis
   after the core path.
 - :doc:`Developer tools <tools/index>` and :doc:`resource directories
   <resources/index>`: optional references for each stage.

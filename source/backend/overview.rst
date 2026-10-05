@@ -42,7 +42,7 @@ Python Frameworks
 Other Frameworks
 ~~~~~~~~~~~~~~~~
 
-- :doc:`FastAPI <../fastapi/index>` - Modern Python web framework for building APIs
+- :doc:`FastAPI <fastapi/index>` - Modern Python web framework for building APIs
 
   - High performance and type hints
   - Automatic API documentation

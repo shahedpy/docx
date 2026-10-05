@@ -275,7 +275,7 @@ Related Guides
 
 - :doc:`API <api>`
 - :doc:`REST API Design Patterns <rest_api_design_patterns>`
-- :doc:`Database <database>`
+- :doc:`Database <../system_analysis_and_design/database>`
 - :doc:`PostgreSQL <../postgres/index>`
 - :doc:`Authentication <../authentication/index>`
 - :doc:`Docker <../devops/docker>`

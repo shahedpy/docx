@@ -43,7 +43,7 @@ an abstract one without reviewing the generated schema and data migrations.
 Model and Application Naming
 ----------------------------
 
-.. figure:: standard/assets/following-standard-topic-map.svg
+.. figure:: assets/following-standard-topic-map.svg
    :alt: A project application contains a singular Category model class. Category.objects.all yields
          a collection of category instances mapped to database rows. Singular application names are
          a project convention, while plural app names are valid in Django.

@@ -463,7 +463,7 @@ Related Guides
 - :doc:`API fundamentals and reading a contract <api>`
 - :doc:`HTTP methods and status codes <../networking/http>`
 - :doc:`Authentication, tokens, OAuth, and authorization <../authentication/index>`
-- :doc:`Caching and invalidation <caching>`
-- :doc:`Rate limiting <system_design>`
+- :doc:`Caching and invalidation <../system_analysis_and_design/caching>`
+- :doc:`Rate limiting <../system_analysis_and_design/system_design>`
 - :ref:`backend-idempotency`
 - `HTTP semantics <https://www.rfc-editor.org/rfc/rfc9110.html>`__

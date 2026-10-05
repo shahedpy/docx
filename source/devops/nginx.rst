@@ -78,4 +78,4 @@ References
 
 - `Nginx proxy module <https://nginx.org/en/docs/http/ngx_http_proxy_module.html>`__
 - :doc:`server_health_checks`
-- :doc:`troubleshoot-nginx-public-ip-firewall`
+- :doc:`troubleshoot_nginx_public_ip_firewall`

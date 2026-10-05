@@ -158,4 +158,4 @@ Related Topics
 - :doc:`API <api>`
 - :doc:`REST API Design Patterns <rest_api_design_patterns>`
 - :doc:`Authentication <../authentication/index>`
-- :doc:`Caching <caching>`
+- :doc:`Caching <../system_analysis_and_design/caching>`

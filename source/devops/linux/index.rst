@@ -18,5 +18,5 @@ pages.
    :maxdepth: 2
    :caption: Linux Topics
 
-   Overview <../linux>
+   Command Reference <commands>
    rsync

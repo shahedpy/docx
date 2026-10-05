@@ -87,7 +87,7 @@ Choose integrations for a concrete requirement and verify version support:
 
 - APIs: Django REST framework for serializers, permissions, and viewsets.
 - Background work: Celery and a broker such as Redis for slow or scheduled jobs.
-- Caching: Redis or Memcached; see :doc:`../caching`.
+- Caching: Redis or Memcached; see :doc:`../../system_analysis_and_design/caching`.
 - Files: object storage such as S3 or Google Cloud Storage for shared media.
 - Search: Elasticsearch or Django Haystack when database queries are insufficient.
 - Observability: Sentry for errors and Prometheus/Grafana for metrics.

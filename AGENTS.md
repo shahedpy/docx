@@ -195,6 +195,42 @@ Do not add empty sections merely to follow the template.
 
 Include only sections that improve the page.
 
+## Documentation Source Structure
+
+Treat the source tree as the physical counterpart of the existing Sphinx
+navigation. Preserve its learning order when reorganizing pages.
+
+Use `tree.txt` as the current layout reference. Follow it and the conventions
+below when adding or reorganizing documentation.
+
+- Keep a small, single-page topic as a `.rst` file beside its section index.
+- Use lowercase `snake_case` for canonical RST filenames and topic-directory
+  names; retain established asset naming conventions.
+- Use a topic directory with `index.rst` when it contains multiple related
+  pages or supporting files; keep its assets, examples, and templates inside
+  that directory.
+
+For a multi-page topic, prefer:
+
+```text
+topic/
+├── index.rst
+├── subtopic.rst
+└── assets/
+```
+
+- Keep one canonical source page per topic. A same-named `.rst` file beside a
+  topic directory is allowed only as a `:orphan:` compatibility page for an
+  existing public URL, and it must link to the canonical page.
+- Place canonical content under the conceptual section that owns it in the
+  current navigation. Do not add directories just to mirror every sidebar
+  entry.
+- When moving content, update all Sphinx references, relative links, includes,
+  and asset paths. Preserve useful old URLs with small compatibility pages
+  when a move would otherwise break them.
+- Keep generated files, caches, bytecode, and operating-system metadata out of
+  `source/`; retain ignore rules for `__pycache__`, `*.py[cod]`, and `.DS_Store`.
+
 ---
 
 # Infographic and SVG Standards
