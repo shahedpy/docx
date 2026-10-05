@@ -19,6 +19,22 @@ Git is a distributed version control system. This page is a practical command
 reference for recording work, collaborating through branches, inspecting
 history, and recovering from mistakes.
 
+Git and GitHub
+--------------
+
+Git tracks files and commit history in a repository. GitHub hosts remote Git
+repositories and adds collaboration features such as issues, pull requests,
+and Actions. Push sends local commits to GitHub; fetch or pull brings remote
+history back. Git can also be used with another host or without a remote.
+
+.. figure:: assets/git-vs-github.svg
+   :alt: Git tracks working files, staged changes, and commit history locally. GitHub hosts a shared repository and adds issues, pull requests, and Actions. Push sends commits to GitHub; fetch or pull brings remote history back to Git.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Git is version control; GitHub is a hosting and collaboration platform.
+
 Installation
 ------------
 
