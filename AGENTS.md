@@ -560,6 +560,17 @@ Most importantly, reserve enough horizontal or vertical space for connectors.
 
 Do not make cards so wide that the arrows between them become tiny fragments.
 
+## Card Header Corners
+
+When a colored header sits directly above a card body:
+
+- Preserve the existing top-left and top-right corner radii.
+- Make the header's bottom-left and bottom-right corners square.
+- Keep the overall card's rounded bottom corners unchanged.
+- Align the header with the card's inner edges so it meets the body without a gap, overlap, or doubled border.
+
+An SVG `<rect rx>` rounds all four corners. Do not use it for a header that needs square bottom corners; use a path or another shape that keeps the existing bounds and top radius while leaving the bottom corners square. Apply this rule consistently to every infographic that uses the card/header pattern, including related existing SVGs when adding or editing an infographic.
+
 ---
 
 # Arrow and Connector Rules
