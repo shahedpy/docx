@@ -172,10 +172,23 @@ footer {
     margin-right: 8px;
 }
 
-/* Make the nav fixed and scrollable on long sidebars */
+/* Keep the logo and search header in place while only the navigation scrolls. */
 .wy-nav-side .wy-side-scroll {
-    max-height: calc(100vh - 64px);
-    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    max-height: 100vh;
+    overflow: hidden;
+}
+.wy-side-nav-search {
+    flex: 0 0 auto;
+}
+.wy-menu-vertical {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
 }
 
 /* Search box styling (Sphinx search) */
