@@ -23,9 +23,9 @@ Recommended learning path
    <backend/overview>`, learn :doc:`API fundamentals <backend/api>` and
    :doc:`authentication <authentication/index>`, then build with
    :doc:`Django <backend/django/index>` or :doc:`FastAPI <backend/fastapi/index>`.
-6. **Deploy and observe it.** Follow :doc:`DevOps <devops/index>` from Linux
-   and delivery workflows through containers, reverse proxies, deployment,
-   and health checks.
+6. **Deploy and operate it.** Follow :doc:`DevOps <devops/index>` from Linux
+   and networking through cloud infrastructure, containers, CI/CD,
+   observability, and recovery.
 7. **Analyze and design systems.** Study :doc:`System Analysis and Design
    <system_analysis_and_design/index>` to move from a problem and its
    requirements through models and architecture. Then compare data choices,
@@ -46,7 +46,7 @@ Browse by goal
    * :doc:`Design and query data <sql/index>`
      Relational concepts, SQL, PostgreSQL operations, and geospatial data.
    * :doc:`Operate a production system <devops/index>`
-     Linux, containers, Nginx, AWS, deployment, and troubleshooting.
+     Linux, cloud platforms, containers, Kubernetes, delivery, and recovery.
    * :doc:`Analyze and design a system <system_analysis_and_design/index>`
      Requirements, models, architecture, scaling, and design practice.
    * :doc:`Build an AI-enabled workflow <ai/index>`
@@ -59,8 +59,10 @@ Reference and further reading
 
 - :doc:`Django <backend/django/index>` and :doc:`FastAPI <backend/fastapi/index>`:
   framework-specific paths after API and data foundations.
-- :doc:`AWS <devops/aws/index>` and :doc:`Linux operations
-  <devops/linux/index>`: focused infrastructure guides.
+- :doc:`Cloud fundamentals <devops/cloud/index>`, :doc:`AWS
+  <devops/aws/index>`, :doc:`Azure <devops/cloud/azure>`, and
+  :doc:`Linux operations <devops/linux/index>`: focused infrastructure
+  guides.
 - :doc:`Engineering concepts <programming/engineering_concepts>` and
   :doc:`system design practice <system_analysis_and_design/interview_questions>`: synthesis
   after the core path.

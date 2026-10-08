@@ -19,5 +19,37 @@ Programming Fundamentals
    structured_programming
    object_oriented_programming
    python
+   go
    build_real_projects
    code_quality_warning_signs
+
+Programming Languages for DevOps
+---------------------------------
+
+Choose a language for the task, runtime, and team rather than trying to use
+one language for every kind of automation.
+
+.. list-table:: Common languages used in operational work
+   :header-rows: 1
+   :widths: 16 42 42
+
+   * - Language
+     - Useful for
+     - Considerations
+   * - Bash
+     - Short shell workflows and commands already exposed by a Unix-like system.
+     - Quote expansions, check exit codes, and avoid growing complex scripts into untested applications.
+   * - Python
+     - APIs, data transformation, network automation, and cross-platform scripts.
+     - Use a project environment and declared dependencies for reusable tools.
+   * - Go
+     - Small compiled command-line tools, network services, and portable utilities.
+     - Compile and distribute an executable; plan how it will receive configuration and updates.
+   * - PowerShell
+     - Windows administration and cross-platform automation in PowerShell environments.
+     - Use native cmdlets and explicit error handling instead of assuming Unix shell behavior.
+
+Python has a broad language reference in :doc:`Python <python>`. The
+Linux-specific shell workflow belongs in :doc:`Bash Scripting and Task
+Automation <../devops/linux/bash_scripting>`, while this section introduces
+Go as another option for operational tools.

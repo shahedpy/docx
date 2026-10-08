@@ -22,6 +22,7 @@ build on that path.
    :caption: Networking Topics
 
    how_the_internet_works
+   osi_model
    url
    ip
    tcp_ip
@@ -31,4 +32,5 @@ build on that path.
    load_balancing
    cdn
    mikrotik
+   network_automation
    quick_reference

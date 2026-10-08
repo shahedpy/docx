@@ -21,26 +21,129 @@ DevOps = culture + practices + automation + continuous feedback.
 This section covers core DevOps domains including infrastructure, automation,
 continuous integration and delivery, orchestration, and monitoring.
 
+.. _devops-fundamentals:
+
+DevOps Responsibilities
+------------------------
+
+DevOps is a way for product, development, security, and operations teams to
+share responsibility for delivering and running software. A DevOps engineer
+helps make that work repeatable. The role does not replace developers, system
+administrators, security specialists, or service owners.
+
+.. list-table:: Responsibilities commonly shared with a DevOps engineer
+   :header-rows: 1
+
+   * - Responsibility
+     - Typical work
+   * - Delivery systems
+     - Maintain build, test, release, and deployment automation.
+   * - Infrastructure
+     - Provision and update compute, networks, storage, and cloud resources as code.
+   * - Reliability
+     - Define health signals, respond to incidents, and reduce repeated failure.
+   * - Security
+     - Apply least privilege, protect secrets, patch systems, and add security checks to delivery.
+   * - Collaboration
+     - Make operational needs visible during planning and share useful runbooks and feedback.
+
+The exact role varies with team size and system design. Small teams may share
+these tasks across developers and administrators; larger teams may have
+platform engineering, site reliability engineering, or security teams that
+own particular capabilities.
+
+DevOps Lifecycle
+----------------
+
+The lifecycle is a feedback loop. The diagram above groups the work into four
+visual stages; these activities expand into the following practical sequence:
+
+.. list-table:: Activities in a continuous delivery lifecycle
+   :header-rows: 1
+   :widths: 15 45 40
+
+   * - Activity
+     - Purpose
+     - Useful evidence
+   * - Plan
+     - Agree on the user need, constraints, risks, and acceptance criteria.
+     - Prioritized work and a release plan.
+   * - Code
+     - Change version-controlled source, infrastructure, and configuration.
+     - Reviewed commits and traceable decisions.
+   * - Build
+     - Turn source into a versioned artifact.
+     - Reproducible build output and dependency metadata.
+   * - Test
+     - Check behavior, compatibility, security, and operational requirements.
+     - Automated results and review findings.
+   * - Release
+     - Identify an approved artifact and its change record.
+     - Version, approvals, and release notes.
+   * - Deploy
+     - Move the artifact into an environment with a safe rollout strategy.
+     - Deployment status, health checks, and rollback path.
+   * - Operate
+     - Keep the service and its dependencies available and recoverable.
+     - Runbooks, incident records, and service objectives.
+   * - Monitor
+     - Collect signals, detect user-visible problems, and inform the next plan.
+     - Metrics, logs, traces, and actionable alerts.
+
+Teams can automate repeated work, but automation does not remove review,
+ownership, or recovery planning. For life-cycle methods and Agile practices,
+see :doc:`Software Development Life Cycle Models
+<../software_engineering/sdlc_models>`.
+
+Real-World Practices
+--------------------
+
+Use these patterns to connect the lifecycle to everyday operations:
+
+* **A web-service change:** review a small Git change, run tests in CI, build
+  one immutable image, deploy it gradually, and check error rate and latency
+  before increasing traffic.
+* **A failed release:** pause rollout when health checks fail, preserve logs
+  and traces, return to the last known-good artifact, and record the cause and
+  follow-up work.
+* **A new environment:** declare its network, identity, compute, and storage
+  in version control; review the plan; provision it; then apply configuration
+  management and verify the service.
+* **A recurring manual task:** first document inputs and expected results,
+  then automate the task with a suitable script or tool and add a safe failure
+  path.
+
+These practices work with Agile, staged, or mixed delivery models. The useful
+common ground is short feedback, clear ownership, tested changes, and an
+operational path for failures.
+
 Learning Roadmap
 ----------------
 
 Use this sequence for a practical DevOps learning path:
 
-1. Start with :doc:`Git <../git/index>` and
-   :doc:`networking <../networking/index>`, then learn Linux files,
-   permissions, processes, and services in :doc:`linux/index`.
-2. Use :doc:`development_workflow` to connect version control, CI/CD, and
-   repeatable releases. Add shell or Python automation when a task repeats.
-3. Package an application with :doc:`docker` and learn reverse proxy setup
-   with :doc:`nginx`.
-4. Apply those concepts in the :doc:`ubuntu` or :doc:`centos` server
-   preparation guide, then learn :doc:`aws/index` for cloud infrastructure.
-5. Verify deployments with :doc:`server_health_checks` and work through
-   targeted troubleshooting and backup guides as needed.
+1. Learn programming and scripting choices in
+   :doc:`Programming Fundamentals <../programming/index>`, then practice
+   :doc:`Go <../programming/go>`, Python, and Bash where each fits.
+2. Learn Linux users, filesystems, processes, services, storage, and
+   :doc:`networking <../networking/index>` before managing remote systems.
+3. Use :doc:`Git <../git/index>` and :doc:`GitHub <github>` for reviewed,
+   collaborative changes.
+4. Compare provider-neutral :doc:`cloud fundamentals <cloud/index>` with
+   :doc:`AWS <aws/index>` and :doc:`Azure <cloud/azure>` services.
+5. Package applications with :doc:`Docker <docker>`, then deploy them with
+   :doc:`Kubernetes <kubernetes/index>` when orchestration is justified.
+6. Make infrastructure repeatable with :doc:`Terraform <terraform>` and
+   configure hosts with :doc:`Ansible <ansible>`.
+7. Automate tests and releases with :doc:`CI/CD <delivery/cicd>`; use
+   :doc:`GitOps <delivery/gitops>` when cluster configuration is reconciled
+   from Git.
+8. Operate services using :doc:`observability <observability>` and
+   :doc:`backup and recovery <backup_recovery>` plans.
 
-Kubernetes, infrastructure as code, and deeper observability are useful next
-topics after the deployment and health-check basics; this section currently
-covers them as concepts rather than complete tutorials.
+Small workloads may need only Linux, Git, a CI pipeline, a container, and
+basic monitoring. Add platforms and automation when they solve a real
+operational problem.
 
 .. toctree::
     :maxdepth: 2
@@ -53,7 +156,14 @@ covers them as concepts rather than complete tutorials.
     ubuntu
     centos
     aws/index
+    cloud/index
+    kubernetes/index
+    terraform
+    ansible
+    delivery/index
     server_health_checks
+    observability
+    backup_recovery
     troubleshoot_nginx_public_ip_firewall
     sftp
     tools

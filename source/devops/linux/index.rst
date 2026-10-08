@@ -11,12 +11,17 @@ Linux
 
    Remote Linux workflows build on local identity, paths, and service state.
 
-Linux notes are split into a general command reference and focused workflow
-pages.
+Linux administration builds on the command reference below. Learn how users,
+filesystems, processes, services, storage, and network access fit together;
+then use the focused automation and server setup guides for repeatable work.
 
 .. toctree::
    :maxdepth: 2
    :caption: Linux Topics
 
    Command Reference <commands>
+   system_administration
+   bash_scripting
+   workstation_setup
+   ssh_and_lamp
    rsync
