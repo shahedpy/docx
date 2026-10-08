@@ -10,7 +10,6 @@ Table of Contents
 
    programming/index
    git/index
-   devops/github
    dsa/index
    software_engineering/index
 
@@ -31,6 +30,13 @@ Table of Contents
    postgres/index
 
 .. toctree::
+   :caption: Analyze and design systems
+   :maxdepth: 1
+   :hidden:
+
+   system_analysis_and_design/index
+
+.. toctree::
    :caption: Build applications
    :maxdepth: 1
    :hidden:
@@ -43,13 +49,6 @@ Table of Contents
    :hidden:
 
    devops/index
-
-.. toctree::
-   :caption: Analyze and design systems
-   :maxdepth: 1
-   :hidden:
-
-   system_analysis_and_design/index
 
 .. toctree::
    :caption: Advanced applications

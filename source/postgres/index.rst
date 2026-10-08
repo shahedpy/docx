@@ -46,7 +46,14 @@ Create an application login role:
 .. code-block:: sql
 
    CREATE ROLE app_user
-   WITH LOGIN PASSWORD 'YOUR_DATABASE_PASSWORD';
+   WITH LOGIN;
+
+Use a dedicated runtime role with only the privileges the application needs;
+keep migration and administrative permissions in separate roles. Set the
+password interactively with ``\password app_user`` in ``psql`` so it is not
+written into a SQL file or shell command. For remote connections, require TLS
+and verify the server certificate according to the application's connection
+configuration.
 
 .. _change-postgres-password-1:
 
@@ -181,6 +188,7 @@ Related Topics
 
 - :doc:`PostGIS <post_gis>`
 - :doc:`Uninstall PostgreSQL on RHEL-family Linux <uninstall_from_rhel>`
+- :doc:`DevSecOps and Software Supply Chain Security <../devops/security>`
 - `Official PostgreSQL client reference
   <https://www.postgresql.org/docs/current/reference-client.html>`__
 - `Official PostgreSQL backup and restore guide

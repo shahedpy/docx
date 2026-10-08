@@ -121,9 +121,9 @@ tests on pushes to ``main`` and pull requests:
        runs-on: ubuntu-latest
        steps:
          - name: Check out source
-         uses: actions/checkout@v7
+           uses: actions/checkout@v7
          - name: Set up Python
-         uses: actions/setup-python@v7
+           uses: actions/setup-python@v7
            with:
              python-version: "3.x"
          - name: Run tests
@@ -131,6 +131,9 @@ tests on pushes to ``main`` and pull requests:
 
 Create the workflow only when the project has the referenced test directory,
 or replace the test command with the project's supported validation step.
+Security checks can run alongside these tests; see
+:doc:`DevSecOps and Software Supply Chain Security <../security>` for
+examples and release policy.
 The major-version action tags follow the current official releases. For
 production supply-chain controls, pin third-party actions to reviewed
 full-length commit SHAs and update them deliberately.
@@ -157,6 +160,7 @@ Related Topics
 * :doc:`Docker <../docker>`
 * :doc:`Kubernetes <../kubernetes/index>`
 * :doc:`GitOps <gitops>`
+* :doc:`DevSecOps and Software Supply Chain Security <../security>`
 
 References
 ----------

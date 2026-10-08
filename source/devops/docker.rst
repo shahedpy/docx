@@ -350,3 +350,6 @@ Prefer pinned image tags instead of ``latest`` for reproducible deployments.
 Run one main process per container when possible.
 
 Store persistent data in volumes instead of inside the container filesystem.
+
+For image scanning, artifact signing, and secure release promotion, see
+:doc:`DevSecOps and Software Supply Chain Security <security>`.

@@ -182,6 +182,7 @@ Related Topics
 * :doc:`Kubernetes <kubernetes/index>`
 * :doc:`Ansible Configuration Management <ansible>`
 * :doc:`CI/CD and GitOps <delivery/index>`
+* :doc:`DevSecOps and Software Supply Chain Security <security>`
 
 References
 ----------

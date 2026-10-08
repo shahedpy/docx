@@ -20,6 +20,10 @@ DevOps = culture + practices + automation + continuous feedback.
 
 This section covers core DevOps domains including infrastructure, automation,
 continuous integration and delivery, orchestration, and monitoring.
+Security practices belong throughout that lifecycle. See
+:doc:`DevSecOps and Software Supply Chain Security <security>` for the controls
+that connect application code, dependencies, build artifacts, deployment, and
+runtime operations.
 
 .. _devops-fundamentals:
 
@@ -120,26 +124,33 @@ operational path for failures.
 Learning Roadmap
 ----------------
 
-Use this sequence for a practical DevOps learning path:
+Use this sequence to build the skills in dependency order. Security applies
+through every stage; it is not a final pipeline gate.
 
-1. Learn programming and scripting choices in
-   :doc:`Programming Fundamentals <../programming/index>`, then practice
-   :doc:`Go <../programming/go>`, Python, and Bash where each fits.
-2. Learn Linux users, filesystems, processes, services, storage, and
-   :doc:`networking <../networking/index>` before managing remote systems.
-3. Use :doc:`Git <../git/index>` and :doc:`GitHub <github>` for reviewed,
-   collaborative changes.
+1. Learn programming, Python, and shell fundamentals in
+   :doc:`Programming Fundamentals <../programming/index>` and
+   :doc:`Bash Scripting <linux/bash_scripting>`.
+2. Learn Linux users, filesystems, processes, services, and storage, then
+   study :doc:`networking <../networking/index>` before managing remote
+   systems.
+3. Use :doc:`Git <../git/index>` and :doc:`GitHub Collaboration <github>` for
+   reviewed, traceable changes.
 4. Compare provider-neutral :doc:`cloud fundamentals <cloud/index>` with
-   :doc:`AWS <aws/index>` and :doc:`Azure <cloud/azure>` services.
-5. Package applications with :doc:`Docker <docker>`, then deploy them with
-   :doc:`Kubernetes <kubernetes/index>` when orchestration is justified.
+   :doc:`AWS <aws/index>` and :doc:`Azure <cloud/azure>` services, including
+   their identity and network boundaries.
+5. Package an application with :doc:`Docker <docker>`. Learn
+   :doc:`Kubernetes <kubernetes/index>` after you understand container images
+   and when a single host or managed application platform no longer fits.
 6. Make infrastructure repeatable with :doc:`Terraform <terraform>` and
-   configure hosts with :doc:`Ansible <ansible>`.
-7. Automate tests and releases with :doc:`CI/CD <delivery/cicd>`; use
-   :doc:`GitOps <delivery/gitops>` when cluster configuration is reconciled
-   from Git.
-8. Operate services using :doc:`observability <observability>` and
-   :doc:`backup and recovery <backup_recovery>` plans.
+   configure existing hosts with :doc:`Ansible <ansible>`.
+7. Automate checks and releases with :doc:`CI/CD <delivery/cicd>`. Add the
+   :doc:`DevSecOps controls <security>` that fit the application and its risk;
+   use :doc:`GitOps <delivery/gitops>` when a controller should reconcile
+   cluster configuration from Git.
+8. Operate services with :doc:`observability <observability>`,
+   :doc:`server health checks <server_health_checks>`, and
+   :doc:`backup and recovery <backup_recovery>` plans. Practice incident
+   response and follow-up work as part of normal operations.
 
 Small workloads may need only Linux, Git, a CI pipeline, a container, and
 basic monitoring. Add platforms and automation when they solve a real
@@ -151,19 +162,21 @@ operational problem.
 
     linux/index
     development_workflow
-    docker
-    nginx
-    ubuntu
-    centos
-    aws/index
+    github
     cloud/index
+    aws/index
+    docker
     kubernetes/index
     terraform
     ansible
     delivery/index
-    server_health_checks
+    security
     observability
     backup_recovery
+    server_health_checks
+    nginx
+    ubuntu
+    centos
     troubleshoot_nginx_public_ip_firewall
     sftp
     tools

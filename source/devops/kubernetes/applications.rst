@@ -126,3 +126,4 @@ Related Topics
 * :doc:`Docker <../docker>`
 * :doc:`CI/CD <../delivery/cicd>`
 * :doc:`GitOps <../delivery/gitops>`
+* :doc:`DevSecOps and Software Supply Chain Security <../security>`

@@ -145,6 +145,31 @@ to correlate logs and traces. Confirm recovery from both the telemetry and
 the user-facing health check. See :doc:`Server Health Check Operations
 <server_health_checks>` for Linux host commands.
 
+On-Call, Incidents, and Post-Incident Review
+--------------------------------------------
+
+An alert starts an investigation; it does not by itself explain user impact
+or identify a root cause. For a significant incident, assign an incident lead,
+state the affected service and current impact, and keep a timestamped record
+of decisions and evidence.
+
+1. **Detect and scope:** confirm the symptom with service signals and identify
+   affected users, dependencies, and regions.
+2. **Stabilize:** stop a harmful rollout, shed load, fail over, or roll back
+   using the service's tested recovery procedure.
+3. **Communicate:** share concise status updates with the people who need to
+   coordinate or make decisions.
+4. **Restore and verify:** check the user-facing path and the service's
+   recovery objectives, not only that a process is running.
+5. **Review and improve:** write a blameless timeline, identify contributing
+   conditions, assign owners and dates to follow-up work, and track those
+   actions to completion.
+
+Use the incident record to improve tests, alerts, deployment safety, and
+runbooks. Preserve evidence and follow the security-response process when the
+incident may involve unauthorized access or data exposure; see
+:doc:`DevSecOps and Software Supply Chain Security <security>`.
+
 Related Topics
 --------------
 
@@ -153,6 +178,7 @@ Related Topics
 * :doc:`Kubernetes <kubernetes/index>`
 * :doc:`AWS operations <aws/index>`
 * :doc:`Backup and Disaster Recovery <backup_recovery>`
+* :doc:`DevSecOps and Software Supply Chain Security <security>`
 
 References
 ----------

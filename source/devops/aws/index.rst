@@ -84,6 +84,10 @@ Security and Operations
 - **CloudTrail** records account activity for auditing.
 - **Secrets Manager** stores and rotates application secrets.
 
+For supply-chain controls, workload identity, and security across the release
+lifecycle, see :doc:`DevSecOps and Software Supply Chain Security
+<../security>`.
+
 .. toctree::
    :maxdepth: 2
    :caption: AWS Guides
