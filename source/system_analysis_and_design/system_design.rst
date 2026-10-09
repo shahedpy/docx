@@ -73,6 +73,100 @@ Track percentiles such as p95 and p99 rather than relying only on the mean.
 State whether the target covers successful requests, all requests, or a specific
 operation.
 
+How Systems Grow
+----------------
+
+Systems often begin with one application deployment and one primary data
+store. As use grows, a new component can address a measured limit or a
+reliability requirement. The sequence below is a learning aid, not a required
+architecture: teams may skip a step, use several responses together, or need
+them in a different order. First check the code, queries, and capacity of the
+existing service; add the smallest change that meets the requirement.
+
+.. list-table:: Common pressures and the trade-offs of possible responses
+   :header-rows: 1
+   :widths: 24 43 33
+
+   * - Pressure
+     - Possible response
+     - Cost to plan for
+
+   * - Application instances reach their capacity, or one host must not be a
+       single point of failure.
+     - After right-sizing and profiling, run multiple stateless application
+       instances behind a :doc:`load balancer <../networking/load_balancing>`.
+     - Sessions and uploaded files need shared storage or deliberate routing.
+       Health checks, deployment behavior, and the load balancer's own
+       availability also need attention.
+
+   * - Repeated hot reads or expensive lookups dominate database work.
+     - Use a :doc:`cache <caching>` for data that can be reused within an
+       acceptable freshness window.
+     - Cached values can be stale. Expiration, invalidation, cache failure,
+       and stampedes add behavior to operate.
+
+   * - Read demand exceeds what the primary database can serve after query
+       and index work.
+     - Add :ref:`read replicas <system-design-replication>` when the workload
+       is read-heavy and its freshness requirements allow replica lag.
+     - Writes still go to the primary in common setups. Replication lag and
+       read routing can produce stale reads.
+
+   * - One database node no longer meets the data or throughput requirement.
+     - Consider :ref:`sharding <system-design-sharding>` after measuring the
+       limits of a larger node and database-native partitioning.
+     - Shard-key choice affects hot spots, cross-shard queries, transactions,
+       and later rebalancing.
+
+   * - Images, videos, or other large files consume database space and
+       complicate backups.
+     - Store file bytes in object storage such as S3 or R2; keep application
+       metadata and object references in the database. See
+       :doc:`storage and recovery guidance <../devops/backup_recovery>` and
+       :doc:`S3 operations <../devops/aws/s3>`.
+     - Access control, lifecycle, deletion, and recovery now span the
+       database and object store.
+
+   * - Users are far from the origin, or reusable public assets make repeated
+       origin trips expensive.
+     - Serve cacheable content through a nearby :doc:`CDN
+       <../networking/cdn>` edge.
+     - Cache policy and invalidation matter. Private or personalized
+       responses need controls that prevent one user's data reaching another.
+
+   * - Slow work makes users wait for a request to finish.
+     - Put suitable work on a :doc:`queue with background workers
+       <event_driven_systems>` and return before that work completes.
+     - Delivery can repeat and results become asynchronous. Make handlers
+       retry-safe and define retries, backpressure, and failed-message
+       handling.
+
+   * - A host, zone, region, or dependency failure exceeds the acceptable
+       downtime or data-loss target.
+     - Design redundancy and failover around the required failure domains;
+       define and test recovery objectives. See
+       :doc:`backup and disaster recovery <../devops/backup_recovery>`.
+     - Redundancy adds coordination and failover behavior, and a replica is
+       not a substitute for a protected backup or a tested restore.
+
+   * - Operators cannot tell whether the service is slow, failing, or losing
+       work across its components.
+     - Expand :doc:`observability <../devops/observability>` with correlated
+       logs, metrics, and traces for the application, data stores, queues,
+       and dependencies.
+     - Telemetry needs useful signals, access controls, retention, and an
+       alert path. Start measuring from the first deployment; do not wait
+       until the architecture is distributed.
+
+Every added component creates another failure mode and operating cost. A
+queue may deliver a task twice, a cache may serve old data, a replica may lag,
+and a shard may make a query harder. Tools such as Kafka, Kubernetes,
+microservices, or several database technologies are useful when a concrete
+requirement justifies those costs; they are not a checklist for making an
+application production-ready. See :doc:`architecture patterns
+<architecture_patterns>` and :doc:`Kubernetes <../devops/kubernetes/index>`
+for their respective trade-offs.
+
 .. _system-design-horizontal-scaling:
 
 Horizontal Scaling
@@ -156,7 +250,54 @@ Common strategies:
 - Token buckets.
 - Leaky buckets.
 
-Return ``429 Too Many Requests`` when a caller exceeds the allowed limit.
+These algorithms make different choices about bursts and boundary behavior:
+
+.. list-table:: Common rate-limiting algorithms
+   :header-rows: 1
+
+   * - Algorithm
+     - Behavior
+     - Trade-off
+   * - Fixed window
+     - Counts requests in fixed intervals, such as each minute.
+     - Simple and inexpensive, but a client can send a burst on both sides of
+       a window boundary.
+   * - Sliding log or exact window
+     - Counts requests over the preceding rolling interval.
+     - Precise boundary behavior, with more state or computation per client.
+   * - Sliding-window counter
+     - Estimates a rolling count from the current and previous fixed windows.
+     - Uses less state than an exact log, with an approximate count.
+   * - Token bucket
+     - Tokens refill at a configured rate; each request consumes a token.
+     - Allows a bounded burst while limiting the long-term average rate.
+   * - Leaky bucket
+     - Processes requests at a steady configured rate or queues them up to a
+       bound.
+     - Smooths bursts; queued work adds latency and must have a capacity limit.
+
+For example, a bucket with a capacity of 20 tokens and a refill rate of 2
+tokens per second can admit a burst of up to 20 requests when full, while
+limiting its sustained average to about 120 requests per minute. A request
+that arrives with no token is rejected or delayed, depending on the service's
+policy.
+
+Choose the key and scope deliberately. A limit may apply per account, API key,
+IP address, endpoint, or organization. IP-based limits can group many users
+behind NAT or be evaded by distributed clients. If an application uses the
+client address from a forwarded header, accept that header only from a
+configured trusted proxy; otherwise a caller may spoof it.
+
+When a caller exceeds the limit, return ``429 Too Many Requests``. A
+``Retry-After`` response header can tell the client when to retry, as a delay
+in seconds or an HTTP date. In a multi-instance deployment, the counter or
+token state must be coordinated or partitioned consistently; independent
+in-memory counters on each instance multiply the effective allowance. Updates
+to shared counters need an atomic operation to avoid concurrent requests
+over-counting or receiving extra capacity. See :doc:`../backend/api` for API
+rate-limit design context and `RFC 9110
+<https://www.rfc-editor.org/rfc/rfc9110.html#name-retry-after>`__ for the
+``Retry-After`` semantics.
 
 Consistency and Failure Boundaries
 -----------------------------------

@@ -90,8 +90,9 @@ Network Devices
 - **Firewall** - Filters traffic according to security rules.
 - **Modem** - Converts the ISP link into a network connection the local router
   can use.
-- **Gateway** - Translates or forwards traffic between different networks or
-  protocols.
+- **Gateway** - Connects or forwards traffic between networks or protocols. A
+  **default gateway** is the next hop a host uses for destinations outside its
+  directly connected network.
 - **Proxy server** - Makes requests on behalf of clients and can apply
   filtering, caching, or logging.
 - **Load balancer** - Distributes traffic across multiple backend servers.
@@ -138,6 +139,43 @@ Common Server Roles
 - **Proxy server** mediates client requests to other services.
 - **File server** stores shared files.
 - **Print server** manages shared printers.
+- **Game server** coordinates a multiplayer game session, such as player state
+  and game events.
+
+These names describe software roles. One physical host can run several roles,
+and a role can be distributed across many machines.
+
+Basic network diagnostics
+-------------------------
+
+Start with a reachability check, then test the application protocol or port
+that matters:
+
+.. code-block:: console
+
+   ping -c 4 example.com
+   curl -I https://example.com
+
+``ping`` uses ICMP echo messages. A reply shows that the target or an
+intermediate system answered those messages; no reply does not prove the host
+is down because ICMP can be filtered. It also does not establish that a web
+service or a particular TCP port is reachable.
+
+Nmap can discover hosts or probe selected services on networks you own or have
+permission to assess:
+
+.. code-block:: console
+
+   nmap -sn 192.168.1.0/24
+   nmap -sV -p 22,80,443 example.com
+
+``-sn`` performs host discovery without a port scan. Discovery methods depend
+on the network and filtering, so silent hosts may be missed. ``-sV`` sends
+service-detection probes to the selected ports; results are observations, not
+a guarantee that the service is secure or correctly configured. See the
+`Nmap host discovery guide <https://nmap.org/book/man-host-discovery.html>`__
+and `service detection guide
+<https://nmap.org/book/man-version-detection.html>`__.
 
 Quick tips
 ----------

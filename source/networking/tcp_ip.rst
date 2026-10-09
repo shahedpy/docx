@@ -66,6 +66,34 @@ TCP behavior
 - Uses acknowledgments and retransmission for loss recovery.
 - Applies flow and congestion control.
 
+Ports and sockets
+-----------------
+
+IP addresses identify network interfaces; a **transport port** identifies a
+service endpoint on a host. TCP and UDP each have their own 16-bit port
+namespace. A connection endpoint is commonly written as an address, port, and
+transport, for example ``192.0.2.10:443/TCP``. A TCP connection is identified
+by both endpoints (source and destination IP addresses and ports), which lets
+one server port serve many clients concurrently.
+
+A **socket** is the operating system interface an application uses to send or
+receive data over a transport. In the common server case, a process binds a
+socket to a local address and port and listens for connections or datagrams.
+Port numbers alone do not guarantee that a particular program is running;
+firewalls, address bindings, and service configuration also matter.
+
+On Linux, ``ss`` can show listening TCP sockets and the processes associated
+with sockets when permissions allow:
+
+.. code-block:: console
+
+   ss -lnt
+   sudo ss -lntup
+
+``-l`` selects listening sockets, ``-n`` keeps addresses numeric, and ``-t``
+and ``-u`` select TCP and UDP. The second command requests process details and
+may require elevated privileges.
+
 Practical note
 --------------
 

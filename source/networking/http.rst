@@ -87,6 +87,56 @@ HTTP vs HTTPS
 - **HTTP** sends data in plaintext.
 - **HTTPS** is HTTP over TLS, encrypting data in transit.
 
+Headers and representations
+---------------------------
+
+Headers carry metadata about a request or response. Header field names are
+case-insensitive, and each field has its own syntax and meaning. Common
+examples include:
+
+.. list-table:: Frequently used HTTP headers
+   :header-rows: 1
+
+   * - Header
+     - Direction
+     - Purpose
+   * - ``Host``
+     - Request
+     - Selects the target authority for HTTP/1.1 requests.
+   * - ``Accept``
+     - Request
+     - Lists response media types the client can process.
+   * - ``Content-Type``
+     - Request or response
+     - Describes the media type of the message body, such as
+       ``application/json``.
+   * - ``Authorization``
+     - Request
+     - Carries credentials or a token according to the authentication scheme.
+   * - ``Cache-Control``
+     - Request or response
+     - Communicates caching directives.
+   * - ``Set-Cookie``
+     - Response
+     - Asks a user agent to store a cookie with the supplied attributes.
+
+An HTTP client can request JSON with ``Accept: application/json``; a server
+that sends a JSON body should identify it with ``Content-Type:
+application/json``. These headers describe the representation but do not
+validate its contents. Treat credentials and cookie values as secrets; do not
+paste them into public logs or support requests.
+
+Inspect response headers with ``curl``:
+
+.. code-block:: console
+
+   curl -sS -D - -o /dev/null https://example.com
+
+This makes a GET request, prints response headers, and discards the body. A
+server header such as ``Server`` or ``X-Powered-By`` is optional and may be
+hidden or rewritten; it is not reliable proof of the software or version
+behind a service.
+
 Minimal example
 ---------------
 

@@ -20,6 +20,7 @@ Data Structures and Algorithms
    searching
    sorting
    graph_algorithms
+   problem_solving_patterns
 
 Overview
 --------
@@ -38,9 +39,11 @@ Study Order
    :doc:`sorting <sorting>` and its stability and space trade-offs.
 4. Study :doc:`graph_algorithms` for traversal before heuristic search and
    minimum spanning trees.
+5. Apply reusable techniques from :doc:`problem_solving_patterns` to arrays,
+   linked lists, intervals, and grids.
 
-Recursion, two pointers, sliding windows, divide and conquer, and dynamic
-programming are useful next topics, but do not yet have dedicated guides here.
+Recursion, divide and conquer, and dynamic programming remain useful next
+topics for further study.
 
 Practice Workflow
 -----------------

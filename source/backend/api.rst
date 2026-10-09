@@ -93,9 +93,9 @@ REST APIs
 REST API stands for Representational State Transfer Application Programming
 Interface.
 
-A REST API lets two computer systems talk over the internet using HTTP. It is
-used to request, create, update, or delete data on a server in a structured
-way.
+A REST-style API commonly uses HTTP to let systems exchange representations
+of resources. Clients use the interface to retrieve, create, update, or remove
+resources according to the API's contract.
 
 .. _api-how-rest-works:
 
@@ -135,6 +135,40 @@ This code fetches user data from an API and logs the response to the console.
 
 For method semantics and status codes, see :doc:`../networking/http`.
 
+JSON Request and Response Bodies
+---------------------------------
+
+JSON (JavaScript Object Notation) is a text format used to exchange structured
+data. An API may return JSON in a response body or accept it in a request body.
+
+JSON values are objects, arrays, strings, numbers, booleans, or ``null``.
+Objects use quoted names and name-value pairs; arrays hold ordered values.
+Nested objects and arrays let an API represent structured records and lists.
+A JSON text may contain any one JSON value, including a scalar, though APIs
+commonly use an object as the top-level request or response value.
+
+.. code-block:: json
+
+   {
+     "name": "Amina",
+     "roles": ["editor", "reviewer"],
+     "active": true,
+     "profile": null
+   }
+
+Use double quotes around JSON strings and object member names. The literals
+``true``, ``false``, and ``null`` are lowercase. JSON does not allow comments
+or trailing commas. A JSON parser checks syntax; the application must still
+validate required fields, ranges, permissions, and other business rules.
+
+For an HTTP request, ``Content-Type: application/json`` describes a JSON body.
+The ``Accept`` request header can state which response formats the client can
+handle. In JavaScript, ``JSON.parse`` converts JSON text to a value and
+``JSON.stringify`` serializes a value as JSON text. Python's standard
+``json.loads`` and ``json.dumps`` perform the corresponding conversions. The
+JSON grammar and value types are defined by `RFC 8259
+<https://www.rfc-editor.org/rfc/rfc8259.html>`__.
+
 Types of APIs
 -------------
 
@@ -166,6 +200,17 @@ reduce round trips and improve performance.
 Web Service API Styles
 ----------------------
 
+An **API** is an interface that lets software interact through an agreed
+contract. A **web service** is an API made available over a network using web
+protocols. The terms overlap in everyday usage, but not every API is a web
+service: a library function is also an API.
+
+An **API gateway** is an HTTP-aware entry point that can route requests and
+apply shared policies such as authentication, rate limits, and logging. A
+**web server** accepts HTTP connections and serves content or forwards requests;
+one product can perform both roles, but the terms describe different
+responsibilities.
+
 SOAP
 ~~~~
 
@@ -174,8 +219,25 @@ Uses XML-based messaging with strict standards and contracts (commonly WSDL).
 REST
 ~~~~
 
-Uses HTTP methods such as GET, POST, PUT, PATCH, and DELETE to work with
-resources.
+REST is an architectural style for networked systems, not a wire protocol.
+HTTP is a common way to implement a REST-style API, and JSON is a common
+representation, but REST does not require JSON. A REST design uses a uniform
+interface around resources, keeps each request understandable without
+server-side client session state, and allows responses to declare whether they
+can be cached. Layered intermediaries such as proxies can sit between client
+and server. These constraints support independent clients and intermediaries;
+they do not guarantee that every API labeled ``REST`` follows them.
+
+The REST constraints are commonly summarized as client-server separation,
+stateless requests, cacheable responses, a uniform interface, and a layered
+system. Code-on-demand is an optional constraint. Statelessness means each
+request carries the context needed to process it; it does not forbid the
+server from storing application data such as user records.
+
+SOAP is a protocol with a defined XML message envelope and related standards.
+SOAP services commonly publish an interface contract using WSDL. REST and
+SOAP therefore differ in kind: REST describes architectural constraints,
+while SOAP defines message and processing rules.
 
 JSON-RPC
 ~~~~~~~~

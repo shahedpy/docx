@@ -10,6 +10,25 @@ deliver software.
 
    sdlc_models
 
+Software development and software engineering
+----------------------------------------------
+
+**Software development** is the work of creating and changing software.
+**Software engineering** applies systematic methods to that work, including
+requirements, design, implementation, verification, operation, and maintenance
+under constraints such as reliability, security, cost, and maintainability.
+
+Job titles such as *software developer* and *software engineer* are not
+defined consistently across employers. Their day-to-day work often overlaps:
+both may design features, write code, review changes, test behavior, and
+support production systems. A small team may have one person doing all of
+these tasks; a larger organization may divide them among specialists. Choose
+roles by the work and responsibility a team needs, rather than assuming a
+universal boundary between the titles.
+
+For broader lifecycle practices, see :doc:`SDLC models <sdlc_models>` and
+:doc:`DevOps <../devops/index>`.
+
 Testing Basics
 --------------
 

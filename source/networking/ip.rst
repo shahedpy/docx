@@ -84,3 +84,53 @@ CIDR
 
 CIDR (Classless Inter-Domain Routing) replaced fixed classes with prefix-based notation,
 such as ``192.168.1.0/24``. This enables more efficient address allocation and route aggregation.
+
+The suffix is the number of leading address bits in the network prefix. For
+IPv4, ``192.168.1.10/24`` has the subnet mask ``255.255.255.0`` and belongs to
+the network ``192.168.1.0/24``. With this common LAN prefix, addresses in
+``192.168.1.1`` through ``192.168.1.254`` are usually available for hosts;
+``.0`` identifies the subnet and ``.255`` is its broadcast address. This
+usable-host rule has exceptions for special prefixes such as ``/31`` and
+``/32`` and should not be generalized to every network.
+
+For example, a host at ``192.168.1.10/24`` treats ``192.168.1.50`` as local
+and can send directly on the LAN. For a destination such as ``203.0.113.8``,
+it sends the packet to its **default gateway** (usually the LAN router), which
+forwards it toward another network. The host's routing table selects the next
+hop; the destination IP remains the remote host's address.
+
+DHCP and default routes
+-----------------------
+
+The Dynamic Host Configuration Protocol (DHCP) can provide a host with an IP
+address, subnet prefix, lease duration, default gateway, and DNS resolver
+addresses. A lease is time-limited and renewed by the client. DHCP simplifies
+address management, while reservations can keep selected devices at stable
+addresses without manually configuring every client.
+
+On a typical IPv4 LAN, the DHCP exchange is often summarized as Discover,
+Offer, Request, and Acknowledgment (DORA). The exact exchange may vary when a
+relay or an existing lease is involved. A DHCP server and the default gateway
+may be separate devices.
+
+Inspect address and route configuration on Linux with:
+
+.. code-block:: console
+
+   ip address
+   ip route
+
+The default route is commonly displayed as ``default via <gateway> dev
+<interface>``. A host may have multiple routes or policy rules, so the route
+for a particular destination is more informative than assuming all traffic
+uses one interface.
+
+NAT
+---
+
+Network Address Translation (NAT) rewrites address information as traffic
+crosses a device. Home routers commonly use many-to-one source NAT, also
+called NAPT or PAT, to let private IPv4 hosts share a public address by
+tracking transport ports. NAT is not itself a firewall or a substitute for
+access-control rules. It is also not required for IPv6 communication in
+general.

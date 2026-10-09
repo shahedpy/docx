@@ -1,0 +1,182 @@
+Common Data Structure and Algorithm Patterns
+=============================================
+
+Patterns are reusable ways to organize a solution around an input's structure.
+They help reduce repeated work, but each depends on specific assumptions about
+the data. Check those assumptions before applying a pattern.
+
+.. _dsa-two-pointers:
+
+Two Pointers
+------------
+
+Two pointers track positions in the same sequence. They can move toward each
+other, move in the same direction at different speeds, or mark the ends of a
+window. The movement rule must preserve a useful invariant.
+
+For a sorted list, this pattern can find whether two values sum to a target in
+one pass:
+
+.. code-block:: python
+
+   def has_pair_with_sum(values, target):
+       left = 0
+       right = len(values) - 1
+
+       while left < right:
+           total = values[left] + values[right]
+           if total == target:
+               return True
+           if total < target:
+               left += 1
+           else:
+               right -= 1
+
+       return False
+
+The sorted order makes each move safe: when the sum is too small, advancing
+the left pointer is the only way to increase it. The scan takes O(n) time and
+O(1) extra space. Sorting an unsorted input first changes the total cost and
+may change the original positions.
+
+Sliding Window
+--------------
+
+A sliding window keeps a contiguous range while its left and right boundaries
+move through a sequence. For a fixed-size window, add the new value and remove
+the value that leaves the range instead of recomputing the whole sum. For a
+variable-size window, expand the right edge and shrink the left edge while the
+window violates the required condition.
+
+The variable-size approach is not valid for every condition. For example,
+shrinking while a sum is too large relies on nonnegative values; negative
+values can make the sum increase or decrease unpredictably as the left edge
+moves.
+
+Fast and Slow Pointers
+----------------------
+
+Move one pointer by one link and another by two links to detect a cycle in a
+linked list. If the list contains a cycle, the faster pointer eventually
+catches the slower one. The method takes O(n) time and O(1) extra space. It is
+also useful for locating a midpoint, with the returned position depending on
+the chosen loop condition.
+
+.. code-block:: python
+
+   def has_cycle(head):
+       slow = fast = head
+
+       while fast is not None and fast.next is not None:
+           slow = slow.next
+           fast = fast.next.next
+           if slow is fast:
+               return True
+
+       return False
+
+Matrix Traversal
+-----------------
+
+For a rectangular matrix, nested loops visit every cell in row-major order.
+The scan takes O(rows × columns) time and uses O(1) extra space when the
+visitor does not collect results:
+
+.. code-block:: python
+
+   def print_cells(matrix):
+       for row_index, row in enumerate(matrix):
+           for column_index, value in enumerate(row):
+               print(row_index, column_index, value)
+
+Iterating each row directly also works when rows have different lengths. If
+an algorithm computes neighbors, validate the candidate row and column before
+accessing the cell; an index that is valid in one row may not exist in another.
+
+Grid and Graph Traversal
+------------------------
+
+Treat each grid cell as a vertex connected to its valid neighbors. Use a
+queue for breadth-first search (BFS) when the number of steps to a cell
+matters, or a stack/recursion for depth-first search (DFS) when exploring a
+component is enough. Mark cells as visited when adding them to the worklist so
+they are not queued repeatedly. For graph traversal details and weighted
+paths, see :doc:`graph_algorithms`.
+
+Common applications include flood fill, connected regions, and shortest paths
+in an unweighted grid. A rectangular grid helper should check row and column
+bounds before reading a neighbor.
+
+Merging Intervals
+-----------------
+
+Sort intervals by start value, then keep one output interval for the current
+overlapping group. This example treats interval endpoints as inclusive, so
+``[2, 5]`` and ``[5, 8]`` overlap:
+
+.. code-block:: python
+
+   def merge_intervals(intervals):
+       merged = []
+
+       for start, end in sorted(intervals):
+           if not merged or start > merged[-1][1]:
+               merged.append([start, end])
+           else:
+               merged[-1][1] = max(merged[-1][1], end)
+
+       return merged
+
+Sorting dominates at O(n log n) time; the output uses O(n) space. If the
+application uses half-open intervals, define whether adjacent boundaries count
+as overlap and adjust the comparison accordingly.
+
+Cyclic Placement
+----------------
+
+When an array contains values in a known index-related range such as
+``1..n``, place each value at its matching index and inspect the positions
+that remain incorrect. This can solve missing-number or duplicate-number
+problems in O(n) time and O(1) extra space. The technique is unsuitable for
+arbitrary values, and duplicate or out-of-range values need an explicit guard
+to avoid an infinite swap loop.
+
+Reversing a Linked List
+-----------------------
+
+Reverse links in one pass by saving the next node before changing the current
+link. Return the new head after the original head points to ``None``:
+
+.. code-block:: python
+
+   def reverse_list(head):
+       previous = None
+       current = head
+
+       while current is not None:
+           next_node = current.next
+           current.next = previous
+           previous = current
+           current = next_node
+
+       return previous
+
+The method uses O(n) time and O(1) extra space. Save ``next_node`` before
+rewiring, or the rest of the list becomes unreachable.
+
+Choosing a Pattern
+------------------
+
+1. Identify an input property such as sorted order, contiguity, a bounded
+   value range, or graph connectivity.
+2. State the invariant that makes each pointer move or queue operation safe.
+3. Check edge cases such as empty input, repeated values, invalid ranges, and
+   cycles.
+4. Compare the time and extra-space costs with a simpler alternative.
+
+Related Topics
+--------------
+
+- :doc:`Data Structures <data_structures>`
+- :doc:`Searching Algorithms <searching>`
+- :doc:`Graph Algorithms <graph_algorithms>`
