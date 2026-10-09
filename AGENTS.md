@@ -6,7 +6,7 @@ This repository contains my personal documentation website built with Sphinx.
 
 Live website:
 
-- https://docx.shahedpy.me
+- https://docx.hridoy.com.bd
 
 The documentation contains reusable guidance for recurring technical tasks, commands, troubleshooting, development workflows, architecture concepts, programming topics, networking, databases, DevOps, and server administration.
 

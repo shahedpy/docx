@@ -3,7 +3,7 @@
 DOCX is a Sphinx-based personal knowledge base for software engineering,
 infrastructure, data, networking, and AI.
 
-- Live site: [docx.shahedpy.me](https://docx.shahedpy.me)
+- Live site: [docx.hridoy.com.bd](https://docx.hridoy.com.bd)
 - Documentation home: [`source/index.rst`](source/index.rst)
 - Repository guidance: [`AGENTS.md`](AGENTS.md)
 

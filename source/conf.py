@@ -53,8 +53,24 @@ html_theme_options = {
 }
 
 # GitHub Pages configuration
-html_baseurl = 'https://docx.shahedpy.me/'
+html_baseurl = 'https://docx.hridoy.com.bd/'
 html_extra_path = ['_static/.nojekyll']
+
+
+def _set_page_metadata(app, pagename, templatename, context, doctree):
+    """Expose an absolute canonical URL to the HTML templates."""
+    target = app.builder.get_target_uri(pagename)
+    if target == 'index.html':
+        target = ''
+    elif target.endswith('/index.html'):
+        target = target[:-len('index.html')]
+    context['canonical_url'] = html_baseurl.rstrip('/') + '/' + target
+
+
+def setup(app):
+    app.connect('html-page-context', _set_page_metadata)
+    return {'version': release}
+
 
 # External checking is opt-in; keep ordinary builds deterministic and offline.
 linkcheck_timeout = 10
