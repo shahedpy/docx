@@ -70,36 +70,45 @@ replace or test.
 Example
 -------
 
-This small Python class encapsulates balance changes behind methods:
+This C++ class encapsulates balance changes behind public methods. The
+``private`` access specifier prevents callers from changing ``balance_``
+directly, while the ``const`` accessor lets them read the balance:
 
-.. code-block:: python
+.. code-block:: cpp
 
-   class BankAccount:
-       def __init__(self, owner):
-           self.owner = owner
-           self._balance = 0
+   #include <stdexcept>
 
-       def deposit(self, amount):
-           if amount <= 0:
-               raise ValueError("amount must be positive")
-           self._balance += amount
+   class BankAccount {
+   private:
+       double balance_ = 0.0;
 
-       def withdraw(self, amount):
-           if amount <= 0:
-               raise ValueError("amount must be positive")
-           if amount > self._balance:
-               raise ValueError("insufficient funds")
-           self._balance -= amount
+   public:
+       void deposit(double amount) {
+           if (amount <= 0.0) {
+               throw std::invalid_argument("amount must be positive");
+           }
+           balance_ += amount;
+       }
 
-       @property
-       def balance(self):
-           return self._balance
+       void withdraw(double amount) {
+           if (amount <= 0.0) {
+               throw std::invalid_argument("amount must be positive");
+           }
+           if (amount > balance_) {
+               throw std::runtime_error("insufficient funds");
+           }
+           balance_ -= amount;
+       }
+
+       double balance() const {
+           return balance_;
+       }
+   };
 
 .. figure:: assets/object-state-and-methods.svg
-   :alt: A caller uses deposit and withdraw methods on a BankAccount object. The methods validate
-         positive amounts and available funds before changing the internal balance. The object
-         exposes a read-only balance property; Python leading underscores are a convention rather
-         than a security barrier.
+   :alt: A caller uses the public deposit, withdraw, and balance methods on a BankAccount object.
+         The methods validate amounts before changing the private balance; callers cannot change
+         that state directly.
    :align: center
    :width: 100%
    :class: topic-infographic
@@ -108,8 +117,9 @@ This small Python class encapsulates balance changes behind methods:
 
 The caller uses ``deposit`` and ``withdraw`` rather than changing the balance
 directly. The class owns the rules for valid balance changes, which keeps the
-invariant in one place. The underscore in ``_balance`` is a Python convention
-that signals internal use; it is not a strict access restriction.
+invariant in one place. In C++, ``private`` enforces this boundary, and the
+``const`` accessor communicates that reading the balance does not modify the
+object.
 
 Class-Based and Prototype-Based Languages
 ------------------------------------------
