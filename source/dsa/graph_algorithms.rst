@@ -41,29 +41,55 @@ cost-aware algorithm for weighted shortest paths.
 This example returns a path if it reaches the goal. It marks vertices when
 they are removed from the heap, so a vertex is expanded at most once:
 
-.. code-block:: python
+.. code-block:: cpp
 
-   from heapq import heappop, heappush
+   #include <cassert>
+   #include <functional>
+   #include <queue>
+   #include <utility>
+   #include <vector>
 
-   def greedy_best_first(graph, start, goal, heuristic):
-       frontier = [(heuristic[start], start, [start])]
-       visited = set()
-       while frontier:
-           _, vertex, path = heappop(frontier)
-           if vertex in visited:
-               continue
-           if vertex == goal:
-               return path
-           visited.add(vertex)
-           for neighbor in graph.get(vertex, ()):
-               if neighbor not in visited:
-                   heappush(frontier, (heuristic[neighbor], neighbor,
-                                       path + [neighbor]))
-       return None
+   std::vector<int> greedy_best_first(
+       const std::vector<std::vector<int>>& graph,
+       int start,
+       int goal,
+       const std::vector<int>& heuristic
+   ) {
+       using Entry = std::pair<int, std::vector<int>>;
+       std::priority_queue<Entry, std::vector<Entry>, std::greater<Entry>> frontier;
+       std::vector<bool> visited(graph.size(), false);
+       frontier.push({heuristic[start], {start}});
 
-   graph = {"A": ["B", "C"], "B": ["E"], "C": ["D"], "D": ["E"]}
-   estimate = {"A": 3, "B": 1, "C": 2, "D": 1, "E": 0}
-   assert greedy_best_first(graph, "A", "E", estimate) == ["A", "B", "E"]
+       while (!frontier.empty()) {
+           const Entry current = frontier.top();
+           frontier.pop();
+           const int vertex = current.second.back();
+           if (visited[vertex]) {
+               continue;
+           }
+           if (vertex == goal) {
+               return current.second;
+           }
+           visited[vertex] = true;
+           for (int neighbor : graph[vertex]) {
+               if (!visited[neighbor]) {
+                   std::vector<int> path = current.second;
+                   path.push_back(neighbor);
+                   frontier.push({heuristic[neighbor], std::move(path)});
+               }
+           }
+       }
+       return {};
+   }
+
+   int main() {
+       const std::vector<std::vector<int>> graph = {
+           {1, 2}, {4}, {3}, {4}, {}
+       };
+       const std::vector<int> estimate = {3, 1, 2, 1, 0};
+       assert((greedy_best_first(graph, 0, 4, estimate) ==
+               std::vector<int>{0, 1, 4}));
+   }
 
 Every reachable vertex needs a heuristic value. On finite graphs the visited
 set prevents cycles; duplicate frontier entries may still consume memory.

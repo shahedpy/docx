@@ -53,35 +53,49 @@ order.
 
 Insertion sort shifts larger values right before placing the current item:
 
-.. code-block:: text
+.. code-block:: cpp
 
-   for i from 1 to n - 1:
-       key = A[i]
-       j = i - 1
-       while j >= 0 and A[j] > key:
-           A[j + 1] = A[j]
-           j = j - 1
-       A[j + 1] = key
+   void insertion_sort(int values[], int n) {
+       for (int i = 1; i < n; ++i) {
+           int key = values[i];
+           int j = i - 1;
+           while (j >= 0 && values[j] > key) {
+               values[j + 1] = values[j];
+               --j;
+           }
+           values[j + 1] = key;
+       }
+   }
 
 With a last-element pivot, Lomuto partitioning for quick sort is:
 
-.. code-block:: text
+.. code-block:: cpp
 
-   quick_sort(A, low, high):
-       if low >= high: return
-       pivot_index = partition(A, low, high)
-       quick_sort(A, low, pivot_index - 1)
-       quick_sort(A, pivot_index + 1, high)
+   int partition(int values[], int low, int high) {
+       int pivot = values[high];
+       int boundary = low;
+       for (int j = low; j < high; ++j) {
+           if (values[j] <= pivot) {
+               int temporary = values[boundary];
+               values[boundary] = values[j];
+               values[j] = temporary;
+               ++boundary;
+           }
+       }
+       int temporary = values[boundary];
+       values[boundary] = values[high];
+       values[high] = temporary;
+       return boundary;
+   }
 
-   partition(A, low, high):
-       pivot = A[high]
-       boundary = low
-       for j from low to high - 1:
-           if A[j] <= pivot:
-               swap A[boundary], A[j]
-               boundary = boundary + 1
-       swap A[boundary], A[high]
-       return boundary
+   void quick_sort(int values[], int low, int high) {
+       if (low >= high) {
+           return;
+       }
+       int pivot_index = partition(values, low, high);
+       quick_sort(values, low, pivot_index - 1);
+       quick_sort(values, pivot_index + 1, high);
+   }
 
 Distribution Sorts
 ------------------

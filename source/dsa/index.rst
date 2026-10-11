@@ -60,7 +60,6 @@ Related Topics
 --------------
 
 - :doc:`Programming Fundamentals <../programming/fundamentals>`
-- :doc:`Python <../programming/python>`
 - :doc:`Engineering Concepts <../programming/engineering_concepts>`
 
 .. _dsa-complexity-reference:

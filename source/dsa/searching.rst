@@ -9,19 +9,28 @@ Linear Search
 
 Inspect elements in order until the target is found. This works on unsorted
 data and costs O(n) time in the worst case and O(1) extra space. The first
-match is returned when values repeat.
+matching index is returned when values repeat; ``-1`` means no match.
 
-.. code-block:: python
+.. code-block:: cpp
 
-   def linear_search(values, target):
-       for index, value in enumerate(values):
-           if value == target:
-               return index
-       return None
+   #include <cassert>
+   #include <cstddef>
+   #include <vector>
 
-   assert linear_search([], 3) is None
-   assert linear_search([4, 2, 4], 4) == 0
-   assert linear_search([4, 2, 4], 5) is None
+   int linear_search(const std::vector<int>& values, int target) {
+       for (std::size_t index = 0; index < values.size(); ++index) {
+           if (values[index] == target) {
+               return static_cast<int>(index);
+           }
+       }
+       return -1;
+   }
+
+   int main() {
+       assert(linear_search({}, 3) == -1);
+       assert(linear_search({4, 2, 4}, 4) == 0);
+       assert(linear_search({4, 2, 4}, 5) == -1);
+   }
 
 Binary Search
 -------------
@@ -32,26 +41,36 @@ and O(1) extra space for an iterative implementation. Sorting an unsorted
 input first adds its own cost. A linked list lacks efficient middle access,
 so binary search is usually a poor fit for it.
 
-Return the index of a target, or ``None`` if absent:
+Return the index of a target, or ``-1`` if absent:
 
-.. code-block:: python
+.. code-block:: cpp
 
-   def binary_search(values, target):
-       low, high = 0, len(values)
-       while low < high:
-           middle = (low + high) // 2
-           if values[middle] < target:
-               low = middle + 1
-           elif values[middle] > target:
-               high = middle
-           else:
-               return middle
-       return None
+   #include <cassert>
+   #include <cstddef>
+   #include <vector>
 
-   assert binary_search([], 3) is None
-   assert binary_search([1], 1) == 0
-   assert binary_search([1, 3, 5, 7], 7) == 3
-   assert binary_search([1, 3, 5, 7], 4) is None
+   int binary_search(const std::vector<int>& values, int target) {
+       std::size_t low = 0;
+       std::size_t high = values.size();
+       while (low < high) {
+           const std::size_t middle = low + (high - low) / 2;
+           if (values[middle] < target) {
+               low = middle + 1;
+           } else if (values[middle] > target) {
+               high = middle;
+           } else {
+               return static_cast<int>(middle);
+           }
+       }
+       return -1;
+   }
+
+   int main() {
+       assert(binary_search({}, 3) == -1);
+       assert(binary_search({1}, 1) == 0);
+       assert(binary_search({1, 3, 5, 7}, 7) == 3);
+       assert(binary_search({1, 3, 5, 7}, 4) == -1);
+   }
 
 The interval is half-open: ``low`` is included and ``high`` is excluded.
 Each iteration removes at least one candidate. With duplicate values this

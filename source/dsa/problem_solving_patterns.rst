@@ -17,22 +17,28 @@ window. The movement rule must preserve a useful invariant.
 For a sorted list, this pattern can find whether two values sum to a target in
 one pass:
 
-.. code-block:: python
+.. code-block:: cpp
 
-   def has_pair_with_sum(values, target):
-       left = 0
-       right = len(values) - 1
+   #include <vector>
 
-       while left < right:
-           total = values[left] + values[right]
-           if total == target:
-               return True
-           if total < target:
-               left += 1
-           else:
-               right -= 1
+   bool has_pair_with_sum(const std::vector<int>& values, int target) {
+       int left = 0;
+       int right = static_cast<int>(values.size()) - 1;
 
-       return False
+       while (left < right) {
+           const int total = values[left] + values[right];
+           if (total == target) {
+               return true;
+           }
+           if (total < target) {
+               ++left;
+           } else {
+               --right;
+           }
+       }
+
+       return false;
+   }
 
 The sorted order makes each move safe: when the sum is too small, advancing
 the left pointer is the only way to increase it. The scan takes O(n) time and
@@ -62,18 +68,27 @@ catches the slower one. The method takes O(n) time and O(1) extra space. It is
 also useful for locating a midpoint, with the returned position depending on
 the chosen loop condition.
 
-.. code-block:: python
+.. code-block:: cpp
 
-   def has_cycle(head):
-       slow = fast = head
+   struct Node {
+       int value;
+       Node* next;
+   };
 
-       while fast is not None and fast.next is not None:
-           slow = slow.next
-           fast = fast.next.next
-           if slow is fast:
-               return True
+   bool has_cycle(Node* head) {
+       Node* slow = head;
+       Node* fast = head;
 
-       return False
+       while (fast != nullptr && fast->next != nullptr) {
+           slow = slow->next;
+           fast = fast->next->next;
+           if (slow == fast) {
+               return true;
+           }
+       }
+
+       return false;
+   }
 
 Matrix Traversal
 -----------------
@@ -82,12 +97,22 @@ For a rectangular matrix, nested loops visit every cell in row-major order.
 The scan takes O(rows × columns) time and uses O(1) extra space when the
 visitor does not collect results:
 
-.. code-block:: python
+.. code-block:: cpp
 
-   def print_cells(matrix):
-       for row_index, row in enumerate(matrix):
-           for column_index, value in enumerate(row):
-               print(row_index, column_index, value)
+   #include <cstddef>
+   #include <iostream>
+   #include <vector>
+
+   void print_cells(const std::vector<std::vector<int>>& matrix) {
+       for (std::size_t row_index = 0; row_index < matrix.size(); ++row_index) {
+           for (std::size_t column_index = 0;
+                column_index < matrix[row_index].size();
+                ++column_index) {
+               std::cout << row_index << ' ' << column_index << ' '
+                         << matrix[row_index][column_index] << '\n';
+           }
+       }
+   }
 
 Iterating each row directly also works when rows have different lengths. If
 an algorithm computes neighbors, validate the candidate row and column before
@@ -114,18 +139,28 @@ Sort intervals by start value, then keep one output interval for the current
 overlapping group. This example treats interval endpoints as inclusive, so
 ``[2, 5]`` and ``[5, 8]`` overlap:
 
-.. code-block:: python
+.. code-block:: cpp
 
-   def merge_intervals(intervals):
-       merged = []
+   #include <algorithm>
+   #include <utility>
+   #include <vector>
 
-       for start, end in sorted(intervals):
-           if not merged or start > merged[-1][1]:
-               merged.append([start, end])
-           else:
-               merged[-1][1] = max(merged[-1][1], end)
+   std::vector<std::pair<int, int>> merge_intervals(
+       std::vector<std::pair<int, int>> intervals
+   ) {
+       std::sort(intervals.begin(), intervals.end());
+       std::vector<std::pair<int, int>> merged;
 
-       return merged
+       for (const auto& interval : intervals) {
+           if (merged.empty() || interval.first > merged.back().second) {
+               merged.push_back(interval);
+           } else {
+               merged.back().second = std::max(merged.back().second, interval.second);
+           }
+       }
+
+       return merged;
+   }
 
 Sorting dominates at O(n log n) time; the output uses O(n) space. If the
 application uses half-open intervals, define whether adjacent boundaries count
@@ -145,21 +180,28 @@ Reversing a Linked List
 -----------------------
 
 Reverse links in one pass by saving the next node before changing the current
-link. Return the new head after the original head points to ``None``:
+link. Return the new head after the original head points to ``nullptr``:
 
-.. code-block:: python
+.. code-block:: cpp
 
-   def reverse_list(head):
-       previous = None
-       current = head
+   struct Node {
+       int value;
+       Node* next;
+   };
 
-       while current is not None:
-           next_node = current.next
-           current.next = previous
-           previous = current
-           current = next_node
+   Node* reverse_list(Node* head) {
+       Node* previous = nullptr;
+       Node* current = head;
 
-       return previous
+       while (current != nullptr) {
+           Node* next_node = current->next;
+           current->next = previous;
+           previous = current;
+           current = next_node;
+       }
+
+       return previous;
+   }
 
 The method uses O(n) time and O(1) extra space. Save ``next_node`` before
 rewiring, or the rest of the list becomes unreachable.
