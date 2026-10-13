@@ -29,6 +29,16 @@ and the operational cost of running the system.
 Client–Server Model
 -------------------
 
+.. figure:: assets/system-request-architecture-boundaries.svg
+   :alt: A client request uses DNS, HTTPS, and identity to reach an application API. The application
+         accesses data and cache, dispatches asynchronous work, and interacts with external services.
+         Deployment, monitoring, and recovery apply across these system boundaries.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   A request connects protocol, application, data, and operational boundaries.
+
 Most web applications use a client–server model:
 
 1. A client, such as a browser or mobile application, sends a request.
@@ -355,8 +365,8 @@ when a design trade-off changes a promised behavior or quality target.
 Synthesis and practice
 ----------------------
 
-Review foundational principles in
-:doc:`Engineering Concepts Every Developer Should Know <../programming/engineering_concepts>`
+Review foundational architectural patterns in
+:doc:`Architecture Patterns <architecture_patterns>`
 and practice system design trade-offs:
 
 .. toctree::
@@ -367,7 +377,7 @@ and practice system design trade-offs:
 Related Guides
 --------------
 
-- :doc:`Engineering Concepts <../programming/engineering_concepts>`
+- :doc:`Architecture Patterns <architecture_patterns>`
 - :doc:`Load balancing and reverse proxies <../networking/load_balancing>`
 - :doc:`CDNs and edge caching <../networking/cdn>`
 - :doc:`API fundamentals <../backend/api>`

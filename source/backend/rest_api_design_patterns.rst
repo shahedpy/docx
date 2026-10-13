@@ -1,8 +1,8 @@
 
-REST API Design Patterns Worth Knowing
-======================================
+REST API Design Patterns
+========================
 
-.. figure:: assets/rest-api-design-patterns-worth-knowing-topic-map.svg
+.. figure:: assets/rest-api-design-patterns-topic-map.svg
    :alt: A request contains a resource URL, method, parameters, headers, and body. The API applies
          validation, pagination, rate limits, and idempotency where appropriate. A response contains
          a meaningful status and consistent representation or error shape.

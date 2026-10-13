@@ -1,5 +1,5 @@
-DNS: The Internet's Phone Book
-==============================
+Domain Name System (DNS)
+========================
 
 DNS (Domain Name System) maps human-readable domains to IP addresses.
 

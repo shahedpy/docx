@@ -1,5 +1,5 @@
-CDNs: Caching content at the edge
-=================================
+Content Delivery Networks (CDNs)
+================================
 
 A CDN (Content Delivery Network) is a distributed network of edge servers that cache and serve content close to users.
 

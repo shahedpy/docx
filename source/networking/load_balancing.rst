@@ -1,4 +1,4 @@
-Load Balancing And Reverse Proxies
+Load Balancing and Reverse Proxies
 ==================================
 
 Load balancers and reverse proxies sit in front of backend services. They

@@ -3,7 +3,7 @@
 Application Interface Components
 ================================
 
-.. figure:: assets/must-have-components-list-topic-map.svg
+.. figure:: assets/application-interface-components-topic-map.svg
    :alt: An annotated browser interface groups the navigation shell, a labeled input with action, a
          results table, and a status message. These demonstrate layout, input, data display, and
          feedback in context rather than isolated generic component cards.

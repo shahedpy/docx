@@ -1,5 +1,5 @@
-How the Internet Actually Works
-===============================
+How the Internet Works
+======================
 
 When you open a website, several systems coordinate within milliseconds.
 The process is not magic, it is layered engineering.
@@ -36,8 +36,8 @@ This client–server boundary is the basis of most web applications. See
 :doc:`../system_analysis_and_design/system_design` for the design considerations behind this
 model.
 
-Why this matters
-----------------
+Architectural Importance
+------------------------
 
 - Better debugging of latency, errors, and outages.
 - Stronger architecture decisions around caching and scaling.

@@ -1,5 +1,5 @@
-HTTP: Requests, responses, and status codes
-===========================================
+Hypertext Transfer Protocol (HTTP)
+==================================
 
 HTTP is the application-layer protocol used by browsers and servers to exchange resources.
 

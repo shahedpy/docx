@@ -128,6 +128,36 @@ Inspect, stage, verify, and commit a focused change:
 the next commit will contain. Use ``git add -p`` when a file contains unrelated
 changes that should become separate commits.
 
+Ignoring Files (.gitignore)
+---------------------------
+
+Prevent temporary files, build artifacts, virtual environments, and secrets
+from being tracked by creating a ``.gitignore`` file in the repository root:
+
+.. code-block:: text
+
+   # Language virtual environments and caches
+   __pycache__/
+   *.py[cod]
+   .venv/
+   node_modules/
+
+   # Environment variables and secrets
+   .env
+
+   # Operating system files
+   .DS_Store
+   Thumbs.db
+
+Check which pattern matches a file:
+
+.. code-block:: bash
+
+   git check-ignore -v path/to/file
+
+For curated templates across languages, frameworks, operating systems, and editors,
+use `gitignore.io <https://www.toptal.com/developers/gitignore>`__.
+
 Branches and Integration
 ------------------------
 

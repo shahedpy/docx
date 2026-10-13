@@ -180,5 +180,5 @@ Related Topics
 --------------
 
 - :doc:`fundamentals`
-- :doc:`engineering_concepts`
+- :doc:`../system_analysis_and_design/architecture_patterns`
 - :doc:`../backend/shipping_checklist`

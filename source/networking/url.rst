@@ -1,5 +1,5 @@
-URLs: Scheme, host, path, and query
-===================================
+Uniform Resource Locators (URL)
+===============================
 
 A URL (Uniform Resource Locator) tells the browser what to request and where to request it from.
 

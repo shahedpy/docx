@@ -69,7 +69,8 @@ Git rebase moves or combines commits to create a cleaner project history.
 
 It is useful for updating a feature branch on top of the latest main branch or
 cleaning local commits before review. Avoid rebasing shared branches unless the
-team expects it.
+team expects it. For rebase workflows, conflict resolution, and recovery, see
+:doc:`Git <../git/index>`.
 
 .. _development-workflow-semantic-versioning:
 

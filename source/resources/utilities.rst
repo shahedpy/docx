@@ -22,6 +22,7 @@ Developer utilities
 * `Code to go <https://codetogo.io/>`__
 * `ExplainShell <https://explainshell.com/>`__ - Explain the parts of a shell command.
 * `Free PHP Projects & Ideas with Source Codes for Students | mayurik <https://mayurik.com/>`__
+* `gitignore.io <https://www.toptal.com/developers/gitignore>`__ - Generate curated ``.gitignore`` templates for languages, operating systems, and IDEs.
 * `invoice-generator · GitHub Topics <https://github.com/topics/invoice-generator?l=python>`__
 * `Locofy.ai - ship your products 5-10x faster — with low code <https://www.locofy.ai/>`__
 * `Rishabhsaini0204/Invoice_Generator_In_Django_With_Source_Code-Free <https://github.com/Rishabhsaini0204/Invoice_Generator_In_Django_With_Source_Code-Free>`__

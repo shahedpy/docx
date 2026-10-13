@@ -1,5 +1,5 @@
-TCP/IP: How Data Actually Travels
-=================================
+TCP/IP Protocol Suite and Data Transmission
+===========================================
 
 After DNS resolution, communication happens over TCP/IP.
 

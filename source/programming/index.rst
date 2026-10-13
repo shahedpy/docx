@@ -22,7 +22,6 @@ Programming Fundamentals
    go
    build_real_projects
    code_quality_warning_signs
-   engineering_concepts
 
 Programming Languages for DevOps
 ---------------------------------
