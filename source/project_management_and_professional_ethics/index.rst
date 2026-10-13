@@ -1,0 +1,70 @@
+.. _project-management-and-professional-ethics:
+
+Project Management and Professional Ethics
+==========================================
+
+A unified guide to engineering project management, governance, estimation, and
+professional ethics. Effective technical leadership requires both the managerial
+rigor to deliver complex systems within constraints and the ethical foundation to
+safeguard public welfare, privacy, and systemic integrity.
+
+.. toctree::
+   :maxdepth: 1
+
+   fundamentals
+   project_life_cycle
+   project_control_cycle
+   planning_estimation_and_risk
+   information_systems_ethics
+   engineering_ethics_and_conduct
+
+Course Rationale and Scope
+--------------------------
+
+Modern engineering practice cannot separate project execution from ethical
+responsibility:
+
+- Delivering software on time and within budget is pointless if the resulting
+  system compromises patient safety, violates data privacy, or discriminates
+  algorithmically against vulnerable users.
+- Conversely, noble ethical intentions cannot rescue an unmanaged project from
+  catastrophic budget overruns, broken schedules, or abandoned codebases.
+
+This standalone knowledge area integrates the entire syllabus of **Project
+Management and Professional Ethics (MGT 401)**, providing engineers, technical leads,
+and project managers with end-to-end guidance from business inception through
+principled execution and closure.
+
+Recommended reading order
+-------------------------
+
+1. **Master project fundamentals.** Study :doc:`fundamentals` for the
+   distinct nature of software projects (invisibility, complexity, conformity,
+   changeability), the Triple Constraint, SMART objectives, stakeholder management,
+   and team conflict resolution.
+2. **Trace the governance lifecycle.** Follow :doc:`project_life_cycle` through
+   the five process groups (Initiation, Planning, Execution, Monitoring &
+   Controlling, Closure) and Stage-Gate milestone reviews.
+3. **Implement closed-loop control.** Apply :doc:`project_control_cycle` for
+   cybernetic monitoring, Earned Value Management (EVM), variance analysis, and
+   formal change control against scope creep.
+4. **Estimate, schedule, and evaluate risk.** Master
+   :doc:`planning_estimation_and_risk` for Work Breakdown Structures (WBS),
+   Cost-Benefit Analysis (ROI, NPV, Payback), PERT/CPM critical path calculation,
+   and Decision Tree risk models.
+5. **Analyze systemic moral dimensions.** Read :doc:`information_systems_ethics`
+   for Laudon's "Calm Pond" ripple effect model, technology trends, and the Five
+   Moral Dimensions (information rights, property rights, accountability, system
+   quality, and quality of life).
+6. **Apply ethical reasoning and professional codes.** Practice
+   :doc:`engineering_ethics_and_conduct` for the 5-step ethical analysis
+   framework, candidate principles, engineering theories, the ACM/IEEE-CS Code
+   of Ethics, moral autonomy, and whistleblowing protocols.
+
+Related Topics
+--------------
+
+- :doc:`SDLC Models <../software_engineering/sdlc_models>` — Technical development lifecycle models (Waterfall, V-model, Agile, Scrum).
+- :doc:`Software Testing and Quality Assurance <../software_testing/index>` — Quality views, test management metrics, and verification levels.
+- :doc:`System Analysis and Design <../system_analysis_and_design/index>` — Requirements modeling and architecture patterns.
+- :doc:`DevOps <../devops/index>` — Infrastructure delivery, CI/CD automation, and operations.

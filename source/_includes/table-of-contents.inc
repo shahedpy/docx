@@ -12,7 +12,9 @@ Recommended learning path
    Continue with :doc:`data structures and algorithms <dsa/index>` and
    :doc:`software engineering <software_engineering/index>` as you build
    small programs. Use :doc:`software testing <software_testing/index>` to
-   check behavior at each level and evaluate release candidates.
+   check behavior at each level and evaluate release candidates. Study
+   :doc:`project management and professional ethics <project_management_and_professional_ethics/index>`
+   to plan delivery, control project baselines, and uphold engineering responsibilities.
 2. **Understand a web request.** Follow :doc:`Networking <networking/index>`
    from URLs and addressing through DNS, HTTP, and the server request path.
 3. **Build in the browser.** Learn :doc:`HTML <frontend/html>`,
@@ -44,6 +46,8 @@ Browse by goal
 
 .. container:: start-here
 
+   * :doc:`Deliver projects and uphold professional standards <project_management_and_professional_ethics/index>`
+     Project lifecycles, cybernetic control, estimation, risk management, and computing ethics.
    * :doc:`Design and query data <sql/index>`
      Relational concepts, SQL, PostgreSQL operations, and geospatial data.
    * :doc:`Analyze and design a system <system_analysis_and_design/index>`

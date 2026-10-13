@@ -15,6 +15,13 @@ Table of Contents
    software_testing/index
 
 .. toctree::
+   :caption: Project Management and Professional Ethics
+   :maxdepth: 1
+   :hidden:
+
+   project_management_and_professional_ethics/index
+
+.. toctree::
    :caption: Web and network basics
    :maxdepth: 1
    :hidden:
