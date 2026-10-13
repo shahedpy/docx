@@ -12,6 +12,7 @@ Table of Contents
    git/index
    dsa/index
    software_engineering/index
+   software_testing/index
 
 .. toctree::
    :caption: Web and network basics

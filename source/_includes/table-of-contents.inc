@@ -11,7 +11,8 @@ Recommended learning path
    :doc:`GitHub <devops/github>` for hosted repositories and collaboration.
    Continue with :doc:`data structures and algorithms <dsa/index>` and
    :doc:`software engineering <software_engineering/index>` as you build
-   small programs.
+   small programs. Use :doc:`software testing <software_testing/index>` to
+   check behavior at each level and evaluate release candidates.
 2. **Understand a web request.** Follow :doc:`Networking <networking/index>`
    from URLs and addressing through DNS, HTTP, and the server request path.
 3. **Build in the browser.** Learn :doc:`HTML <frontend/html>`,
