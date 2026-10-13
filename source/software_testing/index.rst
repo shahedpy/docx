@@ -1,0 +1,57 @@
+.. _software-testing:
+
+Software Testing and Quality Assurance
+=======================================
+
+A practical guide to software quality, testing techniques and test management.
+Start with quality fundamentals, learn how to design and execute tests at
+every level, and finish with release-testing evidence and automation.
+
+.. toctree::
+   :maxdepth: 1
+
+   software_quality
+   testing_fundamentals
+   test_management
+   unit_and_component_testing
+   integration_testing
+   system_testing
+   release_testing
+   test_automation
+
+Recommended reading order
+-------------------------
+
+1. **Understand what quality means.** Read :doc:`software_quality` to learn
+   the five views, six quality attributes, and the difference between static
+   and dynamic assessment.
+2. **Learn testing terminology.** Continue with :doc:`testing_fundamentals`
+   for errors, faults, failures, test cases, and black-box and white-box
+   approaches.
+3. **Manage the testing process.** Study :doc:`test_management` for planning,
+   execution metrics, process models and test oracles.
+4. **Test small parts first.** Follow :doc:`unit_and_component_testing` for
+   unit isolation, mocks, stubs, interface testing and test-driven
+   development.
+5. **Combine parts carefully.** Read :doc:`integration_testing` for
+   incremental strategies, interface contracts and hardware–software
+   integration.
+6. **Evaluate the complete system.** Use :doc:`system_testing` for
+   performance, stress, reliability, regression and regulatory testing.
+7. **Decide whether to release.** Apply :doc:`release_testing` for
+   requirements-based testing, scenario testing, performance evidence and
+   release decisions.
+8. **Automate the repeatable work.** Follow :doc:`test_automation` for
+   Python, pytest and Django testing examples.
+
+Related topics
+--------------
+
+- :doc:`SDLC Models <../software_engineering/sdlc_models>` — the V-model
+  pairs development and test activities.
+- :doc:`Software Engineering <../software_engineering/index>` — broader
+  engineering practices and terminology.
+- :doc:`Backend Shipping Checklist <../backend/shipping_checklist>` —
+  release checks for web applications.
+- :doc:`Build Real Projects <../programming/build_real_projects>` — first
+  project with basic testing guidance.
