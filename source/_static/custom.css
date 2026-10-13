@@ -132,44 +132,177 @@ footer {
     background: #071028;
     border-right: 1px solid rgba(255,255,255,0.04);
 }
+
+/* Sidebar section captions / headings:
+   Prevent clipping, enable natural multiline wrapping, and establish
+   consistent alignment and vertical rhythm with navigation items. */
+.wy-menu-vertical header,
+.wy-menu-vertical p.caption {
+    display: block;
+    height: auto;
+    min-height: 0;
+    line-height: 1.35;
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: normal;
+    color: #55a5d9;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.45rem 12px 0.35rem 12px;
+    margin: 1.25rem 0 0.25rem 0;
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
+.wy-menu-vertical p.caption:first-child,
+.wy-menu-vertical ul:first-child + p.caption {
+    margin-top: 0.75rem;
+}
+
+.wy-menu-vertical p.caption .caption-text {
+    display: inline;
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: normal;
+}
+
+/* Navigation lists and links */
 .wy-menu-vertical {
     list-style: none;
+    padding-top: 0.8rem;
+    padding-bottom: 2.5rem;
 }
+
+.wy-menu-vertical a {
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: normal;
+    line-height: 1.4;
+    padding-right: 12px;
+    box-sizing: border-box;
+}
+
+.wy-menu-vertical li.toctree-l1 {
+    margin-bottom: 2px;
+}
+
 .wy-menu-vertical li.toctree-l1 > a {
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 10px 12px;
+    padding: 9px 12px;
     border-radius: 8px;
     color: #cfe6ff;
-    transition: background 160ms ease;
-}
-.wy-menu-vertical li.toctree-l1 > a:hover,
-.wy-menu-vertical li.toctree-l1.current > a {
-    background: rgba(255,255,255,0.03);
-}
-.wy-menu-vertical .toctree-l2 a {
-    padding-left: 28px;
-    color: #cfe6ff;
+    min-width: 0;
+    transition: background 160ms ease, color 160ms ease;
 }
 
-/* Expanded RTD branches have light backgrounds; use dark text there. */
+.wy-menu-vertical li.toctree-l1 > a:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.wy-menu-vertical li.toctree-l1.current > a {
+    background: #fcfcfc;
+    color: #334155;
+}
+
+.wy-menu-vertical li.toctree-l1.current > a:hover {
+    background: #f1f5f9;
+}
+
+/* Active indicator marker */
+.wy-menu-vertical li.toctree-l1.current > a::before {
+    content: "";
+    flex: 0 0 4px;
+    width: 4px;
+    height: 24px;
+    background: linear-gradient(180deg, #4f46e5, #06b6d4);
+    border-radius: 4px;
+    margin-right: 0;
+}
+
+/* Submenu expand/collapse buttons */
+.wy-menu-vertical button.toctree-expand {
+    flex-shrink: 0;
+    margin-left: 0;
+    margin-right: 6px;
+    float: none;
+}
+
+/* Nested navigation levels with progressive indentation and consistent right padding */
+.wy-menu-vertical .toctree-l2 a {
+    padding-left: 26px;
+    padding-right: 12px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    color: #cfe6ff;
+    font-size: 0.88rem;
+    line-height: 1.4;
+    border-radius: 6px;
+    transition: background 160ms ease;
+}
+
+.wy-menu-vertical .toctree-l2 a:hover {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.wy-menu-vertical .toctree-l3 a {
+    padding-left: 38px;
+    padding-right: 12px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    color: #b0d0f5;
+    font-size: 0.84rem;
+    line-height: 1.4;
+    border-radius: 6px;
+    transition: background 160ms ease;
+}
+
+.wy-menu-vertical .toctree-l3 a:hover {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.wy-menu-vertical .toctree-l4 a {
+    padding-left: 50px;
+    padding-right: 12px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    color: #9cbddc;
+    font-size: 0.82rem;
+    line-height: 1.4;
+    border-radius: 6px;
+    transition: background 160ms ease;
+}
+
+/* Expanded RTD branches have light backgrounds; use dark text there */
 .wy-menu-vertical li.current a,
 .wy-menu-vertical li.current > a {
     color: #334155;
-}
-.wy-menu-vertical li.toctree-l1.current > a {
-    background: #fcfcfc;
+    border-right: none;
 }
 
-/* Active marker */
-.wy-menu-vertical li.toctree-l1.current > a::before {
-    content: "";
-    width: 4px;
-    height: 24px;
-    background: linear-gradient(180deg,#4f46e5,#06b6d4);
-    border-radius: 4px;
-    margin-right: 8px;
+.wy-menu-vertical li.toctree-l2.current > a,
+.wy-menu-vertical li.toctree-l2.current li.toctree-l3 > a {
+    background: #e2e8f0;
+    color: #1e293b;
+    padding-right: 12px;
+}
+
+.wy-menu-vertical li.toctree-l3.current > a {
+    background: #cbd5e1;
+    color: #0f172a;
+    padding-right: 12px;
+}
+
+/* Maintain consistent right padding across all item states */
+.wy-menu-vertical li.current a,
+.wy-menu-vertical li.current > a,
+.wy-menu-vertical li.toctree-l1.current > a,
+.wy-menu-vertical li.toctree-l2.current > a,
+.wy-menu-vertical li.toctree-l3.current > a {
+    padding-right: 12px;
 }
 
 /* Sticky sidebar header and scroll container */
@@ -182,17 +315,17 @@ footer {
     box-shadow: 0 2px 8px rgba(2, 6, 23, 0.35);
 }
 
+.wy-side-nav-search input[type="text"] {
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
 .wy-nav-side .wy-side-scroll {
     height: 100%;
     max-height: 100vh;
     overflow-x: hidden;
     overflow-y: auto;
     scroll-padding-top: 110px;
-}
-
-.wy-menu-vertical {
-    padding-top: 0.8rem;
-    padding-bottom: 2.5rem;
 }
 
 /* Search box styling (Sphinx search) */
