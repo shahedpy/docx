@@ -233,6 +233,54 @@ topic/
 
 ---
 
+## Information Architecture and Navigation Governance
+
+Follow these rules when adding, moving, or reorganizing documentation topics:
+
+### 1. Determining the Canonical Section for New Topics
+
+- Place each topic under the domain where developers naturally search first:
+  - Version control workflows (Git, GitHub, PRs, branching) belong in **Version Control and Collaboration** (`git/`).
+  - Architecture, scaling, caching strategies, and modeling belong in **System Analysis and Design** (`system_analysis_and_design/`).
+  - Web frameworks, API contracts, token vaults, and authentication belong in **Backend Development** (`backend/`, `authentication/`).
+  - Server provisioning, web servers, containers, IaC, CI/CD, and monitoring belong in **DevOps and Infrastructure** (`devops/`).
+  - Testing strategies, frameworks, and QA management belong in **Software Testing and Quality Assurance** (`software_testing/`).
+- Do not create parallel silos (e.g. do not document Git in DevOps or SQL inside Backend; link to the canonical page instead).
+
+### 2. Ordering Topics Based on Prerequisites
+
+- Sequence topics educationally within each section:
+  **Introduction → Fundamentals → Core Concepts → Practical Application → Advanced Concepts → Best Practices**
+- Prerequisite concepts must precede dependent topics in both reading order and `toctree` order.
+- Provide explicit cross-references (`:doc:` or `:ref:`) to prerequisites at the top of practical or advanced guides.
+
+### 3. When to Extend vs. When to Create a New Top-Level Section
+
+- **Extend existing sections by default:** Almost all new topics belong as a new page or subsection within an existing subject.
+- **Do not create single-topic top-level sections:** Having many sections with only one or two pages clutters navigation and obscures learning flow.
+- **Top-level section criteria:** A new top-level section is justified only when introducing an entirely distinct engineering discipline containing multiple cohesive pages that cannot fit logically into existing categories.
+
+### 4. Directory and File Naming
+
+- Always use lowercase `snake_case` for canonical RST filenames and directories (e.g., `rest_api_design_patterns.rst`).
+- Keep single-page topics directly beside their section `index.rst`.
+- Create a dedicated subdirectory with `index.rst` only when a topic requires multiple sub-pages or its own local `assets/` directory.
+
+### 5. Sidebar and Table of Contents Consistency
+
+- Top-level `toctree` captions in `source/index.rst` must use consistent Title Case noun phrases (e.g., `Programming Fundamentals`, `Backend Development`, `DevOps and Infrastructure`).
+- When modifying navigation or topic locations, always update both `source/index.rst` and `source/_includes/table-of-contents.inc`.
+- Ensure the landing page recommended learning path, goal index, and reference links directly match the sidebar navigation.
+
+### 6. Preventing Duplicated Topics and Unnecessary Nesting
+
+- Search the repository before creating content (`rg -i "<topic>"`).
+- Reuse canonical explanations through Sphinx links (`:doc:` / `:ref:`) rather than duplicating guidance across pages.
+- Avoid nesting deeper than 2 levels in `toctree` to keep navigation clean and scannable.
+- Whenever moving a file, preserve the old URL with a minimal `:orphan:` compatibility page linking to the canonical guide.
+
+---
+
 # Infographic and SVG Standards
 
 ## Purpose

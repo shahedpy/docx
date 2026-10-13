@@ -355,15 +355,19 @@ when a design trade-off changes a promised behavior or quality target.
 Synthesis and practice
 ----------------------
 
+Review foundational principles in
+:doc:`Engineering Concepts Every Developer Should Know <../programming/engineering_concepts>`
+and practice system design trade-offs:
+
 .. toctree::
    :maxdepth: 1
 
-   ../programming/engineering_concepts
    interview_questions
 
 Related Guides
 --------------
 
+- :doc:`Engineering Concepts <../programming/engineering_concepts>`
 - :doc:`Load balancing and reverse proxies <../networking/load_balancing>`
 - :doc:`CDNs and edge caching <../networking/cdn>`
 - :doc:`API fundamentals <../backend/api>`

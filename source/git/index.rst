@@ -19,6 +19,12 @@ Git is a distributed version control system. This page is a practical command
 reference for recording work, collaborating through branches, inspecting
 history, and recovering from mistakes.
 
+.. toctree::
+   :maxdepth: 1
+   :hidden:
+
+   github
+
 Git and GitHub
 --------------
 
@@ -56,6 +62,9 @@ history back. Git can also be used with another host or without a remote.
    :class: topic-infographic
 
    Git is version control; GitHub is a hosting and collaboration platform.
+
+For remote collaboration workflows, pull requests, issue linking, and Codespaces, see
+:doc:`GitHub <github>`.
 
 Installation
 ------------

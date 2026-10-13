@@ -1,80 +1,100 @@
-DOCX is a guided route from programming and engineering fundamentals through
-system analysis, application development, and operations. Follow the stages in
-order for a first pass; use the section links when you need a focused
-reference.
+DOCX is a guided, progressive knowledge base structured around real-world
+software engineering disciplines—from programming and computer science
+foundations through system architecture, full-stack application development,
+operations, and AI engineering. Follow the recommended stages below for a
+guided learning sequence, or browse by engineering goal when you need an
+immediate reference.
 
 Recommended learning path
 -------------------------
 
-1. **Learn to write and change code.** Start with :doc:`Programming
-   <programming/index>`, then learn :doc:`Git <git/index>` and
-   :doc:`GitHub <devops/github>` for hosted repositories and collaboration.
-   Continue with :doc:`data structures and algorithms <dsa/index>` and
-   :doc:`software engineering <software_engineering/index>` as you build
-   small programs. Use :doc:`software testing <software_testing/index>` to
-   check behavior at each level and evaluate release candidates. Study
-   :doc:`project management and professional ethics <project_management_and_professional_ethics/index>`
-   to plan delivery, control project baselines, and uphold engineering responsibilities.
-2. **Understand a web request.** Follow :doc:`Networking <networking/index>`
-   from URLs and addressing through DNS, HTTP, and the server request path.
-3. **Build in the browser.** Learn :doc:`HTML <frontend/html>`,
-   :doc:`CSS <frontend/css>`, :doc:`JavaScript <frontend/javascript>`, and
-   :doc:`browser APIs <frontend/web_api>` before choosing a framework in
-   :doc:`Frontend development <frontend/index>`.
-4. **Model and query data.** Learn :doc:`SQL <sql/index>` before working
-   through :doc:`PostgreSQL <postgres/index>` operations and ORM examples.
-5. **Analyze and design systems.** Study :doc:`System Analysis and Design
-   <system_analysis_and_design/index>` to move from a problem and its
-   requirements through models and architecture. Use the networking and data
-   foundations to compare boundaries, storage, asynchronous work, and failure
-   handling.
-6. **Build an application.** Trace the :doc:`backend request path
-   <backend/overview>`, learn :doc:`API fundamentals <backend/api>` and
-   :doc:`authentication <authentication/index>`, then build with
-   :doc:`Django <backend/django/index>` or :doc:`FastAPI <backend/fastapi/index>`.
-7. **Deploy and operate it.** Follow :doc:`DevOps <devops/index>` from Linux
-   and networking through cloud infrastructure, containers, CI/CD, security,
-   observability, and recovery.
-8. **Explore advanced applications.** Apply those foundations to
-   :doc:`AI engineering <ai/index>`.
-
-Use :doc:`project ideas <ideas/index>` throughout the path to practice a
-complete workflow at a suitable difficulty level.
+1. **Programming Fundamentals**: Learn syntax, structured control flow,
+   object-oriented modeling, and verifiable implementation in :doc:`Programming
+   Fundamentals <programming/index>` (covering Python, Go, and real projects).
+2. **Version Control and Collaboration**: Track repository snapshots, manage
+   branches, and resolve merges with :doc:`Git <git/index>`, then collaborate
+   through pull requests, issue linking, and Codespaces with :doc:`GitHub
+   <git/github>`.
+3. **Data Structures and Algorithms**: Master memory representations, algorithmic
+   complexity (Big O), sorting, searching, graph traversal, and reusable
+   patterns in :doc:`Data Structures and Algorithms <dsa/index>`.
+4. **Software Engineering and Quality Assurance**: Learn development lifecycles
+   in :doc:`Software Engineering <software_engineering/index>`, then verify
+   system behavior across all test levels—from unit and component testing to
+   release testing and automation—in :doc:`Software Testing and Quality
+   Assurance <software_testing/index>`.
+5. **Project Management and Professional Ethics**: Plan project baselines, apply
+   cybernetic control and Earned Value Management, estimate risk, and uphold
+   computing ethics in :doc:`Project Management and Professional Ethics
+   <project_management_and_professional_ethics/index>`.
+6. **Web and Networking Foundations**: Trace how packets, addresses, and
+   protocols traverse the internet—from DNS and TCP/IP through HTTP and server
+   request lifecycles—in :doc:`Networking Fundamentals <networking/index>`.
+7. **Frontend and Browser Technologies**: Build accessible, reactive user
+   interfaces with semantic HTML, modern CSS, JavaScript, browser APIs, UX
+   principles, and frameworks in :doc:`Frontend Development <frontend/index>`.
+8. **Databases and Data Modeling**: Design normalized schemas, run transactional
+   queries, and enforce ACID guarantees with :doc:`SQL <sql/index>`, then
+   administer databases, backups, and spatial extensions in :doc:`PostgreSQL
+   Operations <postgres/index>`.
+9. **System Analysis and Design**: Deconstruct business requirements, create
+   structural models, select architecture patterns, and design scalable
+   caching and event-driven systems in :doc:`System Analysis and Design
+   <system_analysis_and_design/index>`.
+10. **Backend Development and Security**: Structure server-side applications,
+    design REST APIs, secure workflows with :doc:`Authentication
+    <authentication/index>`, and build production services using :doc:`Django
+    <backend/django/index>` or :doc:`FastAPI <backend/fastapi/index>` in
+    :doc:`Backend Development <backend/index>`.
+11. **DevOps and Infrastructure**: Automate environments with Linux
+    administration, web servers, cloud platforms, containers, Kubernetes,
+    CI/CD pipelines, and observability in :doc:`DevOps <devops/index>`.
+12. **Advanced Topics and Real-World Practice**: Extend applications with local
+    models, embeddings, and vector databases in :doc:`Artificial Intelligence
+    <ai/index>`, and synthesize all skills by implementing full-stack systems
+    from :doc:`Project Ideas <ideas/index>`.
 
 Browse by goal
 --------------
 
 .. container:: start-here
 
-   * :doc:`Deliver projects and uphold professional standards <project_management_and_professional_ethics/index>`
-     Project lifecycles, cybernetic control, estimation, risk management, and computing ethics.
-   * :doc:`Design and query data <sql/index>`
-     Relational concepts, SQL, PostgreSQL operations, and geospatial data.
-   * :doc:`Analyze and design a system <system_analysis_and_design/index>`
-     Requirements, models, architecture, scaling, and design practice.
-   * :doc:`Build a web application <backend/index>`
-     Frontend, backend, APIs, authentication, Django, and FastAPI.
-   * :doc:`Operate a production system <devops/index>`
-     Linux, cloud platforms, containers, Kubernetes, delivery, security, and recovery.
-   * :doc:`Build an AI-enabled workflow <ai/index>`
-     Models, retrieval, vector databases, and evaluation.
-   * :doc:`Choose a practice project <ideas/index>`
-     Project scopes grouped by difficulty and learning outcome.
+   * :doc:`Write code and master algorithms <programming/index>`
+     Programming paradigms, Python, Go, code quality, and data structures.
+   * :doc:`Track revisions and collaborate <git/index>`
+     Git branches, commit workflows, merge resolution, and GitHub pull requests.
+   * :doc:`Ensure software quality and delivery <software_testing/index>`
+     SDLC models, unit/integration testing, test automation, and release readiness.
+   * :doc:`Lead projects and uphold ethics <project_management_and_professional_ethics/index>`
+     Governance lifecycles, EVM control, estimation, risk analysis, and professional conduct.
+   * :doc:`Understand internet protocols and networking <networking/index>`
+     Addressing, DNS, TCP/IP, HTTP, server request paths, and load balancers.
+   * :doc:`Build modern browser interfaces <frontend/index>`
+     HTML, modern CSS, JavaScript, Web APIs, UX principles, React, and Angular.
+   * :doc:`Model relational data and manage databases <sql/index>`
+     Relational design, SQL queries, transactions, PostgreSQL operations, and PostGIS.
+   * :doc:`Architect distributed systems <system_analysis_and_design/index>`
+     Requirements analysis, system modeling, microservices, event systems, and caching.
+   * :doc:`Develop secure backend services <backend/index>`
+     API design, authentication, token vaults, Django, FastAPI, and release checklists.
+   * :doc:`Deploy and operate production infrastructure <devops/index>`
+     Linux servers, Nginx, cloud platforms, Docker, Kubernetes, CI/CD, and observability.
+   * :doc:`Build AI and retrieval workflows <ai/index>`
+     Language models, prompt engineering, Ollama, vector databases, and evaluation.
+   * :doc:`Choose an end-to-end practice project <ideas/index>`
+     Graded project scopes connecting frontend, backend, database, and operations.
 
 Reference and further reading
 -----------------------------
 
+- :doc:`Engineering concepts <programming/engineering_concepts>`:
+  comprehensive reference covering 57 core engineering concepts.
+- :doc:`System design practice <system_analysis_and_design/interview_questions>`:
+  realistic architecture interview scenarios and trade-off analyses.
 - :doc:`Django <backend/django/index>` and :doc:`FastAPI <backend/fastapi/index>`:
-  framework-specific paths after API and data foundations.
-- :doc:`Cloud fundamentals <devops/cloud/index>`, :doc:`AWS
-  <devops/aws/index>`, :doc:`Azure <devops/cloud/azure>`, and
-  :doc:`Linux operations <devops/linux/index>`: focused infrastructure
-  guides.
-- :doc:`Engineering concepts <programming/engineering_concepts>` and
-  :doc:`system design practice <system_analysis_and_design/interview_questions>`: synthesis
-  after the core path.
-- :doc:`Developer tools <tools/index>` and :doc:`resource directories
-  <resources/index>`: optional references for each stage.
+  framework-specific implementation guides.
+- :doc:`Developer tools <tools/index>` and :doc:`curated resources <resources/index>`:
+  vetted tools, learning portals, utilities, and public datasets.
 
 If you already know a command, error message, or API name, use the
 `documentation search <search.html>`__ instead of browsing the hierarchy.

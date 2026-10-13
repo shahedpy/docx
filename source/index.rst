@@ -4,25 +4,25 @@ Table of Contents
 .. include:: _includes/table-of-contents.inc
 
 .. toctree::
-   :caption: Fundamentals
+   :caption: Programming Fundamentals
    :maxdepth: 1
    :hidden:
 
    programming/index
    git/index
    dsa/index
-   software_engineering/index
-   software_testing/index
 
 .. toctree::
-   :caption: Project Management and Professional Ethics
+   :caption: Software Engineering and Governance
    :maxdepth: 1
    :hidden:
 
+   software_engineering/index
+   software_testing/index
    project_management_and_professional_ethics/index
 
 .. toctree::
-   :caption: Web and network basics
+   :caption: Web and Networking
    :maxdepth: 1
    :hidden:
 
@@ -30,7 +30,7 @@ Table of Contents
    frontend/index
 
 .. toctree::
-   :caption: Data foundations
+   :caption: Databases and Data Modeling
    :maxdepth: 1
    :hidden:
 
@@ -38,42 +38,36 @@ Table of Contents
    postgres/index
 
 .. toctree::
-   :caption: Analyze and design systems
+   :caption: System Analysis and Design
    :maxdepth: 1
    :hidden:
 
    system_analysis_and_design/index
 
 .. toctree::
-   :caption: Build applications
+   :caption: Backend Development
    :maxdepth: 1
    :hidden:
 
    backend/index
 
 .. toctree::
-   :caption: Deploy and operate
+   :caption: DevOps and Infrastructure
    :maxdepth: 1
    :hidden:
 
    devops/index
 
 .. toctree::
-   :caption: Advanced applications
+   :caption: Advanced Topics and Projects
    :maxdepth: 1
    :hidden:
 
    ai/index
-
-.. toctree::
-   :caption: Practice
-   :maxdepth: 1
-   :hidden:
-
    ideas/index
 
 .. toctree::
-   :caption: Tools and resources
+   :caption: Tools and Resources
    :maxdepth: 1
    :hidden:
 

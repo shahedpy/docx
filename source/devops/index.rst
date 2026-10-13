@@ -133,7 +133,7 @@ through every stage; it is not a final pipeline gate.
 2. Learn Linux users, filesystems, processes, services, and storage, then
    study :doc:`networking <../networking/index>` before managing remote
    systems.
-3. Use :doc:`Git <../git/index>` and :doc:`GitHub Collaboration <github>` for
+3. Use :doc:`Git <../git/index>` and :doc:`GitHub Collaboration <../git/github>` for
    reviewed, traceable changes.
 4. Compare provider-neutral :doc:`cloud fundamentals <cloud/index>` with
    :doc:`AWS <aws/index>` and :doc:`Azure <cloud/azure>` services, including
@@ -157,26 +157,50 @@ basic monitoring. Add platforms and automation when they solve a real
 operational problem.
 
 .. toctree::
-    :maxdepth: 2
-    :caption: DevOps Topics
+   :maxdepth: 1
+   :caption: Linux and Server Administration
 
-    linux/index
-    development_workflow
-    github
-    cloud/index
-    aws/index
-    docker
-    kubernetes/index
-    terraform
-    ansible
-    delivery/index
-    security
-    observability
-    backup_recovery
-    server_health_checks
-    nginx
-    ubuntu
-    centos
-    troubleshoot_nginx_public_ip_firewall
-    sftp
-    tools
+   linux/index
+   ubuntu
+   centos
+   sftp
+
+.. toctree::
+   :maxdepth: 1
+   :caption: Web Servers and Reverse Proxies
+
+   nginx
+   troubleshoot_nginx_public_ip_firewall
+
+.. toctree::
+   :maxdepth: 1
+   :caption: Cloud and Infrastructure as Code
+
+   cloud/index
+   aws/index
+   terraform
+   ansible
+
+.. toctree::
+   :maxdepth: 1
+   :caption: Containers and Orchestration
+
+   docker
+   kubernetes/index
+
+.. toctree::
+   :maxdepth: 1
+   :caption: Continuous Delivery and Automation
+
+   development_workflow
+   delivery/index
+
+.. toctree::
+   :maxdepth: 1
+   :caption: Operations, Reliability, and Security
+
+   security
+   observability
+   backup_recovery
+   server_health_checks
+   tools

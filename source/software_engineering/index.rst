@@ -42,14 +42,17 @@ without a reason.
 For a new feature, record the expected result, an invalid or failure case,
 and a boundary case. Run relevant tests locally before merging, and run a
 repeatable test suite in CI. A passing test does not prove every possible
-input is correct, so review the behavior and assumptions as well. See
-:doc:`Build a Small, Verifiable Project <../programming/build_real_projects>`
+input is correct, so review the behavior and assumptions as well. For
+complete test levels, test management, and automation frameworks, see
+:doc:`Software Testing and Quality Assurance <../software_testing/index>`.
+See :doc:`Build a Small, Verifiable Project <../programming/build_real_projects>`
 for a first project and :doc:`Backend Shipping Checklist
 <../backend/shipping_checklist>` for release checks.
 
 Related Topics
 --------------
 
+- :doc:`Software Testing and Quality Assurance <../software_testing/index>`
 - :doc:`Programming Fundamentals <../programming/index>`
 - :doc:`System Analysis and Design <../system_analysis_and_design/index>`
 - :doc:`DevOps <../devops/index>`
