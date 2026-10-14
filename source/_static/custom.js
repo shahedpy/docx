@@ -232,6 +232,12 @@
   }
 
   function initialize() {
+    document.querySelectorAll("[data-theme-choice]").forEach(function (control) {
+      control.addEventListener("change", function () {
+        window.docxTheme.setChoice(control.value);
+      });
+    });
+    window.docxTheme.apply();
     setMainLandmark();
     enhanceNavigation();
     addCopyButtons();

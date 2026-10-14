@@ -10,11 +10,24 @@
 
 {% block extrahead %}
   {{ super() }}
+  <script src="{{ pathto('_static/theme-init.js', 1) }}"></script>
   <meta property="og:title" content="{{ title|striptags|e }} — {{ project|e }}" />
   <meta property="og:description" content="Practical technical guides for learning, building, and operating software systems." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="{{ canonical_url|e }}" />
   <meta itemprop="url" content="{{ canonical_url|e }}" />
+{% endblock %}
+
+{% block sidebartitle %}
+  {{ super() }}
+  <div class="theme-control">
+    <label for="theme-choice">Appearance</label>
+    <select id="theme-choice" aria-label="Appearance" data-theme-choice>
+      <option value="system">System</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </div>
 {% endblock %}
 
 {% block extrabody %}
