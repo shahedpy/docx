@@ -109,6 +109,7 @@ below use a Django REST reporting service backed by a relational database.
 .. list-table:: Testable requirement examples
    :header-rows: 1
    :widths: 17 55 28
+   :class: wrapped-table
 
    * - ID and type
      - Requirement
