@@ -7,6 +7,9 @@ An SDLC model describes how a team organizes requirements, design,
 implementation, testing, delivery, and maintenance. These activities occur
 in every model; what changes is their order, how often the team revisits them,
 and when users can inspect working software.
+For recording verifiable software requirements, see the :doc:`Software
+Requirements Specification
+<../system_analysis_and_design/software_requirements_specification>`.
 
 This guide compares Waterfall, the V-model, incremental development, and
 Agile approaches, including Extreme Programming (XP) and Scrum.

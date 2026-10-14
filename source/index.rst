@@ -3,6 +3,8 @@ Table of Contents
 
 Follow the learning path below or open a subject from the sidebar. Security
 assessment and retesting are covered under DevOps and Infrastructure.
+System Analysis and Design progresses from requirements analysis to the SRS,
+modeling, and system design.
 
 .. include:: _includes/table-of-contents.inc
 

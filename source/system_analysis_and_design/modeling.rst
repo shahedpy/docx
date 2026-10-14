@@ -6,6 +6,9 @@ the question it answers, label its boundary, and keep it consistent with the
 requirements. A small, accurate diagram is more useful than a large diagram
 that tries to show every detail.
 
+Start with the :doc:`Software Requirements Specification
+<software_requirements_specification>` for identified, testable requirements.
+
 Choose the right view
 ---------------------
 
@@ -61,7 +64,8 @@ you are investigating; you do not need every diagram type for every feature.
 Review the model
 ----------------
 
-Check each diagram against the :doc:`requirements <system_analysis>`:
+Check each diagram against the :doc:`requirements
+<software_requirements_specification>`:
 
 1. Can a stakeholder recognize the actors, data, and system boundary?
 2. Does each important flow or relationship support a stated requirement?

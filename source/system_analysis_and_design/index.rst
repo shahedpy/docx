@@ -9,19 +9,22 @@ when new constraints or evidence appear.
 1. :doc:`Understand the problem and requirements <system_analysis>`.
    Identify stakeholders, scope, expected behavior, quality targets, and
    feasibility risks.
-2. :doc:`Model the system <modeling>`. Choose diagrams that answer specific
+2. :doc:`Specify the software requirements <software_requirements_specification>`.
+   Record testable behavior, quality targets, interfaces, and traceability.
+3. :doc:`Model the system <modeling>`. Choose diagrams that answer specific
    questions about users, data movement, data relationships, or component
    interactions.
-3. :doc:`Design the system <system_design>`. Set architecture and
+4. :doc:`Design the system <system_design>`. Set architecture and
    data boundaries, design APIs and asynchronous work, and account for
    scale, reliability, and security.
-4. :doc:`Practice with design questions <interview_questions>`.
+5. :doc:`Practice with design questions <interview_questions>`.
    Explain assumptions, trade-offs, and how the design would be verified.
 
 .. toctree::
    :maxdepth: 1
 
    system_analysis
+   software_requirements_specification
    modeling
    system_design
 

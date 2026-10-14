@@ -38,6 +38,8 @@ Recommended learning path
    administer databases, backups, and spatial extensions in :doc:`PostgreSQL
    Operations <postgres/index>`.
 9. **System Analysis and Design**: Deconstruct business requirements, create
+   a :doc:`Software Requirements Specification
+   <system_analysis_and_design/software_requirements_specification>`, create
    structural models, select architecture patterns, and design scalable
    caching and event-driven systems in :doc:`System Analysis and Design
    <system_analysis_and_design/index>`.
@@ -75,7 +77,7 @@ Browse by goal
    * :doc:`Model relational data and manage databases <sql/index>`
      Relational design, SQL queries, transactions, PostgreSQL operations, and PostGIS.
    * :doc:`Architect distributed systems <system_analysis_and_design/index>`
-     Requirements analysis, system modeling, microservices, event systems, and caching.
+     Requirements analysis, SRS, system modeling, microservices, event systems, and caching.
    * :doc:`Develop secure backend services <backend/index>`
      API design, authentication, token vaults, Django, FastAPI, and release checklists.
    * :doc:`Deploy and operate production infrastructure <devops/index>`

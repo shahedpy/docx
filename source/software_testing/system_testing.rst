@@ -7,6 +7,9 @@ System testing evaluates a complete, integrated system against its functional
 and quality requirements. It checks behavior across components and external
 dependencies in an environment that represents intended use. A passing unit or
 integration suite does not establish that the complete product is ready.
+Use the :doc:`Software Requirements Specification
+<../system_analysis_and_design/software_requirements_specification>` as a
+source for testable obligations and traceability.
 
 Plan System Tests
 -----------------

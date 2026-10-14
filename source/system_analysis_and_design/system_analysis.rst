@@ -96,7 +96,9 @@ decision and its verification method. For the booking example:
      - Where is the cutoff rule enforced, including timezone handling?
      - Test a request before, at, and after the cutoff.
 
-Continue with :doc:`modeling <modeling>` to express boundaries and data
-relationships, then :doc:`System Design <system_design>` for
+Continue with the :doc:`Software Requirements Specification
+<software_requirements_specification>` to record testable obligations and
+traceability, then :doc:`modeling <modeling>` to express boundaries and data
+relationships and :doc:`System Design <system_design>` for
 architecture and detailed trade-offs. For delivery process choices, see
 :doc:`SDLC models <../software_engineering/sdlc_models>`.
