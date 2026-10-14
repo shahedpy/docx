@@ -1,6 +1,9 @@
 Table of Contents
 =================
 
+Follow the learning path below or open a subject from the sidebar. Security
+assessment and retesting are covered under DevOps and Infrastructure.
+
 .. include:: _includes/table-of-contents.inc
 
 .. toctree::

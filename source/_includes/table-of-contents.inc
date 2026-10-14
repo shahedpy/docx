@@ -48,7 +48,8 @@ Recommended learning path
     :doc:`Backend Development <backend/index>`.
 11. **DevOps and Infrastructure**: Automate environments with Linux
     administration, web servers, cloud platforms, containers, Kubernetes,
-    CI/CD pipelines, and observability in :doc:`DevOps <devops/index>`.
+    CI/CD pipelines, observability, and :doc:`VAPT <devops/vapt>` in
+    :doc:`DevOps <devops/index>`.
 12. **Advanced Topics and Real-World Practice**: Extend applications with local
     models, embeddings, and vector databases in :doc:`Artificial Intelligence
     <ai/index>`, and synthesize all skills by implementing full-stack systems
@@ -78,7 +79,7 @@ Browse by goal
    * :doc:`Develop secure backend services <backend/index>`
      API design, authentication, token vaults, Django, FastAPI, and release checklists.
    * :doc:`Deploy and operate production infrastructure <devops/index>`
-     Linux servers, Nginx, cloud platforms, Docker, Kubernetes, CI/CD, and observability.
+     Linux servers, Nginx, cloud platforms, Docker, Kubernetes, CI/CD, VAPT, and observability.
    * :doc:`Build AI and retrieval workflows <ai/index>`
      Language models, prompt engineering, Ollama, vector databases, and evaluation.
    * :doc:`Choose an end-to-end practice project <ideas/index>`
@@ -93,6 +94,8 @@ Reference and further reading
   realistic architecture interview scenarios and trade-off analyses.
 - :doc:`Django <backend/django/index>` and :doc:`FastAPI <backend/fastapi/index>`:
   framework-specific implementation guides.
+- :doc:`Vulnerability Assessment and Penetration Testing <devops/vapt>`:
+  scoped security assessment, Django test coverage, reporting, and retesting.
 - :doc:`Developer tools <tools/index>` and :doc:`curated resources <resources/index>`:
   vetted tools, learning portals, utilities, and public datasets.
 

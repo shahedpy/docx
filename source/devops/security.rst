@@ -124,7 +124,9 @@ Choose tests by the question they answer:
 
 These techniques find different classes of problems. Combine them with code
 review, threat modeling, and tests that assert the application's security
-rules.
+rules. For a scoped, manual assessment of a running system and the path from
+findings to retesting, see :doc:`Vulnerability Assessment and Penetration
+Testing <vapt>`.
 
 For a passive baseline scan of a test deployment with OWASP ZAP, use its
 maintained Docker image and target only a host you are authorized to assess:
@@ -328,6 +330,7 @@ Related Topics
 --------------
 
 * :doc:`DevOps Lifecycle <index>`
+* :doc:`Vulnerability Assessment and Penetration Testing <vapt>`
 * :doc:`CI/CD Fundamentals, Jenkins, and GitHub Actions <delivery/cicd>`
 * :doc:`GitHub Collaboration <github>`
 * :doc:`Docker <docker>` and :doc:`Kubernetes <kubernetes/index>`

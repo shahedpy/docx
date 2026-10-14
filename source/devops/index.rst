@@ -23,7 +23,8 @@ continuous integration and delivery, orchestration, and monitoring.
 Security practices belong throughout that lifecycle. See
 :doc:`DevSecOps and Software Supply Chain Security <security>` for the controls
 that connect application code, dependencies, build artifacts, deployment, and
-runtime operations.
+runtime operations. Use :doc:`Vulnerability Assessment and Penetration Testing
+<vapt>` to assess a deployed system and track confirmed findings to a fix.
 
 .. _devops-fundamentals:
 
@@ -145,6 +146,7 @@ through every stage; it is not a final pipeline gate.
    configure existing hosts with :doc:`Ansible <ansible>`.
 7. Automate checks and releases with :doc:`CI/CD <delivery/cicd>`. Add the
    :doc:`DevSecOps controls <security>` that fit the application and its risk;
+   practice :doc:`VAPT <vapt>` after learning those controls;
    use :doc:`GitOps <delivery/gitops>` when a controller should reconcile
    cluster configuration from Git.
 8. Operate services with :doc:`observability <observability>`,
@@ -200,6 +202,7 @@ operational problem.
    :caption: Operations, Reliability, and Security
 
    security
+   vapt
    observability
    backup_recovery
    server_health_checks

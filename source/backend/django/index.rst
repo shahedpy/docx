@@ -15,7 +15,9 @@ Django
 Django is a Python web framework with URL routing, views, templates, forms,
 an ORM, migrations, authentication, and an administration site. Its built-in
 security protections depend on correct configuration and safe application
-code.
+code. For a practical assessment of authorization, workflows, production
+settings, and infrastructure, see :ref:`VAPT for Django applications
+<django-vapt-checklist>`.
 
 .. toctree::
    :maxdepth: 1
