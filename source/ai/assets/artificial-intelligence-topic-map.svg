@@ -2,64 +2,153 @@
   <title id="title">The AI Application Loop</title>
   <desc id="desc">Examples and labels inform training or model selection. A model receives application input to produce a prediction or generated output. Evaluation feeds changes to data, prompts, retrieval, or the model.</desc>
   <defs>
-    <linearGradient id="surface" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F4F1FF"/></linearGradient>
-    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#6D4AFF" flood-opacity=".09"/></filter>
-    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="#6D4AFF"/></marker>
-    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="#64748B"/></marker>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #F4F1FF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F4F1FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #6D4AFF;
+        --diagram-accent-surface: #F4F1FF;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-bg-start: #152232;
+          --diagram-bg-end: #221d42;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #30285c;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-accent: #A78BFA;
+          --diagram-accent-surface: #30285c;
+          --diagram-code-bg: #0B131E;
+          --diagram-code-border: #2D3F56;
+          --diagram-code-header: #152232;
+          --diagram-code-header-text: #94A3B8;
+          --diagram-code-text: #A7F3D0;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .25;
+          --diagram-arrow-muted: #94A3B8;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-bg-start: #152232;
+        --diagram-bg-end: #221d42;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #30285c;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-accent: #A78BFA;
+        --diagram-accent-surface: #30285c;
+        --diagram-code-bg: #0B131E;
+        --diagram-code-border: #2D3F56;
+        --diagram-code-header: #152232;
+        --diagram-code-header-text: #94A3B8;
+        --diagram-code-text: #A7F3D0;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .25;
+        --diagram-arrow-muted: #94A3B8;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #F4F1FF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F4F1FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #6D4AFF;
+        --diagram-accent-surface: #F4F1FF;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+      }
+    </style>
+    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/></filter>
+    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #6D4AFF)"/></marker>
+    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-arrow-muted, #64748B)"/></marker>
   </defs>
-  <rect width="1200" height="720" rx="24" fill="url(#surface)"/>
-  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="#6D4AFF" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">AI / THE AI APPLICATION LOOP</tspan></text>
-  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="#0F172A" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">The AI Application Loop</tspan></text>
-  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">Separate model development from application inference.</tspan></text>
-  <path d="M72 195H264L300 231V390H60V207Q60 195 72 195Z" fill="#FFFFFF" stroke="#6D4AFF" stroke-width="2" filter="url(#shadow)"/>
-  <path d="M264 195v36h36" fill="#F4F1FF" stroke="#6D4AFF" stroke-width="2" stroke-linejoin="round"/>
-  <text x="80" y="255" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="200" data-safe-height="30"><tspan x="80" dy="0">Data</tspan></text>
-  <text x="80" y="297" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="200" data-safe-height="97"><tspan x="80" dy="0">Examples,</tspan><tspan x="80" dy="26">documents, signals,</tspan><tspan x="80" dy="26">labels</tspan></text>
-  <rect x="365" y="195" width="290" height="175" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
-  <circle cx="409" cy="239" r="22" fill="#6D4AFF" stroke="none" stroke-width="2"/>
+  <rect width="1200" height="720" rx="24" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent, #6D4AFF)" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">AI / THE AI APPLICATION LOOP</tspan></text>
+  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">The AI Application Loop</tspan></text>
+  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">Separate model development from application inference.</tspan></text>
+  <path d="M72 195H264L300 231V390H60V207Q60 195 72 195Z" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent, #6D4AFF)" stroke-width="2" filter="url(#shadow)"/>
+  <path d="M264 195v36h36" fill="var(--diagram-surface-strong, #F4F1FF)" stroke="var(--diagram-accent, #6D4AFF)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="80" y="255" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="200" data-safe-height="30"><tspan x="80" dy="0">Data</tspan></text>
+  <text x="80" y="297" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="200" data-safe-height="97"><tspan x="80" dy="0">Examples,</tspan><tspan x="80" dy="26">documents, signals,</tspan><tspan x="80" dy="26">labels</tspan></text>
+  <rect x="365" y="195" width="290" height="175" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
+  <circle cx="409" cy="239" r="22" fill="var(--diagram-accent, #6D4AFF)" stroke="none" stroke-width="2"/>
   <g transform="translate(409 239)" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M-14 0H14M0-14V14M-10-10l20 20M-10 10l20-20M0-6a6 6 0 1 0 .1 0"/></g>
-  <text x="443" y="238" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="188" data-safe-height="145"><tspan x="443" dy="0">Model</tspan><tspan x="443" dy="30">development</tspan></text>
-  <text x="389" y="308" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="242" data-safe-height="69"><tspan x="389" dy="0">Train, adapt, or select a</tspan><tspan x="389" dy="27">model</tspan></text>
+  <text x="443" y="238" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="188" data-safe-height="145"><tspan x="443" dy="0">Model</tspan><tspan x="443" dy="30">development</tspan></text>
+  <text x="389" y="308" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="242" data-safe-height="69"><tspan x="389" dy="0">Train, adapt, or select a</tspan><tspan x="389" dy="27">model</tspan></text>
   <!-- Training data informs model development -->
-  <path d="M300 280H365" fill="none" stroke="#6D4AFF" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <rect x="760" y="195" width="380" height="175" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
-  <circle cx="804" cy="239" r="22" fill="#6D4AFF" stroke="none" stroke-width="2"/>
+  <path d="M300 280H365" fill="none" stroke="var(--diagram-accent, #6D4AFF)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <rect x="760" y="195" width="380" height="175" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
+  <circle cx="804" cy="239" r="22" fill="var(--diagram-accent, #6D4AFF)" stroke="none" stroke-width="2"/>
   <g transform="translate(804 239)" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M-11 0l7 7 15-17"/></g>
-  <text x="838" y="238" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="278" data-safe-height="145"><tspan x="838" dy="0">Evaluation</tspan></text>
-  <text x="784" y="289" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="332" data-safe-height="88"><tspan x="784" dy="0">Measure quality, safety, and</tspan><tspan x="784" dy="27">usefulness</tspan></text>
+  <text x="838" y="238" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="278" data-safe-height="145"><tspan x="838" dy="0">Evaluation</tspan></text>
+  <text x="784" y="289" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="332" data-safe-height="88"><tspan x="784" dy="0">Measure quality, safety, and</tspan><tspan x="784" dy="27">usefulness</tspan></text>
   <!-- Evaluation informs model changes -->
-  <path d="M760 235H655" fill="none" stroke="#6D4AFF" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)" stroke-dasharray="8 7"/>
-  <rect x="60" y="445" width="240" height="175" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
-  <path d="M 76 446 H 284 A 15 15 0 0 1 299 461 V 484 H 61 V 461 A 15 15 0 0 1 76 446 Z" fill="#F4F1FF" stroke="none" stroke-width="1.5"/>
-  <circle cx="78" cy="464" r="4" fill="#6D4AFF" stroke="none" stroke-width="2"/>
-  <circle cx="93" cy="464" r="4" fill="#6D4AFF" stroke="none" stroke-width="2"/>
-  <circle cx="108" cy="464" r="4" fill="#6D4AFF" stroke="none" stroke-width="2"/>
-  <text x="132" y="471" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="150" data-safe-height="28"><tspan x="132" dy="0">APP INPUT</tspan></text>
-  <text x="82" y="524" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="196" data-safe-height="108"><tspan x="82" dy="0">Prompt or features</tspan></text>
-  <rect x="365" y="430" width="290" height="190" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
-  <rect x="387" y="450" width="246" height="24" rx="5" fill="#F4F1FF" stroke="#6D4AFF" stroke-width="1.5"/>
-  <circle cx="617" cy="462" r="3" fill="#6D4AFF" stroke="none" stroke-width="2"/>
-  <path d="M397 462h192" fill="none" stroke="#6D4AFF" stroke-width="2" stroke-linejoin="round"/>
-  <rect x="387" y="480" width="246" height="24" rx="5" fill="#F4F1FF" stroke="#6D4AFF" stroke-width="1.5"/>
-  <circle cx="617" cy="492" r="3" fill="#6D4AFF" stroke="none" stroke-width="2"/>
-  <path d="M397 492h192" fill="none" stroke="#6D4AFF" stroke-width="2" stroke-linejoin="round"/>
-  <text x="387" y="529" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="246" data-safe-height="30"><tspan x="387" dy="0">Model inference</tspan></text>
-  <text x="387" y="567" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="246" data-safe-height="63"><tspan x="387" dy="0">Apply learned patterns</tspan></text>
-  <rect x="760" y="445" width="380" height="175" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
-  <path d="M 776 446 H 1124 A 15 15 0 0 1 1139 461 V 484 H 761 V 461 A 15 15 0 0 1 776 446 Z" fill="#F4F1FF" stroke="none" stroke-width="1.5"/>
-  <circle cx="778" cy="464" r="4" fill="#6D4AFF" stroke="none" stroke-width="2"/>
-  <circle cx="793" cy="464" r="4" fill="#6D4AFF" stroke="none" stroke-width="2"/>
-  <circle cx="808" cy="464" r="4" fill="#6D4AFF" stroke="none" stroke-width="2"/>
-  <text x="832" y="471" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="290" data-safe-height="28"><tspan x="832" dy="0">APP OUTPUT</tspan></text>
-  <text x="782" y="524" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="336" data-safe-height="108"><tspan x="782" dy="0">Prediction or generated content</tspan></text>
+  <path d="M760 235H655" fill="none" stroke="var(--diagram-accent, #6D4AFF)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)" stroke-dasharray="8 7"/>
+  <rect x="60" y="445" width="240" height="175" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
+  <path d="M 76 446 H 284 A 15 15 0 0 1 299 461 V 484 H 61 V 461 A 15 15 0 0 1 76 446 Z" fill="var(--diagram-surface-strong, #F4F1FF)" stroke="none" stroke-width="1.5"/>
+  <circle cx="78" cy="464" r="4" fill="var(--diagram-accent, #6D4AFF)" stroke="none" stroke-width="2"/>
+  <circle cx="93" cy="464" r="4" fill="var(--diagram-accent, #6D4AFF)" stroke="none" stroke-width="2"/>
+  <circle cx="108" cy="464" r="4" fill="var(--diagram-accent, #6D4AFF)" stroke="none" stroke-width="2"/>
+  <text x="132" y="471" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="150" data-safe-height="28"><tspan x="132" dy="0">APP INPUT</tspan></text>
+  <text x="82" y="524" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="196" data-safe-height="108"><tspan x="82" dy="0">Prompt or features</tspan></text>
+  <rect x="365" y="430" width="290" height="190" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="387" y="450" width="246" height="24" rx="5" fill="var(--diagram-surface-strong, #F4F1FF)" stroke="var(--diagram-accent, #6D4AFF)" stroke-width="1.5"/>
+  <circle cx="617" cy="462" r="3" fill="var(--diagram-accent, #6D4AFF)" stroke="none" stroke-width="2"/>
+  <path d="M397 462h192" fill="none" stroke="var(--diagram-accent, #6D4AFF)" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="387" y="480" width="246" height="24" rx="5" fill="var(--diagram-surface-strong, #F4F1FF)" stroke="var(--diagram-accent, #6D4AFF)" stroke-width="1.5"/>
+  <circle cx="617" cy="492" r="3" fill="var(--diagram-accent, #6D4AFF)" stroke="none" stroke-width="2"/>
+  <path d="M397 492h192" fill="none" stroke="var(--diagram-accent, #6D4AFF)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="387" y="529" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="246" data-safe-height="30"><tspan x="387" dy="0">Model inference</tspan></text>
+  <text x="387" y="567" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="246" data-safe-height="63"><tspan x="387" dy="0">Apply learned patterns</tspan></text>
+  <rect x="760" y="445" width="380" height="175" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
+  <path d="M 776 446 H 1124 A 15 15 0 0 1 1139 461 V 484 H 761 V 461 A 15 15 0 0 1 776 446 Z" fill="var(--diagram-surface-strong, #F4F1FF)" stroke="none" stroke-width="1.5"/>
+  <circle cx="778" cy="464" r="4" fill="var(--diagram-accent, #6D4AFF)" stroke="none" stroke-width="2"/>
+  <circle cx="793" cy="464" r="4" fill="var(--diagram-accent, #6D4AFF)" stroke="none" stroke-width="2"/>
+  <circle cx="808" cy="464" r="4" fill="var(--diagram-accent, #6D4AFF)" stroke="none" stroke-width="2"/>
+  <text x="832" y="471" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="290" data-safe-height="28"><tspan x="832" dy="0">APP OUTPUT</tspan></text>
+  <text x="782" y="524" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="336" data-safe-height="108"><tspan x="782" dy="0">Prediction or generated content</tspan></text>
   <!-- Application input to inference -->
-  <path d="M300 530H365" fill="none" stroke="#6D4AFF" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M300 530H365" fill="none" stroke="var(--diagram-accent, #6D4AFF)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
   <!-- Inference produces output -->
-  <path d="M655 530H760" fill="none" stroke="#6D4AFF" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M655 530H760" fill="none" stroke="var(--diagram-accent, #6D4AFF)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
   <!-- Selected model is used for inference -->
-  <path d="M510 370V430" fill="none" stroke="#6D4AFF" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M510 370V430" fill="none" stroke="var(--diagram-accent, #6D4AFF)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
   <!-- Output is evaluated -->
-  <path d="M950 445V370" fill="none" stroke="#6D4AFF" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <path d="M60 630H1140" fill="none" stroke="#D8E2EC" stroke-width="1" stroke-linejoin="round"/>
-  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Evaluate the complete application; model quality alone does not establish useful behavior.</tspan></text>
+  <path d="M950 445V370" fill="none" stroke="var(--diagram-accent, #6D4AFF)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M60 630H1140" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1" stroke-linejoin="round"/>
+  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Evaluate the complete application; model quality alone does not establish useful behavior.</tspan></text>
 </svg>

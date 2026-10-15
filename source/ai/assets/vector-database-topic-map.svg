@@ -2,58 +2,147 @@
   <title id="title">Semantic Search with a Vector Database</title>
   <desc id="desc">Document chunks are embedded and stored with source metadata. A separate query embedding searches the same vector space. A schematic two-dimensional projection highlights nearby chunks, which are returned with their sources.</desc>
   <defs>
-    <linearGradient id="surface" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F4F1FF"/></linearGradient>
-    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#6D4AFF" flood-opacity=".09"/></filter>
-    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="#6D4AFF"/></marker>
-    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="#64748B"/></marker>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #F4F1FF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F4F1FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #6D4AFF;
+        --diagram-accent-surface: #F4F1FF;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-bg-start: #152232;
+          --diagram-bg-end: #221d42;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #30285c;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-accent: #A78BFA;
+          --diagram-accent-surface: #30285c;
+          --diagram-code-bg: #0B131E;
+          --diagram-code-border: #2D3F56;
+          --diagram-code-header: #152232;
+          --diagram-code-header-text: #94A3B8;
+          --diagram-code-text: #A7F3D0;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .25;
+          --diagram-arrow-muted: #94A3B8;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-bg-start: #152232;
+        --diagram-bg-end: #221d42;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #30285c;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-accent: #A78BFA;
+        --diagram-accent-surface: #30285c;
+        --diagram-code-bg: #0B131E;
+        --diagram-code-border: #2D3F56;
+        --diagram-code-header: #152232;
+        --diagram-code-header-text: #94A3B8;
+        --diagram-code-text: #A7F3D0;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .25;
+        --diagram-arrow-muted: #94A3B8;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #F4F1FF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F4F1FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #6D4AFF;
+        --diagram-accent-surface: #F4F1FF;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+      }
+    </style>
+    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/></filter>
+    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #6D4AFF)"/></marker>
+    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-arrow-muted, #64748B)"/></marker>
   </defs>
-  <rect width="1200" height="720" rx="24" fill="url(#surface)"/>
-  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="#6D4AFF" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">AI / SEMANTIC SEARCH WITH A VECTOR DATABASE</tspan></text>
-  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="#0F172A" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">Semantic Search with a Vector Database</tspan></text>
-  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">Index documents once; embed each query with a compatible model.</tspan></text>
-  <path d="M72 185H284L320 221V345H60V197Q60 185 72 185Z" fill="#FFFFFF" stroke="#6D4AFF" stroke-width="2" filter="url(#shadow)"/>
-  <path d="M284 185v36h36" fill="#F4F1FF" stroke="#6D4AFF" stroke-width="2" stroke-linejoin="round"/>
-  <text x="80" y="245" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="220" data-safe-height="30"><tspan x="80" dy="0">Document chunks</tspan></text>
-  <text x="80" y="287" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="220" data-safe-height="62"><tspan x="80" dy="0">Keep source metadata</tspan></text>
-  <rect x="390" y="185" width="280" height="160" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
-  <circle cx="434" cy="229" r="22" fill="#6D4AFF" stroke="none" stroke-width="2"/>
+  <rect width="1200" height="720" rx="24" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent, #6D4AFF)" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">AI / SEMANTIC SEARCH WITH A VECTOR DATABASE</tspan></text>
+  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">Semantic Search with a Vector Database</tspan></text>
+  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">Index documents once; embed each query with a compatible model.</tspan></text>
+  <path d="M72 185H284L320 221V345H60V197Q60 185 72 185Z" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent, #6D4AFF)" stroke-width="2" filter="url(#shadow)"/>
+  <path d="M284 185v36h36" fill="var(--diagram-surface-strong, #F4F1FF)" stroke="var(--diagram-accent, #6D4AFF)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="80" y="245" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="220" data-safe-height="30"><tspan x="80" dy="0">Document chunks</tspan></text>
+  <text x="80" y="287" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="220" data-safe-height="62"><tspan x="80" dy="0">Keep source metadata</tspan></text>
+  <rect x="390" y="185" width="280" height="160" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
+  <circle cx="434" cy="229" r="22" fill="var(--diagram-accent, #6D4AFF)" stroke="none" stroke-width="2"/>
   <g transform="translate(434 229)" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M-10-7l-7 7 7 7M10-7l7 7-7 7M4-12l-8 24"/></g>
-  <text x="468" y="228" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="178" data-safe-height="130"><tspan x="468" dy="0">Embedding</tspan><tspan x="468" dy="30">model</tspan></text>
-  <text x="414" y="298" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="232" data-safe-height="54"><tspan x="414" dy="0">Chunks → vectors</tspan></text>
+  <text x="468" y="228" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="178" data-safe-height="130"><tspan x="468" dy="0">Embedding</tspan><tspan x="468" dy="30">model</tspan></text>
+  <text x="414" y="298" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="232" data-safe-height="54"><tspan x="414" dy="0">Chunks → vectors</tspan></text>
   <!-- Document chunks are embedded -->
-  <path d="M320 265H390" fill="none" stroke="#6D4AFF" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <rect x="60" y="420" width="260" height="160" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
-  <path d="M 76 421 H 304 A 15 15 0 0 1 319 436 V 459 H 61 V 436 A 15 15 0 0 1 76 421 Z" fill="#F4F1FF" stroke="none" stroke-width="1.5"/>
-  <circle cx="78" cy="439" r="4" fill="#6D4AFF" stroke="none" stroke-width="2"/>
-  <circle cx="93" cy="439" r="4" fill="#6D4AFF" stroke="none" stroke-width="2"/>
-  <circle cx="108" cy="439" r="4" fill="#6D4AFF" stroke="none" stroke-width="2"/>
-  <text x="132" y="446" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="170" data-safe-height="28"><tspan x="132" dy="0">QUERY</tspan></text>
-  <text x="82" y="499" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="216" data-safe-height="93"><tspan x="82" dy="0">Search intent</tspan></text>
-  <rect x="390" y="420" width="280" height="160" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
-  <circle cx="434" cy="464" r="22" fill="#6D4AFF" stroke="none" stroke-width="2"/>
+  <path d="M320 265H390" fill="none" stroke="var(--diagram-accent, #6D4AFF)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <rect x="60" y="420" width="260" height="160" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
+  <path d="M 76 421 H 304 A 15 15 0 0 1 319 436 V 459 H 61 V 436 A 15 15 0 0 1 76 421 Z" fill="var(--diagram-surface-strong, #F4F1FF)" stroke="none" stroke-width="1.5"/>
+  <circle cx="78" cy="439" r="4" fill="var(--diagram-accent, #6D4AFF)" stroke="none" stroke-width="2"/>
+  <circle cx="93" cy="439" r="4" fill="var(--diagram-accent, #6D4AFF)" stroke="none" stroke-width="2"/>
+  <circle cx="108" cy="439" r="4" fill="var(--diagram-accent, #6D4AFF)" stroke="none" stroke-width="2"/>
+  <text x="132" y="446" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="170" data-safe-height="28"><tspan x="132" dy="0">QUERY</tspan></text>
+  <text x="82" y="499" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="216" data-safe-height="93"><tspan x="82" dy="0">Search intent</tspan></text>
+  <rect x="390" y="420" width="280" height="160" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
+  <circle cx="434" cy="464" r="22" fill="var(--diagram-accent, #6D4AFF)" stroke="none" stroke-width="2"/>
   <g transform="translate(434 464)" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M0-11a11 11 0 1 0 .1 0M8 8l8 8"/></g>
-  <text x="468" y="463" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="178" data-safe-height="130"><tspan x="468" dy="0">Query</tspan><tspan x="468" dy="30">embedding</tspan></text>
-  <text x="414" y="533" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="232" data-safe-height="54"><tspan x="414" dy="0">Use compatible vectors</tspan></text>
+  <text x="468" y="463" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="178" data-safe-height="130"><tspan x="468" dy="0">Query</tspan><tspan x="468" dy="30">embedding</tspan></text>
+  <text x="414" y="533" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="232" data-safe-height="54"><tspan x="414" dy="0">Use compatible vectors</tspan></text>
   <!-- Query is embedded independently -->
-  <path d="M320 500H390" fill="none" stroke="#6D4AFF" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <rect x="750" y="185" width="390" height="395" rx="22" fill="#F4F1FF" stroke="#6D4AFF" stroke-width="1.5"/>
-  <text x="775" y="223" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="700" fill="#6D4AFF" text-anchor="start" data-safe-width="330" data-safe-height="26"><tspan x="775" dy="0">VECTOR INDEX</tspan></text>
+  <path d="M320 500H390" fill="none" stroke="var(--diagram-accent, #6D4AFF)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <rect x="750" y="185" width="390" height="395" rx="22" fill="var(--diagram-surface-strong, #F4F1FF)" stroke="var(--diagram-accent, #6D4AFF)" stroke-width="1.5"/>
+  <text x="775" y="223" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="700" fill="var(--diagram-accent, #6D4AFF)" text-anchor="start" data-safe-width="330" data-safe-height="26"><tspan x="775" dy="0">VECTOR INDEX</tspan></text>
   <circle cx="793" cy="298" r="7" fill="#B9AFDA" stroke="none" stroke-width="2"/>
   <circle cx="862" cy="271" r="7" fill="#B9AFDA" stroke="none" stroke-width="2"/>
   <circle cx="1074" cy="301" r="7" fill="#B9AFDA" stroke="none" stroke-width="2"/>
   <circle cx="1027" cy="431" r="7" fill="#B9AFDA" stroke="none" stroke-width="2"/>
   <circle cx="817" cy="486" r="7" fill="#B9AFDA" stroke="none" stroke-width="2"/>
   <circle cx="878" cy="443" r="7" fill="#B9AFDA" stroke="none" stroke-width="2"/>
-  <circle cx="944" cy="346" r="9" fill="#6D4AFF" stroke="none" stroke-width="2"/>
-  <circle cx="985" cy="366" r="9" fill="#6D4AFF" stroke="none" stroke-width="2"/>
-  <circle cx="957" cy="404" r="9" fill="#6D4AFF" stroke="none" stroke-width="2"/>
-  <circle cx="967" cy="373" r="64" fill="none" stroke="#6D4AFF" stroke-width="2"/>
-  <path d="M958 373h18M967 364v18" fill="none" stroke="#6D4AFF" stroke-width="4" stroke-linejoin="round"/>
-  <text x="775" y="534" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="330" data-safe-height="26"><tspan x="775" dy="0">Schematic 2D projection</tspan></text>
+  <circle cx="944" cy="346" r="9" fill="var(--diagram-accent, #6D4AFF)" stroke="none" stroke-width="2"/>
+  <circle cx="985" cy="366" r="9" fill="var(--diagram-accent, #6D4AFF)" stroke="none" stroke-width="2"/>
+  <circle cx="957" cy="404" r="9" fill="var(--diagram-accent, #6D4AFF)" stroke="none" stroke-width="2"/>
+  <circle cx="967" cy="373" r="64" fill="none" stroke="var(--diagram-accent, #6D4AFF)" stroke-width="2"/>
+  <path d="M958 373h18M967 364v18" fill="none" stroke="var(--diagram-accent, #6D4AFF)" stroke-width="4" stroke-linejoin="round"/>
+  <text x="775" y="534" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="330" data-safe-height="26"><tspan x="775" dy="0">Schematic 2D projection</tspan></text>
   <!-- Store document vectors with metadata -->
-  <path d="M670 265H750" fill="none" stroke="#6D4AFF" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M670 265H750" fill="none" stroke="var(--diagram-accent, #6D4AFF)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
   <!-- Query searches the vector index -->
-  <path d="M670 500H708V373H750" fill="none" stroke="#6D4AFF" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <path d="M60 630H1140" fill="none" stroke="#D8E2EC" stroke-width="1" stroke-linejoin="round"/>
-  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Nearest matches return useful chunks with their source links; distance depends on the index metric.</tspan></text>
+  <path d="M670 500H696Q708 500 708 488V385Q708 373 720 373H750" fill="none" stroke="var(--diagram-accent, #6D4AFF)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M60 630H1140" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1" stroke-linejoin="round"/>
+  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Nearest matches return useful chunks with their source links; distance depends on the index metric.</tspan></text>
 </svg>
