@@ -15,13 +15,30 @@
     /* Storage may be unavailable in private browsing or restricted contexts. */
   }
 
-  function apply() {
-    var effective = choice === "system" ? (system.matches ? "dark" : "light") : choice;
-    document.documentElement.dataset.theme = effective;
-    document.documentElement.style.colorScheme = effective;
+  function getEffective() {
+    return choice === "system" ? (system.matches ? "dark" : "light") : choice;
+  }
+
+  function updateControls(effective) {
+    var nextTheme = effective === "dark" ? "light" : "dark";
+    var label = "Switch to " + nextTheme + " theme";
+    document.querySelectorAll("[data-theme-toggle]").forEach(function (btn) {
+      btn.setAttribute("aria-label", label);
+      btn.setAttribute("title", label);
+      btn.setAttribute("data-theme-current", effective);
+    });
     document.querySelectorAll("[data-theme-choice]").forEach(function (control) {
       control.value = choice;
     });
+  }
+
+  function apply() {
+    var effective = getEffective();
+    document.documentElement.dataset.theme = effective;
+    document.documentElement.style.colorScheme = effective;
+    if (document.body) {
+      updateControls(effective);
+    }
   }
 
   function setChoice(value) {
@@ -35,6 +52,12 @@
       /* The selection still works for the current page. */
     }
     apply();
+  }
+
+  function toggle() {
+    var effective = getEffective();
+    var nextTheme = effective === "dark" ? "light" : "dark";
+    setChoice(nextTheme);
   }
 
   if (system.addEventListener) {
@@ -51,6 +74,12 @@
     }
   });
 
-  window.docxTheme = { apply: apply, setChoice: setChoice };
+  window.docxTheme = {
+    apply: apply,
+    setChoice: setChoice,
+    toggle: toggle,
+    getChoice: function () { return choice; },
+    getEffective: getEffective
+  };
   apply();
 }());

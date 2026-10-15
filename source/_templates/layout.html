@@ -18,18 +18,6 @@
   <meta itemprop="url" content="{{ canonical_url|e }}" />
 {% endblock %}
 
-{% block sidebartitle %}
-  {{ super() }}
-  <div class="theme-control">
-    <label for="theme-choice">Appearance</label>
-    <select id="theme-choice" aria-label="Appearance" data-theme-choice>
-      <option value="system">System</option>
-      <option value="light">Light</option>
-      <option value="dark">Dark</option>
-    </select>
-  </div>
-{% endblock %}
-
 {% block extrabody %}
   <a class="skip-link" href="#main-content">Skip to main content</a>
   {{ super() }}
@@ -64,7 +52,29 @@
     <span class="fa fa-bars" aria-hidden="true"></span>
   </button>
   {%- set root_document = root_doc|default(master_doc) %}
-  <a href="{{ pathto(root_document) }}">{{ project }}</a>
+  <a href="{{ pathto(root_document) }}" class="mobile-project-title">{{ project }}</a>
+  <button
+    type="button"
+    class="theme-toggle-btn mobile-theme-btn"
+    aria-label="Switch to dark theme"
+    title="Toggle light and dark theme"
+    data-theme-toggle
+  >
+    <svg class="theme-icon-sun" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="4"></circle>
+      <path d="M12 2v2"></path>
+      <path d="M12 20v2"></path>
+      <path d="m4.93 4.93 1.41 1.41"></path>
+      <path d="m17.66 17.66 1.41 1.41"></path>
+      <path d="M2 12h2"></path>
+      <path d="M20 12h2"></path>
+      <path d="m6.34 17.66-1.41 1.41"></path>
+      <path d="m19.07 4.93-1.41 1.41"></path>
+    </svg>
+    <svg class="theme-icon-moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+    </svg>
+  </button>
 {% endblock %}
 
 {% block content %}

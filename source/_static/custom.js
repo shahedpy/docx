@@ -232,6 +232,12 @@
   }
 
   function initialize() {
+    document.querySelectorAll("[data-theme-toggle]").forEach(function (button) {
+      button.addEventListener("click", function (event) {
+        event.preventDefault();
+        window.docxTheme.toggle();
+      });
+    });
     document.querySelectorAll("[data-theme-choice]").forEach(function (control) {
       control.addEventListener("change", function () {
         window.docxTheme.setChoice(control.value);

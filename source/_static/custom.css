@@ -421,8 +421,25 @@ footer {
 
 /* Breadcrumb and content header polish */
 .wy-breadcrumbs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.6rem;
     background: transparent;
     padding: 0.2rem 0 0.6rem 0;
+    margin-bottom: 0.5rem;
+    list-style: none;
+}
+.wy-breadcrumbs > li {
+    display: inline-flex;
+    align-items: center;
+    padding-top: 0;
+}
+.wy-breadcrumbs > li.wy-breadcrumbs-aside {
+    margin-left: auto;
+    float: none;
+    display: flex !important;
+    align-items: center;
 }
 .wy-breadcrumbs a {
     color: #0369a1;
@@ -602,7 +619,8 @@ a.topic-infographic > img {
 .wy-nav-side a:focus-visible,
 .wy-nav-side button:focus-visible,
 .copy-button:focus-visible,
-.skip-link:focus-visible {
+.skip-link:focus-visible,
+.theme-toggle-btn:focus-visible {
     outline: 3px solid #fbbf24;
     outline-offset: 3px;
 }
@@ -739,32 +757,110 @@ a.topic-infographic > img {
     }
 }
 
-/* Theme control stays in the sticky sidebar header, including the mobile drawer. */
-.wy-side-nav-search .theme-control {
-    display: flex;
+/* Single-click theme toggle button */
+.theme-toggle-btn {
+    display: inline-flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 0.6rem;
-    margin-top: 0.7rem;
-    color: #f3f8ff;
-    font-size: 0.78rem;
-    font-weight: 600;
-    text-align: left;
-}
-.wy-side-nav-search .theme-control label { color: #f3f8ff; }
-.wy-side-nav-search .theme-control select {
-    width: 7.4rem;
-    min-height: 2rem;
-    padding: 0.25rem 0.55rem;
-    border: 1px solid rgba(255, 255, 255, 0.45);
-    border-radius: 0.4rem;
-    background: var(--sidebar-bg);
-    color: #f3f8ff;
+    justify-content: center;
+    position: relative;
+    width: 2.15rem;
+    height: 2.15rem;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: var(--surface);
+    color: var(--text-muted);
     cursor: pointer;
+    overflow: hidden;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s ease;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 }
-.wy-side-nav-search .theme-control select:focus-visible {
-    outline: 3px solid #fbbf24;
-    outline-offset: 2px;
+
+.theme-toggle-btn:hover {
+    background: var(--surface-secondary);
+    border-color: var(--primary);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.theme-toggle-btn:active {
+    transform: translateY(0);
+}
+
+.theme-toggle-btn svg {
+    position: absolute;
+    width: 1.15rem;
+    height: 1.15rem;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease, stroke 0.2s ease;
+}
+
+/* Light mode defaults: Moon is visible (click to switch to dark), Sun is hidden */
+.theme-icon-sun {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.5);
+    color: #f59e0b;
+}
+
+.theme-icon-moon {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+    color: var(--text-muted);
+}
+
+.theme-toggle-btn:hover .theme-icon-moon {
+    color: var(--primary);
+}
+
+/* Dark mode overrides: Sun is visible (click to switch to light), Moon is hidden */
+:root[data-theme="dark"] .theme-icon-sun {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+    color: #fbbf24;
+}
+
+:root[data-theme="dark"] .theme-icon-moon {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.5);
+    color: var(--text-muted);
+}
+
+:root[data-theme="dark"] .theme-toggle-btn:hover .theme-icon-sun {
+    color: #fef08a;
+}
+
+/* Mobile top bar theme button and layout */
+.mobile-theme-btn {
+    border-color: rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.08);
+    color: #e2e8f0;
+    box-shadow: none;
+    flex-shrink: 0;
+}
+
+.mobile-theme-btn:hover {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.45);
+    color: #ffffff;
+}
+
+@media screen and (max-width: 768px) {
+    .wy-nav-top {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.5rem 1rem;
+        line-height: normal;
+    }
+    .wy-nav-top .mobile-project-title {
+        color: #fff;
+        font-weight: 700;
+        font-size: 1.1rem;
+        letter-spacing: 0.02em;
+        text-decoration: none;
+    }
+    .wy-breadcrumbs > li.wy-breadcrumbs-aside {
+        display: none !important;
+    }
 }
 
 /* Shared surfaces and text from the RTD theme. */
