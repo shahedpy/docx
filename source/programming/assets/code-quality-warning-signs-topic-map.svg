@@ -2,27 +2,116 @@
   <title id="title">Review Code for Intent and Failure</title>
   <desc id="desc">A code-review comparison contrasts a hardcoded unexplained value and missing failure behavior with a named configuration and explicit handling. Review checks focused purpose, data shape, secrets and environment assumptions, and meaningful tests. Refactor risks or document a justified trade-off.</desc>
   <defs>
-    <linearGradient id="surface" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFF8E8"/></linearGradient>
-    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#B76E00" flood-opacity=".09"/></filter>
-    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="#B76E00"/></marker>
-    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="#64748B"/></marker>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #FFF8E8;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #FFF8E8;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #B76E00;
+        --diagram-accent-surface: #FFF8E8;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-bg-start: #152232;
+          --diagram-bg-end: #241f17;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #362c1e;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-accent: #F59E0B;
+          --diagram-accent-surface: #362c1e;
+          --diagram-code-bg: #0B131E;
+          --diagram-code-border: #2D3F56;
+          --diagram-code-header: #152232;
+          --diagram-code-header-text: #94A3B8;
+          --diagram-code-text: #A7F3D0;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .25;
+          --diagram-arrow-muted: #94A3B8;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-bg-start: #152232;
+        --diagram-bg-end: #241f17;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #362c1e;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-accent: #F59E0B;
+        --diagram-accent-surface: #362c1e;
+        --diagram-code-bg: #0B131E;
+        --diagram-code-border: #2D3F56;
+        --diagram-code-header: #152232;
+        --diagram-code-header-text: #94A3B8;
+        --diagram-code-text: #A7F3D0;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .25;
+        --diagram-arrow-muted: #94A3B8;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #FFF8E8;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #FFF8E8;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #B76E00;
+        --diagram-accent-surface: #FFF8E8;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+      }
+    </style>
+    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/></filter>
+    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #B76E00)"/></marker>
+    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-arrow-muted, #64748B)"/></marker>
   </defs>
-  <rect width="1200" height="720" rx="24" fill="url(#surface)"/>
-  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="#B76E00" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">PROGRAMMING / REVIEW CODE FOR INTENT AND FAILURE</tspan></text>
-  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="#0F172A" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">Review Code for Intent and Failure</tspan></text>
-  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">Readable intent and controlled failure matter more than surface appearance.</tspan></text>
-  <rect x="60" y="215" width="505" height="210" rx="18" fill="#101C2A" stroke="#25364A" stroke-width="1.5" filter="url(#shadow)"/>
-  <path d="M 77 216 H 548 A 16 16 0 0 1 564 232 V 254 H 61 V 232 A 16 16 0 0 1 77 216 Z" fill="#1E293B" stroke="none" stroke-width="1.5"/>
-  <text x="82" y="241" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="17" font-weight="700" fill="#CBD5E1" text-anchor="start" data-safe-width="461" data-safe-height="22"><tspan x="82" dy="0">WARNING SIGNS</tspan></text>
-  <text x="84" y="293" font-family="Menlo,monospace" font-size="21" font-weight="400" fill="#D9FBEF" text-anchor="start" data-safe-width="457" data-safe-height="142"><tspan x="84" dy="0">result = call_service("fixed-host")</tspan><tspan x="84" dy="27">wait(86400)</tspan><tspan x="84" dy="27"># do stuff</tspan></text>
-  <rect x="635" y="215" width="505" height="210" rx="18" fill="#101C2A" stroke="#25364A" stroke-width="1.5" filter="url(#shadow)"/>
-  <path d="M 652 216 H 1123 A 16 16 0 0 1 1139 232 V 254 H 636 V 232 A 16 16 0 0 1 652 216 Z" fill="#1E293B" stroke="none" stroke-width="1.5"/>
-  <text x="657" y="241" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="17" font-weight="700" fill="#CBD5E1" text-anchor="start" data-safe-width="461" data-safe-height="22"><tspan x="657" dy="0">MAKE INTENT EXPLICIT</tspan></text>
-  <text x="659" y="293" font-family="Menlo,monospace" font-size="21" font-weight="400" fill="#D9FBEF" text-anchor="start" data-safe-width="457" data-safe-height="142"><tspan x="659" dy="0">host = configured_endpoint</tspan><tspan x="659" dy="27">wait(RETRY_DELAY_SECONDS)</tspan><tspan x="659" dy="27">handle timeout and failed result</tspan></text>
-  <text x="60" y="505" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="25" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="505" data-safe-height="32"><tspan x="60" dy="0">Inspect context and tests</tspan></text>
-  <text x="60" y="554" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="505" data-safe-height="60"><tspan x="60" dy="0">Magic values, hardcoding, unclear data, missing</tspan><tspan x="60" dy="30">errors</tspan></text>
-  <text x="635" y="505" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="25" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="505" data-safe-height="32"><tspan x="635" dy="0">Refactor or justify</tspan></text>
-  <text x="635" y="554" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="505" data-safe-height="60"><tspan x="635" dy="0">Focused purpose, names, types, actionable</tspan><tspan x="635" dy="30">failures</tspan></text>
-  <path d="M60 630H1140" fill="none" stroke="#D8E2EC" stroke-width="1" stroke-linejoin="round"/>
-  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Examples are schematic: test observable behavior and the failure path, not just the naming.</tspan></text>
+  <rect width="1200" height="720" rx="24" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent, #B76E00)" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">PROGRAMMING / REVIEW CODE FOR INTENT AND FAILURE</tspan></text>
+  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">Review Code for Intent and Failure</tspan></text>
+  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">Readable intent and controlled failure matter more than surface appearance.</tspan></text>
+  <rect x="60" y="215" width="505" height="210" rx="18" fill="var(--diagram-code-bg, #101C2A)" stroke="var(--diagram-code-border, #25364A)" stroke-width="1.5" filter="url(#shadow)"/>
+  <path d="M 77 216 H 548 A 16 16 0 0 1 564 232 V 254 H 61 V 232 A 16 16 0 0 1 77 216 Z" fill="var(--diagram-code-header, #1E293B)" stroke="none" stroke-width="1.5"/>
+  <text x="82" y="241" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="17" font-weight="700" fill="var(--diagram-code-header-text, #CBD5E1)" text-anchor="start" data-safe-width="461" data-safe-height="22"><tspan x="82" dy="0">WARNING SIGNS</tspan></text>
+  <text x="84" y="293" font-family="Menlo,monospace" font-size="21" font-weight="400" fill="var(--diagram-code-text, #D9FBEF)" text-anchor="start" data-safe-width="457" data-safe-height="142"><tspan x="84" dy="0">result = call_service("fixed-host")</tspan><tspan x="84" dy="27">wait(86400)</tspan><tspan x="84" dy="27"># do stuff</tspan></text>
+  <rect x="635" y="215" width="505" height="210" rx="18" fill="var(--diagram-code-bg, #101C2A)" stroke="var(--diagram-code-border, #25364A)" stroke-width="1.5" filter="url(#shadow)"/>
+  <path d="M 652 216 H 1123 A 16 16 0 0 1 1139 232 V 254 H 636 V 232 A 16 16 0 0 1 652 216 Z" fill="var(--diagram-code-header, #1E293B)" stroke="none" stroke-width="1.5"/>
+  <text x="657" y="241" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="17" font-weight="700" fill="var(--diagram-code-header-text, #CBD5E1)" text-anchor="start" data-safe-width="461" data-safe-height="22"><tspan x="657" dy="0">MAKE INTENT EXPLICIT</tspan></text>
+  <text x="659" y="293" font-family="Menlo,monospace" font-size="21" font-weight="400" fill="var(--diagram-code-text, #D9FBEF)" text-anchor="start" data-safe-width="457" data-safe-height="142"><tspan x="659" dy="0">host = configured_endpoint</tspan><tspan x="659" dy="27">wait(RETRY_DELAY_SECONDS)</tspan><tspan x="659" dy="27">handle timeout and failed result</tspan></text>
+  <text x="60" y="505" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="25" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="505" data-safe-height="32"><tspan x="60" dy="0">Inspect context and tests</tspan></text>
+  <text x="60" y="554" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="505" data-safe-height="60"><tspan x="60" dy="0">Magic values, hardcoding, unclear data, missing</tspan><tspan x="60" dy="30">errors</tspan></text>
+  <text x="635" y="505" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="25" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="505" data-safe-height="32"><tspan x="635" dy="0">Refactor or justify</tspan></text>
+  <text x="635" y="554" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="505" data-safe-height="60"><tspan x="635" dy="0">Focused purpose, names, types, actionable</tspan><tspan x="635" dy="30">failures</tspan></text>
+  <path d="M60 630H1140" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1" stroke-linejoin="round"/>
+  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Examples are schematic: test observable behavior and the failure path, not just the naming.</tspan></text>
 </svg>

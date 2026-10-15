@@ -2,50 +2,139 @@
   <title id="title">Browser Web APIs</title>
   <desc id="desc">JavaScript runs inside a browser. Fetch crosses to a server; localStorage and sessionStorage provide origin-scoped storage. Device APIs expose location or speech where supported. Clipboard and notifications integrate with the operating system, subject to permission and browser restrictions.</desc>
   <defs>
-    <linearGradient id="surface" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FDF2F8"/></linearGradient>
-    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#C0266D" flood-opacity=".09"/></filter>
-    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="#C0266D"/></marker>
-    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="#64748B"/></marker>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #FDF2F8;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #FDF2F8;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #C0266D;
+        --diagram-accent-surface: #FDF2F8;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-bg-start: #152232;
+          --diagram-bg-end: #2d1724;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #421e33;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-accent: #F472B6;
+          --diagram-accent-surface: #421e33;
+          --diagram-code-bg: #0B131E;
+          --diagram-code-border: #2D3F56;
+          --diagram-code-header: #152232;
+          --diagram-code-header-text: #94A3B8;
+          --diagram-code-text: #A7F3D0;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .25;
+          --diagram-arrow-muted: #94A3B8;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-bg-start: #152232;
+        --diagram-bg-end: #2d1724;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #421e33;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-accent: #F472B6;
+        --diagram-accent-surface: #421e33;
+        --diagram-code-bg: #0B131E;
+        --diagram-code-border: #2D3F56;
+        --diagram-code-header: #152232;
+        --diagram-code-header-text: #94A3B8;
+        --diagram-code-text: #A7F3D0;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .25;
+        --diagram-arrow-muted: #94A3B8;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #FDF2F8;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #FDF2F8;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #C0266D;
+        --diagram-accent-surface: #FDF2F8;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+      }
+    </style>
+    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/></filter>
+    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #C0266D)"/></marker>
+    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-arrow-muted, #64748B)"/></marker>
   </defs>
-  <rect width="1200" height="720" rx="24" fill="url(#surface)"/>
-  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="#C0266D" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">FRONTEND / BROWSER WEB APIS</tspan></text>
-  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="#0F172A" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">Browser Web APIs</tspan></text>
-  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">Browser capabilities connect page code to data, devices, and the operating system.</tspan></text>
-  <rect x="60" y="230" width="300" height="325" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
-  <path d="M 76 231 H 344 A 15 15 0 0 1 359 246 V 269 H 61 V 246 A 15 15 0 0 1 76 231 Z" fill="#FDF2F8" stroke="none" stroke-width="1.5"/>
-  <circle cx="78" cy="249" r="4" fill="#C0266D" stroke="none" stroke-width="2"/>
-  <circle cx="93" cy="249" r="4" fill="#C0266D" stroke="none" stroke-width="2"/>
-  <circle cx="108" cy="249" r="4" fill="#C0266D" stroke="none" stroke-width="2"/>
-  <text x="132" y="256" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="210" data-safe-height="28"><tspan x="132" dy="0">PAGE JAVASCRIPT</tspan></text>
-  <text x="82" y="309" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="256" data-safe-height="258"><tspan x="82" dy="0">Fetch</tspan><tspan x="82" dy="27">Storage</tspan><tspan x="82" dy="27">Device capabilities</tspan><tspan x="82" dy="27">OS integration</tspan></text>
-  <rect x="480" y="190" width="265" height="200" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
-  <rect x="502" y="210" width="221" height="24" rx="5" fill="#FDF2F8" stroke="#C0266D" stroke-width="1.5"/>
-  <circle cx="707" cy="222" r="3" fill="#C0266D" stroke="none" stroke-width="2"/>
-  <path d="M512 222h167" fill="none" stroke="#C0266D" stroke-width="2" stroke-linejoin="round"/>
-  <rect x="502" y="240" width="221" height="24" rx="5" fill="#FDF2F8" stroke="#C0266D" stroke-width="1.5"/>
-  <circle cx="707" cy="252" r="3" fill="#C0266D" stroke="none" stroke-width="2"/>
-  <path d="M512 252h167" fill="none" stroke="#C0266D" stroke-width="2" stroke-linejoin="round"/>
-  <text x="502" y="289" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="221" data-safe-height="30"><tspan x="502" dy="0">Server</tspan></text>
-  <text x="502" y="327" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="221" data-safe-height="73"><tspan x="502" dy="0">Network / Fetch</tspan></text>
-  <path d="M875 216v148c0 35 265 35 265 0V216Z" fill="#FFFFFF" stroke="#C0266D" stroke-width="2" filter="url(#shadow)"/>
-  <ellipse cx="1007.5" cy="216" rx="132.5" ry="26" fill="#FDF2F8" stroke="#C0266D" stroke-width="2"/>
-  <text x="1007.5" y="268" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="middle" data-safe-width="225" data-safe-height="30"><tspan x="1007.5" dy="0">Origin storage</tspan></text>
-  <text x="1007.5" y="304" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="middle" data-safe-width="225" data-safe-height="98"><tspan x="1007.5" dy="0">localStorage</tspan><tspan x="1007.5" dy="26">sessionStorage</tspan></text>
-  <rect x="480" y="475" width="265" height="140" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
-  <circle cx="524" cy="519" r="22" fill="#C0266D" stroke="none" stroke-width="2"/>
+  <rect width="1200" height="720" rx="24" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent, #C0266D)" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">FRONTEND / BROWSER WEB APIS</tspan></text>
+  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">Browser Web APIs</tspan></text>
+  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">Browser capabilities connect page code to data, devices, and the operating system.</tspan></text>
+  <rect x="60" y="230" width="300" height="325" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
+  <path d="M 76 231 H 344 A 15 15 0 0 1 359 246 V 269 H 61 V 246 A 15 15 0 0 1 76 231 Z" fill="var(--diagram-surface-strong, #FDF2F8)" stroke="none" stroke-width="1.5"/>
+  <circle cx="78" cy="249" r="4" fill="var(--diagram-accent, #C0266D)" stroke="none" stroke-width="2"/>
+  <circle cx="93" cy="249" r="4" fill="var(--diagram-accent, #C0266D)" stroke="none" stroke-width="2"/>
+  <circle cx="108" cy="249" r="4" fill="var(--diagram-accent, #C0266D)" stroke="none" stroke-width="2"/>
+  <text x="132" y="256" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="210" data-safe-height="28"><tspan x="132" dy="0">PAGE JAVASCRIPT</tspan></text>
+  <text x="82" y="309" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="256" data-safe-height="258"><tspan x="82" dy="0">Fetch</tspan><tspan x="82" dy="27">Storage</tspan><tspan x="82" dy="27">Device capabilities</tspan><tspan x="82" dy="27">OS integration</tspan></text>
+  <rect x="480" y="190" width="265" height="200" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="502" y="210" width="221" height="24" rx="5" fill="var(--diagram-surface-strong, #FDF2F8)" stroke="var(--diagram-accent, #C0266D)" stroke-width="1.5"/>
+  <circle cx="707" cy="222" r="3" fill="var(--diagram-accent, #C0266D)" stroke="none" stroke-width="2"/>
+  <path d="M512 222h167" fill="none" stroke="var(--diagram-accent, #C0266D)" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="502" y="240" width="221" height="24" rx="5" fill="var(--diagram-surface-strong, #FDF2F8)" stroke="var(--diagram-accent, #C0266D)" stroke-width="1.5"/>
+  <circle cx="707" cy="252" r="3" fill="var(--diagram-accent, #C0266D)" stroke="none" stroke-width="2"/>
+  <path d="M512 252h167" fill="none" stroke="var(--diagram-accent, #C0266D)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="502" y="289" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="221" data-safe-height="30"><tspan x="502" dy="0">Server</tspan></text>
+  <text x="502" y="327" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="221" data-safe-height="73"><tspan x="502" dy="0">Network / Fetch</tspan></text>
+  <path d="M875 216v148c0 35 265 35 265 0V216Z" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent, #C0266D)" stroke-width="2" filter="url(#shadow)"/>
+  <ellipse cx="1007.5" cy="216" rx="132.5" ry="26" fill="var(--diagram-surface-strong, #FDF2F8)" stroke="var(--diagram-accent, #C0266D)" stroke-width="2"/>
+  <text x="1007.5" y="292" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="middle" data-safe-width="225" data-safe-height="30"><tspan x="1007.5" dy="0">Origin storage</tspan></text>
+  <text x="1007.5" y="328" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="middle" data-safe-width="225" data-safe-height="98"><tspan x="1007.5" dy="0">localStorage</tspan><tspan x="1007.5" dy="26">sessionStorage</tspan></text>
+  <rect x="480" y="475" width="265" height="140" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
+  <circle cx="524" cy="519" r="22" fill="var(--diagram-accent, #C0266D)" stroke="none" stroke-width="2"/>
   <g transform="translate(524 519)" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M0 16c-5-7-12-13-12-21a12 12 0 0 1 24 0c0 8-7 14-12 21zM0-9a4 4 0 1 0 .1 0"/></g>
-  <text x="558" y="518" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="163" data-safe-height="110"><tspan x="558" dy="0">Device</tspan></text>
-  <text x="504" y="569" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="217" data-safe-height="53"><tspan x="504" dy="0">Location + speech</tspan></text>
-  <rect x="875" y="475" width="265" height="140" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
-  <circle cx="919" cy="519" r="22" fill="#C0266D" stroke="none" stroke-width="2"/>
+  <text x="558" y="518" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="163" data-safe-height="110"><tspan x="558" dy="0">Device</tspan></text>
+  <text x="504" y="569" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="217" data-safe-height="53"><tspan x="504" dy="0">Location + speech</tspan></text>
+  <rect x="875" y="475" width="265" height="140" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
+  <circle cx="919" cy="519" r="22" fill="var(--diagram-accent, #C0266D)" stroke="none" stroke-width="2"/>
   <g transform="translate(919 519)" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M-14 0H14M0-14V14M-10-10l20 20M-10 10l20-20M0-6a6 6 0 1 0 .1 0"/></g>
-  <text x="953" y="518" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="163" data-safe-height="110"><tspan x="953" dy="0">OS integration</tspan></text>
-  <text x="899" y="569" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="217" data-safe-height="53"><tspan x="899" dy="0">Clipboard + alerts</tspan></text>
+  <text x="953" y="518" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="163" data-safe-height="110"><tspan x="953" dy="0">OS integration</tspan></text>
+  <text x="899" y="569" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="217" data-safe-height="53"><tspan x="899" dy="0">Clipboard + alerts</tspan></text>
   <!-- Fetch connects browser code to a network server -->
-  <path d="M360 295H480" fill="none" stroke="#C0266D" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <path d="M360 370H410V435H840V285H875" fill="none" stroke="#C0266D" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M360 475H410V545H480" fill="none" stroke="#C0266D" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M410 545V620H840V545H875" fill="none" stroke="#C0266D" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M60 630H1140" fill="none" stroke="#D8E2EC" stroke-width="1" stroke-linejoin="round"/>
-  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Check support, secure-context requirements, permissions, and user-gesture restrictions for each API.</tspan></text>
+  <path d="M360 295H480" fill="none" stroke="var(--diagram-accent, #C0266D)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M360 370H410V435H840V285H875" fill="none" stroke="var(--diagram-accent, #C0266D)" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M360 475H410V545H480" fill="none" stroke="var(--diagram-accent, #C0266D)" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M410 545V620H840V545H875" fill="none" stroke="var(--diagram-accent, #C0266D)" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M60 630H1140" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1" stroke-linejoin="round"/>
+  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Check support, secure-context requirements, permissions, and user-gesture restrictions for each API.</tspan></text>
 </svg>

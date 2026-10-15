@@ -2,43 +2,132 @@
   <title id="title">Python Import Resolution</title>
   <desc id="desc">An import request first checks sys.modules. A cached module is reused. Otherwise finders locate a module specification, typically using sys.path or a package path, and a loader initializes the module. The module enters the cache and the requested name is bound in the caller; errors interrupt the path.</desc>
   <defs>
-    <linearGradient id="surface" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFF8E8"/></linearGradient>
-    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#B76E00" flood-opacity=".09"/></filter>
-    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="#B76E00"/></marker>
-    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="#64748B"/></marker>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #FFF8E8;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #FFF8E8;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #B76E00;
+        --diagram-accent-surface: #FFF8E8;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-bg-start: #152232;
+          --diagram-bg-end: #241f17;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #362c1e;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-accent: #F59E0B;
+          --diagram-accent-surface: #362c1e;
+          --diagram-code-bg: #0B131E;
+          --diagram-code-border: #2D3F56;
+          --diagram-code-header: #152232;
+          --diagram-code-header-text: #94A3B8;
+          --diagram-code-text: #A7F3D0;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .25;
+          --diagram-arrow-muted: #94A3B8;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-bg-start: #152232;
+        --diagram-bg-end: #241f17;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #362c1e;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-accent: #F59E0B;
+        --diagram-accent-surface: #362c1e;
+        --diagram-code-bg: #0B131E;
+        --diagram-code-border: #2D3F56;
+        --diagram-code-header: #152232;
+        --diagram-code-header-text: #94A3B8;
+        --diagram-code-text: #A7F3D0;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .25;
+        --diagram-arrow-muted: #94A3B8;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #FFF8E8;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #FFF8E8;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #B76E00;
+        --diagram-accent-surface: #FFF8E8;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+      }
+    </style>
+    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/></filter>
+    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #B76E00)"/></marker>
+    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-arrow-muted, #64748B)"/></marker>
   </defs>
-  <rect width="1200" height="720" rx="24" fill="url(#surface)"/>
-  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="#B76E00" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">PROGRAMMING / PYTHON IMPORT RESOLUTION</tspan></text>
-  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="#0F172A" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">Python Import Resolution</tspan></text>
-  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">Python reuses loaded modules before asking finders and loaders.</tspan></text>
-  <rect x="60" y="200" width="280" height="160" rx="18" fill="#101C2A" stroke="#25364A" stroke-width="1.5" filter="url(#shadow)"/>
-  <path d="M 77 201 H 323 A 16 16 0 0 1 339 217 V 239 H 61 V 217 A 16 16 0 0 1 77 201 Z" fill="#1E293B" stroke="none" stroke-width="1.5"/>
-  <text x="82" y="226" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="17" font-weight="700" fill="#CBD5E1" text-anchor="start" data-safe-width="236" data-safe-height="22"><tspan x="82" dy="0">CALLER</tspan></text>
-  <text x="84" y="278" font-family="Menlo,monospace" font-size="21" font-weight="400" fill="#D9FBEF" text-anchor="start" data-safe-width="232" data-safe-height="92"><tspan x="84" dy="0">import</tspan><tspan x="84" dy="27">package.module</tspan></text>
-  <path d="M420 226v108c0 35 300 35 300 0V226Z" fill="#FFFFFF" stroke="#B76E00" stroke-width="2" filter="url(#shadow)"/>
-  <ellipse cx="570.0" cy="226" rx="150.0" ry="26" fill="#FFF8E8" stroke="#B76E00" stroke-width="2"/>
-  <text x="570.0" y="278" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="middle" data-safe-width="260" data-safe-height="30"><tspan x="570.0" dy="0">sys.modules</tspan></text>
-  <text x="570.0" y="314" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="middle" data-safe-width="260" data-safe-height="58"><tspan x="570.0" dy="0">Loaded-module cache</tspan></text>
-  <rect x="825" y="200" width="315" height="160" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
-  <circle cx="869" cy="244" r="22" fill="#B76E00" stroke="none" stroke-width="2"/>
+  <rect width="1200" height="720" rx="24" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent, #B76E00)" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">PROGRAMMING / PYTHON IMPORT RESOLUTION</tspan></text>
+  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">Python Import Resolution</tspan></text>
+  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">Python reuses loaded modules before asking finders and loaders.</tspan></text>
+  <rect x="60" y="200" width="280" height="160" rx="18" fill="var(--diagram-code-bg, #101C2A)" stroke="var(--diagram-code-border, #25364A)" stroke-width="1.5" filter="url(#shadow)"/>
+  <path d="M 77 201 H 323 A 16 16 0 0 1 339 217 V 239 H 61 V 217 A 16 16 0 0 1 77 201 Z" fill="var(--diagram-code-header, #1E293B)" stroke="none" stroke-width="1.5"/>
+  <text x="82" y="226" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="17" font-weight="700" fill="var(--diagram-code-header-text, #CBD5E1)" text-anchor="start" data-safe-width="236" data-safe-height="22"><tspan x="82" dy="0">CALLER</tspan></text>
+  <text x="84" y="288" font-family="Menlo,monospace" font-size="21" font-weight="400" fill="var(--diagram-code-text, #D9FBEF)" text-anchor="start" data-safe-width="232" data-safe-height="92"><tspan x="84" dy="0">import</tspan><tspan x="84" dy="27">package.module</tspan></text>
+  <path d="M420 226v108c0 35 300 35 300 0V226Z" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent, #B76E00)" stroke-width="2" filter="url(#shadow)"/>
+  <ellipse cx="570.0" cy="226" rx="150.0" ry="26" fill="var(--diagram-surface-strong, #FFF8E8)" stroke="var(--diagram-accent, #B76E00)" stroke-width="2"/>
+  <text x="570.0" y="288" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="middle" data-safe-width="260" data-safe-height="30"><tspan x="570.0" dy="0">sys.modules</tspan></text>
+  <text x="570.0" y="324" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="middle" data-safe-width="260" data-safe-height="58"><tspan x="570.0" dy="0">Loaded-module cache</tspan></text>
+  <rect x="825" y="200" width="315" height="160" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
+  <circle cx="869" cy="244" r="22" fill="var(--diagram-accent, #B76E00)" stroke="none" stroke-width="2"/>
   <g transform="translate(869 244)" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M-10-7l-7 7 7 7M10-7l7 7-7 7M4-12l-8 24"/></g>
-  <text x="903" y="243" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="213" data-safe-height="130"><tspan x="903" dy="0">Bind name</tspan></text>
-  <text x="849" y="294" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="267" data-safe-height="73"><tspan x="849" dy="0">Use module in caller</tspan></text>
+  <text x="903" y="243" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="213" data-safe-height="130"><tspan x="903" dy="0">Bind name</tspan></text>
+  <text x="849" y="294" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="267" data-safe-height="73"><tspan x="849" dy="0">Use module in caller</tspan></text>
   <!-- Import machinery checks the module cache -->
-  <path d="M340 280H420" fill="none" stroke="#B76E00" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M340 280H420" fill="none" stroke="var(--diagram-accent, #B76E00)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
   <!-- Cached module is reused and bound -->
-  <path d="M720 280H825" fill="none" stroke="#B76E00" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <text x="772" y="255" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="#B76E00" text-anchor="middle" data-safe-width="95" data-safe-height="23"><tspan x="772" dy="0">Hit</tspan></text>
-  <path d="M432 475H684L720 511V615H420V487Q420 475 432 475Z" fill="#FFFFFF" stroke="#B76E00" stroke-width="2" filter="url(#shadow)"/>
-  <path d="M684 475v36h36" fill="#FFF8E8" stroke="#B76E00" stroke-width="2" stroke-linejoin="round"/>
-  <text x="440" y="535" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="260" data-safe-height="30"><tspan x="440" dy="0">Finders + loader</tspan></text>
-  <text x="440" y="577" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="260" data-safe-height="42"><tspan x="440" dy="0">Find spec → initialize module</tspan></text>
+  <path d="M720 280H825" fill="none" stroke="var(--diagram-accent, #B76E00)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="772" y="255" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-accent, #B76E00)" text-anchor="middle" data-safe-width="95" data-safe-height="23"><tspan x="772" dy="0">Hit</tspan></text>
+  <path d="M432 475H684L720 511V615H420V487Q420 475 432 475Z" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent, #B76E00)" stroke-width="2" filter="url(#shadow)"/>
+  <path d="M684 475v36h36" fill="var(--diagram-surface-strong, #FFF8E8)" stroke="var(--diagram-accent, #B76E00)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="440" y="535" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="260" data-safe-height="30"><tspan x="440" dy="0">Finders + loader</tspan></text>
+  <text x="440" y="577" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="260" data-safe-height="42"><tspan x="440" dy="0">Find spec → initialize module</tspan></text>
   <!-- Cache miss invokes finders and loader -->
-  <path d="M570 360V475" fill="none" stroke="#B76E00" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <text x="635" y="422" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="#B76E00" text-anchor="middle" data-safe-width="100" data-safe-height="23"><tspan x="635" dy="0">Miss</tspan></text>
+  <path d="M570 360V475" fill="none" stroke="var(--diagram-accent, #B76E00)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="635" y="422" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-accent, #B76E00)" text-anchor="middle" data-safe-width="100" data-safe-height="23"><tspan x="635" dy="0">Miss</tspan></text>
   <!-- Loader registers module in sys.modules; successful import then binds it -->
-  <path d="M720 545H760V385H695V360" fill="none" stroke="#B76E00" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <text x="810" y="465" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="22" font-weight="700" fill="#B76E00" text-anchor="start" data-safe-width="290" data-safe-height="29"><tspan x="810" dy="0">Cache → bind</tspan></text>
-  <path d="M60 630H1140" fill="none" stroke="#D8E2EC" stroke-width="1" stroke-linejoin="round"/>
-  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Typical searches use sys.path or package paths; imports may fail, and explicit reload can re-execute code.</tspan></text>
+  <path d="M720 545H748Q760 545 760 533V397Q760 385 748 385H706.364Q695 385 695 373.636V360" fill="none" stroke="var(--diagram-accent, #B76E00)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="810" y="465" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="22" font-weight="700" fill="var(--diagram-accent, #B76E00)" text-anchor="start" data-safe-width="290" data-safe-height="29"><tspan x="810" dy="0">Cache → bind</tspan></text>
+  <path d="M60 630H1140" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1" stroke-linejoin="round"/>
+  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Typical searches use sys.path or package paths; imports may fail, and explicit reload can re-execute code.</tspan></text>
 </svg>

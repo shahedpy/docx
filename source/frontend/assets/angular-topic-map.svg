@@ -2,43 +2,140 @@
   <title id="title">Angular UI Library Choices</title>
   <desc id="desc">An Angular component surface is annotated with Material, PrimeNG, NG-ZORRO, and Spartan/UI choices. A comparison matrix states their design approach. They are alternatives for a primary UI library rather than stages in a render pipeline.</desc>
   <defs>
-    <linearGradient id="surface" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FDF2F8"/></linearGradient>
-    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#C0266D" flood-opacity=".09"/></filter>
-    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="#C0266D"/></marker>
-    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="#64748B"/></marker>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #FDF2F8;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #FDF2F8;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #C0266D;
+        --diagram-accent-surface: #FDF2F8;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-header-bg: #C0266D;
+        --diagram-header-text: #FFFFFF;
+        --diagram-arrow-muted: #64748B;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-bg-start: #152232;
+          --diagram-bg-end: #2d1724;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #223347;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-accent: #F472B6;
+          --diagram-accent-surface: #421e33;
+          --diagram-header-bg: #45142E;
+          --diagram-header-text: #FDF2F8;
+          --diagram-code-bg: #0B131E;
+          --diagram-code-border: #2D3F56;
+          --diagram-code-header: #152232;
+          --diagram-code-header-text: #94A3B8;
+          --diagram-code-text: #A7F3D0;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .25;
+          --diagram-arrow-muted: #94A3B8;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-bg-start: #152232;
+        --diagram-bg-end: #2d1724;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #223347;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-accent: #F472B6;
+        --diagram-accent-surface: #421e33;
+        --diagram-header-bg: #45142E;
+        --diagram-header-text: #FDF2F8;
+        --diagram-code-bg: #0B131E;
+        --diagram-code-border: #2D3F56;
+        --diagram-code-header: #152232;
+        --diagram-code-header-text: #94A3B8;
+        --diagram-code-text: #A7F3D0;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .25;
+        --diagram-arrow-muted: #94A3B8;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #FDF2F8;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #FDF2F8;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #C0266D;
+        --diagram-accent-surface: #FDF2F8;
+        --diagram-header-bg: #C0266D;
+        --diagram-header-text: #FFFFFF;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-header-bg: #C0266D;
+        --diagram-header-text: #FFFFFF;
+        --diagram-arrow-muted: #64748B;
+      }
+    </style>
+    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/></filter>
+    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #C0266D)"/></marker>
+    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-arrow-muted, #64748B)"/></marker>
+    <clipPath id="table-clip"><rect x="495" y="215" width="645" height="335" rx="16"/></clipPath>
   </defs>
-  <rect width="1200" height="720" rx="24" fill="url(#surface)"/>
-  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="#C0266D" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">FRONTEND / ANGULAR UI LIBRARY CHOICES</tspan></text>
-  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="#0F172A" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">Angular UI Library Choices</tspan></text>
-  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">Compare design language, component coverage, and customization.</tspan></text>
-  <rect x="60" y="215" width="330" height="360" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
-  <path d="M 76 216 H 374 A 15 15 0 0 1 389 231 V 254 H 61 V 231 A 15 15 0 0 1 76 216 Z" fill="#FDF2F8" stroke="none" stroke-width="1.5"/>
-  <circle cx="78" cy="234" r="4" fill="#C0266D" stroke="none" stroke-width="2"/>
-  <circle cx="93" cy="234" r="4" fill="#C0266D" stroke="none" stroke-width="2"/>
-  <circle cx="108" cy="234" r="4" fill="#C0266D" stroke="none" stroke-width="2"/>
-  <text x="132" y="241" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="240" data-safe-height="28"><tspan x="132" dy="0">ANGULAR APP</tspan></text>
-  <rect x="85" y="283" width="280" height="65" rx="8" fill="#FDF2F8" stroke="#C0266D" stroke-width="1.5"/>
-  <text x="108" y="323" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="235" data-safe-height="30"><tspan x="108" dy="0">Component surface</tspan></text>
-  <rect x="85" y="389" width="280" height="75" rx="8" fill="#FFFFFF" stroke="#C0266D" stroke-width="1.5"/>
-  <text x="108" y="435" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="22" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="235" data-safe-height="29"><tspan x="108" dy="0">Theme + interaction</tspan></text>
-  <rect x="495" y="215" width="645" height="335" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
-  <path d="M507 215H1128A12 12 0 0 1 1140 227V282H495V227A12 12 0 0 1 507 215Z" fill="#C0266D" stroke="none" stroke-width="1.5"/>
-  <text x="511" y="258.55" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="start" data-safe-width="223" data-safe-height="59"><tspan x="511" dy="0">Library</tspan></text>
-  <text x="766" y="258.55" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="start" data-safe-width="358" data-safe-height="59"><tspan x="766" dy="0">Design approach</tspan></text>
-  <rect x="496" y="282" width="643" height="67" rx="0" fill="#FDF2F8" stroke="none" stroke-width="1.5"/>
-  <text x="511" y="324.21" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="22" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="223" data-safe-height="59"><tspan x="511" dy="0">Angular Material</tspan></text>
-  <text x="766" y="324.21" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="22" font-weight="400" fill="#172033" text-anchor="start" data-safe-width="358" data-safe-height="59"><tspan x="766" dy="0">Material Design</tspan></text>
-  <path d="M495 349H1140" fill="none" stroke="#D8E2EC" stroke-width="1" stroke-linejoin="round"/>
-  <text x="511" y="391.21" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="22" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="223" data-safe-height="59"><tspan x="511" dy="0">PrimeNG</tspan></text>
-  <text x="766" y="391.21" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="22" font-weight="400" fill="#172033" text-anchor="start" data-safe-width="358" data-safe-height="59"><tspan x="766" dy="0">Broad catalog + themes</tspan></text>
-  <path d="M495 416H1140" fill="none" stroke="#D8E2EC" stroke-width="1" stroke-linejoin="round"/>
-  <rect x="496" y="416" width="643" height="67" rx="0" fill="#FDF2F8" stroke="none" stroke-width="1.5"/>
-  <text x="511" y="458.21" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="22" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="223" data-safe-height="59"><tspan x="511" dy="0">NG-ZORRO</tspan></text>
-  <text x="766" y="458.21" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="22" font-weight="400" fill="#172033" text-anchor="start" data-safe-width="358" data-safe-height="59"><tspan x="766" dy="0">Ant Design</tspan></text>
-  <path d="M495 483H1140" fill="none" stroke="#D8E2EC" stroke-width="1" stroke-linejoin="round"/>
-  <text x="511" y="525.21" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="22" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="223" data-safe-height="59"><tspan x="511" dy="0">Spartan/UI</tspan></text>
-  <text x="766" y="525.21" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="22" font-weight="400" fill="#172033" text-anchor="start" data-safe-width="358" data-safe-height="59"><tspan x="766" dy="0">Composable, headless style</tspan></text>
-  <path d="M495 550H1140" fill="none" stroke="#D8E2EC" stroke-width="1" stroke-linejoin="round"/>
-  <path d="M60 630H1140" fill="none" stroke="#D8E2EC" stroke-width="1" stroke-linejoin="round"/>
-  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Select one primary library; verify accessibility, required components, theming, and Angular compatibility.</tspan></text>
+  <rect width="1200" height="720" rx="24" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent, #C0266D)" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">FRONTEND / ANGULAR UI LIBRARY CHOICES</tspan></text>
+  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">Angular UI Library Choices</tspan></text>
+  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">Compare design language, component coverage, and customization.</tspan></text>
+  <rect x="60" y="215" width="330" height="360" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
+  <path d="M 76 216 H 374 A 15 15 0 0 1 389 231 V 254 H 61 V 231 A 15 15 0 0 1 76 216 Z" fill="var(--diagram-surface-strong, #FDF2F8)" stroke="none" stroke-width="1.5"/>
+  <circle cx="78" cy="234" r="4" fill="var(--diagram-accent, #C0266D)" stroke="none" stroke-width="2"/>
+  <circle cx="93" cy="234" r="4" fill="var(--diagram-accent, #C0266D)" stroke="none" stroke-width="2"/>
+  <circle cx="108" cy="234" r="4" fill="var(--diagram-accent, #C0266D)" stroke="none" stroke-width="2"/>
+  <text x="132" y="241" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="240" data-safe-height="28"><tspan x="132" dy="0">ANGULAR APP</tspan></text>
+  <rect x="85" y="283" width="280" height="65" rx="8" fill="var(--diagram-surface-strong, #FDF2F8)" stroke="var(--diagram-accent, #C0266D)" stroke-width="1.5"/>
+  <text x="108" y="323" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="235" data-safe-height="30"><tspan x="108" dy="0">Component surface</tspan></text>
+  <rect x="85" y="389" width="280" height="75" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent, #C0266D)" stroke-width="1.5"/>
+  <text x="108" y="435" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="22" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="235" data-safe-height="29"><tspan x="108" dy="0">Theme + interaction</tspan></text>
+  <rect x="495" y="215" width="645" height="335" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="none" filter="url(#shadow)"/>
+  <g clip-path="url(#table-clip)">
+    <path d="M507 215H1128A12 12 0 0 1 1140 227V282H495V227A12 12 0 0 1 507 215Z" fill="var(--diagram-header-bg, #C0266D)" stroke="none" stroke-width="1.5"/>
+  </g>
+  <rect x="495" y="215" width="645" height="335" rx="16" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5"/>
+  <text x="511" y="258.55" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="22" font-weight="700" fill="var(--diagram-header-text, #FFFFFF)" text-anchor="start" data-safe-width="223" data-safe-height="59"><tspan x="511" dy="0">Library</tspan></text>
+  <text x="766" y="258.55" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="22" font-weight="700" fill="var(--diagram-header-text, #FFFFFF)" text-anchor="start" data-safe-width="358" data-safe-height="59"><tspan x="766" dy="0">Design approach</tspan></text>
+  <text x="511" y="324.21" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="22" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="223" data-safe-height="59"><tspan x="511" dy="0">Angular Material</tspan></text>
+  <text x="766" y="324.21" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="22" font-weight="400" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="358" data-safe-height="59"><tspan x="766" dy="0">Material Design</tspan></text>
+  <text x="511" y="391.21" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="22" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="223" data-safe-height="59"><tspan x="511" dy="0">PrimeNG</tspan></text>
+  <text x="766" y="391.21" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="22" font-weight="400" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="358" data-safe-height="59"><tspan x="766" dy="0">Broad catalog + themes</tspan></text>
+  <text x="511" y="458.21" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="22" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="223" data-safe-height="59"><tspan x="511" dy="0">NG-ZORRO</tspan></text>
+  <text x="766" y="458.21" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="22" font-weight="400" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="358" data-safe-height="59"><tspan x="766" dy="0">Ant Design</tspan></text>
+  <text x="511" y="525.21" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="22" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="223" data-safe-height="59"><tspan x="511" dy="0">Spartan/UI</tspan></text>
+  <text x="766" y="525.21" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="22" font-weight="400" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="358" data-safe-height="59"><tspan x="766" dy="0">Composable, headless style</tspan></text>
+    <path d="M60 630H1140" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1" stroke-linejoin="round"/>
+  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Select one primary library; verify accessibility, required components, theming, and Angular compatibility.</tspan></text>
 </svg>
