@@ -2,14 +2,103 @@
   <title id="title">DevOps Delivery and Feedback Loop</title>
   <desc id="desc">Four illustrated stages show a shared DevOps loop. Plan and Code define and implement a change. Build and Test produce and check an artifact. Release and Deploy approve and roll it out. Operate and Monitor keep the service healthy. A return arrow carries production signals back to planning.</desc>
   <defs>
-    <linearGradient id="surface" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#ECFEFF"/></linearGradient>
-    <filter id="shadow" x="-20%" y="-25%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#007C83" flood-opacity=".10"/></filter>
-    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="#007C83"/></marker>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #ECFEFF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #ECFEFF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #007C83;
+        --diagram-accent-surface: #ECFEFF;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-bg-start: #152232;
+          --diagram-bg-end: #132e31;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #174145;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-accent: #2DD4BF;
+          --diagram-accent-surface: #174145;
+          --diagram-code-bg: #0B131E;
+          --diagram-code-border: #2D3F56;
+          --diagram-code-header: #152232;
+          --diagram-code-header-text: #94A3B8;
+          --diagram-code-text: #A7F3D0;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .25;
+          --diagram-arrow-muted: #94A3B8;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-bg-start: #152232;
+        --diagram-bg-end: #132e31;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #174145;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-accent: #2DD4BF;
+        --diagram-accent-surface: #174145;
+        --diagram-code-bg: #0B131E;
+        --diagram-code-border: #2D3F56;
+        --diagram-code-header: #152232;
+        --diagram-code-header-text: #94A3B8;
+        --diagram-code-text: #A7F3D0;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .25;
+        --diagram-arrow-muted: #94A3B8;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #ECFEFF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #ECFEFF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #007C83;
+        --diagram-accent-surface: #ECFEFF;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+      }
+    </style>
+    <filter id="shadow" x="-20%" y="-25%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="var(--diagram-shadow-color, #007C83)" flood-opacity="var(--diagram-shadow-opacity, .10)"/></filter>
+    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #007C83)"/></marker>
   </defs>
-  <rect width="1200" height="720" rx="24" fill="url(#surface)"/>
-  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="#007C83" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">DEVOPS / CONTINUOUS DELIVERY</tspan></text>
-  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="#0F172A" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">DevOps Delivery and Feedback Loop</tspan></text>
-  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">Teams build, release, operate, and learn from the same running service.</tspan></text>
+  <rect width="1200" height="720" rx="24" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent, #007C83)" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">DEVOPS / CONTINUOUS DELIVERY</tspan></text>
+  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">DevOps Delivery and Feedback Loop</tspan></text>
+  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">Teams build, release, operate, and learn from the same running service.</tspan></text>
 
   <!-- One continuous delivery path, with a distinct object for each kind of work -->
   <ellipse cx="180" cy="305" rx="94" ry="84" fill="#E4F7F7"/>
@@ -18,55 +107,55 @@
   <ellipse cx="1005" cy="305" rx="94" ry="84" fill="#E4F7F7"/>
 
   <!-- Planning sheet and reviewed source change -->
-  <rect x="108" y="239" width="104" height="118" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.5" filter="url(#shadow)"/>
+  <rect x="108" y="239" width="104" height="118" rx="10" fill="var(--diagram-surface, #FFFFFF)" stroke="#0F766E" stroke-width="2.5" filter="url(#shadow)"/>
   <path d="M126 263H188M126 281H171" fill="none" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
-  <path d="M126 304l6 6 11-13M126 328l6 6 11-13" fill="none" stroke="#007C83" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="153" y="285" width="101" height="65" rx="8" fill="#101C2A" stroke="#25364A" stroke-width="2" filter="url(#shadow)"/>
+  <path d="M126 304l6 6 11-13M126 328l6 6 11-13" fill="none" stroke="var(--diagram-accent, #007C83)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="153" y="285" width="101" height="65" rx="8" fill="var(--diagram-code-bg, #101C2A)" stroke="var(--diagram-code-border, #25364A)" stroke-width="2" filter="url(#shadow)"/>
   <circle cx="167" cy="299" r="3" fill="#70D7D0"/><circle cx="178" cy="299" r="3" fill="#70D7D0"/>
   <path d="M181 319l-10 8 10 8M225 319l10 8-10 8M209 315l-12 24" fill="none" stroke="#D9FBEF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 
   <!-- Automated build and test checks -->
-  <rect x="383" y="247" width="144" height="114" rx="12" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.5" filter="url(#shadow)"/>
+  <rect x="383" y="247" width="144" height="114" rx="12" fill="var(--diagram-surface, #FFFFFF)" stroke="#0F766E" stroke-width="2.5" filter="url(#shadow)"/>
   <path d="M384 272H526" stroke="#0F766E" stroke-width="2"/>
-  <circle cx="398" cy="260" r="3" fill="#007C83"/><circle cx="409" cy="260" r="3" fill="#007C83"/>
-  <rect x="399" y="289" width="65" height="12" rx="5" fill="#D9FBEF"/>
-  <rect x="399" y="316" width="65" height="12" rx="5" fill="#D9FBEF"/>
-  <path d="M478 294l7 7 12-15M478 321l7 7 12-15" fill="none" stroke="#007C83" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="398" cy="260" r="3" fill="var(--diagram-accent, #007C83)"/><circle cx="409" cy="260" r="3" fill="var(--diagram-accent, #007C83)"/>
+  <rect x="399" y="289" width="65" height="12" rx="5" fill="var(--diagram-code-text, #D9FBEF)"/>
+  <rect x="399" y="316" width="65" height="12" rx="5" fill="var(--diagram-code-text, #D9FBEF)"/>
+  <path d="M478 294l7 7 12-15M478 321l7 7 12-15" fill="none" stroke="var(--diagram-accent, #007C83)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
 
   <!-- Versioned release artifact; the stage arrow carries it toward the running service -->
-  <path d="M681 273l49-23 49 23v58l-49 23-49-23Z" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.5" stroke-linejoin="round" filter="url(#shadow)"/>
+  <path d="M681 273l49-23 49 23v58l-49 23-49-23Z" fill="var(--diagram-surface, #FFFFFF)" stroke="#0F766E" stroke-width="2.5" stroke-linejoin="round" filter="url(#shadow)"/>
   <path d="M681 273l49 24 49-24M730 297v57" fill="none" stroke="#0F766E" stroke-width="2.5" stroke-linejoin="round"/>
-  <rect x="699" y="295" width="27" height="20" rx="4" fill="#D9FBEF"/>
+  <rect x="699" y="295" width="27" height="20" rx="4" fill="var(--diagram-code-text, #D9FBEF)"/>
   <text x="712.5" y="310" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="#0F766E" text-anchor="middle"><tspan x="712.5" dy="0">v1</tspan></text>
 
   <!-- Live service and its monitoring display -->
-  <rect x="938" y="263" width="88" height="95" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.5" filter="url(#shadow)"/>
+  <rect x="938" y="263" width="88" height="95" rx="10" fill="var(--diagram-surface, #FFFFFF)" stroke="#0F766E" stroke-width="2.5" filter="url(#shadow)"/>
   <rect x="951" y="279" width="62" height="17" rx="4" fill="#E4F7F7" stroke="#0F766E" stroke-width="1.5"/>
   <rect x="951" y="305" width="62" height="17" rx="4" fill="#E4F7F7" stroke="#0F766E" stroke-width="1.5"/>
   <rect x="951" y="331" width="62" height="14" rx="4" fill="#E4F7F7" stroke="#0F766E" stroke-width="1.5"/>
-  <circle cx="1001" cy="287.5" r="3" fill="#007C83"/><circle cx="1001" cy="313.5" r="3" fill="#007C83"/><circle cx="1001" cy="338" r="3" fill="#007C83"/>
-  <rect x="1019" y="241" width="64" height="62" rx="8" fill="#101C2A" stroke="#25364A" stroke-width="2" filter="url(#shadow)"/>
+  <circle cx="1001" cy="287.5" r="3" fill="var(--diagram-accent, #007C83)"/><circle cx="1001" cy="313.5" r="3" fill="var(--diagram-accent, #007C83)"/><circle cx="1001" cy="338" r="3" fill="var(--diagram-accent, #007C83)"/>
+  <rect x="1019" y="241" width="64" height="62" rx="8" fill="var(--diagram-code-bg, #101C2A)" stroke="var(--diagram-code-border, #25364A)" stroke-width="2" filter="url(#shadow)"/>
   <path d="M1030 277h9l5-14 7 24 6-11h15" fill="none" stroke="#70D7D0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 
   <!-- Plan and Code -> Build and Test -->
-  <path d="M280 305H355" fill="none" stroke="#007C83" stroke-width="3.5" stroke-linecap="butt" marker-end="url(#arrow)"/>
+  <path d="M280 305H355" fill="none" stroke="var(--diagram-accent, #007C83)" stroke-width="3.5" stroke-linecap="butt" marker-end="url(#arrow)"/>
   <!-- Build and Test -> Release and Deploy -->
-  <path d="M555 305H630" fill="none" stroke="#007C83" stroke-width="3.5" stroke-linecap="butt" marker-end="url(#arrow)"/>
+  <path d="M555 305H630" fill="none" stroke="var(--diagram-accent, #007C83)" stroke-width="3.5" stroke-linecap="butt" marker-end="url(#arrow)"/>
   <!-- Release and Deploy -> Operate and Monitor -->
-  <path d="M830 305H905" fill="none" stroke="#007C83" stroke-width="3.5" stroke-linecap="butt" marker-end="url(#arrow)"/>
+  <path d="M830 305H905" fill="none" stroke="var(--diagram-accent, #007C83)" stroke-width="3.5" stroke-linecap="butt" marker-end="url(#arrow)"/>
 
-  <text x="180" y="430" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="24" font-weight="700" fill="#172033" text-anchor="middle" data-safe-width="230" data-safe-height="32"><tspan x="180" dy="0">Plan · Code</tspan></text>
-  <text x="180" y="467" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="400" fill="#526176" text-anchor="middle" data-safe-width="230" data-safe-height="58"><tspan x="180" dy="0">Define the change.</tspan><tspan x="180" dy="27">Implement and review it.</tspan></text>
-  <text x="455" y="430" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="24" font-weight="700" fill="#172033" text-anchor="middle" data-safe-width="230" data-safe-height="32"><tspan x="455" dy="0">Build · Test</tspan></text>
-  <text x="455" y="467" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="400" fill="#526176" text-anchor="middle" data-safe-width="230" data-safe-height="58"><tspan x="455" dy="0">Package an artifact.</tspan><tspan x="455" dy="27">Check behavior and quality.</tspan></text>
-  <text x="730" y="430" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="24" font-weight="700" fill="#172033" text-anchor="middle" data-safe-width="230" data-safe-height="32"><tspan x="730" dy="0">Release · Deploy</tspan></text>
-  <text x="730" y="467" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="400" fill="#526176" text-anchor="middle" data-safe-width="230" data-safe-height="58"><tspan x="730" dy="0">Approve a version.</tspan><tspan x="730" dy="27">Roll out and verify health.</tspan></text>
-  <text x="1005" y="430" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="24" font-weight="700" fill="#172033" text-anchor="middle" data-safe-width="230" data-safe-height="32"><tspan x="1005" dy="0">Operate · Monitor</tspan></text>
-  <text x="1005" y="467" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="400" fill="#526176" text-anchor="middle" data-safe-width="230" data-safe-height="58"><tspan x="1005" dy="0">Maintain reliability.</tspan><tspan x="1005" dy="27">Use logs, metrics, traces.</tspan></text>
+  <text x="180" y="430" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="24" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="middle" data-safe-width="230" data-safe-height="32"><tspan x="180" dy="0">Plan · Code</tspan></text>
+  <text x="180" y="467" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="middle" data-safe-width="230" data-safe-height="58"><tspan x="180" dy="0">Define the change.</tspan><tspan x="180" dy="27">Implement and review it.</tspan></text>
+  <text x="455" y="430" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="24" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="middle" data-safe-width="230" data-safe-height="32"><tspan x="455" dy="0">Build · Test</tspan></text>
+  <text x="455" y="467" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="middle" data-safe-width="230" data-safe-height="58"><tspan x="455" dy="0">Package an artifact.</tspan><tspan x="455" dy="27">Check behavior and quality.</tspan></text>
+  <text x="730" y="430" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="24" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="middle" data-safe-width="230" data-safe-height="32"><tspan x="730" dy="0">Release · Deploy</tspan></text>
+  <text x="730" y="467" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="middle" data-safe-width="230" data-safe-height="58"><tspan x="730" dy="0">Approve a version.</tspan><tspan x="730" dy="27">Roll out and verify health.</tspan></text>
+  <text x="1005" y="430" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="24" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="middle" data-safe-width="230" data-safe-height="32"><tspan x="1005" dy="0">Operate · Monitor</tspan></text>
+  <text x="1005" y="467" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="middle" data-safe-width="230" data-safe-height="58"><tspan x="1005" dy="0">Maintain reliability.</tspan><tspan x="1005" dy="27">Use logs, metrics, traces.</tspan></text>
 
   <!-- Production signals from Monitor return to the next Plan -->
-  <path d="M1005 535V574H180V535" fill="none" stroke="#007C83" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <text x="592" y="615" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="#007C83" text-anchor="middle" data-safe-width="825" data-safe-height="26"><tspan x="592" dy="0">Production feedback guides the next change</tspan></text>
-  <path d="M60 645H1140" fill="none" stroke="#D8E2EC" stroke-width="1"/>
-  <text x="60" y="680" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="30"><tspan x="60" dy="0">Development and operations share ownership of delivery and reliability.</tspan></text>
+  <path d="M1005 535V562Q1005 574 993 574H192Q180 574 180 562V535" fill="none" stroke="var(--diagram-accent, #007C83)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="592" y="615" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-accent, #007C83)" text-anchor="middle" data-safe-width="825" data-safe-height="26"><tspan x="592" dy="0">Production feedback guides the next change</tspan></text>
+  <path d="M60 645H1140" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1"/>
+  <text x="60" y="680" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="30"><tspan x="60" dy="0">Development and operations share ownership of delivery and reliability.</tspan></text>
 </svg>

@@ -2,31 +2,120 @@
   <title id="title">Trace a Blocked Public Request to Nginx</title>
   <desc id="desc">An external client connects to public port 8601. The router forwards traffic to LAN server 192.168.1.161:8601. firewalld blocks the incoming request, so it never reaches Nginx, the uWSGI socket, or Django. Those downstream components work only after the correct firewall policy permits traffic.</desc>
   <defs>
-    <linearGradient id="surface" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#ECFEFF"/></linearGradient>
-    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#007C83" flood-opacity=".09"/></filter>
-    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="#007C83"/></marker>
-    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="#64748B"/></marker>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #ECFEFF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #ECFEFF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #007C83;
+        --diagram-accent-surface: #ECFEFF;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-bg-start: #152232;
+          --diagram-bg-end: #132e31;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #174145;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-accent: #2DD4BF;
+          --diagram-accent-surface: #174145;
+          --diagram-code-bg: #0B131E;
+          --diagram-code-border: #2D3F56;
+          --diagram-code-header: #152232;
+          --diagram-code-header-text: #94A3B8;
+          --diagram-code-text: #A7F3D0;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .25;
+          --diagram-arrow-muted: #94A3B8;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-bg-start: #152232;
+        --diagram-bg-end: #132e31;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #174145;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-accent: #2DD4BF;
+        --diagram-accent-surface: #174145;
+        --diagram-code-bg: #0B131E;
+        --diagram-code-border: #2D3F56;
+        --diagram-code-header: #152232;
+        --diagram-code-header-text: #94A3B8;
+        --diagram-code-text: #A7F3D0;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .25;
+        --diagram-arrow-muted: #94A3B8;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #ECFEFF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #ECFEFF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #007C83;
+        --diagram-accent-surface: #ECFEFF;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+      }
+    </style>
+    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/></filter>
+    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #007C83)"/></marker>
+    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-arrow-muted, #64748B)"/></marker>
   </defs>
-  <rect width="1200" height="720" rx="24" fill="url(#surface)"/>
-  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="#007C83" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">DEVOPS / TRACE A BLOCKED PUBLIC REQUEST TO NGINX</tspan></text>
-  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="#0F172A" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">Trace a Blocked Public Request to Nginx</tspan></text>
-  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">The reported failure stops at the server firewall, before Nginx.</tspan></text>
-  <rect x="60" y="230" width="220" height="235" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
-  <path d="M 76 231 H 264 A 15 15 0 0 1 279 246 V 269 H 61 V 246 A 15 15 0 0 1 76 231 Z" fill="#ECFEFF" stroke="none" stroke-width="1.5"/>
-  <circle cx="78" cy="249" r="4" fill="#007C83" stroke="none" stroke-width="2"/>
-  <circle cx="93" cy="249" r="4" fill="#007C83" stroke="none" stroke-width="2"/>
-  <circle cx="108" cy="249" r="4" fill="#007C83" stroke="none" stroke-width="2"/>
-  <text x="132" y="256" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="130" data-safe-height="28"><tspan x="132" dy="0">External client</tspan></text>
-  <text x="82" y="309" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="176" data-safe-height="168"><tspan x="82" dy="0">Public IP :8601</tspan></text>
-  <rect x="350" y="230" width="250" height="235" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
-  <rect x="372" y="250" width="206" height="24" rx="5" fill="#ECFEFF" stroke="#007C83" stroke-width="1.5"/>
-  <circle cx="562" cy="262" r="3" fill="#007C83" stroke="none" stroke-width="2"/>
-  <path d="M382 262h152" fill="none" stroke="#007C83" stroke-width="2" stroke-linejoin="round"/>
-  <rect x="372" y="280" width="206" height="24" rx="5" fill="#ECFEFF" stroke="#007C83" stroke-width="1.5"/>
-  <circle cx="562" cy="292" r="3" fill="#007C83" stroke="none" stroke-width="2"/>
-  <path d="M382 292h152" fill="none" stroke="#007C83" stroke-width="2" stroke-linejoin="round"/>
-  <text x="372" y="329" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="206" data-safe-height="30"><tspan x="372" dy="0">Router / DNAT</tspan></text>
-  <text x="372" y="367" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="206" data-safe-height="108"><tspan x="372" dy="0">Forward :8601 to</tspan><tspan x="372" dy="26">192.168.1.161:8601</tspan></text>
+  <rect width="1200" height="720" rx="24" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent, #007C83)" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">DEVOPS / TRACE A BLOCKED PUBLIC REQUEST TO NGINX</tspan></text>
+  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">Trace a Blocked Public Request to Nginx</tspan></text>
+  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">The reported failure stops at the server firewall, before Nginx.</tspan></text>
+  <rect x="60" y="230" width="220" height="235" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
+  <path d="M 76 231 H 264 A 15 15 0 0 1 279 246 V 269 H 61 V 246 A 15 15 0 0 1 76 231 Z" fill="var(--diagram-surface-strong, #ECFEFF)" stroke="none" stroke-width="1.5"/>
+  <circle cx="78" cy="249" r="4" fill="var(--diagram-accent, #007C83)" stroke="none" stroke-width="2"/>
+  <circle cx="93" cy="249" r="4" fill="var(--diagram-accent, #007C83)" stroke="none" stroke-width="2"/>
+  <circle cx="108" cy="249" r="4" fill="var(--diagram-accent, #007C83)" stroke="none" stroke-width="2"/>
+  <text x="132" y="256" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="130" data-safe-height="28"><tspan x="132" dy="0">External client</tspan></text>
+  <text x="82" y="309" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="176" data-safe-height="168"><tspan x="82" dy="0">Public IP :8601</tspan></text>
+  <rect x="350" y="230" width="250" height="235" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="372" y="250" width="206" height="24" rx="5" fill="var(--diagram-surface-strong, #ECFEFF)" stroke="var(--diagram-accent, #007C83)" stroke-width="1.5"/>
+  <circle cx="562" cy="262" r="3" fill="var(--diagram-accent, #007C83)" stroke="none" stroke-width="2"/>
+  <path d="M382 262h152" fill="none" stroke="var(--diagram-accent, #007C83)" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="372" y="280" width="206" height="24" rx="5" fill="var(--diagram-surface-strong, #ECFEFF)" stroke="var(--diagram-accent, #007C83)" stroke-width="1.5"/>
+  <circle cx="562" cy="292" r="3" fill="var(--diagram-accent, #007C83)" stroke="none" stroke-width="2"/>
+  <path d="M382 292h152" fill="none" stroke="var(--diagram-accent, #007C83)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="372" y="329" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="206" data-safe-height="30"><tspan x="372" dy="0">Router / DNAT</tspan></text>
+  <text x="372" y="367" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="206" data-safe-height="108"><tspan x="372" dy="0">Forward :8601 to</tspan><tspan x="372" dy="26">192.168.1.161:8601</tspan></text>
   <rect x="690" y="205" width="110" height="310" rx="14" fill="#FFF1F2" stroke="#BE123C" stroke-width="1.5"/>
   <text x="745" y="258" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="700" fill="#9F1239" text-anchor="middle" data-safe-width="90" data-safe-height="25"><tspan x="745" dy="0">firewalld</tspan></text>
   <path d="M704 285H786" fill="none" stroke="#BE123C" stroke-width="3" stroke-linejoin="round"/>
@@ -37,27 +126,27 @@
   <path d="M721 370l48 48M769 370l-48 48" fill="none" stroke="#BE123C" stroke-width="6" stroke-linejoin="round"/>
   <text x="745" y="480" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="#9F1239" text-anchor="middle" data-safe-width="110" data-safe-height="23"><tspan x="745" dy="0">BLOCKED</tspan></text>
   <!-- External request reaches public router -->
-  <path d="M280 345H350" fill="none" stroke="#007C83" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M280 345H350" fill="none" stroke="var(--diagram-accent, #007C83)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
   <!-- Router forwards traffic to server firewall -->
-  <path d="M600 345H690" fill="none" stroke="#007C83" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <rect x="875" y="205" width="265" height="160" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
-  <rect x="897" y="225" width="221" height="24" rx="5" fill="#ECFEFF" stroke="#007C83" stroke-width="1.5"/>
-  <circle cx="1102" cy="237" r="3" fill="#007C83" stroke="none" stroke-width="2"/>
-  <path d="M907 237h167" fill="none" stroke="#007C83" stroke-width="2" stroke-linejoin="round"/>
-  <rect x="897" y="255" width="221" height="24" rx="5" fill="#ECFEFF" stroke="#007C83" stroke-width="1.5"/>
-  <circle cx="1102" cy="267" r="3" fill="#007C83" stroke="none" stroke-width="2"/>
-  <path d="M907 267h167" fill="none" stroke="#007C83" stroke-width="2" stroke-linejoin="round"/>
-  <text x="897" y="304" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="221" data-safe-height="30"><tspan x="897" dy="0">Nginx</tspan></text>
-  <text x="897" y="342" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="221" data-safe-height="33"><tspan x="897" dy="0">Listen on server port</tspan></text>
-  <rect x="875" y="425" width="265" height="75" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
-  <text x="899" y="470.5" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="217" data-safe-height="45"><tspan x="899" dy="0">uWSGI socket</tspan></text>
-  <rect x="875" y="550" width="265" height="65" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
-  <text x="899" y="590.5" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="217" data-safe-height="35"><tspan x="899" dy="0">Django</tspan></text>
+  <path d="M600 345H690" fill="none" stroke="var(--diagram-accent, #007C83)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <rect x="875" y="205" width="265" height="160" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="897" y="225" width="221" height="24" rx="5" fill="var(--diagram-surface-strong, #ECFEFF)" stroke="var(--diagram-accent, #007C83)" stroke-width="1.5"/>
+  <circle cx="1102" cy="237" r="3" fill="var(--diagram-accent, #007C83)" stroke="none" stroke-width="2"/>
+  <path d="M907 237h167" fill="none" stroke="var(--diagram-accent, #007C83)" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="897" y="255" width="221" height="24" rx="5" fill="var(--diagram-surface-strong, #ECFEFF)" stroke="var(--diagram-accent, #007C83)" stroke-width="1.5"/>
+  <circle cx="1102" cy="267" r="3" fill="var(--diagram-accent, #007C83)" stroke="none" stroke-width="2"/>
+  <path d="M907 267h167" fill="none" stroke="var(--diagram-accent, #007C83)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="897" y="304" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="221" data-safe-height="30"><tspan x="897" dy="0">Nginx</tspan></text>
+  <text x="897" y="342" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="221" data-safe-height="33"><tspan x="897" dy="0">Listen on server port</tspan></text>
+  <rect x="875" y="425" width="265" height="75" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="899" y="470.5" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="217" data-safe-height="45"><tspan x="899" dy="0">uWSGI socket</tspan></text>
+  <rect x="875" y="550" width="265" height="65" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="899" y="590.5" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="217" data-safe-height="35"><tspan x="899" dy="0">Django</tspan></text>
   <!-- Allowed Nginx request reaches uWSGI -->
-  <path d="M1007 365V425" fill="none" stroke="#64748B" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow-muted)" stroke-dasharray="8 7"/>
+  <path d="M1007 365V425" fill="none" stroke="var(--diagram-arrow-muted, #64748B)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow-muted)" stroke-dasharray="8 7"/>
   <!-- uWSGI passes allowed traffic to Django -->
-  <path d="M1007 500V550" fill="none" stroke="#64748B" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow-muted)" stroke-dasharray="8 7"/>
-  <text x="875" y="181" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="15" font-weight="700" fill="#64748B" text-anchor="start" data-safe-width="265" data-safe-height="20"><tspan x="875" dy="0">DOWNSTREAM / NOT REACHED</tspan></text>
-  <path d="M60 630H1140" fill="none" stroke="#D8E2EC" stroke-width="1" stroke-linejoin="round"/>
-  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Verify the active zone and port policy, then test from outside the LAN; a local request is insufficient.</tspan></text>
+  <path d="M1007 500V550" fill="none" stroke="var(--diagram-arrow-muted, #64748B)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow-muted)" stroke-dasharray="8 7"/>
+  <text x="875" y="181" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="15" font-weight="700" fill="var(--diagram-text-muted, #64748B)" text-anchor="start" data-safe-width="265" data-safe-height="20"><tspan x="875" dy="0">DOWNSTREAM / NOT REACHED</tspan></text>
+  <path d="M60 630H1140" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1" stroke-linejoin="round"/>
+  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Verify the active zone and port policy, then test from outside the LAN; a local request is insufficient.</tspan></text>
 </svg>

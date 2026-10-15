@@ -2,38 +2,127 @@
   <title id="title">Prepare an Ubuntu Data Server</title>
   <desc id="desc">A server cutaway separates administrative identity and sudo access, operating-system updates, development/GDAL dependencies, and PostgreSQL/PostGIS. Setup order and verification are annotated without implying that permissions are a data-processing stage.</desc>
   <defs>
-    <linearGradient id="surface" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#ECFEFF"/></linearGradient>
-    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#007C83" flood-opacity=".09"/></filter>
-    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="#007C83"/></marker>
-    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="#64748B"/></marker>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #ECFEFF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #ECFEFF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #007C83;
+        --diagram-accent-surface: #ECFEFF;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-bg-start: #152232;
+          --diagram-bg-end: #132e31;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #174145;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-accent: #2DD4BF;
+          --diagram-accent-surface: #174145;
+          --diagram-code-bg: #0B131E;
+          --diagram-code-border: #2D3F56;
+          --diagram-code-header: #152232;
+          --diagram-code-header-text: #94A3B8;
+          --diagram-code-text: #A7F3D0;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .25;
+          --diagram-arrow-muted: #94A3B8;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-bg-start: #152232;
+        --diagram-bg-end: #132e31;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #174145;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-accent: #2DD4BF;
+        --diagram-accent-surface: #174145;
+        --diagram-code-bg: #0B131E;
+        --diagram-code-border: #2D3F56;
+        --diagram-code-header: #152232;
+        --diagram-code-header-text: #94A3B8;
+        --diagram-code-text: #A7F3D0;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .25;
+        --diagram-arrow-muted: #94A3B8;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #ECFEFF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #ECFEFF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #007C83;
+        --diagram-accent-surface: #ECFEFF;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+      }
+    </style>
+    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/></filter>
+    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #007C83)"/></marker>
+    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-arrow-muted, #64748B)"/></marker>
   </defs>
-  <rect width="1200" height="720" rx="24" fill="url(#surface)"/>
-  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="#007C83" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">DEVOPS / PREPARE AN UBUNTU DATA SERVER</tspan></text>
-  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="#0F172A" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">Prepare an Ubuntu Data Server</tspan></text>
-  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">Prepare the host before installing the spatial database services.</tspan></text>
-  <rect x="60" y="215" width="330" height="370" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
-  <rect x="82" y="235" width="286" height="24" rx="5" fill="#ECFEFF" stroke="#007C83" stroke-width="1.5"/>
-  <circle cx="352" cy="247" r="3" fill="#007C83" stroke="none" stroke-width="2"/>
-  <path d="M92 247h232" fill="none" stroke="#007C83" stroke-width="2" stroke-linejoin="round"/>
-  <rect x="82" y="265" width="286" height="24" rx="5" fill="#ECFEFF" stroke="#007C83" stroke-width="1.5"/>
-  <circle cx="352" cy="277" r="3" fill="#007C83" stroke="none" stroke-width="2"/>
-  <path d="M92 277h232" fill="none" stroke="#007C83" stroke-width="2" stroke-linejoin="round"/>
-  <text x="82" y="314" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="286" data-safe-height="30"><tspan x="82" dy="0">Ubuntu host</tspan></text>
-  <text x="82" y="352" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="286" data-safe-height="243"><tspan x="82" dy="0">Admin user + sudo</tspan><tspan x="82" dy="26">Patch and reboot if needed</tspan></text>
-  <rect x="495" y="195" width="645" height="420" rx="24" fill="#ECFEFF" stroke="#007C83" stroke-width="1.5"/>
-  <text x="520" y="239" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#007C83" text-anchor="start" data-safe-width="590" data-safe-height="30"><tspan x="520" dy="0">HOST SOFTWARE</tspan></text>
-  <rect x="525" y="280" width="585" height="140" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
-  <circle cx="569" cy="324" r="22" fill="#007C83" stroke="none" stroke-width="2"/>
+  <rect width="1200" height="720" rx="24" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent, #007C83)" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">DEVOPS / PREPARE AN UBUNTU DATA SERVER</tspan></text>
+  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">Prepare an Ubuntu Data Server</tspan></text>
+  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">Prepare the host before installing the spatial database services.</tspan></text>
+  <rect x="60" y="215" width="330" height="370" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="82" y="235" width="286" height="24" rx="5" fill="var(--diagram-surface-strong, #ECFEFF)" stroke="var(--diagram-accent, #007C83)" stroke-width="1.5"/>
+  <circle cx="352" cy="247" r="3" fill="var(--diagram-accent, #007C83)" stroke="none" stroke-width="2"/>
+  <path d="M92 247h232" fill="none" stroke="var(--diagram-accent, #007C83)" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="82" y="265" width="286" height="24" rx="5" fill="var(--diagram-surface-strong, #ECFEFF)" stroke="var(--diagram-accent, #007C83)" stroke-width="1.5"/>
+  <circle cx="352" cy="277" r="3" fill="var(--diagram-accent, #007C83)" stroke="none" stroke-width="2"/>
+  <path d="M92 277h232" fill="none" stroke="var(--diagram-accent, #007C83)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="82" y="314" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="286" data-safe-height="30"><tspan x="82" dy="0">Ubuntu host</tspan></text>
+  <text x="82" y="352" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="286" data-safe-height="243"><tspan x="82" dy="0">Admin user + sudo</tspan><tspan x="82" dy="26">Patch and reboot if needed</tspan></text>
+  <rect x="495" y="195" width="645" height="420" rx="24" fill="var(--diagram-surface-strong, #ECFEFF)" stroke="var(--diagram-accent, #007C83)" stroke-width="1.5"/>
+  <text x="520" y="239" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-accent, #007C83)" text-anchor="start" data-safe-width="590" data-safe-height="30"><tspan x="520" dy="0">HOST SOFTWARE</tspan></text>
+  <rect x="525" y="280" width="585" height="140" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
+  <circle cx="569" cy="324" r="22" fill="var(--diagram-accent, #007C83)" stroke="none" stroke-width="2"/>
   <g transform="translate(569 324)" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M-14 0H14M0-14V14M-10-10l20 20M-10 10l20-20M0-6a6 6 0 1 0 .1 0"/></g>
-  <text x="603" y="323" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="483" data-safe-height="110"><tspan x="603" dy="0">Build + spatial dependencies</tspan></text>
-  <text x="549" y="374" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="537" data-safe-height="53"><tspan x="549" dy="0">Development packages and GDAL</tspan></text>
-  <path d="M615 496v73c0 35 390 35 390 0V496Z" fill="#FFFFFF" stroke="#007C83" stroke-width="2" filter="url(#shadow)"/>
-  <ellipse cx="810.0" cy="496" rx="195.0" ry="26" fill="#ECFEFF" stroke="#007C83" stroke-width="2"/>
-  <text x="810.0" y="548" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="middle" data-safe-width="350" data-safe-height="30"><tspan x="810.0" dy="0">PostgreSQL + PostGIS</tspan></text>
+  <text x="603" y="323" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="483" data-safe-height="110"><tspan x="603" dy="0">Build + spatial dependencies</tspan></text>
+  <text x="549" y="374" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="537" data-safe-height="53"><tspan x="549" dy="0">Development packages and GDAL</tspan></text>
+  <path d="M615 496v73c0 35 390 35 390 0V496Z" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent, #007C83)" stroke-width="2" filter="url(#shadow)"/>
+  <ellipse cx="810.0" cy="496" rx="195.0" ry="26" fill="var(--diagram-surface-strong, #ECFEFF)" stroke="var(--diagram-accent, #007C83)" stroke-width="2"/>
+  <text x="810.0" y="560" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="middle" data-safe-width="350" data-safe-height="30"><tspan x="810.0" dy="0">PostgreSQL + PostGIS</tspan></text>
   <!-- Prepared host supports dependency and service installation -->
-  <path d="M390 375H495" fill="none" stroke="#007C83" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M390 375H495" fill="none" stroke="var(--diagram-accent, #007C83)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
   <!-- Verified dependencies support spatial database setup -->
-  <path d="M817 420V470" fill="none" stroke="#007C83" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <path d="M60 630H1140" fill="none" stroke="#D8E2EC" stroke-width="1" stroke-linejoin="round"/>
-  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Verify versions, services, roles, and extension availability before using the server.</tspan></text>
+  <path d="M817 420V470" fill="none" stroke="var(--diagram-accent, #007C83)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M60 630H1140" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1" stroke-linejoin="round"/>
+  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Verify versions, services, roles, and extension availability before using the server.</tspan></text>
 </svg>
