@@ -2,52 +2,141 @@
   <title id="title">CDN cache decision flow</title>
   <desc id="desc">A browser requests content from a CDN edge. If a usable fresh entry is present, the edge returns it directly. On a miss, the edge fetches from the origin and may store the response when policy permits. Both cases return content to the client; not every response is cacheable.</desc>
   <defs>
-    <linearGradient id="surface" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EEF2FF"/></linearGradient>
-    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#4F46E5" flood-opacity=".09"/></filter>
-    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="#4F46E5"/></marker>
-    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="#64748B"/></marker>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #EEF2FF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EEF2FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #4F46E5;
+        --diagram-accent-surface: #EEF2FF;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-bg-start: #152232;
+          --diagram-bg-end: #1c2142;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #272e59;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-accent: #818CF8;
+          --diagram-accent-surface: #272e59;
+          --diagram-code-bg: #0B131E;
+          --diagram-code-border: #2D3F56;
+          --diagram-code-header: #152232;
+          --diagram-code-header-text: #94A3B8;
+          --diagram-code-text: #A7F3D0;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .25;
+          --diagram-arrow-muted: #94A3B8;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-bg-start: #152232;
+        --diagram-bg-end: #1c2142;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #272e59;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-accent: #818CF8;
+        --diagram-accent-surface: #272e59;
+        --diagram-code-bg: #0B131E;
+        --diagram-code-border: #2D3F56;
+        --diagram-code-header: #152232;
+        --diagram-code-header-text: #94A3B8;
+        --diagram-code-text: #A7F3D0;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .25;
+        --diagram-arrow-muted: #94A3B8;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #EEF2FF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EEF2FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #4F46E5;
+        --diagram-accent-surface: #EEF2FF;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+      }
+    </style>
+    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/></filter>
+    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #4F46E5)"/></marker>
+    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-arrow-muted, #64748B)"/></marker>
   </defs>
-  <rect width="1200" height="720" rx="24" fill="url(#surface)"/>
-  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="#4F46E5" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">NETWORKING / CDN CACHE DECISION FLOW</tspan></text>
-  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="#0F172A" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">CDN cache decision flow</tspan></text>
-  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">A fresh reusable cache entry avoids the origin round trip.</tspan></text>
-  <rect x="60" y="250" width="245" height="285" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
-  <path d="M 76 251 H 289 A 15 15 0 0 1 304 266 V 289 H 61 V 266 A 15 15 0 0 1 76 251 Z" fill="#EEF2FF" stroke="none" stroke-width="1.5"/>
-  <circle cx="78" cy="269" r="4" fill="#4F46E5" stroke="none" stroke-width="2"/>
-  <circle cx="93" cy="269" r="4" fill="#4F46E5" stroke="none" stroke-width="2"/>
-  <circle cx="108" cy="269" r="4" fill="#4F46E5" stroke="none" stroke-width="2"/>
-  <text x="132" y="276" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="155" data-safe-height="28"><tspan x="132" dy="0">Client</tspan></text>
-  <text x="82" y="329" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="201" data-safe-height="218"><tspan x="82" dy="0">Request content</tspan><tspan x="82" dy="27"></tspan><tspan x="82" dy="27">Receive response</tspan></text>
-  <rect x="425" y="205" width="315" height="330" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
-  <rect x="447" y="225" width="271" height="24" rx="5" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/>
-  <circle cx="702" cy="237" r="3" fill="#4F46E5" stroke="none" stroke-width="2"/>
-  <path d="M457 237h217" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linejoin="round"/>
-  <rect x="447" y="255" width="271" height="24" rx="5" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/>
-  <circle cx="702" cy="267" r="3" fill="#4F46E5" stroke="none" stroke-width="2"/>
-  <path d="M457 267h217" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linejoin="round"/>
-  <text x="447" y="304" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="271" data-safe-height="30"><tspan x="447" dy="0">CDN edge</tspan></text>
-  <text x="447" y="342" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="271" data-safe-height="203"><tspan x="447" dy="0">Check cache key + freshness</tspan><tspan x="447" dy="26"></tspan><tspan x="447" dy="26">HIT: return cached data</tspan><tspan x="447" dy="26">MISS: fetch origin</tspan></text>
-  <rect x="885" y="250" width="255" height="285" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
-  <rect x="907" y="270" width="211" height="24" rx="5" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/>
-  <circle cx="1102" cy="282" r="3" fill="#4F46E5" stroke="none" stroke-width="2"/>
-  <path d="M917 282h157" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linejoin="round"/>
-  <rect x="907" y="300" width="211" height="24" rx="5" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/>
-  <circle cx="1102" cy="312" r="3" fill="#4F46E5" stroke="none" stroke-width="2"/>
-  <path d="M917 312h157" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linejoin="round"/>
-  <text x="907" y="349" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="211" data-safe-height="30"><tspan x="907" dy="0">Origin</tspan></text>
-  <text x="907" y="387" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="211" data-safe-height="158"><tspan x="907" dy="0">Generate or serve</tspan><tspan x="907" dy="26">fresh content</tspan></text>
+  <rect width="1200" height="720" rx="24" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent, #4F46E5)" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">NETWORKING / CDN CACHE DECISION FLOW</tspan></text>
+  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">CDN cache decision flow</tspan></text>
+  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">A fresh reusable cache entry avoids the origin round trip.</tspan></text>
+  <rect x="60" y="250" width="245" height="285" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
+  <path d="M 76 251 H 289 A 15 15 0 0 1 304 266 V 289 H 61 V 266 A 15 15 0 0 1 76 251 Z" fill="var(--diagram-surface-strong, #EEF2FF)" stroke="none" stroke-width="1.5"/>
+  <circle cx="78" cy="269" r="4" fill="var(--diagram-accent, #4F46E5)" stroke="none" stroke-width="2"/>
+  <circle cx="93" cy="269" r="4" fill="var(--diagram-accent, #4F46E5)" stroke="none" stroke-width="2"/>
+  <circle cx="108" cy="269" r="4" fill="var(--diagram-accent, #4F46E5)" stroke="none" stroke-width="2"/>
+  <text x="132" y="276" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="155" data-safe-height="28"><tspan x="132" dy="0">Client</tspan></text>
+  <text x="82" y="329" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="201" data-safe-height="218"><tspan x="82" dy="0">Request content</tspan><tspan x="82" dy="27"></tspan><tspan x="82" dy="27">Receive response</tspan></text>
+  <rect x="425" y="205" width="315" height="330" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="447" y="225" width="271" height="24" rx="5" fill="var(--diagram-surface-strong, #EEF2FF)" stroke="var(--diagram-accent, #4F46E5)" stroke-width="1.5"/>
+  <circle cx="702" cy="237" r="3" fill="var(--diagram-accent, #4F46E5)" stroke="none" stroke-width="2"/>
+  <path d="M457 237h217" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="447" y="255" width="271" height="24" rx="5" fill="var(--diagram-surface-strong, #EEF2FF)" stroke="var(--diagram-accent, #4F46E5)" stroke-width="1.5"/>
+  <circle cx="702" cy="267" r="3" fill="var(--diagram-accent, #4F46E5)" stroke="none" stroke-width="2"/>
+  <path d="M457 267h217" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="447" y="304" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="271" data-safe-height="30"><tspan x="447" dy="0">CDN edge</tspan></text>
+  <text x="447" y="342" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="271" data-safe-height="203"><tspan x="447" dy="0">Check cache key + freshness</tspan><tspan x="447" dy="26"></tspan><tspan x="447" dy="26">HIT: return cached data</tspan><tspan x="447" dy="26">MISS: fetch origin</tspan></text>
+  <rect x="885" y="250" width="255" height="285" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="907" y="270" width="211" height="24" rx="5" fill="var(--diagram-surface-strong, #EEF2FF)" stroke="var(--diagram-accent, #4F46E5)" stroke-width="1.5"/>
+  <circle cx="1102" cy="282" r="3" fill="var(--diagram-accent, #4F46E5)" stroke="none" stroke-width="2"/>
+  <path d="M917 282h157" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="907" y="300" width="211" height="24" rx="5" fill="var(--diagram-surface-strong, #EEF2FF)" stroke="var(--diagram-accent, #4F46E5)" stroke-width="1.5"/>
+  <circle cx="1102" cy="312" r="3" fill="var(--diagram-accent, #4F46E5)" stroke="none" stroke-width="2"/>
+  <path d="M917 312h157" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="907" y="349" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="211" data-safe-height="30"><tspan x="907" dy="0">Origin</tspan></text>
+  <text x="907" y="387" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="211" data-safe-height="158"><tspan x="907" dy="0">Generate or serve</tspan><tspan x="907" dy="26">fresh content</tspan></text>
   <!-- Client request reaches CDN edge -->
-  <path d="M305 330H425" fill="none" stroke="#4F46E5" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <text x="365" y="305" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="#4F46E5" text-anchor="middle" data-safe-width="105" data-safe-height="23"><tspan x="365" dy="0">Request</tspan></text>
+  <path d="M305 330H425" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="365" y="305" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-accent, #4F46E5)" text-anchor="middle" data-safe-width="105" data-safe-height="23"><tspan x="365" dy="0">Request</tspan></text>
   <!-- CDN returns either cached or fetched content -->
-  <path d="M425 470H305" fill="none" stroke="#4F46E5" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <text x="365" y="445" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="#4F46E5" text-anchor="middle" data-safe-width="125" data-safe-height="23"><tspan x="365" dy="0">Response</tspan></text>
+  <path d="M425 470H305" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="365" y="445" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-accent, #4F46E5)" text-anchor="middle" data-safe-width="125" data-safe-height="23"><tspan x="365" dy="0">Response</tspan></text>
   <!-- Cache miss causes an origin fetch -->
-  <path d="M740 330H885" fill="none" stroke="#4F46E5" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <text x="812" y="305" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="#4F46E5" text-anchor="middle" data-safe-width="100" data-safe-height="23"><tspan x="812" dy="0">MISS</tspan></text>
+  <path d="M740 330H885" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="812" y="305" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-accent, #4F46E5)" text-anchor="middle" data-safe-width="100" data-safe-height="23"><tspan x="812" dy="0">MISS</tspan></text>
   <!-- Origin response returns to edge and may be cached -->
-  <path d="M885 470H740" fill="none" stroke="#4F46E5" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <text x="812" y="445" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="#4F46E5" text-anchor="middle" data-safe-width="145" data-safe-height="23"><tspan x="812" dy="0">Policy + TTL</tspan></text>
-  <path d="M60 630H1140" fill="none" stroke="#D8E2EC" stroke-width="1" stroke-linejoin="round"/>
-  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Cacheability, cache key, TTL, and revalidation rules determine whether an edge may reuse a response.</tspan></text>
+  <path d="M885 470H740" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="812" y="445" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-accent, #4F46E5)" text-anchor="middle" data-safe-width="145" data-safe-height="23"><tspan x="812" dy="0">Policy + TTL</tspan></text>
+  <path d="M60 630H1140" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1" stroke-linejoin="round"/>
+  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Cacheability, cache key, TTL, and revalidation rules determine whether an edge may reuse a response.</tspan></text>
 </svg>
