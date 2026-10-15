@@ -2,60 +2,153 @@
   <title id="title">Backend Framework Comparison</title>
   <desc id="desc">A comparison matrix for Express.js, FastAPI, NestJS, ASP.NET Core, Laravel, Django, and Spring Boot showing language, structure, and the strongest reason to shortlist each framework.</desc>
   <defs>
-    <linearGradient id="surface" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EFF8FF"/></linearGradient>
-    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#0F6CBD" flood-opacity=".09"/></filter>
-    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="#0F6CBD"/></marker>
-    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="#64748B"/></marker>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #EFF8FF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EFF8FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #0F6CBD;
+        --diagram-accent-surface: #EFF8FF;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-header-bg: #0F6CBD;
+        --diagram-header-text: #FFFFFF;
+        --diagram-arrow-muted: #64748B;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-bg-start: #152232;
+          --diagram-bg-end: #172b42;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #223347;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-accent: #60A5FA;
+          --diagram-accent-surface: #1e3752;
+          --diagram-header-bg: #143554;
+          --diagram-header-text: #F0F6FC;
+          --diagram-code-bg: #0B131E;
+          --diagram-code-border: #2D3F56;
+          --diagram-code-header: #152232;
+          --diagram-code-header-text: #94A3B8;
+          --diagram-code-text: #A7F3D0;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .25;
+          --diagram-arrow-muted: #94A3B8;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-bg-start: #152232;
+        --diagram-bg-end: #172b42;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #223347;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-accent: #60A5FA;
+        --diagram-accent-surface: #1e3752;
+        --diagram-header-bg: #143554;
+        --diagram-header-text: #F0F6FC;
+        --diagram-code-bg: #0B131E;
+        --diagram-code-border: #2D3F56;
+        --diagram-code-header: #152232;
+        --diagram-code-header-text: #94A3B8;
+        --diagram-code-text: #A7F3D0;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .25;
+        --diagram-arrow-muted: #94A3B8;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #EFF8FF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EFF8FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #0F6CBD;
+        --diagram-accent-surface: #EFF8FF;
+        --diagram-header-bg: #0F6CBD;
+        --diagram-header-text: #FFFFFF;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-header-bg: #0F6CBD;
+        --diagram-header-text: #FFFFFF;
+        --diagram-arrow-muted: #64748B;
+      }
+    </style>
+    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/></filter>
+    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #0F6CBD)"/></marker>
+    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-arrow-muted, #64748B)"/></marker>
+    <clipPath id="table-clip"><rect x="60" y="183" width="1080" height="424" rx="16"/></clipPath>
   </defs>
-  <rect width="1200" height="720" rx="24" fill="url(#surface)"/>
-  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="#0F6CBD" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">BACKEND / BACKEND FRAMEWORK COMPARISON</tspan></text>
-  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="#0F172A" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">Backend Framework Comparison</tspan></text>
-  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">Compare language, structure, and the capabilities your project needs.</tspan></text>
-  <rect x="60" y="183" width="1080" height="424" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
-  <path d="M72 183H1128A12 12 0 0 1 1140 195V236H60V195A12 12 0 0 1 72 183Z" fill="#0F6CBD" stroke="none" stroke-width="1.5"/>
-  <text x="76" y="217.45" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="start" data-safe-width="188" data-safe-height="45"><tspan x="76" dy="0">Framework</tspan></text>
-  <text x="296" y="217.45" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="start" data-safe-width="158" data-safe-height="45"><tspan x="296" dy="0">Language</tspan></text>
-  <text x="486" y="217.45" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="start" data-safe-width="238" data-safe-height="45"><tspan x="486" dy="0">Structure</tspan></text>
-  <text x="756" y="217.45" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="start" data-safe-width="368" data-safe-height="45"><tspan x="756" dy="0">Consider for</tspan></text>
-  <rect x="61" y="236" width="1078" height="53" rx="0" fill="#EFF8FF" stroke="none" stroke-width="1.5"/>
-  <text x="76" y="269.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="188" data-safe-height="45"><tspan x="76" dy="0">Express.js</tspan></text>
-  <text x="296" y="269.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="400" fill="#172033" text-anchor="start" data-safe-width="158" data-safe-height="45"><tspan x="296" dy="0">JS / TS</tspan></text>
-  <text x="486" y="269.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="400" fill="#172033" text-anchor="start" data-safe-width="238" data-safe-height="45"><tspan x="486" dy="0">Minimal middleware</tspan></text>
-  <text x="756" y="269.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="400" fill="#172033" text-anchor="start" data-safe-width="368" data-safe-height="45"><tspan x="756" dy="0">Flexible library choices</tspan></text>
-  <path d="M60 289H1140" fill="none" stroke="#D8E2EC" stroke-width="1" stroke-linejoin="round"/>
-  <text x="76" y="322.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="188" data-safe-height="45"><tspan x="76" dy="0">FastAPI</tspan></text>
-  <text x="296" y="322.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="400" fill="#172033" text-anchor="start" data-safe-width="158" data-safe-height="45"><tspan x="296" dy="0">Python</tspan></text>
-  <text x="486" y="322.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="400" fill="#172033" text-anchor="start" data-safe-width="238" data-safe-height="45"><tspan x="486" dy="0">Typed API first</tspan></text>
-  <text x="756" y="322.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="400" fill="#172033" text-anchor="start" data-safe-width="368" data-safe-height="45"><tspan x="756" dy="0">Validation + OpenAPI</tspan></text>
-  <path d="M60 342H1140" fill="none" stroke="#D8E2EC" stroke-width="1" stroke-linejoin="round"/>
-  <rect x="61" y="342" width="1078" height="53" rx="0" fill="#EFF8FF" stroke="none" stroke-width="1.5"/>
-  <text x="76" y="375.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="188" data-safe-height="45"><tspan x="76" dy="0">NestJS</tspan></text>
-  <text x="296" y="375.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="400" fill="#172033" text-anchor="start" data-safe-width="158" data-safe-height="45"><tspan x="296" dy="0">TypeScript</tspan></text>
-  <text x="486" y="375.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="400" fill="#172033" text-anchor="start" data-safe-width="238" data-safe-height="45"><tspan x="486" dy="0">Modules + DI</tspan></text>
-  <text x="756" y="375.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="400" fill="#172033" text-anchor="start" data-safe-width="368" data-safe-height="45"><tspan x="756" dy="0">Large application structure</tspan></text>
-  <path d="M60 395H1140" fill="none" stroke="#D8E2EC" stroke-width="1" stroke-linejoin="round"/>
-  <text x="76" y="428.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="188" data-safe-height="45"><tspan x="76" dy="0">ASP.NET Core</tspan></text>
-  <text x="296" y="428.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="400" fill="#172033" text-anchor="start" data-safe-width="158" data-safe-height="45"><tspan x="296" dy="0">C#</tspan></text>
-  <text x="486" y="428.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="400" fill="#172033" text-anchor="start" data-safe-width="238" data-safe-height="45"><tspan x="486" dy="0">Integrated middleware</tspan></text>
-  <text x="756" y="428.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="400" fill="#172033" text-anchor="start" data-safe-width="368" data-safe-height="45"><tspan x="756" dy="0">.NET tooling + cloud</tspan></text>
-  <path d="M60 448H1140" fill="none" stroke="#D8E2EC" stroke-width="1" stroke-linejoin="round"/>
-  <rect x="61" y="448" width="1078" height="53" rx="0" fill="#EFF8FF" stroke="none" stroke-width="1.5"/>
-  <text x="76" y="481.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="188" data-safe-height="45"><tspan x="76" dy="0">Laravel</tspan></text>
-  <text x="296" y="481.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="400" fill="#172033" text-anchor="start" data-safe-width="158" data-safe-height="45"><tspan x="296" dy="0">PHP</tspan></text>
-  <text x="486" y="481.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="400" fill="#172033" text-anchor="start" data-safe-width="238" data-safe-height="45"><tspan x="486" dy="0">Full-stack MVC</tspan></text>
-  <text x="756" y="481.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="400" fill="#172033" text-anchor="start" data-safe-width="368" data-safe-height="45"><tspan x="756" dy="0">Business workflows</tspan></text>
-  <path d="M60 501H1140" fill="none" stroke="#D8E2EC" stroke-width="1" stroke-linejoin="round"/>
-  <text x="76" y="534.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="188" data-safe-height="45"><tspan x="76" dy="0">Django</tspan></text>
-  <text x="296" y="534.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="400" fill="#172033" text-anchor="start" data-safe-width="158" data-safe-height="45"><tspan x="296" dy="0">Python</tspan></text>
-  <text x="486" y="534.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="400" fill="#172033" text-anchor="start" data-safe-width="238" data-safe-height="45"><tspan x="486" dy="0">Batteries included</tspan></text>
-  <text x="756" y="534.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="400" fill="#172033" text-anchor="start" data-safe-width="368" data-safe-height="45"><tspan x="756" dy="0">ORM + auth + admin</tspan></text>
-  <path d="M60 554H1140" fill="none" stroke="#D8E2EC" stroke-width="1" stroke-linejoin="round"/>
-  <rect x="61" y="554" width="1078" height="53" rx="0" fill="#EFF8FF" stroke="none" stroke-width="1.5"/>
-  <text x="76" y="587.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="188" data-safe-height="45"><tspan x="76" dy="0">Spring Boot</tspan></text>
-  <text x="296" y="587.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="400" fill="#172033" text-anchor="start" data-safe-width="158" data-safe-height="45"><tspan x="296" dy="0">Java / Kotlin</tspan></text>
-  <text x="486" y="587.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="400" fill="#172033" text-anchor="start" data-safe-width="238" data-safe-height="45"><tspan x="486" dy="0">Convention driven</tspan></text>
-  <text x="756" y="587.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="400" fill="#172033" text-anchor="start" data-safe-width="368" data-safe-height="45"><tspan x="756" dy="0">Enterprise ecosystem</tspan></text>
-  <path d="M60 607H1140" fill="none" stroke="#D8E2EC" stroke-width="1" stroke-linejoin="round"/>
-  <path d="M60 630H1140" fill="none" stroke="#D8E2EC" stroke-width="1" stroke-linejoin="round"/>
-  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Shortlist by project constraints, ecosystem, and team experience; verify current compatibility.</tspan></text>
+  <rect width="1200" height="720" rx="24" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">BACKEND / BACKEND FRAMEWORK COMPARISON</tspan></text>
+  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">Backend Framework Comparison</tspan></text>
+  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">Compare language, structure, and the capabilities your project needs.</tspan></text>
+  <rect x="60" y="183" width="1080" height="424" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="none" filter="url(#shadow)"/>
+  <g clip-path="url(#table-clip)">
+    <path d="M72 183H1128A12 12 0 0 1 1140 195V236H60V195A12 12 0 0 1 72 183Z" fill="var(--diagram-header-bg, #0F6CBD)" stroke="none" stroke-width="1.5"/>
+                        </g>
+  <rect x="60" y="183" width="1080" height="424" rx="16" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5"/>
+  <text x="76" y="217.45" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="700" fill="var(--diagram-header-text, #FFFFFF)" text-anchor="start" data-safe-width="188" data-safe-height="45"><tspan x="76" dy="0">Framework</tspan></text>
+  <text x="296" y="217.45" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="700" fill="var(--diagram-header-text, #FFFFFF)" text-anchor="start" data-safe-width="158" data-safe-height="45"><tspan x="296" dy="0">Language</tspan></text>
+  <text x="486" y="217.45" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="700" fill="var(--diagram-header-text, #FFFFFF)" text-anchor="start" data-safe-width="238" data-safe-height="45"><tspan x="486" dy="0">Structure</tspan></text>
+  <text x="756" y="217.45" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="700" fill="var(--diagram-header-text, #FFFFFF)" text-anchor="start" data-safe-width="368" data-safe-height="45"><tspan x="756" dy="0">Consider for</tspan></text>
+
+  <text x="76" y="269.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="188" data-safe-height="45"><tspan x="76" dy="0">Express.js</tspan></text>
+  <text x="296" y="269.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="400" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="158" data-safe-height="45"><tspan x="296" dy="0">JS / TS</tspan></text>
+  <text x="486" y="269.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="400" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="238" data-safe-height="45"><tspan x="486" dy="0">Minimal middleware</tspan></text>
+  <text x="756" y="269.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="400" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="368" data-safe-height="45"><tspan x="756" dy="0">Flexible library choices</tspan></text>
+  <text x="76" y="322.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="188" data-safe-height="45"><tspan x="76" dy="0">FastAPI</tspan></text>
+  <text x="296" y="322.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="400" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="158" data-safe-height="45"><tspan x="296" dy="0">Python</tspan></text>
+  <text x="486" y="322.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="400" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="238" data-safe-height="45"><tspan x="486" dy="0">Typed API first</tspan></text>
+  <text x="756" y="322.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="400" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="368" data-safe-height="45"><tspan x="756" dy="0">Validation + OpenAPI</tspan></text>
+  <text x="76" y="375.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="188" data-safe-height="45"><tspan x="76" dy="0">NestJS</tspan></text>
+  <text x="296" y="375.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="400" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="158" data-safe-height="45"><tspan x="296" dy="0">TypeScript</tspan></text>
+  <text x="486" y="375.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="400" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="238" data-safe-height="45"><tspan x="486" dy="0">Modules + DI</tspan></text>
+  <text x="756" y="375.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="400" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="368" data-safe-height="45"><tspan x="756" dy="0">Large application structure</tspan></text>
+  <text x="76" y="428.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="188" data-safe-height="45"><tspan x="76" dy="0">ASP.NET Core</tspan></text>
+  <text x="296" y="428.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="400" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="158" data-safe-height="45"><tspan x="296" dy="0">C#</tspan></text>
+  <text x="486" y="428.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="400" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="238" data-safe-height="45"><tspan x="486" dy="0">Integrated middleware</tspan></text>
+  <text x="756" y="428.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="400" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="368" data-safe-height="45"><tspan x="756" dy="0">.NET tooling + cloud</tspan></text>
+  <text x="76" y="481.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="188" data-safe-height="45"><tspan x="76" dy="0">Laravel</tspan></text>
+  <text x="296" y="481.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="400" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="158" data-safe-height="45"><tspan x="296" dy="0">PHP</tspan></text>
+  <text x="486" y="481.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="400" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="238" data-safe-height="45"><tspan x="486" dy="0">Full-stack MVC</tspan></text>
+  <text x="756" y="481.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="400" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="368" data-safe-height="45"><tspan x="756" dy="0">Business workflows</tspan></text>
+  <text x="76" y="534.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="188" data-safe-height="45"><tspan x="76" dy="0">Django</tspan></text>
+  <text x="296" y="534.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="400" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="158" data-safe-height="45"><tspan x="296" dy="0">Python</tspan></text>
+  <text x="486" y="534.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="400" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="238" data-safe-height="45"><tspan x="486" dy="0">Batteries included</tspan></text>
+  <text x="756" y="534.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="400" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="368" data-safe-height="45"><tspan x="756" dy="0">ORM + auth + admin</tspan></text>
+  <text x="76" y="587.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="188" data-safe-height="45"><tspan x="76" dy="0">Spring Boot</tspan></text>
+  <text x="296" y="587.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="400" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="158" data-safe-height="45"><tspan x="296" dy="0">Java / Kotlin</tspan></text>
+  <text x="486" y="587.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="400" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="238" data-safe-height="45"><tspan x="486" dy="0">Convention driven</tspan></text>
+  <text x="756" y="587.39" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="400" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="368" data-safe-height="45"><tspan x="756" dy="0">Enterprise ecosystem</tspan></text>
+    <path d="M60 630H1140" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1" stroke-linejoin="round"/>
+  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Shortlist by project constraints, ecosystem, and team experience; verify current compatibility.</tspan></text>
 </svg>

@@ -2,46 +2,135 @@
   <title id="title">Safe Third-Party API Integration</title>
   <desc id="desc">Application code loads scoped credentials and calls a provider API with timeouts and safe retry rules. The synchronous response returns to the application. Separately, an inbound provider webhook must pass signature and payload validation before it updates data.</desc>
   <defs>
-    <linearGradient id="surface" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EFF8FF"/></linearGradient>
-    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#0F6CBD" flood-opacity=".09"/></filter>
-    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="#0F6CBD"/></marker>
-    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="#64748B"/></marker>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #EFF8FF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EFF8FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #0F6CBD;
+        --diagram-accent-surface: #EFF8FF;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-bg-start: #152232;
+          --diagram-bg-end: #172b42;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #1e3752;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-accent: #60A5FA;
+          --diagram-accent-surface: #1e3752;
+          --diagram-code-bg: #0B131E;
+          --diagram-code-border: #2D3F56;
+          --diagram-code-header: #152232;
+          --diagram-code-header-text: #94A3B8;
+          --diagram-code-text: #A7F3D0;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .25;
+          --diagram-arrow-muted: #94A3B8;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-bg-start: #152232;
+        --diagram-bg-end: #172b42;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #1e3752;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-accent: #60A5FA;
+        --diagram-accent-surface: #1e3752;
+        --diagram-code-bg: #0B131E;
+        --diagram-code-border: #2D3F56;
+        --diagram-code-header: #152232;
+        --diagram-code-header-text: #94A3B8;
+        --diagram-code-text: #A7F3D0;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .25;
+        --diagram-arrow-muted: #94A3B8;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #EFF8FF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EFF8FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #0F6CBD;
+        --diagram-accent-surface: #EFF8FF;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+      }
+    </style>
+    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/></filter>
+    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #0F6CBD)"/></marker>
+    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-arrow-muted, #64748B)"/></marker>
   </defs>
-  <rect width="1200" height="720" rx="24" fill="url(#surface)"/>
-  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="#0F6CBD" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">BACKEND / SAFE THIRD-PARTY API INTEGRATION</tspan></text>
-  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="#0F172A" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">Safe Third-Party API Integration</tspan></text>
-  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">External calls and inbound webhooks cross a trust boundary.</tspan></text>
-  <rect x="60" y="230" width="290" height="270" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
-  <rect x="82" y="250" width="246" height="24" rx="5" fill="#EFF8FF" stroke="#0F6CBD" stroke-width="1.5"/>
-  <circle cx="312" cy="262" r="3" fill="#0F6CBD" stroke="none" stroke-width="2"/>
-  <path d="M92 262h192" fill="none" stroke="#0F6CBD" stroke-width="2" stroke-linejoin="round"/>
-  <rect x="82" y="280" width="246" height="24" rx="5" fill="#EFF8FF" stroke="#0F6CBD" stroke-width="1.5"/>
-  <circle cx="312" cy="292" r="3" fill="#0F6CBD" stroke="none" stroke-width="2"/>
-  <path d="M92 292h192" fill="none" stroke="#0F6CBD" stroke-width="2" stroke-linejoin="round"/>
-  <text x="82" y="329" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="246" data-safe-height="30"><tspan x="82" dy="0">Your application</tspan></text>
-  <text x="82" y="367" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="246" data-safe-height="143"><tspan x="82" dy="0">Credentials from</tspan><tspan x="82" dy="26">environment</tspan><tspan x="82" dy="26">Timeout + safe retries</tspan></text>
-  <rect x="780" y="190" width="360" height="240" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
-  <rect x="802" y="210" width="316" height="24" rx="5" fill="#EFF8FF" stroke="#0F6CBD" stroke-width="1.5"/>
-  <circle cx="1102" cy="222" r="3" fill="#0F6CBD" stroke="none" stroke-width="2"/>
-  <path d="M812 222h262" fill="none" stroke="#0F6CBD" stroke-width="2" stroke-linejoin="round"/>
-  <rect x="802" y="240" width="316" height="24" rx="5" fill="#EFF8FF" stroke="#0F6CBD" stroke-width="1.5"/>
-  <circle cx="1102" cy="252" r="3" fill="#0F6CBD" stroke="none" stroke-width="2"/>
-  <path d="M812 252h262" fill="none" stroke="#0F6CBD" stroke-width="2" stroke-linejoin="round"/>
-  <text x="802" y="289" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="316" data-safe-height="30"><tspan x="802" dy="0">Provider API</tspan></text>
-  <text x="802" y="327" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="316" data-safe-height="113"><tspan x="802" dy="0">Maps, payments, messages, AI,</tspan><tspan x="802" dy="26">weather</tspan></text>
+  <rect width="1200" height="720" rx="24" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">BACKEND / SAFE THIRD-PARTY API INTEGRATION</tspan></text>
+  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">Safe Third-Party API Integration</tspan></text>
+  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">External calls and inbound webhooks cross a trust boundary.</tspan></text>
+  <rect x="60" y="230" width="290" height="270" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="82" y="250" width="246" height="24" rx="5" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="1.5"/>
+  <circle cx="312" cy="262" r="3" fill="var(--diagram-accent, #0F6CBD)" stroke="none" stroke-width="2"/>
+  <path d="M92 262h192" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="82" y="280" width="246" height="24" rx="5" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="1.5"/>
+  <circle cx="312" cy="292" r="3" fill="var(--diagram-accent, #0F6CBD)" stroke="none" stroke-width="2"/>
+  <path d="M92 292h192" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="82" y="329" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="246" data-safe-height="30"><tspan x="82" dy="0">Your application</tspan></text>
+  <text x="82" y="367" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="246" data-safe-height="143"><tspan x="82" dy="0">Credentials from</tspan><tspan x="82" dy="26">environment</tspan><tspan x="82" dy="26">Timeout + safe retries</tspan></text>
+  <rect x="780" y="190" width="360" height="240" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="802" y="210" width="316" height="24" rx="5" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="1.5"/>
+  <circle cx="1102" cy="222" r="3" fill="var(--diagram-accent, #0F6CBD)" stroke="none" stroke-width="2"/>
+  <path d="M812 222h262" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="802" y="240" width="316" height="24" rx="5" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="1.5"/>
+  <circle cx="1102" cy="252" r="3" fill="var(--diagram-accent, #0F6CBD)" stroke="none" stroke-width="2"/>
+  <path d="M812 252h262" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="802" y="289" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="316" data-safe-height="30"><tspan x="802" dy="0">Provider API</tspan></text>
+  <text x="802" y="327" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="316" data-safe-height="113"><tspan x="802" dy="0">Maps, payments, messages, AI,</tspan><tspan x="802" dy="26">weather</tspan></text>
   <!-- Application sends a provider-specific authenticated request -->
-  <path d="M350 305H780" fill="none" stroke="#0F6CBD" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <text x="565" y="278" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="#0F6CBD" text-anchor="middle" data-safe-width="320" data-safe-height="23"><tspan x="565" dy="0">Request</tspan></text>
+  <path d="M350 305H780" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="565" y="278" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" text-anchor="middle" data-safe-width="320" data-safe-height="23"><tspan x="565" dy="0">Request</tspan></text>
   <!-- Provider returns a response for status and schema validation -->
-  <path d="M780 380H350" fill="none" stroke="#0F6CBD" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <text x="565" y="360" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="#0F6CBD" text-anchor="middle" data-safe-width="400" data-safe-height="23"><tspan x="565" dy="0">Response: validate status + shape</tspan></text>
-  <rect x="530" y="495" width="610" height="120" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
-  <circle cx="574" cy="539" r="22" fill="#0F6CBD" stroke="none" stroke-width="2"/>
+  <path d="M780 380H350" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="565" y="360" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" text-anchor="middle" data-safe-width="400" data-safe-height="23"><tspan x="565" dy="0">Response: validate status + shape</tspan></text>
+  <rect x="530" y="495" width="610" height="120" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
+  <circle cx="574" cy="539" r="22" fill="var(--diagram-accent, #0F6CBD)" stroke="none" stroke-width="2"/>
   <g transform="translate(574 539)" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M0-15l13 5v10c0 8-13 15-13 15S-13 8-13 0v-10zM-6 0l4 4 8-9"/></g>
-  <text x="608" y="538" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="508" data-safe-height="90"><tspan x="608" dy="0">Webhook endpoint</tspan></text>
-  <text x="554" y="589" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="562" data-safe-height="33"><tspan x="554" dy="0">Verify signature + payload before changing state</tspan></text>
+  <text x="608" y="538" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="508" data-safe-height="90"><tspan x="608" dy="0">Webhook endpoint</tspan></text>
+  <text x="554" y="589" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="562" data-safe-height="33"><tspan x="554" dy="0">Verify signature + payload before changing state</tspan></text>
   <!-- Provider can deliver an independent webhook -->
-  <path d="M960 430V495" fill="none" stroke="#0F6CBD" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <path d="M60 630H1140" fill="none" stroke="#D8E2EC" stroke-width="1" stroke-linejoin="round"/>
-  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Log failures without exposing credentials; make retried operations and webhook handlers idempotent.</tspan></text>
+  <path d="M960 430V495" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M60 630H1140" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1" stroke-linejoin="round"/>
+  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Log failures without exposing credentials; make retried operations and webhook handlers idempotent.</tspan></text>
 </svg>
