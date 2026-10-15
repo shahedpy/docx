@@ -231,6 +231,82 @@
     outline.hidden = false;
   }
 
+  function inlineInfographics() {
+    var images = document.querySelectorAll(
+      "a.topic-infographic > img, .document figure > a.topic-infographic > img, .document img.topic-infographic"
+    );
+    images.forEach(function (img, index) {
+      var src = img.getAttribute("src");
+      if (!src || src.indexOf(".svg") === -1) {
+        return;
+      }
+      fetch(src)
+        .then(function (response) {
+          if (!response.ok) {
+            throw new Error("Failed to load SVG: " + response.status);
+          }
+          return response.text();
+        })
+        .then(function (svgText) {
+          var parser = new DOMParser();
+          var doc = parser.parseFromString(svgText, "image/svg+xml");
+          var svg = doc.querySelector("svg");
+          if (!svg) {
+            return;
+          }
+
+          var prefix = "diag-" + index + "-";
+          var idMap = {};
+          svg.querySelectorAll("[id]").forEach(function (el) {
+            var oldId = el.id;
+            var newId = prefix + oldId;
+            idMap[oldId] = newId;
+            el.id = newId;
+          });
+
+          var labelledBy = svg.getAttribute("aria-labelledby");
+          if (labelledBy) {
+            var newLabelledBy = labelledBy.split(/\s+/).map(function (id) {
+              return idMap[id] || id;
+            }).join(" ");
+            svg.setAttribute("aria-labelledby", newLabelledBy);
+          }
+
+          var attrs = ["fill", "stroke", "filter", "marker-end", "marker-start", "marker-mid", "clip-path"];
+          svg.querySelectorAll("*").forEach(function (el) {
+            attrs.forEach(function (attr) {
+              var val = el.getAttribute(attr);
+              if (val && val.indexOf("url(#") !== -1) {
+                var updated = val.replace(/url\(#([^)]+)\)/g, function (_, id) {
+                  return "url(#" + (idMap[id] || id) + ")";
+                });
+                el.setAttribute(attr, updated);
+              }
+            });
+          });
+
+          var existingClass = img.getAttribute("class") || "topic-infographic";
+          if (!svg.getAttribute("class")) {
+            svg.setAttribute("class", existingClass + " inlined-svg");
+          } else {
+            svg.setAttribute("class", svg.getAttribute("class") + " " + existingClass + " inlined-svg");
+          }
+
+          if (img.getAttribute("style")) {
+            svg.setAttribute("style", img.getAttribute("style"));
+          }
+          if (img.getAttribute("alt") && !svg.getAttribute("aria-label") && !svg.querySelector("title")) {
+            svg.setAttribute("aria-label", img.getAttribute("alt"));
+          }
+
+          img.replaceWith(svg);
+        })
+        .catch(function () {
+          /* Keep original img as fallback */
+        });
+    });
+  }
+
   function initialize() {
     document.querySelectorAll("[data-theme-toggle]").forEach(function (button) {
       button.addEventListener("click", function (event) {
@@ -246,6 +322,7 @@
     window.docxTheme.apply();
     setMainLandmark();
     enhanceNavigation();
+    inlineInfographics();
     addCopyButtons();
     normalizeSearchQueries();
     markExternalLinks();

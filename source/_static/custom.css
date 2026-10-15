@@ -33,6 +33,29 @@
     --danger-heading: #f8d8d4;
     --figure-bg: #ffffff;
     --shadow: rgba(15, 23, 42, 0.1);
+
+    /* SVG Infographic Theme Tokens (Light) */
+    --diagram-bg: #f8fafc;
+    --diagram-bg-start: #f8fafc;
+    --diagram-bg-end: #f8fafc;
+    --diagram-surface: #ffffff;
+    --diagram-surface-strong: #f1f5f9;
+    --diagram-title: #0f172a;
+    --diagram-text: #172033;
+    --diagram-text-muted: #64748b;
+    --diagram-border: #e2e8f0;
+    --diagram-accent: #0f6cbd;
+    --diagram-accent-surface: #eff8ff;
+    --diagram-code-bg: #0f172a;
+    --diagram-code-border: #1e293b;
+    --diagram-code-header: #1e293b;
+    --diagram-code-header-text: #94a3b8;
+    --diagram-code-text: #d9fbef;
+    --diagram-shadow-color: rgba(15, 23, 42, 0.04);
+    --diagram-shadow-opacity: 0.04;
+    --diagram-arrow-muted: #64748b;
+    --diagram-header-bg: #0f6cbd;
+    --diagram-header-text: #ffffff;
 }
 
 :root[data-theme="dark"] {
@@ -63,8 +86,31 @@
     --warning-heading: #66502b;
     --danger-bg: #442f37;
     --danger-heading: #70414a;
-    --figure-bg: #f7f9fc;
+    --figure-bg: #0f172a;
     --shadow: rgba(0, 0, 0, 0.25);
+
+    /* SVG Infographic Theme Tokens (Dark) */
+    --diagram-bg: #0f172a;
+    --diagram-bg-start: #0f172a;
+    --diagram-bg-end: #0f172a;
+    --diagram-surface: #1e293b;
+    --diagram-surface-strong: #253549;
+    --diagram-title: #f8fafc;
+    --diagram-text: #e2e8f0;
+    --diagram-text-muted: #94a3b8;
+    --diagram-border: #334155;
+    --diagram-accent: #60a5fa;
+    --diagram-accent-surface: #172b42;
+    --diagram-code-bg: #0b131e;
+    --diagram-code-border: #2d3f56;
+    --diagram-code-header: #152232;
+    --diagram-code-header-text: #94a3b8;
+    --diagram-code-text: #a7f3d0;
+    --diagram-shadow-color: #000000;
+    --diagram-shadow-opacity: 0.25;
+    --diagram-arrow-muted: #94a3b8;
+    --diagram-header-bg: #143554;
+    --diagram-header-text: #f0f6fc;
 }
 
 body {
@@ -507,7 +553,8 @@ a.topic-infographic::after {
 .document figure > svg,
 .document .figure > svg,
 .document svg.topic-infographic,
-a.topic-infographic > img {
+a.topic-infographic > img,
+a.topic-infographic > svg {
     display: block;
     width: 100% !important;
     min-width: 0;
@@ -1010,18 +1057,22 @@ html.writer-html5 .rst-content table.docutils th { border-color: var(--border); 
 .rst-content .admonition table, .rst-content .admonition table td,
 .rst-content .admonition table th { border-color: var(--border) !important; }
 
-/* Keep the light SVG artwork legible while its surrounding frame follows the site. */
+/* Frame for SVG infographics adapts to active theme */
 .document a.topic-infographic {
     padding: 0.4rem;
     border: 1px solid var(--border);
     border-radius: 0.45rem;
     background: var(--figure-bg);
+    transition: background 0.2s ease, border-color 0.2s ease;
 }
 a.topic-infographic::after {
     background: var(--surface);
     color: var(--text);
     border-color: var(--border);
     box-shadow: 0 2px 8px var(--shadow);
+}
+.document svg.topic-infographic text {
+    user-select: text;
 }
 
 /* Pygments ships a light palette separately; tune its semantic token groups. */
