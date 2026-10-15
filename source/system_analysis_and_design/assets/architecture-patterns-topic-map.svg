@@ -2,53 +2,142 @@
   <title id="title">Backend Architecture Trade-offs</title>
   <desc id="desc">A monolith contains web, domain, and data access modules in one deployable unit. Microservices are separate deployable services that communicate over a network and own their data. Circuit breakers and idempotency are independent controls applicable to either shape.</desc>
   <defs>
-    <linearGradient id="surface" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EFF8FF"/></linearGradient>
-    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#0F6CBD" flood-opacity=".09"/></filter>
-    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="#0F6CBD"/></marker>
-    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="#64748B"/></marker>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #EFF8FF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EFF8FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #0F6CBD;
+        --diagram-accent-surface: #EFF8FF;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-bg-start: #152232;
+          --diagram-bg-end: #172b42;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #1e3752;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-accent: #60A5FA;
+          --diagram-accent-surface: #1e3752;
+          --diagram-code-bg: #0B131E;
+          --diagram-code-border: #2D3F56;
+          --diagram-code-header: #152232;
+          --diagram-code-header-text: #94A3B8;
+          --diagram-code-text: #A7F3D0;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .25;
+          --diagram-arrow-muted: #94A3B8;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-bg-start: #152232;
+        --diagram-bg-end: #172b42;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #1e3752;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-accent: #60A5FA;
+        --diagram-accent-surface: #1e3752;
+        --diagram-code-bg: #0B131E;
+        --diagram-code-border: #2D3F56;
+        --diagram-code-header: #152232;
+        --diagram-code-header-text: #94A3B8;
+        --diagram-code-text: #A7F3D0;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .25;
+        --diagram-arrow-muted: #94A3B8;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #EFF8FF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EFF8FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #0F6CBD;
+        --diagram-accent-surface: #EFF8FF;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+      }
+    </style>
+    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/></filter>
+    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #0F6CBD)"/></marker>
+    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-arrow-muted, #64748B)"/></marker>
   </defs>
-  <rect width="1200" height="720" rx="24" fill="url(#surface)"/>
-  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="#0F6CBD" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">BACKEND / BACKEND ARCHITECTURE TRADE-OFFS</tspan></text>
-  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="#0F172A" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">Backend Architecture Trade-offs</tspan></text>
-  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">Deployment boundaries determine how components communicate.</tspan></text>
-  <rect x="60" y="190" width="490" height="355" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
-  <text x="85" y="230" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#0F6CBD" text-anchor="start" data-safe-width="440" data-safe-height="30"><tspan x="85" dy="0">MONOLITH</tspan></text>
-  <rect x="90" y="267" width="430" height="90" rx="16" fill="#EFF8FF" stroke="#0F6CBD" stroke-width="1.5"/>
-  <text x="115" y="308" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="380" data-safe-height="30"><tspan x="115" dy="0">Web · domain · data access</tspan></text>
-  <path d="M180 421v68c0 35 245 35 245 0V421Z" fill="#FFFFFF" stroke="#0F6CBD" stroke-width="2" filter="url(#shadow)"/>
-  <ellipse cx="302.5" cy="421" rx="122.5" ry="26" fill="#EFF8FF" stroke="#0F6CBD" stroke-width="2"/>
-  <text x="302.5" y="473" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="middle" data-safe-width="205" data-safe-height="30"><tspan x="302.5" dy="0">Shared database</tspan></text>
+  <rect width="1200" height="720" rx="24" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">BACKEND / BACKEND ARCHITECTURE TRADE-OFFS</tspan></text>
+  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">Backend Architecture Trade-offs</tspan></text>
+  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">Deployment boundaries determine how components communicate.</tspan></text>
+  <rect x="60" y="190" width="490" height="355" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="85" y="230" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" text-anchor="start" data-safe-width="440" data-safe-height="30"><tspan x="85" dy="0">MONOLITH</tspan></text>
+  <rect x="90" y="267" width="430" height="90" rx="16" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="1.5"/>
+  <text x="115" y="308" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="380" data-safe-height="30"><tspan x="115" dy="0">Web · domain · data access</tspan></text>
+  <path d="M180 421v68c0 35 245 35 245 0V421Z" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="2" filter="url(#shadow)"/>
+  <ellipse cx="302.5" cy="421" rx="122.5" ry="26" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="2"/>
+  <text x="302.5" y="482" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="middle" data-safe-width="205" data-safe-height="30"><tspan x="302.5" dy="0">Shared database</tspan></text>
   <!-- Monolith modules access their database -->
-  <path d="M305 357V395" fill="none" stroke="#0F6CBD" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <rect x="650" y="190" width="490" height="355" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
-  <text x="675" y="230" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#0F6CBD" text-anchor="start" data-safe-width="440" data-safe-height="30"><tspan x="675" dy="0">MICROSERVICES</tspan></text>
-  <rect x="680" y="268" width="170" height="145" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
-  <rect x="702" y="288" width="126" height="24" rx="5" fill="#EFF8FF" stroke="#0F6CBD" stroke-width="1.5"/>
-  <circle cx="812" cy="300" r="3" fill="#0F6CBD" stroke="none" stroke-width="2"/>
-  <path d="M712 300h72" fill="none" stroke="#0F6CBD" stroke-width="2" stroke-linejoin="round"/>
-  <rect x="702" y="318" width="126" height="24" rx="5" fill="#EFF8FF" stroke="#0F6CBD" stroke-width="1.5"/>
-  <circle cx="812" cy="330" r="3" fill="#0F6CBD" stroke="none" stroke-width="2"/>
-  <path d="M712 330h72" fill="none" stroke="#0F6CBD" stroke-width="2" stroke-linejoin="round"/>
-  <text x="702" y="367" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="126" data-safe-height="30"><tspan x="702" dy="0">Service A</tspan></text>
-  <path d="M680 490v6c0 35 170 35 170 0V490Z" fill="#FFFFFF" stroke="#0F6CBD" stroke-width="2" filter="url(#shadow)"/>
-  <ellipse cx="765.0" cy="490" rx="85.0" ry="26" fill="#EFF8FF" stroke="#0F6CBD" stroke-width="2"/>
-  <rect x="940" y="268" width="170" height="145" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
-  <rect x="962" y="288" width="126" height="24" rx="5" fill="#EFF8FF" stroke="#0F6CBD" stroke-width="1.5"/>
-  <circle cx="1072" cy="300" r="3" fill="#0F6CBD" stroke="none" stroke-width="2"/>
-  <path d="M972 300h72" fill="none" stroke="#0F6CBD" stroke-width="2" stroke-linejoin="round"/>
-  <rect x="962" y="318" width="126" height="24" rx="5" fill="#EFF8FF" stroke="#0F6CBD" stroke-width="1.5"/>
-  <circle cx="1072" cy="330" r="3" fill="#0F6CBD" stroke="none" stroke-width="2"/>
-  <path d="M972 330h72" fill="none" stroke="#0F6CBD" stroke-width="2" stroke-linejoin="round"/>
-  <text x="962" y="367" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="126" data-safe-height="30"><tspan x="962" dy="0">Service B</tspan></text>
-  <path d="M940 490v6c0 35 170 35 170 0V490Z" fill="#FFFFFF" stroke="#0F6CBD" stroke-width="2" filter="url(#shadow)"/>
-  <ellipse cx="1025.0" cy="490" rx="85.0" ry="26" fill="#EFF8FF" stroke="#0F6CBD" stroke-width="2"/>
+  <path d="M305 357V395" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <rect x="650" y="190" width="490" height="355" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="675" y="230" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" text-anchor="start" data-safe-width="440" data-safe-height="30"><tspan x="675" dy="0">MICROSERVICES</tspan></text>
+  <rect x="680" y="268" width="170" height="145" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="702" y="288" width="126" height="24" rx="5" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="1.5"/>
+  <circle cx="812" cy="300" r="3" fill="var(--diagram-accent, #0F6CBD)" stroke="none" stroke-width="2"/>
+  <path d="M712 300h72" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="702" y="318" width="126" height="24" rx="5" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="1.5"/>
+  <circle cx="812" cy="330" r="3" fill="var(--diagram-accent, #0F6CBD)" stroke="none" stroke-width="2"/>
+  <path d="M712 330h72" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="702" y="367" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="126" data-safe-height="30"><tspan x="702" dy="0">Service A</tspan></text>
+  <path d="M680 490v6c0 35 170 35 170 0V490Z" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="2" filter="url(#shadow)"/>
+  <ellipse cx="765.0" cy="490" rx="85.0" ry="26" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="2"/>
+  <rect x="940" y="268" width="170" height="145" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="962" y="288" width="126" height="24" rx="5" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="1.5"/>
+  <circle cx="1072" cy="300" r="3" fill="var(--diagram-accent, #0F6CBD)" stroke="none" stroke-width="2"/>
+  <path d="M972 300h72" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="962" y="318" width="126" height="24" rx="5" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="1.5"/>
+  <circle cx="1072" cy="330" r="3" fill="var(--diagram-accent, #0F6CBD)" stroke="none" stroke-width="2"/>
+  <path d="M972 330h72" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="962" y="367" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="126" data-safe-height="30"><tspan x="962" dy="0">Service B</tspan></text>
+  <path d="M940 490v6c0 35 170 35 170 0V490Z" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="2" filter="url(#shadow)"/>
+  <ellipse cx="1025.0" cy="490" rx="85.0" ry="26" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="2"/>
   <!-- Independently deployed services communicate over a network -->
-  <path d="M850 341H940" fill="none" stroke="#0F6CBD" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <text x="895" y="316" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="#0F6CBD" text-anchor="middle" data-safe-width="85" data-safe-height="23"><tspan x="895" dy="0">Network</tspan></text>
+  <path d="M850 341H940" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="895" y="316" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" text-anchor="middle" data-safe-width="85" data-safe-height="23"><tspan x="895" dy="0">Network</tspan></text>
   <!-- Service A owns its data -->
-  <path d="M765 413V464" fill="none" stroke="#0F6CBD" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M765 413V464" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
   <!-- Service B owns its data -->
-  <path d="M1025 413V464" fill="none" stroke="#0F6CBD" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <path d="M60 630H1140" fill="none" stroke="#D8E2EC" stroke-width="1" stroke-linejoin="round"/>
-  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Either architecture can use circuit breakers for failing calls and idempotency for safe retries.</tspan></text>
+  <path d="M1025 413V464" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M60 630H1140" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1" stroke-linejoin="round"/>
+  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Either architecture can use circuit breakers for failing calls and idempotency for safe retries.</tspan></text>
 </svg>

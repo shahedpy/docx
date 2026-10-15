@@ -2,27 +2,116 @@
   <title id="title">Spatial Relationships in PostGIS</title>
   <desc id="desc">A polygon region contains one point and excludes another. An overlapping polygon illustrates intersection. PostGIS tests containment, intersection, or distance after confirming compatible spatial reference systems. Measurements depend on geometry/geography and coordinate units; outputs can be geometry, GeoJSON, WKT, or scalars.</desc>
   <defs>
-    <linearGradient id="surface" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EFF6FF"/></linearGradient>
-    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#336791" flood-opacity=".09"/></filter>
-    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="#336791"/></marker>
-    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="#64748B"/></marker>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #EFF6FF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EFF6FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #336791;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-bg-start: #152232;
+          --diagram-bg-end: #172b42;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #1e3752;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-accent: #70A5D4;
+          --diagram-accent-surface: #1e3752;
+          --diagram-code-bg: #0B131E;
+          --diagram-code-border: #2D3F56;
+          --diagram-code-header: #152232;
+          --diagram-code-header-text: #94A3B8;
+          --diagram-code-text: #A7F3D0;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .25;
+          --diagram-arrow-muted: #94A3B8;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-bg-start: #152232;
+        --diagram-bg-end: #172b42;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #1e3752;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-accent: #70A5D4;
+        --diagram-accent-surface: #1e3752;
+        --diagram-code-bg: #0B131E;
+        --diagram-code-border: #2D3F56;
+        --diagram-code-header: #152232;
+        --diagram-code-header-text: #94A3B8;
+        --diagram-code-text: #A7F3D0;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .25;
+        --diagram-arrow-muted: #94A3B8;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #EFF6FF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EFF6FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #336791;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+      }
+    </style>
+    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/></filter>
+    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #336791)"/></marker>
+    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-arrow-muted, #64748B)"/></marker>
   </defs>
-  <rect width="1200" height="720" rx="24" fill="url(#surface)"/>
-  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="#336791" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">POSTGRES / SPATIAL RELATIONSHIPS IN POSTGIS</tspan></text>
-  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="#0F172A" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">Spatial Relationships in PostGIS</tspan></text>
-  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">Use compatible coordinates before testing or measuring geometry.</tspan></text>
-  <rect x="60" y="190" width="640" height="425" rx="20" fill="#FFFFFF" stroke="#336791" stroke-width="1.5"/>
-  <path d="M130 525L170 270L455 250L560 470L385 575Z" fill="#EFF6FF" stroke="#336791" stroke-width="4" stroke-linejoin="round"/>
+  <rect width="1200" height="720" rx="24" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent, #336791)" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">POSTGRES / SPATIAL RELATIONSHIPS IN POSTGIS</tspan></text>
+  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">Spatial Relationships in PostGIS</tspan></text>
+  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">Use compatible coordinates before testing or measuring geometry.</tspan></text>
+  <rect x="60" y="190" width="640" height="425" rx="20" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent, #336791)" stroke-width="1.5"/>
+  <path d="M130 525L170 270L455 250L560 470L385 575Z" fill="var(--diagram-surface-strong, #EFF6FF)" stroke="var(--diagram-accent, #336791)" stroke-width="4" stroke-linejoin="round"/>
   <path d="M425 365L645 315L650 550L475 570Z" fill="#DAF3EA" stroke="#087F5B" stroke-width="4" stroke-linejoin="round"/>
-  <circle cx="285" cy="400" r="12" fill="#336791" stroke="none" stroke-width="2"/>
-  <text x="240" y="443" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="22" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="130" data-safe-height="29"><tspan x="240" dy="0">inside</tspan></text>
-  <circle cx="615" cy="245" r="12" fill="#336791" stroke="none" stroke-width="2"/>
-  <text x="555" y="223" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="140" data-safe-height="27"><tspan x="555" dy="0">outside</tspan></text>
-  <text x="465" y="455" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="100" data-safe-height="26"><tspan x="465" dy="0">overlap</tspan></text>
-  <text x="790" y="240" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="25" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="350" data-safe-height="32"><tspan x="790" dy="0">Test relationships</tspan></text>
-  <text x="790" y="297" font-family="Menlo,monospace" font-size="23" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="350" data-safe-height="120"><tspan x="790" dy="0">ST_Contains</tspan><tspan x="790" dy="30">ST_Within</tspan><tspan x="790" dy="30">ST_Intersects</tspan><tspan x="790" dy="30">ST_Distance</tspan></text>
-  <text x="790" y="461" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="25" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="350" data-safe-height="32"><tspan x="790" dy="0">Measure / combine</tspan></text>
-  <text x="790" y="514" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="22" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="350" data-safe-height="58"><tspan x="790" dy="0">Area, length, buffer, union</tspan><tspan x="790" dy="29">→ WKT / GeoJSON / scalar</tspan></text>
-  <path d="M60 630H1140" fill="none" stroke="#D8E2EC" stroke-width="1" stroke-linejoin="round"/>
-  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Check SRID and validity; a coordinate-system label does not transform coordinates.</tspan></text>
+  <circle cx="285" cy="400" r="12" fill="var(--diagram-accent, #336791)" stroke="none" stroke-width="2"/>
+  <text x="240" y="443" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="22" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="130" data-safe-height="29"><tspan x="240" dy="0">inside</tspan></text>
+  <circle cx="615" cy="245" r="12" fill="var(--diagram-accent, #336791)" stroke="none" stroke-width="2"/>
+  <text x="555" y="223" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="140" data-safe-height="27"><tspan x="555" dy="0">outside</tspan></text>
+  <text x="465" y="455" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="100" data-safe-height="26"><tspan x="465" dy="0">overlap</tspan></text>
+  <text x="790" y="240" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="25" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="350" data-safe-height="32"><tspan x="790" dy="0">Test relationships</tspan></text>
+  <text x="790" y="297" font-family="Menlo,monospace" font-size="23" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="350" data-safe-height="120"><tspan x="790" dy="0">ST_Contains</tspan><tspan x="790" dy="30">ST_Within</tspan><tspan x="790" dy="30">ST_Intersects</tspan><tspan x="790" dy="30">ST_Distance</tspan></text>
+  <text x="790" y="461" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="25" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="350" data-safe-height="32"><tspan x="790" dy="0">Measure / combine</tspan></text>
+  <text x="790" y="514" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="22" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="350" data-safe-height="58"><tspan x="790" dy="0">Area, length, buffer, union</tspan><tspan x="790" dy="29">→ WKT / GeoJSON / scalar</tspan></text>
+  <path d="M60 630H1140" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1" stroke-linejoin="round"/>
+  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Check SRID and validity; a coordinate-system label does not transform coordinates.</tspan></text>
 </svg>

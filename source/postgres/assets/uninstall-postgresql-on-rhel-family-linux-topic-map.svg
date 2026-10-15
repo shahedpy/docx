@@ -2,44 +2,133 @@
   <title id="title">Safely Remove PostgreSQL from RHEL</title>
   <desc id="desc">Identify installed PostgreSQL packages, units, cluster and data paths. Create and test a recoverable backup, stop and disable the service, then remove only the identified packages. The data directory is retained unless a separate explicit cleanup decision authorizes deletion.</desc>
   <defs>
-    <linearGradient id="surface" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EFF6FF"/></linearGradient>
-    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#336791" flood-opacity=".09"/></filter>
-    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="#336791"/></marker>
-    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="#64748B"/></marker>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #EFF6FF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EFF6FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #336791;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-bg-start: #152232;
+          --diagram-bg-end: #172b42;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #1e3752;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-accent: #70A5D4;
+          --diagram-accent-surface: #1e3752;
+          --diagram-code-bg: #0B131E;
+          --diagram-code-border: #2D3F56;
+          --diagram-code-header: #152232;
+          --diagram-code-header-text: #94A3B8;
+          --diagram-code-text: #A7F3D0;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .25;
+          --diagram-arrow-muted: #94A3B8;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-bg-start: #152232;
+        --diagram-bg-end: #172b42;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #1e3752;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-accent: #70A5D4;
+        --diagram-accent-surface: #1e3752;
+        --diagram-code-bg: #0B131E;
+        --diagram-code-border: #2D3F56;
+        --diagram-code-header: #152232;
+        --diagram-code-header-text: #94A3B8;
+        --diagram-code-text: #A7F3D0;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .25;
+        --diagram-arrow-muted: #94A3B8;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #EFF6FF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EFF6FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #336791;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+      }
+    </style>
+    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/></filter>
+    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #336791)"/></marker>
+    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-arrow-muted, #64748B)"/></marker>
   </defs>
-  <rect width="1200" height="720" rx="24" fill="url(#surface)"/>
-  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="#336791" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">POSTGRES / SAFELY REMOVE POSTGRESQL FROM RHEL</tspan></text>
-  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="#0F172A" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">Safely Remove PostgreSQL from RHEL</tspan></text>
-  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">Package removal and data deletion are separate decisions.</tspan></text>
-  <path d="M72 215H274L310 251V565H60V227Q60 215 72 215Z" fill="#FFFFFF" stroke="#336791" stroke-width="2" filter="url(#shadow)"/>
-  <path d="M274 215v36h36" fill="#EFF6FF" stroke="#336791" stroke-width="2" stroke-linejoin="round"/>
-  <text x="80" y="275" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="210" data-safe-height="30"><tspan x="80" dy="0">Identify + back up</tspan></text>
-  <text x="80" y="317" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="210" data-safe-height="252"><tspan x="80" dy="0">Packages + unit</tspan><tspan x="80" dy="26">Cluster + paths</tspan><tspan x="80" dy="26">Backup + restore test</tspan></text>
-  <rect x="390" y="215" width="245" height="240" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
-  <rect x="412" y="235" width="201" height="24" rx="5" fill="#EFF6FF" stroke="#336791" stroke-width="1.5"/>
-  <circle cx="597" cy="247" r="3" fill="#336791" stroke="none" stroke-width="2"/>
-  <path d="M422 247h147" fill="none" stroke="#336791" stroke-width="2" stroke-linejoin="round"/>
-  <rect x="412" y="265" width="201" height="24" rx="5" fill="#EFF6FF" stroke="#336791" stroke-width="1.5"/>
-  <circle cx="597" cy="277" r="3" fill="#336791" stroke="none" stroke-width="2"/>
-  <path d="M422 277h147" fill="none" stroke="#336791" stroke-width="2" stroke-linejoin="round"/>
-  <text x="412" y="314" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="201" data-safe-height="30"><tspan x="412" dy="0">Stop service</tspan></text>
-  <text x="412" y="352" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="201" data-safe-height="113"><tspan x="412" dy="0">Stop + disable correct</tspan><tspan x="412" dy="26">unit</tspan></text>
-  <path d="M727 215H889L925 251V455H715V227Q715 215 727 215Z" fill="#FFFFFF" stroke="#336791" stroke-width="2" filter="url(#shadow)"/>
-  <path d="M889 215v36h36" fill="#EFF6FF" stroke="#336791" stroke-width="2" stroke-linejoin="round"/>
-  <text x="735" y="275" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="170" data-safe-height="30"><tspan x="735" dy="0">Packages</tspan></text>
-  <text x="735" y="317" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="170" data-safe-height="142"><tspan x="735" dy="0">Remove identified</tspan><tspan x="735" dy="26">packages</tspan></text>
+  <rect width="1200" height="720" rx="24" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent, #336791)" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">POSTGRES / SAFELY REMOVE POSTGRESQL FROM RHEL</tspan></text>
+  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">Safely Remove PostgreSQL from RHEL</tspan></text>
+  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">Package removal and data deletion are separate decisions.</tspan></text>
+  <path d="M72 215H274L310 251V565H60V227Q60 215 72 215Z" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent, #336791)" stroke-width="2" filter="url(#shadow)"/>
+  <path d="M274 215v36h36" fill="var(--diagram-surface-strong, #EFF6FF)" stroke="var(--diagram-accent, #336791)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="80" y="275" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="210" data-safe-height="30"><tspan x="80" dy="0">Identify + back up</tspan></text>
+  <text x="80" y="317" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="210" data-safe-height="252"><tspan x="80" dy="0">Packages + unit</tspan><tspan x="80" dy="26">Cluster + paths</tspan><tspan x="80" dy="26">Backup + restore test</tspan></text>
+  <rect x="390" y="215" width="245" height="240" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="412" y="235" width="201" height="24" rx="5" fill="var(--diagram-surface-strong, #EFF6FF)" stroke="var(--diagram-accent, #336791)" stroke-width="1.5"/>
+  <circle cx="597" cy="247" r="3" fill="var(--diagram-accent, #336791)" stroke="none" stroke-width="2"/>
+  <path d="M422 247h147" fill="none" stroke="var(--diagram-accent, #336791)" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="412" y="265" width="201" height="24" rx="5" fill="var(--diagram-surface-strong, #EFF6FF)" stroke="var(--diagram-accent, #336791)" stroke-width="1.5"/>
+  <circle cx="597" cy="277" r="3" fill="var(--diagram-accent, #336791)" stroke="none" stroke-width="2"/>
+  <path d="M422 277h147" fill="none" stroke="var(--diagram-accent, #336791)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="412" y="314" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="201" data-safe-height="30"><tspan x="412" dy="0">Stop service</tspan></text>
+  <text x="412" y="352" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="201" data-safe-height="113"><tspan x="412" dy="0">Stop + disable correct</tspan><tspan x="412" dy="26">unit</tspan></text>
+  <path d="M727 215H889L925 251V455H715V227Q715 215 727 215Z" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent, #336791)" stroke-width="2" filter="url(#shadow)"/>
+  <path d="M889 215v36h36" fill="var(--diagram-surface-strong, #EFF6FF)" stroke="var(--diagram-accent, #336791)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="735" y="275" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="170" data-safe-height="30"><tspan x="735" dy="0">Packages</tspan></text>
+  <text x="735" y="317" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="170" data-safe-height="142"><tspan x="735" dy="0">Remove identified</tspan><tspan x="735" dy="26">packages</tspan></text>
   <!-- Verified backup precedes service shutdown -->
-  <path d="M310 345H390" fill="none" stroke="#336791" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M310 345H390" fill="none" stroke="var(--diagram-accent, #336791)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
   <!-- Stopped service precedes package removal -->
-  <path d="M635 345H715" fill="none" stroke="#336791" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <path d="M985 221v158c0 35 155 35 155 0V221Z" fill="#FFFFFF" stroke="#336791" stroke-width="2" filter="url(#shadow)"/>
-  <ellipse cx="1062.5" cy="221" rx="77.5" ry="26" fill="#EFF6FF" stroke="#336791" stroke-width="2"/>
-  <text x="1062.5" y="273" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="middle" data-safe-width="115" data-safe-height="30"><tspan x="1062.5" dy="0">Data</tspan></text>
-  <text x="1062.5" y="309" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="middle" data-safe-width="115" data-safe-height="108"><tspan x="1062.5" dy="0">Retained</tspan></text>
-  <rect x="715" y="525" width="425" height="90" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
-  <text x="739" y="558" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="377" data-safe-height="60"><tspan x="739" dy="0">Optional cleanup</tspan></text>
-  <text x="739" y="592" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="377" data-safe-height="30"><tspan x="739" dy="0">Separate review + verification</tspan></text>
-  <path d="M925 330H956V295H985" fill="none" stroke="#64748B" stroke-width="3" stroke-linejoin="round" stroke-dasharray="8 7"/>
-  <path d="M60 630H1140" fill="none" stroke="#D8E2EC" stroke-width="1" stroke-linejoin="round"/>
-  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Destructive cleanup needs explicit target review; keep the backup until restore has been proven.</tspan></text>
+  <path d="M635 345H715" fill="none" stroke="var(--diagram-accent, #336791)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M985 221v158c0 35 155 35 155 0V221Z" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent, #336791)" stroke-width="2" filter="url(#shadow)"/>
+  <ellipse cx="1062.5" cy="221" rx="77.5" ry="26" fill="var(--diagram-surface-strong, #EFF6FF)" stroke="var(--diagram-accent, #336791)" stroke-width="2"/>
+  <text x="1062.5" y="297" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="middle" data-safe-width="115" data-safe-height="30"><tspan x="1062.5" dy="0">Data</tspan></text>
+  <text x="1062.5" y="333" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="middle" data-safe-width="115" data-safe-height="108"><tspan x="1062.5" dy="0">Retained</tspan></text>
+  <rect x="715" y="525" width="425" height="90" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="739" y="558" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="377" data-safe-height="60"><tspan x="739" dy="0">Optional cleanup</tspan></text>
+  <text x="739" y="592" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="377" data-safe-height="30"><tspan x="739" dy="0">Separate review + verification</tspan></text>
+  <path d="M925 330H956V295H985" fill="none" stroke="var(--diagram-arrow-muted, #64748B)" stroke-width="3" stroke-linejoin="round" stroke-dasharray="8 7"/>
+  <path d="M60 630H1140" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1" stroke-linejoin="round"/>
+  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Destructive cleanup needs explicit target review; keep the backup until restore has been proven.</tspan></text>
 </svg>
