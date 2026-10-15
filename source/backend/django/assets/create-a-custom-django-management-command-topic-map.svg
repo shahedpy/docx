@@ -2,34 +2,123 @@
   <title id="title">Custom Django Command Execution</title>
   <desc id="desc">An installed app contains management/commands/COMMAND_NAME.py. Its Command class subclasses BaseCommand and implements handle. python manage.py COMMAND_NAME loads project settings, finds the module, runs handle, and reports output for verification.</desc>
   <defs>
-    <linearGradient id="surface" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#ECFDF5"/></linearGradient>
-    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#087F5B" flood-opacity=".09"/></filter>
-    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="#087F5B"/></marker>
-    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="#64748B"/></marker>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #ECFDF5;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #ECFDF5;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #087F5B;
+        --diagram-accent-surface: #ECFDF5;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-bg-start: #152232;
+          --diagram-bg-end: #132d24;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #193d31;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-accent: #34D399;
+          --diagram-accent-surface: #193d31;
+          --diagram-code-bg: #0B131E;
+          --diagram-code-border: #2D3F56;
+          --diagram-code-header: #152232;
+          --diagram-code-header-text: #94A3B8;
+          --diagram-code-text: #A7F3D0;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .25;
+          --diagram-arrow-muted: #94A3B8;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-bg-start: #152232;
+        --diagram-bg-end: #132d24;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #193d31;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-accent: #34D399;
+        --diagram-accent-surface: #193d31;
+        --diagram-code-bg: #0B131E;
+        --diagram-code-border: #2D3F56;
+        --diagram-code-header: #152232;
+        --diagram-code-header-text: #94A3B8;
+        --diagram-code-text: #A7F3D0;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .25;
+        --diagram-arrow-muted: #94A3B8;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #ECFDF5;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #ECFDF5;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #087F5B;
+        --diagram-accent-surface: #ECFDF5;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+      }
+    </style>
+    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/></filter>
+    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #087F5B)"/></marker>
+    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-arrow-muted, #64748B)"/></marker>
   </defs>
-  <rect width="1200" height="720" rx="24" fill="url(#surface)"/>
-  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="#087F5B" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">DJANGO / CUSTOM DJANGO COMMAND EXECUTION</tspan></text>
-  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="#0F172A" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">Custom Django Command Execution</tspan></text>
-  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">Django discovers commands by module name and calls handle().</tspan></text>
-  <rect x="60" y="195" width="510" height="250" rx="18" fill="#101C2A" stroke="#25364A" stroke-width="1.5" filter="url(#shadow)"/>
-  <path d="M 77 196 H 553 A 16 16 0 0 1 569 212 V 234 H 61 V 212 A 16 16 0 0 1 77 196 Z" fill="#1E293B" stroke="none" stroke-width="1.5"/>
-  <text x="82" y="221" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="17" font-weight="700" fill="#CBD5E1" text-anchor="start" data-safe-width="466" data-safe-height="22"><tspan x="82" dy="0">INSTALLED APP / COMMAND MODULE</tspan></text>
-  <text x="84" y="273" font-family="Menlo,monospace" font-size="21" font-weight="400" fill="#D9FBEF" text-anchor="start" data-safe-width="462" data-safe-height="182"><tspan x="84" dy="0">app/management/commands/</tspan><tspan x="84" dy="27">COMMAND_NAME.py</tspan><tspan x="84" dy="27"></tspan><tspan x="84" dy="27">class Command(BaseCommand):</tspan><tspan x="84" dy="27">def handle(self, ...): ...</tspan></text>
-  <rect x="660" y="195" width="480" height="140" rx="18" fill="#101C2A" stroke="#25364A" stroke-width="1.5" filter="url(#shadow)"/>
-  <path d="M 677 196 H 1123 A 16 16 0 0 1 1139 212 V 234 H 661 V 212 A 16 16 0 0 1 677 196 Z" fill="#1E293B" stroke="none" stroke-width="1.5"/>
-  <text x="682" y="221" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="17" font-weight="700" fill="#CBD5E1" text-anchor="start" data-safe-width="436" data-safe-height="22"><tspan x="682" dy="0">INVOKE</tspan></text>
-  <text x="684" y="273" font-family="Menlo,monospace" font-size="20" font-weight="400" fill="#D9FBEF" text-anchor="start" data-safe-width="432" data-safe-height="71"><tspan x="684" dy="0">python manage.py COMMAND_NAME</tspan></text>
+  <rect width="1200" height="720" rx="24" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent, #087F5B)" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">DJANGO / CUSTOM DJANGO COMMAND EXECUTION</tspan></text>
+  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">Custom Django Command Execution</tspan></text>
+  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">Django discovers commands by module name and calls handle().</tspan></text>
+  <rect x="60" y="195" width="510" height="250" rx="18" fill="var(--diagram-code-bg, #101C2A)" stroke="var(--diagram-code-border, #25364A)" stroke-width="1.5" filter="url(#shadow)"/>
+  <path d="M 77 196 H 553 A 16 16 0 0 1 569 212 V 234 H 61 V 212 A 16 16 0 0 1 77 196 Z" fill="var(--diagram-code-header, #1E293B)" stroke="none" stroke-width="1.5"/>
+  <text x="82" y="221" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="17" font-weight="700" fill="var(--diagram-code-header-text, #CBD5E1)" text-anchor="start" data-safe-width="466" data-safe-height="22"><tspan x="82" dy="0">INSTALLED APP / COMMAND MODULE</tspan></text>
+  <text x="84" y="273" font-family="Menlo,monospace" font-size="21" font-weight="400" fill="var(--diagram-code-text, #D9FBEF)" text-anchor="start" data-safe-width="462" data-safe-height="182"><tspan x="84" dy="0">app/management/commands/</tspan><tspan x="84" dy="27">COMMAND_NAME.py</tspan><tspan x="84" dy="27"></tspan><tspan x="84" dy="27">class Command(BaseCommand):</tspan><tspan x="84" dy="27">def handle(self, ...): ...</tspan></text>
+  <rect x="660" y="195" width="480" height="140" rx="18" fill="var(--diagram-code-bg, #101C2A)" stroke="var(--diagram-code-border, #25364A)" stroke-width="1.5" filter="url(#shadow)"/>
+  <path d="M 677 196 H 1123 A 16 16 0 0 1 1139 212 V 234 H 661 V 212 A 16 16 0 0 1 677 196 Z" fill="var(--diagram-code-header, #1E293B)" stroke="none" stroke-width="1.5"/>
+  <text x="682" y="221" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="17" font-weight="700" fill="var(--diagram-code-header-text, #CBD5E1)" text-anchor="start" data-safe-width="436" data-safe-height="22"><tspan x="682" dy="0">INVOKE</tspan></text>
+  <text x="684" y="273" font-family="Menlo,monospace" font-size="20" font-weight="400" fill="var(--diagram-code-text, #D9FBEF)" text-anchor="start" data-safe-width="432" data-safe-height="71"><tspan x="684" dy="0">python manage.py COMMAND_NAME</tspan></text>
   <!-- manage.py loads and executes the discovered command -->
-  <path d="M900 335V445" fill="none" stroke="#087F5B" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <rect x="660" y="445" width="480" height="150" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
-  <circle cx="704" cy="489" r="22" fill="#087F5B" stroke="none" stroke-width="2"/>
+  <path d="M900 335V445" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <rect x="660" y="445" width="480" height="150" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
+  <circle cx="704" cy="489" r="22" fill="var(--diagram-accent, #087F5B)" stroke="none" stroke-width="2"/>
   <g transform="translate(704 489)" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M-14 0H14M0-14V14M-10-10l20 20M-10 10l20-20M0-6a6 6 0 1 0 .1 0"/></g>
-  <text x="738" y="488" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="378" data-safe-height="120"><tspan x="738" dy="0">handle()</tspan></text>
-  <text x="684" y="539" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="432" data-safe-height="63"><tspan x="684" dy="0">Arguments → task logic → output</tspan></text>
+  <text x="738" y="488" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="378" data-safe-height="120"><tspan x="738" dy="0">handle()</tspan></text>
+  <text x="684" y="539" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="432" data-safe-height="63"><tspan x="684" dy="0">Arguments → task logic → output</tspan></text>
   <!-- Command module provides handle implementation -->
-  <path d="M570 330H610V510H660" fill="none" stroke="#087F5B" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <text x="60" y="510" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="510" data-safe-height="30"><tspan x="60" dy="0">Discovery check:</tspan></text>
-  <text x="60" y="557" font-family="Menlo,monospace" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="525" data-safe-height="26"><tspan x="60" dy="0">python manage.py help COMMAND_NAME</tspan></text>
-  <path d="M60 630H1140" fill="none" stroke="#D8E2EC" stroke-width="1" stroke-linejoin="round"/>
-  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Command output reports progress; verify the resulting application state as well.</tspan></text>
+  <path d="M570 330H598Q610 330 610 342V498Q610 510 622 510H660" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="60" y="510" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="510" data-safe-height="30"><tspan x="60" dy="0">Discovery check:</tspan></text>
+  <text x="60" y="557" font-family="Menlo,monospace" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="525" data-safe-height="26"><tspan x="60" dy="0">python manage.py help COMMAND_NAME</tspan></text>
+  <path d="M60 630H1140" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1" stroke-linejoin="round"/>
+  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Command output reports progress; verify the resulting application state as well.</tspan></text>
 </svg>

@@ -2,40 +2,138 @@
   <title id="title">Singular Domain Naming in Django</title>
   <desc id="desc">A project application contains a singular Category model class. Category.objects.all yields a collection of category instances mapped to database rows. Singular application names are a project convention, while plural app names are valid in Django.</desc>
   <defs>
-    <linearGradient id="surface" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#ECFDF5"/></linearGradient>
-    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#087F5B" flood-opacity=".09"/></filter>
-    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="#087F5B"/></marker>
-    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="#64748B"/></marker>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #ECFDF5;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #ECFDF5;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #087F5B;
+        --diagram-accent-surface: #ECFDF5;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-header-bg: #087F5B;
+        --diagram-header-text: #FFFFFF;
+        --diagram-arrow-muted: #64748B;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-bg-start: #152232;
+          --diagram-bg-end: #132d24;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #223347;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-accent: #34D399;
+          --diagram-accent-surface: #193d31;
+          --diagram-header-bg: #10382B;
+          --diagram-header-text: #F0FDF4;
+          --diagram-code-bg: #0B131E;
+          --diagram-code-border: #2D3F56;
+          --diagram-code-header: #152232;
+          --diagram-code-header-text: #94A3B8;
+          --diagram-code-text: #A7F3D0;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .25;
+          --diagram-arrow-muted: #94A3B8;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-bg-start: #152232;
+        --diagram-bg-end: #132d24;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #223347;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-accent: #34D399;
+        --diagram-accent-surface: #193d31;
+        --diagram-header-bg: #10382B;
+        --diagram-header-text: #F0FDF4;
+        --diagram-code-bg: #0B131E;
+        --diagram-code-border: #2D3F56;
+        --diagram-code-header: #152232;
+        --diagram-code-header-text: #94A3B8;
+        --diagram-code-text: #A7F3D0;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .25;
+        --diagram-arrow-muted: #94A3B8;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #ECFDF5;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #ECFDF5;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #087F5B;
+        --diagram-accent-surface: #ECFDF5;
+        --diagram-header-bg: #087F5B;
+        --diagram-header-text: #FFFFFF;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-header-bg: #087F5B;
+        --diagram-header-text: #FFFFFF;
+        --diagram-arrow-muted: #64748B;
+      }
+    </style>
+    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/></filter>
+    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #087F5B)"/></marker>
+    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-arrow-muted, #64748B)"/></marker>
+    <clipPath id="table-clip"><rect x="680" y="270" width="460" height="244" rx="16"/></clipPath>
   </defs>
-  <rect width="1200" height="720" rx="24" fill="url(#surface)"/>
-  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="#087F5B" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">DJANGO / SINGULAR DOMAIN NAMING IN DJANGO</tspan></text>
-  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="#0F172A" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">Singular Domain Naming in Django</tspan></text>
-  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">A model class names one entity; a QuerySet represents a collection.</tspan></text>
-  <rect x="60" y="200" width="430" height="395" rx="16" fill="#ECFDF5" stroke="#087F5B" stroke-width="1.5"/>
-  <text x="85" y="245" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="24" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="380" data-safe-height="31"><tspan x="85" dy="0">Application: category/</tspan></text>
-  <path d="M107 290H419L455 326V540H95V302Q95 290 107 290Z" fill="#FFFFFF" stroke="#087F5B" stroke-width="2" filter="url(#shadow)"/>
-  <path d="M419 290v36h36" fill="#ECFDF5" stroke="#087F5B" stroke-width="2" stroke-linejoin="round"/>
-  <text x="115" y="350" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="320" data-safe-height="30"><tspan x="115" dy="0">models.py</tspan></text>
-  <text x="115" y="392" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="320" data-safe-height="152"><tspan x="115" dy="0">class Category(...):</tspan><tspan x="115" dy="26">name = ...</tspan></text>
-  <rect x="680" y="270" width="460" height="244" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
-  <path d="M692 270H1128A12 12 0 0 1 1140 282V331H680V282A12 12 0 0 1 692 270Z" fill="#087F5B" stroke="none" stroke-width="1.5"/>
-  <text x="696" y="309.65" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#FFFFFF" text-anchor="start" data-safe-width="68" data-safe-height="53"><tspan x="696" dy="0">id</tspan></text>
-  <text x="796" y="309.65" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#FFFFFF" text-anchor="start" data-safe-width="328" data-safe-height="53"><tspan x="796" dy="0">name</tspan></text>
-  <rect x="681" y="331" width="458" height="61" rx="0" fill="#ECFDF5" stroke="none" stroke-width="1.5"/>
-  <text x="696" y="369.43" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="68" data-safe-height="53"><tspan x="696" dy="0">1</tspan></text>
-  <text x="796" y="369.43" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="400" fill="#172033" text-anchor="start" data-safe-width="328" data-safe-height="53"><tspan x="796" dy="0">Books</tspan></text>
-  <path d="M680 392H1140" fill="none" stroke="#D8E2EC" stroke-width="1" stroke-linejoin="round"/>
-  <text x="696" y="430.43" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="68" data-safe-height="53"><tspan x="696" dy="0">2</tspan></text>
-  <text x="796" y="430.43" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="400" fill="#172033" text-anchor="start" data-safe-width="328" data-safe-height="53"><tspan x="796" dy="0">Tools</tspan></text>
-  <path d="M680 453H1140" fill="none" stroke="#D8E2EC" stroke-width="1" stroke-linejoin="round"/>
-  <rect x="681" y="453" width="458" height="61" rx="0" fill="#ECFDF5" stroke="none" stroke-width="1.5"/>
-  <text x="696" y="491.43" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="68" data-safe-height="53"><tspan x="696" dy="0">3</tspan></text>
-  <text x="796" y="491.43" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="400" fill="#172033" text-anchor="start" data-safe-width="328" data-safe-height="53"><tspan x="796" dy="0">Games</tspan></text>
-  <path d="M680 514H1140" fill="none" stroke="#D8E2EC" stroke-width="1" stroke-linejoin="round"/>
-  <text x="680" y="225" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="25" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="460" data-safe-height="32"><tspan x="680" dy="0">Database rows</tspan></text>
+  <rect width="1200" height="720" rx="24" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent, #087F5B)" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">DJANGO / SINGULAR DOMAIN NAMING IN DJANGO</tspan></text>
+  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">Singular Domain Naming in Django</tspan></text>
+  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">A model class names one entity; a QuerySet represents a collection.</tspan></text>
+  <rect x="60" y="200" width="430" height="395" rx="16" fill="var(--diagram-surface-strong, #ECFDF5)" stroke="var(--diagram-accent, #087F5B)" stroke-width="1.5"/>
+  <text x="85" y="245" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="24" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="380" data-safe-height="31"><tspan x="85" dy="0">Application: category/</tspan></text>
+  <path d="M107 290H419L455 326V540H95V302Q95 290 107 290Z" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent, #087F5B)" stroke-width="2" filter="url(#shadow)"/>
+  <path d="M419 290v36h36" fill="var(--diagram-surface-strong, #ECFDF5)" stroke="var(--diagram-accent, #087F5B)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="115" y="350" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="320" data-safe-height="30"><tspan x="115" dy="0">models.py</tspan></text>
+  <text x="115" y="392" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="320" data-safe-height="152"><tspan x="115" dy="0">class Category(...):</tspan><tspan x="115" dy="26">name = ...</tspan></text>
+  <rect x="680" y="270" width="460" height="244" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="none" filter="url(#shadow)"/>
+  <g clip-path="url(#table-clip)">
+    <path d="M692 270H1128A12 12 0 0 1 1140 282V331H680V282A12 12 0 0 1 692 270Z" fill="var(--diagram-header-bg, #087F5B)" stroke="none" stroke-width="1.5"/>
+  </g>
+  <rect x="680" y="270" width="460" height="244" rx="16" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5"/>
+  <text x="696" y="309.65" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-header-text, #FFFFFF)" text-anchor="start" data-safe-width="68" data-safe-height="53"><tspan x="696" dy="0">id</tspan></text>
+  <text x="796" y="309.65" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-header-text, #FFFFFF)" text-anchor="start" data-safe-width="328" data-safe-height="53"><tspan x="796" dy="0">name</tspan></text>
+  <text x="696" y="369.43" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="68" data-safe-height="53"><tspan x="696" dy="0">1</tspan></text>
+  <text x="796" y="369.43" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="400" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="328" data-safe-height="53"><tspan x="796" dy="0">Books</tspan></text>
+  <text x="696" y="430.43" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="68" data-safe-height="53"><tspan x="696" dy="0">2</tspan></text>
+  <text x="796" y="430.43" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="400" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="328" data-safe-height="53"><tspan x="796" dy="0">Tools</tspan></text>
+  <text x="696" y="491.43" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="68" data-safe-height="53"><tspan x="696" dy="0">3</tspan></text>
+  <text x="796" y="491.43" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="400" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="328" data-safe-height="53"><tspan x="796" dy="0">Games</tspan></text>
+    <text x="680" y="225" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="25" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="460" data-safe-height="32"><tspan x="680" dy="0">Database rows</tspan></text>
   <!-- Concrete model maps instances to database rows -->
-  <path d="M490 390H680" fill="none" stroke="#087F5B" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <text x="680" y="564" font-family="Menlo,monospace" font-size="22" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="460" data-safe-height="29"><tspan x="680" dy="0">Category.objects.all()</tspan></text>
-  <path d="M60 630H1140" fill="none" stroke="#D8E2EC" stroke-width="1" stroke-linejoin="round"/>
-  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Singular model names aid clarity; app naming is a convention, not a Django requirement.</tspan></text>
+  <path d="M490 390H680" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="680" y="564" font-family="Menlo,monospace" font-size="22" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="460" data-safe-height="29"><tspan x="680" dy="0">Category.objects.all()</tspan></text>
+  <path d="M60 630H1140" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1" stroke-linejoin="round"/>
+  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Singular model names aid clarity; app naming is a convention, not a Django requirement.</tspan></text>
 </svg>

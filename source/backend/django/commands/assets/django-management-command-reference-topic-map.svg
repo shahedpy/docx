@@ -2,46 +2,140 @@
   <title id="title">Django Management Commands</title>
   <desc id="desc">A project-aware command dispatcher accepts python manage.py COMMAND and routes to database operations, development checks, authentication/data tasks, or static-file and translation tasks. Categories are alternatives, not a sequence.</desc>
   <defs>
-    <linearGradient id="surface" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#ECFDF5"/></linearGradient>
-    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#087F5B" flood-opacity=".09"/></filter>
-    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="#087F5B"/></marker>
-    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="#64748B"/></marker>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #ECFDF5;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #ECFDF5;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #087F5B;
+        --diagram-accent-surface: #ECFDF5;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-header-bg: #087F5B;
+        --diagram-header-text: #FFFFFF;
+        --diagram-arrow-muted: #64748B;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-bg-start: #152232;
+          --diagram-bg-end: #132d24;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #223347;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-accent: #34D399;
+          --diagram-accent-surface: #193d31;
+          --diagram-header-bg: #10382B;
+          --diagram-header-text: #F0FDF4;
+          --diagram-code-bg: #0B131E;
+          --diagram-code-border: #2D3F56;
+          --diagram-code-header: #152232;
+          --diagram-code-header-text: #94A3B8;
+          --diagram-code-text: #A7F3D0;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .25;
+          --diagram-arrow-muted: #94A3B8;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-bg-start: #152232;
+        --diagram-bg-end: #132d24;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #223347;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-accent: #34D399;
+        --diagram-accent-surface: #193d31;
+        --diagram-header-bg: #10382B;
+        --diagram-header-text: #F0FDF4;
+        --diagram-code-bg: #0B131E;
+        --diagram-code-border: #2D3F56;
+        --diagram-code-header: #152232;
+        --diagram-code-header-text: #94A3B8;
+        --diagram-code-text: #A7F3D0;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .25;
+        --diagram-arrow-muted: #94A3B8;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #ECFDF5;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #ECFDF5;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #087F5B;
+        --diagram-accent-surface: #ECFDF5;
+        --diagram-header-bg: #087F5B;
+        --diagram-header-text: #FFFFFF;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-header-bg: #087F5B;
+        --diagram-header-text: #FFFFFF;
+        --diagram-arrow-muted: #64748B;
+      }
+    </style>
+    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/></filter>
+    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #087F5B)"/></marker>
+    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-arrow-muted, #64748B)"/></marker>
+    <clipPath id="table-clip"><rect x="565" y="195" width="575" height="399" rx="16"/></clipPath>
   </defs>
-  <rect width="1200" height="720" rx="24" fill="url(#surface)"/>
-  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="#087F5B" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">DJANGO / DJANGO MANAGEMENT COMMANDS</tspan></text>
-  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="#0F172A" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">Django Management Commands</tspan></text>
-  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">manage.py loads the project settings and installed applications.</tspan></text>
-  <rect x="60" y="200" width="355" height="365" rx="18" fill="#101C2A" stroke="#25364A" stroke-width="1.5" filter="url(#shadow)"/>
-  <path d="M 77 201 H 398 A 16 16 0 0 1 414 217 V 239 H 61 V 217 A 16 16 0 0 1 77 201 Z" fill="#1E293B" stroke="none" stroke-width="1.5"/>
-  <text x="82" y="226" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="17" font-weight="700" fill="#CBD5E1" text-anchor="start" data-safe-width="311" data-safe-height="22"><tspan x="82" dy="0">COMMAND ENTRY POINT</tspan></text>
-  <text x="84" y="278" font-family="Menlo,monospace" font-size="22" font-weight="400" fill="#D9FBEF" text-anchor="start" data-safe-width="307" data-safe-height="298"><tspan x="84" dy="0">python manage.py</tspan><tspan x="84" dy="29">COMMAND [options]</tspan><tspan x="84" dy="29"></tspan><tspan x="84" dy="29">help</tspan><tspan x="84" dy="29">help COMMAND</tspan></text>
-  <rect x="565" y="195" width="575" height="399" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
-  <path d="M577 195H1128A12 12 0 0 1 1140 207V252H565V207A12 12 0 0 1 577 195Z" fill="#087F5B" stroke="none" stroke-width="1.5"/>
-  <text x="581" y="232.05" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="start" data-safe-width="193" data-safe-height="49"><tspan x="581" dy="0">Responsibility</tspan></text>
-  <text x="806" y="232.05" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="start" data-safe-width="318" data-safe-height="49"><tspan x="806" dy="0">Examples</tspan></text>
-  <rect x="566" y="252" width="573" height="57" rx="0" fill="#ECFDF5" stroke="none" stroke-width="1.5"/>
-  <text x="581" y="287.91" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="193" data-safe-height="49"><tspan x="581" dy="0">Database</tspan></text>
-  <text x="806" y="287.91" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#172033" text-anchor="start" data-safe-width="318" data-safe-height="49"><tspan x="806" dy="0">migrate, inspectdb</tspan></text>
-  <path d="M565 309H1140" fill="none" stroke="#D8E2EC" stroke-width="1" stroke-linejoin="round"/>
-  <text x="581" y="344.91" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="193" data-safe-height="49"><tspan x="581" dy="0">Data</tspan></text>
-  <text x="806" y="344.91" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#172033" text-anchor="start" data-safe-width="318" data-safe-height="49"><tspan x="806" dy="0">dumpdata, loaddata</tspan></text>
-  <path d="M565 366H1140" fill="none" stroke="#D8E2EC" stroke-width="1" stroke-linejoin="round"/>
-  <rect x="566" y="366" width="573" height="57" rx="0" fill="#ECFDF5" stroke="none" stroke-width="1.5"/>
-  <text x="581" y="401.91" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="193" data-safe-height="49"><tspan x="581" dy="0">Development</tspan></text>
-  <text x="806" y="401.91" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#172033" text-anchor="start" data-safe-width="318" data-safe-height="49"><tspan x="806" dy="0">runserver, test, check</tspan></text>
-  <path d="M565 423H1140" fill="none" stroke="#D8E2EC" stroke-width="1" stroke-linejoin="round"/>
-  <text x="581" y="458.91" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="193" data-safe-height="49"><tspan x="581" dy="0">Identity</tspan></text>
-  <text x="806" y="458.91" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#172033" text-anchor="start" data-safe-width="318" data-safe-height="49"><tspan x="806" dy="0">createsuperuser</tspan></text>
-  <path d="M565 480H1140" fill="none" stroke="#D8E2EC" stroke-width="1" stroke-linejoin="round"/>
-  <rect x="566" y="480" width="573" height="57" rx="0" fill="#ECFDF5" stroke="none" stroke-width="1.5"/>
-  <text x="581" y="515.91" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="193" data-safe-height="49"><tspan x="581" dy="0">Assets</tspan></text>
-  <text x="806" y="515.91" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#172033" text-anchor="start" data-safe-width="318" data-safe-height="49"><tspan x="806" dy="0">collectstatic</tspan></text>
-  <path d="M565 537H1140" fill="none" stroke="#D8E2EC" stroke-width="1" stroke-linejoin="round"/>
-  <text x="581" y="572.91" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="193" data-safe-height="49"><tspan x="581" dy="0">Locale</tspan></text>
-  <text x="806" y="572.91" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#172033" text-anchor="start" data-safe-width="318" data-safe-height="49"><tspan x="806" dy="0">makemessages</tspan></text>
-  <path d="M565 594H1140" fill="none" stroke="#D8E2EC" stroke-width="1" stroke-linejoin="round"/>
-  <!-- Project command is dispatched to its implementation -->
-  <path d="M415 360H565" fill="none" stroke="#087F5B" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <path d="M60 630H1140" fill="none" stroke="#D8E2EC" stroke-width="1" stroke-linejoin="round"/>
-  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Inspect help and environment before commands that change data, permissions, or deployed assets.</tspan></text>
+  <rect width="1200" height="720" rx="24" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent, #087F5B)" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">DJANGO / DJANGO MANAGEMENT COMMANDS</tspan></text>
+  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">Django Management Commands</tspan></text>
+  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">manage.py loads the project settings and installed applications.</tspan></text>
+  <rect x="60" y="200" width="355" height="365" rx="18" fill="var(--diagram-code-bg, #101C2A)" stroke="var(--diagram-code-border, #25364A)" stroke-width="1.5" filter="url(#shadow)"/>
+  <path d="M 77 201 H 398 A 16 16 0 0 1 414 217 V 239 H 61 V 217 A 16 16 0 0 1 77 201 Z" fill="var(--diagram-code-header, #1E293B)" stroke="none" stroke-width="1.5"/>
+  <text x="82" y="226" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="17" font-weight="700" fill="var(--diagram-code-header-text, #CBD5E1)" text-anchor="start" data-safe-width="311" data-safe-height="22"><tspan x="82" dy="0">COMMAND ENTRY POINT</tspan></text>
+  <text x="84" y="278" font-family="Menlo,monospace" font-size="22" font-weight="400" fill="var(--diagram-code-text, #D9FBEF)" text-anchor="start" data-safe-width="307" data-safe-height="298"><tspan x="84" dy="0">python manage.py</tspan><tspan x="84" dy="29">COMMAND [options]</tspan><tspan x="84" dy="29"></tspan><tspan x="84" dy="29">help</tspan><tspan x="84" dy="29">help COMMAND</tspan></text>
+  <rect x="565" y="195" width="575" height="399" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="none" filter="url(#shadow)"/>
+  <g clip-path="url(#table-clip)">
+    <path d="M577 195H1128A12 12 0 0 1 1140 207V252H565V207A12 12 0 0 1 577 195Z" fill="var(--diagram-header-bg, #087F5B)" stroke="none" stroke-width="1.5"/>
+  </g>
+  <rect x="565" y="195" width="575" height="399" rx="16" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5"/>
+  <text x="581" y="232.05" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="700" fill="var(--diagram-header-text, #FFFFFF)" text-anchor="start" data-safe-width="193" data-safe-height="49"><tspan x="581" dy="0">Responsibility</tspan></text>
+  <text x="806" y="232.05" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="700" fill="var(--diagram-header-text, #FFFFFF)" text-anchor="start" data-safe-width="318" data-safe-height="49"><tspan x="806" dy="0">Examples</tspan></text>
+  <text x="581" y="287.91" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="193" data-safe-height="49"><tspan x="581" dy="0">Database</tspan></text>
+  <text x="806" y="287.91" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="318" data-safe-height="49"><tspan x="806" dy="0">migrate, inspectdb</tspan></text>
+  <text x="581" y="344.91" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="193" data-safe-height="49"><tspan x="581" dy="0">Data</tspan></text>
+  <text x="806" y="344.91" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="318" data-safe-height="49"><tspan x="806" dy="0">dumpdata, loaddata</tspan></text>
+  <text x="581" y="401.91" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="193" data-safe-height="49"><tspan x="581" dy="0">Development</tspan></text>
+  <text x="806" y="401.91" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="318" data-safe-height="49"><tspan x="806" dy="0">runserver, test, check</tspan></text>
+  <text x="581" y="458.91" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="193" data-safe-height="49"><tspan x="581" dy="0">Identity</tspan></text>
+  <text x="806" y="458.91" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="318" data-safe-height="49"><tspan x="806" dy="0">createsuperuser</tspan></text>
+  <text x="581" y="515.91" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="193" data-safe-height="49"><tspan x="581" dy="0">Assets</tspan></text>
+  <text x="806" y="515.91" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="318" data-safe-height="49"><tspan x="806" dy="0">collectstatic</tspan></text>
+  <text x="581" y="572.91" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="193" data-safe-height="49"><tspan x="581" dy="0">Locale</tspan></text>
+  <text x="806" y="572.91" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="318" data-safe-height="49"><tspan x="806" dy="0">makemessages</tspan></text>
+    <!-- Project command is dispatched to its implementation -->
+  <path d="M415 360H565" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M60 630H1140" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1" stroke-linejoin="round"/>
+  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Inspect help and environment before commands that change data, permissions, or deployed assets.</tspan></text>
 </svg>

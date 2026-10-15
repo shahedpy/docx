@@ -2,49 +2,138 @@
   <title id="title">Generate a PDF from a Django View</title>
   <desc id="desc">An authenticated Django GET combines template and context into an HTML string. WeasyPrint renders it using an appropriate base URL for assets. HttpResponse returns PDF bytes with application/pdf and an attachment Content-Disposition header.</desc>
   <defs>
-    <linearGradient id="surface" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#ECFDF5"/></linearGradient>
-    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#087F5B" flood-opacity=".09"/></filter>
-    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="#087F5B"/></marker>
-    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="#64748B"/></marker>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #ECFDF5;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #ECFDF5;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #087F5B;
+        --diagram-accent-surface: #ECFDF5;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-bg-start: #152232;
+          --diagram-bg-end: #132d24;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #193d31;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-accent: #34D399;
+          --diagram-accent-surface: #193d31;
+          --diagram-code-bg: #0B131E;
+          --diagram-code-border: #2D3F56;
+          --diagram-code-header: #152232;
+          --diagram-code-header-text: #94A3B8;
+          --diagram-code-text: #A7F3D0;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .25;
+          --diagram-arrow-muted: #94A3B8;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-bg-start: #152232;
+        --diagram-bg-end: #132d24;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #193d31;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-accent: #34D399;
+        --diagram-accent-surface: #193d31;
+        --diagram-code-bg: #0B131E;
+        --diagram-code-border: #2D3F56;
+        --diagram-code-header: #152232;
+        --diagram-code-header-text: #94A3B8;
+        --diagram-code-text: #A7F3D0;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .25;
+        --diagram-arrow-muted: #94A3B8;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #ECFDF5;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #ECFDF5;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #087F5B;
+        --diagram-accent-surface: #ECFDF5;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+      }
+    </style>
+    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/></filter>
+    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #087F5B)"/></marker>
+    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-arrow-muted, #64748B)"/></marker>
   </defs>
-  <rect width="1200" height="720" rx="24" fill="url(#surface)"/>
-  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="#087F5B" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">DJANGO / GENERATE A PDF FROM A DJANGO VIEW</tspan></text>
-  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="#0F172A" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">Generate a PDF from a Django View</tspan></text>
-  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">Render trusted HTML, convert it to PDF bytes, then send the attachment.</tspan></text>
-  <rect x="60" y="215" width="220" height="240" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
-  <path d="M 76 216 H 264 A 15 15 0 0 1 279 231 V 254 H 61 V 231 A 15 15 0 0 1 76 216 Z" fill="#ECFDF5" stroke="none" stroke-width="1.5"/>
-  <circle cx="78" cy="234" r="4" fill="#087F5B" stroke="none" stroke-width="2"/>
-  <circle cx="93" cy="234" r="4" fill="#087F5B" stroke="none" stroke-width="2"/>
-  <circle cx="108" cy="234" r="4" fill="#087F5B" stroke="none" stroke-width="2"/>
-  <text x="132" y="241" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="130" data-safe-height="28"><tspan x="132" dy="0">GET download</tspan></text>
-  <text x="82" y="294" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="176" data-safe-height="173"><tspan x="82" dy="0">Authentication +</tspan><tspan x="82" dy="27">document access</tspan></text>
-  <path d="M367 215H549L585 251V455H355V227Q355 215 367 215Z" fill="#FFFFFF" stroke="#087F5B" stroke-width="2" filter="url(#shadow)"/>
-  <path d="M549 215v36h36" fill="#ECFDF5" stroke="#087F5B" stroke-width="2" stroke-linejoin="round"/>
-  <text x="375" y="275" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="190" data-safe-height="30"><tspan x="375" dy="0">HTML template</tspan></text>
-  <text x="375" y="317" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="190" data-safe-height="142"><tspan x="375" dy="0">Context</tspan><tspan x="375" dy="26">render_to_string</tspan></text>
-  <rect x="670" y="215" width="220" height="240" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
-  <rect x="692" y="235" width="176" height="24" rx="5" fill="#ECFDF5" stroke="#087F5B" stroke-width="1.5"/>
-  <circle cx="852" cy="247" r="3" fill="#087F5B" stroke="none" stroke-width="2"/>
-  <path d="M702 247h122" fill="none" stroke="#087F5B" stroke-width="2" stroke-linejoin="round"/>
-  <rect x="692" y="265" width="176" height="24" rx="5" fill="#ECFDF5" stroke="#087F5B" stroke-width="1.5"/>
-  <circle cx="852" cy="277" r="3" fill="#087F5B" stroke="none" stroke-width="2"/>
-  <path d="M702 277h122" fill="none" stroke="#087F5B" stroke-width="2" stroke-linejoin="round"/>
-  <text x="692" y="314" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="176" data-safe-height="30"><tspan x="692" dy="0">WeasyPrint</tspan></text>
-  <text x="692" y="352" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="176" data-safe-height="113"><tspan x="692" dy="0">HTML → PDF</tspan><tspan x="692" dy="26">bytes</tspan></text>
-  <path d="M992 215H1104L1140 251V455H980V227Q980 215 992 215Z" fill="#FFFFFF" stroke="#087F5B" stroke-width="2" filter="url(#shadow)"/>
-  <path d="M1104 215v36h36" fill="#ECFDF5" stroke="#087F5B" stroke-width="2" stroke-linejoin="round"/>
-  <text x="1000" y="275" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="120" data-safe-height="30"><tspan x="1000" dy="0">PDF</tspan></text>
-  <text x="1000" y="317" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="120" data-safe-height="142"><tspan x="1000" dy="0">Downloaded</tspan><tspan x="1000" dy="26">document</tspan></text>
+  <rect width="1200" height="720" rx="24" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent, #087F5B)" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">DJANGO / GENERATE A PDF FROM A DJANGO VIEW</tspan></text>
+  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">Generate a PDF from a Django View</tspan></text>
+  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">Render trusted HTML, convert it to PDF bytes, then send the attachment.</tspan></text>
+  <rect x="60" y="215" width="220" height="240" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
+  <path d="M 76 216 H 264 A 15 15 0 0 1 279 231 V 254 H 61 V 231 A 15 15 0 0 1 76 216 Z" fill="var(--diagram-surface-strong, #ECFDF5)" stroke="none" stroke-width="1.5"/>
+  <circle cx="78" cy="234" r="4" fill="var(--diagram-accent, #087F5B)" stroke="none" stroke-width="2"/>
+  <circle cx="93" cy="234" r="4" fill="var(--diagram-accent, #087F5B)" stroke="none" stroke-width="2"/>
+  <circle cx="108" cy="234" r="4" fill="var(--diagram-accent, #087F5B)" stroke="none" stroke-width="2"/>
+  <text x="132" y="241" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="130" data-safe-height="28"><tspan x="132" dy="0">GET download</tspan></text>
+  <text x="82" y="294" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="176" data-safe-height="173"><tspan x="82" dy="0">Authentication +</tspan><tspan x="82" dy="27">document access</tspan></text>
+  <path d="M367 215H549L585 251V455H355V227Q355 215 367 215Z" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent, #087F5B)" stroke-width="2" filter="url(#shadow)"/>
+  <path d="M549 215v36h36" fill="var(--diagram-surface-strong, #ECFDF5)" stroke="var(--diagram-accent, #087F5B)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="375" y="275" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="190" data-safe-height="30"><tspan x="375" dy="0">HTML template</tspan></text>
+  <text x="375" y="317" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="190" data-safe-height="142"><tspan x="375" dy="0">Context</tspan><tspan x="375" dy="26">render_to_string</tspan></text>
+  <rect x="670" y="215" width="220" height="240" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="692" y="235" width="176" height="24" rx="5" fill="var(--diagram-surface-strong, #ECFDF5)" stroke="var(--diagram-accent, #087F5B)" stroke-width="1.5"/>
+  <circle cx="852" cy="247" r="3" fill="var(--diagram-accent, #087F5B)" stroke="none" stroke-width="2"/>
+  <path d="M702 247h122" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="692" y="265" width="176" height="24" rx="5" fill="var(--diagram-surface-strong, #ECFDF5)" stroke="var(--diagram-accent, #087F5B)" stroke-width="1.5"/>
+  <circle cx="852" cy="277" r="3" fill="var(--diagram-accent, #087F5B)" stroke="none" stroke-width="2"/>
+  <path d="M702 277h122" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="692" y="314" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="176" data-safe-height="30"><tspan x="692" dy="0">WeasyPrint</tspan></text>
+  <text x="692" y="352" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="176" data-safe-height="113"><tspan x="692" dy="0">HTML → PDF</tspan><tspan x="692" dy="26">bytes</tspan></text>
+  <path d="M992 215H1104L1140 251V455H980V227Q980 215 992 215Z" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent, #087F5B)" stroke-width="2" filter="url(#shadow)"/>
+  <path d="M1104 215v36h36" fill="var(--diagram-surface-strong, #ECFDF5)" stroke="var(--diagram-accent, #087F5B)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="1000" y="275" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="120" data-safe-height="30"><tspan x="1000" dy="0">PDF</tspan></text>
+  <text x="1000" y="317" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="120" data-safe-height="142"><tspan x="1000" dy="0">Downloaded</tspan><tspan x="1000" dy="26">document</tspan></text>
   <!-- Authorized request renders template context -->
-  <path d="M280 330H355" fill="none" stroke="#087F5B" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M280 330H355" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
   <!-- HTML string is converted by WeasyPrint -->
-  <path d="M585 330H670" fill="none" stroke="#087F5B" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M585 330H670" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
   <!-- PDF bytes are returned as an attachment -->
-  <path d="M890 330H980" fill="none" stroke="#087F5B" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <rect x="355" y="535" width="785" height="80" rx="18" fill="#101C2A" stroke="#25364A" stroke-width="1.5" filter="url(#shadow)"/>
-  <rect x="356" y="536" width="783" height="38" rx="16" fill="#1E293B" stroke="none" stroke-width="1.5"/>
-  <text x="377" y="561" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="17" font-weight="700" fill="#CBD5E1" text-anchor="start" data-safe-width="741" data-safe-height="22"><tspan x="377" dy="0">RESPONSE HEADERS</tspan></text>
-  <text x="379" y="595" font-family="Menlo,monospace" font-size="20" font-weight="400" fill="#D9FBEF" text-anchor="start" data-safe-width="737" data-safe-height="29"><tspan x="379" dy="0">application/pdf · Content-Disposition: attachment</tspan></text>
-  <path d="M60 630H1140" fill="none" stroke="#D8E2EC" stroke-width="1" stroke-linejoin="round"/>
-  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Set a base URL for assets and enforce document access before generating the response.</tspan></text>
+  <path d="M890 330H980" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <rect x="355" y="535" width="785" height="80" rx="18" fill="var(--diagram-code-bg, #101C2A)" stroke="var(--diagram-code-border, #25364A)" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="356" y="536" width="783" height="38" rx="16" fill="var(--diagram-code-header, #1E293B)" stroke="none" stroke-width="1.5"/>
+  <text x="377" y="561" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="17" font-weight="700" fill="var(--diagram-code-header-text, #CBD5E1)" text-anchor="start" data-safe-width="741" data-safe-height="22"><tspan x="377" dy="0">RESPONSE HEADERS</tspan></text>
+  <text x="379" y="595" font-family="Menlo,monospace" font-size="20" font-weight="400" fill="var(--diagram-code-text, #D9FBEF)" text-anchor="start" data-safe-width="737" data-safe-height="29"><tspan x="379" dy="0">application/pdf · Content-Disposition: attachment</tspan></text>
+  <path d="M60 630H1140" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1" stroke-linejoin="round"/>
+  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Set a base URL for assets and enforce document access before generating the response.</tspan></text>
 </svg>
