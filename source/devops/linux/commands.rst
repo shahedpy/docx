@@ -195,12 +195,6 @@ Show running processes as a tree structure:
 
     pstree
 
-Show a list of last logged-in users:
-
-.. code-block:: bash
-
-    last
-
 Monitor data transfer progress with a visual progress bar:
 
 .. code-block:: bash
@@ -223,6 +217,24 @@ Terminate a process by ID:
 .. code-block:: bash
 
     kill PROCESS_ID
+
+Login History with ``last``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+``last`` reads recorded login and logout sessions from ``/var/log/wtmp`` and
+shows the newest entries first. Each entry includes the user, terminal, login
+time, and, when available, the remote host and session end time.
+
+.. code-block:: bash
+
+    last                 # Show recorded login sessions
+    last -n 10           # Show the 10 most recent entries
+    last username        # Show sessions for one user
+    last reboot          # Show recorded system reboots
+
+Use ``last -F username`` when you need full login and logout timestamps. The
+history covers only records retained in ``wtmp``; an empty or missing log does
+not prove that no one logged in.
 
 Network and Remote Access
 ~~~~~~~~~~~~~~~~~~~~~~~~~
