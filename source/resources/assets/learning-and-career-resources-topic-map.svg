@@ -2,37 +2,126 @@
   <title id="title">Turn Learning Resources into Skill</title>
   <desc id="desc">A learning resource feeds a practice workspace. Exercises and a small working project produce evidence in a portfolio, including results and explained decisions. Review of that evidence exposes the next skill gap and informs the next concrete learning goal.</desc>
   <defs>
-    <linearGradient id="surface" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#ECFEFF"/></linearGradient>
-    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#0E7490" flood-opacity=".09"/></filter>
-    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="#0E7490"/></marker>
-    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="#64748B"/></marker>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #ECFEFF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #ECFEFF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #0E7490;
+        --diagram-accent-surface: #ECFEFF;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-bg-start: #152232;
+          --diagram-bg-end: #132e31;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #174145;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-accent: #38BDF8;
+          --diagram-accent-surface: #174145;
+          --diagram-code-bg: #0B131E;
+          --diagram-code-border: #2D3F56;
+          --diagram-code-header: #152232;
+          --diagram-code-header-text: #94A3B8;
+          --diagram-code-text: #A7F3D0;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .25;
+          --diagram-arrow-muted: #94A3B8;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-bg-start: #152232;
+        --diagram-bg-end: #132e31;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #174145;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-accent: #38BDF8;
+        --diagram-accent-surface: #174145;
+        --diagram-code-bg: #0B131E;
+        --diagram-code-border: #2D3F56;
+        --diagram-code-header: #152232;
+        --diagram-code-header-text: #94A3B8;
+        --diagram-code-text: #A7F3D0;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .25;
+        --diagram-arrow-muted: #94A3B8;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #ECFEFF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #ECFEFF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #0E7490;
+        --diagram-accent-surface: #ECFEFF;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+      }
+    </style>
+    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/></filter>
+    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #0E7490)"/></marker>
+    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-arrow-muted, #64748B)"/></marker>
   </defs>
-  <rect width="1200" height="720" rx="24" fill="url(#surface)"/>
-  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="#0E7490" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">RESOURCES / TURN LEARNING RESOURCES INTO SKILL</tspan></text>
-  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="#0F172A" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">Turn Learning Resources into Skill</tspan></text>
-  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">Learning becomes evidence through practice and explanation.</tspan></text>
-  <path d="M72 225H289L325 261V510H60V237Q60 225 72 225Z" fill="#FFFFFF" stroke="#0E7490" stroke-width="2" filter="url(#shadow)"/>
-  <path d="M289 225v36h36" fill="#ECFEFF" stroke="#0E7490" stroke-width="2" stroke-linejoin="round"/>
-  <text x="80" y="285" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="225" data-safe-height="30"><tspan x="80" dy="0">Learning resource</tspan></text>
-  <text x="80" y="327" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="225" data-safe-height="187"><tspan x="80" dy="0">Goal → course, tutorial,</tspan><tspan x="80" dy="26">video, or book</tspan></text>
-  <rect x="420" y="225" width="345" height="285" rx="18" fill="#101C2A" stroke="#25364A" stroke-width="1.5" filter="url(#shadow)"/>
-  <path d="M 437 226 H 748 A 16 16 0 0 1 764 242 V 264 H 421 V 242 A 16 16 0 0 1 437 226 Z" fill="#1E293B" stroke="none" stroke-width="1.5"/>
-  <text x="442" y="251" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="17" font-weight="700" fill="#CBD5E1" text-anchor="start" data-safe-width="301" data-safe-height="22"><tspan x="442" dy="0">PRACTICE WORKSPACE</tspan></text>
-  <text x="444" y="303" font-family="Menlo,monospace" font-size="25" font-weight="400" fill="#D9FBEF" text-anchor="start" data-safe-width="297" data-safe-height="221"><tspan x="444" dy="0">Exercise</tspan><tspan x="444" dy="32">Small working</tspan><tspan x="444" dy="32">project</tspan><tspan x="444" dy="32">Tests + explanation</tspan></text>
-  <rect x="860" y="225" width="280" height="285" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
-  <path d="M 876 226 H 1124 A 15 15 0 0 1 1139 241 V 264 H 861 V 241 A 15 15 0 0 1 876 226 Z" fill="#ECFEFF" stroke="none" stroke-width="1.5"/>
-  <circle cx="878" cy="244" r="4" fill="#0E7490" stroke="none" stroke-width="2"/>
-  <circle cx="893" cy="244" r="4" fill="#0E7490" stroke="none" stroke-width="2"/>
-  <circle cx="908" cy="244" r="4" fill="#0E7490" stroke="none" stroke-width="2"/>
-  <text x="932" y="251" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="190" data-safe-height="28"><tspan x="932" dy="0">PORTFOLIO</tspan></text>
-  <text x="882" y="304" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="236" data-safe-height="218"><tspan x="882" dy="0">Working result</tspan><tspan x="882" dy="27">Decisions</tspan><tspan x="882" dy="27">Evidence</tspan></text>
+  <rect width="1200" height="720" rx="24" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent, #0E7490)" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">RESOURCES / TURN LEARNING RESOURCES INTO SKILL</tspan></text>
+  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">Turn Learning Resources into Skill</tspan></text>
+  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">Learning becomes evidence through practice and explanation.</tspan></text>
+  <path d="M72 225H289L325 261V510H60V237Q60 225 72 225Z" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent, #0E7490)" stroke-width="2" filter="url(#shadow)"/>
+  <path d="M289 225v36h36" fill="var(--diagram-surface-strong, #ECFEFF)" stroke="var(--diagram-accent, #0E7490)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="80" y="285" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="225" data-safe-height="30"><tspan x="80" dy="0">Learning resource</tspan></text>
+  <text x="80" y="327" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="225" data-safe-height="187"><tspan x="80" dy="0">Goal → course, tutorial,</tspan><tspan x="80" dy="26">video, or book</tspan></text>
+  <rect x="420" y="225" width="345" height="285" rx="18" fill="var(--diagram-code-bg, #101C2A)" stroke="var(--diagram-code-border, #25364A)" stroke-width="1.5" filter="url(#shadow)"/>
+  <path d="M 437 226 H 748 A 16 16 0 0 1 764 242 V 264 H 421 V 242 A 16 16 0 0 1 437 226 Z" fill="var(--diagram-code-header, #1E293B)" stroke="none" stroke-width="1.5"/>
+  <text x="442" y="251" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="17" font-weight="700" fill="var(--diagram-code-header-text, #CBD5E1)" text-anchor="start" data-safe-width="301" data-safe-height="22"><tspan x="442" dy="0">PRACTICE WORKSPACE</tspan></text>
+  <text x="444" y="303" font-family="Menlo,monospace" font-size="25" font-weight="400" fill="var(--diagram-code-text, #D9FBEF)" text-anchor="start" data-safe-width="297" data-safe-height="221"><tspan x="444" dy="0">Exercise</tspan><tspan x="444" dy="32">Small working</tspan><tspan x="444" dy="32">project</tspan><tspan x="444" dy="32">Tests + explanation</tspan></text>
+  <rect x="860" y="225" width="280" height="285" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
+  <path d="M 876 226 H 1124 A 15 15 0 0 1 1139 241 V 264 H 861 V 241 A 15 15 0 0 1 876 226 Z" fill="var(--diagram-surface-strong, #ECFEFF)" stroke="none" stroke-width="1.5"/>
+  <circle cx="878" cy="244" r="4" fill="var(--diagram-accent, #0E7490)" stroke="none" stroke-width="2"/>
+  <circle cx="893" cy="244" r="4" fill="var(--diagram-accent, #0E7490)" stroke="none" stroke-width="2"/>
+  <circle cx="908" cy="244" r="4" fill="var(--diagram-accent, #0E7490)" stroke="none" stroke-width="2"/>
+  <text x="932" y="251" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="190" data-safe-height="28"><tspan x="932" dy="0">PORTFOLIO</tspan></text>
+  <text x="882" y="304" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="236" data-safe-height="218"><tspan x="882" dy="0">Working result</tspan><tspan x="882" dy="27">Decisions</tspan><tspan x="882" dy="27">Evidence</tspan></text>
   <!-- Learning material is applied in practice -->
-  <path d="M325 365H420" fill="none" stroke="#0E7490" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M325 365H420" fill="none" stroke="var(--diagram-accent, #0E7490)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
   <!-- Practice produces demonstrable work -->
-  <path d="M765 365H860" fill="none" stroke="#0E7490" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M765 365H860" fill="none" stroke="var(--diagram-accent, #0E7490)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
   <!-- Reviewed evidence identifies the next learning gap -->
-  <path d="M1000 510V595H192V510" fill="none" stroke="#0E7490" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)" stroke-dasharray="8 7"/>
-  <text x="600" y="574" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="#0E7490" text-anchor="middle" data-safe-width="700" data-safe-height="23"><tspan x="600" dy="0">Review → next concrete goal</tspan></text>
-  <path d="M60 630H1140" fill="none" stroke="#D8E2EC" stroke-width="1" stroke-linejoin="round"/>
-  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Career resources support demonstrated skills; repeated practice builds the evidence.</tspan></text>
+  <path d="M1000 510V583Q1000 595 988 595H204Q192 595 192 583V510" fill="none" stroke="var(--diagram-accent, #0E7490)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)" stroke-dasharray="8 7"/>
+  <text x="600" y="574" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-accent, #0E7490)" text-anchor="middle" data-safe-width="700" data-safe-height="23"><tspan x="600" dy="0">Review → next concrete goal</tspan></text>
+  <path d="M60 630H1140" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1" stroke-linejoin="round"/>
+  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Career resources support demonstrated skills; repeated practice builds the evidence.</tspan></text>
 </svg>

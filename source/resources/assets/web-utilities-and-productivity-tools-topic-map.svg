@@ -2,41 +2,130 @@
   <title id="title">Choose a Web Utility Safely</title>
   <desc id="desc">A file-processing task has two possible execution boundaries: a local trusted tool, or an online utility whose data handling and limits have been reviewed. Both paths require output verification. Online upload is not an obligatory step after local processing.</desc>
   <defs>
-    <linearGradient id="surface" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#ECFEFF"/></linearGradient>
-    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#0E7490" flood-opacity=".09"/></filter>
-    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="#0E7490"/></marker>
-    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="#64748B"/></marker>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #ECFEFF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #ECFEFF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #0E7490;
+        --diagram-accent-surface: #ECFEFF;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-bg-start: #152232;
+          --diagram-bg-end: #132e31;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #174145;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-accent: #38BDF8;
+          --diagram-accent-surface: #174145;
+          --diagram-code-bg: #0B131E;
+          --diagram-code-border: #2D3F56;
+          --diagram-code-header: #152232;
+          --diagram-code-header-text: #94A3B8;
+          --diagram-code-text: #A7F3D0;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .25;
+          --diagram-arrow-muted: #94A3B8;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-bg-start: #152232;
+        --diagram-bg-end: #132e31;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #174145;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-accent: #38BDF8;
+        --diagram-accent-surface: #174145;
+        --diagram-code-bg: #0B131E;
+        --diagram-code-border: #2D3F56;
+        --diagram-code-header: #152232;
+        --diagram-code-header-text: #94A3B8;
+        --diagram-code-text: #A7F3D0;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .25;
+        --diagram-arrow-muted: #94A3B8;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #ECFEFF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #ECFEFF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #0E7490;
+        --diagram-accent-surface: #ECFEFF;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+      }
+    </style>
+    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/></filter>
+    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #0E7490)"/></marker>
+    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-arrow-muted, #64748B)"/></marker>
   </defs>
-  <rect width="1200" height="720" rx="24" fill="url(#surface)"/>
-  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="#0E7490" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">RESOURCES / CHOOSE A WEB UTILITY SAFELY</tspan></text>
-  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="#0F172A" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">Choose a Web Utility Safely</tspan></text>
-  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">Select the processing boundary before uploading the input.</tspan></text>
-  <path d="M72 255H269L305 291V505H60V267Q60 255 72 255Z" fill="#FFFFFF" stroke="#0E7490" stroke-width="2" filter="url(#shadow)"/>
-  <path d="M269 255v36h36" fill="#ECFEFF" stroke="#0E7490" stroke-width="2" stroke-linejoin="round"/>
-  <text x="80" y="315" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="205" data-safe-height="30"><tspan x="80" dy="0">Input</tspan></text>
-  <text x="80" y="357" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="205" data-safe-height="152"><tspan x="80" dy="0">Data + required task</tspan></text>
-  <rect x="465" y="190" width="325" height="170" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
-  <circle cx="509" cy="234" r="22" fill="#0E7490" stroke="none" stroke-width="2"/>
+  <rect width="1200" height="720" rx="24" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent, #0E7490)" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">RESOURCES / CHOOSE A WEB UTILITY SAFELY</tspan></text>
+  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">Choose a Web Utility Safely</tspan></text>
+  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">Select the processing boundary before uploading the input.</tspan></text>
+  <path d="M72 255H269L305 291V505H60V267Q60 255 72 255Z" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent, #0E7490)" stroke-width="2" filter="url(#shadow)"/>
+  <path d="M269 255v36h36" fill="var(--diagram-surface-strong, #ECFEFF)" stroke="var(--diagram-accent, #0E7490)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="80" y="315" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="205" data-safe-height="30"><tspan x="80" dy="0">Input</tspan></text>
+  <text x="80" y="357" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="205" data-safe-height="152"><tspan x="80" dy="0">Data + required task</tspan></text>
+  <rect x="465" y="190" width="325" height="170" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
+  <circle cx="509" cy="234" r="22" fill="var(--diagram-accent, #0E7490)" stroke="none" stroke-width="2"/>
   <g transform="translate(509 234)" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M0-15l13 5v10c0 8-13 15-13 15S-13 8-13 0v-10zM-6 0l4 4 8-9"/></g>
-  <text x="543" y="233" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="223" data-safe-height="140"><tspan x="543" dy="0">Local / trusted tool</tspan></text>
-  <text x="489" y="284" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="277" data-safe-height="83"><tspan x="489" dy="0">Prefer for sensitive material</tspan></text>
-  <rect x="465" y="445" width="325" height="170" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
-  <circle cx="509" cy="489" r="22" fill="#0E7490" stroke="none" stroke-width="2"/>
+  <text x="543" y="233" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="223" data-safe-height="140"><tspan x="543" dy="0">Local / trusted tool</tspan></text>
+  <text x="489" y="284" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="277" data-safe-height="83"><tspan x="489" dy="0">Prefer for sensitive material</tspan></text>
+  <rect x="465" y="445" width="325" height="170" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
+  <circle cx="509" cy="489" r="22" fill="var(--diagram-accent, #0E7490)" stroke="none" stroke-width="2"/>
   <g transform="translate(509 489)" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M-10 11c-16 0-16-18-3-20 3-14 23-14 26 1 13 2 13 19-1 19z"/></g>
-  <text x="543" y="488" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="223" data-safe-height="140"><tspan x="543" dy="0">Online utility</tspan></text>
-  <text x="489" y="539" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="277" data-safe-height="83"><tspan x="489" dy="0">Review retention, privacy,</tspan><tspan x="489" dy="27">limits</tspan></text>
-  <path d="M947 255H1104L1140 291V505H935V267Q935 255 947 255Z" fill="#FFFFFF" stroke="#0E7490" stroke-width="2" filter="url(#shadow)"/>
-  <path d="M1104 255v36h36" fill="#ECFEFF" stroke="#0E7490" stroke-width="2" stroke-linejoin="round"/>
-  <text x="955" y="315" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="165" data-safe-height="30"><tspan x="955" dy="0">Output</tspan></text>
-  <text x="955" y="357" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="165" data-safe-height="152"><tspan x="955" dy="0">Verify format,</tspan><tspan x="955" dy="26">fidelity, metadata</tspan></text>
+  <text x="543" y="488" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="223" data-safe-height="140"><tspan x="543" dy="0">Online utility</tspan></text>
+  <text x="489" y="539" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="277" data-safe-height="83"><tspan x="489" dy="0">Review retention, privacy,</tspan><tspan x="489" dy="27">limits</tspan></text>
+  <path d="M947 255H1104L1140 291V505H935V267Q935 255 947 255Z" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent, #0E7490)" stroke-width="2" filter="url(#shadow)"/>
+  <path d="M1104 255v36h36" fill="var(--diagram-surface-strong, #ECFEFF)" stroke="var(--diagram-accent, #0E7490)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="955" y="315" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="165" data-safe-height="30"><tspan x="955" dy="0">Output</tspan></text>
+  <text x="955" y="357" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="165" data-safe-height="152"><tspan x="955" dy="0">Verify format,</tspan><tspan x="955" dy="26">fidelity, metadata</tspan></text>
   <!-- Input can be processed locally -->
-  <path d="M305 325H385V275H465" fill="none" stroke="#0E7490" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M305 325H373Q385 325 385 313V287Q385 275 397 275H465" fill="none" stroke="var(--diagram-accent, #0E7490)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
   <!-- Reviewed input can be processed online -->
-  <path d="M305 430H385V530H465" fill="none" stroke="#0E7490" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M305 430H373Q385 430 385 442V518Q385 530 397 530H465" fill="none" stroke="var(--diagram-accent, #0E7490)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
   <!-- Local processing output is verified -->
-  <path d="M790 275H860V325H935" fill="none" stroke="#0E7490" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M790 275H848Q860 275 860 287V313Q860 325 872 325H935" fill="none" stroke="var(--diagram-accent, #0E7490)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
   <!-- Online processing output is verified -->
-  <path d="M790 530H860V430H935" fill="none" stroke="#0E7490" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <path d="M60 630H1140" fill="none" stroke="#D8E2EC" stroke-width="1" stroke-linejoin="round"/>
-  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Choose one suitable path for the task; inspect unintended changes before using the output.</tspan></text>
+  <path d="M790 530H848Q860 530 860 518V442Q860 430 872 430H935" fill="none" stroke="var(--diagram-accent, #0E7490)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M60 630H1140" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1" stroke-linejoin="round"/>
+  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Choose one suitable path for the task; inspect unintended changes before using the output.</tspan></text>
 </svg>

@@ -2,46 +2,135 @@
   <title id="title">Turn a Project Idea into an MVP</title>
   <desc id="desc">A broad idea narrows to a concrete user problem. A highlighted vertical slice connects interface, behavior, and storage for one workflow. Testing that slice establishes a usable MVP before additional features or complexity are added.</desc>
   <defs>
-    <linearGradient id="surface" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F5F3FF"/></linearGradient>
-    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#7C3AED" flood-opacity=".09"/></filter>
-    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="#7C3AED"/></marker>
-    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="#64748B"/></marker>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #F5F3FF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F5F3FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #7C3AED;
+        --diagram-accent-surface: #F5F3FF;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-bg-start: #152232;
+          --diagram-bg-end: #231a40;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #322359;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-accent: #C084FC;
+          --diagram-accent-surface: #322359;
+          --diagram-code-bg: #0B131E;
+          --diagram-code-border: #2D3F56;
+          --diagram-code-header: #152232;
+          --diagram-code-header-text: #94A3B8;
+          --diagram-code-text: #A7F3D0;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .25;
+          --diagram-arrow-muted: #94A3B8;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-bg-start: #152232;
+        --diagram-bg-end: #231a40;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #322359;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-accent: #C084FC;
+        --diagram-accent-surface: #322359;
+        --diagram-code-bg: #0B131E;
+        --diagram-code-border: #2D3F56;
+        --diagram-code-header: #152232;
+        --diagram-code-header-text: #94A3B8;
+        --diagram-code-text: #A7F3D0;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .25;
+        --diagram-arrow-muted: #94A3B8;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #F5F3FF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F5F3FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #7C3AED;
+        --diagram-accent-surface: #F5F3FF;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+      }
+    </style>
+    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/></filter>
+    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #7C3AED)"/></marker>
+    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-arrow-muted, #64748B)"/></marker>
   </defs>
-  <rect width="1200" height="720" rx="24" fill="url(#surface)"/>
-  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="#7C3AED" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">IDEAS / TURN A PROJECT IDEA INTO AN MVP</tspan></text>
-  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="#0F172A" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">Turn a Project Idea into an MVP</tspan></text>
-  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">An MVP is one complete user outcome across the application.</tspan></text>
-  <path d="M72 220H284L320 256V560H60V232Q60 220 72 220Z" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2" filter="url(#shadow)"/>
-  <path d="M284 220v36h36" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2" stroke-linejoin="round"/>
-  <text x="80" y="280" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="220" data-safe-height="30"><tspan x="80" dy="0">Project idea</tspan></text>
-  <text x="80" y="322" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="220" data-safe-height="242"><tspan x="80" dy="0">Choose domain, users,</tspan><tspan x="80" dy="26">framework, or platform</tspan></text>
+  <rect width="1200" height="720" rx="24" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent, #7C3AED)" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">IDEAS / TURN A PROJECT IDEA INTO AN MVP</tspan></text>
+  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">Turn a Project Idea into an MVP</tspan></text>
+  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">An MVP is one complete user outcome across the application.</tspan></text>
+  <path d="M72 220H284L320 256V560H60V232Q60 220 72 220Z" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent, #7C3AED)" stroke-width="2" filter="url(#shadow)"/>
+  <path d="M284 220v36h36" fill="var(--diagram-surface-strong, #F5F3FF)" stroke="var(--diagram-accent, #7C3AED)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="80" y="280" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="220" data-safe-height="30"><tspan x="80" dy="0">Project idea</tspan></text>
+  <text x="80" y="322" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="220" data-safe-height="242"><tspan x="80" dy="0">Choose domain, users,</tspan><tspan x="80" dy="26">framework, or platform</tspan></text>
   <!-- Idea is narrowed to one complete user outcome -->
-  <path d="M320 355H405" fill="none" stroke="#7C3AED" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <rect x="405" y="195" width="735" height="420" rx="24" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5"/>
-  <text x="430" y="237" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="24" font-weight="700" fill="#7C3AED" text-anchor="start" data-safe-width="680" data-safe-height="31"><tspan x="430" dy="0">ONE USER WORKFLOW</tspan></text>
-  <rect x="445" y="290" width="270" height="120" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
-  <path d="M 461 291 H 699 A 15 15 0 0 1 714 306 V 329 H 446 V 306 A 15 15 0 0 1 461 291 Z" fill="#F5F3FF" stroke="none" stroke-width="1.5"/>
-  <circle cx="463" cy="309" r="4" fill="#7C3AED" stroke="none" stroke-width="2"/>
-  <circle cx="478" cy="309" r="4" fill="#7C3AED" stroke="none" stroke-width="2"/>
-  <circle cx="493" cy="309" r="4" fill="#7C3AED" stroke="none" stroke-width="2"/>
-  <text x="517" y="316" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="180" data-safe-height="28"><tspan x="517" dy="0">Interface</tspan></text>
-  <text x="467" y="369" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="226" data-safe-height="53"><tspan x="467" dy="0">Input + feedback</tspan></text>
-  <rect x="445" y="470" width="270" height="125" rx="16" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="1.5" filter="url(#shadow)"/>
-  <rect x="467" y="490" width="226" height="24" rx="5" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5"/>
-  <circle cx="677" cy="502" r="3" fill="#7C3AED" stroke="none" stroke-width="2"/>
-  <path d="M477 502h172" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linejoin="round"/>
-  <rect x="467" y="520" width="226" height="24" rx="5" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5"/>
-  <circle cx="677" cy="532" r="3" fill="#7C3AED" stroke="none" stroke-width="2"/>
-  <path d="M477 532h172" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linejoin="round"/>
-  <text x="467" y="569" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="start" data-safe-width="226" data-safe-height="30"><tspan x="467" dy="0">Behavior</tspan></text>
-  <path d="M840 381v143c0 35 260 35 260 0V381Z" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2" filter="url(#shadow)"/>
-  <ellipse cx="970.0" cy="381" rx="130.0" ry="26" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2"/>
-  <text x="970.0" y="433" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="#172033" text-anchor="middle" data-safe-width="220" data-safe-height="30"><tspan x="970.0" dy="0">Data</tspan></text>
-  <text x="970.0" y="469" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="middle" data-safe-width="220" data-safe-height="93"><tspan x="970.0" dy="0">Persist the outcome</tspan></text>
+  <path d="M320 355H405" fill="none" stroke="var(--diagram-accent, #7C3AED)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <rect x="405" y="195" width="735" height="420" rx="24" fill="var(--diagram-surface-strong, #F5F3FF)" stroke="var(--diagram-accent, #7C3AED)" stroke-width="1.5"/>
+  <text x="430" y="237" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="24" font-weight="700" fill="var(--diagram-accent, #7C3AED)" text-anchor="start" data-safe-width="680" data-safe-height="31"><tspan x="430" dy="0">ONE USER WORKFLOW</tspan></text>
+  <rect x="445" y="290" width="270" height="120" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
+  <path d="M 461 291 H 699 A 15 15 0 0 1 714 306 V 329 H 446 V 306 A 15 15 0 0 1 461 291 Z" fill="var(--diagram-surface-strong, #F5F3FF)" stroke="none" stroke-width="1.5"/>
+  <circle cx="463" cy="309" r="4" fill="var(--diagram-accent, #7C3AED)" stroke="none" stroke-width="2"/>
+  <circle cx="478" cy="309" r="4" fill="var(--diagram-accent, #7C3AED)" stroke="none" stroke-width="2"/>
+  <circle cx="493" cy="309" r="4" fill="var(--diagram-accent, #7C3AED)" stroke="none" stroke-width="2"/>
+  <text x="517" y="316" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="180" data-safe-height="28"><tspan x="517" dy="0">Interface</tspan></text>
+  <text x="467" y="369" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="226" data-safe-height="53"><tspan x="467" dy="0">Input + feedback</tspan></text>
+  <rect x="445" y="470" width="270" height="125" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="467" y="490" width="226" height="24" rx="5" fill="var(--diagram-surface-strong, #F5F3FF)" stroke="var(--diagram-accent, #7C3AED)" stroke-width="1.5"/>
+  <circle cx="677" cy="502" r="3" fill="var(--diagram-accent, #7C3AED)" stroke="none" stroke-width="2"/>
+  <path d="M477 502h172" fill="none" stroke="var(--diagram-accent, #7C3AED)" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="467" y="520" width="226" height="24" rx="5" fill="var(--diagram-surface-strong, #F5F3FF)" stroke="var(--diagram-accent, #7C3AED)" stroke-width="1.5"/>
+  <circle cx="677" cy="532" r="3" fill="var(--diagram-accent, #7C3AED)" stroke="none" stroke-width="2"/>
+  <path d="M477 532h172" fill="none" stroke="var(--diagram-accent, #7C3AED)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="467" y="569" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="226" data-safe-height="30"><tspan x="467" dy="0">Behavior</tspan></text>
+  <path d="M840 381v143c0 35 260 35 260 0V381Z" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent, #7C3AED)" stroke-width="2" filter="url(#shadow)"/>
+  <ellipse cx="970.0" cy="381" rx="130.0" ry="26" fill="var(--diagram-surface-strong, #F5F3FF)" stroke="var(--diagram-accent, #7C3AED)" stroke-width="2"/>
+  <text x="970.0" y="455" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="middle" data-safe-width="220" data-safe-height="30"><tspan x="970.0" dy="0">Data</tspan></text>
+  <text x="970.0" y="491" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="middle" data-safe-width="220" data-safe-height="93"><tspan x="970.0" dy="0">Persist the outcome</tspan></text>
   <!-- Interface triggers application behavior -->
-  <path d="M580 410V470" fill="none" stroke="#7C3AED" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M580 410V470" fill="none" stroke="var(--diagram-accent, #7C3AED)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
   <!-- Behavior stores or reads workflow data -->
-  <path d="M715 535H778V450H840" fill="none" stroke="#7C3AED" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <path d="M60 630H1140" fill="none" stroke="#D8E2EC" stroke-width="1" stroke-linejoin="round"/>
-  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="#526176" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Build and test the complete slice first; extend only after the core outcome works.</tspan></text>
+  <path d="M715 535H766Q778 535 778 523V462Q778 450 790 450H840" fill="none" stroke="var(--diagram-accent, #7C3AED)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M60 630H1140" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1" stroke-linejoin="round"/>
+  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Build and test the complete slice first; extend only after the core outcome works.</tspan></text>
 </svg>
