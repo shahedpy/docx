@@ -1,0 +1,352 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Virtualization Types and Workload Abstraction</title>
+  <desc id="desc">Comparison of Type 1 bare-metal hypervisors, Type 2 hosted hypervisors, and operating system containerization. Bare-metal hypervisors run directly on hardware with hardware-assisted virtualization extensions, hosted hypervisors run inside a conventional host operating system, and containers share the underlying host Linux kernel.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #EEF2FF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EEF2FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #0284C7;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+
+        --col1-header-bg: #0284C7;
+        --col1-header-text: #FFFFFF;
+        --col2-header-bg: #4338CA;
+        --col2-header-text: #FFFFFF;
+        --col3-header-bg: #059669;
+        --col3-header-text: #FFFFFF;
+
+        --layer-app-bg: #D1FAE5;
+        --layer-app-text: #065F46;
+        --layer-guest-bg: #DBEAFE;
+        --layer-guest-text: #1E40AF;
+        --layer-hyp-bg: #E0E7FF;
+        --layer-hyp-text: #3730A3;
+        --layer-host-bg: #FEF3C7;
+        --layer-host-text: #92400E;
+        --layer-hw-bg: #F1F5F9;
+        --layer-hw-text: #1E293B;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-bg-start: #152232;
+          --diagram-bg-end: #1c2142;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #272e59;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-accent: #38BDF8;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .25;
+
+          --col1-header-bg: #0369A1;
+          --col1-header-text: #F0F9FF;
+          --col2-header-bg: #3730A3;
+          --col2-header-text: #EEF2FF;
+          --col3-header-bg: #065F46;
+          --col3-header-text: #ECFDF5;
+
+          --layer-app-bg: #064E3B;
+          --layer-app-text: #A7F3D0;
+          --layer-guest-bg: #1E3A8A;
+          --layer-guest-text: #BFDBFE;
+          --layer-hyp-bg: #312E81;
+          --layer-hyp-text: #C7D2FE;
+          --layer-host-bg: #451A03;
+          --layer-host-text: #FDE68A;
+          --layer-hw-bg: #334155;
+          --layer-hw-text: #F8FAFC;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-bg-start: #152232;
+        --diagram-bg-end: #1c2142;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #272e59;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-accent: #38BDF8;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .25;
+
+          --col1-header-bg: #0369A1;
+          --col1-header-text: #F0F9FF;
+          --col2-header-bg: #3730A3;
+          --col2-header-text: #EEF2FF;
+          --col3-header-bg: #065F46;
+          --col3-header-text: #ECFDF5;
+
+        --layer-app-bg: #064E3B;
+        --layer-app-text: #A7F3D0;
+        --layer-guest-bg: #1E3A8A;
+        --layer-guest-text: #BFDBFE;
+        --layer-hyp-bg: #312E81;
+        --layer-hyp-text: #C7D2FE;
+        --layer-host-bg: #451A03;
+        --layer-host-text: #FDE68A;
+        --layer-hw-bg: #334155;
+        --layer-hw-text: #F8FAFC;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #EEF2FF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EEF2FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #0284C7;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+
+        --col1-header-bg: #0284C7;
+        --col1-header-text: #FFFFFF;
+        --col2-header-bg: #4338CA;
+        --col2-header-text: #FFFFFF;
+        --col3-header-bg: #059669;
+        --col3-header-text: #FFFFFF;
+
+        --layer-app-bg: #D1FAE5;
+        --layer-app-text: #065F46;
+        --layer-guest-bg: #DBEAFE;
+        --layer-guest-text: #1E40AF;
+        --layer-hyp-bg: #E0E7FF;
+        --layer-hyp-text: #3730A3;
+        --layer-host-bg: #FEF3C7;
+        --layer-host-text: #92400E;
+        --layer-hw-bg: #F1F5F9;
+        --layer-hw-text: #1E293B;
+      }
+    </style>
+    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="720" rx="20" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+
+  <text x="50" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent, #0284C7)" text-anchor="start">
+    <tspan x="50" dy="0">VIRTUALIZATION FUNDAMENTALS / COMPARATIVE EXECUTION MODELS</tspan>
+  </text>
+  <text x="50" y="78" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="30" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start">
+    <tspan x="50" dy="0">Type 1 Hypervisor vs. Type 2 Hypervisor vs. Containers</tspan>
+  </text>
+  <text x="50" y="112" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start">
+    <tspan x="50" dy="0">Comparing software abstraction layers, hardware access pathways, and performance characteristics.</tspan>
+  </text>
+
+  <!-- Column 1: Type 1 Hypervisor (Bare-Metal) -->
+  <!-- 1. Outer Card Background Fill -->
+  <rect x="50" y="145" width="345" height="535" rx="14" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow)"/>
+  <!-- 2. Header Fill with square bottom corners -->
+  <path d="M 50 159 A 14 14 0 0 1 64 145 H 381 A 14 14 0 0 1 395 159 V 195 H 50 Z" fill="var(--col1-header-bg, #0284C7)"/>
+  <line x1="50" y1="195" x2="395" y2="195" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="70" y="176" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="17" font-weight="700" fill="var(--col1-header-text, #FFFFFF)">
+    <tspan x="70" dy="0">Type 1: Bare-Metal (KVM / PVE)</tspan>
+  </text>
+
+  <!-- Layers in Type 1 -->
+  <!-- Apps -->
+  <rect x="75" y="210" width="140" height="55" rx="8" fill="var(--layer-app-bg, #D1FAE5)"/>
+  <text x="145" y="243" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="700" fill="var(--layer-app-text, #065F46)" text-anchor="middle">
+    <tspan x="145" dy="0">App A / DB</tspan>
+  </text>
+
+  <rect x="230" y="210" width="140" height="55" rx="8" fill="var(--layer-app-bg, #D1FAE5)"/>
+  <text x="300" y="243" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="700" fill="var(--layer-app-text, #065F46)" text-anchor="middle">
+    <tspan x="300" dy="0">App B / Web</tspan>
+  </text>
+
+  <!-- Guest OS -->
+  <rect x="75" y="275" width="140" height="60" rx="8" fill="var(--layer-guest-bg, #DBEAFE)"/>
+  <text x="145" y="303" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="700" fill="var(--layer-guest-text, #1E40AF)" text-anchor="middle">
+    <tspan x="145" dy="0">Guest OS</tspan>
+  </text>
+  <text x="145" y="322" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="500" fill="var(--layer-guest-text, #1E40AF)" text-anchor="middle">
+    <tspan x="145" dy="0">Linux (Virtual HW)</tspan>
+  </text>
+
+  <rect x="230" y="275" width="140" height="60" rx="8" fill="var(--layer-guest-bg, #DBEAFE)"/>
+  <text x="300" y="303" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="700" fill="var(--layer-guest-text, #1E40AF)" text-anchor="middle">
+    <tspan x="300" dy="0">Guest OS</tspan>
+  </text>
+  <text x="300" y="322" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="500" fill="var(--layer-guest-text, #1E40AF)" text-anchor="middle">
+    <tspan x="300" dy="0">Windows (VirtIO)</tspan>
+  </text>
+
+  <!-- Hypervisor layer -->
+  <rect x="75" y="348" width="295" height="68" rx="8" fill="var(--layer-hyp-bg, #E0E7FF)"/>
+  <text x="222" y="375" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="15" font-weight="700" fill="var(--layer-hyp-text, #3730A3)" text-anchor="middle">
+    <tspan x="222" dy="0">Type 1 Hypervisor / KVM</tspan>
+  </text>
+  <text x="222" y="398" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="500" fill="var(--layer-hyp-text, #3730A3)" text-anchor="middle">
+    <tspan x="222" dy="0">Proxmox VE (Kernel-based VM)</tspan>
+  </text>
+
+  <!-- Hardware -->
+  <rect x="75" y="428" width="295" height="62" rx="8" fill="var(--layer-hw-bg, #F1F5F9)"/>
+  <text x="222" y="455" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="700" fill="var(--layer-hw-text, #1E293B)" text-anchor="middle">
+    <tspan x="222" dy="0">Bare-Metal Hardware</tspan>
+  </text>
+  <text x="222" y="475" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="middle">
+    <tspan x="222" dy="0">CPU (VT-x/AMD-V), Memory, Storage, NICs</tspan>
+  </text>
+
+  <!-- Type 1 Attributes -->
+  <text x="75" y="522" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title, #0F172A)">Key Attributes:</text>
+  <text x="75" y="546" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted, #526176)">
+    <tspan x="75" dy="0">• Direct ring-0 hardware virtualization execution</tspan>
+    <tspan x="75" dy="18">• Lowest overhead and near-native CPU/IO speed</tspan>
+    <tspan x="75" dy="18">• Full hardware isolation between virtual guests</tspan>
+    <tspan x="75" dy="18">• Production standard for enterprise datacenters</tspan>
+  </text>
+  <!-- 3. Outer Card Border Brought to Front -->
+  <rect x="50" y="145" width="345" height="535" rx="14" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1.5"/>
+
+
+  <!-- Column 2: Type 2 Hypervisor (Hosted) -->
+  <!-- 1. Outer Card Background Fill -->
+  <rect x="425" y="145" width="345" height="535" rx="14" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow)"/>
+  <!-- 2. Header Fill with square bottom corners -->
+  <path d="M 425 159 A 14 14 0 0 1 439 145 H 756 A 14 14 0 0 1 770 159 V 195 H 425 Z" fill="var(--col2-header-bg, #4338CA)"/>
+  <line x1="425" y1="195" x2="770" y2="195" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="445" y="176" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="17" font-weight="700" fill="var(--col2-header-text, #FFFFFF)">
+    <tspan x="445" dy="0">Type 2: Hosted Hypervisors</tspan>
+  </text>
+
+  <!-- Layers in Type 2 -->
+  <rect x="450" y="210" width="140" height="55" rx="8" fill="var(--layer-app-bg, #D1FAE5)"/>
+  <text x="520" y="243" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="700" fill="var(--layer-app-text, #065F46)" text-anchor="middle">
+    <tspan x="520" dy="0">App A</tspan>
+  </text>
+
+  <rect x="605" y="210" width="140" height="55" rx="8" fill="var(--layer-app-bg, #D1FAE5)"/>
+  <text x="675" y="243" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="700" fill="var(--layer-app-text, #065F46)" text-anchor="middle">
+    <tspan x="675" dy="0">App B</tspan>
+  </text>
+
+  <rect x="450" y="275" width="140" height="50" rx="8" fill="var(--layer-guest-bg, #DBEAFE)"/>
+  <text x="520" y="306" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--layer-guest-text, #1E40AF)" text-anchor="middle">
+    <tspan x="520" dy="0">Guest OS 1</tspan>
+  </text>
+
+  <rect x="605" y="275" width="140" height="50" rx="8" fill="var(--layer-guest-bg, #DBEAFE)"/>
+  <text x="675" y="306" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--layer-guest-text, #1E40AF)" text-anchor="middle">
+    <tspan x="675" dy="0">Guest OS 2</tspan>
+  </text>
+
+  <!-- Hypervisor App (2 lines clean containment) -->
+  <rect x="450" y="335" width="295" height="48" rx="8" fill="var(--layer-hyp-bg, #E0E7FF)"/>
+  <text x="597" y="355" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--layer-hyp-text, #3730A3)" text-anchor="middle">
+    <tspan x="597" dy="0">Hosted Hypervisor Application</tspan>
+  </text>
+  <text x="597" y="373" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="500" fill="var(--layer-hyp-text, #3730A3)" text-anchor="middle">
+    <tspan x="597" dy="0">VirtualBox, VMware Workstation</tspan>
+  </text>
+
+  <!-- Host OS (2 lines clean containment) -->
+  <rect x="450" y="391" width="295" height="48" rx="8" fill="var(--layer-host-bg, #FEF3C7)"/>
+  <text x="597" y="411" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--layer-host-text, #92400E)" text-anchor="middle">
+    <tspan x="597" dy="0">Host Operating System</tspan>
+  </text>
+  <text x="597" y="429" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="500" fill="var(--layer-host-text, #92400E)" text-anchor="middle">
+    <tspan x="597" dy="0">Windows, macOS, or Linux Desktop</tspan>
+  </text>
+
+  <!-- Hardware -->
+  <rect x="450" y="447" width="295" height="46" rx="8" fill="var(--layer-hw-bg, #F1F5F9)"/>
+  <text x="597" y="475" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="700" fill="var(--layer-hw-text, #1E293B)" text-anchor="middle">
+    <tspan x="597" dy="0">Workstation / Client Hardware</tspan>
+  </text>
+
+  <!-- Type 2 Attributes -->
+  <text x="450" y="522" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title, #0F172A)">Key Attributes:</text>
+  <text x="450" y="546" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted, #526176)">
+    <tspan x="450" dy="0">• Hypervisor runs as application on top of desktop OS</tspan>
+    <tspan x="450" dy="18">• Traps and emulates I/O through host OS drivers</tspan>
+    <tspan x="450" dy="18">• Noticeable latency and memory overhead</tspan>
+    <tspan x="450" dy="18">• Ideal for desktop dev/testing; unsuitable for servers</tspan>
+  </text>
+  <!-- 3. Outer Card Border Brought to Front -->
+  <rect x="425" y="145" width="345" height="535" rx="14" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1.5"/>
+
+
+  <!-- Column 3: OS Containerization (LXC / Docker) -->
+  <!-- 1. Outer Card Background Fill -->
+  <rect x="800" y="145" width="350" height="535" rx="14" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow)"/>
+  <!-- 2. Header Fill with square bottom corners -->
+  <path d="M 800 159 A 14 14 0 0 1 814 145 H 1136 A 14 14 0 0 1 1150 159 V 195 H 800 Z" fill="var(--col3-header-bg, #059669)"/>
+  <line x1="800" y1="195" x2="1150" y2="195" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="820" y="176" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="17" font-weight="700" fill="var(--col3-header-text, #FFFFFF)">
+    <tspan x="820" dy="0">OS Containers (LXC / CTs)</tspan>
+  </text>
+
+  <!-- Layers in Containers -->
+  <rect x="825" y="210" width="140" height="85" rx="8" fill="var(--layer-app-bg, #D1FAE5)"/>
+  <text x="895" y="243" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="700" fill="var(--layer-app-text, #065F46)" text-anchor="middle">
+    <tspan x="895" dy="0">LXC 100</tspan>
+  </text>
+  <text x="895" y="265" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="500" fill="var(--layer-app-text, #065F46)" text-anchor="middle">
+    <tspan x="895" dy="0">App + Rootfs</tspan>
+    <tspan x="895" dy="14">No Guest Kernel</tspan>
+  </text>
+
+  <rect x="985" y="210" width="140" height="85" rx="8" fill="var(--layer-app-bg, #D1FAE5)"/>
+  <text x="1055" y="243" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="700" fill="var(--layer-app-text, #065F46)" text-anchor="middle">
+    <tspan x="1055" dy="0">LXC 101</tspan>
+  </text>
+  <text x="1055" y="265" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="500" fill="var(--layer-app-text, #065F46)" text-anchor="middle">
+    <tspan x="1055" dy="0">App + Rootfs</tspan>
+    <tspan x="1055" dy="14">No Guest Kernel</tspan>
+  </text>
+
+  <!-- Host Kernel & Namespaces -->
+  <rect x="825" y="308" width="300" height="105" rx="8" fill="var(--layer-hyp-bg, #E0E7FF)"/>
+  <text x="975" y="336" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="15" font-weight="700" fill="var(--layer-hyp-text, #3730A3)" text-anchor="middle">
+    <tspan x="975" dy="0">Shared Host Linux Kernel</tspan>
+  </text>
+  <text x="975" y="360" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="500" fill="var(--layer-hyp-text, #3730A3)" text-anchor="middle">
+    <tspan x="975" dy="0">cgroups (Limits) + Namespaces (Isolation)</tspan>
+  </text>
+  <text x="975" y="384" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="400" fill="var(--layer-hyp-text, #3730A3)" text-anchor="middle">
+    <tspan x="975" dy="0">PID, NET, MNT, IPC, UTS, USER</tspan>
+  </text>
+
+  <!-- Hardware -->
+  <rect x="825" y="428" width="300" height="62" rx="8" fill="var(--layer-hw-bg, #F1F5F9)"/>
+  <text x="975" y="455" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="700" fill="var(--layer-hw-text, #1E293B)" text-anchor="middle">
+    <tspan x="975" dy="0">Bare-Metal Hardware</tspan>
+  </text>
+  <text x="975" y="475" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="middle">
+    <tspan x="975" dy="0">Same physical host server hardware</tspan>
+  </text>
+
+  <!-- Container Attributes -->
+  <text x="825" y="522" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title, #0F172A)">Key Attributes:</text>
+  <text x="825" y="546" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted, #526176)">
+    <tspan x="825" dy="0">• Zero hardware emulation; runs on native host kernel</tspan>
+    <tspan x="825" dy="18">• Sub-second boot times and minimal RAM usage</tspan>
+    <tspan x="825" dy="18">• Shared kernel means all containers must be Linux</tspan>
+    <tspan x="825" dy="18">• Weaker security isolation boundary than full VMs</tspan>
+  </text>
+  <!-- 3. Outer Card Border Brought to Front -->
+  <rect x="800" y="145" width="350" height="535" rx="14" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1.5"/>
+</svg>

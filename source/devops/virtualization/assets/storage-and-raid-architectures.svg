@@ -1,0 +1,266 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Virtualization Storage and RAID Architectures</title>
+  <desc id="desc">Comparison of hardware RAID with battery-backed write cache versus software ZFS with copy-on-write storage pools, highlighting block storage mechanisms including LVM-Thin, Ceph, and network-attached storage.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #EEF2FF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EEF2FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #059669;
+        --diagram-accent-surface: #ECFDF5;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+        --diagram-hw-raid: #EFF6FF;
+        --diagram-hw-raid-border: #3B82F6;
+        --diagram-hw-raid-text: #1D4ED8;
+        --diagram-zfs: #ECFDF5;
+        --diagram-zfs-border: #10B981;
+        --diagram-zfs-text: #047857;
+        --diagram-zfs-box-surface: #ECFDF5;
+        --diagram-zfs-box-border: #10B981;
+        --diagram-zfs-box-title: #065F46;
+        --diagram-zfs-box-text: #047857;
+        --diagram-disk-tag: #059669;
+        --diagram-warn-surface: #FEF3C7;
+        --diagram-warn-border: #F59E0B;
+        --diagram-warn-title: #92400E;
+        --diagram-warn-text: #78350F;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-bg-start: #152232;
+          --diagram-bg-end: #1c2142;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #272e59;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-accent: #34D399;
+          --diagram-accent-surface: #064E3B;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .25;
+          --diagram-arrow-muted: #94A3B8;
+          --diagram-hw-raid: #1E3A8A;
+          --diagram-hw-raid-border: #60A5FA;
+          --diagram-hw-raid-text: #BFDBFE;
+          --diagram-zfs: #064E3B;
+          --diagram-zfs-border: #34D399;
+          --diagram-zfs-text: #A7F3D0;
+          --diagram-zfs-box-surface: #064E3B;
+          --diagram-zfs-box-border: #34D399;
+          --diagram-zfs-box-title: #A7F3D0;
+          --diagram-zfs-box-text: #6EE7B7;
+          --diagram-disk-tag: #34D399;
+          --diagram-warn-surface: #36210A;
+          --diagram-warn-border: #D97706;
+          --diagram-warn-title: #FDE68A;
+          --diagram-warn-text: #FCD34D;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-bg-start: #152232;
+        --diagram-bg-end: #1c2142;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #272e59;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-accent: #34D399;
+        --diagram-accent-surface: #064E3B;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .25;
+        --diagram-arrow-muted: #94A3B8;
+        --diagram-hw-raid: #1E3A8A;
+        --diagram-hw-raid-border: #60A5FA;
+        --diagram-hw-raid-text: #BFDBFE;
+        --diagram-zfs: #064E3B;
+        --diagram-zfs-border: #34D399;
+        --diagram-zfs-text: #A7F3D0;
+        --diagram-zfs-box-surface: #064E3B;
+        --diagram-zfs-box-border: #34D399;
+        --diagram-zfs-box-title: #A7F3D0;
+        --diagram-zfs-box-text: #6EE7B7;
+        --diagram-disk-tag: #34D399;
+        --diagram-warn-surface: #36210A;
+        --diagram-warn-border: #D97706;
+        --diagram-warn-title: #FDE68A;
+        --diagram-warn-text: #FCD34D;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #EEF2FF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EEF2FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #059669;
+        --diagram-accent-surface: #ECFDF5;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+        --diagram-hw-raid: #EFF6FF;
+        --diagram-hw-raid-border: #3B82F6;
+        --diagram-hw-raid-text: #1D4ED8;
+        --diagram-zfs: #ECFDF5;
+        --diagram-zfs-border: #10B981;
+        --diagram-zfs-text: #047857;
+        --diagram-zfs-box-surface: #ECFDF5;
+        --diagram-zfs-box-border: #10B981;
+        --diagram-zfs-box-title: #065F46;
+        --diagram-zfs-box-text: #047857;
+        --diagram-disk-tag: #059669;
+        --diagram-warn-surface: #FEF3C7;
+        --diagram-warn-border: #F59E0B;
+        --diagram-warn-title: #92400E;
+        --diagram-warn-text: #78350F;
+      }
+    </style>
+    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="720" rx="20" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+
+  <text x="50" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent, #059669)" text-anchor="start">
+    <tspan x="50" dy="0">STORAGE ARCHITECTURE / HARDWARE RAID VS. ZFS</tspan>
+  </text>
+  <text x="50" y="78" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="30" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start">
+    <tspan x="50" dy="0">Storage Architectures: Hardware RAID vs. ZFS vs. Shared Storage</tspan>
+  </text>
+  <text x="50" y="112" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start">
+    <tspan x="50" dy="0">Examining controller caching, checksum integrity, and thin-provisioned storage pools in Proxmox VE.</tspan>
+  </text>
+
+  <!-- Left: Hardware RAID Model -->
+  <!-- 1. Outer Card Background Fill -->
+  <rect x="50" y="145" width="530" height="535" rx="14" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow)"/>
+  <!-- 2. Header Fill with square bottom corners -->
+  <path d="M 50 159 A 14 14 0 0 1 64 145 H 566 A 14 14 0 0 1 580 159 V 195 H 50 Z" fill="var(--diagram-hw-raid, #EFF6FF)"/>
+  <line x1="50" y1="195" x2="580" y2="195" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="75" y="176" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-hw-raid-text, #1D4ED8)">
+    <tspan x="75" dy="0">Hardware RAID (PERC H710 / MegaRAID)</tspan>
+  </text>
+
+  <!-- Inner components -->
+  <rect x="75" y="215" width="480" height="65" rx="8" fill="var(--diagram-surface-strong, #EEF2FF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="95" y="242" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="15" font-weight="700" fill="var(--diagram-title, #0F172A)">
+    <tspan x="95" dy="0">Proxmox OS / LVM / LVM-Thin</tspan>
+  </text>
+  <text x="95" y="263" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted, #526176)">
+    <tspan x="95" dy="0">OS sees single virtual block device (e.g., /dev/sda). No direct physical drive access.</tspan>
+  </text>
+
+  <rect x="75" y="295" width="480" height="90" rx="8" fill="var(--diagram-warn-surface, #FEF3C7)" stroke="var(--diagram-warn-border, #F59E0B)" stroke-width="1"/>
+  <text x="95" y="322" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="15" font-weight="700" fill="var(--diagram-warn-title, #92400E)">
+    <tspan x="95" dy="0">Hardware RAID Controller with NVRAM &amp; BBU</tspan>
+  </text>
+  <text x="95" y="345" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="500" fill="var(--diagram-warn-text, #78350F)">
+    <tspan x="95" dy="0">• On-card processor calculates parity (RAID 5 / 6 / 10)</tspan>
+    <tspan x="95" dy="18">• 512MB–2GB Write-Back DRAM cache backed by battery or supercapacitor</tspan>
+  </text>
+
+  <!-- Physical disks representation -->
+  <rect x="75" y="400" width="110" height="70" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="130" y="432" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle">Disk 1</text>
+  <text x="130" y="452" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="middle">SAS / SATA</text>
+
+  <rect x="195" y="400" width="110" height="70" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="250" y="432" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle">Disk 2</text>
+  <text x="250" y="452" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="middle">SAS / SATA</text>
+
+  <rect x="315" y="400" width="110" height="70" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="370" y="432" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle">Disk 3</text>
+  <text x="370" y="452" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="middle">SAS / SATA</text>
+
+  <rect x="435" y="400" width="120" height="70" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="495" y="432" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle">Disk 4</text>
+  <text x="495" y="452" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="middle">SAS / SATA</text>
+
+  <!-- Hardware RAID summary -->
+  <text x="75" y="500" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title, #0F172A)">Operational Trade-offs:</text>
+  <text x="75" y="523" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted, #526176)">
+    <tspan x="75" dy="0">• Zero host CPU overhead for RAID parity calculations</tspan>
+    <tspan x="75" dy="18">• Excellent write throughput when BBU is healthy</tspan>
+    <tspan x="75" dy="18">• WARNING: Dead BBU drops controller to slow Write-Through mode</tspan>
+    <tspan x="75" dy="18">• No silent data corruption detection or end-to-end checksums</tspan>
+    <tspan x="75" dy="18">• Proprietary RAID metadata; requires matching controller on failure</tspan>
+  </text>
+  <!-- 3. Outer Card Border Brought to Front -->
+  <rect x="50" y="145" width="530" height="535" rx="14" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1.5"/>
+
+
+  <!-- Right: Software ZFS Storage Pool Model -->
+  <!-- 1. Outer Card Background Fill -->
+  <rect x="620" y="145" width="530" height="535" rx="14" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow)"/>
+  <!-- 2. Header Fill with square bottom corners -->
+  <path d="M 620 159 A 14 14 0 0 1 634 145 H 1136 A 14 14 0 0 1 1150 159 V 195 H 620 Z" fill="var(--diagram-zfs, #ECFDF5)"/>
+  <line x1="620" y1="195" x2="1150" y2="195" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="645" y="176" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-zfs-text, #047857)">
+    <tspan x="645" dy="0">ZFS on Linux (HBA / IT-Mode Controller)</tspan>
+  </text>
+
+  <!-- Inner components -->
+  <rect x="645" y="215" width="480" height="65" rx="8" fill="var(--diagram-surface-strong, #EEF2FF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="665" y="242" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="15" font-weight="700" fill="var(--diagram-title, #0F172A)">
+    <tspan x="665" dy="0">Proxmox ZFS Subsystem (zpool / zfs)</tspan>
+  </text>
+  <text x="665" y="263" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted, #526176)">
+    <tspan x="665" dy="0">Filesystem + Volume Manager + Software RAID combined with 256-bit checksums.</tspan>
+  </text>
+
+  <rect x="645" y="295" width="480" height="90" rx="8" fill="var(--diagram-zfs-box-surface, #ECFDF5)" stroke="var(--diagram-zfs-box-border, #10B981)" stroke-width="1"/>
+  <text x="665" y="322" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="15" font-weight="700" fill="var(--diagram-zfs-box-title, #065F46)">
+    <tspan x="665" dy="0">ZFS ARC Cache + ZIL / SLOG + vdev Structure</tspan>
+  </text>
+  <text x="665" y="345" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="500" fill="var(--diagram-zfs-box-text, #047857)">
+    <tspan x="665" dy="0">• ARC utilizes host RAM dynamically for ultra-fast read caching</tspan>
+    <tspan x="665" dy="18">• Copy-on-Write (CoW) design guarantees atomic transactions &amp; instant snapshots</tspan>
+  </text>
+
+  <!-- Raw physical drives connected directly to HBA -->
+  <rect x="645" y="400" width="110" height="70" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-zfs-border, #10B981)" stroke-width="1.5"/>
+  <text x="700" y="432" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle">sda</text>
+  <text x="700" y="452" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-disk-tag, #059669)" text-anchor="middle">Raw Disk (SMART)</text>
+
+  <rect x="765" y="400" width="110" height="70" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-zfs-border, #10B981)" stroke-width="1.5"/>
+  <text x="820" y="432" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle">sdb</text>
+  <text x="820" y="452" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-disk-tag, #059669)" text-anchor="middle">Raw Disk (SMART)</text>
+
+  <rect x="885" y="400" width="110" height="70" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-zfs-border, #10B981)" stroke-width="1.5"/>
+  <text x="940" y="432" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle">sdc</text>
+  <text x="940" y="452" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-disk-tag, #059669)" text-anchor="middle">Raw Disk (SMART)</text>
+
+  <rect x="1005" y="400" width="120" height="70" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-zfs-border, #10B981)" stroke-width="1.5"/>
+  <text x="1065" y="432" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle">sdd</text>
+  <text x="1065" y="452" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-disk-tag, #059669)" text-anchor="middle">Raw Disk (SMART)</text>
+
+  <!-- ZFS summary -->
+  <text x="645" y="500" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title, #0F172A)">Operational Trade-offs:</text>
+  <text x="645" y="523" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted, #526176)">
+    <tspan x="645" dy="0">• End-to-end data integrity checks with automatic bit-rot scrubbing</tspan>
+    <tspan x="645" dy="18">• Instant snapshotting and efficient replication via `zfs send/recv`</tspan>
+    <tspan x="645" dy="18">• Requires Host RAM: budget 1GB RAM per 1TB storage (ARC limits configurable)</tspan>
+    <tspan x="645" dy="18">• MUST use HBA / IT-mode controller; NEVER put ZFS on top of Hardware RAID</tspan>
+    <tspan x="645" dy="18">• High sync write amplification without dedicated PLP enterprise SLOG</tspan>
+  </text>
+  <!-- 3. Outer Card Border Brought to Front -->
+  <rect x="620" y="145" width="530" height="535" rx="14" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1.5"/>
+</svg>

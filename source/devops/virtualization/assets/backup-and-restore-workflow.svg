@@ -1,0 +1,259 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 610" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Proxmox VE Backup, Restore, and Disaster Recovery Workflow</title>
+  <desc id="desc">Proxmox VE backup workflow combining VZDump snapshot mode, dirty-bitmap incremental tracking, deduplication and client-side encryption via Proxmox Backup Server, and granular file or full virtual machine restoration.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #EEF2FF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EEF2FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #7C3AED;
+        --diagram-accent-surface: #F5F3FF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+        --diagram-step-header: #7C3AED;
+        --diagram-step-header-text: #FFFFFF;
+        --diagram-step-bg: #F5F3FF;
+        --diagram-pill-bg: #F1F5F9;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-bg-start: #152232;
+          --diagram-bg-end: #1c2142;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #272e59;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-accent: #A78BFA;
+          --diagram-accent-surface: #2E1065;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .25;
+          --diagram-arrow-muted: #94A3B8;
+          --diagram-step-header: #5B21B6;
+          --diagram-step-header-text: #EDE9FE;
+          --diagram-step-bg: #2E1065;
+          --diagram-pill-bg: #273549;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-bg-start: #152232;
+        --diagram-bg-end: #1c2142;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #272e59;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-accent: #A78BFA;
+        --diagram-accent-surface: #2E1065;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .25;
+        --diagram-arrow-muted: #94A3B8;
+        --diagram-step-header: #5B21B6;
+        --diagram-step-header-text: #EDE9FE;
+        --diagram-step-bg: #2E1065;
+        --diagram-pill-bg: #273549;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #EEF2FF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EEF2FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #7C3AED;
+        --diagram-accent-surface: #F5F3FF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+        --diagram-step-header: #7C3AED;
+        --diagram-step-header-text: #FFFFFF;
+        --diagram-step-bg: #F5F3FF;
+        --diagram-pill-bg: #F1F5F9;
+      }
+    </style>
+    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/>
+    </filter>
+    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #7C3AED)"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="610" rx="20" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+
+  <text x="50" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent, #7C3AED)" text-anchor="start">
+    <tspan x="50" dy="0">ADMINISTRATION &amp; RELIABILITY / BACKUP AND RECOVERY</tspan>
+  </text>
+  <text x="50" y="78" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="30" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start">
+    <tspan x="50" dy="0">Proxmox VE Backup, Restore, and Disaster Recovery</tspan>
+  </text>
+  <text x="50" y="112" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start">
+    <tspan x="50" dy="0">Live dirty-bitmap tracking, client-side encryption, chunk deduplication, and granular recovery.</tspan>
+  </text>
+
+  <!-- Step 1: Workload Source State -->
+  <rect x="50" y="145" width="250" height="425" rx="14" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow)"/>
+  <path d="M 50 159 A 14 14 0 0 1 64 145 H 286 A 14 14 0 0 1 300 159 V 195 H 50 Z" fill="var(--diagram-step-header, #7C3AED)"/>
+  <line x1="50" y1="195" x2="300" y2="195" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="70" y="176" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="16" font-weight="700" fill="var(--diagram-step-header-text, #FFFFFF)">
+    <tspan x="70" dy="0">1. Source Workload</tspan>
+  </text>
+
+  <rect x="70" y="215" width="210" height="90" rx="8" fill="var(--diagram-pill-bg, #F1F5F9)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="85" y="242" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-title, #0F172A)">
+    <tspan x="85" dy="0">Running VM or LXC</tspan>
+  </text>
+  <text x="85" y="265" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted, #526176)">
+    <tspan x="85" dy="0">• QEMU Guest Agent</tspan>
+    <tspan x="85" dy="18">• fsfreeze for flush</tspan>
+  </text>
+
+  <rect x="70" y="325" width="210" height="110" rx="8" fill="var(--diagram-step-bg, #F5F3FF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="85" y="352" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-title, #0F172A)">
+    <tspan x="85" dy="0">Dirty-Bitmap Engine</tspan>
+  </text>
+  <text x="85" y="375" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted, #526176)">
+    <tspan x="85" dy="0">• In-memory tracking</tspan>
+    <tspan x="85" dy="18">• Identifies changed blocks</tspan>
+    <tspan x="85" dy="18">• Zero VM disruption</tspan>
+  </text>
+
+  <text x="70" y="475" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title, #0F172A)">Backup Modes:</text>
+  <text x="70" y="500" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted, #526176)">
+    <tspan x="70" dy="0">• Snapshot (Recommended)</tspan>
+    <tspan x="70" dy="18">• Suspend (Pause VM)</tspan>
+    <tspan x="70" dy="18">• Stop (Cold offline copy)</tspan>
+  </text>
+  <rect x="50" y="145" width="250" height="425" rx="14" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1.5"/>
+
+  <!-- Arrow 1 -> 2 -->
+  <path d="M300 358H340" fill="none" stroke="var(--diagram-accent, #7C3AED)" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Step 2: Processing & Pipeline -->
+  <rect x="340" y="145" width="250" height="425" rx="14" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow)"/>
+  <path d="M 340 159 A 14 14 0 0 1 354 145 H 576 A 14 14 0 0 1 590 159 V 195 H 340 Z" fill="var(--diagram-step-header, #7C3AED)"/>
+  <line x1="340" y1="195" x2="590" y2="195" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="360" y="176" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="16" font-weight="700" fill="var(--diagram-step-header-text, #FFFFFF)">
+    <tspan x="360" dy="0">2. Client Processing</tspan>
+  </text>
+
+  <rect x="360" y="215" width="210" height="90" rx="8" fill="var(--diagram-pill-bg, #F1F5F9)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="375" y="242" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-title, #0F172A)">
+    <tspan x="375" dy="0">Fixed Chunking</tspan>
+  </text>
+  <text x="375" y="265" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted, #526176)">
+    <tspan x="375" dy="0">• 4MB block chunks</tspan>
+    <tspan x="375" dy="18">• SHA-256 hash digests</tspan>
+  </text>
+
+  <rect x="360" y="325" width="210" height="110" rx="8" fill="var(--diagram-step-bg, #F5F3FF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="375" y="352" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-title, #0F172A)">
+    <tspan x="375" dy="0">Client Encryption</tspan>
+  </text>
+  <text x="375" y="375" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted, #526176)">
+    <tspan x="375" dy="0">• AES-256-GCM cipher</tspan>
+    <tspan x="375" dy="18">• Encrypted before network</tspan>
+    <tspan x="375" dy="18">• Master key / passphrase</tspan>
+  </text>
+
+  <text x="360" y="475" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title, #0F172A)">Efficiency Gains:</text>
+  <text x="360" y="500" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted, #526176)">
+    <tspan x="360" dy="0">• Only new chunks sent</tspan>
+    <tspan x="360" dy="18">• Zstandard compression</tspan>
+    <tspan x="360" dy="18">• Minimal network usage</tspan>
+  </text>
+  <rect x="340" y="145" width="250" height="425" rx="14" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1.5"/>
+
+  <!-- Arrow 2 -> 3 -->
+  <path d="M590 358H630" fill="none" stroke="var(--diagram-accent, #7C3AED)" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Step 3: Proxmox Backup Server (PBS) Datastore -->
+  <rect x="630" y="145" width="250" height="425" rx="14" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow)"/>
+  <path d="M 630 159 A 14 14 0 0 1 644 145 H 866 A 14 14 0 0 1 880 159 V 195 H 630 Z" fill="var(--diagram-step-header, #7C3AED)"/>
+  <line x1="630" y1="195" x2="880" y2="195" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="650" y="176" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="16" font-weight="700" fill="var(--diagram-step-header-text, #FFFFFF)">
+    <tspan x="650" dy="0">3. Storage &amp; Pruning</tspan>
+  </text>
+
+  <rect x="650" y="215" width="210" height="90" rx="8" fill="var(--diagram-pill-bg, #F1F5F9)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="665" y="242" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-title, #0F172A)">
+    <tspan x="665" dy="0">Global Deduplication</tspan>
+  </text>
+  <text x="665" y="265" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted, #526176)">
+    <tspan x="665" dy="0">• Across all VMs &amp; hosts</tspan>
+    <tspan x="665" dy="18">• Huge storage savings</tspan>
+  </text>
+
+  <rect x="650" y="325" width="210" height="110" rx="8" fill="var(--diagram-step-bg, #F5F3FF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="665" y="352" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-title, #0F172A)">
+    <tspan x="665" dy="0">Integrity &amp; Pruning</tspan>
+  </text>
+  <text x="665" y="375" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted, #526176)">
+    <tspan x="665" dy="0">• Scheduled verify jobs</tspan>
+    <tspan x="665" dy="18">• Automatic garbage collect</tspan>
+    <tspan x="665" dy="18">• Keep: daily/weekly/monthly</tspan>
+  </text>
+
+  <text x="650" y="475" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title, #0F172A)">Storage Targets:</text>
+  <text x="650" y="500" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted, #526176)">
+    <tspan x="650" dy="0">• Proxmox Backup Server</tspan>
+    <tspan x="650" dy="18">• Local Directory (VZDump)</tspan>
+    <tspan x="650" dy="18">• NFS / SMB Network Share</tspan>
+  </text>
+  <rect x="630" y="145" width="250" height="425" rx="14" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1.5"/>
+
+  <!-- Arrow 3 -> 4 -->
+  <path d="M880 358H920" fill="none" stroke="var(--diagram-accent, #7C3AED)" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Step 4: Rapid Restoration -->
+  <rect x="920" y="145" width="230" height="425" rx="14" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow)"/>
+  <path d="M 920 159 A 14 14 0 0 1 934 145 H 1136 A 14 14 0 0 1 1150 159 V 195 H 920 Z" fill="var(--diagram-step-header, #7C3AED)"/>
+  <line x1="920" y1="195" x2="1150" y2="195" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="940" y="176" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="16" font-weight="700" fill="var(--diagram-step-header-text, #FFFFFF)">
+    <tspan x="940" dy="0">4. Recovery Options</tspan>
+  </text>
+
+  <rect x="935" y="215" width="200" height="90" rx="8" fill="var(--diagram-pill-bg, #F1F5F9)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="950" y="242" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-title, #0F172A)">
+    <tspan x="950" dy="0">Granular File Restore</tspan>
+  </text>
+  <text x="950" y="265" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted, #526176)">
+    <tspan x="950" dy="0">• Download single files</tspan>
+    <tspan x="950" dy="18">• No full VM download</tspan>
+  </text>
+
+  <rect x="935" y="325" width="200" height="110" rx="8" fill="var(--diagram-step-bg, #F5F3FF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="950" y="352" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-title, #0F172A)">
+    <tspan x="950" dy="0">Full VM Restore</tspan>
+  </text>
+  <text x="950" y="375" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted, #526176)">
+    <tspan x="950" dy="0">• Fast parallel restore</tspan>
+    <tspan x="950" dy="18">• Live restore (boots now,</tspan>
+    <tspan x="950" dy="18">  streams in background)</tspan>
+  </text>
+
+  <text x="935" y="475" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title, #0F172A)">Disaster Recovery:</text>
+  <text x="935" y="500" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted, #526176)">
+    <tspan x="935" dy="0">• Off-site sync jobs</tspan>
+    <tspan x="935" dy="18">• Cold DR standby</tspan>
+    <tspan x="935" dy="18">• Verified automated RTO</tspan>
+  </text>
+  <rect x="920" y="145" width="230" height="425" rx="14" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1.5"/>
+</svg>

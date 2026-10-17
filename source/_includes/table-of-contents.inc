@@ -49,8 +49,8 @@ Recommended learning path
     <backend/django/index>` or :doc:`FastAPI <backend/fastapi/index>` in
     :doc:`Backend Development <backend/index>`.
 11. **DevOps and Infrastructure**: Automate environments with Linux
-    administration, web servers, cloud platforms, containers, Kubernetes,
-    CI/CD pipelines, observability, and :doc:`VAPT <devops/vapt>` in
+    administration, Proxmox VE virtualization, web servers, cloud platforms, containers,
+    Kubernetes, CI/CD pipelines, observability, and :doc:`VAPT <devops/vapt>` in
     :doc:`DevOps <devops/index>`.
 12. **Advanced Topics and Real-World Practice**: Extend applications with local
     models, embeddings, and vector databases in :doc:`Artificial Intelligence
@@ -81,7 +81,7 @@ Browse by goal
    * :doc:`Develop secure backend services <backend/index>`
      API design, authentication, token vaults, Django, FastAPI, and release checklists.
    * :doc:`Deploy and operate production infrastructure <devops/index>`
-     Linux servers, Nginx, cloud platforms, Docker, Kubernetes, CI/CD, VAPT, and observability.
+     Linux servers, Proxmox virtualization, Nginx, cloud platforms, Docker, Kubernetes, CI/CD, VAPT, and observability.
    * :doc:`Build AI and retrieval workflows <ai/index>`
      Language models, prompt engineering, Ollama, vector databases, and evaluation.
    * :doc:`Choose an end-to-end practice project <ideas/index>`

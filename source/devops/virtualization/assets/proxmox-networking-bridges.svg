@@ -1,0 +1,313 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Proxmox VE Virtual Networking, Bridges, and VLANs</title>
+  <desc id="desc">Virtual networking architecture in Proxmox VE illustrating physical NIC bonding, Linux bridge vmbr0, VLAN tagging 802.1Q, virtual TAP interfaces for virtual machines, and veth pairs for LXC containers.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #EEF2FF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EEF2FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+        --diagram-vlan-10: #DC2626;
+        --diagram-vlan-10-bg: #FEF2F2;
+        --diagram-vlan-20: #16A34A;
+        --diagram-vlan-20-bg: #F0FDF4;
+        --diagram-mgmt: #D97706;
+        --diagram-mgmt-bg: #FFFBEB;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-bg-start: #152232;
+          --diagram-bg-end: #1c2142;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #272e59;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-accent: #60A5FA;
+          --diagram-accent-surface: #172554;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .25;
+          --diagram-arrow-muted: #94A3B8;
+          --diagram-vlan-10: #FCA5A5;
+          --diagram-vlan-10-bg: #450A0A;
+          --diagram-vlan-20: #86EFAC;
+          --diagram-vlan-20-bg: #052E16;
+          --diagram-mgmt: #FDE68A;
+          --diagram-mgmt-bg: #451A03;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-bg-start: #152232;
+        --diagram-bg-end: #1c2142;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #272e59;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-accent: #60A5FA;
+        --diagram-accent-surface: #172554;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .25;
+        --diagram-arrow-muted: #94A3B8;
+        --diagram-vlan-10: #FCA5A5;
+        --diagram-vlan-10-bg: #450A0A;
+        --diagram-vlan-20: #86EFAC;
+        --diagram-vlan-20-bg: #052E16;
+        --diagram-mgmt: #FDE68A;
+        --diagram-mgmt-bg: #451A03;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #EEF2FF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EEF2FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+        --diagram-vlan-10: #DC2626;
+        --diagram-vlan-10-bg: #FEF2F2;
+        --diagram-vlan-20: #16A34A;
+        --diagram-vlan-20-bg: #F0FDF4;
+        --diagram-mgmt: #D97706;
+        --diagram-mgmt-bg: #FFFBEB;
+      }
+    </style>
+    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/>
+    </filter>
+    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #2563EB)"/>
+    </marker>
+    <marker id="arrow-vlan10" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-vlan-10, #DC2626)"/>
+    </marker>
+    <marker id="arrow-vlan20" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-vlan-20, #16A34A)"/>
+    </marker>
+    <marker id="arrow-mgmt" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-mgmt, #D97706)"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="720" rx="20" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+
+  <text x="50" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent, #2563EB)" text-anchor="start">
+    <tspan x="50" dy="0">NETWORKING ARCHITECTURE / BRIDGING AND VLANS</tspan>
+  </text>
+  <text x="50" y="78" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="30" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start">
+    <tspan x="50" dy="0">Proxmox VE Virtual Networking, Bridges, and VLANs</tspan>
+  </text>
+  <text x="50" y="112" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start">
+    <tspan x="50" dy="0">Layer 2 virtual bridging connecting virtual NICs (tap/veth) through VLAN-aware bridges to physical bonded NICs.</tspan>
+  </text>
+
+  <!-- Guest Workloads Layer (Top) -->
+  <!-- VM 100: Prod Web (VLAN 10) -->
+  <rect x="50" y="140" width="250" height="135" rx="12" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow)"/>
+  <path d="M 50 152 A 12 12 0 0 1 62 140 H 288 A 12 12 0 0 1 300 152 V 175 H 50 Z" fill="var(--diagram-vlan-10-bg, #FEF2F2)"/>
+  <line x1="50" y1="175" x2="300" y2="175" stroke="var(--diagram-vlan-10, #DC2626)" stroke-width="1"/>
+  <text x="65" y="164" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-vlan-10, #DC2626)">
+    <tspan x="65" dy="0">VM 100: Web Server</tspan>
+  </text>
+  <text x="65" y="196" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="600" fill="var(--diagram-title, #0F172A)">
+    <tspan x="65" dy="0">Guest eth0</tspan>
+    <tspan font-weight="400" fill="var(--diagram-text-muted, #526176)"> (10.10.0.15/24)</tspan>
+  </text>
+  <rect x="65" y="215" width="220" height="45" rx="6" fill="var(--diagram-vlan-10-bg, #FEF2F2)" stroke="var(--diagram-vlan-10, #DC2626)" stroke-width="1"/>
+  <text x="175" y="235" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-vlan-10, #DC2626)" text-anchor="middle">
+    <tspan x="175" dy="0">tap100i0 (tag=10)</tspan>
+  </text>
+  <text x="175" y="250" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-vlan-10, #DC2626)" text-anchor="middle">
+    <tspan x="175" dy="0">VLAN 10: DMZ / Web</tspan>
+  </text>
+  <!-- Card outline on front -->
+  <rect x="50" y="140" width="250" height="135" rx="12" fill="none" stroke="var(--diagram-vlan-10, #DC2626)" stroke-width="1.5"/>
+
+  <!-- CT 101: App Container (VLAN 20) -->
+  <rect x="330" y="140" width="250" height="135" rx="12" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow)"/>
+  <path d="M 330 152 A 12 12 0 0 1 342 140 H 568 A 12 12 0 0 1 580 152 V 175 H 330 Z" fill="var(--diagram-vlan-20-bg, #F0FDF4)"/>
+  <line x1="330" y1="175" x2="580" y2="175" stroke="var(--diagram-vlan-20, #16A34A)" stroke-width="1"/>
+  <text x="345" y="164" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-vlan-20, #16A34A)">
+    <tspan x="345" dy="0">LXC 101: App Backend</tspan>
+  </text>
+  <text x="345" y="196" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="600" fill="var(--diagram-title, #0F172A)">
+    <tspan x="345" dy="0">Container eth0</tspan>
+    <tspan font-weight="400" fill="var(--diagram-text-muted, #526176)"> (10.20.0.50/24)</tspan>
+  </text>
+  <rect x="345" y="215" width="220" height="45" rx="6" fill="var(--diagram-vlan-20-bg, #F0FDF4)" stroke="var(--diagram-vlan-20, #16A34A)" stroke-width="1"/>
+  <text x="455" y="235" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-vlan-20, #16A34A)" text-anchor="middle">
+    <tspan x="455" dy="0">veth101i0 (tag=20)</tspan>
+  </text>
+  <text x="455" y="250" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-vlan-20, #16A34A)" text-anchor="middle">
+    <tspan x="455" dy="0">VLAN 20: Internal App</tspan>
+  </text>
+  <!-- Card outline on front -->
+  <rect x="330" y="140" width="250" height="135" rx="12" fill="none" stroke="var(--diagram-vlan-20, #16A34A)" stroke-width="1.5"/>
+
+  <!-- VM 102: Database (VLAN 20) -->
+  <rect x="610" y="140" width="250" height="135" rx="12" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow)"/>
+  <path d="M 610 152 A 12 12 0 0 1 622 140 H 848 A 12 12 0 0 1 860 152 V 175 H 610 Z" fill="var(--diagram-vlan-20-bg, #F0FDF4)"/>
+  <line x1="610" y1="175" x2="860" y2="175" stroke="var(--diagram-vlan-20, #16A34A)" stroke-width="1"/>
+  <text x="625" y="164" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-vlan-20, #16A34A)">
+    <tspan x="625" dy="0">VM 102: PostgreSQL DB</tspan>
+  </text>
+  <text x="625" y="196" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="600" fill="var(--diagram-title, #0F172A)">
+    <tspan x="625" dy="0">Guest eth0</tspan>
+    <tspan font-weight="400" fill="var(--diagram-text-muted, #526176)"> (10.20.0.60/24)</tspan>
+  </text>
+  <rect x="625" y="215" width="220" height="45" rx="6" fill="var(--diagram-vlan-20-bg, #F0FDF4)" stroke="var(--diagram-vlan-20, #16A34A)" stroke-width="1"/>
+  <text x="735" y="235" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-vlan-20, #16A34A)" text-anchor="middle">
+    <tspan x="735" dy="0">tap102i0 (tag=20)</tspan>
+  </text>
+  <text x="735" y="250" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-vlan-20, #16A34A)" text-anchor="middle">
+    <tspan x="735" dy="0">VLAN 20: Internal App</tspan>
+  </text>
+  <!-- Card outline on front -->
+  <rect x="610" y="140" width="250" height="135" rx="12" fill="none" stroke="var(--diagram-vlan-20, #16A34A)" stroke-width="1.5"/>
+
+  <!-- PVE Host Management Stack -->
+  <rect x="890" y="140" width="260" height="135" rx="12" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow)"/>
+  <path d="M 890 152 A 12 12 0 0 1 902 140 H 1138 A 12 12 0 0 1 1150 152 V 175 H 890 Z" fill="var(--diagram-mgmt-bg, #FFFBEB)"/>
+  <line x1="890" y1="175" x2="1150" y2="175" stroke="var(--diagram-mgmt, #D97706)" stroke-width="1"/>
+  <text x="905" y="164" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-mgmt, #D97706)">
+    <tspan x="905" dy="0">Proxmox Host Mgmt</tspan>
+  </text>
+  <text x="905" y="196" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="600" fill="var(--diagram-title, #0F172A)">
+    <tspan x="905" dy="0">Host IP: 192.168.10.100/24</tspan>
+  </text>
+  <rect x="905" y="215" width="230" height="45" rx="6" fill="var(--diagram-mgmt-bg, #FFFBEB)" stroke="var(--diagram-mgmt, #D97706)" stroke-width="1"/>
+  <text x="1020" y="235" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-mgmt, #D97706)" text-anchor="middle">
+    <tspan x="1020" dy="0">vmbr0 Host Interface</tspan>
+  </text>
+  <text x="1020" y="250" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-mgmt, #D97706)" text-anchor="middle">
+    <tspan x="1020" dy="0">Web GUI (:8006) / SSH (:22)</tspan>
+  </text>
+  <!-- Card outline on front -->
+  <rect x="890" y="140" width="260" height="135" rx="12" fill="none" stroke="var(--diagram-mgmt, #D97706)" stroke-width="1.5"/>
+
+  <!-- Connectors from workloads directly into Bridge Ingress Ports (Unobstructed vertical drop) -->
+  <path d="M 175 275 V 360" fill="none" stroke="var(--diagram-vlan-10, #DC2626)" stroke-width="2.5" marker-end="url(#arrow-vlan10)"/>
+  <path d="M 455 275 V 360" fill="none" stroke="var(--diagram-vlan-20, #16A34A)" stroke-width="2.5" marker-end="url(#arrow-vlan20)"/>
+  <path d="M 735 275 V 360" fill="none" stroke="var(--diagram-vlan-20, #16A34A)" stroke-width="2.5" marker-end="url(#arrow-vlan20)"/>
+  <path d="M 1005 275 V 360" fill="none" stroke="var(--diagram-mgmt, #D97706)" stroke-width="2.5" marker-end="url(#arrow-mgmt)"/>
+
+  <!-- Linux Bridge vmbr0 Card (Middle Layer) -->
+  <rect x="50" y="340" width="1100" height="160" rx="14" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow)"/>
+
+  <!-- Ingress Ports along the top of vmbr0 -->
+  <rect x="70" y="360" width="210" height="50" rx="8" fill="var(--diagram-vlan-10-bg, #FEF2F2)" stroke="var(--diagram-vlan-10, #DC2626)" stroke-width="1.5"/>
+  <text x="175" y="381" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-vlan-10, #DC2626)" text-anchor="middle">
+    <tspan x="175" dy="0">Port tap100i0</tspan>
+  </text>
+  <text x="175" y="399" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-vlan-10, #DC2626)" text-anchor="middle">
+    <tspan x="175" dy="0">Access: VLAN 10</tspan>
+  </text>
+
+  <rect x="350" y="360" width="210" height="50" rx="8" fill="var(--diagram-vlan-20-bg, #F0FDF4)" stroke="var(--diagram-vlan-20, #16A34A)" stroke-width="1.5"/>
+  <text x="455" y="381" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-vlan-20, #16A34A)" text-anchor="middle">
+    <tspan x="455" dy="0">Port veth101i0</tspan>
+  </text>
+  <text x="455" y="399" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-vlan-20, #16A34A)" text-anchor="middle">
+    <tspan x="455" dy="0">Access: VLAN 20</tspan>
+  </text>
+
+  <rect x="630" y="360" width="210" height="50" rx="8" fill="var(--diagram-vlan-20-bg, #F0FDF4)" stroke="var(--diagram-vlan-20, #16A34A)" stroke-width="1.5"/>
+  <text x="735" y="381" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-vlan-20, #16A34A)" text-anchor="middle">
+    <tspan x="735" dy="0">Port tap102i0</tspan>
+  </text>
+  <text x="735" y="399" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-vlan-20, #16A34A)" text-anchor="middle">
+    <tspan x="735" dy="0">Access: VLAN 20</tspan>
+  </text>
+
+  <!-- Uplink Trunk Port inside vmbr0 -->
+  <rect x="885" y="360" width="240" height="50" rx="8" fill="var(--diagram-surface-strong, #EEF2FF)" stroke="var(--diagram-accent, #2563EB)" stroke-width="1.5"/>
+  <text x="1005" y="381" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent, #2563EB)" text-anchor="middle">
+    <tspan x="1005" dy="0">Uplink Trunk Port: bond0</tspan>
+  </text>
+  <text x="1005" y="399" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text-muted, #526176)" text-anchor="middle">
+    <tspan x="1005" dy="0">802.1Q Tagged (VLANs 10, 20)</tspan>
+  </text>
+
+  <!-- Internal 802.1Q Switching Fabric Bus & Bridge Core Banner -->
+  <path d="M 175 410 V 435" fill="none" stroke="var(--diagram-accent, #2563EB)" stroke-width="2" stroke-dasharray="4 3"/>
+  <path d="M 455 410 V 435" fill="none" stroke="var(--diagram-accent, #2563EB)" stroke-width="2" stroke-dasharray="4 3"/>
+  <path d="M 735 410 V 435" fill="none" stroke="var(--diagram-accent, #2563EB)" stroke-width="2" stroke-dasharray="4 3"/>
+  <path d="M 1005 410 V 435" fill="none" stroke="var(--diagram-accent, #2563EB)" stroke-width="2" stroke-dasharray="4 3"/>
+
+  <!-- Bridge Engine & Forwarding Bus Container -->
+  <rect x="70" y="435" width="1055" height="48" rx="8" fill="var(--diagram-surface-strong, #EEF2FF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1.2"/>
+  <rect x="85" y="444" width="125" height="30" rx="6" fill="var(--diagram-accent, #2563EB)"/>
+  <text x="147" y="464" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">
+    <tspan x="147" dy="0">BRIDGE ENGINE</tspan>
+  </text>
+  <text x="225" y="465" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-title, #0F172A)">
+    <tspan x="225" dy="0">Linux Bridge vmbr0</tspan>
+    <tspan font-weight="600" fill="var(--diagram-accent, #2563EB)"> (bridge-vlan-aware yes)</tspan>
+    <tspan font-size="12" font-weight="500" fill="var(--diagram-text-muted, #526176)"> — Kernel Layer 2 Filtering &amp; 802.1Q Forwarding Bus</tspan>
+  </text>
+
+  <!-- Card outline on front (mandatory rule: keep border in front) -->
+  <rect x="50" y="340" width="1100" height="160" rx="14" fill="none" stroke="var(--diagram-accent, #2563EB)" stroke-width="2"/>
+
+  <!-- Connector from Bridge Trunk to Physical Bond -->
+  <path d="M 1005 500 V 535" fill="none" stroke="var(--diagram-accent, #2563EB)" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Physical Network Bonding Layer (Bottom) -->
+  <rect x="50" y="535" width="1100" height="155" rx="14" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow)"/>
+  <path d="M 50 549 A 14 14 0 0 1 64 535 H 1136 A 14 14 0 0 1 1150 549 V 570 H 50 Z" fill="var(--diagram-surface-strong, #EEF2FF)"/>
+  <line x1="50" y1="570" x2="1150" y2="570" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="75" y="557" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="15" font-weight="700" fill="var(--diagram-title, #0F172A)">
+    <tspan x="75" dy="0">Physical Uplink Bonding (bond0: LACP 802.3ad / active-backup)</tspan>
+  </text>
+
+  <!-- Physical NIC 1 -->
+  <rect x="150" y="585" width="380" height="85" rx="10" fill="var(--diagram-surface-strong, #EEF2FF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="180" y="612" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-title, #0F172A)">
+    <tspan x="180" dy="0">Physical NIC 1: eno1 (1GbE / 10GbE)</tspan>
+  </text>
+  <text x="180" y="633" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted, #526176)">
+    <tspan x="180" dy="0">Connected to Switch 1 (Trunk Port)</tspan>
+  </text>
+  <text x="180" y="652" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-accent, #2563EB)">
+    <tspan x="180" dy="0">LACP Member 1 (Link Aggregation)</tspan>
+  </text>
+
+  <!-- Physical NIC 2 -->
+  <rect x="670" y="585" width="380" height="85" rx="10" fill="var(--diagram-surface-strong, #EEF2FF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="700" y="612" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-title, #0F172A)">
+    <tspan x="700" dy="0">Physical NIC 2: eno2 (1GbE / 10GbE)</tspan>
+  </text>
+  <text x="700" y="633" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted, #526176)">
+    <tspan x="700" dy="0">Connected to Switch 2 (Redundant Path)</tspan>
+  </text>
+  <text x="700" y="652" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-accent, #2563EB)">
+    <tspan x="700" dy="0">LACP Member 2 (Failover / Throughput)</tspan>
+  </text>
+
+  <!-- Card outline on front -->
+  <rect x="50" y="535" width="1100" height="155" rx="14" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1.5"/>
+</svg>

@@ -133,7 +133,8 @@ through every stage; it is not a final pipeline gate.
    :doc:`Bash Scripting <linux/bash_scripting>`.
 2. Learn Linux users, filesystems, processes, services, and storage, then
    study :doc:`networking <../networking/index>` before managing remote
-   systems.
+   systems. Explore hypervisors and private cloud infrastructure in
+   :doc:`Virtualization and Proxmox VE <virtualization/index>`.
 3. Use :doc:`Git <../git/index>` and :doc:`GitHub Collaboration <../git/github>` for
    reviewed, traceable changes.
 4. Compare provider-neutral :doc:`cloud fundamentals <cloud/index>` with
@@ -166,6 +167,12 @@ operational problem.
    ubuntu
    centos
    sftp
+
+.. toctree::
+   :maxdepth: 1
+   :caption: Virtualization and Hypervisors
+
+   virtualization/index
 
 .. toctree::
    :maxdepth: 1

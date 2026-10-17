@@ -401,6 +401,7 @@ Common failures include:
 - SVGs being considered finished after source inspection without rendering.
 - A successful design being reused as a template for unrelated subjects.
 - Fixing a defect in one graphic while leaving the same defect in related graphics.
+- Card borders being painted underneath child header fills or inner containers, causing obscured, broken, or clipped outer strokes.
 
 Every new SVG and every update to an existing SVG must explicitly avoid these problems.
 
@@ -608,16 +609,72 @@ Most importantly, reserve enough horizontal or vertical space for connectors.
 
 Do not make cards so wide that the arrows between them become tiny fragments.
 
-## Card Header Corners
+### Keep Borders in Front
+Always keep container and card borders in front. In SVG, painting order follows document order. If an outer border is drawn on the background `<rect>`, any subsequent child elements (such as headers, nested containers, colored fills, and badges) will paint over it, cutting off or obscuring the border stroke. Always render the border as an un-filled stroke overlay (`fill="none"`) at the top of the card's DOM group.
+
+## Keep Borders in Front and Card Header Corners
 
 When a colored header sits directly above a card body:
 
 - Preserve the existing top-left and top-right corner radii.
-- Make the header's bottom-left and bottom-right corners square.
+- Make the header's bottom-left and bottom-right corners square (border-radius 0).
 - Keep the overall card's rounded bottom corners unchanged.
 - Align the header with the card's inner edges so it meets the body without a gap, overlap, or doubled border.
 
-An SVG `<rect rx>` rounds all four corners. Do not use it for a header that needs square bottom corners; use a path or another shape that keeps the existing bounds and top radius while leaving the bottom corners square. Apply this rule consistently to every infographic that uses the card/header pattern, including related existing SVGs when adding or editing an infographic.
+An SVG `<rect rx>` rounds all four corners. Never use `<rect rx>` for a card header that needs square bottom corners. Instead, always use a `<path>` with top arcs and square bottom corners:
+
+```xml
+<!-- Example: Card at (X, Y) with width W, header height H, and radius R -->
+<path d="M X Y+R A R R 0 0 1 X+R Y H X+W-R A R R 0 0 1 X+W Y+R V Y+H H X Z" fill="var(--header-bg)" />
+```
+
+### Keep Borders in Front (Mandatory)
+
+**MANDATORY: Always keep card borders in front.**
+Because SVG renders strictly according to painter's order (subsequent elements paint over earlier ones), a `<path>` header or inner fill drawn after a bordered `<rect>` will paint over the card's outer border stroke, causing clipped, dimmed, or missing top borders.
+
+Never draw a card's border on the underlying background shape when child fills exist. Instead, every card with a colored header or inner fill must be constructed using this exact layering order:
+
+```xml
+<!-- 1. Card background fill (with drop shadow) -->
+<rect x="X" y="Y" width="W" height="H" rx="R" fill="var(--diagram-surface)" filter="url(#shadow)"/>
+
+<!-- 2. Header background fill (rounded top corners, square bottom corners) -->
+<path d="M X Y+R A R R 0 0 1 X+R Y H X+W-R A R R 0 0 1 X+W Y+R V Y+H H X Z" fill="var(--header-bg)"/>
+
+<!-- 3. Optional header separator line -->
+<line x1="X" y1="Y+H" x2="X+W" y2="Y+H" stroke="var(--diagram-border)" stroke-width="1"/>
+
+<!-- 4. Inner content: text, badges, icons, pills -->
+...
+
+<!-- 5. CRITICAL: Outer card border brought to the front as the top-most layer -->
+<rect x="X" y="Y" width="W" height="H" rx="R" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+```
+
+This guarantees that the outer border is 100% visible, crisp, unbroken, and never obscured by child elements or header fills.
+
+
+
+## Color Contrast and Dark Mode Legibility
+
+Never hardcode dark text colors (such as `#047857`, `#1D4ED8`, `#92400E`, `#1E293B`) on surfaces that become dark in dark mode:
+
+- Always bind text colors, borders, and fills to CSS variables (`var(--diagram-...)`).
+- Provide distinct values in `:root` (light mode) and `@media (prefers-color-scheme: dark)` / `[data-theme="dark"]` (dark mode).
+- Ensure all text passes minimum WCAG AA contrast (at least 4.5:1 against its immediate background) in BOTH light and dark modes.
+- Header texts on colored banner surfaces must switch to luminous, high-contrast tints in dark mode (e.g., `#A7F3D0` on dark green, `#BFDBFE` on dark blue, `#FDE68A` on dark amber).
+- Never allow dark text on a dark surface or light text on a light surface in either mode.
+
+## Text Overflow and Containment Prevention
+
+Every label, pill, badge, and description must fit entirely within its bounding shape:
+
+- Calculate text length before sizing containers (estimate at least 7.5px to 8.5px per character for 12–14px fonts).
+- If text exceeds container width, wrap it into multiple `<tspan>` elements with appropriate `dy` spacing, or widen the container.
+- Never let text touch or overflow the right or bottom border of its enclosing box.
+- Maintain at least 12px to 16px of horizontal inner padding between text and container boundaries.
+
 
 ---
 
@@ -1630,6 +1687,7 @@ Before finalizing a change:
 - [ ] Confirmed no text is clipped
 - [ ] Confirmed no text leaves its card or label area
 - [ ] Confirmed no text touches container borders
+- [ ] Confirmed card and container borders are kept in front (topmost stroke overlay)
 - [ ] Confirmed no connector is hidden behind a card
 - [ ] Confirmed every arrowhead is clearly visible
 - [ ] Confirmed arrows communicate direction immediately
@@ -1684,6 +1742,7 @@ Do not:
 - Interpret consistency as identical layouts.
 - Allow text to overflow its box.
 - Allow text to touch a card border.
+- Paint borders behind headers, inner fills, or content, leaving strokes covered or uneven.
 - Hide arrows behind cards.
 - Use tiny arrows that are difficult to recognize.
 - Use arrowheads without enough visible shaft.
