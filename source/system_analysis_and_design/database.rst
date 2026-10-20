@@ -106,7 +106,8 @@ Advanced Database Concepts
    detect them and abort a transaction so work can continue.
 4. **Phantom Reads** - A type of anomaly where new rows appear in re-run queries during a transaction.
 5. **Isolation Levels** - Define how transactions interact (Read Uncommitted → Serializable).
-6. **Query Planner** - Decides how to execute a SQL query most efficiently (e.g., which index to use).
+6. **Query Planner** - Decides how to execute a SQL query (for index lookup
+   trade-offs and examples, see :ref:`sql-indexes`).
 7. **Execution Plan** - A step-by-step breakdown of how the database will run your query.
 8. **Index-only Scan** - Reads requested columns from an index; visibility rules
    may still require table access, depending on the database.

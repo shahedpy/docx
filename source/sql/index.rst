@@ -7,10 +7,29 @@ Check dialect and version support before adapting them to PostgreSQL or SQLite.
 Relational model
 ----------------
 
-A relational table stores rows (records) in named columns (fields).
-A schema defines the columns and their data types. Keys identify rows
-and connect related tables; queries read or change the stored data.
-Learn the common types below before creating tables and constraints.
+A **relational database management system (RDBMS)** stores and manages data
+using the relational model. Data is organized into named tables (relations):
+each row is a record, and each column is a named attribute with a defined data
+type. A schema declares the table structure and its rules. SQL is used to
+define that structure and to query or change the stored rows.
+
+Rows have no guaranteed order when read; use ``ORDER BY`` when the result must
+be sorted. Examples of relational database engines include MySQL, PostgreSQL,
+Oracle Database, Microsoft SQL Server, and SQLite.
+
+Common RDBMS capabilities include:
+
+* Keys and constraints that protect data integrity and connect related tables;
+  see :ref:`sql-keys-and-constraints`.
+* Transactions that group changes into a commit or rollback; see
+  :ref:`sql-transaction`.
+* Indexes that can speed up selected lookups, at the cost of storage and
+  additional work when data changes; see :ref:`sql-indexes`.
+* Normalization techniques that reduce repeated facts and update anomalies;
+  see :ref:`sql-normalization`.
+* User roles and privileges in many systems. Concurrent sessions are also
+  common, but access-control features and transaction-isolation behavior vary
+  by engine and configuration.
 
 Common Data Types
 -----------------
@@ -24,10 +43,10 @@ Common Data Types
 - ``BOOLEAN`` stores true/false values, often represented internally as
   database-specific numeric or boolean types.
 
-.. _sql-keys:
+.. _sql-keys-and-constraints:
 
-Keys
-----
+Keys and Constraints
+--------------------
 
 .. figure:: assets/sql-topic-map.svg
    :alt: Customers has a primary key and PhoneNumbers has its own primary key plus a foreign key to
@@ -38,38 +57,110 @@ Keys
    :width: 100%
    :class: topic-infographic
 
-   Keys relate rows; indexes and transactions solve separate concerns.
+   Constraints enforce entity, domain, and referential integrity; indexes and transactions solve separate performance and concurrency concerns.
+
+**Constraints** are declarative rules enforced by the database engine on table
+columns to preserve data accuracy, consistency, and reliability across all insert,
+update, and delete operations.
 
 Primary Key
 ~~~~~~~~~~~
+
+A primary key uniquely identifies each row in a table. It implicitly enforces
+both ``UNIQUE`` and ``NOT NULL`` constraints. A table can have only one primary key,
+though it may consist of multiple columns (a composite primary key).
 
 .. code:: sql
 
    CREATE TABLE Customers (
      id int NOT NULL AUTO_INCREMENT,
-     name varchar(55),
+     name varchar(55) NOT NULL,
      PRIMARY KEY (id)
    );
 
 Foreign Key
 ~~~~~~~~~~~
 
+A foreign key enforces **referential integrity** by ensuring a column's value
+matches an existing primary or unique key in another table (or is ``NULL``):
+
 .. code:: sql
 
    CREATE TABLE PhoneNumbers (
      id int NOT NULL AUTO_INCREMENT,
      customer_id int NOT NULL,
-     number varchar(55),
+     number varchar(55) NOT NULL,
      type varchar(55),
      PRIMARY KEY (id),
      FOREIGN KEY (customer_id) REFERENCES Customers(id)
+       ON DELETE CASCADE
+       ON UPDATE CASCADE
+   );
+
+Relationship Cardinality
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+Cardinality describes how many rows in one table can be associated with rows
+in another. Foreign keys implement these links; a ``UNIQUE`` constraint or a
+junction table may be needed to enforce a particular cardinality.
+
+.. list-table:: Common relationship cardinalities
+   :header-rows: 1
+   :widths: 20 42 38
+
+   * - Relationship
+     - Meaning
+     - Typical relational design
+   * - **One-to-one (1:1)**
+     - Each row can be linked to at most one row in the other table.
+     - A foreign key with a ``UNIQUE`` constraint on the referencing side.
+   * - **One-to-many (1:N)**
+     - One parent row can be linked to many child rows.
+     - Store a foreign key in the child table.
+   * - **Many-to-one (N:1)**
+     - Many rows on one side can refer to one row on the other side.
+     - The same one-to-many relationship viewed from the child side.
+   * - **Many-to-many (N:M)**
+     - Rows on either side can be linked to many rows on the other side.
+     - Use a junction table with a foreign key to each parent table.
+
+For example, one course can have many students, while each student points to
+one course. That is one-to-many from ``courses`` to ``students``, and
+many-to-one from ``students`` to ``courses``:
+
+.. code-block:: sql
+
+   CREATE TABLE courses (
+     course_id int PRIMARY KEY,
+     course_name varchar(80) NOT NULL
+   );
+
+   CREATE TABLE students (
+     student_id int PRIMARY KEY,
+     name varchar(80) NOT NULL,
+     course_id int NOT NULL,
+     FOREIGN KEY (course_id) REFERENCES courses(course_id)
+   );
+
+If students can enroll in several courses and each course can contain several
+students, represent the many-to-many relationship with an enrollment table.
+The composite primary key prevents a student/course pair from being repeated:
+
+.. code-block:: sql
+
+   CREATE TABLE enrollments (
+     student_id int NOT NULL,
+     course_id int NOT NULL,
+     PRIMARY KEY (student_id, course_id),
+     FOREIGN KEY (student_id) REFERENCES students(student_id),
+     FOREIGN KEY (course_id) REFERENCES courses(course_id)
    );
 
 Unique Constraint
 ~~~~~~~~~~~~~~~~~
 
-A unique constraint prevents two rows from storing the same value for the
-selected column or column group.
+A unique constraint prevents two rows from storing identical values for the
+specified column or column group, while permitting ``NULL`` values (in most SQL dialects):
 
 .. code:: sql
 
@@ -78,6 +169,40 @@ selected column or column group.
      email varchar(255) NOT NULL,
      PRIMARY KEY (id),
      UNIQUE (email)
+   );
+
+NOT NULL Constraint
+~~~~~~~~~~~~~~~~~~~
+
+The ``NOT NULL`` constraint guarantees that a column cannot store ``NULL`` (missing
+or unknown) values, enforcing that valid data must be supplied for every insert:
+
+.. code:: sql
+
+   CREATE TABLE Employees (
+     id int NOT NULL AUTO_INCREMENT,
+     first_name varchar(50) NOT NULL,
+     last_name varchar(50) NOT NULL,
+     hire_date date NOT NULL,
+     PRIMARY KEY (id)
+   );
+
+CHECK Constraint
+~~~~~~~~~~~~~~~~
+
+A ``CHECK`` constraint validates that all values inserted or updated in a column
+satisfy a custom boolean logical condition:
+
+.. code:: sql
+
+   CREATE TABLE Accounts (
+     id int NOT NULL AUTO_INCREMENT,
+     account_number varchar(20) NOT NULL,
+     balance decimal(12, 2) NOT NULL,
+     status varchar(20) NOT NULL DEFAULT 'active',
+     PRIMARY KEY (id),
+     CONSTRAINT chk_positive_balance CHECK (balance >= 0.00),
+     CONSTRAINT chk_valid_status CHECK (status IN ('active', 'suspended', 'closed'))
    );
 
 Common Commands
@@ -360,30 +485,352 @@ Verification
 Indexes
 -------
 
-An index speeds up database queries by giving the database a faster lookup path
-for selected columns.
+An **index** is an auxiliary data structure, often a self-balancing **B-Tree**,
+that stores key values and information the engine uses to find matching rows.
+Like the index in a book, it maps a value to a location so the database can
+narrow the rows it needs to examine instead of always reading the entire table.
+For a name index, one key can lead to one or more rows when names are not
+unique. The exact entry and row-location format depends on the database engine.
+
+For a selective lookup, an index can reduce the data the engine reads. The
+optimizer may still choose a table scan when that is cheaper, such as for a
+small table or a query that matches many rows. An index does not guarantee that
+every query will run faster.
 
 .. code:: sql
 
+   -- Create an index for lookups by customer name
    CREATE INDEX idx_customers_name
    ON Customers (name);
 
-Indexes improve read performance, but they add storage cost and make writes a
-little slower because the index must also be updated.
+   -- The optimizer may use that index to find matching rows
+   SELECT id, name
+   FROM Customers
+   WHERE name = 'Amit';
 
-.. _sql-views:
+   -- Create a composite (multi-column) index on department and status
+   CREATE INDEX idx_emp_dept_status
+   ON employees (department_id, active);
+
+Use ``EXPLAIN`` with representative data to inspect whether the optimizer
+chooses the index for a query.
+
+Clustered vs. Non-Clustered Indexes
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+These terms describe storage behavior that varies by database engine. Where a
+clustered layout is supported, table rows are organized around one index key;
+a secondary index stores its own keys and engine-specific row locations. Check
+the database's documentation for the exact layout and lookup behavior.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 22 39 39
+
+   * - Characteristic
+     - Clustered Index
+     - Non-Clustered (Secondary) Index
+   * - **Physical Storage**
+     - In engines with clustered storage, the index's leaf level contains the table rows.
+     - Stored separately from the table rows, with entries that locate matching rows.
+   * - **Quantity per Table**
+     - At most one clustered row organization where the engine supports it.
+     - Multiple secondary indexes are possible; there is no fixed ideal count.
+   * - **Leaf Node Content**
+     - Contains table rows in engines that use this clustered layout.
+     - Contains index keys and row-location data; some indexes also store included columns.
+   * - **Lookup Overhead**
+     - The matching row is reached through the clustered index structure.
+     - May require a separate table lookup unless the index covers the query.
+
+The Trade-off: Read Acceleration vs. Write Amplification
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Indexes can help queries that filter, join, or order by indexed columns when the
+chosen plan benefits from them. They also impose operational costs:
+
+* **Storage Overhead**: Every index consumes additional disk space and memory in
+  the database buffer pool.
+* **Write Penalty**: Inserts, deletes, and changes to indexed values require
+  maintenance of the affected indexes. Extra indexes add work to write-heavy
+  workloads.
+* **No universal index rule**: Small tables or low-selectivity queries may be
+  faster with a table scan. Decide from real query patterns and data, and
+  confirm the plan with ``EXPLAIN`` instead of using a fixed row-count threshold.
+
+.. _sql-views-and-stored-procedures:
+
+Views and Stored Procedures
+---------------------------
+
+.. figure:: assets/sql-views-and-stored-procedures.svg
+   :alt: Architecture comparison between SQL Views as virtual tables for query abstraction and Stored Procedures as precompiled server-side execution routines for business logic.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Views provide virtual table query abstraction; stored procedures encapsulate precompiled procedural business logic.
 
 Views
------
+~~~~~
 
-A view stores a reusable query definition.
+A **View** is a virtual table defined by an underlying SQL ``SELECT`` query.
+Unlike a physical base table, a standard view does not store data rows on disk;
+it stores only the SQL query definition in the database data dictionary. When an
+application queries a view, the database engine executes the underlying query
+dynamically (or merges the view definition with the outer query).
+
+Advantages of Views:
+
+* **Simplifies Complex Queries**: Encapsulates multi-table ``JOIN`` operations,
+  subqueries, calculations, and aggregation into a single, clean virtual table
+  name.
+* **Improves Security & Data Masking**: Restricts direct user access to sensitive
+  underlying columns or rows. For example, a view can expose employee names and
+  departments while omitting salary, tax IDs, or password hashes.
+* **Promotes Code Reusability**: Centralizes business reporting logic so
+  multiple client applications, reporting dashboards, and developers query the
+  exact same vetted definition.
+* **Backward Compatibility**: If an underlying table schema changes (such as
+  renaming or splitting columns), a view can preserve the original column
+  interface to prevent breaking existing applications.
+
+Creating and Querying a View:
 
 .. code:: sql
 
+   -- Create a view that restricts rows to active products
    CREATE VIEW active_products AS
-   SELECT id, name, price
+   SELECT id, name, price, category_id
    FROM products
-   WHERE in_stock = true;
+   WHERE in_stock = true AND status = 'active';
+
+   -- Query the view exactly like a normal table
+   SELECT name, price
+   FROM active_products
+   WHERE price < 50.00
+   ORDER BY price ASC;
+
+.. note::
+
+   In PostgreSQL and other advanced RDBMS engines, a **Materialized View**
+   physically caches query results on disk for high-performance reporting,
+   requiring periodic ``REFRESH MATERIALIZED VIEW`` commands.
+
+.. _sql-stored-procedures:
+
+Stored Procedures
+~~~~~~~~~~~~~~~~~
+
+A **Stored Procedure** is a precompiled, named collection of one or more SQL
+statements, procedural control logic (such as ``IF/ELSE`` branches and loops),
+and variable declarations stored directly inside the database server.
+
+Stored procedures can accept input parameters (``IN``), return output values
+(``OUT`` or ``INOUT``), manage transaction boundaries (``START TRANSACTION``,
+``COMMIT``, ``ROLLBACK``), and execute multi-statement business logic.
+
+Advantages of Stored Procedures:
+
+* **Faster Execution**: Stored procedures are parsed, validated, and optimized
+  once upon creation. The compiled execution plan is cached in database memory,
+  eliminating recurring query parsing overhead.
+* **Reduced Network Traffic**: Complex multi-step operations run entirely on the
+  database server. The client sends only a short invocation command
+  (e.g., ``CALL process_order(101, 5)``) instead of transmitting hundreds of
+  lines of procedural SQL queries back and forth across the network.
+* **Better Security & SQL Injection Prevention**: Input arguments are strictly
+  parameterized, mitigating SQL injection risks. Additionally, database
+  administrators can grant users ``EXECUTE`` privilege on a procedure without
+  granting direct ``SELECT``, ``INSERT``, or ``UPDATE`` permissions on the
+  underlying tables.
+* **Centralized Maintenance**: Business logic resides centrally in the
+  database. If rules change (such as tax rate calculation), updating the stored
+  procedure immediately updates all client applications without requiring
+  application redeployments.
+
+Creating and Calling a Stored Procedure:
+
+.. code:: sql
+
+   -- Example using MySQL syntax with input and output parameters
+   DELIMITER //
+
+   CREATE PROCEDURE ProcessProductSale (
+       IN p_product_id INT,
+       IN p_quantity INT,
+       OUT p_total_price DECIMAL(10, 2)
+   )
+   BEGIN
+       DECLARE v_unit_price DECIMAL(10, 2);
+       DECLARE v_stock INT;
+
+       -- Fetch current price and inventory
+       SELECT price, stock INTO v_unit_price, v_stock
+       FROM products
+       WHERE id = p_product_id;
+
+       -- Check inventory availability
+       IF v_stock >= p_quantity THEN
+           -- Deduct inventory
+           UPDATE products
+           SET stock = stock - p_quantity
+           WHERE id = p_product_id;
+
+           -- Calculate total
+           SET p_total_price = v_unit_price * p_quantity;
+       ELSE
+           SIGNAL SQLSTATE '45000'
+               SET MESSAGE_TEXT = 'Insufficient product stock.';
+       END IF;
+   END //
+
+   DELIMITER ;
+
+Executing the Stored Procedure:
+
+.. code:: sql
+
+   -- Call the procedure from an application or SQL client
+   CALL ProcessProductSale(105, 3, @final_price);
+
+   -- Retrieve the returned output parameter
+   SELECT @final_price AS TotalSaleAmount;
+
+Views vs. Stored Procedures Comparison
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: 22 39 39
+
+   * - Characteristic
+     - View
+     - Stored Procedure
+   * - **Core Concept**
+     - Virtual table defined by a ``SELECT`` query
+     - Precompiled routine executing multiple statements & logic
+   * - **Data Storage**
+     - Stores query definition (virtual; no data on disk)
+     - Stores precompiled code and execution plan in DB
+   * - **Parameters**
+     - Does not accept input parameters (filtered via ``WHERE``)
+     - Accepts ``IN``, ``OUT``, and ``INOUT`` parameters
+   * - **Data Modification**
+     - Primarily read-only; updates allowed only under strict constraints
+     - Full DML support (``INSERT``, ``UPDATE``, ``DELETE``, transactions)
+   * - **How Invoked**
+     - Queried in ``FROM`` clause (e.g. ``SELECT * FROM view_name``)
+     - Invoked via ``CALL procedure_name(args)`` or ``EXEC``
+   * - **Primary Benefit**
+     - Query simplification & column/row security masking
+     - Business logic encapsulation, reduced network load & security
+
+.. _sql-common-table-expressions:
+
+Common Table Expressions (CTEs)
+-------------------------------
+
+A **Common Table Expression (CTE)** is a named, temporary result set defined
+within the execution scope of a single SQL statement (such as ``SELECT``,
+``INSERT``, ``UPDATE``, or ``DELETE``). Standardized in SQL:1999 and initiated
+using the ``WITH`` keyword, CTEs replace deeply nested subqueries with clean,
+top-down, human-readable data pipelines.
+
+Unlike Views, CTEs are **not** persisted in the database catalog; they exist
+purely for the lifetime of that single query execution.
+
+Non-Recursive CTE Example
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Consider calculating the average employee salary per department, and then finding
+all employees whose earnings exceed their department's average:
+
+.. code:: sql
+
+   -- Define the temporary CTE named DeptAverages
+   WITH DeptAverages AS (
+       SELECT
+           department_id,
+           AVG(salary) AS avg_department_salary
+       FROM employees
+       GROUP BY department_id
+   )
+   -- Query and join the CTE in the main statement
+   SELECT
+       e.id,
+       e.name,
+       e.department_id,
+       e.salary,
+       ROUND(d.avg_department_salary, 2) AS dept_avg_salary,
+       ROUND(e.salary - d.avg_department_salary, 2) AS diff_from_avg
+   FROM employees e
+   JOIN DeptAverages d ON e.department_id = d.department_id
+   WHERE e.salary > d.avg_department_salary
+   ORDER BY diff_from_avg DESC;
+
+Multiple CTEs can be chained sequentially using commas:
+
+.. code:: sql
+
+   WITH ActiveCustomers AS (
+       SELECT id, name FROM customers WHERE status = 'active'
+   ),
+   CustomerOrders AS (
+       SELECT customer_id, COUNT(*) AS order_count, SUM(total) AS total_spent
+       FROM orders
+       GROUP BY customer_id
+   )
+   SELECT
+       c.name,
+       COALESCE(o.order_count, 0) AS total_orders,
+       COALESCE(o.total_spent, 0.00) AS total_spent
+   FROM ActiveCustomers c
+   LEFT JOIN CustomerOrders o ON c.id = o.customer_id;
+
+Recursive CTE Example (Hierarchical Data)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A **Recursive CTE** references itself, making it uniquely suited for hierarchical,
+parent-child, or graph structures—such as corporate organizational charts,
+folder filetrees, or bill-of-materials traversal.
+
+A recursive CTE consists of:
+
+1. **Anchor Member**: The base query producing the initial seed rows (e.g., top-level executives).
+2. **UNION ALL**: Merges the anchor results with recursive generations.
+3. **Recursive Member**: Joins the CTE back to the base table to produce subsequent levels.
+4. **Termination Condition**: Implicitly stops when the recursive member returns zero rows.
+
+.. code:: sql
+
+   WITH RECURSIVE OrgChart AS (
+       -- 1. Anchor member: Find the CEO (who has no manager)
+       SELECT
+           id,
+           name,
+           manager_id,
+           1 AS hierarchy_level
+       FROM employees
+       WHERE manager_id IS NULL
+
+       UNION ALL
+
+       -- 2. Recursive member: Find subordinates of previously resolved levels
+       SELECT
+           e.id,
+           e.name,
+           e.manager_id,
+           o.hierarchy_level + 1
+       FROM employees e
+       JOIN OrgChart o ON e.manager_id = o.id
+   )
+   SELECT
+       hierarchy_level,
+       name,
+       manager_id
+   FROM OrgChart
+   ORDER BY hierarchy_level ASC, name ASC;
 
 Query Optimization Checklist
 ----------------------------
@@ -450,16 +897,511 @@ Serializable provides behavior equivalent to some serial execution, often at
 the cost of blocking or transaction retries. Use the engine's documentation,
 constraints, and two-session tests to validate the operation's invariant.
 
-Normalize relational schemas to avoid update anomalies: keep one fact in one
-canonical place and connect entities through keys. For example, store a
-customer's address with the customer and reference that customer from orders,
-unless an order deliberately stores a historical shipping-address snapshot.
-Denormalize only for a measured access pattern and define how copies stay in
-sync. Constraints protect data regardless of which application writes it.
+.. _sql-normalization:
+
+Normalization and Anomaly Prevention
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Normalization** is the systematic process of organizing relational database
+schemas to minimize duplicate data redundancy, enforce logical dependencies, and
+prevent data anomalies.
+
+The Three Data Modification Anomalies
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Un-normalized schemas where multiple real-world entities are combined into a
+single table suffer from three critical data anomalies:
+
+1. **Insertion Anomaly**: You cannot record a new fact without simultaneously
+   inventing or recording unrelated data. For example, if employee and department
+   data are stored together in an ``EmployeeProjects`` table, you cannot create a
+   new department unless an employee is assigned to it immediately.
+2. **Update Anomaly**: Redundant data stored across multiple rows causes inconsistency
+   if an update is performed on some rows but missed on others. For example, if a
+   department manager's name is duplicated across 500 employee records, updating
+   499 of them leaves the database in an inconsistent, contradictory state.
+3. **Deletion Anomaly**: Deleting a record to remove one entity inadvertently
+   destroys unrelated information. For example, if the last employee in a
+   department leaves the company and their row is deleted, the department's
+   record, budget, and existence are permanently lost.
+
+The Progressive Normal Forms (1NF through 3NF)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. list-table::
+   :header-rows: 1
+   :widths: 15 35 50
+
+   * - Normal Form
+     - Core Rule
+     - Violation & Resolution Example
+   * - **1NF (First Normal Form)**
+     - Every column must contain **atomic (indivisible)** values; each row must have a unique identifier; no repeating column groups.
+     - **Violation**: An ``orders`` table storing multiple phone numbers or comma-separated item IDs in a single cell: ``"101, 102, 103"``.
+       **Resolution**: Split into discrete rows or a dedicated ``order_items`` child table where each row holds exactly one item.
+   * - **2NF (Second Normal Form)**
+     - Must be in **1NF**, and all non-key columns must depend on the **entire candidate key** (eliminates *partial dependencies*).
+     - **Violation**: In a table with composite primary key ``(order_id, product_id)``, storing ``product_name`` (which depends only on ``product_id``).
+       **Resolution**: Move ``product_name`` into an independent ``products`` table referenced by foreign key.
+   * - **3NF (Third Normal Form)**
+     - Must be in **2NF**, and no non-key column may depend on another non-key column (eliminates *transitive dependencies*).
+     - **Violation**: In an ``employees`` table with key ``emp_id``, storing ``department_id`` and ``department_head_name`` (the head depends on department, not employee).
+       **Resolution**: Move department metadata into a dedicated ``departments`` table.
+
+When to Denormalize
+^^^^^^^^^^^^^^^^^^^
+
+While normalized schemas (3NF) are optimal for transactional OLTP systems where
+fast, atomic writes are essential, **denormalization** is deliberately applied in
+analytical (OLAP) databases, data warehouses, and reporting marts. Pre-joining
+tables into star or snowflake schemas eliminates costly multi-table ``JOIN``
+computations for read-heavy business intelligence dashboards.
+
+.. _sql-interview-core-concepts:
+
+Core SQL Interview Questions and Answers for Analysts and Engineers
+-------------------------------------------------------------------
+
+.. figure:: assets/sql-interview-core-concepts.svg
+   :alt: Architectural breakdown of the five core SQL interview questions: Indexes, Constraints, Normalization, Views, and Common Table Expressions (CTEs).
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Mastering the five architectural pillars of SQL: Constraints enforce integrity, Normalization eliminates anomalies, Indexes accelerate access, Views abstract queries, and CTEs structure execution.
+
+The following five questions represent the most frequently asked relational
+database questions in technical interviews for Data Analysts, Business Analysts,
+and Backend Software Engineers.
+
+1. What is an Index in SQL?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* **Interview-Ready Answer**:
+  An **index** is an auxiliary lookup structure that can help the database find
+  rows by indexed values without always examining the whole table. The optimizer
+  decides whether the index fits the query and data; see :ref:`sql-indexes` for
+  examples and trade-offs.
+* **Real-World Analogy**:
+  Like the alphabetical index at the back of a textbook: instead of reading all
+  1,000 pages to find where "PostgreSQL" is mentioned, you check the index for the
+  term and jump directly to page 342.
+* **How to Answer Follow-Up Questions**:
+  Explain the read benefit alongside storage and write costs. Clustered and
+  secondary index layouts vary by database engine; see :ref:`sql-indexes` before
+  describing a specific engine's behavior.
+
+2. What are Constraints in SQL?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* **Interview-Ready Answer**:
+  **Constraints** are declarative business rules enforced directly by the RDBMS
+  engine at the schema level to guarantee the accuracy, validity, and
+  integrity of the stored data.
+* **The 5 Essential Constraints**:
+
+  1. ``PRIMARY KEY``: Uniquely identifies each row; strictly forbids duplicates and ``NULL`` values.
+  2. ``FOREIGN KEY``: Enforces referential integrity by linking a column to a primary key in another table.
+  3. ``UNIQUE``: Ensures all values in a column are distinct, while permitting ``NULL`` values.
+  4. ``NOT NULL``: Guarantees that a column cannot store missing or blank ``NULL`` entries.
+  5. ``CHECK``: Validates that values satisfy a custom boolean condition (e.g. ``CHECK (salary > 0)``).
+
+3. What is Normalization?
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* **Interview-Ready Answer**:
+  **Normalization** is the design methodology of decomposing large, redundant
+  tables into smaller, logically connected tables to minimize data duplication
+  and prevent insertion, update, and deletion anomalies.
+* **The Normal Forms Progression**:
+
+  * **1NF**: Atomic single values per cell, unique row keys, no repeating groups.
+  * **2NF**: In 1NF + no partial dependencies (all non-key columns depend on the entire primary key).
+  * **3NF**: In 2NF + no transitive dependencies (no non-key column depends on another non-key column).
+* **Summary Rule of Thumb**:
+  *"Every non-key attribute must provide a fact about the key, the whole key, and nothing but the key, so help me Codd."*
+
+4. What is a View in SQL?
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* **Interview-Ready Answer**:
+  A **View** is a virtual table defined by an underlying SQL ``SELECT`` statement.
+  Unlike a physical table, a standard view stores only the query definition in the
+  database catalog—it consumes no disk space for data rows. When queried, the
+  database engine executes or merges the underlying query dynamically.
+* **Why Organizations Use Views**:
+
+  * **Query Simplification**: Encapsulates 5-table joins and calculations behind a clean name.
+  * **Security & Column Masking**: Exposes employee names and departments while omitting salaries or social security numbers.
+  * **Backward Compatibility**: Allows changing underlying schemas without breaking external client applications.
+
+5. What is a CTE (Common Table Expression) in SQL?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* **Interview-Ready Answer**:
+  A **Common Table Expression (CTE)** is a named, temporary result set defined
+  using the ``WITH`` clause that exists exclusively within the execution scope
+  of a single SQL statement.
+* **Why Use a CTE Instead of Subqueries?**:
+  CTEs replace deeply nested subqueries with a clean, top-down, procedural-like
+  reading flow. They can be referenced multiple times within the same statement,
+  and recursive CTEs enable traversing hierarchical parent-child data (such as
+  organizational charts).
+
+Summary Architectural Comparison
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 20 20 20 20
+
+   * - Mechanism
+     - Storage on Disk
+     - Scope & Lifetime
+     - Reusability
+     - Primary Use Case
+   * - **View**
+     - Virtual (definition only)
+     - Persistent database object
+     - Across all queries & sessions
+     - Centralized business metrics & security masking.
+   * - **CTE (WITH)**
+     - Memory / temp spool
+     - Single SQL statement
+     - Within defining query only
+     - Query readability, modular logic & recursion.
+   * - **Temp Table**
+     - Physical temp disk/RAM
+     - Current session / connection
+     - Across multiple queries in session
+     - Multi-step ETL scripts & indexing intermediate data.
+   * - **Materialized View**
+     - Physical table on disk
+     - Persistent (refreshed on schedule)
+     - Across all queries & sessions
+     - Heavy reporting aggregates over massive tables.
+
+.. _sql-interview-practical-queries:
+
+Practical SQL Interview Coding Challenges (Filtering, Aggregation, and Ranking)
+--------------------------------------------------------------------------------
+
+.. figure:: assets/sql-query-patterns-cheatsheet.svg
+   :alt: Visual cheatsheet of practical SQL interview query patterns covering WHERE predicates, LIKE wildcards, DISTINCT, GROUP BY aggregates, HAVING group filters, and Nth-highest subqueries.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Essential SQL query archetypes evaluated against the canonical employees table schema.
+
+Technical interviews for data analysts, analytics engineers, and backend
+developers frequently test hands-on SQL query construction using a canonical
+``employees`` table. The questions evaluate your grasp of the logical query
+processing pipeline—specifically how individual rows are filtered, grouped,
+aggregated, and ordered.
+
+The examples below evaluate queries against this standard schema:
+
+.. code-block:: sql
+
+   CREATE TABLE employees (
+     id INT PRIMARY KEY AUTO_INCREMENT,
+     name VARCHAR(100) NOT NULL,
+     age INT NOT NULL,
+     department VARCHAR(50) NOT NULL,
+     salary DECIMAL(10, 2) NOT NULL
+   );
+
+1. Row Filtering and Range Predicates
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Questions in this category evaluate your ability to filter individual records
+in the ``WHERE`` clause before grouping or aggregation takes place.
+
+Question 11: Find Employees with Salary Greater than 60,000
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Filter rows based on a strict numeric inequality threshold:
+
+.. code-block:: sql
+
+   SELECT *
+   FROM employees
+   WHERE salary > 60000;
+
+* **Optimization & Indexing**: An index on ``salary`` may support a range lookup
+  when the predicate is selective and the optimizer chooses it. Confirm the
+  actual plan with ``EXPLAIN``; see :ref:`sql-indexes`.
+* **NULL Behavior**: Any row where ``salary`` is ``NULL`` evaluates to
+  ``UNKNOWN`` and is excluded by the ``WHERE`` filter.
+
+Question 12: Find Employees Older than 30
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: sql
+
+   SELECT *
+   FROM employees
+   WHERE age > 30;
+
+* **Interview Clarification**: Clarify whether "older than 30" is strict (``> 30``)
+  or inclusive (``>= 30``).
+
+Question 13: Find Employees in HR or IT Departments
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Use the set-membership ``IN`` operator to match multiple candidate values:
+
+.. code-block:: sql
+
+   SELECT *
+   FROM employees
+   WHERE department IN ('HR', 'IT');
+
+* **IN vs. OR**: Writing ``WHERE department IN ('HR', 'IT')`` is semantically
+  identical to ``WHERE department = 'HR' OR department = 'IT'``. The ``IN`` syntax
+  is more readable, easier to parameterize, and allows the optimizer to construct
+  an in-list index scan.
+
+Question 14: Find Employees with Salary Between 40,000 and 70,000
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Use the ``BETWEEN`` operator for bounded numerical or temporal ranges:
+
+.. code-block:: sql
+
+   SELECT *
+   FROM employees
+   WHERE salary BETWEEN 40000 AND 70000;
+
+* **Inclusive Boundaries**: In SQL, ``BETWEEN a AND b`` is **inclusive** on both
+  endpoints (equivalent to ``salary >= 40000 AND salary <= 70000``). If the
+  requirement specifies strict inequality, use explicit operators:
+  ``salary > 40000 AND salary < 70000``.
+
+2. Pattern Matching and Deduplication
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+These questions test string inspection with wildcards and result-set
+deduplication during the projection phase.
+
+Question 15: Find Employees Whose Name Starts with 'A'
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Use the ``LIKE`` operator with a trailing wildcard (``%``):
+
+.. code-block:: sql
+
+   SELECT *
+   FROM employees
+   WHERE name LIKE 'A%';
+
+* **Index Use**: A trailing wildcard may let a B-Tree narrow a prefix search,
+  depending on the database, collation, and index definition. Check the plan
+  with ``EXPLAIN`` rather than assuming the index will be used.
+* **Case Sensitivity**: In MySQL with default collations, ``LIKE`` is case-insensitive.
+  In PostgreSQL, ``LIKE`` is case-sensitive; use ``ILIKE 'a%'`` or
+  ``LOWER(name) LIKE 'a%'`` for case-insensitive matching.
+
+Question 16: Find Employees Whose Name Ends with 'n'
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Use the ``LIKE`` operator with a leading wildcard:
+
+.. code-block:: sql
+
+   SELECT *
+   FROM employees
+   WHERE name LIKE '%n';
+
+* **Index Limitation**: A standard B-Tree generally cannot seek directly to a
+  prefix for a leading-wildcard pattern, so the optimizer may scan many rows.
+  Other index methods, such as trigram indexes where supported, may help; check
+  the database's options and inspect the plan.
+
+Question 17: Find All Unique Departments
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Eliminate duplicate entries from the projection:
+
+.. code-block:: sql
+
+   SELECT DISTINCT department
+   FROM employees;
+
+* **DISTINCT vs. GROUP BY**: ``SELECT DISTINCT department FROM employees;`` and
+  ``SELECT department FROM employees GROUP BY department;`` produce the same
+  result. Use ``DISTINCT`` when your intent is solely deduplicating output columns.
+  Reserve ``GROUP BY`` for queries that calculate aggregate metrics per group.
+
+3. Aggregation and Group Metrics
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Aggregation questions verify your understanding of how rows are partitioned into
+summary buckets and how group filters differ from row filters.
+
+Question 10: Find the Average Salary of Each Department
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: sql
+
+   SELECT department, AVG(salary) AS average_salary
+   FROM employees
+   GROUP BY department;
+
+* **NULL Handling in Aggregates**: Standard aggregate functions (``AVG``, ``SUM``,
+  ``MIN``, ``MAX``) automatically ignore ``NULL`` values. Only ``COUNT(*)`` counts
+  all rows including those with ``NULL`` values.
+* **Rounding Output**: In financial reports, wrap the aggregate in ``ROUND(AVG(salary), 2)``.
+
+Question 18, 19, and 20: Highest, Lowest, and Total Salary by Department
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Combine multiple aggregate functions across department buckets in a single query:
+
+.. code-block:: sql
+
+   -- Highest salary in each department (Question 18)
+   SELECT department, MAX(salary) AS highest_salary
+   FROM employees
+   GROUP BY department;
+
+   -- Lowest salary in each department (Question 19)
+   SELECT department, MIN(salary) AS lowest_salary
+   FROM employees
+   GROUP BY department;
+
+   -- Total payroll paid by each department (Question 20)
+   SELECT department, SUM(salary) AS total_payroll
+   FROM employees
+   GROUP BY department;
+
+Question 21: Find Departments Having More Than 5 Employees
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Filter aggregated groups using the ``HAVING`` clause:
+
+.. code-block:: sql
+
+   SELECT department, COUNT(*) AS employee_count
+   FROM employees
+   GROUP BY department
+   HAVING COUNT(*) > 5;
+
+**WHERE vs. HAVING (Critical Interview Distinction)**:
+
+- ``WHERE`` filters rows **before** aggregation takes place.
+- ``HAVING`` filters summary groups **after** ``GROUP BY`` has assembled buckets.
+- Writing ``WHERE COUNT(*) > 5`` causes a SQL compilation error because row-level
+  filtering occurs before aggregate functions are calculated.
+
+4. Ranking, Pagination, and Nth-Highest Values
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+These questions evaluate sorting, limiting, and retrieving relative ranks.
+
+Question 22: Find the Top 3 Highest-Paid Employees
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: sql
+
+   SELECT *
+   FROM employees
+   ORDER BY salary DESC
+   LIMIT 3;
+
+* **The Tie-Breaking Problem**: A plain ``ORDER BY salary DESC LIMIT 3``
+  arbitrarily truncates results if multiple employees share the 3rd-highest
+  salary. If an interviewer asks to include all employees tied for 3rd place,
+  use a window function:
+
+.. code-block:: sql
+
+   WITH ranked_employees AS (
+     SELECT *,
+            DENSE_RANK() OVER (ORDER BY salary DESC) AS salary_rank
+     FROM employees
+   )
+   SELECT *
+   FROM ranked_employees
+   WHERE salary_rank <= 3;
+
+Question 23: Find the Second-Highest Salary
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The second-highest salary is one of the most famous SQL interview questions.
+Proficient candidates demonstrate multiple solutions and address edge cases.
+
+**Approach 1: Correlated Subquery with MAX (Classic)**
+
+Filter out the maximum salary from the candidate set, then take the maximum of
+the remainder:
+
+.. code-block:: sql
+
+   SELECT MAX(salary) AS second_highest_salary
+   FROM employees
+   WHERE salary < (SELECT MAX(salary) FROM employees);
+
+* **Advantage**: If the table contains only one distinct salary, or is empty,
+  ``MAX()`` safely returns ``NULL`` rather than an empty result set.
+
+**Approach 2: LIMIT and OFFSET with DISTINCT**
+
+.. code-block:: sql
+
+   SELECT DISTINCT salary AS second_highest_salary
+   FROM employees
+   ORDER BY salary DESC
+   LIMIT 1 OFFSET 1;
+
+* **Trap to Avoid**: Forgetting ``DISTINCT`` will return the highest salary twice
+  if two employees tie for first place.
+* **Limitation**: If only one employee exists, this query returns no rows (empty
+  result) instead of ``NULL``. To return ``NULL`` on empty, wrap the query in a
+  scalar subquery:
+
+.. code-block:: sql
+
+   SELECT (
+     SELECT DISTINCT salary
+     FROM employees
+     ORDER BY salary DESC
+     LIMIT 1 OFFSET 1
+   ) AS second_highest_salary;
+
+**Approach 3: Modern Window Function (Scalable to Nth-Highest)**
+
+When asked for the 2nd, 3rd, or Nth-highest salary, use ``DENSE_RANK()``:
+
+.. code-block:: sql
+
+   WITH ranked_salaries AS (
+     SELECT salary,
+            DENSE_RANK() OVER (ORDER BY salary DESC) AS rnk
+     FROM employees
+   )
+   SELECT MAX(salary) AS second_highest_salary
+   FROM ranked_salaries
+   WHERE rnk = 2;
+
+Related Topics
+--------------
+
+- :doc:`PostgreSQL Operations <../postgres/index>`:
+  Database administration, physical storage, backups, and spatial extensions.
+- :doc:`The Modern Data Analytics Stack <../data_analytics/index>`:
+  End-to-end data pipelines, cloud warehouses, dbt SQL transformations, and Airflow orchestration.
 
 References
 ----------
 
+- `PostgreSQL tutorial: relational concepts and SQL
+  <https://www.postgresql.org/docs/current/tutorial-sql.html>`__
+- `PostgreSQL tutorial: foreign keys
+  <https://www.postgresql.org/docs/current/tutorial-fk.html>`__
+- `MySQL 8.4 optimization and indexes
+  <https://dev.mysql.com/doc/refman/8.4/en/optimization-indexes.html>`__
 - `MySQL window function concepts
   <https://dev.mysql.com/doc/refman/8.4/en/window-functions-usage.html>`__
 - `MySQL common table expressions

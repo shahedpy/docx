@@ -1,0 +1,286 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">SQL Views and Stored Procedures Architecture</title>
+  <desc id="desc">Architectural comparison between SQL Views as virtual tables for query abstraction and Stored Procedures as precompiled server-side routines for business logic.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EEF2FF;
+        --diagram-surface-alt: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #E2E8F0;
+        --diagram-border-subtle: #CBD5E1;
+        --diagram-accent: #4F46E5;
+        --diagram-accent-surface: #EEF2FF;
+        --diagram-code-bg: #0F172A;
+        --diagram-code-text: #38BDF8;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ECFDF5;
+        --diagram-warning: #D97706;
+        --diagram-warning-bg: #FFFBEB;
+        --diagram-info: #0284C7;
+        --diagram-info-bg: #F0F9FF;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-bg: #F5F3FF;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #242E4C;
+          --diagram-surface-alt: #172033;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-border-subtle: #475569;
+          --diagram-accent: #818CF8;
+          --diagram-accent-surface: #272E59;
+          --diagram-code-bg: #0B1120;
+          --diagram-code-text: #7DD3FC;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .3;
+          --diagram-success: #34D399;
+          --diagram-success-bg: #064E3B;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-bg: #78350F;
+          --diagram-info: #38BDF8;
+          --diagram-info-bg: #0C4A6E;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-bg: #4C1D95;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #242E4C;
+        --diagram-surface-alt: #172033;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-border-subtle: #475569;
+        --diagram-accent: #818CF8;
+        --diagram-accent-surface: #272E59;
+        --diagram-code-bg: #0B1120;
+        --diagram-code-text: #7DD3FC;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .3;
+        --diagram-success: #34D399;
+        --diagram-success-bg: #064E3B;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-bg: #78350F;
+        --diagram-info: #38BDF8;
+        --diagram-info-bg: #0C4A6E;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-bg: #4C1D95;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EEF2FF;
+        --diagram-surface-alt: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #E2E8F0;
+        --diagram-border-subtle: #CBD5E1;
+        --diagram-accent: #4F46E5;
+        --diagram-accent-surface: #EEF2FF;
+        --diagram-code-bg: #0F172A;
+        --diagram-code-text: #38BDF8;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ECFDF5;
+        --diagram-warning: #D97706;
+        --diagram-warning-bg: #FFFBEB;
+        --diagram-info: #0284C7;
+        --diagram-info-bg: #F0F9FF;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-bg: #F5F3FF;
+      }
+    </style>
+    <filter id="shadow" x="-10%" y="-15%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent)"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-purple)"/>
+    </marker>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="1200" height="720" rx="20" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
+
+  <!-- Page Header -->
+  <text x="50" y="38" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-accent)" letter-spacing="1.5">RELATIONAL DATABASES / PROGRAMMABILITY</text>
+  <text x="50" y="78" font-family="Inter,system-ui,sans-serif" font-size="28" font-weight="700" fill="var(--diagram-title)">SQL Views vs. Stored Procedures</text>
+  <text x="50" y="108" font-family="Inter,system-ui,sans-serif" font-size="15" font-weight="400" fill="var(--diagram-text-muted)">Virtual table query abstraction vs. reusable database routines.</text>
+
+  <!-- ============================================== -->
+  <!-- TOP LEFT: SQL View Architecture (x:50, w:535)  -->
+  <!-- ============================================== -->
+  <g id="card-view">
+    <rect x="50" y="135" width="535" height="305" rx="12" fill="var(--diagram-surface)" filter="url(#shadow)"/>
+    <path d="M 50 147 A 12 12 0 0 1 62 135 H 573 A 12 12 0 0 1 585 147 V 175 H 50 Z" fill="var(--diagram-surface-strong)"/>
+    <line x1="50" y1="175" x2="585" y2="175" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="66" y="161" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title)">1. SQL VIEW (VIRTUAL TABLE)</text>
+    <rect x="420" y="145" width="150" height="22" rx="4" fill="var(--diagram-accent-surface)"/>
+    <text x="495" y="160" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">STORES QUERY, NOT DATA</text>
+
+    <!-- Visual Architecture: Query -> View -> Base Tables -->
+    <g transform="translate(75, 195)">
+      <!-- Client Query -->
+      <rect x="0" y="0" width="130" height="52" rx="6" fill="var(--diagram-surface-alt)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="65" y="22" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Client SELECT</text>
+      <text x="65" y="38" font-family="ui-monospace,monospace" font-size="9" font-weight="600" fill="var(--diagram-accent)" text-anchor="middle">FROM my_view</text>
+
+      <!-- Arrow -->
+      <path d="M 135 26 H 180" fill="none" stroke="var(--diagram-accent)" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+      <!-- View Box (Virtual Layer) -->
+      <rect x="190" y="0" width="140" height="52" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1.5"/>
+      <text x="260" y="22" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">View Definition</text>
+      <text x="260" y="38" font-family="Inter,system-ui,sans-serif" font-size="9" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Stored SELECT SQL</text>
+
+      <!-- Arrow -->
+      <path d="M 335 26 H 380" fill="none" stroke="var(--diagram-accent)" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+      <!-- Base Tables -->
+      <rect x="390" y="0" width="95" height="52" rx="6" fill="var(--diagram-surface-alt)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="437" y="22" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">&#x1F4C1; Physical</text>
+      <text x="437" y="38" font-family="Inter,system-ui,sans-serif" font-size="9" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Base Tables</text>
+    </g>
+
+    <!-- Key concepts: each label stays with its explanation. -->
+    <g transform="translate(75, 268)">
+      <text x="0" y="16" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">• Virtual Representation:</text>
+      <text x="15" y="33" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">Stores a query definition; reads from base tables.</text>
+
+      <text x="0" y="56" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">• Simplifies Queries:</text>
+      <text x="15" y="73" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">Hides joins and calculations behind one name.</text>
+
+      <text x="0" y="96" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">• Security &amp; Masking:</text>
+      <text x="15" y="113" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">Exposes selected rows or columns via permissions.</text>
+
+      <text x="0" y="136" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">• Code Reusability:</text>
+      <text x="15" y="153" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">Shares query logic across reports and applications.</text>
+    </g>
+
+    <!-- Outer border in front -->
+    <rect x="50" y="135" width="535" height="305" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- ==================================================== -->
+  <!-- TOP RIGHT: Stored Procedure Architecture (x:615, w)  -->
+  <!-- ==================================================== -->
+  <g id="card-procedure">
+    <rect x="615" y="135" width="535" height="305" rx="12" fill="var(--diagram-surface)" filter="url(#shadow)"/>
+    <path d="M 615 147 A 12 12 0 0 1 627 135 H 1138 A 12 12 0 0 1 1150 147 V 175 H 615 Z" fill="var(--diagram-surface-strong)"/>
+    <line x1="615" y1="175" x2="1150" y2="175" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="631" y="161" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title)">2. STORED PROCEDURE</text>
+    <rect x="980" y="145" width="155" height="22" rx="4" fill="var(--diagram-purple-bg)"/>
+    <text x="1057" y="160" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-purple)" text-anchor="middle">SERVER-SIDE ROUTINE</text>
+
+    <!-- Visual Architecture: CALL proc(args) -> Stored Procedure Engine -> DB Execution -->
+    <g transform="translate(640, 195)">
+      <!-- Client Call -->
+      <rect x="0" y="0" width="130" height="52" rx="6" fill="var(--diagram-surface-alt)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="65" y="22" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Client Application</text>
+      <text x="65" y="38" font-family="ui-monospace,monospace" font-size="9" font-weight="600" fill="var(--diagram-purple)" text-anchor="middle">CALL proc(args)</text>
+
+      <!-- Arrow (Lightweight payload) -->
+      <path d="M 135 26 H 180" fill="none" stroke="var(--diagram-purple)" stroke-width="2.5" marker-end="url(#arrow-purple)"/>
+
+      <!-- Stored Procedure Engine -->
+      <rect x="190" y="0" width="145" height="52" rx="6" fill="var(--diagram-purple-bg)" stroke="var(--diagram-purple)" stroke-width="1.5"/>
+      <text x="262" y="22" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-purple)" text-anchor="middle">Stored Procedure</text>
+      <text x="262" y="38" font-family="Inter,system-ui,sans-serif" font-size="9" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Reusable SQL Logic</text>
+
+      <!-- Arrow -->
+      <path d="M 340 26 H 380" fill="none" stroke="var(--diagram-purple)" stroke-width="2.5" marker-end="url(#arrow-purple)"/>
+
+      <!-- Database Actions -->
+      <rect x="390" y="0" width="95" height="52" rx="6" fill="var(--diagram-surface-alt)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="437" y="22" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">&#x2699;&#xFE0F; Executes</text>
+      <text x="437" y="38" font-family="Inter,system-ui,sans-serif" font-size="9" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">DML &amp; Logic</text>
+    </g>
+
+    <!-- Key concepts: each label stays with its explanation. -->
+    <g transform="translate(640, 268)">
+      <text x="0" y="16" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">• Plan Reuse:</text>
+      <text x="15" y="33" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">Execution plans can be cached for later calls.</text>
+
+      <text x="0" y="56" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">• Reduced Network Traffic:</text>
+      <text x="15" y="73" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">Sends a name and arguments instead of full SQL.</text>
+
+      <text x="0" y="96" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">• Controlled Access:</text>
+      <text x="15" y="113" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">EXECUTE rights can limit direct table access.</text>
+
+      <text x="0" y="136" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">• Central Maintenance:</text>
+      <text x="15" y="153" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">Change database logic without redeploying clients.</text>
+    </g>
+
+    <!-- Outer border in front -->
+    <rect x="615" y="135" width="535" height="305" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- ==================================================== -->
+  <!-- BOTTOM PANEL: Comparison Matrix (x:50, w:1100)       -->
+  <!-- ==================================================== -->
+  <g id="card-comparison-matrix">
+    <rect x="50" y="455" width="1100" height="240" rx="12" fill="var(--diagram-surface)" filter="url(#shadow)"/>
+    <path d="M 50 467 A 12 12 0 0 1 62 455 H 1138 A 12 12 0 0 1 1150 467 V 495 H 50 Z" fill="var(--diagram-surface-strong)"/>
+    <line x1="50" y1="495" x2="1150" y2="495" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="66" y="481" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title)">3. ARCHITECTURAL COMPARISON: VIEWS vs. STORED PROCEDURES</text>
+
+    <!-- Table Header -->
+    <rect x="70" y="508" width="1060" height="28" rx="4" fill="var(--diagram-surface-alt)"/>
+    <text x="90" y="526" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-text-muted)">FEATURE</text>
+    <text x="350" y="526" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent)">VIEW (VIRTUAL TABLE)</text>
+    <text x="730" y="526" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-purple)">STORED PROCEDURE (PROCEDURAL ROUTINE)</text>
+
+    <!-- Row 1: Primary Nature -->
+    <line x1="70" y1="538" x2="1130" y2="538" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="90" y="555" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-text)">Core Concept</text>
+    <text x="350" y="555" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text)">Virtual table constructed from a stored SELECT query</text>
+    <text x="730" y="555" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text)">Stored routine running SQL statements and control logic</text>
+
+    <!-- Row 2: Parameters -->
+    <line x1="70" y1="568" x2="1130" y2="568" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="90" y="585" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-text)">Parameters</text>
+    <text x="350" y="585" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text)">No input parameters (filtered via external WHERE clauses)</text>
+    <text x="730" y="585" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-purple)">Supports IN, OUT, and INOUT dynamic parameters</text>
+
+    <!-- Row 3: Data Modification -->
+    <line x1="70" y1="598" x2="1130" y2="598" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="90" y="615" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-text)">Data Manipulation</text>
+    <text x="350" y="615" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text)">Primarily read-only; limited single-table updatable views</text>
+    <text x="730" y="615" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-purple)">Full DML operations (INSERT, UPDATE, DELETE, Transactions)</text>
+
+    <!-- Row 4: How Invoked -->
+    <line x1="70" y1="628" x2="1130" y2="628" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="90" y="645" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-text)">Invocation Method</text>
+    <text x="350" y="645" font-family="ui-monospace,monospace" font-size="11" font-weight="600" fill="var(--diagram-accent)">SELECT * FROM view_name WHERE ...</text>
+    <text x="730" y="645" font-family="ui-monospace,monospace" font-size="11" font-weight="600" fill="var(--diagram-purple)">CALL procedure_name(arg1, @out_val);</text>
+
+    <!-- Row 5: Primary Use Case -->
+    <line x1="70" y1="658" x2="1130" y2="658" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="90" y="677" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-text)">Primary Benefit</text>
+    <text x="350" y="677" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-success)">Query simplification, column-level security masking</text>
+    <text x="730" y="677" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-success)">Business logic encapsulation, batch execution, low network overhead</text>
+
+    <!-- Outer border in front -->
+    <rect x="50" y="455" width="1100" height="240" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+</svg>

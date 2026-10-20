@@ -37,10 +37,12 @@ Recommended learning path
 7. **Frontend and Browser Technologies**: Build accessible, reactive user
    interfaces with semantic HTML, modern CSS, JavaScript, browser APIs, UX
    principles, and frameworks in :doc:`Frontend Development <frontend/index>`.
-8. **Databases and Data Modeling**: Design normalized schemas, run transactional
-   queries, and enforce ACID guarantees with :doc:`SQL <sql/index>`, then
-   administer databases, backups, and spatial extensions in :doc:`PostgreSQL
-   Operations <postgres/index>`.
+8. **Databases and Data Modeling**: Design normalized schemas, manage constraints,
+   indexes, CTEs, views, stored procedures, and interview query patterns, run transactional queries, and enforce
+   ACID guarantees with :doc:`SQL <sql/index>`, administer databases and spatial extensions in
+   :doc:`PostgreSQL Operations <postgres/index>`, and architect end-to-end data
+   pipelines across ingestion, lakehouse storage, dbt transformation, BI, and
+   orchestration with :doc:`The Modern Data Analytics Stack <data_analytics/index>`.
 9. **System Analysis and Design**: Deconstruct business requirements, create
    a :doc:`Software Requirements Specification
    <system_analysis_and_design/software_requirements_specification>`, create
