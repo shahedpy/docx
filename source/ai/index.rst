@@ -14,6 +14,60 @@ Artificial Intelligence
 This section collects practical notes on modern AI workflows, model usage, and
 deployment-adjacent concepts.
 
+Python-to-AI Backend Roadmap
+----------------------------
+
+Follow this path to build and deploy a Python API that uses a language model.
+Each stage links to the existing guide for the full explanation; the optional
+framework links point to their maintained official documentation.
+
+1. **Strengthen Python fundamentals.** Review variables, collections,
+   conditions, loops, functions, files, and exceptions in
+   :doc:`Python <../programming/python>` and
+   :doc:`Programming Fundamentals <../programming/fundamentals>`.
+2. **Practice problem solving.** Work through data structures, search,
+   complexity, and reusable patterns in :doc:`Data Structures and Algorithms
+   <../dsa/index>`. Explain your approach and test edge cases before optimizing.
+3. **Build a backend API.** Learn HTTP, request validation, JSON responses,
+   authentication, and error handling in :doc:`Backend Development
+   <../backend/index>`, :doc:`API Fundamentals <../backend/api>`, and
+   :doc:`Authentication <../authentication/index>`. Choose one framework for
+   your first project: the local guides cover :doc:`FastAPI
+   <../backend/fastapi/index>` and :doc:`Django <../backend/django/index>`, and
+   the :doc:`framework overview <../backend/overview>` compares Flask;
+   the `official Flask tutorial <https://flask.palletsprojects.com/en/stable/tutorial/>`__
+   is another route.
+4. **Persist application data.** Learn SQL and relational modeling with
+   :doc:`SQL <../sql/index>` and :doc:`PostgreSQL <../postgres/index>`. Add an
+   ORM only after you understand the queries it generates; the
+   :doc:`backend shipping checklist <../backend/shipping_checklist>` compares
+   database and ORM choices, and the `SQLAlchemy Unified Tutorial
+   <https://docs.sqlalchemy.org/en/20/tutorial/index.html>`__ covers its Core
+   and ORM APIs. Treat MongoDB as an optional choice for document-shaped data,
+   using its `data model documentation <https://www.mongodb.com/docs/manual/data-modeling/>`__
+   to understand its trade-offs.
+5. **Version and deploy the service.** Use :doc:`Git <../git/index>` and
+   :doc:`GitHub Collaboration <../git/github>`, learn
+   basic :doc:`Linux administration <../devops/linux/index>`, keep
+   configuration outside source code, and package the app with
+   :doc:`Docker <../devops/docker>`. Follow the backend
+   :doc:`shipping checklist <../backend/shipping_checklist>` and
+   :doc:`security guidance <../devops/security>`; pick one hosting target and
+   verify health checks, logs, and recovery before calling the release done.
+6. **Add model capabilities.** Learn model input and output, tokens, context
+   limits, prompting, and evaluation in :doc:`AI Engineering Concepts
+   <ai_engineering_concepts>`. Use :doc:`Ollama <ollama>` to experiment with a
+   local model, or connect a hosted model through its provider API.
+7. **Add retrieval and finish a project.** Study embeddings, chunking,
+   metadata, and retrieval in :doc:`Vector Database <vector_database>` and the
+   RAG section of :doc:`AI Engineering Concepts <ai_engineering_concepts>`.
+   Build a document assistant that returns source references, handles
+   unanswerable questions, and has tests for retrieval and API behavior. The
+   :doc:`AI chatbot project idea <../ideas/full_stack_projects>` is a starting
+   point. A framework such as `LangChain's Python learning guides
+   <https://docs.langchain.com/oss/python/learn>`__ is optional; first make
+   sure you can trace the model call and retrieval steps your application runs.
+
 Core Topics
 -----------
 

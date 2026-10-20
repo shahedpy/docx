@@ -58,10 +58,10 @@ Recommended learning path
     administration <devops/linux/index>` and :doc:`interview notes <devops/linux/interview_questions>`, Proxmox VE virtualization, web servers, cloud platforms, containers,
     Kubernetes, CI/CD pipelines, observability, and :doc:`VAPT <devops/vapt>` in
     :doc:`DevOps <devops/index>`.
-12. **Advanced Topics and Real-World Practice**: Extend applications with local
-    models, embeddings, and vector databases in :doc:`Artificial Intelligence
-    <ai/index>`, and synthesize all skills by implementing full-stack systems
-    from :doc:`Project Ideas <ideas/index>`.
+12. **Advanced Topics and Real-World Practice**: Follow the Python-to-AI
+    backend roadmap, then extend applications with local models, embeddings,
+    and vector databases in :doc:`Artificial Intelligence <ai/index>`. Synthesize
+    the full stack with :doc:`Project Ideas <ideas/index>`.
 
 Browse by goal
 --------------
@@ -91,7 +91,7 @@ Browse by goal
    * :doc:`Deploy and operate production infrastructure <devops/index>`
      Linux servers, Proxmox virtualization, Nginx, cloud platforms, Docker, Kubernetes, CI/CD, VAPT, and observability.
    * :doc:`Build AI and retrieval workflows <ai/index>`
-     Language models, prompt engineering, Ollama, vector databases, and evaluation.
+     A Python-to-AI backend roadmap, language models, prompt engineering, Ollama, vector databases, and evaluation.
    * :doc:`Choose an end-to-end practice project <ideas/index>`
      Graded project scopes connecting frontend, backend, database, and operations.
 

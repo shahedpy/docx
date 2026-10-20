@@ -42,6 +42,11 @@ Python Frameworks
 Other Frameworks
 ~~~~~~~~~~~~~~~~
 
+- `Flask <https://flask.palletsprojects.com/en/stable/>`__ - Lightweight
+  WSGI framework with a small core and an extension ecosystem. Its
+  `official tutorial <https://flask.palletsprojects.com/en/stable/tutorial/>`__
+  walks through a structured starter application.
+
 - :doc:`FastAPI <fastapi/index>` - Modern Python web framework for building APIs
 
   - High performance and type hints
