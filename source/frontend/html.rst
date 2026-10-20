@@ -1,6 +1,9 @@
 HTML
 ======
 
+**HTML** stands for **HyperText Markup Language**. It uses elements to describe
+the structure and meaning of web content.
+
 .. figure:: assets/html-topic-map.svg
    :alt: The html root branches to head and body. Head contains metadata and linked resources. Body
          contains a nested browser layout with header, navigation, main/section/article, and footer.
