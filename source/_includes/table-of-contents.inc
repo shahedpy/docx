@@ -69,7 +69,7 @@ Browse by goal
 .. container:: start-here
 
    * :doc:`Write code and master algorithms <programming/index>`
-     Programming paradigms, Python, Go, code quality, and data structures.
+     Programming paradigms, developer vocabulary, Python, Go, code quality, and data structures.
    * :doc:`Track revisions and collaborate <git/index>`
      Git branches, commit workflows, merge resolution, and GitHub pull requests.
    * :doc:`Ensure software quality and delivery <software_testing/index>`
