@@ -50,7 +50,7 @@ Recommended learning path
    caching and event-driven systems in :doc:`System Analysis and Design
    <system_analysis_and_design/index>`.
 10. **Backend Development and Security**: Structure server-side applications,
-    design REST APIs, secure workflows with :doc:`Authentication
+    apply :doc:`REST API design patterns <backend/rest_api_design_patterns>`, secure workflows with :doc:`Authentication
     <authentication/index>`, and build production services using :doc:`Django
     <backend/django/index>` or :doc:`FastAPI <backend/fastapi/index>` in
     :doc:`Backend Development <backend/index>`.
@@ -104,6 +104,8 @@ Reference and further reading
   realistic architecture interview scenarios and trade-off analyses.
 - :doc:`Django <backend/django/index>` and :doc:`FastAPI <backend/fastapi/index>`:
   framework-specific implementation guides.
+- :doc:`REST API Design Patterns <backend/rest_api_design_patterns>`:
+  10 essential best practices, versioning, pagination, rate limiting, idempotency keys, HATEOAS, and structured errors.
 - :doc:`Vulnerability Assessment and Penetration Testing <devops/vapt>`:
   scoped security assessment, Django test coverage, reporting, and retesting.
 - :doc:`Developer tools <tools/index>` and :doc:`curated resources <resources/index>`:

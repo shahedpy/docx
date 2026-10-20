@@ -14,6 +14,72 @@ REST API Design Patterns
 
 Good API design is about making things predictable, scalable, secure, and easy for developers to use.
 
+.. _ten-rest-api-best-practices:
+
+10 Essential REST API Best Practices
+------------------------------------
+
+.. figure:: assets/rest-api-10-best-practices.svg
+   :alt: Visual guide illustrating the 10 essential REST API best practices: versioning, pagination, rate limiting, idempotency keys, HATEOAS, semantic status codes, filtering and sorting, consistent naming, header authentication, and structured error envelopes.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   The difference between a fragile API and a production-grade API lies in contract predictability, operational resilience, and security boundaries.
+
+Building production-ready REST APIs requires more than returning JSON over HTTP.
+Ten foundational best practices separate basic endpoints from resilient,
+developer-friendly services:
+
+.. list-table::
+   :widths: 16 22 31 31
+   :header-rows: 1
+
+   * - Practice
+     - Core Principle
+     - Common Anti-Pattern (Fragile)
+     - Production Standard (Resilient)
+   * - **1. Versioning**
+     - Contract stability
+     - Modifying published schemas in place, breaking live consumers
+     - URL versioning (``/v1/users``) running concurrently with ``/v2/users``
+   * - **2. Pagination**
+     - Scalability & memory
+     - Dumping entire 1,000,000-row database tables in one payload
+     - ``?limit=20&cursor=xyz`` with pagination and total count metadata
+   * - **3. Rate Limiting**
+     - Fair use & DDoS defense
+     - Unbounded endpoints allowing a rogue client script to exhaust resources
+     - ``429 Too Many Requests`` with ``Retry-After`` headers
+   * - **4. Idempotency**
+     - Transaction safety
+     - Transient network retry double-charging or re-submitting orders
+     - ``Idempotency-Key`` header returning identical cached result
+   * - **5. HATEOAS**
+     - Workflow discovery
+     - Clients hardcoding downstream business workflow URLs
+     - Returning ``_links`` object detailing available next actions
+   * - **6. Status Codes**
+     - Semantic truth
+     - Returning ``200 OK`` with an error buried in the JSON body
+     - HTTP status code strictly reflects operation reality (``201, 204, 422``)
+   * - **7. Filtering & Sorting**
+     - Query precision
+     - Returning a massive firehose for client-side filtering
+     - Declarative query params: ``?status=active&sort=-created_at``
+   * - **8. Resource Naming**
+     - Predictability
+     - Mixing RPC verbs: ``/getUser``, ``/createPost``, ``/delete_item``
+     - Consistent plural nouns: ``/users``, ``/posts``, ``/items/{id}``
+   * - **9. Header Auth**
+     - Credential protection
+     - Passing secrets in URLs: ``?token=secret``
+     - ``Authorization: Bearer <token>`` transmitted over HTTPS
+   * - **10. Error Envelopes**
+     - Client parseability
+     - Returning bare strings or raw stack traces: ``"Server Error"``
+     - Uniform schema with ``code``, ``message``, ``fields``, and ``requestId``
+
 1. Use Nouns, Not Verbs
 -----------------------
 
@@ -222,10 +288,34 @@ Authorization answers:
 
 Best Practices:
 
-* Protect endpoints with JWTs, session tokens, or equivalent mechanisms.
+* Protect endpoints with JWTs, session tokens, or API keys passed via headers.
 * Use role-based access control (RBAC).
 * Always verify authorization after authentication.
-* Prevent users from accessing resources they do not own.
+* Prevent users from accessing resources they do not own (object-level access control).
+
+Pass Authentication in Headers (Never in URLs)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Never pass access tokens, API secrets, or passwords inside URL query strings:
+
+.. code-block:: text
+
+   # Bad (Vulnerable): Query parameter credential exposure
+   GET /api/v1/orders?token=eyJhbGciOiJIUzI1Ni...
+
+   # Good (Secure): Standardized HTTP header over TLS
+   GET /api/v1/orders HTTP/1.1
+   Host: api.example.com
+   Authorization: Bearer eyJhbGciOiJIUzI1Ni...
+
+* **Access Log Exposure**: Reverse proxies (Nginx, Traefik), cloud load balancers,
+  and CDN edge caches log complete request URLs by default, exposing private
+  tokens to log aggregation platforms and operations teams.
+* **Browser History & Referrer Leakage**: Browsers persist query strings in
+  navigation history. If the user navigates to an external link, the token may
+  be forwarded in the ``Referer`` header.
+* **Screenshots and Accidental Leaks**: URLs are frequently shared in chat apps,
+  tickets, and screenshots during debugging.
 
 10. Validate All Input at the API Boundary
 -------------------------------------------
@@ -296,7 +386,50 @@ Benefits:
 * Cleaner pagination and metadata handling.
 * Reduced debugging effort.
 
-13. Provide Clear API Documentation
+13. Hypermedia Controls (HATEOAS)
+---------------------------------
+
+HATEOAS (Hypermedia As The Engine Of Application State) is an architectural
+constraint of REST where the server includes discoverable hypermedia links
+(typically inside a ``_links`` object) within the resource representation.
+These links guide the client regarding which actions can be performed next
+based on the resource's current lifecycle state.
+
+Example HATEOAS Representation:
+
+.. code-block:: json
+
+   {
+     "id": "ord_98765",
+     "status": "pending_payment",
+     "total": 149.50,
+     "currency": "USD",
+     "_links": {
+       "self": {
+         "href": "/v1/orders/ord_98765",
+         "method": "GET"
+       },
+       "payment": {
+         "href": "/v1/orders/ord_98765/payments",
+         "method": "POST"
+       },
+       "cancel": {
+         "href": "/v1/orders/ord_98765/cancellation",
+         "method": "POST"
+       }
+     }
+   }
+
+Benefits:
+
+* **Decoupled Workflow Routing**: The frontend does not hardcode business transition
+  URLs. User interface buttons (e.g., "Pay Now", "Cancel Order") are rendered
+  dynamically based on whether the corresponding link relationship exists.
+* **State Transition Safety**: When an order transitions to ``paid``, the server
+  dynamically omits the ``payment`` and ``cancel`` links and returns a
+  ``tracking`` link instead, preventing illegal state transitions.
+
+14. Provide Clear API Documentation
 -----------------------------------
 
 Document each endpoint so consumers can understand and test the API without
