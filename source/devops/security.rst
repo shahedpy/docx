@@ -308,6 +308,74 @@ contain affected credentials and workloads, preserve relevant evidence, and
 follow the incident process in :doc:`Observability and Operations
 <observability>`.
 
+Malware and Endpoint Protection
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Malware** is software intended to harm a system, steal information, or gain
+unauthorized access. A virus is one kind of malware; the terms are not
+interchangeable.
+
+.. list-table:: Malware types and protective controls
+   :header-rows: 1
+   :widths: 22 78
+
+   * - Term
+     - Meaning
+   * - Malware
+     - The umbrella term for harmful software; it includes viruses, worms,
+       Trojan horses, ransomware, and spyware.
+   * - Virus
+     - Malware that attaches to a program or file and becomes active when
+       that host is run.
+   * - Worm
+     - Malware that can copy itself and spread between systems, often across
+       a network, without attaching to a host program in the same way a virus
+       does.
+   * - Trojan horse
+     - Malware presented as useful or legitimate software. The name describes
+       how it is delivered or disguised; it does not mean the program
+       self-replicates.
+   * - Ransomware
+     - Malware that can encrypt or otherwise make data unavailable and demand
+       payment. Some incidents also involve stealing data before encryption.
+   * - Spyware
+     - Software that secretly monitors activity or collects information.
+   * - Adware
+     - Software that displays advertising. Some adware is also malware when
+       it behaves deceptively or harms privacy or system security.
+   * - Antivirus / endpoint protection
+     - Defensive software that checks files and activity for known or
+       suspicious threats and may block, quarantine, or remove them. It
+       reduces risk but cannot guarantee that a device is safe.
+   * - Firewall
+     - A control that allows or blocks network connections according to
+       rules. It can limit unwanted traffic; it is not a substitute for
+       malware protection and does not stop every harmful download or action.
+
+Use several controls together:
+
+* Install operating-system, browser, and application security updates
+  promptly; enable automatic updates where they are supported.
+* Get software from the vendor's official site or a trusted package store.
+  Treat unexpected links and attachments cautiously, and verify surprising
+  requests through a separate, known contact method.
+* Keep the operating system's supported security protection and firewall
+  enabled. Review alerts instead of dismissing them automatically.
+* Use a standard, non-administrator account for everyday work. Protect
+  accounts with unique passwords and multi-factor authentication where
+  available.
+* Keep important backups in a separate or offline location and test that you
+  can restore them. A backup that is always writable from the affected
+  computer may also be damaged by ransomware.
+
+For a suspected infection on a managed device, contact the organization's IT
+or security team and follow its incident process. Avoid using the device to
+sign in to sensitive accounts until it has been assessed. For server and
+network firewall configuration, use the relevant
+:doc:`Linux and server administration guidance <linux/index>` and
+:doc:`networking fundamentals <../networking/index>` rather than applying
+generic rules without checking the host's role and existing policy.
+
 Security Review and Release Decisions
 -------------------------------------
 
@@ -365,3 +433,9 @@ References
   <https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/>`__
 * `Kubernetes Pod Security Standards
   <https://kubernetes.io/docs/concepts/security/pod-security-standards/>`__
+* `NIST malware glossary <https://csrc.nist.gov/glossary/term/malware>`__ and
+  `virus glossary <https://csrc.nist.gov/glossary/term/virus>`__
+* `CISA Secure Our World <https://www.cisa.gov/secure-our-world>`__
+* `CISA StopRansomware Guide <https://www.cisa.gov/stopransomware/ransomware-guide>`__
+* `Microsoft Windows Firewall and network protection
+  <https://support.microsoft.com/en-us/windows/security/windows-security/firewall-and-network-protection-in-the-windows-security-app>`__
