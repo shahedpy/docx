@@ -77,7 +77,7 @@ Browse by goal
    * :doc:`Lead projects and uphold ethics <project_management_and_professional_ethics/index>`
      Governance lifecycles, EVM control, estimation, risk analysis, and professional conduct.
    * :doc:`Understand internet protocols and networking <networking/index>`
-     Addressing, DNS, TCP/IP, HTTP, server request paths, and load balancers.
+     PAN through WAN scope, addressing, OSI Application Layer protocols, DNS, TCP/IP, HTTP, switches, server request paths, and load balancers.
    * :doc:`Build modern browser interfaces <frontend/index>`
      HTML, modern CSS, JavaScript, Web APIs, UX principles, React, and Angular.
    * :doc:`Model relational data and manage databases <sql/index>`
@@ -110,6 +110,14 @@ Reference and further reading
   scoped security assessment, Django test coverage, reporting, and retesting.
 - :doc:`Linux Interview Notes <devops/linux/interview_questions>`:
   30 core interview questions and answers covering kernel architecture, processes, storage, networking, services, and security.
+- :doc:`Network Types by Geographic Scope <networking/network_types>`:
+  compare PAN, LAN, CAN, MAN, and WAN by their approximate reach.
+- :doc:`IP Addressing and Subnetting <networking/ip>`:
+  IPv4 32-bit structure, octets, address classes (A–E), RFC 1918 private ranges, subnet masks, CIDR, and default gateway routing logic.
+- :doc:`Network Ports and Sockets <networking/ports>`:
+  port numbers (0–65535), well-known vs. ephemeral ranges, socket 5-tuple, and Linux ss diagnostics.
+- :doc:`Secure Shell (SSH) and Network Device Management <networking/ssh>`:
+  protocol essentials, 10 essential client commands, port forwarding, bastion traversal, Cisco IOS configuration, and hardening.
 - :doc:`Developer tools <tools/index>` and :doc:`curated resources <resources/index>`:
   vetted tools, learning portals, utilities, and public datasets.
 
