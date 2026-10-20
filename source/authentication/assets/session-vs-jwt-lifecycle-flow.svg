@@ -1,0 +1,281 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" width="1200" height="820" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Stateful Session vs. Stateless JWT Authentication</title>
+  <desc id="desc">Side-by-side comparison of session-based and JWT-based authentication lifecycles: login, token generation, storage partitioning between frontend and backend, and request verification.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #0F172A;
+        --diagram-surface: #1E293B;
+        --diagram-surface-card: #152238;
+        --diagram-surface-chip: #1F2E47;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #24344D;
+
+        /* Session Green */
+        --c-sess: #10B981;
+        --c-sess-bg: rgba(16, 185, 129, 0.12);
+        --c-sess-border: rgba(16, 185, 129, 0.35);
+
+        /* JWT Violet */
+        --c-jwt: #8B5CF6;
+        --c-jwt-bg: rgba(139, 92, 246, 0.12);
+        --c-jwt-border: rgba(139, 92, 246, 0.35);
+
+        --diagram-accent: #38BDF8;
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --diagram-bg: #F8FAFC;
+          --diagram-surface: #FFFFFF;
+          --diagram-surface-card: #F1F5F9;
+          --diagram-surface-chip: #E2E8F0;
+          --diagram-title: #0F172A;
+          --diagram-text: #1E293B;
+          --diagram-text-muted: #64748B;
+          --diagram-border: #CBD5E1;
+          --diagram-border-subtle: #E2E8F0;
+
+          --c-sess: #059669;
+          --c-sess-bg: rgba(5, 150, 105, 0.1);
+          --c-sess-border: rgba(5, 150, 105, 0.3);
+
+          --c-jwt: #7C3AED;
+          --c-jwt-bg: rgba(124, 58, 237, 0.1);
+          --c-jwt-border: rgba(124, 58, 237, 0.3);
+
+          --diagram-accent: #0284C7;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-surface: #1E293B;
+        --diagram-surface-card: #152238;
+        --diagram-surface-chip: #1F2E47;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #24344D;
+        --c-sess: #10B981;
+        --c-sess-bg: rgba(16, 185, 129, 0.12);
+        --c-sess-border: rgba(16, 185, 129, 0.35);
+        --c-jwt: #8B5CF6;
+        --c-jwt-bg: rgba(139, 92, 246, 0.12);
+        --c-jwt-border: rgba(139, 92, 246, 0.35);
+        --diagram-accent: #38BDF8;
+      }
+    </style>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="1200" height="820" rx="16" fill="var(--diagram-bg)"/>
+
+  <!-- Top Title Banner -->
+  <g transform="translate(40, 24)">
+    <rect width="1120" height="74" rx="12" fill="var(--diagram-surface)" filter="url(#shadow)"/>
+    <text x="24" y="32" font-family="Inter,system-ui,sans-serif" font-size="20" font-weight="800" fill="var(--diagram-title)">Stateful Session vs. Stateless JWT Authentication</text>
+    <text x="24" y="55" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="500" fill="var(--diagram-text-muted)">Architectural lifecycle comparison: Credentials, Token Generation, Storage Partitioning, and Request Verification</text>
+
+    <!-- Header badges -->
+    <g transform="translate(860, 18)">
+      <rect width="110" height="36" rx="6" fill="var(--c-sess-bg)" stroke="var(--c-sess-border)" stroke-width="1"/>
+      <text x="55" y="22" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--c-sess)" text-anchor="middle">STATEFUL</text>
+    </g>
+    <g transform="translate(980, 18)">
+      <rect width="116" height="36" rx="6" fill="var(--c-jwt-bg)" stroke="var(--c-jwt-border)" stroke-width="1"/>
+      <text x="58" y="22" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--c-jwt)" text-anchor="middle">STATELESS</text>
+    </g>
+    <rect width="1120" height="74" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- LEFT COLUMN: SESSION-BASED (STATEFUL)                    -->
+  <!-- ======================================================== -->
+  <g transform="translate(40, 114)">
+    <!-- Base Card -->
+    <rect width="545" height="610" rx="12" fill="var(--diagram-surface)" filter="url(#shadow)"/>
+    <!-- Header fill -->
+    <path d="M 0 12 A 12 12 0 0 1 12 0 H 533 A 12 12 0 0 1 545 12 V 46 H 0 Z" fill="var(--c-sess-bg)"/>
+    <line x1="0" y1="46" x2="545" y2="46" stroke="var(--c-sess)" stroke-width="1.5"/>
+    <text x="20" y="29" font-family="Inter,system-ui,sans-serif" font-size="14" font-weight="800" fill="var(--c-sess)">SESSION-BASED AUTHENTICATION (SERVER-MANAGED)</text>
+
+    <!-- Step 1: Login -->
+    <g transform="translate(20, 60)">
+      <rect width="505" height="64" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <rect x="12" y="12" width="24" height="24" rx="12" fill="var(--c-sess-bg)"/>
+      <text x="24" y="28" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="800" fill="var(--c-sess)" text-anchor="middle">1</text>
+      <text x="46" y="28" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">User Submits Credentials</text>
+      <text x="46" y="46" font-family="Inter,system-ui,sans-serif" font-size="10.5" fill="var(--diagram-text-muted)">Browser sends Login POST request (Username + Password) over HTTPS.</text>
+    </g>
+
+    <!-- Step 2: Generation -->
+    <g transform="translate(20, 136)">
+      <rect width="505" height="74" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <rect x="12" y="12" width="24" height="24" rx="12" fill="var(--c-sess-bg)"/>
+      <text x="24" y="28" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="800" fill="var(--c-sess)" text-anchor="middle">2</text>
+      <text x="46" y="28" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Server Creates Opaque Session ID</text>
+      <text x="46" y="46" font-family="Inter,system-ui,sans-serif" font-size="10.5" fill="var(--diagram-text-muted)">Server validates password, generates random cryptographic string (e.g. "abc123").</text>
+      <text x="46" y="61" font-family="monospace" font-size="9.5" fill="var(--c-sess)">Generated ID carries NO user data; it is purely a pointer.</text>
+    </g>
+
+    <!-- Step 3: Storage Partitioning -->
+    <g transform="translate(20, 222)">
+      <rect width="505" height="152" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <rect x="12" y="12" width="24" height="24" rx="12" fill="var(--c-sess-bg)"/>
+      <text x="24" y="28" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="800" fill="var(--c-sess)" text-anchor="middle">3</text>
+      <text x="46" y="28" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Dual Storage Partition (Stateful Allocation)</text>
+
+      <!-- Client side storage box -->
+      <g transform="translate(20, 44)">
+        <rect width="222" height="92" rx="6" fill="var(--diagram-surface-chip)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="12" y="20" font-family="Inter,system-ui,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)">FRONTEND (BROWSER)</text>
+        <text x="12" y="38" font-family="Inter,system-ui,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Stored in Cookie:</text>
+        <text x="12" y="54" font-family="monospace" font-size="9.5" fill="var(--c-sess)">session_id="abc123"</text>
+        <text x="12" y="72" font-family="Inter,system-ui,sans-serif" font-size="9" fill="var(--diagram-text-muted)">HttpOnly; Secure; SameSite</text>
+      </g>
+
+      <!-- Server side storage box -->
+      <g transform="translate(262, 44)">
+        <rect width="222" height="92" rx="6" fill="var(--diagram-surface-chip)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="12" y="20" font-family="Inter,system-ui,sans-serif" font-size="10.5" font-weight="700" fill="var(--c-sess)">BACKEND (SERVER STORE)</text>
+        <text x="12" y="38" font-family="Inter,system-ui,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Persisted in Memory/DB/Redis:</text>
+        <text x="12" y="54" font-family="monospace" font-size="9.5" fill="var(--diagram-accent)">Key: "abc123"</text>
+        <text x="12" y="70" font-family="monospace" font-size="9" fill="var(--diagram-text-muted)">Val: {user: 42, role: "user"}</text>
+      </g>
+    </g>
+
+    <!-- Step 4: Verification -->
+    <g transform="translate(20, 386)">
+      <rect width="505" height="114" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <rect x="12" y="12" width="24" height="24" rx="12" fill="var(--c-sess-bg)"/>
+      <text x="24" y="28" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="800" fill="var(--c-sess)" text-anchor="middle">4</text>
+      <text x="46" y="28" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Subsequent Requests &amp; Session Lookup</text>
+      <text x="46" y="46" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--diagram-text-muted)">1. Browser automatically attaches Cookie: session_id=abc123.</text>
+      <text x="46" y="62" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--diagram-text-muted)">2. Backend queries Redis or SQL Database: SELECT * FROM sessions WHERE id='abc123'.</text>
+      <text x="46" y="78" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--diagram-text-muted)">3. Revocation: Instant deletion on logout (server purges session key from Redis).</text>
+      <text x="46" y="96" font-family="Inter,system-ui,sans-serif" font-size="9.5" font-weight="600" fill="var(--c-sess)">Cost: Requires shared session store (Redis) to scale across servers.</text>
+    </g>
+
+    <!-- Summary Box -->
+    <g transform="translate(20, 512)">
+      <rect width="505" height="82" rx="8" fill="var(--diagram-surface-chip)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="14" y="22" font-family="Inter,system-ui,sans-serif" font-size="10.5" font-weight="700" fill="var(--c-sess)">KEY ADVANTAGES &amp; LIMITATIONS</text>
+      <text x="14" y="40" font-family="Inter,system-ui,sans-serif" font-size="9.5" fill="var(--diagram-text)">+ Instant revocation: Server can terminate any session immediately.</text>
+      <text x="14" y="55" font-family="Inter,system-ui,sans-serif" font-size="9.5" fill="var(--diagram-text)">+ Small payload size: Cookie carries only a 32-character opaque string.</text>
+      <text x="14" y="70" font-family="Inter,system-ui,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">- Database overhead: Every API request performs a session store lookup.</text>
+    </g>
+
+    <!-- Card border overlay -->
+    <rect width="545" height="610" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- RIGHT COLUMN: JWT-BASED (STATELESS)                      -->
+  <!-- ======================================================== -->
+  <g transform="translate(615, 114)">
+    <!-- Base Card -->
+    <rect width="545" height="610" rx="12" fill="var(--diagram-surface)" filter="url(#shadow)"/>
+    <!-- Header fill -->
+    <path d="M 0 12 A 12 12 0 0 1 12 0 H 533 A 12 12 0 0 1 545 12 V 46 H 0 Z" fill="var(--c-jwt-bg)"/>
+    <line x1="0" y1="46" x2="545" y2="46" stroke="var(--c-jwt)" stroke-width="1.5"/>
+    <text x="20" y="29" font-family="Inter,system-ui,sans-serif" font-size="14" font-weight="800" fill="var(--c-jwt)">JWT-BASED AUTHENTICATION (TOKEN / STATELESS)</text>
+
+    <!-- Step 1: Login -->
+    <g transform="translate(20, 60)">
+      <rect width="505" height="64" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <rect x="12" y="12" width="24" height="24" rx="12" fill="var(--c-jwt-bg)"/>
+      <text x="24" y="28" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="800" fill="var(--c-jwt)" text-anchor="middle">1</text>
+      <text x="46" y="28" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">User Submits Credentials</text>
+      <text x="46" y="46" font-family="Inter,system-ui,sans-serif" font-size="10.5" fill="var(--diagram-text-muted)">Client sends Login POST request (Username + Password) over HTTPS.</text>
+    </g>
+
+    <!-- Step 2: Generation -->
+    <g transform="translate(20, 136)">
+      <rect width="505" height="74" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <rect x="12" y="12" width="24" height="24" rx="12" fill="var(--c-jwt-bg)"/>
+      <text x="24" y="28" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="800" fill="var(--c-jwt)" text-anchor="middle">2</text>
+      <text x="46" y="28" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Server Signs Cryptographic Token</text>
+      <text x="46" y="46" font-family="Inter,system-ui,sans-serif" font-size="10.5" fill="var(--diagram-text-muted)">Server packs claims into JSON (sub, role, exp) and signs using private key/secret.</text>
+      <text x="46" y="61" font-family="monospace" font-size="9.5" fill="var(--c-jwt)">JWT = header.payload.signature ("abc.def.gh")</text>
+    </g>
+
+    <!-- Step 3: Storage Partitioning -->
+    <g transform="translate(20, 222)">
+      <rect width="505" height="152" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <rect x="12" y="12" width="24" height="24" rx="12" fill="var(--c-jwt-bg)"/>
+      <text x="24" y="28" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="800" fill="var(--c-jwt)" text-anchor="middle">3</text>
+      <text x="46" y="28" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Client-Only Storage (Stateless Server)</text>
+
+      <!-- Client side storage box -->
+      <g transform="translate(20, 44)">
+        <rect width="222" height="92" rx="6" fill="var(--diagram-surface-chip)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="12" y="20" font-family="Inter,system-ui,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)">FRONTEND (CLIENT)</text>
+        <text x="12" y="38" font-family="Inter,system-ui,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Stored in HttpOnly Cookie or</text>
+        <text x="12" y="52" font-family="Inter,system-ui,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Secure Memory Store:</text>
+        <text x="12" y="70" font-family="monospace" font-size="9" fill="var(--c-jwt)">"abc.def.gh"</text>
+      </g>
+
+      <!-- Server side storage box -->
+      <g transform="translate(262, 44)">
+        <rect width="222" height="92" rx="6" fill="var(--diagram-surface-chip)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="12" y="20" font-family="Inter,system-ui,sans-serif" font-size="10.5" font-weight="700" fill="var(--c-jwt)">BACKEND (ZERO STORE)</text>
+        <text x="12" y="38" font-family="Inter,system-ui,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Stores ZERO session records!</text>
+        <text x="12" y="54" font-family="monospace" font-size="9.5" fill="var(--diagram-accent)">Secret Key / Public Key</text>
+        <text x="12" y="70" font-family="Inter,system-ui,sans-serif" font-size="9" fill="var(--diagram-text-muted)">Used solely to verify math.</text>
+      </g>
+    </g>
+
+    <!-- Step 4: Verification -->
+    <g transform="translate(20, 386)">
+      <rect width="505" height="114" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <rect x="12" y="12" width="24" height="24" rx="12" fill="var(--c-jwt-bg)"/>
+      <text x="24" y="28" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="800" fill="var(--c-jwt)" text-anchor="middle">4</text>
+      <text x="46" y="28" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Subsequent Requests &amp; Mathematical Verification</text>
+      <text x="46" y="46" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--diagram-text-muted)">1. Client sends header: Authorization: Bearer abc.def.gh.</text>
+      <text x="46" y="62" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--diagram-text-muted)">2. Backend recomputes hash locally using Secret Key (0 database queries!).</text>
+      <text x="46" y="78" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--diagram-text-muted)">3. Revocation: Difficult before expiry (requires short TTLs or a blocklist cache).</text>
+      <text x="46" y="96" font-family="Inter,system-ui,sans-serif" font-size="9.5" font-weight="600" fill="var(--c-jwt)">Benefit: Microservices &amp; multiple servers verify tokens independently.</text>
+    </g>
+
+    <!-- Summary Box -->
+    <g transform="translate(20, 512)">
+      <rect width="505" height="82" rx="8" fill="var(--diagram-surface-chip)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="14" y="22" font-family="Inter,system-ui,sans-serif" font-size="10.5" font-weight="700" fill="var(--c-jwt)">KEY ADVANTAGES &amp; LIMITATIONS</text>
+      <text x="14" y="40" font-family="Inter,system-ui,sans-serif" font-size="9.5" fill="var(--diagram-text)">+ Zero DB lookups: Fast local verification accelerates microservice traffic.</text>
+      <text x="14" y="55" font-family="Inter,system-ui,sans-serif" font-size="9.5" fill="var(--diagram-text)">+ Horizontal scaling: Any instance with secret key can authenticate requests.</text>
+      <text x="14" y="70" font-family="Inter,system-ui,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">- Revocation friction: Stolen tokens remain valid until expiration (exp).</text>
+    </g>
+
+    <!-- Card border overlay -->
+    <rect width="545" height="610" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- BOTTOM COMPARISON SUMMARY BAR                            -->
+  <!-- ======================================================== -->
+  <g transform="translate(40, 740)">
+    <rect width="1120" height="56" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+    
+    <text x="24" y="22" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">QUICK DECISION RULE:</text>
+    <text x="24" y="40" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--diagram-text-muted)">Choose based on architecture requirements:</text>
+
+    <g transform="translate(280, 10)">
+      <rect width="380" height="36" rx="6" fill="var(--c-sess-bg)" stroke="var(--c-sess-border)" stroke-width="1"/>
+      <text x="12" y="22" font-family="Inter,system-ui,sans-serif" font-size="10.5" font-weight="600" fill="var(--c-sess)">USE SESSIONS FOR:</text>
+      <text x="135" y="22" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--diagram-text)">Monoliths, first-party web apps, instant logout</text>
+    </g>
+
+    <g transform="translate(680, 10)">
+      <rect width="416" height="36" rx="6" fill="var(--c-jwt-bg)" stroke="var(--c-jwt-border)" stroke-width="1"/>
+      <text x="12" y="22" font-family="Inter,system-ui,sans-serif" font-size="10.5" font-weight="600" fill="var(--c-jwt)">USE JWTs FOR:</text>
+      <text x="105" y="22" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--diagram-text)">Microservices, mobile apps, decentralized APIs</text>
+    </g>
+  </g>
+</svg>

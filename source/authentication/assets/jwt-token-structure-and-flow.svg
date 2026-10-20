@@ -1,0 +1,386 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 840" width="1200" height="840" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">JSON Web Token (JWT) Anatomy and Authentication Flow</title>
+  <desc id="desc">Detailed architectural diagram showing the three segments of a JWT (Header, Payload, and Signature) along with the end-to-end authentication and stateless authorization request lifecycle.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EFF6FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        
+        --diagram-code-bg: #0F172A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-text: #F8FAFC;
+        --diagram-code-border: #334155;
+        
+        /* Segment 1: Header (Rose) */
+        --header-accent: #E11D48;
+        --header-surface: #FFF1F2;
+        --header-border: #FECDD3;
+        --header-text: #9F1239;
+        
+        /* Segment 2: Payload (Violet) */
+        --payload-accent: #7C3AED;
+        --payload-surface: #F5F3FF;
+        --payload-border: #DDD6FE;
+        --payload-text: #5B21B6;
+        
+        /* Segment 3: Signature (Emerald) */
+        --sig-accent: #059669;
+        --sig-surface: #ECFDF5;
+        --sig-border: #A7F3D0;
+        --sig-text: #065F46;
+        
+        /* Flow Colors */
+        --flow-req: #2563EB;
+        --flow-res: #059669;
+        
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #1E3A5F;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #F1F5F9;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-accent: #60A5FA;
+          --diagram-accent-surface: #1E293B;
+          
+          --diagram-code-bg: #0B1120;
+          --diagram-code-header: #152232;
+          --diagram-code-text: #E2E8F0;
+          --diagram-code-border: #2D3F56;
+          
+          /* Segment 1: Header (Rose Dark) */
+          --header-accent: #FB7185;
+          --header-surface: #4C0519;
+          --header-border: #881337;
+          --header-text: #FECDD3;
+          
+          /* Segment 2: Payload (Violet Dark) */
+          --payload-accent: #A78BFA;
+          --payload-surface: #2E1065;
+          --payload-border: #581C87;
+          --payload-text: #DDD6FE;
+          
+          /* Segment 3: Signature (Emerald Dark) */
+          --sig-accent: #34D399;
+          --sig-surface: #064E3B;
+          --sig-border: #065F46;
+          --sig-text: #A7F3D0;
+          
+          /* Flow Colors */
+          --flow-req: #60A5FA;
+          --flow-res: #34D399;
+          
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .30;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #1E3A5F;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #F1F5F9;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-accent: #60A5FA;
+        --diagram-accent-surface: #1E293B;
+        
+        --diagram-code-bg: #0B1120;
+        --diagram-code-header: #152232;
+        --diagram-code-text: #E2E8F0;
+        --diagram-code-border: #2D3F56;
+        
+        --header-accent: #FB7185;
+        --header-surface: #4C0519;
+        --header-border: #881337;
+        --header-text: #FECDD3;
+        
+        --payload-accent: #A78BFA;
+        --payload-surface: #2E1065;
+        --payload-border: #581C87;
+        --payload-text: #DDD6FE;
+        
+        --sig-accent: #34D399;
+        --sig-surface: #064E3B;
+        --sig-border: #065F46;
+        --sig-text: #A7F3D0;
+        
+        --flow-req: #60A5FA;
+        --flow-res: #34D399;
+        
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .30;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EFF6FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        
+        --diagram-code-bg: #0F172A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-text: #F8FAFC;
+        --diagram-code-border: #334155;
+        
+        --header-accent: #E11D48;
+        --header-surface: #FFF1F2;
+        --header-border: #FECDD3;
+        --header-text: #9F1239;
+        
+        --payload-accent: #7C3AED;
+        --payload-surface: #F5F3FF;
+        --payload-border: #DDD6FE;
+        --payload-text: #5B21B6;
+        
+        --sig-accent: #059669;
+        --sig-surface: #ECFDF5;
+        --sig-border: #A7F3D0;
+        --sig-text: #065F46;
+        
+        --flow-req: #2563EB;
+        --flow-res: #059669;
+        
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+      }
+    </style>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+    <marker id="arrow-req" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--flow-req)"/>
+    </marker>
+    <marker id="arrow-res" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--flow-res)"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-text-muted)"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1200" height="840" rx="20" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1.5"/>
+
+  <!-- Page Header -->
+  <text x="60" y="44" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent)" letter-spacing="1">AUTHENTICATION &amp; AUTHORIZATION / ARCHITECTURE</text>
+  <text x="60" y="80" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="28" font-weight="700" fill="var(--diagram-title)">JWT (JSON Web Token) Structure &amp; Lifecycle Flow</text>
+  <text x="60" y="108" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="15" font-weight="400" fill="var(--diagram-text-muted)">RFC 7519 compact, URL-safe format: three cryptographically bound segments enabling stateless authentication.</text>
+
+  <!-- ==================== SECTION 1: TOKEN ANATOMY ==================== -->
+  <text x="60" y="152" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-title)">1. Token Anatomy: The Three Base64URL Segments</text>
+
+  <!-- CARD 1: HEADER -->
+  <g id="card-header">
+    <!-- 1. Card background with shadow -->
+    <rect x="60" y="170" width="346" height="200" rx="14" fill="var(--diagram-surface)" filter="url(#shadow)"/>
+    <!-- 2. Header background fill (rounded top, square bottom) -->
+    <path d="M 60 184 A 14 14 0 0 1 74 170 H 392 A 14 14 0 0 1 406 184 V 208 H 60 Z" fill="var(--header-surface)"/>
+    <!-- 3. Header separator line -->
+    <line x1="60" y1="208" x2="406" y2="208" stroke="var(--header-border)" stroke-width="1"/>
+    <!-- Header title -->
+    <circle cx="78" cy="189" r="5" fill="var(--header-accent)"/>
+    <text x="92" y="194" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="700" fill="var(--header-text)">Header (Algorithm &amp; Type)</text>
+    <!-- Code block inside card -->
+    <rect x="76" y="220" width="314" height="92" rx="8" fill="var(--diagram-code-bg)" stroke="var(--diagram-code-border)" stroke-width="1"/>
+    <text x="92" y="244" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="13" font-weight="500" fill="var(--diagram-code-text)">{</text>
+    <text x="108" y="268" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="13" font-weight="500" fill="var(--header-accent)">"alg"<tspan fill="var(--diagram-code-text)">: </tspan><tspan fill="#FDE047">"HS256"</tspan><tspan fill="var(--diagram-code-text)">,</tspan></text>
+    <text x="108" y="290" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="13" font-weight="500" fill="var(--header-accent)">"typ"<tspan fill="var(--diagram-code-text)">: </tspan><tspan fill="#FDE047">"JWT"</tspan></text>
+    <text x="92" y="304" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="13" font-weight="500" fill="var(--diagram-code-text)">}</text>
+    <!-- Card footer note -->
+    <text x="76" y="334" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="600" fill="var(--diagram-text-muted)">Encoded with: <tspan fill="var(--header-accent)" font-family="ui-monospace,monospace">base64UrlEncode(header)</tspan></text>
+    <text x="76" y="354" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted)">Defines hashing algorithm and token standard.</text>
+    <!-- 5. CRITICAL: Card outer border brought to front -->
+    <rect x="60" y="170" width="346" height="200" rx="14" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- CARD 2: PAYLOAD -->
+  <g id="card-payload">
+    <!-- 1. Card background with shadow -->
+    <rect x="426" y="170" width="348" height="200" rx="14" fill="var(--diagram-surface)" filter="url(#shadow)"/>
+    <!-- 2. Header background fill -->
+    <path d="M 426 184 A 14 14 0 0 1 440 170 H 760 A 14 14 0 0 1 774 184 V 208 H 426 Z" fill="var(--payload-surface)"/>
+    <!-- 3. Header separator line -->
+    <line x1="426" y1="208" x2="774" y2="208" stroke="var(--payload-border)" stroke-width="1"/>
+    <!-- Header title -->
+    <circle cx="444" cy="189" r="5" fill="var(--payload-accent)"/>
+    <text x="458" y="194" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="700" fill="var(--payload-text)">Payload (Claims &amp; Data)</text>
+    <!-- Code block inside card -->
+    <rect x="442" y="216" width="316" height="106" rx="8" fill="var(--diagram-code-bg)" stroke="var(--diagram-code-border)" stroke-width="1"/>
+    <text x="454" y="234" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12" font-weight="500" fill="var(--diagram-code-text)">{</text>
+    <text x="468" y="252" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12" font-weight="500" fill="var(--payload-accent)">"sub"<tspan fill="var(--diagram-code-text)">: </tspan><tspan fill="#FDE047">"123"</tspan><tspan fill="var(--diagram-code-text)">,</tspan> <tspan fill="var(--payload-accent)">"name"</tspan><tspan fill="var(--diagram-code-text)">: </tspan><tspan fill="#FDE047">"Shivam"</tspan><tspan fill="var(--diagram-code-text)">,</tspan></text>
+    <text x="468" y="272" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12" font-weight="500" fill="var(--payload-accent)">"role"<tspan fill="var(--diagram-code-text)">: </tspan><tspan fill="#FDE047">"ADMIN"</tspan><tspan fill="var(--diagram-code-text)">,</tspan></text>
+    <text x="468" y="292" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12" font-weight="500" fill="var(--payload-accent)">"exp"<tspan fill="var(--diagram-code-text)">: </tspan><tspan fill="#93C5FD">1766174000</tspan></text>
+    <text x="454" y="310" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12" font-weight="500" fill="var(--diagram-code-text)">}</text>
+    <!-- Card footer note -->
+    <text x="442" y="340" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="600" fill="var(--diagram-text-muted)">Encoded with: <tspan fill="var(--payload-accent)" font-family="ui-monospace,monospace">base64UrlEncode(payload)</tspan></text>
+    <text x="442" y="358" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted)">Claims are readable; never put secrets in the payload.</text>
+    <!-- 5. CRITICAL: Card outer border brought to front -->
+    <rect x="426" y="170" width="348" height="200" rx="14" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- CARD 3: SIGNATURE -->
+  <g id="card-signature">
+    <!-- 1. Card background with shadow -->
+    <rect x="794" y="170" width="346" height="200" rx="14" fill="var(--diagram-surface)" filter="url(#shadow)"/>
+    <!-- 2. Header background fill -->
+    <path d="M 794 184 A 14 14 0 0 1 808 170 H 1126 A 14 14 0 0 1 1140 184 V 208 H 794 Z" fill="var(--sig-surface)"/>
+    <!-- 3. Header separator line -->
+    <line x1="794" y1="208" x2="1140" y2="208" stroke="var(--sig-border)" stroke-width="1"/>
+    <!-- Header title -->
+    <circle cx="812" cy="189" r="5" fill="var(--sig-accent)"/>
+    <text x="826" y="194" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="700" fill="var(--sig-text)">Signature (Integrity Verification)</text>
+    <!-- Code block inside card -->
+    <rect x="810" y="216" width="314" height="106" rx="8" fill="var(--diagram-code-bg)" stroke="var(--diagram-code-border)" stroke-width="1"/>
+    <text x="822" y="235" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12" font-weight="600" fill="var(--sig-accent)">HMACSHA256(</text>
+    <text x="834" y="254" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11.5" font-weight="500" fill="var(--header-accent)">base64UrlEncode<tspan fill="var(--diagram-code-text)">(header) +</tspan> <tspan fill="#FDE047">"."</tspan> <tspan fill="var(--diagram-code-text)">+</tspan></text>
+    <text x="834" y="273" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11.5" font-weight="500" fill="var(--payload-accent)">base64UrlEncode<tspan fill="var(--diagram-code-text)">(payload),</tspan></text>
+    <text x="834" y="293" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11.5" font-weight="600" fill="#F43F5E">secretKey<tspan fill="var(--diagram-code-text)">  // Server-only secret</tspan></text>
+    <text x="822" y="311" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12" font-weight="600" fill="var(--sig-accent)">)</text>
+    <!-- Card footer note -->
+    <text x="810" y="340" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="600" fill="var(--diagram-text-muted)">Prevents forgery &amp; tampering.</text>
+    <text x="810" y="358" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted)">Changing the payload invalidates the signature.</text>
+    <!-- 5. CRITICAL: Card outer border brought to front -->
+    <rect x="794" y="170" width="346" height="200" rx="14" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Combined Token Bar -->
+  <g id="token-assembled">
+    <rect x="60" y="386" width="1080" height="48" rx="10" fill="var(--diagram-code-bg)" stroke="var(--diagram-code-border)" stroke-width="1.5"/>
+    <text x="76" y="402" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-text-muted)">HEADER</text>
+    <text x="76" y="421" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="13" font-weight="600" fill="var(--header-accent)">eyJhbGci...IkpXVCJ9</text>
+    <text x="412" y="421" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="16" font-weight="700" fill="var(--diagram-code-text)" text-anchor="middle">.</text>
+    <text x="438" y="402" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-text-muted)">PAYLOAD</text>
+    <text x="438" y="421" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="13" font-weight="600" fill="var(--payload-accent)">eyJzdWIi...NzY2MTc0MDAwfQ</text>
+    <text x="780" y="421" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="16" font-weight="700" fill="var(--diagram-code-text)" text-anchor="middle">.</text>
+    <text x="806" y="402" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-text-muted)">SIGNATURE</text>
+    <text x="806" y="421" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="13" font-weight="600" fill="var(--sig-accent)">dBjftJeZ...W1gFWFOEjXk</text>
+  </g>
+
+  <!-- Divider Line -->
+  <line x1="60" y1="450" x2="1140" y2="450" stroke="var(--diagram-border)" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <!-- ==================== SECTION 2: AUTHENTICATION FLOW ==================== -->
+  <text x="60" y="482" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-title)">2. End-to-End JWT Authentication &amp; Authorization Lifecycle</text>
+
+  <!-- CLIENT USER (Left Actor) -->
+  <g id="actor-user">
+    <circle cx="110" cy="625" r="32" fill="var(--diagram-surface)" stroke="var(--diagram-accent)" stroke-width="2" filter="url(#shadow)"/>
+    <circle cx="110" cy="615" r="10" fill="none" stroke="var(--diagram-accent)" stroke-width="2"/>
+    <path d="M 94 638 A 16 16 0 0 1 126 638" fill="none" stroke="var(--diagram-accent)" stroke-width="2"/>
+    <text x="110" y="675" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">USER</text>
+  </g>
+
+  <!-- Arrow User -> Browser -->
+  <path d="M 144 625 H 188" fill="none" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#arrow-req)"/>
+  <text x="166" y="615" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-accent)" text-anchor="middle">LOGIN</text>
+
+  <!-- BROWSER / CLIENT CONTAINER -->
+  <g id="browser-container">
+    <rect x="200" y="505" width="260" height="280" rx="14" fill="var(--diagram-surface)" filter="url(#shadow)"/>
+    <!-- Browser window chrome -->
+    <path d="M 200 519 A 14 14 0 0 1 214 505 H 446 A 14 14 0 0 1 460 519 V 542 H 200 Z" fill="var(--diagram-surface-strong)"/>
+    <circle cx="218" cy="524" r="4" fill="#EF4444"/>
+    <circle cx="230" cy="524" r="4" fill="#F59E0B"/>
+    <circle cx="242" cy="524" r="4" fill="#10B981"/>
+    <text x="256" y="528" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Client Browser / App</text>
+    
+    <!-- Inner client cards -->
+    <rect x="216" y="555" width="228" height="66" rx="8" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="226" y="575" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-text)">1. Login Form</text>
+    <text x="226" y="594" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">User inputs username + password</text>
+    <text x="226" y="610" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">Submits credentials over TLS (HTTPS)</text>
+
+    <rect x="216" y="632" width="228" height="74" rx="8" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="226" y="652" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-text)">2. Token Storage</text>
+    <text x="226" y="670" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">Stores JWT in memory or HttpOnly</text>
+    <text x="226" y="686" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">Secure cookie (protects from XSS)</text>
+    <text x="226" y="700" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-accent)">Attaches as Bearer token in header</text>
+
+    <rect x="216" y="716" width="228" height="56" rx="8" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="226" y="736" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-text)">3. UI State Updated</text>
+    <text x="226" y="754" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">Displays Admin Dashboard view</text>
+
+    <!-- Outer card border brought to front -->
+    <rect x="200" y="505" width="260" height="280" rx="14" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- INTERACTION FLOW ARROWS (Center lanes) -->
+  <!-- Lane 1: Credentials Sent (Forward) -->
+  <g id="flow-step-1">
+    <path d="M 460 568 H 688" fill="none" stroke="var(--flow-req)" stroke-width="2.5" marker-end="url(#arrow-req)"/>
+    <rect x="480" y="546" width="188" height="20" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="574" y="560" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--flow-req)" text-anchor="middle">1. POST /login (Credentials)</text>
+  </g>
+
+  <!-- Lane 2: JWT Returned (Backward) -->
+  <g id="flow-step-2">
+    <path d="M 700 618 H 472" fill="none" stroke="var(--flow-res)" stroke-width="2.5" marker-end="url(#arrow-res)"/>
+    <rect x="480" y="606" width="188" height="20" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="574" y="620" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--flow-res)" text-anchor="middle">2. Returns Signed JWT Token</text>
+  </g>
+
+  <!-- Lane 3: Authenticated Request with JWT (Forward) -->
+  <g id="flow-step-3">
+    <path d="M 460 678 H 688" fill="none" stroke="var(--flow-req)" stroke-width="2.5" marker-end="url(#arrow-req)"/>
+    <rect x="472" y="656" width="204" height="20" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="574" y="670" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--flow-req)" text-anchor="middle">3. GET /api/data (Bearer JWT)</text>
+  </g>
+
+  <!-- Lane 4: Protected Data Response (Backward) -->
+  <g id="flow-step-4">
+    <path d="M 700 728 H 472" fill="none" stroke="var(--flow-res)" stroke-width="2.5" marker-end="url(#arrow-res)"/>
+    <rect x="472" y="716" width="204" height="20" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="574" y="730" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--flow-res)" text-anchor="middle">4. HTTP 200 OK (Protected Data)</text>
+  </g>
+
+  <!-- BACKEND API SERVER (Right Container) -->
+  <g id="backend-container">
+    <rect x="700" y="505" width="440" height="280" rx="14" fill="var(--diagram-surface)" filter="url(#shadow)"/>
+    <!-- Server header chrome -->
+    <path d="M 700 519 A 14 14 0 0 1 714 505 H 1126 A 14 14 0 0 1 1140 519 V 542 H 700 Z" fill="var(--diagram-surface-strong)"/>
+    <rect x="716" y="519" width="8" height="8" rx="2" fill="var(--diagram-accent)"/>
+    <text x="732" y="528" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Backend API Server (Resource Server)</text>
+
+    <!-- Sub-panel A: Issuance (Step 1-2) -->
+    <rect x="716" y="555" width="408" height="96" rx="8" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="730" y="575" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title)">Token Issuance (Upon Login)</text>
+    <text x="730" y="596" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text)">• Queries DB once to verify password hash (Argon2 / bcrypt).</text>
+    <text x="730" y="614" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text)">• Assembles Header + Claims payload (<tspan font-family="ui-monospace,monospace" font-weight="600">sub</tspan>, <tspan font-family="ui-monospace,monospace" font-weight="600">role</tspan>, <tspan font-family="ui-monospace,monospace" font-weight="600">exp</tspan>).</text>
+    <text x="730" y="632" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="600" fill="var(--sig-accent)">• Signs with secretKey and returns compact JWT string to client.</text>
+
+    <!-- Sub-panel B: Stateless Verification (Step 3-4) -->
+    <rect x="716" y="662" width="408" height="110" rx="8" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="730" y="682" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title)">Stateless Token Verification (Subsequent Requests)</text>
+    <text x="730" y="703" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="600" fill="var(--flow-req)">1. Recalculates HMAC signature using server's secretKey.</text>
+    <text x="730" y="721" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text)">2. If signature matches: guarantees integrity &amp; authenticity.</text>
+    <text x="730" y="739" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text)">3. Checks expiration and authorized claims (e.g., role).</text>
+    <text x="730" y="757" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="700" fill="var(--sig-accent)">⚡ Zero database session lookups required — horizontally scalable!</text>
+
+    <!-- Outer card border brought to front -->
+    <rect x="700" y="505" width="440" height="280" rx="14" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Bottom Key Callout Banner -->
+  <rect x="60" y="798" width="1080" height="28" rx="6" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="1"/>
+  <text x="76" y="817" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="600" fill="var(--diagram-text)">Key Architectural Rule: <tspan font-weight="400" fill="var(--diagram-text-muted)">JWTs are signed, NOT encrypted. Never place sensitive secrets, passwords, or PII in the payload.</tspan></text>
+</svg>
