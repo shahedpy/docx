@@ -28,9 +28,12 @@ Recommended learning path
    cybernetic control and Earned Value Management, estimate risk, and uphold
    computing ethics in :doc:`Project Management and Professional Ethics
    <project_management_and_professional_ethics/index>`.
-6. **Web and Networking Foundations**: Trace how packets, addresses, and
-   protocols traverse the internet—from DNS and TCP/IP through HTTP and server
-   request lifecycles—in :doc:`Networking Fundamentals <networking/index>`.
+6. **Web and Networking Foundations**: Compare geographic network scope in
+   :doc:`Network Types by Geographic Scope <networking/network_types>`, then trace
+   how packets, addresses, and protocols traverse the internet—from the OSI Application Layer,
+   foundational protocols, and IPv4 addressing and subnetting through TCP/IP, :doc:`Network Ports and Sockets <networking/ports>`, network switches,
+   SSH, diagnostic tools (ping vs curl), and server request lifecycles—in
+   :doc:`Networking Fundamentals <networking/index>`.
 7. **Frontend and Browser Technologies**: Build accessible, reactive user
    interfaces with semantic HTML, modern CSS, JavaScript, browser APIs, UX
    principles, and frameworks in :doc:`Frontend Development <frontend/index>`.

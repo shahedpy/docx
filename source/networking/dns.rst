@@ -1,37 +1,142 @@
+.. _domain-name-system-dns:
+
 Domain Name System (DNS)
 ========================
 
-DNS (Domain Name System) maps human-readable domains to IP addresses.
-
 .. figure:: assets/dns-resolution-chain.svg
-   :alt: A client asks a recursive resolver for a DNS record. A valid cache entry can answer
-         immediately. Otherwise, the resolver separately queries root for a TLD referral, TLD for an
-         authoritative referral, and the authoritative server for the record. The resolver caches
-         the answer according to TTL and replies to the client.
+   :alt: A client asks a recursive resolver for a DNS record. A valid cache entry can answer immediately. Otherwise, the resolver separately queries root for a TLD referral, TLD for an authoritative referral, and the authoritative server for the record. The resolver caches the answer according to TTL and replies to the client.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   On a cache miss, the resolver makes each query and follows referrals.
+   On a cache miss, the resolver makes each query and follows referrals across the DNS hierarchy.
 
-Resolution path
----------------
+Overview
+--------
 
-If a local DNS resolver does not already have a cached answer, lookup usually follows this chain:
+The **Domain Name System (DNS)** is the global naming system that translates
+human-friendly domain names (such as ``example.com`` or ``drhsolution.com``)
+into numerical machine-readable IP addresses (such as IPv4 ``192.0.2.1`` or IPv6
+``2001:db8::1``).
 
-1. Resolver queries a root nameserver.
-2. Root directs it to a TLD nameserver (for example, ``.com``).
-3. TLD directs it to the domain's authoritative nameserver.
-4. Authoritative nameserver returns the record (such as ``A`` or ``AAAA``).
+Key Point: The Internet's Phonebook
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Caching behavior
-----------------
+DNS acts like the **internet's phonebook**. Just as people use phonebooks or
+contact lists to look up a person's name to find their phone number, computers
+use DNS to find the correct IP address associated with a website or service.
+Humans communicate using memorable names, while routers, switches, and network
+interfaces route traffic using numeric addresses. Without DNS, users would have
+to memorize and type raw IP addresses for every service on the internet.
 
-- Browsers, OS, and resolvers all cache DNS responses.
-- Cached answers reduce latency and external DNS traffic.
-- DNS records have TTL values that control cache lifetime.
+How DNS Works: Resolution Lifecycle
+-----------------------------------
 
-Common DNS records
+When a user visits a website, a four-step sequence resolves the domain name into
+an IP address:
+
+1. **User Types Domain in Browser**:
+   The user enters a domain name (e.g., ``example.com``) into their web browser.
+   The browser and operating system first check their local memory caches to see
+   if an unexpired IP mapping is already available.
+
+2. **Device Queries the DNS Resolver**:
+   If the record is not in local cache, the client device sends a DNS query to a
+   **DNS Recursive Resolver** (usually managed by the user's Internet Service
+   Provider or a public resolver like Cloudflare ``1.1.1.1`` or Google
+   ``8.8.8.8``).
+
+3. **Resolver Queries the DNS Hierarchy**:
+   If the resolver does not have the record cached, it queries the hierarchical
+   DNS naming infrastructure in three distinct stages:
+
+   * **Root Server (``.``)**: Directs the resolver to the appropriate
+     **Top-Level Domain (TLD)** nameserver based on the domain suffix (e.g.,
+     ``.com``).
+   * **TLD Server (e.g., ``.com``)**: Directs the resolver to the
+     **Authoritative Nameserver** responsible for that specific domain.
+   * **Authoritative Server**: Contains the authoritative zone file for the
+     domain and returns the requested record (such as an ``A`` or ``AAAA``
+     address record).
+
+4. **IP Address Returned and Website Loads**:
+   The resolver caches the IP address according to the record's **Time to Live
+   (TTL)** and returns it to the client device. The browser uses the IP address
+   to initiate a TCP/TLS connection with the web server, and the webpage loads.
+
+The Four DNS Server Types
+-------------------------
+
+Resolving an uncached domain involves four specialized server roles working
+together:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 25 35 40
+
+   * - Server Type
+     - Role & Responsibility
+     - Analogy
+   * - **DNS Recursive Resolver**
+     - Receives queries from clients, manages caching, and queries external
+       nameservers on behalf of the client.
+     - The librarian tasked with finding a specific book in a large library.
+   * - **Root Nameserver**
+     - The top layer of the DNS hierarchy. Translates root requests by
+       referring the resolver to the appropriate TLD nameserver.
+     - The index or floor directory that points to different book sections.
+   * - **TLD Nameserver**
+     - Manages records for specific domain extensions (e.g., ``.com``,
+       ``.org``, ``.net``, or ccTLDs like ``.bd``, ``.uk``).
+     - A specific bookcase containing all books in one category.
+   * - **Authoritative Nameserver**
+     - The definitive source of truth for a domain's records. Holds the final
+       DNS zone files configured by domain administrators.
+     - The specific book and page containing the desired information.
+
+Domain Name Hierarchy
+---------------------
+
+Domain names follow a tree-structured hierarchical namespace read from right to
+left:
+
+.. code-block:: text
+
+   . (Root Zone)
+   └── com (Top-Level Domain - TLD)
+       └── example (Second-Level Domain - SLD)
+           └── www (Subdomain)
+
+* **Root Domain (``.``)**: Represented implicitly by the trailing dot (e.g.,
+  ``www.example.com.``). Operated globally across 13 root server IP clusters.
+* **Top-Level Domain (TLD)**: The rightmost label, such as generic TLDs
+  (``.com``, ``.org``, ``.net``, ``.edu``) or country code TLDs (``.bd``,
+  ``.uk``).
+* **Second-Level Domain (SLD)**: The unique domain registered by an organization
+  or individual (e.g., ``example`` in ``example.com``).
+* **Subdomain**: A prefix defined under the second-level domain to route specific
+  services (e.g., ``www``, ``api``, or ``mail``).
+
+Caching Layers
+--------------
+
+To minimize external network queries and reduce latency, DNS responses are
+cached at multiple layers:
+
+* **Browser Cache**: Web browsers maintain their own internal DNS cache (for
+  example, viewable via ``chrome://net-internals/#dns``).
+* **Operating System Cache**: The local OS resolver daemon (such as
+  ``systemd-resolved`` on Linux, ``mDNSResponder`` on macOS, or the DNS Client
+  service on Windows) checks local cache and the local ``hosts`` file
+  (``/etc/hosts``).
+* **Recursive Resolver Cache**: The resolver (ISP or public DNS) caches records
+  for the duration specified in the record's **TTL (Time to Live)**.
+
+A shorter TTL allows DNS changes to propagate faster when updating servers, but
+increases query volume. A longer TTL reduces server load and latency, but delays
+global visibility of record updates.
+
+Common DNS Records
 ------------------
 
 DNS stores more than host-to-address mappings. A domain's zone can contain
@@ -39,74 +144,104 @@ several record types, each answering a different kind of query:
 
 .. list-table:: Common DNS record types
    :header-rows: 1
+   :widths: 15 45 40
 
    * - Type
      - Purpose
      - Example use
    * - ``A``
-     - Maps a name to an IPv4 address.
+     - Maps a hostname to an IPv4 address.
      - ``www.example.com`` to ``192.0.2.20``.
    * - ``AAAA``
-     - Maps a name to an IPv6 address.
+     - Maps a hostname to an IPv6 address.
      - ``www.example.com`` to ``2001:db8::20``.
    * - ``CNAME``
-     - Makes one name an alias of another DNS name.
+     - Makes one hostname an alias of another canonical DNS name.
      - ``www.example.com`` aliases ``example.com``.
    * - ``MX``
-     - Lists mail exchangers for a domain, with preference values.
-     - Mail delivery for ``example.com``.
+     - Lists mail exchangers for a domain, with priority values.
+     - Mail delivery routing for ``example.com``.
    * - ``TXT``
-     - Stores text data associated with a name.
-     - Domain ownership checks and email sender policies such as SPF.
+     - Stores human-readable or machine-readable text data.
+     - Domain ownership validation, SPF, DKIM, and DMARC.
    * - ``NS``
-     - Identifies the authoritative name servers for a zone.
-     - Delegation from a parent zone to ``example.com`` name servers.
+     - Identifies the authoritative nameservers for a zone.
+     - Delegation from a parent zone to nameservers.
    * - ``SOA``
-     - Stores a zone's start-of-authority metadata, including its serial and
-       timers.
-     - Zone transfers and secondary-server refresh behavior.
+     - Stores start-of-authority metadata, including serials and refresh timers.
+     - Zone transfers and replication between primary and secondary servers.
 
-A ``CNAME`` target is another DNS name, not an IP address. At a given owner
-name, a CNAME generally cannot coexist with other ordinary data records.
-Records at an alias target are resolved separately, so an alias can require
-additional lookups. The ``MX`` preference is numeric: lower values are tried
-before higher values. A DNS ``TXT`` record is just text storage; the consuming
-standard defines how that text is interpreted.
+.. note::
 
-The **TTL** (time to live) is the number of seconds a resolver may cache a
-record. A shorter TTL can make changes eligible to be seen sooner after caches
-expire, but it also increases query traffic. Lowering a TTL immediately before
-a change does not clear copies that were already cached under the old value.
+   A ``CNAME`` record points to another domain name, never directly to an IP
+   address. According to DNS standards, a ``CNAME`` record cannot coexist with
+   other records (such as ``MX`` or ``TXT``) at the same owner name.
 
-Inspecting records
-------------------
+Inspecting and Querying DNS
+---------------------------
 
-Use ``dig`` to query a resolver or ask an authoritative server directly:
+Inspect DNS records and diagnose propagation using standard command-line tools:
+
+Using ``dig``
+~~~~~~~~~~~~~
+
+``dig`` (Domain Information Grok) provides detailed query metrics, TTL values,
+and response flags:
 
 .. code-block:: console
 
+   # Query the IPv4 address (A record)
    dig example.com A
+
+   # Query the IPv6 address (AAAA record)
    dig example.com AAAA
+
+   # Query mail server configuration (MX records)
    dig example.com MX
+
+   # Query TXT records (SPF, verification strings)
    dig example.com TXT
-   dig @ns1.example.net example.com SOA
 
-The answer section shows returned data and TTL; ``SERVER`` identifies the
-resolver that answered. A missing answer does not by itself distinguish an
-absent record from delegation, DNSSEC, or network problems. Compare with the
-authoritative server and inspect the response status when diagnosing a lookup.
+   # Query a specific nameserver directly (bypassing local resolver)
+   dig @8.8.8.8 example.com A
 
-Simple example
---------------
+Using ``nslookup``
+~~~~~~~~~~~~~~~~~~
+
+``nslookup`` is cross-platform and available by default on Linux, macOS, and
+Windows:
+
+.. code-block:: console
+
+   nslookup example.com
+   nslookup -type=mx example.com
+
+Simple Lookup Summary
+---------------------
 
 .. code-block:: text
 
-   example.com A -> ?
-   Resolver checks cache
-   Cache miss -> Root -> TLD -> Authoritative DNS
-   Result -> 192.0.2.20
+   User types: example.com
+   ├── 1. Browser/OS check local cache
+   ├── 2. Cache miss -> Query Recursive Resolver (ISP / 1.1.1.1)
+   ├── 3. Resolver queries:
+   │      ├── Root Server (.) -> returns .com TLD referral
+   │      ├── TLD Server (.com) -> returns Authoritative Server referral
+   │      └── Authoritative Server -> returns A record (192.0.2.20)
+   └── 4. Resolver returns 192.0.2.20 -> Browser establishes connection -> Website loads
 
-The ``192.0.2.0/24`` range is reserved for documentation and is not a real
-service address. For the wire formats and common record definitions, see
-`RFC 1035 <https://www.rfc-editor.org/rfc/rfc1035.html>`__ and the IPv6 DNS
-extensions in `RFC 3596 <https://www.rfc-editor.org/rfc/rfc3596.html>`__.
+The ``192.0.2.0/24`` address range used above is reserved for documentation
+purposes (RFC 5737). For protocol wire formats and record specifications, refer
+to `RFC 1035 <https://www.rfc-editor.org/rfc/rfc1035.html>`__ and `RFC 3596
+<https://www.rfc-editor.org/rfc/rfc3596.html>`__.
+
+Related Topics
+--------------
+
+* :doc:`How the Internet Works <how_the_internet_works>`
+* :doc:`Uniform Resource Locators (URL) <url>`
+* :doc:`IP Addressing and Subnetting <ip>`
+* :doc:`TCP/IP Protocol Suite and Data Transmission <tcp_ip>`
+* :doc:`Hypertext Transfer Protocol (HTTP) <http>`
+* :doc:`Server Request Lifecycle <server_request_lifecycle>`
+* :doc:`Secure Shell (SSH) and Network Device Management <ssh>`

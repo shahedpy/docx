@@ -50,29 +50,35 @@ Common Protocols and Ports
      - Default Port
      - Purpose
    * - FTP
-     - ``21``
-     - Legacy file transfer
+     - ``21`` (control) / ``20`` (data)
+     - Legacy file transfer (see :doc:`application_layer`)
    * - SSH
      - ``22``
-     - Secure remote shell and tunneling
+     - Secure remote shell and device management (see :doc:`ssh`)
    * - Telnet
      - ``23``
-     - Legacy plaintext remote login; avoid on modern networks
+     - Legacy plaintext remote login; avoid on modern networks (see :doc:`ssh`)
    * - SMTP
-     - ``25``
-     - Mail transfer between servers
+     - ``25`` / ``587``
+     - Mail transfer and submission (see :doc:`application_layer`)
    * - DNS
      - ``53``
-     - Domain name resolution
+     - Domain name resolution (see :doc:`dns` and :doc:`application_layer`)
+   * - DHCP
+     - ``67`` (server) / ``68`` (client)
+     - Dynamic host IP configuration (see :doc:`application_layer`)
    * - HTTP
      - ``80``
-     - Plaintext web traffic
+     - Plaintext web traffic (see :doc:`http` and :doc:`application_layer`)
    * - POP3
      - ``110``
-     - Mail retrieval from a mailbox
+     - Mail retrieval from a single client
+   * - IMAP
+     - ``143`` / ``993`` (SSL)
+     - Mailbox synchronization across multiple devices
    * - HTTPS
      - ``443``
-     - HTTP over TLS
+     - Encrypted web traffic over TLS (see :doc:`http` and :doc:`application_layer`)
 
 TCP provides reliable ordered delivery. UDP sends datagrams without the same
 connection and retransmission guarantees, which makes it useful for protocols
@@ -84,7 +90,8 @@ Network Devices
 - **Router** - Connects different networks and forwards packets toward the
   next hop.
 - **Switch** - Connects devices inside the same local network and forwards
-  frames using MAC addresses.
+  frames using MAC addresses. For an architectural breakdown of unmanaged,
+  smart, managed, PoE, and Layer 3 models, see :doc:`network_switches`.
 - **Hub** - Broadcasts incoming frames to all ports; mostly historical.
 - **Access point** - Provides wireless access to a LAN.
 - **Firewall** - Filters traffic according to security rules.
@@ -109,16 +116,16 @@ Routing vs Switching
      - Connects devices within the same network
    * - Uses IP addresses and routing tables
      - Uses MAC addresses and switching tables
-   * - Commonly performed by routers or layer 3 switches
+   * - Commonly performed by routers or layer 3 switches (see :doc:`network_switches`)
      - Commonly performed by switches
    * - Chooses a path between networks
      - Forwards frames inside a LAN
 
-LAN Concepts
-------------
+Network Scope and Segmentation
+------------------------------
 
-- **LAN** covers a local network such as an office or home.
-- **WAN** connects networks across larger geographic areas.
+- Area-based types from PAN through WAN are summarized in
+  :doc:`Network Types by Geographic Scope <network_types>`.
 - **VLAN** splits one physical switching environment into separate logical
   networks.
 - **Trunking** carries traffic for multiple VLANs over one link, commonly with
@@ -145,8 +152,8 @@ Common Server Roles
 These names describe software roles. One physical host can run several roles,
 and a role can be distributed across many machines.
 
-Basic network diagnostics
--------------------------
+Network Diagnostic Toolkit
+--------------------------
 
 Start with a reachability check, then test the application protocol or port
 that matters:
@@ -159,7 +166,11 @@ that matters:
 ``ping`` uses ICMP echo messages. A reply shows that the target or an
 intermediate system answered those messages; no reply does not prove the host
 is down because ICMP can be filtered. It also does not establish that a web
-service or a particular TCP port is reachable.
+service or a particular TCP port is reachable. For an in-depth comparison of
+Layer 3 host reachability versus Layer 7 service validation, command flags, and
+troubleshooting escalations, see :doc:`ping_vs_curl`.
+On Windows, use ``ping -n 4 example.com`` to send a bounded number of probes;
+Linux and macOS use ``-c`` for the count.
 
 Nmap can discover hosts or probe selected services on networks you own or have
 permission to assess:
@@ -176,6 +187,44 @@ a guarantee that the service is secure or correctly configured. See the
 `Nmap host discovery guide <https://nmap.org/book/man-host-discovery.html>`__
 and `service detection guide
 <https://nmap.org/book/man-version-detection.html>`__.
+
+Other useful commands
+~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table:: Common network and host inspection commands
+   :header-rows: 1
+   :widths: 22 43 35
+
+   * - Tool
+     - What it shows
+     - Example
+   * - ``arp -a`` / ``ip neigh``
+     - Cached IP-to-MAC neighbor entries on the local link. The table can be incomplete or stale; it is not a scan of every device.
+     - Windows/macOS: ``arp -a``; Linux: ``ip neigh``
+   * - ``tcpdump`` / Wireshark
+     - Capture and inspect packets. ``tcpdump`` is a command-line tool; Wireshark provides a graphical analyzer.
+     - Linux: ``sudo tcpdump -ni any 'host 192.0.2.10 and port 443'``
+   * - ``nslookup``
+     - Query DNS to check name resolution and selected record types. See :doc:`dns` for DNS lookup examples and record details.
+     - ``nslookup example.com``
+   * - ``whoami`` / ``hostname`` / ``systeminfo``
+     - Identify the current account and computer; ``systeminfo`` prints detailed Windows host and operating-system information.
+     - ``whoami``; ``hostname``; Windows: ``systeminfo``
+   * - ``net view`` / ``net use``
+     - Windows commands to list shared resources on a host and connect a drive to an SMB share.
+     - ``net view \\SERVER``; ``net use Z: \\SERVER\SHARE``
+   * - ``ipconfig`` / ``ip address`` / ``ifconfig``
+     - Inspect local interface addresses and configuration. Prefer ``ip address`` on Linux; ``ifconfig`` is common on macOS/Unix and older Linux installations.
+     - Windows: ``ipconfig /all``; Linux: ``ip address``; macOS: ``ifconfig``
+   * - ``traceroute`` / ``tracert``
+     - Show responding hops along a route. Routers may filter probes, so missing hops do not necessarily indicate a broken path.
+     - Linux/macOS: ``traceroute example.com``; Windows: ``tracert -d example.com``
+   * - ``netstat`` / ``ss``
+     - Inspect active connections and listening sockets. ``ss`` is the modern Linux alternative to ``netstat``.
+     - Windows: ``netstat -ano``; Linux: ``ss -tuna``; see :doc:`tcp_ip` for socket examples.
+
+Use packet capture only on networks and traffic you are authorized to inspect;
+captures can contain credentials, personal data, or other sensitive content.
 
 Quick tips
 ----------

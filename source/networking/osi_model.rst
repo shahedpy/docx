@@ -17,8 +17,8 @@ seven separate implementations.
      - Examples
    * - 7
      - Application
-     - Protocols and messages used by applications.
-     - HTTP, DNS, SSH, SMTP
+     - Protocols and messages used by applications. For a dedicated breakdown of Layer 7 services, ports, and protocols, see :doc:`application_layer`.
+     - HTTP, DNS, DHCP, FTP, SMTP, SSH
    * - 6
      - Presentation
      - Data representation, serialization, and encryption functions.
@@ -71,6 +71,7 @@ configuration:
 4. Check application response, TLS, and HTTP status separately.
 5. Compare the result from another client or network to narrow the boundary.
 
-See :doc:`TCP/IP: How Data Travels <tcp_ip>` for encapsulation and
-:doc:`Networking Quick Reference <quick_reference>` for common ports,
+See :doc:`The Application Layer <application_layer>` for Layer 7 architecture
+and core protocols, :doc:`TCP/IP: How Data Travels <tcp_ip>` for encapsulation,
+and :doc:`Networking Quick Reference <quick_reference>` for common ports,
 protocols, and network roles.

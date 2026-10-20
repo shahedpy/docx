@@ -84,8 +84,9 @@ Common status codes
 HTTP vs HTTPS
 -------------
 
-- **HTTP** sends data in plaintext.
-- **HTTPS** is HTTP over TLS, encrypting data in transit.
+- **HTTP without TLS** does not protect message contents in transit.
+- **HTTPS** is HTTP carried over TLS. TLS encrypts traffic, protects its
+  integrity, and lets a client authenticate the server using its certificate.
 
 Headers and representations
 ---------------------------

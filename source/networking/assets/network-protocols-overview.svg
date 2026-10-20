@@ -1,0 +1,318 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Network Protocols Architecture and Taxonomy</title>
+  <desc id="desc">Comprehensive architectural overview of network protocols, packet transmission lifecycle, key protocol categories including TCP, IP, UDP, HTTP, HTTPS, DNS, SMTP, and real-world application domains.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EEF2FF;
+        --diagram-surface-alt: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #E2E8F0;
+        --diagram-border-subtle: #CBD5E1;
+        --diagram-accent: #4F46E5;
+        --diagram-accent-surface: #EEF2FF;
+        --diagram-code-bg: #0F172A;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ECFDF5;
+        --diagram-warning: #D97706;
+        --diagram-warning-bg: #FFFBEB;
+        --diagram-info: #0284C7;
+        --diagram-info-bg: #F0F9FF;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-bg: #F5F3FF;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #242E4C;
+          --diagram-surface-alt: #172033;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-border-subtle: #475569;
+          --diagram-accent: #818CF8;
+          --diagram-accent-surface: #272E59;
+          --diagram-code-bg: #0B1120;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .3;
+          --diagram-success: #34D399;
+          --diagram-success-bg: #064E3B;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-bg: #78350F;
+          --diagram-info: #38BDF8;
+          --diagram-info-bg: #0C4A6E;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-bg: #4C1D95;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #242E4C;
+        --diagram-surface-alt: #172033;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-border-subtle: #475569;
+        --diagram-accent: #818CF8;
+        --diagram-accent-surface: #272E59;
+        --diagram-code-bg: #0B1120;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .3;
+        --diagram-success: #34D399;
+        --diagram-success-bg: #064E3B;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-bg: #78350F;
+        --diagram-info: #38BDF8;
+        --diagram-info-bg: #0C4A6E;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-bg: #4C1D95;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EEF2FF;
+        --diagram-surface-alt: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #E2E8F0;
+        --diagram-border-subtle: #CBD5E1;
+        --diagram-accent: #4F46E5;
+        --diagram-accent-surface: #EEF2FF;
+        --diagram-code-bg: #0F172A;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ECFDF5;
+        --diagram-warning: #D97706;
+        --diagram-warning-bg: #FFFBEB;
+        --diagram-info: #0284C7;
+        --diagram-info-bg: #F0F9FF;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-bg: #F5F3FF;
+      }
+    </style>
+    <filter id="shadow" x="-10%" y="-15%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent)"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1200" height="720" rx="20" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
+
+  <!-- Page Header -->
+  <text x="50" y="38" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-accent)" letter-spacing="1.5">NETWORKING / PROTOCOL FUNDAMENTALS</text>
+  <text x="50" y="78" font-family="Inter,system-ui,sans-serif" font-size="28" font-weight="700" fill="var(--diagram-title)">Network Protocols: Rules, Transmission &amp; Taxonomy</text>
+  <text x="50" y="108" font-family="Inter,system-ui,sans-serif" font-size="15" font-weight="400" fill="var(--diagram-text-muted)">Formal standards governing packet segmentation, delivery guarantees, error checking, and inter-system communication.</text>
+
+  <!-- ==================================================== -->
+  <!-- TOP LEFT: How Protocols Work (Packet Lifecycle)     -->
+  <!-- ==================================================== -->
+  <g id="card-how-it-works">
+    <rect x="50" y="135" width="535" height="265" rx="12" fill="var(--diagram-surface)" filter="url(#shadow)"/>
+    <path d="M 50 147 A 12 12 0 0 1 62 135 H 573 A 12 12 0 0 1 585 147 V 175 H 50 Z" fill="var(--diagram-surface-strong)"/>
+    <line x1="50" y1="175" x2="585" y2="175" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="66" y="161" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title)">1. HOW NETWORK PROTOCOLS WORK</text>
+    <rect x="440" y="145" width="130" height="22" rx="4" fill="var(--diagram-accent-surface)"/>
+    <text x="505" y="160" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">PACKET LIFECYCLE</text>
+
+    <!-- 4 Sequential Lifecycle Steps -->
+    <!-- Step 1 -->
+    <g transform="translate(75, 190)">
+      <circle cx="14" cy="14" r="14" fill="var(--diagram-accent)"/>
+      <text x="14" y="19" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+      <text x="38" y="12" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Data Segmentation &amp; Packetization</text>
+      <text x="38" y="28" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">Sender divides stream into bounded packets, adding protocol headers.</text>
+    </g>
+
+    <!-- Step 2 -->
+    <g transform="translate(75, 240)">
+      <circle cx="14" cy="14" r="14" fill="var(--diagram-accent)"/>
+      <text x="14" y="19" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+      <text x="38" y="12" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Network Transmission &amp; Routing</text>
+      <text x="38" y="28" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">Packets traverse local switches and routers using IP addresses and ports.</text>
+    </g>
+
+    <!-- Step 3 -->
+    <g transform="translate(75, 290)">
+      <circle cx="14" cy="14" r="14" fill="var(--diagram-accent)"/>
+      <text x="14" y="19" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+      <text x="38" y="12" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Packet Reassembly &amp; Buffering</text>
+      <text x="38" y="28" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">Receiver collects incoming packets and reconstructs the original order.</text>
+    </g>
+
+    <!-- Step 4 -->
+    <g transform="translate(75, 340)">
+      <circle cx="14" cy="14" r="14" fill="var(--diagram-success)"/>
+      <text x="14" y="19" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+      <text x="38" y="12" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Error Detection &amp; Integrity Check</text>
+      <text x="38" y="28" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">Checksums verify data integrity; missing packets trigger retransmission.</text>
+    </g>
+
+    <!-- Top-level border -->
+    <rect x="50" y="135" width="535" height="265" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- ==================================================== -->
+  <!-- TOP RIGHT: Why Protocols Matter & Core Advantages    -->
+  <!-- ==================================================== -->
+  <g id="card-advantages">
+    <rect x="615" y="135" width="535" height="265" rx="12" fill="var(--diagram-surface)" filter="url(#shadow)"/>
+    <path d="M 615 147 A 12 12 0 0 1 627 135 H 1138 A 12 12 0 0 1 1150 147 V 175 H 615 Z" fill="var(--diagram-surface-strong)"/>
+    <line x1="615" y1="175" x2="1150" y2="175" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="631" y="161" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title)">2. WHY PROTOCOLS ARE IMPORTANT</text>
+    <rect x="1015" y="145" width="120" height="22" rx="4" fill="var(--diagram-success-bg)"/>
+    <text x="1075" y="160" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">CORE ADVANTAGES</text>
+
+    <!-- Keep each advantage and its explanation together within the card. -->
+    <g transform="translate(640, 184)">
+      <text x="0" y="14" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">&#x2705; Universal Interoperability</text>
+      <text x="25" y="29" font-family="Inter,system-ui,sans-serif" font-size="10.5" fill="var(--diagram-text-muted)">Common rules connect different hardware and operating systems.</text>
+
+      <text x="0" y="49" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">&#x2705; Reliable &amp; Accurate Transfer</text>
+      <text x="25" y="64" font-family="Inter,system-ui,sans-serif" font-size="10.5" fill="var(--diagram-text-muted)">Reliable transports order bytes and acknowledge delivery.</text>
+
+      <text x="0" y="84" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">&#x2705; Robust Error Detection</text>
+      <text x="25" y="99" font-family="Inter,system-ui,sans-serif" font-size="10.5" fill="var(--diagram-text-muted)">Checksums and CRCs help detect corrupted data.</text>
+
+      <text x="0" y="119" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">&#x2705; Information Security</text>
+      <text x="25" y="134" font-family="Inter,system-ui,sans-serif" font-size="10.5" fill="var(--diagram-text-muted)">TLS and SSH add confidentiality and authentication.</text>
+
+      <text x="0" y="154" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">&#x2705; Standardized Services</text>
+      <text x="25" y="169" font-family="Inter,system-ui,sans-serif" font-size="10.5" fill="var(--diagram-text-muted)">Known ports and formats let clients find services.</text>
+
+      <text x="0" y="189" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">&#x2705; Flow &amp; Congestion Control</text>
+      <text x="25" y="204" font-family="Inter,system-ui,sans-serif" font-size="10.5" fill="var(--diagram-text-muted)">Transport protocols limit sending to network capacity.</text>
+    </g>
+
+    <!-- Top-level border -->
+    <rect x="615" y="135" width="535" height="265" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- ==================================================== -->
+  <!-- BOTTOM LEFT: Types of Network Protocols Matrix       -->
+  <!-- ==================================================== -->
+  <g id="card-protocol-types">
+    <rect x="50" y="420" width="535" height="270" rx="12" fill="var(--diagram-surface)" filter="url(#shadow)"/>
+    <path d="M 50 432 A 12 12 0 0 1 62 420 H 573 A 12 12 0 0 1 585 432 V 460 H 50 Z" fill="var(--diagram-surface-strong)"/>
+    <line x1="50" y1="460" x2="585" y2="460" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="66" y="446" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title)">3. MAJOR NETWORKING PROTOCOLS</text>
+    <rect x="450" y="430" width="120" height="22" rx="4" fill="var(--diagram-purple-bg)"/>
+    <text x="510" y="445" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-purple)" text-anchor="middle">PROTOCOL SUITE</text>
+
+    <!-- 2x4 Protocol Grid -->
+    <!-- Col 1 -->
+    <g transform="translate(75, 475)">
+      <!-- TCP -->
+      <rect x="0" y="0" width="230" height="42" rx="6" fill="var(--diagram-surface-alt)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="12" y="20" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="800" fill="var(--diagram-accent)">TCP</text>
+      <text x="50" y="20" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">Transmission Control</text>
+      <text x="12" y="34" font-family="Inter,system-ui,sans-serif" font-size="9" font-weight="400" fill="var(--diagram-text-muted)">Reliable, ordered, connection-oriented</text>
+
+      <!-- IP -->
+      <rect x="0" y="50" width="230" height="42" rx="6" fill="var(--diagram-surface-alt)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="12" y="70" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="800" fill="var(--diagram-accent)">IP</text>
+      <text x="40" y="70" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">Internet Protocol</text>
+      <text x="12" y="84" font-family="Inter,system-ui,sans-serif" font-size="9" font-weight="400" fill="var(--diagram-text-muted)">Network addressing and packet routing</text>
+
+      <!-- UDP -->
+      <rect x="0" y="100" width="230" height="42" rx="6" fill="var(--diagram-surface-alt)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="12" y="120" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="800" fill="var(--diagram-warning)">UDP</text>
+      <text x="50" y="120" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">User Datagram</text>
+      <text x="12" y="134" font-family="Inter,system-ui,sans-serif" font-size="9" font-weight="400" fill="var(--diagram-text-muted)">Connectionless, fast, minimal overhead</text>
+
+      <!-- HTTP -->
+      <rect x="0" y="150" width="230" height="42" rx="6" fill="var(--diagram-surface-alt)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="12" y="170" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="800" fill="var(--diagram-title)">HTTP</text>
+      <text x="56" y="170" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">Hypertext Transfer</text>
+      <text x="12" y="184" font-family="Inter,system-ui,sans-serif" font-size="9" font-weight="400" fill="var(--diagram-text-muted)">Web request-response document protocol</text>
+    </g>
+
+    <!-- Col 2 -->
+    <g transform="translate(330, 475)">
+      <!-- HTTPS -->
+      <rect x="0" y="0" width="230" height="42" rx="6" fill="var(--diagram-surface-alt)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="12" y="20" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="800" fill="var(--diagram-success)">HTTPS</text>
+      <text x="66" y="20" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">HTTP Secure (TLS)</text>
+      <text x="12" y="34" font-family="Inter,system-ui,sans-serif" font-size="9" font-weight="400" fill="var(--diagram-text-muted)">Encrypted web traffic over TCP port 443</text>
+
+      <!-- FTP / SFTP -->
+      <rect x="0" y="50" width="230" height="42" rx="6" fill="var(--diagram-surface-alt)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="12" y="70" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="800" fill="var(--diagram-info)">FTP</text>
+      <text x="48" y="70" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">File Transfer Protocol</text>
+      <text x="12" y="84" font-family="Inter,system-ui,sans-serif" font-size="9" font-weight="400" fill="var(--diagram-text-muted)">Client-server file transfer (use SFTP/SSH)</text>
+
+      <!-- SMTP -->
+      <rect x="0" y="100" width="230" height="42" rx="6" fill="var(--diagram-surface-alt)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="12" y="120" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="800" fill="var(--diagram-purple)">SMTP</text>
+      <text x="60" y="120" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">Simple Mail Transfer</text>
+      <text x="12" y="134" font-family="Inter,system-ui,sans-serif" font-size="9" font-weight="400" fill="var(--diagram-text-muted)">Electronic mail routing between servers</text>
+
+      <!-- DNS -->
+      <rect x="0" y="150" width="230" height="42" rx="6" fill="var(--diagram-surface-alt)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="12" y="170" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="800" fill="var(--diagram-accent)">DNS</text>
+      <text x="50" y="170" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">Domain Name System</text>
+      <text x="12" y="184" font-family="Inter,system-ui,sans-serif" font-size="9" font-weight="400" fill="var(--diagram-text-muted)">Host name to IP address resolution</text>
+    </g>
+
+    <!-- Top-level border -->
+    <rect x="50" y="420" width="535" height="270" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- ==================================================== -->
+  <!-- BOTTOM RIGHT: Real-World Applications               -->
+  <!-- ==================================================== -->
+  <g id="card-applications">
+    <rect x="615" y="420" width="535" height="270" rx="12" fill="var(--diagram-surface)" filter="url(#shadow)"/>
+    <path d="M 615 432 A 12 12 0 0 1 627 420 H 1138 A 12 12 0 0 1 1150 432 V 460 H 615 Z" fill="var(--diagram-surface-strong)"/>
+    <line x1="615" y1="460" x2="1150" y2="460" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="631" y="446" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title)">4. REAL-WORLD APPLICATION DOMAINS</text>
+    <rect x="1005" y="430" width="130" height="22" rx="4" fill="var(--diagram-info-bg)"/>
+    <text x="1070" y="445" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-info)" text-anchor="middle">USE CASES</text>
+
+    <!-- 6 Real-World Domain Rows -->
+    <g transform="translate(640, 480)">
+      <!-- App 1 -->
+      <text x="0" y="16" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">&#x1F310; Internet Web Browsing</text>
+      <text x="210" y="16" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-accent)">HTTP, HTTPS, TLS, HTTP/3 (QUIC)</text>
+
+      <!-- App 2 -->
+      <text x="0" y="46" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">&#x1F4E7; Email Communication</text>
+      <text x="210" y="46" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-accent)">SMTP (Send), IMAP &amp; POP3 (Receive)</text>
+
+      <!-- App 3 -->
+      <text x="0" y="76" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">&#x1F4C1; Secure File Sharing</text>
+      <text x="210" y="76" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-accent)">SFTP (over SSH), FTPS, SMB, NFS</text>
+
+      <!-- App 4 -->
+      <text x="0" y="106" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">&#x1F3AC; Video Streaming &amp; VoIP</text>
+      <text x="210" y="106" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-accent)">RTP, RTSP, UDP, WebRTC, HLS over HTTP</text>
+
+      <!-- App 5 -->
+      <text x="0" y="136" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">&#x1F3AE; Online Gaming &amp; Real-Time</text>
+      <text x="210" y="136" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-accent)">Low-overhead UDP, WebSockets</text>
+
+      <!-- App 6 -->
+      <text x="0" y="166" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">&#x2601;&#xFE0F; Cloud Services &amp; APIs</text>
+      <text x="210" y="166" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-accent)">REST over HTTPS, gRPC (HTTP/2), SSH</text>
+    </g>
+
+    <!-- Top-level border -->
+    <rect x="615" y="420" width="535" height="270" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+</svg>

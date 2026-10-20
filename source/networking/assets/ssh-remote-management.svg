@@ -1,0 +1,355 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Secure Shell (SSH) and Remote Device Management</title>
+  <desc id="desc">Visual architecture and protocol workflow for Secure Shell (SSH) remote management of network devices, contrasting encrypted TCP port 22 access with legacy plaintext Telnet.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EEF2FF;
+        --diagram-surface-alt: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #E2E8F0;
+        --diagram-border-subtle: #CBD5E1;
+        --diagram-accent: #4F46E5;
+        --diagram-accent-surface: #EEF2FF;
+        --diagram-code-bg: #0F172A;
+        --diagram-code-text: #38BDF8;
+        --diagram-code-subtext: #94A3B8;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ECFDF5;
+        --diagram-danger: #DC2626;
+        --diagram-danger-bg: #FEF2F2;
+        --diagram-warning: #D97706;
+        --diagram-warning-bg: #FFFBEB;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #242E4C;
+          --diagram-surface-alt: #172033;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-border-subtle: #475569;
+          --diagram-accent: #818CF8;
+          --diagram-accent-surface: #272E59;
+          --diagram-code-bg: #0B1120;
+          --diagram-code-text: #7DD3FC;
+          --diagram-code-subtext: #94A3B8;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .3;
+          --diagram-success: #34D399;
+          --diagram-success-bg: #064E3B;
+          --diagram-danger: #F87171;
+          --diagram-danger-bg: #7F1D1D;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-bg: #78350F;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #242E4C;
+        --diagram-surface-alt: #172033;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-border-subtle: #475569;
+        --diagram-accent: #818CF8;
+        --diagram-accent-surface: #272E59;
+        --diagram-code-bg: #0B1120;
+        --diagram-code-text: #7DD3FC;
+        --diagram-code-subtext: #94A3B8;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .3;
+        --diagram-success: #34D399;
+        --diagram-success-bg: #064E3B;
+        --diagram-danger: #F87171;
+        --diagram-danger-bg: #7F1D1D;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-bg: #78350F;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EEF2FF;
+        --diagram-surface-alt: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #E2E8F0;
+        --diagram-border-subtle: #CBD5E1;
+        --diagram-accent: #4F46E5;
+        --diagram-accent-surface: #EEF2FF;
+        --diagram-code-bg: #0F172A;
+        --diagram-code-text: #38BDF8;
+        --diagram-code-subtext: #94A3B8;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ECFDF5;
+        --diagram-danger: #DC2626;
+        --diagram-danger-bg: #FEF2F2;
+        --diagram-warning: #D97706;
+        --diagram-warning-bg: #FFFBEB;
+      }
+    </style>
+    <filter id="shadow" x="-10%" y="-15%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent)"/>
+    </marker>
+    <marker id="arrow-green" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-success)"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1200" height="720" rx="20" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
+
+  <!-- Header Section -->
+  <text x="50" y="38" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-accent)" letter-spacing="1.5">NETWORKING / SECURE REMOTE DEVICE MANAGEMENT</text>
+  <text x="50" y="78" font-family="Inter,system-ui,sans-serif" font-size="28" font-weight="700" fill="var(--diagram-title)">Secure Shell (SSH) Protocol &amp; Device Administration</text>
+  <text x="50" y="108" font-family="Inter,system-ui,sans-serif" font-size="15" font-weight="400" fill="var(--diagram-text-muted)">Encrypted remote CLI configuration over TCP port 22, handshake authentication, and operational comparison with legacy Telnet.</text>
+
+  <!-- ========================================== -->
+  <!-- LEFT PANEL TOP: Architecture & Device Flow -->
+  <!-- ========================================== -->
+  <g id="card-architecture">
+    <!-- 1. Background -->
+    <rect x="50" y="135" width="535" height="280" rx="12" fill="var(--diagram-surface)" filter="url(#shadow)"/>
+    <!-- 2. Header Fill -->
+    <path d="M 50 147 A 12 12 0 0 1 62 135 H 573 A 12 12 0 0 1 585 147 V 175 H 50 Z" fill="var(--diagram-surface-strong)"/>
+    <!-- 3. Header Separator -->
+    <line x1="50" y1="175" x2="585" y2="175" stroke="var(--diagram-border)" stroke-width="1"/>
+    <!-- 4. Header Content -->
+    <text x="66" y="161" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title)">1. REMOTE MANAGEMENT ARCHITECTURE</text>
+    <rect x="440" y="145" width="130" height="22" rx="4" fill="var(--diagram-accent-surface)"/>
+    <text x="505" y="160" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">TCP PORT 22</text>
+
+    <!-- Laptop Element -->
+    <rect x="75" y="195" width="130" height="80" rx="8" fill="var(--diagram-surface-alt)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <!-- Laptop screen representation -->
+    <rect x="90" y="205" width="100" height="52" rx="4" fill="var(--diagram-code-bg)"/>
+    <rect x="100" y="215" width="40" height="3" rx="1.5" fill="var(--diagram-accent)"/>
+    <rect x="100" y="222" width="60" height="3" rx="1.5" fill="var(--diagram-text-muted)"/>
+    <rect x="100" y="229" width="30" height="3" rx="1.5" fill="var(--diagram-success)"/>
+    <!-- Laptop base -->
+    <path d="M 80 263 H 200 L 205 269 H 75 Z" fill="var(--diagram-border-subtle)"/>
+    <text x="140" y="293" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Engineer Workstation</text>
+    <text x="140" y="309" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">SSH Client (No server room visit)</text>
+
+    <!-- Connector with Encrypted Tunnel Badge -->
+    <path d="M 215 235 H 395" fill="none" stroke="var(--diagram-success)" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#arrow-green)"/>
+    <rect x="250" y="218" width="115" height="32" rx="6" fill="var(--diagram-success-bg)" stroke="var(--diagram-success)" stroke-width="1"/>
+    <!-- Padlock Icon in badge -->
+    <path d="M 264 233 V 230 A 4 4 0 0 1 272 230 V 233 M 261 233 H 275 A 1 1 0 0 1 276 234 V 242 A 1 1 0 0 1 275 243 H 261 A 1 1 0 0 1 260 242 V 234 A 1 1 0 0 1 261 233 Z" fill="none" stroke="var(--diagram-success)" stroke-width="1.6"/>
+    <text x="282" y="235" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-success)">Encrypted Tunnel</text>
+    <text x="282" y="245" font-family="Inter,system-ui,sans-serif" font-size="9" font-weight="600" fill="var(--diagram-success)">SSH / TCP 22</text>
+
+    <!-- Switch Element -->
+    <rect x="410" y="195" width="155" height="80" rx="8" fill="var(--diagram-surface-alt)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <!-- Switch Front Panel representation -->
+    <rect x="420" y="207" width="135" height="42" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <!-- Port LED lights -->
+    <circle cx="432" cy="218" r="3" fill="var(--diagram-success)"/>
+    <circle cx="442" cy="218" r="3" fill="var(--diagram-success)"/>
+    <circle cx="452" cy="218" r="3" fill="var(--diagram-success)"/>
+    <circle cx="462" cy="218" r="3" fill="var(--diagram-text-muted)"/>
+    <!-- RJ45 Port blocks -->
+    <rect x="475" y="215" width="12" height="10" rx="1" fill="var(--diagram-border-subtle)"/>
+    <rect x="492" y="215" width="12" height="10" rx="1" fill="var(--diagram-border-subtle)"/>
+    <rect x="509" y="215" width="12" height="10" rx="1" fill="var(--diagram-border-subtle)"/>
+    <rect x="526" y="215" width="12" height="10" rx="1" fill="var(--diagram-border-subtle)"/>
+    <rect x="475" y="231" width="12" height="10" rx="1" fill="var(--diagram-border-subtle)"/>
+    <rect x="492" y="231" width="12" height="10" rx="1" fill="var(--diagram-border-subtle)"/>
+    <rect x="509" y="231" width="12" height="10" rx="1" fill="var(--diagram-border-subtle)"/>
+    <rect x="526" y="231" width="12" height="10" rx="1" fill="var(--diagram-border-subtle)"/>
+    <text x="487" y="293" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Cisco Switch / Router</text>
+    <text x="487" y="309" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">SSH Daemon on Line VTY 0 4</text>
+
+    <!-- Operational Commands Box -->
+    <rect x="75" y="325" width="490" height="76" rx="6" fill="var(--diagram-code-bg)"/>
+    <text x="90" y="343" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-code-subtext)">REMOTE MANAGEMENT CLI (EXEC MODE)</text>
+    <text x="90" y="362" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" font-weight="600" fill="var(--diagram-code-text)">switch# show running-config</text>
+    <text x="320" y="362" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-code-subtext)"># View active device settings</text>
+    <text x="90" y="378" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" font-weight="600" fill="var(--diagram-code-text)">switch# show ip interface brief</text>
+    <text x="320" y="378" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-code-subtext)"># Check IP status &amp; line protocol</text>
+    <text x="90" y="394" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" font-weight="600" fill="var(--diagram-code-text)">switch# show vlan brief</text>
+    <text x="320" y="394" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-code-subtext)"># Verify VLAN assignments &amp; ports</text>
+
+    <!-- 5. CRITICAL: Outer Border Overlay in Front -->
+    <rect x="50" y="135" width="535" height="280" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- ========================================== -->
+  <!-- LEFT PANEL BOTTOM: CCNA Core Knowledge     -->
+  <!-- ========================================== -->
+  <g id="card-ccna-facts">
+    <!-- 1. Background -->
+    <rect x="50" y="435" width="535" height="260" rx="12" fill="var(--diagram-surface)" filter="url(#shadow)"/>
+    <!-- 2. Header Fill -->
+    <path d="M 50 447 A 12 12 0 0 1 62 435 H 573 A 12 12 0 0 1 585 447 V 475 H 50 Z" fill="var(--diagram-surface-strong)"/>
+    <!-- 3. Header Separator -->
+    <line x1="50" y1="475" x2="585" y2="475" stroke="var(--diagram-border)" stroke-width="1"/>
+    <!-- 4. Header Content -->
+    <text x="66" y="461" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title)">2. CCNA &amp; NETWORK PROTOCOL ESSENTIALS</text>
+    <rect x="465" y="445" width="105" height="22" rx="4" fill="var(--diagram-warning-bg)"/>
+    <text x="517" y="460" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-warning)" text-anchor="middle">EXAM CORE</text>
+
+    <!-- Key-Value Property Matrix -->
+    <g transform="translate(75, 492)">
+      <!-- Row 1 -->
+      <text x="0" y="16" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="600" fill="var(--diagram-text-muted)">Protocol Full Name</text>
+      <text x="145" y="16" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-text)">: Secure Shell (SSH Version 2)</text>
+
+      <!-- Row 2 -->
+      <text x="0" y="42" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="600" fill="var(--diagram-text-muted)">OSI Layer / Suite</text>
+      <text x="145" y="42" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-text)">: Layer 7 (Application Layer) / TCP/IP</text>
+
+      <!-- Row 3: Highlighted Port -->
+      <text x="0" y="70" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="600" fill="var(--diagram-text-muted)">Transport &amp; Port</text>
+      <text x="145" y="70" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-text)">: TCP Port </text>
+      <rect x="215" y="53" width="70" height="24" rx="4" fill="var(--diagram-warning-bg)" stroke="var(--diagram-warning)" stroke-width="1"/>
+      <text x="250" y="70" font-family="Inter,system-ui,sans-serif" font-size="14" font-weight="800" fill="var(--diagram-warning)" text-anchor="middle">22</text>
+
+      <!-- Row 4 -->
+      <text x="0" y="98" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="600" fill="var(--diagram-text-muted)">Primary Purpose</text>
+      <text x="145" y="98" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-text)">: Secure remote command-line device management</text>
+
+      <!-- Row 5 -->
+      <text x="0" y="124" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="600" fill="var(--diagram-text-muted)">Security Guarantees</text>
+      <text x="145" y="124" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-success)">: Encrypted payload, integrity check (HMAC), auth</text>
+
+      <!-- Row 6 -->
+      <text x="0" y="150" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="600" fill="var(--diagram-text-muted)">Applies To</text>
+      <text x="145" y="150" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-text)">: Routers, switches, firewalls, and Unix/Linux servers</text>
+    </g>
+
+    <!-- Bottom security callout -->
+    <rect x="75" y="652" width="485" height="30" rx="6" fill="var(--diagram-surface-strong)"/>
+    <text x="88" y="672" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent)">KEY REQUIREMENT:</text>
+    <text x="215" y="672" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text)">Requires hostname, domain-name &amp; RSA crypto key on Cisco IOS.</text>
+
+    <!-- 5. CRITICAL: Outer Border Overlay in Front -->
+    <rect x="50" y="435" width="535" height="260" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- ========================================== -->
+  <!-- RIGHT PANEL TOP: 4-Step SSH Handshake Flow -->
+  <!-- ========================================== -->
+  <g id="card-handshake">
+    <!-- 1. Background -->
+    <rect x="615" y="135" width="535" height="280" rx="12" fill="var(--diagram-surface)" filter="url(#shadow)"/>
+    <!-- 2. Header Fill -->
+    <path d="M 615 147 A 12 12 0 0 1 627 135 H 1138 A 12 12 0 0 1 1150 147 V 175 H 615 Z" fill="var(--diagram-surface-strong)"/>
+    <!-- 3. Header Separator -->
+    <line x1="615" y1="175" x2="1150" y2="175" stroke="var(--diagram-border)" stroke-width="1"/>
+    <!-- 4. Header Content -->
+    <text x="631" y="161" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title)">3. SSH SESSION NEGOTIATION WORKFLOW</text>
+    <rect x="1005" y="145" width="130" height="22" rx="4" fill="var(--diagram-accent-surface)"/>
+    <text x="1070" y="160" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">4-STAGE LIFECYCLE</text>
+
+    <!-- Step 1 -->
+    <rect x="635" y="190" width="495" height="46" rx="6" fill="var(--diagram-surface-alt)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <circle cx="658" cy="213" r="13" fill="var(--diagram-accent)"/>
+    <text x="658" y="217" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+    <text x="682" y="208" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Client Initiates TCP Connection</text>
+    <text x="682" y="224" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">SYN handshake established with destination switch on TCP port 22.</text>
+
+    <!-- Step 2 -->
+    <rect x="635" y="244" width="495" height="46" rx="6" fill="var(--diagram-surface-alt)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <circle cx="658" cy="267" r="13" fill="var(--diagram-accent)"/>
+    <text x="658" y="271" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+    <text x="682" y="262" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Key Exchange &amp; Server Authentication</text>
+    <text x="682" y="278" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">Diffie-Hellman negotiates shared secret; host key prevents MITM attacks.</text>
+
+    <!-- Step 3 -->
+    <rect x="635" y="298" width="495" height="46" rx="6" fill="var(--diagram-surface-alt)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <circle cx="658" cy="321" r="13" fill="var(--diagram-accent)"/>
+    <text x="658" y="325" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+    <text x="682" y="316" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">User Authentication Over Encrypted Channel</text>
+    <text x="682" y="332" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">Credentials (password or public key) validated inside symmetric encryption.</text>
+
+    <!-- Step 4 -->
+    <rect x="635" y="352" width="495" height="46" rx="6" fill="var(--diagram-surface-alt)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <circle cx="658" cy="375" r="13" fill="var(--diagram-success)"/>
+    <text x="658" y="379" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+    <text x="682" y="370" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Encrypted Interactive Shell Session</text>
+    <text x="682" y="386" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">Engineer remotely configures and monitors device with full confidentiality.</text>
+
+    <!-- 5. CRITICAL: Outer Border Overlay in Front -->
+    <rect x="615" y="135" width="535" height="280" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- ========================================== -->
+  <!-- RIGHT PANEL BOTTOM: SSH vs. Telnet Matrix -->
+  <!-- ========================================== -->
+  <g id="card-comparison">
+    <!-- 1. Background -->
+    <rect x="615" y="435" width="535" height="260" rx="12" fill="var(--diagram-surface)" filter="url(#shadow)"/>
+    <!-- 2. Header Fill -->
+    <path d="M 615 447 A 12 12 0 0 1 627 435 H 1138 A 12 12 0 0 1 1150 447 V 475 H 615 Z" fill="var(--diagram-surface-strong)"/>
+    <!-- 3. Header Separator -->
+    <line x1="615" y1="475" x2="1150" y2="475" stroke="var(--diagram-border)" stroke-width="1"/>
+    <!-- 4. Header Content -->
+    <text x="631" y="461" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title)">4. COMPARISON MATRIX: SSH vs. TELNET</text>
+    <rect x="1005" y="445" width="130" height="22" rx="4" fill="var(--diagram-danger-bg)"/>
+    <text x="1070" y="460" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-danger)" text-anchor="middle">TELNET = INSECURE</text>
+
+    <!-- Table Structure -->
+    <!-- Table Header -->
+    <rect x="635" y="488" width="495" height="28" rx="4" fill="var(--diagram-surface-alt)"/>
+    <text x="650" y="506" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-text-muted)">FEATURE</text>
+    <text x="800" y="506" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-success)">SSH (SECURE SHELL)</text>
+    <text x="980" y="506" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-danger)">TELNET (LEGACY)</text>
+
+    <!-- Row 1: Security -->
+    <line x1="635" y1="520" x2="1130" y2="520" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="650" y="538" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-text)">Communication</text>
+    <rect x="795" y="525" width="105" height="20" rx="4" fill="var(--diagram-success-bg)"/>
+    <text x="847" y="539" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">&#x1F512; Encrypted</text>
+    <rect x="975" y="525" width="105" height="20" rx="4" fill="var(--diagram-danger-bg)"/>
+    <text x="1027" y="539" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-danger)" text-anchor="middle">&#x274C; Plain Text</text>
+
+    <!-- Row 2: Port -->
+    <line x1="635" y1="552" x2="1130" y2="552" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="650" y="570" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-text)">Default Port</text>
+    <text x="800" y="570" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12" font-weight="700" fill="var(--diagram-text)">TCP 22</text>
+    <text x="980" y="570" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12" font-weight="700" fill="var(--diagram-text)">TCP 23</text>
+
+    <!-- Row 3: Protocol & Transport -->
+    <line x1="635" y1="584" x2="1130" y2="584" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="650" y="602" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-text)">Transport Protocol</text>
+    <text x="800" y="602" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-text)">TCP (Reliable Byte Stream)</text>
+    <text x="980" y="602" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-text)">TCP (Reliable Byte Stream)</text>
+
+    <!-- Row 4: Credentials Safety -->
+    <line x1="635" y1="616" x2="1130" y2="616" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="650" y="634" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-text)">Credentials Exposure</text>
+    <text x="800" y="634" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-success)">Protected from sniffing</text>
+    <text x="980" y="634" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-danger)">Vulnerable to eavesdropping</text>
+
+    <!-- Row 5: Recommendation -->
+    <line x1="635" y1="648" x2="1130" y2="648" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="650" y="668" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-text)">Deployment Status</text>
+    <rect x="795" y="655" width="135" height="20" rx="4" fill="var(--diagram-success-bg)"/>
+    <text x="862" y="669" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">&#x2714; Industry Standard</text>
+    <rect x="975" y="655" width="135" height="20" rx="4" fill="var(--diagram-danger-bg)"/>
+    <text x="1042" y="669" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-danger)" text-anchor="middle">&#x26A0; Deprecated / Ban</text>
+
+    <!-- 5. CRITICAL: Outer Border Overlay in Front -->
+    <rect x="615" y="435" width="535" height="260" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+</svg>

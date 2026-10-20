@@ -58,6 +58,40 @@ When data is sent, each layer adds the information it needs:
 The receiver processes those wrappers in reverse order until the original
 application data reaches the receiving program.
 
+MAC and IP addresses
+--------------------
+
+An Ethernet frame and the IP packet inside it use different addresses for
+different parts of delivery:
+
+.. list-table:: MAC and IP address roles
+   :header-rows: 1
+   :widths: 20 20 60
+
+   * - Address
+     - Layer
+     - Role
+   * - MAC address
+     - Data link (Layer 2)
+     - Delivers a frame across the current local link. Ethernet commonly uses a 48-bit address (EUI-48), written as six hexadecimal octets such as ``00:1A:2B:3C:4D:5E``.
+   * - IP address
+     - Network (Layer 3)
+     - A logical address for an interface that lets routers forward packets between networks. IPv4 addresses are 32 bits; IPv6 addresses are 128 bits.
+
+A MAC address is often called a hardware address, but an operating system or
+network can override or randomize it. It should not be treated as a permanent
+identity for a person or device. For switching behavior, see
+:doc:`network_switches`; for IP assignment and subnet prefixes, see
+:doc:`ip`.
+
+When a packet crosses a router, the router forwards the IP packet inside a
+new link-layer frame for the next link. The frame's MAC addresses therefore
+identify the local sender and next hop and can change at each routed hop; the
+source and destination IP addresses normally remain the same unless a feature
+such as NAT changes them. For an off-subnet destination, a host sends the local
+frame to its default gateway's MAC address while retaining the remote
+destination IP in the packet.
+
 TCP behavior
 ------------
 
@@ -93,6 +127,20 @@ with sockets when permissions allow:
 ``-l`` selects listening sockets, ``-n`` keeps addresses numeric, and ``-t``
 and ``-u`` select TCP and UDP. The second command requests process details and
 may require elevated privileges.
+
+For a comprehensive guide covering IANA port ranges (0–65535), the connection
+5-tuple, ephemeral port allocation, and troubleshooting port conflicts, see
+:doc:`Network Ports and Sockets <ports>`.
+
+Bandwidth and throughput
+------------------------
+
+In network performance discussions, **bandwidth** is a link's nominal data-rate
+capacity, usually measured in bits per second. **Throughput** is the rate
+actually achieved during a transfer and can be lower because of contention,
+congestion, link quality, protocol overhead, or other bottlenecks. **Goodput**
+counts only useful application data delivered, excluding protocol overhead and
+retransmitted data.
 
 Practical note
 --------------

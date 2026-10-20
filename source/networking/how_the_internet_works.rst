@@ -46,8 +46,8 @@ Architectural Importance
 Next topics
 -----------
 
-Continue with :doc:`URLs <url>`, :doc:`IP addressing <ip>`,
-:doc:`TCP/IP <tcp_ip>`, :doc:`DNS <dns>`, and :doc:`HTTP <http>`.
-Then follow the :doc:`server request lifecycle <server_request_lifecycle>`
-before studying :doc:`load balancing <load_balancing>` and
-:doc:`CDNs <cdn>`.
+Continue with :doc:`Network Protocols <protocols>`, :doc:`OSI Model <osi_model>`,
+:doc:`URLs <url>`, :doc:`IP addressing <ip>`, :doc:`TCP/IP <tcp_ip>`,
+:doc:`DNS <dns>`, and :doc:`HTTP <http>`. Then follow the
+:doc:`server request lifecycle <server_request_lifecycle>` before studying
+:doc:`load balancing <load_balancing>` and :doc:`CDNs <cdn>`.

@@ -13,24 +13,32 @@ Networking Fundamentals
    Each network layer adds its own addressing or delivery information.
 
 This section explains how web requests move from browser to server and back.
-Begin with URLs, addressing, and transport, then learn DNS, HTTP, and the
-server request lifecycle. Load balancing, CDNs, and router administration
-build on that path.
+Begin with how the internet works, network scope, protocols, addressing,
+transport, and ports, then learn DNS, HTTP, and the server request lifecycle. Load
+balancing, CDNs, secure remote shell access, network switches, diagnostic
+tools (ping and curl), and router administration build on that path.
 
 .. toctree::
    :maxdepth: 2
    :caption: Networking Topics
 
    how_the_internet_works
+   network_types
+   protocols
    osi_model
+   application_layer
    url
    ip
    tcp_ip
+   ports
    dns
    http
    server_request_lifecycle
    load_balancing
    cdn
+   ssh
+   network_switches
+   ping_vs_curl
    mikrotik
    network_automation
    quick_reference
