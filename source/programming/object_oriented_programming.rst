@@ -135,6 +135,104 @@ Object-oriented languages do not all model objects in the same way:
 The syntax differs, but both styles can encapsulate state, expose behavior,
 and support polymorphic collaboration between objects.
 
+Java: Constructor Chaining and Class Members
+---------------------------------------------
+
+Java distinguishes the current object from its superclass and distinguishes
+per-object fields from class-level members.
+
+Constructor chaining
+~~~~~~~~~~~~~~~~~~~~
+
+In an instance context, ``this`` names the current object, while ``super``
+qualifies access to its direct superclass. In a constructor, ``this(...)``
+delegates to another constructor in the same class, while ``super(...)`` calls
+a constructor in the direct superclass.
+
+A constructor can contain at most one explicit constructor invocation: either
+``this(...)`` or ``super(...)``, not both. A constructor that delegates with
+``this(...)`` can reach another constructor that calls ``super(...)``, so both
+forms can occur along the same constructor chain. If a constructor contains
+neither invocation, Java supplies ``super()`` when the superclass has an
+accessible no-argument constructor.
+
+The familiar rule that ``this(...)`` or ``super(...)`` must be the first
+statement applies to older Java language levels. Since Java 25, flexible
+constructor bodies allow a restricted prologue before the invocation; the
+prologue cannot freely use the object being constructed. Keeping the invocation
+first remains compatible with older language levels.
+
+.. code-block:: java
+
+   class BaseUser {
+       private final int id;
+
+       BaseUser(int id) {
+           this.id = id;
+       }
+   }
+
+   class User extends BaseUser {
+       private final String name;                 // instance field
+       private static int userCount;              // shared class field
+       static final int MAX_NAME_LENGTH = 80;     // compile-time constant
+
+       User(String name) {
+           this(name, 1);                         // delegates within User
+       }
+
+       User(String name, int id) {
+           super(id);                             // calls BaseUser constructor
+           this.name = name;                      // sets this object's field
+           userCount++;
+       }
+
+       static int userCount() {
+           int count = userCount;                 // local variable
+           return count;
+       }
+
+       static String nameOf(User user) {
+           return user.name;                      // instance access via reference
+       }
+   }
+
+Fields and methods
+~~~~~~~~~~~~~~~~~~
+
+Instance variable
+    A non-``static`` field declared in a class. Each object has its own value;
+    fields receive default values if they are not explicitly initialized.
+
+Local variable
+    A variable declared in a method, constructor, or block. Its scope is
+    limited to that region, and it must be assigned before it is read.
+
+Static variable (class variable)
+    A field declared with ``static``. It belongs to the declaring class and is
+    shared by that class's instances rather than stored separately in each
+    object.
+
+Static method (class method)
+    A method declared with ``static`` and called in relation to the class,
+    commonly as ``User.userCount()``. It has no current ``this`` object, so it
+    cannot use ``this`` or directly access instance fields or methods. It can
+    access an instance member through an explicit object reference when that
+    member is accessible, as ``nameOf`` demonstrates.
+
+Constant
+    ``final`` prevents reassignment. Java's *constant variable* has a narrower
+    definition: it is a ``final`` primitive or ``String`` variable initialized
+    with a compile-time constant expression. ``static final`` is the common
+    pattern for a class constant; a ``final`` reference to a mutable object
+    does not make that object immutable.
+
+For the formal rules, see the Java Language Specification sections on
+`constructor bodies <https://docs.oracle.com/javase/specs/jls/se27/html/jls-8.html#jls-8.8.7>`__,
+`constructor invocations <https://docs.oracle.com/javase/specs/jls/se27/html/jls-8.html#jls-8.8.7.1>`__,
+`variable kinds and constants <https://docs.oracle.com/javase/specs/jls/se27/html/jls-4.html#jls-4.12.3>`__,
+and `static methods <https://docs.oracle.com/javase/specs/jls/se27/html/jls-8.html#jls-8.4.3.2>`__.
+
 Languages and Examples
 ----------------------
 

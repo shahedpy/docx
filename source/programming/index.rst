@@ -15,7 +15,9 @@ Programming Fundamentals
    :maxdepth: 2
    :caption: Programming Topics
 
+   computer_architecture
    fundamentals
+   developer_vocabulary
    structured_programming
    object_oriented_programming
    python

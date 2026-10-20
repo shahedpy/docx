@@ -17,19 +17,86 @@ Fundamentals of Programming
 Programming
 -----------
 
-Programming is writing computer code to create a program to solve a problem. Programs are created to implement algorithms. Algorithms can be represented as pseudocode or a flow chart, and programming is the translation of these into a computer program.
+Programming is writing computer code to create a program that solves a problem. A program implements an **algorithm**: a finite, well-defined sequence of steps that computes a result or solves a problem. Algorithms can be represented as pseudocode or a flow chart and then translated into a programming language.
 
-To tell a computer to do something, a program must be written to tell it exactly what to do and how to do it. If an algorithm has been designed, the computer program will follow this algorithm, step-by-step, which will tell the computer exactly what it should do.
+To tell a computer to do something, a program must be written to tell it exactly what to do and how to do it. If an algorithm has been designed, the computer program will follow this algorithm, step-by-step, which will tell the computer exactly what it should do. For the foundational hardware organization that fetches, decodes, and executes these instructions, see :doc:`Computer System Architecture and Organization <computer_architecture>`.
+
+.. _programming-variables:
 
 Variables and Data Types
 ------------------------
 
-Variables are used to store data that can be used and manipulated throughout a program. Values have types. Statically typed languages constrain variable types; dynamically typed languages such as Python allow a name to refer to values of different types. Common data types include:
+A **variable** is a name associated with a value that a program can read or assign. Exact type and storage rules depend on the language: in Python, a name refers to an object and can later be bound to an object of another type. Values have types. Statically typed languages constrain variable types; dynamically typed languages such as Python allow a name to refer to values of different types. Common data types include:
 
 - **Integer**: Whole numbers (e.g., -1, 0, 1, 2).
 - **Float**: Approximate floating-point numbers (e.g., 3.14, -0.001).
 - **String**: A sequence of characters (e.g., "Hello, World!").
 - **Boolean**: Represents true or false values.
+
+.. _compiler-and-interpreter:
+
+Compiler and Interpreter
+------------------------
+
+A **compiler** translates source code, or an intermediate representation of
+it, into another form before that code runs. An **interpreter** executes
+program instructions through a runtime. Many language implementations combine
+these approaches: CPython compiles Python source into bytecode, then its
+interpreter executes that bytecode; some runtimes also compile frequently used
+code while the program is running. The distinction is about the implementation
+steps, not simply “whole program” versus “one line at a time.”
+
+.. _computer-science-quick-review:
+
+Computer Science Quick Review
+-----------------------------
+
+These short answers are a recall aid; follow the links for the full
+explanations and examples.
+
+.. list-table:: Twelve foundational questions
+   :header-rows: 1
+   :widths: 26 50 24
+
+   * - Question
+     - Short answer
+     - Learn more
+   * - What does HTML stand for?
+     - HyperText Markup Language; it describes the structure and meaning of web content.
+     - :doc:`HTML <../frontend/html>`
+   * - What is the difference between a compiler and an interpreter?
+     - A compiler translates code before execution; an interpreter executes instructions through a runtime. Real language toolchains can use both.
+     - :ref:`Compiler and Interpreter <compiler-and-interpreter>`
+   * - What does CPU stand for?
+     - Central Processing Unit, the processor that executes machine instructions.
+     - :doc:`Computer Architecture <computer_architecture>`
+   * - What is an operating system?
+     - System software that manages computer resources and provides common services to applications.
+     - :ref:`Operating System <operating-system>`
+   * - What does URL stand for?
+     - Uniform Resource Locator, an address that identifies a resource and how to access it.
+     - :doc:`URLs <../networking/url>`
+   * - Which data structure follows LIFO?
+     - A stack: the most recently added item is removed first.
+     - :doc:`Data Structures <../dsa/data_structures>`
+   * - What is a variable?
+     - A name associated with a value that a program can read or assign.
+     - :ref:`Variables and Data Types <programming-variables>`
+   * - What does RAM stand for?
+     - Random Access Memory, volatile working memory used by running programs and data.
+     - :doc:`Computer Architecture <computer_architecture>`
+   * - What is the difference between HTTP and HTTPS?
+     - HTTPS is HTTP protected by TLS, which encrypts and integrity-protects traffic and supports server authentication.
+     - :doc:`HTTP and HTTPS <../networking/http>`
+   * - What is an algorithm?
+     - A finite, well-defined sequence of steps for solving a problem or computing a result.
+     - :doc:`Data Structures and Algorithms <../dsa/index>`
+   * - What does OOP stand for?
+     - Object-Oriented Programming, which organizes software around objects with state and behavior.
+     - :doc:`Object-Oriented Programming <object_oriented_programming>`
+   * - Which language is used for Android app development?
+     - Kotlin is Android’s Kotlin-first direction; Java is also supported and interoperates with Kotlin.
+     - `Android Kotlin-first approach <https://developer.android.com/kotlin/first>`__
 
 Naming Conventions
 ------------------

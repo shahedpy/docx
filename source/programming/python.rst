@@ -122,6 +122,46 @@ Use classes when state and behavior naturally belong together. For simple data
 containers, consider ``dataclasses.dataclass`` before writing boilerplate
 methods manually.
 
+Special Methods
+^^^^^^^^^^^^^^^
+
+Special methods connect a class to Python's built-in operations. Two common
+ones handle initialization and readable text:
+
+* ``__init__(self, ...)`` initializes an instance after Python creates it.
+  It commonly assigns attributes from the arguments and must return ``None``.
+  The ``__new__`` method creates the instance; most classes do not need to
+  define it.
+* ``__str__(self)`` returns a user-friendly string. Python calls it for
+  ``str(obj)`` and ``print(obj)``, and its result must be a string.
+* ``__repr__(self)`` provides a developer-focused representation, usually for
+  debugging. If a class defines ``__repr__`` but not ``__str__``, ``str(obj)``
+  uses that representation; otherwise the inherited default representation is
+  used.
+
+.. code-block:: python
+
+   class Student:
+       def __init__(self, name: str, age: int) -> None:
+           self.name = name
+           self.age = age
+
+       def __str__(self) -> str:
+           return f"Student(name={self.name}, age={self.age})"
+
+       def __repr__(self) -> str:
+           return f"Student(name={self.name!r}, age={self.age!r})"
+
+   student = Student("Vishal", 22)
+   print(student)       # Student(name=Vishal, age=22)
+   print(repr(student)) # Student(name='Vishal', age=22)
+
+``__init__`` is an initializer rather than the method that creates the
+instance: Python calls it after ``__new__`` returns the new object. See the
+`Python data model documentation
+<https://docs.python.org/3/reference/datamodel.html#object.__init__>`__ for
+the full special-method behavior.
+
 Swap Values without a Temporary Variable
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -135,10 +175,240 @@ Swap Values without a Temporary Variable
 Python Language Quick Reference
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+Type Conversion (Casting)
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Type conversion creates a value of another type. In Python, call a built-in
+type such as ``int``, ``float``, ``str``, or ``bool`` to request an explicit
+conversion. This is useful when working with text input, formatting values, or
+passing data to code that expects a particular type. For the underlying idea of
+values and types, see :doc:`Fundamentals of Programming <fundamentals>`.
+
+Common conversions:
+
+.. list-table:: Common Python type conversions
+   :header-rows: 1
+   :widths: 18 35 47
+
+   * - Function
+     - Result
+     - Example
+   * - ``int(value)``
+     - An integer.
+     - ``int("10")`` is ``10``. A float is truncated toward zero, so
+       ``int(3.9)`` is ``3``.
+   * - ``float(value)``
+     - A floating-point number.
+     - ``float("3.14")`` is ``3.14``.
+   * - ``str(value)``
+     - A string representation of the value.
+     - ``str(25)`` is ``"25"``.
+   * - ``bool(value)``
+     - A truth value.
+     - Zero, ``None``, ``False``, and empty collections become ``False``;
+       most other values become ``True``.
+
+Because ``input()`` returns text, convert a numeric response before doing
+arithmetic. This string literal stands in for a user's response:
+
+.. code-block:: python
+
+   age_text = "21"
+   age = int(age_text)
+
+   price_text = "3.14"
+   price = float(price_text)
+
+   count = 25
+   count_text = str(count)
+
+   has_items = bool(0)
+
+   print(age, price, count_text, has_items)
+   # 21 3.14 25 False
+
+These calls return converted values; they do not change the original value.
+Assign the result to a name when you want to use it later. Text that does not
+match the requested numeric type, such as ``int("hello")`` or ``int("3.14")``,
+raises ``ValueError``. Also, ``bool()`` checks whether a value is truthy rather
+than parsing words: even ``bool("False")`` is ``True`` because the string is
+not empty.
+
+.. _python-lists:
+
+Lists
+^^^^^
+
+A list is an ordered, mutable sequence that holds zero or more items. Create
+one with square brackets; lists can contain mixed types or nested lists, though
+keeping related items in a consistent shape usually makes code easier to use:
+
+.. code-block:: python
+
+   empty = []
+   numbers = [10, 20, 30, 40, 50]
+   mixed = ["hi", 10, 3.14, True]
+   nested = [1, [2, 3], "python"]
+
+Indexes start at zero. Negative indexes count from the end, and nested lists
+use one index for each level:
+
+.. code-block:: python
+
+   numbers[0]       # 10
+   numbers[2]       # 30
+   numbers[-1]      # 50
+   nested[1][0]     # 2
+
+Assign to an index to replace an item. An index outside the list raises
+``IndexError``:
+
+.. code-block:: python
+
+   numbers[1] = 99
+   print(numbers)   # [10, 99, 30, 40, 50]
+
+Use ``append`` for one item at the end, ``extend`` for items from an iterable,
+and ``insert`` to place one item before a given index:
+
+.. code-block:: python
+
+   values = [10, 20, 30, 40, 50]
+   values.append(60)
+   values.extend([70, 80])
+   values.insert(2, 25)
+   print(values)    # [10, 20, 25, 30, 40, 50, 60, 70, 80]
+
+Remove by value with ``remove``; it removes the first matching item and raises
+``ValueError`` if the value is absent. ``pop`` removes and returns an item by
+index; with no index it returns the last item. ``del`` removes by index:
+
+.. code-block:: python
+
+   items = ["pen", "book", "pen"]
+   items.remove("pen")
+   last = items.pop()       # "pen"
+   first = items.pop(0)     # "book"
+
+``pop`` raises ``IndexError`` for an empty list or an invalid index. Methods
+such as ``append``, ``extend``, ``insert``, and ``remove`` change the existing
+list in place and return ``None``. Call them as separate statements. For
+indexing ranges, see :ref:`sequence slicing <python-sequence-slicing>` below.
+
+Insertions and removals near the beginning or middle shift later items. For a
+queue with frequent operations at both ends, use
+`collections.deque <https://docs.python.org/3/library/collections.html#collections.deque>`__.
+
+Useful List Patterns
+^^^^^^^^^^^^^^^^^^^^
+
+Reverse a list without changing the original by taking a reversed slice. The
+slice is a shallow copy, so nested objects are still shared:
+
+.. code-block:: python
+
+   numbers = [1, 2, 3, 4, 5]
+   reversed_copy = numbers[::-1]
+   print(reversed_copy)  # [5, 4, 3, 2, 1]
+   print(numbers)        # [1, 2, 3, 4, 5]
+
+To remove duplicates while keeping the first occurrence order, use
+``dict.fromkeys()`` when all elements are hashable. For unhashable elements
+such as lists or dictionaries, use an explicit equality-based loop instead.
+
+.. code-block:: python
+
+   numbers = [1, 2, 2, 3, 4, 4, 5]
+   unique = list(dict.fromkeys(numbers))
+   print(unique)  # [1, 2, 3, 4, 5]
+
+Use ``+`` or iterable unpacking to create a merged list; use ``extend()`` to
+append another list's items to an existing list in place:
+
+.. code-block:: python
+
+   first = [1, 2, 3]
+   second = [4, 5, 6]
+   merged = first + second
+   also_merged = [*first, *second]
+   first.extend(second)  # Changes first; returns None.
+
+For numeric lists, ``min()``, ``max()``, and ``sum()`` return the smallest,
+largest, and total values. ``min()`` and ``max()`` raise ``ValueError`` for an
+empty iterable; ``sum()`` of an empty iterable is ``0``.
+
+Use a list comprehension to filter and transform items in one readable
+expression:
+
+.. code-block:: python
+
+   numbers = [1, 2, 3, 4, 5, 6]
+   even_squares = [number ** 2 for number in numbers if number % 2 == 0]
+   print(even_squares)  # [4, 16, 36]
+
+Accessing Collection Elements
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Lists and tuples are ordered sequences, so they support zero-based indexes,
+negative indexes from the end, and slices. Lists can be changed in place;
+tuples cannot. See :ref:`sequence slicing <python-sequence-slicing>` for slice
+boundaries and steps.
+
+.. code-block:: python
+
+   colors = ("red", "green", "blue")
+
+   print(colors[1])       # green
+   print(colors[-1])      # blue
+   print(colors[:2])      # ('red', 'green')
+
+Sets contain unique values but have no positional indexes or slices. Use a
+membership test to check for a value, or loop over the set. Set iteration order
+is not a selection or sorting guarantee, so do not use ``list(my_set)[0]`` to
+choose a meaningful first item. Sort values first when a stable, comparable
+order is needed:
+
+.. code-block:: python
+
+   languages = {"Python", "Rust", "Go"}
+
+   if "Python" in languages:
+       print("Python is included")
+
+   for language in sorted(languages):
+       print(language)
+
+Dictionaries map keys to values. Access a value with its key; a numeric key is
+still a key, not a positional index. Direct lookup raises ``KeyError`` when a
+key is missing, while ``get`` returns ``None`` by default or a supplied
+fallback:
+
+.. code-block:: python
+
+   student = {
+       "name": "Anil",
+       "age": 18,
+       "course": "BSc (CA & IT)",
+   }
+
+   print(student["name"])                       # Anil
+   print(student.get("course"))                 # BSc (CA & IT)
+   print(student.get("email", "not provided"))  # not provided
+
+Iterating over a dictionary yields its keys. Use ``items()`` when both each
+key and its value are needed:
+
+.. code-block:: python
+
+   for key, value in student.items():
+       print(key, value)
+
+.. _python-mutability:
+
 Mutable and Immutable Objects
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Mutable objects can change in place. Lists, dictionaries, sets, and most class
+Mutable objects can change in place. Dictionaries, sets, and most class
 instances are mutable. Immutable objects cannot change after creation;
 integers, floats, booleans, strings, bytes, frozensets, and tuples are common
 examples.
@@ -154,6 +424,98 @@ examples.
 A tuple is immutable, but it may contain a mutable object. Set elements and
 dictionary keys must be hashable, which normally excludes mutable containers
 such as lists and sets.
+
+.. _python-common-beginner-mistakes:
+
+Common Beginner Mistakes
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+These errors are easy to make while learning Python. Some have dedicated
+explanations above; use the links to review the full examples.
+
+1. **Forgetting quotes around strings.** ``print(Hello)`` treats ``Hello`` as
+   a variable name and raises ``NameError`` if that name is undefined.
+   ``print("Hello")`` prints the string.
+2. **Using assignment instead of comparison.** ``=`` assigns a value, while
+   ``==`` compares values. Write ``if x == 5:`` to test whether ``x`` equals
+   five; ``if x = 5:`` is invalid syntax.
+3. **Using an invalid list index.** Indexes start at zero, so a list with
+   three items has indexes ``0`` through ``2``; accessing ``items[3]`` raises
+   ``IndexError``. See :ref:`Lists <python-lists>`.
+4. **Trying to change a string in place.** Strings are immutable, so
+   ``name[0] = "P"`` raises ``TypeError``. Create a new string instead, for
+   example ``name = "P" + name[1:]``. See
+   :ref:`Mutable and Immutable Objects <python-mutability>`.
+5. **Using a mutable default argument.** A default such as ``items=[]`` is
+   created once when the function is defined, so changes can leak between
+   calls. Use ``None`` as a sentinel and create a fresh list inside:
+
+   .. code-block:: python
+
+      def add_item(item, items=None):
+          if items is None:
+              items = []
+          items.append(item)
+          return items
+
+      print(add_item("a"))  # ["a"]
+      print(add_item("b"))  # ["b"]
+
+Counting with ``collections.Counter``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+``collections.Counter`` is a dictionary subclass for counting hashable
+elements. It accepts an iterable such as a list, tuple, or string, or an
+existing mapping of elements to counts. Use it for word frequencies, event
+tallies, or inventory comparisons:
+
+.. code-block:: python
+
+   from collections import Counter
+
+   values = [1, 2, 2, 3, 1, 2]
+   counts = Counter(values)
+
+   print(counts[2])                # 3
+   print(counts["missing"])        # 0; a missing key has a zero count
+   print(counts.most_common(2))    # [(2, 3), (1, 2)]
+
+``Counter("hello")`` counts characters. A set can also be passed, but a set
+removes duplicates before ``Counter`` receives it, so use a list or another
+sequence when repeated values matter. Elements must be hashable, just like
+dictionary keys.
+
+Useful methods include:
+
+* ``most_common(n)`` returns the ``n`` most frequent ``(element, count)``
+  pairs. Ties follow the order elements first appeared in the input.
+* ``update(iterable)`` adds counts to the existing counter; it does not replace
+  them.
+* ``subtract(iterable)`` subtracts counts and can leave zero or negative
+  values. By contrast, the ``-`` operator omits non-positive results.
+* ``elements()`` repeats each element according to its positive count.
+* ``keys()`` and ``values()`` provide dictionary-style views of the distinct
+  elements and their counts. ``len(counts)`` is the number of distinct keys.
+* ``total()`` sums the counts (available in Python 3.10 and later).
+
+Counter arithmetic treats counts like a multiset:
+
+.. code-block:: python
+
+   available = Counter(apples=2, pears=1)
+   requested = Counter(apples=1, pears=2)
+
+   print(available + requested)  # Add counts
+   print(available - requested)  # Keep positive differences
+   print(available & requested)  # Minimum count for each key
+   print(available | requested)  # Maximum count for each key
+
+Use ordinary dictionaries for arbitrary numeric values or domain data that
+does not represent counts. For the complete API, see the `Python standard
+library reference for Counter
+<https://docs.python.org/3/library/collections.html#collections.Counter>`__.
+
+.. _python-assignment-equality-identity:
 
 Assignment, Equality, and Identity
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -185,6 +547,8 @@ Use ``is None`` and ``is not None`` for ``None`` checks. Do not use ``is`` to
 compare strings, numbers, or other values merely because a small example seems
 to work; interpreter caching is an implementation detail.
 
+.. _python-sequence-slicing:
+
 Slicing
 ^^^^^^^
 
@@ -199,6 +563,52 @@ The form ``sequence[start:stop:step]`` includes ``start`` and excludes
    assert values[:2] == [0, 1]
    assert values[::2] == [0, 2, 4]
    assert values[::-1] == [4, 3, 2, 1, 0]
+
+Ranges
+^^^^^^
+
+``range()`` represents an immutable sequence of integers without building a
+list of all of them. ``range(stop)`` starts at zero. The three-argument form
+``range(start, stop, step)`` starts at ``start`` and advances by ``step``. In
+both forms, the ``stop`` value is excluded. The step defaults to ``1`` and
+cannot be zero.
+
+.. code-block:: python
+
+   list(range(5))         # [0, 1, 2, 3, 4]
+   list(range(1, 5))      # [1, 2, 3, 4]
+   list(range(2, 10, 2))  # [2, 4, 6, 8]
+
+Use a range directly in a loop; convert it to a list only when you need a
+list value:
+
+.. code-block:: python
+
+   for number in range(5):
+       print(number)
+
+Membership and Logic
+^^^^^^^^^^^^^^^^^^^^
+
+``in`` and ``not in`` test whether an item is present in a collection. For a
+dictionary, membership tests its keys. ``==`` checks value equality, while
+``is`` checks whether two names refer to the same object; use ``is None`` for
+``None`` checks. See :ref:`Assignment, Equality, and Identity
+<python-assignment-equality-identity>` for examples.
+
+``not`` negates a truth value and returns a Boolean. ``and`` requires both
+operands to be truthy; ``or`` requires at least one. These operators
+short-circuit, and ``and`` or ``or`` can return an operand rather than a
+literal ``True`` or ``False``.
+
+.. code-block:: python
+
+   numbers = [1, 2, 3]
+   print(2 in numbers)                 # True
+   print(4 not in numbers)             # True
+   print("apple" in {"apple": 3})      # True; dictionary key membership
+   print(2 in numbers and 3 == 3)       # True
+   print(not (4 in numbers))           # True
 
 Iterables, Iterators, and Generators
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -225,18 +635,39 @@ they are normally consumed only once.
 Small Functions and Lambdas
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-A ``lambda`` creates a single-expression anonymous function. Use it for short
-callbacks; use ``def`` when the behavior needs a name, annotations,
-documentation, or multiple statements.
+A ``lambda`` expression creates a small anonymous function using the form
+``lambda parameters: expression``. It can accept zero or more arguments, but
+its body must be one expression; that expression's value is returned
+implicitly. Lambdas are useful for short inline callbacks. Prefer ``def`` for
+reusable named functions, or when the function needs multiple statements,
+annotations, or a docstring.
 
 .. code-block:: python
 
-   products = [
-       {"name": "Mouse", "price": 25},
-       {"name": "Keyboard", "price": 50},
-   ]
+   add = lambda x, y: x + y
+   print(add(5, 3))  # 8
 
-   products.sort(key=lambda product: product["price"])
+   numbers = [1, 2, 3, 4, 5]
+   squares = list(map(lambda number: number ** 2, numbers))
+   evens = list(filter(lambda number: number % 2 == 0, numbers))
+   print(squares)  # [1, 4, 9, 16, 25]
+   print(evens)    # [2, 4]
+
+   students = [("Vishal", 23), ("Amit", 21), ("Neha", 25)]
+   by_age = sorted(students, key=lambda student: student[1])
+   print(by_age)   # [('Amit', 21), ('Vishal', 23), ('Neha', 25)]
+
+``map()`` and ``filter()`` return iterators in Python 3; wrap them in
+``list()`` when you need to materialize the results. For common transformations
+and filters, comprehensions are often easier to read:
+
+.. code-block:: python
+
+   squares = [number ** 2 for number in numbers]
+   evens = [number for number in numbers if number % 2 == 0]
+
+``sorted()`` returns a new list, while ``list.sort()`` changes the original
+list in place. Both accept a ``key`` function, often a short lambda.
 
 Object-Oriented Terms
 ^^^^^^^^^^^^^^^^^^^^^
@@ -272,52 +703,201 @@ Packages, Style, and Memory
 Modules and Packages
 --------------------
 
-A **module** is a Python file that contains reusable definitions and
-statements. A **package** organizes related modules under a dotted namespace.
-Regular packages normally contain an ``__init__.py`` file; namespace packages
-are an advanced exception and may span multiple directories without one.
+A **module** is a Python file (ending in ``.py``) containing executable code,
+function definitions, classes, and variables. A **package** is a directory that
+contains multiple modules and a special ``__init__.py`` file, organizing related
+modules into a cohesive dotted namespace.
 
-Use modules and packages to:
+Key Benefits
+~~~~~~~~~~~~
 
-- Reuse functions and classes without copying code.
-- Keep related responsibilities together.
-- Make code easier to test, review, and maintain.
-- Give larger applications clear import and ownership boundaries.
+* **Code Reusability**: Write functions, classes, or logic once and reuse them
+  across multiple programs without duplicate code.
+* **Maintainability & Clean Structure**: Break large programs into small,
+  focused files that each handle a single responsibility.
+* **Namespace Isolation**: Avoid variable and function name collisions across
+  different parts of a system.
+* **Standard Library Access**: Leverage Python's rich ecosystem of built-in
+  modules ("batteries included") immediately.
 
-Create and Import a Module
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+Using Built-in Modules
+~~~~~~~~~~~~~~~~~~~~~~
 
-Create ``calculator.py``:
+Python includes an extensive standard library. Built-in modules are available
+without installing third-party packages.
 
-.. code-block:: python
+Working with the ``math`` Module
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-   def add(left: int, right: int) -> int:
-       return left + right
-
-Import the module from another file in the same directory:
-
-.. code-block:: python
-
-   import calculator
-
-   total = calculator.add(2, 3)
-   print(total)
-
-Import a specific name when the shorter form remains clear:
+Import the entire module to access mathematical functions via dot notation, or
+import specific functions directly:
 
 .. code-block:: python
 
-   from calculator import add
+   # Import the whole module
+   import math
 
-   print(add(2, 3))
+   print(math.sqrt(25))  # Output: 5.0
+   print(math.pi)        # Output: 3.141592653589793
 
-Avoid ``from calculator import *``. Wildcard imports hide where names came
-from and can overwrite existing names.
+   # Import specific functions into the current namespace
+   from math import sqrt, pi
 
-Package Structure
-~~~~~~~~~~~~~~~~~
+   print(sqrt(36))       # Output: 6.0
+   print(pi)             # Output: 3.141592653589793
 
-A small application can group related modules like this:
+Working with the ``random`` Module
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Generate pseudo-random numbers or make selections from sequences using ``random``:
+
+.. code-block:: python
+
+   import random
+
+   # Generate a random integer between 1 and 10 (inclusive)
+   lucky_number = random.randint(1, 10)
+   print("Random number:", lucky_number)
+
+   # Randomly choose an item from a list or sequence
+   selected_item = random.choice(["A", "B", "C"])
+   print("Random choice:", selected_item)
+
+Other common standard-library modules include ``os`` (operating system interfaces),
+``sys`` (interpreter variables and paths), ``json`` (serialization), ``datetime``
+(date/time parsing), and ``pathlib`` (object-oriented filesystem paths).
+
+Importing Syntax Variations and Aliases
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Python provides several ways to import modules and individual definitions:
+
+1. **Import the Whole Module**:
+
+   .. code-block:: python
+
+      import math
+
+      result = math.sqrt(49)
+
+2. **Import Specific Definitions**:
+
+   .. code-block:: python
+
+      from math import sqrt
+
+      result = sqrt(49)
+
+3. **Using Aliases with ``as``**:
+   Rename modules or functions to prevent naming conflicts or shorten long names:
+
+   .. code-block:: python
+
+      # Module alias
+      import math as m
+
+      print(m.sqrt(64))  # Output: 8.0
+
+      # Function alias
+      from math import sqrt as calculate_square_root
+
+      print(calculate_square_root(81))  # Output: 9.0
+
+4. **Avoid Wildcard Imports**:
+
+   .. code-block:: python
+
+      # DANGEROUS: Avoid in production and large projects
+      from math import *
+
+   Wildcard imports (``from module import *``) clutter the local namespace,
+   obscure where names originate, disable static analysis, and can silently
+   overwrite existing variables or functions.
+
+Creating and Importing a Custom Module
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Any Python file can function as an importable module. The file name becomes the
+module name.
+
+Step 1: Define the Module (``mymodule.py``)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: python
+
+   # mymodule.py
+
+   def greet(name: str) -> str:
+       """Return a personalized greeting message."""
+       return f"Hello {name}!"
+
+   VERSION = "1.0.0"
+
+Step 2: Import into a Main Program (``main.py``)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Place ``main.py`` in the same directory as ``mymodule.py`` (or in a location on
+Python's ``sys.path``) and import it:
+
+.. code-block:: python
+
+   # main.py
+   import mymodule
+
+   print(mymodule.greet("Python"))  # Output: Hello Python!
+   print(mymodule.VERSION)          # Output: 1.0.0
+
+You can also import specific functions or use aliases:
+
+.. code-block:: python
+
+   from mymodule import greet as welcome
+
+   print(welcome("Anil"))  # Output: Hello Anil!
+
+Creating and Organizing Packages
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A **package** is a collection of modules stored in a folder structure.
+Directories containing an ``__init__.py`` file are treated by Python as regular
+packages.
+
+Minimal Package Structure
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+A basic package can be structured as follows:
+
+.. code-block:: text
+
+   my_package/
+   ├── __init__.py
+   └── module1.py
+
+In ``my_package/module1.py``:
+
+.. code-block:: python
+
+   def greet() -> str:
+       return "Greetings from module1 inside my_package!"
+
+Importing from the package in your application:
+
+.. code-block:: python
+
+   # Import module from package
+   from my_package import module1
+
+   print(module1.greet())
+
+   # Import with alias
+   from my_package import module1 as m1
+
+   print(m1.greet())
+
+Application Package Layout
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+As projects scale, organize features into structured subpackages:
 
 .. code-block:: text
 
@@ -332,21 +912,31 @@ A small application can group related modules like this:
    └── tests/
        └── test_services.py
 
-Use an absolute import when the full package path makes the dependency clear:
+Use absolute imports when referencing modules across an application:
 
 .. code-block:: python
 
    from shop_app.models import Product
    from shop_app.services import calculate_total
 
-Within a package, an explicit relative import can express a local relationship:
+Within a package, explicit relative imports can express internal relationships:
 
 .. code-block:: python
 
    from .models import Product
 
 Prefer one import style consistently. Application entry points intended to run
-as scripts should use absolute imports.
+as standalone scripts should always use absolute imports.
+
+The Role of ``__init__.py``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+* **Package Marker**: Informs Python that the directory should be treated as a
+  package.
+* **Initialization**: Code inside ``__init__.py`` executes automatically when the
+  package is first imported.
+* **Public API Definition**: Use the ``__all__`` list in ``__init__.py`` to
+  explicitly declare which modules, classes, or functions are exported.
 
 How Imports Work
 ~~~~~~~~~~~~~~~~
@@ -428,6 +1018,28 @@ Circular import
    function can sometimes unblock a cycle, but it should not hide a confused
    architecture.
 
+Module and Package Best Practices
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 70
+
+   * - Guideline
+     - Rationale
+   * - **One responsibility per module**
+     - Keeps files short, focused, and easy to test or debug independently.
+   * - **Group related modules into packages**
+     - Use directories with ``__init__.py`` to establish a clean hierarchical namespace as projects grow.
+   * - **Explicit imports over wildcards**
+     - Avoid ``from module import *``. Always name imports explicitly or import the module namespace.
+   * - **Use aliases intentionally**
+     - Apply ``as`` to prevent naming collisions or shorten established library namespaces.
+   * - **Never shadow standard library names**
+     - Do not name project files ``math.py``, ``random.py``, ``test.py``, or ``json.py``, which breaks built-in imports.
+   * - **Inspect with built-in tools**
+     - In the interactive REPL, use ``help(module)`` and ``dir(module)`` to explore available functions, classes, and docstrings.
+
 References
 ~~~~~~~~~~
 
@@ -440,5 +1052,7 @@ Language References
 -------------------
 
 - `Python data model <https://docs.python.org/3/reference/datamodel.html>`__
+- `Python tutorial: Data Structures <https://docs.python.org/3/tutorial/datastructures.html>`__
 - `Built-in functions <https://docs.python.org/3/library/functions.html>`__
+- `collections.Counter <https://docs.python.org/3/library/collections.html#collections.Counter>`__
 - `PEP 8 style guide <https://peps.python.org/pep-0008/>`__
