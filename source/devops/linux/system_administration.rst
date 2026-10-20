@@ -20,6 +20,8 @@ through one directory tree rooted at ``/``. Common top-level paths include:
 
    * - Path
      - Typical contents
+   * - ``/``
+     - The root directory at the top of the complete filesystem tree.
    * - ``/etc``
      - Host and service configuration.
    * - ``/home``
@@ -30,6 +32,10 @@ through one directory tree rooted at ``/``. Common top-level paths include:
      - Temporary files, often cleaned automatically.
    * - ``/usr``
      - Distribution-managed programs, libraries, and shared resources.
+   * - ``/opt``
+     - Add-on application packages.
+   * - ``/root``
+     - The root administrator's home directory; it is not the filesystem root ``/``.
    * - ``/dev``
      - Device interfaces.
    * - ``/proc`` and ``/sys``
@@ -40,6 +46,12 @@ through one directory tree rooted at ``/``. Common top-level paths include:
 The exact layout depends on the distribution and installed services. Keep
 application state in a documented application data directory instead of
 editing distribution-managed files under ``/usr``.
+
+The `Filesystem Hierarchy Standard
+<https://refspecs.linuxfoundation.org/FHS_3.0/fhs/index.html>`__
+describes common locations and their intended roles. Distributions and
+individual systems may vary, so check local documentation before relying on a
+path for application data.
 
 Inspect Disks, Mounts, and Space
 --------------------------------

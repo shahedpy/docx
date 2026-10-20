@@ -35,13 +35,21 @@ Use these commands for everyday navigation and file management:
 .. code-block:: bash
 
     pwd
-    ls
+    ls -la
     cd /path/to/directory
+    cd ..
+    cd ~
+    cd /
     mkdir project
     touch notes.txt
     cp notes.txt notes-backup.txt
     mv notes-backup.txt archive-notes.txt
     rmdir empty-directory
+
+``pwd`` prints the current directory. ``ls -la`` also shows hidden entries and
+their details. In shell paths, ``.`` means the current directory, ``..`` means
+its parent, and ``~`` expands to the current user's home directory. ``cd /``
+moves to the filesystem root; ``cd ~`` moves to the user's home directory.
 
 With the Perl-based ``rename`` utility, rename files using a regular
 expression. The util-linux command with the same name uses different syntax:
@@ -50,11 +58,13 @@ expression. The util-linux command with the same name uses different syntax:
 
     rename 's/\.txt$/\.log/' *.txt
 
-View and filter file content:
+View and filter file content. ``less`` lets you move through a file page by
+page; press ``q`` to exit it:
 
 .. code-block:: bash
 
     cat notes.txt
+    less notes.txt
     head notes.txt
     tail notes.txt
     grep "pattern" notes.txt
@@ -166,14 +176,29 @@ To remove a user's mail spool (if it exists):
 Permissions and Ownership
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Change file permissions and ownership only when you understand which user or
-service needs access.
+Linux checks file permissions for the file's **owner**, its **group**, and
+**others**. ``ls -l`` displays the file type followed by these three sets of
+permissions; for example, ``-rwxr-xr--`` means the owner can read, write, and
+execute, the group can read and execute, and others can read.
+
+The permission letters are ``r`` (read), ``w`` (write), and ``x`` (execute for
+files, or search/traverse for directories). In numeric modes, read is ``4``,
+write is ``2``, and execute is ``1``; add the values for the owner, group, and
+others in that order. For example, ``640`` gives the owner read/write access,
+the group read access, and others no access. Mode ``755`` gives the owner
+read/write/execute access and gives the group and others read/execute access.
 
 .. code-block:: bash
 
+    ls -l app.conf
     chmod 640 app.conf
+    chmod 755 deploy.sh
     chown appuser:appgroup app.conf
     chgrp appgroup shared-file.txt
+
+Set only the access needed by the file's users and services. Avoid broad modes
+such as ``777``; recursive permission changes can expose or break many files,
+so inspect the target before using ``chmod -R``.
 
 Process and System Checks
 ~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -334,3 +359,9 @@ Repeat the last command with sudo privileges:
 .. code-block:: bash
 
     sudo !!
+
+References
+----------
+
+* `GNU Coreutils manual: File permissions
+  <https://www.gnu.org/software/coreutils/manual/html_node/File-permissions.html>`__

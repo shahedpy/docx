@@ -54,8 +54,8 @@ Recommended learning path
     <authentication/index>`, and build production services using :doc:`Django
     <backend/django/index>` or :doc:`FastAPI <backend/fastapi/index>` in
     :doc:`Backend Development <backend/index>`.
-11. **DevOps and Infrastructure**: Automate environments with Linux
-    administration, Proxmox VE virtualization, web servers, cloud platforms, containers,
+11. **DevOps and Infrastructure**: Automate environments with :doc:`Linux
+    administration <devops/linux/index>` and :doc:`interview notes <devops/linux/interview_questions>`, Proxmox VE virtualization, web servers, cloud platforms, containers,
     Kubernetes, CI/CD pipelines, observability, and :doc:`VAPT <devops/vapt>` in
     :doc:`DevOps <devops/index>`.
 12. **Advanced Topics and Real-World Practice**: Extend applications with local
@@ -108,6 +108,8 @@ Reference and further reading
   10 essential best practices, versioning, pagination, rate limiting, idempotency keys, HATEOAS, and structured errors.
 - :doc:`Vulnerability Assessment and Penetration Testing <devops/vapt>`:
   scoped security assessment, Django test coverage, reporting, and retesting.
+- :doc:`Linux Interview Notes <devops/linux/interview_questions>`:
+  30 core interview questions and answers covering kernel architecture, processes, storage, networking, services, and security.
 - :doc:`Developer tools <tools/index>` and :doc:`curated resources <resources/index>`:
   vetted tools, learning portals, utilities, and public datasets.
 
