@@ -79,7 +79,9 @@ Browse by goal
    * :doc:`Build modern browser interfaces <frontend/index>`
      HTML, modern CSS, JavaScript, Web APIs, UX principles, React, and Angular.
    * :doc:`Model relational data and manage databases <sql/index>`
-     Relational design, SQL queries, transactions, PostgreSQL operations, and PostGIS.
+     Relational design, normalization, constraints, indexes, CTEs, views, stored procedures, transactions, interview query patterns, PostgreSQL operations, and PostGIS.
+   * :doc:`Architect modern data analytics stacks <data_analytics/index>`
+     Data sources, Kafka/Airbyte ingestion, cloud warehouses, dbt/Spark modeling, BI, and Airflow orchestration.
    * :doc:`Architect distributed systems <system_analysis_and_design/index>`
      Requirements analysis, SRS, system modeling, microservices, event systems, and caching.
    * :doc:`Develop secure backend services <backend/index>`

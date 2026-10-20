@@ -42,6 +42,7 @@ network scope, then builds toward protocols, addressing, and web requests.
 
    sql/index
    postgres/index
+   data_analytics/index
 
 .. toctree::
    :caption: System Analysis and Design

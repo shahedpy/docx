@@ -1,0 +1,786 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1020" width="1200" height="1020" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">The Modern Data Analytics Stack Architecture</title>
+  <desc id="desc">Complete architectural pipeline of the modern data analytics stack across eight layers: Data Sources, Ingestion, Storage and Warehousing, Processing and Transformation, Analysis and Modeling, Visualization and BI, Deployment and Sharing, and Orchestration and Governance.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-card: #141E33;
+        --diagram-surface-chip: #1E2A44;
+        --diagram-surface-chip-hover: #263554;
+        --diagram-surface-header: #1E293B;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #1E293B;
+        --diagram-border-chip: #334460;
+        --diagram-accent: #38BDF8;
+        --diagram-accent-bg: rgba(56, 189, 248, 0.12);
+        
+        /* Layer Accent Colors */
+        --c-sources: #F59E0B;
+        --c-sources-bg: rgba(245, 158, 11, 0.12);
+        --c-sources-border: rgba(245, 158, 11, 0.35);
+
+        --c-ingest: #06B6D4;
+        --c-ingest-bg: rgba(6, 182, 212, 0.12);
+        --c-ingest-border: rgba(6, 182, 212, 0.35);
+
+        --c-storage: #3B82F6;
+        --c-storage-bg: rgba(59, 130, 246, 0.12);
+        --c-storage-border: rgba(59, 130, 246, 0.35);
+
+        --c-process: #EC4899;
+        --c-process-bg: rgba(236, 72, 153, 0.12);
+        --c-process-border: rgba(236, 72, 153, 0.35);
+
+        --c-analysis: #8B5CF6;
+        --c-analysis-bg: rgba(139, 92, 246, 0.12);
+        --c-analysis-border: rgba(139, 92, 246, 0.35);
+
+        --c-viz: #10B981;
+        --c-viz-bg: rgba(16, 185, 129, 0.12);
+        --c-viz-border: rgba(16, 185, 129, 0.35);
+
+        --c-deploy: #F43F5E;
+        --c-deploy-bg: rgba(244, 63, 94, 0.12);
+        --c-deploy-border: rgba(244, 63, 94, 0.35);
+
+        --c-gov: #14B8A6;
+        --c-gov-bg: rgba(20, 184, 166, 0.12);
+        --c-gov-border: rgba(20, 184, 166, 0.35);
+
+        --diagram-shadow: rgba(0, 0, 0, 0.4);
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --diagram-bg: #F8FAFC;
+          --diagram-surface: #FFFFFF;
+          --diagram-surface-card: #F1F5F9;
+          --diagram-surface-chip: #FFFFFF;
+          --diagram-surface-chip-hover: #F8FAFC;
+          --diagram-surface-header: #E2E8F0;
+          --diagram-title: #0F172A;
+          --diagram-text: #1E293B;
+          --diagram-text-muted: #64748B;
+          --diagram-border: #CBD5E1;
+          --diagram-border-subtle: #E2E8F0;
+          --diagram-border-chip: #CBD5E1;
+          --diagram-accent: #0284C7;
+          --diagram-accent-bg: rgba(2, 132, 199, 0.1);
+
+          --c-sources: #D97706;
+          --c-sources-bg: #FEF3C7;
+          --c-sources-border: #FCD34D;
+
+          --c-ingest: #0891B2;
+          --c-ingest-bg: #CFFAFE;
+          --c-ingest-border: #A5F3FC;
+
+          --c-storage: #2563EB;
+          --c-storage-bg: #DBEAFE;
+          --c-storage-border: #BFDBFE;
+
+          --c-process: #DB2777;
+          --c-process-bg: #FCE7F3;
+          --c-process-border: #FBCFE8;
+
+          --c-analysis: #7C3AED;
+          --c-analysis-bg: #EDE9FE;
+          --c-analysis-border: #DDD6FE;
+
+          --c-viz: #059669;
+          --c-viz-bg: #D1FAE5;
+          --c-viz-border: #A7F3D0;
+
+          --c-deploy: #E11D48;
+          --c-deploy-bg: #FFE4E6;
+          --c-deploy-border: #FECDD3;
+
+          --c-gov: #0D9488;
+          --c-gov-bg: #CCFBF1;
+          --c-gov-border: #99F6E4;
+
+          --diagram-shadow: rgba(15, 23, 42, 0.06);
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-card: #141E33;
+        --diagram-surface-chip: #1E2A44;
+        --diagram-surface-chip-hover: #263554;
+        --diagram-surface-header: #1E293B;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #1E293B;
+        --diagram-border-chip: #334460;
+        --diagram-accent: #38BDF8;
+        --diagram-accent-bg: rgba(56, 189, 248, 0.12);
+
+        --c-sources: #F59E0B;
+        --c-sources-bg: rgba(245, 158, 11, 0.12);
+        --c-sources-border: rgba(245, 158, 11, 0.35);
+
+        --c-ingest: #06B6D4;
+        --c-ingest-bg: rgba(6, 182, 212, 0.12);
+        --c-ingest-border: rgba(6, 182, 212, 0.35);
+
+        --c-storage: #3B82F6;
+        --c-storage-bg: rgba(59, 130, 246, 0.12);
+        --c-storage-border: rgba(59, 130, 246, 0.35);
+
+        --c-process: #EC4899;
+        --c-process-bg: rgba(236, 72, 153, 0.12);
+        --c-process-border: rgba(236, 72, 153, 0.35);
+
+        --c-analysis: #8B5CF6;
+        --c-analysis-bg: rgba(139, 92, 246, 0.12);
+        --c-analysis-border: rgba(139, 92, 246, 0.35);
+
+        --c-viz: #10B981;
+        --c-viz-bg: rgba(16, 185, 129, 0.12);
+        --c-viz-border: rgba(16, 185, 129, 0.35);
+
+        --c-deploy: #F43F5E;
+        --c-deploy-bg: rgba(244, 63, 94, 0.12);
+        --c-deploy-border: rgba(244, 63, 94, 0.35);
+
+        --c-gov: #14B8A6;
+        --c-gov-bg: rgba(20, 184, 166, 0.12);
+        --c-gov-border: rgba(20, 184, 166, 0.35);
+
+        --diagram-shadow: rgba(0, 0, 0, 0.4);
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-card: #F1F5F9;
+        --diagram-surface-chip: #FFFFFF;
+        --diagram-surface-chip-hover: #F8FAFC;
+        --diagram-surface-header: #E2E8F0;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-border-chip: #CBD5E1;
+        --diagram-accent: #0284C7;
+        --diagram-accent-bg: rgba(2, 132, 199, 0.1);
+
+        --c-sources: #D97706;
+        --c-sources-bg: #FEF3C7;
+        --c-sources-border: #FCD34D;
+
+        --c-ingest: #0891B2;
+        --c-ingest-bg: #CFFAFE;
+        --c-ingest-border: #A5F3FC;
+
+        --c-storage: #2563EB;
+        --c-storage-bg: #DBEAFE;
+        --c-storage-border: #BFDBFE;
+
+        --c-process: #DB2777;
+        --c-process-bg: #FCE7F3;
+        --c-process-border: #FBCFE8;
+
+        --c-analysis: #7C3AED;
+        --c-analysis-bg: #EDE9FE;
+        --c-analysis-border: #DDD6FE;
+
+        --c-viz: #059669;
+        --c-viz-bg: #D1FAE5;
+        --c-viz-border: #A7F3D0;
+
+        --c-deploy: #E11D48;
+        --c-deploy-bg: #FFE4E6;
+        --c-deploy-border: #FECDD3;
+
+        --c-gov: #0D9488;
+        --c-gov-bg: #CCFBF1;
+        --c-gov-border: #99F6E4;
+
+        --diagram-shadow: rgba(15, 23, 42, 0.06);
+      }
+    </style>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="var(--diagram-shadow)"/>
+    </filter>
+    <marker id="arrow-flow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--diagram-accent)"/>
+    </marker>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="1200" height="1020" rx="16" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
+
+  <!-- ============================================== -->
+  <!-- HEADER SECTION                                 -->
+  <!-- ============================================== -->
+  <g id="header-group">
+    <rect x="40" y="24" width="1120" height="84" rx="12" fill="var(--diagram-surface)" filter="url(#shadow)"/>
+    <rect x="40" y="24" width="1120" height="84" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    
+    <text x="64" y="52" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent)" letter-spacing="1.5">DATA ENGINEERING &amp; ANALYTICS LIFECYCLE</text>
+    <text x="64" y="80" font-family="Inter,system-ui,sans-serif" font-size="22" font-weight="800" fill="var(--diagram-title)">The Modern Data Analytics Stack Explained</text>
+    <text x="64" y="98" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted)">End-to-end architecture: from raw transactional origins through ingestion, lakehouse storage, distributed transformations, BI, and governance.</text>
+    
+    <g transform="translate(940, 42)">
+      <rect x="0" y="0" width="196" height="48" rx="8" fill="var(--diagram-accent-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="98" y="22" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">PIPELINE CONTINUUM</text>
+      <text x="98" y="38" font-family="Inter,system-ui,sans-serif" font-size="9.5" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">8 Architectural Stages</text>
+    </g>
+  </g>
+
+  <!-- ============================================== -->
+  <!-- LAYER 1: DATA SOURCES                          -->
+  <!-- ============================================== -->
+  <g id="layer-sources" transform="translate(40, 122)">
+    <!-- Stage Card Background -->
+    <rect x="0" y="0" width="1120" height="92" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)"/>
+    
+    <!-- Stage Header Pill (Left) -->
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 220 V 92 H 10 A 10 10 0 0 1 0 82 Z" fill="var(--c-sources-bg)"/>
+    <line x1="220" y1="0" x2="220" y2="92" stroke="var(--c-sources-border)" stroke-width="1.5"/>
+    <rect x="18" y="14" width="70" height="18" rx="4" fill="var(--c-sources)" opacity="0.18"/>
+    <text x="53" y="27" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="800" fill="var(--c-sources)" text-anchor="middle">STAGE 01</text>
+    <text x="18" y="52" font-family="Inter,system-ui,sans-serif" font-size="15" font-weight="800" fill="var(--diagram-title)">Data Sources</text>
+    <text x="18" y="70" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text-muted)">Raw telemetry &amp; OLTP</text>
+
+    <!-- Connector Arrow -->
+    <line x1="226" y1="46" x2="244" y2="46" stroke="var(--c-sources)" stroke-width="2" marker-end="url(#arrow-flow)"/>
+
+    <!-- 5 Tool Chips -->
+    <!-- Tool 1: SQL Databases -->
+    <g transform="translate(252, 12)">
+      <rect width="162" height="68" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <circle cx="28" cy="34" r="15" fill="var(--c-sources-bg)"/>
+      <path d="M 21 27 C 21 25, 35 25, 35 27 V 39 C 35 41, 21 41, 21 39 Z M 21 31 C 21 33, 35 33, 35 31 M 21 35 C 21 37, 35 37, 35 35" fill="none" stroke="var(--c-sources)" stroke-width="1.5"/>
+      <text x="50" y="30" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">SQL Databases</text>
+      <text x="50" y="47" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">Postgres, MySQL, RDBMS</text>
+    </g>
+
+    <!-- Tool 2: CSV/Excel Files -->
+    <g transform="translate(424, 12)">
+      <rect width="162" height="68" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <circle cx="28" cy="34" r="15" fill="var(--c-sources-bg)"/>
+      <rect x="22" y="26" width="12" height="16" rx="2" fill="none" stroke="var(--c-sources)" stroke-width="1.5"/>
+      <line x1="25" y1="30" x2="31" y2="30" stroke="var(--c-sources)" stroke-width="1"/>
+      <line x1="25" y1="34" x2="31" y2="34" stroke="var(--c-sources)" stroke-width="1"/>
+      <line x1="25" y1="38" x2="29" y2="38" stroke="var(--c-sources)" stroke-width="1"/>
+      <text x="50" y="30" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">CSV / Excel Files</text>
+      <text x="50" y="47" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">Flat dumps, spreadsheets</text>
+    </g>
+
+    <!-- Tool 3: APIs -->
+    <g transform="translate(596, 12)">
+      <rect width="162" height="68" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <circle cx="28" cy="34" r="15" fill="var(--c-sources-bg)"/>
+      <path d="M 21 34 L 26 27 L 30 34 L 35 27" fill="none" stroke="var(--c-sources)" stroke-width="1.5" stroke-linecap="round"/>
+      <text x="50" y="30" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">APIs</text>
+      <text x="50" y="47" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">REST, GraphQL, Webhooks</text>
+    </g>
+
+    <!-- Tool 4: IoT Devices -->
+    <g transform="translate(768, 12)">
+      <rect width="162" height="68" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <circle cx="28" cy="34" r="15" fill="var(--c-sources-bg)"/>
+      <circle cx="28" cy="34" r="4" fill="var(--c-sources)"/>
+      <path d="M 23 29 A 7 7 0 0 1 33 29 M 20 25 A 11 11 0 0 1 36 25" fill="none" stroke="var(--c-sources)" stroke-width="1.5" stroke-linecap="round"/>
+      <text x="50" y="30" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">IoT Devices</text>
+      <text x="50" y="47" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">Sensors, MQTT events</text>
+    </g>
+
+    <!-- Tool 5: Web & Apps -->
+    <g transform="translate(940, 12)">
+      <rect width="162" height="68" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <circle cx="28" cy="34" r="15" fill="var(--c-sources-bg)"/>
+      <circle cx="28" cy="34" r="7" fill="none" stroke="var(--c-sources)" stroke-width="1.5"/>
+      <ellipse cx="28" cy="34" rx="3.5" ry="7" fill="none" stroke="var(--c-sources)" stroke-width="1"/>
+      <line x1="21" y1="34" x2="35" y2="34" stroke="var(--c-sources)" stroke-width="1"/>
+      <text x="50" y="30" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Web &amp; Apps</text>
+      <text x="50" y="47" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">Clickstreams, user logs</text>
+    </g>
+
+    <!-- Keep Card Border in Front -->
+    <rect x="0" y="0" width="1120" height="92" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- ============================================== -->
+  <!-- LAYER 2: DATA INGESTION                        -->
+  <!-- ============================================== -->
+  <g id="layer-ingestion" transform="translate(40, 226)">
+    <rect x="0" y="0" width="1120" height="92" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)"/>
+    
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 220 V 92 H 10 A 10 10 0 0 1 0 82 Z" fill="var(--c-ingest-bg)"/>
+    <line x1="220" y1="0" x2="220" y2="92" stroke="var(--c-ingest-border)" stroke-width="1.5"/>
+    <rect x="18" y="14" width="70" height="18" rx="4" fill="var(--c-ingest)" opacity="0.18"/>
+    <text x="53" y="27" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="800" fill="var(--c-ingest)" text-anchor="middle">STAGE 02</text>
+    <text x="18" y="52" font-family="Inter,system-ui,sans-serif" font-size="15" font-weight="800" fill="var(--diagram-title)">Data Ingestion</text>
+    <text x="18" y="70" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text-muted)">Batch, streams &amp; CDC</text>
+
+    <line x1="226" y1="46" x2="244" y2="46" stroke="var(--c-ingest)" stroke-width="2" marker-end="url(#arrow-flow)"/>
+
+    <!-- Tool 1: Apache NiFi -->
+    <g transform="translate(252, 12)">
+      <rect width="162" height="68" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <circle cx="28" cy="34" r="15" fill="var(--c-ingest-bg)"/>
+      <path d="M 28 24 C 24 29, 23 34, 28 39 C 33 34, 32 29, 28 24 Z" fill="none" stroke="var(--c-ingest)" stroke-width="1.5"/>
+      <text x="50" y="30" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Apache NiFi</text>
+      <text x="50" y="47" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">Visual flow automation</text>
+    </g>
+
+    <!-- Tool 2: Apache Kafka -->
+    <g transform="translate(424, 12)">
+      <rect width="162" height="68" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <circle cx="28" cy="34" r="15" fill="var(--c-ingest-bg)"/>
+      <circle cx="23" cy="34" r="3" fill="var(--c-ingest)"/>
+      <circle cx="33" cy="28" r="3" fill="var(--c-ingest)"/>
+      <circle cx="33" cy="40" r="3" fill="var(--c-ingest)"/>
+      <line x1="23" y1="34" x2="33" y2="28" stroke="var(--c-ingest)" stroke-width="1.5"/>
+      <line x1="23" y1="34" x2="33" y2="40" stroke="var(--c-ingest)" stroke-width="1.5"/>
+      <text x="50" y="30" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Apache Kafka</text>
+      <text x="50" y="47" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">Distributed event broker</text>
+    </g>
+
+    <!-- Tool 3: Airbyte -->
+    <g transform="translate(596, 12)">
+      <rect width="162" height="68" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <circle cx="28" cy="34" r="15" fill="var(--c-ingest-bg)"/>
+      <path d="M 23 39 L 28 26 L 33 39 Z" fill="none" stroke="var(--c-ingest)" stroke-width="1.5"/>
+      <text x="50" y="30" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Airbyte</text>
+      <text x="50" y="47" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">Open-source ELT sync</text>
+    </g>
+
+    <!-- Tool 4: Fivetran -->
+    <g transform="translate(768, 12)">
+      <rect width="162" height="68" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <circle cx="28" cy="34" r="15" fill="var(--c-ingest-bg)"/>
+      <path d="M 23 27 H 33 V 31 H 27 V 34 H 31 V 38 H 27 V 42 H 23 Z" fill="var(--c-ingest)"/>
+      <text x="50" y="30" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Fivetran</text>
+      <text x="50" y="47" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">Automated SaaS pipes</text>
+    </g>
+
+    <!-- Tool 5: Stitch -->
+    <g transform="translate(940, 12)">
+      <rect width="162" height="68" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <circle cx="28" cy="34" r="15" fill="var(--c-ingest-bg)"/>
+      <rect x="23" y="27" width="10" height="14" rx="2" fill="none" stroke="var(--c-ingest)" stroke-width="1.5"/>
+      <line x1="28" y1="27" x2="28" y2="41" stroke="var(--c-ingest)" stroke-width="1.5" stroke-dasharray="2 2"/>
+      <text x="50" y="30" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Stitch</text>
+      <text x="50" y="47" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">Singer-tap cloud ETL</text>
+    </g>
+
+    <rect x="0" y="0" width="1120" height="92" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- ============================================== -->
+  <!-- LAYER 3: DATA STORAGE & WAREHOUSING            -->
+  <!-- ============================================== -->
+  <g id="layer-storage" transform="translate(40, 330)">
+    <rect x="0" y="0" width="1120" height="92" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)"/>
+    
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 220 V 92 H 10 A 10 10 0 0 1 0 82 Z" fill="var(--c-storage-bg)"/>
+    <line x1="220" y1="0" x2="220" y2="92" stroke="var(--c-storage-border)" stroke-width="1.5"/>
+    <rect x="18" y="14" width="70" height="18" rx="4" fill="var(--c-storage)" opacity="0.18"/>
+    <text x="53" y="27" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="800" fill="var(--c-storage)" text-anchor="middle">STAGE 03</text>
+    <text x="18" y="52" font-family="Inter,system-ui,sans-serif" font-size="15" font-weight="800" fill="var(--diagram-title)">Storage &amp; Warehouse</text>
+    <text x="18" y="70" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text-muted)">Lakes, warehouses, MPP</text>
+
+    <line x1="226" y1="46" x2="244" y2="46" stroke="var(--c-storage)" stroke-width="2" marker-end="url(#arrow-flow)"/>
+
+    <!-- Tool 1: Amazon S3 -->
+    <g transform="translate(252, 12)">
+      <rect width="162" height="68" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <circle cx="28" cy="34" r="15" fill="var(--c-storage-bg)"/>
+      <path d="M 23 29 L 33 29 L 31 39 L 25 39 Z" fill="none" stroke="var(--c-storage)" stroke-width="1.5"/>
+      <text x="50" y="30" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Amazon S3</text>
+      <text x="50" y="47" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">Scalable Object Lake</text>
+    </g>
+
+    <!-- Tool 2: Google Cloud Storage -->
+    <g transform="translate(424, 12)">
+      <rect width="162" height="68" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <circle cx="28" cy="34" r="15" fill="var(--c-storage-bg)"/>
+      <rect x="23" y="28" width="10" height="4" rx="1" fill="var(--c-storage)"/>
+      <rect x="23" y="34" width="10" height="4" rx="1" fill="var(--c-storage)"/>
+      <text x="50" y="30" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Google Cloud Storage</text>
+      <text x="50" y="47" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">GCS Multi-region Lake</text>
+    </g>
+
+    <!-- Tool 3: Snowflake -->
+    <g transform="translate(596, 12)">
+      <rect width="162" height="68" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <circle cx="28" cy="34" r="15" fill="var(--c-storage-bg)"/>
+      <line x1="28" y1="26" x2="28" y2="42" stroke="var(--c-storage)" stroke-width="1.5"/>
+      <line x1="21" y1="30" x2="35" y2="38" stroke="var(--c-storage)" stroke-width="1.5"/>
+      <line x1="21" y1="38" x2="35" y2="30" stroke="var(--c-storage)" stroke-width="1.5"/>
+      <text x="50" y="30" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Snowflake</text>
+      <text x="50" y="47" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">Decoupled compute DW</text>
+    </g>
+
+    <!-- Tool 4: BigQuery -->
+    <g transform="translate(768, 12)">
+      <rect width="162" height="68" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <circle cx="28" cy="34" r="15" fill="var(--c-storage-bg)"/>
+      <circle cx="27" cy="33" r="5" fill="none" stroke="var(--c-storage)" stroke-width="1.5"/>
+      <line x1="31" y1="37" x2="35" y2="41" stroke="var(--c-storage)" stroke-width="2" stroke-linecap="round"/>
+      <text x="50" y="30" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">BigQuery</text>
+      <text x="50" y="47" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">Serverless SQL engine</text>
+    </g>
+
+    <!-- Tool 5: Azure Synapse -->
+    <g transform="translate(940, 12)">
+      <rect width="162" height="68" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <circle cx="28" cy="34" r="15" fill="var(--c-storage-bg)"/>
+      <path d="M 23 38 L 28 27 L 33 34 L 30 38 Z" fill="none" stroke="var(--c-storage)" stroke-width="1.5"/>
+      <text x="50" y="30" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Azure Synapse</text>
+      <text x="50" y="47" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">Enterprise analytics DW</text>
+    </g>
+
+    <rect x="0" y="0" width="1120" height="92" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- ============================================== -->
+  <!-- LAYER 4: PROCESSING & TRANSFORMATION           -->
+  <!-- ============================================== -->
+  <g id="layer-process" transform="translate(40, 434)">
+    <rect x="0" y="0" width="1120" height="92" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)"/>
+    
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 220 V 92 H 10 A 10 10 0 0 1 0 82 Z" fill="var(--c-process-bg)"/>
+    <line x1="220" y1="0" x2="220" y2="92" stroke="var(--c-process-border)" stroke-width="1.5"/>
+    <rect x="18" y="14" width="70" height="18" rx="4" fill="var(--c-process)" opacity="0.18"/>
+    <text x="53" y="27" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="800" fill="var(--c-process)" text-anchor="middle">STAGE 04</text>
+    <text x="18" y="52" font-family="Inter,system-ui,sans-serif" font-size="15" font-weight="800" fill="var(--diagram-title)">Processing &amp; Transform</text>
+    <text x="18" y="70" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text-muted)">Medallion bronze/silver/gold</text>
+
+    <line x1="226" y1="46" x2="244" y2="46" stroke="var(--c-process)" stroke-width="2" marker-end="url(#arrow-flow)"/>
+
+    <!-- Tool 1: Apache Spark -->
+    <g transform="translate(252, 12)">
+      <rect width="162" height="68" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <circle cx="28" cy="34" r="15" fill="var(--c-process-bg)"/>
+      <path d="M 28 25 C 25 30, 24 33, 28 41 C 32 35, 30 28, 28 25 Z" fill="var(--c-process)"/>
+      <text x="50" y="30" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Apache Spark</text>
+      <text x="50" y="47" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">Distributed in-memory compute</text>
+    </g>
+
+    <!-- Tool 2: dbt -->
+    <g transform="translate(424, 12)">
+      <rect width="162" height="68" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <circle cx="28" cy="34" r="15" fill="var(--c-process-bg)"/>
+      <path d="M 23 29 L 28 25 L 33 29 L 28 33 Z M 23 35 L 28 31 L 33 35 L 28 39 Z" fill="none" stroke="var(--c-process)" stroke-width="1.5"/>
+      <text x="50" y="30" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">dbt</text>
+      <text x="50" y="47" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">SQL transformation &amp; CI/CD</text>
+    </g>
+
+    <!-- Tool 3: Databricks -->
+    <g transform="translate(596, 12)">
+      <rect width="162" height="68" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <circle cx="28" cy="34" r="15" fill="var(--c-process-bg)"/>
+      <path d="M 23 30 L 28 27 L 33 30 L 28 33 Z M 23 36 L 28 33 L 33 36 L 28 39 Z" fill="none" stroke="var(--c-process)" stroke-width="1.5"/>
+      <text x="50" y="30" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Databricks</text>
+      <text x="50" y="47" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">Unified Lakehouse suite</text>
+    </g>
+
+    <!-- Tool 4: Apache Beam -->
+    <g transform="translate(768, 12)">
+      <rect width="162" height="68" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <circle cx="28" cy="34" r="15" fill="var(--c-process-bg)"/>
+      <path d="M 23 27 H 28 C 31 27, 33 29, 33 31 C 33 33, 31 34, 28 34 H 23 Z M 23 34 H 29 C 32 34, 34 36, 34 38 C 34 41, 32 41, 29 41 H 23 Z" fill="none" stroke="var(--c-process)" stroke-width="1.5"/>
+      <text x="50" y="30" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Apache Beam</text>
+      <text x="50" y="47" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">Unified batch &amp; stream</text>
+    </g>
+
+    <!-- Tool 5: Pandas -->
+    <g transform="translate(940, 12)">
+      <rect width="162" height="68" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <circle cx="28" cy="34" r="15" fill="var(--c-process-bg)"/>
+      <rect x="23" y="27" width="3" height="14" fill="var(--c-process)"/>
+      <rect x="28" y="31" width="3" height="10" fill="var(--c-process)"/>
+      <rect x="33" y="29" width="3" height="12" fill="var(--c-process)"/>
+      <text x="50" y="30" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Pandas</text>
+      <text x="50" y="47" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">Python in-memory frames</text>
+    </g>
+
+    <rect x="0" y="0" width="1120" height="92" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- ============================================== -->
+  <!-- LAYER 5: DATA ANALYSIS & MODELING              -->
+  <!-- ============================================== -->
+  <g id="layer-analysis" transform="translate(40, 538)">
+    <rect x="0" y="0" width="1120" height="92" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)"/>
+    
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 220 V 92 H 10 A 10 10 0 0 1 0 82 Z" fill="var(--c-analysis-bg)"/>
+    <line x1="220" y1="0" x2="220" y2="92" stroke="var(--c-analysis-border)" stroke-width="1.5"/>
+    <rect x="18" y="14" width="70" height="18" rx="4" fill="var(--c-analysis)" opacity="0.18"/>
+    <text x="53" y="27" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="800" fill="var(--c-analysis)" text-anchor="middle">STAGE 05</text>
+    <text x="18" y="52" font-family="Inter,system-ui,sans-serif" font-size="15" font-weight="800" fill="var(--diagram-title)">Analysis &amp; Modeling</text>
+    <text x="18" y="70" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text-muted)">EDA, statistics &amp; ML</text>
+
+    <line x1="226" y1="46" x2="244" y2="46" stroke="var(--c-analysis)" stroke-width="2" marker-end="url(#arrow-flow)"/>
+
+    <!-- Tool 1: Python -->
+    <g transform="translate(252, 12)">
+      <rect width="162" height="68" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <circle cx="28" cy="34" r="15" fill="var(--c-analysis-bg)"/>
+      <path d="M 24 28 C 24 26, 27 26, 29 26 H 31 V 31 H 26 C 24 31, 24 33, 24 33 Z M 32 40 C 32 42, 29 42, 27 42 H 25 V 37 H 30 C 32 37, 32 35, 32 35 Z" fill="none" stroke="var(--c-analysis)" stroke-width="1.5"/>
+      <text x="50" y="30" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Python</text>
+      <text x="50" y="47" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">Primary analytics language</text>
+    </g>
+
+    <!-- Tool 2: R -->
+    <g transform="translate(424, 12)">
+      <rect width="162" height="68" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <circle cx="28" cy="34" r="15" fill="var(--c-analysis-bg)"/>
+      <text x="28" y="40" font-family="Inter,system-ui,sans-serif" font-size="16" font-weight="900" fill="var(--c-analysis)" text-anchor="middle">R</text>
+      <text x="50" y="30" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">R Language</text>
+      <text x="50" y="47" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">Statistical computing</text>
+    </g>
+
+    <!-- Tool 3: Jupyter Notebook -->
+    <g transform="translate(596, 12)">
+      <rect width="162" height="68" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <circle cx="28" cy="34" r="15" fill="var(--c-analysis-bg)"/>
+      <circle cx="24" cy="30" r="3" fill="var(--c-analysis)"/>
+      <circle cx="32" cy="38" r="3" fill="var(--c-analysis)"/>
+      <ellipse cx="28" cy="34" rx="10" ry="4" fill="none" stroke="var(--c-analysis)" stroke-width="1.5"/>
+      <text x="50" y="30" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Jupyter Notebook</text>
+      <text x="50" y="47" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">Interactive exploratory code</text>
+    </g>
+
+    <!-- Tool 4: scikit-learn -->
+    <g transform="translate(768, 12)">
+      <rect width="162" height="68" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <circle cx="28" cy="34" r="15" fill="var(--c-analysis-bg)"/>
+      <circle cx="28" cy="34" r="7" fill="none" stroke="var(--c-analysis)" stroke-width="1.5" stroke-dasharray="3 2"/>
+      <circle cx="28" cy="34" r="3" fill="var(--c-analysis)"/>
+      <text x="50" y="30" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">scikit-learn</text>
+      <text x="50" y="47" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">Predictive ML models</text>
+    </g>
+
+    <!-- Tool 5: Statsmodels -->
+    <g transform="translate(940, 12)">
+      <rect width="162" height="68" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <circle cx="28" cy="34" r="15" fill="var(--c-analysis-bg)"/>
+      <path d="M 22 39 L 26 31 L 30 35 L 34 27" fill="none" stroke="var(--c-analysis)" stroke-width="1.5" stroke-linecap="round"/>
+      <text x="50" y="30" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Statsmodels</text>
+      <text x="50" y="47" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">Econometrics &amp; inference</text>
+    </g>
+
+    <rect x="0" y="0" width="1120" height="92" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- ============================================== -->
+  <!-- LAYER 6: DATA VISUALIZATION & BI               -->
+  <!-- ============================================== -->
+  <g id="layer-viz" transform="translate(40, 642)">
+    <rect x="0" y="0" width="1120" height="92" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)"/>
+    
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 220 V 92 H 10 A 10 10 0 0 1 0 82 Z" fill="var(--c-viz-bg)"/>
+    <line x1="220" y1="0" x2="220" y2="92" stroke="var(--c-viz-border)" stroke-width="1.5"/>
+    <rect x="18" y="14" width="70" height="18" rx="4" fill="var(--c-viz)" opacity="0.18"/>
+    <text x="53" y="27" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="800" fill="var(--c-viz)" text-anchor="middle">STAGE 06</text>
+    <text x="18" y="52" font-family="Inter,system-ui,sans-serif" font-size="15" font-weight="800" fill="var(--diagram-title)">Visualization &amp; BI</text>
+    <text x="18" y="70" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text-muted)">Dashboards &amp; metric layers</text>
+
+    <line x1="226" y1="46" x2="244" y2="46" stroke="var(--c-viz)" stroke-width="2" marker-end="url(#arrow-flow)"/>
+
+    <!-- Tool 1: Tableau -->
+    <g transform="translate(252, 12)">
+      <rect width="162" height="68" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <circle cx="28" cy="34" r="15" fill="var(--c-viz-bg)"/>
+      <path d="M 28 26 V 42 M 20 34 H 36 M 24 29 V 39 M 23 31 H 33" stroke="var(--c-viz)" stroke-width="1.5" stroke-linecap="round"/>
+      <text x="50" y="30" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Tableau</text>
+      <text x="50" y="47" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">Enterprise visual analytics</text>
+    </g>
+
+    <!-- Tool 2: Power BI -->
+    <g transform="translate(424, 12)">
+      <rect width="162" height="68" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <circle cx="28" cy="34" r="15" fill="var(--c-viz-bg)"/>
+      <rect x="22" y="32" width="3" height="8" rx="1" fill="var(--c-viz)"/>
+      <rect x="26" y="28" width="3" height="12" rx="1" fill="var(--c-viz)"/>
+      <rect x="30" y="25" width="3" height="15" rx="1" fill="var(--c-viz)"/>
+      <text x="50" y="30" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Power BI</text>
+      <text x="50" y="47" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">Microsoft analytics suite</text>
+    </g>
+
+    <!-- Tool 3: Looker Studio -->
+    <g transform="translate(596, 12)">
+      <rect width="162" height="68" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <circle cx="28" cy="34" r="15" fill="var(--c-viz-bg)"/>
+      <circle cx="28" cy="30" r="4" fill="none" stroke="var(--c-viz)" stroke-width="1.5"/>
+      <path d="M 28 34 V 40 M 24 37 H 32" stroke="var(--c-viz)" stroke-width="1.5"/>
+      <text x="50" y="30" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Looker Studio</text>
+      <text x="50" y="47" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">Cloud native reports</text>
+    </g>
+
+    <!-- Tool 4: Apache Superset -->
+    <g transform="translate(768, 12)">
+      <rect width="162" height="68" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <circle cx="28" cy="34" r="15" fill="var(--c-viz-bg)"/>
+      <circle cx="25" cy="34" r="4" fill="none" stroke="var(--c-viz)" stroke-width="1.5"/>
+      <circle cx="31" cy="34" r="4" fill="none" stroke="var(--c-viz)" stroke-width="1.5"/>
+      <text x="50" y="30" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Apache Superset</text>
+      <text x="50" y="47" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">Open-source data explore</text>
+    </g>
+
+    <!-- Tool 5: Microsoft Excel -->
+    <g transform="translate(940, 12)">
+      <rect width="162" height="68" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <circle cx="28" cy="34" r="15" fill="var(--c-viz-bg)"/>
+      <rect x="23" y="27" width="11" height="14" rx="2" fill="none" stroke="var(--c-viz)" stroke-width="1.5"/>
+      <path d="M 26 31 L 31 37 M 31 31 L 26 37" stroke="var(--c-viz)" stroke-width="1.5"/>
+      <text x="50" y="30" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Microsoft Excel</text>
+      <text x="50" y="47" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">Universal pivot tables</text>
+    </g>
+
+    <rect x="0" y="0" width="1120" height="92" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- ============================================== -->
+  <!-- LAYER 7: DEPLOYMENT & SHARING                  -->
+  <!-- ============================================== -->
+  <g id="layer-deploy" transform="translate(40, 746)">
+    <rect x="0" y="0" width="1120" height="92" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)"/>
+    
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 220 V 92 H 10 A 10 10 0 0 1 0 82 Z" fill="var(--c-deploy-bg)"/>
+    <line x1="220" y1="0" x2="220" y2="92" stroke="var(--c-deploy-border)" stroke-width="1.5"/>
+    <rect x="18" y="14" width="70" height="18" rx="4" fill="var(--c-deploy)" opacity="0.18"/>
+    <text x="53" y="27" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="800" fill="var(--c-deploy)" text-anchor="middle">STAGE 07</text>
+    <text x="18" y="52" font-family="Inter,system-ui,sans-serif" font-size="15" font-weight="800" fill="var(--diagram-title)">Deployment &amp; Sharing</text>
+    <text x="18" y="70" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text-muted)">Data products &amp; APIs</text>
+
+    <line x1="226" y1="46" x2="244" y2="46" stroke="var(--c-deploy)" stroke-width="2" marker-end="url(#arrow-flow)"/>
+
+    <!-- Tool 1: Streamlit -->
+    <g transform="translate(252, 12)">
+      <rect width="162" height="68" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <circle cx="28" cy="34" r="15" fill="var(--c-deploy-bg)"/>
+      <path d="M 23 39 L 28 27 L 33 39 Z" fill="var(--c-deploy)"/>
+      <text x="50" y="30" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Streamlit</text>
+      <text x="50" y="47" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">Rapid Python web UI</text>
+    </g>
+
+    <!-- Tool 2: FastAPI -->
+    <g transform="translate(424, 12)">
+      <rect width="162" height="68" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <circle cx="28" cy="34" r="15" fill="var(--c-deploy-bg)"/>
+      <path d="M 29 25 L 23 35 H 28 L 27 43 L 34 32 H 28 Z" fill="var(--c-deploy)"/>
+      <text x="50" y="30" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">FastAPI</text>
+      <text x="50" y="47" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">High-throughput REST API</text>
+    </g>
+
+    <!-- Tool 3: Flask -->
+    <g transform="translate(596, 12)">
+      <rect width="162" height="68" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <circle cx="28" cy="34" r="15" fill="var(--c-deploy-bg)"/>
+      <path d="M 26 27 C 26 31, 23 34, 23 38 C 23 41, 33 41, 33 38 C 33 34, 30 31, 30 27 Z" fill="none" stroke="var(--c-deploy)" stroke-width="1.5"/>
+      <text x="50" y="30" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Flask</text>
+      <text x="50" y="47" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">Microservice endpoints</text>
+    </g>
+
+    <!-- Tool 4: Shiny (R) -->
+    <g transform="translate(768, 12)">
+      <rect width="162" height="68" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <circle cx="28" cy="34" r="15" fill="var(--c-deploy-bg)"/>
+      <ellipse cx="28" cy="34" rx="8" ry="4" fill="none" stroke="var(--c-deploy)" stroke-width="1.5"/>
+      <text x="50" y="30" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Shiny (R)</text>
+      <text x="50" y="47" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">Reactive statistical apps</text>
+    </g>
+
+    <!-- Tool 5: GitHub Pages -->
+    <g transform="translate(940, 12)">
+      <rect width="162" height="68" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <circle cx="28" cy="34" r="15" fill="var(--c-deploy-bg)"/>
+      <path d="M 28 26 C 24 26, 22 29, 22 33 C 22 36, 25 39, 28 39 C 31 39, 34 36, 34 33 C 34 29, 32 26, 28 26 Z" fill="none" stroke="var(--c-deploy)" stroke-width="1.5"/>
+      <text x="50" y="30" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">GitHub Pages</text>
+      <text x="50" y="47" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">Static reporting &amp; docs</text>
+    </g>
+
+    <rect x="0" y="0" width="1120" height="92" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- ============================================== -->
+  <!-- LAYER 8: QUALITY, ORCHESTRATION & MONITORING   -->
+  <!-- ============================================== -->
+  <g id="layer-gov" transform="translate(40, 850)">
+    <rect x="0" y="0" width="1120" height="92" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)"/>
+    
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 220 V 92 H 10 A 10 10 0 0 1 0 82 Z" fill="var(--c-gov-bg)"/>
+    <line x1="220" y1="0" x2="220" y2="92" stroke="var(--c-gov-border)" stroke-width="1.5"/>
+    <rect x="18" y="14" width="70" height="18" rx="4" fill="var(--c-gov)" opacity="0.18"/>
+    <text x="53" y="27" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="800" fill="var(--c-gov)" text-anchor="middle">STAGE 08</text>
+    <text x="18" y="52" font-family="Inter,system-ui,sans-serif" font-size="15" font-weight="800" fill="var(--diagram-title)">Quality &amp; Orchestration</text>
+    <text x="18" y="70" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text-muted)">DAGs, tests &amp; observability</text>
+
+    <line x1="226" y1="46" x2="244" y2="46" stroke="var(--c-gov)" stroke-width="2" marker-end="url(#arrow-flow)"/>
+
+    <!-- Tool 1: Great Expectations -->
+    <g transform="translate(252, 12)">
+      <rect width="162" height="68" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <circle cx="28" cy="34" r="15" fill="var(--c-gov-bg)"/>
+      <path d="M 23 34 L 27 38 L 33 29" fill="none" stroke="var(--c-gov)" stroke-width="2" stroke-linecap="round"/>
+      <text x="50" y="30" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Great Expectations</text>
+      <text x="50" y="47" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">Automated data contracts</text>
+    </g>
+
+    <!-- Tool 2: Apache Airflow -->
+    <g transform="translate(424, 12)">
+      <rect width="162" height="68" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <circle cx="28" cy="34" r="15" fill="var(--c-gov-bg)"/>
+      <path d="M 28 26 C 26 30, 24 34, 28 34 C 32 34, 30 30, 28 26 Z M 28 34 C 24 34, 20 36, 20 38 C 20 40, 24 40, 28 34 Z M 28 34 C 32 34, 36 36, 36 38 C 36 40, 32 40, 28 34 Z" fill="var(--c-gov)"/>
+      <text x="50" y="30" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Apache Airflow</text>
+      <text x="50" y="47" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">DAG pipeline orchestrator</text>
+    </g>
+
+    <!-- Tool 3: Prometheus -->
+    <g transform="translate(596, 12)">
+      <rect width="162" height="68" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <circle cx="28" cy="34" r="15" fill="var(--c-gov-bg)"/>
+      <circle cx="28" cy="34" r="7" fill="none" stroke="var(--c-gov)" stroke-width="1.5"/>
+      <path d="M 28 29 V 35 M 28 39 V 40" stroke="var(--c-gov)" stroke-width="1.5"/>
+      <text x="50" y="30" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Prometheus</text>
+      <text x="50" y="47" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">Metrics scraping engine</text>
+    </g>
+
+    <!-- Tool 4: Grafana -->
+    <g transform="translate(768, 12)">
+      <rect width="162" height="68" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <circle cx="28" cy="34" r="15" fill="var(--c-gov-bg)"/>
+      <circle cx="28" cy="34" r="7" fill="none" stroke="var(--c-gov)" stroke-width="1.5"/>
+      <path d="M 28 29 L 32 34 L 28 39 Z" fill="var(--c-gov)"/>
+      <text x="50" y="30" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Grafana</text>
+      <text x="50" y="47" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">Operational alerts &amp; boards</text>
+    </g>
+
+    <!-- Tool 5: Datadog -->
+    <g transform="translate(940, 12)">
+      <rect width="162" height="68" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <circle cx="28" cy="34" r="15" fill="var(--c-gov-bg)"/>
+      <rect x="23" y="27" width="10" height="14" rx="2" fill="none" stroke="var(--c-gov)" stroke-width="1.5"/>
+      <circle cx="26" cy="31" r="1.5" fill="var(--c-gov)"/>
+      <text x="50" y="30" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Datadog</text>
+      <text x="50" y="47" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">Cloud APM &amp; telemetry</text>
+    </g>
+
+    <rect x="0" y="0" width="1120" height="92" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- ============================================== -->
+  <!-- FOOTER SUMMARY BAR                             -->
+  <!-- ============================================== -->
+  <g id="footer-group" transform="translate(40, 954)">
+    <rect x="0" y="0" width="1120" height="42" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="24" y="26" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent)">KEY ARCHITECTURAL PARADIGM:</text>
+    <text x="215" y="26" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text-muted)">Decoupled Storage &amp; Compute (S3/Snowflake)  •  ELT over ETL (dbt In-Warehouse Transforms)  •  Continuous Orchestration &amp; SLAs (Airflow)</text>
+  </g>
+</svg>
