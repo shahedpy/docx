@@ -544,7 +544,7 @@ Every text block must have a defined safe zone.
 
 ## Required behavior
 
-- Estimate or measure text width before final placement.
+- Estimate text width while drafting; measure the rendered text before finalizing.
 - Estimate expected line count.
 - Reserve visible inner padding.
 - Wrap text intentionally.
@@ -554,6 +554,33 @@ Every text block must have a defined safe zone.
 - Use consistent line-height.
 - Keep centered multiline `tspan` elements aligned to the same intended center.
 - Keep text fully inside cards, illustration regions, or label zones.
+
+## Final text-fit gate
+
+SVG `<text>` does not wrap automatically. Before accepting a new or edited SVG:
+
+1. Identify the actual container and safe area for every title, description,
+   table cell, badge, code sample, and long token. Include the intended inner
+   padding on all sides.
+2. Measure each rendered text line, including its `<tspan>` children, in the
+   same coordinate space as its container. In a browser, use `getBBox()` and
+   account for parent transforms; when browser measurement is unavailable,
+   inspect a rendered image at full size and at reduced display widths.
+3. Confirm the complete text bounds fit inside that safe area. Check the right
+   edge and the bottom edge explicitly; a valid XML file or successful Sphinx
+   build does not prove that text fits.
+4. For side-by-side labels and descriptions, reserve enough width for the
+   longest label **and** its description. If either crosses the other or the
+   card edge, stack each label above its description and increase row spacing
+   or card height. Do not keep fixed column positions that only fit short rows.
+5. Reflow long prose. For token strings, URLs, or commands that cannot wrap
+   naturally, split them into meaningful parts or show an explicitly shortened
+   example with an ellipsis. Never hide overflow with clipping or shrink text
+   until it becomes difficult to read.
+
+Repeat the measurement after changing copy, font, font size, padding, card
+geometry, or transforms. Inspect both light and dark renders because theme
+styles can change the visible result.
 
 For repeated process cards:
 
@@ -670,7 +697,8 @@ Never hardcode dark text colors (such as `#047857`, `#1D4ED8`, `#92400E`, `#1E29
 
 Every label, pill, badge, and description must fit entirely within its bounding shape:
 
-- Calculate text length before sizing containers (estimate at least 7.5px to 8.5px per character for 12–14px fonts).
+- Use character counts only for rough drafting; proportional fonts, bold text,
+  monospace text, emoji, and mixed `<tspan>` styles need rendered measurement.
 - If text exceeds container width, wrap it into multiple `<tspan>` elements with appropriate `dy` spacing, or widen the container.
 - Never let text touch or overflow the right or bottom border of its enclosing box.
 - Maintain at least 12px to 16px of horizontal inner padding between text and container boundaries.
@@ -1112,7 +1140,8 @@ Before considering an SVG complete:
    - heading belongs to the correct marker
    - description belongs to the correct heading
    - text does not overlap
-   - text remains contained
+   - measured text bounds remain inside their padded safe areas
+   - no label and description collide across a shared row
 
 8. For every connector, verify:
    - shaft is visible
@@ -1162,6 +1191,10 @@ git diff --check
 ```bash
 ./dev.sh validate
 ```
+
+This checks the documentation and SVG structure, but it does not detect text
+that extends beyond a drawn card. The rendered text-fit gate above remains
+mandatory even when validation succeeds.
 
 16. If browser tooling is available, inspect at:
 
@@ -1669,7 +1702,7 @@ Before finalizing a change:
 - [ ] Confirmed unrelated graphics do not unnecessarily reuse the same composition
 - [ ] Preserved information rather than blindly preserving weak geometry
 - [ ] Rendered every affected SVG
-- [ ] Checked all text bounds
+- [ ] Measured final text bounds against every affected container's padded safe area
 - [ ] Checked internal padding
 - [ ] Checked focal hierarchy
 - [ ] Checked contrast
