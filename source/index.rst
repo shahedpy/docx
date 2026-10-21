@@ -6,6 +6,8 @@ assessment and retesting are covered under DevOps and Infrastructure.
 System Analysis and Design progresses from requirements analysis to the SRS,
 modeling, and system design. Networking Fundamentals begins with geographic
 network scope, then builds toward protocols, addressing, and web requests.
+Django's Model Design guides cover :doc:`reusable base models
+<backend/django/model_base>`, including version checks and soft deletion.
 
 .. include:: _includes/table-of-contents.inc
 

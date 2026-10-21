@@ -52,6 +52,9 @@ for a first project and :doc:`Backend Shipping Checklist
 Related Topics
 --------------
 
+- :doc:`Backend Development <../backend/index>` → :doc:`Django
+  <../backend/django/index>` → Model Design:
+  :doc:`Designing a Reusable Django Base Model <../backend/django/model_base>`
 - :doc:`Software Testing and Quality Assurance <../software_testing/index>`
 - :doc:`Programming Fundamentals <../programming/index>`
 - :doc:`System Analysis and Design <../system_analysis_and_design/index>`

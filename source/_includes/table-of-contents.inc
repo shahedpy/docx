@@ -54,6 +54,8 @@ Recommended learning path
     <authentication/index>`, and build production services using :doc:`Django
     <backend/django/index>` or :doc:`FastAPI <backend/fastapi/index>` in
     :doc:`Backend Development <backend/index>`.
+    Continue with Django → Model Design → :doc:`Designing a Reusable Django
+    Base Model <backend/django/model_base>` for shared fields and safe writes.
 11. **DevOps and Infrastructure**: Automate environments with :doc:`Linux
     administration <devops/linux/index>` and :doc:`interview notes <devops/linux/interview_questions>`, Proxmox VE virtualization, web servers, cloud platforms, containers,
     Kubernetes, CI/CD pipelines, observability, and :doc:`VAPT <devops/vapt>` in
@@ -104,6 +106,8 @@ Reference and further reading
   realistic architecture interview scenarios and trade-off analyses.
 - :doc:`Django <backend/django/index>` and :doc:`FastAPI <backend/fastapi/index>`:
   framework-specific implementation guides.
+- :doc:`Designing a Reusable Django Base Model <backend/django/model_base>`:
+  Django Model Design, atomic version checks, and soft-deletion policies.
 - :doc:`REST API Design Patterns <backend/rest_api_design_patterns>`:
   10 essential best practices, versioning, pagination, rate limiting, idempotency keys, HATEOAS, and structured errors.
 - :doc:`Vulnerability Assessment and Penetration Testing <devops/vapt>`:

@@ -28,12 +28,17 @@ settings, and infrastructure, see :ref:`VAPT for Django applications
 
 .. toctree::
    :maxdepth: 1
-   :caption: Models and Queries
+   :caption: Model Design
 
    model_base
-   query_filters
    event_model
    survey_model
+
+.. toctree::
+   :maxdepth: 1
+   :caption: Queries
+
+   query_filters
 
 .. toctree::
    :maxdepth: 1
