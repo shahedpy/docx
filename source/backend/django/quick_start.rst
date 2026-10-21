@@ -129,6 +129,8 @@ Verification and Next Steps
 ---------------------------
 
 - Check that both example routes return the expected text.
+- For growing projects, compare layouts and configure grouped apps in
+  :doc:`application_directory`.
 - Run :doc:`commands/index` for migrations, tests, and other project tasks.
 - Use :doc:`admin` for model registration and admin customization.
 - See :doc:`roadmap/index` for the learning sequence and :doc:`index` for

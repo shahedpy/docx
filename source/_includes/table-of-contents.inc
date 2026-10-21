@@ -54,6 +54,9 @@ Recommended learning path
     <authentication/index>`, and build production services using :doc:`Django
     <backend/django/index>` or :doc:`FastAPI <backend/fastapi/index>` in
     :doc:`Backend Development <backend/index>`.
+    After Quick Start, use Django → Project Structure and Best Practices →
+    :doc:`Organizing Django Applications Using an apps/ Directory
+    <backend/django/application_directory>` to choose a layout and move apps safely.
     Continue with Django → Model Design → :doc:`Designing a Reusable Django
     Base Model <backend/django/model_base>` for shared fields and safe writes.
 11. **DevOps and Infrastructure**: Automate environments with :doc:`Linux
@@ -90,6 +93,8 @@ Browse by goal
      Requirements analysis, SRS, system modeling, microservices, event systems, and caching.
    * :doc:`Develop secure backend services <backend/index>`
      API design, authentication, token vaults, Django, FastAPI, and release checklists.
+     For Django layout choices, see :doc:`application organization
+     <backend/django/application_directory>`.
    * :doc:`Deploy and operate production infrastructure <devops/index>`
      Linux servers, Proxmox virtualization, Nginx, cloud platforms, Docker, Kubernetes, CI/CD, VAPT, and observability.
    * :doc:`Build AI and retrieval workflows <ai/index>`
@@ -106,6 +111,8 @@ Reference and further reading
   realistic architecture interview scenarios and trade-off analyses.
 - :doc:`Django <backend/django/index>` and :doc:`FastAPI <backend/fastapi/index>`:
   framework-specific implementation guides.
+- :doc:`Organizing Django Applications Using an apps/ Directory <backend/django/application_directory>`:
+  Django project layouts, import paths, and safe relocation of existing apps.
 - :doc:`Designing a Reusable Django Base Model <backend/django/model_base>`:
   Django Model Design, atomic version checks, and soft-deletion policies.
 - :doc:`REST API Design Patterns <backend/rest_api_design_patterns>`:

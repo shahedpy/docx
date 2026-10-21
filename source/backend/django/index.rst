@@ -28,6 +28,12 @@ settings, and infrastructure, see :ref:`VAPT for Django applications
 
 .. toctree::
    :maxdepth: 1
+   :caption: Project Structure and Best Practices
+
+   application_directory
+
+.. toctree::
+   :maxdepth: 1
    :caption: Model Design
 
    model_base
