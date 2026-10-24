@@ -12,7 +12,14 @@ Django REST Framework
 
    Input validation and transactional save checks protect different boundaries.
 
-Reusable Django REST Framework snippets and validation patterns.
+Django REST Framework provides serializers, viewsets, authentication, and
+schema generation tools for building maintainable web APIs.
+
+.. toctree::
+   :maxdepth: 1
+   :caption: REST Framework Topics
+
+   drf_spectacular
 
 Contract Contractor Share Validation
 ------------------------------------
@@ -41,3 +48,10 @@ numeric field such as ``DecimalField``. Adapt the model import to the real app.
 
 - `DRF object-level validation <https://www.django-rest-framework.org/api-guide/serializers/#object-level-validation>`__
 - `Django row locking <https://docs.djangoproject.com/en/5.2/ref/models/querysets/#select-for-update>`__
+
+Related Topics
+--------------
+
+- :doc:`drf_spectacular`: OpenAPI 3 schema and interactive API documentation generation.
+- :doc:`../index`: Django architecture and project configuration.
+

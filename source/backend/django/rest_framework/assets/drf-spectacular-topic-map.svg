@@ -1,0 +1,328 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">OpenAPI 3 Architecture with drf-spectacular</title>
+  <desc id="desc">drf-spectacular inspects Django REST Framework serializers, viewsets, and models to generate an OpenAPI 3.0 specification for interactive Swagger UI, ReDoc, and CI contract validation.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #ECFDF5;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #ECFDF5;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #087F5B;
+        --diagram-accent-surface: #ECFDF5;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-bg-start: #152232;
+          --diagram-bg-end: #132d24;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #193d31;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-accent: #34D399;
+          --diagram-accent-surface: #193d31;
+          --diagram-code-bg: #0B131E;
+          --diagram-code-border: #2D3F56;
+          --diagram-code-header: #152232;
+          --diagram-code-header-text: #94A3B8;
+          --diagram-code-text: #A7F3D0;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .25;
+          --diagram-arrow-muted: #94A3B8;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-bg-start: #152232;
+        --diagram-bg-end: #132d24;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #193d31;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-accent: #34D399;
+        --diagram-accent-surface: #193d31;
+        --diagram-code-bg: #0B131E;
+        --diagram-code-border: #2D3F56;
+        --diagram-code-header: #152232;
+        --diagram-code-header-text: #94A3B8;
+        --diagram-code-text: #A7F3D0;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .25;
+        --diagram-arrow-muted: #94A3B8;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #ECFDF5;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #ECFDF5;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #087F5B;
+        --diagram-accent-surface: #ECFDF5;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+      }
+    </style>
+    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/>
+    </filter>
+    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #087F5B)"/>
+    </marker>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="1200" height="720" rx="24" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+
+  <!-- Header Section -->
+  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent, #087F5B)" text-anchor="start" data-safe-width="1080" data-safe-height="22">
+    <tspan x="60" dy="0">DJANGO REST FRAMEWORK / SCHEMA &amp; API DOCUMENTATION</tspan>
+  </text>
+  <text x="60" y="86" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="32" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="1080" data-safe-height="42">
+    <tspan x="60" dy="0">OpenAPI 3 Architecture with drf-spectacular</tspan>
+  </text>
+  <text x="60" y="126" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="30">
+    <tspan x="60" dy="0">AutoSchema inspects views and serializers, builds OpenAPI 3, and feeds interactive UIs and CI validation.</tspan>
+  </text>
+
+  <!-- Card 1: DRF Code & Metadata (x=60, y=170, w=270, h=430) -->
+  <g>
+    <!-- Background fill with drop shadow -->
+    <rect x="60" y="170" width="270" height="430" rx="16" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow)"/>
+    <!-- Header fill: rounded top corners, square bottom corners -->
+    <path d="M 60 186 A 16 16 0 0 1 76 170 H 314 A 16 16 0 0 1 330 186 V 214 H 60 Z" fill="var(--diagram-surface-strong, #ECFDF5)"/>
+    <line x1="60" y1="214" x2="330" y2="214" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <!-- Header title -->
+    <circle cx="82" cy="192" r="5" fill="var(--diagram-accent, #087F5B)"/>
+    <text x="96" y="198" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="16" font-weight="700" fill="var(--diagram-text, #172033)" data-safe-width="210" data-safe-height="24">
+      <tspan x="96" dy="0">1. Code &amp; Metadata</tspan>
+    </text>
+    <!-- Body Content -->
+    <text x="80" y="246" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="17" font-weight="700" fill="var(--diagram-text, #172033)" data-safe-width="230" data-safe-height="24">
+      <tspan x="80" dy="0">ViewSets &amp; Views</tspan>
+    </text>
+    <text x="80" y="270" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="15" font-weight="400" fill="var(--diagram-text-muted, #526176)" data-safe-width="230" data-safe-height="40">
+      <tspan x="80" dy="0">HTTP verbs, actions, routing,</tspan>
+      <tspan x="80" dy="20">and permission classes</tspan>
+    </text>
+
+    <text x="80" y="328" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="17" font-weight="700" fill="var(--diagram-text, #172033)" data-safe-width="230" data-safe-height="24">
+      <tspan x="80" dy="0">Serializers &amp; Fields</tspan>
+    </text>
+    <text x="80" y="352" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="15" font-weight="400" fill="var(--diagram-text-muted, #526176)" data-safe-width="230" data-safe-height="40">
+      <tspan x="80" dy="0">Data types, validators, choices,</tspan>
+      <tspan x="80" dy="20">and read/write-only flags</tspan>
+    </text>
+
+    <text x="80" y="410" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="17" font-weight="700" fill="var(--diagram-text, #172033)" data-safe-width="230" data-safe-height="24">
+      <tspan x="80" dy="0">Model Constraints</tspan>
+    </text>
+    <text x="80" y="434" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="15" font-weight="400" fill="var(--diagram-text-muted, #526176)" data-safe-width="230" data-safe-height="40">
+      <tspan x="80" dy="0">help_text, max_length,</tspan>
+      <tspan x="80" dy="20">and nullability metadata</tspan>
+    </text>
+
+    <text x="80" y="492" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="17" font-weight="700" fill="var(--diagram-text, #172033)" data-safe-width="230" data-safe-height="24">
+      <tspan x="80" dy="0">@extend_schema</tspan>
+    </text>
+    <text x="80" y="516" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="15" font-weight="400" fill="var(--diagram-text-muted, #526176)" data-safe-width="230" data-safe-height="40">
+      <tspan x="80" dy="0">Explicit endpoint overrides,</tspan>
+      <tspan x="80" dy="20">query parameters, examples</tspan>
+    </text>
+
+    <!-- Outer card border brought to the front -->
+    <rect x="60" y="170" width="270" height="430" rx="16" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Connector 1 -> 2 -->
+  <path d="M 330 385 H 370" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="3" stroke-linecap="butt" marker-end="url(#arrow)"/>
+
+  <!-- Card 2: Spectacular AutoSchema Engine (x=370, y=210, w=260, h=350) -->
+  <g>
+    <!-- Background fill with drop shadow -->
+    <rect x="370" y="210" width="260" height="350" rx="16" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow)"/>
+    <!-- Header fill: rounded top corners, square bottom corners -->
+    <path d="M 370 226 A 16 16 0 0 1 386 210 H 614 A 16 16 0 0 1 630 226 V 254 H 370 Z" fill="var(--diagram-surface-strong, #ECFDF5)"/>
+    <line x1="370" y1="254" x2="630" y2="254" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <!-- Header title -->
+    <circle cx="392" cy="232" r="5" fill="var(--diagram-accent, #087F5B)"/>
+    <text x="406" y="238" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="16" font-weight="700" fill="var(--diagram-text, #172033)" data-safe-width="200" data-safe-height="24">
+      <tspan x="406" dy="0">2. Schema Engine</tspan>
+    </text>
+    <!-- Body Content -->
+    <text x="390" y="284" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="17" font-weight="700" fill="var(--diagram-text, #172033)" data-safe-width="220" data-safe-height="24">
+      <tspan x="390" dy="0">AutoSchema Inspector</tspan>
+    </text>
+    <text x="390" y="306" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="15" font-weight="400" fill="var(--diagram-text-muted, #526176)" data-safe-width="220" data-safe-height="38">
+      <tspan x="390" dy="0">Reflects serializers and paths</tspan>
+    </text>
+
+    <text x="390" y="352" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="17" font-weight="700" fill="var(--diagram-text, #172033)" data-safe-width="220" data-safe-height="24">
+      <tspan x="390" dy="0">Type Inference</tspan>
+    </text>
+    <text x="390" y="374" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="15" font-weight="400" fill="var(--diagram-text-muted, #526176)" data-safe-width="220" data-safe-height="38">
+      <tspan x="390" dy="0">Maps Python &amp; ORM types</tspan>
+    </text>
+
+    <text x="390" y="420" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="17" font-weight="700" fill="var(--diagram-text, #172033)" data-safe-width="220" data-safe-height="24">
+      <tspan x="390" dy="0">Component Splitting</tspan>
+    </text>
+    <text x="390" y="442" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="15" font-weight="400" fill="var(--diagram-text-muted, #526176)" data-safe-width="220" data-safe-height="38">
+      <tspan x="390" dy="0">Splits read vs write schemas</tspan>
+    </text>
+
+    <text x="390" y="488" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="17" font-weight="700" fill="var(--diagram-text, #172033)" data-safe-width="220" data-safe-height="24">
+      <tspan x="390" dy="0">Security Resolver</tspan>
+    </text>
+    <text x="390" y="510" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="15" font-weight="400" fill="var(--diagram-text-muted, #526176)" data-safe-width="220" data-safe-height="38">
+      <tspan x="390" dy="0">JWT Bearer &amp; session auth</tspan>
+    </text>
+
+    <!-- Outer card border brought to the front -->
+    <rect x="370" y="210" width="260" height="350" rx="16" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Connector 2 -> 3 -->
+  <path d="M 630 385 H 670" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="3" stroke-linecap="butt" marker-end="url(#arrow)"/>
+
+  <!-- Card 3: OpenAPI 3.0 Contract (x=670, y=230, w=230, h=310) -->
+  <g>
+    <!-- Background fill with drop shadow -->
+    <rect x="670" y="230" width="230" height="310" rx="16" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow)"/>
+    <!-- Header fill: rounded top corners, square bottom corners -->
+    <path d="M 670 246 A 16 16 0 0 1 686 230 H 884 A 16 16 0 0 1 900 246 V 274 H 670 Z" fill="var(--diagram-surface-strong, #ECFDF5)"/>
+    <line x1="670" y1="274" x2="900" y2="274" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <!-- Header title -->
+    <circle cx="692" cy="252" r="5" fill="var(--diagram-accent, #087F5B)"/>
+    <text x="706" y="258" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="16" font-weight="700" fill="var(--diagram-text, #172033)" data-safe-width="180" data-safe-height="24">
+      <tspan x="706" dy="0">3. Specification</tspan>
+    </text>
+    <!-- Body Content -->
+    <text x="690" y="306" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="17" font-weight="700" fill="var(--diagram-text, #172033)" data-safe-width="190" data-safe-height="24">
+      <tspan x="690" dy="0">OpenAPI 3.0 Document</tspan>
+    </text>
+    <text x="690" y="328" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="15" font-weight="400" fill="var(--diagram-text-muted, #526176)" data-safe-width="190" data-safe-height="38">
+      <tspan x="690" dy="0">Standard YAML &amp; JSON</tspan>
+    </text>
+
+    <text x="690" y="380" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="17" font-weight="700" fill="var(--diagram-text, #172033)" data-safe-width="190" data-safe-height="24">
+      <tspan x="690" dy="0">paths: &amp; operations</tspan>
+    </text>
+    <text x="690" y="402" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="15" font-weight="400" fill="var(--diagram-text-muted, #526176)" data-safe-width="190" data-safe-height="38">
+      <tspan x="690" dy="0">Parameters, requestBody</tspan>
+    </text>
+
+    <text x="690" y="454" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="17" font-weight="700" fill="var(--diagram-text, #172033)" data-safe-width="190" data-safe-height="24">
+      <tspan x="690" dy="0">components/schemas</tspan>
+    </text>
+    <text x="690" y="476" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="15" font-weight="400" fill="var(--diagram-text-muted, #526176)" data-safe-width="190" data-safe-height="38">
+      <tspan x="690" dy="0">Reusable model contracts</tspan>
+    </text>
+
+    <!-- Outer card border brought to the front -->
+    <rect x="670" y="230" width="230" height="310" rx="16" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Connector 3 -> 4A (Branch Up) -->
+  <path d="M 900 330 Q 920 330 920 290 Q 920 270 940 270" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="3" stroke-linecap="butt" marker-end="url(#arrow)"/>
+
+  <!-- Connector 3 -> 4B (Branch Down) -->
+  <path d="M 900 440 Q 920 440 920 480 Q 920 500 940 500" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="3" stroke-linecap="butt" marker-end="url(#arrow)"/>
+
+  <!-- Card 4A: Interactive UIs (x=940, y=170, w=200, h=200) -->
+  <g>
+    <!-- Background fill with drop shadow -->
+    <rect x="940" y="170" width="200" height="200" rx="16" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow)"/>
+    <!-- Header fill: rounded top corners, square bottom corners -->
+    <path d="M 940 186 A 16 16 0 0 1 956 170 H 1124 A 16 16 0 0 1 1140 186 V 214 H 940 Z" fill="var(--diagram-surface-strong, #ECFDF5)"/>
+    <line x1="940" y1="214" x2="1140" y2="214" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <!-- Header title -->
+    <circle cx="958" cy="192" r="5" fill="var(--diagram-accent, #087F5B)"/>
+    <text x="972" y="198" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="15" font-weight="700" fill="var(--diagram-text, #172033)" data-safe-width="155" data-safe-height="24">
+      <tspan x="972" dy="0">4A. Interactive UIs</tspan>
+    </text>
+    <!-- Body Content -->
+    <text x="955" y="244" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="16" font-weight="700" fill="var(--diagram-text, #172033)" data-safe-width="170" data-safe-height="22">
+      <tspan x="955" dy="0">Swagger UI</tspan>
+    </text>
+    <text x="955" y="264" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="400" fill="var(--diagram-text-muted, #526176)" data-safe-width="170" data-safe-height="22">
+      <tspan x="955" dy="0">Interactive "Try It Out"</tspan>
+    </text>
+
+    <text x="955" y="300" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="16" font-weight="700" fill="var(--diagram-text, #172033)" data-safe-width="170" data-safe-height="22">
+      <tspan x="955" dy="0">ReDoc &amp; Sidecar</tspan>
+    </text>
+    <text x="955" y="320" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="400" fill="var(--diagram-text-muted, #526176)" data-safe-width="170" data-safe-height="22">
+      <tspan x="955" dy="0">Air-gapped offline assets</tspan>
+    </text>
+
+    <!-- Outer card border brought to the front -->
+    <rect x="940" y="170" width="200" height="200" rx="16" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Card 4B: CI & Tooling (x=940, y=400, w=200, h=200) -->
+  <g>
+    <!-- Background fill with drop shadow -->
+    <rect x="940" y="400" width="200" height="200" rx="16" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow)"/>
+    <!-- Header fill: rounded top corners, square bottom corners -->
+    <path d="M 940 416 A 16 16 0 0 1 956 400 H 1124 A 16 16 0 0 1 1140 416 V 444 H 940 Z" fill="var(--diagram-surface-strong, #ECFDF5)"/>
+    <line x1="940" y1="444" x2="1140" y2="444" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <!-- Header title -->
+    <circle cx="958" cy="422" r="5" fill="var(--diagram-accent, #087F5B)"/>
+    <text x="972" y="428" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="15" font-weight="700" fill="var(--diagram-text, #172033)" data-safe-width="155" data-safe-height="24">
+      <tspan x="972" dy="0">4B. CI &amp; Tooling</tspan>
+    </text>
+    <!-- Body Content -->
+    <text x="955" y="474" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="16" font-weight="700" fill="var(--diagram-text, #172033)" data-safe-width="170" data-safe-height="22">
+      <tspan x="955" dy="0">spectacular CLI</tspan>
+    </text>
+    <text x="955" y="494" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="400" fill="var(--diagram-text-muted, #526176)" data-safe-width="170" data-safe-height="22">
+      <tspan x="955" dy="0">Static schema exports</tspan>
+    </text>
+
+    <text x="955" y="530" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="16" font-weight="700" fill="var(--diagram-text, #172033)" data-safe-width="170" data-safe-height="22">
+      <tspan x="955" dy="0">--fail-on-warn Gate</tspan>
+    </text>
+    <text x="955" y="550" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="400" fill="var(--diagram-text-muted, #526176)" data-safe-width="170" data-safe-height="22">
+      <tspan x="955" dy="0">Client SDKs &amp; types</tspan>
+    </text>
+
+    <!-- Outer card border brought to the front -->
+    <rect x="940" y="400" width="200" height="200" rx="16" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Bottom Divider & Key Takeaway -->
+  <line x1="60" y1="635" x2="1140" y2="635" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="60" y="668" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="30">
+    <tspan x="60" dy="0">Keep schema generation in CI with --fail-on-warn to detect missing types, broken contracts, and serializer drift before release.</tspan>
+  </text>
+</svg>

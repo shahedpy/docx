@@ -41,7 +41,7 @@ project before adopting it. Names alone do not establish current suitability.
 - Django Rest Framework Recursion
 - Django Rest Framework Nested Routers
 - Django Rest Framework Extensions
-- Django Rest Framework Spectacular
+- :doc:`Django Rest Framework Spectacular <rest_framework/drf_spectacular>`
 - Wagtail
 - Mezzanine
 - Oscar
@@ -80,3 +80,5 @@ its maintenance with SimpleJWT before using either.
 
 - `Django REST framework documentation <https://www.django-rest-framework.org/>`__
 - :doc:`rest_framework/index`
+- :doc:`rest_framework/drf_spectacular`
+

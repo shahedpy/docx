@@ -442,7 +442,10 @@ reading its implementation. Include:
 * Status codes and pagination or rate-limit behavior.
 
 OpenAPI/Swagger specifications can generate interactive documentation,
-client libraries, and contract tests from the same API description.
+client libraries, and contract tests from the same API description. For
+Django REST Framework projects, see
+:doc:`OpenAPI 3 with drf-spectacular <django/rest_framework/drf_spectacular>`.
+
 
 Related Operational Patterns
 ----------------------------

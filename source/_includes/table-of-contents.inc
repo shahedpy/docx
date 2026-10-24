@@ -59,6 +59,8 @@ Recommended learning path
     <backend/django/application_directory>` to choose a layout and move apps safely.
     Continue with Django → Model Design → :doc:`Designing a Reusable Django
     Base Model <backend/django/model_base>` for shared fields and safe writes.
+    For API schema generation and interactive documentation, see :doc:`OpenAPI 3
+    with drf-spectacular <backend/django/rest_framework/drf_spectacular>`.
 11. **DevOps and Infrastructure**: Automate environments with :doc:`Linux
     administration <devops/linux/index>` and :doc:`interview notes <devops/linux/interview_questions>`, Proxmox VE virtualization, web servers, cloud platforms, containers,
     Kubernetes, CI/CD pipelines, observability, and :doc:`VAPT <devops/vapt>` in
@@ -113,6 +115,8 @@ Reference and further reading
   framework-specific implementation guides.
 - :doc:`Organizing Django Applications Using an apps/ Directory <backend/django/application_directory>`:
   Django project layouts, import paths, and safe relocation of existing apps.
+- :doc:`OpenAPI 3 with drf-spectacular <backend/django/rest_framework/drf_spectacular>`:
+  Django REST Framework schema generation, Swagger UI, ReDoc, and CI contract validation.
 - :doc:`Designing a Reusable Django Base Model <backend/django/model_base>`:
   Django Model Design, atomic version checks, and soft-deletion policies.
 - :doc:`REST API Design Patterns <backend/rest_api_design_patterns>`:
