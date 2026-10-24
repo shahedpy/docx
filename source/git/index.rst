@@ -63,7 +63,7 @@ history back. Git can also be used with another host or without a remote.
 
    Git is version control; GitHub is a hosting and collaboration platform.
 
-For remote collaboration workflows, pull requests, issue linking, and Codespaces, see
+For remote collaboration workflows, pull requests, issue linking, GitHub CLI commands, and Codespaces, see
 :doc:`GitHub <github>`.
 
 Installation

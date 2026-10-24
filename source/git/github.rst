@@ -3,8 +3,9 @@ GitHub
 ======
 
 GitHub hosts Git repositories and supports development collaboration through
-pull requests and issue linking. This page also includes GitHub CLI commands
-for managing Codespaces.
+pull requests, issue linking, and the GitHub CLI (``gh``). This page covers
+collaboration workflows on GitHub alongside command-line management for
+authentication, repository inspection, pull requests, and Codespaces.
 
 .. _github-pull-requests:
 
@@ -21,7 +22,8 @@ Typical workflow:
    for branch, commit, and push commands.
 2. Push the branch to GitHub, then select **Pull requests** and **New pull
    request**. Choose the base branch that should receive the change and the
-   branch containing your commits.
+   branch containing your commits. Alternatively, create the pull request
+   directly from your terminal with ``gh pr create`` (see :ref:`github-cli-pr`).
 3. Describe the change, why it is needed, and how you checked it. Link the
    related issue with a closing keyword as described below.
 4. Review the **Files changed** tab and the required checks. Address review
@@ -106,8 +108,78 @@ Before opening a pull request, confirm that no credentials, personal data,
 generated build output, or files outside the requested scope are included.
 See :doc:`Git <index>` for staging, branch, remote, and review commands.
 
+.. _github-cli:
+
+GitHub CLI (gh)
+---------------
+
+The official GitHub CLI (``gh``) brings GitHub workflows—including authentication,
+repository inspection, pull request management, and Codespaces—directly to your
+terminal.
+
+Authentication
+~~~~~~~~~~~~~~
+
+Inspect your current authentication status and active token scopes, or log in to
+your GitHub account:
+
+.. code-block:: bash
+
+   gh auth status
+
+   gh auth login
+
+Running ``gh auth login`` launches an interactive prompt to choose your preferred
+protocol (HTTPS or SSH), authentication method (browser or personal access token),
+and target host.
+
+Inspect Repositories
+~~~~~~~~~~~~~~~~~~~~
+
+Inspect the repository for the current directory:
+
+.. code-block:: bash
+
+   gh repo view
+
+Pass ``--web`` (``gh repo view --web``) to open the repository in your default
+web browser.
+
+.. _github-cli-pr:
+
+Manage Pull Requests
+~~~~~~~~~~~~~~~~~~~~
+
+List existing pull requests or create a new pull request directly from your
+working branch:
+
+.. code-block:: bash
+
+   gh pr list
+
+   gh pr create \
+     --base main \
+     --head [b] \
+     --title "[Title]" \
+     --body "[Description]"
+
+Command options:
+
+- ``--base main``: The target branch that will receive your changes.
+- ``--head [b]``: The branch containing your commits. Replace ``[b]`` with your branch name. If omitted, ``gh`` uses the currently checked-out branch.
+- ``--title "[Title]"``: The title for the pull request.
+- ``--body "[Description]"``: The pull request description. Include closing keywords such as ``Closes #42`` to automatically close linked issues upon merge (see :ref:`github-pull-requests`).
+
+.. tip::
+
+   Running ``gh pr create`` without arguments starts an interactive command-line
+   wizard. To open GitHub's web interface with your title and description prefilled,
+   add the ``--web`` flag (``gh pr create --web``).
+
+.. _github-codespaces:
+
 GitHub Codespaces
------------------
+~~~~~~~~~~~~~~~~~
 
 The GitHub CLI needs the ``codespace`` authentication scope to list and manage
 your Codespaces. Refresh the stored GitHub credentials if ``gh codespace list``
@@ -115,33 +187,33 @@ returns a 403 error:
 
 .. code-block:: bash
 
-    gh auth refresh -h github.com -s codespace
+   gh auth refresh -h github.com -s codespace
 
 List the Codespaces available to the authenticated GitHub account:
 
 .. code-block:: bash
 
-    gh codespace list
+   gh codespace list
 
 Stop a Codespace by using its full name from the list:
 
 .. code-block:: bash
 
-    gh codespace stop -c CODESPACE_NAME
+   gh codespace stop -c CODESPACE_NAME
 
 After confirming that the Codespace is shut down, delete it:
 
 .. warning::
 
-    Deleting a Codespace removes that Codespace and its local changes. Verify
-    the name and save any work before running the command.
+   Deleting a Codespace removes that Codespace and its local changes. Verify
+   the name and save any work before running the command.
 
 .. code-block:: bash
 
-    gh codespace delete -c CODESPACE_NAME
+   gh codespace delete -c CODESPACE_NAME
 
 Verify the remaining Codespaces:
 
 .. code-block:: bash
 
-    gh codespace list
+   gh codespace list

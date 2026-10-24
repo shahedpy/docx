@@ -14,7 +14,7 @@ Recommended learning path
    organization, developer vocabulary, Python, Go, and real projects).
 2. **Version Control and Collaboration**: Track repository snapshots, manage
    branches, and resolve merges with :doc:`Git <git/index>`, then collaborate
-   through pull requests, issue linking, and Codespaces with :doc:`GitHub
+   through pull requests, issue linking, GitHub CLI workflows, and Codespaces with :doc:`GitHub
    <git/github>`.
 3. **Data Structures and Algorithms**: Master memory representations, algorithmic
    complexity (Big O), sorting, searching, graph traversal, and reusable
