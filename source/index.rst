@@ -11,6 +11,10 @@ Django's Model Design guides cover :doc:`reusable base models
 For application layout choices, follow Django → Project Structure and Best
 Practices → :doc:`Organizing Django Applications Using an apps/ Directory
 <backend/django/application_directory>`.
+Software Testing and Quality Assurance progresses from quality and test
+design to system and release evidence, then
+:doc:`user and acceptance testing <software_testing/user_acceptance_testing>`
+and automation.
 
 .. include:: _includes/table-of-contents.inc
 

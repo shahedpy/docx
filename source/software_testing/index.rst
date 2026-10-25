@@ -5,7 +5,7 @@ Software Testing and Quality Assurance
 
 A practical guide to software quality, testing techniques and test management.
 Start with quality fundamentals, learn how to design and execute tests at
-every level, and finish with release-testing evidence and automation.
+every level, and finish with release evidence, user acceptance and automation.
 
 .. toctree::
    :maxdepth: 1
@@ -17,6 +17,7 @@ every level, and finish with release-testing evidence and automation.
    integration_testing
    system_testing
    release_testing
+   user_acceptance_testing
    test_automation
 
 Recommended reading order
@@ -29,7 +30,8 @@ Recommended reading order
    for errors, faults, failures, test cases, and black-box and white-box
    approaches.
 3. **Manage the testing process.** Study :doc:`test_management` for planning,
-   execution metrics, process models and test oracles.
+   risk-based design, case lifecycle, environments, execution metrics,
+   effectiveness and test oracles.
 4. **Test small parts first.** Follow :doc:`unit_and_component_testing` for
    unit isolation, mocks, stubs, interface testing and test-driven
    development.
@@ -37,11 +39,14 @@ Recommended reading order
    incremental strategies, interface contracts and hardware–software
    integration.
 6. **Evaluate the complete system.** Use :doc:`system_testing` for
-   performance, stress, reliability, regression and regulatory testing.
+   workload models, stress, stability, reliability, regression,
+   documentation and regulatory testing.
 7. **Decide whether to release.** Apply :doc:`release_testing` for
    requirements-based testing, scenario testing, performance evidence and
    release decisions.
-8. **Automate the repeatable work.** Follow :doc:`test_automation` for
+8. **Confirm fitness for use.** Read :doc:`user_acceptance_testing` for
+   alpha and beta testing, UAT, BAT, acceptance criteria and sign-off.
+9. **Automate the repeatable work.** Follow :doc:`test_automation` for
    Python, pytest and Django testing examples.
 
 Related topics

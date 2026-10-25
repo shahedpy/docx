@@ -240,6 +240,31 @@ a building gateway, and finally the complete billing system.
      - Complete integrated build
      - No unresolved blocker
 
+.. admonition:: Worked example — campus access system integration
+
+   A campus access system combines card readers, physical door controllers, a
+   vendor biometric SDK and a cloud authorization service. Single-door tests
+   pass. With 40 doors active, delayed reader messages trigger duplicate unlock
+   requests. Furthermore, door controller firmware B interprets the SDK's new
+   timeout code incorrectly, and at 2,000 concurrent users, p95 unlock latency
+   climbs to 4.8 seconds.
+
+   ====================  ======================================================
+   Integration area      Strategy and expected evidence
+   ====================  ======================================================
+   Phase progression     Execute interface contracts first, test on a bench rig
+                         with one reader and controller, assemble a multi-door
+                         subsystem, and finally test the full cloud-connected
+                         environment. Preserve correlation IDs across events.
+   Vendor SDK testing    Verify error codes, timeouts, version updates and
+                         offline fallback across every supported firmware build.
+   System test types     Apply **robustness testing** for reader delays and
+                         duplicate prevention, **interoperability testing** for
+                         firmware-SDK compatibility, and **performance and
+                         scalability testing** for p95 response time and door
+                         capacity limits.
+   ====================  ======================================================
+
 Off-the-Shelf Component Testing
 ---------------------------------
 

@@ -6,6 +6,9 @@ Test Management and Process
 Test management covers the planning, monitoring, measurement and process
 framework that turn individual tests into evidence for release decisions.
 
+Start with :doc:`testing_fundamentals` for test cases, selection techniques
+and expected outcomes.
+
 Test Planning and Design
 -------------------------
 
@@ -18,6 +21,7 @@ cases.
   traceability.
 
 .. list-table:: Core contents of a test plan
+   :class: wrapped-table
    :header-rows: 1
    :widths: 30 50
 
@@ -25,10 +29,20 @@ cases.
      - Decision
    * - Scope and objectives
      - Features, exclusions and quality risks
+   * - Test basis
+     - Versioned requirements, business rules, designs and change history
    * - Approach and levels
      - Techniques, environments and sequence
+   * - Environment and data
+     - Platforms, dependencies, tools, accounts and prepared records
+   * - Schedule and roles
+     - Activities, owners, availability and milestones
    * - Control
      - Entry criteria, exit criteria, metrics and reporting
+   * - Defect and reporting process
+     - Evidence, triage, escalation and decision ownership
+   * - Risks and contingencies
+     - Threats to testing and fallback arrangements
 
 Test Design Workflow
 ~~~~~~~~~~~~~~~~~~~~
@@ -39,8 +53,127 @@ The process from requirements to executable test cases follows these steps:
    provide the test basis.
 2. **Identify conditions** — determine what must be checked.
 3. **Design cases** — create specific tests with inputs and expected results.
-4. **Prepare data** — assemble realistic test data.
-5. **Define oracle** — establish how correctness will be judged.
+4. **Define oracle** — establish how correctness will be judged before
+   executing the case.
+5. **Prepare data** — assemble realistic, repeatable test data.
+
+Factors Affecting Test Design
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table:: Adapt design to the product and constraints
+   :class: wrapped-table
+   :header-rows: 1
+   :widths: 28 72
+
+   * - Factor
+     - Design response
+   * - Risk and impact
+     - Exercise likely, high-impact failures early and with more variations.
+   * - Requirement quality
+     - Resolve ambiguity, conflicting rules and missing observation points.
+   * - System complexity
+     - Cover interfaces, state transitions and interaction failures.
+   * - Time and resources
+     - Protect critical coverage and report what could not be tested.
+   * - User profile
+     - Include relevant roles, skills, permissions and realistic tasks.
+   * - Environment
+     - Select supported platforms and dependency configurations that affect
+       behavior.
+
+Risk-based priority considers both likelihood and impact. Duplicate salary
+payments warrant deeper testing than a spelling error. Reassess priorities
+when changes or new defects alter the risk; test counts alone do not show
+that the important paths are covered.
+
+Identify requirements in specifications, user stories and business rules;
+ask the responsible stakeholder to resolve missing actors, boundaries or
+conflicting rules. Give each obligation an ID. Use the canonical
+:doc:`Software Requirements Specification
+<../system_analysis_and_design/software_requirements_specification>` guide
+for testability and traceability, then apply
+:ref:`requirements-based-testing` to derive cases.
+
+.. list-table:: Testability review
+   :class: wrapped-table
+   :header-rows: 1
+   :widths: 25 75
+
+   * - Problem
+     - Tester response
+   * - Vague term
+     - Request a measurable value (e.g., replace "search is fast" with "p95 search time stays below 2s at 400 users").
+   * - Missing actor
+     - Identify the authorized user role or permission level required for the action.
+   * - No boundary defined
+     - Define valid, invalid and edge limits for numeric and string inputs.
+   * - Conflicting rules
+     - Resolve the single authoritative source of truth with the product owner.
+   * - Unobservable result
+     - Require an observable user output, persistent log entry or database change.
+
+.. _test-case-lifecycle:
+
+Test Case Lifecycle
+~~~~~~~~~~~~~~~~~~~
+
+1. **Analyze requirements and risks.** Identify normal, alternative and
+   exceptional scenarios and link them to their source.
+2. **Design and review.** Define data, steps and observable expected results;
+   remove duplicate cases that add no distinct coverage.
+3. **Prepare.** Set up accounts, data and a known environment baseline.
+4. **Execute and record.** Preserve the build, actual result, status and
+   evidence for each run.
+5. **Report defects.** Link mismatches to reproducible steps, impact and the
+   affected case. Distinguish product defects from invalid test setup.
+6. **Retest and run regression checks.** Confirm fixes and check their side
+   effects; see :ref:`regression-testing`.
+7. **Report and maintain.** Summarize coverage and residual risk. Update
+   cases after requirement changes, preserve historical results and retire
+   obsolete cases with a reason.
+
+.. list-table:: Test case lifecycle activities
+   :class: wrapped-table
+   :header-rows: 1
+   :widths: 30 70
+
+   * - Stage
+     - Main activity
+   * - Requirement analysis
+     - Understand what needs testing, identify constraints and review testability
+   * - Scenario identification
+     - List normal, alternative, and high-risk exception situations
+   * - Test case design
+     - Specify preconditions, inputs, actions, and expected results with unique IDs
+   * - Data preparation
+     - Create valid, boundary, invalid and isolated test datasets
+   * - Execution
+     - Run the test against an identified build, record actual outcomes and gather evidence
+   * - Defect reporting
+     - Log mismatches with reproducible steps, logs, screenshots and impact level
+   * - Retest and regression
+     - Confirm defect fixes and run regression tests to verify that changes caused no side effects
+   * - Result reporting
+     - Summarize status, execution coverage, open risks and readiness recommendations
+
+.. _test-environment:
+
+Control the Test Environment
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A test environment includes hardware, software, network, data, tools and
+configuration. Record enough detail to reproduce a run:
+
+- Release build, operating system, runtime and dependency versions.
+- Server resources, topology, network conditions and feature settings.
+- Database schema and dataset version, accounts and permissions.
+- Connected services, sandbox endpoints and any stubs or simulators.
+- Test-tool versions, reset procedure and differences from production.
+
+Match production where a difference could change the result. If a case
+passes on a laptop but fails on a shared server, compare these baselines
+before blaming the application. Control shared access and reset state
+between runs; keep sensitive data and credentials out of reports.
 
 Monitoring and Measuring Execution
 ------------------------------------
@@ -50,6 +183,33 @@ execution and defect data into evidence for corrective decisions.
 
 - Track status by build, feature, risk and severity.
 - Interpret metrics together because one percentage can hide important risk.
+
+.. _test-result-statuses:
+
+Test Result Statuses
+~~~~~~~~~~~~~~~~~~~~
+
+.. list-table:: Keep outcomes and missing evidence distinct
+   :class: wrapped-table
+   :header-rows: 1
+   :widths: 20 80
+
+   * - Status
+     - Meaning
+   * - Pass
+     - Observed behavior matches the expected result.
+   * - Fail
+     - Observed behavior differs from the expected result.
+   * - Blocked
+     - A dependency, access problem or prerequisite prevents completion.
+   * - Not run
+     - Execution has not started.
+   * - Invalid
+     - Incorrect setup or a defective test makes the result unusable.
+
+Record the actual output, evidence, build, environment and execution time.
+Keep blocked and invalid cases visible; neither establishes a product pass
+or failure. Preserve previous runs when a case is repeated.
 
 .. _test-execution-metrics:
 
@@ -74,6 +234,13 @@ Execution Metrics and Formulas
      - Total − Executed
    * - Defect closure rate
      - Fixed defects ÷ Reported defects × 100
+
+Define status accounting before using these formulas. The examples below
+count attempted cases, including blocked attempts, as ``Executed``. Thus
+``Remaining`` means not yet attempted; blocked cases still need completion.
+If a dashboard counts only completed pass/fail cases as executed, use that
+denominator consistently and label the difference. A zero denominator gives
+an undefined rate, not a passing result.
 
 .. admonition:: Worked example — metric analysis
 
@@ -156,6 +323,30 @@ and product risk remain clear.
    With 40 tests remaining, 20% failures and 30% of defects still open,
    release is premature without further testing and defect resolution.
 
+Test Design Effectiveness
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Review distinct defects found, their severity, requirement coverage,
+duplicates and effort. More cases do not necessarily detect more important
+faults. One explicitly scoped measure is:
+
+.. math::
+
+   E = \frac{D_{\text{set}}}{D_{\text{set}} + D_{\text{later}}} \times 100\%
+
+Here, ``D_set`` counts distinct defects found by the test set and ``D_later``
+counts additional defects found later within the same scope and cutoff.
+
+For example, a set of 80 cases finds 60 distinct defects. Later user testing
+finds 15 additional defects in the same scope before release. Effectiveness
+is ``60 / (60 + 15) × 100 = 80%``. The denominator counts discovered defects,
+not test cases or all defects that actually exist.
+
+State the scope and discovery cutoff. This retrospective percentage changes
+when more defects are found, ignores severity and effort, and cannot replace
+coverage or release-risk analysis. Improve weak and duplicated cases rather
+than optimizing this percentage alone.
+
 Manual and Automated Testing
 ------------------------------
 
@@ -199,17 +390,22 @@ becomes more cost-effective than manual testing.
 
 .. math::
 
-   \text{Automation cost} = \text{initial scripting time} + n \times \text{automated run time}
+   C_{\text{auto}} = I + n(r + m)
+
+Here, ``I`` is initial scripting time, ``n`` is the number of executions,
+``r`` is run time and ``m`` is maintenance time allocated per run.
 
 **Example:** If a manual test takes 20 minutes, automation takes 180 minutes
-to create, and each automated run costs 2 minutes, break-even occurs after
-10 runs:
+to create, and each automated run plus its allocated maintenance costs
+2 minutes, the costs are equal at 10 runs:
 
 .. math::
 
    20n = 180 + 2n \implies 18n = 180 \implies n = 10
 
-After 10 executions, automated testing becomes cheaper.
+Beyond 10 executions, automated testing becomes cheaper under these
+assumptions. Account for changing maintenance effort and infrastructure
+costs when applying the model to a real project.
 
 Test Team Organization
 -----------------------
@@ -340,6 +536,7 @@ three stages. For detailed coverage of each level:
 - :doc:`unit_and_component_testing` — development-level testing.
 - :doc:`system_testing` — system-level evaluation.
 - :doc:`release_testing` — release-level evidence and decisions.
+- :doc:`user_acceptance_testing` — user and business acceptance evidence.
 
 Related Topics
 --------------

@@ -22,6 +22,7 @@ defined before observing the actual result.
 approved grading rule.
 
 .. list-table:: Components of a good test case
+   :class: wrapped-table
    :header-rows: 1
    :widths: 25 50
 
@@ -40,7 +41,11 @@ approved grading rule.
    * - Actual result
      - Records observation after execution
    * - Status
-     - Pass or fail decision
+     - Outcome using the agreed :ref:`test-result-statuses`
+   * - Traceability
+     - Requirement or risk that justifies the test
+   * - Execution context and evidence
+     - Build, environment, data version, logs and observed record identifiers
 
 .. admonition:: Worked example — student result processing
 
@@ -81,6 +86,23 @@ approved grading rule.
         - Logged in
         - 105
         - Invalid Marks
+
+Test Data Design
+----------------
+
+Select data that distinguishes correct behavior from likely faults. Use
+representative valid classes, invalid classes, boundaries and combinations
+of state or permissions. For an allowed age range of 18 through 60, include
+17, 18, 60 and 61, plus a representative interior value such as 35.
+
+Use synthetic or appropriately masked records. Record the starting state and
+reset method so a previous run cannot change the next test's meaning. For a
+daily transfer limit, the amount already transferred is part of the test
+data, not just the new transfer amount.
+
+Keep the reusable case definition separate from each execution record. See
+:ref:`test-case-lifecycle` for review, execution and maintenance, and
+:ref:`requirements-based-testing` for deriving cases from written rules.
 
 Stakeholders in Software Testing
 ---------------------------------

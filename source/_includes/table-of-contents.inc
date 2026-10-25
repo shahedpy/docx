@@ -22,7 +22,7 @@ Recommended learning path
 4. **Software Engineering and Quality Assurance**: Learn development lifecycles
    in :doc:`Software Engineering <software_engineering/index>`, then verify
    system behavior across all test levels—from unit and component testing to
-   release testing and automation—in :doc:`Software Testing and Quality
+   release testing, user acceptance and automation—in :doc:`Software Testing and Quality
    Assurance <software_testing/index>`.
 5. **Project Management and Professional Ethics**: Plan project baselines, apply
    cybernetic control and Earned Value Management, estimate risk, and uphold
@@ -80,7 +80,7 @@ Browse by goal
    * :doc:`Track revisions and collaborate <git/index>`
      Git branches, commit workflows, merge resolution, and GitHub pull requests.
    * :doc:`Ensure software quality and delivery <software_testing/index>`
-     SDLC models, unit/integration testing, test automation, and release readiness.
+     Quality, test design, unit/integration testing, release evidence, user acceptance, and automation.
    * :doc:`Lead projects and uphold ethics <project_management_and_professional_ethics/index>`
      Governance lifecycles, EVM control, estimation, risk analysis, and professional conduct.
    * :doc:`Understand internet protocols and networking <networking/index>`
