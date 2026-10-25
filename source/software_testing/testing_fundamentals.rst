@@ -87,6 +87,63 @@ approved grading rule.
         - 105
         - Invalid Marks
 
+I/O Test Cases vs. Defect-Focused Tests
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Test cases generally serve one of two complementary purposes:
+
+1. **Input/Output (I/O) test cases** verify that specified functions and state
+   transitions behave as intended under expected valid, boundary and rejected
+   inputs.
+2. **Defect-focused test cases** deliberately target known software failure
+   modes, architectural risks, boundary ambiguities, timing windows and
+   concurrency hazards.
+
+.. admonition:: Worked example — bicycle rental kiosk
+
+   A bicycle-rental kiosk rents a bicycle only when the customer has an active
+   membership and a bicycle is available. Successful rental shows a confirmation,
+   marks one bicycle rented, and decrements the available count by 1. Rejected
+   requests leave the count unchanged. Two customers may simultaneously request
+   the final available bicycle.
+
+   .. list-table:: I/O test cases for bicycle rental kiosk
+      :class: wrapped-table
+      :header-rows: 1
+      :widths: 12 28 25 35
+
+      * - Case ID
+        - Precondition
+        - Input or Action
+        - Expected Output and State
+      * - BK-01
+        - Active member; 2 bicycles available
+        - Request one bicycle
+        - Confirmation displayed; rental recorded; available count becomes 1.
+      * - BK-02
+        - Inactive membership; 2 bicycles available
+        - Request one bicycle
+        - Rejection message displayed; no rental recorded; available count remains 2.
+      * - BK-03
+        - Active member; 0 bicycles available
+        - Request one bicycle
+        - "No bicycles available" displayed; available count remains 0.
+
+   **Defect-focused test (concurrency race condition):**
+   Two active members concurrently submit requests for the single remaining
+   bicycle (`available = 1`) within the same processing window.
+   *Expected outcome:* Exactly one rental succeeds, the available count becomes
+   0, and the other user receives a clear rejection without corrupting data or
+   causing a negative balance.
+
+**Why passing I/O tests does not prove defect-free software:**
+
+As Edsger W. Dijkstra observed, *program testing can be used to show the presence
+of defects, but never to show their absence*. Passing sequential I/O tests proves
+only that the software behaves correctly for the exact inputs and isolated
+states executed. It cannot detect race conditions, timing collisions, memory
+leaks, or unexplored boundary combinations.
+
 Test Data Design
 ----------------
 
@@ -115,6 +172,30 @@ technical and user concerns.
 Common stakeholders include developers, testers, project managers, business
 analysts, end users and operations teams. Each group needs different evidence
 from testing.
+
+.. admonition:: Worked example — stakeholder perspectives in a timetable system
+
+   A ferry timetable application runs on Windows and Linux. Passengers search
+   routes, timetable staff publish schedule updates, and system administrators
+   manage access rights.
+
+   .. list-table:: Stakeholder testing objectives
+      :class: wrapped-table
+      :header-rows: 1
+      :widths: 25 35 40
+
+      * - Stakeholder
+        - Primary interest
+        - Testing objective
+      * - Passengers
+        - Fast, clear, accurate route information
+        - Verify route queries return accurate departure times and legible schedules.
+      * - Timetable staff
+        - Integrity and persistence of schedule data
+        - Ensure schedule updates are preserved and published correctly, even during network drops.
+      * - Administrators
+        - System security, permissions and availability
+        - Confirm role-based access controls prevent unauthorized edits and the app installs reliably.
 
 Objectives of Testing
 ---------------------
@@ -169,6 +250,27 @@ source exposes every type of risk:
 - **Requirements and specifications** describe intended behavior.
 - **Program structure** reveals branches, paths and internal conditions.
 - **Users, defects, interfaces and environments** reveal practical risks.
+
+.. list-table:: Four sources for test cases
+   :class: wrapped-table
+   :header-rows: 1
+   :widths: 25 35 40
+
+   * - Test source
+     - Example action
+     - Expected evidence
+   * - Requirements
+     - Search a route with an approved schedule
+     - Displayed departures match the approved timetable policy.
+   * - Defect history
+     - Simulate a network interruption during a schedule update
+     - Transaction safely retries or aborts without partial data corruption.
+   * - Interfaces
+     - Send malformed timestamp or invalid route ID to the API
+     - Controlled error response without unhandled crash or invalid database write.
+   * - Environments
+     - Execute the installation package on both Windows and Linux targets
+     - Installation and service launch succeed across all supported platforms.
 
 .. _white-box-and-black-box:
 
@@ -269,6 +371,84 @@ off-by-one and comparison faults are most common.
 - Test 79 (just below the boundary)
 - Test 80 (at the boundary)
 - Test 81 (just above the boundary)
+
+Why Complete Branch Coverage Can Miss Boundary Faults
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A common misconception is that achieving 100% white-box statement or branch
+coverage guarantees thorough testing. While branch coverage confirms that every
+decision branch has been executed, it does not confirm that the decision
+boundaries implemented in code match the approved specification or oracle.
+
+.. admonition:: Worked example — car parking duration charges
+
+   A car-parking system calculates charges from whole hours parked (1–12 hours).
+   Policy rules:
+   
+   - Parking up to 3 hours costs BDT 50 per hour.
+   - Parking beyond 3 hours costs BDT 40 per hour for the entire duration.
+   - Durations outside 1–12 are rejected.
+
+   The developer writes the following code:
+
+   .. code-block:: python
+
+      def calculate_parking_fee(hours: int):
+          if hours < 1 or hours > 12:
+              return "Invalid duration"
+          elif hours < 3:        # Fault: policy states up to 3 hours (should be <= 3)
+              return hours * 50
+          else:
+              return hours * 40
+
+   **White-box branch test suite:**
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 15 25 30 30
+
+      * - Input
+        - Path Taken
+        - Output
+        - Branch Exercised
+      * - ``hours = 0``
+        - ``hours < 1``
+        - "Invalid duration"
+        - First ``if`` branch (True)
+      * - ``hours = 2``
+        - ``hours < 3``
+        - ``100`` (2 × 50)
+        - Second ``elif`` branch (True)
+      * - ``hours = 4``
+        - ``else``
+        - ``160`` (4 × 40)
+        - Final ``else`` branch (True)
+
+   Every decision branch in the code is executed; **branch coverage is 100%**.
+   However, the boundary value ``hours = 3`` is never tested. When ``hours = 3``:
+
+   - The code enters the ``else`` branch and computes ``3 * 40 = 120``.
+   - The approved policy oracle dictates: up to 3 hours costs BDT 50/hr, so
+     ``3 * 50 = 150``.
+   - A customer parking for exactly 3 hours is incorrectly undercharged!
+
+.. admonition:: Worked example — art-print discount boundary
+
+   An art-print service charges BDT 100 per print for quantities from 1 to 50.
+   Quantities of 20 or more receive a 10% discount (BDT 90 per print).
+   The developer writes ``if quantity > 20: return quantity * 90``.
+
+   - A white-box test suite with quantities 10 and 30 achieves 100% branch
+     coverage.
+   - Black-box boundary value analysis derives tests at **19, 20 and 21**:
+     - Quantity 19: BDT 1,900 (19 × 100; no discount).
+     - Quantity 20: BDT 1,800 (20 × 90; discount applied).
+     - Quantity 21: BDT 1,890 (21 × 90; discount applied).
+   - Evaluating ``quantity = 20`` against the code reveals that it returns
+     BDT 2,000 instead of BDT 1,800.
+
+Black-box boundary value analysis is indispensable because it tests against the
+**external oracle**, exposing logic faults that internal branch coverage misses.
 
 .. admonition:: Worked example — integrated scenario
 

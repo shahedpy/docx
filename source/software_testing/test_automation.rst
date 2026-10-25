@@ -27,6 +27,116 @@ Good candidates often include:
 Keep exploratory work, visual judgement and one-off investigations manual
 when automation would be fragile or provide little repeatable value.
 
+.. list-table:: Manual vs. automated testing suitability
+   :class: wrapped-table
+   :header-rows: 1
+   :widths: 25 38 37
+
+   * - Testing aspect
+     - Best suited for manual testing
+     - Best suited for automated testing
+   * - Test focus
+     - Exploratory testing, visual styling, UX feel and new features under design flux.
+     - Repetitive regression tests, API contract checks, boundary calculations and load tests.
+   * - Oracles
+     - Subjective or nuanced human judgement (e.g. "Does this layout feel intuitive?").
+     - Exact, machine-verifiable assertions (e.g. status code 200, balance = 400).
+   * - Execution frequency
+     - Executed once or infrequently during initial exploration.
+     - Executed repeatedly with every code commit or nightly build cycle.
+   * - Cost profile
+     - Low initial setup; constant ongoing cost per manual execution.
+     - High initial script development and maintenance; negligible execution cost per run.
+
+.. _automation-break-even-analysis:
+
+Automation Break-Even and Cost-Benefit Analysis
+-----------------------------------------------
+
+Automating a test is an engineering investment. A simple economic model determines
+the **break-even point**—the number of test execution cycles ($n$) after which
+automation saves more effort than manual testing.
+
+**1. Manual testing effort for $n$ runs:**
+
+.. math::
+
+   E_{\text{manual}}(n) = n \times t_{\text{manual}}
+
+where $t_{\text{manual}}$ is the human execution time per test run.
+
+**2. Automated testing effort for $n$ runs:**
+
+.. math::
+
+   E_{\text{auto}}(n) = T_{\text{initial}} + n \times (t_{\text{run}} + t_{\text{maint}})
+
+where $T_{\text{initial}}$ is the initial scripting and setup effort, $t_{\text{run}}$
+is the machine execution time per run, and $t_{\text{maint}}$ is the allocated
+script maintenance effort per run.
+
+**3. Break-even execution count ($n_{\text{break-even}}$):**
+
+Setting $E_{\text{manual}}(n) = E_{\text{auto}}(n)$ yields:
+
+.. math::
+
+   n \times t_{\text{manual}} = T_{\text{initial}} + n \times (t_{\text{run}} + t_{\text{maint}})
+
+.. math::
+
+   n_{\text{break-even}} = \frac{T_{\text{initial}}}{t_{\text{manual}} - (t_{\text{run}} + t_{\text{maint}})}
+
+**4. Effort saved over $N$ runs:**
+
+.. math::
+
+   \text{Effort Saved} = E_{\text{manual}}(N) - E_{\text{auto}}(N)
+
+.. admonition:: Worked example 1 — laundry service charge automation
+
+   A stable unit test for ``charge(kg)`` takes **16 minutes** manually.
+   Automating the test requires **140 minutes** initially, plus **2 minutes**
+   per run for execution and script maintenance. The test will run **20 times**.
+
+   **Effort equations:**
+
+   - $E_{\text{manual}}(n) = 16n$
+   - $E_{\text{auto}}(n) = 140 + 2n$
+
+   **Break-even calculation:**
+
+   .. math::
+
+      16n = 140 + 2n \implies 14n = 140 \implies n = 10 \text{ runs}
+
+   - At $n = 10$ runs, both methods require exactly $160$ minutes.
+   - For $N = 20$ runs:
+     - Manual effort: $20 \times 16 = 320$ minutes.
+     - Automated effort: $140 + (20 \times 2) = 180$ minutes.
+     - Net effort saved: $320 - 180 = 140$ minutes (**43.75% effort reduction**).
+
+.. admonition:: Worked example 2 — e-commerce checkout regression test
+
+   A critical checkout regression test takes **25 minutes** manually.
+   Automating the workflow takes **180 minutes** initially and **5 minutes**
+   per run including maintenance. The suite will run **15 times**.
+
+   **Break-even calculation:**
+
+   .. math::
+
+      n_{\text{break-even}} = \frac{180}{25 - 5} = \frac{180}{20} = 9 \text{ runs}
+
+   - For $N = 15$ runs:
+     - Manual effort: $15 \times 25 = 375$ minutes.
+     - Automated effort: $180 + (15 \times 5) = 255$ minutes.
+     - Net effort saved: $375 - 255 = 120$ minutes.
+
+If a test will execute fewer times than its break-even point (or if the feature
+changes so frequently that maintenance exceeds $t_{\text{manual}}$), manual
+testing remains the more economical approach.
+
 Build Reliable Automated Checks
 -------------------------------
 

@@ -86,6 +86,32 @@ Components are added one at a time, testing after each addition.
    * - Failures can be linked to the latest addition
      - Needs stubs, drivers and integration planning
 
+.. admonition:: Worked example — incremental checkout integration
+
+   An online store connects three components: a **Checkout** module, an
+   **Inventory Database**, and a third-party **Payment SDK** (source code
+   unavailable). Successful payment must create one order and reduce stock once;
+   failed payment must do neither.
+
+   **Step 1: Connect Checkout to Payment SDK**
+
+   - **Configuration:** Use an *Inventory Stub* that simulates available stock
+     and a test driver that triggers checkout requests.
+   - **Interaction:** Checkout calls the Payment SDK with order amount and customer token.
+   - **Expected result:** Payment SDK returns authorization; Checkout creates
+     a single pending order record. If payment fails, the order is cancelled.
+     Verifies payment contract and state handling without risking inventory corruption.
+
+   **Step 2: Add the Inventory Database**
+
+   - **Configuration:** Connect the real inventory database to the verified
+     Checkout–Payment SDK subsystem.
+   - **Interaction:** Upon receiving payment authorization from the SDK,
+     Checkout initiates stock deduction in the inventory database.
+   - **Expected result:** Stock decrements by exactly the purchased quantity
+     once. If payment times out or fails, neither order is finalized nor stock
+     reduced.
+
 Top-Down Integration
 ~~~~~~~~~~~~~~~~~~~~~
 
@@ -297,6 +323,34 @@ application's retry logic.
    * - Failure behavior
      - Timeout and unavailable service
      - Fallback and recovery
+
+.. admonition:: Worked example — vendor Payment SDK test suite
+
+   An e-commerce system integrates a third-party payment gateway SDK whose source
+   code is unavailable. A recent upgrade changed response codes and timeout semantics.
+
+   .. list-table:: Vendor SDK test cases
+      :class: wrapped-table
+      :header-rows: 1
+      :widths: 15 35 50
+
+      * - Case ID
+        - Condition or Stimulus
+        - Expected Result
+      * - SDK-01
+        - Successful payment with new response code (e.g., HTTP 200 / code ``AUTH_OK``)
+        - Application parses new response code correctly, creates exactly one order record, and transitions to confirmation.
+      * - SDK-02
+        - Delayed payment response (gateway responds after 5.0s local timeout)
+        - Application marks transaction as pending/timed out, avoids duplicate retry charges, and handles late reply idempotently.
+      * - SDK-03
+        - Unavailable gateway service (connection refused or HTTP 503)
+        - Application catches connection error gracefully, displays a user-friendly retry message, and preserves shopping cart state.
+
+   **Required information in the test record:**
+   Always record the exact SDK library version (e.g. ``v2.4.1-build804``),
+   sandbox endpoint URL, merchant credentials ID, timeout configuration
+   settings, and network conditions used during testing.
 
 .. admonition:: Worked example — warehouse robot integration
 

@@ -31,6 +31,75 @@ The environment should resemble production where practical, especially for
 network behavior, storage, identity, configuration and workload. Record any
 differences that could affect the results.
 
+.. _system-test-plan-structure:
+
+System Test Plan Structure
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A formal system test plan coordinates resources, technical scope, and decision
+criteria:
+
+.. list-table:: Core elements of a system test plan
+   :class: wrapped-table
+   :header-rows: 1
+   :widths: 22 78
+
+   * - Element
+     - Content and purpose
+   * - Scope
+     - Explicitly defines in-scope features (e.g. meal rules, allergy exclusions,
+       substitutions, order counts) and excluded areas.
+   * - Test basis
+     - Approved requirements specifications, user tasks, change requests and
+       regulatory mandates.
+   * - Approach
+     - Risk-based prioritization, testing levels, workload models, automation
+       strategy and regression coverage.
+   * - Roles and responsibilities
+     - Testers execute procedures; domain experts clarify business rules;
+       the product owner/sponsor retains final acceptance sign-off authority.
+   * - Entry criteria
+     - Stable identified build, complete integration test results, verified
+       environment baseline and prepared test data.
+   * - Exit criteria
+     - 100% of critical tests pass, agreed requirements coverage achieved,
+       zero open blocking/critical defects, and residual risks meet agreed thresholds.
+   * - Reporting
+     - Test execution status, defect breakdown by severity, environment deviations
+       and release recommendation.
+   * - Contingencies
+     - Fallback procedures if environment or dependencies fail (e.g., restoring
+       a verified database snapshot).
+
+.. _risk-based-prioritization:
+
+Risk-Based Prioritization of Testing Areas
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+When testing time or resources are constrained, prioritize testing areas based
+on the severity of failure impact:
+
+.. list-table:: Risk-to-priority hierarchy
+   :class: wrapped-table
+   :header-rows: 1
+   :widths: 15 25 60
+
+   * - Priority
+     - Area / Concern
+     - Rationale and impact
+   * - **Priority 1**
+     - Life safety and health protection (e.g., allergy exclusions)
+     - Highest risk: failures can cause severe physical harm, illness or legal liability.
+   * - **Priority 2**
+     - Governance and access control (e.g., substitution approval)
+     - High risk: unauthorized bypasses compromise regulatory compliance and safety rules.
+   * - **Priority 3**
+     - Core operational accuracy (e.g., meal count calculations)
+     - Medium risk: calculation errors disrupt operations, waste budget or leave users unserved.
+   * - **Priority 4**
+     - Cosmetic and UI styling (e.g., menu colors)
+     - Lower risk: styling errors rarely disrupt functional execution, unless contrast impedes readability.
+
 System Test Types
 -----------------
 
@@ -145,9 +214,11 @@ count alone does not specify requests per second.
        such as p95, not just the average.
    * - Throughput
      - Completed transactions per unit time; distinguish successful
-       throughput from all completed requests.
+       throughput from all completed requests:
+       $$\text{Throughput} = \frac{\text{Successful Requests}}{\text{Duration in seconds}}$$
    * - Error rate
-     - Failed requests divided by attempted requests, multiplied by 100%.
+     - Failed requests divided by attempted requests, multiplied by 100%:
+       $$\text{Error Rate} = \frac{\text{Failed Requests}}{\text{Attempted Requests}} \times 100\%$$
    * - Concurrency
      - Users or tasks active at the same time.
    * - Utilization
@@ -155,11 +226,39 @@ count alone does not specify requests per second.
        network, database pools and queues as relevant.
 
 Use load tests for expected demand, stress tests to explore overload and
-recovery, and stability tests for sustained operation. In a stress report,
-identify the knee where latency rises sharply, the workload where agreed
-limits first fail, the failure mode and recovery after removing stress.
-During a soak test, compare early and late behavior and track memory,
-handles, pools, queues and log growth.
+recovery, and stability tests for sustained operation.
+
+.. admonition:: Worked example — load, stress and stability test design
+
+   A live sports-commentary streaming service supports 2,000 concurrent listeners.
+   Normal use mix: 70% audio listening, 20% match-page refreshes, 10% comments.
+
+   .. list-table:: Load, stress and stability test specifications
+      :class: wrapped-table
+      :header-rows: 1
+      :widths: 18 27 25 30
+
+      * - Test Type
+        - Workload & Duration
+        - Key Measurements
+        - Expected Result
+      * - **Load**
+        - 2,000 concurrent users for 30 min (70/20/10 mix)
+        - p95 latency, error rate, throughput
+        - p95 < 2.0s; error rate < 1.0%; stable throughput.
+      * - **Stress**
+        - Ramp beyond capacity (3,000–4,000 users)
+        - Error handling, breaking point, recovery time
+        - Overload rejected safely (HTTP 429/503); recovers within 3 minutes of normal load.
+      * - **Stability (Soak)**
+        - Continuous 2,000-user load for 10 hours
+        - Memory usage, thread counts, open handles
+        - Memory remains steady without monotonic growth; zero resource leaks.
+
+   *Release readiness verdict if memory keeps rising:* **Hold or reject release.**
+   Even if the 30-minute load test passes, a steadily growing memory trend in
+   the 10-hour stability run signals a memory leak that will crash production
+   during prolonged operations.
 
 .. list-table:: Performance and scalability compared
    :class: wrapped-table
@@ -183,8 +282,37 @@ A **bottleneck** limits overall performance. Correlate latency and throughput
 with resource and dependency measurements; slow responses alone do not prove
 which component is responsible. For scalability, compare multiple workload,
 data-size or resource configurations and record where adding capacity stops
-producing useful gains. See :ref:`release-performance-evidence` for a worked
-release decision using these measurements.
+producing useful gains.
+
+.. admonition:: Worked example — video platform throughput and scalability analysis
+
+   A video-learning platform has service targets: at least **14 successful requests/s**,
+   **p95 < 2.5 seconds**, and **errors < 1%**.
+   In a 20-minute test, 18,000 requests were attempted and 17,640 succeeded; p95 was 2.2s.
+   Separate tests achieved 150 requests/s with 1 server, 285 with 2 servers, and 330 with 4 servers.
+
+   **1. Performance metrics:**
+
+   - Duration: $20 \times 60 = 1,200$ seconds.
+   - Successful throughput: $\frac{17,640}{1,200} = 14.7 \text{ req/s}$ (Target $\ge 14$: **Pass**).
+   - Failed requests: $18,000 - 17,640 = 360$.
+   - Error rate: $\frac{360}{18,000} \times 100 = 2.0\%$ (Target $< 1\%$: **FAIL**).
+   - p95 latency: $2.2 \text{ seconds}$ (Target $< 2.5\text{s}$: **Pass**).
+   - *Verdict:* The candidate fails combined performance criteria because errors exceed the limit.
+
+   **2. Scalability analysis:**
+
+   .. math::
+
+      \text{Scaling from 1 to 2 servers:} \quad \frac{285 - 150}{150} \times 100 = 90.0\% \text{ improvement}
+
+   .. math::
+
+      \text{Scaling from 2 to 4 servers:} \quad \frac{330 - 285}{285} \times 100 \approx 15.79\% \text{ improvement}
+
+   Doubling hardware from 2 to 4 servers yields only a **15.79%** gain compared to
+   a **90%** gain when scaling from 1 to 2 servers. This indicates severe diminishing
+   returns and reveals an underlying bottleneck (such as database locking or network saturation).
 
 .. _regression-testing:
 
@@ -260,19 +388,58 @@ estimate is:
 
 .. math::
 
-   A = \frac{\text{MTBF}}{\text{MTBF} + \text{MTTR}}
+   A = \frac{\text{MTBF}}{\text{MTBF} + \text{MTTR}} \times 100\%
 
-Treat these as summaries of observed behavior, not guarantees about future
-operation. State the observation period, failure definition and exclusions
-alongside any reported value.
+.. admonition:: Worked example 1 — municipal water monitoring service
 
-**Worked example:** A service operates for 800 hours, experiences five
-failures and takes 10 hours in total to restore after those failures.
-Observed failure rate is ``5 / 800 = 0.00625`` failures per hour, MTBF is
-``800 / 5 = 160`` hours, and MTTR is ``10 / 5 = 2`` hours. Estimated
-availability is ``160 / (160 + 2) × 100 = 98.77%``. Here operating time
-excludes repair downtime. Five failures are a small sample, and a different
-usage profile may produce different results.
+   A water-monitoring service records **8 failures in 960 operating hours**
+   and requires **24 hours of restoration** (repair downtime separate from operating time).
+
+   .. math::
+
+      \text{Failure rate } \lambda = \frac{8}{960} \approx 0.00833 \text{ failures/hour}
+
+   .. math::
+
+      \text{MTBF} = \frac{960}{8} = 120 \text{ hours}
+
+   .. math::
+
+      \text{MTTR} = \frac{24}{8} = 3 \text{ hours}
+
+   .. math::
+
+      \text{Availability} = \frac{120}{120 + 3} \times 100 = \frac{120}{123} \times 100 \approx 97.56\%
+
+.. admonition:: Worked example 2 — hospital appointment booking system
+
+   A hospital booking system records **6 failures in 600 operating hours**
+   and requires **12 hours of total restoration time**.
+
+   .. math::
+
+      \text{Failure rate } \lambda = \frac{6}{600} = 0.01 \text{ failures/hour}
+
+   .. math::
+
+      \text{MTBF} = \frac{600}{6} = 100 \text{ hours}
+
+   .. math::
+
+      \text{MTTR} = \frac{12}{6} = 2 \text{ hours}
+
+   .. math::
+
+      \text{Availability} = \frac{100}{100 + 2} \times 100 = \frac{100}{102} \times 100 \approx 98.04\%
+
+**Critical limitations of reliability estimates:**
+
+1. **Small sample size:** 6 to 8 failures provide a narrow statistical sample,
+   producing wide confidence intervals.
+2. **Workload representativeness:** Tests frequently over-exercise visible screens
+   (e.g., dashboards) and under-exercise background ingestion or sensor processing.
+3. **Operational reality:** Passing user-interface tests alone does not prove that
+   continuous background data collection is reliable under production stress.
 
 Report Results
 --------------

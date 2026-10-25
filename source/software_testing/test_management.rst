@@ -175,6 +175,24 @@ passes on a laptop but fails on a shared server, compare these baselines
 before blaming the application. Control shared access and reset state
 between runs; keep sensitive data and credentials out of reports.
 
+.. list-table:: Environment baseline and release records
+   :class: wrapped-table
+   :header-rows: 1
+   :widths: 28 72
+
+   * - Record type
+     - Required contents for repeatable evidence
+   * - Environment baseline
+     - Build ID; operating system; server and database versions; configuration
+       flags; connected external services; network topology; test tool versions.
+   * - Controlled test data
+     - Versioned synthetic records (users, permissions, transaction states);
+       database snapshot identifier; documented reset procedure before repeated runs.
+   * - Release test report
+     - Candidate release identity; tested requirements and scenarios; breakdown of
+       pass/fail/blocked/not-run results; linked defects; environment deviations;
+       residual risks and formal release recommendation.
+
 Monitoring and Measuring Execution
 ------------------------------------
 
@@ -206,6 +224,35 @@ Test Result Statuses
      - Execution has not started.
    * - Invalid
      - Incorrect setup or a defective test makes the result unusable.
+
+.. admonition:: Worked example — assigning test result statuses
+
+   A language-learning mobile application undergoes pre-release testing.
+   Consider the following five test executions:
+
+   .. list-table:: Case status assignments
+      :class: wrapped-table
+      :header-rows: 1
+      :widths: 15 18 67
+
+      * - Case ID
+        - Status
+        - Operational Reason
+      * - Case A
+        - **Pass**
+        - Actual lesson completion score matches the expected score exactly.
+      * - Case B
+        - **Fail**
+        - Actual lesson score differs from the approved expected score.
+      * - Case C
+        - **Blocked**
+        - The third-party speech recognition service is offline; execution cannot proceed.
+      * - Case D
+        - **Not run**
+        - Test case is scheduled for the cycle, but execution has not yet started.
+      * - Case E
+        - **Invalid**
+        - Tester used invalid student profile data, rendering the result invalid; test data must be corrected and rerun.
 
 Record the actual output, evidence, build, environment and execution time.
 Keep blocked and invalid cases visible; neither establishes a product pass
@@ -288,40 +335,38 @@ and product risk remain clear.
 - A high closure rate can hide reopened or poorly fixed defects.
 - Trend and risk matter more than an isolated percentage.
 
-.. _fee-payment-metrics-example:
-
 .. admonition:: Practical example — university fee-payment system metrics
 
-   A fee-payment system has 200 test cases planned. In sprint 3, the team
-   executed 160 cases: 120 passed, 32 failed, and 8 were blocked. 40 defects
-   were reported and 28 were fixed.
+   A fee-payment system has **120 test cases planned**. The team executes
+   **90 tests**: **72 pass** and **18 fail**. The cycle logs **24 defects**,
+   of which **18 are fixed**. The fee calculation rules recently changed.
 
-   .. code-block:: python
+   .. math::
 
-      total = 200
-      executed = 160
-      passed = 120
-      failed = 32
-      blocked = 8
-      reported_defects = 40
-      fixed_defects = 28
+      \text{Execution rate} = \frac{90}{120} \times 100 = 75.0\%
 
-      execution_rate = (executed / total) * 100          # 80.0%
-      pass_rate = (passed / executed) * 100              # 75.0%
-      failure_rate = (failed / executed) * 100           # 20.0%
-      blocked_rate = (blocked / total) * 100             # 4.0%
-      remaining = total - executed                       # 40
-      defect_closure = (fixed_defects / reported_defects) * 100  # 70.0%
+   .. math::
 
-      print(f"Execution rate:      {execution_rate:.1f}%")
-      print(f"Pass rate:           {pass_rate:.1f}%")
-      print(f"Failure rate:        {failure_rate:.1f}%")
-      print(f"Blocked rate:        {blocked_rate:.1f}%")
-      print(f"Remaining tests:     {remaining}")
-      print(f"Defect closure rate: {defect_closure:.1f}%")
+      \text{Pass rate} = \frac{72}{90} \times 100 = 80.0\%
 
-   With 40 tests remaining, 20% failures and 30% of defects still open,
-   release is premature without further testing and defect resolution.
+   .. math::
+
+      \text{Failure rate} = \frac{18}{90} \times 100 = 20.0\%
+
+   .. math::
+
+      \text{Remaining tests} = 120 - 90 = 30 \text{ unexecuted tests}
+
+   .. math::
+
+      \text{Defect closure rate} = \frac{18}{24} \times 100 = 75.0\%
+
+   **Release readiness analysis:**
+   These percentages alone do not establish release readiness. 25% of planned
+   tests remain unexecuted (30 tests), 20% of executed tests failed, and 6
+   reported defects remain open. Furthermore, because fee calculation rules
+   recently changed, targeted regression tests must be executed before
+   recommending release.
 
 Test Design Effectiveness
 ~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -332,20 +377,41 @@ faults. One explicitly scoped measure is:
 
 .. math::
 
-   E = \frac{D_{\text{set}}}{D_{\text{set}} + D_{\text{later}}} \times 100\%
+   \text{DDE} = \frac{D_{\text{set}}}{D_{\text{set}} + D_{\text{later}}} \times 100\%
 
-Here, ``D_set`` counts distinct defects found by the test set and ``D_later``
-counts additional defects found later within the same scope and cutoff.
+Here, ``D_set`` counts distinct defects found by the designed test suite and
+``D_later`` counts additional distinct defects found later within the same scope
+and cutoff (such as during user acceptance testing).
 
-For example, a set of 80 cases finds 60 distinct defects. Later user testing
-finds 15 additional defects in the same scope before release. Effectiveness
-is ``60 / (60 + 15) × 100 = 80%``. The denominator counts discovered defects,
-not test cases or all defects that actually exist.
+.. admonition:: Worked example — pre-release defect detection effectiveness
 
-State the scope and discovery cutoff. This retrospective percentage changes
-when more defects are found, ignores severity and effort, and cannot replace
-coverage or release-risk analysis. Improve weak and duplicated cases rather
-than optimizing this percentage alone.
+   A language-learning application has **70 designed test cases**.
+   The designed test suite discovers **45 distinct defects**.
+   Later user testing discovers **15 additional distinct defects** within the
+   same functional scope before release.
+
+   .. math::
+
+      \text{DDE} = \frac{45}{45 + 15} \times 100 = \frac{45}{60} \times 100 = 75.0\%
+
+   **Operational meaning:**
+   The formal test suite detected 75% of all distinct defects that were
+   discovered before release in this scope. Note that the 70 designed test
+   cases are *not* part of the denominator.
+
+   **Limitations of the metric:**
+
+   1. It is purely retrospective and dependent on subsequent defect discovery.
+   2. It reveals nothing about unknown, latent defects that remain undiscovered.
+   3. It treats all defects equally, ignoring defect severity and business impact.
+   4. It does not measure the effort or cost required to design and execute tests.
+
+   **Actionable lifecycle improvements after escaped defects:**
+
+   - Trace every escaped defect to requirements to identify missing test scenarios.
+   - Add targeted boundary, concurrency and error-handling test cases.
+   - Remove redundant duplicate test cases that add execution cost without unique coverage.
+   - Update regression suites and record exact environment baselines.
 
 Manual and Automated Testing
 ------------------------------

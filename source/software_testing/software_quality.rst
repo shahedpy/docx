@@ -14,6 +14,90 @@ differently.
    A university result system may calculate grades correctly but still have
    poor quality if it is slow, confusing or frequently unavailable.
 
+Programming vs. Software Engineering
+------------------------------------
+
+Software quality requires viewing software through an engineering discipline
+rather than as isolated programming:
+
+- **Programming** focuses on writing source code to implement specific
+  algorithms, logic and functions, often undertaken as an individual task.
+- **Software engineering** applies a systematic, disciplined, quantifiable
+  approach across the entire software life cycle. It encompasses requirement
+  analysis, architectural design, verification and testing, configuration
+  management, deployment, operational maintenance, and team collaboration.
+
+.. admonition:: Worked example — community centre room booking
+
+   A community centre develops a room-booking application. Rooms can be booked
+   only when available for durations between one and four hours. The application
+   must also handle changing opening hours post-deployment and provide operational
+   runbooks and backup procedures.
+
+   - **Programming aspect:** Writing the logic to check room availability and
+     calculate booking fees.
+   - **Software engineering aspect:** Analyzing user workflows, designing for
+     maintainability so opening hours can change without altering core code,
+     managing data consistency across concurrent requests, establishing
+     backup/recovery runbooks, and verifying behavior across every life cycle
+     stage.
+
+Software Elements Beyond Program Code
+-------------------------------------
+
+Software is not merely executable code or scripts. A complete software product
+comprises four essential elements:
+
+.. list-table:: Software elements beyond program code
+   :class: wrapped-table
+   :header-rows: 1
+   :widths: 28 72
+
+   * - Element
+     - Purpose and role in project
+   * - Operating and configuration data
+     - Master tables, room records, fee schedules, system limits and seed data
+       needed for normal execution.
+   * - User and technical documentation
+     - Installation guides, user manuals, administration runbooks and API
+       specifications that enable stakeholders to operate and maintain the system.
+   * - Operational and recovery procedures
+     - Backup scripts, disaster recovery instructions, health-check runbooks
+       and rollback plans that safeguard system continuity.
+   * - Test assets and quality records
+     - Test cases, synthetic datasets, traceability matrices and verification logs
+       that provide evidence of correct behavior.
+
+Testing Across the Development Life Cycle
+-----------------------------------------
+
+Quality assurance activities must not wait until all code is finished. Testing
+and review activities occur across every life cycle phase:
+
+.. list-table:: Life cycle testing and review activities
+   :class: wrapped-table
+   :header-rows: 1
+   :widths: 20 40 40
+
+   * - Life cycle stage
+     - Testing or review activity
+     - Expected output
+   * - Requirements
+     - Review availability rules, duration limits and constraints
+     - Unambiguous, testable rules and documented acceptance conditions
+   * - Design
+     - Inspect booking interfaces, concurrency handling and data schemas
+     - Architectural defect reports and planned component interaction tests
+   * - Implementation
+     - Run automated unit tests for booking validation and duration rules
+     - Unit test execution logs and code-level defect reports
+   * - System build
+     - Execute end-to-end room-booking workflows with concurrency checks
+     - Auditable evidence that reservations, database updates and state changes succeed
+   * - Maintenance
+     - Perform regression testing and impact analysis after changing opening hours
+     - Evidence that rule modifications work without causing regressions in existing features
+
 Five Views of Software Quality
 ------------------------------
 
@@ -310,6 +394,41 @@ environments with limited modification.
 
    Crashing during peak hours is the greatest operational risk because it can
    cause failed or half-complete transfers and service unavailability.
+
+.. admonition:: Worked example — seed-order application quality evaluation
+
+   A gardening club selects an application for seed orders. Members find it
+   visually professional, fits their budget, and correctly calculates orders
+   using less memory than alternatives. However, reports run slowly, new members
+   struggle to locate cancellations, sessions occasionally terminate unexpectedly,
+   and changing a delivery fee rule requires modifying four separate source files.
+
+   .. list-table:: Quality attributes and assessment activities
+      :class: wrapped-table
+      :header-rows: 1
+      :widths: 22 22 56
+
+      * - Concern
+        - Quality attribute
+        - Assessment activity and evidence
+      * - Slow reports
+        - Efficiency
+        - Run representative reports under load; measure response latency and server utilization against agreed SLAs.
+      * - Hard-to-find cancellation
+        - Usability
+        - Conduct usability evaluation with first-time members; measure task completion rate and time to cancel.
+      * - Interrupted sessions
+        - Reliability
+        - Execute endurance and network-loss testing; observe session state recovery and error persistence.
+      * - Scattered fee rule edits
+        - Maintainability
+        - Perform static code inspection and dependency analysis; assess architectural modularity and change impact.
+
+   **Why correct calculations alone cannot establish quality:**
+   Correct calculations satisfy only functional correctness (manufacturing view).
+   If members cannot navigate cancellations easily, reports stall, sessions drop
+   unreliably, or minor rule updates require scattered code edits, the software
+   fails critical usability, efficiency, reliability, and maintainability expectations.
 
 Error, Fault, Defect and Failure
 ---------------------------------

@@ -53,6 +53,84 @@ This is the standard structure for writing clear, maintainable unit tests:
 3. **Assert** — check outputs and effects.
 4. **Clean up** — restore shared state if necessary.
 
+.. admonition:: Practical example — laundry service charge calculation
+
+   A laundry service uses ``charge(kg)``, which accepts whole-number weights
+   from 1 to 10 kg and charges BDT 80 per kg. Values below 1 or above 10 kg
+   are rejected. The module reads the active rate from an external ``RateService``.
+
+   .. list-table:: Test cases for charge(kg)
+      :class: wrapped-table
+      :header-rows: 1
+      :widths: 12 18 20 25 25
+
+      * - Case ID
+        - Category
+        - Input (kg)
+        - Expected Output
+        - Oracle
+      * - U1
+        - Normal
+        - 5
+        - BDT 400
+        - 5 × 80 = BDT 400
+      * - U2
+        - Lower boundary
+        - 1
+        - BDT 80
+        - Lower limit included: 1 × 80 = BDT 80
+      * - U3
+        - Upper boundary
+        - 10
+        - BDT 800
+        - Upper limit included: 10 × 80 = BDT 800
+      * - U4
+        - Invalid lower
+        - 0
+        - ValueError
+        - Values < 1 rejected
+      * - U5
+        - Invalid upper
+        - 11
+        - ValueError
+        - Values > 10 rejected
+
+   **Arrange–Act–Assert test with a stub:**
+
+   .. code-block:: python
+
+      import pytest
+
+      class RateServiceStub:
+          """Stub providing a fixed rate of BDT 80 per kg."""
+          def get_rate_per_kg(self) -> float:
+              return 80.0
+
+      def calculate_laundry_charge(kg: int, rate_service) -> float:
+          if not isinstance(kg, int) or kg < 1 or kg > 10:
+              raise ValueError(f"Weight must be a whole number between 1 and 10 kg; received {kg}")
+          rate = rate_service.get_rate_per_kg()
+          return kg * rate
+
+      def test_laundry_charge_normal_case():
+          # 1. Arrange: set up inputs and the rate service stub
+          stub_rate = RateServiceStub()
+          weight = 5
+
+          # 2. Act: invoke the unit under test
+          total = calculate_laundry_charge(weight, stub_rate)
+
+          # 3. Assert: verify expected calculation (5 * 80 = 400)
+          assert total == 400.0
+
+      def test_laundry_charge_invalid_boundary():
+          # Arrange
+          stub_rate = RateServiceStub()
+
+          # Act & Assert
+          with pytest.raises(ValueError, match="between 1 and 10 kg"):
+              calculate_laundry_charge(0, stub_rate)
+
 Unit Test Case Categories
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -196,10 +274,58 @@ Test-Driven Development
 
 TDD follows a short **red–green–refactor** cycle for each small behavior:
 
-1. **Write a failing test** — define the expected behavior first.
-2. **Write minimal code** — make the test pass with the simplest solution.
-3. **Run all tests** — confirm nothing else broke.
-4. **Refactor** — improve structure while tests keep passing.
+1. **Write a failing test (Red)** — define the expected behavior before writing code; confirm it fails.
+2. **Write minimal code (Green)** — write the smallest amount of production code needed to make the test pass.
+3. **Run all tests** — confirm the new test passes and no existing behavior broke.
+4. **Refactor** — improve design, readability and eliminate duplication while all tests keep passing.
+
+.. admonition:: Worked example — TDD cycle for meter reading validation
+
+   A home-energy monitoring application must reject meter readings below zero.
+   The developer uses TDD for ``validate_reading(value)``. Zero and positive
+   numbers are valid; negative numbers return ``"Invalid reading"``.
+
+   **1. Red Phase:** Write the test first.
+
+   .. code-block:: python
+
+      def test_validate_reading_negative():
+          # Assert that a negative meter reading returns the expected error
+          assert validate_reading(-1) == "Invalid reading"
+
+   *Run test:* Fails because ``validate_reading`` does not yet exist.
+
+   **2. Green Phase:** Write minimal production code to pass the assertion.
+
+   .. code-block:: python
+
+      def validate_reading(value: float) -> str:
+          if value < 0:
+              return "Invalid reading"
+          return "Valid reading"
+
+   *Run test:* Test passes immediately.
+
+   **3. Refactor Phase:** Add type hints, clean docstrings and expand tests for
+   boundary values (``0``) and normal values (``15.5``):
+
+   .. code-block:: python
+
+      def test_validate_reading_zero_boundary():
+          assert validate_reading(0) == "Valid reading"
+
+      def test_validate_reading_positive_normal():
+          assert validate_reading(24.5) == "Valid reading"
+
+   **Developer TDD Unit Test vs. User Acceptance Test (UAT):**
+
+   - **Developer TDD test:** A fast, code-level assertion written by a programmer
+     to guide internal logic design. It verifies that ``validate_reading(-1)``
+     returns an error string in isolation.
+   - **User Acceptance Test:** An end-to-end evaluation performed by business
+     stakeholders or users. It verifies that when a household submits a valid
+     meter reading of 150 kWh, the updated reading appears on their monthly
+     energy dashboard and reflects correctly on the generated electricity bill.
 
 Mocks, Stubs and Test Drivers
 -------------------------------

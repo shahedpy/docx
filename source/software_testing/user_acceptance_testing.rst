@@ -98,6 +98,32 @@ Alpha may precede beta, followed by an acceptance review, but this is not a
 required universal sequence. Beta participation and favorable feedback do
 not establish that every acceptance criterion was tested or passed.
 
+.. admonition:: Worked example — four evaluation activities in volunteer management
+
+   A community volunteer-management portal nears release. The team organizes
+   evaluation into four distinct activities:
+
+   .. list-table:: Four evaluation activities in practice
+      :class: wrapped-table
+      :header-rows: 1
+      :widths: 15 28 57
+
+      * - Evaluation
+        - Participants & Setting
+        - Purpose and Focus
+      * - **Alpha**
+        - Internal coordinators on a controlled staging server
+        - Identify critical functional and usability flaws before exposing the system externally.
+      * - **Beta**
+        - Selected volunteer users on their personal mobile devices
+        - Assess real-world usability, unexpected device behaviors, and connectivity issues across diverse hardware.
+      * - **UAT**
+        - Branch operational staff in realistic branch offices
+        - Validate that staff can complete daily operational tasks (volunteer shift assignment, attendance logging).
+      * - **BAT**
+        - Operations director and business stakeholders
+        - Verify business policy compliance—specifically confirming that volunteer shifts exceeding 8 hours mandate supervisor approval.
+
 Prepare Acceptance Testing
 --------------------------
 
@@ -147,6 +173,34 @@ notifications, permission checks and user observations needed for approval.
 Similarly, before payroll UAT, create employee records, applicable tax rules
 and manager accounts for the selected month.
 
+.. _uat-readiness-checklist:
+
+UAT Readiness Checklist
+~~~~~~~~~~~~~~~~~~~~~~~
+
+Before inviting users to begin acceptance testing, verify all readiness
+prerequisites:
+
+.. list-table:: UAT readiness checklist
+   :class: wrapped-table
+   :header-rows: 1
+   :widths: 25 75
+
+   * - Checklist item
+     - Requirement and verification
+   * - Build stability
+     - A stable, identified candidate build with system testing completed and known defects triaged.
+   * - Approved scope & criteria
+     - Formally agreed business processes, user roles and measurable acceptance criteria.
+   * - Authorized participants
+     - Trained business users, clerks, supervisors and managers with authority to evaluate workflows.
+   * - Environment baseline
+     - Dedicated, production-like acceptance environment isolated from active development deployments.
+   * - Controlled test data
+     - Versioned, realistic synthetic records (e.g. customer accounts, repair orders, tax rules) and role permissions.
+   * - Decision ownership
+     - Agreed defect severity classification, exit thresholds, and identified business sign-off authority.
+
 Apply Clear Acceptance Criteria
 -------------------------------
 
@@ -167,6 +221,10 @@ against criteria invented after observing the result.
      - Only an authorized manager can approve high-value transactions; each approval logs actor, timestamp and decision in the tamper-evident audit record.
    * - The report is fast
      - Under the agreed 300-user concurrent workload for 30 minutes, p95 report time remains below 3.0 seconds.
+   * - Tracking is easy (repair service)
+     - A trained clerk creates a valid repair job without assistance within four minutes, with all required fields persisted.
+   * - Status updates are fast (repair service)
+     - At 150 concurrent staff for 30 minutes, p95 status update time remains below 2.0 seconds with zero lost updates.
 
 .. list-table:: Example acceptance checks
    :class: wrapped-table
@@ -209,6 +267,24 @@ An acceptance record identifies the build, scope, criteria, results, open
 defects, remaining risks, decision owner and date. Conditional acceptance
 must name the accepted issues, workarounds, owners and follow-up conditions;
 it must not silently waive a mandatory criterion.
+
+.. list-table:: Concrete UAT task designs for repair-tracking system
+   :class: wrapped-table
+   :header-rows: 1
+   :widths: 12 18 35 35
+
+   * - Task ID
+     - User Role
+     - Steps and Actions
+     - Expected Outcome and Evidence
+   * - UAT-01
+     - Intake Clerk
+     - 1. Log in. 2. Enter customer details and furniture item. 3. Select repair type. 4. Submit job.
+     - System creates unique repair ID; job status displays as "Open"; intake confirmation receipt printed/emailed.
+   * - UAT-02
+     - Repair Technician
+     - 1. Search repair ID. 2. Change status to "In Progress". 3. Add diagnostic notes and parts needed. 4. Save update.
+     - Status updates instantly; technician timestamp logged in audit history; customer receives SMS status update.
 
 .. admonition:: Worked example — finance system acceptance
 

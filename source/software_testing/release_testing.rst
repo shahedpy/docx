@@ -199,6 +199,71 @@ untested. Report failed, blocked and untested conditions separately, along
 with coverage of critical requirements. Use a stricter criterion, such as
 all planned conditions executed, when that is the agreed coverage rule.
 
+.. admonition:: Worked example — camping-permit portal requirements coverage and traceability
+
+   A camping-permit portal specifies three core rules:
+
+   - **R1:** Accepts whole-number group sizes from 2 to 8 inclusive.
+   - **R2:** Only licensed guides may submit applications.
+   - **R3:** An accepted application creates exactly one permit record and one confirmation.
+
+   The release candidate has **25 total testable requirements**. Tests with
+   recorded results cover **20 requirements** (including two requirements that
+   had failing tests). The remaining **5 requirements** have no executed tests.
+
+   **Requirements coverage calculation:**
+
+   .. math::
+
+      \text{Coverage} = \frac{20}{25} \times 100 = 80.0\%
+
+   **What the 80% measure shows:**
+   It shows that 80% of identified testable requirements had at least one test
+   case executed against the candidate build.
+
+   **What the 80% measure does NOT show:**
+
+   - It does *not* indicate that 80% of tests passed (two covered requirements
+     actually failed).
+   - It does *not* prove that the 20 requirements were tested thoroughly across
+     all boundary, invalid and error conditions.
+   - It does *not* show compliance with performance, concurrency or security standards.
+   - Five requirements remain completely unverified, representing unknown release risk.
+
+   .. list-table:: Traceability of test cases to requirements R1–R3
+      :class: wrapped-table
+      :header-rows: 1
+      :widths: 15 28 32 25
+
+      * - Case ID / Link
+        - Precondition / Input
+        - Expected Result
+        - Oracle
+      * - C1 / R1–R3
+        - Licensed guide; group size 5
+        - Application accepted; exactly one permit and confirmation record stored.
+        - Normal group range & permit generation rules.
+      * - C2 / R1
+        - Licensed guide; group size 2
+        - Application accepted: lower limit is included.
+        - R1 inclusive lower boundary ($2 \le \text{size} \le 8$).
+      * - C3 / R1
+        - Licensed guide; group size 8
+        - Application accepted: upper limit is included.
+        - R1 inclusive upper boundary ($2 \le \text{size} \le 8$).
+      * - C4 / R1
+        - Licensed guide; group size 1
+        - Application rejected with clear error message.
+        - R1 lower invalid boundary ($< 2$).
+      * - C5 / R1
+        - Licensed guide; group size 9
+        - Application rejected with clear error message.
+        - R1 upper invalid boundary ($> 8$).
+      * - C6 / R2
+        - Unlicensed user; group size 4
+        - Application rejected with permission denied error.
+        - R2 role access control rule.
+
 .. _scenario-testing:
 
 Scenario and End-to-End Testing
@@ -294,6 +359,42 @@ below 2.5 seconds and error rate below 1%. Both limits must pass.
    criteria, investigate the failures and repeat the relevant tests after
    correction. Averaging passing and failing measures would conceal risk.
 
+.. admonition:: Worked example — local-news release performance evaluation
+
+   A local-news publishing application expects 900 concurrent readers. Its
+   release test runs 60% article reads, 25% searches and 15% comments for
+   25 minutes after a 10-minute ramp. Of 30,000 attempted requests, 29,850
+   succeeded; observed p95 response time was 2.7 seconds. Database queues grow
+   during slow periods. Targets: $\ge 19$ req/s throughput, p95 $< 2.5$s, errors $< 1\%$.
+
+   .. list-table:: Local-news release performance scorecard
+      :class: wrapped-table
+      :header-rows: 1
+      :widths: 22 38 22 18
+
+      * - Measure
+        - Calculation / Observation
+        - Target SLA
+        - Result
+      * - Successful throughput
+        - $\frac{29,850}{25 \times 60} = \frac{29,850}{1,500} = 19.9\text{ req/s}$
+        - $\ge 19\text{ req/s}$
+        - **Pass**
+      * - Error rate
+        - $\frac{30,000 - 29,850}{30,000} \times 100 = \frac{150}{30,000} \times 100 = 0.5\%$
+        - $< 1.0\%$
+        - **Pass**
+      * - 95th percentile latency (p95)
+        - $2.7\text{ seconds}$
+        - $< 2.5\text{ seconds}$
+        - **FAIL**
+
+   **Release recommendation:** **Hold or reject the release candidate.**
+   Even though throughput and error rate targets pass, the mandatory p95
+   latency target fails. Growing database queues indicate a serious query or
+   connection bottleneck that will degrade user experience under peak load.
+   Repeat tests only after optimizing slow queries and tuning database connection pools.
+
 Make a Release Decision
 -----------------------
 
@@ -348,6 +449,20 @@ accepted conditions. Record the rationale, evidence, known issues and risk
 owners so the decision can be reviewed later. Do not use a pass percentage by
 itself as a release gate; a small number of failed critical cases can outweigh
 many passing low-risk cases.
+
+.. admonition:: Worked example — governance approval bypass release gate
+
+   A volunteer management system nears scheduled release. System and acceptance
+   testing find that the mandatory business governance rule requiring **supervisor
+   approval for any volunteer shift exceeding eight hours is bypassed**, allowing
+   coordinators to assign 12-hour shifts without authorization.
+
+   - **Verdict:** **Hold or reject release.**
+   - **Rationale:** While standard shift assignments pass, bypassing an
+     organizational governance control violates safety and legal compliance.
+   - **Required action:** Correct the approval workflow in the candidate build,
+     verify with an automated regression check, and obtain re-inspection sign-off
+     from the operations director before deployment.
 
 .. list-table:: Structure of a release-test report
    :class: wrapped-table
