@@ -9,6 +9,24 @@
   }
 
   function enhanceNavigation() {
+    document.querySelectorAll(".wy-menu-vertical a").forEach(function (link) {
+      if (link.querySelector(".toctree-text")) {
+        return;
+      }
+      var childNodes = Array.from(link.childNodes);
+      var textNodes = childNodes.filter(function (node) {
+        return node.nodeType === Node.TEXT_NODE && node.textContent.trim().length > 0;
+      });
+      if (textNodes.length > 0) {
+        var span = document.createElement("span");
+        span.className = "toctree-text";
+        textNodes.forEach(function (node) {
+          span.appendChild(node);
+        });
+        link.appendChild(span);
+      }
+    });
+
     document.querySelectorAll(".toctree-expand").forEach(function (button, index) {
       var item = button.closest("li");
       var link = item && item.querySelector(":scope > a");
