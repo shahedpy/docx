@@ -96,9 +96,24 @@ affecting the others:
 Setting Clear Objectives: The SMART Criteria
 --------------------------------------------
 
-Vague objectives such as "build a fast, modern e-commerce website" lead to
-disputed acceptance criteria and scope inflation. Effective project goals must
-satisfy the **SMART** criteria:
+To be successful, a project's objectives must be **SMART**. Vague goals such as
+"build a fast, modern e-commerce website" lead to disputed acceptance criteria,
+unaligned expectations, and scope inflation. Effective project objectives must
+satisfy each of the five SMART criteria:
+
+.. figure:: assets/smart-objectives-framework.svg
+   :alt: Animated framework of SMART project objectives: Specific (clearly defined), Measurable (quantifiable criteria), Achievable (realistic and feasible), Relevant (aligned with project purpose), and Time-bound (defined deadline).
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Transform ambiguous goals into verified delivery contracts using the SMART criteria.
+
+- **Specific (S)**: The objective must be clearly defined.
+- **Measurable (M)**: Its achievement must be measurable.
+- **Achievable (A)**: It must be realistic and possible to accomplish.
+- **Relevant (R)**: It must be related to the project's purpose.
+- **Time-bound (T)**: It must have a specific deadline.
 
 .. list-table:: SMART criteria applied to software engineering
    :header-rows: 1
