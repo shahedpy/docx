@@ -685,10 +685,13 @@ Most importantly, reserve enough horizontal or vertical space for connectors.
 
 Do not make cards so wide that the arrows between them become tiny fragments.
 
-### Keep Borders in Front
-Always keep container and card borders in front. In SVG, painting order follows document order. If an outer border is drawn on the background `<rect>`, any subsequent child elements (such as headers, nested containers, colored fills, and badges) will paint over it, cutting off or obscuring the border stroke. Always render the border as an un-filled stroke overlay (`fill="none"`) at the top of the card's DOM group.
+### Keep Borders in Front (Mandatory)
 
-## Keep Borders in Front and Card Header Corners
+**MANDATORY: Always keep card borders in front.**
+
+In SVG, painting order follows document order. A `<path>` header or inner fill drawn after a bordered `<rect>` will paint over the card's outer border stroke, causing clipped, dimmed, or missing top borders. Always render the border as an unfilled stroke overlay (`fill="none"`) as the topmost element in the card's DOM group.
+
+#### Card Header Corners
 
 When a colored header sits directly above a card body:
 
@@ -703,11 +706,6 @@ An SVG `<rect rx>` rounds all four corners. Never use `<rect rx>` for a card hea
 <!-- Example: Card at (X, Y) with width W, header height H, and radius R -->
 <path d="M X Y+R A R R 0 0 1 X+R Y H X+W-R A R R 0 0 1 X+W Y+R V Y+H H X Z" fill="var(--header-bg)" />
 ```
-
-### Keep Borders in Front (Mandatory)
-
-**MANDATORY: Always keep card borders in front.**
-Because SVG renders strictly according to painter's order (subsequent elements paint over earlier ones), a `<path>` header or inner fill drawn after a bordered `<rect>` will paint over the card's outer border stroke, causing clipped, dimmed, or missing top borders.
 
 Never draw a card's border on the underlying background shape when child fills exist. Instead, every card with a colored header or inner fill must be constructed using this exact layering order:
 
@@ -729,8 +727,6 @@ Never draw a card's border on the underlying background shape when child fills e
 ```
 
 This guarantees that the outer border is 100% visible, crisp, unbroken, and never obscured by child elements or header fills.
-
-
 
 ## Color Contrast and Dark Mode Legibility
 
@@ -1583,25 +1579,26 @@ Example:
 
 ## File Naming
 
-Use lowercase, descriptive file names.
+Use lowercase `snake_case` for canonical RST filenames, consistent with the
+[Documentation Source Structure](#documentation-source-structure) conventions.
 
 Prefer:
 
 ```text
-configure-nginx-health-check.rst
-restart-network-interface.rst
-postgresql-delete-dependent-records.rst
-retrieval-augmented-generation.rst
+configure_nginx_health_check.rst
+restart_network_interface.rst
+postgresql_delete_dependent_records.rst
+retrieval_augmented_generation.rst
 ```
 
 Avoid:
 
 ```text
-new-topic.rst
+new_topic.rst
 notes2.rst
 fix.rst
 important.rst
-test-page.rst
+test_page.rst
 ```
 
 Do not create a new file when the content can be added cleanly to an existing page.
@@ -1917,7 +1914,6 @@ A documentation task is complete only when:
 Source correctness alone is not sufficient.
 
 Rendered quality is part of correctness.
-
 
 ## Audit Regression Conventions
 
