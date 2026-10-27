@@ -295,6 +295,15 @@ These standards cover composition, accessibility, responsive layouts,
 connector geometry, typography, animation, theme compatibility, rendering,
 and visual validation.
 
+### Modular and Smaller Infographics vs. Large Monolithic Diagrams
+
+When documenting broad, multi-component systems, protocol suites, or complex pipelines:
+
+- **Prefer multiple smaller, focused infographics:** Rather than building a single massive, monolithic diagram that attempts to illustrate the entire system at once, break the subject into smaller, highly focused visuals.
+- **Contextual placement:** Place each smaller infographic directly inside the section or subsection explaining that specific concept, phase, or protocol, rather than grouping everything into one giant visual at the top of the page.
+- **Maintain a cohesive visual family:** While keeping individual canvases compact and focused, ensure shared typography, color palettes, border radii, and dark/light mode CSS custom properties across the set.
+- **Include a high-level overview map when helpful:** Provide a compact boundary or landscape map at the top of the document if necessary, followed by modular deep-dive diagrams for each component.
+
 For narrowly scoped changes, preserve unrelated elements and respect the
 user's explicit constraints.
 

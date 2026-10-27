@@ -51,6 +51,16 @@ A process diagram is appropriate only when sequence, routing, branching,
 dependency, lifecycle behavior, hierarchy, or another structural relationship
 is genuinely part of the subject.
 
+### Smaller, Modular Infographics vs. Monolithic Canvases
+
+When explaining complex, multi-part architectures, protocol stacks, or workflows:
+
+- **Deconstruct into focused visuals:** Instead of creating a single massive, monolithic canvas that tries to illustrate every concept at once, prefer creating multiple smaller, topic-specific infographics.
+- **Contextual proximity:** Place each smaller visual directly within the specific section that discusses that mechanism. This keeps visual reference and textual explanation side by side.
+- **Compact aspect ratios:** Keep canvas heights compact (e.g., aspect ratios around 960x380 to 960x420) so diagrams enhance readability rather than pushing textual content off the screen.
+- **Visual family consistency:** Maintain unified color tokens, typography, border styling, and animation speed across the group of smaller graphics while letting each individual composition focus purely on its subject.
+
+
 ---
 
 ## Concept and Composition Review
