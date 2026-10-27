@@ -10,12 +10,12 @@ which technical engineering occurs, ensuring that business value is delivered
 within agreed constraints.
 
 .. figure:: assets/project-life-cycle-phases.svg
-   :alt: The five phases of the project life cycle: Initiation, Planning, Execution, Monitoring and Controlling, and Closure, showing phase flow and control feedback.
+   :alt: Interactive animated pipeline showing the five phases of the Project Life Cycle: Initiation, Planning, Execution, Monitoring and Controlling, and Closure, along with Stage-Gate governance reviews, adaptive feedback loops, and operational maintenance handover.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   The Project Life Cycle manages business governance and resource allocation, enclosing the technical SDLC.
+   The Project Life Cycle manages business governance and stage-gates, enclosing technical engineering while transitioning into operational maintenance.
 
 PLC vs. SDLC: Understanding the Difference
 ------------------------------------------

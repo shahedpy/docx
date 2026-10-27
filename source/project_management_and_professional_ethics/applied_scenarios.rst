@@ -255,6 +255,10 @@ Set 8: Project Life Cycle
 **Scenario:**
 A university commissions a campus mobile application. The project begins with a proposal, proceeds through planning and development, and ends with deployment and formal closure.
 
+.. note::
+
+   For the complete animated lifecycle pipeline and stage-gate process, see :ref:`pmpe-project-life-cycle`.
+
 **(a) Explain the major phases of the project life cycle using the given scenario.**
 
 * **Phase 1: Initiation:** University leadership defines the application's vision (campus navigation, event schedules, class alerts, grade viewing), conducts feasibility studies, identifies key stakeholders, and issues the Project Charter.
