@@ -306,6 +306,27 @@ Remotes and Collaboration
 ``pull`` fetches and then integrates; whether it merges or rebases depends on
 the command and configuration.
 
+By default, ``git fetch`` retains remote-tracking branches (such as
+``origin/feature/search``) even after they have been deleted on the remote
+repository. Prune stale tracking references that no longer exist on the remote:
+
+.. code-block:: bash
+
+   git fetch --prune origin
+
+Use shorthand ``-p`` to prune during fetch:
+
+.. code-block:: bash
+
+   git fetch -p
+
+To automatically prune stale remote-tracking references on every fetch across
+all repositories:
+
+.. code-block:: bash
+
+   git config --global fetch.prune true
+
 If a rebased private branch must replace its remote history, prefer:
 
 .. code-block:: bash
@@ -380,6 +401,7 @@ References
 ----------
 
 - `Official Git documentation <https://git-scm.com/docs>`__
+- `git fetch <https://git-scm.com/docs/git-fetch>`__
 - `git switch <https://git-scm.com/docs/git-switch>`__
 - `git restore <https://git-scm.com/docs/git-restore>`__
 - `git revert <https://git-scm.com/docs/git-revert>`__

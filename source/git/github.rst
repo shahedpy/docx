@@ -88,7 +88,8 @@ For a project that uses a fork workflow:
    you checked.
 5. Respond to review feedback with follow-up commits. Keep the branch current
    using the repository's preferred merge or rebase policy.
-6. After the change is merged or declined, update your local clone and remove
+6. After the change is merged or declined, update your local clone, prune
+   deleted remote tracking references with ``git fetch --prune``, and remove
    the completed branch when it is no longer needed.
 
 Example remote setup after cloning your fork:
