@@ -48,6 +48,25 @@ Databases help applications:
 - Keep data secure
 
 
+.. _sql-vs-nosql:
+
+SQL vs NoSQL Paradigms
+----------------------
+
+.. figure:: assets/sql-vs-nosql-database-paradigms.svg
+   :alt: Animated 3-step comparison of SQL and NoSQL database paradigms: Step 1 shows relational rows in tables linked by IDs (foreign keys) in SQL databases like PostgreSQL and MySQL. Step 2 illustrates all-or-nothing transactional atomicity in SQL where failures trigger automatic rollbacks. Step 3 demonstrates NoSQL horizontal scaling where documents are hashed by partition key and distributed across independent machines.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Three foundational architectural differences: relational linkages, transactional atomicity, and horizontal partition hashing.
+
+Understanding the difference between relational (SQL) and non-relational (NoSQL) databases comes down to three foundational concepts:
+
+1. **Data Structure and Relationships (SQL)**: Relational databases organize data into strict tables with typed rows and columns. Records link to one another through primary and foreign keys (for example, a listing's ``seller_id`` referencing a user's ``id``), ensuring referential integrity and preventing orphaned records.
+2. **Transactional Atomicity (SQL)**: SQL engines support ACID transactions where multi-step workflows either completely succeed or completely abort (all-or-nothing). If an order creation succeeds but a subsequent inventory reduction crashes, the entire transaction is rolled back, preventing corrupted business states.
+3. **Horizontal Partitioning and Scalability (NoSQL)**: NoSQL databases (such as document or key-value stores) prioritize horizontal distribution. Rather than executing cross-table joins on a single server, records are hashed by a partition key (such as ``hash(userId)``) and distributed across independent cluster nodes, allowing linear scale-out for massive write and read throughput.
+
 Common Database Types
 ---------------------
 

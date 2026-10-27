@@ -46,7 +46,7 @@ Networking & Protocols
 
 Databases
 ---------
-1. SQL vs NoSQL
+1. :ref:`SQL vs NoSQL <sql-vs-nosql>`
 2. Database Indexing
 3. Database Normalization
 4. Database Transactions

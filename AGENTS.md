@@ -721,6 +721,11 @@ Check for:
 - Text crossing illustration boundaries
 - Text crossing connectors
 - Text outside cards
+- Disconnected or floating connectors pointing into blank space instead of terminating at target boundaries
+- Monospace tokens, code strings, or closing braces/punctuation touching or overflowing container boundaries
+- Badges, pills, or category eyebrow tags where letter-spacing or text length causes characters to poke outside
+- Connector paths, feedback loops, or rollback curves crossing over text badges or labels
+- Insufficient horizontal padding (less than 12px) between text and enclosing shapes
 - SVG content outside the `viewBox`
 - Unreadable text at smaller viewport sizes
 - Hidden arrowheads
@@ -807,6 +812,11 @@ Do not:
   layout or family-wide redesign.
 - Place connectors through text.
 - Place connectors through icons.
+- Leave connectors floating, misaligned, or terminating into blank space instead of cleanly meeting their target element boundary.
+- Draw connector lines, feedback paths, or rollback curves across or through text, badges, or labels.
+- Size code containers, document boxes, or monospace blocks too tightly, allowing closing brackets (`}`, `]`), quotes, or characters to touch or overflow borders.
+- Size category eyebrow tags, pills, or status badges with fixed widths that ignore `letter-spacing`, uppercase weights, or label lengths, causing trailing letters to poke outside.
+- Size badges or summary tags without maintaining at least 12px to 16px of horizontal inner padding between text and borders on both sides.
 - Apply CSS `transform: scale()` or translations to elements animated with `<animateMotion>`, which displaces markers from their flow lines.
 - Place flow callout pills or description boxes tangentially along flow lines instead of vertically centering them on the line.
 - Create oversized or duplicate moving dots along flow paths that visually detach or distract from uniform packet flow.

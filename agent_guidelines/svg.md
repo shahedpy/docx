@@ -949,6 +949,18 @@ Common failures include:
   graphics.
 - Card borders being painted underneath child header fills or inner
   containers, causing obscured, broken, or clipped outer strokes.
+- Connector endpoints estimated or misaligned, terminating into blank space
+  instead of meeting target element boundaries.
+- Curved connectors, feedback loops, or rollback paths cutting across text
+  labels or status badges instead of routing through clear open space.
+- Code blocks and monospace strings sized without calculating
+  char_count × glyph_width, causing trailing characters, quotes, or closing
+  braces (`}`, `]`) to touch or escape the container border.
+- Fixed-width eyebrow tags, pills, or badges that fail to account for
+  letter-spacing or uppercase font-weight, resulting in final letters
+  overflowing the pill border.
+- Failing to guarantee at least 12px to 16px of horizontal inner padding on
+  both sides of any label, pill, or badge text.
 
 Every new SVG and every update to an existing SVG must explicitly avoid
 these problems.
