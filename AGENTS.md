@@ -421,6 +421,8 @@ Every animated SVG must follow these technical requirements:
    }
    ```
 4. **Theme compatibility**: Animated strokes, packet dots, and glows must use the diagram's CSS custom properties (`--diagram-accent`, `--diagram-success`, etc.) so that they look crisp in both light and dark themes.
+5. **No CSS transforms on `<animateMotion>` targets**: Never apply CSS `transform: scale()` or translations to elements animated via `<animateMotion>`. In SVG, CSS transforms compute relative to the canvas origin or center, not the moving element's path-interpolated position. Doing so causes moving dots to drift vertically or horizontally away from their path line. If a pulsing effect is desired, animate CSS `opacity` only (or animate the SVG `r` attribute via `<animate attributeName="r">`).
+6. **Standardized and path-anchored packet dots**: Use a single, clean packet marker (`<circle>` typically `r="4"` or `r="5"`) whose coordinates are strictly bound to the motion path. Do not overlay secondary oversized beacon circles that can visually detach or create confusing, multi-sized moving dots. Keep packet dot sizes consistent across parallel or related flow tracks.
 
 ---
 
@@ -432,6 +434,8 @@ Common failures include:
 
 - Markers, headings, and descriptions being positioned independently.
 - Marker positions being estimated instead of calculated from the actual path.
+- Using CSS `transform: scale()` or translations on SVG elements driven by `<animateMotion>`, displacing moving packet dots away from their path line.
+- Failing to vertically center callout pills, description badges, or tags on the flow lines that pass through them, causing lines to graze or run tangentially along the top or bottom edges instead of bisecting the middle.
 - A fixed number of steps being assumed when fewer or more steps actually exist.
 - Labels being placed wherever empty space happens to exist.
 - Mechanical alternating label placement.
@@ -778,6 +782,17 @@ They must clearly communicate relationships and direction.
 If cards are too close together for a clear arrow, move or resize the cards.
 
 Do not squeeze the arrow into the remaining gap.
+
+## Flow Lines and Embedded Callout / Description Pills
+
+When a flow line, connector, or data stream passes through or carries an embedded callout pill, badge, or description box:
+
+1. **Exact vertical centering**: The vertical center of the description box (`box_y + box_height / 2`) must exactly equal the line's `y` coordinate:
+   `box_y = line_y - (box_height / 2)`
+   For example, for a line at `y = 212` and a box of height `30`, place the box at `y = 212 - 15 = 197`.
+2. **Never place boxes tangentially to the line**: Do not position the box so that the line grazes its top or bottom stroke (e.g., line at `y = 212` with box top at `y = 184` and bottom at `y = 214`, which awkwardly runs the line through the bottom 2px of the container).
+3. **Consistent alignment across paired tracks**: In request/response or bidirectional flows, ensure that both outbound and inbound callout boxes follow the identical vertical center calculation on their respective lines.
+4. **Clean layering**: Ensure the callout box has a solid or surface fill (`fill="var(--diagram-surface)"` or accent surface) and is ordered after the path in the SVG DOM so the line neatly enters the box's left side and exits its right side.
 
 ## Directed SVG connectors
 
@@ -1776,6 +1791,8 @@ Before finalizing a change:
 - [ ] Confirmed caption matches the final visual
 - [ ] Confirmed SVG title and description match the final visual
 - [ ] Added purposeful animation where dynamic flow, sequential steps, or packet movement improves clarity
+- [ ] Confirmed moving packet dots strictly follow their motion path without detachment or scale displacement
+- [ ] Confirmed flow lines bisect embedded callout pills and badges through their exact vertical center
 - [ ] Confirmed animation stops cleanly under `@media (prefers-reduced-motion: reduce)`
 - [ ] Confirmed animation runs with zero external JS dependencies inside `.. figure::`
 - [ ] Removed unnecessary empty canvas space
@@ -1833,6 +1850,9 @@ Do not:
   layout or family-wide redesign.
 - Place connectors through text.
 - Place connectors through icons.
+- Apply CSS `transform: scale()` or translations to elements animated with `<animateMotion>`, which displaces markers from their flow lines.
+- Place flow callout pills or description boxes tangentially along flow lines instead of vertically centering them on the line.
+- Create oversized or duplicate moving dots along flow paths that visually detach or distract from uniform packet flow.
 - Consider an SVG finished without rendering it.
 - Fix only one SVG when the same defect clearly exists across a shared SVG family.
 - Claim responsive or browser verification that was not actually performed.
