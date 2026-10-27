@@ -17,7 +17,7 @@ Recommended learning path
    through pull requests, issue linking, GitHub CLI workflows, and Codespaces with :doc:`GitHub
    <git/github>`.
 3. **Data Structures and Algorithms**: Master memory representations, algorithmic
-   complexity (Big O), sorting, searching, graph traversal, and reusable
+   complexity (Big O), recursion, sorting, searching, graph traversal, and reusable
    patterns in :doc:`Data Structures and Algorithms <dsa/index>`.
 4. **Software Engineering and Quality Assurance**: Learn development lifecycles
    in :doc:`Software Engineering <software_engineering/index>`, then verify

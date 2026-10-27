@@ -28,9 +28,9 @@ that position still takes O(n). Links use extra memory. A head and tail pointer
 can make insertion at either end of a doubly linked list O(1).
 
 **Stacks** use last-in, first-out order. ``push``, ``pop``, and ``top`` operate
-at one end and normally take O(1). Use a stack for function calls, undo
-history, expression parsing, or depth-first traversal. Handle an empty stack
-before reading or removing its top element.
+at one end and normally take O(1). Use a stack for :doc:`function calls and recursion
+<recursion>`, undo history, expression parsing, or depth-first traversal. Handle
+an empty stack before reading or removing its top element.
 
 **Queues** use first-in, first-out order. ``enqueue`` adds at the rear;
 ``dequeue`` and ``front`` use the front. A deque allows insertion and removal

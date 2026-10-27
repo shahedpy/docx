@@ -17,6 +17,7 @@ Data Structures and Algorithms
    :caption: Core topics
 
    data_structures
+   recursion
    searching
    sorting
    graph_algorithms
@@ -35,15 +36,16 @@ Study Order
    you can compare time and space costs.
 2. Learn arrays, strings, linked lists, stacks, queues, hash tables, trees,
    heaps, and graphs in :doc:`data_structures`.
-3. Practice :doc:`linear and binary search <searching>`, then
+3. Master call stack frames, base cases, and reduction mechanics in :doc:`recursion`.
+4. Practice :doc:`linear and binary search <searching>`, then
    :doc:`sorting <sorting>` and its stability and space trade-offs.
-4. Study :doc:`graph_algorithms` for traversal before heuristic search and
+5. Study :doc:`graph_algorithms` for traversal before heuristic search and
    minimum spanning trees.
-5. Apply reusable techniques from :doc:`problem_solving_patterns` to arrays,
+6. Apply reusable techniques from :doc:`problem_solving_patterns` to arrays,
    linked lists, intervals, and grids.
 
-Recursion, divide and conquer, and dynamic programming remain useful next
-topics for further study.
+Divide and conquer and dynamic programming remain useful next topics for
+further study.
 
 Practice Workflow
 -----------------
