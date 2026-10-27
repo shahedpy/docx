@@ -135,6 +135,8 @@ Reference and further reading
   protocol essentials, 10 essential client commands, port forwarding, bastion traversal, Cisco IOS configuration, and hardening.
 - :doc:`AI Agent Communication Protocols <ai/agent_protocols>`:
   architectural standards for AG-UI, Function Calling, Model Context Protocol (MCP), and Agent2Agent (A2A) collaboration.
+- :doc:`Three Phases of Project Management <project_management_and_professional_ethics/three_phases_of_project_management>`:
+  classical tripartite framework from LESSON 1 covering planning, scheduling, and controlling with cybernetic replanning.
 - :doc:`Developer tools <tools/index>` and :doc:`curated resources <resources/index>`:
   vetted tools, learning portals, utilities, and public datasets.
 

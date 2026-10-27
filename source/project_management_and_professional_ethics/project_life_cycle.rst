@@ -51,7 +51,16 @@ Development Life Cycle (SDLC)**. They operate at distinct conceptual levels:
 
 .. note::
 
-   An iterative or Agile project executes multiple mini-SDLC iterations
+   **Curriculum Distinction (3 Phases vs. 5 Process Groups):**
+   While the PMBOK governance lifecycle documented below consists of 5 process
+   groups (Initiation, Planning, Execution, Monitoring & Controlling, Closure),
+   classical curricula (such as **LESSON 1**) structure project management across
+   three foundational phases: **Planning, Scheduling, and Controlling**. In that
+   tripartite model, technical execution is the operational activity governed
+   between Scheduling and Controlling. For deep coverage, see
+   :doc:`three_phases_of_project_management`.
+
+   Additionally, an iterative or Agile project executes multiple mini-SDLC iterations
    (sprints) inside the overarching PLC Execution and Monitoring & Controlling
    phases.
 
@@ -212,6 +221,7 @@ Related Topics
 --------------
 
 - :doc:`fundamentals` — Project characteristics and stakeholder dynamics.
+- :doc:`three_phases_of_project_management` — Classical tripartite model from LESSON 1: Planning, Scheduling, and Controlling.
 - :doc:`project_control_cycle` — Closed-loop variance analysis and corrective action workflows.
 - :doc:`planning_estimation_and_risk` — WBS design, PERT/CPM calculations, and risk trees.
 - :doc:`information_systems_ethics` — Five moral dimensions in technical systems.

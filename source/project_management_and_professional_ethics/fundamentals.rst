@@ -281,6 +281,7 @@ Related Topics
 --------------
 
 - :doc:`index` — Overview and recommended reading order for Project Management and Professional Ethics.
+- :doc:`three_phases_of_project_management` — Classical tripartite model from LESSON 1: Planning, Scheduling, and Controlling.
 - :doc:`project_life_cycle` — Trace the 5 phases from initiation to project closure.
 - :doc:`project_control_cycle` — Monitor project progress and apply corrective actions.
 - :doc:`planning_estimation_and_risk` — WBS, cost-benefit analysis, PERT/CPM, and risk management.

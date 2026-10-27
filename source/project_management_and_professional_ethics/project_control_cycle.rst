@@ -215,6 +215,7 @@ Related Topics
 --------------
 
 - :doc:`fundamentals` — The Triple Constraint and project success factors.
+- :doc:`three_phases_of_project_management` — Classical tripartite model from LESSON 1: Planning, Scheduling, and Controlling.
 - :doc:`project_life_cycle` — Process groups and Stage-Gate governance reviews.
 - :doc:`planning_estimation_and_risk` — Work Breakdown Structures and PERT/CPM scheduling.
 - :doc:`engineering_ethics_and_conduct` — Professional responsibility and accountability in reporting.

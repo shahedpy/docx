@@ -351,6 +351,7 @@ Related Topics
 --------------
 
 - :doc:`fundamentals` — Project characteristics and SMART objectives.
+- :doc:`three_phases_of_project_management` — Classical tripartite model from LESSON 1: Planning, Scheduling, and Controlling.
 - :doc:`project_life_cycle` — Process groups and Stage-Gate milestone reviews.
 - :doc:`project_control_cycle` — Tracking project health and Earned Value Management (EVM).
 - :doc:`information_systems_ethics` — System quality, data integrity, and ethical dimensions.

@@ -12,6 +12,7 @@ safeguard public welfare, privacy, and systemic integrity.
    :maxdepth: 1
 
    fundamentals
+   three_phases_of_project_management
    project_life_cycle
    project_control_cycle
    planning_estimation_and_risk
@@ -43,25 +44,29 @@ Recommended reading order
    distinct nature of software projects (invisibility, complexity, conformity,
    changeability), the Triple Constraint, SMART objectives, stakeholder management,
    and team conflict resolution.
-2. **Trace the governance lifecycle.** Follow :doc:`project_life_cycle` through
+2. **Apply the three managerial phases.** Master
+   :doc:`three_phases_of_project_management` for the foundational tripartite
+   model from LESSON 1 (Planning, Scheduling, Controlling), why planning is
+   the most critical phase, logical task sequencing, and cybernetic replanning.
+3. **Trace the governance lifecycle.** Follow :doc:`project_life_cycle` through
    the five process groups (Initiation, Planning, Execution, Monitoring &
    Controlling, Closure) and Stage-Gate milestone reviews.
-3. **Implement closed-loop control.** Apply :doc:`project_control_cycle` for
+4. **Implement closed-loop control.** Apply :doc:`project_control_cycle` for
    cybernetic monitoring, Earned Value Management (EVM), variance analysis, and
    formal change control against scope creep.
-4. **Estimate, schedule, and evaluate risk.** Master
+5. **Estimate, schedule, and evaluate risk.** Master
    :doc:`planning_estimation_and_risk` for Work Breakdown Structures (WBS),
    Cost-Benefit Analysis (ROI, NPV, Payback), PERT/CPM critical path calculation,
    and Decision Tree risk models.
-5. **Analyze systemic moral dimensions.** Read :doc:`information_systems_ethics`
+6. **Analyze systemic moral dimensions.** Read :doc:`information_systems_ethics`
    for Laudon's "Calm Pond" ripple effect model, technology trends, and the Five
    Moral Dimensions (information rights, property rights, accountability, system
    quality, and quality of life).
-6. **Apply ethical reasoning and professional codes.** Practice
+7. **Apply ethical reasoning and professional codes.** Practice
    :doc:`engineering_ethics_and_conduct` for the 5-step ethical analysis
    framework, candidate principles, engineering theories, the ACM/IEEE-CS Code
    of Ethics, moral autonomy, and whistleblowing protocols.
-7. **Apply concepts to real-world scenarios.** Work through
+8. **Apply concepts to real-world scenarios.** Work through
    :doc:`applied_scenarios` for 50 scenario-based case studies covering project
    characteristics, SMART criteria, resource allocation, control cycles, cost-benefit
    analysis, PERT/CPM calculations, Gantt scheduling, conflict resolution, risk
