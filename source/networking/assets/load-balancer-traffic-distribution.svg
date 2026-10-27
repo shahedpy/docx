@@ -1,0 +1,689 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 980" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">How Load Balancers Work: Traffic Distribution and Failover</title>
+  <desc id="desc">Animated 3-step explanation of load balancing: Step 1 shows a single server handling every request, becoming slow and crashing under heavy traffic. Step 2 illustrates a load balancer at yourapp.com distributing incoming requests across Server 1, Server 2, and Server 3. Step 3 demonstrates health checks running every 30s to detect a dead Server 3, removing it from rotation and seamlessly routing traffic to healthy instances.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EFF6FF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #172B4D;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #60A5FA;
+          --diagram-accent-surface: #1E3A8A;
+          --diagram-accent-border: #2563EB;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #059669;
+          --diagram-danger: #F87171;
+          --diagram-danger-surface: #450A0A;
+          --diagram-danger-border: #DC2626;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #B45309;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .35;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #172B4D;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #60A5FA;
+        --diagram-accent-surface: #1E3A8A;
+        --diagram-accent-border: #2563EB;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #059669;
+        --diagram-danger: #F87171;
+        --diagram-danger-surface: #450A0A;
+        --diagram-danger-border: #DC2626;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #B45309;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .35;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EFF6FF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+      }
+
+      /* Motion flows and pulse animations */
+      .flow-stream {
+        stroke-dasharray: 6 6;
+        animation: flowDash 2.4s linear infinite;
+      }
+      .flow-stream-fast {
+        stroke-dasharray: 5 5;
+        animation: flowDash 1.2s linear infinite;
+      }
+      @keyframes flowDash {
+        to { stroke-dashoffset: -24; }
+      }
+      @keyframes pulseAlert {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.35; }
+      }
+      .pulse-alert {
+        animation: pulseAlert 1.2s ease-in-out infinite;
+      }
+      @keyframes pulseBeacon {
+        0%, 100% { opacity: 0.95; }
+        50% { opacity: 0.45; }
+      }
+      .pulse-beacon {
+        animation: pulseBeacon 2.0s ease-in-out infinite;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream, .flow-stream-fast, .pulse-alert, .pulse-beacon {
+          animation: none !important;
+        }
+        animate, animateMotion {
+          dur: 0s !important;
+          repeatCount: 0 !important;
+        }
+      }
+    </style>
+    <filter id="shadow" x="-5%" y="-8%" width="110%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
+    </filter>
+    <marker id="arrow-accent" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent)" />
+    </marker>
+    <marker id="arrow-success" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-success)" />
+    </marker>
+    <marker id="arrow-danger" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-danger)" />
+    </marker>
+    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-text-muted)" />
+    </marker>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="1200" height="980" rx="20" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1" />
+
+  <!-- ==================== HEADER ZONE ==================== -->
+  <g id="header-group">
+    <rect x="50" y="24" width="250" height="24" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1" />
+    <text x="64" y="40" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent)" letter-spacing="0.6">NETWORKING / LOAD BALANCING</text>
+
+    <text x="50" y="78" font-family="Inter,Arial,sans-serif" font-size="28" font-weight="800" fill="var(--diagram-title)">How Load Balancers Work: Traffic Distribution and Failover</text>
+    <text x="50" y="105" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="400" fill="var(--diagram-text-muted)">Distributing traffic across backend servers, preventing overload, and skipping dead instances.</text>
+  </g>
+
+  <!-- ==================== STEP 1 PANEL ==================== -->
+  <!-- Problem: One server takes every request -> Slow, then it dies -->
+  <g id="step1-card">
+    <!-- 1. Background fill with drop shadow -->
+    <rect x="50" y="125" width="1100" height="260" rx="14" fill="var(--diagram-surface)" filter="url(#shadow)" />
+
+    <!-- 2. Header background with top arcs and square bottom -->
+    <path d="M 50 139 A 14 14 0 0 1 64 125 H 1136 A 14 14 0 0 1 1150 139 V 158 H 50 Z" fill="var(--diagram-surface-strong)" />
+    <line x1="50" y1="158" x2="1150" y2="158" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+
+    <!-- Header content -->
+    <circle cx="74" cy="141" r="11" fill="var(--diagram-danger)" />
+    <text x="74" y="145" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">1</text>
+    <text x="96" y="146" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="var(--diagram-title)">1. One server takes every request</text>
+    <text x="1130" y="145" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="600" fill="var(--diagram-danger)" text-anchor="end">Single Point of Failure (SPOF)</text>
+
+    <!-- Client Box (Left) -->
+    <g id="step1-clients">
+      <rect x="75" y="170" width="190" height="198" rx="10" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      
+      <!-- User 1 Stick Figure -->
+      <g id="s1-user1">
+        <circle cx="108" cy="198" r="13" fill="var(--diagram-surface)" stroke="var(--diagram-accent)" stroke-width="1.8" />
+        <text x="108" y="202" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="800" fill="var(--diagram-accent)" text-anchor="middle">U1</text>
+        <line x1="108" y1="211" x2="108" y2="242" stroke="var(--diagram-text)" stroke-width="2" />
+        <line x1="94" y1="223" x2="122" y2="223" stroke="var(--diagram-text)" stroke-width="2" />
+        <path d="M 97 274 L 108 242 L 119 274" fill="none" stroke="var(--diagram-text)" stroke-width="2" stroke-linecap="round" />
+      </g>
+
+      <!-- User 2 Stick Figure -->
+      <g id="s1-user2">
+        <circle cx="170" cy="198" r="13" fill="var(--diagram-surface)" stroke="var(--diagram-accent)" stroke-width="1.8" />
+        <text x="170" y="202" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="800" fill="var(--diagram-accent)" text-anchor="middle">U2</text>
+        <line x1="170" y1="211" x2="170" y2="242" stroke="var(--diagram-text)" stroke-width="2" />
+        <line x1="156" y1="223" x2="184" y2="223" stroke="var(--diagram-text)" stroke-width="2" />
+        <path d="M 159 274 L 170 242 L 181 274" fill="none" stroke="var(--diagram-text)" stroke-width="2" stroke-linecap="round" />
+      </g>
+
+      <!-- User 3 Stick Figure -->
+      <g id="s1-user3">
+        <circle cx="232" cy="198" r="13" fill="var(--diagram-surface)" stroke="var(--diagram-accent)" stroke-width="1.8" />
+        <text x="232" y="202" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="800" fill="var(--diagram-accent)" text-anchor="middle">U3</text>
+        <line x1="232" y1="211" x2="232" y2="242" stroke="var(--diagram-text)" stroke-width="2" />
+        <line x1="218" y1="223" x2="246" y2="223" stroke="var(--diagram-text)" stroke-width="2" />
+        <path d="M 221 274 L 232 242 L 243 274" fill="none" stroke="var(--diagram-text)" stroke-width="2" stroke-linecap="round" />
+      </g>
+
+      <!-- Client Labels -->
+      <text x="170" y="306" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Concurrent Users</text>
+      <text x="170" y="324" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">All traffic hits single node</text>
+      <rect x="95" y="336" width="150" height="20" rx="4" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
+      <text x="170" y="350" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-danger)" text-anchor="middle">No Load Balancer</text>
+    </g>
+
+    <!-- Center Flow Connectors & Alert Callout -->
+    <!-- Middle path passes through box center at y=268; top & bottom paths curve gracefully with ample clearance -->
+    <g id="step1-center-flow">
+      <!-- Underlying Paths -->
+      <path id="path-s1-c1" d="M 265 220 C 370 192, 690 192, 780 220" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+      <path id="path-s1-c2" d="M 265 268 H 780" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+      <path id="path-s1-c3" d="M 265 316 C 370 344, 690 344, 780 316" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+
+      <!-- Flow animation stream (rapid overload) -->
+      <path d="M 265 220 C 370 192, 690 192, 780 220" fill="none" stroke="var(--diagram-danger)" stroke-width="2" class="flow-stream-fast" marker-end="url(#arrow-danger)" />
+      <path d="M 265 268 H 780" fill="none" stroke="var(--diagram-danger)" stroke-width="2" class="flow-stream-fast" marker-end="url(#arrow-danger)" />
+      <path d="M 265 316 C 370 344, 690 344, 780 316" fill="none" stroke="var(--diagram-danger)" stroke-width="2" class="flow-stream-fast" marker-end="url(#arrow-danger)" />
+
+      <!-- Animated packet dots -->
+      <circle r="4.5" fill="var(--diagram-danger)">
+        <animateMotion path="M 265 220 C 370 192, 690 192, 780 220" dur="1.6s" repeatCount="indefinite" />
+      </circle>
+      <circle r="4.5" fill="var(--diagram-warning)">
+        <animateMotion path="M 265 268 H 780" dur="1.4s" repeatCount="indefinite" />
+      </circle>
+      <circle r="4.5" fill="var(--diagram-danger)">
+        <animateMotion path="M 265 316 C 370 344, 690 344, 780 316" dur="1.8s" repeatCount="indefinite" />
+      </circle>
+
+      <!-- Center Warning Box (Exact vertical center on line y=268: box_y = 268 - 38 = 230) -->
+      <rect x="415" y="230" width="270" height="76" rx="10" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1.5" filter="url(#shadow)" />
+      <circle cx="442" cy="268" r="16" fill="var(--diagram-danger)" />
+      <text x="442" y="274" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="800" fill="#FFFFFF" text-anchor="middle">!</text>
+      <text x="468" y="253" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="800" fill="var(--diagram-danger)">Too much traffic</text>
+      <text x="468" y="272" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="500" fill="var(--diagram-text-muted)">Connection queue saturates</text>
+      <text x="468" y="291" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="700" fill="var(--diagram-danger)">Slow, then it dies</text>
+    </g>
+
+    <!-- Right Server Container (Monolithic Single Server) -->
+    <g id="step1-server">
+      <rect x="780" y="170" width="345" height="198" rx="10" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-danger)" stroke-width="1.5" />
+      
+      <!-- 3-Tier Server Chassis Stack -->
+      <g id="s1-chassis">
+        <rect x="798" y="185" width="112" height="168" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-danger)" stroke-width="1.5" />
+        
+        <!-- Rack Unit 1 -->
+        <rect x="806" y="195" width="96" height="42" rx="4" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
+        <circle cx="820" cy="216" r="4" fill="var(--diagram-danger)" class="pulse-alert" />
+        <line x1="832" y1="212" x2="890" y2="212" stroke="var(--diagram-danger-border)" stroke-width="1.5" />
+        <line x1="832" y1="220" x2="890" y2="220" stroke="var(--diagram-danger-border)" stroke-width="1.5" />
+
+        <!-- Rack Unit 2 -->
+        <rect x="806" y="247" width="96" height="42" rx="4" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
+        <circle cx="820" cy="268" r="4" fill="var(--diagram-danger)" class="pulse-alert" />
+        <line x1="832" y1="264" x2="890" y2="264" stroke="var(--diagram-danger-border)" stroke-width="1.5" />
+        <line x1="832" y1="272" x2="890" y2="272" stroke="var(--diagram-danger-border)" stroke-width="1.5" />
+
+        <!-- Rack Unit 3 -->
+        <rect x="806" y="299" width="96" height="42" rx="4" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
+        <circle cx="820" cy="320" r="4" fill="var(--diagram-danger)" class="pulse-alert" />
+        <line x1="832" y1="316" x2="890" y2="316" stroke="var(--diagram-danger-border)" stroke-width="1.5" />
+        <line x1="832" y1="324" x2="890" y2="324" stroke="var(--diagram-danger-border)" stroke-width="1.5" />
+      </g>
+
+      <!-- Telemetry and Status Panel -->
+      <g id="s1-telemetry">
+        <text x="926" y="202" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="var(--diagram-title)">Single Server</text>
+        <text x="926" y="219" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="500" fill="var(--diagram-text-muted)">Unprotected monolithic host</text>
+
+        <rect x="926" y="231" width="185" height="24" rx="4" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
+        <text x="936" y="247" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-danger)">CPU Load: 100% (Pegged)</text>
+
+        <rect x="926" y="261" width="185" height="24" rx="4" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
+        <text x="936" y="277" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-danger)">Latency: 8,450 ms (Timeout)</text>
+
+        <!-- Crash Alert Box -->
+        <rect x="926" y="294" width="185" height="52" rx="6" fill="var(--diagram-danger)" />
+        <text x="1018" y="316" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">CRASHED / OFFLINE</text>
+        <text x="1018" y="335" font-family="ui-monospace,monospace" font-size="10" font-weight="700" fill="#FEE2E2" text-anchor="middle">HTTP 503 Unavailable</text>
+      </g>
+    </g>
+
+    <!-- Topmost stroke overlay to keep borders crisp -->
+    <rect x="50" y="125" width="1100" height="260" rx="14" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- ==================== STEP 2 PANEL ==================== -->
+  <!-- Solution: Load balancer spreads requests across servers -->
+  <g id="step2-card">
+    <!-- 1. Background fill -->
+    <rect x="50" y="405" width="1100" height="260" rx="14" fill="var(--diagram-surface)" filter="url(#shadow)" />
+
+    <!-- 2. Header background with top arcs and square bottom -->
+    <path d="M 50 419 A 14 14 0 0 1 64 405 H 1136 A 14 14 0 0 1 1150 419 V 438 H 50 Z" fill="var(--diagram-surface-strong)" />
+    <line x1="50" y1="438" x2="1150" y2="438" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+
+    <!-- Header content -->
+    <circle cx="74" cy="421" r="11" fill="var(--diagram-accent)" />
+    <text x="74" y="425" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">2</text>
+    <text x="96" y="426" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="var(--diagram-title)">2. A load balancer spreads requests across servers</text>
+    <text x="1130" y="425" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="600" fill="var(--diagram-accent)" text-anchor="end">Traffic Distribution &amp; Horizontal Scale</text>
+
+    <!-- Client Box (Left) -->
+    <g id="step2-clients">
+      <rect x="75" y="450" width="190" height="198" rx="10" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      
+      <!-- User 1 Stick Figure -->
+      <g id="s2-user1">
+        <circle cx="108" cy="478" r="13" fill="var(--diagram-surface)" stroke="var(--diagram-accent)" stroke-width="1.8" />
+        <text x="108" y="482" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="800" fill="var(--diagram-accent)" text-anchor="middle">U1</text>
+        <line x1="108" y1="491" x2="108" y2="522" stroke="var(--diagram-text)" stroke-width="2" />
+        <line x1="94" y1="503" x2="122" y2="503" stroke="var(--diagram-text)" stroke-width="2" />
+        <path d="M 97 554 L 108 522 L 119 554" fill="none" stroke="var(--diagram-text)" stroke-width="2" stroke-linecap="round" />
+      </g>
+
+      <!-- User 2 Stick Figure -->
+      <g id="s2-user2">
+        <circle cx="170" cy="478" r="13" fill="var(--diagram-surface)" stroke="var(--diagram-accent)" stroke-width="1.8" />
+        <text x="170" y="482" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="800" fill="var(--diagram-accent)" text-anchor="middle">U2</text>
+        <line x1="170" y1="491" x2="170" y2="522" stroke="var(--diagram-text)" stroke-width="2" />
+        <line x1="156" y1="503" x2="184" y2="503" stroke="var(--diagram-text)" stroke-width="2" />
+        <path d="M 159 554 L 170 522 L 181 554" fill="none" stroke="var(--diagram-text)" stroke-width="2" stroke-linecap="round" />
+      </g>
+
+      <!-- User 3 Stick Figure -->
+      <g id="s2-user3">
+        <circle cx="232" cy="478" r="13" fill="var(--diagram-surface)" stroke="var(--diagram-accent)" stroke-width="1.8" />
+        <text x="232" y="482" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="800" fill="var(--diagram-accent)" text-anchor="middle">U3</text>
+        <line x1="232" y1="491" x2="232" y2="522" stroke="var(--diagram-text)" stroke-width="2" />
+        <line x1="218" y1="503" x2="246" y2="503" stroke="var(--diagram-text)" stroke-width="2" />
+        <path d="M 221 554 L 232 522 L 243 554" fill="none" stroke="var(--diagram-text)" stroke-width="2" stroke-linecap="round" />
+      </g>
+
+      <!-- Client Labels -->
+      <text x="170" y="586" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">3 Clients Connecting</text>
+      <text x="170" y="604" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Public endpoint target:</text>
+      <rect x="95" y="616" width="150" height="20" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+      <text x="170" y="630" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">yourapp.com</text>
+    </g>
+
+    <!-- Ingress Flow from Clients to Load Balancer: Balanced 30px vertical intervals -->
+    <g id="step2-ingress">
+      <path id="path-s2-in1" d="M 265 508 C 330 508, 380 520, 425 520" fill="none" stroke="var(--diagram-accent)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-accent)" />
+      <path id="path-s2-in2" d="M 265 550 H 425" fill="none" stroke="var(--diagram-accent)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-accent)" />
+      <path id="path-s2-in3" d="M 265 588 C 330 588, 380 580, 425 580" fill="none" stroke="var(--diagram-accent)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-accent)" />
+
+      <!-- Ingress Packet Dots -->
+      <circle r="4.5" fill="var(--diagram-accent)">
+        <animateMotion path="M 265 508 C 330 508, 380 520, 425 520" dur="1.8s" repeatCount="indefinite" />
+      </circle>
+      <circle r="4.5" fill="var(--diagram-accent)">
+        <animateMotion path="M 265 550 H 425" dur="1.8s" begin="0.6s" repeatCount="indefinite" />
+      </circle>
+      <circle r="4.5" fill="var(--diagram-accent)">
+        <animateMotion path="M 265 588 C 330 588, 380 580, 425 580" dur="1.8s" begin="1.2s" repeatCount="indefinite" />
+      </circle>
+    </g>
+
+    <!-- Center Load Balancer Box -->
+    <g id="step2-lb">
+      <rect x="425" y="475" width="195" height="150" rx="12" fill="var(--diagram-surface)" stroke="var(--diagram-accent)" stroke-width="2" filter="url(#shadow)" />
+      
+      <!-- Eyebrow domain tag -->
+      <rect x="465" y="487" width="115" height="20" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+      <text x="522" y="501" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">yourapp.com</text>
+
+      <text x="522" y="530" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="800" fill="var(--diagram-title)" text-anchor="middle">Load Balancer</text>
+      <text x="522" y="547" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Reverse Proxy Layer</text>
+
+      <line x1="440" y1="558" x2="605" y2="558" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+
+      <!-- Routing Strategy Pill -->
+      <rect x="440" y="568" width="165" height="22" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="522" y="583" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-text)" text-anchor="middle">Round Robin Algorithm</text>
+
+      <text x="522" y="608" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Spreads requests evenly</text>
+    </g>
+
+    <!-- Egress Connectors from Load Balancer to Backend Servers -->
+    <g id="step2-egress">
+      <path id="path-s2-eg1" d="M 620 520 C 680 520, 720 487, 780 487" fill="none" stroke="var(--diagram-accent)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-accent)" />
+      <path id="path-s2-eg2" d="M 620 550 H 780" fill="none" stroke="var(--diagram-accent)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-accent)" />
+      <path id="path-s2-eg3" d="M 620 580 C 680 580, 720 611, 780 611" fill="none" stroke="var(--diagram-accent)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-accent)" />
+
+      <!-- Outgoing Packet Dots -->
+      <circle r="4.5" fill="var(--diagram-warning)">
+        <animateMotion path="M 620 520 C 680 520, 720 487, 780 487" dur="1.8s" repeatCount="indefinite" />
+      </circle>
+      <circle r="4.5" fill="var(--diagram-warning)">
+        <animateMotion path="M 620 550 H 780" dur="1.8s" begin="0.6s" repeatCount="indefinite" />
+      </circle>
+      <circle r="4.5" fill="var(--diagram-warning)">
+        <animateMotion path="M 620 580 C 680 580, 720 611, 780 611" dur="1.8s" begin="1.2s" repeatCount="indefinite" />
+      </circle>
+    </g>
+
+    <!-- Right Server Pool (3 Distributed Servers) -->
+    <g id="step2-servers">
+      <!-- Server 1 -->
+      <g id="s2-srv1">
+        <rect x="780" y="460" width="345" height="54" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1.5" />
+        <rect x="792" y="471" width="30" height="32" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-accent)" stroke-width="1.5" />
+        <circle cx="802" cy="487" r="3" fill="var(--diagram-success)" class="pulse-beacon" />
+        <line x1="810" y1="484" x2="817" y2="484" stroke="var(--diagram-border)" stroke-width="1.5" />
+        <line x1="810" y1="490" x2="817" y2="490" stroke="var(--diagram-border)" stroke-width="1.5" />
+        <text x="832" y="485" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-title)">Server 1</text>
+        <text x="832" y="502" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text-muted)">Load: 32% · Latency 18 ms</text>
+        
+        <!-- User Badge -->
+        <rect x="975" y="473" width="87" height="28" rx="14" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+        <circle cx="989" cy="487" r="8" fill="var(--diagram-accent)" />
+        <text x="989" y="490.5" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="#FFFFFF" text-anchor="middle">U1</text>
+        <text x="1027" y="491" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">User 1</text>
+
+        <!-- Node Number Badge -->
+        <rect x="1070" y="473" width="42" height="28" rx="6" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1" />
+        <text x="1091" y="492" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="800" fill="var(--diagram-warning)" text-anchor="middle">1</text>
+      </g>
+
+      <!-- Server 2 -->
+      <g id="s2-srv2">
+        <rect x="780" y="522" width="345" height="54" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1.5" />
+        <rect x="792" y="533" width="30" height="32" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-accent)" stroke-width="1.5" />
+        <circle cx="802" cy="549" r="3" fill="var(--diagram-success)" class="pulse-beacon" />
+        <line x1="810" y1="546" x2="817" y2="546" stroke="var(--diagram-border)" stroke-width="1.5" />
+        <line x1="810" y1="552" x2="817" y2="552" stroke="var(--diagram-border)" stroke-width="1.5" />
+        <text x="832" y="547" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-title)">Server 2</text>
+        <text x="832" y="564" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text-muted)">Load: 28% · Latency 15 ms</text>
+        
+        <!-- User Badge -->
+        <rect x="975" y="535" width="87" height="28" rx="14" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+        <circle cx="989" cy="549" r="8" fill="var(--diagram-accent)" />
+        <text x="989" y="552.5" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="#FFFFFF" text-anchor="middle">U2</text>
+        <text x="1027" y="553" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">User 2</text>
+
+        <!-- Node Number Badge -->
+        <rect x="1070" y="535" width="42" height="28" rx="6" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1" />
+        <text x="1091" y="554" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="800" fill="var(--diagram-warning)" text-anchor="middle">2</text>
+      </g>
+
+      <!-- Server 3 -->
+      <g id="s2-srv3">
+        <rect x="780" y="584" width="345" height="54" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1.5" />
+        <rect x="792" y="595" width="30" height="32" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-accent)" stroke-width="1.5" />
+        <circle cx="802" cy="611" r="3" fill="var(--diagram-success)" class="pulse-beacon" />
+        <line x1="810" y1="608" x2="817" y2="608" stroke="var(--diagram-border)" stroke-width="1.5" />
+        <line x1="810" y1="614" x2="817" y2="614" stroke="var(--diagram-border)" stroke-width="1.5" />
+        <text x="832" y="609" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-title)">Server 3</text>
+        <text x="832" y="626" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text-muted)">Load: 30% · Latency 22 ms</text>
+        
+        <!-- User Badge -->
+        <rect x="975" y="597" width="87" height="28" rx="14" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+        <circle cx="989" cy="611" r="8" fill="var(--diagram-accent)" />
+        <text x="989" y="614.5" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="#FFFFFF" text-anchor="middle">U3</text>
+        <text x="1027" y="615" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">User 3</text>
+
+        <!-- Node Number Badge -->
+        <rect x="1070" y="597" width="42" height="28" rx="6" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1" />
+        <text x="1091" y="616" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="800" fill="var(--diagram-warning)" text-anchor="middle">3</text>
+      </g>
+    </g>
+
+    <!-- Topmost stroke overlay -->
+    <rect x="50" y="405" width="1100" height="260" rx="14" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- ==================== STEP 3 PANEL ==================== -->
+  <!-- Resilience: Active health checks skip a dead server -->
+  <g id="step3-card">
+    <!-- 1. Background fill -->
+    <rect x="50" y="685" width="1100" height="265" rx="14" fill="var(--diagram-surface)" filter="url(#shadow)" />
+
+    <!-- 2. Header background with top arcs and square bottom -->
+    <path d="M 50 699 A 14 14 0 0 1 64 685 H 1136 A 14 14 0 0 1 1150 699 V 718 H 50 Z" fill="var(--diagram-surface-strong)" />
+    <line x1="50" y1="718" x2="1150" y2="718" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+
+    <!-- Header content -->
+    <circle cx="74" cy="701" r="11" fill="var(--diagram-success)" />
+    <text x="74" y="705" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">3</text>
+    <text x="96" y="706" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="var(--diagram-title)">3. It checks every server and skips a dead one</text>
+    <text x="1130" y="705" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="600" fill="var(--diagram-success)" text-anchor="end">Active Health Probing &amp; Auto-Failover</text>
+
+    <!-- Client Box (Left) -->
+    <g id="step3-clients">
+      <rect x="75" y="730" width="190" height="205" rx="10" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      
+      <!-- User 1 Stick Figure -->
+      <g id="s3-user1">
+        <circle cx="108" cy="758" r="13" fill="var(--diagram-surface)" stroke="var(--diagram-accent)" stroke-width="1.8" />
+        <text x="108" y="762" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="800" fill="var(--diagram-accent)" text-anchor="middle">U1</text>
+        <line x1="108" y1="771" x2="108" y2="802" stroke="var(--diagram-text)" stroke-width="2" />
+        <line x1="94" y1="783" x2="122" y2="783" stroke="var(--diagram-text)" stroke-width="2" />
+        <path d="M 97 834 L 108 802 L 119 834" fill="none" stroke="var(--diagram-text)" stroke-width="2" stroke-linecap="round" />
+      </g>
+
+      <!-- User 2 Stick Figure -->
+      <g id="s3-user2">
+        <circle cx="170" cy="758" r="13" fill="var(--diagram-surface)" stroke="var(--diagram-accent)" stroke-width="1.8" />
+        <text x="170" y="762" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="800" fill="var(--diagram-accent)" text-anchor="middle">U2</text>
+        <line x1="170" y1="771" x2="170" y2="802" stroke="var(--diagram-text)" stroke-width="2" />
+        <line x1="156" y1="783" x2="184" y2="783" stroke="var(--diagram-text)" stroke-width="2" />
+        <path d="M 159 834 L 170 802 L 181 834" fill="none" stroke="var(--diagram-text)" stroke-width="2" stroke-linecap="round" />
+      </g>
+
+      <!-- User 3 Stick Figure -->
+      <g id="s3-user3">
+        <circle cx="232" cy="758" r="13" fill="var(--diagram-surface)" stroke="var(--diagram-accent)" stroke-width="1.8" />
+        <text x="232" y="762" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="800" fill="var(--diagram-accent)" text-anchor="middle">U3</text>
+        <line x1="232" y1="771" x2="232" y2="802" stroke="var(--diagram-text)" stroke-width="2" />
+        <line x1="218" y1="783" x2="246" y2="783" stroke="var(--diagram-text)" stroke-width="2" />
+        <path d="M 221 834 L 232 802 L 243 834" fill="none" stroke="var(--diagram-text)" stroke-width="2" stroke-linecap="round" />
+      </g>
+
+      <!-- Client Labels -->
+      <text x="170" y="868" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Continuous Ingress</text>
+      <text x="170" y="886" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Seamless client session</text>
+      <rect x="95" y="898" width="150" height="20" rx="4" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1" />
+      <text x="170" y="912" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">Zero User Downtime</text>
+    </g>
+
+    <!-- Ingress Flow from Clients to Load Balancer: Balanced 30px vertical intervals -->
+    <g id="step3-ingress">
+      <path id="path-s3-in1" d="M 265 788 C 330 788, 380 805, 425 805" fill="none" stroke="var(--diagram-accent)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-accent)" />
+      <path id="path-s3-in2" d="M 265 835 H 425" fill="none" stroke="var(--diagram-accent)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-accent)" />
+      <path id="path-s3-in3" d="M 265 868 C 330 868, 380 865, 425 865" fill="none" stroke="var(--diagram-accent)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-accent)" />
+
+      <!-- Ingress Packet Dots -->
+      <circle r="4.5" fill="var(--diagram-accent)">
+        <animateMotion path="M 265 788 C 330 788, 380 805, 425 805" dur="1.8s" repeatCount="indefinite" />
+      </circle>
+      <circle r="4.5" fill="var(--diagram-accent)">
+        <animateMotion path="M 265 835 H 425" dur="1.8s" begin="0.6s" repeatCount="indefinite" />
+      </circle>
+      <circle r="4.5" fill="var(--diagram-accent)">
+        <animateMotion path="M 265 868 C 330 868, 380 865, 425 865" dur="1.8s" begin="1.2s" repeatCount="indefinite" />
+      </circle>
+    </g>
+
+    <!-- Center Load Balancer Box (with Health Prober) -->
+    <g id="step3-lb">
+      <rect x="425" y="748" width="200" height="174" rx="12" fill="var(--diagram-surface)" stroke="var(--diagram-success)" stroke-width="2" filter="url(#shadow)" />
+      
+      <!-- Eyebrow health check pill -->
+      <rect x="440" y="760" width="170" height="22" rx="4" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1" />
+      <text x="525" y="775" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-warning)" text-anchor="middle">Checks each one every 30 s</text>
+
+      <text x="525" y="804" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="800" fill="var(--diagram-title)" text-anchor="middle">Load Balancer</text>
+      <text x="525" y="821" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Active Health Monitor</text>
+
+      <line x1="440" y1="832" x2="610" y2="832" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+
+      <!-- Pool Status Mini-Boxes -->
+      <rect x="438" y="842" width="82" height="34" rx="4" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1" />
+      <text x="479" y="857" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">2 Healthy</text>
+      <text x="479" y="869" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Active in pool</text>
+
+      <rect x="528" y="842" width="84" height="34" rx="4" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
+      <text x="570" y="857" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-danger)" text-anchor="middle">1 Evicted</text>
+      <text x="570" y="869" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="600" fill="var(--diagram-danger)" text-anchor="middle">Server 3 dead</text>
+
+      <text x="525" y="904" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">Reroutes traffic around node 3</text>
+    </g>
+
+    <!-- Egress Connectors: Active to Server 1 & 2, Evicted from Server 3 -->
+    <g id="step3-egress">
+      <!-- Active to Server 1 (taking User 1 and User 3) -->
+      <path id="path-s3-eg1" d="M 625 805 C 680 805, 720 768, 780 768" fill="none" stroke="var(--diagram-success)" stroke-width="2.5" class="flow-stream" marker-end="url(#arrow-success)" />
+      
+      <!-- Active to Server 2 (taking User 2) -->
+      <path id="path-s3-eg2" d="M 625 835 H 780" fill="none" stroke="var(--diagram-success)" stroke-width="2.5" class="flow-stream" marker-end="url(#arrow-success)" />
+      
+      <!-- Failed / Blocked to Server 3 (dead) -->
+      <path id="path-s3-eg3" d="M 625 865 C 680 865, 720 900, 780 900" fill="none" stroke="var(--diagram-danger)" stroke-dasharray="4 4" stroke-width="1.5" opacity="0.6" />
+
+      <!-- Active Packet Dots (Traffic only goes to Server 1 and Server 2!) -->
+      <circle r="4.5" fill="var(--diagram-warning)">
+        <animateMotion path="M 625 805 C 680 805, 720 768, 780 768" dur="1.8s" repeatCount="indefinite" />
+      </circle>
+      <circle r="4.5" fill="var(--diagram-accent)">
+        <animateMotion path="M 625 805 C 680 805, 720 768, 780 768" dur="1.8s" begin="0.9s" repeatCount="indefinite" />
+      </circle>
+      <circle r="4.5" fill="var(--diagram-warning)">
+        <animateMotion path="M 625 835 H 780" dur="1.8s" begin="0.4s" repeatCount="indefinite" />
+      </circle>
+
+      <!-- Skipped Traffic Callout Badge on path 3 (centered vertically: box_y = 882 - 14 = 868) -->
+      <rect x="675" y="868" width="90" height="28" rx="6" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
+      <text x="720" y="886" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-danger)" text-anchor="middle">&#x2715; Skipped</text>
+    </g>
+
+    <!-- Right Server Pool (Server 1 & 2 healthy, Server 3 dead) -->
+    <g id="step3-servers">
+      <!-- Server 1 (Handles User 1 & User 3) -->
+      <g id="s3-srv1">
+        <rect x="780" y="740" width="345" height="56" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-success)" stroke-width="1.5" />
+        <rect x="792" y="751" width="30" height="34" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-success)" stroke-width="1.5" />
+        <circle cx="802" cy="768" r="3" fill="var(--diagram-success)" class="pulse-beacon" />
+        <line x1="810" y1="765" x2="817" y2="765" stroke="var(--diagram-border)" stroke-width="1.5" />
+        <line x1="810" y1="771" x2="817" y2="771" stroke="var(--diagram-border)" stroke-width="1.5" />
+        <text x="832" y="765" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-title)">Server 1</text>
+        <text x="832" y="783" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-success)">Healthy · Absorbs U3 load</text>
+        
+        <!-- User Badges for User 1 and User 3 -->
+        <g id="s3-s1-badges">
+          <!-- User 1 Avatar Pill -->
+          <rect x="968" y="754" width="72" height="28" rx="14" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+          <circle cx="982" cy="768" r="8" fill="var(--diagram-accent)" />
+          <text x="982" y="771.5" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="#FFFFFF" text-anchor="middle">U1</text>
+          <text x="1014" y="772" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">User 1</text>
+
+          <!-- User 3 Avatar Pill -->
+          <rect x="1044" y="754" width="72" height="28" rx="14" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+          <circle cx="1058" cy="768" r="8" fill="var(--diagram-accent)" />
+          <text x="1058" y="771.5" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="#FFFFFF" text-anchor="middle">U3</text>
+          <text x="1090" y="772" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">User 3</text>
+        </g>
+      </g>
+
+      <!-- Server 2 (Handles User 2) -->
+      <g id="s3-srv2">
+        <rect x="780" y="806" width="345" height="56" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-success)" stroke-width="1.5" />
+        <rect x="792" y="817" width="30" height="34" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-success)" stroke-width="1.5" />
+        <circle cx="802" cy="834" r="3" fill="var(--diagram-success)" class="pulse-beacon" />
+        <line x1="810" y1="831" x2="817" y2="831" stroke="var(--diagram-border)" stroke-width="1.5" />
+        <line x1="810" y1="837" x2="817" y2="837" stroke="var(--diagram-border)" stroke-width="1.5" />
+        <text x="832" y="831" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-title)">Server 2</text>
+        <text x="832" y="849" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-success)">Healthy · Serves U2 load</text>
+        
+        <!-- User Badge for User 2 -->
+        <rect x="1044" y="820" width="72" height="28" rx="14" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+        <circle cx="1058" cy="834" r="8" fill="var(--diagram-accent)" />
+        <text x="1058" y="837.5" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="#FFFFFF" text-anchor="middle">U2</text>
+        <text x="1090" y="838" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">User 2</text>
+      </g>
+
+      <!-- Server 3 (DEAD / Evicted with red crosses) -->
+      <g id="s3-srv3">
+        <rect x="780" y="872" width="345" height="56" rx="8" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger)" stroke-width="2" />
+        <rect x="792" y="883" width="30" height="34" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-danger)" stroke-width="1.5" />
+        <circle cx="802" cy="900" r="3" fill="var(--diagram-danger)" class="pulse-alert" />
+        <line x1="810" y1="897" x2="817" y2="897" stroke="var(--diagram-danger-border)" stroke-width="1.5" />
+        <line x1="810" y1="903" x2="817" y2="903" stroke="var(--diagram-danger-border)" stroke-width="1.5" />
+        <text x="832" y="897" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-danger)">Server 3</text>
+        <text x="832" y="915" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-danger)">Dead · Health check failed (500)</text>
+        
+        <!-- Red Cross Marks (✕ ✕) as in user's diagram -->
+        <g id="s3-dead-crosses">
+          <circle cx="1016" cy="900" r="11" fill="var(--diagram-danger)" />
+          <text x="1016" y="904.5" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="900" fill="#FFFFFF" text-anchor="middle">&#x2715;</text>
+
+          <circle cx="1044" cy="900" r="11" fill="var(--diagram-danger)" />
+          <text x="1044" y="904.5" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="900" fill="#FFFFFF" text-anchor="middle">&#x2715;</text>
+
+          <rect x="1064" y="886" width="46" height="28" rx="5" fill="var(--diagram-danger)" />
+          <text x="1087" y="904" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">DEAD</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- Topmost stroke overlay -->
+    <rect x="50" y="685" width="1100" height="265" rx="14" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+</svg>
