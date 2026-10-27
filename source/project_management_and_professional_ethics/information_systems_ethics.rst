@@ -190,6 +190,7 @@ Related Topics
 - :doc:`engineering_ethics_and_conduct` — The 5-step ethical analysis framework, principles, and codes of conduct.
 - :doc:`fundamentals` — Stakeholder management and project constraints.
 - :doc:`project_control_cycle` — Performance tracking and accountability.
+- :doc:`applied_scenarios` — 50 applied scenario-based case studies and problem sets.
 - :doc:`../devops/security` — Security operations, access control, and vulnerability remediation.
 
 References

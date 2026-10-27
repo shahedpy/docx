@@ -271,6 +271,7 @@ Related Topics
 - :doc:`planning_estimation_and_risk` — WBS, cost-benefit analysis, PERT/CPM, and risk management.
 - :doc:`information_systems_ethics` — Five moral dimensions and technological trends.
 - :doc:`engineering_ethics_and_conduct` — Ethical decision frameworks and professional codes.
+- :doc:`applied_scenarios` — 50 applied scenario-based case studies and problem sets.
 - :doc:`../software_engineering/sdlc_models` — Development lifecycles (Waterfall, V-model, Agile).
 
 References

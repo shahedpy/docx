@@ -234,6 +234,7 @@ Related Topics
 - :doc:`information_systems_ethics` — Five moral dimensions, privacy, and intellectual property.
 - :doc:`fundamentals` — Stakeholder management and team conflict resolution.
 - :doc:`project_control_cycle` — Performance tracking and accountability.
+- :doc:`applied_scenarios` — 50 applied scenario-based case studies and problem sets.
 - :doc:`../software_testing/software_quality` — Quality attributes, defect prevention, and ethics in testing.
 
 References

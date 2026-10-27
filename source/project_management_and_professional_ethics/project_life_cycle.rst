@@ -215,6 +215,7 @@ Related Topics
 - :doc:`project_control_cycle` — Closed-loop variance analysis and corrective action workflows.
 - :doc:`planning_estimation_and_risk` — WBS design, PERT/CPM calculations, and risk trees.
 - :doc:`information_systems_ethics` — Five moral dimensions in technical systems.
+- :doc:`applied_scenarios` — 50 applied scenario-based case studies and problem sets.
 - :doc:`../software_engineering/sdlc_models` — Technical lifecycle implementations (Waterfall, V-model, Agile, Scrum).
 - :doc:`../software_testing/release_testing` — Acceptance testing and release evidence criteria.
 

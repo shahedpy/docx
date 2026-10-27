@@ -17,6 +17,7 @@ safeguard public welfare, privacy, and systemic integrity.
    planning_estimation_and_risk
    information_systems_ethics
    engineering_ethics_and_conduct
+   applied_scenarios
 
 Course Rationale and Scope
 --------------------------
@@ -60,6 +61,11 @@ Recommended reading order
    :doc:`engineering_ethics_and_conduct` for the 5-step ethical analysis
    framework, candidate principles, engineering theories, the ACM/IEEE-CS Code
    of Ethics, moral autonomy, and whistleblowing protocols.
+7. **Apply concepts to real-world scenarios.** Work through
+   :doc:`applied_scenarios` for 50 scenario-based case studies covering project
+   characteristics, SMART criteria, resource allocation, control cycles, cost-benefit
+   analysis, PERT/CPM calculations, Gantt scheduling, conflict resolution, risk
+   planning, and multi-dimensional software ethics.
 
 Related Topics
 --------------

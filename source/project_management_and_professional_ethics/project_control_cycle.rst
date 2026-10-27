@@ -218,6 +218,7 @@ Related Topics
 - :doc:`project_life_cycle` — Process groups and Stage-Gate governance reviews.
 - :doc:`planning_estimation_and_risk` — Work Breakdown Structures and PERT/CPM scheduling.
 - :doc:`engineering_ethics_and_conduct` — Professional responsibility and accountability in reporting.
+- :doc:`applied_scenarios` — 50 applied scenario-based case studies and problem sets.
 - :doc:`../software_testing/test_management` — Execution metrics, test pass rates, and defect tracking.
 
 References

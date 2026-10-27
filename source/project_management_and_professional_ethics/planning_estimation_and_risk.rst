@@ -354,6 +354,7 @@ Related Topics
 - :doc:`project_life_cycle` — Process groups and Stage-Gate milestone reviews.
 - :doc:`project_control_cycle` — Tracking project health and Earned Value Management (EVM).
 - :doc:`information_systems_ethics` — System quality, data integrity, and ethical dimensions.
+- :doc:`applied_scenarios` — 50 applied scenario-based case studies and problem sets.
 - :doc:`../software_testing/test_management` — Test estimation, defect tracking, and execution metrics.
 
 References
