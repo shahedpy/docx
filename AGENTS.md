@@ -72,6 +72,8 @@ Before creating or adding any topic:
 
 6. Create or update an infographic only when it contributes explanatory value beyond what text, code, or a simple table already provides.
 
+7. Determine whether animation is needed to communicate flow, direction, sequence, or state changes, and implement purposeful SVG animations where movement makes the concept immediately clearer.
+
 Example searches:
 
 ```bash
@@ -376,6 +378,49 @@ However, deliberately vary where appropriate:
 Changing only colors, labels, or icons does not make a repeated template specific to a new topic.
 
 Visual consistency does not mean identical layouts.
+
+---
+
+## Purposeful Animation Standards
+
+Add animation to infographics wherever dynamic motion materially clarifies the topic.
+
+### When to Animate
+
+Include animation when the graphic represents:
+
+- **Packet and data flow**: Client-to-server requests, reverse proxy routing, CDN cache bypasses, API handshakes, and database query loops.
+- **Sequential or multi-step execution**: Numbered steps (e.g., 1 → 2 → 3) where observing the order of operations prevents confusion.
+- **Hierarchical referrals and branching**: Resolvers querying Root, TLD, and Authoritative servers, or decision trees evaluating branch conditions.
+- **State transitions and caching**: Cache hits vs. cache misses, TTL expirations, buffer flushes, and background synchronization pulses.
+- **Live signals and status**: Heartbeats, health checks, active polling, and worker queue processing.
+
+### When NOT to Animate
+
+Avoid animation when:
+
+- The graphic is a static classification, cheat sheet table, syntax map, or static architecture inventory without directional flow.
+- The motion is merely decorative, continuous spinning, flashing, or distracting from text readability.
+
+### Animation Implementation Rules
+
+Every animated SVG must follow these technical requirements:
+
+1. **Self-contained CSS and SVG primitives**: Use embedded CSS `@keyframes` (such as `stroke-dashoffset`, `opacity`, and subtle `transform`), and standard `<animate>` / `<animateMotion>`. Never rely on external JavaScript so that graphics render smoothly inside Sphinx `.. figure::` and `<img>` tags.
+2. **Loop duration and rhythm**: Keep flow animations smooth and measured (typically 1.5s to 3s per cycle). Do not use jarringly fast movements.
+3. **Accessibility (Mandatory)**: Always include a reduced-motion media query to completely disable animations for users with motion sensitivity:
+   ```css
+   @media (prefers-reduced-motion: reduce) {
+     .flow-stream, .pulse-beacon, .animated-element {
+       animation: none !important;
+     }
+     animate, animateMotion {
+       dur: 0s !important;
+       repeatCount: 0 !important;
+     }
+   }
+   ```
+4. **Theme compatibility**: Animated strokes, packet dots, and glows must use the diagram's CSS custom properties (`--diagram-accent`, `--diagram-success`, etc.) so that they look crisp in both light and dark themes.
 
 ---
 
@@ -1730,6 +1775,9 @@ Before finalizing a change:
 - [ ] Confirmed alt text matches the final visual
 - [ ] Confirmed caption matches the final visual
 - [ ] Confirmed SVG title and description match the final visual
+- [ ] Added purposeful animation where dynamic flow, sequential steps, or packet movement improves clarity
+- [ ] Confirmed animation stops cleanly under `@media (prefers-reduced-motion: reduce)`
+- [ ] Confirmed animation runs with zero external JS dependencies inside `.. figure::`
 - [ ] Removed unnecessary empty canvas space
 - [ ] Checked related SVGs for the same defect whenever one regression was found
 

@@ -1,146 +1,493 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
-  <title id="title">DNS resolution chain</title>
-  <desc id="desc">A client asks a recursive resolver for a DNS record. A valid cache entry can answer immediately. Otherwise, the resolver separately queries root for a TLD referral, TLD for an authoritative referral, and the authoritative server for the record. The resolver caches the answer according to TTL and replies to the client.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 870" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">How DNS Works: The 3-Step Name Resolution</title>
+  <desc id="desc">Animated 3-step explanation of DNS: Step 1 shows the client knowing the domain name yourapp.com while the server lives at 52.84.12.7. Step 2 illustrates the recursive resolver iteratively querying the Root server, TLD server (.com), and Authoritative nameserver to obtain the IP. Step 3 demonstrates the resolver caching the record for its TTL to answer subsequent requests instantly without querying external servers.</desc>
   <defs>
     <style>
       :root {
         --diagram-bg: #F8FAFC;
-        --diagram-bg-start: #FFFFFF;
-        --diagram-bg-end: #EEF2FF;
         --diagram-surface: #FFFFFF;
         --diagram-surface-strong: #EEF2FF;
+        --diagram-surface-subtle: #F1F5F9;
         --diagram-title: #0F172A;
-        --diagram-text: #172033;
+        --diagram-text: #1E293B;
         --diagram-text-muted: #526176;
-        --diagram-border: #E2E8F0;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
         --diagram-accent: #4F46E5;
         --diagram-accent-surface: #EEF2FF;
-        --diagram-code-bg: #101C2A;
-        --diagram-code-border: #25364A;
-        --diagram-code-header: #1E293B;
-        --diagram-code-header-text: #CBD5E1;
-        --diagram-code-text: #D9FBEF;
+        --diagram-accent-hover: #4338CA;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-code-bg: #0F172A;
+        --diagram-code-text: #34D399;
         --diagram-shadow-color: #0F172A;
-        --diagram-shadow-opacity: .04;
-        --diagram-arrow-muted: #64748B;
+        --diagram-shadow-opacity: .05;
+        --diagram-pulse: #4F46E5;
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --diagram-bg: #0F172A;
-          --diagram-bg-start: #152232;
-          --diagram-bg-end: #1c2142;
+          --diagram-bg: #0B1120;
           --diagram-surface: #1E293B;
-          --diagram-surface-strong: #272e59;
-          --diagram-title: #F0F6FC;
+          --diagram-surface-strong: #272E59;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
           --diagram-text: #E2E8F0;
           --diagram-text-muted: #94A3B8;
-          --diagram-border: #334458;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
           --diagram-accent: #818CF8;
-          --diagram-accent-surface: #272e59;
-          --diagram-code-bg: #0B131E;
-          --diagram-code-border: #2D3F56;
-          --diagram-code-header: #152232;
-          --diagram-code-header-text: #94A3B8;
-          --diagram-code-text: #A7F3D0;
+          --diagram-accent-surface: #272E59;
+          --diagram-accent-hover: #A5B4FC;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #059669;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #B45309;
+          --diagram-code-bg: #030712;
+          --diagram-code-text: #6EE7B7;
           --diagram-shadow-color: #000000;
-          --diagram-shadow-opacity: .25;
-          --diagram-arrow-muted: #94A3B8;
+          --diagram-shadow-opacity: .3;
+          --diagram-pulse: #818CF8;
         }
       }
       :root[data-theme="dark"] svg,
       [data-theme="dark"] svg {
-        --diagram-bg: #0F172A;
-        --diagram-bg-start: #152232;
-        --diagram-bg-end: #1c2142;
+        --diagram-bg: #0B1120;
         --diagram-surface: #1E293B;
-        --diagram-surface-strong: #272e59;
-        --diagram-title: #F0F6FC;
+        --diagram-surface-strong: #272E59;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
         --diagram-text: #E2E8F0;
         --diagram-text-muted: #94A3B8;
-        --diagram-border: #334458;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
         --diagram-accent: #818CF8;
-        --diagram-accent-surface: #272e59;
-        --diagram-code-bg: #0B131E;
-        --diagram-code-border: #2D3F56;
-        --diagram-code-header: #152232;
-        --diagram-code-header-text: #94A3B8;
-        --diagram-code-text: #A7F3D0;
+        --diagram-accent-surface: #272E59;
+        --diagram-accent-hover: #A5B4FC;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #059669;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #B45309;
+        --diagram-code-bg: #030712;
+        --diagram-code-text: #6EE7B7;
         --diagram-shadow-color: #000000;
-        --diagram-shadow-opacity: .25;
-        --diagram-arrow-muted: #94A3B8;
+        --diagram-shadow-opacity: .3;
+        --diagram-pulse: #818CF8;
       }
       :root[data-theme="light"] svg,
       [data-theme="light"] svg {
         --diagram-bg: #F8FAFC;
-        --diagram-bg-start: #FFFFFF;
-        --diagram-bg-end: #EEF2FF;
         --diagram-surface: #FFFFFF;
         --diagram-surface-strong: #EEF2FF;
+        --diagram-surface-subtle: #F1F5F9;
         --diagram-title: #0F172A;
-        --diagram-text: #172033;
+        --diagram-text: #1E293B;
         --diagram-text-muted: #526176;
-        --diagram-border: #E2E8F0;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
         --diagram-accent: #4F46E5;
         --diagram-accent-surface: #EEF2FF;
-        --diagram-code-bg: #101C2A;
-        --diagram-code-border: #25364A;
-        --diagram-code-header: #1E293B;
-        --diagram-code-header-text: #CBD5E1;
-        --diagram-code-text: #D9FBEF;
+        --diagram-accent-hover: #4338CA;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-code-bg: #0F172A;
+        --diagram-code-text: #34D399;
         --diagram-shadow-color: #0F172A;
-        --diagram-shadow-opacity: .04;
-        --diagram-arrow-muted: #64748B;
+        --diagram-shadow-opacity: .05;
+        --diagram-pulse: #4F46E5;
+      }
+
+      /* Animated path and pulse effects */
+      .flow-stream {
+        stroke-dasharray: 8 8;
+        animation: flowDash 2.4s linear infinite;
+      }
+      .flow-stream-reverse {
+        stroke-dasharray: 8 8;
+        animation: flowDashRev 2.4s linear infinite;
+      }
+      .flow-stream-fast {
+        stroke-dasharray: 6 6;
+        animation: flowDash 1.2s linear infinite;
+      }
+      @keyframes flowDash {
+        to { stroke-dashoffset: -32; }
+      }
+      @keyframes flowDashRev {
+        to { stroke-dashoffset: 32; }
+      }
+
+      .pulse-beacon {
+        animation: pulseFade 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        transform-origin: center;
+      }
+      @keyframes pulseFade {
+        0%, 100% { opacity: 0.3; transform: scale(0.92); }
+        50% { opacity: 0.95; transform: scale(1.08); }
+      }
+
+      .glow-badge {
+        animation: badgeGlow 3s ease-in-out infinite;
+      }
+      @keyframes badgeGlow {
+        0%, 100% { filter: drop-shadow(0 0 2px rgba(79, 70, 229, 0.2)); }
+        50% { filter: drop-shadow(0 0 8px rgba(79, 70, 229, 0.6)); }
+      }
+
+      .cache-pulse {
+        animation: cachePop 2.8s ease-in-out infinite;
+      }
+      @keyframes cachePop {
+        0%, 100% { stroke: var(--diagram-success); stroke-width: 1.5; }
+        50% { stroke: var(--diagram-success); stroke-width: 2.5; filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.4)); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream, .flow-stream-reverse, .flow-stream-fast, .pulse-beacon, .glow-badge, .cache-pulse {
+          animation: none !important;
+        }
+        animate, animateMotion {
+          dur: 0s !important;
+          repeatCount: 0 !important;
+        }
       }
     </style>
-    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/></filter>
-    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #4F46E5)"/></marker>
-    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-arrow-muted, #64748B)"/></marker>
+    <filter id="shadow" x="-8%" y="-10%" width="116%" height="125%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
+    </filter>
+    <marker id="arrow-accent" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent)" />
+    </marker>
+    <marker id="arrow-success" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-success)" />
+    </marker>
+    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-text-muted)" />
+    </marker>
   </defs>
-  <rect width="1200" height="720" rx="24" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
-  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent, #4F46E5)" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">NETWORKING / DNS RESOLUTION CHAIN</tspan></text>
-  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">DNS resolution chain</tspan></text>
-  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">On a cache miss, the resolver makes each query and follows referrals.</tspan></text>
-  <rect x="60" y="270" width="240" height="255" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
-  <path d="M 76 271 H 284 A 15 15 0 0 1 299 286 V 309 H 61 V 286 A 15 15 0 0 1 76 271 Z" fill="var(--diagram-surface-strong, #EEF2FF)" stroke="none" stroke-width="1.5"/>
-  <circle cx="78" cy="289" r="4" fill="var(--diagram-accent, #4F46E5)" stroke="none" stroke-width="2"/>
-  <circle cx="93" cy="289" r="4" fill="var(--diagram-accent, #4F46E5)" stroke="none" stroke-width="2"/>
-  <circle cx="108" cy="289" r="4" fill="var(--diagram-accent, #4F46E5)" stroke="none" stroke-width="2"/>
-  <text x="132" y="296" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="150" data-safe-height="28"><tspan x="132" dy="0">Client</tspan></text>
-  <text x="82" y="349" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="196" data-safe-height="188"><tspan x="82" dy="0">Request A / AAAA</tspan><tspan x="82" dy="27">for a hostname</tspan></text>
-  <rect x="405" y="205" width="315" height="380" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
-  <rect x="427" y="225" width="271" height="24" rx="5" fill="var(--diagram-surface-strong, #EEF2FF)" stroke="var(--diagram-accent, #4F46E5)" stroke-width="1.5"/>
-  <circle cx="682" cy="237" r="3" fill="var(--diagram-accent, #4F46E5)" stroke="none" stroke-width="2"/>
-  <path d="M437 237h217" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="2" stroke-linejoin="round"/>
-  <rect x="427" y="255" width="271" height="24" rx="5" fill="var(--diagram-surface-strong, #EEF2FF)" stroke="var(--diagram-accent, #4F46E5)" stroke-width="1.5"/>
-  <circle cx="682" cy="267" r="3" fill="var(--diagram-accent, #4F46E5)" stroke="none" stroke-width="2"/>
-  <path d="M437 267h217" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="2" stroke-linejoin="round"/>
-  <text x="427" y="304" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="271" data-safe-height="30"><tspan x="427" dy="0">Recursive resolver</tspan></text>
-  <text x="427" y="342" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="271" data-safe-height="253"><tspan x="427" dy="0">Check cache first</tspan><tspan x="427" dy="26"></tspan><tspan x="427" dy="26">On miss:</tspan><tspan x="427" dy="26">1 Ask root</tspan><tspan x="427" dy="26">2 Ask TLD</tspan><tspan x="427" dy="26">3 Ask authoritative</tspan></text>
-  <!-- Client sends a DNS query to recursive resolver -->
-  <path d="M300 355H405" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <!-- Resolver returns an answer with TTL -->
-  <path d="M405 475H300" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <rect x="865" y="185" width="275" height="110" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
-  <text x="889" y="218" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="227" data-safe-height="80"><tspan x="889" dy="0">Root</tspan></text>
-  <text x="889" y="252" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="227" data-safe-height="50"><tspan x="889" dy="0">TLD referral</tspan></text>
-  <!-- Resolver queries Root server -->
-  <path d="M720 220H865" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <!-- Root response returns to resolver -->
-  <path d="M865 271H720" fill="none" stroke="var(--diagram-arrow-muted, #64748B)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow-muted)"/>
-  <rect x="865" y="340" width="275" height="110" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
-  <text x="889" y="373" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="227" data-safe-height="80"><tspan x="889" dy="0">TLD</tspan></text>
-  <text x="889" y="407" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="227" data-safe-height="50"><tspan x="889" dy="0">Authoritative referral</tspan></text>
-  <!-- Resolver queries TLD server -->
-  <path d="M720 375H865" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <!-- TLD response returns to resolver -->
-  <path d="M865 426H720" fill="none" stroke="var(--diagram-arrow-muted, #64748B)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow-muted)"/>
-  <rect x="865" y="495" width="275" height="110" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
-  <text x="889" y="528" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="227" data-safe-height="80"><tspan x="889" dy="0">Authoritative</tspan></text>
-  <text x="889" y="562" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="227" data-safe-height="50"><tspan x="889" dy="0">Requested record</tspan></text>
-  <!-- Resolver queries Authoritative server -->
-  <path d="M720 530H865" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <!-- Authoritative response returns to resolver -->
-  <path d="M865 581H720" fill="none" stroke="var(--diagram-arrow-muted, #64748B)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow-muted)"/>
-  <path d="M60 630H1140" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1" stroke-linejoin="round"/>
-  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Nameservers do not pass the original query down a chain; the resolver follows each referral.</tspan></text>
+
+  <!-- Background Canvas -->
+  <rect width="1200" height="870" rx="20" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1" />
+
+  <!-- ==================== HEADER ZONE ==================== -->
+  <g id="header-group">
+    <rect x="50" y="24" width="230" height="24" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1" />
+    <text x="62" y="40" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-accent)" letter-spacing="0.6">NETWORKING / APPLICATION LAYER</text>
+
+    <text x="50" y="78" font-family="Inter,Arial,sans-serif" font-size="28" font-weight="800" fill="var(--diagram-title)">How DNS Works: The 3-Step Name Resolution</text>
+    <text x="50" y="106" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="400" fill="var(--diagram-text-muted)">Translating human domain names into IP addresses through hierarchical referrals and TTL caching.</text>
+  </g>
+
+  <!-- ==================== STEP 1 PANEL ==================== -->
+  <!-- Problem: Device knows name, not address -->
+  <g id="step1-card">
+    <!-- 1. Background fill -->
+    <rect x="50" y="125" width="1100" height="175" rx="14" fill="var(--diagram-surface)" filter="url(#shadow)" />
+
+    <!-- 2. Header background with top arcs and square bottom -->
+    <path d="M 50 139 A 14 14 0 0 1 64 125 H 1136 A 14 14 0 0 1 1150 139 V 162 H 50 Z" fill="var(--diagram-surface-strong)" />
+    <line x1="50" y1="162" x2="1150" y2="162" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+
+    <!-- Step 1 Header content -->
+    <circle cx="74" cy="143" r="11" fill="var(--diagram-accent)" />
+    <text x="74" y="147" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">1</text>
+    <text x="96" y="148" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-title)">Your phone knows the name, not the address</text>
+    <text x="1130" y="147" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="end">Initial Lookup Problem</text>
+
+    <!-- Client Box (Left) -->
+    <g id="step1-client">
+      <rect x="75" y="177" width="225" height="106" rx="10" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <!-- Device Icon -->
+      <rect x="95" y="196" width="30" height="48" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-accent)" stroke-width="2" />
+      <rect x="103" y="234" width="14" height="3" rx="1.5" fill="var(--diagram-accent)" />
+      <line x1="102" y1="202" x2="118" y2="202" stroke="var(--diagram-border)" stroke-width="1" />
+      <!-- Labels -->
+      <text x="140" y="206" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="var(--diagram-text)">Client / Phone</text>
+      <text x="140" y="226" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="500" fill="var(--diagram-text-muted)">User requests:</text>
+      <rect x="140" y="235" width="145" height="24" rx="5" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1" />
+      <text x="212" y="251" font-family="Courier,monospace,sans-serif" font-size="12.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">yourapp.com</text>
+    </g>
+
+    <!-- Animated Query Connector (Middle) -->
+    <g id="step1-connector">
+      <!-- Underlying path -->
+      <path id="path-step1" d="M 300 230 H 830" fill="none" stroke="var(--diagram-border)" stroke-width="2" />
+      <!-- Flow animation stream -->
+      <path d="M 300 230 H 830" fill="none" stroke="var(--diagram-accent)" stroke-width="2.5" class="flow-stream" marker-end="url(#arrow-accent)" />
+
+      <!-- Glowing traveling packet -->
+      <circle r="5" fill="var(--diagram-accent)">
+        <animateMotion path="M 300 230 H 830" dur="2.4s" repeatCount="indefinite" />
+      </circle>
+
+      <!-- Center Question Callout -->
+      <rect x="420" y="192" width="290" height="76" rx="10" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1.5" filter="url(#shadow)" />
+      <circle cx="448" cy="230" r="16" fill="var(--diagram-warning)" />
+      <text x="448" y="236" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="800" fill="#FFFFFF" text-anchor="middle">?</text>
+      <text x="476" y="218" font-family="Inter,Arial,sans-serif" font-size="13.5" font-weight="700" fill="var(--diagram-warning)">Where is yourapp.com?</text>
+      <text x="476" y="236" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted)">Internet routers only route by IP</text>
+      <text x="476" y="252" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="600" fill="var(--diagram-text)">Numerical address needed to connect</text>
+    </g>
+
+    <!-- Destination Server Box (Right) -->
+    <g id="step1-server">
+      <rect x="850" y="177" width="275" height="106" rx="10" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <!-- Server Rack Icon -->
+      <rect x="872" y="196" width="36" height="48" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-text-muted)" stroke-width="1.5" />
+      <line x1="877" y1="208" x2="903" y2="208" stroke="var(--diagram-border)" stroke-width="1.5" />
+      <line x1="877" y1="220" x2="903" y2="220" stroke="var(--diagram-border)" stroke-width="1.5" />
+      <circle cx="881" cy="232" r="2" fill="var(--diagram-success)" />
+      <circle cx="887" cy="232" r="2" fill="var(--diagram-accent)" />
+      <!-- Labels -->
+      <text x="922" y="206" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="var(--diagram-text)">The Target Server</text>
+      <text x="922" y="226" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="500" fill="var(--diagram-text-muted)">Lives at IP address:</text>
+      <rect x="922" y="235" width="150" height="24" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="997" y="251" font-family="Courier,monospace,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-text)" text-anchor="middle">52.84.12.7</text>
+    </g>
+
+    <!-- 5. CRITICAL: Outer card border brought to the top -->
+    <rect x="50" y="125" width="1100" height="175" rx="14" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- ==================== STEP 2 PANEL ==================== -->
+  <!-- Resolution: Resolver asks 3 servers -->
+  <g id="step2-card">
+    <!-- 1. Background fill -->
+    <rect x="50" y="318" width="1100" height="300" rx="14" fill="var(--diagram-surface)" filter="url(#shadow)" />
+
+    <!-- 2. Header background with top arcs and square bottom -->
+    <path d="M 50 332 A 14 14 0 0 1 64 318 H 1136 A 14 14 0 0 1 1150 332 V 355 H 50 Z" fill="var(--diagram-surface-strong)" />
+    <line x1="50" y1="355" x2="1150" y2="355" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+
+    <!-- Step 2 Header content -->
+    <circle cx="74" cy="336" r="11" fill="var(--diagram-accent)" />
+    <text x="74" y="340" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">2</text>
+    <text x="96" y="341" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-title)">A resolver asks 3 servers for the address (Cache Miss)</text>
+    <text x="1130" y="340" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="end">Iterative Referral Sequence</text>
+
+    <!-- Step 2 Content -->
+    <!-- Client Mini (Left) -->
+    <g id="step2-client">
+      <rect x="75" y="405" width="110" height="150" rx="10" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <rect x="115" y="420" width="30" height="46" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-accent)" stroke-width="1.5" />
+      <rect x="123" y="456" width="14" height="3" rx="1.5" fill="var(--diagram-accent)" />
+      <text x="130" y="488" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-text)" text-anchor="middle">Client</text>
+      <text x="130" y="508" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">1. Asks</text>
+      <text x="130" y="524" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Resolver</text>
+      <rect x="85" y="534" width="90" height="15" rx="3" fill="var(--diagram-accent-surface)" />
+      <text x="130" y="545" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">RECURSIVE QUERY</text>
+    </g>
+
+    <!-- Client <-> Resolver Connector -->
+    <g id="step2-client-resolver-flow">
+      <!-- Query: Client -> Resolver -->
+      <path d="M 185 450 H 240" fill="none" stroke="var(--diagram-accent)" stroke-width="2.5" class="flow-stream" marker-end="url(#arrow-accent)" />
+      <circle r="4" fill="var(--diagram-accent)">
+        <animateMotion path="M 185 450 H 240" dur="1.5s" repeatCount="indefinite" />
+      </circle>
+      <!-- Final Answer: Resolver -> Client -->
+      <path d="M 240 510 H 185" fill="none" stroke="var(--diagram-success)" stroke-width="2.5" class="flow-stream-reverse" marker-end="url(#arrow-success)" />
+      <circle r="4" fill="var(--diagram-success)">
+        <animateMotion path="M 240 510 H 185" dur="1.5s" begin="0.8s" repeatCount="indefinite" />
+      </circle>
+      <text x="212" y="442" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-accent)" text-anchor="middle">Query</text>
+      <text x="212" y="526" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">IP Answer</text>
+    </g>
+
+    <!-- Resolver Box -->
+    <g id="step2-resolver">
+      <rect x="245" y="375" width="200" height="210" rx="12" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-accent)" stroke-width="1.5" filter="url(#shadow)" />
+      <!-- Resolver Header -->
+      <rect x="255" y="388" width="180" height="34" rx="6" fill="var(--diagram-accent-surface)" />
+      <text x="345" y="409" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="800" fill="var(--diagram-accent)" text-anchor="middle">Recursive Resolver</text>
+      <text x="345" y="434" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">e.g. ISP / 1.1.1.1 / 8.8.8.8</text>
+
+      <!-- Resolver Internal status -->
+      <rect x="260" y="444" width="170" height="42" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="270" y="460" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-warning)">Cache Miss:</text>
+      <text x="270" y="476" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">Must query hierarchy</text>
+
+      <!-- Resolver 3 Outgoing Stage Tags -->
+      <rect x="260" y="496" width="170" height="74" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="270" y="513" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent)">1. Queries Root (.)</text>
+      <text x="270" y="533" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent)">2. Queries TLD (.com)</text>
+      <text x="270" y="553" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-success)">3. Queries Authoritative</text>
+    </g>
+
+    <!-- 3 Hierarchical Servers (Right Area) -->
+
+    <!-- SERVER 1: ROOT -->
+    <g id="step2-server-root">
+      <rect x="495" y="375" width="200" height="210" rx="10" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1.2" />
+      <!-- Step Badge -->
+      <circle cx="518" cy="397" r="11" fill="var(--diagram-accent)" />
+      <text x="518" y="401" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">1</text>
+      <text x="536" y="401" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="800" fill="var(--diagram-text)">Root Server</text>
+      <text x="495" y="420" font-family="Courier,monospace,sans-serif" font-size="12" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="start" dx="20">( . )</text>
+
+      <rect x="507" y="432" width="176" height="58" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="517" y="450" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-text-muted)">Role: Top of DNS tree</text>
+      <text x="517" y="468" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">Knows who handles TLDs</text>
+
+      <!-- Referral Badge -->
+      <rect x="507" y="500" width="176" height="70" rx="6" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1" />
+      <text x="595" y="519" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="800" fill="var(--diagram-warning)" text-anchor="middle">REFERRAL RESPONSE</text>
+      <text x="595" y="538" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="700" fill="var(--diagram-text)" text-anchor="middle">"Ask .com"</text>
+      <text x="595" y="556" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Returns TLD server IP</text>
+    </g>
+
+    <!-- SERVER 2: TLD -->
+    <g id="step2-server-tld">
+      <rect x="715" y="375" width="200" height="210" rx="10" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1.2" />
+      <!-- Step Badge -->
+      <circle cx="738" cy="397" r="11" fill="var(--diagram-accent)" />
+      <text x="738" y="401" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">2</text>
+      <text x="756" y="401" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="800" fill="var(--diagram-text)">TLD Server</text>
+      <text x="715" y="420" font-family="Courier,monospace,sans-serif" font-size="12" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="start" dx="20">( .com )</text>
+
+      <rect x="727" y="432" width="176" height="58" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="737" y="450" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-text-muted)">Role: Top-Level Domain</text>
+      <text x="737" y="468" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">Knows domain delegates</text>
+
+      <!-- Referral Badge -->
+      <rect x="727" y="500" width="176" height="70" rx="6" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1" />
+      <text x="815" y="519" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="800" fill="var(--diagram-warning)" text-anchor="middle">REFERRAL RESPONSE</text>
+      <text x="815" y="538" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="700" fill="var(--diagram-text)" text-anchor="middle">"Ask yourapp's NS"</text>
+      <text x="815" y="556" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Returns Authoritative IP</text>
+    </g>
+
+    <!-- SERVER 3: AUTHORITATIVE -->
+    <g id="step2-server-auth">
+      <rect x="935" y="375" width="200" height="210" rx="10" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-success)" stroke-width="1.5" />
+      <!-- Step Badge -->
+      <circle cx="958" cy="397" r="11" fill="var(--diagram-success)" />
+      <text x="958" y="401" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">3</text>
+      <text x="976" y="401" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="800" fill="var(--diagram-text)">Authoritative</text>
+      <text x="935" y="420" font-family="Courier,monospace,sans-serif" font-size="12" font-weight="600" fill="var(--diagram-success)" text-anchor="start" dx="20">yourapp's NS</text>
+
+      <rect x="947" y="432" width="176" height="58" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="957" y="450" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-text-muted)">Role: Zone File Owner</text>
+      <text x="957" y="468" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-success)">Has the actual record!</text>
+
+      <!-- Final Answer Badge -->
+      <rect x="947" y="500" width="176" height="70" rx="6" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1.5" filter="url(#shadow)" />
+      <text x="1035" y="519" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="800" fill="var(--diagram-success)" text-anchor="middle">FINAL IP ANSWER</text>
+      <rect x="959" y="527" width="152" height="24" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-success)" stroke-width="1" />
+      <text x="1035" y="543" font-family="Courier,monospace,sans-serif" font-size="13" font-weight="800" fill="var(--diagram-success)" text-anchor="middle">52.84.12.7</text>
+      <text x="1035" y="563" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="middle">TTL: 300 seconds</text>
+    </g>
+
+    <!-- Connectors: Resolver to the 3 Servers -->
+    <!-- Arc to Root -->
+    <path d="M 445 425 H 495" fill="none" stroke="var(--diagram-accent)" stroke-width="2.5" class="flow-stream" marker-end="url(#arrow-accent)" />
+    <!-- Arc to TLD (Curved overhead bridge) -->
+    <path d="M 445 500 C 580 500, 610 365, 715 390" fill="none" stroke="var(--diagram-accent)" stroke-width="2" stroke-dasharray="6 6" class="flow-stream" marker-end="url(#arrow-accent)" />
+    <!-- Arc to Authoritative (Curved overhead bridge) -->
+    <path d="M 445 550 C 700 550, 780 355, 935 390" fill="none" stroke="var(--diagram-success)" stroke-width="2" stroke-dasharray="6 6" class="flow-stream" marker-end="url(#arrow-success)" />
+
+    <!-- 5. CRITICAL: Outer card border brought to the top -->
+    <rect x="50" y="318" width="1100" height="300" rx="14" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- ==================== STEP 3 PANEL ==================== -->
+  <!-- Optimization: Resolver keeps answer for its TTL -->
+  <g id="step3-card">
+    <!-- 1. Background fill -->
+    <rect x="50" y="632" width="1100" height="185" rx="14" fill="var(--diagram-surface)" filter="url(#shadow)" />
+
+    <!-- 2. Header background with top arcs and square bottom -->
+    <path d="M 50 646 A 14 14 0 0 1 64 632 H 1136 A 14 14 0 0 1 1150 646 V 669 H 50 Z" fill="var(--diagram-surface-strong)" />
+    <line x1="50" y1="669" x2="1150" y2="669" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+
+    <!-- Step 3 Header content -->
+    <circle cx="74" cy="650" r="11" fill="var(--diagram-success)" />
+    <text x="74" y="654" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">3</text>
+    <text x="96" y="655" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-title)">The resolver keeps the answer for its TTL (Cache Hit)</text>
+    <text x="1130" y="654" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="var(--diagram-success)" text-anchor="end">Instant Response • 0 External Hops</text>
+
+    <!-- Client Box (Repeat query) -->
+    <g id="step3-client">
+      <rect x="75" y="684" width="225" height="116" rx="10" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <rect x="95" y="700" width="30" height="48" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-success)" stroke-width="2" />
+      <rect x="103" y="738" width="14" height="3" rx="1.5" fill="var(--diagram-success)" />
+      <!-- Labels -->
+      <text x="140" y="710" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="700" fill="var(--diagram-text)">Client / Phone</text>
+      <text x="140" y="730" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="var(--diagram-text-muted)">Repeat lookup:</text>
+      <rect x="140" y="738" width="145" height="22" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="212" y="753" font-family="Courier,monospace,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-text)" text-anchor="middle">yourapp.com</text>
+      <text x="140" y="784" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-success)">Answered straight away</text>
+    </g>
+
+    <!-- Instant Query/Response Loop Connectors -->
+    <g id="step3-connectors">
+      <!-- Fast forward query -->
+      <path d="M 300 722 H 490" fill="none" stroke="var(--diagram-accent)" stroke-width="2.5" class="flow-stream-fast" marker-end="url(#arrow-accent)" />
+      <!-- Fast reverse response -->
+      <path d="M 490 762 H 300" fill="none" stroke="var(--diagram-success)" stroke-width="2.5" class="flow-stream-fast" marker-end="url(#arrow-success)" />
+
+      <!-- Moving dots -->
+      <circle r="4.5" fill="var(--diagram-accent)">
+        <animateMotion path="M 300 722 H 490" dur="1s" repeatCount="indefinite" />
+      </circle>
+      <circle r="4.5" fill="var(--diagram-success)">
+        <animateMotion path="M 490 762 H 300" dur="1s" begin="0.5s" repeatCount="indefinite" />
+      </circle>
+
+      <rect x="335" y="694" width="120" height="20" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-accent)" stroke-width="1" />
+      <text x="395" y="708" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">1. Request name</text>
+
+      <rect x="335" y="770" width="120" height="20" rx="4" fill="var(--diagram-success-surface)" stroke="var(--diagram-success)" stroke-width="1" />
+      <text x="395" y="784" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">2. Immediate IP</text>
+    </g>
+
+    <!-- Resolver Cache Store (Right Box) -->
+    <g id="step3-resolver-cache">
+      <rect x="495" y="684" width="630" height="116" rx="10" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-success)" stroke-width="1.5" class="cache-pulse" filter="url(#shadow)" />
+
+      <!-- Left portion of cache box: Icon & Label -->
+      <rect x="515" y="702" width="170" height="80" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+      <circle cx="538" cy="726" r="12" fill="var(--diagram-success-surface)" stroke="var(--diagram-success)" stroke-width="1.5" />
+      <!-- Memory chip / check icon -->
+      <path d="M 533 726 L 537 730 L 544 722" fill="none" stroke="var(--diagram-success)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      <text x="558" y="724" font-family="Inter,Arial,sans-serif" font-size="13.5" font-weight="800" fill="var(--diagram-text)">Resolver Cache</text>
+      <text x="558" y="742" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="600" fill="var(--diagram-success)">CACHE HIT (Memory)</text>
+      <text x="525" y="768" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">Skips Root, TLD, &amp; Auth</text>
+
+      <!-- Right portion: Cached DNS Record -->
+      <rect x="700" y="702" width="410" height="80" rx="8" fill="var(--diagram-code-bg)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="718" y="724" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="#94A3B8" letter-spacing="0.5">CACHED RECORD IN MEMORY</text>
+
+      <!-- DNS Record code pill -->
+      <rect x="718" y="734" width="374" height="28" rx="5" fill="#000000" fill-opacity="0.3" stroke="var(--diagram-success)" stroke-width="1" />
+      <text x="728" y="753" font-family="Courier,monospace,sans-serif" font-size="13" font-weight="700" fill="#E2E8F0">
+        yourapp.com
+        <tspan fill="#38BDF8"> IN A </tspan>
+        <tspan fill="#34D399" font-weight="800">52.84.12.7</tspan>
+      </text>
+      <text x="1080" y="753" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="#FBBF24" text-anchor="end">TTL = 300s</text>
+
+      <text x="718" y="774" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#94A3B8">Kept for its TTL (Time-to-Live) • Subsequent queries answered in &lt; 2ms</text>
+    </g>
+
+    <!-- 5. CRITICAL: Outer card border brought to the top -->
+    <rect x="50" y="632" width="1100" height="185" rx="14" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- ==================== FOOTER TAKEAWAY ==================== -->
+  <line x1="50" y1="832" x2="1150" y2="832" stroke="var(--diagram-border)" stroke-width="1" />
+  <text x="60" y="852" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="500" fill="var(--diagram-text-muted)">
+    <tspan font-weight="700" fill="var(--diagram-accent)">Key Takeaway:</tspan>
+    <tspan dx="5">On cache misses, resolvers iteratively consult Root, TLD, and Authoritative servers. Once resolved, the record is cached for the TTL duration, shielding upstream nameservers from excessive load.</tspan>
+  </text>
 </svg>

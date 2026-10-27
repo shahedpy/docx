@@ -4,12 +4,12 @@ Domain Name System (DNS)
 ========================
 
 .. figure:: assets/dns-resolution-chain.svg
-   :alt: A client asks a recursive resolver for a DNS record. A valid cache entry can answer immediately. Otherwise, the resolver separately queries root for a TLD referral, TLD for an authoritative referral, and the authoritative server for the record. The resolver caches the answer according to TTL and replies to the client.
+   :alt: Animated 3-step DNS resolution: (1) Client requests domain name yourapp.com for target server at 52.84.12.7, (2) on a cache miss, the recursive resolver queries Root, TLD (.com), and Authoritative servers, (3) the resolver caches the answer for its TTL and answers subsequent requests instantly.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   On a cache miss, the resolver makes each query and follows referrals across the DNS hierarchy.
+   The 3-step DNS name resolution process: client query, recursive hierarchy lookup on cache miss, and instant local response via TTL caching.
 
 Overview
 --------
