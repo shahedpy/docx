@@ -72,10 +72,95 @@ Common balancing strategies:
 - **IP hash** maps client IP addresses to specific backend instances for
   pseudo-sticky session affinity.
 
-Load balancing works best when application instances are stateless. Shared
-sessions, uploaded files, and other state should be stored in a shared system
-(such as Redis or object storage) or the routing strategy must deliberately
-account for that state.
+Session State and Stateless Architecture: The "Disappearing Cart" Problem
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+When scaling an application horizontally behind a load balancer, developers
+often encounter the classic **"disappearing shopping cart"** bug: a user adds an
+item to their cart, but after refreshing the page, the cart appears empty—only
+to reappear again several refreshes later.
+
+.. figure:: assets/load-balancer-session-persistence.svg
+   :alt: Animated technical infographic illustrating why in-memory sessions disappear behind a round-robin load balancer: (1) Client Tony adds a bike to his cart on Server 1, but subsequent round-robin refreshes route to Server 2 and Server 3 where process RAM has no session, causing the cart to disappear and only reappear when routed back to Server 1, (2) engineering diagnostic analyzing why option B (in-memory state) is the root cause while cache, database lag, and dropped requests are incorrect, and (3) production architectural solutions comparing stateless servers with a shared Redis session store against sticky sessions.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Why in-memory sessions fail behind a load balancer, the diagnostic breakdown, and the stateless solution using a shared session store.
+
+Why the Cart Keeps Disappearing
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+In a multi-server deployment without a shared session cache or sticky routing:
+
+1. **Initial Add-to-Cart (Turn 1)**: The client (e.g., Tony) connects to
+   ``shop.example.com``. The load balancer routes the request to **Server 1**.
+   The application creates a session and stores the cart items (``1 bike``) in
+   Server 1's local process memory (RAM).
+2. **First Refresh (Turn 2)**: The browser sends a new request (``GET /cart``).
+   The load balancer's round-robin algorithm directs the request to the next
+   available instance: **Server 2**. Because Server 2 runs in an isolated
+   process with its own RAM address space, it has no record of Tony's session.
+   It creates a blank session and renders an **empty cart**.
+3. **Second Refresh (Turn 3)**: The next request routes to **Server 3**. Server
+   3 also lacks the session in its local RAM and renders an **empty cart**.
+4. **Third Refresh (Turn 4)**: The round-robin cycle returns to **Server 1**.
+   Server 1 finds the original cart in its local RAM and returns **Cart: 1 bike**.
+
+To the end user, their data appears to mysteriously vanish and reappear at random.
+
+Diagnostic Analysis: Common Misconceptions
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+When diagnosing this behavior in engineering interviews or production troubleshooting:
+
+- **A. "The cache is serving an old copy" (Incorrect):** A stale cache would
+  return an outdated item count or stale price, but it would not oscillate
+  deterministically between full and completely empty across consecutive page
+  refreshes in a fixed rotational cycle.
+- **B. "The cart is saved in one server's memory" (Correct Root Cause):** Each
+  backend instance operates with its own isolated memory heap. Because state was
+  stored in local RAM rather than an external shared store, only the specific
+  node that accepted the initial write possesses the data.
+- **C. "A database copy is lagging behind" (Incorrect):** Database replication
+  lag causes a transient delay between primary writes and replica reads; once
+  replicated, reads remain consistent. It does not produce a periodic 1-in-3
+  visibility cycle.
+- **D. "The load balancer is dropping requests" (Incorrect):** Dropped or failed
+  requests result in network disconnects, TCP timeouts, or HTTP 502/504 Bad
+  Gateway errors, rather than successful HTTP 200 responses rendering an empty
+  HTML/JSON payload.
+
+Architectural Solutions
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Two primary architectural patterns resolve this issue:
+
+Pattern 1: Stateless Application Servers + Shared Session Store (Recommended)
+   The industry best practice is to make all application instances completely
+   **stateless**. Application servers do not store user session data in local
+   process memory. Instead, sessions are persisted in a centralized,
+   low-latency distributed cache such as **Redis** or **Memcached**:
+
+   * When Tony adds an item, Server 1 writes the cart to Redis under a shared
+     session key (e.g., ``session:s_tony``).
+   * When subsequent requests route to Server 2 or Server 3, each server queries
+     Redis using the session cookie and retrieves the exact same cart data.
+   * *Advantages:* Linear horizontal scalability, seamless zero-downtime
+     deployments, and complete fault tolerance (if any server crashes, no user
+     sessions are lost).
+
+Pattern 2: Sticky Sessions / Session Affinity (Alternative)
+   The load balancer can be configured to bind a client to a specific backend
+   instance using an HTTP cookie (e.g., ``Set-Cookie: SERVERID=s1``) or client
+   IP hashing. Subsequent requests from that client always bypass round-robin
+   distribution and route directly to the designated server.
+
+   * *Trade-offs:* Sticky sessions introduce significant operational drawbacks:
+     traffic can become unevenly distributed ("hot spotting") if power users
+     congregate on one node; if that node crashes, all pinned sessions are
+     permanently lost; and rolling deployments or autoscaling events break
+     active user affinity.
 
 Reverse Proxy
 -------------
