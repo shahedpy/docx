@@ -102,16 +102,26 @@ resources according to the API's contract.
 How REST Works
 --------------
 
+.. figure:: assets/api-request-verbs-and-status-codes.svg
+   :alt: Animated 3-step explanation of REST APIs: Step 1 shows the client-server request and response cycle exchanging data. Step 2 outlines HTTP verbs (GET, POST, PUT, DELETE) and their operational intent. Step 3 demonstrates HTTP response status codes (200 OK, 404 Not Found, 500 Server Error) communicating operation outcomes.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   The three core pillars of APIs: request-response messaging, semantic HTTP verbs, and outcome status codes.
+
 REST APIs use HTTP methods to work with resources:
 
-- ``GET`` to retrieve data
-- ``POST`` to create new data
-- ``PUT`` to replace or update data
+- ``GET`` to retrieve data (for example, read the listings catalog)
+- ``POST`` to create new data (for example, publish a new listing)
+- ``PUT`` to replace or update data (for example, change the price of listing #42)
 - ``PATCH`` to update part of the data
-- ``DELETE`` to remove data
+- ``DELETE`` to remove data (for example, take down listing #42)
+
+They exchange data over structured HTTP request and response pairs, communicate operational intent using standard verbs, and return numeric status codes (such as ``200 OK``, ``404 Not Found``, or ``500 Internal Server Error``) to indicate whether the action succeeded.
 
 They usually exchange data in JSON format and use resource-oriented URLs such
-as ``/users`` or ``/users/1``.
+as ``/listings`` or ``/listings/42``.
 
 
 Code Example

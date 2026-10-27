@@ -61,7 +61,7 @@ For network requests, storage, and permission-controlled browser capabilities,
 see :doc:`web_api`.
 
 Select2
---------
+-------
 
 Load jQuery and Select2 before this snippet. Hide the search box in a single
 select when fewer than five options are available:
@@ -76,8 +76,23 @@ select when fewer than five options are available:
 Use ``Infinity`` to hide search regardless of the option count. See the
 `Select2 search documentation <https://select2.org/searching>`__.
 
+CKEditor
+--------
+
+Replace a ``<textarea>`` element by its ID (such as a form or admin field ID)
+with a CKEditor instance and remove specific toolbar buttons:
+
+.. code-block:: javascript
+
+   CKEDITOR.replace('id_footer', {removeButtons: 'Font'});
+
+To remove multiple buttons, separate them with commas (for example,
+``{removeButtons: 'Font,Italic'}``). See the
+`CKEditor 4 replace() method <https://ckeditor.com/docs/ckeditor4/latest/api/CKEDITOR.html#method-replace>`__.
+
 References
 ----------
 
 - `JavaScript guide <https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide>`__
 - `JavaScript execution model <https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model>`__
+- `CKEditor 4 API documentation <https://ckeditor.com/docs/ckeditor4/latest/api/CKEDITOR.html#method-replace>`__
