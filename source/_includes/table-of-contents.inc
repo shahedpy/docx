@@ -11,7 +11,7 @@ Recommended learning path
 1. **Programming Fundamentals**: Learn computer system architecture, syntax,
    structured control flow, object-oriented modeling, and verifiable implementation
    in :doc:`Programming Fundamentals <programming/index>` (covering computer
-   organization, developer vocabulary, Python, Go, and real projects).
+   organization, operating systems, developer vocabulary, Python, Go, and real projects).
 2. **Version Control and Collaboration**: Track repository snapshots, manage
    branches, and resolve merges with :doc:`Git <git/index>`, then collaborate
    through pull requests, issue linking, GitHub CLI workflows, and Codespaces with :doc:`GitHub

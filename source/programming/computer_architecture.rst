@@ -33,7 +33,9 @@ Operating System
 An **operating system (OS)** is system software that manages hardware resources
 and provides common services to applications. It coordinates processes,
 memory, files, devices, and network access so programs can use the computer
-through controlled interfaces rather than managing hardware directly.
+through controlled interfaces rather than managing hardware directly. For the
+dedicated guide covering process lifecycles, memory layout, scheduling, IPC,
+and deadlock prevention, see :doc:`Operating System <operating_system/index>`.
 
 The Four Primary Subsystems
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~

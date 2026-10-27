@@ -16,6 +16,7 @@ Programming Fundamentals
    :caption: Programming Topics
 
    computer_architecture
+   operating_system/index
    fundamentals
    developer_vocabulary
    structured_programming
