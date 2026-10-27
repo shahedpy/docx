@@ -178,10 +178,61 @@ application production-ready. See :doc:`architecture patterns
 <architecture_patterns>` and :doc:`Kubernetes <../devops/kubernetes/index>`
 for their respective trade-offs.
 
+.. _system-design-scaling-strategies:
+
+Compute Scaling Strategies
+--------------------------
+
+.. figure:: assets/vertical-vs-horizontal-scaling.svg
+   :alt: Animated 3-step comparison of system scaling strategies: Step 1 shows single-server saturation when surge traffic exhausts CPU and memory. Step 2 illustrates vertical scaling (scale-up) where hardware is upgraded to a larger machine, facing physical hardware ceilings and single points of failure. Step 3 demonstrates horizontal scaling (scale-out) where an elastic pool of instances automatically adds capacity when busy and deprovisions machines when quiet.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Single-server saturation, vertical scale-up limits, and horizontal auto-scaling elasticity.
+
+When application traffic grows beyond the capacity of a single server, teams face
+two primary compute scaling paths: upgrading the existing host (vertical scaling)
+or distributing traffic across a pool of hosts (horizontal scaling).
+
+.. _system-design-vertical-scaling:
+
+Vertical Scaling (Scale-Up)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Vertical scaling increases the resources of a single server, such as CPU cores,
+RAM, disk speed, or network bandwidth:
+
+- **Advantages**: Simple to implement immediately; requires zero changes to
+  application code, database queries, or session management.
+- **Hardware ceiling**: Every machine has a physical limit (sockets, memory bus,
+  hypervisor boundaries). Beyond a certain threshold, larger machines become
+  prohibitively expensive or physically impossible to purchase.
+- **Single point of failure**: The entire system remains on one physical or
+  virtual host. Routine maintenance, OS kernel upgrades, or a hardware failure
+  causes complete application downtime.
+
 .. _system-design-horizontal-scaling:
 
-Horizontal Scaling
-------------------
+Horizontal Scaling (Scale-Out)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Horizontal scaling adds more servers or compute instances behind a :doc:`load
+balancer <../networking/load_balancing>` to distribute traffic:
+
+- **Elastic auto-scaling**: Cloud infrastructure can automatically add instances
+  when traffic spikes (scale-out) and terminate idle instances when quiet
+  (scale-in) to optimize operating costs.
+- **High availability**: The failure of an individual node does not bring down
+  the service; the load balancer routes requests to surviving healthy nodes.
+- **Stateless design requirement**: Horizontal scaling requires application
+  instances to be stateless. Session state, temporary uploads, and background
+  jobs must be stored externally in shared caches, object stores, or databases.
+
+.. _system-design-data-scaling-and-partitioning:
+
+Data Scaling and Partitioning
+-----------------------------
 
 .. figure:: assets/system-design-concepts-topic-map.svg
    :alt: Four concrete system sketches compare a larger machine for vertical scaling, parallel
@@ -193,24 +244,6 @@ Horizontal Scaling
    :class: topic-infographic
 
    Compute scaling, replication, and partitioning solve different problems.
-
-Horizontal scaling adds more servers or instances to handle increased traffic.
-Instead of making one machine larger, the system spreads work across many
-machines.
-
-Horizontal scaling works best when services are stateless or when shared state
-is stored outside the application process.
-
-.. _system-design-vertical-scaling:
-
-Vertical Scaling
-----------------
-
-Vertical scaling increases the resources of a single server, such as CPU, RAM,
-disk speed, or network capacity.
-
-Vertical scaling is simple to start with, but every machine has a practical
-limit. It can also create a larger single point of failure.
 
 .. _system-design-replication:
 

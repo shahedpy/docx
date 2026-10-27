@@ -1,0 +1,610 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 980" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Scaling: Bottlenecks, Vertical Scale-Up, and Horizontal Scale-Out</title>
+  <desc id="desc">Animated 3-step comparison of system scaling strategies: Step 1 shows single-server saturation when surge traffic exhausts CPU and memory. Step 2 illustrates vertical scaling (scale-up) where hardware is upgraded to a larger machine, facing physical hardware ceilings and single points of failure. Step 3 demonstrates horizontal scaling (scale-out) where an elastic pool of instances automatically adds capacity when busy and deprovisions machines when quiet.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EFF6FF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-surface-code: #0F172A;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #172B4D;
+          --diagram-surface-subtle: #152238;
+          --diagram-surface-code: #070D18;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #60A5FA;
+          --diagram-accent-surface: #1E3A8A;
+          --diagram-accent-border: #2563EB;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #059669;
+          --diagram-danger: #F87171;
+          --diagram-danger-surface: #450A0A;
+          --diagram-danger-border: #DC2626;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #B45309;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .35;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #172B4D;
+        --diagram-surface-subtle: #152238;
+        --diagram-surface-code: #070D18;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #60A5FA;
+        --diagram-accent-surface: #1E3A8A;
+        --diagram-accent-border: #2563EB;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #059669;
+        --diagram-danger: #F87171;
+        --diagram-danger-surface: #450A0A;
+        --diagram-danger-border: #DC2626;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #B45309;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .35;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EFF6FF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-surface-code: #0F172A;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+      }
+
+      /* Flow Stream Animations */
+      .flow-stream {
+        stroke-dasharray: 6 6;
+        animation: flowDash 2.4s linear infinite;
+      }
+      @keyframes flowDash {
+        to { stroke-dashoffset: -24; }
+      }
+      @keyframes pulseAlert {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.35; }
+      }
+      .pulse-alert {
+        animation: pulseAlert 1.2s ease-in-out infinite;
+      }
+      @keyframes pulseGreen {
+        0%, 100% { opacity: 0.95; }
+        50% { opacity: 0.45; }
+      }
+      .pulse-green {
+        animation: pulseGreen 1.8s ease-in-out infinite;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream, .pulse-alert, .pulse-green {
+          animation: none !important;
+        }
+        animate, animateMotion {
+          dur: 0s !important;
+          repeatCount: 0 !important;
+        }
+      }
+    </style>
+    <filter id="shadow" x="-5%" y="-8%" width="110%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
+    </filter>
+    <marker id="arrow-accent" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent)" />
+    </marker>
+    <marker id="arrow-warning" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-warning)" />
+    </marker>
+    <marker id="arrow-success" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-success)" />
+    </marker>
+    <marker id="arrow-danger" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-danger)" />
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1200" height="980" rx="20" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1" />
+
+  <!-- ==================== HEADER ZONE ==================== -->
+  <g id="header-group">
+    <rect x="50" y="24" width="315" height="24" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1" />
+    <text x="64" y="40" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-accent)" letter-spacing="0.6">SYSTEM DESIGN / SCALABILITY STRATEGIES</text>
+
+    <text x="50" y="76" font-family="Inter,Arial,sans-serif" font-size="26" font-weight="800" fill="var(--diagram-title)">Scaling: Bottlenecks, Vertical Scale-Up, and Horizontal Scale-Out</text>
+    <text x="50" y="102" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="400" fill="var(--diagram-text-muted)">Three stages of architectural growth: single-server saturation, hardware upgrade limits, and horizontal auto-scaling elasticity.</text>
+  </g>
+
+  <!-- ==================== PANEL 1: SINGLE-HOST BOTTLENECK ==================== -->
+  <g id="panel-1">
+    <!-- Card container with subtle shadow -->
+    <rect x="50" y="122" width="1100" height="262" rx="14" fill="var(--diagram-surface)" filter="url(#shadow)" />
+
+    <!-- Card Header -->
+    <path d="M 50 136 A 14 14 0 0 1 64 122 H 1136 A 14 14 0 0 1 1150 136 V 162 H 50 Z" fill="var(--diagram-surface-strong)" />
+    <line x1="50" y1="162" x2="1150" y2="162" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+
+    <!-- Step 1 badge and title -->
+    <circle cx="74" cy="142" r="11" fill="var(--diagram-warning)" />
+    <text x="74" y="146" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">1</text>
+    <text x="96" y="147" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-title)">One server runs out of CPU and memory</text>
+    <rect x="880" y="131" width="255" height="22" rx="5" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1" />
+    <text x="1007" y="146" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-warning)" text-anchor="middle">Single-Host Capacity Bottleneck</text>
+
+    <!-- Left: Client Traffic Origin -->
+    <g id="clients-group" transform="translate(80, 178)">
+      <rect width="210" height="188" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="16" y="24" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Concurrent User Surge</text>
+
+      <!-- Client 1 -->
+      <g transform="translate(14, 38)">
+        <rect width="182" height="38" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+        <circle cx="20" cy="19" r="11" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1.5" />
+        <!-- User icon -->
+        <circle cx="20" cy="16" r="3.5" fill="var(--diagram-accent)" />
+        <path d="M 14 26 C 14 22, 26 22, 26 26" fill="none" stroke="var(--diagram-accent)" stroke-width="1.5" />
+        <text x="40" y="19" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-text)">Client A</text>
+        <text x="40" y="31" font-family="Courier,monospace,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">3,500 req/s</text>
+      </g>
+
+      <!-- Client 2 -->
+      <g transform="translate(14, 84)">
+        <rect width="182" height="38" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+        <circle cx="20" cy="19" r="11" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1.5" />
+        <circle cx="20" cy="16" r="3.5" fill="var(--diagram-accent)" />
+        <path d="M 14 26 C 14 22, 26 22, 26 26" fill="none" stroke="var(--diagram-accent)" stroke-width="1.5" />
+        <text x="40" y="19" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-text)">Client B</text>
+        <text x="40" y="31" font-family="Courier,monospace,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">4,200 req/s</text>
+      </g>
+
+      <!-- Client 3 -->
+      <g transform="translate(14, 130)">
+        <rect width="182" height="38" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+        <circle cx="20" cy="19" r="11" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1.5" />
+        <circle cx="20" cy="16" r="3.5" fill="var(--diagram-accent)" />
+        <path d="M 14 26 C 14 22, 26 22, 26 26" fill="none" stroke="var(--diagram-accent)" stroke-width="1.5" />
+        <text x="40" y="19" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-text)">Client C</text>
+        <text x="40" y="31" font-family="Courier,monospace,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">2,800 req/s</text>
+      </g>
+    </g>
+
+    <!-- Center: Traffic Flow Paths with Animated Packet Dots -->
+    <!-- Path 1 (Client A) -->
+    <path d="M 290 235 H 616" fill="none" stroke="var(--diagram-border)" stroke-width="2" />
+    <path d="M 290 235 H 616" fill="none" stroke="var(--diagram-warning)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-warning)" />
+    <circle r="4" fill="var(--diagram-warning)">
+      <animateMotion path="M 290 235 H 616" dur="2s" repeatCount="indefinite" />
+    </circle>
+
+    <!-- Path 2 (Client B - Center) -->
+    <path d="M 290 281 H 616" fill="none" stroke="var(--diagram-border)" stroke-width="2" />
+    <path d="M 290 281 H 616" fill="none" stroke="var(--diagram-warning)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-warning)" />
+    <circle r="4" fill="var(--diagram-warning)">
+      <animateMotion path="M 290 281 H 616" dur="2s" begin="0.4s" repeatCount="indefinite" />
+    </circle>
+
+    <!-- Path 3 (Client C) -->
+    <path d="M 290 327 H 616" fill="none" stroke="var(--diagram-border)" stroke-width="2" />
+    <path d="M 290 327 H 616" fill="none" stroke="var(--diagram-warning)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-warning)" />
+    <circle r="4" fill="var(--diagram-warning)">
+      <animateMotion path="M 290 327 H 616" dur="2s" begin="0.8s" repeatCount="indefinite" />
+    </circle>
+
+    <!-- Traffic Callout Pill (Vertically centered on Path 2 at y=281 -> y=268) -->
+    <g transform="translate(370, 268)">
+      <rect width="170" height="26" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-warning-border)" stroke-width="1.5" filter="url(#shadow)" />
+      <circle cx="16" cy="13" r="4.5" fill="var(--diagram-warning)" />
+      <text x="28" y="17.5" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-warning)">Surge: 10,500 req/s</text>
+    </g>
+
+    <!-- Right: Overloaded Server Rack & Saturation Telemetry -->
+    <g id="overloaded-rack" transform="translate(630, 178)">
+      <rect width="490" height="188" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+
+      <!-- Server Rack Chassis (Overheated) -->
+      <g transform="translate(20, 22)">
+        <!-- Heat Waves / Warning Waves rising from top -->
+        <path d="M 35 -6 Q 42 -14 50 -6 T 65 -6" fill="none" stroke="var(--diagram-danger)" stroke-width="2" class="pulse-alert" stroke-linecap="round" />
+        <path d="M 70 -6 Q 77 -14 85 -6 T 100 -6" fill="none" stroke="var(--diagram-danger)" stroke-width="2" class="pulse-alert" stroke-linecap="round" />
+        <path d="M 105 -6 Q 112 -14 120 -6 T 135 -6" fill="none" stroke="var(--diagram-danger)" stroke-width="2" class="pulse-alert" stroke-linecap="round" />
+
+        <!-- Rack Frame -->
+        <rect width="165" height="142" rx="7" fill="var(--diagram-surface-code)" stroke="var(--diagram-danger)" stroke-width="2" />
+
+        <!-- Rack Unit 1 -->
+        <rect x="10" y="10" width="145" height="36" rx="4" fill="#1E293B" stroke="var(--diagram-danger-border)" stroke-width="1" />
+        <circle cx="24" cy="28" r="4" fill="var(--diagram-danger)" class="pulse-alert" />
+        <circle cx="36" cy="28" r="4" fill="var(--diagram-warning)" />
+        <line x1="60" y1="22" x2="60" y2="34" stroke="#64748B" stroke-width="2" stroke-linecap="round" />
+        <line x1="68" y1="22" x2="68" y2="34" stroke="#64748B" stroke-width="2" stroke-linecap="round" />
+        <line x1="76" y1="22" x2="76" y2="34" stroke="#64748B" stroke-width="2" stroke-linecap="round" />
+        <text x="140" y="32" font-family="Courier,monospace,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-danger)" text-anchor="end">100% CPU</text>
+
+        <!-- Rack Unit 2 -->
+        <rect x="10" y="52" width="145" height="36" rx="4" fill="#1E293B" stroke="var(--diagram-danger-border)" stroke-width="1" />
+        <circle cx="24" cy="70" r="4" fill="var(--diagram-danger)" class="pulse-alert" />
+        <circle cx="36" cy="70" r="4" fill="var(--diagram-warning)" />
+        <line x1="60" y1="64" x2="60" y2="76" stroke="#64748B" stroke-width="2" stroke-linecap="round" />
+        <line x1="68" y1="64" x2="68" y2="76" stroke="#64748B" stroke-width="2" stroke-linecap="round" />
+        <line x1="76" y1="64" x2="76" y2="76" stroke="#64748B" stroke-width="2" stroke-linecap="round" />
+        <text x="140" y="74" font-family="Courier,monospace,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-danger)" text-anchor="end">98% MEM</text>
+
+        <!-- Rack Unit 3 -->
+        <rect x="10" y="94" width="145" height="36" rx="4" fill="#1E293B" stroke="var(--diagram-danger-border)" stroke-width="1" />
+        <circle cx="24" cy="112" r="4" fill="var(--diagram-danger)" class="pulse-alert" />
+        <circle cx="36" cy="112" r="4" fill="var(--diagram-warning)" />
+        <line x1="60" y1="106" x2="60" y2="118" stroke="#64748B" stroke-width="2" stroke-linecap="round" />
+        <line x1="68" y1="106" x2="68" y2="118" stroke="#64748B" stroke-width="2" stroke-linecap="round" />
+        <line x1="76" y1="106" x2="76" y2="118" stroke="#64748B" stroke-width="2" stroke-linecap="round" />
+        <text x="140" y="116" font-family="Courier,monospace,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-danger)" text-anchor="end">DROP PKTS</text>
+      </g>
+
+      <!-- Telemetry Gauges & Impact Box -->
+      <g transform="translate(205, 18)">
+        <!-- Alert Banner -->
+        <rect width="265" height="26" rx="5" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1.5" />
+        <text x="132" y="17.5" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="800" fill="var(--diagram-danger)" text-anchor="middle">⚠ OUT OF CPU AND MEMORY</text>
+
+        <!-- CPU Bar -->
+        <text x="2" y="44" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-text)">CPU Core Saturation</text>
+        <text x="263" y="44" font-family="Courier,monospace,sans-serif" font-size="11" font-weight="800" fill="var(--diagram-danger)" text-anchor="end">100%</text>
+        <rect y="50" width="265" height="10" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+        <rect y="50" width="265" height="10" rx="3" fill="var(--diagram-danger)" />
+
+        <!-- Memory Bar -->
+        <text x="2" y="78" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-text)">RAM Utilization</text>
+        <text x="263" y="78" font-family="Courier,monospace,sans-serif" font-size="11" font-weight="800" fill="var(--diagram-danger)" text-anchor="end">98%</text>
+        <rect y="84" width="265" height="10" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+        <rect y="84" width="258" height="10" rx="3" fill="var(--diagram-danger)" />
+
+        <!-- Bottleneck Impact Summary Box -->
+        <rect y="106" width="265" height="42" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+        <text x="12" y="123" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-danger)">• Thread starvation &amp; connection backlog</text>
+        <text x="12" y="139" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-text-muted)">• 504 Gateway Timeouts &amp; dropped requests</text>
+      </g>
+    </g>
+
+    <!-- Topmost Card Border (Mandatory) -->
+    <rect x="50" y="122" width="1100" height="262" rx="14" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+  </g>
+
+  <!-- ==================== PANEL 2: VERTICAL SCALING (SCALE-UP) ==================== -->
+  <g id="panel-2">
+    <!-- Card container -->
+    <rect x="50" y="404" width="1100" height="266" rx="14" fill="var(--diagram-surface)" filter="url(#shadow)" />
+
+    <!-- Card Header -->
+    <path d="M 50 418 A 14 14 0 0 1 64 404 H 1136 A 14 14 0 0 1 1150 418 V 444 H 50 Z" fill="var(--diagram-surface-strong)" />
+    <line x1="50" y1="444" x2="1150" y2="444" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+
+    <!-- Step 2 badge and title -->
+    <circle cx="74" cy="424" r="11" fill="var(--diagram-accent)" />
+    <text x="74" y="428" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">2</text>
+    <text x="96" y="429" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-title)">Vertical: buy a bigger machine (it has a limit)</text>
+    <rect x="895" y="413" width="240" height="22" rx="5" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+    <text x="1015" y="428" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-accent)" text-anchor="middle">Scale-Up (Hardware Expansion)</text>
+
+    <!-- Left: Original Baseline Server -->
+    <g id="small-server" transform="translate(80, 458)">
+      <rect width="180" height="194" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="16" y="24" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Baseline Machine</text>
+
+      <!-- Small Chassis (2U) -->
+      <g transform="translate(20, 36)">
+        <rect width="140" height="66" rx="6" fill="var(--diagram-surface-code)" stroke="var(--diagram-border)" stroke-width="1.5" />
+        <rect x="8" y="8" width="124" height="22" rx="3" fill="#1E293B" />
+        <circle cx="18" cy="19" r="3" fill="var(--diagram-accent)" />
+        <line x1="32" y1="19" x2="70" y2="19" stroke="#64748B" stroke-width="1.5" />
+        <rect x="8" y="36" width="124" height="22" rx="3" fill="#1E293B" />
+        <circle cx="18" cy="47" r="3" fill="var(--diagram-accent)" />
+        <line x1="32" y1="47" x2="70" y2="47" stroke="#64748B" stroke-width="1.5" />
+      </g>
+
+      <g transform="translate(20, 116)">
+        <text x="0" y="14" font-family="Courier,monospace,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent)">4 vCPU | 16 GB RAM</text>
+        <text x="0" y="32" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text-muted)">Low initial cost</text>
+        <text x="0" y="48" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-warning)">Exhausted under load</text>
+      </g>
+    </g>
+
+    <!-- Center Connector: Hardware Upgrade Transition -->
+    <path d="M 260 555 H 392" fill="none" stroke="var(--diagram-border)" stroke-width="2" />
+    <path d="M 260 555 H 392" fill="none" stroke="var(--diagram-accent)" stroke-width="2.5" class="flow-stream" marker-end="url(#arrow-accent)" />
+    <circle r="4" fill="var(--diagram-accent)">
+      <animateMotion path="M 260 555 H 392" dur="1.8s" repeatCount="indefinite" />
+    </circle>
+
+    <!-- Callout Pill: Centered vertically on y=555 (height 26 -> y=542) -->
+    <g transform="translate(268, 542)">
+      <rect width="116" height="26" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-accent-border)" stroke-width="1.5" filter="url(#shadow)" />
+      <text x="58" y="17.5" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">Scale-Up Upgrade</text>
+    </g>
+
+    <!-- Center: The Giant Server Rack (Taller 4-Blade Enterprise Machine) -->
+    <g id="giant-server" transform="translate(406, 458)">
+      <rect width="280" height="194" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+
+      <!-- Red Hardware Ceiling Boundary Line -->
+      <line x1="16" y1="16" x2="264" y2="16" stroke="var(--diagram-danger)" stroke-width="2" stroke-linecap="round" />
+      <text x="140" y="32" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="800" fill="var(--diagram-danger)" text-anchor="middle">Biggest machine you can buy (Hardware limit)</text>
+
+      <!-- Giant Chassis (4 Units) -->
+      <g transform="translate(25, 42)">
+        <rect width="230" height="136" rx="7" fill="var(--diagram-surface-code)" stroke="var(--diagram-accent)" stroke-width="2" />
+
+        <!-- Unit 1 -->
+        <rect x="10" y="8" width="210" height="26" rx="3" fill="#1E293B" stroke="var(--diagram-accent-border)" stroke-width="1" />
+        <circle cx="22" cy="21" r="3" fill="var(--diagram-accent)" />
+        <line x1="34" y1="21" x2="84" y2="21" stroke="#60A5FA" stroke-width="1.5" />
+        <text x="200" y="25" font-family="Courier,monospace,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="end">Blade A: 32 Cores</text>
+
+        <!-- Unit 2 -->
+        <rect x="10" y="38" width="210" height="26" rx="3" fill="#1E293B" stroke="var(--diagram-accent-border)" stroke-width="1" />
+        <circle cx="22" cy="51" r="3" fill="var(--diagram-accent)" />
+        <line x1="34" y1="51" x2="84" y2="51" stroke="#60A5FA" stroke-width="1.5" />
+        <text x="200" y="55" font-family="Courier,monospace,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="end">Blade B: 32 Cores</text>
+
+        <!-- Unit 3 -->
+        <rect x="10" y="68" width="210" height="26" rx="3" fill="#1E293B" stroke="var(--diagram-accent-border)" stroke-width="1" />
+        <circle cx="22" cy="81" r="3" fill="var(--diagram-accent)" />
+        <line x1="34" y1="81" x2="84" y2="81" stroke="#60A5FA" stroke-width="1.5" />
+        <text x="200" y="85" font-family="Courier,monospace,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="end">Blade C: 384 GB RAM</text>
+
+        <!-- Unit 4 -->
+        <rect x="10" y="98" width="210" height="26" rx="3" fill="#1E293B" stroke="var(--diagram-accent-border)" stroke-width="1" />
+        <circle cx="22" cy="111" r="3" fill="var(--diagram-accent)" />
+        <line x1="34" y1="111" x2="84" y2="111" stroke="#60A5FA" stroke-width="1.5" />
+        <text x="200" y="115" font-family="Courier,monospace,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="end">Blade D: NVMe Array</text>
+      </g>
+    </g>
+
+    <!-- Right: Architecture Trade-Offs & Limits -->
+    <g id="vertical-tradeoffs" transform="translate(702, 458)">
+      <rect width="418" height="194" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+
+      <!-- Advantage Card (More CPU / Memory) -->
+      <g transform="translate(16, 14)">
+        <rect width="386" height="74" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-accent-border)" stroke-width="1.5" />
+        <rect x="12" y="10" width="154" height="20" rx="4" fill="var(--diagram-accent-surface)" />
+        <text x="89" y="24" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">IMMEDIATE ADVANTAGE</text>
+        <text x="12" y="47" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">More CPU, more memory</text>
+        <text x="12" y="63" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text-muted)">• No application code or database architecture refactoring required.</text>
+      </g>
+
+      <!-- Disadvantage Card (Single Point of Failure / Hardware Ceiling) -->
+      <g transform="translate(16, 98)">
+        <rect width="386" height="82" rx="6" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1.5" />
+        <rect x="12" y="10" width="170" height="20" rx="4" fill="var(--diagram-danger)" />
+        <text x="97" y="24" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">CRITICAL ARCHITECTURAL SPoF</text>
+        <text x="12" y="47" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-danger)">Still one machine that can die</text>
+        <text x="12" y="63" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text-muted)">• Hardware ceiling: cannot expand beyond physical socket and bus limits.</text>
+        <text x="12" y="76" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text-muted)">• Routine maintenance or component crash brings entire service down.</text>
+      </g>
+    </g>
+
+    <!-- Topmost Card Border (Mandatory) -->
+    <rect x="50" y="404" width="1100" height="266" rx="14" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+  </g>
+
+  <!-- ==================== PANEL 3: HORIZONTAL AUTO-SCALING ==================== -->
+  <g id="panel-3">
+    <!-- Card container -->
+    <rect x="50" y="690" width="1100" height="266" rx="14" fill="var(--diagram-surface)" filter="url(#shadow)" />
+
+    <!-- Card Header -->
+    <path d="M 50 704 A 14 14 0 0 1 64 690 H 1136 A 14 14 0 0 1 1150 704 V 730 H 50 Z" fill="var(--diagram-surface-strong)" />
+    <line x1="50" y1="730" x2="1150" y2="730" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+
+    <!-- Step 3 badge and title -->
+    <circle cx="74" cy="710" r="11" fill="var(--diagram-success)" />
+    <text x="74" y="714" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">3</text>
+    <text x="96" y="715" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-title)">Horizontal: add machines as traffic grows</text>
+    <rect x="880" y="699" width="255" height="22" rx="5" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1" />
+    <text x="1007" y="714" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-success)" text-anchor="middle">Horizontal Scaling &amp; Auto-Scaling</text>
+
+    <!-- Left: Load Balancer (Traffic Distributor) -->
+    <g id="load-balancer" transform="translate(80, 744)">
+      <rect width="155" height="194" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="14" y="22" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Traffic Router</text>
+
+      <!-- LB Hardware Box -->
+      <g transform="translate(14, 34)">
+        <rect width="127" height="66" rx="6" fill="var(--diagram-surface-code)" stroke="var(--diagram-accent)" stroke-width="1.5" />
+        <!-- Routing Icon -->
+        <circle cx="22" cy="33" r="3" fill="var(--diagram-success)" />
+        <path d="M 36 33 H 54 L 72 20 M 54 33 L 72 46" fill="none" stroke="var(--diagram-accent)" stroke-width="2" stroke-linecap="round" />
+        <circle cx="74" cy="20" r="2.5" fill="var(--diagram-accent)" />
+        <circle cx="74" cy="46" r="2.5" fill="var(--diagram-accent)" />
+        <text x="117" y="37" font-family="Courier,monospace,sans-serif" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="end">LB</text>
+      </g>
+
+      <g transform="translate(14, 114)">
+        <text x="0" y="14" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Load Balancer</text>
+        <text x="0" y="30" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="500" fill="var(--diagram-text-muted)">Distributes requests</text>
+        <text x="0" y="44" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="500" fill="var(--diagram-text-muted)">Monitors health checks</text>
+        <rect y="54" width="127" height="18" rx="3" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+        <text x="63" y="67" font-family="Courier,monospace,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">ROUND-ROBIN</text>
+      </g>
+    </g>
+
+    <!-- Load Balancer Distribution Paths & Animated Packets -->
+    <!-- Distribution Bus Bar -->
+    <path d="M 235 777 H 255 V 746 H 860" fill="none" stroke="var(--diagram-border)" stroke-width="2" />
+    <path d="M 235 777 H 255 V 746 H 860" fill="none" stroke="var(--diagram-accent)" stroke-width="2" class="flow-stream" />
+
+    <!-- Branch to Instance 1 -->
+    <path d="M 334 746 V 762" fill="none" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#arrow-accent)" />
+    <circle r="4" fill="var(--diagram-accent)">
+      <animateMotion path="M 235 777 H 255 V 746 H 334 V 762" dur="2.4s" repeatCount="indefinite" />
+    </circle>
+
+    <!-- Branch to Instance 2 -->
+    <path d="M 509 746 V 762" fill="none" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#arrow-accent)" />
+    <circle r="4" fill="var(--diagram-accent)">
+      <animateMotion path="M 235 777 H 255 V 746 H 509 V 762" dur="2.4s" begin="0.6s" repeatCount="indefinite" />
+    </circle>
+
+    <!-- Branch to Instance 3 -->
+    <path d="M 684 746 V 762" fill="none" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#arrow-accent)" />
+    <circle r="4" fill="var(--diagram-accent)">
+      <animateMotion path="M 235 777 H 255 V 746 H 684 V 762" dur="2.4s" begin="1.2s" repeatCount="indefinite" />
+    </circle>
+
+    <!-- Branch to Instance 4 (Auto-scaled node) -->
+    <path d="M 860 746 V 762" fill="none" stroke="var(--diagram-success)" stroke-width="2" marker-end="url(#arrow-success)" />
+    <circle r="4" fill="var(--diagram-success)">
+      <animateMotion path="M 235 777 H 255 V 746 H 860 V 762" dur="2.4s" begin="1.8s" repeatCount="indefinite" />
+    </circle>
+
+    <!-- Right Area: The 5 Elastic Fleet Instances -->
+    <g id="fleet-cluster" transform="translate(255, 758)">
+      <!-- Instance 1 (Baseline Active) -->
+      <g id="instance-1" transform="translate(10, 6)">
+        <rect width="156" height="106" rx="7" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" />
+        <rect x="10" y="10" width="136" height="52" rx="4" fill="var(--diagram-surface-code)" stroke="var(--diagram-border)" stroke-width="1" />
+        <rect x="18" y="16" width="120" height="18" rx="2" fill="#1E293B" />
+        <circle cx="26" cy="25" r="2.5" fill="var(--diagram-success)" />
+        <line x1="36" y1="25" x2="60" y2="25" stroke="#64748B" stroke-width="1.5" />
+        <rect x="18" y="38" width="120" height="18" rx="2" fill="#1E293B" />
+        <circle cx="26" cy="47" r="2.5" fill="var(--diagram-success)" />
+        <line x1="36" y1="47" x2="60" y2="47" stroke="#64748B" stroke-width="1.5" />
+
+        <text x="12" y="78" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Instance 1</text>
+        <text x="12" y="94" font-family="Courier,monospace,sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-success)">Active (25% load)</text>
+      </g>
+
+      <!-- Instance 2 (Baseline Active) -->
+      <g id="instance-2" transform="translate(185, 6)">
+        <rect width="156" height="106" rx="7" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" />
+        <rect x="10" y="10" width="136" height="52" rx="4" fill="var(--diagram-surface-code)" stroke="var(--diagram-border)" stroke-width="1" />
+        <rect x="18" y="16" width="120" height="18" rx="2" fill="#1E293B" />
+        <circle cx="26" cy="25" r="2.5" fill="var(--diagram-success)" />
+        <line x1="36" y1="25" x2="60" y2="25" stroke="#64748B" stroke-width="1.5" />
+        <rect x="18" y="38" width="120" height="18" rx="2" fill="#1E293B" />
+        <circle cx="26" cy="47" r="2.5" fill="var(--diagram-success)" />
+        <line x1="36" y1="47" x2="60" y2="47" stroke="#64748B" stroke-width="1.5" />
+
+        <text x="12" y="78" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Instance 2</text>
+        <text x="12" y="94" font-family="Courier,monospace,sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-success)">Active (25% load)</text>
+      </g>
+
+      <!-- Instance 3 (Baseline Active) -->
+      <g id="instance-3" transform="translate(360, 6)">
+        <rect width="156" height="106" rx="7" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" />
+        <rect x="10" y="10" width="136" height="52" rx="4" fill="var(--diagram-surface-code)" stroke="var(--diagram-border)" stroke-width="1" />
+        <rect x="18" y="16" width="120" height="18" rx="2" fill="#1E293B" />
+        <circle cx="26" cy="25" r="2.5" fill="var(--diagram-success)" />
+        <line x1="36" y1="25" x2="60" y2="25" stroke="#64748B" stroke-width="1.5" />
+        <rect x="18" y="38" width="120" height="18" rx="2" fill="#1E293B" />
+        <circle cx="26" cy="47" r="2.5" fill="var(--diagram-success)" />
+        <line x1="36" y1="47" x2="60" y2="47" stroke="#64748B" stroke-width="1.5" />
+
+        <text x="12" y="78" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Instance 3</text>
+        <text x="12" y="94" font-family="Courier,monospace,sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-success)">Active (25% load)</text>
+      </g>
+
+      <!-- Instance 4 ("Added when busy" - Auto-scale UP) -->
+      <g id="instance-4" transform="translate(535, 6)">
+        <rect width="156" height="106" rx="7" fill="var(--diagram-success-surface)" stroke="var(--diagram-success)" stroke-width="2" />
+        <rect x="10" y="10" width="136" height="52" rx="4" fill="var(--diagram-surface-code)" stroke="var(--diagram-success)" stroke-width="1.5" />
+        <rect x="18" y="16" width="120" height="18" rx="2" fill="#064E3B" />
+        <circle cx="26" cy="25" r="3" fill="var(--diagram-success)" class="pulse-green" />
+        <line x1="36" y1="25" x2="60" y2="25" stroke="#34D399" stroke-width="1.5" />
+        <rect x="18" y="38" width="120" height="18" rx="2" fill="#064E3B" />
+        <circle cx="26" cy="47" r="3" fill="var(--diagram-success)" class="pulse-green" />
+        <line x1="36" y1="47" x2="60" y2="47" stroke="#34D399" stroke-width="1.5" />
+
+        <!-- Highlight Badge -->
+        <rect x="10" y="70" width="136" height="26" rx="4" fill="var(--diagram-success)" />
+        <text x="78" y="86.5" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">+ Added when busy</text>
+      </g>
+
+      <!-- Instance 5 ("Removed when quiet" - Auto-scale DOWN) -->
+      <g id="instance-5" transform="translate(710, 6)">
+        <rect width="156" height="106" rx="7" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-danger-border)" stroke-width="1.5" stroke-dasharray="4 4" />
+        <rect x="10" y="10" width="136" height="52" rx="4" fill="var(--diagram-surface-code)" stroke="var(--diagram-border)" opacity="0.5" />
+
+        <!-- Large Distinct Red X Cross indicating deprovisioning -->
+        <line x1="18" y1="14" x2="138" y2="58" stroke="var(--diagram-danger)" stroke-width="2.5" stroke-linecap="round" />
+        <line x1="138" y1="14" x2="18" y2="58" stroke="var(--diagram-danger)" stroke-width="2.5" stroke-linecap="round" />
+
+        <!-- Status Badge -->
+        <rect x="10" y="70" width="136" height="26" rx="4" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
+        <text x="78" y="86.5" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="800" fill="var(--diagram-danger)" text-anchor="middle">✕ Removed when quiet</text>
+      </g>
+
+      <!-- Bottom Auto-scaling Summary Banner -->
+      <g transform="translate(10, 122)">
+        <rect width="856" height="48" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+        <!-- Auto scaling tag -->
+        <rect x="12" y="11" width="120" height="26" rx="4" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1" />
+        <text x="72" y="27.5" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="800" fill="var(--diagram-warning)" text-anchor="middle">AUTO-SCALING</text>
+
+        <text x="146" y="22" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Elastic Pool: Automatically matches dynamic workload demand without paying for idle capacity.</text>
+        <text x="146" y="38" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">High Availability: Zero single point of failure; if any node dies, traffic routes to surviving healthy instances.</text>
+      </g>
+    </g>
+
+    <!-- Topmost Card Border (Mandatory) -->
+    <rect x="50" y="690" width="1100" height="266" rx="14" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+  </g>
+</svg>
