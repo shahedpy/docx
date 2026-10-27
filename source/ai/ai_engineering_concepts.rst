@@ -233,6 +233,9 @@ MCP is useful for real-time data lookups, enterprise data access, tool use,
 workflow automation, and agent applications that need controlled access to
 external systems.
 
+For the complete architectural guide on MCP, transports, and message schemas,
+see :doc:`agent_protocols`.
+
 .. _ai-reusable-skills:
 
 Reusable AI Skills
@@ -277,3 +280,6 @@ integration, multi-step planning, analysis, and long-running workflows.
 Good agent design should define clear goals, permissions, success criteria,
 tool boundaries, error handling, and human approval points for sensitive
 actions.
+
+For the communication protocols that standardize agent interfaces (including
+AG-UI, Function Calling, MCP, and Agent2Agent), see :doc:`agent_protocols`.

@@ -72,15 +72,18 @@ Core Topics
 -----------
 
 The engineering guide covers language models, retrieval, prompting, model
-evaluation, and agent concepts. The vector database guide expands semantic
-search; Ollama provides a local model workflow. The resources directory keeps
-external references separate from reusable engineering guidance.
+evaluation, and agent concepts. The agent protocols guide details the four
+standard communication boundaries (AG-UI, Function Calling, MCP, and
+Agent2Agent). The vector database guide expands semantic search; Ollama
+provides a local model workflow. The resources directory keeps external
+references separate from reusable engineering guidance.
 
 .. toctree::
     :maxdepth: 2
     :caption: AI Topics
     
     ai_engineering_concepts
+    agent_protocols
     ollama
     vector_database
     resources

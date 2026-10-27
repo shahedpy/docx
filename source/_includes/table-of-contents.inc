@@ -100,7 +100,7 @@ Browse by goal
    * :doc:`Deploy and operate production infrastructure <devops/index>`
      Linux servers, Proxmox virtualization, Nginx, cloud platforms, Docker, Kubernetes, CI/CD, VAPT, and observability.
    * :doc:`Build AI and retrieval workflows <ai/index>`
-     A Python-to-AI backend roadmap, language models, prompt engineering, Ollama, vector databases, and evaluation.
+     A Python-to-AI backend roadmap, language models, agent communication protocols, prompt engineering, Ollama, vector databases, and evaluation.
    * :doc:`Choose an end-to-end practice project <ideas/index>`
      Graded project scopes connecting frontend, backend, database, and operations.
 
@@ -133,6 +133,8 @@ Reference and further reading
   port numbers (0–65535), well-known vs. ephemeral ranges, socket 5-tuple, and Linux ss diagnostics.
 - :doc:`Secure Shell (SSH) and Network Device Management <networking/ssh>`:
   protocol essentials, 10 essential client commands, port forwarding, bastion traversal, Cisco IOS configuration, and hardening.
+- :doc:`AI Agent Communication Protocols <ai/agent_protocols>`:
+  architectural standards for AG-UI, Function Calling, Model Context Protocol (MCP), and Agent2Agent (A2A) collaboration.
 - :doc:`Developer tools <tools/index>` and :doc:`curated resources <resources/index>`:
   vetted tools, learning portals, utilities, and public datasets.
 
