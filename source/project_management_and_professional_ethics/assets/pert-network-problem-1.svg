@@ -1,112 +1,387 @@
-<svg role="img" aria-labelledby="title-p1 desc-p1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 360" width="850" height="360">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 360" width="100%" height="100%" role="img" aria-labelledby="title-p1 desc-p1" preserveAspectRatio="xMidYMid meet">
   <title id="title-p1">PERT Network Diagram for Problem 1 (Path B-D-E Critical at 16 Days)</title>
-  <desc id="desc-p1">Precedence network graph for Problem 1 calculating earliest and latest event times, total float, and establishing critical path B-D-E of 16 days.</desc>
+  <desc id="desc-p1">Precedence network graph for Problem 1 with 3-row Activity-on-Node anatomy showing earliest and latest times, durations, and critical path B-D-E of 16 days with total float calculations.</desc>
+
   <defs>
-    <filter id="shadowP1" x="-5%" y="-5%" width="110%" height="115%">
-      <feDropShadow dx="2" dy="3" stdDeviation="3" flood-opacity="0.1"/>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+
+        --node-crit-bg: #FFF1F2;
+        --node-crit-border: #E11D48;
+        --node-crit-header: #BE123C;
+        --node-crit-text: #881337;
+
+        --node-slack-bg: #F0FDF4;
+        --node-slack-border: #16A34A;
+        --node-slack-header: #15803D;
+        --node-slack-text: #14532D;
+
+        --flow-crit: #E11D48;
+        --flow-slack: #0D9488;
+        --flow-neutral: #64748B;
+        --accent-blue: #2563EB;
+        --accent-purple: #7C3AED;
+        --accent-amber: #D97706;
+
+        --shadow-color: rgba(15, 23, 42, 0.08);
+
+        --node-start-bg: #1E293B;
+        --node-start-border: #334155;
+        --node-start-text: #FFFFFF;
+        --node-start-subtext: #CBD5E1;
+
+        --node-finish-bg: #15803D;
+        --node-finish-border: #166534;
+        --node-finish-text: #FFFFFF;
+        --node-finish-subtext: #DCFCE7;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #152238;
+          --diagram-surface-subtle: #0F172A;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+
+          --node-crit-bg: rgba(225, 29, 72, 0.15);
+          --node-crit-border: #F43F5E;
+          --node-crit-header: #FB7185;
+          --node-crit-text: #FFE4E6;
+
+          --node-slack-bg: rgba(22, 163, 74, 0.15);
+          --node-slack-border: #22C55E;
+          --node-slack-header: #4ADE80;
+          --node-slack-text: #DCFCE7;
+
+          --flow-crit: #FB7185;
+          --flow-slack: #2DD4BF;
+          --flow-neutral: #94A3B8;
+          --accent-blue: #60A5FA;
+          --accent-purple: #A78BFA;
+          --accent-amber: #FBBF24;
+
+          --shadow-color: rgba(0, 0, 0, 0.4);
+
+          --node-start-bg: #1E293B;
+          --node-start-border: #64748B;
+          --node-start-text: #F8FAFC;
+          --node-start-subtext: #CBD5E1;
+
+          --node-finish-bg: #0F3A2A;
+          --node-finish-border: #22C55E;
+          --node-finish-text: #F0FDF4;
+          --node-finish-subtext: #4ADE80;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #152238;
+        --diagram-surface-subtle: #0F172A;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+
+        --node-crit-bg: rgba(225, 29, 72, 0.15);
+        --node-crit-border: #F43F5E;
+        --node-crit-header: #FB7185;
+        --node-crit-text: #FFE4E6;
+
+        --node-slack-bg: rgba(22, 163, 74, 0.15);
+        --node-slack-border: #22C55E;
+        --node-slack-header: #4ADE80;
+        --node-slack-text: #DCFCE7;
+
+        --flow-crit: #FB7185;
+        --flow-slack: #2DD4BF;
+        --flow-neutral: #94A3B8;
+        --accent-blue: #60A5FA;
+        --accent-purple: #A78BFA;
+        --accent-amber: #FBBF24;
+
+        --shadow-color: rgba(0, 0, 0, 0.4);
+
+        --node-start-bg: #1E293B;
+        --node-start-border: #64748B;
+        --node-start-text: #F8FAFC;
+        --node-start-subtext: #CBD5E1;
+
+        --node-finish-bg: #0F3A2A;
+        --node-finish-border: #22C55E;
+        --node-finish-text: #F0FDF4;
+        --node-finish-subtext: #4ADE80;
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+
+        --node-crit-bg: #FFF1F2;
+        --node-crit-border: #E11D48;
+        --node-crit-header: #BE123C;
+        --node-crit-text: #881337;
+
+        --node-slack-bg: #F0FDF4;
+        --node-slack-border: #16A34A;
+        --node-slack-header: #15803D;
+        --node-slack-text: #14532D;
+
+        --flow-crit: #E11D48;
+        --flow-slack: #0D9488;
+        --flow-neutral: #64748B;
+        --accent-blue: #2563EB;
+        --accent-purple: #7C3AED;
+        --accent-amber: #D97706;
+
+        --shadow-color: rgba(15, 23, 42, 0.08);
+
+        --node-start-bg: #1E293B;
+        --node-start-border: #334155;
+        --node-start-text: #FFFFFF;
+        --node-start-subtext: #CBD5E1;
+
+        --node-finish-bg: #15803D;
+        --node-finish-border: #166534;
+        --node-finish-text: #FFFFFF;
+        --node-finish-subtext: #DCFCE7;
+      }
+
+      /* Animated directional flows */
+      .flow-pulse-crit {
+        stroke-dasharray: 8 6;
+        animation: flowDashForward 1.8s linear infinite;
+      }
+      .flow-pulse-slack {
+        stroke-dasharray: 6 6;
+        animation: flowDashForward 3s linear infinite;
+      }
+
+      @keyframes flowDashForward {
+        to { stroke-dashoffset: -28; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .flow-pulse-crit, .flow-pulse-slack {
+          animation: none !important;
+        }
+      }
+
+      .text-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-weight: 700; fill: var(--diagram-title); }
+      .text-subtitle { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11.5px; fill: var(--diagram-text-muted); }
+      .text-body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: var(--diagram-text); }
+      .text-bold { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-weight: 700; }
+      .text-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; }
+      .text-center { text-anchor: middle; }
+    </style>
+
+    <filter id="card-shadow" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--shadow-color)"/>
     </filter>
-    <marker id="crit-arr1" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 8 5 L 0 9 z" fill="#DC2626"/>
+
+    <!-- Arrow Markers -->
+    <marker id="arrow-crit" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="9" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 Z" fill="var(--flow-crit)"/>
     </marker>
-    <marker id="norm-arr1" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 8 5 L 0 9 z" fill="#64748B"/>
+    <marker id="arrow-slack" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="9" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 Z" fill="var(--flow-slack)"/>
     </marker>
   </defs>
-  <rect width="100%" height="100%" fill="#F8FAFC" rx="12"/>
-  <text x="425" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#0F172A">PERT Network Diagram — Question 1 (Duration: 16 Days)</text>
-  <text x="425" y="46" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#64748B">Critical Path: B → D → E (Bold Red Arrows) | Node Format: [Act | TE] / [ES | EF] / [LS | LF]</text>
 
-  <!-- Connectors -->
-  <!-- Start -> A -->
-  <line x1="85" y1="180" x2="160" y2="120" stroke="#64748B" stroke-width="2" marker-end="url(#norm-arr1)"/>
-  <!-- Start -> B (Critical) -->
-  <line x1="85" y1="180" x2="160" y2="240" stroke="#DC2626" stroke-width="3.5" marker-end="url(#crit-arr1)"/>
-  <!-- A -> C -->
-  <line x1="300" y1="120" x2="380" y2="120" stroke="#64748B" stroke-width="2" marker-end="url(#norm-arr1)"/>
-  <!-- B -> D (Critical) -->
-  <line x1="300" y1="240" x2="380" y2="240" stroke="#DC2626" stroke-width="3.5" marker-end="url(#crit-arr1)"/>
-  <!-- C -> E -->
-  <line x1="520" y1="120" x2="600" y2="180" stroke="#64748B" stroke-width="2" marker-end="url(#norm-arr1)"/>
-  <!-- D -> E (Critical) -->
-  <line x1="520" y1="240" x2="600" y2="180" stroke="#DC2626" stroke-width="3.5" marker-end="url(#crit-arr1)"/>
-  <!-- E -> End (Critical) -->
-  <line x1="740" y1="180" x2="785" y2="180" stroke="#DC2626" stroke-width="3.5" marker-end="url(#crit-arr1)"/>
+  <!-- Background Canvas -->
+  <rect width="100%" height="100%" rx="12" fill="var(--diagram-bg)"/>
 
-  <!-- Start Node -->
-  <circle cx="55" cy="180" r="28" fill="#1E293B" filter="url(#shadowP1)"/>
-  <text x="55" y="185" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF">START</text>
-
-  <!-- Node A -->
-  <g transform="translate(160, 85)" filter="url(#shadowP1)">
-    <rect width="140" height="70" rx="6" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5"/>
-    <rect width="140" height="24" rx="6" fill="#F1F5F9"/>
-    <text x="70" y="17" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#334155">Act A (TE = 4.0)</text>
-    <line x1="0" y1="47" x2="140" y2="47" stroke="#E2E8F0"/>
-    <line x1="70" y1="24" x2="70" y2="70" stroke="#E2E8F0"/>
-    <text x="35" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#0284C7">ES: 0</text>
-    <text x="105" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#0284C7">EF: 4</text>
-    <text x="35" y="62" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#64748B">LS: 0.67</text>
-    <text x="105" y="62" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#64748B">LF: 4.67</text>
+  <!-- Top Header Title and Subtitle -->
+  <g transform="translate(425, 24)">
+    <text class="text-title text-center" x="0" y="0" font-size="16.5" text-anchor="middle">PERT Network Diagram — Question 1 (Duration: 16 Days)</text>
+    <text class="text-subtitle text-center" x="0" y="20" font-size="11.5" text-anchor="middle">
+      <tspan fill="var(--flow-crit)" font-weight="700">Critical Path: B → D → E</tspan>
+      <tspan fill="var(--diagram-text-muted)"> | Node Format: </tspan>
+      <tspan fill="var(--accent-blue)" font-weight="700">[ES</tspan>
+      <tspan fill="var(--diagram-text-muted)"> | </tspan>
+      <tspan fill="var(--diagram-title)" font-weight="700">TE</tspan>
+      <tspan fill="var(--diagram-text-muted)"> | </tspan>
+      <tspan fill="var(--accent-blue)" font-weight="700">EF]</tspan>
+      <tspan fill="var(--diagram-text-muted)"> / </tspan>
+      <tspan fill="var(--diagram-title)" font-weight="700">[Activity]</tspan>
+      <tspan fill="var(--diagram-text-muted)"> / </tspan>
+      <tspan fill="var(--accent-purple)" font-weight="700">[LS</tspan>
+      <tspan fill="var(--diagram-text-muted)"> | </tspan>
+      <tspan fill="var(--flow-crit)" font-weight="700">Float</tspan>
+      <tspan fill="var(--diagram-text-muted)"> | </tspan>
+      <tspan fill="var(--accent-purple)" font-weight="700">LF]</tspan>
+    </text>
   </g>
 
-  <!-- Node B (Critical) -->
-  <g transform="translate(160, 205)" filter="url(#shadowP1)">
-    <rect width="140" height="70" rx="6" fill="#FFFFFF" stroke="#DC2626" stroke-width="2.5"/>
-    <rect width="140" height="24" rx="6" fill="#FEE2E2"/>
-    <text x="70" y="17" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#991B1B">Act B (TE = 6.0) ★</text>
-    <line x1="0" y1="47" x2="140" y2="47" stroke="#FECACA"/>
-    <line x1="70" y1="24" x2="70" y2="70" stroke="#FECACA"/>
-    <text x="35" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#DC2626">ES: 0</text>
-    <text x="105" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#DC2626">EF: 6</text>
-    <text x="35" y="62" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#DC2626">LS: 0</text>
-    <text x="105" y="62" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#DC2626">LF: 6</text>
+  <!-- ==================== NETWORK CONNECTORS (BEHIND NODES) ==================== -->
+  <g fill="none">
+    <!-- Start -> Activity A (Non-Critical) -->
+    <path d="M 81 166 L 158 120" stroke="var(--flow-slack)" stroke-width="2.5" class="flow-pulse-slack" marker-end="url(#arrow-slack)"/>
+
+    <!-- Start -> Activity B (Critical Path) -->
+    <path d="M 81 194 L 158 240" stroke="var(--flow-crit)" stroke-width="3" class="flow-pulse-crit" marker-end="url(#arrow-crit)"/>
+
+    <!-- Activity A -> Activity C (Non-Critical) -->
+    <path d="M 300 120 L 378 120" stroke="var(--flow-slack)" stroke-width="2.5" class="flow-pulse-slack" marker-end="url(#arrow-slack)"/>
+
+    <!-- Activity B -> Activity D (Critical Path) -->
+    <path d="M 300 240 L 378 240" stroke="var(--flow-crit)" stroke-width="3" class="flow-pulse-crit" marker-end="url(#arrow-crit)"/>
+
+    <!-- Activity C -> Activity E (Non-Critical) -->
+    <path d="M 520 120 L 598 162" stroke="var(--flow-slack)" stroke-width="2.5" class="flow-pulse-slack" marker-end="url(#arrow-slack)"/>
+
+    <!-- Activity D -> Activity E (Critical Path) -->
+    <path d="M 520 240 L 598 198" stroke="var(--flow-crit)" stroke-width="3" class="flow-pulse-crit" marker-end="url(#arrow-crit)"/>
+
+    <!-- Activity E -> FINISH (Critical Path) -->
+    <path d="M 740 180 L 775 180" stroke="var(--flow-crit)" stroke-width="3" class="flow-pulse-crit" marker-end="url(#arrow-crit)"/>
   </g>
 
-  <!-- Node C -->
-  <g transform="translate(380, 85)" filter="url(#shadowP1)">
-    <rect width="140" height="70" rx="6" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5"/>
-    <rect width="140" height="24" rx="6" fill="#F1F5F9"/>
-    <text x="70" y="17" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#334155">Act C (TE = 5.33)</text>
-    <line x1="0" y1="47" x2="140" y2="47" stroke="#E2E8F0"/>
-    <line x1="70" y1="24" x2="70" y2="70" stroke="#E2E8F0"/>
-    <text x="35" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#0284C7">ES: 4</text>
-    <text x="105" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#0284C7">EF: 9.33</text>
-    <text x="35" y="62" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#64748B">LS: 4.67</text>
-    <text x="105" y="62" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#64748B">LF: 10</text>
+  <!-- ==================== ACTIVITY ON NODE (AON) ELEMENTS ==================== -->
+
+  <!-- START NODE -->
+  <g transform="translate(55, 180)" filter="url(#card-shadow)">
+    <circle cx="0" cy="0" r="28" fill="var(--node-start-bg)" stroke="var(--node-start-border)" stroke-width="2"/>
+    <text class="text-body text-bold" text-anchor="middle" x="0" y="-3" font-size="11" fill="var(--node-start-text)">START</text>
+    <text class="text-mono text-bold" text-anchor="middle" x="0" y="11" font-size="9" fill="var(--node-start-subtext)">Day 0</text>
   </g>
 
-  <!-- Node D (Critical) -->
-  <g transform="translate(380, 205)" filter="url(#shadowP1)">
-    <rect width="140" height="70" rx="6" fill="#FFFFFF" stroke="#DC2626" stroke-width="2.5"/>
-    <rect width="140" height="24" rx="6" fill="#FEE2E2"/>
-    <text x="70" y="17" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#991B1B">Act D (TE = 4.0) ★</text>
-    <line x1="0" y1="47" x2="140" y2="47" stroke="#FECACA"/>
-    <line x1="70" y1="24" x2="70" y2="70" stroke="#FECACA"/>
-    <text x="35" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#DC2626">ES: 6</text>
-    <text x="105" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#DC2626">EF: 10</text>
-    <text x="35" y="62" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#DC2626">LS: 6</text>
-    <text x="105" y="62" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#DC2626">LF: 10</text>
+  <!-- NODE A (Parallel Slack Branch: Float = 0.67 Days) -->
+  <g transform="translate(160, 80)" filter="url(#card-shadow)">
+    <rect width="140" height="80" rx="6" fill="var(--node-slack-bg)" stroke="var(--node-slack-border)" stroke-width="2"/>
+    <rect width="140" height="22" rx="5" fill="var(--node-slack-border)" fill-opacity="0.15"/>
+    <line x1="42" y1="0" x2="42" y2="22" stroke="var(--node-slack-border)" stroke-width="1"/>
+    <line x1="98" y1="0" x2="98" y2="22" stroke="var(--node-slack-border)" stroke-width="1"/>
+    <text class="text-mono text-center text-bold" text-anchor="middle" x="21" y="15" fill="var(--accent-blue)">0</text>
+    <text class="text-mono text-center text-bold" text-anchor="middle" x="70" y="15" fill="var(--diagram-title)">4.0d</text>
+    <text class="text-mono text-center text-bold" text-anchor="middle" x="119" y="15" fill="var(--accent-blue)">4</text>
+    <text class="text-body text-center text-bold" text-anchor="middle" x="70" y="41" font-size="12" fill="var(--node-slack-text)">Activity A</text>
+    <text class="text-subtitle text-center" text-anchor="middle" x="70" y="52" font-size="9" fill="var(--diagram-text-muted)">Slack = 0.67d</text>
+    <line x1="0" y1="58" x2="140" y2="58" stroke="var(--node-slack-border)" stroke-width="1"/>
+    <line x1="42" y1="58" x2="42" y2="80" stroke="var(--node-slack-border)" stroke-width="1"/>
+    <line x1="98" y1="58" x2="98" y2="80" stroke="var(--node-slack-border)" stroke-width="1"/>
+    <text class="text-mono text-center text-bold" text-anchor="middle" x="21" y="73" fill="var(--accent-purple)">0.67</text>
+    <text class="text-mono text-center text-bold" text-anchor="middle" x="70" y="73" font-size="10" fill="var(--flow-slack)">TF: 0.67</text>
+    <text class="text-mono text-center text-bold" text-anchor="middle" x="119" y="73" fill="var(--accent-purple)">4.67</text>
   </g>
 
-  <!-- Node E (Critical) -->
-  <g transform="translate(600, 145)" filter="url(#shadowP1)">
-    <rect width="140" height="70" rx="6" fill="#FFFFFF" stroke="#DC2626" stroke-width="2.5"/>
-    <rect width="140" height="24" rx="6" fill="#FEE2E2"/>
-    <text x="70" y="17" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#991B1B">Act E (TE = 6.0) ★</text>
-    <line x1="0" y1="47" x2="140" y2="47" stroke="#FECACA"/>
-    <line x1="70" y1="24" x2="70" y2="70" stroke="#FECACA"/>
-    <text x="35" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#DC2626">ES: 10</text>
-    <text x="105" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#DC2626">EF: 16</text>
-    <text x="35" y="62" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#DC2626">LS: 10</text>
-    <text x="105" y="62" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#DC2626">LF: 16</text>
+  <!-- NODE B (Critical Path 1: Float = 0) -->
+  <g transform="translate(160, 200)" filter="url(#card-shadow)">
+    <rect width="140" height="80" rx="6" fill="var(--node-crit-bg)" stroke="var(--node-crit-border)" stroke-width="2"/>
+    <rect width="140" height="22" rx="5" fill="var(--node-crit-border)" fill-opacity="0.15"/>
+    <line x1="42" y1="0" x2="42" y2="22" stroke="var(--node-crit-border)" stroke-width="1"/>
+    <line x1="98" y1="0" x2="98" y2="22" stroke="var(--node-crit-border)" stroke-width="1"/>
+    <text class="text-mono text-center text-bold" text-anchor="middle" x="21" y="15" fill="var(--accent-blue)">0</text>
+    <text class="text-mono text-center text-bold" text-anchor="middle" x="70" y="15" fill="var(--diagram-title)">6.0d</text>
+    <text class="text-mono text-center text-bold" text-anchor="middle" x="119" y="15" fill="var(--accent-blue)">6</text>
+    <text class="text-body text-center text-bold" text-anchor="middle" x="70" y="41" font-size="12" fill="var(--node-crit-text)">Activity B ★</text>
+    <text class="text-subtitle text-center text-bold" text-anchor="middle" x="70" y="52" font-size="9" fill="var(--flow-crit)">Critical Path</text>
+    <line x1="0" y1="58" x2="140" y2="58" stroke="var(--node-crit-border)" stroke-width="1"/>
+    <line x1="42" y1="58" x2="42" y2="80" stroke="var(--node-crit-border)" stroke-width="1"/>
+    <line x1="98" y1="58" x2="98" y2="80" stroke="var(--node-crit-border)" stroke-width="1"/>
+    <text class="text-mono text-center text-bold" text-anchor="middle" x="21" y="73" fill="var(--accent-purple)">0</text>
+    <text class="text-mono text-center text-bold" text-anchor="middle" x="70" y="73" font-size="10.5" fill="var(--flow-crit)">TF: 0</text>
+    <text class="text-mono text-center text-bold" text-anchor="middle" x="119" y="73" fill="var(--accent-purple)">6</text>
   </g>
 
-  <!-- End Node -->
-  <circle cx="810" cy="180" r="25" fill="#15803D" filter="url(#shadowP1)"/>
-  <text x="810" y="184" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#FFFFFF">FINISH</text>
-  <text x="810" y="196" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#DCFCE7">16 d</text>
+  <!-- NODE C (Parallel Slack Branch: Float = 0.67 Days) -->
+  <g transform="translate(380, 80)" filter="url(#card-shadow)">
+    <rect width="140" height="80" rx="6" fill="var(--node-slack-bg)" stroke="var(--node-slack-border)" stroke-width="2"/>
+    <rect width="140" height="22" rx="5" fill="var(--node-slack-border)" fill-opacity="0.15"/>
+    <line x1="42" y1="0" x2="42" y2="22" stroke="var(--node-slack-border)" stroke-width="1"/>
+    <line x1="98" y1="0" x2="98" y2="22" stroke="var(--node-slack-border)" stroke-width="1"/>
+    <text class="text-mono text-center text-bold" text-anchor="middle" x="21" y="15" fill="var(--accent-blue)">4</text>
+    <text class="text-mono text-center text-bold" text-anchor="middle" x="70" y="15" fill="var(--diagram-title)">5.33d</text>
+    <text class="text-mono text-center text-bold" text-anchor="middle" x="119" y="15" fill="var(--accent-blue)">9.33</text>
+    <text class="text-body text-center text-bold" text-anchor="middle" x="70" y="41" font-size="12" fill="var(--node-slack-text)">Activity C</text>
+    <text class="text-subtitle text-center" text-anchor="middle" x="70" y="52" font-size="9" fill="var(--diagram-text-muted)">Slack = 0.67d</text>
+    <line x1="0" y1="58" x2="140" y2="58" stroke="var(--node-slack-border)" stroke-width="1"/>
+    <line x1="42" y1="58" x2="42" y2="80" stroke="var(--node-slack-border)" stroke-width="1"/>
+    <line x1="98" y1="58" x2="98" y2="80" stroke="var(--node-slack-border)" stroke-width="1"/>
+    <text class="text-mono text-center text-bold" text-anchor="middle" x="21" y="73" fill="var(--accent-purple)">4.67</text>
+    <text class="text-mono text-center text-bold" text-anchor="middle" x="70" y="73" font-size="10" fill="var(--flow-slack)">TF: 0.67</text>
+    <text class="text-mono text-center text-bold" text-anchor="middle" x="119" y="73" fill="var(--accent-purple)">10</text>
+  </g>
 
-  <!-- Summary Footnote -->
-  <rect x="50" y="305" width="750" height="36" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
-  <text x="425" y="327" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1E40AF">Critical Path = B → D → E | Total Duration = 6 + 4 + 6 = 16 Days | Float on A &amp; C = 0.67 Days</text>
+  <!-- NODE D (Critical Path 2: Float = 0) -->
+  <g transform="translate(380, 200)" filter="url(#card-shadow)">
+    <rect width="140" height="80" rx="6" fill="var(--node-crit-bg)" stroke="var(--node-crit-border)" stroke-width="2"/>
+    <rect width="140" height="22" rx="5" fill="var(--node-crit-border)" fill-opacity="0.15"/>
+    <line x1="42" y1="0" x2="42" y2="22" stroke="var(--node-crit-border)" stroke-width="1"/>
+    <line x1="98" y1="0" x2="98" y2="22" stroke="var(--node-crit-border)" stroke-width="1"/>
+    <text class="text-mono text-center text-bold" text-anchor="middle" x="21" y="15" fill="var(--accent-blue)">6</text>
+    <text class="text-mono text-center text-bold" text-anchor="middle" x="70" y="15" fill="var(--diagram-title)">4.0d</text>
+    <text class="text-mono text-center text-bold" text-anchor="middle" x="119" y="15" fill="var(--accent-blue)">10</text>
+    <text class="text-body text-center text-bold" text-anchor="middle" x="70" y="41" font-size="12" fill="var(--node-crit-text)">Activity D ★</text>
+    <text class="text-subtitle text-center text-bold" text-anchor="middle" x="70" y="52" font-size="9" fill="var(--flow-crit)">Critical Path</text>
+    <line x1="0" y1="58" x2="140" y2="58" stroke="var(--node-crit-border)" stroke-width="1"/>
+    <line x1="42" y1="58" x2="42" y2="80" stroke="var(--node-crit-border)" stroke-width="1"/>
+    <line x1="98" y1="58" x2="98" y2="80" stroke="var(--node-crit-border)" stroke-width="1"/>
+    <text class="text-mono text-center text-bold" text-anchor="middle" x="21" y="73" fill="var(--accent-purple)">6</text>
+    <text class="text-mono text-center text-bold" text-anchor="middle" x="70" y="73" font-size="10.5" fill="var(--flow-crit)">TF: 0</text>
+    <text class="text-mono text-center text-bold" text-anchor="middle" x="119" y="73" fill="var(--accent-purple)">10</text>
+  </g>
+
+  <!-- NODE E (Critical Convergence: Float = 0) -->
+  <g transform="translate(600, 140)" filter="url(#card-shadow)">
+    <rect width="140" height="80" rx="6" fill="var(--node-crit-bg)" stroke="var(--node-crit-border)" stroke-width="2"/>
+    <rect width="140" height="22" rx="5" fill="var(--node-crit-border)" fill-opacity="0.15"/>
+    <line x1="42" y1="0" x2="42" y2="22" stroke="var(--node-crit-border)" stroke-width="1"/>
+    <line x1="98" y1="0" x2="98" y2="22" stroke="var(--node-crit-border)" stroke-width="1"/>
+    <text class="text-mono text-center text-bold" text-anchor="middle" x="21" y="15" fill="var(--accent-blue)">10</text>
+    <text class="text-mono text-center text-bold" text-anchor="middle" x="70" y="15" fill="var(--diagram-title)">6.0d</text>
+    <text class="text-mono text-center text-bold" text-anchor="middle" x="119" y="15" fill="var(--accent-blue)">16</text>
+    <text class="text-body text-center text-bold" text-anchor="middle" x="70" y="41" font-size="12" fill="var(--node-crit-text)">Activity E ★</text>
+    <text class="text-subtitle text-center text-bold" text-anchor="middle" x="70" y="52" font-size="9" fill="var(--flow-crit)">Critical Path</text>
+    <line x1="0" y1="58" x2="140" y2="58" stroke="var(--node-crit-border)" stroke-width="1"/>
+    <line x1="42" y1="58" x2="42" y2="80" stroke="var(--node-crit-border)" stroke-width="1"/>
+    <line x1="98" y1="58" x2="98" y2="80" stroke="var(--node-crit-border)" stroke-width="1"/>
+    <text class="text-mono text-center text-bold" text-anchor="middle" x="21" y="73" fill="var(--accent-purple)">10</text>
+    <text class="text-mono text-center text-bold" text-anchor="middle" x="70" y="73" font-size="10.5" fill="var(--flow-crit)">TF: 0</text>
+    <text class="text-mono text-center text-bold" text-anchor="middle" x="119" y="73" fill="var(--accent-purple)">16</text>
+  </g>
+
+  <!-- FINISH NODE -->
+  <g transform="translate(805, 180)" filter="url(#card-shadow)">
+    <circle cx="0" cy="0" r="28" fill="var(--node-finish-bg)" stroke="var(--node-finish-border)" stroke-width="2"/>
+    <text class="text-body text-bold" text-anchor="middle" x="0" y="-3" font-size="10.5" fill="var(--node-finish-text)">FINISH</text>
+    <text class="text-mono text-bold" text-anchor="middle" x="0" y="11" font-size="9.5" fill="var(--node-finish-subtext)">16 Days</text>
+  </g>
+
+  <!-- ==================== SUMMARY FOOTNOTE BAR ==================== -->
+  <g transform="translate(45, 306)" filter="url(#card-shadow)">
+    <rect width="760" height="38" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text class="text-body text-bold" x="380" y="24" text-anchor="middle" font-size="12">
+      <tspan fill="var(--flow-crit)">Critical Path = B → D → E</tspan>
+      <tspan fill="var(--diagram-text-muted)"> | </tspan>
+      <tspan fill="var(--diagram-title)">Total Duration = 6 + 4 + 6 = 16 Days</tspan>
+      <tspan fill="var(--diagram-text-muted)"> | </tspan>
+      <tspan fill="var(--flow-slack)">Float on A &amp; C = 0.67 Days</tspan>
+    </text>
+  </g>
 </svg>
