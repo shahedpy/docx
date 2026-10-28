@@ -1,35 +1,998 @@
+.. _python:
+
 Python
 ======
 
-This page collects practical Python language and project-organization notes.
+.. figure:: assets/python-learning-roadmap.svg
+   :alt: A structured five-stage learning progression for Python: Stage 1 covers basics, variables, operators, I/O, strings, lists, tuples, and sets; Stage 2 covers conditionals, loops, loop control, functions, arguments, scope, and lambdas; Stage 3 covers dictionaries, comprehensions, modules, file I/O, exception handling, and OOP; Stage 4 covers iterators, generators, decorators, context managers, virtual environments, ecosystem libraries, APIs, and databases; Stage 5 builds real-world CLI and data projects.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
 
-Small Language Examples
------------------------
+   Master Python through a five-stage progression from language syntax and data models to production applications.
 
-Python Developer Learning Path
+Overview
+--------
+
+Python is an interpreted, high-level, dynamically typed programming language
+designed for code clarity and developer productivity. It supports procedural,
+object-oriented, and functional programming paradigms, powered by an extensive
+standard library ("batteries included") and a vast ecosystem of third-party
+packages.
+
+This guide provides a comprehensive step-by-step curriculum organized across
+five developmental stages, followed by deep language references, modular package
+architecture, and production design patterns.
+
+.. _python-learning-roadmap:
+
+Step-by-Step Learning Roadmap
+-----------------------------
+
+Progress sequentially through these five developmental stages:
+
+1. :ref:`Stage 1: Python Basics <python-stage-1-basics>`: Environment setup,
+   scalar data types, operators, formatted input/output, strings, lists, tuples,
+   and sets.
+2. :ref:`Stage 2: Control Flow & Functions <python-stage-2-control-flow-functions>`:
+   Conditional branching, loop constructs (``for``, ``while``, ``else``), loop
+   controls (``break``, ``continue``, ``pass``), function definitions,
+   argument unpacking (``*args``, ``**kwargs``), variable scope (LEGB), and
+   functional tools (``lambda``, ``map``, ``filter``).
+3. :ref:`Stage 3: Intermediate Python <python-stage-3-intermediate>`: Hash
+   tables and dictionaries, list and dictionary comprehensions, modular package
+   architecture, file I/O (text, CSV, JSON), exception handling architectures,
+   and object-oriented programming (OOP).
+4. :ref:`Stage 4: Advanced Concepts <python-stage-4-advanced>`: Iterator
+   protocols, custom generator pipelines, closures, decorators, context
+   managers (``with`` statement), virtual environment management, ecosystem
+   libraries (NumPy and Pandas), HTTP REST APIs, and relational database
+   persistence with SQLite.
+5. :ref:`Stage 5: Python for Practical Projects <python-stage-5-projects>`:
+   Production project blueprints, including an interactive Command-Line Interface
+   (CLI) Task Manager and an automated Web Scraping & Data Analysis ETL
+   Pipeline.
+
+---
+
+.. _python-stage-1-basics:
+
+Stage 1: Python Basics
+----------------------
+
+Stage 1 establishes working familiarity with the Python runtime, scalar data
+types, expressions, formatted input/output, and fundamental collection types.
+
+Day 1: Introduction to Python & Setup
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Python code is compiled into bytecode and executed by the CPython virtual
+machine (or alternative runtimes such as PyPy). Verify the active interpreter
+version and start the interactive Read-Eval-Print Loop (REPL):
+
+.. code-block:: bash
+
+   # Verify interpreter version
+   python3 --version
+
+   # Launch interactive REPL
+   python3
+
+Execute standalone scripts from the command line:
+
+.. code-block:: bash
+
+   python3 script.py
+
+Use the standard script entrypoint idiom to allow a file to run as an executable
+script while remaining safely importable by other modules without unintended side
+effects:
+
+.. code-block:: python
+
+   def main() -> None:
+       print("Python environment initialized successfully.")
+
+   if __name__ == "__main__":
+       main()
+
+Day 2: Variables & Data Types
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+In Python, variables are named references bound to objects in memory; they are
+not typed memory containers. Multiple names can reference the same object.
+
+Core scalar data types include:
+
+* ``int``: Arbitrary-precision integers (e.g., ``42``, ``-1000``).
+* ``float``: IEEE 754 double-precision floating-point numbers (e.g., ``3.14159``).
+* ``str``: Immutable sequences of Unicode codepoints (e.g., ``"hello"``).
+* ``bool``: Truth values (``True`` or ``False``).
+* ``NoneType``: The singleton ``None``, representing the absence of a value.
+
+Inspect runtime identity with ``id()`` and data types with ``type()``:
+
+.. code-block:: python
+
+   count: int = 10
+   rate: float = 0.05
+   label: str = "Active"
+   is_ready: bool = True
+   payload: None = None
+
+   print(type(count))  # <class 'int'>
+   print(id(count))    # Memory address integer
+
+Day 3: Operators & Expressions
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Use this order when building Python skill from fundamentals toward practical
-application work:
+Python provides a complete set of operators for arithmetic, comparison, logical,
+bitwise, and identity operations:
 
-1. Set up Python, a virtual environment, ``pip``, and an editor.
-2. Learn variables, built-in data types, operators, input, and output.
-3. Practice conditionals, loops, boolean logic, and small command-line
-   programs.
-4. Work with lists, tuples, sets, dictionaries, strings, slicing, and
-   comprehensions.
-5. Write functions with clear parameters, return values, and small testable
-   responsibilities.
-6. Learn classes, objects, inheritance, encapsulation, and common special
-   methods.
-7. Read and write ``.txt``, ``.csv``, and ``.json`` files with context
-   managers.
-8. Handle exceptions deliberately and add logging where failures need to be
-   diagnosed later.
-9. Use Git, branches, pull requests, and readable ``README`` files for project
-   collaboration.
-10. Build a small API, automation script, scraper, or dashboard, then add tests
-    and deployment notes.
+.. code-block:: python
+
+   # Arithmetic
+   total = 10 + 5    # Addition (15)
+   diff = 10 - 5     # Subtraction (5)
+   prod = 10 * 5     # Multiplication (50)
+   quot = 10 / 4     # True float division (2.5)
+   floor = 10 // 4   # Floor integer division (2)
+   rem = 10 % 3      # Modulo remainder (1)
+   power = 2 ** 8    # Exponentiation (256)
+
+   # Comparison
+   is_equal = (total == 15)      # True
+   is_greater = (diff > 10)      # False
+
+   # Logical (with short-circuit evaluation)
+   is_valid = is_equal and not is_greater  # True
+   has_option = is_greater or True         # True
+
+   # Augmented assignment
+   total += 10       # total is now 25
+
+   # Identity vs Equality
+   a = [1, 2, 3]
+   b = [1, 2, 3]
+   print(a == b)     # True (values are equivalent)
+   print(a is b)     # False (distinct objects in memory)
+
+Day 4: Input & Output Functions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Use ``print()`` for console output and ``input()`` for user input. Because
+``input()`` always returns a string, cast numeric inputs explicitly:
+
+.. code-block:: python
+
+   # Formatted output with print parameters
+   print("Processing", "batch", sep=" - ", end="...\n")
+
+   # Formatted string literals (f-strings)
+   user = "Asha"
+   score = 94.652
+   print(f"Student: {user} | Score: {score:.2f} | Passing: {score >= 70}")
+
+   # f-string debugging syntax (Python 3.8+)
+   threshold = 80
+   print(f"{threshold=}")  # Output: threshold=80
+
+Day 5: Strings & String Operations
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Strings are immutable sequences. Modifying a string creates a new string object:
+
+.. code-block:: python
+
+   text = "  python architecture and design  "
+
+   cleaned = text.strip()               # Remove surrounding whitespace
+   upper_case = cleaned.upper()         # "PYTHON ARCHITECTURE AND DESIGN"
+   words = cleaned.split(" ")           # ['python', 'architecture', 'and', 'design']
+   kebab = "-".join(words)              # "python-architecture-and-design"
+   replaced = kebab.replace("design", "patterns")
+
+   print(cleaned.startswith("python"))  # True
+   print("arch" in cleaned)             # True (substring check)
+   print(cleaned[:6])                   # "python" (slicing)
+   print(cleaned[::-1])                 # Reversed string
+
+Day 6: Lists & List Methods
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Lists are ordered, mutable sequences that support dynamic resizing:
+
+.. code-block:: python
+
+   items = ["app", "db"]
+   items.append("cache")            # Append to end: ['app', 'db', 'cache']
+   items.insert(1, "queue")         # Insert at index: ['app', 'queue', 'db', 'cache']
+   items.extend(["worker", "log"])  # Extend with iterable
+
+   last = items.pop()               # Removes and returns 'log'
+   items.remove("db")               # Removes first occurrence of 'db'
+
+   items.sort()                     # In-place sort
+   sorted_copy = sorted(items)      # Returns a new sorted list
+
+   # Shallow copy vs aliasing
+   alias = items                    # Binds same object
+   copy_items = items.copy()        # Shallow copy
+
+Day 7: Tuples & Sets
+~~~~~~~~~~~~~~~~~~~~
+
+Tuples are immutable sequences, ideal for fixed records and dictionary keys. Sets
+are unordered collections of unique, hashable objects:
+
+.. code-block:: python
+
+   # Tuples (immutable sequence)
+   point = (10, 20)
+   single = (42,)                   # Trailing comma required for single-element tuple
+   x, y = point                     # Unpacking
+
+   # Sets (unique, hashable elements)
+   frontend = {"html", "css", "js", "react"}
+   backend = {"python", "sql", "js", "docker"}
+
+   # Mathematical set operations
+   shared = frontend & backend          # Intersection: {'js'}
+   all_skills = frontend | backend      # Union
+   frontend_only = frontend - backend   # Difference
+   symmetric = frontend ^ backend       # Symmetric difference (in either, not both)
+
+---
+
+.. _python-stage-2-control-flow-functions:
+
+Stage 2: Control Flow & Functions
+---------------------------------
+
+Stage 2 develops structured execution flow, branching logic, loop controls,
+reusable functions, scope management, and functional primitives.
+
+Day 8: Conditional Statements (if/elif/else)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Branch execution based on boolean conditions. Use conditional expressions
+(ternary operator) for concise value assignments:
+
+.. code-block:: python
+
+   status_code = 404
+
+   if status_code == 200:
+       message = "OK"
+   elif status_code == 404:
+       message = "Resource Not Found"
+   elif status_code >= 500:
+       message = "Server Error"
+   else:
+       message = "Unhandled Status"
+
+   # Conditional expression (ternary)
+   access_level = "Admin" if status_code == 200 else "Guest"
+
+Day 9: Loops (for, while)
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Iterate over collections with ``for`` loops, and perform indefinite iteration
+with ``while`` loops:
+
+.. code-block:: python
+
+   # Iterating over ranges
+   for index in range(1, 5):
+       print(f"Step {index}")
+
+   # Indexed iteration with enumerate
+   services = ["nginx", "postgres", "redis"]
+   for idx, service in enumerate(services, start=1):
+       print(f"{idx}: {service}")
+
+   # Parallel iteration with zip
+   hosts = ["web1", "web2", "db1"]
+   ips = ["10.0.0.1", "10.0.0.2", "10.0.0.3"]
+   for host, ip in zip(hosts, ips):
+       print(f"{host} -> {ip}")
+
+   # Indefinite while loop with termination condition
+   counter = 3
+   while counter > 0:
+       print(f"Countdown: {counter}")
+       counter -= 1
+
+Day 10: Nested Loops & Loop Control (break, continue, pass)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Control loop execution with ``break`` (immediate termination), ``continue``
+(skip remaining statements in current iteration), and ``pass`` (syntactical no-op):
+
+.. code-block:: python
+
+   for number in range(10):
+       if number % 2 == 0:
+           continue  # Skip even numbers
+       if number > 7:
+           break     # Terminate loop
+       print(f"Odd: {number}")
+
+   # Loop else clause: executes ONLY if loop completes without encountering a break
+   def find_target(items: list[int], target: int) -> bool:
+       for item in items:
+           if item == target:
+               print(f"Found {target}")
+               break
+       else:
+           print(f"{target} not found in collection")
+           return False
+       return True
+
+Day 11: Functions – Defining & Calling
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Functions encapsulate reusable logic with explicit parameters and return values:
+
+.. code-block:: python
+
+   def calculate_discount(price: float, percentage: float = 0.10) -> float:
+       """Calculate the discounted price given a base price and percentage."""
+       if price < 0 or percentage < 0:
+           raise ValueError("Price and percentage must be non-negative")
+       return price * (1.0 - percentage)
+
+   final_price = calculate_discount(100.0, percentage=0.15)
+   print(f"Final: ${final_price:.2f}")
+
+Day 12: Function Arguments (``*args``, ``**kwargs``)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Support flexible signatures using positional arguments, default arguments,
+arbitrary positional arguments (``*args``), and arbitrary keyword arguments
+(``**kwargs``):
+
+.. code-block:: python
+
+   def dispatch_request(action: str, *args: str, retry: bool = False, **kwargs: str) -> None:
+       print(f"Action: {action}")
+       print(f"Positional args: {args}")
+       print(f"Retry flag: {retry}")
+       print(f"Keyword options: {kwargs}")
+
+   dispatch_request("deploy", "stage1", "stage2", retry=True, env="production", region="us-east-1")
+
+.. warning::
+
+   Never use mutable objects (such as ``[]`` or ``{}``) as default argument
+   values. Defaults are evaluated once when the function is defined, causing
+   state to persist across calls. Use ``None`` as a sentinel value instead.
+
+Day 13: Return Values & Scope (LEGB Rule)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Python resolves variable names using the LEGB hierarchy:
+**L**\ ocal → **E**\ nclosing → **G**\ lobal → **B**\ uilt-in.
+
+.. code-block:: python
+
+   global_counter = 0
+
+   def outer_function() -> None:
+       enclosing_value = "Enclosing scope"
+
+       def inner_function() -> None:
+           nonlocal enclosing_value
+           enclosing_value = "Modified by inner"
+           print(enclosing_value)
+
+       inner_function()
+       print(enclosing_value)
+
+   outer_function()
+
+   # Multiple return values (packed as a tuple)
+   def compute_stats(values: list[float]) -> tuple[float, float, float]:
+       return min(values), sum(values) / len(values), max(values)
+
+   minimum, average, maximum = compute_stats([10.0, 20.0, 30.0])
+
+Day 14: Lambda Functions & Map/Filter/Reduce
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Lambdas are small anonymous functions defined with ``lambda parameters: expression``.
+Use functional utilities for element transformation and folding:
+
+.. code-block:: python
+
+   from functools import reduce
+
+   numbers = [1, 2, 3, 4, 5]
+
+   # Mapping and filtering
+   squared = list(map(lambda x: x ** 2, numbers))        # [1, 4, 9, 16, 25]
+   evens = list(filter(lambda x: x % 2 == 0, numbers))    # [2, 4]
+
+   # Reduction: cumulative product
+   product = reduce(lambda acc, x: acc * x, numbers)     # 120
+
+   # Prefer list comprehensions for clarity in idiomatic Python
+   squared_comp = [x ** 2 for x in numbers]
+   evens_comp = [x for x in numbers if x % 2 == 0]
+
+---
+
+.. _python-stage-3-intermediate:
+
+Stage 3: Intermediate Python
+----------------------------
+
+Stage 3 transitions into production-level Python: hash tables, comprehensions,
+structured file I/O, robust error handling, and object-oriented architectures.
+
+Day 15: Dictionaries & Dictionary Methods
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Dictionaries map hashable keys to arbitrary values with :math:`O(1)` average
+lookup time:
+
+.. code-block:: python
+
+   config = {
+       "host": "localhost",
+       "port": 5432,
+       "ssl": True,
+   }
+
+   # Safe lookup with defaults
+   database = config.get("database", "production_db")
+
+   # Iteration over keys, values, and items
+   for key, value in config.items():
+       print(f"{key} = {value}")
+
+   # Dictionary merging (Python 3.9+)
+   overrides = {"port": 5433, "debug": True}
+   active_config = config | overrides
+
+Day 16: List Comprehensions & Generators
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Comprehensions provide readable, concise syntax for creating collections.
+Generator expressions evaluate lazily, saving memory on large datasets:
+
+.. code-block:: python
+
+   names = ["alice", "bob", "charlie", "david"]
+
+   # List comprehension (eager allocation)
+   capitalized = [name.capitalize() for name in names if len(name) > 3]
+
+   # Dictionary comprehension
+   name_lengths = {name: len(name) for name in names}
+
+   # Set comprehension
+   unique_lengths = {len(name) for name in names}
+
+   # Generator expression (lazy streaming pipeline)
+   large_sequence = (x ** 2 for x in range(10_000_000))
+   first_value = next(large_sequence)  # Computes only the first item (0)
+
+Day 17: Modules & Importing Libraries
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Organize code across multiple files and packages. See :ref:`python-modules-and-packages`
+for comprehensive packaging standards, namespace isolation, and import mechanics:
+
+.. code-block:: python
+
+   # Import standard library modules
+   import math
+   from pathlib import Path
+   import json as json_lib
+
+   # Access imported functions
+   root = math.isqrt(144)  # 12
+
+Day 18: File Handling (Read/Write)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Always manage file handles using context managers (``with`` statements) to guarantee
+deterministic file closure even if an exception occurs:
+
+.. code-block:: python
+
+   from pathlib import Path
+   import json
+   import csv
+
+   data_file = Path("metrics.json")
+
+   # Writing JSON data
+   payload = {"service": "api", "latency_ms": 42.5, "status": "healthy"}
+   with open(data_file, mode="w", encoding="utf-8") as f:
+       json.dump(payload, f, indent=2)
+
+   # Reading JSON data
+   with open(data_file, mode="r", encoding="utf-8") as f:
+       loaded_data = json.load(f)
+
+   # Reading text line-by-line (memory-efficient streaming)
+   log_file = Path("server.log")
+   if log_file.exists():
+       with open(log_file, mode="r", encoding="utf-8") as f:
+           for line in f:
+               if "ERROR" in line:
+                   print(line.strip())
+
+Day 19: Error Handling with Try/Except
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Handle exceptions deliberately using the ``try`` / ``except`` / ``else`` /
+``finally`` construct:
+
+.. code-block:: python
+
+   class ApplicationConfigError(Exception):
+       """Custom domain exception for configuration errors."""
+       pass
+
+   def parse_port(port_str: str) -> int:
+       try:
+           port = int(port_str)
+           if not (1 <= port <= 65535):
+               raise ValueError("Port out of TCP range 1-65535")
+       except ValueError as err:
+           raise ApplicationConfigError(f"Invalid port configuration: {port_str}") from err
+       else:
+           print("Port successfully validated.")
+           return port
+       finally:
+           print("Validation cycle completed.")
+
+Day 20: Classes & Objects (OOP Basics)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Classes bundle state (attributes) and behavior (methods) into reusable blueprints:
+
+.. code-block:: python
+
+   class ServiceEndpoint:
+       # Class attribute (shared by all instances)
+       protocol: str = "HTTPS"
+
+       def __init__(self, name: str, host: str, port: int) -> None:
+           # Instance attributes
+           self.name = name
+           self.host = host
+           self.port = port
+           self._is_active = True  # Non-public convention
+
+       def get_url(self) -> str:
+           return f"{self.protocol.lower()}://{self.host}:{self.port}"
+
+       @classmethod
+       def from_string(cls, endpoint_str: str) -> "ServiceEndpoint":
+           name, host, port = endpoint_str.split(":")
+           return cls(name, host, int(port))
+
+       def __repr__(self) -> str:
+           return f"ServiceEndpoint(name={self.name!r}, host={self.host!r}, port={self.port})"
+
+Day 21: Inheritance & Polymorphism
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Inheritance allows subclasses to specialize behavior from a base class.
+Polymorphism enables uniform interfaces across distinct implementations:
+
+.. code-block:: python
+
+   from abc import ABC, abstractmethod
+
+   class Notifier(ABC):
+       """Abstract base class defining notification contract."""
+
+       @abstractmethod
+       def send(self, recipient: str, message: str) -> bool:
+           pass
+
+   class EmailNotifier(Notifier):
+       def send(self, recipient: str, message: str) -> bool:
+           print(f"Sending Email to {recipient}: {message}")
+           return True
+
+   class SlackNotifier(Notifier):
+       def send(self, recipient: str, message: str) -> bool:
+           print(f"Posting to Slack #{recipient}: {message}")
+           return True
+
+   # Polymorphic dispatch
+   def notify_all(notifiers: list[Notifier], recipient: str, message: str) -> None:
+       for notifier in notifiers:
+           notifier.send(recipient, message)
+
+---
+
+.. _python-stage-4-advanced:
+
+Stage 4: Advanced Concepts
+--------------------------
+
+Stage 4 covers the Python data model, metaprogramming, resource lifecycles,
+dependency management, scientific packages, web APIs, and databases.
+
+Day 22: Iterators & Generators Deep Dive
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+An iterable implements ``__iter__()``. An iterator implements ``__iter__()`` and
+``__next__()``, raising ``StopIteration`` when exhausted. Use ``yield`` and
+``yield from`` to build memory-efficient streaming pipelines:
+
+.. code-block:: python
+
+   from collections.abc import Generator
+
+   def log_reader(lines: list[str]) -> Generator[str, None, None]:
+       for line in lines:
+           yield line.strip()
+
+   def error_filter(log_stream: Generator[str, None, None]) -> Generator[str, None, None]:
+       for record in log_stream:
+           if "ERROR" in record:
+               yield record
+
+   raw_logs = [
+       "2026-10-28 INFO Service started",
+       "2026-10-28 ERROR DB connection timeout",
+       "2026-10-28 INFO Request handled",
+   ]
+
+   pipeline = error_filter(log_reader(raw_logs))
+   for error_event in pipeline:
+       print("Alert:", error_event)
+
+Day 23: Decorators & Closures
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A closure is a function that retains access to variables in its enclosing
+lexical scope. Decorators wrap callable objects to transparently extend behavior:
+
+.. code-block:: python
+
+   import time
+   import functools
+   from typing import Callable, Any
+
+   def measure_execution_time(func: Callable[..., Any]) -> Callable[..., Any]:
+       @functools.wraps(func)
+       def wrapper(*args: Any, **kwargs: Any) -> Any:
+           start = time.perf_counter()
+           result = func(*args, **kwargs)
+           duration = time.perf_counter() - start
+           print(f"{func.__name__} completed in {duration:.4f}s")
+           return result
+       return wrapper
+
+   @measure_execution_time
+   def process_heavy_batch(count: int) -> int:
+       return sum(i * i for i in range(count))
+
+   process_heavy_batch(500_000)
+
+Day 24: Context Managers & With Statement
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Context managers manage resource lifecycles through the ``__enter__()`` and
+``__exit__()`` methods, or via the ``contextlib`` generator decorator:
+
+.. code-block:: python
+
+   from contextlib import contextmanager
+   import time
+   from collections.abc import Generator
+
+   @contextmanager
+   def timer_context(label: str) -> Generator[None, None, None]:
+       start = time.perf_counter()
+       try:
+           yield
+       finally:
+           elapsed = time.perf_counter() - start
+           print(f"[{label}] Elapsed: {elapsed:.3f}s")
+
+   with timer_context("Database Query Simulation"):
+       time.sleep(0.05)
+
+Day 25: Virtual Environments & pip
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Isolate project dependencies to avoid library collisions across different tools:
+
+.. code-block:: bash
+
+   # Create a virtual environment named .venv
+   python3 -m venv .venv
+
+   # Activate the environment (macOS/Linux)
+   source .venv/bin/activate
+
+   # Activate the environment (Windows PowerShell)
+   # .venv\Scripts\Activate.ps1
+
+   # Install packages
+   pip install requests pandas numpy
+
+   # Export pinned dependencies
+   pip freeze > requirements.txt
+
+   # Install dependencies from manifest
+   pip install -r requirements.txt
+
+Day 26: Working with Popular Libraries (NumPy & Pandas)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+NumPy provides fast, vectorized multi-dimensional arrays (``ndarray``). Pandas
+provides structured tabular data manipulation (``DataFrame`` and ``Series``):
+
+.. code-block:: python
+
+   import numpy as np
+   import pandas as pd
+
+   # NumPy vectorized array operations
+   arr = np.array([10.0, 20.0, 30.0, 40.0])
+   normalized = (arr - arr.mean()) / arr.std()
+
+   # Pandas DataFrame creation and summary statistics
+   data = {
+       "service": ["auth", "billing", "catalog", "auth"],
+       "latency_ms": [45, 120, 65, 52],
+       "status": [200, 500, 200, 200],
+   }
+   df = pd.DataFrame(data)
+
+   # Grouped aggregation
+   summary = df.groupby("service")["latency_ms"].mean()
+   print("Average latency per service:\n", summary)
+
+Day 27: API Requests & JSON Handling
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Interact with REST APIs using the ``urllib.request`` standard library or third-party
+HTTP clients such as ``requests``:
+
+.. code-block:: python
+
+   import urllib.request
+   import json
+
+   url = "https://api.github.com/zen"
+   headers = {"User-Agent": "PythonDocxClient/1.0"}
+
+   request = urllib.request.Request(url, headers=headers)
+   try:
+       with urllib.request.urlopen(request, timeout=5) as response:
+           if response.status == 200:
+               quote = response.read().decode("utf-8")
+               print("GitHub Zen:", quote)
+   except urllib.error.URLError as err:
+       print("Failed to reach endpoint:", err)
+
+Day 28: Working with Databases in Python (SQLite & MySQL)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Python includes built-in transactional SQL database support via ``sqlite3``.
+Always use parameterized queries with ``?`` placeholders to prevent SQL
+injection vulnerabilities:
+
+.. code-block:: python
+
+   import sqlite3
+   from contextlib import closing
+
+   # Connect to local database (or :memory: for temporary storage)
+   with sqlite3.connect("app_data.db") as conn:
+       with closing(conn.cursor()) as cursor:
+           # Create schema
+           cursor.execute("""
+               CREATE TABLE IF NOT EXISTS audit_logs (
+                   id INTEGER PRIMARY KEY AUTOINCREMENT,
+                   event_name TEXT NOT NULL,
+                   severity TEXT NOT NULL,
+                   timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
+               )
+           """)
+
+           # Parameterized insertion (protects against SQL injection)
+           cursor.execute(
+               "INSERT INTO audit_logs (event_name, severity) VALUES (?, ?)",
+               ("USER_LOGIN", "INFO"),
+           )
+           conn.commit()
+
+           # Query records
+           cursor.execute("SELECT id, event_name, severity, timestamp FROM audit_logs")
+           records = cursor.fetchall()
+           for rec in records:
+               print(rec)
+
+---
+
+.. _python-stage-5-projects:
+
+Stage 5: Practical Projects
+---------------------------
+
+Stage 5 demonstrates end-to-end engineering practices: modular design, input
+parsing, error tolerance, data transformation, and automated verification.
+
+Day 29: Build a Mini Project (CLI Task Manager)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A complete, self-contained Command-Line Task Manager demonstrating dataclasses,
+JSON persistence, command-line argument parsing, and structured error handling:
+
+.. code-block:: python
+
+   #!/usr/bin/env python3
+   """CLI Task Manager Utility."""
+
+   import argparse
+   import json
+   from pathlib import Path
+   from dataclasses import dataclass, asdict
+   import sys
+
+   DATA_FILE = Path("tasks.json")
+
+   @dataclass
+   class Task:
+       id: int
+       title: str
+       completed: bool = False
+
+   def load_tasks() -> list[Task]:
+       if not DATA_FILE.exists():
+           return []
+       try:
+           with open(DATA_FILE, "r", encoding="utf-8") as f:
+               raw_data = json.load(f)
+               return [Task(**item) for item in raw_data]
+       except (json.JSONDecodeError, KeyError):
+           return []
+
+   def save_tasks(tasks: list[Task]) -> None:
+       with open(DATA_FILE, "w", encoding="utf-8") as f:
+           json.dump([asdict(t) for t in tasks], f, indent=2)
+
+   def add_task(title: str) -> None:
+       tasks = load_tasks()
+       next_id = max((t.id for t in tasks), default=0) + 1
+       tasks.append(Task(id=next_id, title=title))
+       save_tasks(tasks)
+       print(f"Added task [{next_id}]: {title}")
+
+   def list_tasks() -> None:
+       tasks = load_tasks()
+       if not tasks:
+           print("No tasks recorded.")
+           return
+       for task in tasks:
+           status = "[x]" if task.completed else "[ ]"
+           print(f"{status} {task.id}: {task.title}")
+
+   def complete_task(task_id: int) -> None:
+       tasks = load_tasks()
+       for task in tasks:
+           if task.id == task_id:
+               task.completed = True
+               save_tasks(tasks)
+               print(f"Completed task [{task_id}]")
+               return
+       print(f"Task ID [{task_id}] not found.", file=sys.stderr)
+
+   def main() -> None:
+       parser = argparse.ArgumentParser(description="CLI Task Manager")
+       subparsers = parser.add_subparsers(dest="command", required=True)
+
+       add_parser = subparsers.add_parser("add", help="Add a task")
+       add_parser.add_argument("title", type=str, help="Task title")
+
+       subparsers.add_parser("list", help="List all tasks")
+
+       done_parser = subparsers.add_parser("done", help="Complete a task")
+       done_parser.add_argument("id", type=int, help="Task ID")
+
+       args = parser.parse_args()
+       if args.command == "add":
+           add_task(args.title)
+       elif args.command == "list":
+           list_tasks()
+       elif args.command == "done":
+           complete_task(args.id)
+
+   if __name__ == "__main__":
+       main()
+
+Day 30: Build a Data Project (ETL Pipeline & Scraper)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A structured web data extraction and transformation pipeline demonstrating HTTP
+client headers, structured parsing, validation, and CSV export:
+
+.. code-block:: python
+
+   #!/usr/bin/env python3
+   """Automated Data Extraction and Reporting Pipeline."""
+
+   import csv
+   import json
+   from pathlib import Path
+   import urllib.request
+   import sys
+
+   OUTPUT_CSV = Path("report_summary.csv")
+
+   def fetch_sample_metrics() -> list[dict]:
+       """Simulate fetching remote JSON telemetry from a service endpoint."""
+       # Sample telemetry fixture
+       return [
+           {"endpoint": "/api/v1/users", "status": 200, "latency_ms": 35.4},
+           {"endpoint": "/api/v1/auth", "status": 200, "latency_ms": 78.1},
+           {"endpoint": "/api/v1/payment", "status": 500, "latency_ms": 210.5},
+           {"endpoint": "/api/v1/users", "status": 200, "latency_ms": 42.0},
+           {"endpoint": "/api/v1/orders", "status": 200, "latency_ms": 89.2},
+       ]
+
+   def transform_metrics(records: list[dict]) -> list[dict]:
+       """Aggregate latency and error counts per endpoint."""
+       aggregated: dict[str, dict] = {}
+       for rec in records:
+           ep = rec["endpoint"]
+           if ep not in aggregated:
+               aggregated[ep] = {"endpoint": ep, "count": 0, "total_ms": 0.0, "errors": 0}
+           aggregated[ep]["count"] += 1
+           aggregated[ep]["total_ms"] += rec["latency_ms"]
+           if rec["status"] >= 400:
+               aggregated[ep]["errors"] += 1
+
+       # Produce normalized results
+       results = []
+       for ep, data in aggregated.items():
+           avg_latency = round(data["total_ms"] / data["count"], 2)
+           results.append({
+               "endpoint": ep,
+               "total_calls": data["count"],
+               "avg_latency_ms": avg_latency,
+               "error_count": data["errors"],
+           })
+       return results
+
+   def export_to_csv(data: list[dict], target_path: Path) -> None:
+       """Write summary table to CSV file."""
+       if not data:
+           return
+       fieldnames = ["endpoint", "total_calls", "avg_latency_ms", "error_count"]
+       with open(target_path, mode="w", newline="", encoding="utf-8") as f:
+           writer = csv.DictWriter(f, fieldnames=fieldnames)
+           writer.writeheader()
+           writer.writerows(data)
+       print(f"Exported metrics report to {target_path}")
+
+   def main() -> None:
+       print("Starting ETL pipeline...")
+       raw = fetch_sample_metrics()
+       summarized = transform_metrics(raw)
+       export_to_csv(summarized, OUTPUT_CSV)
+       print("Pipeline finished successfully.")
+
+   if __name__ == "__main__":
+       main()
+
+---
+
+Core Language Reference & Patterns
+----------------------------------
 
 Functions
 ~~~~~~~~~
@@ -209,7 +1172,7 @@ Common conversions:
        most other values become ``True``.
 
 Because ``input()`` returns text, convert a numeric response before doing
-arithmetic. This string literal stands in for a user's response:
+arithmetic:
 
 .. code-block:: python
 
@@ -430,8 +1393,7 @@ such as lists and sets.
 Common Beginner Mistakes
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
-These errors are easy to make while learning Python. Some have dedicated
-explanations above; use the links to review the full examples.
+These errors are easy to make while learning Python:
 
 1. **Forgetting quotes around strings.** ``print(Hello)`` treats ``Hello`` as
    a variable name and raises ``NameError`` if that name is undefined.
@@ -699,6 +1661,10 @@ Packages, Style, and Memory
   machine. Performance differences from languages such as C depend on the
   implementation, workload, libraries, and runtime behavior, not a simple
   "compiled versus interpreted" label.
+
+---
+
+.. _python-modules-and-packages:
 
 Modules and Packages
 --------------------
