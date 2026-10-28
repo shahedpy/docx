@@ -683,6 +683,8 @@ Before completing any documentation change, verify:
 - Unrelated SVGs do not unnecessarily repeat the same composition.
 - Arrows and connectors are clearly visible.
 - No infographic text escapes its intended container.
+- Point numbers, step badges, and icon circles maintain adequate vertical breathing room (at least 12px to 16px) from card headers.
+- Card header banners at the top of cards have square bottom corners (0 border radius on bottom-left and bottom-right) so they cleanly meet the card body without corner gaps or notches.
 - The documentation builds without warnings caused by the change.
 
 ---
@@ -726,6 +728,8 @@ Check for:
 - Missing numbered badges
 - Duplicated numbered badges
 - Off-center numbered badges
+- Insufficient vertical clearance between point number badges and card headers or titles (badges touching or cramped against headings)
+- Card header banners with rounded bottom corners (bottom-left and bottom-right must have 0 border radius, matching card curvature only at top-left and top-right)
 - Text touching diagram boundaries
 - Text crossing illustration boundaries
 - Text crossing connectors
@@ -811,6 +815,8 @@ Do not:
 - Interpret consistency as identical layouts.
 - Allow text to overflow its box.
 - Allow text to touch a card border.
+- Position point number badges, step indicators, or icon circles too close to card headers or titles (always maintain at least 12px to 16px of vertical breathing room).
+- Use `<rect rx="...">` or round the bottom-left and bottom-right corners of card headers (always use a `<path>` with square bottom corners so the header cleanly joins the card body).
 - Paint borders behind headers, inner fills, or content, leaving strokes covered or uneven.
 - Hide arrows behind cards.
 - Use tiny arrows that are difficult to recognize.
