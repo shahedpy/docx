@@ -10,6 +10,64 @@ strategies and the distinction between white-box and black-box testing.
 For quality definitions and the five views of quality, see
 :doc:`software_quality`.
 
+.. _test-scenarios-and-test-cases:
+
+Test Scenarios and Test Cases
+-----------------------------
+
+In common team usage, a **test scenario** describes a behavior or user flow
+to examine; it answers **what to test**. A **test case** defines one
+repeatable check, including its preconditions, inputs, actions and expected
+results; it explains **how to check one condition**. One scenario can be
+covered by several test cases.
+
+.. list-table:: Test scenarios and test cases compared
+   :class: wrapped-table
+   :header-rows: 1
+   :widths: 22 39 39
+
+   * - Aspect
+     - Test scenario (planning usage)
+     - Test case
+   * - Focus
+     - Behavior or user flow to examine
+     - One verifiable outcome
+   * - Detail
+     - High-level scope; it may leave data and execution steps open
+     - Preconditions, inputs, actions and expected results
+   * - Relationship
+     - Can group several related cases
+     - Checks a particular condition within the scenario
+
+**Example — sign-in:** The planning scenario is “Verify sign-in behavior.”
+The cases below check different outcomes within that behavior:
+
+.. list-table:: Sign-in test cases
+   :class: wrapped-table
+   :header-rows: 1
+   :widths: 18 42 40
+
+   * - Case
+     - Condition and action
+     - Expected result
+   * - LOGIN-01
+     - Submit valid credentials for an active account.
+     - The account is authenticated and the dashboard appears.
+   * - LOGIN-02
+     - Submit an incorrect password for an active account.
+     - Access is rejected and no authenticated session is created.
+   * - LOGIN-03
+     - Submit the form without a password.
+     - A required-field message appears and no session is created.
+
+**Terminology varies:** Some formal references, including the ISTQB Standard
+Glossary v3.3, use *test scenario* as a synonym for *test procedure
+specification*—a document describing an ordered sequence of test actions.
+When following that vocabulary, use *test condition* for the high-level
+aspect to examine and *test procedure* for the execution sequence. See the
+`ISTQB Standard Glossary v3.3
+<https://api.glossary.istqb.org/storage/help/R0uz58NqLzUz48LVUuyGSF76NFj4LHQazSs0GlNS.pdf>`_.
+
 Test Cases
 ----------
 

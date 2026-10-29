@@ -27,8 +27,8 @@ Recommended reading order
    the five views, six quality attributes, and the difference between static
    and dynamic assessment.
 2. **Learn testing terminology.** Continue with :doc:`testing_fundamentals`
-   for errors, faults, failures, test cases, and black-box and white-box
-   approaches.
+   for test scenarios and cases, errors, faults, failures, and black-box and
+   white-box approaches.
 3. **Manage the testing process.** Study :doc:`test_management` for planning,
    risk-based design, case lifecycle, environments, execution metrics,
    effectiveness and test oracles.
