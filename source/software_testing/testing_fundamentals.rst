@@ -105,6 +105,16 @@ approved grading rule.
    * - Execution context and evidence
      - Build, environment, data version, logs and observed record identifiers
 
+Test Suites
+~~~~~~~~~~~
+
+A **test suite** groups test procedures or scripts selected for a particular
+run. A team may organize suites by feature, risk, test level or release gate.
+The suite is an execution grouping; the reusable test cases and their results
+remain individually identifiable. Keep a shared case definition in one place
+and reference it from each suite that needs it. See the `ISTQB definition of
+test suite <https://glossary.istqb.org/en_US/term/test-suite>`__.
+
 .. admonition:: Worked example — student result processing
 
    A university result processing system calculates grades based on marks

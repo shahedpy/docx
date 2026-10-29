@@ -141,8 +141,9 @@ Build Reliable Automated Checks
 -------------------------------
 
 An automated check should prepare its own starting state, perform a clear
-action and assert an observable result. Keep checks independent so one failure
-does not cause unrelated tests to fail.
+action and assert an observable result. An **assertion** is a check that the
+observed value or state matches an expected condition. Keep checks independent
+so one failure does not cause unrelated tests to fail.
 
 - Use controlled test data and clean up state that the test creates.
 - Replace external services with test doubles when testing a unit; use real
@@ -202,6 +203,10 @@ revision.
    configuration.
 5. Upload reports and logs when a job fails.
 6. Prevent release steps from proceeding when required checks fail.
+
+These checks commonly run as part of a continuous integration and delivery
+pipeline. See :doc:`CI/CD and GitOps <../devops/delivery/cicd>` for the
+canonical pipeline guidance.
 
 Do not hide failures with broad exception handling or unconditional retries.
 If a test is temporarily quarantined, record its owner, reason and review date

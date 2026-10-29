@@ -454,10 +454,14 @@ release review should consider:
      - Defect severity, affected users, data impact and available workarounds
 
 The outcome may be to release, hold the candidate, or release with explicitly
-accepted conditions. Record the rationale, evidence, known issues and risk
-owners so the decision can be reviewed later. Do not use a pass percentage by
-itself as a release gate; a small number of failed critical cases can outweigh
-many passing low-risk cases.
+accepted conditions. If a release proceeds with a known defect, the designated
+decision owner should record its impact, workaround, rationale and acceptance
+of residual risk. This is a release decision about a known issue; it is
+different from an escaped defect discovered only after the intended test phase
+or release. Record the rationale, evidence, known issues and risk owners so the
+decision can be reviewed later.
+Do not use a pass percentage by itself as a release gate; a small number of
+failed critical cases can outweigh many passing low-risk cases.
 
 .. admonition:: Worked example — governance approval bypass release gate
 

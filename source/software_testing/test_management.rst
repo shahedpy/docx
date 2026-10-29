@@ -156,6 +156,53 @@ Test Case Lifecycle
    * - Result reporting
      - Summarize status, execution coverage, open risks and readiness recommendations
 
+.. _defect-lifecycle:
+
+Defect Reporting, Triage and Lifecycle
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Record a reproducible mismatch between expected and observed behavior, then
+triage it before assigning work. A defect record should identify the affected
+build and environment, steps and data, expected and actual results, evidence,
+affected requirements or tests, and user or operational impact.
+
+Teams use different workflow states, but a common path is:
+
+1. **New or open** — record the finding and evidence.
+2. **Triaged and assigned** — confirm it is reproducible and valid, record a
+   duplicate or rejection reason when applicable, assess impact and urgency,
+   and assign an owner.
+3. **In progress** — investigate and implement a correction or document a
+   reason to defer or reject the finding.
+4. **Fixed** — identify the candidate build containing the change.
+5. **Retest** — rerun the failing case to confirm the original problem is
+   resolved; see :ref:`regression-testing` for checks of side effects.
+6. **Closed or reopened** — close when verification passes; reopen or return
+   it to an active state when the defect remains.
+
+Status names and transitions vary by team. Define them in the project workflow
+and retain the decision history. A deferred defect or known issue is a tracked
+risk with an owner and disposition, not a verified fix.
+
+**Severity** describes the impact of the defect if it occurs. **Priority**
+describes how urgently the team should address it. They are related inputs to
+triage, but one does not mechanically determine the other.
+
+.. list-table:: Defect severity and priority
+   :class: wrapped-table
+   :header-rows: 1
+   :widths: 22 39 39
+
+   * - Attribute
+     - Question
+     - Example
+   * - Severity
+     - How serious is the product impact?
+     - A defect that corrupts stored transactions has high impact.
+   * - Priority
+     - How soon must the team act, given release timing and business risk?
+     - A low-impact wording defect may be scheduled before a public launch.
+
 .. _test-environment:
 
 Control the Test Environment
@@ -382,6 +429,13 @@ faults. One explicitly scoped measure is:
 Here, ``D_set`` counts distinct defects found by the designed test suite and
 ``D_later`` counts additional distinct defects found later within the same scope
 and cutoff (such as during user acceptance testing).
+
+An **escaped defect** (also called a defect escape or leakage in some teams)
+is found after the test phase or release that was expected to detect it. When
+reporting an escape rate, state the cutoff, scope and denominator: teams may
+count escapes between test levels or only defects found after release. Such a
+measure helps identify gaps in requirements, test design or environments; it
+does not estimate defects that remain undiscovered.
 
 .. admonition:: Worked example — pre-release defect detection effectiveness
 

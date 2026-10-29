@@ -120,9 +120,15 @@ purpose, not a separate phase that every project must run in full.
    * - Sanity
      - Does a focused change or fix behave as expected in the affected area?
      - Key paths around the changed component pass before broader testing
-   * - Functional and end-to-end
+   * - Functional
+     - Does behavior meet the stated functional requirements?
+     - Correct outcomes for valid, invalid and boundary inputs
+   * - End-to-end
      - Does a complete user workflow produce the required outcome?
      - Observed result for a submitted order, payment and confirmation
+   * - Non-functional
+     - Does the system meet its stated quality requirements?
+     - Measured performance, usability, compatibility or reliability evidence
    * - Performance
      - Does the system meet response-time and resource targets?
      - Latency percentiles, throughput and resource use under a stated load
@@ -163,6 +169,17 @@ purpose, not a separate phase that every project must run in full.
 Performance, stress and endurance tests need a defined workload and
 environment. A result without those conditions cannot be compared reliably
 with another run.
+
+Functional testing evaluates behavior against functional requirements. See
+the `ISTQB definition of functional testing
+<https://glossary.istqb.org/en_US/term/functional-testing>`__. Non-functional
+testing evaluates applicable quality requirements, such as performance,
+usability, reliability or compatibility; see the `ISTQB definition of
+non-functional testing
+<https://glossary.istqb.org/en_US/term/non-functional-testing>`__. These are
+test types that can be applied at different test levels. Define measurable
+criteria for the property under test; performance details and workload
+evidence are covered below.
 
 A **smoke test** checks a broad, shallow set of essential behavior to gain
 confidence that the build is ready for planned testing. A **sanity test** is

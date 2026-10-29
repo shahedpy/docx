@@ -68,6 +68,42 @@ comprises four essential elements:
      - Test cases, synthetic datasets, traceability matrices and verification logs
        that provide evidence of correct behavior.
 
+Quality Assurance and Quality Control
+--------------------------------------
+
+**Quality assurance (QA)** consists of activities that provide confidence
+that quality requirements will be fulfilled (see the `ISTQB glossary entry
+<https://glossary.istqb.org/en_US/term/quality-assurance>`__). It often
+focuses on processes and prevention, for example reviewing requirements,
+improving development practices and checking that agreed procedures are
+followed. QA reduces risk but cannot guarantee that a product has no defects.
+
+**Quality control (QC)** evaluates the quality of a work product against
+criteria (see the `ISTQB glossary entry
+<https://glossary.istqb.org/en_US/term/quality-control>`__). Reviews,
+inspections and software testing are examples of QC activities that can
+reveal defects or unmet requirements. QA and QC support the same quality
+goals, but they answer different questions:
+
+.. list-table:: Quality assurance and quality control
+   :class: wrapped-table
+   :header-rows: 1
+   :widths: 24 38 38
+
+   * - Activity
+     - Main question
+     - Examples
+   * - QA
+     - Are the practices suitable to meet quality requirements?
+     - Requirement reviews, standards, process assessment and improvement
+   * - QC
+     - Does this work product meet its criteria?
+     - Reviews, inspections and executed tests
+
+In this terminology, **QC** means *quality control*. Acceptance testing is a
+separate testing level that supports an accept-or-reject decision; for user
+and business acceptance, see :doc:`user_acceptance_testing`.
+
 Testing Across the Development Life Cycle
 -----------------------------------------
 

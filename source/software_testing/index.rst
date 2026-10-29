@@ -24,14 +24,14 @@ Recommended reading order
 -------------------------
 
 1. **Understand what quality means.** Read :doc:`software_quality` to learn
-   the five views, six quality attributes, and the difference between static
-   and dynamic assessment.
+   the five views, six quality attributes, QA and QC, and the difference
+   between static and dynamic assessment.
 2. **Learn testing terminology.** Continue with :doc:`testing_fundamentals`
    for test scenarios and cases, errors, faults, failures, and black-box and
    white-box approaches.
 3. **Manage the testing process.** Study :doc:`test_management` for planning,
-   risk-based design, case lifecycle, environments, execution metrics,
-   effectiveness and test oracles.
+   risk-based design, case and defect lifecycles, environments, execution
+   metrics, effectiveness and test oracles.
 4. **Test small parts first.** Follow :doc:`unit_and_component_testing` for
    unit isolation, mocks, stubs, interface testing and test-driven
    development.
@@ -39,8 +39,9 @@ Recommended reading order
    incremental strategies, interface contracts and hardware–software
    integration.
 6. **Evaluate the complete system.** Use :doc:`system_testing` for
-   smoke and sanity checks, workload models, stress, stability, reliability,
-   regression, documentation and regulatory testing.
+   functional and non-functional tests, smoke and sanity checks, workload
+   models, stress, stability, reliability, regression, documentation and
+   regulatory testing.
 7. **Decide whether to release.** Apply :doc:`release_testing` for
    requirements-based and scenario testing, exploratory and ad-hoc testing,
    security and compatibility checks, performance evidence and release
@@ -48,7 +49,7 @@ Recommended reading order
 8. **Confirm fitness for use.** Read :doc:`user_acceptance_testing` for
    alpha and beta testing, UAT, BAT, acceptance criteria and sign-off.
 9. **Automate the repeatable work.** Follow :doc:`test_automation` for
-   Python, pytest and Django testing examples.
+   assertions, Python and Django testing examples, and checks in CI pipelines.
 
 Related topics
 --------------
