@@ -45,6 +45,14 @@
       .node-title { font: 700 18px Inter, system-ui, sans-serif; fill: var(--diagram-title); }
       .node-copy { font: 400 14px Inter, system-ui, sans-serif; fill: var(--diagram-muted); }
       .flow { fill: none; stroke: var(--diagram-accent); stroke-width: 2.7; stroke-linecap: butt; marker-end: url(#products-arrow); }
+      .flow-packet { fill: var(--diagram-accent); }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet { visibility: hidden !important; }
+        animate, animateMotion {
+          dur: 0s !important;
+          repeatCount: 0 !important;
+        }
+      }
     </style>
   </defs>
 
@@ -54,8 +62,8 @@
 
   <rect x="50" y="142" width="250" height="180" rx="16" fill="var(--diagram-storage-soft)" stroke="var(--diagram-storage)" stroke-width="1.5"/>
   <rect x="400" y="158" width="285" height="148" rx="16" fill="var(--diagram-analysis-soft)" stroke="var(--diagram-analysis)" stroke-width="1.5"/>
-  <rect x="930" y="112" width="220" height="112" rx="16" fill="var(--diagram-product-soft)" stroke="var(--diagram-product)" stroke-width="1.5"/>
-  <rect x="930" y="254" width="220" height="112" rx="16" fill="var(--diagram-product-soft)" stroke="var(--diagram-product)" stroke-width="1.5"/>
+  <rect x="930" y="112" width="232" height="112" rx="16" fill="var(--diagram-product-soft)" stroke="var(--diagram-product)" stroke-width="1.5"/>
+  <rect x="930" y="254" width="232" height="112" rx="16" fill="var(--diagram-product-soft)" stroke="var(--diagram-product)" stroke-width="1.5"/>
 
   <!-- Curated data is represented as named analytical tables. -->
   <text x="175" y="178" text-anchor="middle" class="node-title">Curated datasets</text>
@@ -80,28 +88,34 @@
   <path d="M 592 272 C 610 249, 628 257, 646 231" fill="none" stroke="var(--diagram-analysis)" stroke-width="3" stroke-linecap="round"/>
   <text x="542" y="294" text-anchor="middle" class="node-copy">EDA · statistics · prediction</text>
 
-  <text x="1030" y="151" class="node-title">Reports &amp; BI</text>
-  <text x="1030" y="178" class="node-copy">Dashboards</text>
+  <text x="1018" y="151" class="node-title">Reports &amp; BI</text>
+  <text x="1018" y="178" class="node-copy">Dashboards</text>
   <g fill="none" stroke="var(--diagram-product)" stroke-width="2">
-    <rect x="952" y="132" width="58" height="66" rx="7"/>
-    <line x1="962" y1="187" x2="1000" y2="187"/>
-    <rect x="963" y="168" width="7" height="14" rx="2" fill="var(--diagram-product)"/>
-    <rect x="976" y="157" width="7" height="25" rx="2" fill="var(--diagram-product)"/>
-    <rect x="989" y="145" width="7" height="37" rx="2" fill="var(--diagram-product)"/>
+    <rect x="944" y="132" width="58" height="66" rx="7"/>
+    <line x1="954" y1="187" x2="992" y2="187"/>
+    <rect x="955" y="168" width="7" height="14" rx="2" fill="var(--diagram-product)"/>
+    <rect x="968" y="157" width="7" height="25" rx="2" fill="var(--diagram-product)"/>
+    <rect x="981" y="145" width="7" height="37" rx="2" fill="var(--diagram-product)"/>
   </g>
 
-  <text x="1030" y="293" class="node-title">Apps &amp; APIs</text>
-  <text x="1030" y="320" class="node-copy">Services · tools</text>
+  <text x="1018" y="293" class="node-title">Apps &amp; APIs</text>
+  <text x="1018" y="320" class="node-copy">Services · tools</text>
   <g fill="none" stroke="var(--diagram-product)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M 969 278 L 954 310 L 969 342"/>
-    <path d="M 991 278 L 1006 310 L 991 342"/>
-    <line x1="985" y1="282" x2="975" y2="338"/>
+    <path d="M 961 278 L 946 310 L 961 342"/>
+    <path d="M 983 278 L 998 310 L 983 342"/>
+    <line x1="977" y1="282" x2="967" y2="338"/>
   </g>
 
   <!-- Main path runs from the curated table to analysis; paired branches serve people and software. -->
   <path d="M 300 232 H 400" class="flow"/>
-  <path d="M 685 232 H 750" class="flow"/>
-  <circle cx="750" cy="232" r="5" fill="var(--diagram-accent)"/>
+  <path d="M 685 232 H 745" class="flow"/>
   <path d="M 750 232 C 805 232 810 168 930 168" class="flow"/>
   <path d="M 750 232 C 805 232 810 310 930 310" class="flow"/>
+  <circle cx="750" cy="232" r="5" fill="var(--diagram-accent)"/>
+
+  <!-- Small packets reinforce the direction of travel without obscuring the flow lines. -->
+  <circle class="flow-packet" r="4"><animateMotion dur="2.2s" repeatCount="indefinite" path="M 300 232 H 396"/></circle>
+  <circle class="flow-packet" r="4"><animateMotion dur="1.8s" repeatCount="indefinite" path="M 685 232 H 741"/></circle>
+  <circle class="flow-packet" r="4"><animateMotion dur="2.8s" repeatCount="indefinite" path="M 750 232 C 805 232 810 168 926 168"/></circle>
+  <circle class="flow-packet" r="4"><animateMotion dur="2.8s" repeatCount="indefinite" path="M 750 232 C 805 232 810 310 926 310"/></circle>
 </svg>
