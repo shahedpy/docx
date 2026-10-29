@@ -918,3 +918,18 @@ Rendered quality is part of correctness.
 - Classify external-link failures before changing references. A 403, timeout,
   or rate limit does not prove that a resource is gone. Preserve unavailable
   references as clearly labeled archival text when no verified replacement exists.
+
+## Git Commit Guidelines
+
+When creating Git commits, follow the atomic commit guidelines defined in:
+
+[Atomic Commit Guidelines](agent_guidelines/atomic_commit.md)
+
+### Requirements
+
+- Read `agent_guidelines/atomic_commit.md` before staging or committing changes.
+- Treat the guidelines as mandatory for all AI-generated commits.
+- Keep commits atomic, logically grouped, and independently reviewable.
+- Follow the commit message conventions defined in the referenced file.
+- Preserve all existing Git workflow instructions in this `AGENTS.md`.
+- If instructions conflict, follow the more specific rule unless it contradicts a higher-priority instruction.
