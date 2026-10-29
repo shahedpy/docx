@@ -24,14 +24,17 @@ Learn AWS in layers:
 1. **Accounts and IAM** - Users, roles, policies, least privilege, MFA, and
    billing alerts.
 2. **Networking** - VPCs, subnets, route tables, security groups, NAT, and
-   load balancers.
-3. **Compute** - EC2, Lambda, ECS/Fargate, and when each runtime model fits.
+   :doc:`Elastic Load Balancing <elastic_load_balancing_and_auto_scaling>`.
+3. **Compute** - EC2, Lambda, ECS/Fargate, EC2 Auto Scaling, and when each
+   runtime model fits.
 4. **Storage** - S3 for objects, EBS for instance block storage, and EFS for
    shared files.
 5. **Databases** - RDS for relational workloads and DynamoDB for key-value or
    document-style access patterns.
-6. **Delivery** - Route 53, CloudFront, and Elastic Load Balancing for DNS,
-   edge delivery, and traffic distribution.
+6. **Delivery** - Route 53 and CloudFront for DNS and edge delivery; see
+   :doc:`Elastic Load Balancing and EC2 Auto Scaling
+   <elastic_load_balancing_and_auto_scaling>` for traffic distribution and
+   elastic EC2 capacity.
 7. **Messaging and events** - SQS, SNS, and EventBridge for asynchronous
    systems.
 8. **Security operations** - KMS, Secrets Manager, CloudTrail, and AWS Config.
@@ -61,7 +64,9 @@ Networking and Delivery
 -----------------------
 
 - **VPC** isolates resources in a configurable virtual network.
-- **Elastic Load Balancing** distributes traffic across targets.
+- :doc:`Elastic Load Balancing and EC2 Auto Scaling
+  <elastic_load_balancing_and_auto_scaling>` distributes traffic across
+  targets and adjusts EC2 capacity.
 - **Route 53** provides managed DNS and traffic routing.
 - **CloudFront** caches and delivers content through edge locations.
 
@@ -94,3 +99,4 @@ lifecycle, see :doc:`DevSecOps and Software Supply Chain Security
 
    s3
    ecs
+   elastic_load_balancing_and_auto_scaling

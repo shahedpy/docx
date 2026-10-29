@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 610" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">How ALB health checks and EC2 Auto Scaling restore a target</title>
+  <desc id="desc">Requests enter through an Application Load Balancer and flow to healthy EC2 targets across two Availability Zones. An unhealthy target is left out of routing. When ELB health checks are enabled for the Auto Scaling group, the group uses the unhealthy status to launch a replacement. The new target must pass its initial health checks before it becomes eligible for traffic.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #ECFEFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #D8E2EC;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #007C83;
+        --diagram-accent-surface: #ECFEFF;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #172B4D;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #67E8F9;
+          --diagram-accent-surface: #164E63;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #059669;
+          --diagram-danger: #F87171;
+          --diagram-danger-surface: #450A0A;
+          --diagram-danger-border: #DC2626;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #172B4D;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #67E8F9;
+        --diagram-accent-surface: #164E63;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #059669;
+        --diagram-danger: #F87171;
+        --diagram-danger-surface: #450A0A;
+        --diagram-danger-border: #DC2626;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #ECFEFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #D8E2EC;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #007C83;
+        --diagram-accent-surface: #ECFEFF;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+      }
+      .request-flow,
+      .recovery-flow {
+        fill: none;
+        stroke-dasharray: 7 8;
+        animation: flow 2.2s linear infinite;
+      }
+      .request-flow { stroke: var(--diagram-accent, #007C83); }
+      .recovery-flow { stroke: var(--diagram-success, #059669); animation-duration: 2.6s; }
+      @keyframes flow { to { stroke-dashoffset: -30; } }
+      @media (prefers-reduced-motion: reduce) {
+        .request-flow, .recovery-flow { animation: none !important; }
+        animate, animateMotion { dur: 0s !important; repeatCount: 0 !important; }
+      }
+    </style>
+    <marker id="arrow-accent" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="16" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #007C83)"/>
+    </marker>
+    <marker id="arrow-success" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="16" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-success, #059669)"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="610" rx="24" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1"/>
+  <text x="56" y="42" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent, #007C83)" letter-spacing="0.5">AWS / ALB TARGET HEALTH + INSTANCE RECOVERY</text>
+  <text x="56" y="86" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="31" font-weight="750" fill="var(--diagram-title, #0F172A)">Unhealthy target: routing and recovery are separate</text>
+  <text x="56" y="117" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="400" fill="var(--diagram-text-muted, #526176)">ELB removes it from the request path; an integrated Auto Scaling group can replace it.</text>
+
+  <text x="56" y="155" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="750" fill="var(--diagram-accent, #007C83)" letter-spacing="0.4">REQUEST ROUTING</text>
+
+  <!-- Client requests enter the load balancer. -->
+  <g aria-label="Clients" fill="none" stroke="var(--diagram-accent, #007C83)" stroke-width="2.5" stroke-linecap="round">
+    <circle cx="93" cy="222" r="11" fill="var(--diagram-accent-surface, #ECFEFF)"/>
+    <path d="M73 263C75 244 111 244 113 263"/>
+    <circle cx="128" cy="232" r="9" fill="var(--diagram-accent-surface, #ECFEFF)"/>
+    <path d="M115 263C117 248 139 248 142 263"/>
+  </g>
+  <text x="106" y="288" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="17" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="middle">Clients</text>
+
+  <rect x="205" y="192" width="195" height="124" rx="14" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent, #007C83)" stroke-width="2"/>
+  <g fill="none" stroke="var(--diagram-accent, #007C83)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M232 220H368M300 220V237M260 237V249M340 237V249"/>
+    <rect x="286" y="204" width="28" height="20" rx="4" fill="var(--diagram-accent-surface, #ECFEFF)"/>
+    <circle cx="294" cy="214" r="2" fill="var(--diagram-accent, #007C83)"/>
+    <circle cx="300" cy="214" r="2" fill="var(--diagram-accent, #007C83)"/>
+    <circle cx="306" cy="214" r="2" fill="var(--diagram-accent, #007C83)"/>
+    <rect x="248" y="248" width="24" height="16" rx="3" fill="var(--diagram-surface-strong, #ECFEFF)"/>
+    <rect x="328" y="248" width="24" height="16" rx="3" fill="var(--diagram-surface-strong, #ECFEFF)"/>
+  </g>
+  <text x="302" y="280" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle">ALB</text>
+  <text x="302" y="298" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="500" fill="var(--diagram-text-muted, #526176)" text-anchor="middle">HTTP(S) → target group</text>
+
+  <rect x="465" y="142" width="680" height="248" rx="20" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-accent, #007C83)" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="488" y="170" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="17" font-weight="750" fill="var(--diagram-title, #0F172A)">EC2 Auto Scaling group targets</text>
+
+  <rect x="487" y="185" width="309" height="148" rx="14" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5"/>
+  <rect x="814" y="185" width="309" height="148" rx="14" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5"/>
+  <text x="505" y="209" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-text-muted, #526176)">Availability Zone A</text>
+  <text x="832" y="209" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-text-muted, #526176)">Availability Zone B</text>
+
+  <rect x="505" y="223" width="130" height="100" rx="10" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1.5"/>
+  <g fill="none" stroke="var(--diagram-success, #059669)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="553" y="236" width="34" height="25" rx="3"/>
+    <path d="M559 243H581M559 250H576"/>
+  </g>
+  <text x="570" y="279" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="650" fill="var(--diagram-text, #172033)" text-anchor="middle">EC2 target</text>
+  <text x="570" y="301" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="750" fill="var(--diagram-success, #059669)" text-anchor="middle">HEALTHY</text>
+
+  <rect x="648" y="223" width="130" height="100" rx="10" fill="var(--diagram-danger-surface, #FEF2F2)" stroke="var(--diagram-danger-border, #FECACA)" stroke-width="1.5"/>
+  <g fill="none" stroke="var(--diagram-danger, #DC2626)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="696" y="236" width="34" height="25" rx="3"/>
+    <path d="M702 243H724M702 250H719M694 232L732 265"/>
+  </g>
+  <text x="713" y="279" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="650" fill="var(--diagram-text, #172033)" text-anchor="middle">EC2 target</text>
+  <text x="713" y="294" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12.5" font-weight="750" fill="var(--diagram-danger, #DC2626)" text-anchor="middle">UNHEALTHY</text>
+  <text x="713" y="310" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="600" fill="var(--diagram-text-muted, #526176)" text-anchor="middle">not routed</text>
+
+  <rect x="832" y="223" width="130" height="100" rx="10" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1.5"/>
+  <g fill="none" stroke="var(--diagram-success, #059669)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="880" y="236" width="34" height="25" rx="3"/>
+    <path d="M886 243H908M886 250H903"/>
+  </g>
+  <text x="897" y="279" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="650" fill="var(--diagram-text, #172033)" text-anchor="middle">EC2 target</text>
+  <text x="897" y="301" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="750" fill="var(--diagram-success, #059669)" text-anchor="middle">HEALTHY</text>
+
+  <rect x="975" y="223" width="130" height="100" rx="10" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1.5"/>
+  <g fill="none" stroke="var(--diagram-success, #059669)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="1023" y="236" width="34" height="25" rx="3"/>
+    <path d="M1029 243H1051M1029 250H1046"/>
+  </g>
+  <text x="1040" y="279" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="650" fill="var(--diagram-text, #172033)" text-anchor="middle">EC2 target</text>
+  <text x="1040" y="301" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="750" fill="var(--diagram-success, #059669)" text-anchor="middle">HEALTHY</text>
+
+  <!-- Animated requests enter the target pool; only healthy targets have routes. -->
+  <path d="M145 254H205" class="request-flow" stroke-width="3" marker-end="url(#arrow-accent)"/>
+  <path d="M400 254H465" class="request-flow" stroke-width="3" marker-end="url(#arrow-accent)"/>
+  <path d="M465 254V359H1108" class="request-flow" stroke-width="3"/>
+  <!-- The target branches end at healthy instances; the unhealthy target has no branch. -->
+  <path d="M570 359V325" class="request-flow" stroke-width="2.5" marker-end="url(#arrow-success)"/>
+  <path d="M897 359V325" class="request-flow" stroke-width="2.5" marker-end="url(#arrow-success)"/>
+  <path d="M1040 359V325" class="request-flow" stroke-width="2.5" marker-end="url(#arrow-success)"/>
+
+  <text x="56" y="428" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="750" fill="var(--diagram-success, #059669)" letter-spacing="0.35">CAPACITY RECOVERY · ENABLE ELB HEALTH CHECKS ON THE AUTO SCALING GROUP</text>
+
+  <!-- The recovery sequence is conditional on ELB health checks being enabled on the group. -->
+  <path d="M139 481H331" class="recovery-flow" stroke-width="2.5" marker-end="url(#arrow-success)"/>
+  <path d="M379 481H571" class="recovery-flow" stroke-width="2.5" marker-end="url(#arrow-success)"/>
+  <path d="M619 481H811" class="recovery-flow" stroke-width="2.5" marker-end="url(#arrow-success)"/>
+  <path d="M859 481H1051" class="recovery-flow" stroke-width="2.5" marker-end="url(#arrow-success)"/>
+
+  <g fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-success, #059669)" stroke-width="2">
+    <circle cx="115" cy="481" r="23"/>
+    <circle cx="355" cy="481" r="23"/>
+    <circle cx="595" cy="481" r="23"/>
+    <circle cx="835" cy="481" r="23"/>
+    <circle cx="1075" cy="481" r="23"/>
+  </g>
+  <g font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="15" font-weight="800" fill="var(--diagram-success, #059669)" text-anchor="middle">
+    <text x="115" y="486">1</text>
+    <text x="355" y="486">2</text>
+    <text x="595" y="486">3</text>
+    <text x="835" y="486">4</text>
+    <text x="1075" y="486">5</text>
+  </g>
+  <g font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="15" font-weight="600" fill="var(--diagram-text, #172033)" text-anchor="middle">
+    <text x="115" y="533"><tspan x="115">ELB marks target</tspan><tspan x="115" dy="20">unhealthy</tspan></text>
+    <text x="355" y="533"><tspan x="355">ASG uses ELB</tspan><tspan x="355" dy="20">health status</tspan></text>
+    <text x="595" y="533"><tspan x="595">ASG launches a</tspan><tspan x="595" dy="20">replacement</tspan></text>
+    <text x="835" y="533"><tspan x="835">New target passes</tspan><tspan x="835" dy="20">initial checks</tspan></text>
+    <text x="1075" y="533"><tspan x="1075">Eligible for</tspan><tspan x="1075" dy="20">traffic</tspan></text>
+  </g>
+</svg>

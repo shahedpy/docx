@@ -64,7 +64,9 @@ Recommended learning path
     with drf-spectacular <backend/django/rest_framework/drf_spectacular>`.
 11. **DevOps and Infrastructure**: Automate environments with :doc:`Linux
     administration <devops/linux/index>` and :doc:`interview notes <devops/linux/interview_questions>`, Proxmox VE virtualization, web servers, cloud platforms, containers,
-    Kubernetes, :doc:`CI/CD pipelines and release engineering <devops/delivery/cicd>`,
+    :doc:`AWS Elastic Load Balancing and EC2 Auto Scaling
+    <devops/aws/elastic_load_balancing_and_auto_scaling>`, Kubernetes,
+    :doc:`CI/CD pipelines and release engineering <devops/delivery/cicd>`,
     observability, and :doc:`VAPT <devops/vapt>` in
     :doc:`DevOps <devops/index>`.
 12. **Advanced Topics and Real-World Practice**: Follow the Python-to-AI
@@ -101,6 +103,8 @@ Browse by goal
      <backend/django/application_directory>`.
    * :doc:`Deploy and operate production infrastructure <devops/index>`
      Linux servers, Proxmox virtualization, cloud platforms, Docker, Kubernetes,
+     :doc:`AWS Elastic Load Balancing and EC2 Auto Scaling
+     <devops/aws/elastic_load_balancing_and_auto_scaling>`,
      :doc:`CI/CD <devops/delivery/cicd>`, VAPT, and observability. Nginx guides
      cover production routing, upstream resilience, TLS, caching, and deployment.
    * :doc:`Build AI and retrieval workflows <ai/index>`

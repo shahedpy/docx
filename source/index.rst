@@ -10,6 +10,9 @@ modeling, and system design. Networking Fundamentals begins with geographic
 network scope, then builds toward protocols, addressing, and web requests.
 For production web serving and reverse proxies, see the DevOps guide to
 :doc:`Nginx <devops/nginx/index>`.
+For AWS target health and multi-AZ EC2 capacity, see
+:doc:`Elastic Load Balancing and EC2 Auto Scaling
+<devops/aws/elastic_load_balancing_and_auto_scaling>`.
 Django's Model Design guides cover :doc:`reusable base models
 <backend/django/model_base>`, including version checks and soft deletion.
 For application layout choices, follow Django → Project Structure and Best
