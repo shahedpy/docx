@@ -117,6 +117,9 @@ purpose, not a separate phase that every project must run in full.
    * - Basic or smoke
      - Is the build ready for deeper testing?
      - Installation, startup, configuration and one critical transaction pass
+   * - Sanity
+     - Does a focused change or fix behave as expected in the affected area?
+     - Key paths around the changed component pass before broader testing
    * - Functional and end-to-end
      - Does a complete user workflow produce the required outcome?
      - Observed result for a submitted order, payment and confirmation
@@ -160,6 +163,13 @@ purpose, not a separate phase that every project must run in full.
 Performance, stress and endurance tests need a defined workload and
 environment. A result without those conditions cannot be compared reliably
 with another run.
+
+A **smoke test** checks a broad, shallow set of essential behavior to gain
+confidence that the build is ready for planned testing. A **sanity test** is
+often used for a narrower check of an affected area after a change or fix.
+Teams use *sanity testing* inconsistently, so define its scope and pass
+criteria. Passing either check is a gate to further testing, not evidence
+that the whole system has been verified.
 
 .. list-table:: Risk-to-test selection matrix
    :class: wrapped-table

@@ -39,11 +39,12 @@ Recommended reading order
    incremental strategies, interface contracts and hardware–software
    integration.
 6. **Evaluate the complete system.** Use :doc:`system_testing` for
-   workload models, stress, stability, reliability, regression,
-   documentation and regulatory testing.
+   smoke and sanity checks, workload models, stress, stability, reliability,
+   regression, documentation and regulatory testing.
 7. **Decide whether to release.** Apply :doc:`release_testing` for
-   requirements-based testing, scenario testing, performance evidence and
-   release decisions.
+   requirements-based and scenario testing, exploratory and ad-hoc testing,
+   security and compatibility checks, performance evidence and release
+   decisions.
 8. **Confirm fitness for use.** Read :doc:`user_acceptance_testing` for
    alpha and beta testing, UAT, BAT, acceptance criteria and sign-off.
 9. **Automate the repeatable work.** Follow :doc:`test_automation` for

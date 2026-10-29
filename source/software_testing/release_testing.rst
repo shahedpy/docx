@@ -87,8 +87,17 @@ may include:
   rollback procedures and retained data where applicable.
 - **Performance and reliability checks** against stated service targets and
   operating conditions.
-- **Exploratory testing** to investigate risky areas that scripted cases may
-  not cover.
+- **Exploratory testing** to dynamically design and perform checks based on
+  tester knowledge, observations and earlier results, especially in risky
+  areas that scripted cases may not cover.
+- **Ad-hoc testing** for informal checks performed without test analysis and
+  test design. It can expose unexpected behavior, but record enough context
+  to reproduce useful findings. Ad-hoc and exploratory testing can overlap;
+  exploratory work is guided by learning and adapts as evidence emerges.
+- **Security testing** to assess security requirements, controls and attack
+  paths. See :doc:`DevSecOps and Software Supply Chain Security
+  <../devops/security>` and :doc:`Vulnerability Assessment and Penetration
+  Testing <../devops/vapt>` for the canonical security guidance.
 - :doc:`user_acceptance_testing` when designated users or representatives
   must assess fitness for their work.
 

@@ -464,7 +464,9 @@ state reaches an observable output.
 **Defect**
    Any flaw, mistake or imperfection in software that can cause incorrect
    behavior. *Example:* the grading module does not reject marks of 800,
-   violating the boundary ``0 ≤ marks ≤ 100``.
+   violating the boundary ``0 ≤ marks ≤ 100``. *Bug* is an informal term
+   commonly used for a defect. The observed mismatch with expected behavior
+   is a failure; a defect may cause that failure when execution activates it.
 
 **Failure**
    The software produces an incorrect result or behaves differently from what
