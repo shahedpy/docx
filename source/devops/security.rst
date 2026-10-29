@@ -399,7 +399,7 @@ Related Topics
 
 * :doc:`DevOps Lifecycle <index>`
 * :doc:`Vulnerability Assessment and Penetration Testing <vapt>`
-* :doc:`CI/CD Fundamentals, Jenkins, and GitHub Actions <delivery/cicd>`
+* :doc:`CI/CD Fundamentals and Release Engineering <delivery/cicd>`
 * :doc:`GitHub Collaboration <github>`
 * :doc:`Docker <docker>` and :doc:`Kubernetes <kubernetes/index>`
 * :doc:`Cloud and AWS <cloud/index>` and :doc:`AWS Operations <aws/index>`

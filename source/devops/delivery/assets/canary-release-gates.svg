@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-labelledby="title desc">
+  <title id="title">Canary delivery: observe before expanding</title>
+  <desc id="desc">At an illustrative canary stage, a router sends 90 percent of requests to the stable version and 10 percent to the candidate. Animated dashes show request direction, not request counts. Telemetry from both versions feeds a health gate. Expand only when error rate, latency, and user outcomes meet the criteria. Pause when evidence is missing; on a regression, stop expansion and restore stable traffic only if recovery is safe.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #f8fafc; --diagram-surface: #ffffff;
+        --diagram-text: #172033; --diagram-muted: #526176;
+        --diagram-border: #64748b; --diagram-stable: #075a9c;
+        --diagram-candidate: #007c83; --diagram-line: #64748b;
+        --diagram-tint: #e8f6f6;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0f172a; --diagram-surface: #1e293b;
+          --diagram-text: #e2e8f0; --diagram-muted: #b1bfd0;
+          --diagram-border: #64748b; --diagram-stable: #83c9ff;
+          --diagram-candidate: #5eead4; --diagram-line: #b1bfd0;
+          --diagram-tint: #17383e;
+        }
+      }
+      [data-theme="dark"] {
+        --diagram-bg: #0f172a; --diagram-surface: #1e293b;
+        --diagram-text: #e2e8f0; --diagram-muted: #b1bfd0;
+        --diagram-border: #64748b; --diagram-stable: #83c9ff;
+        --diagram-candidate: #5eead4; --diagram-line: #b1bfd0;
+        --diagram-tint: #17383e;
+      }
+      [data-theme="light"] {
+        --diagram-bg: #f8fafc; --diagram-surface: #ffffff;
+        --diagram-text: #172033; --diagram-muted: #526176;
+        --diagram-border: #64748b; --diagram-stable: #075a9c;
+        --diagram-candidate: #007c83; --diagram-line: #64748b;
+        --diagram-tint: #e8f6f6;
+      }
+      text { font-family: Inter, Arial, sans-serif; fill: var(--diagram-text); }
+      .muted { fill: var(--diagram-muted); }
+      .route { fill: none; stroke-width: 3; }
+      .stable { stroke: var(--diagram-stable); }
+      .candidate { stroke: var(--diagram-candidate); }
+      .flow-stream { stroke-dasharray: 8 16; animation: flow 2.4s linear infinite; }
+      @keyframes flow { to { stroke-dashoffset: -72; } }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream { animation: none !important; stroke-dasharray: none; }
+      }
+    </style>
+    <marker id="stable-arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L13 6 L1 11 L4 6 Z" fill="var(--diagram-stable)"/></marker>
+    <marker id="candidate-arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L13 6 L1 11 L4 6 Z" fill="var(--diagram-candidate)"/></marker>
+    <marker id="signal-arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L13 6 L1 11 L4 6 Z" fill="var(--diagram-line)"/></marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="438" rx="18" fill="var(--diagram-bg)"/>
+  <text x="32" y="42" font-size="27" font-weight="700" data-safe-width="896" data-safe-height="34">Canary delivery: observe before expanding</text>
+  <text x="32" y="73" font-size="18" class="muted" data-safe-width="896" data-safe-height="24">One rollout stage · illustrative traffic split · dashes show direction</text>
+
+  <text x="32" y="194" font-size="20" font-weight="600" data-safe-width="125" data-safe-height="26">Requests</text>
+  <!-- Incoming traffic meets the left edge of the router. -->
+  <path d="M32 220 H180" fill="none" stroke="var(--diagram-line)" stroke-width="3" marker-end="url(#signal-arrow)"/>
+  <g>
+    <rect x="180" y="184" width="120" height="72" rx="12" fill="var(--diagram-surface)"/>
+    <text x="240" y="227" text-anchor="middle" font-size="22" font-weight="600" data-safe-width="88" data-safe-height="28">Router</text>
+    <rect x="180" y="184" width="120" height="72" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="2"/>
+  </g>
+  <!-- Paired request branches terminate on the version boundaries. -->
+  <path d="M300 202 C350 202 360 150 430 150" class="route stable" opacity=".28"/>
+  <path d="M300 202 C350 202 360 150 430 150" class="route stable flow-stream" marker-end="url(#stable-arrow)"/>
+  <path d="M300 238 C350 238 360 290 430 290" class="route candidate" opacity=".28"/>
+  <path d="M300 238 C350 238 360 290 430 290" class="route candidate flow-stream" marker-end="url(#candidate-arrow)"/>
+  <text x="328" y="132" font-size="22" font-weight="700" data-safe-width="84" data-safe-height="28" style="fill:var(--diagram-stable)">90%</text>
+  <text x="328" y="324" font-size="22" font-weight="700" data-safe-width="84" data-safe-height="28" style="fill:var(--diagram-candidate)">10%</text>
+
+  <g>
+    <rect x="430" y="110" width="210" height="80" rx="12" fill="var(--diagram-surface)"/>
+    <text x="452" y="144" font-size="22" font-weight="700" data-safe-width="166" data-safe-height="28">Stable version</text>
+    <text x="452" y="173" font-size="18" class="muted" data-safe-width="166" data-safe-height="24">Baseline signals</text>
+    <rect x="430" y="110" width="210" height="80" rx="12" fill="none" stroke="var(--diagram-stable)" stroke-width="2"/>
+  </g>
+  <g>
+    <rect x="430" y="250" width="210" height="80" rx="12" fill="var(--diagram-tint)"/>
+    <text x="452" y="284" font-size="22" font-weight="700" data-safe-width="166" data-safe-height="28">Candidate</text>
+    <text x="452" y="313" font-size="18" class="muted" data-safe-width="166" data-safe-height="24">Limited exposure</text>
+    <rect x="430" y="250" width="210" height="80" rx="12" fill="none" stroke="var(--diagram-candidate)" stroke-width="2"/>
+  </g>
+  <!-- Telemetry, not user traffic, feeds the observation gate from both versions. -->
+  <path d="M640 150 H686 Q700 150 700 164 V184 Q700 198 714 198 H750" fill="none" stroke="var(--diagram-line)" stroke-width="2.5" stroke-dasharray="5 5" marker-end="url(#signal-arrow)"/>
+  <path d="M640 290 H686 Q700 290 700 276 V256 Q700 242 714 242 H750" fill="none" stroke="var(--diagram-line)" stroke-width="2.5" stroke-dasharray="5 5" marker-end="url(#signal-arrow)"/>
+  <text x="674" y="125" font-size="17" class="muted" data-safe-width="240" data-safe-height="22">Health signals</text>
+  <g>
+    <rect x="750" y="160" width="178" height="120" rx="12" fill="var(--diagram-surface)"/>
+    <text x="772" y="193" font-size="22" font-weight="700" data-safe-width="134" data-safe-height="28">Observe</text>
+    <text x="772" y="224" font-size="18" class="muted" data-safe-width="134" data-safe-height="24">Errors · latency</text>
+    <text x="772" y="253" font-size="18" class="muted" data-safe-width="134" data-safe-height="24">User outcomes</text>
+    <rect x="750" y="160" width="178" height="120" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="2"/>
+  </g>
+  <path d="M32 354 H928" stroke="var(--diagram-border)" stroke-width="1"/>
+  <text x="32" y="385" font-size="19" font-weight="600" data-safe-width="896" data-safe-height="25">Healthy: expand the share. Missing evidence: pause and investigate.</text>
+  <text x="32" y="415" font-size="19" class="muted" data-safe-width="896" data-safe-height="25">Regression: stop expansion; restore stable traffic only when recovery is safe.</text>
+  <rect x="1" y="1" width="958" height="438" rx="18" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+</svg>

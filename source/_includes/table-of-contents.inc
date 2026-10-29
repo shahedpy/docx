@@ -64,7 +64,8 @@ Recommended learning path
     with drf-spectacular <backend/django/rest_framework/drf_spectacular>`.
 11. **DevOps and Infrastructure**: Automate environments with :doc:`Linux
     administration <devops/linux/index>` and :doc:`interview notes <devops/linux/interview_questions>`, Proxmox VE virtualization, web servers, cloud platforms, containers,
-    Kubernetes, CI/CD pipelines, observability, and :doc:`VAPT <devops/vapt>` in
+    Kubernetes, :doc:`CI/CD pipelines and release engineering <devops/delivery/cicd>`,
+    observability, and :doc:`VAPT <devops/vapt>` in
     :doc:`DevOps <devops/index>`.
 12. **Advanced Topics and Real-World Practice**: Follow the Python-to-AI
     backend roadmap, then extend applications with local models, embeddings,
@@ -100,8 +101,8 @@ Browse by goal
      <backend/django/application_directory>`.
    * :doc:`Deploy and operate production infrastructure <devops/index>`
      Linux servers, Proxmox virtualization, cloud platforms, Docker, Kubernetes,
-     CI/CD, VAPT, and observability. Nginx guides cover production routing,
-     upstream resilience, TLS, caching, and deployment.
+     :doc:`CI/CD <devops/delivery/cicd>`, VAPT, and observability. Nginx guides
+     cover production routing, upstream resilience, TLS, caching, and deployment.
    * :doc:`Build AI and retrieval workflows <ai/index>`
      A Python-to-AI backend roadmap, language models, agent communication protocols, prompt engineering, Ollama, vector databases, and evaluation.
    * :doc:`Choose an end-to-end practice project <ideas/index>`
@@ -124,6 +125,9 @@ Reference and further reading
   Django Model Design, atomic version checks, and soft-deletion policies.
 - :doc:`REST API Design Patterns <backend/rest_api_design_patterns>`:
   10 essential best practices, versioning, pagination, rate limiting, idempotency keys, HATEOAS, and structured errors.
+- :doc:`CI/CD Fundamentals and Release Engineering <devops/delivery/cicd>`:
+  Jenkins, GitHub Actions, GitLab CI/CD, build artifacts, progressive delivery,
+  database migrations, and recovery.
 - :doc:`Vulnerability Assessment and Penetration Testing <devops/vapt>`:
   scoped security assessment, Django test coverage, reporting, and retesting.
 - :doc:`Linux Interview Notes <devops/linux/interview_questions>`:

@@ -202,6 +202,30 @@ Continue or abort after resolving conflicts:
 Rebase rewrites commit IDs. Do not rebase a shared branch unless the team has
 agreed to rewrite that history.
 
+.. _git-trunk-based-development:
+
+Trunk-Based Development
+~~~~~~~~~~~~~~~~~~~~~~~
+
+Integrate small changes into one shared main branch frequently. Teams can
+commit directly with appropriate controls or use short-lived branches and
+reviewed pull requests; trunk-based development does not require bypassing
+review. Keep required checks fast, repair a broken main branch promptly, and
+use :ref:`architecture-feature-flag` to hide incomplete behavior when needed.
+Long-lived branches defer integration and make conflicts harder to isolate.
+See :doc:`CI/CD pipelines <../devops/delivery/cicd>` for automated gates.
+
+.. _git-monorepos:
+
+Monorepos
+~~~~~~~~~
+
+A monorepo keeps multiple projects or services in one repository. It supports
+shared tooling and coordinated changes but needs clear ownership and
+dependency boundaries. Repository layout does not require every service to
+release together. CI should test affected dependents when shared code changes;
+directory-only filters can miss those relationships.
+
 Temporarily Store Uncommitted Work
 ----------------------------------
 
@@ -406,4 +430,5 @@ References
 - `git restore <https://git-scm.com/docs/git-restore>`__
 - `git revert <https://git-scm.com/docs/git-revert>`__
 - `Pro Git book <https://git-scm.com/book/en/v2>`__
+- `Trunk-based development <https://trunkbaseddevelopment.com/>`__
 - `Learn Git Branching <https://learngitbranching.js.org/>`__

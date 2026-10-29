@@ -88,7 +88,7 @@ intended server. Never place an admin token in a script or commit it to Git.
 Related Topics
 --------------
 
-* :doc:`CI/CD Fundamentals, Jenkins, and GitHub Actions <cicd>`
+* :doc:`CI/CD Fundamentals and Release Engineering <cicd>`
 * :doc:`Git <../../git/index>`
 * :doc:`Deploying Applications to Kubernetes <../kubernetes/applications>`
 * :doc:`Observability <../observability>`

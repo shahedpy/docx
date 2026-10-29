@@ -20,19 +20,10 @@ release discipline.
 CI/CD
 -----
 
-CI/CD automates testing and deployment.
-
-Continuous integration runs checks when code changes so problems are caught
-early. Continuous delivery or deployment prepares releases so code can move to
-production reliably and repeatedly.
-
-Common pipeline steps:
-
-- Install dependencies.
-- Run formatters, linters, and tests.
-- Build application artifacts.
-- Scan for security issues.
-- Deploy to staging or production.
+CI/CD connects automated source checks with repeatable release preparation
+and deployment. See :doc:`CI/CD Fundamentals and Release Engineering
+<delivery/cicd>` for the distinctions between integration, delivery, and
+deployment, plus pipeline examples and rollout practices.
 
 Docker
 ------
@@ -77,10 +68,16 @@ team expects it. For rebase workflows, conflict resolution, and recovery, see
 Semantic Versioning
 -------------------
 
-Semantic versioning uses ``MAJOR.MINOR.PATCH`` to communicate changes.
+Semantic versioning uses ``MAJOR.MINOR.PATCH`` to communicate compatibility
+changes to a declared public API. For a stable API from version ``1.0.0``:
 
 - Increase ``MAJOR`` for breaking changes.
 - Increase ``MINOR`` for backward-compatible features.
 - Increase ``PATCH`` for backward-compatible bug fixes.
 
 For example, ``2.4.1`` means major version 2, minor version 4, patch version 1.
+Version ``0.y.z`` indicates initial development, where the public API should
+not be assumed stable. Pre-release labels such as ``2.5.0-rc.1`` identify
+candidates, and build metadata such as ``2.5.0+build.42`` does not affect
+version precedence. See the `Semantic Versioning specification
+<https://semver.org/>`__ and the :doc:`CI/CD artifact guidance <delivery/cicd>`.

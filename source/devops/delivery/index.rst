@@ -7,7 +7,7 @@ target environment without a separate human release decision. GitOps applies
 the same reviewable change model to infrastructure or application state that
 a controller reconciles from Git.
 
-Use :doc:`CI/CD Fundamentals, Jenkins, and GitHub Actions <cicd>` to build and
+Use :doc:`CI/CD Fundamentals and Release Engineering <cicd>` to build and
 verify an application. Use :doc:`Argo CD and GitOps <gitops>` when a cluster
 should continuously reconcile its declared configuration from a repository.
 These systems can work together: CI builds and publishes an immutable image,

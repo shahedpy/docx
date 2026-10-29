@@ -78,6 +78,8 @@ The ClusterIP Service is reachable from other workloads in the cluster. Use
 an ingress or Gateway API implementation, or a provider-supported load
 balancer, to expose a service outside the cluster.
 
+.. _kubernetes-deployment-recovery:
+
 Update and Recover a Deployment
 -------------------------------
 
@@ -94,10 +96,21 @@ If the new ReplicaSet fails health checks, inspect its events and logs. A
 rollback restores a previous Deployment revision when that revision remains
 available:
 
+.. warning::
+
+   Undo changes the running Deployment's Pod template and may interrupt
+   service. Verify the cluster context, namespace, and desired revision in
+   the rollout history first. It does not restore database contents or
+   reverse external configuration changes.
+
 .. code-block:: bash
 
    kubectl rollout undo deployment/web
    kubectl rollout status deployment/web
+
+Check application health and key user journeys after the rollout completes.
+Kubernetes reports stalled rollouts but does not automatically roll back a
+Deployment; automation must explicitly implement that policy.
 
 Keep the source manifest or Helm/Kustomize configuration as the main record
 of desired state. A command-line change made only to a live object may be
