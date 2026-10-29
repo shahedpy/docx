@@ -91,6 +91,30 @@
         --diagram-shadow-opacity: .04;
         --diagram-arrow-muted: #64748B;
       }
+      .flow-stream {
+        stroke-dasharray: 6 6;
+        animation: flowDash 2s linear infinite;
+      }
+      .flow-stream-feedback {
+        stroke-dasharray: 6 6;
+        animation: flowDash 3.2s linear infinite;
+      }
+      @keyframes flowDash {
+        to {
+          stroke-dashoffset: -24;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream,
+        .flow-stream-feedback {
+          animation: none !important;
+        }
+        animate,
+        animateMotion {
+          dur: 0s !important;
+          repeatCount: 0 !important;
+        }
+      }
     </style>
     <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/></filter>
     <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #2563EB)"/></marker>
@@ -125,13 +149,32 @@
   <text x="1032" y="241" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="90" data-safe-height="28"><tspan x="1032" dy="0">DOCX</tspan></text>
   <text x="982" y="294" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="136" data-safe-height="173"><tspan x="982" dy="0">Search</tspan><tspan x="982" dy="27">and reuse</tspan></text>
   <!-- Captured notes consolidate into a canonical page -->
-  <path d="M300 335H365" fill="none" stroke="var(--diagram-accent, #2563EB)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M300 335H365" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M300 335H365" fill="none" stroke="var(--diagram-accent, #2563EB)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
+  <circle r="4" fill="var(--diagram-accent, #2563EB)">
+    <animateMotion path="M300 335H365" dur="1.8s" repeatCount="indefinite"/>
+  </circle>
+
   <!-- Verified RST pages feed the Sphinx build -->
-  <path d="M610 335H680" fill="none" stroke="var(--diagram-accent, #2563EB)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M610 335H680" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M610 335H680" fill="none" stroke="var(--diagram-accent, #2563EB)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
+  <circle r="4" fill="var(--diagram-accent, #2563EB)">
+    <animateMotion path="M610 335H680" dur="1.8s" begin="0.45s" repeatCount="indefinite"/>
+  </circle>
+
   <!-- Build produces searchable documentation -->
-  <path d="M890 335H960" fill="none" stroke="var(--diagram-accent, #2563EB)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M890 335H960" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M890 335H960" fill="none" stroke="var(--diagram-accent, #2563EB)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
+  <circle r="4" fill="var(--diagram-accent, #2563EB)">
+    <animateMotion path="M890 335H960" dur="1.8s" begin="0.9s" repeatCount="indefinite"/>
+  </circle>
+
   <!-- Using documentation reveals gaps for the next edit -->
-  <path d="M1050 455V553Q1050 565 1038 565H192Q180 565 180 553V455" fill="none" stroke="var(--diagram-accent, #2563EB)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)" stroke-dasharray="8 7"/>
+  <path d="M1050 455V553Q1050 565 1038 565H192Q180 565 180 553V455" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M1050 455V553Q1050 565 1038 565H192Q180 565 180 553V455" fill="none" stroke="var(--diagram-accent, #2563EB)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream-feedback" marker-end="url(#arrow)"/>
+  <circle r="4" fill="var(--diagram-accent, #2563EB)">
+    <animateMotion path="M1050 455V553Q1050 565 1038 565H192Q180 565 180 553V455" dur="3.2s" begin="1.35s" repeatCount="indefinite"/>
+  </circle>
   <text x="610" y="548" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-accent, #2563EB)" text-anchor="middle" data-safe-width="700" data-safe-height="23"><tspan x="610" dy="0">Reuse reveals the next gap</tspan></text>
   <path d="M60 630H1140" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1" stroke-linejoin="round"/>
   <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Verify commands, references, warnings, and rendered graphics before publishing.</tspan></text>
