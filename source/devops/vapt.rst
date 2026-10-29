@@ -238,7 +238,7 @@ Test Django applications across these boundaries:
 * **Dependencies and infrastructure:** review third-party Django and Python
   packages for known vulnerabilities. Check Nginx or another reverse proxy,
   static and media handling, exposed ports, administrative access, and server
-  or network boundaries. See :doc:`Nginx <nginx>` and
+  or network boundaries. See :doc:`Nginx <nginx/index>` and
   :doc:`DevSecOps supply-chain checks <security>`.
 
 Turn confirmed authorization and workflow defects into regression tests with

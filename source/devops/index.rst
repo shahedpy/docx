@@ -133,7 +133,9 @@ through every stage; it is not a final pipeline gate.
    :doc:`Bash Scripting <linux/bash_scripting>`.
 2. Learn Linux users, filesystems, processes, services, and storage, then
    study :doc:`networking <../networking/index>` before managing remote
-   systems. Explore hypervisors and private cloud infrastructure in
+   systems. Learn :doc:`Nginx <nginx/index>` web serving and reverse
+   proxying before deploying web services. Explore hypervisors and private cloud
+   infrastructure in
    :doc:`Virtualization and Proxmox VE <virtualization/index>`.
 3. Use :doc:`Git <../git/index>` and :doc:`GitHub Collaboration <../git/github>` for
    reviewed, traceable changes.
@@ -178,7 +180,13 @@ operational problem.
    :maxdepth: 1
    :caption: Web Servers and Reverse Proxies
 
-   nginx
+   nginx/index
+   nginx/upstream_resilience
+   nginx/routing_and_static_content
+   nginx/tls_and_access_control
+   nginx/capacity_and_observability
+   nginx/caching
+   nginx/deployment
    troubleshoot_nginx_public_ip_firewall
 
 .. toctree::

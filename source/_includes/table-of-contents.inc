@@ -98,7 +98,9 @@ Browse by goal
      For Django layout choices, see :doc:`application organization
      <backend/django/application_directory>`.
    * :doc:`Deploy and operate production infrastructure <devops/index>`
-     Linux servers, Proxmox virtualization, Nginx, cloud platforms, Docker, Kubernetes, CI/CD, VAPT, and observability.
+     Linux servers, Proxmox virtualization, cloud platforms, Docker, Kubernetes,
+     CI/CD, VAPT, and observability. Nginx guides cover production routing,
+     upstream resilience, TLS, caching, and deployment.
    * :doc:`Build AI and retrieval workflows <ai/index>`
      A Python-to-AI backend roadmap, language models, agent communication protocols, prompt engineering, Ollama, vector databases, and evaluation.
    * :doc:`Choose an end-to-end practice project <ideas/index>`
