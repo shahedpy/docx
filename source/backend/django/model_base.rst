@@ -352,8 +352,8 @@ also writes related rows or an outbox event, wrap **all** those writes in
 See `Django transactions
 <https://docs.djangoproject.com/en/5.2/topics/db/transactions/>`__.
 
-Mermaid: two systems editing the same revision
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Two systems editing the same revision
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 On narrow screens, scroll the diagram sideways or use **Read diagram text**.
 
@@ -369,13 +369,6 @@ On narrow screens, scroll the diagram sideways or use **Read diagram text**.
 
       Both systems write through one authoritative Django service and database.
       A stale writer reloads and merges before retrying.
-
-The figure is rendered from this Mermaid source. Expand the generated
-**Read diagram text** view above for labels at normal reading size.
-
-.. literalinclude:: assets/base-model-optimistic-locking.mmd
-   :language: text
-   :caption: Mermaid sequence diagram
 
 The returned revision is the revision committed by this operation, rather than
 a later value fetched in a separate query. Existing Python instances remain
