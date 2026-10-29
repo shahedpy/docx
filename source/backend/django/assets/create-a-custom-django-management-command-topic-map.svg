@@ -91,6 +91,25 @@
         --diagram-shadow-opacity: .04;
         --diagram-arrow-muted: #64748B;
       }
+      .flow-stream {
+        stroke-dasharray: 6 6;
+        animation: flowDash 2.4s linear infinite;
+      }
+      @keyframes flowDash {
+        to {
+          stroke-dashoffset: -24;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream {
+          animation: none !important;
+        }
+        animate,
+        animateMotion {
+          dur: 0s !important;
+          repeatCount: 0 !important;
+        }
+      }
     </style>
     <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/></filter>
     <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #087F5B)"/></marker>
@@ -109,16 +128,27 @@
   <text x="682" y="221" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="17" font-weight="700" fill="var(--diagram-code-header-text, #CBD5E1)" text-anchor="start" data-safe-width="436" data-safe-height="22"><tspan x="682" dy="0">INVOKE</tspan></text>
   <text x="684" y="273" font-family="Menlo,monospace" font-size="20" font-weight="400" fill="var(--diagram-code-text, #D9FBEF)" text-anchor="start" data-safe-width="432" data-safe-height="71"><tspan x="684" dy="0">python manage.py COMMAND_NAME</tspan></text>
   <!-- manage.py loads and executes the discovered command -->
-  <path d="M900 335V445" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <rect x="660" y="445" width="480" height="150" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
+  <path d="M900 335V445" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M900 335V445" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
+  <circle r="4" fill="var(--diagram-accent, #087F5B)">
+    <animateMotion path="M900 335V445" dur="2.4s" begin="1.2s" repeatCount="indefinite"/>
+  </circle>
+
+  <rect x="660" y="445" width="480" height="150" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1.5" filter="url(#shadow)"/>
   <circle cx="704" cy="489" r="22" fill="var(--diagram-accent, #087F5B)" stroke="none" stroke-width="2"/>
   <g transform="translate(704 489)" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M-14 0H14M0-14V14M-10-10l20 20M-10 10l20-20M0-6a6 6 0 1 0 .1 0"/></g>
   <text x="738" y="488" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="378" data-safe-height="120"><tspan x="738" dy="0">handle()</tspan></text>
   <text x="684" y="539" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="432" data-safe-height="63"><tspan x="684" dy="0">Arguments → task logic → output</tspan></text>
+
   <!-- Command module provides handle implementation -->
-  <path d="M570 330H598Q610 330 610 342V498Q610 510 622 510H660" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M570 330H598Q610 330 610 342V498Q610 510 622 510H660" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M570 330H598Q610 330 610 342V498Q610 510 622 510H660" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
+  <circle r="4" fill="var(--diagram-accent, #087F5B)">
+    <animateMotion path="M570 330H598Q610 330 610 342V498Q610 510 622 510H660" dur="2.4s" begin="0.0s" repeatCount="indefinite"/>
+  </circle>
+
   <text x="60" y="510" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="510" data-safe-height="30"><tspan x="60" dy="0">Discovery check:</tspan></text>
   <text x="60" y="557" font-family="Menlo,monospace" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="525" data-safe-height="26"><tspan x="60" dy="0">python manage.py help COMMAND_NAME</tspan></text>
-  <path d="M60 630H1140" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M60 630H1140" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1" stroke-linejoin="round"/>
   <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Command output reports progress; verify the resulting application state as well.</tspan></text>
 </svg>

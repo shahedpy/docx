@@ -91,6 +91,25 @@
         --diagram-shadow-opacity: .04;
         --diagram-arrow-muted: #64748B;
       }
+      .flow-stream {
+        stroke-dasharray: 6 6;
+        animation: flowDash 2.4s linear infinite;
+      }
+      @keyframes flowDash {
+        to {
+          stroke-dashoffset: -24;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream {
+          animation: none !important;
+        }
+        animate,
+        animateMotion {
+          dur: 0s !important;
+          repeatCount: 0 !important;
+        }
+      }
     </style>
     <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/></filter>
     <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #087F5B)"/></marker>
@@ -109,9 +128,22 @@
   <text x="1017.5" y="311" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="middle" data-safe-width="205" data-safe-height="30"><tspan x="1017.5" dy="0">Admin audit table</tspan></text>
   <text x="1017.5" y="347" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="middle" data-safe-width="205" data-safe-height="168"><tspan x="1017.5" dy="0">django_admin_log</tspan></text>
   <!-- Reviewed deletion removes LogEntry rows -->
-  <path d="M790 395H895" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <rect x="895" y="535" width="245" height="80" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
-  <text x="919" y="583.0" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="197" data-safe-height="50"><tspan x="919" dy="0">Verify count</tspan></text>
-  <path d="M60 630H1140" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M790 395H895" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M790 395H895" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
+  <circle r="4" fill="var(--diagram-accent, #087F5B)">
+    <animateMotion path="M790 395H895" dur="2.4s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Verification confirms 0 audit rows remain -->
+  <path d="M1017.5 486V535" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M1017.5 486V535" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
+  <circle r="4" fill="var(--diagram-accent, #087F5B)">
+    <animateMotion path="M1017.5 486V535" dur="2.4s" begin="1.2s" repeatCount="indefinite"/>
+  </circle>
+
+  <rect x="895" y="535" width="245" height="80" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="919" y="570" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="197" data-safe-height="25"><tspan x="919" dy="0">Verify count</tspan></text>
+  <text x="919" y="596" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="15" font-weight="500" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="197" data-safe-height="20"><tspan x="919" dy="0">Confirm 0 remaining</tspan></text>
+  <path d="M60 630H1140" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1" stroke-linejoin="round"/>
   <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Destructive: verify the environment and retain a backup or export before deleting audit history.</tspan></text>
 </svg>

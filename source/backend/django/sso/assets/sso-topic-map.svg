@@ -24,6 +24,30 @@
         --diagram-shadow-opacity: .04;
         --diagram-arrow-muted: #64748B;
       }
+      .flow-stream {
+        stroke-dasharray: 6 6;
+        animation: flowDash 3.6s linear infinite;
+      }
+      .flow-stream-muted {
+        stroke-dasharray: 6 6;
+        animation: flowDash 3.6s linear infinite;
+      }
+      @keyframes flowDash {
+        to {
+          stroke-dashoffset: -24;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream,
+        .flow-stream-muted {
+          animation: none !important;
+        }
+        animate,
+        animateMotion {
+          dur: 0s !important;
+          repeatCount: 0 !important;
+        }
+      }
       @media (prefers-color-scheme: dark) {
         :root {
           --diagram-bg: #0F172A;
@@ -135,17 +159,46 @@
   <text x="847" y="359" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="271" data-safe-height="30"><tspan x="847" dy="0">Identity provider</tspan></text>
   <text x="847" y="397" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="271" data-safe-height="153"><tspan x="847" dy="0">Authenticate once</tspan><tspan x="847" dy="26">Return verifiable identity</tspan></text>
   <!-- Browser visits application A -->
-  <path d="M295 300H420" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <!-- Browser visits application B -->
-  <path d="M295 460H348Q360 460 360 472V513Q360 525 372 525H420" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M295 300H420" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M295 300H420" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
+  <circle r="4" fill="var(--diagram-accent, #087F5B)">
+    <animateMotion path="M295 300H420" dur="3.6s" begin="0.0s" repeatCount="indefinite"/>
+  </circle>
+
   <!-- Application A starts browser-mediated SSO login -->
-  <path d="M695 265H743Q755 265 755 277V323Q755 335 767 335H825" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <!-- Application B starts browser-mediated SSO login -->
-  <path d="M695 490H743Q755 490 755 478V467Q755 455 767 455H825" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M695 265H743Q755 265 755 277V323Q755 335 767 335H825" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M695 265H743Q755 265 755 277V323Q755 335 767 335H825" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
+  <circle r="4" fill="var(--diagram-accent, #087F5B)">
+    <animateMotion path="M695 265H743Q755 265 755 277V323Q755 335 767 335H825" dur="3.6s" begin="0.6s" repeatCount="indefinite"/>
+  </circle>
+
   <!-- Browser-mediated identity response returns to app A -->
-  <path d="M825 385H790V405H560V385" fill="none" stroke="var(--diagram-arrow-muted, #64748B)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow-muted)"/>
+  <path d="M825 385H800Q790 385 790 395V400Q790 410 780 410H570Q560 410 560 400V385" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M825 385H800Q790 385 790 395V400Q790 410 780 410H570Q560 410 560 400V385" fill="none" stroke="var(--diagram-arrow-muted, #64748B)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream-muted" marker-end="url(#arrow-muted)"/>
+  <circle r="4" fill="var(--diagram-arrow-muted, #64748B)">
+    <animateMotion path="M825 385H800Q790 385 790 395V400Q790 410 780 410H570Q560 410 560 400V385" dur="3.6s" begin="1.2s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Browser visits application B -->
+  <path d="M295 460H348Q360 460 360 472V513Q360 525 372 525H420" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M295 460H348Q360 460 360 472V513Q360 525 372 525H420" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
+  <circle r="4" fill="var(--diagram-accent, #087F5B)">
+    <animateMotion path="M295 460H348Q360 460 360 472V513Q360 525 372 525H420" dur="3.6s" begin="1.8s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Application B starts browser-mediated SSO login -->
+  <path d="M695 490H743Q755 490 755 478V467Q755 455 767 455H825" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M695 490H743Q755 490 755 478V467Q755 455 767 455H825" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
+  <circle r="4" fill="var(--diagram-accent, #087F5B)">
+    <animateMotion path="M695 490H743Q755 490 755 478V467Q755 455 767 455H825" dur="3.6s" begin="2.4s" repeatCount="indefinite"/>
+  </circle>
+
   <!-- Browser-mediated identity response returns to app B -->
-  <path d="M825 505H795V585H695" fill="none" stroke="var(--diagram-arrow-muted, #64748B)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow-muted)"/>
+  <path d="M825 505H805Q795 505 795 515V575Q795 585 785 585H695" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M825 505H805Q795 505 795 515V575Q795 585 785 585H695" fill="none" stroke="var(--diagram-arrow-muted, #64748B)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream-muted" marker-end="url(#arrow-muted)"/>
+  <circle r="4" fill="var(--diagram-arrow-muted, #64748B)">
+    <animateMotion path="M825 505H805Q795 505 795 515V575Q795 585 785 585H695" dur="3.6s" begin="3.0s" repeatCount="indefinite"/>
+  </circle>
   <text x="60" y="600" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="290" data-safe-height="52"><tspan x="60" dy="0">Redirect / return</tspan><tspan x="60" dy="26">through the browser</tspan></text>
   <path d="M60 630H1140" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1" stroke-linejoin="round"/>
   <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Apps validate the provider response, then maintain their own session and authorization policy.</tspan></text>

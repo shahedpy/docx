@@ -91,6 +91,25 @@
         --diagram-shadow-opacity: .04;
         --diagram-arrow-muted: #64748B;
       }
+      .flow-stream {
+        stroke-dasharray: 6 6;
+        animation: flowDash 2.2s linear infinite;
+      }
+      @keyframes flowDash {
+        to {
+          stroke-dashoffset: -24;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream {
+          animation: none !important;
+        }
+        animate,
+        animateMotion {
+          dur: 0s !important;
+          repeatCount: 0 !important;
+        }
+      }
     </style>
     <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/></filter>
     <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #0F6CBD)"/></marker>
@@ -116,9 +135,18 @@
   <text x="522" y="461" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="600" data-safe-height="28"><tspan x="522" dy="0">VERIFY THE RESPONSE</tspan></text>
   <text x="472" y="514" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="646" data-safe-height="98"><tspan x="472" dy="0">Status, headers, data shape, and structured errors</tspan></text>
   <!-- Documentation defines the request -->
-  <path d="M380 280H450" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M380 280H450" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M380 280H450" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
+  <circle r="4" fill="var(--diagram-accent, #0F6CBD)">
+    <animateMotion path="M380 280H450" dur="1.8s" repeatCount="indefinite"/>
+  </circle>
+
   <!-- Request is exercised and its response checked -->
-  <path d="M795 365V435" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M795 365V435" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M795 365V435" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
+  <circle r="4" fill="var(--diagram-accent, #0F6CBD)">
+    <animateMotion path="M795 365V435" dur="1.8s" begin="0.5s" repeatCount="indefinite"/>
+  </circle>
   <text x="945" y="405" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" text-anchor="middle" data-safe-width="230" data-safe-height="23"><tspan x="945" dy="0">Try a small call</tspan></text>
   <path d="M60 630H1140" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1" stroke-linejoin="round"/>
   <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Inspect continuation and retry rules before automating more than one request.</tspan></text>

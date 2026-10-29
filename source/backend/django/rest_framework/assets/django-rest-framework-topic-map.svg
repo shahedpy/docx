@@ -24,6 +24,25 @@
         --diagram-shadow-opacity: .04;
         --diagram-arrow-muted: #64748B;
       }
+      .flow-stream {
+        stroke-dasharray: 6 6;
+        animation: flowDash 2.4s linear infinite;
+      }
+      @keyframes flowDash {
+        to {
+          stroke-dashoffset: -24;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream {
+          animation: none !important;
+        }
+        animate,
+        animateMotion {
+          dur: 0s !important;
+          repeatCount: 0 !important;
+        }
+      }
       @media (prefers-color-scheme: dark) {
         :root {
           --diagram-bg: #0F172A;
@@ -117,9 +136,17 @@
   <text x="972.5" y="317" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="middle" data-safe-width="295" data-safe-height="30"><tspan x="972.5" dy="0">Save service</tspan></text>
   <text x="972.5" y="353" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="middle" data-safe-width="295" data-safe-height="98"><tspan x="972.5" dy="0">Lock + recheck + atomic save</tspan></text>
   <!-- Request data is parsed and validated -->
-  <path d="M295 315H380" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M295 315H380" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M295 315H380" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
+  <circle r="4" fill="var(--diagram-accent, #087F5B)">
+    <animateMotion path="M295 315H380" dur="2.4s" begin="0.0s" repeatCount="indefinite"/>
+  </circle>
   <!-- Valid data enters the transactional save service -->
-  <path d="M680 315H805" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M680 315H805" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M680 315H805" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
+  <circle r="4" fill="var(--diagram-accent, #087F5B)">
+    <animateMotion path="M680 315H805" dur="2.4s" begin="0.8s" repeatCount="indefinite"/>
+  </circle>
   <text x="741" y="288" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-accent, #087F5B)" text-anchor="middle" data-safe-width="100" data-safe-height="23"><tspan x="741" dy="0">Valid</tspan></text>
   <rect x="60" y="505" width="400" height="110" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
   <path d="M 76 506 H 444 A 15 15 0 0 1 459 521 V 544 H 61 V 521 A 15 15 0 0 1 76 506 Z" fill="var(--diagram-surface-strong, #ECFDF5)" stroke="none" stroke-width="1.5"/>
@@ -136,10 +163,18 @@
   <text x="812" y="531" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="310" data-safe-height="28"><tspan x="812" dy="0">API RESPONSE</tspan></text>
   <text x="762" y="584" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="356" data-safe-height="43"><tspan x="762" dy="0">Serialize saved data</tspan></text>
   <!-- Invalid serializer data returns structured errors -->
-  <path d="M530 415V443Q530 455 518 455H272Q260 455 260 467V505" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <text x="390" y="479" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-accent, #087F5B)" text-anchor="middle" data-safe-width="130" data-safe-height="23"><tspan x="390" dy="0">Invalid</tspan></text>
+  <path d="M530 415V443Q530 455 518 455H272Q260 455 260 467V505" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M530 415V443Q530 455 518 455H272Q260 455 260 467V505" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
+  <circle r="4" fill="var(--diagram-accent, #087F5B)">
+    <animateMotion path="M530 415V443Q530 455 518 455H272Q260 455 260 467V505" dur="2.4s" begin="1.2s" repeatCount="indefinite"/>
+  </circle>
+  <text x="395" y="479" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-accent, #087F5B)" text-anchor="middle" data-safe-width="130" data-safe-height="23"><tspan x="395" dy="0">Invalid</tspan></text>
   <!-- Saved data is serialized in the response -->
-  <path d="M973 415V505" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M973 415V505" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M973 415V505" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
+  <circle r="4" fill="var(--diagram-accent, #087F5B)">
+    <animateMotion path="M973 415V505" dur="2.4s" begin="1.6s" repeatCount="indefinite"/>
+  </circle>
   <path d="M60 630H1140" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1" stroke-linejoin="round"/>
   <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Concurrent aggregate rules need a shared locking protocol and a recheck inside the save transaction.</tspan></text>
 </svg>

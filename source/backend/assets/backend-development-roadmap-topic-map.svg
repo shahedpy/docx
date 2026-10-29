@@ -91,6 +91,25 @@
         --diagram-shadow-opacity: .04;
         --diagram-arrow-muted: #64748B;
       }
+      .flow-stream {
+        stroke-dasharray: 6 6;
+        animation: flowDash 2.4s linear infinite;
+      }
+      @keyframes flowDash {
+        to {
+          stroke-dashoffset: -24;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream {
+          animation: none !important;
+        }
+        animate,
+        animateMotion {
+          dur: 0s !important;
+          repeatCount: 0 !important;
+        }
+      }
     </style>
     <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/></filter>
     <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #0F6CBD)"/></marker>
@@ -100,7 +119,7 @@
   <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">BACKEND / BACKEND REQUEST PATH</tspan></text>
   <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">Backend Request Path</tspan></text>
   <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">Follow the request across API, domain, and dependency boundaries.</tspan></text>
-  <rect x="60" y="235" width="230" height="230" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="60" y="235" width="230" height="230" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1.5" filter="url(#shadow)"/>
   <path d="M 76 236 H 274 A 15 15 0 0 1 289 251 V 274 H 61 V 251 A 15 15 0 0 1 76 236 Z" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="none" stroke-width="1.5"/>
   <circle cx="78" cy="254" r="4" fill="var(--diagram-accent, #0F6CBD)" stroke="none" stroke-width="2"/>
   <circle cx="93" cy="254" r="4" fill="var(--diagram-accent, #0F6CBD)" stroke="none" stroke-width="2"/>
@@ -109,10 +128,10 @@
   <text x="82" y="314" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="186" data-safe-height="163"><tspan x="82" dy="0">HTTP request</tspan></text>
   <rect x="365" y="195" width="485" height="370" rx="24" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="1.5"/>
   <text x="390" y="232" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" text-anchor="start" data-safe-width="430" data-safe-height="26"><tspan x="390" dy="0">APPLICATION</tspan></text>
-  <rect x="395" y="267" width="180" height="205" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="395" y="267" width="180" height="205" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1.5" filter="url(#shadow)"/>
   <text x="419" y="310" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="132" data-safe-height="175"><tspan x="419" dy="0">API layer</tspan></text>
   <text x="419" y="350" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="132" data-safe-height="129"><tspan x="419" dy="0">Route,</tspan><tspan x="419" dy="27">authenticate,</tspan><tspan x="419" dy="27">validate</tspan></text>
-  <rect x="640" y="267" width="180" height="205" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="640" y="267" width="180" height="205" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1.5" filter="url(#shadow)"/>
   <text x="664" y="310" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="132" data-safe-height="175"><tspan x="664" dy="0">Domain</tspan><tspan x="664" dy="30">logic</tspan></text>
   <text x="664" y="380" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="132" data-safe-height="99"><tspan x="664" dy="0">Apply</tspan><tspan x="664" dy="27">business</tspan><tspan x="664" dy="27">rules</tspan></text>
   <path d="M930 261v178c0 35 210 35 210 0V261Z" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="2" filter="url(#shadow)"/>
@@ -120,14 +139,34 @@
   <text x="1035.0" y="337" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="middle" data-safe-width="170" data-safe-height="30"><tspan x="1035.0" dy="0">Dependencies</tspan></text>
   <text x="1035.0" y="373" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="middle" data-safe-width="170" data-safe-height="128"><tspan x="1035.0" dy="0">DB, cache, queue,</tspan><tspan x="1035.0" dy="26">APIs</tspan></text>
   <!-- Client request enters API layer -->
-  <path d="M290 345H395" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M290 345H395" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M290 345H395" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
+  <circle r="4" fill="var(--diagram-accent, #0F6CBD)">
+    <animateMotion path="M290 345H395" dur="3.2s" begin="0.0s" repeatCount="indefinite"/>
+  </circle>
+
   <!-- Validated request reaches domain logic -->
-  <path d="M575 345H640" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M575 345H640" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M575 345H640" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
+  <circle r="4" fill="var(--diagram-accent, #0F6CBD)">
+    <animateMotion path="M575 345H640" dur="3.2s" begin="0.6s" repeatCount="indefinite"/>
+  </circle>
+
   <!-- Domain logic accesses dependencies -->
-  <path d="M820 345H930" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M820 345H930" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M820 345H930" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
+  <circle r="4" fill="var(--diagram-accent, #0F6CBD)">
+    <animateMotion path="M820 345H930" dur="3.2s" begin="1.2s" repeatCount="indefinite"/>
+  </circle>
+
   <!-- Dependency result returns through domain and API layers to client -->
-  <path d="M1035 465V588Q1035 600 1023 600H187Q175 600 175 588V465" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M1035 465V588Q1035 600 1023 600H187Q175 600 175 588V465" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M1035 465V588Q1035 600 1023 600H187Q175 600 175 588V465" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
+  <circle r="4" fill="var(--diagram-accent, #0F6CBD)">
+    <animateMotion path="M1035 465V588Q1035 600 1023 600H187Q175 600 175 588V465" dur="3.2s" begin="1.8s" repeatCount="indefinite"/>
+  </circle>
+
   <text x="610" y="580" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" text-anchor="middle" data-safe-width="730" data-safe-height="23"><tspan x="610" dy="0">Response: status + serialized data</tspan></text>
-  <path d="M60 630H1140" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M60 630H1140" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1" stroke-linejoin="round"/>
   <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Each boundary needs defined errors, access checks, and observable behavior.</tspan></text>
 </svg>

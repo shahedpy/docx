@@ -24,6 +24,25 @@
         --diagram-shadow-opacity: .04;
         --diagram-arrow-muted: #64748B;
       }
+      .flow-stream {
+        stroke-dasharray: 6 6;
+        animation: flowDash 2.4s linear infinite;
+      }
+      @keyframes flowDash {
+        to {
+          stroke-dashoffset: -24;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream {
+          animation: none !important;
+        }
+        animate,
+        animateMotion {
+          dur: 0s !important;
+          repeatCount: 0 !important;
+        }
+      }
       @media (prefers-color-scheme: dark) {
         :root {
           --diagram-bg: #0F172A;
@@ -164,7 +183,11 @@
   </g>
 
   <!-- Connector 1 -> 2 -->
-  <path d="M 330 385 H 370" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="3" stroke-linecap="butt" marker-end="url(#arrow)"/>
+  <path d="M 330 385 H 370" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="3" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M 330 385 H 370" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="3" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
+  <circle r="4" fill="var(--diagram-accent, #087F5B)">
+    <animateMotion path="M 330 385 H 370" dur="2.4s" begin="0.0s" repeatCount="indefinite"/>
+  </circle>
 
   <!-- Card 2: Spectacular AutoSchema Engine (x=370, y=210, w=260, h=350) -->
   <g>
@@ -212,7 +235,11 @@
   </g>
 
   <!-- Connector 2 -> 3 -->
-  <path d="M 630 385 H 670" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="3" stroke-linecap="butt" marker-end="url(#arrow)"/>
+  <path d="M 630 385 H 670" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="3" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M 630 385 H 670" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="3" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
+  <circle r="4" fill="var(--diagram-accent, #087F5B)">
+    <animateMotion path="M 630 385 H 670" dur="2.4s" begin="0.8s" repeatCount="indefinite"/>
+  </circle>
 
   <!-- Card 3: OpenAPI 3.0 Contract (x=670, y=230, w=230, h=310) -->
   <g>
@@ -253,10 +280,18 @@
   </g>
 
   <!-- Connector 3 -> 4A (Branch Up) -->
-  <path d="M 900 330 Q 920 330 920 290 Q 920 270 940 270" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="3" stroke-linecap="butt" marker-end="url(#arrow)"/>
+  <path d="M 900 330 Q 920 330 920 290 Q 920 270 940 270" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="3" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M 900 330 Q 920 330 920 290 Q 920 270 940 270" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="3" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
+  <circle r="4" fill="var(--diagram-accent, #087F5B)">
+    <animateMotion path="M 900 330 Q 920 330 920 290 Q 920 270 940 270" dur="2.4s" begin="1.6s" repeatCount="indefinite"/>
+  </circle>
 
   <!-- Connector 3 -> 4B (Branch Down) -->
-  <path d="M 900 440 Q 920 440 920 480 Q 920 500 940 500" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="3" stroke-linecap="butt" marker-end="url(#arrow)"/>
+  <path d="M 900 440 Q 920 440 920 480 Q 920 500 940 500" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="3" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M 900 440 Q 920 440 920 480 Q 920 500 940 500" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="3" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
+  <circle r="4" fill="var(--diagram-accent, #087F5B)">
+    <animateMotion path="M 900 440 Q 920 440 920 480 Q 920 500 940 500" dur="2.4s" begin="1.6s" repeatCount="indefinite"/>
+  </circle>
 
   <!-- Card 4A: Interactive UIs (x=940, y=170, w=200, h=200) -->
   <g>

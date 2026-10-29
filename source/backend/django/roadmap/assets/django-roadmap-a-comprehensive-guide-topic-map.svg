@@ -23,6 +23,26 @@
         --diagram-shadow-color: #0F172A;
         --diagram-shadow-opacity: .04;
         --diagram-arrow-muted: #64748B;
+        --diagram-badge-text: #FFFFFF;
+      }
+      .flow-stream {
+        stroke-dasharray: 6 6;
+        animation: flowDash 2.4s linear infinite;
+      }
+      @keyframes flowDash {
+        to {
+          stroke-dashoffset: -24;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream {
+          animation: none !important;
+        }
+        animate,
+        animateMotion {
+          dur: 0s !important;
+          repeatCount: 0 !important;
+        }
       }
       @media (prefers-color-scheme: dark) {
         :root {
@@ -45,6 +65,7 @@
           --diagram-shadow-color: #000000;
           --diagram-shadow-opacity: .25;
           --diagram-arrow-muted: #94A3B8;
+          --diagram-badge-text: #0F172A;
         }
       }
       :root[data-theme="dark"] svg,
@@ -68,6 +89,7 @@
         --diagram-shadow-color: #000000;
         --diagram-shadow-opacity: .25;
         --diagram-arrow-muted: #94A3B8;
+        --diagram-badge-text: #0F172A;
       }
       :root[data-theme="light"] svg,
       [data-theme="light"] svg {
@@ -90,6 +112,7 @@
         --diagram-shadow-color: #0F172A;
         --diagram-shadow-opacity: .04;
         --diagram-arrow-muted: #64748B;
+        --diagram-badge-text: #FFFFFF;
       }
     </style>
     <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/></filter>
@@ -106,20 +129,42 @@
   <text x="80" y="307" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="190" data-safe-height="282"><tspan x="80" dy="0">Python</tspan><tspan x="80" dy="26">HTML / CSS / JS</tspan><tspan x="80" dy="26">HTTP + REST</tspan><tspan x="80" dy="26">SQL</tspan></text>
   <rect x="375" y="205" width="765" height="380" rx="16" fill="var(--diagram-surface-strong, #ECFDF5)" stroke="var(--diagram-accent, #087F5B)" stroke-width="1.5"/>
   <text x="400" y="250" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="27" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="715" data-safe-height="35"><tspan x="400" dy="0">Build one application</tspan></text>
+  <!-- Vertical roadmap track connecting the stages -->
+  <line x1="416" y1="301" x2="416" y2="526" stroke="var(--diagram-border, #CBD5E1)" stroke-width="3" stroke-linecap="round"/>
+  <line x1="416" y1="301" x2="416" y2="526" stroke="var(--diagram-accent, #087F5B)" stroke-width="3" stroke-linecap="round" class="flow-stream"/>
+  <circle r="4" fill="var(--diagram-accent, #087F5B)">
+    <animateMotion path="M416 301 V526" dur="2.4s" begin="0.8s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Stage 1 -->
   <circle cx="416" cy="301" r="14" fill="var(--diagram-accent, #087F5B)" stroke="none" stroke-width="2"/>
+  <text x="416" y="306" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-badge-text, #FFFFFF)" text-anchor="middle">1</text>
   <text x="451" y="308" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="180" data-safe-height="30"><tspan x="451" dy="0">Setup + MTV</tspan></text>
   <text x="645" y="308" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="465" data-safe-height="27"><tspan x="645" dy="0">Environment, project, reusable apps</tspan></text>
+
+  <!-- Stage 2 -->
   <circle cx="416" cy="376" r="14" fill="var(--diagram-accent, #087F5B)" stroke="none" stroke-width="2"/>
+  <text x="416" y="381" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-badge-text, #FFFFFF)" text-anchor="middle">2</text>
   <text x="451" y="383" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="180" data-safe-height="30"><tspan x="451" dy="0">Data</tspan></text>
   <text x="645" y="383" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="465" data-safe-height="27"><tspan x="645" dy="0">Models, migrations, admin, auth</tspan></text>
+
+  <!-- Stage 3 -->
   <circle cx="416" cy="451" r="14" fill="var(--diagram-accent, #087F5B)" stroke="none" stroke-width="2"/>
+  <text x="416" y="456" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-badge-text, #FFFFFF)" text-anchor="middle">3</text>
   <text x="451" y="458" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="180" data-safe-height="30"><tspan x="451" dy="0">Interfaces</tspan></text>
   <text x="645" y="458" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="465" data-safe-height="27"><tspan x="645" dy="0">URLs, views, templates, forms, APIs</tspan></text>
+
+  <!-- Stage 4 -->
   <circle cx="416" cy="526" r="14" fill="var(--diagram-accent, #087F5B)" stroke="none" stroke-width="2"/>
+  <text x="416" y="531" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-badge-text, #FFFFFF)" text-anchor="middle">4</text>
   <text x="451" y="533" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="180" data-safe-height="30"><tspan x="451" dy="0">Production</tspan></text>
   <text x="645" y="533" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="465" data-safe-height="27"><tspan x="645" dy="0">Tests, security, deploy, cache, jobs</tspan></text>
   <!-- Foundations support incremental Django application work -->
-  <path d="M290 395H375" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M290 395H375" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M290 395H375" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
+  <circle r="4" fill="var(--diagram-accent, #087F5B)">
+    <animateMotion path="M290 395H375" dur="2.4s" begin="0.0s" repeatCount="indefinite"/>
+  </circle>
   <path d="M60 630H1140" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1" stroke-linejoin="round"/>
   <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Learn by delivering small complete features; test both normal behavior and permission boundaries.</tspan></text>
 </svg>

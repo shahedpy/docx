@@ -24,6 +24,25 @@
         --diagram-shadow-opacity: .04;
         --diagram-arrow-muted: #64748B;
       }
+      .flow-stream {
+        stroke-dasharray: 6 6;
+        animation: flowDash 2.4s linear infinite;
+      }
+      @keyframes flowDash {
+        to {
+          stroke-dashoffset: -24;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream {
+          animation: none !important;
+        }
+        animate,
+        animateMotion {
+          dur: 0s !important;
+          repeatCount: 0 !important;
+        }
+      }
       @media (prefers-color-scheme: dark) {
         :root {
           --diagram-bg: #0F172A;
@@ -109,12 +128,20 @@
   <text x="402" y="231" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="17" font-weight="700" fill="var(--diagram-code-header-text, #CBD5E1)" text-anchor="start" data-safe-width="386" data-safe-height="22"><tspan x="402" dy="0">SiteAdminForm</tspan></text>
   <text x="404" y="283" font-family="Menlo,monospace" font-size="20" font-weight="400" fill="var(--diagram-code-text, #D9FBEF)" text-anchor="start" data-safe-width="382" data-safe-height="141"><tspan x="404" dy="0">Meta.model = SiteConfig</tspan><tspan x="404" dy="26">fields = "__all__"</tspan><tspan x="404" dy="26">title.required = False</tspan></text>
   <!-- Model fields feed the ModelForm -->
-  <path d="M305 315H380" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <rect x="60" y="495" width="320" height="110" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
-  <text x="84" y="528" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="272" data-safe-height="80"><tspan x="84" dy="0">SiteAdmin</tspan></text>
-  <text x="84" y="562" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="272" data-safe-height="50"><tspan x="84" dy="0">form = SiteAdminForm</tspan></text>
+  <path d="M305 315H380" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M305 315H380" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
+  <circle r="4" fill="var(--diagram-accent, #087F5B)">
+    <animateMotion path="M305 315H380" dur="2.4s" repeatCount="indefinite"/>
+  </circle>
+  <rect x="380" y="490" width="430" height="115" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="404" y="532" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="382" data-safe-height="80"><tspan x="404" dy="0">SiteAdmin</tspan></text>
+  <text x="404" y="568" font-family="Menlo,monospace" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="382" data-safe-height="50"><tspan x="404" dy="0">form = SiteAdminForm</tspan></text>
   <!-- ModelAdmin selects the custom form -->
-  <path d="M595 415V446Q595 458 583 458H232Q220 458 220 470V495" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M595 415V490" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M595 415V490" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
+  <circle r="4" fill="var(--diagram-accent, #087F5B)">
+    <animateMotion path="M595 415V490" dur="2.4s" begin="0.8s" repeatCount="indefinite"/>
+  </circle>
   <rect x="890" y="205" width="250" height="400" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
   <path d="M 906 206 H 1124 A 15 15 0 0 1 1139 221 V 244 H 891 V 221 A 15 15 0 0 1 906 206 Z" fill="var(--diagram-surface-strong, #ECFDF5)" stroke="none" stroke-width="1.5"/>
   <circle cx="908" cy="224" r="4" fill="var(--diagram-accent, #087F5B)" stroke="none" stroke-width="2"/>
@@ -123,7 +150,11 @@
   <text x="962" y="231" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="160" data-safe-height="28"><tspan x="962" dy="0">ADMIN EDIT</tspan></text>
   <text x="912" y="284" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="206" data-safe-height="333"><tspan x="912" dy="0">Name</tspan><tspan x="912" dy="27">[ Example site ]</tspan><tspan x="912" dy="27"></tspan><tspan x="912" dy="27">Title (optional)</tspan><tspan x="912" dy="27">[ ]</tspan><tspan x="912" dy="27"></tspan><tspan x="912" dy="27">Save validated data</tspan></text>
   <!-- Selected form renders the admin screen -->
-  <path d="M810 315H890" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M810 315H890" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M810 315H890" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
+  <circle r="4" fill="var(--diagram-accent, #087F5B)">
+    <animateMotion path="M810 315H890" dur="2.4s" begin="1.6s" repeatCount="indefinite"/>
+  </circle>
   <path d="M60 630H1140" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1" stroke-linejoin="round"/>
   <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Changing form.required alone does not remove the model’s validation requirement.</tspan></text>
 </svg>

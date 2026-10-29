@@ -9,6 +9,7 @@
         --diagram-bg-end: #ECFDF5;
         --diagram-surface: #FFFFFF;
         --diagram-surface-strong: #ECFDF5;
+        --diagram-container-bg: rgba(0, 150, 136, 0.04);
         --diagram-title: #0F172A;
         --diagram-text: #172033;
         --diagram-text-muted: #526176;
@@ -24,6 +25,25 @@
         --diagram-shadow-opacity: .04;
         --diagram-arrow-muted: #64748B;
       }
+      .flow-stream {
+        stroke-dasharray: 6 6;
+        animation: flowDash 2.4s linear infinite;
+      }
+      @keyframes flowDash {
+        to {
+          stroke-dashoffset: -24;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream {
+          animation: none !important;
+        }
+        animate,
+        animateMotion {
+          dur: 0s !important;
+          repeatCount: 0 !important;
+        }
+      }
       @media (prefers-color-scheme: dark) {
         :root {
           --diagram-bg: #0F172A;
@@ -31,6 +51,7 @@
           --diagram-bg-end: #132d24;
           --diagram-surface: #1E293B;
           --diagram-surface-strong: #193d31;
+          --diagram-container-bg: rgba(45, 212, 191, 0.04);
           --diagram-title: #F0F6FC;
           --diagram-text: #E2E8F0;
           --diagram-text-muted: #94A3B8;
@@ -54,6 +75,7 @@
         --diagram-bg-end: #132d24;
         --diagram-surface: #1E293B;
         --diagram-surface-strong: #193d31;
+        --diagram-container-bg: rgba(45, 212, 191, 0.04);
         --diagram-title: #F0F6FC;
         --diagram-text: #E2E8F0;
         --diagram-text-muted: #94A3B8;
@@ -76,6 +98,7 @@
         --diagram-bg-end: #ECFDF5;
         --diagram-surface: #FFFFFF;
         --diagram-surface-strong: #ECFDF5;
+        --diagram-container-bg: rgba(0, 150, 136, 0.04);
         --diagram-title: #0F172A;
         --diagram-text: #172033;
         --diagram-text-muted: #526176;
@@ -107,7 +130,7 @@
   <circle cx="108" cy="264" r="4" fill="var(--diagram-accent, #009688)" stroke="none" stroke-width="2"/>
   <text x="132" y="271" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="155" data-safe-height="28"><tspan x="132" dy="0">HTTP CLIENT</tspan></text>
   <text x="82" y="324" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="201" data-safe-height="203"><tspan x="82" dy="0">Path + query +</tspan><tspan x="82" dy="27">JSON</tspan><tspan x="82" dy="27"></tspan><tspan x="82" dy="27">Status + result</tspan></text>
-  <rect x="405" y="195" width="735" height="420" rx="24" fill="var(--diagram-surface-strong, #ECFDF5)" stroke="var(--diagram-accent, #009688)" stroke-width="1.5"/>
+  <rect x="405" y="195" width="735" height="420" rx="24" fill="var(--diagram-container-bg, rgba(0, 150, 136, 0.04))" stroke="var(--diagram-accent, #009688)" stroke-width="1.5"/>
   <text x="430" y="235" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="700" fill="var(--diagram-accent, #009688)" text-anchor="start" data-safe-width="685" data-safe-height="26"><tspan x="430" dy="0">VENV + DEPENDENCIES + ENVIRONMENT</tspan></text>
   <rect x="435" y="280" width="235" height="235" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
   <rect x="457" y="300" width="191" height="24" rx="5" fill="var(--diagram-surface-strong, #ECFDF5)" stroke="var(--diagram-accent, #009688)" stroke-width="1.5"/>
@@ -124,14 +147,29 @@
   <text x="823" y="323" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="263" data-safe-height="205"><tspan x="823" dy="0">FastAPI</tspan></text>
   <text x="769" y="374" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="317" data-safe-height="148"><tspan x="769" dy="0">Middleware</tspan><tspan x="769" dy="27">Typed validation</tspan><tspan x="769" dy="27">Route logic</tspan><tspan x="769" dy="27">Serialization</tspan></text>
   <!-- HTTP client connects to the ASGI server -->
-  <path d="M305 365H435" fill="none" stroke="var(--diagram-accent, #009688)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M305 365H435" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M305 365H435" fill="none" stroke="var(--diagram-accent, #009688)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
+  <circle r="4" fill="var(--diagram-accent, #009688)">
+    <animateMotion path="M305 365H435" dur="2.4s" begin="0.0s" repeatCount="indefinite"/>
+  </circle>
+
   <!-- Uvicorn calls the FastAPI application through ASGI -->
-  <path d="M670 365H745" fill="none" stroke="var(--diagram-accent, #009688)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M670 365H745" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M670 365H745" fill="none" stroke="var(--diagram-accent, #009688)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
+  <circle r="4" fill="var(--diagram-accent, #009688)">
+    <animateMotion path="M670 365H745" dur="2.4s" begin="0.8s" repeatCount="indefinite"/>
+  </circle>
+
   <path d="M757 550H1074L1110 586V595H745V562Q745 550 757 550Z" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent, #009688)" stroke-width="2" filter="url(#shadow)"/>
   <path d="M1074 550v36h36" fill="var(--diagram-surface-strong, #ECFDF5)" stroke="var(--diagram-accent, #009688)" stroke-width="2" stroke-linejoin="round"/>
   <text x="765" y="580.5" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="325" data-safe-height="30"><tspan x="765" dy="0">/docs + OpenAPI</tspan></text>
+
   <!-- Application schema powers interactive API documentation -->
-  <path d="M925 515V550" fill="none" stroke="var(--diagram-accent, #009688)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M925 515V550" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M925 515V550" fill="none" stroke="var(--diagram-accent, #009688)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
+  <circle r="4" fill="var(--diagram-accent, #009688)">
+    <animateMotion path="M925 515V550" dur="2.4s" begin="1.6s" repeatCount="indefinite"/>
+  </circle>
   <path d="M60 630H1140" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1" stroke-linejoin="round"/>
   <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Use reload for local iteration; use a managed process and production configuration for deployed services.</tspan></text>
 </svg>
