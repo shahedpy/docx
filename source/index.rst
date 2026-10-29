@@ -47,7 +47,7 @@ and automation.
    frontend/index
 
 .. toctree::
-   :caption: Databases and Data Modeling
+   :caption: Databases and Data Analysis
    :maxdepth: 1
    :hidden:
 

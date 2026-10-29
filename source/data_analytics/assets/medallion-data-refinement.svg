@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" width="1200" height="430" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Progressive data refinement with the medallion pattern</title>
+  <desc id="desc">Bronze preserves raw source data, Silver validates and conforms records, and Gold organizes curated models and measures for analytics. Directional arrows show data moving through the stages.</desc>
+  <defs>
+    <marker id="refine-arrow" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 1.5 L 10 6 L 1 10.5" fill="none" stroke="var(--diagram-accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-title: #0F172A;
+        --diagram-text: #334155;
+        --diagram-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-accent: #1D4ED8;
+        --diagram-bronze: #9A3412;
+        --diagram-bronze-soft: #FFF7ED;
+        --diagram-silver: #475569;
+        --diagram-silver-soft: #F1F5F9;
+        --diagram-gold: #A16207;
+        --diagram-gold-soft: #FEFCE8;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #172033;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-muted: #B6C5D6;
+          --diagram-border: #475569;
+          --diagram-accent: #7DD3FC;
+          --diagram-bronze: #FDBA74;
+          --diagram-bronze-soft: #3B241A;
+          --diagram-silver: #CBD5E1;
+          --diagram-silver-soft: #293449;
+          --diagram-gold: #FDE68A;
+          --diagram-gold-soft: #3A3215;
+        }
+      }
+      .title { font: 750 25px Inter, system-ui, sans-serif; fill: var(--diagram-title); }
+      .subtitle { font: 400 15px Inter, system-ui, sans-serif; fill: var(--diagram-muted); }
+      .stage-title { font: 750 21px Inter, system-ui, sans-serif; }
+      .stage-subtitle { font: 500 15px Inter, system-ui, sans-serif; fill: var(--diagram-text); }
+      .stage-copy { font: 400 14px Inter, system-ui, sans-serif; fill: var(--diagram-muted); }
+      .panel { stroke-width: 1.5; }
+      .flow-line {
+        fill: none;
+        stroke: var(--diagram-accent);
+        stroke-width: 3;
+        stroke-dasharray: 8 9;
+        stroke-linecap: butt;
+        marker-end: url(#refine-arrow);
+        animation: flow-dash 2.8s linear infinite;
+      }
+      @keyframes flow-dash { to { stroke-dashoffset: -34; } }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-line { animation: none !important; }
+        animate, animateMotion { dur: 0s !important; repeatCount: 0 !important; }
+      }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="1198" height="428" rx="18" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  <text x="54" y="48" class="title">Refine data in three stages</text>
+  <text x="54" y="75" class="subtitle">Each stage adds checks and structure while preserving a clear path back to source data.</text>
+
+  <rect x="50" y="112" width="300" height="216" rx="16" class="panel" fill="var(--diagram-bronze-soft)" stroke="var(--diagram-bronze)"/>
+  <rect x="450" y="112" width="300" height="216" rx="16" class="panel" fill="var(--diagram-silver-soft)" stroke="var(--diagram-silver)"/>
+  <rect x="850" y="112" width="300" height="216" rx="16" class="panel" fill="var(--diagram-gold-soft)" stroke="var(--diagram-gold)"/>
+
+  <text x="200" y="151" text-anchor="middle" class="stage-title" fill="var(--diagram-bronze)">Bronze</text>
+  <text x="200" y="177" text-anchor="middle" class="stage-subtitle">Raw source copy</text>
+  <g stroke="var(--diagram-bronze)" stroke-width="2" fill="var(--diagram-surface)">
+    <path d="M118 210 H165 L178 223 V275 H118 Z"/>
+    <path d="M178 223 H165 V210" fill="none"/>
+    <line x1="130" y1="237" x2="164" y2="237"/>
+    <line x1="130" y1="249" x2="164" y2="249"/>
+    <line x1="130" y1="261" x2="155" y2="261"/>
+    <path d="M197 222 H244 L257 235 V287 H197 Z" opacity="0.75"/>
+    <path d="M257 235 H244 V222" fill="none"/>
+    <line x1="209" y1="249" x2="243" y2="249"/>
+    <line x1="209" y1="261" x2="243" y2="261"/>
+    <line x1="209" y1="273" x2="234" y2="273"/>
+  </g>
+  <text x="200" y="306" text-anchor="middle" class="stage-copy">Keep original values and source context</text>
+
+  <text x="600" y="151" text-anchor="middle" class="stage-title" fill="var(--diagram-silver)">Silver</text>
+  <text x="600" y="177" text-anchor="middle" class="stage-subtitle">Validated and conformed</text>
+  <g stroke="var(--diagram-silver)" stroke-width="1.8" fill="var(--diagram-surface)">
+    <rect x="500" y="207" width="200" height="78" rx="5"/>
+    <line x1="500" y1="233" x2="700" y2="233"/>
+    <line x1="500" y1="259" x2="700" y2="259"/>
+    <line x1="554" y1="207" x2="554" y2="285"/>
+    <line x1="626" y1="207" x2="626" y2="285"/>
+  </g>
+  <g fill="var(--diagram-silver)">
+    <circle cx="520" cy="220" r="4"/><circle cx="574" cy="246" r="4"/><circle cx="646" cy="272" r="4"/>
+  </g>
+  <text x="600" y="306" text-anchor="middle" class="stage-copy">Resolve types, duplicates, and keys</text>
+
+  <text x="1000" y="151" text-anchor="middle" class="stage-title" fill="var(--diagram-gold)">Gold</text>
+  <text x="1000" y="177" text-anchor="middle" class="stage-subtitle">Curated for analytics</text>
+  <g fill="var(--diagram-gold)" opacity="0.88">
+    <rect x="914" y="247" width="28" height="34" rx="4"/>
+    <rect x="954" y="226" width="28" height="55" rx="4"/>
+    <rect x="994" y="209" width="28" height="72" rx="4"/>
+  </g>
+  <line x1="904" y1="282" x2="1032" y2="282" stroke="var(--diagram-gold)" stroke-width="2"/>
+  <g fill="none" stroke="var(--diagram-gold)" stroke-width="1.7">
+    <rect x="1042" y="204" width="64" height="22" rx="4"/>
+    <rect x="1042" y="232" width="64" height="22" rx="4"/>
+    <rect x="1042" y="260" width="64" height="22" rx="4"/>
+  </g>
+  <text x="1000" y="306" text-anchor="middle" class="stage-copy">Publish business models and measures</text>
+
+  <!-- Matching arrows show the progression from raw data to curated models. -->
+  <path d="M 350 214 H 450" class="flow-line"/>
+  <path d="M 750 214 H 850" class="flow-line" style="animation-delay: -1.4s"/>
+</svg>

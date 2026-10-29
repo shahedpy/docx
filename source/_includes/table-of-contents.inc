@@ -37,12 +37,13 @@ Recommended learning path
 7. **Frontend and Browser Technologies**: Build accessible, reactive user
    interfaces with semantic HTML, modern CSS, JavaScript, browser APIs, UX
    principles, and frameworks in :doc:`Frontend Development <frontend/index>`.
-8. **Databases and Data Modeling**: Design normalized schemas, manage constraints,
+8. **Databases and Data Analysis**: Design normalized schemas, manage constraints,
    indexes, CTEs, views, stored procedures, and interview query patterns, run transactional queries, and enforce
    ACID guarantees with :doc:`SQL <sql/index>`, administer databases and spatial extensions in
-   :doc:`PostgreSQL Operations <postgres/index>`, and architect end-to-end data
-   pipelines across ingestion, lakehouse storage, dbt transformation, BI, and
-   orchestration with :doc:`The Modern Data Analytics Stack <data_analytics/index>`.
+   :doc:`PostgreSQL Operations <postgres/index>`. Learn data analysis
+   fundamentals, spreadsheet workflows, Python-based preparation and
+   visualization, model evaluation, and end-to-end pipelines in
+   :doc:`Data Analytics <data_analytics/index>`.
 9. **System Analysis and Design**: Deconstruct business requirements, create
    a :doc:`Software Requirements Specification
    <system_analysis_and_design/software_requirements_specification>`, create
@@ -89,8 +90,8 @@ Browse by goal
      HTML, modern CSS, JavaScript, Web APIs, UX principles, React, and Angular.
    * :doc:`Model relational data and manage databases <sql/index>`
      Relational design, normalization, constraints, indexes, CTEs, views, stored procedures, transactions, interview query patterns, PostgreSQL operations, and PostGIS.
-   * :doc:`Architect modern data analytics stacks <data_analytics/index>`
-     Data sources, Kafka/Airbyte ingestion, cloud warehouses, dbt/Spark modeling, BI, and Airflow orchestration.
+   * :doc:`Analyze data and build analytics pipelines <data_analytics/index>`
+     Analysis fundamentals, Excel, Python and pandas, visualization, model evaluation, data pipelines, BI, and orchestration.
    * :doc:`Architect distributed systems <system_analysis_and_design/index>`
      Requirements analysis, SRS, system modeling, microservices, event systems, and caching.
    * :doc:`Develop secure backend services <backend/index>`
@@ -133,6 +134,8 @@ Reference and further reading
   IPv4 32-bit structure, octets, address classes (A–E), RFC 1918 private ranges, subnet masks, CIDR, and default gateway routing logic.
 - :doc:`Network Ports and Sockets <networking/ports>`:
   port numbers (0–65535), well-known vs. ephemeral ranges, socket 5-tuple, and Linux ss diagnostics.
+- :doc:`Data Analysis Fundamentals <data_analytics/data_analysis_fundamentals>`:
+  the analysis workflow, structured and unstructured data, and the roles of spreadsheets, SQL, Python, R, and BI tools.
 - :doc:`Secure Shell (SSH) and Network Device Management <networking/ssh>`:
   protocol essentials, 10 essential client commands, port forwarding, bastion traversal, Cisco IOS configuration, and hardening.
 - :doc:`AI Agent Communication Protocols <ai/agent_protocols>`:

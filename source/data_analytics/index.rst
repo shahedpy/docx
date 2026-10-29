@@ -5,12 +5,12 @@ The Modern Data Analytics Stack
 ===============================
 
 .. figure:: assets/data-analytics-stack-architecture.svg
-   :alt: Architectural continuum of the modern data analytics stack showing eight sequential stages: Data Sources, Ingestion, Storage and Warehousing, Processing and Transformation, Analysis and Modeling, Visualization and BI, Deployment and Sharing, and Orchestration and Governance.
+   :alt: Data sources flow through ingestion, storage, and transformation into analysis, reports, and applications, with quality, access, lineage, orchestration, and observability shared across the lifecycle.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   The modern data analytics stack decouples compute from storage, shifts transforms in-warehouse via ELT, and enforces pipeline reliability through code-driven orchestration and automated data contracts.
+   A compact map of the data platform lifecycle and the controls that span its stages.
 
 Overview
 --------
@@ -52,6 +52,23 @@ the following foundational concepts and operational dependencies are in place:
   (see :doc:`DevOps & Cloud Operations <../devops/index>`).
 * Python virtual environments and package management for data scripting
   (see :doc:`Python Programming <../programming/python>`).
+
+Data Analysis Learning Guides
+-----------------------------
+
+Start with analysis concepts and data types, then work through spreadsheet
+analysis, Python data preparation, visualization, and predictive-model
+evaluation. These practical guides complement the architecture overview below.
+
+.. toctree::
+   :maxdepth: 1
+   :caption: Data Analysis Topics
+
+   data_analysis_fundamentals
+   excel_for_data_analysis
+   python_for_data_analysis
+   data_visualization
+   model_evaluation
 
 .. contents:: Table of Contents
    :local:
@@ -113,6 +130,14 @@ Ingestion Paradigms
 * **Change Data Capture (CDC)**: Reads the database transaction log directly
   (e.g. Debezium tapping PostgreSQL WAL), capturing every ``INSERT``,
   ``UPDATE``, and ``DELETE`` without impacting application database performance.
+
+.. figure:: assets/data-ingestion-patterns.svg
+   :alt: Comparison of batch loads arriving in scheduled groups, streaming records arriving continuously, and CDC reading committed changes from a database log; each feeds an analytical target.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Batch, streaming, and change-data-capture ingestion differ in when and how records are delivered.
 
 Core Ingestion Tools
 ^^^^^^^^^^^^^^^^^^^^
@@ -176,6 +201,14 @@ tiers:
   validated data with business keys resolved.
 * **Gold Tier (Business Curated)**: High-performance dimensional star/snowflake
   schemas, fact tables, and aggregated KPI metrics optimized for reporting.
+
+.. figure:: assets/medallion-data-refinement.svg
+   :alt: Data moves from Bronze raw records through Silver validated and conformed data to Gold curated analytical models.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   The medallion pattern progressively refines data for reliable analysis and reporting.
 
 Core Transformation Engines
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -287,6 +320,14 @@ Layer 7: Deployment & Sharing
 Analytics insights must be operationalized into user-facing data applications,
 microservice APIs, and automated reporting digests.
 
+.. figure:: assets/analytics-data-products.svg
+   :alt: Curated analytical data supports analysis and predictive models, which can produce business reports and dashboards or feed applications and APIs.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Curated datasets can support both human-facing reports and application-facing data products.
+
 Core Deployment Frameworks
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -327,9 +368,9 @@ Example FastAPI Feature Serving Endpoint:
 Layer 8: Data Quality, Orchestration & Monitoring
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The governance layer acts as the circulatory system of the entire stack,
-coordinating execution timing, verifying data contracts, and alerting on
-system degradation.
+Data quality, orchestration, and observability are cross-cutting capabilities,
+not a final pipeline step. They coordinate execution, verify data contracts,
+and surface degradation across ingestion, transformation, and consumption.
 
 Orchestration (Apache Airflow)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

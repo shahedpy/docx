@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">How data ingestion patterns differ</title>
+  <desc id="desc">Batch ingestion moves scheduled groups of records, streaming delivers events continuously, and change data capture reads committed changes from a database log. Each pattern sends data to an analytical target.</desc>
+  <defs>
+    <marker id="ingest-arrow" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 1.5 L 10 6 L 1 10.5" fill="none" stroke="var(--diagram-accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-title: #0F172A;
+        --diagram-text: #334155;
+        --diagram-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-accent: #1D4ED8;
+        --diagram-batch: #B45309;
+        --diagram-batch-soft: #FFF7ED;
+        --diagram-stream: #0E7490;
+        --diagram-stream-soft: #ECFEFF;
+        --diagram-cdc: #6D28D9;
+        --diagram-cdc-soft: #F5F3FF;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #172033;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-muted: #B6C5D6;
+          --diagram-border: #475569;
+          --diagram-accent: #7DD3FC;
+          --diagram-batch: #FDBA74;
+          --diagram-batch-soft: #3B241A;
+          --diagram-stream: #67E8F9;
+          --diagram-stream-soft: #0C343F;
+          --diagram-cdc: #C4B5FD;
+          --diagram-cdc-soft: #2C2350;
+        }
+      }
+      .title { font: 750 25px Inter, system-ui, sans-serif; fill: var(--diagram-title); }
+      .subtitle { font: 400 15px Inter, system-ui, sans-serif; fill: var(--diagram-muted); }
+      .method { font: 750 17px Inter, system-ui, sans-serif; }
+      .description { font: 400 14px Inter, system-ui, sans-serif; fill: var(--diagram-muted); }
+      .destination { font: 600 14px Inter, system-ui, sans-serif; fill: var(--diagram-text); }
+      .batch { fill: var(--diagram-batch); }
+      .stream { fill: var(--diagram-stream); }
+      .cdc { fill: var(--diagram-cdc); }
+      .flow { fill: none; stroke-width: 2.5; stroke-linecap: round; marker-end: url(#ingest-arrow); }
+      @media (prefers-reduced-motion: reduce) {
+        .stream-packet { display: none !important; }
+        animate, animateMotion { dur: 0s !important; repeatCount: 0 !important; }
+      }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="1198" height="438" rx="18" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  <text x="54" y="48" class="title">Three ways to move data</text>
+  <text x="54" y="75" class="subtitle">The key difference is when records are collected and how changes reach the target.</text>
+  <text x="360" y="105" class="description">SOURCE SYSTEMS</text>
+  <text x="958" y="105" class="description">ANALYTICAL TARGET</text>
+
+  <!-- Batch: separated record groups show scheduled delivery windows. -->
+  <rect x="50" y="118" width="1100" height="86" rx="14" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.2"/>
+  <text x="76" y="151" class="method batch">Batch</text>
+  <text x="76" y="176" class="description">Scheduled groups</text>
+  <line x1="354" y1="161" x2="928" y2="161" class="flow" stroke="var(--diagram-batch)" marker-end="url(#ingest-arrow)"/>
+  <g fill="var(--diagram-surface)" stroke="var(--diagram-batch)" stroke-width="2">
+    <circle cx="500" cy="161" r="5"/><circle cx="516" cy="161" r="5"/><circle cx="532" cy="161" r="5"/>
+    <circle cx="690" cy="161" r="5"/><circle cx="706" cy="161" r="5"/><circle cx="722" cy="161" r="5"/>
+    <circle cx="880" cy="161" r="5"/><circle cx="896" cy="161" r="5"/><circle cx="912" cy="161" r="5"/>
+  </g>
+  <text x="957" y="166" class="destination">Lake / warehouse</text>
+  <rect x="50" y="218" width="1100" height="86" rx="14" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.2"/>
+  <text x="76" y="251" class="method stream">Streaming</text>
+  <text x="76" y="276" class="description">Events arrive continuously</text>
+  <line x1="354" y1="261" x2="928" y2="261" class="flow" stroke="var(--diagram-stream)" marker-end="url(#ingest-arrow)"/>
+  <circle class="stream-packet" r="5" fill="var(--diagram-stream)">
+    <animateMotion dur="2.8s" repeatCount="indefinite" calcMode="linear" path="M 370 261 L 914 261"/>
+  </circle>
+  <text x="957" y="266" class="destination">Lake / warehouse</text>
+  <rect x="50" y="318" width="1100" height="86" rx="14" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.2"/>
+  <text x="76" y="351" class="method cdc">Change data capture</text>
+  <text x="76" y="376" class="description">Committed log changes</text>
+  <line x1="354" y1="361" x2="928" y2="361" class="flow" stroke="var(--diagram-cdc)" marker-end="url(#ingest-arrow)"/>
+  <g font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="var(--diagram-cdc)">
+    <rect x="472" y="335" width="76" height="24" rx="12" fill="var(--diagram-cdc-soft)"/>
+    <text x="510" y="351">INSERT</text>
+    <rect x="560" y="335" width="76" height="24" rx="12" fill="var(--diagram-cdc-soft)"/>
+    <text x="598" y="351">UPDATE</text>
+    <rect x="648" y="335" width="76" height="24" rx="12" fill="var(--diagram-cdc-soft)"/>
+    <text x="686" y="351">DELETE</text>
+  </g>
+  <text x="957" y="366" class="destination">Lake / warehouse</text>
+</svg>
