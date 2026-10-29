@@ -1,6 +1,11 @@
 {% extends "!footer.html" %}
 
 {% block extrafooter %}
+  {% if pagename not in ('search', 'genindex', '404') %}
+    <p class="page-visits" data-page-visits hidden aria-live="polite" aria-atomic="true">
+      Page visits: <span data-page-visits-count>Loading…</span>
+    </p>
+  {% endif %}
   <div class="doc-footer-links">
     {% if pagename not in ('search', 'genindex') %}
       <a href="https://github.com/shahedpy/docx/edit/main/source/{{ pagename }}.rst">Edit this page</a>

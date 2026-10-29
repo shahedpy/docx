@@ -325,6 +325,63 @@
     });
   }
 
+  function loadPageVisits() {
+    var counter = document.querySelector("[data-page-visits]");
+    var tracker = document.querySelector("script[data-goatcounter]");
+    if (!counter || !tracker) {
+      return;
+    }
+
+    var value = counter.querySelector("[data-page-visits-count]");
+    counter.hidden = false;
+    var timeout = window.setTimeout(function () {
+      value.textContent = "Unavailable";
+    }, 10000);
+
+    function finish(message) {
+      window.clearTimeout(timeout);
+      value.textContent = message;
+    }
+
+    function requestCount() {
+      if (!window.goatcounter || typeof window.goatcounter.get_data !== "function") {
+        finish("Unavailable");
+        return;
+      }
+
+      // Use the tracker's path so canonical URLs and query handling match.
+      var path = window.goatcounter.get_data().p;
+      var url = new URL("counter/" + encodeURIComponent(path) + ".json",
+                        tracker.getAttribute("data-goatcounter"));
+      fetch(url.href, { credentials: "omit" })
+        .then(function (response) {
+          // GoatCounter also returns a zero-count JSON body for unseen paths.
+          if (!response.ok && response.status !== 404) {
+            throw new Error("Page visit count unavailable");
+          }
+          return response.json();
+        })
+        .then(function (data) {
+          if (!data || typeof data.count !== "string" || !data.count.trim()) {
+            throw new Error("Invalid page visit count");
+          }
+          finish(data.count);
+        })
+        .catch(function () {
+          finish("Unavailable");
+        });
+    }
+
+    if (window.goatcounter && typeof window.goatcounter.get_data === "function") {
+      requestCount();
+    } else {
+      tracker.addEventListener("load", requestCount, { once: true });
+      tracker.addEventListener("error", function () {
+        finish("Unavailable");
+      }, { once: true });
+    }
+  }
+
   function initialize() {
     document.querySelectorAll("[data-theme-toggle]").forEach(function (button) {
       button.addEventListener("click", function (event) {
@@ -346,6 +403,7 @@
     markExternalLinks();
     enhanceSearchResults();
     addPageOutline();
+    loadPageVisits();
 
     var results = document.getElementById("search-results");
     if (results) {
