@@ -166,8 +166,13 @@ Serial Number Snippet
 
 Use this helper when displaying table serial numbers across paginated results.
 
-.. literalinclude:: templates/serial_number_with_pagination.html
-   :language: django
+.. code-block:: django
+
+   {% if page_obj %}
+     {{ forloop.counter0|add:page_obj.start_index }}
+   {% else %}
+     {{ forloop.counter }}
+   {% endif %}
 
 Verification
 ------------
