@@ -72,8 +72,10 @@ Recommended learning path
     :doc:`DevOps <devops/index>`.
 12. **Advanced Topics and Real-World Practice**: Follow the Python-to-AI
     backend roadmap, then extend applications with local models, embeddings,
-    and vector databases in :doc:`Artificial Intelligence <ai/index>`. Synthesize
-    the full stack with :doc:`Project Ideas <ideas/index>`.
+    and vector databases in :doc:`Artificial Intelligence <ai/index>`. For
+    production ingestion, retrieval, evaluation, and monitoring, see
+    :doc:`Production RAG <ai/production_rag>`. Synthesize the full stack with
+    :doc:`Project Ideas <ideas/index>`.
 
 Browse by goal
 --------------
@@ -109,7 +111,7 @@ Browse by goal
      :doc:`CI/CD <devops/delivery/cicd>`, VAPT, and observability. Nginx guides
      cover production routing, upstream resilience, TLS, caching, and deployment.
    * :doc:`Build AI and retrieval workflows <ai/index>`
-     A Python-to-AI backend roadmap, language models, agent communication protocols, prompt engineering, Ollama, vector databases, and evaluation.
+     A Python-to-AI backend roadmap, language models, agent communication protocols, prompt engineering, Ollama, vector databases, production RAG, and evaluation.
    * :doc:`Choose an end-to-end practice project <ideas/index>`
      Graded project scopes connecting frontend, backend, database, and operations.
 

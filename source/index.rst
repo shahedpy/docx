@@ -15,6 +15,8 @@ For AWS target health and multi-AZ EC2 capacity, see
 <devops/aws/elastic_load_balancing_and_auto_scaling>`.
 The Databases and Data Analysis learning path builds from data preparation to
 machine learning and model evaluation.
+The AI learning path covers language models, embeddings, vector search, and
+:doc:`production retrieval-augmented generation <ai/production_rag>`.
 Django's Model Design guides cover :doc:`reusable base models
 <backend/django/model_base>`, including version checks and soft deletion.
 For application layout choices, follow Django → Project Structure and Best

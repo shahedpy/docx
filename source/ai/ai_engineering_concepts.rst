@@ -110,6 +110,9 @@ support tools, policy assistants, and applications that need up-to-date answers.
 
 Common data sources include PDFs, documents, FAQs, SQL or NoSQL databases,
 websites, knowledge bases, APIs, internal tools, chat history, and user data.
+For production decisions across ingestion, retrieval, evaluation, and
+monitoring, see :doc:`Production Retrieval-Augmented Generation
+<production_rag>`.
 
 .. _ai-fine-tuning-prompt-engineering:
 
@@ -149,6 +152,139 @@ Use fine-tuning when:
 - You have enough high-quality examples.
 - The model must consistently follow a specific style or format.
 - Prompting alone cannot reliably produce the desired behavior.
+
+.. _ai-fine-tuning-vs-rag:
+
+Fine-Tuning vs RAG
+------------------
+
+Fine-tuning trains a model on examples to improve how it performs a task.
+Retrieval-augmented generation (RAG) searches an external knowledge source at
+request time and supplies relevant material as context. Fine-tuning changes
+model parameters; RAG changes the information available to the model for a
+particular request. See :ref:`ai-rag` and
+:ref:`ai-fine-tuning-prompt-engineering` for their individual workflows.
+
+A useful starting rule is to retrieve information the application must consult
+and fine-tune behavior the model must reproduce. This is a heuristic, not a
+hard boundary: training examples can teach factual associations, and retrieved
+context can affect a response's style or reasoning. Choose based on the errors
+you observe in representative evaluations.
+
+Comparison
+~~~~~~~~~~
+
+.. list-table:: Typical trade-offs between fine-tuning and RAG
+   :header-rows: 1
+   :widths: 20 38 42
+
+   * - Dimension
+     - Fine-tuning
+     - RAG
+   * - What changes
+     - Model parameters are updated using training examples.
+     - Relevant external material is retrieved and added to the request; the
+       model parameters do not change during retrieval.
+   * - Best fit
+     - A stable task, response style, classification rule, or output pattern
+       that prompting alone does not produce reliably.
+     - Large, private, or frequently updated information that the model must
+       consult while answering.
+   * - Updating information
+     - Changes to the training examples may require another training run and
+       evaluation.
+     - Changes to the source can be published through the retrieval pipeline;
+       re-indexing may be needed, depending on the system.
+   * - Evidence and attribution
+     - A response does not by itself identify which training example supports
+       a particular fact.
+     - Retrieved passages can be returned as evidence. Check that each citation
+       actually supports the claim beside it.
+   * - Work to operate
+     - Prepare representative examples, train, compare against a held-out
+       evaluation set, and manage model versions.
+     - Maintain source permissions and ingestion, retrieval quality, context
+       selection, and answer grounding.
+   * - Cost and latency
+     - Training adds data and compute work; inference cost depends on the chosen
+       model and workload.
+     - Search and extra context add runtime work; the actual cost and latency
+       depend on the retrieval design, model, and workload.
+
+Neither option has a universal cost or speed advantage. Measure the full system
+with the expected request volume, data-update rate, latency target, and model
+choices. A smaller fine-tuned model may reduce inference costs in some systems,
+while retrieval adds search and context processing; neither result is
+guaranteed.
+
+Choose an approach
+~~~~~~~~~~~~~~~~~~
+
+Ask these questions in order:
+
+1. **Does the answer depend on current, private, or extensive reference
+   material?** Start with RAG and verify that the retriever finds the right
+   sources for real questions.
+2. **Must users inspect the evidence behind an answer?** Use retrieval that
+   preserves source identifiers, then evaluate citation coverage and whether
+   each citation supports its associated claim.
+3. **Is the main failure a repeated behavior problem?** If the model uses the
+   wrong format, style, or task procedure despite good instructions and
+   examples, evaluate fine-tuning with consistent, high-quality examples.
+4. **Are both knowledge and behavior requirements important?** Keep RAG for
+   external facts and consider fine-tuning for the response behavior. Evaluate
+   each layer separately and then evaluate the combined system; extra retrieved
+   context can add noise when it does not help the task.
+
+If none of these needs is established, begin with a capable base model and a
+clear prompt. Measure representative successes and failures before adding a
+training or retrieval pipeline.
+
+Common mistakes
+~~~~~~~~~~~~~~~
+
+* **Using fine-tuning as a frequently updated lookup table.** A model can learn
+  associations from training examples, but fine-tuning does not provide a
+  dependable way to retrieve an exact current record or show its source. Keep
+  changing reference data in a maintainable data source and retrieve it when
+  needed.
+* **Treating RAG as a guarantee against hallucinations.** Retrieval can return
+  irrelevant, incomplete, outdated, or unauthorized material. The model can
+  still misread retrieved passages or make unsupported claims. Test retrieval,
+  grounding, citations, and refusal behavior separately.
+* **Fine-tuning before defining success.** Establish a representative held-out
+  evaluation set first. Compare the tuned model with the same baseline and
+  check for regressions on other important cases.
+* **Adding RAG and fine-tuning by default.** Each layer adds maintenance and
+  potential failure modes. Combine them only when evaluation shows each layer
+  addresses a distinct need.
+
+Example choices
+~~~~~~~~~~~~~~~
+
+* A support assistant that must answer from product manuals updated every
+  month is a RAG use case. Keep document versions and permissions in the source
+  pipeline, and return references with answers.
+* A classifier that must consistently map varied requests into a stable
+  organization-specific schema may benefit from fine-tuning after prompt and
+  output validation have been evaluated.
+* An internal assistant that needs current policy information and a consistent
+  concise response style may use both: retrieve the policy, then use a model
+  tuned for the required response pattern if evaluations show that prompting
+  is insufficient.
+
+Further Reading
+~~~~~~~~~~~~~~~
+
+* `Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP
+  Tasks <https://papers.nips.cc/paper_files/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html>`__
+  introduces RAG as a combination of parametric and retrieved non-parametric
+  memory.
+* `OpenAI: Supervised fine-tuning <https://developers.openai.com/api/docs/guides/supervised-fine-tuning>`__
+  describes using input and desired-output examples and evaluating the result.
+* `OpenAI: Optimizing LLM accuracy <https://developers.openai.com/api/docs/guides/optimizing-llm-accuracy>`__
+  gives an evaluated example where adding retrieval did not improve a task
+  already addressed by fine-tuning.
 
 .. _ai-context-window:
 

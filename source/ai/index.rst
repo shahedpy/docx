@@ -61,10 +61,12 @@ framework links point to their maintained official documentation.
 7. **Add retrieval and finish a project.** Study embeddings, chunking,
    metadata, and retrieval in :doc:`Vector Database <vector_database>` and the
    RAG section of :doc:`AI Engineering Concepts <ai_engineering_concepts>`.
-   Build a document assistant that returns source references, handles
-   unanswerable questions, and has tests for retrieval and API behavior. The
-   :doc:`AI chatbot project idea <../ideas/full_stack_projects>` is a starting
-   point. A framework such as `LangChain's Python learning guides
+   Then follow :doc:`Production Retrieval-Augmented Generation
+   <production_rag>` for ingestion, context assembly, evaluation, and
+   monitoring. Build a document assistant that returns source references,
+   handles unanswerable questions, and has tests for retrieval and API
+   behavior. The :doc:`AI chatbot project idea <../ideas/full_stack_projects>`
+   is a starting point. A framework such as `LangChain's Python learning guides
    <https://docs.langchain.com/oss/python/learn>`__ is optional; first make
    sure you can trace the model call and retrieval steps your application runs.
 
@@ -72,18 +74,20 @@ Core Topics
 -----------
 
 The engineering guide covers language models, retrieval, prompting, model
-evaluation, and agent concepts. The agent protocols guide details the four
-standard communication boundaries (AG-UI, Function Calling, MCP, and
-Agent2Agent). The vector database guide expands semantic search; Ollama
-provides a local model workflow. The resources directory keeps external
-references separate from reusable engineering guidance.
+evaluation, and agent concepts. The production RAG guide develops the
+ingestion-to-monitoring workflow, and the vector database guide expands
+semantic search. The agent protocols guide details four communication
+boundaries (AG-UI, Function Calling, MCP, and Agent2Agent). Ollama provides a
+local model workflow. The resources directory keeps external references
+separate from reusable engineering guidance.
 
 .. toctree::
     :maxdepth: 2
     :caption: AI Topics
     
     ai_engineering_concepts
+    vector_database
+    production_rag
     agent_protocols
     ollama
-    vector_database
     resources
