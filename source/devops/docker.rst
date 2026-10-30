@@ -64,17 +64,23 @@ managed workstation.
 Common Container Commands
 -------------------------
 
-Download an image from Docker Hub:
+Download an image from Docker Hub. The ``latest`` tag is used here for a quick
+demonstration; use an explicit version tag for repeatable builds or a digest
+when you need an immutable image identity:
 
 .. code-block:: bash
 
     docker pull nginx:latest
 
-Run a container in detached mode and map a port:
+Run a container in detached mode and expose its port on the local machine:
 
 .. code-block:: bash
 
-    docker run -d --name web -p 8080:80 nginx:latest
+    docker run -d --name web -p 127.0.0.1:8080:80 nginx:latest
+
+The ``127.0.0.1`` prefix limits this published port to the host itself. Without
+an explicit host address, Docker publishes the port on all host interfaces by
+default.
 
 List running containers:
 
@@ -88,11 +94,12 @@ List all containers, including stopped ones:
 
     docker ps -a
 
-View container logs:
+View recent logs or follow new output:
 
 .. code-block:: bash
 
-    docker logs web
+    docker logs --tail 100 web
+    docker logs --follow web
 
 Open a shell inside a running container:
 
@@ -100,23 +107,34 @@ Open a shell inside a running container:
 
     docker exec -it web /bin/sh
 
+Inspect the container's configuration, including mounts and network details:
+
+.. code-block:: bash
+
+    docker inspect web
+
 Run a temporary interactive Ubuntu shell with the current directory mounted at
 ``/workspace``:
 
 .. code-block:: bash
 
     docker run --rm -it \
-        --platform linux/amd64 \
         -v "$PWD:/workspace" \
         -w /workspace \
         ubuntu:22.04 bash
 
-Stop and remove a container:
+The ``docker run`` command creates and starts a container. Stop, start, restart,
+and remove it with:
 
 .. code-block:: bash
 
     docker stop web
+    docker start web
+    docker restart web
     docker rm web
+
+``docker rm`` removes a stopped container. It does not remove a named volume
+attached to that container.
 
 Build Images with a Dockerfile
 ------------------------------
@@ -150,17 +168,59 @@ Example Dockerfile for a small Python application:
 
     CMD ["python", "app.py"]
 
+Common instructions include:
+
+.. list-table:: Common Dockerfile instructions
+   :header-rows: 1
+   :widths: 18 82
+
+   * - Instruction
+     - Purpose
+   * - ``FROM``
+     - Select a base image or name a build stage.
+   * - ``WORKDIR``
+     - Set the working directory for later instructions.
+   * - ``COPY``
+     - Copy files from the build context or another stage into the image.
+   * - ``RUN``
+     - Execute a command while building the image.
+   * - ``ENV``
+     - Set a default environment variable in the image. Do not use it to store secrets.
+   * - ``EXPOSE``
+     - Document a port the application listens on; it does not publish the port.
+   * - ``CMD``
+     - Set the default command or arguments used when the container starts.
+   * - ``ENTRYPOINT``
+     - Set the executable the container starts with; ``CMD`` can provide its default arguments.
+
+Keep the build context small. The final ``.`` in ``docker build`` names the
+context sent to the builder. A ``.dockerignore`` file at the context root
+excludes files that the build does not need:
+
+.. code-block:: text
+
+    .git/
+    .venv/
+    __pycache__/
+    *.py[cod]
+    .env
+    .env.*
+    !.env.example
+
+Keep credentials and local runtime data out of the build context. See Docker's
+`build context and ignore-file documentation <https://docs.docker.com/build/concepts/context/>`__.
+
 Build the image:
 
 .. code-block:: bash
 
-    docker build -t myapp:latest .
+    docker build -t myapp:1.0.0 .
 
 Run the image:
 
 .. code-block:: bash
 
-    docker run --rm myapp:latest
+    docker run --rm myapp:1.0.0
 
 Image Architecture and Layers
 ------------------------------
@@ -176,15 +236,53 @@ host kernel; it is not a full virtual machine.
 Most Dockerfile instructions contribute a build step and cache entry. A
 changed instruction invalidates its cache and the later steps that depend on
 it. Put relatively stable dependency installation before frequently changing
-source files so a small code change can reuse dependency layers. Multi-stage
-builds can keep compilers and build tools out of the final runtime image.
+source files so a small code change can reuse dependency layers. See Docker's
+`build cache guidance <https://docs.docker.com/build/cache/optimize/>`__.
+
+Multi-stage builds use separate ``FROM`` stages for building and running an
+application. Copy only the required build output into the final stage so
+compilers and other build tools do not ship in the runtime image. This example
+assumes a frontend project with a lock file and a build script that writes
+static files to ``dist/``:
+
+.. code-block:: dockerfile
+
+    FROM node:24-alpine AS build
+    WORKDIR /app
+    COPY package*.json ./
+    RUN npm ci
+    COPY . .
+    RUN npm run build
+
+    FROM nginx:alpine
+    COPY --from=build /app/dist/ /usr/share/nginx/html/
+
+Adjust the output path and runtime image to match the application. For the
+full instruction syntax, see the `Dockerfile reference <https://docs.docker.com/reference/dockerfile/>`__.
 
 Inspect the layers and size of an image:
 
 .. code-block:: bash
 
-    docker image history myapp:latest
-    docker image inspect myapp:latest
+    docker image history myapp:1.0.0
+    docker image inspect myapp:1.0.0
+
+List local images, add a registry tag, and push an image to a registry.
+Replace the example registry and namespace with ones you own:
+
+.. code-block:: bash
+
+    docker image ls
+    docker image tag myapp:1.0.0 registry.example.com/team/myapp:1.0.0
+    docker login registry.example.com
+    docker image push registry.example.com/team/myapp:1.0.0
+
+Authenticate with ``docker login`` before pushing. Registry providers include
+Docker Hub and private registries such as Amazon ECR, Azure Container Registry,
+and GitHub Container Registry. Tags can be changed to refer to a different
+image; deploy by digest when you need an immutable image identity. See Docker's
+`image tagging <https://docs.docker.com/reference/cli/docker/image/tag/>`__ and
+`image push <https://docs.docker.com/reference/cli/docker/image/push/>`__ references.
 
 Layers can be shared between images on the same host or registry, but the
 image still needs to contain the files required by the runtime. Do not use a
@@ -206,9 +304,10 @@ Example ``compose.yaml`` file:
       web:
         build: .
         ports:
-          - "8000:8000"
+          - "127.0.0.1:8000:8000"
         depends_on:
-          - db
+          db:
+            condition: service_healthy
 
       db:
         image: postgres:16
@@ -218,14 +317,26 @@ Example ``compose.yaml`` file:
           POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
         volumes:
           - postgres_data:/var/lib/postgresql/data
+        healthcheck:
+          test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+          interval: 5s
+          timeout: 3s
+          retries: 10
 
     volumes:
       postgres_data:
 
 Set ``POSTGRES_PASSWORD`` in your local environment or an uncommitted Compose
-``.env`` file before starting this example. ``depends_on`` sets startup order;
-it does not wait for database readiness without a configured health condition.
-The application should retry initial connections with a bounded timeout.
+``.env`` file before starting this example. The database health check lets
+Compose wait for PostgreSQL to accept connections before starting ``web``.
+Short-form ``depends_on`` only sets startup order; it does not wait for
+readiness. Applications should still retry initial connections with a bounded
+timeout because dependencies can become unavailable after startup. Compose
+starts both services on a project network, so ``web`` can connect to the
+database using the service name ``db``. The port mapping is
+bound to the local machine; remove ``127.0.0.1`` only when remote clients need
+to reach the service. See Docker's
+`Compose startup-order guide <https://docs.docker.com/compose/how-tos/startup-order/>`__.
 
 Start the stack:
 
@@ -233,21 +344,136 @@ Start the stack:
 
     docker compose up -d
 
+Rebuild changed images, inspect services, follow logs, and open a shell in a
+service container with:
+
+.. code-block:: bash
+
+    docker compose up -d --build
+    docker compose ps
+    docker compose logs --follow web
+    docker compose exec web /bin/sh
+
 Stop the stack:
 
 .. code-block:: bash
 
     docker compose down
 
-Volumes and Networks
---------------------
+``docker compose down`` keeps named volumes. Adding ``--volumes`` removes the
+Compose project's named and anonymous volumes, including persisted database
+data. Back up required data before using that option.
 
-Volumes store data outside the container lifecycle:
+Persistent Storage and Volume Backups
+-------------------------------------
+
+Choose a storage mount based on how the data is used:
+
+.. list-table:: Docker storage mounts
+   :header-rows: 1
+   :widths: 18 42 40
+
+   * - Mount type
+     - Use
+     - Data lifetime
+   * - Named volume
+     - Docker-managed persistent application data, such as a database data directory.
+     - Remains after a container is removed; remove it explicitly when no longer needed.
+   * - Bind mount
+     - Share a specific host file or directory with a container, often for local development.
+     - Stored at the host path and accessible to host processes.
+   * - ``tmpfs`` mount
+     - Temporary data that should stay in memory on a supported Linux host.
+     - Discarded when the container stops; not persisted to disk by Docker.
+
+Create and inspect a named volume, then mount it into a container:
 
 .. code-block:: bash
 
     docker volume create app_data
-    docker run -v app_data:/var/lib/app myimage
+    docker volume ls
+    docker volume inspect app_data
+    docker run --rm --mount type=volume,src=app_data,dst=/data ubuntu:22.04 ls -la /data
+
+For development, mount the current host directory into a container. Use a
+read-only bind mount when the container only needs to read the files:
+
+.. code-block:: bash
+
+    docker run --rm \
+        --mount type=bind,src="$PWD",dst=/workspace,readonly \
+        ubuntu:22.04 ls -la /workspace
+
+Back up an existing named volume to a file in ``./backups``. Replace
+``app_data`` with the volume used by the application. Stop the workload cleanly
+or use its consistent-snapshot procedure before copying the data:
+
+.. code-block:: bash
+
+    mkdir -p "$PWD/backups"
+    docker run --rm \
+        --mount type=volume,src=app_data,dst=/data,readonly \
+        --mount type=bind,src="$PWD/backups",dst=/backup \
+        ubuntu:22.04 \
+        tar -C /data -czf /backup/app_data.tar.gz .
+
+Restore into a new, empty volume, inspect the restored files, then point the
+application at that volume. Verify that the application can read and write the
+restored data before directing production traffic to it:
+
+.. code-block:: bash
+
+    docker volume create app_data_restore
+    docker run --rm \
+        --mount type=volume,src=app_data_restore,dst=/data \
+        --mount type=bind,src="$PWD/backups",dst=/backup,readonly \
+        ubuntu:22.04 \
+        tar -C /data -xzf /backup/app_data.tar.gz
+    docker run --rm \
+        --mount type=volume,src=app_data_restore,dst=/data,readonly \
+        ubuntu:22.04 ls -la /data
+
+For databases, use the database's native backup and restore tools or a
+documented consistent-snapshot procedure. A file-level copy of a live database
+directory may not be recoverable. Docker's
+`storage documentation <https://docs.docker.com/engine/storage/>`__ describes
+volume, bind, and ``tmpfs`` mounts.
+
+Container Networks
+------------------
+
+Docker provides network drivers for different connection boundaries:
+
+.. list-table:: Common Docker network drivers
+   :header-rows: 1
+   :widths: 18 82
+
+   * - Driver
+     - Use
+   * - ``bridge``
+     - Connect containers on one Docker host. User-defined bridge networks provide DNS by container name.
+   * - ``host``
+     - Share the host network directly; this removes network isolation and has platform-specific support.
+   * - ``none``
+     - Disable external networking for the container.
+   * - ``overlay``
+     - Connect Docker workloads across hosts, commonly with Swarm.
+   * - ``macvlan``
+     - Give a container its own MAC address so it can appear directly on a physical network.
+
+Create a user-defined bridge and attach a container to it:
+
+.. code-block:: bash
+
+    docker network create app_net
+    docker run -d --name web --network app_net nginx:alpine
+    docker network inspect app_net
+
+Containers attached to the same user-defined bridge can resolve each other by
+container name. Compose creates a project network automatically and provides
+service-name DNS there. Use published ports (``-p``) for clients outside the
+container network. See Docker's
+`network driver guide <https://docs.docker.com/engine/network/drivers/>`__.
 
 Docker also creates networks so containers can communicate with each other:
 
@@ -271,17 +497,46 @@ For application containers:
   dependencies before release.
 * Run as a non-root user when the image supports it. Add only required Linux
   capabilities and avoid privileged mode.
-* Keep secrets outside the image and source repository. Limit environment
-  exposure and use a managed secret mechanism where available.
+* Keep secrets outside the image and source repository. Environment variables
+  can be visible through container metadata and process inspection; prefer a
+  secret manager or runtime secret mount when available.
 * Publish only ports that clients need. Put databases and internal services
   on a private container network rather than publishing their ports to every
   host interface.
 * Use read-only filesystems or bounded writable mounts when the application
   supports them, and set CPU and memory limits for shared hosts.
 
-Compose service names provide DNS on a shared Compose network. This is useful
-for application-to-database traffic, but a container network is not a
-replacement for host firewall rules or cloud network policy.
+Network isolation is one control in a broader security design. Apply host
+firewall and cloud network policies where workloads need additional boundaries.
+
+Useful runtime restrictions include:
+
+.. list-table:: Runtime security options
+   :header-rows: 1
+   :widths: 30 70
+
+   * - Option
+     - Effect
+   * - ``--read-only``
+     - Make the container's root filesystem read-only; add explicit writable mounts for paths the application needs.
+   * - ``--cap-drop=ALL``
+     - Drop Linux capabilities, then add back only those the application requires.
+   * - ``--memory=512m``
+     - Set a memory limit. Choose a value that allows the workload and its startup peak to succeed.
+   * - ``--cpus=1``
+     - Limit CPU time available to the container.
+   * - ``--network app_net``
+     - Attach the container only to the named Docker network; this does not replace host or cloud firewall rules.
+
+Where Docker Scout is available, scan a built image before release:
+
+.. code-block:: bash
+
+    docker scout cves myapp:1.0.0
+
+Use scan results to prioritize fixes and rebuild from updated dependencies and
+base images. A scan is a point-in-time check, not a guarantee that an image is
+secure. See the `Docker Scout vulnerability command reference <https://docs.docker.com/reference/cli/docker/scout/cves/>`__.
 
 Docker Alternatives
 -------------------
@@ -326,30 +581,24 @@ Remove unused containers, networks, images, and build cache:
 
     docker system prune
 
-Show image history:
-
-.. code-block:: bash
-
-    docker history myapp:latest
-
-Inspect a container or image in JSON format:
-
-.. code-block:: bash
-
-    docker inspect web
-
 Best Practices
 --------------
 
-Keep images small by using minimal base images and cleaning up build artifacts.
-
-Use ``.dockerignore`` to avoid copying unnecessary files into build contexts.
-
-Prefer pinned image tags instead of ``latest`` for reproducible deployments.
-
-Run one main process per container when possible.
-
-Store persistent data in volumes instead of inside the container filesystem.
+* Use maintained base images, keep the build context small, and rebuild images
+  after updating dependencies and the base image.
+* Use explicit image versions for reproducible builds and deploy by digest when
+  the exact image identity must not change.
+* Run one main application process per container where practical, as a
+  non-root user with only the permissions it needs.
+* Store durable data in named volumes and test restores; do not rely on a
+  container's writable layer for important data.
+* Keep internal services on private networks and publish only ports that
+  clients need.
+* Keep credentials out of Dockerfiles, build arguments, image layers, and
+  source control.
 
 For image scanning, artifact signing, and secure release promotion, see
 :doc:`DevSecOps and Software Supply Chain Security <security>`.
+
+For the architecture differences between Docker containers and virtual
+machines, see :doc:`Virtualization Fundamentals <virtualization/fundamentals>`.
