@@ -13,13 +13,17 @@ For production web serving and reverse proxies, see the DevOps guide to
 For AWS target health and multi-AZ EC2 capacity, see
 :doc:`Elastic Load Balancing and EC2 Auto Scaling
 <devops/aws/elastic_load_balancing_and_auto_scaling>`.
+The Databases and Data Analysis learning path builds from data preparation to
+machine learning and model evaluation.
 Django's Model Design guides cover :doc:`reusable base models
 <backend/django/model_base>`, including version checks and soft deletion.
 For application layout choices, follow Django → Project Structure and Best
 Practices → :doc:`Organizing Django Applications Using an apps/ Directory
 <backend/django/application_directory>`.
+For additional SQL exercises, see :ref:`Real-World SQL Query Patterns
+<sql-real-world-query-patterns>`.
 Software Testing and Quality Assurance progresses from quality and test
-design to system and release evidence, then
+design through integration and API checks to system and release evidence, then
 :doc:`user and acceptance testing <software_testing/user_acceptance_testing>`
 and automation.
 

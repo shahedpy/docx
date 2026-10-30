@@ -38,11 +38,12 @@ Recommended learning path
    interfaces with semantic HTML, modern CSS, JavaScript, browser APIs, UX
    principles, and frameworks in :doc:`Frontend Development <frontend/index>`.
 8. **Databases and Data Analysis**: Design normalized schemas, manage constraints,
-   indexes, CTEs, views, stored procedures, and interview query patterns, run transactional queries, and enforce
+   indexes, CTEs, views, stored procedures, and interview query patterns in
+   :ref:`Real-World SQL Query Patterns <sql-real-world-query-patterns>`, run transactional queries, and enforce
    ACID guarantees with :doc:`SQL <sql/index>`, administer databases and spatial extensions in
    :doc:`PostgreSQL Operations <postgres/index>`. Learn data analysis
    fundamentals, spreadsheet workflows, Python-based preparation and
-   visualization, model evaluation, and end-to-end pipelines in
+   visualization, machine learning, model evaluation, and end-to-end pipelines in
    :doc:`Data Analytics <data_analytics/index>`.
 9. **System Analysis and Design**: Deconstruct business requirements, create
    a :doc:`Software Requirements Specification
@@ -84,7 +85,7 @@ Browse by goal
    * :doc:`Track revisions and collaborate <git/index>`
      Git branches, commit workflows, merge resolution, and GitHub pull requests.
    * :doc:`Ensure software quality and delivery <software_testing/index>`
-     Quality, test design, unit/integration testing, release evidence, user acceptance, and automation.
+     Quality, test design, unit/integration and API testing, release evidence, user acceptance, and automation.
    * :doc:`Lead projects and uphold ethics <project_management_and_professional_ethics/index>`
      Governance lifecycles, EVM control, estimation, risk analysis, and professional conduct.
    * :doc:`Understand internet protocols and networking <networking/index>`
@@ -92,9 +93,9 @@ Browse by goal
    * :doc:`Build modern browser interfaces <frontend/index>`
      HTML, modern CSS, JavaScript, Web APIs, UX principles, React, and Angular.
    * :doc:`Model relational data and manage databases <sql/index>`
-     Relational design, normalization, constraints, indexes, CTEs, views, stored procedures, transactions, interview query patterns, PostgreSQL operations, and PostGIS.
+     Relational design, normalization, constraints, indexes, CTEs, views, stored procedures, transactions, :ref:`practical SQL query patterns <sql-real-world-query-patterns>`, PostgreSQL operations, and PostGIS.
    * :doc:`Analyze data and build analytics pipelines <data_analytics/index>`
-     Analysis fundamentals, Excel, Python and pandas, visualization, model evaluation, data pipelines, BI, and orchestration.
+     Analysis fundamentals, Excel, Python and pandas, visualization, machine learning, model evaluation, data pipelines, BI, and orchestration.
    * :doc:`Architect distributed systems <system_analysis_and_design/index>`
      Requirements analysis, SRS, system modeling, microservices, event systems, and caching.
    * :doc:`Develop secure backend services <backend/index>`
