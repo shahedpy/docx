@@ -202,6 +202,27 @@ Continue or abort after resolving conflicts:
 Rebase rewrites commit IDs. Do not rebase a shared branch unless the team has
 agreed to rewrite that history.
 
+Apply one commit from another branch without merging that branch's full
+history:
+
+.. code-block:: bash
+
+   git switch main
+   git cherry-pick COMMIT_ID
+
+Git applies the selected commit's change and creates a new commit on the
+current branch. If conflicts occur, resolve them and continue, or abort the
+operation:
+
+.. code-block:: bash
+
+   git status
+   git add FILE_PATH
+   git cherry-pick --continue
+
+   # Or abandon the cherry-pick.
+   git cherry-pick --abort
+
 .. _git-trunk-based-development:
 
 Trunk-Based Development
@@ -248,21 +269,36 @@ after confirming the changes were restored:
 Add ``--include-untracked`` to ``git stash push`` only when untracked files
 also need to be stored.
 
+To stash selected hunks interactively, use patch mode. Git prompts for each
+change; choose whether to stash it, skip it, split it into smaller hunks, or
+edit the patch:
+
+.. code-block:: bash
+
+   git stash -p
+
 Inspect History and Changes
 ---------------------------
 
 .. code-block:: bash
 
    git log --oneline --graph --decorate --all
+   git log --patch -n 1
    git show COMMIT_ID
    git diff main...feature/search
    git blame FILE_PATH
+   git rev-parse HEAD
    git reflog
 
-Use ``git log`` to understand branch history, ``git show`` to inspect one
-object, and the three-dot diff to review changes introduced by a branch since
-its merge base. ``git reflog`` records recent local reference movements and is
-often the first recovery tool after a mistaken reset or rebase.
+Use ``git log --patch -n 1`` to review the latest commit and its code changes.
+``git blame FILE_PATH`` annotates each line with the commit that last changed
+it; follow that commit in the log to understand the surrounding history.
+``git rev-parse HEAD`` prints the full object ID for the current commit, which
+is useful in scripts. The ID length depends on the repository's object format.
+Use ``git show`` to inspect one object and the three-dot diff to review changes
+introduced by a branch since its merge base. ``git reflog`` records recent
+local reference movements and is often the first recovery tool after a
+mistaken reset or rebase.
 
 Undo Changes Safely
 -------------------
@@ -288,6 +324,33 @@ Amend the most recent local commit after staging the correction:
 
 Amending changes the commit ID. Avoid amending a commit that collaborators
 have already based work on.
+
+Move the current branch back one commit while keeping that commit's changes
+staged so they can be edited or recommitted:
+
+.. code-block:: bash
+
+   git reset --soft HEAD~1
+
+Use this only when rewriting the local branch history is appropriate. Avoid
+resetting a commit that others have based work on.
+
+To make the current local branch point to the latest fetched ``origin/main``
+and update tracked files to match it:
+
+.. code-block:: bash
+
+   git fetch origin
+   git reset --hard origin/main
+
+.. warning::
+
+   ``git reset --hard origin/main`` moves the current branch and replaces its
+   index and tracked working-tree files with that commit's contents. It can
+   discard staged and unstaged tracked changes, and local commits may no
+   longer be reachable from the branch. Check ``git status --short --branch``
+   and save any work you need before running it. Untracked files are generally
+   left alone unless they obstruct writing tracked paths.
 
 .. warning::
 
@@ -383,8 +446,11 @@ Debug with Bisect
    git bisect bad
    git bisect good KNOWN_GOOD_COMMIT
 
-Test the checked-out revision and mark it with ``git bisect good`` or
-``git bisect bad``. Finish with:
+Git checks out a commit between the known good and bad revisions. Test that
+revision, then mark it with ``git bisect good`` or ``git bisect bad``. Repeat
+until Git identifies the first bad commit. The result is most useful when the
+bug changes from absent to present in a single line of project history. Finish
+the session and return to the branch state from before bisecting with:
 
 .. code-block:: bash
 
