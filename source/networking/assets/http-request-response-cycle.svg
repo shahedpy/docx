@@ -91,6 +91,15 @@
         --diagram-shadow-opacity: .04;
         --diagram-arrow-muted: #64748B;
       }
+      .flow-packet {
+        pointer-events: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet,
+        animateMotion {
+          display: none !important;
+        }
+      }
     </style>
     <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/></filter>
     <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #4F46E5)"/></marker>
@@ -126,12 +135,16 @@
   <text x="404" y="523" font-family="Menlo,monospace" font-size="20" font-weight="400" fill="var(--diagram-code-text, #D9FBEF)" text-anchor="start" data-safe-width="387" data-safe-height="111"><tspan x="404" dy="0">HTTP/1.1 200 OK</tspan><tspan x="404" dy="26">Content-Type: application/json</tspan><tspan x="404" dy="26"></tspan><tspan x="404" dy="26">[ ... items ... ]</tspan></text>
   <!-- Client sends the HTTP request -->
   <path d="M295 325H328Q340 325 340 313V297Q340 285 352 285H380" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #4F46E5)" opacity="0.9" aria-hidden="true" focusable="false"><animateMotion dur="2.8s" begin="0.00s" calcMode="linear" repeatCount="indefinite" path="M295 325H328Q340 325 340 313V297Q340 285 352 285H380" /></circle>
   <!-- Request reaches the server -->
   <path d="M815 285H848Q860 285 860 297V313Q860 325 872 325H905" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #4F46E5)" opacity="0.9" aria-hidden="true" focusable="false"><animateMotion dur="2.8s" begin="0.55s" calcMode="linear" repeatCount="indefinite" path="M815 285H848Q860 285 860 297V313Q860 325 872 325H905" /></circle>
   <!-- Server sends the HTTP response -->
   <path d="M905 455H872Q860 455 860 467V523Q860 535 848 535H815" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #4F46E5)" opacity="0.9" aria-hidden="true" focusable="false"><animateMotion dur="2.8s" begin="1.10s" calcMode="linear" repeatCount="indefinite" path="M905 455H872Q860 455 860 467V523Q860 535 848 535H815" /></circle>
   <!-- Response reaches the client -->
   <path d="M380 535H352Q340 535 340 523V467Q340 455 328 455H295" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #4F46E5)" opacity="0.9" aria-hidden="true" focusable="false"><animateMotion dur="2.8s" begin="1.65s" calcMode="linear" repeatCount="indefinite" path="M380 535H352Q340 535 340 523V467Q340 455 328 455H295" /></circle>
   <path d="M60 630H1140" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1" stroke-linejoin="round"/>
   <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">HTTPS encrypts and authenticates the connection using TLS; optional bodies depend on the operation.</tspan></text>
 </svg>

@@ -91,6 +91,15 @@
         --diagram-shadow-opacity: .04;
         --diagram-arrow-muted: #64748B;
       }
+      .flow-packet {
+        pointer-events: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet,
+        animateMotion {
+          display: none !important;
+        }
+      }
     </style>
     <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/></filter>
     <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #4F46E5)"/></marker>
@@ -127,12 +136,14 @@
   <text x="907" y="387" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="211" data-safe-height="158"><tspan x="907" dy="0">Generate or serve</tspan><tspan x="907" dy="26">fresh content</tspan></text>
   <!-- Client request reaches CDN edge -->
   <path d="M305 330H425" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #4F46E5)" opacity="0.9" aria-hidden="true" focusable="false"><animateMotion dur="2.8s" begin="0.00s" calcMode="linear" repeatCount="indefinite" path="M305 330H425" /></circle>
   <text x="365" y="305" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-accent, #4F46E5)" text-anchor="middle" data-safe-width="105" data-safe-height="23"><tspan x="365" dy="0">Request</tspan></text>
   <!-- CDN returns either cached or fetched content -->
   <path d="M425 470H305" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
   <text x="365" y="445" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-accent, #4F46E5)" text-anchor="middle" data-safe-width="125" data-safe-height="23"><tspan x="365" dy="0">Response</tspan></text>
   <!-- Cache miss causes an origin fetch -->
   <path d="M740 330H885" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #4F46E5)" opacity="0.9" aria-hidden="true" focusable="false"><animateMotion dur="2.8s" begin="0.55s" calcMode="linear" repeatCount="indefinite" path="M740 330H885" /></circle>
   <text x="812" y="305" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-accent, #4F46E5)" text-anchor="middle" data-safe-width="100" data-safe-height="23"><tspan x="812" dy="0">MISS</tspan></text>
   <!-- Origin response returns to edge and may be cached -->
   <path d="M885 470H740" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>

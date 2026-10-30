@@ -91,6 +91,15 @@
         --diagram-shadow-opacity: .04;
         --diagram-arrow-muted: #64748B;
       }
+      .flow-packet {
+        pointer-events: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet,
+        animateMotion {
+          display: none !important;
+        }
+      }
     </style>
     <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/></filter>
     <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #D9482B)"/></marker>
@@ -123,12 +132,15 @@
   <text x="972" y="347" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="146" data-safe-height="123"><tspan x="972" dy="0">Fetch +</tspan><tspan x="972" dy="26">integrate</tspan><tspan x="972" dy="26">Push branch</tspan></text>
   <!-- Git add stages selected changes -->
   <path d="M275 330H355" fill="none" stroke="var(--diagram-accent, #D9482B)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #D9482B)" opacity="0.9" aria-hidden="true" focusable="false"><animateMotion dur="2.8s" begin="0.00s" calcMode="linear" repeatCount="indefinite" path="M275 330H355" /></circle>
   <text x="315" y="305" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-accent, #D9482B)" text-anchor="middle" data-safe-width="65" data-safe-height="23"><tspan x="315" dy="0">add</tspan></text>
   <!-- Git commit records the reviewed index -->
   <path d="M570 330H650" fill="none" stroke="var(--diagram-accent, #D9482B)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #D9482B)" opacity="0.9" aria-hidden="true" focusable="false"><animateMotion dur="2.8s" begin="0.55s" calcMode="linear" repeatCount="indefinite" path="M570 330H650" /></circle>
   <text x="610" y="305" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-accent, #D9482B)" text-anchor="middle" data-safe-width="80" data-safe-height="23"><tspan x="610" dy="0">commit</tspan></text>
   <!-- Git push publishes branch commits -->
   <path d="M865 330H950" fill="none" stroke="var(--diagram-accent, #D9482B)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #D9482B)" opacity="0.9" aria-hidden="true" focusable="false"><animateMotion dur="2.8s" begin="1.10s" calcMode="linear" repeatCount="indefinite" path="M865 330H950" /></circle>
   <text x="907" y="305" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-accent, #D9482B)" text-anchor="middle" data-safe-width="70" data-safe-height="23"><tspan x="907" dy="0">push</tspan></text>
   <!-- Git fetch obtains remote history -->
   <path d="M950 430H865" fill="none" stroke="var(--diagram-accent, #D9482B)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>

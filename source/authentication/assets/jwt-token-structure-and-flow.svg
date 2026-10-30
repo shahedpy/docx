@@ -163,6 +163,15 @@
         --diagram-shadow-color: #0F172A;
         --diagram-shadow-opacity: .05;
       }
+      .flow-packet {
+        pointer-events: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet,
+        animateMotion {
+          display: none !important;
+        }
+      }
     </style>
     <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
       <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
@@ -328,6 +337,7 @@
   <!-- Lane 1: Credentials Sent (Forward) -->
   <g id="flow-step-1">
     <path d="M 460 568 H 688" fill="none" stroke="var(--flow-req)" stroke-width="2.5" marker-end="url(#arrow-req)"/>
+    <circle class="flow-packet" r="4" fill="var(--flow-req)" opacity="0.9" aria-hidden="true" focusable="false"><animateMotion dur="2.8s" begin="0.00s" calcMode="linear" repeatCount="indefinite" path="M 460 568 H 688" /></circle>
     <rect x="480" y="546" width="188" height="20" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
     <text x="574" y="560" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--flow-req)" text-anchor="middle">1. POST /login (Credentials)</text>
   </g>
@@ -335,6 +345,7 @@
   <!-- Lane 2: JWT Returned (Backward) -->
   <g id="flow-step-2">
     <path d="M 700 618 H 472" fill="none" stroke="var(--flow-res)" stroke-width="2.5" marker-end="url(#arrow-res)"/>
+    <circle class="flow-packet" r="4" fill="var(--flow-res)" opacity="0.9" aria-hidden="true" focusable="false"><animateMotion dur="2.8s" begin="0.55s" calcMode="linear" repeatCount="indefinite" path="M 700 618 H 472" /></circle>
     <rect x="480" y="606" width="188" height="20" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
     <text x="574" y="620" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--flow-res)" text-anchor="middle">2. Returns Signed JWT Token</text>
   </g>

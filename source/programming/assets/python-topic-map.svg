@@ -91,6 +91,15 @@
         --diagram-shadow-opacity: .04;
         --diagram-arrow-muted: #64748B;
       }
+      .flow-packet {
+        pointer-events: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet,
+        animateMotion {
+          display: none !important;
+        }
+      }
     </style>
     <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/></filter>
     <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #B76E00)"/></marker>
@@ -115,6 +124,7 @@
   <text x="849" y="294" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="267" data-safe-height="73"><tspan x="849" dy="0">Use module in caller</tspan></text>
   <!-- Import machinery checks the module cache -->
   <path d="M340 280H420" fill="none" stroke="var(--diagram-accent, #B76E00)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #B76E00)" opacity="0.9" aria-hidden="true" focusable="false"><animateMotion dur="2.8s" begin="0.00s" calcMode="linear" repeatCount="indefinite" path="M340 280H420" /></circle>
   <!-- Cached module is reused and bound -->
   <path d="M720 280H825" fill="none" stroke="var(--diagram-accent, #B76E00)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
   <text x="772" y="255" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-accent, #B76E00)" text-anchor="middle" data-safe-width="95" data-safe-height="23"><tspan x="772" dy="0">Hit</tspan></text>

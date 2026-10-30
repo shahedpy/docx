@@ -91,6 +91,15 @@
         --diagram-shadow-opacity: .04;
         --diagram-arrow-muted: #64748B;
       }
+      .flow-packet {
+        pointer-events: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet,
+        animateMotion {
+          display: none !important;
+        }
+      }
     </style>
     <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%">
       <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="var(--diagram-shadow-color, #0F6CBD)" flood-opacity="var(--diagram-shadow-opacity, .08)"/>
@@ -168,6 +177,7 @@
   <!-- Forward Connectors -->
   <!-- Real World -> Data Collection -->
   <path d="M285 280H345" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="3" stroke-linecap="butt" marker-end="url(#arrow)"/>
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #0F6CBD)" opacity="0.9" aria-hidden="true" focusable="false"><animateMotion dur="2.8s" begin="0.00s" calcMode="linear" repeatCount="indefinite" path="M285 280H345" /></circle>
   <text x="315" y="267" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" text-anchor="middle">observe</text>
 
   <!-- Data Collection -> Data Processing -->
@@ -184,6 +194,7 @@
 
   <!-- Corrective Actions -> Real World Feedback -->
   <path d="M370 520H184Q172 520 172 508V375" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="3" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #0F6CBD)" opacity="0.9" aria-hidden="true" focusable="false"><animateMotion dur="2.8s" begin="0.55s" calcMode="linear" repeatCount="indefinite" path="M370 520H184Q172 520 172 508V375" /></circle>
   <text x="271" y="508" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" text-anchor="middle">apply adjustment</text>
 
   <!-- Footer Divider and Takeaway -->

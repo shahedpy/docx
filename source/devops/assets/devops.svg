@@ -91,6 +91,15 @@
         --diagram-shadow-opacity: .04;
         --diagram-arrow-muted: #64748B;
       }
+      .flow-packet {
+        pointer-events: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet,
+        animateMotion {
+          display: none !important;
+        }
+      }
     </style>
     <filter id="shadow" x="-20%" y="-25%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="var(--diagram-shadow-color, #007C83)" flood-opacity="var(--diagram-shadow-opacity, .10)"/></filter>
     <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #007C83)"/></marker>
@@ -139,6 +148,7 @@
 
   <!-- Plan and Code -> Build and Test -->
   <path d="M280 305H355" fill="none" stroke="var(--diagram-accent, #007C83)" stroke-width="3.5" stroke-linecap="butt" marker-end="url(#arrow)"/>
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #007C83)" opacity="0.9" aria-hidden="true" focusable="false"><animateMotion dur="2.8s" begin="0.00s" calcMode="linear" repeatCount="indefinite" path="M280 305H355" /></circle>
   <!-- Build and Test -> Release and Deploy -->
   <path d="M555 305H630" fill="none" stroke="var(--diagram-accent, #007C83)" stroke-width="3.5" stroke-linecap="butt" marker-end="url(#arrow)"/>
   <!-- Release and Deploy -> Operate and Monitor -->
@@ -155,6 +165,7 @@
 
   <!-- Production signals from Monitor return to the next Plan -->
   <path d="M1005 535V562Q1005 574 993 574H192Q180 574 180 562V535" fill="none" stroke="var(--diagram-accent, #007C83)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #007C83)" opacity="0.9" aria-hidden="true" focusable="false"><animateMotion dur="2.8s" begin="0.55s" calcMode="linear" repeatCount="indefinite" path="M1005 535V562Q1005 574 993 574H192Q180 574 180 562V535" /></circle>
   <text x="592" y="615" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-accent, #007C83)" text-anchor="middle" data-safe-width="825" data-safe-height="26"><tspan x="592" dy="0">Production feedback guides the next change</tspan></text>
   <path d="M60 645H1140" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1"/>
   <text x="60" y="680" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="30"><tspan x="60" dy="0">Development and operations share ownership of delivery and reliability.</tspan></text>
