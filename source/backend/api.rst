@@ -340,6 +340,9 @@ Common testing types:
 - Load testing
 - Mocking and stubbing
 
+For a practical workflow covering request construction, response assertions
+and API test cases, see :doc:`../software_testing/api_testing`.
+
 
 API Documentation Formats
 -------------------------

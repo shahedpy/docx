@@ -15,6 +15,7 @@ every level, and finish with release evidence, user acceptance and automation.
    test_management
    unit_and_component_testing
    integration_testing
+   api_testing
    system_testing
    release_testing
    user_acceptance_testing
@@ -38,18 +39,21 @@ Recommended reading order
 5. **Combine parts carefully.** Read :doc:`integration_testing` for
    incremental strategies, interface contracts and hardware–software
    integration.
-6. **Evaluate the complete system.** Use :doc:`system_testing` for
+6. **Test service interfaces.** Continue with :doc:`api_testing` to design
+   requests, check API responses and verify resulting state against a
+   documented contract.
+7. **Evaluate the complete system.** Use :doc:`system_testing` for
    functional and non-functional tests, smoke and sanity checks, workload
    models, stress, stability, reliability, regression, documentation and
    regulatory testing.
-7. **Decide whether to release.** Apply :doc:`release_testing` for
+8. **Decide whether to release.** Apply :doc:`release_testing` for
    requirements-based and scenario testing, exploratory and ad-hoc testing,
    security and compatibility checks, performance evidence and release
    decisions.
-8. **Confirm fitness for use.** Read :doc:`user_acceptance_testing` for
+9. **Confirm fitness for use.** Read :doc:`user_acceptance_testing` for
    alpha and beta testing, UAT, BAT, acceptance criteria and sign-off.
-9. **Automate the repeatable work.** Follow :doc:`test_automation` for
-   assertions, Python and Django testing examples, and checks in CI pipelines.
+10. **Automate the repeatable work.** Follow :doc:`test_automation` for
+    assertions, Python and Django testing examples, and checks in CI pipelines.
 
 Related topics
 --------------
