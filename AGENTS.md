@@ -956,3 +956,13 @@ When creating Git commits, follow the atomic commit guidelines defined in:
 - Follow the commit message conventions defined in the referenced file.
 - Preserve all existing Git workflow instructions in this `AGENTS.md`.
 - If instructions conflict, follow the more specific rule unless it contradicts a higher-priority instruction.
+
+### Branch and Pull Request Workflow
+
+Never commit directly to `main`. Follow the branch and PR workflow defined in:
+
+[Branch and PR Workflow](agent_guidelines/git_branch_workflow.md)
+
+- Read `agent_guidelines/git_branch_workflow.md` before pushing any changes.
+- Always create a new branch from `main`, push it, and open a pull request.
+- Do not merge the pull request unless the user explicitly instructs you to.
