@@ -132,6 +132,79 @@ Layer 2: Data Ingestion
 Data ingestion extracts data from source systems and transports it reliably
 into target lakes or staging tables.
 
+ETL and Data Extraction
+^^^^^^^^^^^^^^^^^^^^^^^
+
+**Data extraction** retrieves selected data from one or more sources and makes
+it available to a downstream process. It is the first stage of an **ETL**
+pipeline; extraction alone does not describe the full pipeline:
+
+1. **Extract** records from databases, files, APIs, or other source systems.
+2. **Transform** the records by validating, cleaning, mapping, joining, or
+   aggregating them for the intended use.
+3. **Load** the result into a target such as a staging area, data lake, or
+   warehouse.
+
+In **ELT**, the data is extracted and loaded before transformations run in the
+target platform. The right order depends on the target, data volume, and
+processing requirements.
+
+Extraction can be performed as a full or incremental load:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 18 42 40
+
+   * - Strategy
+     - How it works
+     - Considerations
+   * - **Full extraction**
+     - Reads the complete selected dataset for a run. It is commonly used for
+       an initial load, small datasets, or sources without a reliable way to
+       identify changes.
+     - Re-reading all records can take more time and source capacity as the
+       dataset grows. Decide explicitly whether the target is replaced or
+       reconciled with each snapshot.
+   * - **Incremental extraction**
+     - Reads records changed since a saved checkpoint, such as a source cursor,
+       update timestamp, or database change log. A first full load is often
+       followed by incremental runs.
+     - The process must account for updates, deletions, retries, and checkpoint
+       advancement. Change data capture (CDC) is one way to read database
+       changes; incremental extraction can also use source timestamps or API
+       cursors.
+
+Full versus incremental describes **which records are selected**. Batch,
+streaming, and CDC describe **how changes are delivered or captured**; these
+terms describe related but different choices. For example, a scheduled batch
+can extract rows updated since its last checkpoint.
+
+Extraction and **data mining** can both be part of an analytics workflow, but
+they answer different questions:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 40 40
+
+   * - Aspect
+     - Data extraction
+     - Data mining
+   * - **Purpose**
+     - Retrieve selected data from source systems and make it available to a
+       process or destination.
+     - Analyze a dataset to discover patterns, relationships, anomalies, or
+       signals that can support decisions or predictions.
+   * - **Typical result**
+     - Records in a staging area or target store, sometimes filtered or mapped
+       to a different format.
+     - Findings, groups, associations, or a model derived from the data.
+
+Mining commonly operates on data already available for analysis, while
+extraction commonly supplies data to downstream processing. They may occur in
+the same workflow, but neither term implies the other. Clustering is one
+analysis technique covered in :doc:`Unsupervised Learning
+<machine_learning/unsupervised_learning>`.
+
 Ingestion Paradigms
 ^^^^^^^^^^^^^^^^^^^^
 
