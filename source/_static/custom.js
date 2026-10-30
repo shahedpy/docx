@@ -344,13 +344,22 @@
     }
 
     function requestCount() {
-      if (!window.goatcounter || typeof window.goatcounter.get_data !== "function") {
-        finish("Unavailable");
-        return;
+      var path;
+      if (window.goatcounter && typeof window.goatcounter.get_data === "function") {
+        var data = window.goatcounter.get_data();
+        if (data && typeof data.p === "string") {
+          path = data.p;
+        }
       }
 
-      // Use the tracker's path so canonical URLs and query handling match.
-      var path = window.goatcounter.get_data().p;
+      // Match GoatCounter's default path even when its asynchronous tracker is
+      // blocked or has not loaded yet.
+      if (typeof path !== "string") {
+        var canonical = document.querySelector('link[rel="canonical"]');
+        var pageUrl = new URL(canonical ? canonical.href : window.location.href,
+                              window.location.href);
+        path = pageUrl.pathname + pageUrl.search;
+      }
       var url = new URL("counter/" + encodeURIComponent(path) + ".json",
                         tracker.getAttribute("data-goatcounter"));
       fetch(url.href, { credentials: "omit" })
@@ -372,14 +381,7 @@
         });
     }
 
-    if (window.goatcounter && typeof window.goatcounter.get_data === "function") {
-      requestCount();
-    } else {
-      tracker.addEventListener("load", requestCount, { once: true });
-      tracker.addEventListener("error", function () {
-        finish("Unavailable");
-      }, { once: true });
-    }
+    requestCount();
   }
 
   function initialize() {
