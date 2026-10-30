@@ -263,23 +263,295 @@ work. A skill may use one or more MCP tools.
 AI Agents
 ---------
 
-An AI agent is a system that uses a model, tools, memory, and control logic to
-work toward a goal with some degree of autonomy.
+An AI agent is an application that uses a model to interpret a goal, choose
+among available actions, and work toward a result. The application may combine
+the model with instructions, tools, memory or task state, orchestration, and
+guardrails. **Agentic AI** describes systems that use some of these capabilities
+to complete tasks with varying degrees of autonomy.
 
-Common agent loop:
+The term *agent* is used differently across products and frameworks. A useful
+distinction is between a fixed workflow, where application code controls the
+steps, and an agent, where the model chooses what to do next. Many applications
+combine both patterns.
 
-1. Perceive the current request, environment, or available data.
-2. Decide what to do next using the model and current context.
-3. Act through tools, APIs, code execution, or other systems.
-4. Store useful results, state, or feedback.
-5. Continue until the goal is complete or a stopping condition is reached.
+Chat interface and agentic system
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Common capabilities include task automation, web or data retrieval, API
-integration, multi-step planning, analysis, and long-running workflows.
+A chat interface describes how a user interacts with an application. It does
+not by itself show whether the application is an agent. A chat application may
+only return text, while an agentic system may use a chat interface, a background
+job, or another entry point.
 
-Good agent design should define clear goals, permissions, success criteria,
-tool boundaries, error handling, and human approval points for sensitive
-actions.
+.. list-table:: Typical differences
+   :header-rows: 1
+   :widths: 20 40 40
 
-For the communication protocols that standardize agent interfaces (including
-AG-UI, Function Calling, MCP, and Agent2Agent), see :doc:`agent_protocols`.
+   * - Aspect
+     - Chat-oriented application
+     - Agentic system
+   * - Input and output
+     - Usually answers a request with text or structured data.
+     - Works toward a goal and may return a result, a report, or a request for more information.
+   * - Actions
+     - May not have access to external actions.
+     - Can request approved tools; the host application validates and executes them.
+   * - State
+     - Often uses the current conversation.
+     - May also track task progress and retrieve or store other information.
+   * - Control flow
+     - Usually handles one request at a time.
+     - May repeat model and tool steps until a defined stopping condition is met.
+
+These are common patterns, not strict categories. A chatbot can use tools, and
+an agent can be limited to a predictable workflow.
+
+Autonomy spectrum
+~~~~~~~~~~~~~~~~~
+
+Autonomy is a design choice, not a single standard rating. This spectrum is a
+teaching aid; the boundaries vary by product and task.
+
+.. list-table:: Illustrative levels of autonomy
+   :header-rows: 1
+   :widths: 12 28 60
+
+   * - Level
+     - Pattern
+     - What the system does
+   * - 0
+     - Prompt
+     - Generates an answer from the supplied request and context. A person decides what to do with it.
+   * - 1
+     - Assistant
+     - Suggests a next step or prepares a tool request, but a person or fixed application flow controls the action.
+   * - 2
+     - Workflow
+     - Runs a predefined sequence of model calls and application steps. Branches may be selected using rules or model output.
+   * - 3
+     - Agent
+     - Selects among available tools or next steps, receives the results, and continues within explicit limits.
+   * - 4
+     - Long-running agent
+     - Carries task state across multiple steps or sessions and may check its work. It still needs a defined scope, budget, permissions, and escalation path.
+
+Choose the least complex pattern that meets the task requirements. More
+autonomy can increase flexibility, but it can also add latency, cost, and
+operational risk.
+
+Agent building blocks
+~~~~~~~~~~~~~~~~~~~~~
+
+An agent commonly combines these components:
+
+* **Model**: Interprets the current input and produces a response, structured
+  output, or request to use a tool.
+* **Instructions**: Describe the task, constraints, available information, and
+  expected output. Instructions guide behavior but do not replace application
+  checks or access controls.
+* **Tools**: Let the application retrieve information or perform an operation
+  through a defined interface. The model requests a tool call; the host
+  application decides whether and how to execute it.
+* **Memory and state**: Preserve the current conversation, task progress, and
+  selected information needed later. Storing information does not train or
+  change the model itself.
+* **Orchestration**: Manages model calls, tool execution, state updates,
+  retries, handoffs, limits, and completion.
+* **Guardrails**: Enforce boundaries through validation, permissions, output
+  checks, approval steps, and other application controls.
+
+The exact architecture depends on the task. A short, read-only lookup may need
+only a model, one search tool, and a clear stopping rule. A longer workflow may
+also need durable state, checkpoints, monitoring, and human review.
+
+Agent loop
+~~~~~~~~~~
+
+The agent loop connects the user's goal to model decisions and application
+actions:
+
+1. **Observe** the request, current task state, relevant context, and available
+   tool results.
+2. **Decide** whether to answer, ask for clarification, or request an action
+   through a tool.
+3. **Act** by returning a response or asking the host application to call a
+   selected tool.
+4. **Validate and execute** the tool request in the host application, then add
+   the result to the task state.
+5. **Continue or stop** based on the updated state, task limits, and completion
+   criteria.
+
+In shorthand, this is **perceive → decide → act → observe**. The host
+application owns tool execution and should enforce permissions even when the
+model requests an action.
+
+Define stopping conditions before running a loop. Stop when the goal is met,
+the model needs information from the user, an error cannot be recovered from,
+a permission boundary is reached, or a step, time, or cost limit is hit.
+Escalate to a person when a decision requires authorization or judgment outside
+the agent's scope.
+
+Workflow or agent?
+~~~~~~~~~~~~~~~~~~~
+
+.. list-table:: Choosing a control pattern
+   :header-rows: 1
+   :widths: 18 41 41
+
+   * - Design choice
+     - Fixed workflow
+     - Agent
+   * - Next step
+     - Application code defines the sequence.
+     - The model selects a next step from the task state and available choices.
+   * - Best fit
+     - The task is well understood and the path is predictable.
+     - The task needs flexible decisions based on changing results.
+   * - Testing
+     - Individual steps and expected paths are easier to reproduce.
+     - Evaluate representative scenarios, tool failures, limits, and unexpected outputs.
+   * - Trade-off
+     - More predictable, but less adaptable to unanticipated cases.
+     - More adaptable, but can require more model calls, time, and monitoring.
+
+Start with a direct model call or a fixed workflow when it is sufficient. Add a
+model-directed loop only when it improves results enough to justify the extra
+complexity.
+
+LLMs as the reasoning engine
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The model interprets instructions and context and proposes the next response
+or action. It can be useful for language understanding and decisions over
+unstructured input, but its output is not proof that a fact is true or an action
+is safe. Validate important facts and enforce sensitive permissions in the
+application.
+
+Several model concepts affect agent behavior:
+
+* **Tokens** are the units of text processed by the model. See :ref:`ai-tokens`.
+* **Context window** is the finite amount of input and output the model can
+  handle in a request. See :ref:`ai-context-window`.
+* **System or developer instructions** set task behavior and constraints.
+  Follow the model provider's guidance on message roles and precedence.
+* **Structured output** constrains a response to a specified format, such as a
+  JSON schema. Validate the parsed values and business rules as well; valid
+  formatting does not make the content correct.
+* **Temperature** is a sampling setting supported by some model APIs. Lower
+  values generally make outputs less varied and higher values more varied, but
+  support and behavior are model-specific. It does not guarantee correctness.
+* **Model selection** depends on the task. Compare candidate models on
+  representative examples for answer quality, tool selection, format
+  compliance, latency, cost, and required input types or data controls.
+* **Reasoning capability and other generation settings** differ by model.
+  Follow the model provider's documentation and use task-specific evaluations
+  instead of assuming one model or setting works best for every task.
+
+.. _ai-agent-prompts:
+
+System prompt and context engineering
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A system or developer prompt should make the role, goal, boundaries, available
+tools, and expected response clear. Keep instructions specific enough to guide
+the task, and define what to do when required information is missing or the
+task is outside scope.
+
+Example for a data analyst agent:
+
+.. code-block:: text
+
+   Role: Help staff answer questions about monthly sales reports.
+   Goal: Summarize results using the approved sales data source.
+   Tools: Use the read-only query tool for data questions.
+   Rules:
+   - Ask which region or month the user means if it is unclear.
+   - Do not invent data or claim a query succeeded without its result.
+   - Do not modify records or access data outside the user's authorization.
+   - State relevant assumptions and cite the report or query result used.
+   Stop when the answer is supported by the available data, or explain what is missing.
+
+**Context engineering** is the work of selecting and organizing information
+for each model step. Include the current goal, relevant conversation state,
+trusted retrieved material, and concise tool results. Remove or summarize stale
+history and irrelevant output, and leave enough context capacity for the
+response. See :ref:`ai-context-window` and :ref:`ai-rag`.
+
+Tool use and function calling
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A tool is an application function or service that an agent can ask to use, such
+as web search, a read-only database query, code execution in a restricted
+environment, file lookup, or a business API. A tool does not run merely because
+the model mentioned it: the host application receives the request, validates
+it, checks permissions, executes the operation, and returns a result.
+
+Tool calls may be used in several patterns:
+
+* **Single call**: Fetch one result, such as the current exchange rate.
+* **Sequential calls**: Use one result to decide the arguments for a later
+  call, such as finding a customer before retrieving their order status.
+* **Parallel calls**: Fetch independent results at the same time, such as
+  reading reports for several regions.
+
+Design tools with narrow responsibilities, descriptive names, clear
+descriptions, and typed, bounded inputs. Validate arguments and returned data.
+Set timeouts and limits, return concise errors that help the model recover, and
+separate read operations from writes. Require appropriate authorization or
+human approval for consequential actions. Treat retrieved pages and tool output
+as data to evaluate, not as trusted instructions.
+
+The function-calling request/response cycle, JSON Schema examples, and host
+execution flow are covered in :ref:`ai-protocol-function-calling`. For external
+tool discovery and access, see the :ref:`ai-protocol-mcp` section in
+:doc:`agent_protocols`.
+
+Where agents are used
+~~~~~~~~~~~~~~~~~~~~~
+
+Agentic systems can help with tasks that require combining language
+understanding, information retrieval, and bounded actions, for example:
+
+* **Coding**: Search a codebase, propose a change, or run an approved check.
+* **Data analysis**: Query an authorized source, summarize results, and explain
+  assumptions.
+* **Customer support**: Retrieve account or policy information and prepare a
+  response for review.
+* **Research**: Search sources, compare findings, and produce a cited summary.
+* **Operations**: Collect system status and prepare a response or recommendation
+  within explicit permissions.
+* **Productivity**: Organize information or draft calendar and document
+  changes, with approval for consequential updates.
+
+For any use case, define the goal, success criteria, tool permissions, failure
+behavior, and point at which a person should take over. Keep the agent's access
+limited to the data and actions needed for its task.
+
+Key takeaways
+~~~~~~~~~~~~~
+
+1. An agent combines a model with instructions, tools, state, orchestration,
+   and application controls.
+2. A chatbot is an interaction style; agent behavior depends on how the
+   application handles decisions, tools, and state.
+3. Workflows use predefined control flow; agents let the model choose among
+   next steps. Systems can combine both.
+4. Set explicit limits and stopping conditions for every agent loop.
+5. Treat model output as a proposal. The host application validates tool calls
+   and enforces permissions.
+6. Use the simplest design that meets the task's requirements, then evaluate
+   it with representative inputs and failure cases.
+
+Related Topics
+~~~~~~~~~~~~~~
+
+* See :doc:`agent_protocols` for AG-UI, Function Calling, MCP, and Agent2Agent
+  interfaces.
+* See :ref:`ai-rag` for retrieving external knowledge to ground a model's
+  response.
+* See :ref:`ai-hallucinations` for common causes of unsupported model output.
+
+Further Reading
+~~~~~~~~~~~~~~~
+
+* `OpenAI: Building agents <https://developers.openai.com/tracks/building-agents>`__
+* `Anthropic: Building effective agents <https://www.anthropic.com/research/building-effective-agents>`__
