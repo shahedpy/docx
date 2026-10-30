@@ -48,9 +48,11 @@ Recommended learning path
 9. **System Analysis and Design**: Deconstruct business requirements, create
    a :doc:`Software Requirements Specification
    <system_analysis_and_design/software_requirements_specification>`, create
-   structural models, select architecture patterns, and design scalable
-   caching and event-driven systems in :doc:`System Analysis and Design
-   <system_analysis_and_design/index>`.
+   structural models, and design service boundaries, data consistency,
+   messaging, resilience, and capacity in :doc:`System Analysis and Design
+   <system_analysis_and_design/index>`. Its :doc:`system design guide
+   <system_analysis_and_design/system_design>` links to load balancing,
+   gateways, caching, storage, security, and observability guidance.
 10. **Backend Development and Security**: Structure server-side applications,
     apply :doc:`REST API design patterns <backend/rest_api_design_patterns>`, secure workflows with :doc:`Authentication
     <authentication/index>`, and build production services using :doc:`Django
@@ -99,7 +101,7 @@ Browse by goal
    * :doc:`Analyze data and build analytics pipelines <data_analytics/index>`
      Analysis fundamentals, Excel, Python and pandas, visualization, machine learning, model evaluation, data pipelines, BI, and orchestration.
    * :doc:`Architect distributed systems <system_analysis_and_design/index>`
-     Requirements analysis, SRS, system modeling, microservices, event systems, and caching.
+     Requirements analysis, system modeling, service architecture, data scaling, event systems, reliability, and capacity planning.
    * :doc:`Develop secure backend services <backend/index>`
      API design, authentication, token vaults, Django, FastAPI, and release checklists.
      For Django layout choices, see :doc:`application organization

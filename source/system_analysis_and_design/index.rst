@@ -28,6 +28,50 @@ when new constraints or evidence appear.
    modeling
    system_design
 
+System design topics
+--------------------
+
+Use the canonical guide for each design concern. These links point to the
+pages that explain the topic in detail; they avoid maintaining duplicate
+copies of the same guidance.
+
+.. list-table:: System design topic guide
+   :header-rows: 1
+   :widths: 35 65
+
+   * - Topic
+     - Canonical guide
+   * - Advanced load balancing and traffic management
+     - :doc:`Load Balancing and Reverse Proxies <../networking/load_balancing>`
+   * - API gateways and service meshes
+     - :ref:`API Gateways and Service Meshes <architecture-api-gateway-and-service-mesh>`
+   * - Caching strategies
+     - :doc:`Caching <caching>`
+   * - Database scaling and sharding
+     - :ref:`Sharding <system-design-sharding>`
+   * - Consistency models and the CAP theorem
+     - :ref:`Consistency Models and CAP <system-design-consistency-models>`
+   * - Data replication and disaster recovery
+     - :ref:`Replication <system-design-replication>` and :doc:`backup and disaster recovery <../devops/backup_recovery>`
+   * - Event-driven architecture and streaming
+     - :doc:`Event-Driven Systems <event_driven_systems>`
+   * - Background jobs and reliable messaging
+     - :doc:`Event-Driven Systems <event_driven_systems>`
+   * - File and object storage
+     - :ref:`Object Storage <system-design-object-storage>`
+   * - Rate limiting and throttling
+     - :ref:`Rate Limiting <system-design-rate-limiting>`
+   * - Authentication, authorization, and security
+     - :doc:`Authentication <../authentication/index>` and :doc:`API security patterns <../backend/rest_api_design_patterns>`
+   * - Monitoring, logging, and distributed tracing
+     - :doc:`Observability <../devops/observability>`
+   * - Resilience and fault-tolerance patterns
+     - :ref:`Resilience Patterns <architecture-resilience-patterns>`
+   * - Distributed transactions and sagas
+     - :ref:`Distributed Transactions and Sagas <architecture-distributed-transactions-and-sagas>`
+   * - Capacity planning and performance optimization
+     - :ref:`Capacity Planning and Performance Optimization <system-design-capacity-planning>`
+
 Related foundations
 -------------------
 

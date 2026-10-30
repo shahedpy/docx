@@ -219,7 +219,9 @@ An **API gateway** is an HTTP-aware entry point that can route requests and
 apply shared policies such as authentication, rate limits, and logging. A
 **web server** accepts HTTP connections and serves content or forwards requests;
 one product can perform both roles, but the terms describe different
-responsibilities.
+responsibilities. For gateway routing, service meshes, and their operational
+trade-offs, see :ref:`API Gateways and Service Meshes
+<architecture-api-gateway-and-service-mesh>`.
 
 SOAP
 ~~~~
