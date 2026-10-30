@@ -59,6 +59,33 @@ Protocols provide:
   dynamically throttling transmission rates based on measured round-trip times
   and packet loss.
 
+.. _symmetric-encryption:
+
+Symmetric Encryption in Transit
+--------------------------------
+
+Symmetric encryption uses the same secret key to encrypt and decrypt data.
+Both endpoints must hold that key securely; this diagram omits the separate
+key-establishment step. See the `NIST glossary definition of symmetric
+cryptography <https://csrc.nist.gov/glossary/term/Symmetric_Cryptography>`__.
+
+.. figure:: assets/symmetric-encryption-flow.svg
+   :alt: The sender encrypts the plaintext HELLO with a shared secret key. Ciphertext travels
+         across the network, where an attacker can copy it but does not have the key. The
+         recipient uses the same key to decrypt HELLO. The ciphertext is illustrative; encryption
+         alone does not detect tampering.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   The same secret key is used at both endpoints; the attacker sees only the
+   ciphertext in transit.
+
+Encryption does not always detect message modification. Prefer authenticated
+encryption where appropriate; NIST identifies GCM as a general-purpose
+authenticated-encryption mode in its `block cipher guidance
+<https://csrc.nist.gov/projects/block-cipher-techniques/bcm/current-modes>`__.
+
 How Network Protocols Work: The Packet Lifecycle
 ------------------------------------------------
 

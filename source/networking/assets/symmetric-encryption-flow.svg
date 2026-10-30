@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">How symmetric encryption protects a message</title>
+  <desc id="desc">The sender encrypts the plaintext HELLO with a shared secret key. Ciphertext travels across the network, where an attacker can copy it but does not have the key. The receiver uses the same shared key to decrypt the message back to HELLO. Both endpoints hold the key securely before sending.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EEF2FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-accent: #4F46E5;
+        --diagram-accent-surface: #EEF2FF;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-cipher: #7C3AED;
+        --diagram-cipher-surface: #F5F3FF;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #272E59;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-accent: #A5B4FC;
+          --diagram-accent-surface: #272E59;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-danger: #FB7185;
+          --diagram-danger-surface: #3F1722;
+          --diagram-cipher: #C4B5FD;
+          --diagram-cipher-surface: #312E58;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #272E59;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-accent: #A5B4FC;
+        --diagram-accent-surface: #272E59;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-danger: #FB7185;
+        --diagram-danger-surface: #3F1722;
+        --diagram-cipher: #C4B5FD;
+        --diagram-cipher-surface: #312E58;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EEF2FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-accent: #4F46E5;
+        --diagram-accent-surface: #EEF2FF;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-cipher: #7C3AED;
+        --diagram-cipher-surface: #F5F3FF;
+      }
+      .flow-stream {
+        stroke-dasharray: 8 8;
+        animation: flowDash 2.4s linear infinite;
+      }
+      .intercept-stream {
+        stroke-dasharray: 5 7;
+        animation: flowDash 2.4s linear infinite;
+      }
+      @keyframes flowDash {
+        to { stroke-dashoffset: -32; }
+      }
+      .flow-packet {
+        pointer-events: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream,
+        .intercept-stream {
+          animation: none !important;
+          stroke-dasharray: none;
+        }
+        .flow-packet,
+        animateMotion {
+          display: none !important;
+        }
+      }
+    </style>
+    <marker id="arrow-accent" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #4F46E5)"/>
+    </marker>
+    <marker id="arrow-cipher" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-cipher, #7C3AED)"/>
+    </marker>
+    <marker id="arrow-danger" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-danger, #DC2626)"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="1198" height="718" rx="24" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="2"/>
+  <text x="60" y="40" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="700" letter-spacing="1" fill="var(--diagram-accent, #4F46E5)" data-safe-width="1080" data-safe-height="22">NETWORKING / CONFIDENTIALITY</text>
+  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="var(--diagram-title, #0F172A)" data-safe-width="1080" data-safe-height="45">How symmetric encryption protects a message</text>
+  <text x="60" y="126" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="400" fill="var(--diagram-text-muted, #526176)" data-safe-width="1080" data-safe-height="28">One shared secret key encrypts the message and decrypts it at the other end.</text>
+
+  <!-- The shared key is shown as a prerequisite, separate from the message path. -->
+  <path d="M430 230V270M770 230V270" fill="none" stroke="var(--diagram-success, #059669)" stroke-width="2.5" stroke-dasharray="5 6" stroke-linecap="round"/>
+  <rect x="330" y="160" width="540" height="70" rx="18" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success, #059669)" stroke-width="1.7"/>
+  <circle cx="375" cy="190" r="12" fill="none" stroke="var(--diagram-success, #059669)" stroke-width="3"/>
+  <path d="M386 199L401 214M395 208L401 202M390 203L396 197" fill="none" stroke="var(--diagram-success, #059669)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="425" y="190" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="700" fill="var(--diagram-text, #172033)" data-safe-width="410" data-safe-height="28">Same secret key at both endpoints</text>
+  <text x="425" y="214" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="15" font-weight="400" fill="var(--diagram-text-muted, #526176)" data-safe-width="410" data-safe-height="22">Shared securely before the message is sent</text>
+
+  <!-- Message paths end at the boundaries of the sender, transformations, and receiver. -->
+  <path class="flow-stream" d="M137 330H350" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="4" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow-accent)"/>
+  <path class="flow-stream" d="M510 330H690" fill="none" stroke="var(--diagram-cipher, #7C3AED)" stroke-width="4" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow-cipher)"/>
+  <path class="flow-stream" d="M850 330H1068" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="4" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow-accent)"/>
+  <!-- The attacker receives a copy of the in-transit ciphertext, not the shared key. -->
+  <path class="intercept-stream" d="M600 330V455" fill="none" stroke="var(--diagram-danger, #DC2626)" stroke-width="3" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow-danger)"/>
+
+  <circle class="flow-packet" r="5" fill="var(--diagram-accent, #4F46E5)" opacity="0.95" aria-hidden="true" focusable="false"><animateMotion dur="1.8s" begin="0s" calcMode="linear" repeatCount="indefinite" path="M137 330H350"/></circle>
+  <circle class="flow-packet" r="5" fill="var(--diagram-cipher, #7C3AED)" opacity="0.95" aria-hidden="true" focusable="false"><animateMotion dur="1.8s" begin="0.6s" calcMode="linear" repeatCount="indefinite" path="M510 330H690"/></circle>
+  <circle class="flow-packet" r="5" fill="var(--diagram-accent, #4F46E5)" opacity="0.95" aria-hidden="true" focusable="false"><animateMotion dur="1.8s" begin="1.2s" calcMode="linear" repeatCount="indefinite" path="M850 330H1068"/></circle>
+  <circle class="flow-packet" r="4" fill="var(--diagram-danger, #DC2626)" opacity="0.9" aria-hidden="true" focusable="false"><animateMotion dur="1.8s" begin="1.5s" calcMode="linear" repeatCount="indefinite" path="M600 330V455"/></circle>
+
+  <!-- Sender and receiver symbols sit outside the message path. -->
+  <circle cx="110" cy="301" r="11" fill="var(--diagram-accent-surface, #EEF2FF)" stroke="var(--diagram-accent, #4F46E5)" stroke-width="2.5"/>
+  <path d="M87 344C87 326 96 317 110 317C124 317 133 326 133 344" fill="var(--diagram-accent-surface, #EEF2FF)" stroke="var(--diagram-accent, #4F46E5)" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="110" y="378" text-anchor="middle" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="15" font-weight="700" letter-spacing=".7" fill="var(--diagram-text, #172033)" data-safe-width="100" data-safe-height="22">SENDER</text>
+  <circle cx="1090" cy="301" r="11" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success, #059669)" stroke-width="2.5"/>
+  <path d="M1067 344C1067 326 1076 317 1090 317C1104 317 1113 326 1113 344" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success, #059669)" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="1090" y="378" text-anchor="middle" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="15" font-weight="700" letter-spacing=".7" fill="var(--diagram-text, #172033)" data-safe-width="110" data-safe-height="22">RECIPIENT</text>
+
+  <!-- Transformation nodes cover the connector shaft and keep their borders visible. -->
+  <rect x="350" y="270" width="160" height="120" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent, #4F46E5)" stroke-width="2"/>
+  <path d="M411 311V302A19 19 0 0 1 449 302V311" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="4" stroke-linecap="round"/>
+  <rect x="410" y="308" width="40" height="30" rx="6" fill="var(--diagram-accent-surface, #EEF2FF)" stroke="var(--diagram-accent, #4F46E5)" stroke-width="2.5"/>
+  <circle cx="430" cy="320" r="3" fill="var(--diagram-accent, #4F46E5)"/>
+  <path d="M430 323V329" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="430" y="361" text-anchor="middle" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="16" font-weight="700" letter-spacing=".7" fill="var(--diagram-text, #172033)" data-safe-width="136" data-safe-height="22">ENCRYPT</text>
+  <text x="430" y="381" text-anchor="middle" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="400" fill="var(--diagram-text-muted, #526176)" data-safe-width="140" data-safe-height="18">with the shared key</text>
+
+  <rect x="690" y="270" width="160" height="120" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-success, #059669)" stroke-width="2"/>
+  <path d="M751 311V302A19 19 0 0 1 789 302V305" fill="none" stroke="var(--diagram-success, #059669)" stroke-width="4" stroke-linecap="round"/>
+  <rect x="750" y="308" width="40" height="30" rx="6" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success, #059669)" stroke-width="2.5"/>
+  <circle cx="770" cy="320" r="3" fill="var(--diagram-success, #059669)"/>
+  <path d="M770 323V329" fill="none" stroke="var(--diagram-success, #059669)" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="770" y="361" text-anchor="middle" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="16" font-weight="700" letter-spacing=".7" fill="var(--diagram-text, #172033)" data-safe-width="136" data-safe-height="22">DECRYPT</text>
+  <text x="770" y="381" text-anchor="middle" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="400" fill="var(--diagram-text-muted, #526176)" data-safe-width="140" data-safe-height="18">with the same key</text>
+
+  <!-- Plaintext and ciphertext labels sit above their corresponding path segments. -->
+  <text x="257" y="271" text-anchor="middle" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" letter-spacing=".7" fill="var(--diagram-text-muted, #526176)" data-safe-width="112" data-safe-height="18">PLAINTEXT</text>
+  <rect x="207" y="281" width="100" height="40" rx="10" fill="var(--diagram-accent-surface, #EEF2FF)" stroke="var(--diagram-accent, #4F46E5)" stroke-width="1.5"/>
+  <text x="257" y="308" text-anchor="middle" font-family="Menlo,Consolas,monospace" font-size="20" font-weight="700" fill="var(--diagram-accent, #4F46E5)" data-safe-width="80" data-safe-height="25">HELLO</text>
+  <text x="600" y="271" text-anchor="middle" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" letter-spacing=".7" fill="var(--diagram-cipher, #7C3AED)" data-safe-width="168" data-safe-height="18">CIPHERTEXT</text>
+  <rect x="520" y="281" width="160" height="40" rx="10" fill="var(--diagram-cipher-surface, #F5F3FF)" stroke="var(--diagram-cipher, #7C3AED)" stroke-width="1.5"/>
+  <text x="600" y="308" text-anchor="middle" font-family="Menlo,Consolas,monospace" font-size="18" font-weight="700" fill="var(--diagram-cipher, #7C3AED)" data-safe-width="136" data-safe-height="25">9F 2A ···</text>
+  <text x="944" y="271" text-anchor="middle" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" letter-spacing=".7" fill="var(--diagram-text-muted, #526176)" data-safe-width="112" data-safe-height="18">PLAINTEXT</text>
+  <rect x="894" y="281" width="100" height="40" rx="10" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success, #059669)" stroke-width="1.5"/>
+  <text x="944" y="308" text-anchor="middle" font-family="Menlo,Consolas,monospace" font-size="20" font-weight="700" fill="var(--diagram-success, #059669)" data-safe-width="80" data-safe-height="25">HELLO</text>
+
+  <rect x="460" y="455" width="280" height="112" rx="16" fill="var(--diagram-danger-surface, #FEF2F2)" stroke="var(--diagram-danger, #DC2626)" stroke-width="2"/>
+  <text x="600" y="482" text-anchor="middle" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="700" letter-spacing=".8" fill="var(--diagram-danger, #DC2626)" data-safe-width="240" data-safe-height="20">ATTACKER COPIES</text>
+  <text x="600" y="510" text-anchor="middle" font-family="Menlo,Consolas,monospace" font-size="18" font-weight="700" fill="var(--diagram-cipher, #7C3AED)" data-safe-width="220" data-safe-height="24">9F 2A ···</text>
+  <text x="600" y="539" text-anchor="middle" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="400" fill="var(--diagram-text, #172033)" data-safe-width="250" data-safe-height="20">ciphertext only; no shared key</text>
+
+  <path d="M60 608H1140" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5"/>
+  <text x="60" y="641" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="17" font-weight="400" fill="var(--diagram-text-muted, #526176)" data-safe-width="1080" data-safe-height="25">Illustrative ciphertext; the actual output varies. Encryption alone does not detect tampering.</text>
+  <text x="60" y="673" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="17" font-weight="600" fill="var(--diagram-title, #0F172A)" data-safe-width="1080" data-safe-height="25">Use authenticated encryption and protect the shared key.</text>
+</svg>
