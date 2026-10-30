@@ -81,6 +81,26 @@ Design Inspiration
 For hands-on website recreation and layout challenges, see
 :ref:`Frontend Practice Platforms <frontend-practice-platforms>`.
 
+Curated Website and Product UI References
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Use these galleries to study published websites and shipped product
+interfaces. Treat examples as references: check that a pattern fits the
+project's users, content, accessibility needs, and goals before reusing it.
+
+* `Awwwards <https://www.awwwards.com/>`__ — Browse award selections,
+  nominees, and collections for distinctive web design, interaction, and
+  motion references.
+* `Mobbin <https://mobbin.com/>`__ — Study real app and website screens and
+  user flows to understand product UI patterns and journeys.
+* `Recent (formerly Godly) <https://recent.design/>`__ — Explore a curated feed
+  of website, product, and visual design inspiration; it is the current home
+  of the Godly website gallery.
+* `Landbook <https://land-book.com/>`__ — Browse a hand-picked website gallery
+  with references for full pages, sections, mobile layouts, and motion.
+* `Refero <https://refero.design/>`__ — Research real product screens, flows,
+  and interface patterns before making design decisions.
+
 .. figure:: assets/resources-topic-map.svg
    :alt: A design workbench places inspiration references, design tokens, and licensed assets beside
          a browser mockup. These inputs converge on one interface rather than forming an arbitrary
@@ -93,7 +113,6 @@ For hands-on website recreation and layout challenges, see
 
 * `Dribbble <https://dribbble.com/>`_
 * `Behance <https://www.behance.net/>`_
-* `Awwwards <https://www.awwwards.com/>`_
 * `SiteInspire <https://www.siteinspire.com/>`_
 * `Design Vault <https://designvault.io/>`_ - Real product and interface
   examples for UI pattern inspiration.
@@ -101,11 +120,9 @@ For hands-on website recreation and layout challenges, see
 * `Muzli <https://muz.li/>`_
 * `Designspiration <https://www.designspiration.com/>`_
 * `Pinterest <https://www.pinterest.com/>`_
-* `Land-book <https://land-book.com/>`_
 * `One Page Love <https://onepagelove.com/>`_
 * `UI Movement <https://uimovement.com/>`_
 * `Collect UI <https://collectui.com/>`_
-* `Mobbin <https://mobbin.design/>`_
 * `Pttrns <https://pttrns.com/>`_
 * `Lapa Ninja <https://www.lapa.ninja/>`_
 * `UI Garage <https://uigarage.net/>`_
@@ -114,14 +131,11 @@ For hands-on website recreation and layout challenges, see
 * `CSS-Tricks <https://css-tricks.com/>`_
 * `GitHub Trending <https://github.com/trending>`_
 * `App Store Screenshot Design Inspiration | before.click <https://before.click/>`__
-* `Browse iOS Apps | Mobbin <https://mobbin.com/browse/ios/apps>`__
-* `Browse Web Apps | Mobbin <https://mobbin.com/browse/web/apps>`__
 * `Case Study Club – Curated UX Case Study Gallery <https://www.casestudy.club/>`__
 * `Curated web design inspiration catalog <https://www.curated.design/>`__
 * `Daily UI Design Challenge, Inspiration, and Resources <https://www.dailyui.co/>`__
 * `Design Spells · Design details that feel like magic <https://designspells.com/>`__
 * `Dark Mode Design 🌘 Handpicked website inspiration <https://www.darkmodedesign.com/>`__
-* `Godly — Astronomically good web design inspiration <https://godly.website/>`__
 * `High Quality UI Design Inspiration Library <https://uibits.co/>`__
 * `Page Collective - landing page design inspiration <https://pagecollective.com/>`__
 * `Screenlane - Web & mobile UI design inspiration <https://screenlane.com/>`__
@@ -542,7 +556,6 @@ Design tools
 * `Proto.io - Prototyping for all <https://proto.io/>`__
 * `ProtoPie | High-Fidelity Prototyping for Mobile, Desktop, Web & IoT <https://www.protopie.io/>`__
 * `QClay | Creative Design and Development Agency <https://qclay.design/>`__
-* `Refero — design references for your next project <https://refero.design/>`__
 * `Resumake <https://resumake.io/>`__
 * `Rive - Build interactive animations that run anywhere <https://rive.app/>`__
 * `Screenhance - Turn Screenshots into Stunning Visual Assets <https://app.screenhance.com/home>`__
