@@ -51,8 +51,8 @@ small data model, and one straightforward deployment.
 - **Recipe Finder and Sharing Platform** - Search an external recipe API and
   let users save or publish recipes.
 - **Online Bookstore** - Browse books, manage a cart, and place test orders.
-- **Quiz Application** - Create question sets, submit answers, and calculate
-  results.
+- **Quiz Application** - Create question sets, run solo or multiplayer rounds,
+  submit answers, and calculate results.
 - **Student Portal** - Manage student profiles, courses, notices, and grades.
 - **Expense Tracker** - Record transactions and summarize spending by
   category.
@@ -96,6 +96,8 @@ file storage, richer workflows, or third-party integrations.
   and notifications; a visual variant can resemble Instagram or Twitter.
 - **Real-Time Chat** - Add conversations, presence, message history, and
   reconnect-safe delivery.
+- **Multiplayer Tic-Tac-Toe** - Synchronize turns, validate moves, handle
+  disconnects, and keep each player's game state consistent.
 - **Learning Management System** - Manage instructors, courses, lessons,
   enrollment, assignments, and progress.
 - **Hotel Booking System** - Search availability, reserve rooms, and prevent
