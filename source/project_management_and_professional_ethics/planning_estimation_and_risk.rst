@@ -171,6 +171,32 @@ Break-even analysis determines the point where total revenue equals total costs
 
    \text{Break-Even Point (Units)} = \frac{\text{Fixed Costs}}{\text{Price per Unit} - \text{Variable Cost per Unit}}
 
+Forecasting Project Variables
+-----------------------------
+
+Forecasting estimates future values such as demand, project costs, revenue, or
+team capacity. Use it to inform proposals, budgets, and resource plans. The
+available evidence determines which method is appropriate.
+
+- **No relevant historical data:** Use judgment methods such as expert or
+  sales-force estimates, surveys, Delphi panels, scenario planning, and
+  comparisons with analogous projects.
+- **Relevant historical data:** Choose between:
+
+  - **Conditional methods:** Relate the value being forecast to explanatory
+    variables. Regression and econometric models are common examples; leading
+    indicators may also inform the estimate. Correlation can identify an
+    association, but does not by itself establish causation.
+  - **Unconditional time-series methods:** Project from patterns in the
+    variable's own historical values, using methods such as moving averages
+    and other smoothing techniques.
+
+A moving average uses the mean of a fixed number of recent observations to
+smooth short-term variation. A three-month moving average, for example, uses
+the latest three monthly values to estimate the next period. Because it gives
+weight to recent observations, it can lag when the underlying pattern changes
+quickly.
+
 Project Scheduling and Network Analysis
 ---------------------------------------
 

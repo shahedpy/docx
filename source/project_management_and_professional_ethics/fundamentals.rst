@@ -86,6 +86,12 @@ affecting the others:
 - Cutting the **Cost** (budget) requires either lengthening the **Time** or
   slimming down the **Scope**.
 
+Project managers also aim to minimize elapsed time, resource use, and capital
+investment while delivering the agreed scope without avoidable delay. These
+goals can conflict: shortening a schedule may require more people or tooling,
+while reducing investment may require a longer schedule or narrower scope. Use
+the triple constraint to make those trade-offs explicit.
+
 .. tip::
 
    According to Brooks's Law, *adding manpower to a late software project makes
