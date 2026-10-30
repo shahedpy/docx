@@ -307,6 +307,25 @@ When documenting broad, multi-component systems, protocol suites, or complex pip
 For narrowly scoped changes, preserve unrelated elements and respect the
 user's explicit constraints.
 
+### Arrow and Connector Placement
+
+For every infographic that contains arrows or connectors:
+
+1. Mark the source and destination boundaries before drawing the path. The
+   visible arrowhead must meet the intended boundary; it must not stop in a
+   gap, point into a node, or disappear beneath a node fill.
+2. Check the direction and arrowhead at every end. A bidirectional connector
+   must visibly connect both intended elements, with enough shaft between the
+   arrowheads to read as a two-way relationship.
+3. Place each label in relation to the connector it describes. Center it over
+   or beside that connector with clear separation from nodes and arrowheads.
+   For labels such as ``read / write``, verify that the text is centered on the
+   app-to-store connector rather than appearing attached to either node.
+4. Render the complete infographic and inspect every connector and label at
+   full and reduced widths, in both themes. Repeat the inspection for each
+   responsive or alternate layout; checking only SVG coordinates is not
+   sufficient.
+
 ---
 
 ## Title Guidelines
@@ -682,6 +701,10 @@ Before completing any documentation change, verify:
 - Infographic compositions are subject-driven.
 - Unrelated SVGs do not unnecessarily repeat the same composition.
 - Arrows and connectors are clearly visible.
+- Every arrowhead meets the intended source or target boundary, points in the
+  correct direction, and remains visible after rendering.
+- Connector labels are visually attached to the connector they describe and
+  do not collide with nodes, arrowheads, or other labels.
 - No infographic text escapes its intended container.
 - Point numbers, step badges, and icon circles maintain adequate vertical breathing room (at least 12px to 16px) from card headers.
 - Card header banners at the top of cards have square bottom corners (0 border radius on bottom-left and bottom-right) so they cleanly meet the card body without corner gaps or notches.
