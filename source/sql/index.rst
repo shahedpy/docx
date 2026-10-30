@@ -273,6 +273,8 @@ Aggregate rows by group:
    FROM PhoneNumbers
    GROUP BY customer_id;
 
+.. _sql-query-execution-order:
+
 SQL Query Execution Order
 -------------------------
 
@@ -368,6 +370,27 @@ employees:
 
 ``NOT EXISTS`` avoids the surprising ``NULL`` behavior that can make ``NOT IN``
 return no rows.
+
+The same pattern finds customers with no sales or products that have never
+been sold:
+
+.. code-block:: sql
+
+   SELECT c.customer_id, c.name
+   FROM customers AS c
+   WHERE NOT EXISTS (
+     SELECT 1
+     FROM sales AS s
+     WHERE s.customer_id = c.customer_id
+   );
+
+   SELECT p.product_id, p.product_name
+   FROM products AS p
+   WHERE NOT EXISTS (
+     SELECT 1
+     FROM sales AS s
+     WHERE s.product_id = p.product_id
+   );
 
 Return the Top Rows per Group
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -468,6 +491,19 @@ This form ignores duplicate rows at the highest salary:
    WHERE salary < (SELECT MAX(salary) FROM employees);
 
 The result is ``NULL`` when no lower distinct salary exists.
+
+The expanded query cookbook is organized by use case in
+:ref:`Real-World SQL Query Patterns <sql-real-world-query-patterns>`.
+
+.. _sql-real-world-query-patterns:
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Real-World SQL Query Patterns
+
+   employee_queries
+   sales_reporting
+   data_quality
 
 Verification
 ~~~~~~~~~~~~
@@ -1288,12 +1324,16 @@ Filter aggregated groups using the ``HAVING`` clause:
    GROUP BY department
    HAVING COUNT(*) > 5;
 
+.. _sql-where-vs-having:
+
 **WHERE vs. HAVING (Critical Interview Distinction)**:
 
 - ``WHERE`` filters rows **before** aggregation takes place.
 - ``HAVING`` filters summary groups **after** ``GROUP BY`` has assembled buckets.
 - Writing ``WHERE COUNT(*) > 5`` causes a SQL compilation error because row-level
   filtering occurs before aggregate functions are calculated.
+- For a sales-reporting example that uses both clauses, see
+  :ref:`Filter Rows Before Grouping <sales-reporting-where-having>`.
 
 4. Ranking, Pagination, and Nth-Highest Values
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1400,6 +1440,12 @@ References
   <https://www.postgresql.org/docs/current/tutorial-sql.html>`__
 - `PostgreSQL tutorial: foreign keys
   <https://www.postgresql.org/docs/current/tutorial-fk.html>`__
+- `PostgreSQL window functions
+  <https://www.postgresql.org/docs/current/functions-window.html>`__
+- `PostgreSQL aggregate functions
+  <https://www.postgresql.org/docs/current/functions-aggregate.html>`__
+- `PostgreSQL set-returning functions
+  <https://www.postgresql.org/docs/current/functions-srf.html>`__
 - `MySQL 8.4 optimization and indexes
   <https://dev.mysql.com/doc/refman/8.4/en/optimization-indexes.html>`__
 - `MySQL window function concepts
