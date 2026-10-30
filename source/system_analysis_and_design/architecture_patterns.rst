@@ -46,6 +46,41 @@ Monoliths are often easier to build, test, and operate at the beginning of a
 product. They become painful when boundaries are unclear, deployments are slow,
 or unrelated teams block each other.
 
+Monoliths and microservices
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table:: Deployment-shape trade-offs
+   :header-rows: 1
+   :widths: 22 39 39
+
+   * - Aspect
+     - Monolith
+     - Microservices
+   * - Deployment
+     - Most application capabilities ship as one unit.
+     - Services can be deployed independently when their contracts allow it.
+   * - Scaling
+     - Scale the application as a whole.
+     - Scale services independently when workload or capacity requires it.
+   * - Data
+     - Modules may share a database and transaction boundary.
+     - Services should own data through explicit contracts; cross-service
+       workflows need coordination or eventual consistency.
+   * - Operational cost
+     - Fewer network and deployment boundaries to operate.
+     - Requires service discovery, distributed observability, failure
+       handling, and deployment coordination.
+   * - Often a fit when
+     - One team can change and release the system together and independent
+       scaling is not needed.
+     - Independent ownership, deployment, or scaling justifies the extra
+       distributed-system work.
+
+Start with the simplest shape that meets current requirements. A well-separated
+monolith can preserve module boundaries while keeping one deployable unit;
+extract a service when a concrete ownership, release, or scaling need supports
+the added operational cost.
+
 .. _architecture-feature-flag:
 
 Feature Flag

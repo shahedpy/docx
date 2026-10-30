@@ -54,18 +54,30 @@ SQL vs NoSQL Paradigms
 ----------------------
 
 .. figure:: assets/sql-vs-nosql-database-paradigms.svg
-   :alt: Animated 3-step comparison of SQL and NoSQL database paradigms: Step 1 shows relational rows in tables linked by IDs (foreign keys) in SQL databases like PostgreSQL and MySQL. Step 2 illustrates all-or-nothing transactional atomicity in SQL where failures trigger automatic rollbacks. Step 3 demonstrates NoSQL horizontal scaling where documents are hashed by partition key and distributed across independent machines.
+   :alt: Animated comparison of relational tables and foreign keys, a transaction that commits or rolls back, and one distributed document-store design. The third panel illustrates partitioning by key; distribution and transaction support depend on the database product and configuration.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Three foundational architectural differences: relational linkages, transactional atomicity, and horizontal partition hashing.
+   Relational data, transaction boundaries, and one example of partitioning document data across nodes.
 
-Understanding the difference between relational (SQL) and non-relational (NoSQL) databases comes down to three foundational concepts:
+Relational and non-relational databases differ in their data models and query
+interfaces, but the labels do not by themselves determine transaction support,
+consistency, or scaling limits:
 
-1. **Data Structure and Relationships (SQL)**: Relational databases organize data into strict tables with typed rows and columns. Records link to one another through primary and foreign keys (for example, a listing's ``seller_id`` referencing a user's ``id``), ensuring referential integrity and preventing orphaned records.
-2. **Transactional Atomicity (SQL)**: SQL engines support ACID transactions where multi-step workflows either completely succeed or completely abort (all-or-nothing). If an order creation succeeds but a subsequent inventory reduction crashes, the entire transaction is rolled back, preventing corrupted business states.
-3. **Horizontal Partitioning and Scalability (NoSQL)**: NoSQL databases (such as document or key-value stores) prioritize horizontal distribution. Rather than executing cross-table joins on a single server, records are hashed by a partition key (such as ``hash(userId)``) and distributed across independent cluster nodes, allowing linear scale-out for massive write and read throughput.
+1. **Relational model:** Relational databases represent data in tables and
+   express relationships with keys and constraints. A listing's ``seller_id``
+   can reference a user's ``id``, for example. Schemas and constraints help
+   preserve relationships, while the design still needs to account for schema
+   changes and query patterns.
+2. **Transactions:** Relational databases commonly support transactions across
+   multiple rows or tables. Transaction and isolation guarantees vary by
+   engine and configuration; choose the guarantees the application needs.
+3. **Distribution:** Database products partition, replicate, and scale in
+   different ways. Some relational and non-relational databases support
+   horizontal distribution. Compare a specific product's consistency,
+   transaction, query, and operational behavior instead of assuming that a
+   NoSQL label guarantees scale-out or that SQL requires one server.
 
 Common Database Types
 ---------------------
@@ -96,6 +108,18 @@ Examples:
 - Redis
 - Cassandra
 
+Structured and semi-structured data
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Structured data follows a defined model, such as rows with named columns and
+types. Semi-structured data carries some organization in its fields or tags,
+but records may have optional or evolving attributes; JSON and XML are common
+formats. This distinction describes the data, not a mandatory database choice:
+relational databases can store JSON, and document databases still benefit from
+validation and a deliberate model. For entities, keys, relationships, and
+diagram choices, see :doc:`Modeling and Diagrams <modeling>` and
+:doc:`SQL <../sql/index>`.
+
 
 Real-Life Analogy
 -----------------
@@ -115,6 +139,19 @@ Selection Guidelines
 - Use relational databases when data relationships and transactions are critical.
 - Compare relational and NoSQL options against actual access patterns; neither
   flexible schemas nor horizontal scaling automatically requires NoSQL.
+
+Before selecting a database, identify the operations the application performs
+most often and the guarantees each one needs. Compare:
+
+* Data shape, relationships, constraints, and expected schema changes.
+* Query patterns, including joins, range scans, and key-based lookups.
+* Read-to-write ratio, request volume, data growth, and latency targets.
+* Transaction boundaries, consistency needs, and acceptable staleness.
+* Backup, restore, availability, operational skills, and total cost.
+
+Use a representative workload to validate the choice. A data model that makes
+common operations straightforward can be more useful than selecting a database
+from a technology category alone.
 
 Advanced Database Concepts
 --------------------------

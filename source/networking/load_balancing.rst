@@ -17,60 +17,110 @@ receive client traffic first, then decide where each request should go.
 Load Balancer
 -------------
 
-A load balancer distributes incoming traffic across multiple backend servers.
-This improves reliability because one unhealthy or overloaded server does not
-have to handle every request.
+A load balancer can improve availability and capacity by distributing traffic
+across multiple healthy backend servers. The load balancer and shared
+dependencies also need their own availability plan.
 
 .. figure:: assets/load-balancer-traffic-distribution.svg
-   :alt: Animated 3-step explanation of load balancing: (1) Single server taking every request suffers resource exhaustion, high latency, and crashes under heavy traffic, (2) a load balancer at yourapp.com distributes incoming requests across healthy Server 1, Server 2, and Server 3, and (3) automated health checks every 30s detect a dead Server 3, removing it from rotation and routing traffic seamlessly to Server 1 and Server 2 without user downtime.
+   :alt: Animated 3-step example of load balancing: a single server saturates,
+         a load balancer distributes traffic across three servers, and
+         configured health checks stop selecting an unhealthy server for new
+         requests. Detection delay and disruption depend on configuration.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   How a load balancer ensures high availability: single-server failure mode, traffic distribution across worker nodes, and automated health checks bypassing dead instances.
+   How a load balancer can improve availability by distributing traffic and
+   excluding unhealthy instances.
 
-Core Mechanics: How Load Balancers Prevent Downtime
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. _core-mechanics-how-load-balancers-prevent-downtime:
 
-1. **Single Server Bottleneck (Single Point of Failure)**:
-   When all client requests converge on a single monolithic server, surge
-   traffic quickly exhausts available TCP connection queues, CPU compute, and
-   memory buffers. Response times climb from milliseconds to seconds ("Slow"),
-   and the host eventually crashes under load ("dies"), returning HTTP 503
-   Service Unavailable errors to users.
+How Load Balancers Reduce Downtime
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-2. **Traffic Distribution Across Servers**:
-   A load balancer acts as a reverse proxy entry point (e.g., ``yourapp.com``)
-   that terminates or intercepts client connections and spreads incoming
-   requests across a horizontal pool of backend compute instances (Server 1,
-   Server 2, Server 3). This prevents any single machine from becoming a
-   bottleneck and allows aggregate throughput to scale linearly with demand.
+1. **Single-server bottleneck:** When all client requests converge on one
+   server, a traffic surge can exhaust CPU, memory, network, or connection
+   capacity. Queues grow, latency rises, and requests may time out or receive
+   an error such as HTTP ``503 Service Unavailable``.
 
-3. **Active Health Checks and Automatic Failover**:
-   The load balancer continuously monitors the health of every backend node by
-   sending periodic probes (e.g., active HTTP ``GET /health`` or TCP connection
-   checks every 30 seconds). If a server crashes or fails to respond within a
-   configured timeout window (Server 3), the load balancer immediately evicts
-   it from the active routing pool. Subsequent client requests are seamlessly
-   forwarded to healthy instances (Server 1 and Server 2), delivering zero
-   downtime to end users. When the failing server recovers and passes consecutive
-   health checks, it is automatically reintegrated into the active rotation.
+2. **Traffic distribution across servers:** A load balancer spreads eligible
+   connections or requests across backend instances. This can increase the
+   tier's aggregate capacity, but actual throughput depends on request cost,
+   shared dependencies, and other bottlenecks.
+
+3. **Health checks and failover:** A load balancer can probe backends at
+   configured intervals using an HTTP endpoint or a transport connection
+   check. After configured failure thresholds, it can stop selecting an
+   unhealthy instance for new traffic. Detection takes time and existing
+   connections may still fail, so health checks reduce impact but do not
+   guarantee zero downtime. A recovered instance returns to service according
+   to the configured success criteria.
 
 Common responsibilities:
 
 - Spread requests across app instances.
 - Remove unhealthy servers from rotation.
-- Support zero-downtime deployments.
+- Support rolling deployments with health checks and connection draining; a
+  load balancer alone does not guarantee zero downtime.
 - Terminate TLS before forwarding traffic internally.
 
-Common balancing strategies:
+Layer 4 and Layer 7 balancing
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-- **Round robin** sends requests to servers in order.
-- **Least connections** sends traffic to the server with the fewest active
-  connections.
-- **Weighted routing** sends more traffic to larger or healthier servers.
-- **IP hash** maps client IP addresses to specific backend instances for
-  pseudo-sticky session affinity.
+The layer describes what information a load balancer uses to route traffic.
+The exact features depend on the product and configuration.
+
+.. list-table:: Layer 4 and Layer 7 load balancing
+   :header-rows: 1
+   :widths: 19 39 42
+
+   * - Aspect
+     - Layer 4
+     - Layer 7
+   * - Routing input
+     - Network addresses, ports, and transport protocol such as TCP or UDP.
+     - Application request details such as HTTP host, path, headers, or
+       cookies.
+   * - Typical use
+     - Distribute connections when content-based routing is not needed.
+     - Route HTTP requests by host or path, or apply request-level rules.
+   * - Trade-off
+     - Usually does less request inspection; it cannot choose a backend from
+       HTTP paths it does not inspect.
+     - Can apply richer rules but must process application protocol details.
+
+Common balancing strategies
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table:: Load-balancing algorithm trade-offs
+   :header-rows: 1
+   :widths: 22 39 39
+
+   * - Strategy
+     - Useful when
+     - Limitation
+   * - Round robin
+     - Servers have similar capacity and requests have similar cost.
+     - Does not account for current server load or request duration.
+   * - Least connections
+     - Requests last for different amounts of time and active connections are
+       a useful load signal.
+     - Connection count may not reflect CPU use or the work still running.
+   * - Weighted round robin
+     - Servers have different configured capacities.
+     - Static weights need adjustment if actual capacity or load changes.
+   * - Hash-based routing (including consistent hashing)
+     - A stable mapping by client or resource key is useful for affinity or
+       cache locality.
+     - Hot keys remain hot; consistent hashing reduces but does not eliminate
+       key movement when membership changes.
+
+Choose using observed request cost, instance capacity, and failure behavior.
+Affinity can reduce cache misses for some workloads, but it is not a substitute
+for shared session state; see the :ref:`stateless application guidance
+<load-balancing-stateless-applications>`.
+
+.. _load-balancing-stateless-applications:
 
 Session State and Stateless Architecture: The "Disappearing Cart" Problem
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -146,9 +196,10 @@ Pattern 1: Stateless Application Servers + Shared Session Store (Recommended)
      session key (e.g., ``session:s_tony``).
    * When subsequent requests route to Server 2 or Server 3, each server queries
      Redis using the session cookie and retrieves the exact same cart data.
-   * *Advantages:* Linear horizontal scalability, seamless zero-downtime
-     deployments, and complete fault tolerance (if any server crashes, no user
-     sessions are lost).
+   * *Advantages:* Application instances can be replaced independently, and
+     an application-server failure does not by itself erase shared session
+     data. The session store still needs its own availability and recovery
+     design.
 
 Pattern 2: Sticky Sessions / Session Affinity (Alternative)
    The load balancer can be configured to bind a client to a specific backend

@@ -99,3 +99,128 @@ DevOps and Architecture
 8. Logging vs Monitoring
 9. Fault Tolerance
 10. Resilient System Design
+
+System Design Interview Framework
+----------------------------------
+
+Use a repeatable sequence to keep a design discussion tied to requirements and
+evidence. State assumptions as assumptions, and revisit them when a design
+choice exposes a constraint.
+
+1. **Clarify the problem.** Identify users, core use cases, scope, constraints,
+   and important functional requirements. Agree on quality targets such as
+   latency, availability, data retention, privacy, and recovery.
+2. **Estimate the workload.** Estimate active users, reads and writes per user,
+   average and peak requests per second, data size, retention, and bandwidth.
+   Show the assumptions and use estimates to identify likely bottlenecks, not
+   as precise capacity guarantees.
+3. **Define interfaces and data ownership.** Sketch the key APIs, entities,
+   relationships, consistency needs, and which component owns each record.
+4. **Draw the high-level design.** Trace one important request through the
+   client, entry point, application components, data stores, caches, and
+   asynchronous workers. Mark trust and failure boundaries.
+5. **Deep-dive into the critical paths.** Explain scaling, data distribution,
+   failure handling, security, and operational visibility where the
+   requirements need them. Avoid adding components without a stated reason.
+6. **Compare trade-offs and verify.** Explain alternatives, costs, and
+   unresolved risks. Name measurements, failure scenarios, or tests that would
+   validate the design.
+
+Practice: Design a URL Shortener
+--------------------------------
+
+This example shows how to apply the framework. The values below are
+illustrative assumptions; replace them with workload evidence for a real
+service.
+
+Requirements and assumptions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Assume the service creates a short code for a long URL, redirects visitors,
+supports expiration, and records aggregate click analytics. Keep custom aliases
+optional and outside the first version.
+
+* **Functional:** Create a short URL, redirect a known code to its destination,
+  return a clear response for an unknown or expired code, and expire links
+  according to their configured policy.
+* **Quality:** Redirects should be low-latency and available; code generation
+  must avoid collisions; analytics may be eventually consistent if that is
+  agreed with users.
+* **Security and abuse:** Accept only ``http`` and ``https`` destinations,
+  rate-limit link creation, and provide a way to report or disable abusive
+  links. Do not fetch destination URLs in the redirect request path.
+
+Capacity estimate
+~~~~~~~~~~~~~~~~~
+
+For an example of 10 million daily active users, assume each creates 0.1 links
+and follows 5 short links per day. That is about 1 million creates and 50
+million redirects per day:
+
+.. list-table:: Illustrative request and storage estimates
+   :header-rows: 1
+   :widths: 36 32 32
+
+   * - Measure
+     - Average estimate
+     - Five-times peak estimate
+   * - Link creation
+     - About 12 requests/second
+     - About 60 requests/second
+   * - Redirects
+     - About 580 requests/second
+     - About 2,900 requests/second
+
+If link metadata averages 1 kB and links are retained for a year, 1 million
+new links per day require roughly 365 GB of raw storage for that year. Indexes,
+replicas, backups, and operational headroom add to the actual storage need.
+The average request rate is total requests divided by 86,400 seconds; measure
+peak traffic rather than assuming it is exactly five times the average.
+
+API and data model
+~~~~~~~~~~~~~~~~~~
+
+.. list-table:: Minimal API contract
+   :header-rows: 1
+   :widths: 21 28 51
+
+   * - Operation
+     - Request
+     - Result
+   * - Create link
+     - ``POST /v1/links`` with ``{"url": "https://example.com/page"}``.
+     - ``201 Created`` with a generated short URL and optional expiry.
+   * - Redirect
+     - ``GET /{code}``.
+     - ``302 Found`` with a ``Location`` header, or ``404`` for an unknown
+       code and ``410`` for a known expired code if that distinction is kept.
+
+A minimal record can contain ``code`` (unique key), ``target_url``,
+``created_at``, ``expires_at``, and an optional owner ID. Use a unique database
+constraint on ``code``. Generate an unpredictable Base62 code; if a collision
+occurs, generate another and retry the insert. Do not expose an internal
+sequential database ID as the public code if enumeration is a concern.
+
+High-level design and trade-offs
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* Keep the redirect API stateless behind a load balancer. It looks up the code
+  in a cache, then reads the source-of-truth database on a miss.
+* Store link metadata in a database that can enforce unique codes and the
+  required expiry and ownership rules. Add read replicas only if measured read
+  demand requires them and the freshness behavior is acceptable.
+* Send click events to a queue for asynchronous aggregation so analytics work
+  does not block the redirect. Make event processing safe for duplicate
+  delivery; see :doc:`event-driven systems <event_driven_systems>`.
+* Set cache expiry no later than the link's expiration. If destinations can be
+  updated or disabled, invalidate affected cache entries and account for
+  already cached redirects.
+* Protect creation with rate limits and abuse controls. Monitor redirect
+  latency, cache hit rate, database load, error rate, queue lag, and failed
+  analytics processing.
+
+Verify the design with tests for code collisions, unknown and expired codes,
+redirect behavior, cache expiry and invalidation, duplicate click events,
+database or cache failure, and rate-limit enforcement. Revisit database
+partitioning or sharding only when measured data size or throughput exceeds
+the selected store's capacity.

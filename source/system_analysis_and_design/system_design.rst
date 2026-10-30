@@ -27,6 +27,38 @@ usage and failure conditions change. It is broader than writing individual
 features: it considers scalability, reliability, performance, maintainability,
 and the operational cost of running the system.
 
+High-Level Design and Low-Level Design
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+High-level design (HLD) sets the system boundary, major components, data flows,
+interfaces, and deployment shape. Low-level design (LLD) refines selected
+components into schemas, API details, algorithms, state transitions, and error
+handling. HLD establishes the constraints that LLD must satisfy; detailed
+decisions can reveal a need to revisit the higher-level design.
+
+.. list-table:: How design detail changes from HLD to LLD
+   :header-rows: 1
+   :widths: 22 39 39
+
+   * - Aspect
+     - High-level design
+     - Low-level design
+   * - Main question
+     - Which components and boundaries meet the requirements?
+     - How does a component implement its behavior and data rules?
+   * - Typical content
+     - Services, protocols, data ownership, deployment, capacity, and failure
+       boundaries.
+     - Classes or modules, schemas, endpoint details, algorithms, validation,
+       and error handling.
+   * - Useful views
+     - Component or deployment diagrams and major request flows.
+     - Sequence, state, class, or schema details for a specific behavior.
+
+Use the :doc:`modeling guide <modeling>` to choose a diagram for the question
+being answered. A design document may contain both levels, but should label
+assumptions and decisions clearly.
+
 Client–Server Model
 -------------------
 
@@ -51,6 +83,33 @@ Most web applications use a client–server model:
 Keeping this boundary clear lets clients focus on presentation and interaction
 while servers own business rules, data access, and shared resources. A reverse
 proxy or load balancer may sit between the client and the application servers.
+
+Two-tier and three-tier layouts
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+"Tier" describes a logical application boundary; it does not require every
+tier to run on a separate physical machine.
+
+.. list-table:: Common client, application, and data layouts
+   :header-rows: 1
+   :widths: 23 38 39
+
+   * - Layout
+     - Structure
+     - Design trade-off
+   * - Two-tier
+     - A client application communicates directly with a database server.
+     - Simple for a small or internal application, but client updates,
+       database access control, and scaling can become difficult.
+   * - Three-tier
+     - A presentation client calls an application tier, which owns business
+       rules and accesses the data tier.
+     - Separates responsibilities and can scale tiers independently, while
+       adding a network boundary and another component to operate.
+
+For web applications, keep database credentials and business rules in the
+server-side application tier. Choose boundaries based on requirements and
+security rather than the tier count alone.
 
 Core Design Goals
 -----------------
@@ -262,6 +321,48 @@ Common goals:
 Replication introduces consistency tradeoffs because replicas may lag behind
 the primary data source.
 
+Primary-replica replication
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+In a common primary-replica setup, writes go to the primary and changes are
+copied to one or more replicas. Replicas can serve read traffic when the
+application accepts the consistency guarantees the database provides.
+
+Replication may be synchronous or asynchronous:
+
+.. list-table:: Replication trade-offs
+   :header-rows: 1
+   :widths: 22 39 39
+
+   * - Mode
+     - Write behavior
+     - Main trade-off
+   * - Synchronous
+     - The primary waits for the configured replica acknowledgement before
+       confirming a write.
+     - Adds latency and can make writes unavailable when a required replica
+       cannot acknowledge. The exact acknowledgement point depends on the
+       database and configuration.
+   * - Asynchronous
+     - The primary can confirm a write before replicas receive or apply it.
+     - Reduces write latency, but replicas can serve stale data and a failover
+       may lose changes that had not reached the promoted replica.
+
+Read replicas help when measured read demand is the bottleneck. Route a read
+that must observe a just-completed write to the primary or use a database
+consistency feature that guarantees read-after-write behavior. Record the
+acceptable replica lag and define what the application does when a replica is
+too far behind.
+
+Failover promotes a replica after the primary is considered unavailable. The
+procedure must select an eligible replica, prevent the old primary from
+accepting conflicting writes, update clients or routing, and rejoin or rebuild
+the former primary safely. Automated promotion reduces recovery time but still
+needs monitoring and a tested recovery plan. Replication is not a backup: an
+accidental deletion or corrupt write can be copied to every replica. Keep
+independent backups and verify restores; see :doc:`backup and disaster
+recovery <../devops/backup_recovery>`.
+
 .. _system-design-sharding:
 
 Sharding
@@ -270,11 +371,38 @@ Sharding
 Sharding splits a database or dataset across multiple machines. Each shard owns
 part of the data.
 
-Common shard keys include tenant ID, user ID, region, or another field that
-spreads data evenly.
+Partitioning divides a dataset into smaller parts, often within one database
+cluster. Sharding distributes those parts across separate database nodes or
+clusters; products and teams may use the terms differently, so state the
+actual deployment boundary.
 
-Good sharding requires avoiding hot shards, planning cross-shard queries, and
-knowing how data will be rebalanced later.
+Common sharding approaches include:
+
+.. list-table:: Sharding approaches
+   :header-rows: 1
+   :widths: 19 41 40
+
+   * - Approach
+     - How data is assigned
+     - Trade-off
+   * - Range-based
+     - A value range, such as IDs or dates, maps to a shard.
+     - Supports range scans, but an active range can become a hot shard.
+   * - Hash-based
+     - A hash of the shard key maps a record to a shard.
+     - Often spreads similar keys more evenly, but range queries may touch
+       many shards and rebalancing can move data.
+   * - Directory-based
+     - A lookup service maps a key or tenant to a shard.
+     - Allows flexible placement, but the directory becomes another stateful
+       dependency to scale and recover.
+
+Choose a shard key using the actual query and write patterns. Prefer a stable
+key with enough distinct values and an even distribution; avoid low-cardinality
+or monotonically increasing keys when they concentrate traffic on one shard.
+Also consider whether common queries include the key. Queries that span shards
+need fan-out, aggregation, or a separate read model, and moving data later
+requires a planned rebalancing procedure.
 
 .. _system-design-rate-limiting:
 
@@ -350,6 +478,76 @@ Choose consistency per operation. A stale product description may be acceptable;
 an inventory reservation needs protection against concurrent overselling.
 Document the source of truth, transaction boundary, replica lag tolerance, and
 what happens when a dependency is unavailable.
+
+CAP theorem during a network partition
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The CAP theorem describes a trade-off for distributed data systems when a
+network partition prevents some nodes from communicating. During that
+partition, a system cannot guarantee both:
+
+* **Consistency (C):** operations behave as if there were one up-to-date copy
+  of the data (linearizable consistency).
+* **Availability (A):** each request to a non-failing node receives a response,
+  even if the response may not contain the latest write.
+
+Partition tolerance (P) means the system continues to operate despite lost or
+delayed communication between nodes. A networked distributed system must plan
+for partitions, so the practical choice during a partition is which operations
+to reject or delay to preserve consistency and which operations may continue
+with potentially stale or conflicting data. “CP” and “AP” are useful shorthand
+for particular behaviors, not permanent labels that settle every operation or
+failure mode. When nodes can communicate normally, the CAP trade-off does not
+force a system to give up either goal.
+
+For each important operation, specify the required consistency, the behavior
+during a partition, and how conflicts or retries are handled. CAP is not a
+substitute for choosing a database model or measuring latency; those decisions
+also depend on the workload and the database's consistency controls.
+
+Availability, reliability, and fault tolerance
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+These terms describe related but different properties:
+
+* **Availability** is the proportion of time a service meets its defined
+  response criteria. A service returning incorrect results may be reachable
+  but still fail the service objective.
+* **Reliability** is the ability to perform correctly over a period of use,
+  including avoiding failures and data loss.
+* **Fault tolerance** is the ability to keep providing an agreed level of
+  service when specified components fail. It depends on the failure scenarios
+  the design intends to survive.
+
+Availability is often expressed as a percentage. For a continuously measured
+365-day year, the approximate downtime budget is:
+
+.. list-table:: Approximate annual downtime budgets
+   :header-rows: 1
+   :widths: 35 65
+
+   * - Availability target
+     - Downtime in a 365-day measurement year
+   * - 99%
+     - 3 days, 15 hours, 36 minutes
+   * - 99.9%
+     - 8 hours, 45 minutes, 36 seconds
+   * - 99.99%
+     - 52 minutes, 34 seconds
+   * - 99.999%
+     - 5 minutes, 15 seconds
+
+Compute availability as available time divided by total measured time. The
+actual objective depends on the service's measurement window, included
+operations, maintenance policy, and error budget. Redundancy can use an
+active-passive standby or active-active instances; both require a safe way to
+handle shared state and prevent conflicting ownership during failover. Each
+dependency and shared control plane can still be a single point of failure.
+Define the failure domains to tolerate, keep enough spare capacity after a
+failure, and test the failover and restore procedures. Graceful degradation
+can preserve essential operations when optional functions such as
+recommendations or analytics are unavailable. See :doc:`observability
+<../devops/observability>` for signals that help detect service degradation.
 
 - Set timeouts within the caller's overall deadline.
 - Retry only retryable failures, with a bounded budget, backoff, and jitter.

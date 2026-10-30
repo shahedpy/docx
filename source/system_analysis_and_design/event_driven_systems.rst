@@ -94,6 +94,43 @@ before the initial response. They improve decoupling and burst handling, but
 they also introduce eventual consistency and operational concerns such as
 duplicate delivery and poison messages.
 
+Delivery, retries, and dead-letter queues
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Delivery guarantees describe what can happen when a producer, broker, or
+consumer fails. Confirm the broker's acknowledgement and redelivery behavior
+for the chosen configuration.
+
+.. list-table:: Common message delivery semantics
+   :header-rows: 1
+   :widths: 22 38 40
+
+   * - Semantics
+     - Behavior
+     - Design consequence
+   * - At-most-once
+     - A message is delivered zero or one times; a failure can lose it.
+     - Avoids duplicate processing, but may not suit work that must complete.
+   * - At-least-once
+     - A message is retried until acknowledged, so it can be delivered more
+       than once.
+     - Make the consumer idempotent or deduplicate using a stable message or
+       business key.
+   * - Exactly-once
+     - A broker may provide exactly-once behavior within a defined transaction
+       or processing boundary.
+     - State the boundary explicitly. External side effects such as charging a
+       payment still need idempotency and reconciliation.
+
+For retryable failures, use a bounded retry count and delay with backoff and
+jitter. Do not retry permanent input errors indefinitely. After the retry
+policy is exhausted, a broker or worker can move the message to a
+dead-letter queue (DLQ) so it does not block ordinary work. A DLQ needs an
+owner, monitoring, retention, and a safe procedure for inspecting and
+reprocessing messages after the cause is fixed. Preserve enough context to
+diagnose the failure without logging secrets. See :ref:`idempotency guidance
+<architecture-idempotency>` for protecting side effects from duplicate work.
+
 .. _event-driven-cron-job:
 
 Cron Job
