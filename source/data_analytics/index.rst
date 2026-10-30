@@ -4,13 +4,25 @@
 The Modern Data Analytics Stack
 ===============================
 
-.. figure:: assets/data-analytics-stack-architecture.svg
-   :alt: Data sources flow through ingestion, storage, and transformation into analysis, reports, and applications, with quality, access, lineage, orchestration, and observability shared across the lifecycle.
-   :align: center
-   :width: 100%
-   :class: topic-infographic
+.. container:: infographic-desktop-layout
 
-   A compact map of the data platform lifecycle and the controls that span its stages.
+   .. figure:: assets/data-analytics-stack-architecture.svg
+      :alt: Four stages show data moving from sources through ingestion and storage, into preparation and analysis, and then to reports, APIs, and data applications. Data quality, orchestration, security, lineage, and observability span every stage.
+      :align: center
+      :width: 100%
+      :class: topic-infographic
+
+      A compact map of the data platform lifecycle and the controls that span its stages.
+
+.. container:: infographic-mobile-layout
+
+   .. figure:: assets/data-analytics-stack-architecture-mobile.svg
+      :alt: Four stages show data moving from sources through ingestion and storage, into preparation and analysis, and then to reports, APIs, and data applications. Data quality, orchestration, security, lineage, and observability span every stage.
+      :align: center
+      :width: 100%
+      :class: topic-infographic
+
+      A compact map of the data platform lifecycle and the controls that span its stages.
 
 Overview
 --------

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 900" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Diagnose a Cart That Appears and Disappears</title>
+  <desc id="desc">Four stacked hypotheses compare their expected behavior with the repeating cart pattern. Only process-local session state matches a cart that returns when a request reaches the server that stored it.</desc>
+  <defs>
+    <style>
+      :root { --bg:#F8FAFC; --surface:#FFFFFF; --title:#0F172A; --text:#334155; --muted:#526176; --border:#CBD5E1; --green:#047857; --green-soft:#ECFDF5; --red:#B91C1C; --red-soft:#FEF2F2; }
+      @media (prefers-color-scheme: dark) { :root { --bg:#0B1120; --surface:#172033; --title:#F8FAFC; --text:#E2E8F0; --muted:#B6C5D6; --border:#475569; --green:#6EE7B7; --green-soft:#15392F; --red:#FCA5A5; --red-soft:#451A1A; } }
+      [data-theme="dark"] svg { --bg:#0B1120; --surface:#172033; --title:#F8FAFC; --text:#E2E8F0; --muted:#B6C5D6; --border:#475569; --green:#6EE7B7; --green-soft:#15392F; --red:#FCA5A5; --red-soft:#451A1A; }
+      [data-theme="light"] svg { --bg:#F8FAFC; --surface:#FFFFFF; --title:#0F172A; --text:#334155; --muted:#526176; --border:#CBD5E1; --green:#047857; --green-soft:#ECFDF5; --red:#B91C1C; --red-soft:#FEF2F2; }
+      text { font-family:Inter,Arial,sans-serif; }
+      .title { font-size:30px; font-weight:750; fill:var(--title,#0F172A); }
+      .subtitle { font-size:19px; fill:var(--muted,#526176); }
+      .label { font-size:23px; font-weight:700; fill:var(--title,#0F172A); }
+      .copy { font-size:20px; fill:var(--text,#334155); }
+      .result { font-size:18px; font-weight:700; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="718" height="898" rx="18" fill="var(--bg,#F8FAFC)" stroke="var(--border,#CBD5E1)" stroke-width="1.5"/>
+  <text x="32" y="52" class="title">Which cause matches the request pattern?</text>
+  <text x="32" y="84" class="subtitle">The cart follows the backend that holds the session.</text>
+
+  <g id="mobile-cache-hypothesis">
+    <rect x="24" y="115" width="672" height="170" rx="12" fill="var(--surface,#FFFFFF)" stroke="var(--border,#CBD5E1)" stroke-width="1.4"/>
+    <text x="48" y="158" class="label">Stale cache</text>
+    <rect x="470" y="130" width="198" height="38" rx="19" fill="var(--red-soft,#FEF2F2)" stroke="var(--red,#B91C1C)"/>
+    <text x="569" y="156" text-anchor="middle" class="result" fill="var(--red,#B91C1C)">Does not fit</text>
+    <text x="48" y="209" class="copy"><tspan x="48">Usually returns outdated values; it does not alternate</tspan><tspan x="48" dy="29">between full and empty carts with each backend rotation.</tspan></text>
+  </g>
+  <g id="mobile-local-session-hypothesis">
+    <rect x="24" y="300" width="672" height="170" rx="12" fill="var(--green-soft,#ECFDF5)" stroke="var(--green,#047857)" stroke-width="1.7"/>
+    <text x="48" y="343" class="label">Process-local session</text>
+    <rect x="470" y="315" width="198" height="38" rx="19" fill="var(--green-soft,#ECFDF5)" stroke="var(--green,#047857)"/>
+    <text x="569" y="341" text-anchor="middle" class="result" fill="var(--green,#047857)">Fits the cycle</text>
+    <text x="48" y="394" class="copy"><tspan x="48">Only the instance that received the write has the cart;</tspan><tspan x="48" dy="29">routing back to it makes the cart appear again.</tspan></text>
+  </g>
+  <g id="mobile-database-lag-hypothesis">
+    <rect x="24" y="485" width="672" height="170" rx="12" fill="var(--surface,#FFFFFF)" stroke="var(--border,#CBD5E1)" stroke-width="1.4"/>
+    <text x="48" y="528" class="label">Database replication lag</text>
+    <rect x="470" y="500" width="198" height="38" rx="19" fill="var(--red-soft,#FEF2F2)" stroke="var(--red,#B91C1C)"/>
+    <text x="569" y="526" text-anchor="middle" class="result" fill="var(--red,#B91C1C)">Does not fit</text>
+    <text x="48" y="579" class="copy"><tspan x="48">A replica can lag before it converges, but reads do not</tspan><tspan x="48" dy="29">usually alternate with each server rotation.</tspan></text>
+  </g>
+  <g id="mobile-dropped-request-hypothesis">
+    <rect x="24" y="670" width="672" height="170" rx="12" fill="var(--surface,#FFFFFF)" stroke="var(--border,#CBD5E1)" stroke-width="1.4"/>
+    <text x="48" y="713" class="label">Dropped request</text>
+    <rect x="470" y="685" width="198" height="38" rx="19" fill="var(--red-soft,#FEF2F2)" stroke="var(--red,#B91C1C)"/>
+    <text x="569" y="711" text-anchor="middle" class="result" fill="var(--red,#B91C1C)">Does not fit</text>
+    <text x="48" y="764" class="copy"><tspan x="48">A failed request usually produces a timeout or gateway</tspan><tspan x="48" dy="29">error, not a successful response with an empty cart.</tspan></text>
+  </g>
+</svg>

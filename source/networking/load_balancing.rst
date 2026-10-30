@@ -131,13 +131,25 @@ often encounter the classic **"disappearing shopping cart"** bug: a user adds an
 item to their cart, but after refreshing the page, the cart appears empty—only
 to reappear again several refreshes later.
 
-.. figure:: assets/load-balancer-session-persistence.svg
-   :alt: Animated technical infographic illustrating why in-memory sessions disappear behind a round-robin load balancer: (1) Client Tony adds a bike to his cart on Server 1, but subsequent round-robin refreshes route to Server 2 and Server 3 where process RAM has no session, causing the cart to disappear and only reappear when routed back to Server 1, (2) engineering diagnostic analyzing why option B (in-memory state) is the root cause while cache, database lag, and dropped requests are incorrect, and (3) production architectural solutions comparing stateless servers with a shared Redis session store against sticky sessions.
-   :align: center
-   :width: 100%
-   :class: topic-infographic
+.. container:: infographic-desktop-layout
 
-   Why in-memory sessions fail behind a load balancer, the diagnostic breakdown, and the stateless solution using a shared session store.
+   .. figure:: assets/load-balancer-session-persistence.svg
+      :alt: A client sends cart requests through a round-robin load balancer to three servers. Only Server 1 has the cart in local memory, so requests to Servers 2 and 3 return an empty cart until traffic reaches Server 1 again.
+      :align: center
+      :width: 100%
+      :class: topic-infographic
+
+      Round-robin requests expose that the session exists only in Server 1's process memory.
+
+.. container:: infographic-mobile-layout
+
+   .. figure:: assets/load-balancer-session-persistence-mobile.svg
+      :alt: A client sends cart requests through a round-robin load balancer to three servers. Only Server 1 has the cart in local memory, so requests to Servers 2 and 3 return an empty cart until traffic reaches Server 1 again.
+      :align: center
+      :width: 100%
+      :class: topic-infographic
+
+      Round-robin requests expose that the session exists only in Server 1's process memory.
 
 Why the Cart Keeps Disappearing
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -182,6 +194,26 @@ When diagnosing this behavior in engineering interviews or production troublesho
   Gateway errors, rather than successful HTTP 200 responses rendering an empty
   HTML/JSON payload.
 
+.. container:: infographic-desktop-layout
+
+   .. figure:: assets/load-balancer-session-diagnosis.svg
+      :alt: Comparison of stale cache, process-local session state, database replication lag, and dropped requests. Only process-local session state explains an empty cart that reappears as requests rotate back to the server that stored it.
+      :align: center
+      :width: 100%
+      :class: topic-infographic
+
+      The repeating backend rotation is a clue that distinguishes local session state from cache, database, or request failures.
+
+.. container:: infographic-mobile-layout
+
+   .. figure:: assets/load-balancer-session-diagnosis-mobile.svg
+      :alt: Comparison of stale cache, process-local session state, database replication lag, and dropped requests. Only process-local session state explains an empty cart that reappears as requests rotate back to the server that stored it.
+      :align: center
+      :width: 100%
+      :class: topic-infographic
+
+      The repeating backend rotation is a clue that distinguishes local session state from cache, database, or request failures.
+
 Architectural Solutions
 ^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -213,6 +245,26 @@ Pattern 2: Sticky Sessions / Session Affinity (Alternative)
      congregate on one node; if that node crashes, all pinned sessions are
      permanently lost; and rolling deployments or autoscaling events break
      active user affinity.
+
+.. container:: infographic-desktop-layout
+
+   .. figure:: assets/load-balancer-session-solutions.svg
+      :alt: Comparison of session handling patterns. Stateless application instances can read and write a shared Redis session record, while session affinity pins the client to one backend and can skew traffic or lose local sessions on failure.
+      :align: center
+      :width: 100%
+      :class: topic-infographic
+
+      Shared session storage keeps application instances interchangeable; affinity is an alternative with availability and balancing trade-offs.
+
+.. container:: infographic-mobile-layout
+
+   .. figure:: assets/load-balancer-session-solutions-mobile.svg
+      :alt: Comparison of session handling patterns. Stateless application instances can read and write a shared Redis session record, while session affinity pins the client to one backend and can skew traffic or lose local sessions on failure.
+      :align: center
+      :width: 100%
+      :class: topic-infographic
+
+      Shared session storage keeps application instances interchangeable; affinity is an alternative with availability and balancing trade-offs.
 
 Reverse Proxy
 -------------

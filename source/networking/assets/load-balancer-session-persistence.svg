@@ -1,586 +1,117 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1160" width="100%" height="100%" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
-  <title id="title">Why Sessions Disappear Behind a Load Balancer: In-Memory State vs. Distributed Session Stores</title>
-  <desc id="desc">Animated technical infographic explaining why shopping cart sessions disappear behind a round-robin load balancer when state is stored in single-server RAM, breaking down the root cause quiz, and demonstrating the architectural solution with stateless servers and a shared Redis session store.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Round-Robin Routing and Process-Local Session State</title>
+  <desc id="desc">A client sends requests through a round-robin load balancer to three backend instances. Only Server 1 has the cart in its local memory, so refreshes routed to Servers 2 and 3 show an empty cart before a later request returns to Server 1 and finds the cart.</desc>
   <defs>
     <style>
       :root {
-        --diagram-bg: #F8FAFC;
-        --diagram-surface: #FFFFFF;
-        --diagram-surface-strong: #EFF6FF;
-        --diagram-surface-subtle: #F1F5F9;
-        --diagram-title: #0F172A;
-        --diagram-text: #1E293B;
-        --diagram-text-muted: #526176;
-        --diagram-border: #CBD5E1;
-        --diagram-border-subtle: #E2E8F0;
-        --diagram-accent: #2563EB;
-        --diagram-accent-surface: #EFF6FF;
-        --diagram-accent-border: #BFDBFE;
-        --diagram-success: #059669;
-        --diagram-success-surface: #ECFDF5;
-        --diagram-success-border: #A7F3D0;
-        --diagram-danger: #DC2626;
-        --diagram-danger-surface: #FEF2F2;
-        --diagram-danger-border: #FECACA;
-        --diagram-warning: #D97706;
-        --diagram-warning-surface: #FFFBEB;
-        --diagram-warning-border: #FDE68A;
-        --diagram-shadow-color: #0F172A;
-        --diagram-shadow-opacity: .06;
-        --diagram-code-bg: #0F172A;
-        --diagram-code-text: #F8FAFC;
+        --bg: #F8FAFC; --surface: #FFFFFF; --surface-alt: #F1F5F9; --title: #0F172A;
+        --text: #334155; --muted: #526176; --border: #CBD5E1; --blue: #2563EB;
+        --blue-soft: #EFF6FF; --green: #047857; --green-soft: #ECFDF5;
+        --red: #B91C1C; --red-soft: #FEF2F2; --amber: #B45309; --amber-soft: #FFFBEB;
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --diagram-bg: #0B1120;
-          --diagram-surface: #1E293B;
-          --diagram-surface-strong: #172B4D;
-          --diagram-surface-subtle: #152238;
-          --diagram-title: #F8FAFC;
-          --diagram-text: #E2E8F0;
-          --diagram-text-muted: #94A3B8;
-          --diagram-border: #334155;
-          --diagram-border-subtle: #243247;
-          --diagram-accent: #60A5FA;
-          --diagram-accent-surface: #1E3A8A;
-          --diagram-accent-border: #2563EB;
-          --diagram-success: #34D399;
-          --diagram-success-surface: #064E3B;
-          --diagram-success-border: #059669;
-          --diagram-danger: #F87171;
-          --diagram-danger-surface: #450A0A;
-          --diagram-danger-border: #DC2626;
-          --diagram-warning: #FBBF24;
-          --diagram-warning-surface: #451A03;
-          --diagram-warning-border: #B45309;
-          --diagram-shadow-color: #000000;
-          --diagram-shadow-opacity: .35;
-          --diagram-code-bg: #020617;
-          --diagram-code-text: #E2E8F0;
+          --bg: #0B1120; --surface: #172033; --surface-alt: #1E293B; --title: #F8FAFC;
+          --text: #E2E8F0; --muted: #B6C5D6; --border: #475569; --blue: #93C5FD;
+          --blue-soft: #15264A; --green: #6EE7B7; --green-soft: #15392F;
+          --red: #FCA5A5; --red-soft: #451A1A; --amber: #FCD34D; --amber-soft: #3B2A13;
         }
       }
-      :root[data-theme="dark"] svg,
       [data-theme="dark"] svg {
-        --diagram-bg: #0B1120;
-        --diagram-surface: #1E293B;
-        --diagram-surface-strong: #172B4D;
-        --diagram-surface-subtle: #152238;
-        --diagram-title: #F8FAFC;
-        --diagram-text: #E2E8F0;
-        --diagram-text-muted: #94A3B8;
-        --diagram-border: #334155;
-        --diagram-border-subtle: #243247;
-        --diagram-accent: #60A5FA;
-        --diagram-accent-surface: #1E3A8A;
-        --diagram-accent-border: #2563EB;
-        --diagram-success: #34D399;
-        --diagram-success-surface: #064E3B;
-        --diagram-success-border: #059669;
-        --diagram-danger: #F87171;
-        --diagram-danger-surface: #450A0A;
-        --diagram-danger-border: #DC2626;
-        --diagram-warning: #FBBF24;
-        --diagram-warning-surface: #451A03;
-        --diagram-warning-border: #B45309;
-        --diagram-shadow-color: #000000;
-        --diagram-shadow-opacity: .35;
-        --diagram-code-bg: #020617;
-        --diagram-code-text: #E2E8F0;
+        --bg: #0B1120; --surface: #172033; --surface-alt: #1E293B; --title: #F8FAFC;
+        --text: #E2E8F0; --muted: #B6C5D6; --border: #475569; --blue: #93C5FD;
+        --blue-soft: #15264A; --green: #6EE7B7; --green-soft: #15392F;
+        --red: #FCA5A5; --red-soft: #451A1A; --amber: #FCD34D; --amber-soft: #3B2A13;
       }
-      :root[data-theme="light"] svg,
       [data-theme="light"] svg {
-        --diagram-bg: #F8FAFC;
-        --diagram-surface: #FFFFFF;
-        --diagram-surface-strong: #EFF6FF;
-        --diagram-surface-subtle: #F1F5F9;
-        --diagram-title: #0F172A;
-        --diagram-text: #1E293B;
-        --diagram-text-muted: #526176;
-        --diagram-border: #CBD5E1;
-        --diagram-border-subtle: #E2E8F0;
-        --diagram-accent: #2563EB;
-        --diagram-accent-surface: #EFF6FF;
-        --diagram-accent-border: #BFDBFE;
-        --diagram-success: #059669;
-        --diagram-success-surface: #ECFDF5;
-        --diagram-success-border: #A7F3D0;
-        --diagram-danger: #DC2626;
-        --diagram-danger-surface: #FEF2F2;
-        --diagram-danger-border: #FECACA;
-        --diagram-warning: #D97706;
-        --diagram-warning-surface: #FFFBEB;
-        --diagram-warning-border: #FDE68A;
-        --diagram-shadow-color: #0F172A;
-        --diagram-shadow-opacity: .06;
-        --diagram-code-bg: #0F172A;
-        --diagram-code-text: #F8FAFC;
+        --bg: #F8FAFC; --surface: #FFFFFF; --surface-alt: #F1F5F9; --title: #0F172A;
+        --text: #334155; --muted: #526176; --border: #CBD5E1; --blue: #2563EB;
+        --blue-soft: #EFF6FF; --green: #047857; --green-soft: #ECFDF5;
+        --red: #B91C1C; --red-soft: #FEF2F2; --amber: #B45309; --amber-soft: #FFFBEB;
       }
-
-      /* Motion flows and pulse animations */
-      .flow-stream {
-        stroke-dasharray: 6 6;
-        animation: flowDash 2.4s linear infinite;
-      }
-      .flow-stream-fast {
-        stroke-dasharray: 5 5;
-        animation: flowDash 1.2s linear infinite;
-      }
-      @keyframes flowDash {
-        to { stroke-dashoffset: -24; }
-      }
-      @keyframes pulseAlert {
-        0%, 100% { opacity: 1; }
-        50% { opacity: 0.35; }
-      }
-      .pulse-alert {
-        animation: pulseAlert 1.4s ease-in-out infinite;
-      }
-      @keyframes pulseBeacon {
-        0%, 100% { opacity: 0.95; }
-        50% { opacity: 0.45; }
-      }
-      .pulse-beacon {
-        animation: pulseBeacon 2.0s ease-in-out infinite;
-      }
-
+      text { font-family: Inter, Arial, sans-serif; }
+      .title { font-size: 28px; font-weight: 750; fill: var(--title, #0F172A); }
+      .subtitle { font-size: 15px; fill: var(--muted, #526176); }
+      .heading { font-size: 17px; font-weight: 700; fill: var(--title, #0F172A); }
+      .body { font-size: 13px; fill: var(--text, #334155); }
+      .small { font-size: 12px; fill: var(--muted, #526176); }
+      .good { fill: var(--green, #047857); }
+      .bad { fill: var(--red, #B91C1C); }
+      .arrow { fill: none; stroke: var(--blue, #2563EB); stroke-width: 2.5; marker-end: url(#arrow); }
+      .packet { fill: var(--blue, #2563EB); }
       @media (prefers-reduced-motion: reduce) {
-        .flow-stream, .flow-stream-fast, .pulse-alert, .pulse-beacon {
-          animation: none !important;
-        }
-        animate, animateMotion {
-          dur: 0s !important;
-          repeatCount: 0 !important;
-        }
+        .packet { display: none !important; }
+        animate, animateMotion { dur: 0s !important; repeatCount: 0 !important; }
       }
     </style>
-    <filter id="shadow" x="-5%" y="-8%" width="110%" height="120%">
-      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
-    </filter>
-    <marker id="arrow-accent" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
-      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent)" />
-    </marker>
-    <marker id="arrow-success" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
-      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-success)" />
-    </marker>
-    <marker id="arrow-danger" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
-      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-danger)" />
-    </marker>
-    <marker id="arrow-warning" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
-      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-warning)" />
-    </marker>
-    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
-      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-text-muted)" />
+    <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1.5L10 6L1 10.5" fill="none" stroke="var(--blue, #2563EB)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
     </marker>
   </defs>
 
-  <!-- Background Canvas -->
-  <rect width="1200" height="1160" rx="20" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1" />
+  <rect x="1" y="1" width="1198" height="458" rx="18" fill="var(--bg, #F8FAFC)" stroke="var(--border, #CBD5E1)" stroke-width="1.5"/>
+  <text x="42" y="52" class="title">Why does the cart disappear?</text>
+  <text x="42" y="80" class="subtitle">Round-robin routing sends each request to the next instance, but process memory stays local.</text>
 
-  <!-- ==================== HEADER ZONE ==================== -->
-  <g id="header-group">
-    <rect x="50" y="24" width="280" height="24" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1" />
-    <text x="64" y="40" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent)" letter-spacing="0.6">NETWORKING / LOAD BALANCING</text>
+  <rect x="42" y="126" width="170" height="150" rx="12" fill="var(--surface, #FFFFFF)" stroke="var(--border, #CBD5E1)" stroke-width="1.4"/>
+  <text x="62" y="158" class="heading">Client</text>
+  <rect x="62" y="174" width="130" height="34" rx="6" fill="var(--blue-soft, #EFF6FF)" stroke="var(--border, #CBD5E1)"/>
+  <text x="127" y="196" text-anchor="middle" class="body">session cookie</text>
+  <text x="62" y="239" class="body">GET /cart</text>
+  <text x="62" y="258" class="small">same browser each turn</text>
 
-    <text x="50" y="78" font-family="Inter,Arial,sans-serif" font-size="28" font-weight="800" fill="var(--diagram-title)">Why Sessions Disappear Behind a Load Balancer</text>
-    <text x="50" y="105" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="400" fill="var(--diagram-text-muted)">The in-memory stateful antipattern: why carts vanish on page refresh, and how stateless servers solve it.</text>
+  <rect x="310" y="126" width="205" height="150" rx="12" fill="var(--surface, #FFFFFF)" stroke="var(--blue, #2563EB)" stroke-width="1.6"/>
+  <text x="330" y="158" class="heading">Load balancer</text>
+  <text x="330" y="190" class="body">Round robin</text>
+  <text x="330" y="215" class="body">No session affinity</text>
+  <text x="330" y="248" class="small">chooses the next instance</text>
+
+  <path d="M212 201H310" class="arrow"/>
+  <path d="M515 201H650" class="arrow"/>
+  <circle r="4" class="packet"><animateMotion path="M 217 201 H 296" dur="1.6s" repeatCount="indefinite"/></circle>
+  <circle r="4" class="packet"><animateMotion path="M 520 201 H 636" dur="2.0s" begin="0.5s" repeatCount="indefinite"/></circle>
+  <text x="575" y="183" text-anchor="middle" class="small">request</text>
+
+  <rect x="650" y="112" width="508" height="180" rx="12" fill="var(--surface, #FFFFFF)" stroke="var(--border, #CBD5E1)" stroke-width="1.4"/>
+  <text x="670" y="140" class="heading">Backend instances · separate process memory</text>
+
+  <rect x="670" y="158" width="148" height="112" rx="8" fill="var(--green-soft, #ECFDF5)" stroke="var(--green, #047857)" stroke-width="1.4"/>
+  <text x="686" y="184" class="heading">Server 1</text>
+  <text x="686" y="215" class="body good">RAM: 1 bike</text>
+  <text x="686" y="244" class="small">has the session</text>
+
+  <rect x="830" y="158" width="148" height="112" rx="8" fill="var(--red-soft, #FEF2F2)" stroke="var(--red, #B91C1C)" stroke-width="1.4"/>
+  <text x="846" y="184" class="heading">Server 2</text>
+  <text x="846" y="215" class="body bad">RAM: empty</text>
+  <text x="846" y="244" class="small">no shared session</text>
+
+  <rect x="990" y="158" width="148" height="112" rx="8" fill="var(--red-soft, #FEF2F2)" stroke="var(--red, #B91C1C)" stroke-width="1.4"/>
+  <text x="1006" y="184" class="heading">Server 3</text>
+  <text x="1006" y="215" class="body bad">RAM: empty</text>
+  <text x="1006" y="244" class="small">no shared session</text>
+
+  <text x="42" y="323" class="heading">What the user sees as requests rotate</text>
+  <g id="request-turn-1">
+    <rect x="42" y="342" width="250" height="91" rx="10" fill="var(--surface, #FFFFFF)" stroke="var(--green, #047857)" stroke-width="1.4"/>
+    <text x="60" y="371" class="body" font-weight="700">1 · Add item → S1</text>
+    <text x="60" y="406" class="heading good">Cart: 1 bike</text>
   </g>
-
-  <!-- ==================== PANEL 1: THE PROBLEM SCENARIO ==================== -->
-  <g id="panel1-problem">
-    <!-- 1. Background fill with shadow -->
-    <rect x="50" y="125" width="1100" height="395" rx="14" fill="var(--diagram-surface)" filter="url(#shadow)" />
-
-    <!-- 2. Header background with top arcs and square bottom -->
-    <path d="M 50 139 A 14 14 0 0 1 64 125 H 1136 A 14 14 0 0 1 1150 139 V 158 H 50 Z" fill="var(--diagram-surface-strong)" />
-    <line x1="50" y1="158" x2="1150" y2="158" stroke="var(--diagram-border-subtle)" stroke-width="1" />
-
-    <!-- Header Content -->
-    <circle cx="74" cy="141" r="11" fill="var(--diagram-danger)" />
-    <text x="74" y="145" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">1</text>
-    <text x="96" y="146" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="var(--diagram-title)">The Problem: Stateful Server RAM + Round-Robin Load Balancing</text>
-    <text x="1130" y="145" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="600" fill="var(--diagram-danger)" text-anchor="end">Stateful Backend Antipattern</text>
-
-    <!-- Client Box (Tony) -->
-    <g id="p1-client">
-      <rect x="75" y="172" width="190" height="195" rx="10" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
-      
-      <!-- User Stick Figure with Avatar Badge -->
-      <g id="p1-tony-avatar">
-        <circle cx="170" cy="202" r="15" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="2" />
-        <text x="170" y="206.5" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="800" fill="var(--diagram-accent)" text-anchor="middle">TONY</text>
-        <line x1="170" y1="217" x2="170" y2="250" stroke="var(--diagram-text)" stroke-width="2.2" />
-        <line x1="150" y1="230" x2="190" y2="230" stroke="var(--diagram-text)" stroke-width="2.2" />
-        <path d="M 154 284 L 170 250 L 186 284" fill="none" stroke="var(--diagram-text)" stroke-width="2.2" stroke-linecap="round" />
-      </g>
-
-      <text x="170" y="306" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Client (Tony)</text>
-      <text x="170" y="324" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Adds 1 bike to shopping cart</text>
-      <rect x="95" y="336" width="150" height="20" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
-      <text x="170" y="350" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">GET /cart (Refreshes)</text>
-    </g>
-
-    <!-- Connectors: Client to Load Balancer -->
-    <g id="p1-client-to-lb">
-      <path id="path-p1-in" d="M 265 269 H 410" fill="none" stroke="var(--diagram-accent)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-accent)" />
-      <!-- Animated packet dot -->
-      <circle r="4.5" fill="var(--diagram-accent)">
-        <animateMotion path="M 265 269 H 410" dur="1.8s" repeatCount="indefinite" />
-      </circle>
-    </g>
-
-    <!-- Center Load Balancer Box -->
-    <g id="p1-lb">
-      <rect x="410" y="172" width="200" height="195" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-warning)" stroke-width="2" filter="url(#shadow)" />
-      
-      <!-- Eyebrow domain tag -->
-      <rect x="450" y="184" width="120" height="20" rx="4" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1" />
-      <text x="510" y="198" font-family="ui-monospace,monospace" font-size="10" font-weight="700" fill="var(--diagram-warning)" text-anchor="middle">shop.example.com</text>
-
-      <text x="510" y="225" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="800" fill="var(--diagram-title)" text-anchor="middle">Load Balancer</text>
-      <text x="510" y="243" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Reverse Proxy / Gateway</text>
-
-      <line x1="425" y1="256" x2="595" y2="256" stroke="var(--diagram-border-subtle)" stroke-width="1" />
-
-      <!-- Routing Strategy Pill -->
-      <rect x="425" y="266" width="170" height="22" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
-      <text x="510" y="281" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-text)" text-anchor="middle">Round-Robin Rotation</text>
-
-      <text x="510" y="306" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">No sticky sessions enabled</text>
-      <text x="510" y="322" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="600" fill="var(--diagram-danger)" text-anchor="middle">Routes next request to next node</text>
-
-      <rect x="425" y="335" width="170" height="20" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
-      <text x="510" y="349" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700" fill="var(--diagram-text-muted)" text-anchor="middle">Order: S1 → S2 → S3 → S1</text>
-    </g>
-
-    <!-- Connectors: Load Balancer to Backend Servers -->
-    <g id="p1-lb-to-servers">
-      <path id="path-p1-s1" d="M 610 215 C 670 215, 705 204, 765 204" fill="none" stroke="var(--diagram-accent)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-accent)" />
-      <path id="path-p1-s2" d="M 610 269 H 765" fill="none" stroke="var(--diagram-border)" stroke-width="1.8" marker-end="url(#arrow-muted)" />
-      <path id="path-p1-s3" d="M 610 325 C 670 325, 705 336, 765 336" fill="none" stroke="var(--diagram-border)" stroke-width="1.8" marker-end="url(#arrow-muted)" />
-
-      <!-- Animated packet dot cycling to Server 1 -->
-      <circle r="4.5" fill="var(--diagram-success)">
-        <animateMotion path="M 610 215 C 670 215, 705 204, 765 204" dur="2.0s" repeatCount="indefinite" />
-      </circle>
-      <!-- Alternate packet dot to Server 2 -->
-      <circle r="4.5" fill="var(--diagram-danger)">
-        <animateMotion path="M 610 269 H 765" dur="2.0s" begin="0.7s" repeatCount="indefinite" />
-      </circle>
-      <!-- Alternate packet dot to Server 3 -->
-      <circle r="4.5" fill="var(--diagram-danger)">
-        <animateMotion path="M 610 325 C 670 325, 705 336, 765 336" dur="2.0s" begin="1.4s" repeatCount="indefinite" />
-      </circle>
-    </g>
-
-    <!-- Right Server Cluster (3 Servers with isolated RAM) -->
-    <g id="p1-servers">
-      <!-- Server 1 -->
-      <g id="p1-srv1">
-        <rect x="765" y="172" width="360" height="58" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-success)" stroke-width="1.5" />
-        <!-- Chassis icon -->
-        <rect x="777" y="183" width="30" height="36" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-success)" stroke-width="1.5" />
-        <circle cx="787" cy="199" r="3" fill="var(--diagram-success)" class="pulse-beacon" />
-        <line x1="795" y1="196" x2="802" y2="196" stroke="var(--diagram-border)" stroke-width="1.5" />
-        <line x1="795" y1="202" x2="802" y2="202" stroke="var(--diagram-border)" stroke-width="1.5" />
-        
-        <text x="817" y="197" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-title)">Server 1</text>
-        <text x="817" y="214" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-success)">Has Tony's session in RAM</text>
-        
-        <!-- RAM Cart Badge -->
-        <rect x="975" y="184" width="138" height="34" rx="6" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1" />
-        <text x="1044" y="200" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">LOCAL RAM</text>
-        <text x="1044" y="212" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">Cart: 1 bike [FOUND]</text>
-      </g>
-
-      <!-- Server 2 -->
-      <g id="p1-srv2">
-        <rect x="765" y="240" width="360" height="58" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-danger)" stroke-width="1.5" />
-        <!-- Chassis icon -->
-        <rect x="777" y="251" width="30" height="36" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-danger)" stroke-width="1.5" />
-        <circle cx="787" cy="267" r="3" fill="var(--diagram-danger)" class="pulse-alert" />
-        <line x1="795" y1="264" x2="802" y2="264" stroke="var(--diagram-border)" stroke-width="1.5" />
-        <line x1="795" y1="270" x2="802" y2="270" stroke="var(--diagram-border)" stroke-width="1.5" />
-        
-        <text x="817" y="265" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-title)">Server 2</text>
-        <text x="817" y="282" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-danger)">Isolated RAM memory space</text>
-        
-        <!-- Empty RAM Badge -->
-        <rect x="975" y="252" width="138" height="34" rx="6" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
-        <text x="1044" y="268" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-danger)" text-anchor="middle">LOCAL RAM</text>
-        <text x="1044" y="280" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700" fill="var(--diagram-danger)" text-anchor="middle">Empty (No Session)</text>
-      </g>
-
-      <!-- Server 3 -->
-      <g id="p1-srv3">
-        <rect x="765" y="309" width="360" height="58" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-danger)" stroke-width="1.5" />
-        <!-- Chassis icon -->
-        <rect x="777" y="320" width="30" height="36" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-danger)" stroke-width="1.5" />
-        <circle cx="787" cy="336" r="3" fill="var(--diagram-danger)" class="pulse-alert" />
-        <line x1="795" y1="333" x2="802" y2="333" stroke="var(--diagram-border)" stroke-width="1.5" />
-        <line x1="795" y1="339" x2="802" y2="339" stroke="var(--diagram-border)" stroke-width="1.5" />
-        
-        <text x="817" y="334" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-title)">Server 3</text>
-        <text x="817" y="351" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-danger)">Isolated RAM memory space</text>
-        
-        <!-- Empty RAM Badge -->
-        <rect x="975" y="321" width="138" height="34" rx="6" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
-        <text x="1044" y="337" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-danger)" text-anchor="middle">LOCAL RAM</text>
-        <text x="1044" y="349" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700" fill="var(--diagram-danger)" text-anchor="middle">Empty (No Session)</text>
-      </g>
-    </g>
-
-    <!-- Bottom Timeline Strip: 4 Sequential Refreshes -->
-    <g id="p1-refresh-strip">
-      <line x1="75" y1="382" x2="1125" y2="382" stroke="var(--diagram-border-subtle)" stroke-width="1" />
-      <text x="75" y="402" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Sequential Client Refreshes (Each box is one page refresh across round-robin rotation):</text>
-
-      <!-- Refresh 1: Server 1 -> Cart: 1 bike -->
-      <g id="rf1">
-        <rect x="75" y="415" width="225" height="85" rx="8" fill="var(--diagram-success-surface)" stroke="var(--diagram-success)" stroke-width="1.5" />
-        <rect x="85" y="425" width="48" height="20" rx="4" fill="var(--diagram-success)" />
-        <text x="109" y="439" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">Turn 1</text>
-        <text x="140" y="439" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Routed to Server 1</text>
-        
-        <rect x="85" y="453" width="205" height="34" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-success-border)" stroke-width="1" />
-        <circle cx="100" cy="470" r="4" fill="var(--diagram-success)" />
-        <text x="112" y="474" font-family="ui-monospace,monospace" font-size="12" font-weight="800" fill="var(--diagram-success)">Cart: 1 bike</text>
-        <text x="210" y="474" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-success)">[VISIBLE]</text>
-      </g>
-
-      <!-- Connector 1 to 2 -->
-      <path d="M 300 457 H 345" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" marker-end="url(#arrow-muted)" />
-
-      <!-- Refresh 2: Server 2 -> Empty -->
-      <g id="rf2">
-        <rect x="350" y="415" width="225" height="85" rx="8" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger)" stroke-width="1.5" />
-        <rect x="360" y="425" width="48" height="20" rx="4" fill="var(--diagram-danger)" />
-        <text x="384" y="439" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">Turn 2</text>
-        <text x="415" y="439" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Routed to Server 2</text>
-        
-        <rect x="360" y="453" width="205" height="34" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
-        <circle cx="375" cy="470" r="4" fill="var(--diagram-danger)" />
-        <text x="387" y="474" font-family="ui-monospace,monospace" font-size="12" font-weight="800" fill="var(--diagram-danger)">Empty Cart</text>
-        <text x="485" y="474" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-danger)">[DISAPPEARED]</text>
-      </g>
-
-      <!-- Connector 2 to 3 -->
-      <path d="M 575 457 H 620" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" marker-end="url(#arrow-muted)" />
-
-      <!-- Refresh 3: Server 3 -> Empty -->
-      <g id="rf3">
-        <rect x="625" y="415" width="225" height="85" rx="8" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger)" stroke-width="1.5" />
-        <rect x="635" y="425" width="48" height="20" rx="4" fill="var(--diagram-danger)" />
-        <text x="659" y="439" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">Turn 3</text>
-        <text x="690" y="439" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Routed to Server 3</text>
-        
-        <rect x="635" y="453" width="205" height="34" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
-        <circle cx="650" cy="470" r="4" fill="var(--diagram-danger)" />
-        <text x="662" y="474" font-family="ui-monospace,monospace" font-size="12" font-weight="800" fill="var(--diagram-danger)">Empty Cart</text>
-        <text x="760" y="474" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-danger)">[DISAPPEARED]</text>
-      </g>
-
-      <!-- Connector 3 to 4 -->
-      <path d="M 850 457 H 895" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" marker-end="url(#arrow-muted)" />
-
-      <!-- Refresh 4: Server 1 -> Cart: 1 bike -->
-      <g id="rf4">
-        <rect x="900" y="415" width="225" height="85" rx="8" fill="var(--diagram-success-surface)" stroke="var(--diagram-success)" stroke-width="1.5" />
-        <rect x="910" y="425" width="48" height="20" rx="4" fill="var(--diagram-success)" />
-        <text x="934" y="439" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">Turn 4</text>
-        <text x="965" y="439" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Back to Server 1</text>
-        
-        <rect x="910" y="453" width="205" height="34" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-success-border)" stroke-width="1" />
-        <circle cx="925" cy="470" r="4" fill="var(--diagram-success)" />
-        <text x="937" y="474" font-family="ui-monospace,monospace" font-size="12" font-weight="800" fill="var(--diagram-success)">Cart: 1 bike</text>
-        <text x="1035" y="474" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-success)">[REAPPEARED]</text>
-      </g>
-    </g>
-
-    <!-- Topmost stroke overlay to keep borders crisp -->
-    <rect x="50" y="125" width="1100" height="395" rx="14" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  <g id="request-turn-2">
+    <rect x="330" y="342" width="250" height="91" rx="10" fill="var(--surface, #FFFFFF)" stroke="var(--red, #B91C1C)" stroke-width="1.4"/>
+    <text x="348" y="371" class="body" font-weight="700">2 · Refresh → S2</text>
+    <text x="348" y="406" class="heading bad">Empty cart</text>
   </g>
-
-  <!-- ==================== PANEL 2: ROOT CAUSE QUIZ BREAKDOWN ==================== -->
-  <g id="panel2-quiz">
-    <!-- 1. Background fill with shadow -->
-    <rect x="50" y="535" width="1100" height="260" rx="14" fill="var(--diagram-surface)" filter="url(#shadow)" />
-
-    <!-- 2. Header background with top arcs and square bottom -->
-    <path d="M 50 549 A 14 14 0 0 1 64 535 H 1136 A 14 14 0 0 1 1150 549 V 568 H 50 Z" fill="var(--diagram-surface-strong)" />
-    <line x1="50" y1="568" x2="1150" y2="568" stroke="var(--diagram-border-subtle)" stroke-width="1" />
-
-    <!-- Header Content -->
-    <circle cx="74" cy="551" r="11" fill="var(--diagram-warning)" />
-    <text x="74" y="555" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">2</text>
-    <text x="96" y="556" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="var(--diagram-title)">Engineering Diagnostic: Why Does Tony's Cart Keep Disappearing?</text>
-    <text x="1130" y="555" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="600" fill="var(--diagram-warning)" text-anchor="end">Concept Evaluation</text>
-
-    <!-- 4 Option Cards in 2x2 Grid -->
-    <!-- Option A (Incorrect) -->
-    <g id="opt-a">
-      <rect x="75" y="582" width="515" height="90" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
-      <rect x="90" y="594" width="24" height="24" rx="4" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
-      <text x="102" y="610" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--diagram-danger)" text-anchor="middle">A</text>
-      <text x="124" y="610" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title)">The cache is serving an old copy</text>
-      <rect x="500" y="594" width="76" height="22" rx="4" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
-      <text x="538" y="609" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-danger)" text-anchor="middle">Incorrect</text>
-      
-      <text x="90" y="635" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text-muted)">Stale caches serve outdated item quantities or old prices. They do not</text>
-      <text x="90" y="653" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text-muted)">oscillate deterministically between full and empty on consecutive turns.</text>
-    </g>
-
-    <!-- Option B (CORRECT ROOT CAUSE) -->
-    <g id="opt-b">
-      <rect x="610" y="582" width="515" height="90" rx="8" fill="var(--diagram-success-surface)" stroke="var(--diagram-success)" stroke-width="2" />
-      <rect x="625" y="594" width="24" height="24" rx="4" fill="var(--diagram-success)" />
-      <text x="637" y="610" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">B</text>
-      <text x="659" y="610" font-family="Inter,Arial,sans-serif" font-size="13.5" font-weight="800" fill="var(--diagram-success)">The cart is saved in one server's memory</text>
-      <rect x="1005" y="594" width="105" height="22" rx="4" fill="var(--diagram-success)" />
-      <text x="1057" y="609" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">✓ ROOT CAUSE</text>
-      
-      <text x="625" y="635" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="600" fill="var(--diagram-text)">Server 1 saved the session in its local RAM. Servers 2 and 3 have isolated</text>
-      <text x="625" y="653" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="600" fill="var(--diagram-text)">memory spaces. The cart only exists when traffic routes back to Server 1.</text>
-    </g>
-
-    <!-- Option C (Incorrect) -->
-    <g id="opt-c">
-      <rect x="75" y="684" width="515" height="90" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
-      <rect x="90" y="696" width="24" height="24" rx="4" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
-      <text x="102" y="712" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--diagram-danger)" text-anchor="middle">C</text>
-      <text x="124" y="712" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title)">A database copy is lagging behind</text>
-      <rect x="500" y="696" width="76" height="22" rx="4" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
-      <text x="538" y="711" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-danger)" text-anchor="middle">Incorrect</text>
-      
-      <text x="90" y="737" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text-muted)">Replication lag causes a short temporary delay before data replicates;</text>
-      <text x="90" y="755" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text-muted)">it does not cause state to reappear exactly every 3 page refreshes.</text>
-    </g>
-
-    <!-- Option D (Incorrect) -->
-    <g id="opt-d">
-      <rect x="610" y="684" width="515" height="90" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
-      <rect x="625" y="696" width="24" height="24" rx="4" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
-      <text x="637" y="712" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--diagram-danger)" text-anchor="middle">D</text>
-      <text x="659" y="712" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title)">The load balancer is dropping requests</text>
-      <rect x="1034" y="696" width="76" height="22" rx="4" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
-      <text x="1072" y="711" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-danger)" text-anchor="middle">Incorrect</text>
-      
-      <text x="625" y="737" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text-muted)">Dropped requests trigger HTTP 502 Bad Gateway or 504 Gateway Timeout</text>
-      <text x="625" y="755" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text-muted)">errors. They return no HTML/JSON page at all, not an empty cart UI.</text>
-    </g>
-
-    <!-- Topmost stroke overlay to keep borders crisp -->
-    <rect x="50" y="535" width="1100" height="260" rx="14" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  <g id="request-turn-3">
+    <rect x="618" y="342" width="250" height="91" rx="10" fill="var(--surface, #FFFFFF)" stroke="var(--red, #B91C1C)" stroke-width="1.4"/>
+    <text x="636" y="371" class="body" font-weight="700">3 · Refresh → S3</text>
+    <text x="636" y="406" class="heading bad">Empty cart</text>
   </g>
-
-  <!-- ==================== PANEL 3: ARCHITECTURAL SOLUTIONS ==================== -->
-  <g id="panel3-solution">
-    <!-- 1. Background fill with shadow -->
-    <rect x="50" y="810" width="1100" height="320" rx="14" fill="var(--diagram-surface)" filter="url(#shadow)" />
-
-    <!-- 2. Header background with top arcs and square bottom -->
-    <path d="M 50 824 A 14 14 0 0 1 64 810 H 1136 A 14 14 0 0 1 1150 824 V 843 H 50 Z" fill="var(--diagram-surface-strong)" />
-    <line x1="50" y1="843" x2="1150" y2="843" stroke="var(--diagram-border-subtle)" stroke-width="1" />
-
-    <!-- Header Content -->
-    <circle cx="74" cy="826" r="11" fill="var(--diagram-accent)" />
-    <text x="74" y="830" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">3</text>
-    <text x="96" y="831" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="var(--diagram-title)">Architectural Solution: Stateless App Tier + Centralized Session Store</text>
-    <text x="1130" y="830" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="600" fill="var(--diagram-accent)" text-anchor="end">Production Best Practice</text>
-
-    <!-- Solution 1: Shared Session Store (Redis) - Left Block (Width 705) -->
-    <g id="sol-shared-store">
-      <rect x="75" y="855" width="695" height="255" rx="10" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-accent)" stroke-width="1.5" />
-      
-      <!-- Eyebrow Badge -->
-      <rect x="90" y="867" width="225" height="20" rx="4" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1" />
-      <text x="202" y="881" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">PATTERN 1: STATELESS ARCHITECTURE</text>
-
-      <text x="90" y="910" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="800" fill="var(--diagram-title)">Centralized Session Store (Redis / Key-Value Cache)</text>
-      <text x="90" y="927" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="500" fill="var(--diagram-text-muted)">Application servers hold no state in local memory. All servers read and write to Redis.</text>
-
-      <!-- Mini Architecture Diagram: 3 Stateless Servers -> Redis -->
-      <!-- Stateless Servers Column -->
-      <g id="mini-stateless-servers">
-        <!-- Node 1 -->
-        <rect x="90" y="942" width="165" height="42" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
-        <circle cx="106" cy="963" r="4" fill="var(--diagram-accent)" />
-        <text x="118" y="958" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Server 1 (Stateless)</text>
-        <text x="118" y="972" font-family="ui-monospace,monospace" font-size="9" font-weight="600" fill="var(--diagram-text-muted)">session_id: "s_tony"</text>
-
-        <!-- Node 2 -->
-        <rect x="90" y="992" width="165" height="42" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
-        <circle cx="106" cy="1013" r="4" fill="var(--diagram-accent)" />
-        <text x="118" y="1008" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Server 2 (Stateless)</text>
-        <text x="118" y="1022" font-family="ui-monospace,monospace" font-size="9" font-weight="600" fill="var(--diagram-text-muted)">session_id: "s_tony"</text>
-
-        <!-- Node 3 -->
-        <rect x="90" y="1042" width="165" height="42" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
-        <circle cx="106" cy="1063" r="4" fill="var(--diagram-accent)" />
-        <text x="118" y="1058" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Server 3 (Stateless)</text>
-        <text x="118" y="1072" font-family="ui-monospace,monospace" font-size="9" font-weight="600" fill="var(--diagram-text-muted)">session_id: "s_tony"</text>
-      </g>
-
-      <!-- Connectors between Servers and Redis -->
-      <g id="mini-connectors">
-        <path d="M 255 963 C 320 963, 335 1013, 380 1013" fill="none" stroke="var(--diagram-accent)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-accent)" />
-        <path d="M 255 1013 H 380" fill="none" stroke="var(--diagram-accent)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-accent)" />
-        <path d="M 255 1063 C 320 1063, 335 1013, 380 1013" fill="none" stroke="var(--diagram-accent)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-accent)" />
-
-        <circle r="4" fill="var(--diagram-accent)">
-          <animateMotion path="M 255 963 C 320 963, 335 1013, 380 1013" dur="1.5s" repeatCount="indefinite" />
-        </circle>
-        <circle r="4" fill="var(--diagram-accent)">
-          <animateMotion path="M 255 1013 H 380" dur="1.5s" begin="0.5s" repeatCount="indefinite" />
-        </circle>
-        <circle r="4" fill="var(--diagram-accent)">
-          <animateMotion path="M 255 1063 C 320 1063, 335 1013, 380 1013" dur="1.5s" begin="1.0s" repeatCount="indefinite" />
-        </circle>
-      </g>
-
-      <!-- Central Redis Database Node -->
-      <g id="mini-redis-node">
-        <rect x="380" y="942" width="370" height="142" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-success)" stroke-width="1.8" filter="url(#shadow)" />
-        
-        <!-- Redis header badge -->
-        <rect x="395" y="954" width="165" height="22" rx="4" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
-        <text x="477" y="969" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700" fill="var(--diagram-danger)" text-anchor="middle">Redis Session Store</text>
-
-        <text x="395" y="996" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="800" fill="var(--diagram-title)">Centralized Cache Cluster</text>
-        <text x="395" y="1013" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text-muted)">Single source of truth for session state.</text>
-
-        <!-- Stored Key-Value Box -->
-        <rect x="395" y="1025" width="340" height="46" rx="6" fill="var(--diagram-code-bg)" />
-        <text x="408" y="1043" font-family="ui-monospace,monospace" font-size="10" font-weight="700" fill="#38BDF8">KEY: session:s_tony</text>
-        <text x="408" y="1060" font-family="ui-monospace,monospace" font-size="10" font-weight="700" fill="#4ADE80">VAL: {"user": "Tony", "cart": ["1 bike"]}</text>
-      </g>
-    </g>
-
-    <!-- Solution 2: Sticky Sessions (Affinity) - Right Block (Width 365) -->
-    <g id="sol-sticky-sessions">
-      <rect x="785" y="855" width="340" height="255" rx="10" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
-      
-      <!-- Eyebrow Badge -->
-      <rect x="800" y="867" width="200" height="20" rx="4" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1" />
-      <text x="900" y="881" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-warning)" text-anchor="middle">PATTERN 2: SESSION AFFINITY</text>
-
-      <text x="800" y="910" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="800" fill="var(--diagram-title)">Sticky Sessions</text>
-      <text x="800" y="927" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="500" fill="var(--diagram-text-muted)">Load balancer binds Tony's requests to Server 1.</text>
-
-      <!-- Cookie pill -->
-      <rect x="800" y="942" width="310" height="34" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
-      <text x="815" y="958" font-family="ui-monospace,monospace" font-size="10" font-weight="700" fill="var(--diagram-accent)">Set-Cookie: SERVERID=s1</text>
-      <text x="815" y="970" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="500" fill="var(--diagram-text-muted)">Subsequent requests bypass round-robin.</text>
-
-      <!-- Drawbacks Box -->
-      <rect x="800" y="986" width="310" height="110" rx="6" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1" />
-      <text x="815" y="1005" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="800" fill="var(--diagram-warning)">Architectural Trade-offs:</text>
-      <text x="815" y="1024" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="500" fill="var(--diagram-text)">• Uneven load: server with active users gets hot</text>
-      <text x="815" y="1042" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="500" fill="var(--diagram-text)">• Loss on crash: if Server 1 restarts, cart is lost</text>
-      <text x="815" y="1060" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="500" fill="var(--diagram-text)">• Blocks autoscaling &amp; blue-green deploys</text>
-      <text x="815" y="1078" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-warning)">Shared cache (Pattern 1) is industry preferred.</text>
-    </g>
-
-    <!-- Topmost stroke overlay to keep borders crisp -->
-    <rect x="50" y="810" width="1100" height="320" rx="14" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  <g id="request-turn-4">
+    <rect x="906" y="342" width="252" height="91" rx="10" fill="var(--surface, #FFFFFF)" stroke="var(--green, #047857)" stroke-width="1.4"/>
+    <text x="924" y="371" class="body" font-weight="700">4 · Refresh → S1</text>
+    <text x="924" y="406" class="heading good">Cart returns</text>
   </g>
+  <path d="M292 386H330" class="arrow"/>
+  <path d="M580 386H618" class="arrow"/>
+  <path d="M868 386H906" class="arrow"/>
 </svg>

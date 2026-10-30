@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 510" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Shared Session Storage and Session Affinity</title>
+  <desc id="desc">A comparison of two ways to keep session state available across requests. With a shared session store, any stateless application instance reads the same session key. Session affinity keeps a client on one server but can skew load and lose local sessions if that server fails.</desc>
+  <defs>
+    <style>
+      :root { --bg:#F8FAFC; --surface:#FFFFFF; --surface-alt:#F1F5F9; --title:#0F172A; --text:#334155; --muted:#526176; --border:#CBD5E1; --blue:#2563EB; --blue-soft:#EFF6FF; --green:#047857; --green-soft:#ECFDF5; --amber:#B45309; --amber-soft:#FFFBEB; }
+      @media (prefers-color-scheme: dark) { :root { --bg:#0B1120; --surface:#172033; --surface-alt:#1E293B; --title:#F8FAFC; --text:#E2E8F0; --muted:#B6C5D6; --border:#475569; --blue:#93C5FD; --blue-soft:#15264A; --green:#6EE7B7; --green-soft:#15392F; --amber:#FCD34D; --amber-soft:#3B2A13; } }
+      [data-theme="dark"] svg { --bg:#0B1120; --surface:#172033; --surface-alt:#1E293B; --title:#F8FAFC; --text:#E2E8F0; --muted:#B6C5D6; --border:#475569; --blue:#93C5FD; --blue-soft:#15264A; --green:#6EE7B7; --green-soft:#15392F; --amber:#FCD34D; --amber-soft:#3B2A13; }
+      [data-theme="light"] svg { --bg:#F8FAFC; --surface:#FFFFFF; --surface-alt:#F1F5F9; --title:#0F172A; --text:#334155; --muted:#526176; --border:#CBD5E1; --blue:#2563EB; --blue-soft:#EFF6FF; --green:#047857; --green-soft:#ECFDF5; --amber:#B45309; --amber-soft:#FFFBEB; }
+      text { font-family:Inter,Arial,sans-serif; }
+      .title { font-size:28px; font-weight:750; fill:var(--title,#0F172A); }
+      .subtitle { font-size:15px; fill:var(--muted,#526176); }
+      .heading { font-size:18px; font-weight:700; fill:var(--title,#0F172A); }
+      .body { font-size:13px; fill:var(--text,#334155); }
+      .small { font-size:11.5px; fill:var(--muted,#526176); }
+      .good { fill:var(--green,#047857); }
+      .amber { fill:var(--amber,#B45309); }
+      .flow-label { font-size:10.5px; }
+      .packet { fill:var(--blue,#2563EB); }
+      @media (prefers-reduced-motion: reduce) {
+        .packet { display:none !important; }
+        animate, animateMotion { dur:0s !important; repeatCount:0 !important; }
+      }
+      .arrow { fill:none; stroke:var(--blue,#2563EB); stroke-width:2.2; marker-end:url(#arrow); }
+    </style>
+    <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1.5L10 6L1 10.5" fill="none" stroke="var(--blue,#2563EB)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-back" viewBox="0 0 12 12" refX="2" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M11 1.5L2 6L11 10.5" fill="none" stroke="var(--blue,#2563EB)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="1198" height="508" rx="18" fill="var(--bg,#F8FAFC)" stroke="var(--border,#CBD5E1)" stroke-width="1.5"/>
+  <text x="42" y="52" class="title">Keep session state outside the application process</text>
+  <text x="42" y="80" class="subtitle">Shared storage lets any instance serve the next request; affinity keeps the client on one instance.</text>
+
+  <rect x="42" y="122" width="700" height="328" rx="14" fill="var(--surface,#FFFFFF)" stroke="var(--green,#047857)" stroke-width="1.5"/>
+  <text x="66" y="157" class="heading">Shared session store</text>
+  <rect x="536" y="136" width="178" height="26" rx="13" fill="var(--green-soft,#ECFDF5)" stroke="var(--green,#047857)"/>
+  <text x="625" y="154" text-anchor="middle" class="small good" font-weight="700">RECOMMENDED FOR SCALE</text>
+
+  <rect x="64" y="216" width="90" height="82" rx="8" fill="var(--surface-alt,#F1F5F9)" stroke="var(--border,#CBD5E1)"/>
+  <text x="109" y="246" text-anchor="middle" class="body" font-weight="700">Client</text>
+  <text x="109" y="270" text-anchor="middle" class="small">session ID</text>
+
+  <rect x="190" y="216" width="110" height="82" rx="8" fill="var(--blue-soft,#EFF6FF)" stroke="var(--blue,#2563EB)"/>
+  <text x="245" y="246" text-anchor="middle" class="body" font-weight="700">Load balancer</text>
+  <text x="245" y="270" text-anchor="middle" class="small">routes any request</text>
+
+  <rect x="342" y="204" width="160" height="106" rx="8" fill="var(--surface-alt,#F1F5F9)" stroke="var(--border,#CBD5E1)"/>
+  <text x="422" y="231" text-anchor="middle" class="body" font-weight="700">Stateless app pool</text>
+  <line x1="358" y1="245" x2="486" y2="245" stroke="var(--border,#CBD5E1)"/>
+  <text x="422" y="267" text-anchor="middle" class="small">Server 1 · Server 2</text>
+  <text x="422" y="287" text-anchor="middle" class="small">Server 3 · no local session</text>
+
+  <path d="M154 257H190" class="arrow"/>
+  <path d="M300 257H342" class="arrow"/>
+  <path d="M502 257H586" fill="none" stroke="var(--blue,#2563EB)" stroke-width="2.2" marker-start="url(#arrow-back)" marker-end="url(#arrow)"/>
+  <text x="544" y="235" text-anchor="middle" class="small flow-label">read / write</text>
+  <circle r="3.5" class="packet">
+    <animateMotion path="M 512 257 H 576" dur="1.8s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="3.5" class="packet">
+    <animateMotion path="M 576 257 H 512" dur="1.8s" begin="0.9s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Shared state is one record all application instances can retrieve. -->
+  <path d="M586 216 C586 207 620 201 654 201 C688 201 722 207 722 216 V291 C722 300 688 306 654 306 C620 306 586 300 586 291 Z" fill="var(--green-soft,#ECFDF5)" stroke="var(--green,#047857)" stroke-width="1.5"/>
+  <ellipse cx="654" cy="216" rx="68" ry="15" fill="var(--surface,#FFFFFF)" stroke="var(--green,#047857)" stroke-width="1.5"/>
+  <text x="654" y="246" text-anchor="middle" class="body" font-weight="700">Redis</text>
+  <text x="654" y="267" text-anchor="middle" class="small">session:s_tony</text>
+  <text x="654" y="286" text-anchor="middle" class="small">cart: 1 bike</text>
+
+  <text x="66" y="356" class="body" font-weight="650">Any app instance can recover the same session from the shared key.</text>
+  <text x="66" y="389" class="small">The session store still needs its own availability and recovery design.</text>
+  <rect x="42" y="122" width="700" height="328" rx="14" fill="none" stroke="var(--green,#047857)" stroke-width="1.5"/>
+
+  <rect x="770" y="122" width="388" height="328" rx="14" fill="var(--surface,#FFFFFF)" stroke="var(--amber,#B45309)" stroke-width="1.5"/>
+  <text x="794" y="157" class="heading">Sticky sessions</text>
+  <rect x="1023" y="136" width="111" height="26" rx="13" fill="var(--amber-soft,#FFFBEB)" stroke="var(--amber,#B45309)"/>
+  <text x="1078" y="154" text-anchor="middle" class="small amber" font-weight="700">ALTERNATIVE</text>
+
+  <rect x="792" y="216" width="76" height="82" rx="8" fill="var(--surface-alt,#F1F5F9)" stroke="var(--border,#CBD5E1)"/>
+  <text x="830" y="246" text-anchor="middle" class="body" font-weight="700">Client</text>
+  <text x="830" y="270" text-anchor="middle" class="small">cookie</text>
+  <rect x="916" y="216" width="92" height="82" rx="8" fill="var(--blue-soft,#EFF6FF)" stroke="var(--blue,#2563EB)"/>
+  <text x="962" y="241" text-anchor="middle" class="body" font-weight="700">Load</text>
+  <text x="962" y="257" text-anchor="middle" class="body" font-weight="700">balancer</text>
+  <text x="962" y="280" text-anchor="middle" class="small">pins to S1</text>
+  <rect x="1060" y="216" width="76" height="82" rx="8" fill="var(--amber-soft,#FFFBEB)" stroke="var(--amber,#B45309)"/>
+  <text x="1098" y="246" text-anchor="middle" class="body" font-weight="700">Server 1</text>
+  <text x="1098" y="270" text-anchor="middle" class="small">local cart</text>
+  <path d="M868 257H916" class="arrow"/>
+  <path d="M1008 257H1060" class="arrow"/>
+
+  <text x="794" y="341" class="body" font-weight="700">Trade-offs</text>
+  <text x="794" y="368" class="small">• Traffic can skew toward busy servers.</text>
+  <text x="794" y="390" class="small">• A server failure can lose local sessions.</text>
+  <text x="794" y="412" class="small">• Deployments can break client affinity.</text>
+  <rect x="770" y="122" width="388" height="328" rx="14" fill="none" stroke="var(--amber,#B45309)" stroke-width="1.5"/>
+
+  <text x="42" y="484" class="small">Session affinity can reduce cache misses, but it does not provide shared session state.</text>
+</svg>
