@@ -126,7 +126,7 @@ Related Topics
 --------------
 
 - :doc:`Frontend Components <components>`
-- :doc:`Frontend Design Resources <resources>`
+- :doc:`Frontend Design and Practice Resources <resources>`
 - `Nielsen Norman Group usability heuristics
   <https://www.nngroup.com/articles/ten-usability-heuristics/>`__
 - `WCAG 2.2 status messages

@@ -1,10 +1,85 @@
 .. _resources:
+.. _frontend-design-resources:
 
-Frontend Design Resources
-=========================
+Frontend Design and Practice Resources
+=======================================
+
+Practice Platforms for Frontend Development
+-------------------------------------------
+
+.. _frontend-practice-platforms:
+
+Use focused challenges to practise one skill, then move to larger projects
+that combine layout, interaction, and browser APIs. Some general coding
+platforms below are not limited to frontend development; use their JavaScript
+tracks for language and problem-solving practice.
+
+HTML, CSS, and Layout
+~~~~~~~~~~~~~~~~~~~~~
+
+* `Frontend Mentor <https://www.frontendmentor.io/>`_ — Build projects from
+  professional design briefs and improve them through code review. **Best for:**
+  responsive layouts and portfolio projects.
+* `CSSBattle <https://cssbattle.dev/>`_ — Recreate target images with HTML and
+  CSS, with scoring that rewards visual accuracy and concise code. **Best for:**
+  CSS positioning, shapes, and visual precision. Its code-golf scoring is a
+  puzzle constraint; production styles still need to be readable and maintainable.
+* `Flexbox Froggy <https://flexboxfroggy.com/>`_ — Learn Flexbox by writing CSS
+  to move frogs to their targets. **Best for:** flex direction, alignment, and
+  spacing.
+* `Grid Garden <https://cssgridgarden.com/>`_ — Practise CSS Grid by writing
+  rules that place water on the garden. **Best for:** grid columns, rows, and
+  placement.
+* `Frontend Practice <https://www.frontendpractice.com/>`_ — Recreate real
+  websites and practise design, interaction, animation, and responsive
+  behavior. **Best for:** translating a reference into a responsive page.
+* `CodePen <https://codepen.io/>`_ — Write HTML, CSS, and JavaScript in a
+  browser-based editor, preview the result, and share demos. **Best for:** quick
+  experiments, components, and small prototypes.
+
+JavaScript and Problem-Solving Practice
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* `JavaScript30 <https://javascript30.com/>`_ — Build small projects with
+  vanilla JavaScript and guided lessons. **Best for:** DOM events and browser
+  APIs.
+* `JS Challenger <https://jschallenger.com/>`_ — Solve focused JavaScript
+  exercises covering fundamentals, arrays, objects, and asynchronous code.
+  **Best for:** reinforcing language concepts with short exercises.
+* `BigFrontend.dev <https://bigfrontend.dev/>`_ — Work through frontend coding
+  problems and interview questions across JavaScript, DOM, CSS, and browser
+  topics. **Best for:** frontend interview preparation.
+* `Codewars <https://www.codewars.com/>`_ — Solve community-authored coding
+  exercises in JavaScript and other languages. **Best for:** practicing
+  algorithms and comparing different solutions.
+* `Exercism <https://exercism.org/tracks/javascript>`_ — Practise JavaScript
+  through a language track with exercises, automated analysis, and optional
+  mentoring. **Best for:** steady, concept-based language practice.
+
+Projects and Guided Curricula
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* `DevChallenges <https://devchallenges.io/>`_ — Build practical web projects,
+  publish them, and review other learners' work. **Best for:** project briefs,
+  roadmaps, and portfolio practice.
+* `freeCodeCamp <https://www.freecodecamp.org/>`_ — Learn web development with
+  structured lessons, exercises, and projects. **Best for:** a broad,
+  self-paced curriculum.
+* `Scrimba <https://scrimba.com/>`_ — Follow interactive coding lessons and
+  edit code as you learn. **Best for:** guided, hands-on courses.
+* `The Odin Project <https://www.theodinproject.com/>`_ — Follow a free,
+  project-based web development curriculum. **Best for:** a self-directed path
+  from HTML and CSS through JavaScript and full-stack projects.
+
+For concepts and implementation guidance before attempting these projects, see
+the :doc:`HTML <html>`, :doc:`CSS <css>`, and :doc:`JavaScript <javascript>`
+guides.
 
 Design Inspiration
 ------------------
+
+For hands-on website recreation and layout challenges, see
+:ref:`Frontend Practice Platforms <frontend-practice-platforms>`.
 
 .. figure:: assets/resources-topic-map.svg
    :alt: A design workbench places inspiration references, design tokens, and licensed assets beside
@@ -34,8 +109,6 @@ Design Inspiration
 * `Pttrns <https://pttrns.com/>`_
 * `Lapa Ninja <https://www.lapa.ninja/>`_
 * `UI Garage <https://uigarage.net/>`_
-* `CodePen <https://codepen.io/>`_
-* `Frontend Mentor <https://www.frontendmentor.io/>`_
 * `CodeFronts <https://codefronts.com/>`_ - Copy-ready vanilla CSS
   components, layouts, motion examples, and generators.
 * `CSS-Tricks <https://css-tricks.com/>`_
@@ -341,13 +414,14 @@ Stock Videos
 Learning & Tutorials
 --------------------
 
-* `freeCodeCamp <https://www.freecodecamp.org/>`_
+The practice-platform directory above includes interactive courses and
+project-based curricula alongside challenge sites.
+
 * `Codecademy <https://www.codecademy.com/>`_
 * `Frontend Masters <https://frontendmasters.com/>`_
 * `Udemy <https://www.udemy.com/>`_
 * `Coursera <https://www.coursera.org/>`_
 * `edX <https://www.edx.org/>`_
-* `Scrimba <https://scrimba.com/>`_
 * `MDN Web Docs <https://developer.mozilla.org/>`_
 * `Skillshare <https://www.skillshare.com/>`_
 * `YouTube <https://www.youtube.com/>`_
@@ -415,7 +489,6 @@ Design tools
 * `Bourbon - A Lightweight Sass Tool Set <https://www.bourbon.io/>`__
 * `Checklist Design - A collection of the best design practices. <https://www.checklist.design/>`__
 * `Client Portal Software for Agencies | Kitchen.co <https://kitchen.co/>`__
-* `CodePen Challenges <https://codepen.io/challenges>`__
 * `CodeSandbox: Instant Cloud Development Environments <https://codesandbox.io/>`__
 * `Codrops | Keeping web professionals inspired & up-to-date since 2009 <https://tympanus.net/codrops>`__
 * `Collaborate better | InVision <https://www.invisionapp.com/>`__
@@ -424,10 +497,8 @@ Design tools
 * `CSS Animation Library for Developers and Ninjas - cssanimation.io <https://cssanimation.io/>`__
 * `CSS Grid Generator (Drag & Drop) <https://cssgridgenerator.io/>`__
 * `CSS Portal - Generators, Resources, Tools, HTML - CSS Portal <https://www.cssportal.com/>`__
-* `CSSBattle <https://cssbattle.dev/>`__
 * `Design Freebies — UI8 <https://ui8.net/categories/freebies>`__
 * `designstripe <https://designstripe.com/search/illustrations>`__
-* `devChallenges.io | Real-life Coding Projects to become a Software Engineer <https://devchallenges.io/>`__
 * `Django formset handling with class based views, custom errors and validation | Simple IT 🤘 Rocks <https://simpleit.rocks/python/django/forms/using-formsets-with-django-cbv-generic-views>`__
 * `Figmalion – Figma newsletter and community knowledge base <https://figmalion.com/>`__
 * `Floating UI - Create tooltips, popovers, dropdowns, and more <https://floating-ui.com/>`__
@@ -439,14 +510,12 @@ Design tools
 * `Free Website Hosting - InfinityFree <https://www.infinityfree.com/>`__
 * `Glassmorphism CSS Generator - Glass UI <https://ui.glass/generator>`__
 * `Gomila | A new home for creatives <https://www.gomila.co/>`__
-* `Grid Garden - A game for learning CSS grid layout <https://cssgridgarden.com/>`__
 * `Haikei <https://app.haikei.app/>`__
 * `Hemingway Editor <https://hemingwayapp.com/>`__
 * `Home - Pegasus Product Design <https://pegasusdesignsystem.com/>`__
 * `Home - The A11Y Project <https://www.a11yproject.com/>`__
 * `Home - Use & Modify <https://usemodify.com/>`__
 * `Home - Velvetyne <https://velvetyne.fr/>`__
-* `JavaScript 30 — Build 30 things with vanilla JS in 30 days with 30 tutorials <https://javascript30.com/>`__
 * `Kittl | The most intuitive collaborative design platform <https://www.kittl.com/>`__
 * `Learn UX Design at Your Own Pace | Interactive Courses | Uxcel <https://uxcel.com/>`__
 * `Lightbox2 <https://lokeshdhakar.com/projects/lightbox2>`__
@@ -516,7 +585,6 @@ Design tools
 * `Wise Design <https://wise.design/>`__
 * `Wizardry - A Responsive Technique <https://wizardrytechnique.webflow.io/>`__
 * `WorkOS — Your app, Enterprise Ready. <https://workos.com/>`__
-* `Your Career in Web Development Starts Here | The Odin Project <https://www.theodinproject.com/>`__
 * `Zeplin · Deliver on the promise of design <https://zeplin.io/>`__
 * `স্ক্যান হওয়া ২ লাখ ৫০ হাজার ম্যাপ <https://mouzamapbd.xyz/>`__
 

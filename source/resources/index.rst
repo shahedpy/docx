@@ -14,8 +14,8 @@ Tools & Resources
 
 This section is the canonical directory for public development resources,
 learning references, AI tools, web utilities, and public datasets. The
-frontend section keeps the related visual design directory; see
-:doc:`Frontend Design Resources <../frontend/resources>`.
+frontend section keeps the related design and practice directory; see
+:doc:`Frontend Design and Practice Resources <../frontend/resources>`.
 
 .. toctree::
    :maxdepth: 1
@@ -36,14 +36,14 @@ Coding Websites
 - `DevHints <https://devhints.io/>`__ - A collection of cheat sheets for various programming languages and tools.
 - `StackShare <https://stackshare.io/>`__ - A platform for discovering and sharing software tools and services used by companies.
 - `OverAPI <https://overapi.com/>`__ - A comprehensive collection of cheat sheets for various programming languages and tools.
-- `Big Frontend <https://bigfrontend.dev/>`__ - A resource for learning frontend development with a focus on performance and best practices.
 - `Tech Interview Handbook <https://www.techinterviewhandbook.org/>`__ - A resource for preparing for technical interviews with coding problems and solutions.
 - `DevDocs <https://devdocs.io/>`__ - An extensive collection of API documentation for various programming languages and frameworks.
 - `Public APIs <https://publicapis.io/>`__ - A directory of free and open APIs for various purposes.
 - `SitePoint <https://www.sitepoint.com/>`__ - A resource for web developers with articles, tutorials, and courses on various web technologies.
 - `Web.dev <https://web.dev/>`__ - A resource for learning about modern web development practices and tools.
 - `30 Seconds of Code <https://www.30secondsofcode.org/>`__ - A collection of short code snippets for various programming languages and tools.
-- `Frontend Practice <https://www.frontendpractice.com/>`__ - A platform for practicing frontend development skills through coding challenges and projects.
+- For frontend projects, layout challenges, JavaScript exercises, and guided
+  curricula, see :ref:`Frontend Practice Platforms <frontend-practice-platforms>`.
 
 .. _websites-that-will-level-up-your-ui-design:
 
@@ -62,7 +62,6 @@ Underrated Websites
 - `Staying Fun <https://staying.fun/en>`__
 - `IT Tools <https://it-tools.tech/>`__
 - `Free for Dev <https://free-for.dev/>`__
-- `Exercism <https://exercism.org/>`__
 - `Git Diagram <https://gitdiagram.com/>`__
 - `Uiverse <https://uiverse.io/>`__
 - `Goal Kicker <https://goalkicker.com/>`__
@@ -92,21 +91,48 @@ Hidden Developer Websites
 - `Mockaroo <https://www.mockaroo.com/>`__ - Generate realistic test data for your applications.
 - `Diffchecker <https://www.diffchecker.com/>`__ - Compare text and find differences between files.
 
-Free Hosting Services for Developers
-------------------------------------
+.. _developer-hosting-platforms:
 
-- Fly.io: Run your applications close to your users with global edge deployment.
-- Google Cloud: Deploy production-ready applications on Google's enterprise infrastructure.
-- Koyeb: Deploy web apps, APIs, and backend with a generous free tier.
-- Cloudflare Pages: Ultra-fast hosting flatform designed for modern frontend frameworks.
-- Awardspace: A beginner-friendly hosting platform for portfolios, blogs, and simple websites.
-- Heroku: Quickly deploy and manage web applications without worrying about servers.
-- Netlify: Perfect for hosting static websites, React apps, and frontend projects.
-- Freehostia: Reliable free hosting for personal websites, portfolios, and small projects.
-- Surge: Publish static websites instantly using a simple command-line tool.
-- InfinityFree: Free web hosting with support for PHP websites and custom domains.
-- GoogieHost: Free cPanel hosting with useful tools for beginners and students.
-- Render: Host full-stack applications, APIs, databases, and background workers for free.
-- Vercel: The go-to platform for deploying Next.js, React, and modern web applications.
-- Firebase: Build, host, and scale mobile or web apps with Google's powerful backend services.
-- Github Pages: Host portfolios, documentation sites, and static websites directly from GitHub.
+Hosting Platforms for Developer Projects
+----------------------------------------
+
+Choose a platform based on the artifact you need to deploy. Static sites can
+run on static hosting; applications that require server-side code need a
+functions runtime or an application service. No-cost plans have different
+usage limits and eligibility rules, so check the linked terms before relying
+on them for production or commercial workloads.
+
+- `Vercel <https://vercel.com/>`__: A strong fit for Next.js and other frontend
+  framework projects, with Git-based builds and preview deployments. Its free
+  Hobby plan is for personal, non-commercial use; deployments can pause when
+  included usage limits are reached. See the `Hobby plan details
+  <https://vercel.com/docs/plans/hobby>`__ and `Git deployment guide
+  <https://vercel.com/docs/git>`__.
+- `Netlify <https://www.netlify.com/>`__: Hosts static sites and frontend apps
+  with Git-based deployments, deploy previews, custom domains, and SSL. The
+  current Free plan includes 300 credits per month with a hard limit; projects
+  pause when the allowance is exhausted. See `credit-based plan details
+  <https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/credit-based-pricing-plans/>`__.
+- `Cloudflare Pages <https://developers.cloudflare.com/pages/>`__: Serves
+  static sites from Cloudflare's network. Pages Functions can add server-side
+  routes using the Workers runtime. Review the current `Pages limits
+  <https://developers.cloudflare.com/pages/platform/limits/>`__ and
+  `Functions documentation
+  <https://developers.cloudflare.com/pages/functions/>`__ before choosing
+  it for a dynamic application.
+- `Render <https://render.com/>`__: Can host static sites and web services
+  such as APIs. Free web services spin down after 15 minutes without traffic,
+  take about a minute to start again, and have an ephemeral filesystem. Render
+  recommends free instances for testing and hobby projects, not production.
+  See the `free instance limitations <https://render.com/docs/free>`__.
+- `GitHub Pages <https://pages.github.com/>`__: Publishes static websites from
+  a GitHub repository, making it suitable for documentation and portfolios.
+  On GitHub Free, Pages is available from public repositories; it does not run
+  an application backend and is not intended for online businesses, e-commerce,
+  or SaaS. See the `GitHub Pages limits and terms
+  <https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits>`__.
+
+Other hosting and application platforms include Fly.io, Google Cloud, Koyeb,
+AwardSpace, Heroku, Freehostia, Surge, InfinityFree, GoogieHost, and Firebase.
+Their products and pricing models differ; check each provider's current
+pricing and service limits before choosing one.

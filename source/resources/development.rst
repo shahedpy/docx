@@ -55,7 +55,8 @@ General programming
 * `Cloud Computing Services | VMs, Kubernetes, Storage | Akamai <https://www.linode.com/>`__
 * `Coddy - Code Makes Perfect <https://coddy.tech/>`__
 * `Codeshare - Share code in real-time with developers in your browser <https://codeshare.io/>`__
-* `Codewars - Achieve mastery through coding practice and developer mentorship <https://www.codewars.com/>`__
+* For JavaScript kata and frontend-focused interview practice, see
+  :ref:`Frontend Practice Platforms <frontend-practice-platforms>`.
 * `Computer Ease Limited <https://celimited.com/>`__
 * `CORS Tester - CORS Doesn't Have to Be Hard! <https://cors-error.dev/cors-tester>`__
 * `Create a dynamic navigation menu - Streamlit Docs <https://docs.streamlit.io/develop/tutorials/multipage/dynamic-navigation>`__
@@ -485,16 +486,14 @@ DevOps, hosting, and open source
 --------------------------------
 
 * `Buddy: The DevOps Automation Platform <https://buddy.works/>`__
-* `Cloud Application Hosting for Developers | Render <https://render.com/>`__
 * `Debian (Ubuntu is based on Debian) <http://www.debian.org/>`__
-* `Develop and deploy websites and apps in record time | Netlify <https://www.netlify.com/>`__
 * `HostAroma | Domain and SSD Web Hosting in Bangladesh <https://www.hostaroma.com/>`__
 * `Make a Support Request to the Ubuntu Community <https://answers.launchpad.net/ubuntu/+addquestion>`__
 * `Online Log Parser & Viewer with Timeline Graph <https://devutils.lol/tools/log-parser>`__
 * `Software Lab Simulation 21-2: Linux Commands Flashcards | Quizlet <https://quizlet.com/756542578/software-lab-simulation-21-2-linux-commands-flash-cards>`__
 * `Ubuntu <http://www.ubuntu.com/>`__
 * `Ubuntu Wiki (community-edited website) <http://wiki.ubuntu.com/>`__
-* `Vercel: Develop. Preview. Ship. For the best frontend teams <https://vercel.com/>`__
+* Compare deployment options in :ref:`developer-hosting-platforms`.
 
 Open-source repositories
 ------------------------
@@ -598,7 +597,6 @@ Open-source repositories
 * `galibBd/OnlineSchoolManagementSystem: This project is for multilevel users like Admin, Teacher and Student. It provide login system with registration. Student can see notice board, result... <https://github.com/galibBd/OnlineSchoolManagementSystem>`__
 * `GetProjectsIdea/Create-School-Management-System-with-PHP-MySQL: School Management System (SMS) is a web application commonly used in schools to manage teachers, students, classes, subject... <https://github.com/GetProjectsIdea/Create-School-Management-System-with-PHP-MySQL>`__
 * `GetProjectsIdea/School-Management-System-in-Python: In this Project, we will build a GUI-based School Management System using the Tkinter, SQLite3, and TkCalender libraries and messagebox... <https://github.com/GetProjectsIdea/School-Management-System-in-Python>`__
-* `GitHub Pages | Websites for you and your projects, hosted directly from your GitHub repository. Just edit, push, and your changes are live. <https://pages.github.com/>`__
 * `GitSquared/edex-ui: A cross-platform, customizable science fiction terminal emulator with advanced monitoring & touchscreen support. <https://github.com/GitSquared/edex-ui>`__
 * `hackstarsj/student_management_system_in_django: student_management_system_in_django <https://github.com/hackstarsj/student_management_system_in_django>`__
 * `Hariswar8018/Studio-Next-Light: School Managment All Rounder App with Login Function for Parents, Students, School, Principal, GateKeeper, Photographer, etc, Student Next Light is all you... <https://github.com/Hariswar8018/Studio-Next-Light>`__
