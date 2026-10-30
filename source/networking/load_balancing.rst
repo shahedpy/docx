@@ -2,7 +2,8 @@ Load Balancing and Reverse Proxies
 ==================================
 
 Load balancers and reverse proxies sit in front of backend services. They
-receive client traffic first, then decide where each request should go.
+receive client traffic first, then decide where each request should go. API
+gateways can occupy the same front layer when exposing APIs.
 
 .. figure:: assets/load-balancer-reverse-proxy-flow.svg
    :alt: Clients connect to a front layer that terminates TLS, routes by host or path, and chooses a
@@ -223,22 +224,62 @@ Reverse proxies are commonly used for:
 
 - Routing requests by hostname or path.
 - Hiding internal service addresses.
+- Terminating TLS before forwarding requests to an upstream service.
 - Compressing responses.
 - Caching public content.
+- Rewriting request paths or headers.
 - Applying security headers and request limits.
+
+Load Balancers, Reverse Proxies, and API Gateways
+-------------------------------------------------
+
+These names describe different responsibilities, but they are not mutually
+exclusive product categories.
+
+.. list-table:: Compare the front-layer responsibilities
+   :header-rows: 1
+   :widths: 22 39 39
+
+   * - Component
+     - Primary responsibility
+     - Common functions
+   * - Load balancer
+     - Distribute traffic across instances of a service.
+     - Select healthy instances and balance connections or requests. A load
+       balancer can work at Layer 4 or Layer 7.
+   * - Reverse proxy
+     - Receive requests for backend services and forward them on the clients'
+       behalf.
+     - Host or path routing, TLS termination, response caching or compression,
+       and request or header rewriting.
+   * - API gateway
+     - Provide a managed front door for one or more APIs and their backend
+       services.
+     - API route selection, authentication and authorization policies,
+       throttling, monitoring, and, in some products, request aggregation.
+
+An HTTP Layer 7 load balancer commonly also acts as a reverse proxy. An API
+gateway usually uses reverse-proxy behavior and may also balance traffic across
+instances. A Layer 4 load balancer can distribute TCP or UDP connections without
+inspecting HTTP requests. The exact feature set depends on the product and
+configuration. For API concepts and the API gateway role, see
+:doc:`../backend/api`.
 
 How They Work Together
 ----------------------
 
-In small systems, one tool such as Nginx, HAProxy, Caddy, or a cloud load
-balancer may act as both reverse proxy and load balancer.
+One tool such as Nginx, HAProxy, Caddy, or a cloud service may combine reverse
+proxy and load-balancing functions. API gateway products may combine those
+functions with API-specific policies as well.
 
 .. code-block:: text
 
    Client
-     -> Reverse proxy or load balancer
+     -> Reverse proxy, load balancer, or API gateway
      -> Healthy backend instance
      -> Response returns through the same front layer
 
-Use a reverse proxy when you need controlled request routing. Use load
-balancing when you need to spread traffic across multiple servers.
+Use a reverse proxy for controlled ingress and forwarding, a load balancer to
+spread traffic across service instances, and an API gateway to manage an API
+entry point and shared API policies. Choose based on the responsibilities the
+system needs; a single component may cover more than one role.
