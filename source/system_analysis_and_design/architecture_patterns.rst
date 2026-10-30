@@ -23,6 +23,62 @@ service discovery, observability, deployment, and data-ownership work. Use
 microservices when independent boundaries provide a clear benefit; do not
 split a system into services only because the system is growing.
 
+.. _architecture-api-gateway-and-service-mesh:
+
+API Gateways and Service Meshes
+-------------------------------
+
+An API gateway manages traffic entering a service from clients or external
+systems. A service mesh manages communication between services inside a
+distributed application. They address different traffic paths and can be used
+together.
+
+An API gateway can route requests by host, path, method, or configured headers;
+apply shared authentication, authorization, and rate-limit policies; validate
+or transform protocol data; and collect request telemetry. Keep domain rules
+in the services that own them. The gateway should remain a thin policy and
+routing layer so that a central bottleneck or outage does not take down every
+API.
+
+A service mesh adds a managed data plane, often using proxies beside or within
+the network path of each service, and a control plane that distributes
+identity, traffic, and telemetry configuration. Depending on the product and
+configuration, a mesh can provide service identity and mutual TLS, traffic
+shaping, timeouts, retries, and telemetry without requiring each service to
+implement those transport controls separately.
+
+.. list-table:: API gateway and service mesh responsibilities
+   :header-rows: 1
+   :widths: 22 39 39
+
+   * - Concern
+     - API gateway
+     - Service mesh
+   * - Traffic path
+     - Client-to-service or other north-south ingress.
+     - Service-to-service or east-west communication.
+   * - Common controls
+     - API routes, caller policies, quotas, request validation, and
+       API-specific telemetry.
+     - Workload identity, encrypted transport, traffic policy, and
+       service-to-service telemetry.
+   * - Design boundary
+     - Exposes a stable API entry point while keeping service addresses
+       private.
+     - Applies communication policy across participating workloads.
+   * - Trade-off
+     - Central policies are easier to manage, but gateway capacity and
+       availability must match the entire API's needs.
+     - Adds proxies, configuration, and operational complexity; it does not
+       replace application authorization or domain logic.
+
+Avoid unbounded retries at either layer. A gateway or mesh can repeat a call
+after the service has already performed a write, so use bounded timeouts,
+retry only safe failures, and protect state-changing operations with
+:ref:`idempotency <architecture-idempotency>`. For the distinction between
+gateways, reverse proxies, and load balancers, see
+:doc:`Load Balancing and Reverse Proxies <../networking/load_balancing>`.
+
 .. _architecture-monolith:
 
 Monolith
@@ -129,6 +185,54 @@ The usual states are:
 Circuit breakers reduce pressure on an unhealthy dependency and help prevent
 cascading failures. They should be combined with timeouts, bounded retries,
 fallbacks, and useful metrics.
+
+.. _architecture-resilience-patterns:
+
+Resilience Patterns
+-------------------
+
+Resilience comes from bounding work and choosing what the application does
+when a dependency is slow or unavailable. No single pattern prevents every
+failure.
+
+Timeouts and retries
+~~~~~~~~~~~~~~~~~~~~
+
+Set a deadline for each dependency call so a slow operation cannot hold a
+request open indefinitely. Keep the dependency timeout within the caller's
+remaining deadline. Retry only transient failures, use a small maximum attempt
+count with exponential backoff and jitter, and stop when the request budget is
+exhausted. Do not retry validation errors or other permanent failures. Make
+repeated writes idempotent before retrying them.
+
+Retries at several layers can multiply traffic. Choose one layer to own a
+retry policy where possible, and monitor retry volume and dependency health to
+avoid retry storms.
+
+Bulkhead isolation
+~~~~~~~~~~~~~~~~~~
+
+Limit the threads, connections, or concurrent requests assigned to each
+dependency or workload. Separate pools prevent one slow service from
+consuming all resources needed by unrelated work. Bound waiting queues as
+well; an unbounded queue can turn a temporary slowdown into high memory use
+and long delays. Use :doc:`observability <../devops/observability>` to track
+dependency health, rejected work, and queue pressure.
+
+Fail-fast behavior and graceful degradation
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Fail fast when a dependency cannot provide a useful response within the
+request's deadline. This releases resources for other work. When possible,
+degrade optional features while keeping essential operations available: a
+product page may omit recommendations, for example, while an order or payment
+still follows its required consistency rules. Define fallbacks explicitly;
+cached data may be stale, and a fallback must not silently change the meaning
+of a critical write.
+
+Combine these patterns with the :ref:`circuit breaker <architecture-circuit-breaker>`
+and monitor their outcomes. A timeout, rejected call, fallback, or opened
+circuit should be visible in metrics and logs without exposing secrets.
 
 .. _architecture-idempotency:
 .. _backend-idempotency:
@@ -259,3 +363,50 @@ Best Practices
   layer of defense.
 - Do not rely only on disabling frontend buttons; that improves the user
   experience but does not protect the backend.
+
+.. _architecture-distributed-transactions-and-sagas:
+
+Distributed Transactions and Sagas
+-----------------------------------
+
+A database transaction can make changes within its own transaction boundary
+atomic. It does not automatically make a workflow spanning independent
+services and databases atomic. For example, an order, payment, and inventory
+service may each commit local state before the next service runs.
+
+Two-phase commit coordinates participants through a prepare phase and a
+commit-or-abort decision. It can provide atomicity for compatible participants,
+but requires coordination and can hold resources while participants wait. It
+may also reduce availability during coordinator or network failures. Use it
+only when the participating systems support the required protocol and its
+operational trade-offs are acceptable.
+
+A saga coordinates a sequence of local transactions. Each completed step has
+a compensating action for a later failure, such as refunding a captured
+payment or releasing reserved inventory. A compensation is a new business
+operation, not a rollback of history; it can itself fail and needs retries,
+monitoring, and reconciliation.
+
+.. list-table:: Saga coordination styles
+   :header-rows: 1
+   :widths: 24 38 38
+
+   * - Style
+     - How it works
+     - Trade-off
+   * - Choreography
+     - Services publish events and other services react to them.
+     - Loosely coupled, but the workflow can be hard to see and debug as the
+       number of participants grows.
+   * - Orchestration
+     - A coordinator tracks workflow state and tells each service which
+       action to perform next.
+     - The process is visible in one place, but the orchestrator becomes
+       another component to operate and version.
+
+For each saga, define the workflow state, timeout and retry policy,
+compensation for each completed step, and how operators resume or reconcile a
+stalled workflow. Make message handlers and compensating actions idempotent.
+An :ref:`outbox pattern <event-driven-transactional-outbox>` can publish
+events reliably after a local transaction commits. See
+:doc:`Event-Driven Systems <event_driven_systems>` for delivery semantics.

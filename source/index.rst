@@ -6,8 +6,10 @@ assessment and retesting are covered under DevOps and Infrastructure.
 For build automation, rollout strategies, and recovery, see
 :doc:`CI/CD Fundamentals and Release Engineering <devops/delivery/cicd>`.
 System Analysis and Design progresses from requirements analysis to the SRS,
-modeling, and system design. Networking Fundamentals begins with geographic
-network scope, then builds toward protocols, addressing, and web requests.
+modeling, and a system design guide for service boundaries, scaling,
+consistency, resilience, and performance. Networking Fundamentals begins with
+geographic network scope, then builds toward protocols, addressing, and web
+requests.
 For production web serving and reverse proxies, see the DevOps guide to
 :doc:`Nginx <devops/nginx/index>`.
 For AWS target health and multi-AZ EC2 capacity, see
@@ -15,6 +17,8 @@ For AWS target health and multi-AZ EC2 capacity, see
 <devops/aws/elastic_load_balancing_and_auto_scaling>`.
 The Databases and Data Analysis learning path builds from data preparation to
 machine learning and model evaluation.
+The AI learning path covers language models, embeddings, vector search, and
+:doc:`production retrieval-augmented generation <ai/production_rag>`.
 Django's Model Design guides cover :doc:`reusable base models
 <backend/django/model_base>`, including version checks and soft deletion.
 For application layout choices, follow Django → Project Structure and Best

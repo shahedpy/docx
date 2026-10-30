@@ -60,6 +60,24 @@ independent consumers.
 
    Competing workers divide work; independent subscribers each receive an event.
 
+.. _event-driven-topics-partitions-consumer-groups:
+
+Topics, Partitions, and Consumer Groups
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A broker topic or stream is a named channel for related records. A partition
+stores an ordered sequence of records and allows a topic to be processed in
+parallel. In partitioned brokers, ordering is guaranteed within a partition,
+not across every partition in a topic.
+
+Use a stable partition key, such as an order ID, when related events must stay
+in the same partition and retain their relative order. A consumer group lets
+multiple workers share a topic's partitions; within one group, a partition is
+normally assigned to one active consumer at a time. Adding more consumers
+than partitions does not increase parallelism for that topic. Consumer offsets
+record progress and can be replayed according to the broker's retention and
+configuration.
+
 .. _event-driven-event:
 
 Event
@@ -93,6 +111,13 @@ fulfillment, image processing, and other work that does not need to complete
 before the initial response. They improve decoupling and burst handling, but
 they also introduce eventual consistency and operational concerns such as
 duplicate delivery and poison messages.
+
+For a worker pool, bound concurrency and queue capacity so a backlog cannot
+consume all available connections or memory. Acknowledge a job only after its
+durable effects are complete; if the work commits but the acknowledgement is
+lost, the broker may deliver it again. Make task effects idempotent and
+monitor queue depth, oldest-job age, processing time, retries, and dead-letter
+count.
 
 Delivery, retries, and dead-letter queues
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -130,6 +155,40 @@ owner, monitoring, retention, and a safe procedure for inspecting and
 reprocessing messages after the cause is fixed. Preserve enough context to
 diagnose the failure without logging secrets. See :ref:`idempotency guidance
 <architecture-idempotency>` for protecting side effects from duplicate work.
+
+.. _event-driven-transactional-outbox:
+
+Transactional Outbox
+~~~~~~~~~~~~~~~~~~~~
+
+An application that updates a database and publishes an event has a dual-write
+problem: the database commit can succeed while publication fails, or the event
+can publish while the database transaction rolls back. A local database
+transaction cannot normally make both independent systems commit atomically.
+
+The transactional outbox pattern writes the business change and an event row
+to an outbox table in the same database transaction. A separate publisher
+reads committed outbox rows, publishes them to the broker, and records or
+advances delivery state. If the publisher crashes after sending but before
+marking a row delivered, it may send the event again. Give each event a stable
+identifier, make consumers idempotent, and define retention and cleanup for
+published rows. This provides reliable eventual publication without a
+distributed transaction between the application database and broker.
+
+Event Replay and Stream Processing
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Replay means consuming retained events again from a saved offset or timestamp.
+It can rebuild a derived view, recover after a processing bug is fixed, or
+calculate a new result from historical records. Replay does not undo external
+effects already performed, so separate rebuildable state from actions such as
+sending email or charging a payment, and make replayed handlers safe.
+
+Stream processing continuously consumes events and filters, aggregates, joins,
+or enriches them as they arrive. Use it for near-real-time analytics, alerting,
+or derived state when the added processing and state-recovery requirements are
+justified. Define event retention, offset recovery, ordering keys, and how the
+processor handles late or repeated records.
 
 .. _event-driven-cron-job:
 

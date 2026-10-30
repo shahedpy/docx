@@ -143,6 +143,46 @@ Track percentiles such as p95 and p99 rather than relying only on the mean.
 State whether the target covers successful requests, all requests, or a specific
 operation.
 
+.. _system-design-capacity-planning:
+
+Capacity Planning and Performance Optimization
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Use estimates to size a representative load test, then replace assumptions with
+measurements. Average request rate is a starting point, not a safe peak target:
+
+.. code-block:: text
+
+   average requests per second = requests per day / 86,400
+   estimated peak rate = average rate × measured or assumed peak factor
+
+For example, 100 million requests per day average about 1,157 requests per
+second. A 5× peak would be about 5,800 requests per second. Measure daily,
+weekly, and seasonal peaks where they apply, and state the margin used for
+unexpected bursts.
+
+Estimate other resources from the workload:
+
+* **Storage:** records per retention period × average stored size. Include
+  indexes, metadata, replicas, backups, compression, and expected growth as
+  separate assumptions; each can have a different multiplier.
+* **Network bandwidth:** requests per second × average request and response
+  size. Account for uploads, downloads, protocol overhead, retries, and any
+  CDN or cache traffic that does not reach the application origin.
+* **Memory:** measure the application working set, cache, runtime overhead,
+  connection pools, and buffers at realistic concurrency. Per-instance memory
+  use can grow as concurrency and queue depth increase.
+* **Latency:** track a distribution such as p50, p95, and p99. Tail latency
+  reveals slow requests hidden by a healthy average and helps set realistic
+  objectives and deadlines.
+
+To find a bottleneck, load-test a representative mix of requests and data,
+then correlate latency and errors with CPU, memory, disk I/O, network use,
+database query plans, connection pools, and queue depth. Profile the slow path
+and optimize the measured constraint. Re-run the same workload after each
+change; adding instances will not fix a saturated database, a hot key, or an
+inefficient query by itself.
+
 How Systems Grow
 ----------------
 
@@ -354,6 +394,28 @@ consistency feature that guarantees read-after-write behavior. Record the
 acceptable replica lag and define what the application does when a replica is
 too far behind.
 
+Conflict resolution
+~~~~~~~~~~~~~~~~~~~
+
+Concurrent writes to independently writable replicas need a conflict policy.
+Prefer a single writer for a record when the application requires one ordered
+history. In multi-writer designs, possible approaches include:
+
+* **Last-write-wins** selects one update using a timestamp or version rule.
+  It is simple, but a concurrent update can be discarded; wall-clock timestamps
+  alone are unsafe when clocks are not sufficiently synchronized.
+* **Version vectors** can identify that two versions changed independently.
+  They help detect concurrency but still require an application or user to
+  merge the values.
+* **Application merge or a CRDT** can preserve concurrent updates when the
+  data type has a well-defined merge rule. CRDTs fit specific data types and
+  do not automatically resolve arbitrary business conflicts.
+
+Choose based on the data's meaning and make conflict resolution observable.
+
+Failover
+~~~~~~~~
+
 Failover promotes a replica after the primary is considered unavailable. The
 procedure must select an eligible replica, prevent the old primary from
 accepting conflicting writes, update clients or routing, and rejoin or rebuild
@@ -403,6 +465,53 @@ or monotonically increasing keys when they concentrate traffic on one shard.
 Also consider whether common queries include the key. Queries that span shards
 need fan-out, aggregation, or a separate read model, and moving data later
 requires a planned rebalancing procedure.
+
+.. _system-design-object-storage:
+
+Object Storage
+--------------
+
+Object storage keeps each file as an object with a key and metadata inside a
+bucket or container. Applications access objects through provider APIs rather
+than mounting a hierarchical filesystem. A key can contain slash characters
+to group names by prefix, but these prefixes do not necessarily represent real
+directories.
+
+Use object storage for uploaded media, documents, backups, logs, and other
+large or immutable blobs. Keep application records, permissions, and searchable
+business fields in a database; store the object key and needed metadata there
+so the application can find and authorize the object.
+
+Direct uploads and large files
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+For a direct upload, the application authenticates the user, checks the
+requested operation, and issues a short-lived pre-signed URL scoped to one
+object and method. The client uploads to object storage, avoiding the
+application server as a bandwidth relay. Before treating the file as trusted
+application data, verify the completed object and its expected size or
+checksum. Validate the content independently of a client-supplied filename
+or content type.
+
+Multipart upload divides a large object into parts that can be transferred and
+retried independently. It helps with large files and unreliable connections;
+incomplete uploads need a cleanup policy because stored parts may remain until
+they are explicitly aborted or expired by a provider lifecycle rule.
+
+Access, lifecycle, and recovery
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Keep buckets private by default. Use identity-based policies for application
+access and short expirations for pre-signed URLs. Avoid placing credentials or
+private user data in object keys, since keys may appear in logs and support
+tools. Apply lifecycle rules for retention or storage-class changes only when
+they match the product's recovery and access requirements.
+
+Provider durability, replication, versioning, and deletion behavior depend on
+the service and configuration. Replication improves availability or regional
+access but does not replace an independent backup or restore test. See
+:doc:`data management and disaster recovery <../devops/backup_recovery>` and
+:doc:`Amazon S3 operations <../devops/aws/s3>` for operational guidance.
 
 .. _system-design-rate-limiting:
 
@@ -471,6 +580,11 @@ rate-limit design context and `RFC 9110
 <https://www.rfc-editor.org/rfc/rfc9110.html#name-retry-after>`__ for the
 ``Retry-After`` semantics.
 
+Rate limits enforce a quota for a caller or operation. Throttling may delay or
+queue excess work when the queue is bounded. Load shedding protects a
+near-saturated service by rejecting lower-priority work so essential requests
+retain capacity; it is a system-wide overload policy, not a per-client quota.
+
 Consistency and Failure Boundaries
 -----------------------------------
 
@@ -504,6 +618,48 @@ For each important operation, specify the required consistency, the behavior
 during a partition, and how conflicts or retries are handled. CAP is not a
 substitute for choosing a database model or measuring latency; those decisions
 also depend on the workload and the database's consistency controls.
+
+.. _system-design-consistency-models:
+
+Consistency Models
+~~~~~~~~~~~~~~~~~~
+
+Consistency describes what readers can observe after writes, especially when
+data is copied across nodes. The exact guarantees and names vary by database;
+verify them for the selected product and operation.
+
+.. list-table:: Common consistency guarantees
+   :header-rows: 1
+   :widths: 22 42 36
+
+   * - Model
+     - Reader guarantee
+     - Common trade-off
+   * - Strong (linearizable)
+     - A read after an acknowledged write observes that write or a later one,
+       as if operations happened in one global order.
+     - Coordination can add latency or reject work when nodes cannot agree.
+   * - Eventual
+     - Replicas may temporarily return older values, but converge if updates
+       stop and propagation completes.
+     - Supports availability and local reads at the cost of temporary
+       inconsistency.
+   * - Causal
+     - Updates that depend on one another are observed in causal order; truly
+       concurrent updates need not have one global order.
+     - Requires tracking causal relationships and does not provide global
+       ordering for unrelated writes.
+   * - Read-after-write (session)
+     - A client sees its own completed write on subsequent reads in that
+       session.
+     - Does not guarantee that every client or replica sees the newest value.
+
+Read-after-write behavior can be implemented by routing a session to the
+writer, carrying a version token, or using a database feature with the needed
+guarantee. Affinity alone is not enough if the selected replica can still lag.
+Choose consistency for each operation: a social feed may tolerate staleness,
+while a balance or inventory reservation may require a stronger read and
+write path.
 
 Availability, reliability, and fault tolerance
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
