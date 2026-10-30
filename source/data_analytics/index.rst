@@ -57,17 +57,18 @@ Data Analysis Learning Guides
 -----------------------------
 
 Start with analysis concepts and data types, then work through spreadsheet
-analysis, Python data preparation, visualization, and predictive-model
+analysis, Python data preparation, visualization, machine learning, and model
 evaluation. These practical guides complement the architecture overview below.
 
 .. toctree::
-   :maxdepth: 1
+   :maxdepth: 2
    :caption: Data Analysis Topics
 
    data_analysis_fundamentals
    excel_for_data_analysis
    python_for_data_analysis
    data_visualization
+   machine_learning/index
    model_evaluation
 
 .. contents:: Table of Contents

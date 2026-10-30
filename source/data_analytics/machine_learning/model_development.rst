@@ -1,0 +1,209 @@
+.. _machine-learning-model-development:
+
+Model Development, Validation, and Selection
+=============================================
+
+Overview
+--------
+
+Model development compares candidate methods while limiting optimistic
+estimates and data leakage. Keep training, model-selection, and final
+evaluation roles clear, and select a model using evidence that reflects how it
+will be used.
+
+Split Data for the Question
+---------------------------
+
+.. list-table:: Roles of data partitions
+   :header-rows: 1
+   :widths: 22 38 40
+
+   * - Partition
+     - Role
+     - Use it for
+   * - **Training**
+     - Fit model parameters and learn transformations
+     - Train candidate models and preprocessing steps
+   * - **Validation**
+     - Compare candidates and guide model choices
+     - Hyperparameter tuning, feature choices, and threshold selection
+   * - **Test**
+     - Estimate final performance on held-out examples
+     - A final evaluation after choices are complete
+
+For smaller datasets, cross-validation can provide repeated train/validation
+splits without a separate validation partition. Keep a final test set when
+possible. Do not repeatedly inspect test results and use them to choose a model;
+that makes the test set part of the tuning process.
+
+Random splits are not right for every dataset. Use time-ordered evaluation for
+future prediction from historical data, and group-aware splits when records
+from the same person, device, household, or source must not cross partitions.
+For imbalanced classification, stratified splits can preserve approximate
+class proportions when the data and task allow it.
+
+Cross-Validation
+----------------
+
+In ``k``-fold cross-validation, data is divided into ``k`` parts. The model is
+fit ``k`` times, each time holding out one part for validation and fitting on
+the others. Scores across folds show how results vary across these partitions.
+Stratified folds help preserve class proportions for classification; group and
+time-aware splitters are needed when examples are dependent or ordered.
+
+Cross-validation is a model-selection tool, not a substitute for a final
+evaluation on future or otherwise independent data. Repeatedly trying many
+choices against the same folds can overfit the selection process. See the
+`scikit-learn cross-validation guide
+<https://scikit-learn.org/stable/modules/cross_validation.html>`__ for splitter
+options and limitations.
+
+Prevent Data Leakage
+--------------------
+
+Data leakage occurs when information unavailable at prediction time influences
+training or evaluation. It can make validation scores look much better than
+performance on genuinely new examples.
+
+* Split data before fitting imputers, scalers, feature selectors, or
+  dimensionality-reduction steps.
+* Put preprocessing and the estimator in one pipeline so each transformation
+  is learned on the training portion of each fold.
+* Do not use future information to predict the past; check timestamped and
+  target-derived features carefully.
+* Keep related examples in the same partition when their records could reveal
+  one another's information.
+* Do not use the final test set to select features, algorithms, or thresholds.
+
+Feature Preparation and Engineering
+-----------------------------------
+
+Feature engineering turns source fields into model inputs. The appropriate
+steps depend on the data and model:
+
+* Impute missing values using a documented rule; preserve a missingness
+  indicator when the fact that a value is missing can be informative.
+* Encode categorical fields using a method compatible with the model and
+  category semantics.
+* Scale numeric fields for distance-based methods, SVMs, and regularized linear
+  models when appropriate. Tree splits are generally less sensitive to scale.
+* Create useful features from dates, text, measurements, or domain rules, and
+  check that each feature would be available at prediction time.
+* Select or reduce features only within the training process to avoid leakage.
+
+The preprocessing choices are part of the model. Validate them with the same
+care as estimator parameters and preserve the complete fitted pipeline for
+reproducible inference.
+
+Overfitting, Underfitting, and the Bias-Variance Balance
+-------------------------------------------------------------
+
+**Underfitting** occurs when the model cannot capture enough of the relevant
+pattern; training and validation errors are both high. **Overfitting** occurs
+when training performance is much better than validation performance, often
+because the model has captured noise or split-specific detail. A useful model
+performs well on relevant new data, not only on its training examples.
+
+.. list-table:: Compare training and validation behavior
+   :header-rows: 1
+   :widths: 25 30 30 15
+
+   * - Pattern
+     - Training result
+     - Validation result
+     - Likely issue
+   * - Both weak
+     - Poor
+     - Poor
+     - Underfitting, data quality, or a feature/target mismatch
+   * - Large gap
+     - Strong
+     - Much weaker
+     - Overfitting, leakage, or a split mismatch
+   * - Both strong and similar
+     - Strong
+     - Strong
+     - Promising generalization; confirm on held-out data
+
+Learning curves compare performance as training data grows. Validation curves
+compare performance as a model setting changes. These plots can help diagnose
+data scarcity or model complexity, but they should be interpreted with
+appropriate metrics and data splits.
+
+Regularization
+--------------
+
+Regularization adds a penalty to some model objectives to discourage large or
+unnecessary coefficients. Its effect depends on the estimator and data.
+
+.. list-table:: Common linear-model penalties
+   :header-rows: 1
+   :widths: 20 40 40
+
+   * - Penalty
+     - Effect
+     - Common use
+   * - **L1 (Lasso)**
+     - Can drive some coefficients to zero
+     - Sparse linear models when feature selection is useful
+   * - **L2 (Ridge)**
+     - Shrinks coefficients toward zero without usually setting them exactly
+       to zero
+     - Reduce coefficient size, especially with correlated features
+   * - **Elastic Net**
+     - Combines L1 and L2 penalties
+     - Balance sparsity and shrinkage
+
+Tune the regularization strength using validation data or cross-validation.
+Regularization can reduce overfitting, but a penalty that is too strong can
+cause underfitting.
+
+Hyperparameter Tuning and Model Selection
+-----------------------------------------
+
+**Parameters** are learned from training examples. **Hyperparameters** control
+the learning procedure, such as tree depth, the number of trees, or a
+regularization strength. Compare a small, defensible search space with a
+preselected metric and split strategy.
+
+* **Grid search** tries every specified combination. It is straightforward but
+  grows quickly as settings are added.
+* **Randomized search** samples combinations and can cover broad ranges with a
+  fixed evaluation budget.
+* **Successive halving** evaluates many candidates with fewer resources, then
+  allocates more resources to the better candidates.
+
+Use cross-validation for model choices and fit preprocessing within each fold.
+Choose the final model by considering predictive quality, error costs,
+interpretability, latency, memory, maintenance, and data constraints. The
+highest single score is not necessarily the best operational choice.
+
+Imbalanced Classification
+--------------------------
+
+When one class is rare, a model can achieve high accuracy by mostly predicting
+the majority class. Inspect per-class precision and recall, a confusion
+matrix, and metrics such as F1 or balanced accuracy; choose among them based on
+the cost of false positives and false negatives. See
+:doc:`Evaluate Predictive Models <../model_evaluation>`.
+
+Possible responses include class weights, resampling the training data, or
+adjusting a decision threshold. Apply resampling only inside the training
+portion of each validation fold. Keep validation and test data representative
+of the real class distribution unless the evaluation question explicitly
+requires a different design.
+
+Related Topics
+--------------
+
+* :doc:`Supervised Learning <supervised_learning>`
+* :doc:`Unsupervised Learning <unsupervised_learning>`
+* :doc:`Evaluate Predictive Models <../model_evaluation>`
+* :doc:`Analyze Data with Python and pandas <../python_for_data_analysis>`
+
+Further Reading
+---------------
+
+* `scikit-learn model selection and evaluation <https://scikit-learn.org/stable/model_selection.html>`__
+* `scikit-learn common pitfalls and recommended practices <https://scikit-learn.org/stable/common_pitfalls.html>`__
+* `scikit-learn preprocessing data <https://scikit-learn.org/stable/modules/preprocessing.html>`__

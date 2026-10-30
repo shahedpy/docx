@@ -20,6 +20,8 @@ Regression predicts a numeric value. Common metrics include:
   and actual values. It uses the target's units; lower is better.
 * **Mean Squared Error (MSE)**: average squared difference. It gives larger
   errors more influence and has squared target units; lower is better.
+* **Root Mean Squared Error (RMSE)**: square root of MSE. It uses the target's
+  units and gives larger errors more influence; lower is better.
 * **R-squared (R²)**: compares prediction error with the variation around the
   target's mean. A score of 1 is perfect, 0 matches the mean-prediction
   baseline, and a negative score is possible when the model is worse than that
@@ -73,16 +75,23 @@ class as the positive class when interpreting precision and recall.
   predicted classes.
 * **Accuracy**: fraction of all predictions that are correct. It can look high
   when one class is much more common than the others.
+* **Balanced accuracy**: average recall across classes. It gives each class
+  equal weight and can reveal majority-class bias that ordinary accuracy hides.
 * **Precision**: among items predicted positive, the fraction that are
   positive.
 * **Recall**: among actual positive items, the fraction predicted positive.
 * **F1 score**: harmonic mean of precision and recall. It is useful when both
   matter, but hides their individual values and does not include true negatives.
+* **ROC AUC**: measures how well prediction scores rank positive examples
+  above negative examples across thresholds. It does not select an operating
+  threshold or measure probability calibration; for rare positive classes,
+  inspect precision-recall behavior as well.
 
 .. code-block:: python
 
    from sklearn.metrics import (
        accuracy_score,
+       balanced_accuracy_score,
        confusion_matrix,
        f1_score,
        precision_score,
@@ -95,9 +104,21 @@ class as the positive class when interpreting precision and recall.
 
    print("Confusion matrix:\n", confusion_matrix(y_true, y_pred))
    print("Accuracy:", accuracy_score(y_true, y_pred))
+   print("Balanced accuracy:", balanced_accuracy_score(y_true, y_pred))
    print("Precision:", precision_score(y_true, y_pred, zero_division=0))
    print("Recall:", recall_score(y_true, y_pred, zero_division=0))
    print("F1:", f1_score(y_true, y_pred, zero_division=0))
+
+For ROC AUC, pass a model's continuous scores or positive-class probabilities,
+not only its predicted class labels:
+
+.. code-block:: python
+
+   from sklearn.metrics import roc_auc_score
+
+   # y_score contains positive-class scores from a fitted classifier.
+   y_score = [0.08, 0.24, 0.61, 0.42, 0.89, 0.76]
+   print("ROC AUC:", roc_auc_score(y_true, y_score))
 
 For multiclass or multilabel tasks, choose and document an averaging method such
 as macro or weighted averaging. Different choices answer different questions.
@@ -117,6 +138,8 @@ Related Topics
 
 * :doc:`Data Analysis Fundamentals <data_analysis_fundamentals>`
 * :doc:`Analyze Data with Python and pandas <python_for_data_analysis>`
+* :doc:`Machine Learning <machine_learning/index>` for task types, algorithms,
+  and model-development workflow.
 * :doc:`Artificial Intelligence <../ai/index>` for language-model evaluation
   and application-level testing.
 
