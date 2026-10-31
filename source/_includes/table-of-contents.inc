@@ -76,7 +76,11 @@ Recommended learning path
     backend roadmap, then extend applications with local models, embeddings,
     and vector databases in :doc:`Artificial Intelligence <ai/index>`. For
     production ingestion, retrieval, evaluation, and monitoring, see
-    :doc:`Production RAG <ai/production_rag>`. Synthesize the full stack with
+    :doc:`Production RAG <ai/production_rag>`. For tool selection, ART and
+    CO-STAR prompting, repeatable workflows, creative production, and product
+    validation, follow :doc:`Practical Prompt Engineering <ai/prompt_engineering>`
+    and :doc:`Practical AI Workflows <ai/practical_ai_workflows>`.
+    Synthesize the full stack with
     :doc:`Project Ideas <ideas/index>`.
 
 Browse by goal
@@ -113,7 +117,10 @@ Browse by goal
      :doc:`CI/CD <devops/delivery/cicd>`, VAPT, and observability. Nginx guides
      cover production routing, upstream resilience, TLS, caching, and deployment.
    * :doc:`Build AI and retrieval workflows <ai/index>`
-     A Python-to-AI backend roadmap, language models, agent communication protocols, prompt engineering, Ollama, vector databases, production RAG, and evaluation.
+     A Python-to-AI backend roadmap, language models, agent communication protocols,
+     :doc:`practical prompting <ai/prompt_engineering>`,
+     :doc:`tool selection and prompt-to-product workflows <ai/practical_ai_workflows>`,
+     Ollama, vector databases, production RAG, and evaluation.
    * :doc:`Choose an end-to-end practice project <ideas/index>`
      Graded project scopes connecting frontend, backend, database, and operations.
 
@@ -153,6 +160,10 @@ Reference and further reading
   protocol essentials, 10 essential client commands, port forwarding, bastion traversal, Cisco IOS configuration, and hardening.
 - :doc:`AI Agent Communication Protocols <ai/agent_protocols>`:
   architectural standards for AG-UI, Function Calling, Model Context Protocol (MCP), and Agent2Agent (A2A) collaboration.
+- :doc:`Practical AI Workflows <ai/practical_ai_workflows>` and
+  :doc:`Practical Prompt Engineering <ai/prompt_engineering>`:
+  the full PROMPTS framework, ART, CO-STAR, reusable skills, evidence checks,
+  first-product validation, automation, and system orchestration.
 - :doc:`Three Phases of Project Management <project_management_and_professional_ethics/three_phases_of_project_management>`:
   classical tripartite framework from LESSON 1 covering planning, scheduling, and controlling with cybernetic replanning.
 - :doc:`Developer tools <tools/index>` and :doc:`curated resources <resources/index>`:

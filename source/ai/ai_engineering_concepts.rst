@@ -146,6 +146,9 @@ Use prompt engineering when:
 - The model already has the needed capability.
 - Better instructions, examples, or retrieved context solve the problem.
 
+For ART, CO-STAR, context preparation, and reusable prompt patterns, see
+:doc:`prompt_engineering`.
+
 Use fine-tuning when:
 
 - The task is stable and repeated.
@@ -387,12 +390,61 @@ a task. A skill can package:
 - Validation and completion checks
 
 Skills make repeated work more consistent and keep specialized guidance out of
-one-off prompts. The term is platform-dependent: a skill is not a capability
-learned automatically by the model, and it is not a universal AI protocol.
+one-off prompts. Saving a skill packages guidance; it does not train the model
+or guarantee that the procedure will work on every input. Platforms differ in
+how they discover, load, and execute skills. The `Agent Skills specification
+<https://agentskills.io/specification>`__ defines a portable format for
+supporting tools; it is separate from a tool-connection protocol such as MCP.
 
 MCP and skills solve different problems. MCP standardizes access to external
 tools and data, while a skill describes how an agent should perform a type of
 work. A skill may use one or more MCP tools.
+
+Build a skill from a checked procedure
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+1. Complete a representative task and identify which instructions are stable.
+2. Define when the skill applies, required inputs, and the expected artifact.
+3. Record the procedure, tool boundaries, missing-input behavior, and checks.
+4. Include useful examples, templates, or scripts rather than repeated prose.
+5. Test a normal input, a missing-input case, and a case outside its scope.
+6. Version the procedure and update it when failures expose a missing rule.
+
+For example, a proposal-comparison skill might require proposal files and
+an approved requirements list, then produce a table with source pages,
+unknowns, and a recommendation. It should not treat permission to compare
+proposals as permission to contact vendors or buy a service.
+
+The following is an illustrative file for hosts supporting Agent Skills;
+installation locations and tool availability remain host-specific:
+
+.. code-block:: markdown
+
+   ---
+   name: compare-proposals
+   description: Compare supplied vendor proposals against an approved requirements list.
+   ---
+
+   # Compare proposals
+
+   Require the proposal files and requirements list before comparison.
+   Extract each relevant claim with its source filename and page.
+   Produce a requirement-by-vendor table; mark missing evidence as unknown.
+   Recalculate quoted totals from their line items and flag discrepancies.
+   Check that every recommendation follows from the recorded evidence.
+   Preserve inputs and return the comparison for review; do not contact vendors.
+
+Keep changing facts in reference files or task inputs. Keep credentials out
+of the skill. Inspect any scripts and dependencies before running a skill
+from an external source.
+
+See `Anthropic's Agent Skills explanation
+<https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills>`__
+for progressive loading of instructions and supporting files, and
+`OpenAI's skills and plugins guide
+<https://learn.chatgpt.com/docs/skills-and-plugins>`__ for that product's
+packaging terminology. Use :doc:`practical_ai_workflows` to place a skill
+inside a larger workflow.
 
 .. _ai-agents:
 

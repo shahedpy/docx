@@ -12,6 +12,65 @@ AI Resources
 
 Public tools and references for artificial intelligence workflows. Direct account, workspace, and sign-in URLs are intentionally omitted.
 
+.. _ai-toolkit-directory:
+
+Choose an AI toolkit
+---------------------
+
+Use :doc:`practical_ai_workflows` to evaluate tools against your own tasks.
+The examples below separate models, clients, infrastructure, research, and
+artifact creation. They are references, not a ranking or a requirement to
+use every product. Capabilities, names, availability, and data policies change;
+check the linked official guidance before adoption.
+
+Models, clients, and infrastructure
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* `ChatGPT prompting <https://learn.chatgpt.com/docs/prompting>`__ — task briefs,
+  context, and conversational work.
+* `Claude <https://claude.com/product/overview>`__,
+  `Gemini <https://gemini.google.com/>`__,
+  `DeepSeek <https://www.deepseek.com/>`__, and
+  `Qwen <https://qwen.ai/>`__ — model-provider and assistant entry points;
+  compare the specific model and application separately.
+* `OpenRouter <https://openrouter.ai/docs/quickstart>`__ — access and routing
+  across model providers.
+* `NVIDIA NIM <https://developer.nvidia.com/nim>`__ — containers for
+  GPU-accelerated model serving.
+* :doc:`Ollama <ollama>` — the local guide to running and serving models.
+* `Jan <https://www.jan.ai/>`__, `Atomic Chat <https://atomic.chat/>`__, and
+  `BoltAI <https://boltai.com/>`__ — client options; check which local or
+  remote backend is selected. BoltAI is distinct from the Bolt app builder
+  listed under Coding.
+
+Research, data, and file workflows
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* `Perplexity <https://www.perplexity.ai/>`__ — research entry point;
+  inspect the original sources behind important claims.
+* `Google notebook documentation
+  <https://support.google.com/gemininotebook/answer/16206563>`__ — source-based
+  research and artifact generation. The product formerly called NotebookLM
+  appears as Gemini Notebook in the current help guide.
+* `Claude research and file work
+  <https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork>`__
+  — delegated work with scoped inputs and reviewable deliverables. See the
+  `Cowork transition guide
+  <https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude>`__
+  for current product organization.
+* `Apify <https://apify.com/>`__ — web-data collection tools; verify permitted
+  access, completeness, and extraction quality.
+* `Genspark <https://www.genspark.ai/>`__ — an AI workspace with document,
+  spreadsheet, and presentation workflows.
+* `Numerous.ai <https://numerous.ai/>`__ — spreadsheet-oriented AI workflows.
+* `Superjoin <https://www.superjoin.ai/>`__ — spreadsheet data connections
+  and AI assistance.
+
+For tables and analysis, check data types, formulas, totals, and row coverage.
+For documents and presentations, check citations, layout, and editable exports.
+Browse the coding, presentations, images, video, and audio sections below for
+the corresponding production tools.
+
 General AI tools
 ----------------
 
@@ -59,9 +118,7 @@ General AI tools
 * `Luma Dream Machine <https://lumalabs.ai/dream-machine>`__
 * `Midjourney <https://www.midjourney.com/home>`__
 * `Morise.ai — AI Powered Tools for YouTube Creators <https://morise.ai/>`__
-* `Numerous.ai <https://numerous.ai/>`__
 * `Paraphrasing Tool - QuillBot AI <https://quillbot.com/>`__
-* `Perplexity <https://www.perplexity.ai/>`__
 * `Playground <https://playground.ai/>`__
 * `Playground AI <https://playgroundai.com/>`__
 * `Pricing - Replit <https://replit.com/pricing>`__
@@ -88,6 +145,10 @@ General AI tools
 Coding
 ------
 
+* `Codex <https://developers.openai.com/learn/codex>`__ — coding-agent learning resources.
+* `Claude Code <https://code.claude.com/docs/en/overview>`__ — coding-agent documentation.
+* `Cursor <https://cursor.com/>`__ — AI-assisted coding environment.
+* `Lovable <https://lovable.dev/>`__ — app and website builder.
 * `AI assistant for software developers | Tabnine <https://www.tabnine.com/>`__
 * `BLACKBOX AI <https://www.blackbox.ai/>`__
 * `Bolt AI builder: Websites, apps & prototypes <https://bolt.new/>`__
@@ -204,6 +265,7 @@ Video
 Audio and voice
 ---------------
 
+* `ElevenLabs <https://elevenlabs.io/>`__ — voice generation and audio tools.
 * `AI Music Generator - SOUNDRAW <https://soundraw.io/>`__
 * `AI Test Kitchen <https://aitestkitchen.withgoogle.com/experiments/music-lm>`__
 * `AssemblyAI | AI models to transcribe and understand speech <https://www.assemblyai.com/>`__
@@ -217,6 +279,7 @@ Audio and voice
 Presentations
 -------------
 
+* `Canva <https://www.canva.com/>`__ — document, presentation, and visual-design tools.
 * `ChatBA: Generative AI for Slides ✨ <https://www.chatba.com/>`__
 * `Create Presentation Slides With AI in seconds with SlidesAI <https://www.slidesai.io/>`__
 * `DeckRobot <https://www.deckrobot.com/>`__
