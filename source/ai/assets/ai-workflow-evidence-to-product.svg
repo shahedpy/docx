@@ -43,9 +43,11 @@
       .handoff { fill: none; stroke: var(--diagram-accent); stroke-width: 3; }
       .flow-stream { fill: none; stroke: var(--diagram-success); stroke-width: 3; stroke-dasharray: 5 13; animation: handoff 2.5s linear infinite; }
       .second { animation-delay: 1.25s; }
+      .feedback-flow { animation: feedbackTravel 5s linear infinite; }
       @keyframes handoff { to { stroke-dashoffset: -72; } }
+      @keyframes feedbackTravel { to { stroke-dashoffset: -56; } }
       @media (prefers-reduced-motion: reduce) {
-        .flow-stream { animation: none !important; display: none; }
+        .flow-stream, .feedback-flow { animation: none !important; }
         animate, animateMotion { dur: 0s !important; repeatCount: 0 !important; }
       }
     </style>
@@ -61,7 +63,10 @@
 
   <!-- Product screen bottom (112,570) returns to source sheet top (112,86).
        The feedback path uses the outer margin, clear of all text and handoffs. -->
-  <path d="M112,570 V590 Q112,610 132,610 H588 Q610,610 610,588 V84 Q610,64 590,64 H132 Q112,64 112,84 V86" fill="none" stroke="var(--diagram-border)" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#feedback-arrow)"/>
+  <path d="M112,570 V590 Q112,610 132,610 H588 Q610,610 610,588 V84 Q610,64 590,64 H132 Q112,64 112,84 V86" fill="none" stroke="var(--diagram-border)" stroke-width="2.5" stroke-dasharray="8 6" class="feedback-flow" marker-end="url(#feedback-arrow)"/>
+  <circle r="3.5" fill="var(--diagram-border)">
+    <animateMotion path="M112,570 V590 Q112,610 132,610 H588 Q610,610 610,588 V84 Q610,64 590,64 H132 Q112,64 112,84 V86" dur="5s" repeatCount="indefinite"/>
+  </circle>
   <text x="350" y="590" text-anchor="middle" font-size="22" style="fill: var(--diagram-muted)">Revise failed checks</text>
 
   <!-- Operate: overlapping source sheets and a magnifying lens. -->
@@ -81,6 +86,9 @@
   <!-- Evidence sheet bottom (112,210) to design sheet top (112,280). -->
   <path d="M112,210 V280" class="handoff" marker-end="url(#arrow)"/>
   <path d="M112,216 V268" class="flow-stream"/>
+  <circle r="3.5" fill="var(--diagram-success)">
+    <animateMotion path="M112,216 V268" dur="2.5s" repeatCount="indefinite"/>
+  </circle>
   <text x="150" y="251" class="gate">Check sources</text>
 
   <!-- Make: a design sheet with interaction fields and a scoring rubric. -->
@@ -99,6 +107,9 @@
   <!-- Design sheet bottom (112,390) to product screen top (112,460). -->
   <path d="M112,390 V460" class="handoff" marker-end="url(#arrow)"/>
   <path d="M112,396 V448" class="flow-stream second"/>
+  <circle r="3.5" fill="var(--diagram-success)">
+    <animateMotion path="M112,396 V448" dur="2.5s" begin="1.25s" repeatCount="indefinite"/>
+  </circle>
   <text x="150" y="431" class="gate">Test the design</text>
 
   <!-- Productize: application window; banner has square bottom corners.

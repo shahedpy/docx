@@ -164,7 +164,6 @@ API.
          route. Each service still owns domain authorization and business rules.
    :align: center
    :width: 100%
-   :figwidth: 600px
    :class: topic-infographic
 
    A gateway selects the destination; a request does not visit every service.

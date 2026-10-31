@@ -75,7 +75,31 @@
         --diagram-shadow-color: #0F172A;
         --diagram-shadow-opacity: .06;
       }
+      .flow-stream {
+        stroke-dasharray: 6 5;
+        animation: flowDash 1.8s linear infinite;
+      }
+      .flow-stream-reverse {
+        stroke-dasharray: 6 5;
+        animation: flowDashRev 1.8s linear infinite;
+      }
+      .btn-pulse {
+        animation: btnGlow 1.8s ease-in-out infinite;
+      }
+      @keyframes flowDash {
+        to { stroke-dashoffset: -22; }
+      }
+      @keyframes flowDashRev {
+        to { stroke-dashoffset: 22; }
+      }
+      @keyframes btnGlow {
+        0%, 100% { opacity: 0.92; }
+        50% { opacity: 1; filter: drop-shadow(0 0 4px rgba(153, 27, 27, 0.4)); }
+      }
       @media (prefers-reduced-motion: reduce) {
+        .flow-stream, .flow-stream-reverse, .btn-pulse {
+          animation: none !important;
+        }
         animate, animateMotion {
           dur: 0s !important;
           repeatCount: 0 !important;
@@ -145,7 +169,7 @@
     <g transform="translate(25, 52)">
       <rect width="160" height="40" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1.5" />
       <text x="14" y="25" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-accent)">API</text>
-      <rect x="110" y="12" width="40" height="16" rx="3" fill="var(--diagram-accent)" />
+      <rect x="110" y="12" width="40" height="16" rx="3" fill="var(--diagram-accent)" class="btn-pulse" />
       <text x="130" y="24" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="#FFFFFF" text-anchor="middle">TOP</text>
     </g>
 
@@ -165,7 +189,7 @@
   <!-- Connectors: Back Navigation (Right to Left: Settings -> Back Stack) -->
   <g id="pop-transition">
     <!-- Continuous connector path from Current Page (x=330) leftward to Back Stack (x=231) -->
-    <path d="M 330 206 H 231" fill="none" stroke="var(--diagram-accent)" stroke-width="2.2" marker-end="url(#arrow-stack)" />
+    <path d="M 330 206 H 231" fill="none" stroke="var(--diagram-accent)" stroke-width="2.2" class="flow-stream-reverse" marker-end="url(#arrow-stack)" />
     <!-- Moving packet dot along connector traveling right-to-left (placed before label so it is behind) -->
     <circle r="4" fill="var(--diagram-accent)">
       <animateMotion path="M 330 206 H 239" dur="1.8s" repeatCount="indefinite" />
@@ -193,7 +217,7 @@
     <!-- Action Buttons -->
     <g transform="translate(24, 118)">
       <!-- Back button (active, highlighted) -->
-      <rect width="76" height="30" rx="5" fill="var(--diagram-accent)" />
+      <rect width="76" height="30" rx="5" fill="var(--diagram-accent)" class="btn-pulse" />
       <text x="38" y="19" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">‹ Back</text>
 
       <!-- Forward button (currently inactive) -->
@@ -208,7 +232,7 @@
   <!-- Connectors: Current Page to Forward Stack (Push on Back) -->
   <g id="push-transition">
     <!-- Connector path from Current Page (x=630) to Forward Stack (x=729) -->
-    <path d="M 630 206 H 729" fill="none" stroke="var(--diagram-accent)" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrow-stack)" />
+    <path d="M 630 206 H 729" fill="none" stroke="var(--diagram-accent)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-stack)" />
     <!-- Moving packet dot along connector (placed before label so it is behind) -->
     <circle r="4" fill="var(--diagram-accent)">
       <animateMotion path="M 630 206 H 721" dur="1.8s" begin="0.9s" repeatCount="indefinite" />

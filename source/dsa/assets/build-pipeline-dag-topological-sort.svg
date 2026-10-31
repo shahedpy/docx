@@ -75,7 +75,24 @@
         --diagram-shadow-color: #0F172A;
         --diagram-shadow-opacity: .06;
       }
+      .flow-stream {
+        stroke-dasharray: 6 6;
+        animation: flowDash 2.4s linear infinite;
+      }
+      .cycle-blocked {
+        stroke-dasharray: 4 4;
+        animation: flowDashRev 3s linear infinite;
+      }
+      @keyframes flowDash {
+        to { stroke-dashoffset: -24; }
+      }
+      @keyframes flowDashRev {
+        to { stroke-dashoffset: 24; }
+      }
       @media (prefers-reduced-motion: reduce) {
+        .flow-stream, .cycle-blocked {
+          animation: none !important;
+        }
         animate, animateMotion {
           dur: 0s !important;
           repeatCount: 0 !important;
@@ -86,7 +103,7 @@
       <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
     </filter>
     <marker id="arrow-dag" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--diagram-title)" />
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--diagram-accent)" />
     </marker>
     <marker id="arrow-cycle" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--diagram-accent)" />
@@ -123,14 +140,23 @@
   </g>
 
   <!-- ==================== 4 PIPELINE STAGE CARDS ==================== -->
-  <!-- Forward connector lines -->
-  <path d="M 235 174 H 265" stroke="var(--diagram-title)" stroke-width="2" marker-end="url(#arrow-dag)" />
-  <path d="M 450 174 H 480" stroke="var(--diagram-title)" stroke-width="2" marker-end="url(#arrow-dag)" />
-  <path d="M 665 174 H 695" stroke="var(--diagram-title)" stroke-width="2" marker-end="url(#arrow-dag)" />
-
-  <!-- Animated execution dot moving along the pipeline stages -->
+  <!-- Forward connector lines between stages -->
+  <path d="M 235 174 H 265" stroke="var(--diagram-border)" stroke-width="2" />
+  <path d="M 235 174 H 265" stroke="var(--diagram-accent)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-dag)" />
   <circle r="4" fill="var(--diagram-accent)">
-    <animateMotion path="M 148 174 H 792" dur="3s" repeatCount="indefinite" />
+    <animateMotion path="M 235 174 H 263" dur="2.4s" begin="0.0s" repeatCount="indefinite" />
+  </circle>
+
+  <path d="M 450 174 H 480" stroke="var(--diagram-border)" stroke-width="2" />
+  <path d="M 450 174 H 480" stroke="var(--diagram-accent)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-dag)" />
+  <circle r="4" fill="var(--diagram-accent)">
+    <animateMotion path="M 450 174 H 478" dur="2.4s" begin="0.8s" repeatCount="indefinite" />
+  </circle>
+
+  <path d="M 665 174 H 695" stroke="var(--diagram-border)" stroke-width="2" />
+  <path d="M 665 174 H 695" stroke="var(--diagram-accent)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-dag)" />
+  <circle r="4" fill="var(--diagram-accent)">
+    <animateMotion path="M 665 174 H 693" dur="2.4s" begin="1.6s" repeatCount="indefinite" />
   </circle>
 
   <!-- Card 1: Install dependencies -->
@@ -166,8 +192,8 @@
   </g>
 
   <!-- ==================== CYCLE DETECTION BLOCK (BOTTOM) ==================== -->
-  <!-- Curved dashed loop attempting to point from Deploy back to Install -->
-  <path d="M 792 218 V 265 H 147 V 224" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-cycle)" />
+  <!-- Curved dashed loop attempting to point from Deploy back to Install (rejected cycle) -->
+  <path d="M 792 218 V 265 H 147 V 224" fill="none" stroke="var(--diagram-accent)" stroke-width="1.8" class="cycle-blocked" marker-end="url(#arrow-cycle)" />
 
   <!-- Centered "No cycles allowed" pill badge -->
   <g transform="translate(385, 253)">

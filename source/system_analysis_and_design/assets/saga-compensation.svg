@@ -14,7 +14,10 @@
     .bp-recovery { stroke:var(--diagram-recovery); }
     .bp-stream { stroke-dasharray:9 6; animation:backend-flow-travel 2.8s linear infinite; }
     @keyframes backend-flow-travel { to { stroke-dashoffset:-60; } }
-    @media (prefers-reduced-motion:reduce) { .bp-stream { animation:none !important; stroke-dasharray:none; } }
+    @media (prefers-reduced-motion:reduce) {
+      .bp-stream { animation:none !important; stroke-dasharray:none; }
+      animate, animateMotion { dur: 0s !important; repeatCount: 0 !important; }
+    }
     </style>
     <marker id="arrow" viewBox="-2 -2 16 16" refX="12" refY="6" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 1L12 6L0 11Z" fill="var(--diagram-accent)"/></marker>
     <marker id="undo" viewBox="-2 -2 16 16" refX="12" refY="6" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 1L12 6L0 11Z" fill="var(--diagram-recovery)"/></marker>
@@ -55,12 +58,27 @@
   </g>
   <!-- Committed pending order advances to stock reservation -->
   <path d="M140 205V260" class="bp-flow bp-stream" marker-end="url(#arrow)"/>
+  <circle r="4" fill="var(--diagram-accent)">
+    <animateMotion path="M140 205V260" dur="2.4s" begin="0.0s" repeatCount="indefinite"/>
+  </circle>
+
   <!-- Committed reservation advances to payment attempt -->
   <path d="M140 340V395" class="bp-flow bp-stream" marker-end="url(#arrow)"/>
+  <circle r="4" fill="var(--diagram-accent)">
+    <animateMotion path="M140 340V395" dur="2.4s" begin="0.6s" repeatCount="indefinite"/>
+  </circle>
+
   <!-- Declined payment leads to release of completed stock reservation -->
   <path d="M250 435H440Q460 435 460 415V340" class="bp-flow bp-stream bp-recovery" marker-end="url(#undo)"/>
+  <circle r="4" fill="var(--diagram-recovery)">
+    <animateMotion path="M250 435H440Q460 435 460 415V340" dur="2.8s" begin="1.2s" repeatCount="indefinite"/>
+  </circle>
+
   <!-- After releasing stock cancel the pending order -->
   <path d="M460 260V205" class="bp-flow bp-stream bp-recovery" marker-end="url(#undo)"/>
+  <circle r="4" fill="var(--diagram-recovery)">
+    <animateMotion path="M460 260V205" dur="2.4s" begin="2.0s" repeatCount="indefinite"/>
+  </circle>
   <text x="355" y="412" font-size="21" font-weight="400" text-anchor="middle" class="bp-recovery-text" data-safe-width="120">failure</text>
   <g>
     <rect x="30" y="531" width="220" height="68" rx="12" fill="var(--diagram-surface)"/>

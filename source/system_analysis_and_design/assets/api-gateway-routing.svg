@@ -1,63 +1,391 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 568" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet" class="backend-pattern-diagram">
-  <title id="title">API gateway routing</title>
-  <desc id="desc">Web and mobile clients enter a logical API gateway that applies shared identity, rate limits, and routing policies. Requests select an orders or users route; they do not visit every service. Domain authorization remains in services. Moving dashes show request direction, not a broadcast. The gateway needs redundant instances.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">API Gateway Routing</title>
+  <desc id="desc">Web and mobile clients send requests through a logical API gateway. The gateway applies shared edge policies including TLS termination, authentication, rate limiting, and telemetry, then routes requests by path to dedicated backend services. Each downstream service retains exclusive ownership of its domain authorization and database.</desc>
   <defs>
     <style>
-    .backend-pattern-diagram { --diagram-bg:#f8fafc; --diagram-surface:#fff; --diagram-text:#172033; --diagram-muted:#526176; --diagram-border:#b7c6d8; --diagram-accent:#0f6cbd; --diagram-tint:#eaf4ff; --diagram-recovery:#a82557; }
-    @media (prefers-color-scheme:dark) { .backend-pattern-diagram { --diagram-bg:#0f172a; --diagram-surface:#1e293b; --diagram-text:#edf4ff; --diagram-muted:#b1c0d3; --diagram-border:#61758d; --diagram-accent:#80bcff; --diagram-tint:#203b56; --diagram-recovery:#ff9fbd; } }
-    [data-theme="dark"] .backend-pattern-diagram, .backend-pattern-diagram[data-theme="dark"] { --diagram-bg:#0f172a; --diagram-surface:#1e293b; --diagram-text:#edf4ff; --diagram-muted:#b1c0d3; --diagram-border:#61758d; --diagram-accent:#80bcff; --diagram-tint:#203b56; --diagram-recovery:#ff9fbd; }
-    [data-theme="light"] .backend-pattern-diagram, .backend-pattern-diagram[data-theme="light"] { --diagram-bg:#f8fafc; --diagram-surface:#fff; --diagram-text:#172033; --diagram-muted:#526176; --diagram-border:#b7c6d8; --diagram-accent:#0f6cbd; --diagram-tint:#eaf4ff; --diagram-recovery:#a82557; }
-    .backend-pattern-diagram text { font-family:Arial,system-ui,sans-serif; fill:var(--diagram-text); }
-    .backend-pattern-diagram .bp-muted { fill:var(--diagram-muted); }
-    .backend-pattern-diagram .bp-recovery-text { fill:var(--diagram-recovery); }
-    .bp-flow { fill:none; stroke:var(--diagram-accent); stroke-width:3; stroke-linejoin:round; }
-    .bp-recovery { stroke:var(--diagram-recovery); }
-    .bp-stream { stroke-dasharray:9 6; animation:backend-flow-travel 2.8s linear infinite; }
-    @keyframes backend-flow-travel { to { stroke-dashoffset:-60; } }
-    @media (prefers-reduced-motion:reduce) { .bp-stream { animation:none !important; stroke-dasharray:none; } }
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #EFF8FF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EFF8FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #0F6CBD;
+        --diagram-accent-surface: #EFF8FF;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+        --diagram-success: #10B981;
+        --diagram-success-surface: #ECFDF5;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-bg-start: #152232;
+          --diagram-bg-end: #172b42;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #1e3752;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-accent: #60A5FA;
+          --diagram-accent-surface: #1e3752;
+          --diagram-code-bg: #0B131E;
+          --diagram-code-border: #2D3F56;
+          --diagram-code-header: #152232;
+          --diagram-code-header-text: #94A3B8;
+          --diagram-code-text: #A7F3D0;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .25;
+          --diagram-arrow-muted: #94A3B8;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-bg-start: #152232;
+        --diagram-bg-end: #172b42;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #1e3752;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-accent: #60A5FA;
+        --diagram-accent-surface: #1e3752;
+        --diagram-code-bg: #0B131E;
+        --diagram-code-border: #2D3F56;
+        --diagram-code-header: #152232;
+        --diagram-code-header-text: #94A3B8;
+        --diagram-code-text: #A7F3D0;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .25;
+        --diagram-arrow-muted: #94A3B8;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #EFF8FF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EFF8FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #0F6CBD;
+        --diagram-accent-surface: #EFF8FF;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+        --diagram-success: #10B981;
+        --diagram-success-surface: #ECFDF5;
+      }
+      .flow-stream {
+        stroke-dasharray: 6 6;
+        animation: flowDash 2.4s linear infinite;
+      }
+      @keyframes flowDash {
+        to {
+          stroke-dashoffset: -24;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream {
+          animation: none !important;
+        }
+        animate,
+        animateMotion {
+          dur: 0s !important;
+          repeatCount: 0 !important;
+        }
+      }
     </style>
-    <marker id="arrow" viewBox="-2 -2 16 16" refX="12" refY="6" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 1L12 6L0 11Z" fill="var(--diagram-accent)"/></marker>
-    <marker id="undo" viewBox="-2 -2 16 16" refX="12" refY="6" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 1L12 6L0 11Z" fill="var(--diagram-recovery)"/></marker>
+    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/>
+    </filter>
+    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #0F6CBD)"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-arrow-muted, #64748B)"/>
+    </marker>
   </defs>
-  <rect x="1" y="1" width="598" height="566" rx="18" fill="var(--diagram-bg)" stroke="var(--diagram-border)"/>
-  <text x="28" y="44" font-size="28" font-weight="700" text-anchor="start" class="" data-safe-width="544">Route through one entry point</text>
-  <text x="28" y="77" font-size="21" font-weight="400" text-anchor="start" class="bp-muted" data-safe-width="544">Domain rules stay in the owning service.</text>
-  <g>
-    <rect x="28" y="104" width="220" height="64" rx="12" fill="var(--diagram-surface)"/>
-  <text x="138.0" y="144" font-size="24" font-weight="600" text-anchor="middle" class="" data-safe-width="188">Web client</text>
-    <rect x="28" y="104" width="220" height="64" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
-  </g>
-  <g>
-    <rect x="352" y="104" width="220" height="64" rx="12" fill="var(--diagram-surface)"/>
-  <text x="462.0" y="144" font-size="24" font-weight="600" text-anchor="middle" class="" data-safe-width="188">Mobile client</text>
-    <rect x="352" y="104" width="220" height="64" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
-  </g>
-  <g>
-    <rect x="150" y="242" width="300" height="104" rx="12" fill="var(--diagram-tint)"/>
-  <text x="300.0" y="281" font-size="26" font-weight="600" text-anchor="middle" class="" data-safe-width="268">API gateway</text>
-  <text x="300.0" y="317" font-size="21" font-weight="400" text-anchor="middle" class="bp-muted" data-safe-width="268">Identity · limits · routes</text>
-    <rect x="150" y="242" width="300" height="104" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
-  </g>
-  <g>
-    <rect x="28" y="434" width="220" height="64" rx="12" fill="var(--diagram-surface)"/>
-  <text x="138.0" y="474" font-size="23" font-weight="600" text-anchor="middle" class="" data-safe-width="188">Orders service</text>
-    <rect x="28" y="434" width="220" height="64" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
-  </g>
-  <g>
-    <rect x="352" y="434" width="220" height="64" rx="12" fill="var(--diagram-surface)"/>
-  <text x="462.0" y="474" font-size="23" font-weight="600" text-anchor="middle" class="" data-safe-width="188">Users service</text>
-    <rect x="352" y="434" width="220" height="64" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
-  </g>
-  <!-- Web client enters gateway at its top boundary -->
-  <path d="M138 168V192Q138 208 154 208H204Q220 208 220 224V242" class="bp-flow bp-stream" marker-end="url(#arrow)"/>
-  <!-- Mobile client enters gateway at its top boundary -->
-  <path d="M462 168V192Q462 208 446 208H396Q380 208 380 224V242" class="bp-flow bp-stream" marker-end="url(#arrow)"/>
-  <!-- Gateway routes an orders request to orders service -->
-  <path d="M220 346V362Q220 378 204 378H154Q138 378 138 394V434" class="bp-flow bp-stream" marker-end="url(#arrow)"/>
-  <!-- Gateway routes a users request to users service -->
-  <path d="M380 346V362Q380 378 396 378H446Q462 378 462 394V434" class="bp-flow bp-stream" marker-end="url(#arrow)"/>
-  <text x="72" y="415" font-size="20" font-weight="400" text-anchor="middle" class="" data-safe-width="120">/orders</text>
-  <text x="525" y="415" font-size="20" font-weight="400" text-anchor="middle" class="" data-safe-width="100">/users</text>
-  <text x="28" y="540" font-size="21" font-weight="400" text-anchor="start" class="bp-muted" data-safe-width="544">One logical gateway; redundant instances.</text>
 
+  <!-- Background Base Canvas -->
+  <rect width="1200" height="720" rx="24" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+
+  <!-- Top Title Header -->
+  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">SYSTEM DESIGN / ARCHITECTURE PATTERNS</tspan></text>
+  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">API Gateway Routing</tspan></text>
+  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">Single ingress point routes requests and applies shared policies; domain rules remain in owning services.</tspan></text>
+
+  <!-- ==================== COLUMN 1: CLIENTS ==================== -->
+
+  <!-- Web Client Card -->
+  <g id="card-web-client">
+    <rect x="60" y="195" width="230" height="180" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="none" filter="url(#shadow)"/>
+    <path d="M 76 195 H 274 A 16 16 0 0 1 290 211 V 240 H 60 V 211 A 16 16 0 0 1 76 195 Z" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="none"/>
+    <circle cx="78" cy="217" r="4" fill="var(--diagram-accent, #0F6CBD)"/>
+    <circle cx="92" cy="217" r="4" fill="var(--diagram-accent, #0F6CBD)"/>
+    <circle cx="106" cy="217" r="4" fill="var(--diagram-accent, #0F6CBD)"/>
+    <text x="122" y="222" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="150" data-safe-height="18"><tspan x="122" dy="0">WEB CLIENT</tspan></text>
+    <!-- Web Client Icon -->
+    <g transform="translate(80 260)" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="0" y="0" width="26" height="20" rx="3" fill="var(--diagram-accent-surface, #EFF8FF)"/>
+      <line x1="0" y1="6" x2="26" y2="6"/>
+      <circle cx="5" cy="3" r="1" fill="var(--diagram-accent, #0F6CBD)"/>
+      <circle cx="9" cy="3" r="1" fill="var(--diagram-accent, #0F6CBD)"/>
+    </g>
+    <text x="120" y="268" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="16" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="150" data-safe-height="22"><tspan x="120" dy="0">Single-Page App</tspan></text>
+    <text x="120" y="288" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="150" data-safe-height="18"><tspan x="120" dy="0">Browser traffic (HTTPS)</tspan></text>
+    <!-- Request sample pill -->
+    <rect x="76" y="320" width="198" height="36" rx="6" fill="var(--diagram-code-bg, #101C2A)" stroke="var(--diagram-code-border, #25364A)" stroke-width="1"/>
+    <text x="88" y="343" font-family="ui-monospace,Menlo,monospace" font-size="12.5" font-weight="600" fill="var(--diagram-code-text, #D9FBEF)" text-anchor="start" data-safe-width="174" data-safe-height="18"><tspan x="88" dy="0">GET /orders/1042</tspan></text>
+    <!-- Topmost Card Border Stroke Overlay -->
+    <rect x="60" y="195" width="230" height="180" rx="16" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Mobile Client Card -->
+  <g id="card-mobile-client">
+    <rect x="60" y="420" width="230" height="180" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="none" filter="url(#shadow)"/>
+    <path d="M 76 420 H 274 A 16 16 0 0 1 290 436 V 465 H 60 V 436 A 16 16 0 0 1 76 420 Z" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="none"/>
+    <circle cx="78" cy="442" r="4" fill="var(--diagram-accent, #0F6CBD)"/>
+    <circle cx="92" cy="442" r="4" fill="var(--diagram-accent, #0F6CBD)"/>
+    <circle cx="106" cy="442" r="4" fill="var(--diagram-accent, #0F6CBD)"/>
+    <text x="122" y="447" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="150" data-safe-height="18"><tspan x="122" dy="0">MOBILE CLIENT</tspan></text>
+    <!-- Mobile Phone Icon -->
+    <g transform="translate(84 485)" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="0" y="0" width="18" height="26" rx="3" fill="var(--diagram-accent-surface, #EFF8FF)"/>
+      <line x1="6" y1="3" x2="12" y2="3"/>
+      <circle cx="9" cy="22" r="1.2" fill="var(--diagram-accent, #0F6CBD)"/>
+    </g>
+    <text x="120" y="493" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="16" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="150" data-safe-height="22"><tspan x="120" dy="0">Native App</tspan></text>
+    <text x="120" y="513" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="150" data-safe-height="18"><tspan x="120" dy="0">iOS / Android (HTTPS)</tspan></text>
+    <!-- Request sample pill -->
+    <rect x="76" y="545" width="198" height="36" rx="6" fill="var(--diagram-code-bg, #101C2A)" stroke="var(--diagram-code-border, #25364A)" stroke-width="1"/>
+    <text x="88" y="568" font-family="ui-monospace,Menlo,monospace" font-size="12.5" font-weight="600" fill="var(--diagram-code-text, #D9FBEF)" text-anchor="start" data-safe-width="174" data-safe-height="18"><tspan x="88" dy="0">GET /users/me</tspan></text>
+    <!-- Topmost Card Border Stroke Overlay -->
+    <rect x="60" y="420" width="230" height="180" rx="16" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1.5"/>
+  </g>
+
+  <!-- ==================== COLUMN 2: API GATEWAY (HUB) ==================== -->
+
+  <g id="card-api-gateway">
+    <rect x="390" y="195" width="420" height="405" rx="18" fill="var(--diagram-surface, #FFFFFF)" stroke="none" filter="url(#shadow)"/>
+    <path d="M 408 195 H 792 A 18 18 0 0 1 810 213 V 242 H 390 V 213 A 18 18 0 0 1 408 195 Z" fill="var(--diagram-accent-surface, #EFF8FF)" stroke="none"/>
+    <!-- Gateway Status Beacon -->
+    <circle cx="414" cy="218" r="5" fill="var(--diagram-success, #10B981)"/>
+    <circle cx="414" cy="218" r="5" fill="none" stroke="var(--diagram-success, #10B981)" stroke-width="1.5">
+      <animate attributeName="r" values="5;10;5" dur="2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.8;0;0.8" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <text x="430" y="223" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14.5" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" text-anchor="start" data-safe-width="250" data-safe-height="20"><tspan x="430" dy="0">API GATEWAY (INGRESS TIER)</tspan></text>
+    <!-- Redundant Instances Badge -->
+    <rect x="696" y="208" width="94" height="22" rx="11" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <text x="743" y="223" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-text-muted, #526176)" text-anchor="middle" data-safe-width="84" data-safe-height="16"><tspan x="743" dy="0">REDUNDANT</tspan></text>
+
+    <!-- Sub-Section 1: Cross-Cutting Policies -->
+    <text x="410" y="262" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-text-muted, #526176)" letter-spacing="0.5" text-anchor="start" data-safe-width="380" data-safe-height="16"><tspan x="410" dy="0">1. CROSS-CUTTING POLICIES (EDGE FILTERS)</tspan></text>
+
+    <!-- Policy 1: TLS Termination -->
+    <rect x="410" y="274" width="185" height="30" rx="6" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <g transform="translate(418 281)" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="6" width="12" height="9" rx="2" fill="var(--diagram-surface, #FFFFFF)"/>
+      <path d="M5 6V4a3 3 0 0 1 6 0v2"/>
+    </g>
+    <text x="440" y="294" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="600" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="145" data-safe-height="16"><tspan x="440" dy="0">TLS / SSL Termination</tspan></text>
+
+    <!-- Policy 2: Auth & Token Validation -->
+    <rect x="605" y="274" width="185" height="30" rx="6" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <g transform="translate(613 281)" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="6" cy="6" r="3"/>
+      <path d="M8.5 7.5L14 13M11 10l2 2"/>
+    </g>
+    <text x="635" y="294" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="600" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="145" data-safe-height="16"><tspan x="635" dy="0">Auth &amp; Token Verify</tspan></text>
+
+    <!-- Policy 3: Rate Limiting & Quotas -->
+    <rect x="410" y="310" width="185" height="30" rx="6" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <g transform="translate(418 317)" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2 13a7 7 0 1 1 12 0"/>
+      <path d="M8 8l3-2"/>
+    </g>
+    <text x="440" y="330" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="600" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="145" data-safe-height="16"><tspan x="440" dy="0">Rate Limiting &amp; Quotas</tspan></text>
+
+    <!-- Policy 4: Logging & Tracing -->
+    <rect x="605" y="310" width="185" height="30" rx="6" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <g transform="translate(613 317)" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M1 8h3l2-5 3 10 2-5h4"/>
+    </g>
+    <text x="635" y="330" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="600" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="145" data-safe-height="16"><tspan x="635" dy="0">Telemetry &amp; Tracing</tspan></text>
+
+    <!-- Divider line -->
+    <line x1="410" y1="352" x2="790" y2="352" stroke="var(--diagram-border, #E2E8F0)" stroke-dasharray="3 3"/>
+
+    <!-- Sub-Section 2: Dynamic Path Routing -->
+    <text x="410" y="372" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-text-muted, #526176)" letter-spacing="0.5" text-anchor="start" data-safe-width="380" data-safe-height="16"><tspan x="410" dy="0">2. DYNAMIC PATH ROUTING TABLE</tspan></text>
+
+    <!-- Route 1: Orders -->
+    <rect x="410" y="384" width="380" height="52" rx="8" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <rect x="422" y="396" width="96" height="28" rx="6" fill="var(--diagram-code-bg, #101C2A)" stroke="var(--diagram-code-border, #25364A)" stroke-width="1"/>
+    <text x="470" y="415" font-family="ui-monospace,Menlo,monospace" font-size="12.5" font-weight="700" fill="var(--diagram-code-text, #D9FBEF)" text-anchor="middle" data-safe-width="84" data-safe-height="16"><tspan x="470" dy="0">/orders/*</tspan></text>
+    <text x="532" y="415" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" text-anchor="middle" data-safe-width="20" data-safe-height="16"><tspan x="532" dy="0">→</tspan></text>
+    <text x="548" y="415" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="600" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="170" data-safe-height="16"><tspan x="548" dy="0">Orders Service Pool</tspan></text>
+    <rect x="724" y="398" width="56" height="24" rx="4" fill="var(--diagram-accent-surface, #EFF8FF)" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="1"/>
+    <text x="752" y="414" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" text-anchor="middle" data-safe-width="50" data-safe-height="14"><tspan x="752" dy="0">ROUTE</tspan></text>
+
+    <!-- Route 2: Users -->
+    <rect x="410" y="444" width="380" height="52" rx="8" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <rect x="422" y="456" width="96" height="28" rx="6" fill="var(--diagram-code-bg, #101C2A)" stroke="var(--diagram-code-border, #25364A)" stroke-width="1"/>
+    <text x="470" y="475" font-family="ui-monospace,Menlo,monospace" font-size="12.5" font-weight="700" fill="var(--diagram-code-text, #D9FBEF)" text-anchor="middle" data-safe-width="84" data-safe-height="16"><tspan x="470" dy="0">/users/*</tspan></text>
+    <text x="532" y="475" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" text-anchor="middle" data-safe-width="20" data-safe-height="16"><tspan x="532" dy="0">→</tspan></text>
+    <text x="548" y="475" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="600" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="170" data-safe-height="16"><tspan x="548" dy="0">Users Service Pool</tspan></text>
+    <rect x="724" y="458" width="56" height="24" rx="4" fill="var(--diagram-accent-surface, #EFF8FF)" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="1"/>
+    <text x="752" y="474" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" text-anchor="middle" data-safe-width="50" data-safe-height="14"><tspan x="752" dy="0">ROUTE</tspan></text>
+
+    <!-- Sub-Section 3: Thin Layer Callout Banner -->
+    <rect x="410" y="512" width="380" height="68" rx="8" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <g transform="translate(422 524)" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="8" cy="8" r="7"/>
+      <line x1="8" y1="5" x2="8" y2="8"/>
+      <circle cx="8" cy="11" r="0.8" fill="var(--diagram-accent, #0F6CBD)"/>
+    </g>
+    <text x="448" y="534" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12.5" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="330" data-safe-height="16"><tspan x="448" dy="0">Thin Layer Principle &amp; Upstream Health</tspan></text>
+    <text x="448" y="552" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="330" data-safe-height="16"><tspan x="448" dy="0">• Enforces edge ingress policies without executing domain logic.</tspan></text>
+    <text x="448" y="569" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="330" data-safe-height="16"><tspan x="448" dy="0">• Verifies upstream service health and load balances traffic.</tspan></text>
+
+    <!-- Topmost Card Border Stroke Overlay -->
+    <rect x="390" y="195" width="420" height="405" rx="18" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1.5"/>
+  </g>
+
+  <!-- ==================== COLUMN 3: DOWNSTREAM SERVICES ==================== -->
+
+  <!-- Orders Service Card -->
+  <g id="card-orders-service">
+    <rect x="890" y="195" width="250" height="185" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="none" filter="url(#shadow)"/>
+    <path d="M 906 195 H 1124 A 16 16 0 0 1 1140 211 V 240 H 890 V 211 A 16 16 0 0 1 906 195 Z" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="none"/>
+    <circle cx="908" cy="217" r="4" fill="var(--diagram-accent, #0F6CBD)"/>
+    <circle cx="920" cy="217" r="4" fill="var(--diagram-accent, #0F6CBD)"/>
+    <circle cx="932" cy="217" r="4" fill="var(--diagram-accent, #0F6CBD)"/>
+    <text x="948" y="222" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="180" data-safe-height="18"><tspan x="948" dy="0">ORDERS SERVICE</tspan></text>
+    <text x="910" y="262" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="15" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="210" data-safe-height="20"><tspan x="910" dy="0">Orders Domain Boundary</tspan></text>
+    <text x="910" y="282" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12.5" font-weight="500" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="210" data-safe-height="16"><tspan x="910" dy="0">• Resource-level authorization</tspan></text>
+    <text x="910" y="300" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12.5" font-weight="500" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="210" data-safe-height="16"><tspan x="910" dy="0">• Checkout &amp; order state rules</tspan></text>
+    <!-- Database Subcard -->
+    <rect x="908" y="316" width="214" height="48" rx="6" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <!-- DB Cylinder Icon -->
+    <g transform="translate(918 326)" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="1.5">
+      <ellipse cx="12" cy="7" rx="10" ry="4" fill="var(--diagram-accent-surface, #EFF8FF)"/>
+      <path d="M2 7v13c0 2.2 4.5 4 10 4s10-1.8 10-4V7"/>
+      <path d="M2 13.5c0 2.2 4.5 4 10 4s10-1.8 10-4"/>
+    </g>
+    <text x="948" y="337" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12.5" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="160" data-safe-height="16"><tspan x="948" dy="0">Orders DB (Private)</tspan></text>
+    <text x="948" y="353" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="160" data-safe-height="14"><tspan x="948" dy="0">Exclusive store ownership</tspan></text>
+    <!-- Topmost Card Border Stroke Overlay -->
+    <rect x="890" y="195" width="250" height="185" rx="16" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Users Service Card -->
+  <g id="card-users-service">
+    <rect x="890" y="420" width="250" height="185" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="none" filter="url(#shadow)"/>
+    <path d="M 906 420 H 1124 A 16 16 0 0 1 1140 436 V 465 H 890 V 436 A 16 16 0 0 1 906 420 Z" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="none"/>
+    <circle cx="908" cy="442" r="4" fill="var(--diagram-accent, #0F6CBD)"/>
+    <circle cx="920" cy="442" r="4" fill="var(--diagram-accent, #0F6CBD)"/>
+    <circle cx="932" cy="442" r="4" fill="var(--diagram-accent, #0F6CBD)"/>
+    <text x="948" y="447" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="180" data-safe-height="18"><tspan x="948" dy="0">USERS SERVICE</tspan></text>
+    <text x="910" y="487" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="15" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="210" data-safe-height="20"><tspan x="910" dy="0">Users Domain Boundary</tspan></text>
+    <text x="910" y="507" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12.5" font-weight="500" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="210" data-safe-height="16"><tspan x="910" dy="0">• Profile ownership validation</tspan></text>
+    <text x="910" y="525" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12.5" font-weight="500" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="210" data-safe-height="16"><tspan x="910" dy="0">• User credentials &amp; lifecycle</tspan></text>
+    <!-- Database Subcard -->
+    <rect x="908" y="541" width="214" height="48" rx="6" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <!-- DB Cylinder Icon -->
+    <g transform="translate(918 551)" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="1.5">
+      <ellipse cx="12" cy="7" rx="10" ry="4" fill="var(--diagram-accent-surface, #EFF8FF)"/>
+      <path d="M2 7v13c0 2.2 4.5 4 10 4s10-1.8 10-4V7"/>
+      <path d="M2 13.5c0 2.2 4.5 4 10 4s10-1.8 10-4"/>
+    </g>
+    <text x="948" y="562" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12.5" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="160" data-safe-height="16"><tspan x="948" dy="0">Users DB (Private)</tspan></text>
+    <text x="948" y="578" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="160" data-safe-height="14"><tspan x="948" dy="0">Exclusive store ownership</tspan></text>
+    <!-- Topmost Card Border Stroke Overlay -->
+    <rect x="890" y="420" width="250" height="185" rx="16" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1.5"/>
+  </g>
+
+  <!-- ==================== CONNECTORS & FLOW ANIMATIONS ==================== -->
+
+  <!-- Flow 1: Web Client -> Gateway -->
+  <!-- Underlay line -->
+  <path d="M290 285H390" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
+  <!-- Animated flow stream -->
+  <path d="M290 285H390" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
+  <!-- Motion packet dot -->
+  <circle r="4" fill="var(--diagram-accent, #0F6CBD)">
+    <animateMotion path="M290 285H390" dur="2.4s" begin="0.0s" repeatCount="indefinite"/>
+  </circle>
+  <!-- Embedded callout pill: line at y=285, box height=26, box_y=285-13=272 -->
+  <rect x="310" y="272" width="60" height="26" rx="13" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="1.5"/>
+  <text x="340" y="289" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" text-anchor="middle" data-safe-width="50" data-safe-height="16"><tspan x="340" dy="0">HTTPS</tspan></text>
+
+  <!-- Flow 2: Mobile Client -> Gateway -->
+  <!-- Underlay line -->
+  <path d="M290 510H390" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
+  <!-- Animated flow stream -->
+  <path d="M290 510H390" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
+  <!-- Motion packet dot -->
+  <circle r="4" fill="var(--diagram-accent, #0F6CBD)">
+    <animateMotion path="M290 510H390" dur="2.4s" begin="0.6s" repeatCount="indefinite"/>
+  </circle>
+  <!-- Embedded callout pill: line at y=510, box height=26, box_y=510-13=497 -->
+  <rect x="310" y="497" width="60" height="26" rx="13" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="1.5"/>
+  <text x="340" y="514" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" text-anchor="middle" data-safe-width="50" data-safe-height="16"><tspan x="340" dy="0">HTTPS</tspan></text>
+
+  <!-- Flow 3: Gateway -> Orders Service -->
+  <!-- Underlay line -->
+  <path d="M810 285H890" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
+  <!-- Animated flow stream -->
+  <path d="M810 285H890" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
+  <!-- Motion packet dot -->
+  <circle r="4" fill="var(--diagram-accent, #0F6CBD)">
+    <animateMotion path="M810 285H890" dur="2.4s" begin="1.2s" repeatCount="indefinite"/>
+  </circle>
+  <!-- Embedded callout pill: line at y=285, box height=26, box_y=285-13=272 -->
+  <rect x="819" y="272" width="62" height="26" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="1.5"/>
+  <text x="850" y="289" font-family="ui-monospace,Menlo,monospace" font-size="11.5" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" text-anchor="middle" data-safe-width="56" data-safe-height="16"><tspan x="850" dy="0">/orders</tspan></text>
+
+  <!-- Flow 4: Gateway -> Users Service -->
+  <!-- Underlay line -->
+  <path d="M810 510H890" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
+  <!-- Animated flow stream -->
+  <path d="M810 510H890" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
+  <!-- Motion packet dot -->
+  <circle r="4" fill="var(--diagram-accent, #0F6CBD)">
+    <animateMotion path="M810 510H890" dur="2.4s" begin="1.8s" repeatCount="indefinite"/>
+  </circle>
+  <!-- Embedded callout pill: line at y=510, box height=26, box_y=510-13=497 -->
+  <rect x="819" y="497" width="62" height="26" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="1.5"/>
+  <text x="850" y="514" font-family="ui-monospace,Menlo,monospace" font-size="11.5" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" text-anchor="middle" data-safe-width="56" data-safe-height="16"><tspan x="850" dy="0">/users</tspan></text>
+
+  <!-- ==================== FOOTER ==================== -->
+  <path d="M60 630H1140" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1" stroke-linejoin="round"/>
+  <text x="60" y="658" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="19" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="50"><tspan x="60" dy="0">A gateway selects the destination and handles edge policies; a request does not visit every service.</tspan><tspan x="60" dy="25">Domain business logic, fine-grained resource authorization, and private data stores remain in each owning service.</tspan></text>
+
+  <!-- Outer canvas border stroke topmost overlay -->
+  <rect width="1200" height="720" rx="24" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
 </svg>

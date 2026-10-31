@@ -99,6 +99,11 @@
         animateMotion {
           display: none !important;
         }
+        animate,
+        animateMotion {
+          dur: 0s !important;
+          repeatCount: 0 !important;
+        }
       }
     </style>
     <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/></filter>
@@ -109,41 +114,80 @@
   <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">BACKEND / CACHE-ASIDE READ PATH</tspan></text>
   <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">Cache-Aside Read Path</tspan></text>
   <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">The application checks the cache and reloads missing values from the source.</tspan></text>
-  <rect x="60" y="265" width="225" height="230" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
-  <path d="M 76 266 H 269 A 15 15 0 0 1 284 281 V 304 H 61 V 281 A 15 15 0 0 1 76 266 Z" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="none" stroke-width="1.5"/>
-  <circle cx="78" cy="284" r="4" fill="var(--diagram-accent, #0F6CBD)" stroke="none" stroke-width="2"/>
-  <circle cx="93" cy="284" r="4" fill="var(--diagram-accent, #0F6CBD)" stroke="none" stroke-width="2"/>
-  <circle cx="108" cy="284" r="4" fill="var(--diagram-accent, #0F6CBD)" stroke="none" stroke-width="2"/>
-  <text x="132" y="291" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="135" data-safe-height="28"><tspan x="132" dy="0">Caller</tspan></text>
-  <text x="82" y="344" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="181" data-safe-height="163"><tspan x="82" dy="0">Read a value</tspan></text>
-  <rect x="400" y="230" width="300" height="290" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
-  <rect x="422" y="250" width="256" height="24" rx="5" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="1.5"/>
-  <circle cx="662" cy="262" r="3" fill="var(--diagram-accent, #0F6CBD)" stroke="none" stroke-width="2"/>
-  <path d="M432 262h202" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="2" stroke-linejoin="round"/>
-  <rect x="422" y="280" width="256" height="24" rx="5" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="1.5"/>
-  <circle cx="662" cy="292" r="3" fill="var(--diagram-accent, #0F6CBD)" stroke="none" stroke-width="2"/>
-  <path d="M432 292h202" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="2" stroke-linejoin="round"/>
-  <text x="422" y="329" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="256" data-safe-height="30"><tspan x="422" dy="0">Application</tspan></text>
-  <text x="422" y="367" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="256" data-safe-height="163"><tspan x="422" dy="0">1 Look up cache key</tspan><tspan x="422" dy="26">3 On miss, load data</tspan><tspan x="422" dy="26">4 Set cache + return</tspan></text>
-  <path d="M855 216v138c0 35 285 35 285 0V216Z" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="2" filter="url(#shadow)"/>
-  <ellipse cx="997.5" cy="216" rx="142.5" ry="26" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="2"/>
-  <text x="997.5" y="288" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="middle" data-safe-width="245" data-safe-height="30"><tspan x="997.5" dy="0">Cache</tspan></text>
-  <text x="997.5" y="324" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="middle" data-safe-width="245" data-safe-height="88"><tspan x="997.5" dy="0">2 Hit → use value</tspan><tspan x="997.5" dy="26">Miss → application reloads</tspan></text>
-  <path d="M855 456v138c0 35 285 35 285 0V456Z" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="2" filter="url(#shadow)"/>
-  <ellipse cx="997.5" cy="456" rx="142.5" ry="26" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="2"/>
-  <text x="997.5" y="528" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="middle" data-safe-width="245" data-safe-height="30"><tspan x="997.5" dy="0">Database</tspan></text>
-  <text x="997.5" y="564" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="middle" data-safe-width="245" data-safe-height="88"><tspan x="997.5" dy="0">Source of truth</tspan></text>
-  <!-- Caller requests a value -->
+
+  <!-- Caller Card -->
+  <g id="card-caller">
+    <rect x="60" y="265" width="225" height="230" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="none" filter="url(#shadow)"/>
+    <path d="M 76 266 H 269 A 15 15 0 0 1 284 281 V 304 H 61 V 281 A 15 15 0 0 1 76 266 Z" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="none"/>
+    <circle cx="78" cy="284" r="4" fill="var(--diagram-accent, #0F6CBD)" stroke="none" stroke-width="2"/>
+    <circle cx="93" cy="284" r="4" fill="var(--diagram-accent, #0F6CBD)" stroke="none" stroke-width="2"/>
+    <circle cx="108" cy="284" r="4" fill="var(--diagram-accent, #0F6CBD)" stroke="none" stroke-width="2"/>
+    <text x="132" y="291" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="135" data-safe-height="28"><tspan x="132" dy="0">Caller</tspan></text>
+    <text x="82" y="344" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="181" data-safe-height="163"><tspan x="82" dy="0">Read a value</tspan></text>
+    <rect x="60" y="265" width="225" height="230" rx="16" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Application Card -->
+  <g id="card-application">
+    <rect x="400" y="230" width="300" height="315" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="none" filter="url(#shadow)"/>
+    <rect x="422" y="250" width="256" height="24" rx="5" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="1.5"/>
+    <circle cx="662" cy="262" r="3" fill="var(--diagram-accent, #0F6CBD)" stroke="none" stroke-width="2"/>
+    <path d="M432 262h202" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="422" y="280" width="256" height="24" rx="5" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="1.5"/>
+    <circle cx="662" cy="292" r="3" fill="var(--diagram-accent, #0F6CBD)" stroke="none" stroke-width="2"/>
+    <path d="M432 292h202" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="2" stroke-linejoin="round"/>
+    <text x="422" y="329" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="256" data-safe-height="30"><tspan x="422" dy="0">Application</tspan></text>
+    <text x="422" y="367" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="256" data-safe-height="163"><tspan x="422" dy="0">1 Look up cache key</tspan><tspan x="422" dy="26">3 On miss, load data</tspan><tspan x="422" dy="26">4 Set cache + return</tspan></text>
+    <rect x="400" y="230" width="300" height="315" rx="16" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Cache Cylinder -->
+  <g id="cylinder-cache">
+    <path d="M855 216v138c0 35 285 35 285 0V216Z" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="2" filter="url(#shadow)"/>
+    <ellipse cx="997.5" cy="216" rx="142.5" ry="26" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="2"/>
+    <text x="997.5" y="288" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="middle" data-safe-width="245" data-safe-height="30"><tspan x="997.5" dy="0">Cache</tspan></text>
+    <text x="997.5" y="324" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="middle" data-safe-width="245" data-safe-height="88"><tspan x="997.5" dy="0">2 Hit → use value</tspan><tspan x="997.5" dy="26">Miss → application reloads</tspan></text>
+  </g>
+
+  <!-- Database Cylinder -->
+  <g id="cylinder-database">
+    <path d="M855 456v138c0 35 285 35 285 0V456Z" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="2" filter="url(#shadow)"/>
+    <ellipse cx="997.5" cy="456" rx="142.5" ry="26" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="2"/>
+    <text x="997.5" y="528" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="middle" data-safe-width="245" data-safe-height="30"><tspan x="997.5" dy="0">Database</tspan></text>
+    <text x="997.5" y="564" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="middle" data-safe-width="245" data-safe-height="88"><tspan x="997.5" dy="0">Source of truth</tspan></text>
+  </g>
+
+  <!-- ==================== CONNECTORS & SEQUENTIAL ANIMATIONS ==================== -->
+
+  <!-- Flow 1: Caller requests a value (Step 0) -->
   <path d="M285 350H400" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #0F6CBD)" opacity="0.9" aria-hidden="true" focusable="false"><animateMotion dur="2.8s" begin="0.00s" calcMode="linear" repeatCount="indefinite" path="M285 350H400" /></circle>
-  <!-- Application checks cache -->
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #0F6CBD)" opacity="0.9" aria-hidden="true" focusable="false">
+    <animateMotion dur="2.8s" begin="0.0s" calcMode="linear" repeatCount="indefinite" path="M285 350H400"/>
+  </circle>
+
+  <!-- Flow 2: Application checks cache (Step 1) -->
   <path d="M700 285H855" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <!-- Cache result returns to application -->
-  <path d="M855 210H807Q795 210 795 198V187Q795 175 783 175H562Q550 175 550 187V230" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)" stroke-dasharray="8 7"/>
-  <!-- Application reads database on cache miss -->
-  <path d="M700 450H753Q765 450 765 462V508Q765 520 777 520H855" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #0F6CBD)" opacity="0.9" aria-hidden="true" focusable="false"><animateMotion dur="2.8s" begin="0.55s" calcMode="linear" repeatCount="indefinite" path="M700 450H753Q765 450 765 462V508Q765 520 777 520H855" /></circle>
-  <text x="780" y="553" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" text-anchor="middle" data-safe-width="150" data-safe-height="23"><tspan x="780" dy="0">Miss only</tspan></text>
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #0F6CBD)" opacity="0.9" aria-hidden="true" focusable="false">
+    <animateMotion dur="2.8s" begin="0.7s" calcMode="linear" repeatCount="indefinite" path="M700 285H855"/>
+  </circle>
+
+  <!-- Flow 3: Cache result returns to application (Step 2 - Clean L-shaped overhead return) -->
+  <path d="M855 210H570Q550 210 550 230" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)" stroke-dasharray="8 7"/>
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #0F6CBD)" opacity="0.9" aria-hidden="true" focusable="false">
+    <animateMotion dur="2.8s" begin="1.4s" calcMode="linear" repeatCount="indefinite" path="M855 210H570Q550 210 550 230"/>
+  </circle>
+
+  <!-- Flow 4: Application reads database on cache miss (Step 3 - Straight horizontal path) -->
+  <path d="M700 520H855" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #0F6CBD)" opacity="0.9" aria-hidden="true" focusable="false">
+    <animateMotion dur="2.8s" begin="2.1s" calcMode="linear" repeatCount="indefinite" path="M700 520H855"/>
+  </circle>
+  <text x="778" y="496" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="16" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" text-anchor="middle" data-safe-width="150" data-safe-height="23"><tspan x="778" dy="0">Miss only</tspan></text>
+
+  <!-- Footer Divider and Takeaway -->
   <path d="M60 630H1140" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1" stroke-linejoin="round"/>
   <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Store returned data with an appropriate TTL; use invalidation when source data changes.</tspan></text>
+
+  <!-- Topmost Canvas Border Overlay -->
+  <rect width="1200" height="720" rx="24" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
 </svg>

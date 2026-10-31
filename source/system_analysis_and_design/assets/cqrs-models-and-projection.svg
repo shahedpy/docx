@@ -14,7 +14,10 @@
     .bp-recovery { stroke:var(--diagram-recovery); }
     .bp-stream { stroke-dasharray:9 6; animation:backend-flow-travel 2.8s linear infinite; }
     @keyframes backend-flow-travel { to { stroke-dashoffset:-60; } }
-    @media (prefers-reduced-motion:reduce) { .bp-stream { animation:none !important; stroke-dasharray:none; } }
+    @media (prefers-reduced-motion:reduce) {
+      .bp-stream { animation:none !important; stroke-dasharray:none; }
+      animate, animateMotion { dur: 0s !important; repeatCount: 0 !important; }
+    }
     </style>
     <marker id="arrow" viewBox="-2 -2 16 16" refX="12" refY="6" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 1L12 6L0 11Z" fill="var(--diagram-accent)"/></marker>
     <marker id="undo" viewBox="-2 -2 16 16" refX="12" refY="6" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 1L12 6L0 11Z" fill="var(--diagram-recovery)"/></marker>
@@ -39,8 +42,15 @@
   </g>
   <!-- Command model writes shared database -->
   <path d="M138 184V254Q138 270 154 270H190" class="bp-flow bp-stream" marker-end="url(#arrow)"/>
+  <circle r="4" fill="var(--diagram-accent)">
+    <animateMotion path="M138 184V254Q138 270 154 270H190" dur="2.4s" begin="0.0s" repeatCount="indefinite"/>
+  </circle>
+
   <!-- Shared database supplies the query model -->
   <path d="M410 270H446Q462 270 462 254V184" class="bp-flow bp-stream" marker-end="url(#arrow)"/>
+  <circle r="4" fill="var(--diagram-accent)">
+    <animateMotion path="M410 270H446Q462 270 462 254V184" dur="2.4s" begin="1.2s" repeatCount="indefinite"/>
+  </circle>
   <text x="78" y="226" font-size="20" font-weight="400" text-anchor="middle" class="bp-muted" data-safe-width="90">write</text>
   <text x="515" y="226" font-size="20" font-weight="400" text-anchor="middle" class="bp-muted" data-safe-width="90">read</text>
   <path d="M28 333H572" stroke="var(--diagram-border)"/>
@@ -62,8 +72,15 @@
   </g>
   <!-- Committed changes from write store feed projector -->
   <path d="M138 463V555Q138 571 154 571H190" class="bp-flow bp-stream" marker-end="url(#arrow)"/>
+  <circle r="4" fill="var(--diagram-accent)">
+    <animateMotion path="M138 463V555Q138 571 154 571H190" dur="2.4s" begin="0.0s" repeatCount="indefinite"/>
+  </circle>
+
   <!-- Projector updates read view asynchronously -->
   <path d="M410 571H446Q462 571 462 555V463" class="bp-flow bp-stream" marker-end="url(#arrow)"/>
+  <circle r="4" fill="var(--diagram-accent)">
+    <animateMotion path="M410 571H446Q462 571 462 555V463" dur="2.4s" begin="1.2s" repeatCount="indefinite"/>
+  </circle>
   <text x="78" y="512" font-size="20" font-weight="400" text-anchor="middle" class="bp-muted" data-safe-width="110">changes</text>
   <text x="518" y="512" font-size="20" font-weight="400" text-anchor="middle" class="bp-muted" data-safe-width="96">update</text>
   <text x="28" y="647" font-size="21" font-weight="400" text-anchor="start" class="bp-muted" data-safe-width="544">Projection lag can mean stale reads.</text>
