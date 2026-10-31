@@ -424,6 +424,48 @@ If a rebased private branch must replace its remote history, prefer:
 the local repository has not observed. It is safer than ``--force``, but it
 still rewrites remote history.
 
+Delete Local Branches with Gone Upstreams
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Pruning remote-tracking references does not delete local branches. To clean up
+local branches after their upstream branches have been removed, switch to your
+integration branch (such as ``main``) and update it first.
+
+Fetch and review the candidates before deleting anything. In the output of
+``git branch -vv``, look for upstreams marked ``gone``:
+
+.. code-block:: bash
+
+   git fetch origin --prune
+   git branch -vv
+
+.. warning::
+
+   The loop below deletes local branches whose configured upstream is missing.
+   Its filter covers all local branches, including those tracking other remotes;
+   only ``origin`` is fetched and pruned. Review every candidate first.
+
+.. code-block:: bash
+
+   git fetch origin --prune
+   git for-each-ref --format='%(refname:short) %(upstream:track)' refs/heads |
+     awk '$2 == "[gone]" {print $1}' |
+     while IFS= read -r branch; do
+       git branch -d -- "$branch"
+     done
+
+``upstream:track`` reports ``[gone]`` for a missing upstream reference. Branches
+without an upstream are skipped. ``-d`` retains Git's merge safety check and
+refuses to delete branches checked out in any worktree. With the upstream gone,
+the merge check uses ``HEAD``. Squash-merged or rebased work may fail this check;
+review it before considering any forced deletion.
+
+Verify which local branches remain:
+
+.. code-block:: bash
+
+   git branch -vv
+
 Tags and Releases
 -----------------
 
@@ -492,6 +534,8 @@ References
 
 - `Official Git documentation <https://git-scm.com/docs>`__
 - `git fetch <https://git-scm.com/docs/git-fetch>`__
+- `git for-each-ref <https://git-scm.com/docs/git-for-each-ref>`__
+- `git branch <https://git-scm.com/docs/git-branch>`__
 - `git switch <https://git-scm.com/docs/git-switch>`__
 - `git restore <https://git-scm.com/docs/git-restore>`__
 - `git revert <https://git-scm.com/docs/git-revert>`__
