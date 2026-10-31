@@ -1,0 +1,239 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Finding Connections and Shortest Paths in a Weighted Graph</title>
+  <desc id="desc">Visual diagram showing weighted graph pathfinding between Home and Office. The upper route via Cafe and Park takes 17 minutes, while the active highlighted shortest path via Station and Gym takes only 12 minutes.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #991B1B;
+        --diagram-accent-surface: #FEF2F2;
+        --diagram-accent-border: #FECACA;
+        --diagram-node-dark: #0F172A;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #152238;
+          --diagram-surface-subtle: #0F172A;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #F87171;
+          --diagram-accent-surface: #450A0A;
+          --diagram-accent-border: #991B1B;
+          --diagram-node-dark: #334155;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .35;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #152238;
+        --diagram-surface-subtle: #0F172A;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #F87171;
+        --diagram-accent-surface: #450A0A;
+        --diagram-accent-border: #991B1B;
+        --diagram-node-dark: #334155;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .35;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #991B1B;
+        --diagram-accent-surface: #FEF2F2;
+        --diagram-accent-border: #FECACA;
+        --diagram-node-dark: #0F172A;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        animate, animateMotion {
+          dur: 0s !important;
+          repeatCount: 0 !important;
+        }
+      }
+    </style>
+    <filter id="shadow-graph" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="100%" height="100%" fill="var(--diagram-bg)" rx="14" />
+  <rect x="1.5" y="1.5" width="957" height="467" rx="12.5" fill="none" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+
+  <!-- ==================== HEADER ==================== -->
+  <g id="header" transform="translate(36, 22)">
+    <!-- Top Row: Eyebrow badge on left, Hidden Structure on right -->
+    <rect width="230" height="26" rx="13" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+    <text x="115" y="17" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle" letter-spacing="0.08em">07 / 09 • MAPS &amp; NETWORKS</text>
+
+    <g transform="translate(708, 0)">
+      <rect width="180" height="26" rx="13" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="90" y="17" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-text-muted)" text-anchor="middle">
+        HIDDEN STRUCTURE: <tspan fill="var(--diagram-accent)" font-weight="800">GRAPH</tspan>
+      </text>
+    </g>
+
+    <!-- Bottom Row: Title with zero horizontal obstruction -->
+    <text x="0" y="58" font-family="Georgia,serif" font-size="24" font-weight="700" fill="var(--diagram-title)">
+      Finding Connections <tspan fill="var(--diagram-accent)" font-style="italic">Between Things</tspan>
+    </text>
+  </g>
+
+  <!-- ==================== MAIN GRAPH CONTAINER CARD ==================== -->
+  <g id="graph-card" transform="translate(36, 96)">
+    <rect width="888" height="258" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" filter="url(#shadow-graph)" />
+
+    <!-- Legend Indicators (Inside Card with >30px vertical breathing room from Title) -->
+    <text x="24" y="28" font-family="Courier,monospace,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-text-muted)">edge weight = minutes</text>
+
+    <g transform="translate(684, 14)">
+      <rect width="180" height="26" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+      <text x="90" y="17" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="800" fill="var(--diagram-accent)" text-anchor="middle">shortest path: 12 min</text>
+    </g>
+
+    <!-- ==================== GRAPH EDGES LAYER ==================== -->
+    <!-- 1. Alternative Upper Edges (Muted Gray, Total: 17 min) -->
+    <!-- Home (150, 115) to Cafe (360, 55) -->
+    <line x1="150" y1="115" x2="360" y2="55" stroke="var(--diagram-border)" stroke-width="2" />
+    <!-- Cafe (360, 55) to Park (620, 55) -->
+    <line x1="360" y1="55" x2="620" y2="55" stroke="var(--diagram-border)" stroke-width="2" />
+    <!-- Park (620, 55) to Office (810, 115) -->
+    <line x1="620" y1="55" x2="810" y2="115" stroke="var(--diagram-border)" stroke-width="2" />
+
+    <!-- Cross Edge: Cafe (360, 55) to Station (360, 175) -->
+    <line x1="360" y1="55" x2="360" y2="175" stroke="var(--diagram-border)" stroke-width="1.8" />
+
+    <!-- 2. Optimal Lower Edges (Bold Accent Red, Total: 12 min) -->
+    <!-- Home (150, 115) -> Station (360, 175) -->
+    <line x1="150" y1="115" x2="360" y2="175" stroke="var(--diagram-accent)" stroke-width="3.5" />
+    <!-- Station (360, 175) -> Gym (620, 175) -->
+    <line x1="360" y1="175" x2="620" y2="175" stroke="var(--diagram-accent)" stroke-width="3.5" />
+    <!-- Gym (620, 175) -> Office (810, 115) -->
+    <line x1="620" y1="175" x2="810" y2="115" stroke="var(--diagram-accent)" stroke-width="3.5" />
+
+    <!-- Animated traveler packet moving continuously along the EXACT mathematical line path -->
+    <!-- Coincides identically with Home(150, 115) -> Station(360, 175) -> Gym(620, 175) -> Office(810, 115) -->
+    <circle r="5" fill="#FFFFFF" stroke="var(--diagram-accent)" stroke-width="2.5">
+      <animateMotion path="M 150 115 L 360 175 L 620 175 L 810 115" dur="2.8s" repeatCount="indefinite" />
+    </circle>
+
+    <!-- ==================== EDGE WEIGHT BADGES ==================== -->
+    <!-- (Placed after moving dot so dot flows behind badges) -->
+    <!-- Upper path weights -->
+    <!-- Weight: Home -> Cafe (4) at midpoint (255, 85) -->
+    <circle cx="255" cy="85" r="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+    <text x="255" y="89" font-family="Courier,monospace,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-text-muted)" text-anchor="middle">4</text>
+
+    <!-- Weight: Cafe -> Park (6) at midpoint (490, 55) -->
+    <circle cx="490" cy="55" r="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+    <text x="490" y="59" font-family="Courier,monospace,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-text-muted)" text-anchor="middle">6</text>
+
+    <!-- Weight: Park -> Office (7) at midpoint (715, 85) -->
+    <circle cx="715" cy="85" r="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+    <text x="715" y="89" font-family="Courier,monospace,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-text-muted)" text-anchor="middle">7</text>
+
+    <!-- Cross weight: Cafe -> Station (2) at midpoint (360, 115) -->
+    <circle cx="360" cy="115" r="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+    <text x="360" y="119" font-family="Courier,monospace,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-text-muted)" text-anchor="middle">2</text>
+
+    <!-- Lower active path weights -->
+    <!-- Weight: Home -> Station (3) at midpoint (255, 145) -->
+    <circle cx="255" cy="145" r="11" fill="var(--diagram-accent)" />
+    <text x="255" y="149" font-family="Courier,monospace,sans-serif" font-size="10.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">3</text>
+
+    <!-- Weight: Station -> Gym (5) at midpoint (490, 175) -->
+    <circle cx="490" cy="175" r="11" fill="var(--diagram-accent)" />
+    <text x="490" y="179" font-family="Courier,monospace,sans-serif" font-size="10.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">5</text>
+
+    <!-- Weight: Gym -> Office (4) at midpoint (715, 145) -->
+    <circle cx="715" cy="145" r="11" fill="var(--diagram-accent)" />
+    <text x="715" y="149" font-family="Courier,monospace,sans-serif" font-size="10.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">4</text>
+
+    <!-- ==================== GRAPH NODES LAYER ==================== -->
+    <!-- (Placed after connectors so node bodies sit cleanly on top) -->
+    <!-- 1. Home Node (Start) centered at (150, 115) -->
+    <g transform="translate(100, 97)">
+      <rect width="100" height="36" rx="18" fill="var(--diagram-node-dark)" stroke="var(--diagram-title)" stroke-width="1.5" />
+      <text x="50" y="23" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">Home</text>
+    </g>
+
+    <!-- 2. Cafe Node centered at (360, 55) -->
+    <g transform="translate(310, 37)">
+      <rect width="100" height="36" rx="18" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1.5" />
+      <text x="50" y="23" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Cafe</text>
+    </g>
+
+    <!-- 3. Park Node centered at (620, 55) -->
+    <g transform="translate(570, 37)">
+      <rect width="100" height="36" rx="18" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1.5" />
+      <text x="50" y="23" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Park</text>
+    </g>
+
+    <!-- 4. Station Node (Active) centered at (360, 175) -->
+    <g transform="translate(310, 157)">
+      <rect width="100" height="36" rx="18" fill="var(--diagram-surface)" stroke="var(--diagram-accent)" stroke-width="2" />
+      <text x="50" y="23" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--diagram-title)" text-anchor="middle">Station</text>
+    </g>
+
+    <!-- 5. Gym Node (Active) centered at (620, 175) -->
+    <g transform="translate(570, 157)">
+      <rect width="100" height="36" rx="18" fill="var(--diagram-surface)" stroke="var(--diagram-accent)" stroke-width="2" />
+      <text x="50" y="23" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--diagram-title)" text-anchor="middle">Gym</text>
+    </g>
+
+    <!-- 6. Office Node (Destination) centered at (810, 115) -->
+    <g transform="translate(760, 97)">
+      <rect width="100" height="36" rx="18" fill="var(--diagram-node-dark)" stroke="var(--diagram-title)" stroke-width="1.5" />
+      <text x="50" y="23" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">Office</text>
+    </g>
+
+    <!-- Annotation text at bottom of card -->
+    <text x="24" y="236" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-title)">
+      Nodes <tspan font-weight="400" fill="var(--diagram-text-muted)">are places or people ·</tspan> edges <tspan font-weight="400" fill="var(--diagram-text-muted)">are the transit links and travel times between them</tspan>
+    </text>
+
+    <!-- Card outline overlay -->
+    <rect width="888" height="258" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+  </g>
+
+  <!-- ==================== FOOTER ==================== -->
+  <g id="footer" transform="translate(36, 404)">
+    <rect width="888" height="42" rx="6" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+    <rect x="12" y="10" width="108" height="22" rx="4" fill="var(--diagram-accent)" />
+    <text x="66" y="24" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="#FFFFFF" text-anchor="middle">WHY IT MATTERS</text>
+    <text x="132" y="26" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-title)">
+      Model complex interconnections and discover optimal shortest paths in O((V + E) log V) time via Dijkstra or A*.
+    </text>
+  </g>
+</svg>

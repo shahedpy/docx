@@ -18,7 +18,8 @@ Recommended learning path
    <git/github>`.
 3. **Data Structures and Algorithms**: Master memory representations, algorithmic
    complexity (Big O), recursion, sorting, searching, graph traversal, and reusable
-   patterns in :doc:`Data Structures and Algorithms <dsa/index>`.
+   patterns in :doc:`Data Structures and Algorithms <dsa/index>`, and explore
+   :doc:`Hidden Data Structures in Everyday Software <dsa/hidden_data_structures_in_everyday_software>`.
 4. **Software Engineering and Quality Assurance**: Learn development lifecycles
    in :doc:`Software Engineering <software_engineering/index>`, then verify
    system behavior across all test levels—from unit and component testing to
@@ -166,6 +167,8 @@ Reference and further reading
   first-product validation, automation, and system orchestration.
 - :doc:`Three Phases of Project Management <project_management_and_professional_ethics/three_phases_of_project_management>`:
   classical tripartite framework from LESSON 1 covering planning, scheduling, and controlling with cybernetic replanning.
+- :doc:`Hidden Data Structures in Everyday Software <dsa/hidden_data_structures_in_everyday_software>`:
+  how tries, dual stacks, B-trees, hash tables, heaps, graphs, and DAGs power autocomplete, browser navigation, database indexing, caching, schedulers, maps, and CI/CD pipelines.
 - :doc:`Developer tools <tools/index>` and :doc:`curated resources <resources/index>`:
   vetted tools, learning portals, utilities, and public datasets.
 

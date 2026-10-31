@@ -1,0 +1,248 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Fast Key-Value Lookups Powered by a Hash Table</title>
+  <desc id="desc">Visual diagram showing a hash table lookup for key 'user:42'. The key is deterministically mapped by a hash function directly to bucket index 5 in an array of buckets, retrieving the stored User data in O(1) average time without scanning other entries.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #991B1B;
+        --diagram-accent-surface: #FEF2F2;
+        --diagram-accent-border: #FECACA;
+        --diagram-node-dark: #0F172A;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #152238;
+          --diagram-surface-subtle: #0F172A;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #F87171;
+          --diagram-accent-surface: #450A0A;
+          --diagram-accent-border: #991B1B;
+          --diagram-node-dark: #1E293B;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .35;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #152238;
+        --diagram-surface-subtle: #0F172A;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #F87171;
+        --diagram-accent-surface: #450A0A;
+        --diagram-accent-border: #991B1B;
+        --diagram-node-dark: #1E293B;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .35;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #991B1B;
+        --diagram-accent-surface: #FEF2F2;
+        --diagram-accent-border: #FECACA;
+        --diagram-node-dark: #0F172A;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        animate, animateMotion {
+          dur: 0s !important;
+          repeatCount: 0 !important;
+        }
+      }
+    </style>
+    <filter id="shadow-hash" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
+    </filter>
+    <marker id="arrow-hash" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--diagram-accent)" />
+    </marker>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="100%" height="100%" fill="var(--diagram-bg)" rx="14" />
+  <rect x="1.5" y="1.5" width="957" height="417" rx="12.5" fill="none" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+
+  <!-- ==================== HEADER ==================== -->
+  <g id="header" transform="translate(36, 24)">
+    <!-- Top Row: Eyebrow badge on left, Hidden Structure on right -->
+    <rect width="170" height="26" rx="13" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+    <text x="85" y="17" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle" letter-spacing="0.08em">05 / 09 • CACHING</text>
+
+    <g transform="translate(668, 0)">
+      <rect width="220" height="26" rx="13" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="110" y="17" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-text-muted)" text-anchor="middle">
+        HIDDEN STRUCTURE: <tspan fill="var(--diagram-accent)" font-weight="800">HASH TABLE</tspan>
+      </text>
+    </g>
+
+    <!-- Bottom Row: Title with zero horizontal obstruction -->
+    <text x="0" y="62" font-family="Georgia,serif" font-size="24" font-weight="700" fill="var(--diagram-title)">
+      Fast Lookups <tspan fill="var(--diagram-accent)" font-style="italic">by Key</tspan>
+    </text>
+  </g>
+
+  <!-- ==================== MAIN LOOKUP PIPELINE ==================== -->
+  <!-- 1. KEY CARD (Left) -->
+  <g id="key-card" transform="translate(48, 120)">
+    <rect width="180" height="88" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-title)" stroke-width="1.8" filter="url(#shadow-hash)" />
+    <text x="16" y="24" font-family="Courier,monospace,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-text-muted)">QUERY KEY</text>
+    <text x="16" y="52" font-family="Courier,monospace,sans-serif" font-size="16" font-weight="800" fill="var(--diagram-title)">"user:42"</text>
+    <text x="16" y="72" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">Deterministic input</text>
+  </g>
+
+  <!-- Connector from Key to Hash Function -->
+  <path d="M 228 164 H 282" stroke="var(--diagram-accent)" stroke-width="2.5" marker-end="url(#arrow-hash)" />
+  <circle r="4" fill="var(--diagram-accent)">
+    <animateMotion path="M 228 164 H 278" dur="2s" repeatCount="indefinite" />
+  </circle>
+
+  <!-- 2. HASH FUNCTION ENGINE (Center-Left) -->
+  <g id="hash-engine" transform="translate(290, 106)">
+    <rect width="170" height="116" rx="10" fill="var(--diagram-node-dark)" stroke="var(--diagram-title)" stroke-width="1.5" filter="url(#shadow-hash)" />
+    <text x="85" y="34" font-family="Courier,monospace,sans-serif" font-size="16" font-weight="800" fill="#FFFFFF" text-anchor="middle">hash( )</text>
+    <line x1="20" y1="46" x2="150" y2="46" stroke="#334155" stroke-width="1" />
+    <text x="85" y="66" font-family="Courier,monospace,sans-serif" font-size="10.5" font-weight="600" fill="#94A3B8" text-anchor="middle">crc32(key) % 8</text>
+    <rect x="25" y="78" width="120" height="24" rx="4" fill="var(--diagram-accent)" />
+    <text x="85" y="94" font-family="Courier,monospace,sans-serif" font-size="11.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">→ bucket 5</text>
+  </g>
+
+  <!-- Explanatory note below Hash Function -->
+  <g transform="translate(48, 230)">
+    <text x="0" y="16" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-title)">hash function → bucket → stored value</text>
+    <text x="0" y="34" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="500" fill="var(--diagram-text-muted)">Same key produces the same bucket index every time.</text>
+    <text x="0" y="50" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-accent)">Zero linear scanning of unrelated entries.</text>
+  </g>
+
+  <!-- Connector from Hash Engine directly to Bucket 5 -->
+  <path d="M 460 164 C 485 164, 490 236, 526 236" fill="none" stroke="var(--diagram-accent)" stroke-width="2.5" marker-end="url(#arrow-hash)" />
+  <circle r="4" fill="var(--diagram-accent)">
+    <animateMotion path="M 460 164 C 485 164, 490 236, 526 236" dur="2s" begin="0.6s" repeatCount="indefinite" />
+  </circle>
+
+  <!-- 3. ARRAY OF BUCKETS (Center-Right) -->
+  <g id="bucket-array" transform="translate(534, 80)">
+    <text x="85" y="14" font-family="Courier,monospace,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-text-muted)" text-anchor="middle">BUCKET ARRAY (MEMORY)</text>
+
+    <!-- Slot 0: empty -->
+    <g transform="translate(0, 24)">
+      <rect width="30" height="24" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="15" y="16" font-family="Courier,monospace,sans-serif" font-size="10" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="middle">0</text>
+      <rect x="30" width="140" height="24" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="40" y="16" font-family="Courier,monospace,sans-serif" font-size="9" fill="var(--diagram-border)">[ empty ]</text>
+    </g>
+
+    <!-- Slot 1: user:7 -->
+    <g transform="translate(0, 48)">
+      <rect width="30" height="24" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="15" y="16" font-family="Courier,monospace,sans-serif" font-size="10" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="middle">1</text>
+      <rect x="30" width="140" height="24" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="40" y="16" font-family="Courier,monospace,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text)">user:7</text>
+    </g>
+
+    <!-- Slot 2: empty -->
+    <g transform="translate(0, 72)">
+      <rect width="30" height="24" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="15" y="16" font-family="Courier,monospace,sans-serif" font-size="10" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="middle">2</text>
+      <rect x="30" width="140" height="24" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="40" y="16" font-family="Courier,monospace,sans-serif" font-size="9" fill="var(--diagram-border)">[ empty ]</text>
+    </g>
+
+    <!-- Slot 3: cart:9 -->
+    <g transform="translate(0, 96)">
+      <rect width="30" height="24" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="15" y="16" font-family="Courier,monospace,sans-serif" font-size="10" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="middle">3</text>
+      <rect x="30" width="140" height="24" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="40" y="16" font-family="Courier,monospace,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text)">cart:9</text>
+    </g>
+
+    <!-- Slot 4: empty -->
+    <g transform="translate(0, 120)">
+      <rect width="30" height="24" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="15" y="16" font-family="Courier,monospace,sans-serif" font-size="10" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="middle">4</text>
+      <rect x="30" width="140" height="24" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="40" y="16" font-family="Courier,monospace,sans-serif" font-size="9" fill="var(--diagram-border)">[ empty ]</text>
+    </g>
+
+    <!-- Slot 5: user:42 (TARGET MATCH) -->
+    <g transform="translate(0, 144)">
+      <rect width="30" height="26" fill="var(--diagram-accent)" stroke="var(--diagram-accent)" stroke-width="1" />
+      <text x="15" y="17" font-family="Courier,monospace,sans-serif" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">5</text>
+      <rect x="30" width="140" height="26" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1.8" />
+      <text x="40" y="18" font-family="Courier,monospace,sans-serif" font-size="11.5" font-weight="800" fill="var(--diagram-accent)">user:42</text>
+    </g>
+
+    <!-- Slot 6: session:3 -->
+    <g transform="translate(0, 170)">
+      <rect width="30" height="24" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="15" y="16" font-family="Courier,monospace,sans-serif" font-size="10" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="middle">6</text>
+      <rect x="30" width="140" height="24" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="40" y="16" font-family="Courier,monospace,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text)">session:3</text>
+    </g>
+
+    <!-- Slot 7: empty -->
+    <g transform="translate(0, 194)">
+      <rect width="30" height="24" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="15" y="16" font-family="Courier,monospace,sans-serif" font-size="10" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="middle">7</text>
+      <rect x="30" width="140" height="24" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="40" y="16" font-family="Courier,monospace,sans-serif" font-size="9" fill="var(--diagram-border)">[ empty ]</text>
+    </g>
+  </g>
+
+  <!-- Connector from Bucket 5 to Stored Value -->
+  <path d="M 704 237 H 742" stroke="var(--diagram-accent)" stroke-width="2.5" marker-end="url(#arrow-hash)" />
+  <circle r="4" fill="var(--diagram-accent)">
+    <animateMotion path="M 704 237 H 738" dur="2s" begin="1.3s" repeatCount="indefinite" />
+  </circle>
+
+  <!-- 4. STORED VALUE CARD (Right) -->
+  <g id="value-card" transform="translate(750, 198)">
+    <rect width="160" height="78" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-accent)" stroke-width="1.8" filter="url(#shadow-hash)" />
+    <rect x="12" y="10" width="60" height="16" rx="3" fill="var(--diagram-accent)" />
+    <text x="42" y="21" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="#FFFFFF" text-anchor="middle">VALUE</text>
+    <text x="16" y="48" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="800" fill="var(--diagram-title)">User Data</text>
+    <text x="16" y="66" font-family="Courier,monospace,sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-accent)">{id: 42, role: "admin"}</text>
+  </g>
+
+  <!-- ==================== FOOTER ==================== -->
+  <g id="footer" transform="translate(36, 354)">
+    <rect width="888" height="42" rx="6" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+    <rect x="12" y="10" width="108" height="22" rx="4" fill="var(--diagram-accent)" />
+    <text x="66" y="24" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="#FFFFFF" text-anchor="middle">WHY IT MATTERS</text>
+    <text x="132" y="26" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-title)">
+      Direct constant-time O(1) average lookup and insertion powers high-throughput caches, maps, and in-memory stores.
+    </text>
+  </g>
+</svg>
+
