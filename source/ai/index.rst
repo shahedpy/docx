@@ -14,6 +14,13 @@ Artificial Intelligence
 This section collects practical notes on modern AI workflows, model usage, and
 deployment-adjacent concepts.
 
+For everyday AI work, follow :doc:`Practical Prompt Engineering
+<prompt_engineering>`, then :doc:`Practical AI Workflows: From Prompt to
+Product <practical_ai_workflows>`. The latter covers choosing tools,
+connecting tasks, creating content, and validating a first product. Its
+:ref:`PROMPTS overview <ai-prompts-framework>` expands all seven letters,
+including Trigger and Synthesize for automation and complete systems.
+
 Python-to-AI Backend Roadmap
 ----------------------------
 
@@ -74,7 +81,9 @@ Core Topics
 -----------
 
 The engineering guide covers language models, retrieval, prompting, model
-evaluation, and agent concepts. The production RAG guide develops the
+evaluation, and agent concepts. The prompting guide turns task requirements
+into reusable instructions; the practical workflows guide connects those
+instructions to reviewed artifacts and products. The production RAG guide develops the
 ingestion-to-monitoring workflow, and the vector database guide expands
 semantic search. The agent protocols guide details four communication
 boundaries (AG-UI, Function Calling, MCP, and Agent2Agent). Ollama provides a
@@ -86,6 +95,8 @@ separate from reusable engineering guidance.
     :caption: AI Topics
     
     ai_engineering_concepts
+    prompt_engineering
+    practical_ai_workflows
     vector_database
     production_rag
     agent_protocols
