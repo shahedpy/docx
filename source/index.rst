@@ -7,7 +7,11 @@ For build automation, rollout strategies, and recovery, see
 :doc:`CI/CD Fundamentals and Release Engineering <devops/delivery/cicd>`.
 System Analysis and Design progresses from requirements analysis to the SRS,
 modeling, and a system design guide for service boundaries, scaling,
-consistency, resilience, and performance. Networking Fundamentals begins with
+consistency, resilience, and performance. The :doc:`architecture patterns guide
+<system_analysis_and_design/architecture_patterns>` covers modular monoliths,
+gateways, CQRS, sagas, and durable execution alongside the canonical
+:doc:`event-driven systems guide <system_analysis_and_design/event_driven_systems>`.
+Networking Fundamentals begins with
 geographic network scope, then builds toward protocols, addressing, and web
 requests.
 For production web serving and reverse proxies, see the DevOps guide to

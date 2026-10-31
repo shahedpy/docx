@@ -121,7 +121,7 @@ Reference and further reading
 -----------------------------
 
 - :doc:`Architecture patterns <system_analysis_and_design/architecture_patterns>` and :doc:`system design <system_analysis_and_design/system_design>`:
-  service boundaries, distributed scalability, and operational trade-offs.
+  modular monoliths, gateways, CQRS, sagas, durable execution, and scaling trade-offs.
 - :doc:`System design practice <system_analysis_and_design/interview_questions>`:
   realistic architecture interview scenarios and trade-off analyses.
 - :doc:`Django <backend/django/index>` and :doc:`FastAPI <backend/fastapi/index>`:
