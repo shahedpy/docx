@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 672" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet" class="backend-pattern-diagram">
+  <title id="title">Saga forward steps and compensation</title>
+  <desc id="desc">A pending order and stock reservation commit locally. Payment is declined with no charge. Recovery releases the reserved stock, then cancels the order, each in a new local transaction. Shipping never starts. Blue dashes show forward progress; rose dashes show compensation direction. There is no global database rollback. Unknown outcomes must be reconciled before compensation.</desc>
+  <defs>
+    <style>
+    .backend-pattern-diagram { --diagram-bg:#f8fafc; --diagram-surface:#fff; --diagram-text:#172033; --diagram-muted:#526176; --diagram-border:#b7c6d8; --diagram-accent:#0f6cbd; --diagram-tint:#eaf4ff; --diagram-recovery:#a82557; }
+    @media (prefers-color-scheme:dark) { .backend-pattern-diagram { --diagram-bg:#0f172a; --diagram-surface:#1e293b; --diagram-text:#edf4ff; --diagram-muted:#b1c0d3; --diagram-border:#61758d; --diagram-accent:#80bcff; --diagram-tint:#203b56; --diagram-recovery:#ff9fbd; } }
+    [data-theme="dark"] .backend-pattern-diagram, .backend-pattern-diagram[data-theme="dark"] { --diagram-bg:#0f172a; --diagram-surface:#1e293b; --diagram-text:#edf4ff; --diagram-muted:#b1c0d3; --diagram-border:#61758d; --diagram-accent:#80bcff; --diagram-tint:#203b56; --diagram-recovery:#ff9fbd; }
+    [data-theme="light"] .backend-pattern-diagram, .backend-pattern-diagram[data-theme="light"] { --diagram-bg:#f8fafc; --diagram-surface:#fff; --diagram-text:#172033; --diagram-muted:#526176; --diagram-border:#b7c6d8; --diagram-accent:#0f6cbd; --diagram-tint:#eaf4ff; --diagram-recovery:#a82557; }
+    .backend-pattern-diagram text { font-family:Arial,system-ui,sans-serif; fill:var(--diagram-text); }
+    .backend-pattern-diagram .bp-muted { fill:var(--diagram-muted); }
+    .backend-pattern-diagram .bp-recovery-text { fill:var(--diagram-recovery); }
+    .bp-flow { fill:none; stroke:var(--diagram-accent); stroke-width:3; stroke-linejoin:round; }
+    .bp-recovery { stroke:var(--diagram-recovery); }
+    .bp-stream { stroke-dasharray:9 6; animation:backend-flow-travel 2.8s linear infinite; }
+    @keyframes backend-flow-travel { to { stroke-dashoffset:-60; } }
+    @media (prefers-reduced-motion:reduce) { .bp-stream { animation:none !important; stroke-dasharray:none; } }
+    </style>
+    <marker id="arrow" viewBox="-2 -2 16 16" refX="12" refY="6" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 1L12 6L0 11Z" fill="var(--diagram-accent)"/></marker>
+    <marker id="undo" viewBox="-2 -2 16 16" refX="12" refY="6" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 1L12 6L0 11Z" fill="var(--diagram-recovery)"/></marker>
+  </defs>
+  <rect x="1" y="1" width="598" height="670" rx="18" fill="var(--diagram-bg)" stroke="var(--diagram-border)"/>
+  <text x="28" y="44" font-size="27" font-weight="700" text-anchor="start" class="" data-safe-width="544">A saga compensates local commits</text>
+  <text x="140" y="98" font-size="22" font-weight="700" text-anchor="middle" class="" data-safe-width="220">Forward steps</text>
+  <text x="460" y="98" font-size="22" font-weight="700" text-anchor="middle" class="bp-recovery-text" data-safe-width="220">Compensation</text>
+  <g>
+    <rect x="30" y="125" width="220" height="80" rx="12" fill="var(--diagram-tint)"/>
+  <text x="140.0" y="157" font-size="23" font-weight="600" text-anchor="middle" class="" data-safe-width="188">Create order</text>
+  <text x="140.0" y="186" font-size="20" font-weight="400" text-anchor="middle" class="bp-muted" data-safe-width="188">Committed</text>
+    <rect x="30" y="125" width="220" height="80" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+  <g>
+    <rect x="30" y="260" width="220" height="80" rx="12" fill="var(--diagram-tint)"/>
+  <text x="140.0" y="292" font-size="23" font-weight="600" text-anchor="middle" class="" data-safe-width="188">Reserve stock</text>
+  <text x="140.0" y="321" font-size="20" font-weight="400" text-anchor="middle" class="bp-muted" data-safe-width="188">Committed</text>
+    <rect x="30" y="260" width="220" height="80" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+  <g>
+    <rect x="30" y="395" width="220" height="80" rx="12" fill="var(--diagram-surface)"/>
+  <text x="140.0" y="427" font-size="21" font-weight="600" text-anchor="middle" class="" data-safe-width="188">Payment attempt</text>
+  <text x="140.0" y="456" font-size="19" font-weight="400" text-anchor="middle" class="bp-recovery-text" data-safe-width="188">Declined; no charge</text>
+    <rect x="30" y="395" width="220" height="80" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+  <g>
+    <rect x="350" y="260" width="220" height="80" rx="12" fill="var(--diagram-surface)"/>
+  <text x="460.0" y="292" font-size="23" font-weight="600" text-anchor="middle" class="" data-safe-width="188">Release stock</text>
+  <text x="460.0" y="321" font-size="20" font-weight="400" text-anchor="middle" class="bp-muted" data-safe-width="188">New transaction</text>
+    <rect x="350" y="260" width="220" height="80" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+  <g>
+    <rect x="350" y="125" width="220" height="80" rx="12" fill="var(--diagram-surface)"/>
+  <text x="460.0" y="157" font-size="23" font-weight="600" text-anchor="middle" class="" data-safe-width="188">Cancel order</text>
+  <text x="460.0" y="186" font-size="20" font-weight="400" text-anchor="middle" class="bp-muted" data-safe-width="188">New transaction</text>
+    <rect x="350" y="125" width="220" height="80" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+  <!-- Committed pending order advances to stock reservation -->
+  <path d="M140 205V260" class="bp-flow bp-stream" marker-end="url(#arrow)"/>
+  <!-- Committed reservation advances to payment attempt -->
+  <path d="M140 340V395" class="bp-flow bp-stream" marker-end="url(#arrow)"/>
+  <!-- Declined payment leads to release of completed stock reservation -->
+  <path d="M250 435H440Q460 435 460 415V340" class="bp-flow bp-stream bp-recovery" marker-end="url(#undo)"/>
+  <!-- After releasing stock cancel the pending order -->
+  <path d="M460 260V205" class="bp-flow bp-stream bp-recovery" marker-end="url(#undo)"/>
+  <text x="355" y="412" font-size="21" font-weight="400" text-anchor="middle" class="bp-recovery-text" data-safe-width="120">failure</text>
+  <g>
+    <rect x="30" y="531" width="220" height="68" rx="12" fill="var(--diagram-surface)"/>
+  <text x="140.0" y="573" font-size="22" font-weight="600" text-anchor="middle" class="bp-muted" data-safe-width="188">Shipping skipped</text>
+    <rect x="30" y="531" width="220" height="68" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" stroke-dasharray="6 5"/>
+  </g>
+  <text x="350" y="554" font-size="22" font-weight="400" text-anchor="start" class="bp-muted" data-safe-width="220">No global</text>
+  <text x="350" y="583" font-size="22" font-weight="400" text-anchor="start" class="bp-muted" data-safe-width="220">database rollback</text>
+  <text x="28" y="642" font-size="21" font-weight="400" text-anchor="start" class="bp-muted" data-safe-width="544">Unknown outcome? Reconcile before undo.</text>
+
+</svg>

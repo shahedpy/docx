@@ -4,6 +4,118 @@ Architecture Patterns
 Architecture patterns help teams decide how application code is organized, how
 services communicate, and how failures are contained.
 
+Start with :doc:`system design fundamentals <system_design>` and the
+:doc:`client-to-API boundary <../backend/api>`. These patterns address different
+concerns and can be combined; they are not successive maturity levels.
+
+.. list-table:: Choose a pattern by the problem it solves
+   :header-rows: 1
+   :widths: 28 36 36
+
+   * - Concern
+     - Pattern
+     - Use when
+   * - Deployment boundaries
+     - :ref:`Modular Monolith <architecture-modular-monolith>` or
+       :ref:`Microservices <architecture-microservices>`
+     - Keep one deployment unless independent releases or scaling justify
+       distribution.
+   * - Client entry point
+     - :ref:`API Gateway <architecture-api-gateway-and-service-mesh>`
+     - Clients need consistent routes and shared ingress policies.
+   * - Asynchronous reactions
+     - :ref:`Event-Driven Architecture <event-driven-architecture>`
+     - Work can finish later or several consumers react independently.
+   * - Data access models
+     - :ref:`CQRS <architecture-cqrs>`
+     - Read representations and write rules have substantially different needs.
+   * - Cross-service workflows
+     - :ref:`Sagas <architecture-distributed-transactions-and-sagas>` and
+       :ref:`Durable Execution <architecture-durable-execution>`
+     - Local transactions must form a recoverable business process.
+
+.. _architecture-monolith:
+
+Monolith
+--------
+
+.. figure:: assets/architecture-patterns-topic-map.svg
+   :alt: A monolith contains web, domain, and data access modules in one deployable unit.
+         Microservices are separate deployable services that communicate over a network and own
+         their data. Circuit breakers and idempotency are independent controls applicable to either
+         shape.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Deployment boundaries determine how components communicate.
+
+A monolith is an application where most features run together as one deployable
+unit.
+
+Monoliths are often easier to build, test, and operate at the beginning of a
+product. They become painful when boundaries are unclear, deployments are slow,
+or unrelated teams block each other.
+
+.. _architecture-modular-monolith:
+
+Modular Monolith
+~~~~~~~~~~~~~~~~
+
+A modular monolith keeps one deployable application while separating business
+capabilities, such as orders, inventory, and payments, behind explicit module
+interfaces. Modules call those interfaces rather than reaching into another
+module's internals or writing its tables directly. Enforce the boundaries
+through dependency checks, code review, and module-level tests.
+
+A shared database is compatible with this structure; assign table ownership
+and make cross-module transaction boundaries deliberate. One deployment does
+not imply one server or one database. Multiple instances can run the same
+application behind a load balancer.
+
+Use this approach when one release process and in-process calls meet the
+requirements. Keep it when it remains effective. Service extraction becomes
+useful when a capability needs independent releases, capacity, or isolation
+and the team can operate the extra network boundary. Split incrementally,
+starting with a clear contract and data owner rather than moving every module
+at once. See `Monolith First <https://martinfowler.com/bliki/MonolithFirst.html>`_
+for the reasoning and its limitations.
+
+Monoliths and microservices
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table:: Deployment-shape trade-offs
+   :header-rows: 1
+   :widths: 22 39 39
+
+   * - Aspect
+     - Monolith
+     - Microservices
+   * - Deployment
+     - Most application capabilities ship as one unit.
+     - Services can be deployed independently when their contracts allow it.
+   * - Scaling
+     - Scale the application as a whole.
+     - Scale services independently when workload or capacity requires it.
+   * - Data
+     - Modules may share a database and transaction boundary.
+     - Services should own data through explicit contracts; cross-service
+       workflows need coordination or eventual consistency.
+   * - Operational cost
+     - Fewer network and deployment boundaries to operate.
+     - Requires service discovery, distributed observability, failure
+       handling, and deployment coordination.
+   * - Often a fit when
+     - One team can change and release the system together and independent
+       scaling is not needed.
+     - Independent ownership, deployment, or scaling justifies the extra
+       distributed-system work.
+
+Start with the simplest shape that meets current requirements. A well-separated
+monolith can preserve module boundaries while keeping one deployable unit;
+extract a service when a concrete ownership, release, or scaling need supports
+the added operational cost.
+
 .. _architecture-microservices:
 
 Microservices
@@ -23,6 +135,12 @@ service discovery, observability, deployment, and data-ownership work. Use
 microservices when independent boundaries provide a clear benefit; do not
 split a system into services only because the system is growing.
 
+Services can share repository tooling without sharing deployment or data
+ownership. A separate physical database server for every service is not
+mandatory; the important boundary is exclusive ownership of each service's
+data and access through its contract. Shared tables and coordinated releases
+can erase the intended independence.
+
 .. _architecture-api-gateway-and-service-mesh:
 
 API Gateways and Service Meshes
@@ -39,6 +157,25 @@ or transform protocol data; and collect request telemetry. Keep domain rules
 in the services that own them. The gateway should remain a thin policy and
 routing layer so that a central bottleneck or outage does not take down every
 API.
+
+.. figure:: assets/api-gateway-routing.svg
+   :alt: Web and mobile clients send requests through a logical API gateway.
+         The gateway applies shared policies and selects an orders or users
+         route. Each service still owns domain authorization and business rules.
+   :align: center
+   :width: 100%
+   :figwidth: 600px
+   :class: topic-infographic
+
+   A gateway selects the destination; a request does not visit every service.
+
+Use a gateway when clients need a stable entry point to several backend
+capabilities or shared edge policies. It can also front a monolith; it does
+not require microservices. Run redundant instances, check upstream health,
+and measure gateway latency and saturation. Keep resource-level authorization
+in the owning service even when the gateway validates the caller's identity.
+See the `Gateway Routing pattern
+<https://learn.microsoft.com/en-us/azure/architecture/patterns/gateway-routing>`_.
 
 A service mesh adds a managed data plane, often using proxies beside or within
 the network path of each service, and a control plane that distributes
@@ -79,63 +216,69 @@ retry only safe failures, and protect state-changing operations with
 gateways, reverse proxies, and load balancers, see
 :doc:`Load Balancing and Reverse Proxies <../networking/load_balancing>`.
 
-.. _architecture-monolith:
+.. _architecture-cqrs:
 
-Monolith
---------
+Command Query Responsibility Segregation (CQRS)
+-----------------------------------------------
 
-.. figure:: assets/architecture-patterns-topic-map.svg
-   :alt: A monolith contains web, domain, and data access modules in one deployable unit.
-         Microservices are separate deployable services that communicate over a network and own
-         their data. Circuit breakers and idempotency are independent controls applicable to either
-         shape.
+CQRS separates the model used to change state from the model used to retrieve
+it. Commands express business intent, such as ``PlaceOrder``, and enforce
+validation and invariants. Queries, such as ``ListOrders``, return a convenient
+read representation without changing business state.
+
+Separate models do not require separate services, databases, a broker, or
+:ref:`event sourcing <architecture-cqrs-event-sourcing>`. Begin with one data
+store when it meets the requirements. Introduce separately stored projections
+when their performance or scaling benefit justifies synchronization work.
+See the `CQRS pattern
+<https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs>`_.
+
+.. figure:: assets/cqrs-models-and-projection.svg
+   :alt: CQRS can use separate command and query models over one shared store.
+         An optional asynchronous variant commits writes, delivers changes to a
+         projector, and updates a read view that queries use. Projection lag can
+         make that read view stale.
    :align: center
    :width: 100%
+   :figwidth: 600px
    :class: topic-infographic
 
-   Deployment boundaries determine how components communicate.
+   Model separation is the core idea; asynchronous projection is an option.
 
-A monolith is an application where most features run together as one deployable
-unit.
+Example: order summary projection
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Monoliths are often easier to build, test, and operate at the beginning of a
-product. They become painful when boundaries are unclear, deployments are slow,
-or unrelated teams block each other.
+A checkout command validates stock and records an order. A query model can
+return an order summary containing the status, item count, and display total
+without loading the write-side domain objects. This separation can remain
+inside one modular application.
 
-Monoliths and microservices
-~~~~~~~~~~~~~~~~~~~~~~~~~~~
+For an asynchronous projection, commit the order and its
+:ref:`outbox event <event-driven-transactional-outbox>` together. A projector
+consumes committed changes and updates the summary. Design it for duplicate
+and out-of-order deliveries; keep progress and projection updates consistent.
+Measure lag and provide a rebuild procedure from retained source data.
 
-.. list-table:: Deployment-shape trade-offs
-   :header-rows: 1
-   :widths: 22 39 39
+A successful command may precede the read view's update. Define the user
+experience explicitly: return the accepted result or show pending status until
+the projection catches up. Recheck stock and other invariants on the write
+side rather than trusting a potentially stale summary.
 
-   * - Aspect
-     - Monolith
-     - Microservices
-   * - Deployment
-     - Most application capabilities ship as one unit.
-     - Services can be deployed independently when their contracts allow it.
-   * - Scaling
-     - Scale the application as a whole.
-     - Scale services independently when workload or capacity requires it.
-   * - Data
-     - Modules may share a database and transaction boundary.
-     - Services should own data through explicit contracts; cross-service
-       workflows need coordination or eventual consistency.
-   * - Operational cost
-     - Fewer network and deployment boundaries to operate.
-     - Requires service discovery, distributed observability, failure
-       handling, and deployment coordination.
-   * - Often a fit when
-     - One team can change and release the system together and independent
-       scaling is not needed.
-     - Independent ownership, deployment, or scaling justifies the extra
-       distributed-system work.
+.. _architecture-cqrs-event-sourcing:
 
-Start with the simplest shape that meets current requirements. A well-separated
-monolith can preserve module boundaries while keeping one deployable unit;
-extract a service when a concrete ownership, release, or scaling need supports
-the added operational cost.
+CQRS and event sourcing
+~~~~~~~~~~~~~~~~~~~~~~~
+
+CQRS separates read and write models. Event sourcing stores the authoritative
+history as events from which state can be reconstructed. They can be combined,
+but either can be used independently. Publishing integration events from a
+conventional database does not make that database event-sourced.
+
+Use CQRS selectively for complex write rules or substantially different read
+representations. Straightforward CRUD often benefits more from a shared model.
+The cost is extra models, projection maintenance, and consistency decisions;
+performance improvements require measurement. See
+`Martin Fowler's CQRS discussion <https://martinfowler.com/bliki/CQRS.html>`_.
 
 .. _architecture-feature-flag:
 
@@ -381,8 +524,8 @@ may also reduce availability during coordinator or network failures. Use it
 only when the participating systems support the required protocol and its
 operational trade-offs are acceptable.
 
-A saga coordinates a sequence of local transactions. Each completed step has
-a compensating action for a later failure, such as refunding a captured
+A saga coordinates a sequence of local transactions. Reversible steps define
+compensating actions for later failure, such as refunding a captured
 payment or releasing reserved inventory. A compensation is a new business
 operation, not a rollback of history; it can itself fail and needs retries,
 monitoring, and reconciliation.
@@ -410,3 +553,77 @@ stalled workflow. Make message handlers and compensating actions idempotent.
 An :ref:`outbox pattern <event-driven-transactional-outbox>` can publish
 events reliably after a local transaction commits. See
 :doc:`Event-Driven Systems <event_driven_systems>` for delivery semantics.
+
+Order workflow and compensation
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+For an order workflow, create a pending order, reserve stock, authorize
+payment, then arrange shipment. Each step commits locally. If payment is
+declined after stock was reserved, release that reservation and cancel the
+pending order. A failed step with no committed effect needs no compensation.
+If its outcome is unknown, reconcile it before deciding what to undo.
+
+.. figure:: assets/saga-compensation.svg
+   :alt: A pending order and stock reservation succeed, then payment is
+         declined. Compensation releases reserved stock and cancels the order.
+         Shipping never starts. The forward and compensation paths are separate
+         local transactions, not a global database rollback.
+   :align: center
+   :width: 100%
+   :figwidth: 600px
+   :class: topic-infographic
+
+   Compensate completed effects; reconcile unknown outcomes before proceeding.
+
+Define a business-specific compensation order, commonly the reverse of
+completed dependencies. Irreversible effects need a recovery policy: an
+already shipped parcel cannot be undone with a database rollback. Concurrent
+workflows can observe intermediate state, so use reservations, status checks,
+or other domain controls where isolation matters. Track failed compensation
+as unresolved work with an owner. See the `Saga pattern
+<https://learn.microsoft.com/en-us/azure/architecture/patterns/saga>`_.
+
+.. _architecture-durable-execution:
+
+Durable Execution
+~~~~~~~~~~~~~~~~~
+
+Durable execution persists workflow progress so a process can resume after a
+worker crash or a long wait. A saga defines the business steps and recovery
+actions; a durable runtime helps execute and recover that workflow. Durable
+execution is also useful for processes that do not need compensation.
+
+For example, `Temporal workflow execution
+<https://docs.temporal.io/workflow-execution>`_ uses persisted event history,
+while `Restate durable execution
+<https://docs.restate.dev/foundations/key-concepts>`_ journals operations and
+results. Recovery reuses recorded results according to the runtime's rules.
+It does not mean every external side effect executes exactly once.
+
+If a payment succeeds but its completion is not recorded before a crash, an
+activity may run again. Use a stable business-operation idempotency key at
+the payment provider and reconcile uncertain outcomes. See
+`Temporal activity idempotency
+<https://docs.temporal.io/activity-definition#idempotency>`_. Persisted progress
+cannot replace domain-specific compensation.
+
+Define deadlines, retry limits, cancellation handling, workflow versioning,
+history retention, and an operator recovery path. Replay-based runtimes also
+require workflow code to follow their determinism rules. Use a durable runtime
+when long waits and recovery state justify its operational cost; a short local
+transaction does not need one.
+
+Verification and failure exercises
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Validate recovery with controlled failures before relying on a workflow:
+
+- Deliver a command or event twice and confirm one intended business effect.
+- Crash a worker after an external effect but before recording completion;
+  confirm recovery reconciles or safely repeats the operation.
+- Delay a CQRS projection and confirm the interface communicates pending or
+  stale state while writes still enforce invariants.
+- Fail each saga step and a compensation attempt; confirm only completed
+  effects are compensated and unresolved work remains visible.
+- Trace one workflow ID across services and monitor age, retries, failures,
+  and compensation backlog. See :doc:`observability <../devops/observability>`.

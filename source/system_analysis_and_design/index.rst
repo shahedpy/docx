@@ -43,6 +43,11 @@ copies of the same guidance.
      - Canonical guide
    * - Advanced load balancing and traffic management
      - :doc:`Load Balancing and Reverse Proxies <../networking/load_balancing>`
+   * - Modular monoliths and microservices
+     - :ref:`Modular Monolith <architecture-modular-monolith>` and
+       :ref:`Microservices <architecture-microservices>`
+   * - CQRS and read projections
+     - :ref:`Command Query Responsibility Segregation <architecture-cqrs>`
    * - API gateways and service meshes
      - :ref:`API Gateways and Service Meshes <architecture-api-gateway-and-service-mesh>`
    * - Caching strategies
@@ -69,6 +74,8 @@ copies of the same guidance.
      - :ref:`Resilience Patterns <architecture-resilience-patterns>`
    * - Distributed transactions and sagas
      - :ref:`Distributed Transactions and Sagas <architecture-distributed-transactions-and-sagas>`
+   * - Durable workflow recovery
+     - :ref:`Durable Execution <architecture-durable-execution>`
    * - Capacity planning and performance optimization
      - :ref:`Capacity Planning and Performance Optimization <system-design-capacity-planning>`
 

@@ -15,6 +15,37 @@ Event-Driven Systems
 Event-driven systems communicate through events, queues, and background
 workers instead of doing every task directly inside the request path.
 
+.. _event-driven-architecture:
+
+Event-Driven Architecture
+-------------------------
+
+Producers announce facts and consumers react independently. For example, an
+``OrderPlaced`` event can feed separate email, inventory, and analytics
+subscriptions. Each subscription receives its own delivery; workers in the
+same consumer group divide that subscription's work. The existing delivery
+diagram below shows this distinction.
+
+Use this structure for deferred work, burst handling, or independent reactions
+to the same fact. It allows consumers to evolve without putting every action
+in a synchronous request chain, but introduces delivery delay, duplicate
+processing, ordering concerns, and harder end-to-end debugging. A business
+invariant that must hold before an order is accepted still needs enforcement
+at the responsible transaction boundary.
+
+Include an event ID, event type, schema version, occurrence time, entity ID,
+and correlation information. Evolve schemas compatibly and propagate trace
+context. Use :ref:`transactional outbox publication
+<event-driven-transactional-outbox>` and :ref:`idempotent handlers
+<architecture-idempotency>` for reliable effects; asynchronous communication
+does not supply those guarantees automatically. See the
+`Event-driven architecture style
+<https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven>`_.
+
+For deployment choices, read :doc:`Architecture Patterns <architecture_patterns>`;
+for a multi-service business transaction, see :ref:`sagas
+<architecture-distributed-transactions-and-sagas>`.
+
 .. _event-driven-queue:
 
 Queue
