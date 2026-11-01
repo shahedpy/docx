@@ -1,0 +1,235 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Swift Compilation Pipeline and Runtime Architecture</title>
+  <desc id="desc">Visual diagram showing Swift's compilation lifecycle from source code to native machine binary via Swift Intermediate Language (SIL) and LLVM, along with Automatic Reference Counting (ARC), value semantics, and actor concurrency.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #0F172A;
+        --diagram-surface: #1E293B;
+        --diagram-surface-card: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #24344D;
+
+        --sw-accent: #F97316;
+        --sw-accent-bg: rgba(249, 115, 22, 0.12);
+        --sw-accent-border: rgba(249, 115, 22, 0.35);
+        --sw-header-bg: #7C2D12;
+        --sw-header-text: #FFEDD5;
+
+        --pipe-bg: #0B132B;
+        --pipe-step-bg: #1C2541;
+        --pipe-step-border: #3A506B;
+
+        --diagram-shadow: rgba(0, 0, 0, 0.4);
+      }
+
+      @media (prefers-color-scheme: light) {
+        :root {
+          --diagram-bg: #F8FAFC;
+          --diagram-surface: #FFFFFF;
+          --diagram-surface-card: #F1F5F9;
+          --diagram-title: #0F172A;
+          --diagram-text: #1E293B;
+          --diagram-text-muted: #64748B;
+          --diagram-border: #CBD5E1;
+          --diagram-border-subtle: #E2E8F0;
+
+          --sw-accent: #EA580C;
+          --sw-accent-bg: #FFF7ED;
+          --sw-accent-border: #FED7AA;
+          --sw-header-bg: #FFEDD5;
+          --sw-header-text: #9A3412;
+
+          --pipe-bg: #F8FAFC;
+          --pipe-step-bg: #FFFFFF;
+          --pipe-step-border: #CBD5E1;
+
+          --diagram-shadow: rgba(15, 23, 42, 0.06);
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-surface: #1E293B;
+        --diagram-surface-card: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #24344D;
+
+        --sw-accent: #F97316;
+        --sw-accent-bg: rgba(249, 115, 22, 0.12);
+        --sw-accent-border: rgba(249, 115, 22, 0.35);
+        --sw-header-bg: #7C2D12;
+        --sw-header-text: #FFEDD5;
+
+        --pipe-bg: #0B132B;
+        --pipe-step-bg: #1C2541;
+        --pipe-step-border: #3A506B;
+
+        --diagram-shadow: rgba(0, 0, 0, 0.4);
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-card: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+
+        --sw-accent: #EA580C;
+        --sw-accent-bg: #FFF7ED;
+        --sw-accent-border: #FED7AA;
+        --sw-header-bg: #FFEDD5;
+        --sw-header-text: #9A3412;
+
+        --pipe-bg: #F8FAFC;
+        --pipe-step-bg: #FFFFFF;
+        --pipe-step-border: #CBD5E1;
+
+        --diagram-shadow: rgba(15, 23, 42, 0.06);
+      }
+
+      @keyframes flowDash {
+        to { stroke-dashoffset: -24; }
+      }
+
+      .flow-path {
+        stroke-dasharray: 6 6;
+        animation: flowDash 1.2s linear infinite;
+      }
+    </style>
+
+    <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--sw-accent)"/>
+    </marker>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="960" height="440" rx="14" fill="var(--diagram-bg)"/>
+
+  <!-- Header -->
+  <g transform="translate(32, 24)">
+    <text x="0" y="20" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="700" fill="var(--diagram-title)">Swift Compilation Pipeline &amp; Runtime Model</text>
+    <text x="0" y="40" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="400" fill="var(--diagram-text-muted)">High-level AST analysis, SIL optimization, LLVM code generation, and deterministic memory safety</text>
+  </g>
+
+  <!-- ==================== TOP: 4-STAGE COMPILATION PIPELINE ==================== -->
+  <g transform="translate(32, 80)">
+    <!-- Pipeline Container -->
+    <rect width="896" height="150" rx="12" fill="var(--diagram-surface-card)" stroke="var(--diagram-border)" stroke-width="1"/>
+
+    <!-- Step 1: Swift Source -->
+    <g transform="translate(20, 22)">
+      <rect width="180" height="106" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <rect x="0" y="0" width="180" height="28" rx="8" fill="var(--sw-accent-bg)"/>
+      <path d="M 0,8 A 8,8 0 0 1 8,0 L 172,0 A 8,8 0 0 1 180,8 L 180,28 L 0,28 Z" fill="var(--sw-accent-bg)"/>
+      <text x="14" y="19" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="var(--sw-accent)">1. Swift Source Code</text>
+      <text x="14" y="48" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" fill="var(--diagram-title)">Parse &amp; AST</text>
+      <text x="14" y="66" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">Type Inference &amp; Check</text>
+      <text x="14" y="84" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">Semantic Diagnostics</text>
+      <!-- Border in front -->
+      <rect width="180" height="106" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Connector 1 -> 2 -->
+    <line x1="200" y1="75" x2="242" y2="75" stroke="var(--sw-accent)" stroke-width="2" class="flow-path" marker-end="url(#arrow)"/>
+
+    <!-- Step 2: SIL (Swift Intermediate Language) -->
+    <g transform="translate(248, 22)">
+      <rect width="190" height="106" rx="8" fill="var(--diagram-surface)" stroke="var(--sw-accent-border)" stroke-width="1"/>
+      <path d="M 0,8 A 8,8 0 0 1 8,0 L 182,0 A 8,8 0 0 1 190,8 L 190,28 L 0,28 Z" fill="var(--sw-header-bg)"/>
+      <text x="14" y="19" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="var(--sw-header-text)">2. Swift SIL (Core)</text>
+      <text x="14" y="48" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" fill="var(--diagram-title)">Definite Initialization</text>
+      <text x="14" y="66" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">ARC Retain/Release Opt</text>
+      <text x="14" y="84" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">Generics Devirtualization</text>
+      <!-- Border in front -->
+      <rect width="190" height="106" rx="8" fill="none" stroke="var(--sw-accent-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Connector 2 -> 3 -->
+    <line x1="438" y1="75" x2="480" y2="75" stroke="var(--sw-accent)" stroke-width="2" class="flow-path" marker-end="url(#arrow)"/>
+
+    <!-- Step 3: LLVM IR -->
+    <g transform="translate(486, 22)">
+      <rect width="180" height="106" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <path d="M 0,8 A 8,8 0 0 1 8,0 L 172,0 A 8,8 0 0 1 180,8 L 180,28 L 0,28 Z" fill="var(--sw-accent-bg)"/>
+      <text x="14" y="19" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="var(--sw-accent)">3. LLVM Optimizer</text>
+      <text x="14" y="48" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" fill="var(--diagram-title)">LLVM Intermediate Rep</text>
+      <text x="14" y="66" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">Vectorization &amp; Inlining</text>
+      <text x="14" y="84" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">Target Independent Opt</text>
+      <!-- Border in front -->
+      <rect width="180" height="106" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Connector 3 -> 4 -->
+    <line x1="666" y1="75" x2="708" y2="75" stroke="var(--sw-accent)" stroke-width="2" class="flow-path" marker-end="url(#arrow)"/>
+
+    <!-- Step 4: Machine Binary -->
+    <g transform="translate(714, 22)">
+      <rect width="162" height="106" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <path d="M 0,8 A 8,8 0 0 1 8,0 L 154,0 A 8,8 0 0 1 162,8 L 162,28 L 0,28 Z" fill="var(--sw-accent-bg)"/>
+      <text x="14" y="19" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="var(--sw-accent)">4. Native Target</text>
+      <text x="14" y="48" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" fill="var(--diagram-title)">ARM64 / Apple Silicon</text>
+      <text x="14" y="66" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">x86_64 Linux / Windows</text>
+      <text x="14" y="84" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">Embedded RISC-V / MCU</text>
+      <!-- Border in front -->
+      <rect width="162" height="106" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+  </g>
+
+  <!-- ==================== BOTTOM: 3 RUNTIME SAFETY PILLARS ==================== -->
+  <g transform="translate(32, 250)">
+    <!-- Pillar 1: ARC Memory Model -->
+    <g transform="translate(0, 0)">
+      <rect width="288" height="160" rx="10" fill="var(--diagram-surface-card)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <path d="M 0,10 A 10,10 0 0 1 10,0 L 278,0 A 10,10 0 0 1 288,10 L 288,38 L 0,38 Z" fill="var(--sw-accent-bg)"/>
+      <text x="16" y="24" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="var(--sw-accent)">AUTOMATIC REFERENCE COUNTING</text>
+      <text x="16" y="60" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Zero-Pause Deterministic Memory</text>
+      <text x="16" y="82" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">• No Stop-the-World garbage collector jitter</text>
+      <text x="16" y="102" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">• Retain and release calls injected at compile time</text>
+      <text x="16" y="122" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">• `weak` and `unowned` break reference cycles</text>
+      <text x="16" y="142" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">• Low, predictable memory footprint for edge &amp; server</text>
+      <!-- Border in front -->
+      <rect width="288" height="160" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Pillar 2: Value Semantics & COW -->
+    <g transform="translate(304, 0)">
+      <rect width="288" height="160" rx="10" fill="var(--diagram-surface-card)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <path d="M 0,10 A 10,10 0 0 1 10,0 L 278,0 A 10,10 0 0 1 288,10 L 288,38 L 0,38 Z" fill="var(--sw-accent-bg)"/>
+      <text x="16" y="24" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="var(--sw-accent)">VALUE TYPES &amp; PROTOCOLS</text>
+      <text x="16" y="60" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Safe Copy-on-Write Semantics</text>
+      <text x="16" y="82" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">• Structs and Enums are copied by value</text>
+      <text x="16" y="102" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">• Copy-on-Write (COW) prevents redundant allocations</text>
+      <text x="16" y="122" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">• Eliminates unexpected shared mutable state</text>
+      <text x="16" y="142" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">• Protocol-oriented composition over class hierarchies</text>
+      <!-- Border in front -->
+      <rect width="288" height="160" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Pillar 3: Structured Concurrency -->
+    <g transform="translate(608, 0)">
+      <rect width="288" height="160" rx="10" fill="var(--diagram-surface-card)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <path d="M 0,10 A 10,10 0 0 1 10,0 L 278,0 A 10,10 0 0 1 288,10 L 288,38 L 0,38 Z" fill="var(--sw-accent-bg)"/>
+      <text x="16" y="24" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="var(--sw-accent)">CONCURRENCY &amp; ACTORS</text>
+      <text x="16" y="60" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Compile-Time Data Race Safety</text>
+      <text x="16" y="82" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">• Native `async`/`await` and structured Task trees</text>
+      <text x="16" y="102" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">• `actor` types isolate mutable state automatically</text>
+      <text x="16" y="122" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">• `Sendable` checking prevents thread-crossing races</text>
+      <text x="16" y="142" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">• Complete Swift 6 strict concurrency guarantees</text>
+      <!-- Border in front -->
+      <rect width="288" height="160" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+  </g>
+</svg>
+

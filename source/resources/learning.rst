@@ -176,6 +176,9 @@ Educational media
 Career and remote work
 ----------------------
 
+For positioning, metric-backed project descriptions, and search optimization on
+professional networks, see :doc:`linkedin_profile_optimization`.
+
 * `Fiverr - Freelance Services Marketplace <https://www.fiverr.com/>`__
 * `Guru.com - Find and Hire Expert Freelancers <https://www.guru.com/>`__
 * `Hire Freelancers & Find Freelance Jobs Online | Freelancer <https://www.freelancer.com/>`__

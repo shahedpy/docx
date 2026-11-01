@@ -23,6 +23,8 @@ Programming Fundamentals
    object_oriented_programming
    python
    go
+   swift
+   programming_language_domains
    build_real_projects
    code_quality_warning_signs
 
@@ -48,6 +50,9 @@ one language for every kind of automation.
    * - Go
      - Small compiled command-line tools, network services, and portable utilities.
      - Compile and distribute an executable; plan how it will receive configuration and updates.
+   * - Swift
+     - Fast compiled CLI tools, zero-GC backend microservices, and system monitoring.
+     - Compile with SwiftPM; take advantage of ARC memory determinism and strict concurrency.
    * - PowerShell
      - Windows administration and cross-platform automation in PowerShell environments.
      - Use native cmdlets and explicit error handling instead of assuming Unix shell behavior.
@@ -55,4 +60,7 @@ one language for every kind of automation.
 Python has a broad language reference in :doc:`Python <python>`. The
 Linux-specific shell workflow belongs in :doc:`Bash Scripting and Task
 Automation <../devops/linux/bash_scripting>`, while this section introduces
-Go as another option for operational tools.
+:doc:`Go <go>` and :doc:`Swift <swift>` as compiled options for operational
+tools and high-performance systems. For architectural trade-offs across AI, web,
+mobile, embedded IoT, and automation, see :doc:`Programming Language Domains and
+Ecosystems <programming_language_domains>`.

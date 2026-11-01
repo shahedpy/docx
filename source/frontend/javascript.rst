@@ -58,7 +58,64 @@ Attach behavior to an existing element and insert untrusted text with
    }
 
 For network requests, storage, and permission-controlled browser capabilities,
-see :doc:`web_api`.
+see :doc:`web_api`. For the structured 6-month curriculum, see the
+:doc:`Frontend Development Roadmap <roadmap>`.
+
+Data Types and Control Structures
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+JavaScript distinguishes primitive types (passed by value: ``string``,
+``number``, ``boolean``, ``null``, ``undefined``, ``symbol``, ``bigint``) from
+objects (passed by reference: objects, arrays, functions).
+
+Use strict equality (``===``) to avoid implicit type coercion:
+
+.. code-block:: javascript
+
+   const status = "200";
+   console.log(status === 200); // false (strict)
+   console.log(status == 200);  // true (avoid loose coercion)
+
+Iterate over collections using ``for...of`` for iterable values, and use
+functional methods (``map``, ``filter``, ``reduce``) for immutable transformations:
+
+.. code-block:: javascript
+
+   const numbers = [1, 2, 3, 4, 5];
+   const doubledEvens = numbers
+       .filter((n) => n % 2 === 0)
+       .map((n) => n * 2); // [4, 8]
+
+Modern ECMAScript Features
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Leverage modern syntax for clarity and conciseness:
+
+* **Destructuring & Rest/Spread:** Extract properties and clone collections immutably:
+
+  .. code-block:: javascript
+
+     const user = { id: 1, name: "Alice", role: "admin" };
+     const { name, ...meta } = user;
+     const updatedUser = { ...user, active: true };
+
+* **Optional Chaining & Nullish Coalescing:** Safely navigate optional properties:
+
+  .. code-block:: javascript
+
+     const zipCode = user?.address?.zipCode ?? "00000";
+
+* **ES Modules:** Maintain modular scripts using ``import`` and ``export``:
+
+  .. code-block:: javascript
+
+     // math.js
+     export function add(a, b) {
+         return a + b;
+     }
+
+     // app.js
+     import { add } from "./math.js";
 
 Select2
 -------
@@ -89,6 +146,18 @@ with a CKEditor instance and remove specific toolbar buttons:
 To remove multiple buttons, separate them with commas (for example,
 ``{removeButtons: 'Font,Italic'}``). See the
 `CKEditor 4 replace() method <https://ckeditor.com/docs/ckeditor4/latest/api/CKEDITOR.html#method-replace>`__.
+
+Related Topics
+--------------
+
+- :doc:`Programming Language Domains and Ecosystems <../programming/programming_language_domains>`:
+  Explore JavaScript's broader ecosystem across server-side runtimes (Node.js, Bun),
+  cross-platform mobile apps (React Native), in-browser machine learning (TensorFlow.js),
+  and embedded microcontrollers (Moddable, Espruino).
+- :doc:`Web APIs and Browser Capabilities <web_api>`:
+  Fetch, LocalStorage, Web Workers, and browser capabilities.
+- :doc:`React <react>` and :doc:`Angular <angular>`:
+  Modern frontend application frameworks.
 
 References
 ----------

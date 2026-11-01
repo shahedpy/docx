@@ -1,0 +1,334 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Modern Angular Reactive Architecture</title>
+  <desc id="desc">An architectural map illustrating Modern Angular: reactive Signals core (signal, computed, effect), standalone components with built-in control flow and deferrable views, zoneless direct DOM updates, and non-destructive hydration.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #FDF2F8;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #FDF2F8;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #C0266D;
+        --diagram-accent-surface: #FDF2F8;
+        --diagram-header-bg: #C0266D;
+        --diagram-header-text: #FFFFFF;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+        --diagram-pill-bg: #F1F5F9;
+        --diagram-pill-text: #334155;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-bg-start: #152232;
+          --diagram-bg-end: #2d1724;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #223347;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-accent: #F472B6;
+          --diagram-accent-surface: #421e33;
+          --diagram-header-bg: #45142E;
+          --diagram-header-text: #FDF2F8;
+          --diagram-code-bg: #0B131E;
+          --diagram-code-border: #2D3F56;
+          --diagram-code-header: #152232;
+          --diagram-code-header-text: #94A3B8;
+          --diagram-code-text: #A7F3D0;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .25;
+          --diagram-arrow-muted: #94A3B8;
+          --diagram-pill-bg: #1E293B;
+          --diagram-pill-text: #E2E8F0;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-bg-start: #152232;
+        --diagram-bg-end: #2d1724;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #223347;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-accent: #F472B6;
+        --diagram-accent-surface: #421e33;
+        --diagram-header-bg: #45142E;
+        --diagram-header-text: #FDF2F8;
+        --diagram-code-bg: #0B131E;
+        --diagram-code-border: #2D3F56;
+        --diagram-code-header: #152232;
+        --diagram-code-header-text: #94A3B8;
+        --diagram-code-text: #A7F3D0;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .25;
+        --diagram-arrow-muted: #94A3B8;
+        --diagram-pill-bg: #1E293B;
+        --diagram-pill-text: #E2E8F0;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #FDF2F8;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #FDF2F8;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #C0266D;
+        --diagram-accent-surface: #FDF2F8;
+        --diagram-header-bg: #C0266D;
+        --diagram-header-text: #FFFFFF;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+        --diagram-pill-bg: #F1F5F9;
+        --diagram-pill-text: #334155;
+      }
+      .flow-packet {
+        pointer-events: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet,
+        animateMotion {
+          display: none !important;
+        }
+        animate, animateMotion {
+          dur: 0s !important;
+          repeatCount: 0 !important;
+        }
+      }
+    </style>
+    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/>
+    </filter>
+    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #C0266D)"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-arrow-muted, #64748B)"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="720" rx="24" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+
+  <!-- Category, Title & Subtitle -->
+  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent, #C0266D)" text-anchor="start" data-safe-width="1080" data-safe-height="22">
+    <tspan x="60" dy="0">FRONTEND / MODERN ANGULAR ARCHITECTURE</tspan>
+  </text>
+  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="1080" data-safe-height="45">
+    <tspan x="60" dy="0">Modern Angular: Signals, Standalone &amp; Hydration</tspan>
+  </text>
+  <text x="60" y="128" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="30">
+    <tspan x="60" dy="0">Fine-grained reactive primitives drive targeted view updates without Zone.js overhead.</tspan>
+  </text>
+
+  <!-- ================= CARD 1: SIGNALS REACTIVE CORE ================= -->
+  <g id="card-signals">
+    <!-- Card Background -->
+    <rect x="60" y="170" width="340" height="425" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="none" filter="url(#shadow)"/>
+    <!-- Card Header Banner (Square bottom corners) -->
+    <path d="M 76 170 H 384 A 16 16 0 0 1 400 186 V 218 H 60 V 186 A 16 16 0 0 1 76 170 Z" fill="var(--diagram-header-bg, #C0266D)" stroke="none"/>
+    <text x="80" y="200" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="15" font-weight="700" fill="var(--diagram-header-text, #FFFFFF)" text-anchor="start" data-safe-width="300" data-safe-height="24">
+      <tspan x="80" dy="0">1. SIGNALS REACTIVE CORE</tspan>
+    </text>
+
+    <!-- Sub-Box 1A: Writable Signal -->
+    <rect x="80" y="232" width="300" height="86" rx="10" fill="var(--diagram-code-bg, #101C2A)" stroke="var(--diagram-code-border, #25364A)" stroke-width="1"/>
+    <text x="96" y="253" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent, #C0266D)" text-anchor="start" data-safe-width="268" data-safe-height="16">
+      <tspan x="96" dy="0">WRITABLE SIGNAL</tspan>
+    </text>
+    <text x="96" y="277" font-family="Menlo,ui-monospace,monospace" font-size="14" font-weight="400" fill="var(--diagram-code-text, #D9FBEF)" text-anchor="start" data-safe-width="268" data-safe-height="20">
+      <tspan x="96" dy="0">const count = signal(0);</tspan>
+    </text>
+    <text x="96" y="299" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-code-header-text, #CBD5E1)" text-anchor="start" data-safe-width="268" data-safe-height="18">
+      <tspan x="96" dy="0">Reactive producer • count.set(1)</tspan>
+    </text>
+
+    <!-- Sub-Box 1B: Computed Signal -->
+    <rect x="80" y="330" width="300" height="86" rx="10" fill="var(--diagram-code-bg, #101C2A)" stroke="var(--diagram-code-border, #25364A)" stroke-width="1"/>
+    <text x="96" y="351" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent, #C0266D)" text-anchor="start" data-safe-width="268" data-safe-height="16">
+      <tspan x="96" dy="0">COMPUTED DERIVATION</tspan>
+    </text>
+    <text x="96" y="375" font-family="Menlo,ui-monospace,monospace" font-size="13" font-weight="400" fill="var(--diagram-code-text, #D9FBEF)" text-anchor="start" data-safe-width="268" data-safe-height="20">
+      <tspan x="96" dy="0">computed(() =&gt; count() * 2);</tspan>
+    </text>
+    <text x="96" y="397" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-code-header-text, #CBD5E1)" text-anchor="start" data-safe-width="268" data-safe-height="18">
+      <tspan x="96" dy="0">Synchronous, memoized derivation</tspan>
+    </text>
+
+    <!-- Sub-Box 1C: Effect Consumer -->
+    <rect x="80" y="428" width="300" height="86" rx="10" fill="var(--diagram-code-bg, #101C2A)" stroke="var(--diagram-code-border, #25364A)" stroke-width="1"/>
+    <text x="96" y="449" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent, #C0266D)" text-anchor="start" data-safe-width="268" data-safe-height="16">
+      <tspan x="96" dy="0">REACTIVE CONSUMER</tspan>
+    </text>
+    <text x="96" y="473" font-family="Menlo,ui-monospace,monospace" font-size="13" font-weight="400" fill="var(--diagram-code-text, #D9FBEF)" text-anchor="start" data-safe-width="268" data-safe-height="20">
+      <tspan x="96" dy="0">effect(() =&gt; log(doubled()));</tspan>
+    </text>
+    <text x="96" y="495" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-code-header-text, #CBD5E1)" text-anchor="start" data-safe-width="268" data-safe-height="18">
+      <tspan x="96" dy="0">Auto-tracks dynamic dependencies</tspan>
+    </text>
+
+    <!-- Bottom Pill -->
+    <rect x="80" y="528" width="300" height="48" rx="8" fill="var(--diagram-surface-strong, #FDF2F8)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <text x="230" y="558" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent, #C0266D)" text-anchor="middle" data-safe-width="280" data-safe-height="20">
+      <tspan x="230" dy="0">Fine-Grained • Glitch-Free • Zoneless</tspan>
+    </text>
+
+    <!-- Outer Card Border (Topmost) -->
+    <rect x="60" y="170" width="340" height="425" rx="16" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5"/>
+  </g>
+
+  <!-- ================= CONNECTOR 1 -> 2 ================= -->
+  <path d="M 400 372 H 468" fill="none" stroke="var(--diagram-accent, #C0266D)" stroke-width="3" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #C0266D)" opacity="0.9" aria-hidden="true" focusable="false">
+    <animateMotion dur="2.4s" begin="0s" calcMode="linear" repeatCount="indefinite" path="M 400 372 H 468"/>
+  </circle>
+  <text x="435" y="356" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent, #C0266D)" text-anchor="middle" data-safe-width="68" data-safe-height="16">
+    <tspan x="435" dy="0">Notifies</tspan>
+  </text>
+
+  <!-- ================= CARD 2: STANDALONE COMPONENT ================= -->
+  <g id="card-component">
+    <!-- Card Background -->
+    <rect x="470" y="170" width="340" height="425" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="none" filter="url(#shadow)"/>
+    <!-- Card Header Banner (Square bottom corners) -->
+    <path d="M 486 170 H 794 A 16 16 0 0 1 810 186 V 218 H 470 V 186 A 16 16 0 0 1 486 170 Z" fill="var(--diagram-header-bg, #C0266D)" stroke="none"/>
+    <text x="490" y="200" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="15" font-weight="700" fill="var(--diagram-header-text, #FFFFFF)" text-anchor="start" data-safe-width="300" data-safe-height="24">
+      <tspan x="490" dy="0">2. STANDALONE COMPONENT</tspan>
+    </text>
+
+    <!-- Sub-Box 2A: Standalone Imports -->
+    <rect x="490" y="232" width="300" height="86" rx="10" fill="var(--diagram-surface-strong, #FDF2F8)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <text x="506" y="253" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent, #C0266D)" text-anchor="start" data-safe-width="268" data-safe-height="16">
+      <tspan x="506" dy="0">DIRECT DEPENDENCY IMPORTS</tspan>
+    </text>
+    <text x="506" y="277" font-family="Menlo,ui-monospace,monospace" font-size="13" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="268" data-safe-height="20">
+      <tspan x="506" dy="0">imports: [CommonModule, Chart]</tspan>
+    </text>
+    <text x="506" y="299" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="268" data-safe-height="18">
+      <tspan x="506" dy="0">No NgModule • Tree-shakable dependencies</tspan>
+    </text>
+
+    <!-- Sub-Box 2B: Declarative Control Flow -->
+    <rect x="490" y="330" width="300" height="86" rx="10" fill="var(--diagram-surface-strong, #FDF2F8)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <text x="506" y="351" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent, #C0266D)" text-anchor="start" data-safe-width="268" data-safe-height="16">
+      <tspan x="506" dy="0">DECLARATIVE CONTROL FLOW</tspan>
+    </text>
+    <text x="506" y="375" font-family="Menlo,ui-monospace,monospace" font-size="13" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="268" data-safe-height="20">
+      <tspan x="506" dy="0">@if (auth) { } @for (x; track id)</tspan>
+    </text>
+    <text x="506" y="397" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="268" data-safe-height="18">
+      <tspan x="506" dy="0">Native syntax replaces *ngIf &amp; *ngFor</tspan>
+    </text>
+
+    <!-- Sub-Box 2C: Deferrable Views -->
+    <rect x="490" y="428" width="300" height="86" rx="10" fill="var(--diagram-surface-strong, #FDF2F8)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <text x="506" y="449" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent, #C0266D)" text-anchor="start" data-safe-width="268" data-safe-height="16">
+      <tspan x="506" dy="0">DEFERRABLE VIEWS</tspan>
+    </text>
+    <text x="506" y="473" font-family="Menlo,ui-monospace,monospace" font-size="13" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="268" data-safe-height="20">
+      <tspan x="506" dy="0">@defer (on viewport) { &lt;chart /&gt; }</tspan>
+    </text>
+    <text x="506" y="495" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="268" data-safe-height="18">
+      <tspan x="506" dy="0">Lazy chunk downloads on viewport/idle</tspan>
+    </text>
+
+    <!-- Bottom Pill -->
+    <rect x="490" y="528" width="300" height="48" rx="8" fill="var(--diagram-surface-strong, #FDF2F8)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <text x="640" y="558" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="middle" data-safe-width="280" data-safe-height="20">
+      <tspan x="640" dy="0">Simpler DX • Up to 60% Smaller Bundles</tspan>
+    </text>
+
+    <!-- Outer Card Border (Topmost) -->
+    <rect x="470" y="170" width="340" height="425" rx="16" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5"/>
+  </g>
+
+  <!-- ================= CONNECTOR 2 -> 3 ================= -->
+  <path d="M 810 372 H 878" fill="none" stroke="var(--diagram-accent, #C0266D)" stroke-width="3" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #C0266D)" opacity="0.9" aria-hidden="true" focusable="false">
+    <animateMotion dur="2.4s" begin="1.2s" calcMode="linear" repeatCount="indefinite" path="M 810 372 H 878"/>
+  </circle>
+  <text x="845" y="356" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent, #C0266D)" text-anchor="middle" data-safe-width="68" data-safe-height="16">
+    <tspan x="845" dy="0">Renders</tspan>
+  </text>
+
+  <!-- ================= CARD 3: RUNTIME & DELIVERY ================= -->
+  <g id="card-runtime">
+    <!-- Card Background -->
+    <rect x="880" y="170" width="260" height="425" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="none" filter="url(#shadow)"/>
+    <!-- Card Header Banner (Square bottom corners) -->
+    <path d="M 896 170 H 1124 A 16 16 0 0 1 1140 186 V 218 H 880 V 186 A 16 16 0 0 1 896 170 Z" fill="var(--diagram-header-bg, #C0266D)" stroke="none"/>
+    <text x="898" y="200" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="15" font-weight="700" fill="var(--diagram-header-text, #FFFFFF)" text-anchor="start" data-safe-width="230" data-safe-height="24">
+      <tspan x="898" dy="0">3. RUNTIME &amp; DELIVERY</tspan>
+    </text>
+
+    <!-- Sub-Box 3A: Zoneless DOM Mutation -->
+    <rect x="898" y="232" width="224" height="136" rx="10" fill="var(--diagram-surface-strong, #FDF2F8)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <text x="912" y="253" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent, #C0266D)" text-anchor="start" data-safe-width="196" data-safe-height="16">
+      <tspan x="912" dy="0">ZONELESS DOM UPDATE</tspan>
+    </text>
+    <text x="912" y="275" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="196" data-safe-height="20">
+      <tspan x="912" dy="0">Direct Target Mutation</tspan>
+    </text>
+    <text x="912" y="298" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="196" data-safe-height="64">
+      <tspan x="912" dy="0">• No full tree walking</tspan>
+      <tspan x="912" dy="20">• Up to 3x faster detection</tspan>
+      <tspan x="912" dy="20">• Cleaner async call stacks</tspan>
+    </text>
+
+    <!-- Sub-Box 3B: Non-Destructive Hydration -->
+    <rect x="898" y="380" width="224" height="136" rx="10" fill="var(--diagram-surface-strong, #FDF2F8)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <text x="912" y="401" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent, #C0266D)" text-anchor="start" data-safe-width="196" data-safe-height="16">
+      <tspan x="912" dy="0">FULL-APP SSR HYDRATION</tspan>
+    </text>
+    <text x="912" y="423" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="196" data-safe-height="20">
+      <tspan x="912" dy="0">Non-Destructive DOM</tspan>
+    </text>
+    <text x="912" y="446" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="196" data-safe-height="64">
+      <tspan x="912" dy="0">• Reuses server HTML nodes</tspan>
+      <tspan x="912" dy="20">• Up to 40% faster initial TTI</tspan>
+      <tspan x="912" dy="20">• Zero DOM flicker / CLS</tspan>
+    </text>
+
+    <!-- Bottom Pill -->
+    <rect x="898" y="528" width="224" height="48" rx="8" fill="var(--diagram-surface-strong, #FDF2F8)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <text x="1010" y="558" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="middle" data-safe-width="200" data-safe-height="20">
+      <tspan x="1010" dy="0">Faster TTI • Zero Flicker</tspan>
+    </text>
+
+    <!-- Outer Card Border (Topmost) -->
+    <rect x="880" y="170" width="260" height="425" rx="16" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Horizontal Footer Divider -->
+  <path d="M 60 635 H 1140" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1" stroke-linejoin="round"/>
+
+  <!-- Footer Explanation Text -->
+  <text x="60" y="665" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="30">
+    <tspan x="60" dy="0">Signals notify dependent bindings directly; standalone modules eliminate boilerplate and enable aggressive tree-shaking.</tspan>
+  </text>
+</svg>

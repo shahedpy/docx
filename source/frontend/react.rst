@@ -1,6 +1,9 @@
 React
 ======
 
+For the complete 6-month learning sequence, see the
+:doc:`Frontend Development Roadmap <roadmap>`.
+
 Project Setup
 -------------
 
