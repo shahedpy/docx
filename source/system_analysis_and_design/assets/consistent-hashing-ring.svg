@@ -1,0 +1,292 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Consistent Hashing Ring and Virtual Nodes</title>
+  <desc id="desc">Visual representation of a consistent hashing ring mapping keys clockwise to virtual cache nodes across a 360-degree hash space, preventing cluster-wide key remapping and cache avalanches when nodes scale.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EFF8FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #0F6CBD;
+        --diagram-accent-surface: #EFF8FF;
+        --diagram-node-a: #0F6CBD;
+        --diagram-node-b: #059669;
+        --diagram-node-c: #7C3AED;
+        --diagram-node-a-bg: #EFF8FF;
+        --diagram-node-b-bg: #ECFDF5;
+        --diagram-node-c-bg: #F5F3FF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+        --diagram-danger: #DC2626;
+        --diagram-warning: #D97706;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #1e3752;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-accent: #60A5FA;
+          --diagram-accent-surface: #1e3752;
+          --diagram-node-a: #60A5FA;
+          --diagram-node-b: #34D399;
+          --diagram-node-c: #A78BFA;
+          --diagram-node-a-bg: #1e3752;
+          --diagram-node-b-bg: #064E3B;
+          --diagram-node-c-bg: #3B1D66;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .25;
+          --diagram-arrow-muted: #94A3B8;
+          --diagram-danger: #F87171;
+          --diagram-warning: #FBBF24;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #1e3752;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-accent: #60A5FA;
+        --diagram-accent-surface: #1e3752;
+        --diagram-node-a: #60A5FA;
+        --diagram-node-b: #34D399;
+        --diagram-node-c: #A78BFA;
+        --diagram-node-a-bg: #1e3752;
+        --diagram-node-b-bg: #064E3B;
+        --diagram-node-c-bg: #3B1D66;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .25;
+        --diagram-arrow-muted: #94A3B8;
+        --diagram-danger: #F87171;
+        --diagram-warning: #FBBF24;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EFF8FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #0F6CBD;
+        --diagram-accent-surface: #EFF8FF;
+        --diagram-node-a: #0F6CBD;
+        --diagram-node-b: #059669;
+        --diagram-node-c: #7C3AED;
+        --diagram-node-a-bg: #EFF8FF;
+        --diagram-node-b-bg: #ECFDF5;
+        --diagram-node-c-bg: #F5F3FF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+        --diagram-danger: #DC2626;
+        --diagram-warning: #D97706;
+      }
+      .flow-packet {
+        pointer-events: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet,
+        animateMotion {
+          display: none !important;
+        }
+        animate,
+        animateMotion {
+          dur: 0s !important;
+          repeatCount: 0 !important;
+        }
+      }
+    </style>
+    <filter id="shadow-ring" x="-15%" y="-20%" width="130%" height="150%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/>
+    </filter>
+    <marker id="arrow-ring" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #0F6CBD)"/>
+    </marker>
+    <marker id="arrow-node-a" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-node-a, #0F6CBD)"/>
+    </marker>
+    <marker id="arrow-node-b" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-node-b, #059669)"/>
+    </marker>
+    <marker id="arrow-node-c" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-node-c, #7C3AED)"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Outer Background -->
+  <rect width="1200" height="680" rx="24" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+
+  <!-- Canvas Header -->
+  <text x="50" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" letter-spacing="0.08em"><tspan x="50" dy="0">DISTRIBUTED CACHING / DATA PARTITIONING</tspan></text>
+  <text x="50" y="72" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="26" font-weight="700" fill="var(--diagram-title, #0F172A)"><tspan x="50" dy="0">Consistent Hashing Ring &amp; Virtual Nodes</tspan></text>
+  <text x="50" y="102" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="15" font-weight="400" fill="var(--diagram-text-muted, #526176)"><tspan x="50" dy="0">Keys map clockwise to the nearest virtual node; adding or removing nodes remaps only adjacent partitions without cluster rebalancing.</tspan></text>
+
+  <!-- ==================== LEFT PANEL: THE HASH RING ==================== -->
+  <g id="hash-ring-container">
+    <!-- Panel Background -->
+    <rect x="50" y="132" width="530" height="480" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="none" filter="url(#shadow-ring)"/>
+    
+    <!-- Header with Square Bottom Corners -->
+    <path d="M 66 132 H 564 A 16 16 0 0 1 580 148 V 182 H 50 V 148 A 16 16 0 0 1 66 132 Z" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="none"/>
+    <path d="M 50 182 H 580" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <text x="70" y="162" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-title, #0F172A)"><tspan x="70" dy="0">360° Continuum Ring (Range: 0 to 2³² - 1)</tspan></text>
+
+    <!-- Ring Background Circle -->
+    <circle cx="315" cy="385" r="160" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="6"/>
+    <circle cx="315" cy="385" r="160" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="2" stroke-dasharray="6 6"/>
+
+    <!-- Clockwise Direction Indicators -->
+    <path d="M 470 345 A 160 160 0 0 1 475 385" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="3" marker-end="url(#arrow-ring)"/>
+    <path d="M 160 425 A 160 160 0 0 1 155 385" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="3" marker-end="url(#arrow-ring)"/>
+
+    <!-- 0 / 2^32-1 Top Origin Marker -->
+    <rect x="265" y="198" width="100" height="24" rx="12" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="1.2"/>
+    <text x="315" y="214" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" text-anchor="middle"><tspan x="315" dy="0">0 / 2³² - 1</tspan></text>
+
+    <!-- Center Legend & Ring Info -->
+    <circle cx="315" cy="385" r="54" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1.5"/>
+    <text x="315" y="375" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle"><tspan x="315" dy="0">CLOCKWISE</tspan></text>
+    <text x="315" y="392" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" text-anchor="middle"><tspan x="315" dy="0">ROUTING</tspan></text>
+    <text x="315" y="410" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted, #526176)" text-anchor="middle"><tspan x="315" dy="0">Next Node Hit</tspan></text>
+
+    <!-- Virtual Node: A1 (30 deg: x=395, y=246) -->
+    <circle cx="395" cy="246" r="18" fill="var(--diagram-node-a-bg, #EFF8FF)" stroke="var(--diagram-node-a, #0F6CBD)" stroke-width="2.5"/>
+    <text x="395" y="250" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-node-a, #0F6CBD)" text-anchor="middle"><tspan x="395" dy="0">A₁</tspan></text>
+
+    <!-- Key K1 (60 deg: x=454, y=305) -->
+    <rect x="434" y="291" width="38" height="26" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-title, #0F172A)" stroke-width="1.5"/>
+    <text x="453" y="308" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle"><tspan x="453" dy="0">K₁</tspan></text>
+    <!-- Key K1 routes to B1 -->
+    <path d="M 460 318 A 160 160 0 0 1 471 366" fill="none" stroke="var(--diagram-node-b, #059669)" stroke-width="2" stroke-dasharray="3 3" marker-end="url(#arrow-node-b)"/>
+
+    <!-- Virtual Node: B1 (90 deg: x=475, y=385) -->
+    <circle cx="475" cy="385" r="18" fill="var(--diagram-node-b-bg, #ECFDF5)" stroke="var(--diagram-node-b, #059669)" stroke-width="2.5"/>
+    <text x="475" y="389" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-node-b, #059669)" text-anchor="middle"><tspan x="475" dy="0">B₁</tspan></text>
+
+    <!-- Key K2 (120 deg: x=454, y=465) -->
+    <rect x="434" y="451" width="38" height="26" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-title, #0F172A)" stroke-width="1.5"/>
+    <text x="453" y="468" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle"><tspan x="453" dy="0">K₂</tspan></text>
+    <!-- Key K2 routes to C1 -->
+    <path d="M 445 478 A 160 160 0 0 1 411 513" fill="none" stroke="var(--diagram-node-c, #7C3AED)" stroke-width="2" stroke-dasharray="3 3" marker-end="url(#arrow-node-c)"/>
+
+    <!-- Virtual Node: C1 (150 deg: x=395, y=524) -->
+    <circle cx="395" cy="524" r="18" fill="var(--diagram-node-c-bg, #F5F3FF)" stroke="var(--diagram-node-c, #7C3AED)" stroke-width="2.5"/>
+    <text x="395" y="528" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-node-c, #7C3AED)" text-anchor="middle"><tspan x="395" dy="0">C₁</tspan></text>
+
+    <!-- Virtual Node: A2 (210 deg: x=235, y=524) -->
+    <circle cx="235" cy="524" r="18" fill="var(--diagram-node-a-bg, #EFF8FF)" stroke="var(--diagram-node-a, #0F6CBD)" stroke-width="2.5"/>
+    <text x="235" y="528" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-node-a, #0F6CBD)" text-anchor="middle"><tspan x="235" dy="0">A₂</tspan></text>
+
+    <!-- Key K3 (240 deg: x=176, y=465) -->
+    <rect x="157" y="451" width="38" height="26" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-title, #0F172A)" stroke-width="1.5"/>
+    <text x="176" y="468" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle"><tspan x="176" dy="0">K₃</tspan></text>
+    <!-- Key K3 routes to B2 -->
+    <path d="M 170 450 A 160 160 0 0 1 158 404" fill="none" stroke="var(--diagram-node-b, #059669)" stroke-width="2" stroke-dasharray="3 3" marker-end="url(#arrow-node-b)"/>
+
+    <!-- Virtual Node: B2 (270 deg: x=155, y=385) -->
+    <circle cx="155" cy="385" r="18" fill="var(--diagram-node-b-bg, #ECFDF5)" stroke="var(--diagram-node-b, #059669)" stroke-width="2.5"/>
+    <text x="155" y="389" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-node-b, #059669)" text-anchor="middle"><tspan x="155" dy="0">B₂</tspan></text>
+
+    <!-- Key K4 (300 deg: x=176, y=305) -->
+    <rect x="157" y="291" width="38" height="26" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-title, #0F172A)" stroke-width="1.5"/>
+    <text x="176" y="308" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle"><tspan x="176" dy="0">K₄</tspan></text>
+    <!-- Key K4 routes to C2 -->
+    <path d="M 185 292 A 160 160 0 0 1 219 257" fill="none" stroke="var(--diagram-node-c, #7C3AED)" stroke-width="2" stroke-dasharray="3 3" marker-end="url(#arrow-node-c)"/>
+
+    <!-- Virtual Node: C2 (330 deg: x=235, y=246) -->
+    <circle cx="235" cy="246" r="18" fill="var(--diagram-node-c-bg, #F5F3FF)" stroke="var(--diagram-node-c, #7C3AED)" stroke-width="2.5"/>
+    <text x="235" y="250" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-node-c, #7C3AED)" text-anchor="middle"><tspan x="235" dy="0">C₂</tspan></text>
+
+    <!-- Subtle Animated Packet traversing the ring -->
+    <circle class="flow-packet" r="4" fill="var(--diagram-accent, #0F6CBD)" opacity="0.8">
+      <animateMotion dur="6s" repeatCount="indefinite" path="M 315 225 A 160 160 0 1 1 314.9 225 Z"/>
+    </circle>
+
+    <!-- Legend bar at bottom of panel -->
+    <rect x="70" y="566" width="490" height="34" rx="8" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <circle cx="95" cy="583" r="6" fill="var(--diagram-node-a, #0F6CBD)"/>
+    <text x="108" y="587" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-text, #172033)"><tspan x="108" dy="0">Server A (A₁, A₂)</tspan></text>
+    <circle cx="235" cy="583" r="6" fill="var(--diagram-node-b, #059669)"/>
+    <text x="248" y="587" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-text, #172033)"><tspan x="248" dy="0">Server B (B₁, B₂)</tspan></text>
+    <circle cx="375" cy="583" r="6" fill="var(--diagram-node-c, #7C3AED)"/>
+    <text x="388" y="587" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-text, #172033)"><tspan x="388" dy="0">Server C (C₁, C₂)</tspan></text>
+
+    <!-- Topmost Outer Border -->
+    <rect x="50" y="132" width="530" height="480" rx="16" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1.5"/>
+  </g>
+
+  <!-- ==================== RIGHT PANEL: COMPARISON & PRINCIPLES ==================== -->
+  
+  <!-- Card 1: Modulo Hashing vs Consistent Hashing -->
+  <g id="card-modulo-vs-consistent">
+    <rect x="610" y="132" width="540" height="225" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="none" filter="url(#shadow-ring)"/>
+    
+    <!-- Header with Square Bottom Corners -->
+    <path d="M 626 132 H 1134 A 16 16 0 0 1 1150 148 V 180 H 610 V 148 A 16 16 0 0 1 626 132 Z" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="none"/>
+    <path d="M 610 180 H 1150" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    
+    <text x="630" y="153" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" letter-spacing="0.05em"><tspan x="630" dy="0">THE PARTITIONING PROBLEM</tspan></text>
+    <text x="630" y="172" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="16" font-weight="700" fill="var(--diagram-title, #0F172A)"><tspan x="630" dy="0">Modulo Hashing vs. Consistent Hashing</tspan></text>
+
+    <!-- Comparison Item 1: Naive Modulo -->
+    <rect x="630" y="196" width="500" height="64" rx="8" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-danger, #DC2626)" stroke-width="1.2"/>
+    <text x="644" y="215" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-danger, #DC2626)"><tspan x="644" dy="0">Naive Modulo: server = hash(key) % N</tspan></text>
+    <text x="644" y="233" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text, #172033)"><tspan x="644" dy="0">When N changes (node failure or scale-up), almost 100% of keys remap</tspan><tspan x="644" dy="18">to different servers, causing an immediate, catastrophic Cache Avalanche.</tspan></text>
+
+    <!-- Comparison Item 2: Consistent Hashing -->
+    <rect x="630" y="272" width="500" height="68" rx="8" fill="var(--diagram-node-b-bg, #ECFDF5)" stroke="var(--diagram-node-b, #059669)" stroke-width="1.2"/>
+    <text x="644" y="291" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-node-b, #059669)"><tspan x="644" dy="0">Consistent Hashing Ring: Only K / N Keys Remap</tspan></text>
+    <text x="644" y="309" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text, #172033)"><tspan x="644" dy="0">Adding or removing a cache node only shifts the keys between adjacent</tspan><tspan x="644" dy="18">nodes on the ring. The rest of the cluster maintains full cache hits.</tspan></text>
+
+    <!-- Topmost Outer Border -->
+    <rect x="610" y="132" width="540" height="225" rx="16" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Card 2: Virtual Nodes (Vnodes) -->
+  <g id="card-virtual-nodes">
+    <rect x="610" y="377" width="540" height="235" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="none" filter="url(#shadow-ring)"/>
+    
+    <!-- Header with Square Bottom Corners -->
+    <path d="M 626 377 H 1134 A 16 16 0 0 1 1150 393 V 425 H 610 V 393 A 16 16 0 0 1 626 377 Z" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="none"/>
+    <path d="M 610 425 H 1150" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    
+    <text x="630" y="398" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" letter-spacing="0.05em"><tspan x="630" dy="0">VIRTUAL NODES (VNODES)</tspan></text>
+    <text x="630" y="417" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="16" font-weight="700" fill="var(--diagram-title, #0F172A)"><tspan x="630" dy="0">Eliminating Hotspots and Non-Uniform Skew</tspan></text>
+
+    <!-- Vnode Benefit Points -->
+    <text x="630" y="450" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title, #0F172A)"><tspan x="630" dy="0">• Uniform Key Distribution:</tspan></text>
+    <text x="800" y="450" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text, #172033)"><tspan x="800" dy="0">Distributing multiple virtual points per server</tspan><tspan x="800" dy="16">(e.g., 100-256 vnodes) prevents clustering.</tspan></text>
+
+    <text x="630" y="492" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title, #0F172A)"><tspan x="630" dy="0">• Heterogeneous Hardware:</tspan></text>
+    <text x="800" y="492" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text, #172033)"><tspan x="800" dy="0">Servers with 2x RAM can be assigned 2x</tspan><tspan x="800" dy="16">virtual nodes to proportionally absorb load.</tspan></text>
+
+    <text x="630" y="534" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title, #0F172A)"><tspan x="630" dy="0">• Graceful Node Failure:</tspan></text>
+    <text x="800" y="534" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text, #172033)"><tspan x="800" dy="0">When a node dies, its orphaned keys disperse</tspan><tspan x="800" dy="16">evenly across all peers rather than one node.</tspan></text>
+
+    <!-- Summary Box -->
+    <rect x="630" y="562" width="500" height="34" rx="6" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <text x="880" y="583" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-accent, #0F6CBD)" text-anchor="middle"><tspan x="880" dy="0">Used by Dynamo, Cassandra, Memcached clients, and Redis proxy routers</tspan></text>
+
+    <!-- Topmost Outer Border -->
+    <rect x="610" y="377" width="540" height="235" rx="16" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Footer Guidance Bar -->
+  <path d="M 50 634 H 1150" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="50" y="658" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="500" fill="var(--diagram-text-muted, #526176)"><tspan x="50" dy="0">Key Takeaway: Consistent hashing turns catastrophic cache evictions into bounded, localized key migrations during cluster elasticity.</tspan></text>
+</svg>
+
