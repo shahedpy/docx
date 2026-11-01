@@ -168,21 +168,13 @@ Process Components
 In a modern operating system with virtual memory, a process's memory layout is
 partitioned into distinct functional segments:
 
-.. code-block:: text
+.. figure:: assets/process-memory-layout.svg
+   :alt: Process Virtual Memory Layout Diagram illustrating the functional segments of an executing operating system process: Stack growing downward from high memory (0xFFFFFFFF), dynamic Heap growing upward, Data and BSS segments, and Text (code) at low memory (0x00000000), with CPU execution context registers (%rsp, %rbp, %rip).
+   :align: center
+   :width: 100%
+   :class: topic-infographic
 
-   +---------------------------------------+  High Memory (0xFFFFFFFF)
-   |                 Stack                 |  (grows downward)
-   |                   |                   |
-   |                   v                   |
-   |                                       |
-   |                   ^                   |
-   |                   |                   |
-   |                 Heap                  |  (grows upward)
-   +---------------------------------------+
-   |        Data (Initialized & BSS)       |  Global & static variables
-   +---------------------------------------+
-   |                 Text                  |  Compiled program code
-   +---------------------------------------+  Low Memory (0x00000000)
+   Virtual address space architecture of an executing process in virtual memory, showing dynamic growth boundaries and hardware registers.
 
 1. **Text Section**
    Contains the compiled executable machine code instructions. This section is

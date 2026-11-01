@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 920" width="1200" height="920" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 940" width="1200" height="940" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
   <title id="title">Computer System Block Diagram</title>
-  <desc id="desc">Architectural block diagram of a computer system showing Input Unit, Central Processing Unit (ALU and Control Unit with Registers), Memory Unit (Primary and Secondary), and Output Unit with data and control signal paths.</desc>
+  <desc id="desc">Architectural block diagram of a computer system showing Input Unit, Central Processing Unit (ALU and Control Unit with Registers), Memory Unit (Primary and Secondary), and Output Unit with animated data and control signal paths.</desc>
   <defs>
     <style>
       :root {
@@ -179,6 +179,34 @@
         --diagram-shadow-color: #0F172A;
         --diagram-shadow-opacity: .05;
       }
+
+      .flow-stream {
+        stroke-dasharray: 6 6;
+        animation: flowDash 1.8s linear infinite;
+      }
+      @keyframes flowDash {
+        to {
+          stroke-dashoffset: -24;
+        }
+      }
+      .flow-packet {
+        pointer-events: none;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream {
+          animation: none !important;
+          stroke-dasharray: none !important;
+        }
+        .flow-packet,
+        animate,
+        animateMotion {
+          display: none !important;
+          animation: none !important;
+          dur: 0s !important;
+          repeatCount: 0 !important;
+        }
+      }
     </style>
     <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
       <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
@@ -189,13 +217,16 @@
     <marker id="arrow-ctrl" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
       <path d="M1 1L13 6L1 11L4 6Z" fill="var(--cu-accent)"/>
     </marker>
+    <marker id="arrow-alu" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--alu-accent)"/>
+    </marker>
     <marker id="arrow-mem" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
       <path d="M1 1L13 6L1 11L4 6Z" fill="var(--mem-accent)"/>
     </marker>
   </defs>
 
   <!-- Background Frame -->
-  <rect width="1200" height="920" rx="20" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  <rect width="1200" height="940" rx="20" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1.5"/>
 
   <!-- Page Header -->
   <text x="60" y="44" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent)" letter-spacing="1">COMPUTER SCIENCE FOUNDATIONS / SYSTEM ORGANIZATION</text>
@@ -229,14 +260,19 @@
     <rect x="60" y="180" width="200" height="230" rx="14" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
   </g>
 
-  <!-- Arrow: Input Unit -> CPU -->
-  <path d="M 260 295 H 338" fill="none" stroke="var(--diagram-accent)" stroke-width="3" marker-end="url(#arrow-data)"/>
-  <text x="300" y="285" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">Input Data</text>
+  <!-- Connector: Input Unit -> CPU -->
+  <path d="M 260 295 H 338" fill="none" stroke="var(--diagram-border)" stroke-width="2.5"/>
+  <path d="M 260 295 H 338" fill="none" stroke="var(--diagram-accent)" stroke-width="2.5" class="flow-stream" marker-end="url(#arrow-data)"/>
+  <circle class="flow-packet" r="3.5" fill="var(--diagram-accent)">
+    <animateMotion path="M 260 295 H 338" dur="1.8s" repeatCount="indefinite"/>
+  </circle>
+  <rect x="268" y="272" width="64" height="20" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" filter="url(#shadow)"/>
+  <text x="300" y="286" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">Input Data</text>
 
   <!-- CPU CONTAINER (Center Top Large Block) -->
   <g id="block-cpu">
     <!-- Outer CPU Box -->
-    <rect x="340" y="145" width="520" height="265" rx="14" fill="var(--diagram-surface)" filter="url(#shadow)"/>
+    <rect x="340" y="145" width="520" height="263" rx="14" fill="var(--diagram-surface)" filter="url(#shadow)"/>
     <!-- CPU Header banner -->
     <path d="M 340 159 A 14 14 0 0 1 354 145 H 846 A 14 14 0 0 1 860 159 V 185 H 340 Z" fill="var(--cpu-surface)"/>
     <line x1="340" y1="185" x2="860" y2="185" stroke="var(--cpu-border)" stroke-width="1"/>
@@ -245,50 +281,70 @@
 
     <!-- Inner Unit: ALU -->
     <g id="inner-alu">
-      <rect x="360" y="200" width="220" height="150" rx="10" fill="var(--alu-surface)" stroke="var(--alu-border)" stroke-width="1.5"/>
-      <rect x="360" y="200" width="220" height="30" rx="10" fill="var(--alu-surface)"/>
-      <line x1="360" y1="230" x2="580" y2="230" stroke="var(--alu-border)" stroke-width="1"/>
-      <text x="470" y="220" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--alu-text)" text-anchor="middle">ALU</text>
-      <text x="470" y="246" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="600" fill="var(--alu-accent)" text-anchor="middle">(Arithmetic Logic Unit)</text>
+      <rect x="355" y="198" width="210" height="152" rx="10" fill="var(--alu-surface)" filter="url(#shadow)"/>
+      <path d="M 355 208 A 10 10 0 0 1 365 198 H 555 A 10 10 0 0 1 565 208 V 228 H 355 Z" fill="var(--alu-surface)"/>
+      <line x1="355" y1="228" x2="565" y2="228" stroke="var(--alu-border)" stroke-width="1"/>
+      <text x="460" y="218" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--alu-text)" text-anchor="middle">ALU</text>
+      <text x="460" y="244" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="600" fill="var(--alu-accent)" text-anchor="middle">(Arithmetic Logic Unit)</text>
 
-      <text x="375" y="272" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="600" fill="var(--diagram-title)">• Arithmetic:</text>
-      <text x="390" y="288" font-family="ui-monospace,monospace" font-size="11" font-weight="500" fill="var(--diagram-text)">Add, Sub, Mul, Div</text>
-      <text x="375" y="310" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="600" fill="var(--diagram-title)">• Logical Operations:</text>
-      <text x="390" y="326" font-family="ui-monospace,monospace" font-size="11" font-weight="500" fill="var(--diagram-text)">AND, OR, NOT, compare</text>
+      <text x="370" y="270" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="600" fill="var(--diagram-title)">• Arithmetic Operations:</text>
+      <text x="385" y="286" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="500" fill="var(--diagram-text)">Add, Sub, Mul, Div</text>
+      <text x="370" y="308" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="600" fill="var(--diagram-title)">• Logical Operations:</text>
+      <text x="385" y="324" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="500" fill="var(--diagram-text)">AND, OR, NOT, compare</text>
+      <rect x="355" y="198" width="210" height="152" rx="10" fill="none" stroke="var(--alu-border)" stroke-width="1.5"/>
     </g>
 
     <!-- Inner Unit: Control Unit (CU) -->
     <g id="inner-cu">
-      <rect x="620" y="200" width="220" height="150" rx="10" fill="var(--cu-surface)" stroke="var(--cu-border)" stroke-width="1.5"/>
-      <rect x="620" y="200" width="220" height="30" rx="10" fill="var(--cu-surface)"/>
-      <line x1="620" y1="230" x2="840" y2="230" stroke="var(--cu-border)" stroke-width="1"/>
-      <text x="730" y="220" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--cu-text)" text-anchor="middle">Control Unit (CU)</text>
-      <text x="730" y="246" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="600" fill="var(--cu-accent)" text-anchor="middle">(Supervisor &amp; Conductor)</text>
+      <rect x="635" y="198" width="210" height="152" rx="10" fill="var(--cu-surface)" filter="url(#shadow)"/>
+      <path d="M 635 208 A 10 10 0 0 1 645 198 H 835 A 10 10 0 0 1 845 208 V 228 H 635 Z" fill="var(--cu-surface)"/>
+      <line x1="635" y1="228" x2="845" y2="228" stroke="var(--cu-border)" stroke-width="1"/>
+      <text x="740" y="218" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--cu-text)" text-anchor="middle">Control Unit (CU)</text>
+      <text x="740" y="244" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="600" fill="var(--cu-accent)" text-anchor="middle">(Supervisor &amp; Conductor)</text>
 
-      <text x="635" y="272" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="600" fill="var(--diagram-title)">• Instruction Cycle:</text>
-      <text x="650" y="288" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text)">Fetches &amp; Decodes Instructions</text>
-      <text x="635" y="310" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="600" fill="var(--diagram-title)">• System Coordination:</text>
-      <text x="650" y="326" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text)">Directs ALU, memory, and I/O</text>
+      <text x="648" y="270" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="600" fill="var(--diagram-title)">• Instruction Cycle:</text>
+      <text x="662" y="286" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text)">Fetch, Decode, Sequence</text>
+      <text x="648" y="308" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="600" fill="var(--diagram-title)">• System Coordination:</text>
+      <text x="662" y="324" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text)">Directs ALU, Mem &amp; I/O</text>
+      <rect x="635" y="198" width="210" height="152" rx="10" fill="none" stroke="var(--cu-border)" stroke-width="1.5"/>
     </g>
 
-    <!-- Arrows between ALU and CU inside CPU -->
-    <path d="M 580 260 H 612" fill="none" stroke="var(--diagram-title)" stroke-width="2" marker-end="url(#arrow-ctrl)"/>
-    <path d="M 620 290 H 588" fill="none" stroke="var(--cu-accent)" stroke-width="2" marker-end="url(#arrow-ctrl)"/>
-    <text x="600" y="254" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-text-muted)" text-anchor="middle">Flags</text>
-    <text x="600" y="306" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="9.5" font-weight="700" fill="var(--cu-accent)" text-anchor="middle">Control</text>
+    <!-- Connectors between ALU and CU inside CPU (Gap: x=565 to 635) -->
+    <!-- 1. Flags: ALU -> CU -->
+    <path d="M 565 252 H 633" fill="none" stroke="var(--diagram-border)" stroke-width="2"/>
+    <path d="M 565 252 H 633" fill="none" stroke="var(--alu-accent)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-alu)"/>
+    <circle class="flow-packet" r="3" fill="var(--alu-accent)">
+      <animateMotion path="M 565 252 H 633" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+    <rect x="575" y="233" width="50" height="16" rx="4" fill="var(--diagram-surface)" stroke="var(--alu-border)" stroke-width="1"/>
+    <text x="600" y="245" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10" font-weight="700" fill="var(--alu-text)" text-anchor="middle">Flags ▸</text>
+
+    <!-- 2. Control: CU -> ALU -->
+    <path d="M 635 298 H 567" fill="none" stroke="var(--diagram-border)" stroke-width="2"/>
+    <path d="M 635 298 H 567" fill="none" stroke="var(--cu-accent)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-ctrl)"/>
+    <circle class="flow-packet" r="3" fill="var(--cu-accent)">
+      <animateMotion path="M 635 298 H 567" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+    <rect x="571" y="303" width="58" height="16" rx="4" fill="var(--diagram-surface)" stroke="var(--cu-border)" stroke-width="1"/>
+    <text x="600" y="315" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10" font-weight="700" fill="var(--cu-text)" text-anchor="middle">◂ Control</text>
 
     <!-- CPU Internal Registers Strip -->
-    <rect x="360" y="362" width="480" height="34" rx="6" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="1"/>
-    <text x="375" y="384" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Internal CPU Registers:</text>
-    <text x="530" y="384" font-family="ui-monospace,monospace" font-size="11.5" font-weight="600" fill="var(--cpu-accent)">PC | IR | Accumulator | MAR | MDR</text>
+    <rect x="355" y="360" width="490" height="34" rx="6" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="370" y="382" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Internal CPU Registers:</text>
+    <text x="528" y="382" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" font-weight="700" fill="var(--cpu-text)">PC | IR | Accumulator | MAR | MDR</text>
 
     <!-- Outer CPU border brought to front -->
-    <rect x="340" y="145" width="520" height="265" rx="14" fill="none" stroke="var(--cpu-border)" stroke-width="2"/>
+    <rect x="340" y="145" width="520" height="263" rx="14" fill="none" stroke="var(--cpu-border)" stroke-width="2"/>
   </g>
 
-  <!-- Arrow: CPU -> Output Unit -->
-  <path d="M 860 295 H 938" fill="none" stroke="var(--diagram-accent)" stroke-width="3" marker-end="url(#arrow-data)"/>
-  <text x="900" y="285" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">Result</text>
+  <!-- Connector: CPU -> Output Unit -->
+  <path d="M 860 295 H 938" fill="none" stroke="var(--diagram-border)" stroke-width="2.5"/>
+  <path d="M 860 295 H 938" fill="none" stroke="var(--diagram-accent)" stroke-width="2.5" class="flow-stream" marker-end="url(#arrow-data)"/>
+  <circle class="flow-packet" r="3.5" fill="var(--diagram-accent)">
+    <animateMotion path="M 860 295 H 938" dur="1.8s" repeatCount="indefinite"/>
+  </circle>
+  <rect x="874" y="272" width="52" height="20" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" filter="url(#shadow)"/>
+  <text x="900" y="286" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">Result</text>
 
   <!-- OUTPUT UNIT (Right Block) -->
   <g id="block-output">
@@ -315,122 +371,154 @@
     <rect x="940" y="180" width="200" height="230" rx="14" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
   </g>
 
-  <!-- BIDIRECTIONAL ARROWS: CPU <-> MEMORY UNIT -->
-  <!-- ALU <-> Memory (Data path) -->
-  <path d="M 455 410 V 448" fill="none" stroke="var(--diagram-accent)" stroke-width="2.5" marker-end="url(#arrow-data)"/>
-  <path d="M 485 450 V 418" fill="none" stroke="var(--diagram-accent)" stroke-width="2.5" marker-end="url(#arrow-data)"/>
-  <text x="470" y="433" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">Data Bus</text>
+  <!-- ==================== BUS CONNECTIONS: CPU <-> MEMORY UNIT ==================== -->
+  <!-- 1. DATA BUS (Bidirectional path between ALU/Registers and Primary Memory) -->
+  <!-- Downward: Write / Store data from CPU to Memory -->
+  <path d="M 418 408 V 476" fill="none" stroke="var(--diagram-border)" stroke-width="2"/>
+  <path d="M 418 408 V 476" fill="none" stroke="var(--diagram-accent)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-data)"/>
+  <circle class="flow-packet" r="3.5" fill="var(--diagram-accent)">
+    <animateMotion path="M 418 408 V 476" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <text x="410" y="446" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10" font-weight="600" fill="var(--diagram-accent)" text-anchor="end">Write ▾</text>
 
-  <!-- CU <-> Memory (Control & Address path) -->
-  <path d="M 715 410 V 448" fill="none" stroke="var(--cu-accent)" stroke-width="2.5" marker-end="url(#arrow-ctrl)"/>
-  <path d="M 745 450 V 418" fill="none" stroke="var(--cu-accent)" stroke-width="2.5" marker-end="url(#arrow-ctrl)"/>
-  <text x="730" y="433" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10" font-weight="700" fill="var(--cu-accent)" text-anchor="middle">Control / Addr</text>
+  <!-- Upward: Read / Fetch data from Memory into CPU -->
+  <path d="M 512 478 V 410" fill="none" stroke="var(--diagram-border)" stroke-width="2"/>
+  <path d="M 512 478 V 410" fill="none" stroke="var(--diagram-accent)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-data)"/>
+  <circle class="flow-packet" r="3.5" fill="var(--diagram-accent)">
+    <animateMotion path="M 512 478 V 410" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <text x="520" y="446" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10" font-weight="600" fill="var(--diagram-accent)" text-anchor="start">▴ Read</text>
+
+  <!-- Data Bus Center Badge -->
+  <rect x="428" y="431" width="74" height="24" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-accent)" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="465" y="447" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Data Bus</text>
+
+  <!-- 2. CONTROL & ADDRESS BUS (Control signals and memory addresses between CU and Memory) -->
+  <!-- Downward: Memory Address and Read/Write Command pulses from CU to Memory -->
+  <path d="M 670 408 V 476" fill="none" stroke="var(--diagram-border)" stroke-width="2"/>
+  <path d="M 670 408 V 476" fill="none" stroke="var(--cu-accent)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-ctrl)"/>
+  <circle class="flow-packet" r="3.5" fill="var(--cu-accent)">
+    <animateMotion path="M 670 408 V 476" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <text x="662" y="446" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10" font-weight="600" fill="var(--cu-accent)" text-anchor="end">Addr / Cmd ▾</text>
+
+  <!-- Upward: Memory Ready and Acknowledge status signals back to CU -->
+  <path d="M 800 478 V 410" fill="none" stroke="var(--diagram-border)" stroke-width="2"/>
+  <path d="M 800 478 V 410" fill="none" stroke="var(--cu-accent)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-ctrl)"/>
+  <circle class="flow-packet" r="3.5" fill="var(--cu-accent)">
+    <animateMotion path="M 800 478 V 410" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <text x="808" y="446" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10" font-weight="600" fill="var(--cu-accent)" text-anchor="start">▴ Status</text>
+
+  <!-- Control & Address Bus Center Badge -->
+  <rect x="682" y="431" width="106" height="24" rx="5" fill="var(--diagram-surface)" stroke="var(--cu-accent)" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="735" y="447" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Control / Addr</text>
 
   <!-- MEMORY UNIT (Bottom Center Block) -->
   <g id="block-memory">
-    <rect x="340" y="455" width="520" height="110" rx="14" fill="var(--diagram-surface)" filter="url(#shadow)"/>
+    <rect x="340" y="478" width="520" height="110" rx="14" fill="var(--diagram-surface)" filter="url(#shadow)"/>
     <!-- Top banner -->
-    <path d="M 340 469 A 14 14 0 0 1 354 455 H 846 A 14 14 0 0 1 860 469 V 485 H 340 Z" fill="var(--mem-surface)"/>
-    <line x1="340" y1="485" x2="860" y2="485" stroke="var(--mem-border)" stroke-width="1"/>
-    <circle cx="360" cy="470" r="5" fill="var(--mem-accent)"/>
-    <text x="374" y="475" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="700" fill="var(--mem-text)">Memory Unit (Primary &amp; Secondary Memory)</text>
+    <path d="M 340 492 A 14 14 0 0 1 354 478 H 846 A 14 14 0 0 1 860 492 V 508 H 340 Z" fill="var(--mem-surface)"/>
+    <line x1="340" y1="508" x2="860" y2="508" stroke="var(--mem-border)" stroke-width="1"/>
+    <circle cx="360" cy="493" r="5" fill="var(--mem-accent)"/>
+    <text x="374" y="498" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="700" fill="var(--mem-text)">Memory Unit (Primary &amp; Secondary Memory)</text>
 
     <!-- Sub-divisions: Primary and Secondary -->
     <g id="primary-memory-pill">
-      <rect x="360" y="495" width="235" height="58" rx="8" fill="var(--mem-surface)" stroke="var(--mem-border)" stroke-width="1"/>
-      <text x="375" y="515" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">1. Primary Memory (Main)</text>
-      <text x="375" y="532" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text)">• RAM (Volatile, fast read/write)</text>
-      <text x="375" y="546" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text)">• ROM (Non-volatile BIOS/UEFI) &amp; Cache</text>
+      <rect x="360" y="518" width="235" height="58" rx="8" fill="var(--mem-surface)" stroke="var(--mem-border)" stroke-width="1"/>
+      <text x="375" y="536" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">1. Primary Memory (Main)</text>
+      <text x="375" y="552" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text)">• RAM (Volatile, fast read/write)</text>
+      <text x="375" y="566" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text)">• ROM (Non-volatile BIOS/UEFI) &amp; Cache</text>
     </g>
 
     <g id="secondary-memory-pill">
-      <rect x="610" y="495" width="235" height="58" rx="8" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="1"/>
-      <text x="625" y="515" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">2. Secondary Memory (Storage)</text>
-      <text x="625" y="532" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text)">• Solid State Drives (SSD / NVMe)</text>
-      <text x="625" y="546" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text)">• Hard Disk Drives (HDD) &amp; External media</text>
+      <rect x="610" y="518" width="235" height="58" rx="8" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="625" y="536" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">2. Secondary Memory (Storage)</text>
+      <text x="625" y="552" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text)">• Solid State Drives (SSD / NVMe)</text>
+      <text x="625" y="566" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text)">• Hard Disk Drives (HDD) &amp; External media</text>
     </g>
 
     <!-- Outer border brought to front -->
-    <rect x="340" y="455" width="520" height="110" rx="14" fill="none" stroke="var(--mem-border)" stroke-width="1.5"/>
+    <rect x="340" y="478" width="520" height="110" rx="14" fill="none" stroke="var(--mem-border)" stroke-width="1.5"/>
   </g>
 
   <!-- Divider Line -->
-  <line x1="60" y1="585" x2="1140" y2="585" stroke="var(--diagram-border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="60" y1="608" x2="1140" y2="608" stroke="var(--diagram-border)" stroke-width="1" stroke-dasharray="4 4"/>
 
   <!-- ==================== SECTION 2: THE SIX KEY FUNCTIONAL UNITS ==================== -->
-  <text x="60" y="615" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-title)">Functional Breakdown of the 6 Core System Units</text>
+  <text x="60" y="636" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-title)">Functional Breakdown of the 6 Core System Units</text>
 
   <!-- ROW 1 OF SUMMARY CARDS -->
   <!-- Card 1: Input Unit -->
   <g id="card-u1">
-    <rect x="60" y="635" width="345" height="120" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" filter="url(#shadow)"/>
-    <path d="M 60 645 A 10 10 0 0 1 70 635 H 395 A 10 10 0 0 1 405 645 V 665 H 60 Z" fill="var(--input-surface)"/>
-    <circle cx="76" cy="650" r="4" fill="var(--input-accent)"/>
-    <text x="88" y="654" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--input-text)">1. Input Unit</text>
-    <text x="76" y="682" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text)">• Receives data &amp; program instructions from user.</text>
-    <text x="76" y="700" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text)">• Devices: Keyboard, Mouse, Scanner, Microphone.</text>
-    <text x="76" y="718" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="600" fill="var(--input-text)">• Encodes human input into machine-readable binary.</text>
-    <rect x="60" y="635" width="345" height="120" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+    <rect x="60" y="656" width="345" height="120" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" filter="url(#shadow)"/>
+    <path d="M 60 666 A 10 10 0 0 1 70 656 H 395 A 10 10 0 0 1 405 666 V 686 H 60 Z" fill="var(--input-surface)"/>
+    <circle cx="76" cy="671" r="4" fill="var(--input-accent)"/>
+    <text x="88" y="675" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--input-text)">1. Input Unit</text>
+    <text x="76" y="703" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text)">• Receives data &amp; program instructions from user.</text>
+    <text x="76" y="721" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text)">• Devices: Keyboard, Mouse, Scanner, Microphone.</text>
+    <text x="76" y="739" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="600" fill="var(--input-text)">• Encodes human input into machine-readable binary.</text>
+    <rect x="60" y="656" width="345" height="120" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
   </g>
 
   <!-- Card 2: CPU -->
   <g id="card-u2">
-    <rect x="425" y="635" width="345" height="120" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" filter="url(#shadow)"/>
-    <path d="M 425 645 A 10 10 0 0 1 435 635 H 760 A 10 10 0 0 1 770 645 V 665 H 425 Z" fill="var(--cpu-surface)"/>
-    <circle cx="441" cy="650" r="4" fill="var(--cpu-accent)"/>
-    <text x="453" y="654" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--cpu-text)">2. Central Processing Unit (CPU)</text>
-    <text x="441" y="682" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text)">• The "brain" of the computer that controls all operations.</text>
-    <text x="441" y="700" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text)">• Executes program instructions via machine cycles.</text>
-    <text x="441" y="718" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="600" fill="var(--cpu-text)">• Houses the ALU, Control Unit, and Internal Registers.</text>
-    <rect x="425" y="635" width="345" height="120" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+    <rect x="425" y="656" width="345" height="120" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" filter="url(#shadow)"/>
+    <path d="M 425 666 A 10 10 0 0 1 435 656 H 760 A 10 10 0 0 1 770 666 V 686 H 425 Z" fill="var(--cpu-surface)"/>
+    <circle cx="441" cy="671" r="4" fill="var(--cpu-accent)"/>
+    <text x="453" y="675" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--cpu-text)">2. Central Processing Unit (CPU)</text>
+    <text x="441" y="703" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text)">• The "brain" of the computer that controls all operations.</text>
+    <text x="441" y="721" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text)">• Executes program instructions via machine cycles.</text>
+    <text x="441" y="739" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="600" fill="var(--cpu-text)">• Houses the ALU, Control Unit, and Internal Registers.</text>
+    <rect x="425" y="656" width="345" height="120" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
   </g>
 
   <!-- Card 3: ALU -->
   <g id="card-u3">
-    <rect x="790" y="635" width="350" height="120" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" filter="url(#shadow)"/>
-    <path d="M 790 645 A 10 10 0 0 1 800 635 H 1130 A 10 10 0 0 1 1140 645 V 665 H 790 Z" fill="var(--alu-surface)"/>
-    <circle cx="806" cy="650" r="4" fill="var(--alu-accent)"/>
-    <text x="818" y="654" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--alu-text)">3. ALU (Arithmetic Logic Unit)</text>
-    <text x="806" y="682" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text)">• Executes arithmetic math: addition, subtraction, etc.</text>
-    <text x="806" y="700" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text)">• Executes boolean logic: AND, OR, NOT, comparisons.</text>
-    <text x="806" y="718" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="600" fill="var(--alu-text)">• Core computational engine inside the processor.</text>
-    <rect x="790" y="635" width="350" height="120" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+    <rect x="790" y="656" width="350" height="120" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" filter="url(#shadow)"/>
+    <path d="M 790 666 A 10 10 0 0 1 800 656 H 1130 A 10 10 0 0 1 1140 666 V 686 H 790 Z" fill="var(--alu-surface)"/>
+    <circle cx="806" cy="671" r="4" fill="var(--alu-accent)"/>
+    <text x="818" y="675" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--alu-text)">3. ALU (Arithmetic Logic Unit)</text>
+    <text x="806" y="703" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text)">• Executes arithmetic math: addition, subtraction, etc.</text>
+    <text x="806" y="721" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text)">• Executes boolean logic: AND, OR, NOT, comparisons.</text>
+    <text x="806" y="739" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="600" fill="var(--alu-text)">• Core computational engine inside the processor.</text>
+    <rect x="790" y="656" width="350" height="120" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
   </g>
 
   <!-- ROW 2 OF SUMMARY CARDS -->
   <!-- Card 4: Control Unit -->
   <g id="card-u4">
-    <rect x="60" y="770" width="345" height="120" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" filter="url(#shadow)"/>
-    <path d="M 60 780 A 10 10 0 0 1 70 770 H 395 A 10 10 0 0 1 405 780 V 800 H 60 Z" fill="var(--cu-surface)"/>
-    <circle cx="76" cy="785" r="4" fill="var(--cu-accent)"/>
-    <text x="88" y="789" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--cu-text)">4. Control Unit (CU)</text>
-    <text x="76" y="817" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text)">• Fetches, decodes, and sequences instructions.</text>
-    <text x="76" y="835" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text)">• Directs and synchronizes all computer sub-units.</text>
-    <text x="76" y="853" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="600" fill="var(--cu-text)">• Issues timing &amp; control pulses to ALU, Memory &amp; I/O.</text>
-    <rect x="60" y="770" width="345" height="120" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+    <rect x="60" y="792" width="345" height="120" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" filter="url(#shadow)"/>
+    <path d="M 60 802 A 10 10 0 0 1 70 792 H 395 A 10 10 0 0 1 405 802 V 822 H 60 Z" fill="var(--cu-surface)"/>
+    <circle cx="76" cy="807" r="4" fill="var(--cu-accent)"/>
+    <text x="88" y="811" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--cu-text)">4. Control Unit (CU)</text>
+    <text x="76" y="839" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text)">• Fetches, decodes, and sequences instructions.</text>
+    <text x="76" y="857" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text)">• Directs and synchronizes all computer sub-units.</text>
+    <text x="76" y="875" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="600" fill="var(--cu-text)">• Issues timing &amp; control pulses to ALU, Memory &amp; I/O.</text>
+    <rect x="60" y="792" width="345" height="120" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
   </g>
 
   <!-- Card 5: Memory Unit -->
   <g id="card-u5">
-    <rect x="425" y="770" width="345" height="120" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" filter="url(#shadow)"/>
-    <path d="M 425 780 A 10 10 0 0 1 435 770 H 760 A 10 10 0 0 1 770 780 V 800 H 425 Z" fill="var(--mem-surface)"/>
-    <circle cx="441" cy="785" r="4" fill="var(--mem-accent)"/>
-    <text x="453" y="789" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--mem-text)">5. Memory Unit</text>
-    <text x="441" y="817" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text)">• Stores program code, active data, and computation results.</text>
-    <text x="441" y="835" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text)">• Primary (RAM/ROM) + Secondary (SSD/HDD) hierarchy.</text>
-    <text x="441" y="853" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="600" fill="var(--mem-text)">• Feeds data to CPU and retains persistent records.</text>
-    <rect x="425" y="770" width="345" height="120" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+    <rect x="425" y="792" width="345" height="120" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" filter="url(#shadow)"/>
+    <path d="M 425 802 A 10 10 0 0 1 435 792 H 760 A 10 10 0 0 1 770 802 V 822 H 425 Z" fill="var(--mem-surface)"/>
+    <circle cx="441" cy="807" r="4" fill="var(--mem-accent)"/>
+    <text x="453" y="811" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--mem-text)">5. Memory Unit</text>
+    <text x="441" y="839" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text)">• Stores program code, active data, and computation results.</text>
+    <text x="441" y="857" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text)">• Primary (RAM/ROM) + Secondary (SSD/HDD) hierarchy.</text>
+    <text x="441" y="875" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="600" fill="var(--mem-text)">• Feeds data to CPU and retains persistent records.</text>
+    <rect x="425" y="792" width="345" height="120" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
   </g>
 
   <!-- Card 6: Output Unit -->
   <g id="card-u6">
-    <rect x="790" y="770" width="350" height="120" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" filter="url(#shadow)"/>
-    <path d="M 790 780 A 10 10 0 0 1 800 770 H 1130 A 10 10 0 0 1 1140 780 V 800 H 790 Z" fill="var(--output-surface)"/>
-    <circle cx="806" cy="785" r="4" fill="var(--output-accent)"/>
-    <text x="818" y="789" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--output-text)">6. Output Unit</text>
-    <text x="806" y="817" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text)">• Delivers processed information to the human user.</text>
-    <text x="806" y="835" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text)">• Devices: Display monitor, Printer, Speakers, Projector.</text>
-    <text x="806" y="853" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="600" fill="var(--output-text)">• Decodes internal binary states into human-readable media.</text>
-    <rect x="790" y="770" width="350" height="120" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+    <rect x="790" y="792" width="350" height="120" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" filter="url(#shadow)"/>
+    <path d="M 790 802 A 10 10 0 0 1 800 792 H 1130 A 10 10 0 0 1 1140 802 V 822 H 790 Z" fill="var(--output-surface)"/>
+    <circle cx="806" cy="807" r="4" fill="var(--output-accent)"/>
+    <text x="818" y="811" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--output-text)">6. Output Unit</text>
+    <text x="806" y="839" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text)">• Delivers processed information to the human user.</text>
+    <text x="806" y="857" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text)">• Devices: Display monitor, Printer, Speakers, Projector.</text>
+    <text x="806" y="875" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="600" fill="var(--output-text)">• Decodes internal binary states into human-readable media.</text>
+    <rect x="790" y="792" width="350" height="120" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
   </g>
 </svg>

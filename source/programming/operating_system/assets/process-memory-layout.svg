@@ -1,0 +1,510 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 560" width="1040" height="560" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Process Virtual Memory Layout Architecture</title>
+  <desc id="desc">Animated architectural diagram illustrating the virtual memory segments of an operating system process: Stack growing downward from high memory (0xFFFFFFFF), dynamic Heap growing upward, Data and BSS segments, and Text (code) at low memory (0x00000000), along with CPU registers (SP, PC, BP) and collision boundary prevention.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+
+        /* Stack Segment (High Memory) */
+        --stack-surface: #EFF6FF;
+        --stack-border: #BFDBFE;
+        --stack-accent: #2563EB;
+        --stack-text: #1D4ED8;
+
+        /* Heap Segment */
+        --heap-surface: #ECFDF5;
+        --heap-border: #A7F3D0;
+        --heap-accent: #059669;
+        --heap-text: #047857;
+
+        /* Data and BSS Segment */
+        --data-surface: #FFFBEB;
+        --data-border: #FDE68A;
+        --data-accent: #D97706;
+        --data-text: #B45309;
+
+        /* Text (Code) Segment (Low Memory) */
+        --text-surface: #F5F3FF;
+        --text-border: #DDD6FE;
+        --text-accent: #7C3AED;
+        --text-text: #6D28D9;
+
+        /* Memory Address Scale */
+        --addr-surface: #F1F5F9;
+        --addr-border: #CBD5E1;
+        --addr-text: #334155;
+
+        /* Safety / Collision Boundary */
+        --alert-surface: #FEF2F2;
+        --alert-border: #FECDD3;
+        --alert-text: #BE123C;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .35;
+
+          /* Stack Segment (High Memory) */
+          --stack-surface: #172554;
+          --stack-border: #1E40AF;
+          --stack-accent: #60A5FA;
+          --stack-text: #BFDBFE;
+
+          /* Heap Segment */
+          --heap-surface: #064E3B;
+          --heap-border: #065F46;
+          --heap-accent: #34D399;
+          --heap-text: #A7F3D0;
+
+          /* Data and BSS Segment */
+          --data-surface: #451A03;
+          --data-border: #78350F;
+          --data-accent: #FBBF24;
+          --data-text: #FDE68A;
+
+          /* Text (Code) Segment (Low Memory) */
+          --text-surface: #2E1065;
+          --text-border: #5B21B6;
+          --text-accent: #A78BFA;
+          --text-text: #DDD6FE;
+
+          /* Memory Address Scale */
+          --addr-surface: #0F172A;
+          --addr-border: #334155;
+          --addr-text: #94A3B8;
+
+          /* Safety / Collision Boundary */
+          --alert-surface: #4C0519;
+          --alert-border: #881337;
+          --alert-text: #FECDD3;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .35;
+
+        /* Stack Segment (High Memory) */
+        --stack-surface: #172554;
+        --stack-border: #1E40AF;
+        --stack-accent: #60A5FA;
+        --stack-text: #BFDBFE;
+
+        /* Heap Segment */
+        --heap-surface: #064E3B;
+        --heap-border: #065F46;
+        --heap-accent: #34D399;
+        --heap-text: #A7F3D0;
+
+        /* Data and BSS Segment */
+        --data-surface: #451A03;
+        --data-border: #78350F;
+        --data-accent: #FBBF24;
+        --data-text: #FDE68A;
+
+        /* Text (Code) Segment (Low Memory) */
+        --text-surface: #2E1065;
+        --text-border: #5B21B6;
+        --text-accent: #A78BFA;
+        --text-text: #DDD6FE;
+
+        /* Memory Address Scale */
+        --addr-surface: #0F172A;
+        --addr-border: #334155;
+        --addr-text: #94A3B8;
+
+        /* Safety / Collision Boundary */
+        --alert-surface: #4C0519;
+        --alert-border: #881337;
+        --alert-text: #FECDD3;
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+
+        /* Stack Segment (High Memory) */
+        --stack-surface: #EFF6FF;
+        --stack-border: #BFDBFE;
+        --stack-accent: #2563EB;
+        --stack-text: #1D4ED8;
+
+        /* Heap Segment */
+        --heap-surface: #ECFDF5;
+        --heap-border: #A7F3D0;
+        --heap-accent: #059669;
+        --heap-text: #047857;
+
+        /* Data and BSS Segment */
+        --data-surface: #FFFBEB;
+        --data-border: #FDE68A;
+        --data-accent: #D97706;
+        --data-text: #B45309;
+
+        /* Text (Code) Segment (Low Memory) */
+        --text-surface: #F5F3FF;
+        --text-border: #DDD6FE;
+        --text-accent: #7C3AED;
+        --text-text: #6D28D9;
+
+        /* Memory Address Scale */
+        --addr-surface: #F1F5F9;
+        --addr-border: #CBD5E1;
+        --addr-text: #334155;
+
+        /* Safety / Collision Boundary */
+        --alert-surface: #FEF2F2;
+        --alert-border: #FECDD3;
+        --alert-text: #BE123C;
+      }
+
+      /* Animated Growth Streams */
+      .flow-stream-down {
+        stroke-dasharray: 5 5;
+        animation: flowDashDown 1.8s linear infinite;
+      }
+      .flow-stream-up {
+        stroke-dasharray: 5 5;
+        animation: flowDashUp 1.8s linear infinite;
+      }
+      @keyframes flowDashDown {
+        to {
+          stroke-dashoffset: -20;
+        }
+      }
+      @keyframes flowDashUp {
+        to {
+          stroke-dashoffset: 20;
+        }
+      }
+      .flow-packet {
+        pointer-events: none;
+      }
+
+      /* Accessibility: Reduced Motion */
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream-down,
+        .flow-stream-up {
+          animation: none !important;
+          stroke-dasharray: none !important;
+        }
+        .flow-packet,
+        animate,
+        animateMotion {
+          display: none !important;
+          animation: none !important;
+          dur: 0s !important;
+          repeatCount: 0 !important;
+        }
+      }
+    </style>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="114%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
+    </filter>
+
+    <!-- Arrow Markers -->
+    <marker id="arr-stack" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--stack-accent)" />
+    </marker>
+    <marker id="arr-heap" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--heap-accent)" />
+    </marker>
+    <marker id="arr-data" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--data-accent)" />
+    </marker>
+    <marker id="arr-text" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--text-accent)" />
+    </marker>
+    <marker id="arr-stack-down" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--stack-accent)" />
+    </marker>
+    <marker id="arr-heap-up" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--heap-accent)" />
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1040" height="560" rx="14" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1" />
+
+  <!-- Header Section -->
+  <g id="header-group">
+    <rect x="36" y="18" width="236" height="22" rx="5" fill="var(--stack-surface)" stroke="var(--stack-border)" stroke-width="1" />
+    <text x="154" y="33" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--stack-text)" letter-spacing="0.6" text-anchor="middle">PROCESS EXECUTION ARCHITECTURE</text>
+
+    <text x="36" y="62" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="800" fill="var(--diagram-title)">Process Virtual Memory Layout</text>
+    <text x="36" y="84" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="400" fill="var(--diagram-text-muted)">Structural memory segments and dynamic growth directions within an executing process's virtual address space</text>
+  </g>
+
+  <!-- Left Memory Address Scale -->
+  <g id="address-scale">
+    <!-- High Memory Tag at 0xFFFFFFFF -->
+    <rect x="14" y="105" width="78" height="20" rx="4" fill="var(--addr-surface)" stroke="var(--addr-border)" stroke-width="1" />
+    <text x="53" y="119" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="10.5" font-weight="700" fill="var(--addr-text)" text-anchor="middle">0xFFFFFFFF</text>
+    <text x="53" y="137" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="middle">High Memory</text>
+
+    <!-- Stack Pointer %rsp indicator -->
+    <line x1="72" y1="195" x2="104" y2="195" stroke="var(--stack-accent)" stroke-width="1.5" stroke-dasharray="3 3" />
+    <text x="68" y="198" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="9.5" font-weight="700" fill="var(--stack-accent)" text-anchor="end">%rsp (SP)</text>
+
+    <!-- Program Break (brk) indicator -->
+    <line x1="72" y1="305" x2="104" y2="305" stroke="var(--heap-accent)" stroke-width="1.5" stroke-dasharray="3 3" />
+    <text x="68" y="308" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="9.5" font-weight="700" fill="var(--heap-accent)" text-anchor="end">brk / sbrk</text>
+
+    <!-- Heap Base -->
+    <line x1="78" y1="385" x2="104" y2="385" stroke="var(--diagram-border)" stroke-width="1" />
+    <text x="74" y="388" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="end">Heap Base</text>
+
+    <!-- Data Base -->
+    <line x1="78" y1="430" x2="104" y2="430" stroke="var(--diagram-border)" stroke-width="1" />
+    <text x="74" y="433" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="end">Data Base</text>
+
+    <!-- Text Base -->
+    <line x1="78" y1="475" x2="104" y2="475" stroke="var(--diagram-border)" stroke-width="1" />
+    <text x="74" y="478" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="end">Text Base</text>
+
+    <!-- Low Memory Tag at 0x00000000 -->
+    <rect x="14" y="515" width="78" height="20" rx="4" fill="var(--addr-surface)" stroke="var(--addr-border)" stroke-width="1" />
+    <text x="53" y="529" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="10.5" font-weight="700" fill="var(--addr-text)" text-anchor="middle">0x00000000</text>
+    <text x="53" y="547" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="middle">Low Memory</text>
+  </g>
+
+  <!-- ==================== MEMORY COLUMN (TOWER) ==================== -->
+  <g id="memory-column" filter="url(#shadow)">
+    <!-- Base Container Background -->
+    <rect x="104" y="115" width="380" height="410" rx="8" fill="var(--diagram-surface)" />
+
+    <!-- 1. STACK SEGMENT (y: 115 to 195, height: 80) -->
+    <!-- Header: rounded top corners (rx=8), square bottom corners -->
+    <path d="M 104 123 Q 104 115 112 115 H 476 Q 484 115 484 123 V 143 H 104 Z" fill="var(--stack-surface)" />
+    <line x1="104" y1="143" x2="484" y2="143" stroke="var(--stack-border)" stroke-width="1" />
+    <rect x="104" y="143" width="380" height="52" fill="var(--stack-surface)" opacity="0.3" />
+
+    <!-- Stack Header Content -->
+    <circle cx="122" cy="129" r="6" fill="var(--stack-accent)" />
+    <text x="136" y="133" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--stack-text)">STACK SEGMENT</text>
+    <!-- Growth Tag Pill -->
+    <rect x="360" y="121" width="112" height="17" rx="8.5" fill="var(--diagram-surface)" stroke="var(--stack-border)" stroke-width="1" />
+    <text x="416" y="133" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--stack-accent)" text-anchor="middle">grows downward ↓</text>
+
+    <!-- Stack Body Text -->
+    <text x="122" y="161" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-text)">Function Activation Records · Parameters · Local Variables</text>
+    <text x="122" y="179" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text-muted)">Return addresses · Stack frame base (%rbp) · Top of stack (%rsp)</text>
+
+    <!-- 2. UNALLOCATED VIRTUAL ADDRESS SPACE (y: 195 to 305, height: 110) -->
+    <rect x="104" y="195" width="380" height="110" fill="var(--diagram-surface-subtle)" />
+    <line x1="104" y1="195" x2="484" y2="195" stroke="var(--stack-border)" stroke-width="1" />
+    <line x1="104" y1="305" x2="484" y2="305" stroke="var(--heap-border)" stroke-width="1" />
+
+    <!-- Animated Stack Downward Push Path and Packet -->
+    <!-- Flow Line: x=210, y: 202 to 234 -->
+    <path d="M 210 202 V 234" fill="none" stroke="var(--stack-accent)" stroke-width="2" class="flow-stream-down" marker-end="url(#arr-stack-down)" />
+    <circle class="flow-packet" r="3.5" fill="var(--stack-accent)">
+      <animateMotion path="M 210 202 V 234" dur="1.8s" repeatCount="indefinite" />
+    </circle>
+    <text x="202" y="222" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--stack-accent)" text-anchor="end">push (downward)</text>
+
+    <!-- Animated Heap Upward Expansion Path and Packet -->
+    <!-- Flow Line: x=378, y: 298 to 266 -->
+    <path d="M 378 298 V 266" fill="none" stroke="var(--heap-accent)" stroke-width="2" class="flow-stream-up" marker-end="url(#arr-heap-up)" />
+    <circle class="flow-packet" r="3.5" fill="var(--heap-accent)">
+      <animateMotion path="M 378 298 V 266" dur="1.8s" repeatCount="indefinite" />
+    </circle>
+    <text x="386" y="284" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--heap-accent)" text-anchor="start">malloc (upward)</text>
+
+    <!-- Middle Unallocated Space Callout Pill (Exact vertical center y=250, h=24 -> y=238) -->
+    <rect x="144" y="238" width="300" height="24" rx="12" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.2" filter="url(#shadow)" />
+    <text x="294" y="254" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Unallocated Virtual Address Space</text>
+    <text x="294" y="278" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="600" fill="var(--alert-text)" text-anchor="middle">Stack Overflow collision occurs if segments meet</text>
+
+    <!-- 3. HEAP SEGMENT (y: 305 to 385, height: 80) -->
+    <!-- Header: square top corners, square bottom corners -->
+    <path d="M 104 305 H 484 V 327 H 104 Z" fill="var(--heap-surface)" />
+    <line x1="104" y1="327" x2="484" y2="327" stroke="var(--heap-border)" stroke-width="1" />
+    <rect x="104" y="327" width="380" height="58" fill="var(--heap-surface)" opacity="0.3" />
+
+    <!-- Heap Header Content -->
+    <circle cx="122" cy="316" r="6" fill="var(--heap-accent)" />
+    <text x="136" y="320" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--heap-text)">HEAP SEGMENT</text>
+    <!-- Growth Tag Pill -->
+    <rect x="376" y="309" width="96" height="17" rx="8.5" fill="var(--diagram-surface)" stroke="var(--heap-border)" stroke-width="1" />
+    <text x="424" y="321" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--heap-accent)" text-anchor="middle">grows upward ↑</text>
+
+    <!-- Heap Body Text -->
+    <text x="122" y="347" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-text)">Dynamic Runtime Allocations (malloc, calloc, new, objects)</text>
+    <text x="122" y="365" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text-muted)">Managed via Program Break (brk / sbrk) or mmap() system calls</text>
+
+    <!-- 4. DATA SECTION (y: 385 to 475, height: 90) -->
+    <!-- 4a. BSS Subsegment (y: 385 to 430, height: 45) -->
+    <rect x="104" y="385" width="380" height="45" fill="var(--data-surface)" opacity="0.45" />
+    <line x1="104" y1="385" x2="484" y2="385" stroke="var(--data-border)" stroke-width="1" />
+    <rect x="116" y="393" width="76" height="16" rx="4" fill="var(--diagram-surface)" stroke="var(--data-border)" stroke-width="1" />
+    <text x="154" y="405" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--data-text)" text-anchor="middle">BSS SEGMENT</text>
+    <text x="200" y="405" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="600" fill="var(--diagram-text)">Uninitialized static &amp; global variables</text>
+    <text x="116" y="423" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text-muted)">Zero-initialized by operating system loader at process load time</text>
+
+    <!-- 4b. Initialized Data Subsegment (y: 430 to 475, height: 45) -->
+    <rect x="104" y="430" width="380" height="45" fill="var(--data-surface)" opacity="0.75" />
+    <line x1="104" y1="430" x2="484" y2="430" stroke="var(--data-border)" stroke-width="1" />
+    <rect x="116" y="438" width="86" height="16" rx="4" fill="var(--diagram-surface)" stroke="var(--data-border)" stroke-width="1" />
+    <text x="159" y="450" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--data-text)" text-anchor="middle">INITIALIZED DATA</text>
+    <text x="210" y="450" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="600" fill="var(--diagram-text)">Explicitly initialized global &amp; static variables</text>
+    <text x="116" y="468" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text-muted)">Defined values set at compile time (e.g., static int counter = 100;)</text>
+
+    <!-- 5. TEXT SEGMENT (y: 475 to 525, height: 50) -->
+    <!-- Square top corners, rounded bottom corners (rx=8) -->
+    <path d="M 104 475 H 484 V 517 Q 484 525 476 525 H 112 Q 104 525 104 517 Z" fill="var(--text-surface)" />
+    <line x1="104" y1="475" x2="484" y2="475" stroke="var(--text-border)" stroke-width="1" />
+    <rect x="116" y="483" width="76" height="16" rx="4" fill="var(--diagram-surface)" stroke="var(--text-border)" stroke-width="1" />
+    <text x="154" y="495" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--text-text)" text-anchor="middle">TEXT (CODE)</text>
+    <text x="200" y="495" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--text-text)">Compiled Machine Instructions (Executable)</text>
+    <text x="116" y="514" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text-muted)">Read-Only &amp; Shareable across concurrent processes · Target of Program Counter</text>
+
+    <!-- CRITICAL: Outer Border Overlay Brought to the Front -->
+    <rect x="104" y="115" width="380" height="410" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- ==================== CONNECTORS: COLUMN TO CARDS ==================== -->
+  <!-- Connector 1: Stack to Card 1 (y = 159) -->
+  <line x1="484" y1="159" x2="524" y2="159" stroke="var(--stack-accent)" stroke-width="2" marker-end="url(#arr-stack)" />
+
+  <!-- Connector 2: Heap to Card 2 (y = 263) -->
+  <line x1="484" y1="263" x2="524" y2="263" stroke="var(--heap-accent)" stroke-width="2" marker-end="url(#arr-heap)" />
+
+  <!-- Connector 3: Data to Card 3 (y = 367) -->
+  <line x1="484" y1="367" x2="524" y2="367" stroke="var(--data-accent)" stroke-width="2" marker-end="url(#arr-data)" />
+
+  <!-- Connector 4: Text to Card 4 (y = 471) -->
+  <line x1="484" y1="471" x2="524" y2="471" stroke="var(--text-accent)" stroke-width="2" marker-end="url(#arr-text)" />
+
+  <!-- ==================== RIGHT DETAILED CARDS ==================== -->
+  <g id="detail-cards">
+    <!-- CARD 1: Stack and Call Frames (y: 115 to 203, height: 88) -->
+    <g id="card-stack" filter="url(#shadow)">
+      <!-- 1. Card Background -->
+      <rect x="524" y="115" width="480" height="88" rx="8" fill="var(--diagram-surface)" />
+      <!-- 2. Header: Rounded top corners, square bottom corners -->
+      <path d="M 524 123 Q 524 115 532 115 H 996 Q 1004 115 1004 123 V 143 H 524 Z" fill="var(--stack-surface)" />
+      <!-- 3. Header Separator -->
+      <line x1="524" y1="143" x2="1004" y2="143" stroke="var(--stack-border)" stroke-width="1" />
+      <!-- 4. Inner Content -->
+      <circle cx="542" cy="129" r="9" fill="var(--stack-accent)" />
+      <text x="542" y="133" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+      <text x="559" y="133" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--stack-text)">Stack &amp; Call Frames</text>
+
+      <rect x="856" y="121" width="136" height="17" rx="8.5" fill="var(--diagram-surface)" stroke="var(--stack-border)" stroke-width="1" />
+      <text x="924" y="133" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="9" font-weight="700" fill="var(--stack-accent)" text-anchor="middle">%rsp · %rbp registers</text>
+
+      <text x="542" y="163" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-text)">LIFO structure storing function arguments, local variables, and return addresses.</text>
+      <text x="542" y="181" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="400" fill="var(--diagram-text-muted)">Grows downward toward lower memory; automatically reclaimed upon function return.</text>
+
+      <!-- 5. CRITICAL: Outer Border Overlay Brought to the Front -->
+      <rect x="524" y="115" width="480" height="88" rx="8" fill="none" stroke="var(--stack-border)" stroke-width="1.5" />
+    </g>
+
+    <!-- CARD 2: Dynamic Heap and Runtime Memory (y: 219 to 307, height: 88) -->
+    <g id="card-heap" filter="url(#shadow)">
+      <!-- 1. Card Background -->
+      <rect x="524" y="219" width="480" height="88" rx="8" fill="var(--diagram-surface)" />
+      <!-- 2. Header: Rounded top corners, square bottom corners -->
+      <path d="M 524 227 Q 524 219 532 219 H 996 Q 1004 219 1004 227 V 247 H 524 Z" fill="var(--heap-surface)" />
+      <!-- 3. Header Separator -->
+      <line x1="524" y1="247" x2="1004" y2="247" stroke="var(--heap-border)" stroke-width="1" />
+      <!-- 4. Inner Content -->
+      <circle cx="542" cy="233" r="9" fill="var(--heap-accent)" />
+      <text x="542" y="237" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+      <text x="559" y="237" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--heap-text)">Dynamic Heap &amp; Runtime Memory</text>
+
+      <rect x="856" y="225" width="136" height="17" rx="8.5" fill="var(--diagram-surface)" stroke="var(--heap-border)" stroke-width="1" />
+      <text x="924" y="237" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="9" font-weight="700" fill="var(--heap-accent)" text-anchor="middle">brk / sbrk / mmap()</text>
+
+      <text x="542" y="267" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-text)">Manages dynamic variables requested at runtime via malloc(), calloc(), or new.</text>
+      <text x="542" y="285" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="400" fill="var(--diagram-text-muted)">Grows upward toward higher memory; requires manual free() or garbage collection.</text>
+
+      <!-- 5. CRITICAL: Outer Border Overlay Brought to the Front -->
+      <rect x="524" y="219" width="480" height="88" rx="8" fill="none" stroke="var(--heap-border)" stroke-width="1.5" />
+    </g>
+
+    <!-- CARD 3: Initialized Data and BSS Segments (y: 323 to 411, height: 88) -->
+    <g id="card-data" filter="url(#shadow)">
+      <!-- 1. Card Background -->
+      <rect x="524" y="323" width="480" height="88" rx="8" fill="var(--diagram-surface)" />
+      <!-- 2. Header: Rounded top corners, square bottom corners -->
+      <path d="M 524 331 Q 524 323 532 323 H 996 Q 1004 323 1004 331 V 351 H 524 Z" fill="var(--data-surface)" />
+      <!-- 3. Header Separator -->
+      <line x1="524" y1="351" x2="1004" y2="351" stroke="var(--data-border)" stroke-width="1" />
+      <!-- 4. Inner Content -->
+      <circle cx="542" cy="337" r="9" fill="var(--data-accent)" />
+      <text x="542" y="341" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+      <text x="559" y="341" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--data-text)">Data (Initialized) &amp; BSS (Uninitialized)</text>
+
+      <rect x="856" y="329" width="136" height="17" rx="8.5" fill="var(--diagram-surface)" stroke="var(--data-border)" stroke-width="1" />
+      <text x="924" y="341" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--data-accent)" text-anchor="middle">Global &amp; Static Scope</text>
+
+      <text x="542" y="371" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-text)">Initialized Data stores global and static variables assigned non-zero starting values.</text>
+      <text x="542" y="389" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="400" fill="var(--diagram-text-muted)">BSS reserves memory for uninitialized statics; zero-filled by loader before main().</text>
+
+      <!-- 5. CRITICAL: Outer Border Overlay Brought to the Front -->
+      <rect x="524" y="323" width="480" height="88" rx="8" fill="none" stroke="var(--data-border)" stroke-width="1.5" />
+    </g>
+
+    <!-- CARD 4: Text (Code) and Program Counter (y: 427 to 515, height: 88) -->
+    <g id="card-text" filter="url(#shadow)">
+      <!-- 1. Card Background -->
+      <rect x="524" y="427" width="480" height="88" rx="8" fill="var(--diagram-surface)" />
+      <!-- 2. Header: Rounded top corners, square bottom corners -->
+      <path d="M 524 435 Q 524 427 532 427 H 996 Q 1004 427 1004 435 V 455 H 524 Z" fill="var(--text-surface)" />
+      <!-- 3. Header Separator -->
+      <line x1="524" y1="455" x2="1004" y2="455" stroke="var(--text-border)" stroke-width="1" />
+      <!-- 4. Inner Content -->
+      <circle cx="542" cy="441" r="9" fill="var(--text-accent)" />
+      <text x="542" y="445" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+      <text x="559" y="445" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--text-text)">Text (Code) &amp; Program Counter</text>
+
+      <rect x="856" y="433" width="136" height="17" rx="8.5" fill="var(--diagram-surface)" stroke="var(--text-border)" stroke-width="1" />
+      <text x="924" y="445" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="9" font-weight="700" fill="var(--text-accent)" text-anchor="middle">%rip · %eip (PC)</text>
+
+      <text x="542" y="475" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-text)">Contains raw compiled machine instructions; marked Read-Only to prevent mutation.</text>
+      <text x="542" y="493" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="400" fill="var(--diagram-text-muted)">Program Counter (PC) register continuously tracks the next instruction to fetch.</text>
+
+      <!-- 5. CRITICAL: Outer Border Overlay Brought to the Front -->
+      <rect x="524" y="427" width="480" height="88" rx="8" fill="none" stroke="var(--text-border)" stroke-width="1.5" />
+    </g>
+  </g>
+</svg>
