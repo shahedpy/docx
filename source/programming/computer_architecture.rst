@@ -265,14 +265,13 @@ Every instruction executed by software (from a simple variable assignment to a
 complex machine learning inference) undergoes a repeating four-phase hardware
 sequence known as the **Instruction Cycle**:
 
-.. code-block:: text
+.. figure:: assets/instruction-cycle-execution-flow.svg
+   :alt: Machine Instruction Execution Cycle Diagram illustrating the four hardware phases: Fetch (PC to MAR to IR), Decode (Control Unit), Execute (ALU), and Store (Writeback to registers and RAM), with a continuous execution feedback loop.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
 
-   +---------+        +----------+        +-----------+        +-------------+
-   |  FETCH  |  --->  |  DECODE  |  --->  |  EXECUTE  |  --->  |    STORE    |
-   | (Mem->IR)        |   (CU)   |        |   (ALU)   |        | (Writeback) |
-   +---------+        +----------+        +-----------+        +-------------+
-        ^                                                             |
-        +-------------------------------------------------------------+
+   The hardware instruction execution cycle: the CPU fetches instructions from memory, decodes operation codes, executes arithmetic/logic operations in the ALU, and writes state back to registers and RAM in a continuous loop.
 
 1. **Fetch**:
 

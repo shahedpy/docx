@@ -1,0 +1,436 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 440" width="1040" height="440" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Machine Instruction Execution Cycle</title>
+  <desc id="desc">Animated microarchitectural flow diagram illustrating the four phases of the CPU instruction cycle: Fetch from memory into the instruction register, Decode by the Control Unit, Execute via the Arithmetic Logic Unit, and Store result writeback, connected via a continuous repeating loop.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+
+        /* Phase 1: Fetch */
+        --fetch-surface: #EFF6FF;
+        --fetch-border: #BFDBFE;
+        --fetch-accent: #2563EB;
+        --fetch-text: #1D4ED8;
+
+        /* Phase 2: Decode */
+        --decode-surface: #F5F3FF;
+        --decode-border: #DDD6FE;
+        --decode-accent: #7C3AED;
+        --decode-text: #6D28D9;
+
+        /* Phase 3: Execute */
+        --execute-surface: #FFF1F2;
+        --execute-border: #FECDD3;
+        --execute-accent: #E11D48;
+        --execute-text: #BE123C;
+
+        /* Phase 4: Store */
+        --store-surface: #ECFDF5;
+        --store-border: #A7F3D0;
+        --store-accent: #059669;
+        --store-text: #047857;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .35;
+
+          /* Phase 1: Fetch */
+          --fetch-surface: #172554;
+          --fetch-border: #1E40AF;
+          --fetch-accent: #60A5FA;
+          --fetch-text: #BFDBFE;
+
+          /* Phase 2: Decode */
+          --decode-surface: #2E1065;
+          --decode-border: #5B21B6;
+          --decode-accent: #A78BFA;
+          --decode-text: #DDD6FE;
+
+          /* Phase 3: Execute */
+          --execute-surface: #4C0519;
+          --execute-border: #881337;
+          --execute-accent: #FB7185;
+          --execute-text: #FECDD3;
+
+          /* Phase 4: Store */
+          --store-surface: #064E3B;
+          --store-border: #065F46;
+          --store-accent: #34D399;
+          --store-text: #A7F3D0;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .35;
+
+        /* Phase 1: Fetch */
+        --fetch-surface: #172554;
+        --fetch-border: #1E40AF;
+        --fetch-accent: #60A5FA;
+        --fetch-text: #BFDBFE;
+
+        /* Phase 2: Decode */
+        --decode-surface: #2E1065;
+        --decode-border: #5B21B6;
+        --decode-accent: #A78BFA;
+        --decode-text: #DDD6FE;
+
+        /* Phase 3: Execute */
+        --execute-surface: #4C0519;
+        --execute-border: #881337;
+        --execute-accent: #FB7185;
+        --execute-text: #FECDD3;
+
+        /* Phase 4: Store */
+        --store-surface: #064E3B;
+        --store-border: #065F46;
+        --store-accent: #34D399;
+        --store-text: #A7F3D0;
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+
+        /* Phase 1: Fetch */
+        --fetch-surface: #EFF6FF;
+        --fetch-border: #BFDBFE;
+        --fetch-accent: #2563EB;
+        --fetch-text: #1D4ED8;
+
+        /* Phase 2: Decode */
+        --decode-surface: #F5F3FF;
+        --decode-border: #DDD6FE;
+        --decode-accent: #7C3AED;
+        --decode-text: #6D28D9;
+
+        /* Phase 3: Execute */
+        --execute-surface: #FFF1F2;
+        --execute-border: #FECDD3;
+        --execute-accent: #E11D48;
+        --execute-text: #BE123C;
+
+        /* Phase 4: Store */
+        --store-surface: #ECFDF5;
+        --store-border: #A7F3D0;
+        --store-accent: #059669;
+        --store-text: #047857;
+      }
+
+      .flow-stream {
+        stroke-dasharray: 6 6;
+        animation: flowDash 1.8s linear infinite;
+      }
+      @keyframes flowDash {
+        to {
+          stroke-dashoffset: -24;
+        }
+      }
+      .flow-packet {
+        pointer-events: none;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream {
+          animation: none !important;
+          stroke-dasharray: none !important;
+        }
+        .flow-packet,
+        animate,
+        animateMotion {
+          display: none !important;
+          animation: none !important;
+          dur: 0s !important;
+          repeatCount: 0 !important;
+        }
+      }
+    </style>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="114%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
+    </filter>
+    <!-- Arrow Markers -->
+    <marker id="arr-decode" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--decode-accent)" />
+    </marker>
+    <marker id="arr-execute" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--execute-accent)" />
+    </marker>
+    <marker id="arr-store" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--store-accent)" />
+    </marker>
+    <marker id="arr-fetch-up" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--fetch-accent)" />
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1040" height="440" rx="14" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1" />
+
+  <!-- Header Section -->
+  <g id="header-group">
+    <rect x="44" y="20" width="202" height="22" rx="5" fill="var(--fetch-surface)" stroke="var(--fetch-border)" stroke-width="1" />
+    <text x="145" y="35" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--fetch-text)" letter-spacing="0.6" text-anchor="middle">CPU EXECUTION ARCHITECTURE</text>
+
+    <text x="44" y="66" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="800" fill="var(--diagram-title)">The Machine Instruction Execution Cycle</text>
+    <text x="44" y="88" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="400" fill="var(--diagram-text-muted)">The repeating four-phase hardware sequence executed by the CPU for every software instruction.</text>
+  </g>
+
+  <!-- Cycle Return Loop Highway (Rendered behind cards and badge) -->
+  <!-- Track from Store bottom (895, 344) looping to Fetch bottom (145, 344) -->
+  <path d="M 895 344 V 380 Q 895 392 883 392 H 157 Q 145 392 145 380 V 344" fill="none" stroke="var(--diagram-border)" stroke-width="2" stroke-linecap="butt" />
+  <path d="M 895 344 V 380 Q 895 392 883 392 H 157 Q 145 392 145 380 V 344" fill="none" stroke="var(--fetch-accent)" stroke-width="2" stroke-linecap="butt" class="flow-stream" marker-end="url(#arr-fetch-up)" />
+
+  <!-- Return Flow Moving Packet Dots -->
+  <circle class="flow-packet" r="4" fill="var(--fetch-accent)">
+    <animateMotion path="M 895 344 V 380 Q 895 392 883 392 H 157 Q 145 392 145 380 V 344" dur="3.6s" begin="1.35s" repeatCount="indefinite" />
+  </circle>
+  <circle class="flow-packet" r="4" fill="var(--fetch-accent)">
+    <animateMotion path="M 895 344 V 380 Q 895 392 883 392 H 157 Q 145 392 145 380 V 344" dur="3.6s" begin="3.15s" repeatCount="indefinite" />
+  </circle>
+
+  <!-- Return Loop Centered Callout Badge (Bisections: box_y = 392 - 14 = 378, box_height = 28) -->
+  <rect x="295" y="378" width="450" height="28" rx="14" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" filter="url(#shadow)" />
+  <g transform="translate(312, 385)">
+    <!-- Small refresh/cycle icon -->
+    <path d="M 7 1 A 6 6 0 1 1 1 7 M 7 1 V 4 M 7 1 H 4" fill="none" stroke="var(--fetch-accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <text x="530" y="396" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="var(--diagram-title)">
+    Continuous Hardware Cycle: <tspan font-weight="500" fill="var(--diagram-text-muted)">PC advances · Fetch next instruction</tspan>
+  </text>
+
+  <!-- Horizontal Forward Connectors & Moving Packets (between card headers at y=129) -->
+  <!-- 1. Fetch -> Decode (x: 246 to 294) -->
+  <path d="M 246 129 H 294" fill="none" stroke="var(--diagram-border)" stroke-width="2" stroke-linecap="butt" />
+  <path d="M 246 129 H 294" fill="none" stroke="var(--decode-accent)" stroke-width="2" stroke-linecap="butt" class="flow-stream" marker-end="url(#arr-decode)" />
+  <circle class="flow-packet" r="4" fill="var(--decode-accent)">
+    <animateMotion path="M 246 129 H 294" dur="1.8s" begin="0.0s" repeatCount="indefinite" />
+  </circle>
+
+  <!-- 2. Decode -> Execute (x: 496 to 544) -->
+  <path d="M 496 129 H 544" fill="none" stroke="var(--diagram-border)" stroke-width="2" stroke-linecap="butt" />
+  <path d="M 496 129 H 544" fill="none" stroke="var(--execute-accent)" stroke-width="2" stroke-linecap="butt" class="flow-stream" marker-end="url(#arr-execute)" />
+  <circle class="flow-packet" r="4" fill="var(--execute-accent)">
+    <animateMotion path="M 496 129 H 544" dur="1.8s" begin="0.45s" repeatCount="indefinite" />
+  </circle>
+
+  <!-- 3. Execute -> Store (x: 746 to 794) -->
+  <path d="M 746 129 H 794" fill="none" stroke="var(--diagram-border)" stroke-width="2" stroke-linecap="butt" />
+  <path d="M 746 129 H 794" fill="none" stroke="var(--store-accent)" stroke-width="2" stroke-linecap="butt" class="flow-stream" marker-end="url(#arr-store)" />
+  <circle class="flow-packet" r="4" fill="var(--store-accent)">
+    <animateMotion path="M 746 129 H 794" dur="1.8s" begin="0.9s" repeatCount="indefinite" />
+  </circle>
+
+  <!-- Phase 1 Card: FETCH -->
+  <g id="card-fetch" transform="translate(44, 108)">
+    <!-- 1. Background fill with drop shadow -->
+    <rect width="202" height="236" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)" />
+
+    <!-- 2. Header background fill (rounded top, square bottom) -->
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 192 A 10 10 0 0 1 202 10 V 42 H 0 Z" fill="var(--fetch-surface)" />
+
+    <!-- 3. Header separator line -->
+    <line x1="0" y1="42" x2="202" y2="42" stroke="var(--fetch-border)" stroke-width="1" />
+
+    <!-- 4. Inner content -->
+    <circle cx="21" cy="21" r="10" fill="var(--fetch-accent)" />
+    <text x="21" y="25" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+    <text x="38" y="19" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--fetch-text)">FETCH</text>
+    <text x="38" y="33" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="500" fill="var(--fetch-text)">Mem → IR (Bus Interface)</text>
+
+    <!-- Target Hardware Block -->
+    <rect x="12" y="52" width="178" height="36" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+    <text x="20" y="66" font-family="'SF Mono',Menlo,Monaco,Consolas,monospace" font-size="9.5" font-weight="700" fill="var(--fetch-accent)">PC · MAR · MDR · IR</text>
+    <text x="20" y="80" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="500" fill="var(--diagram-text-muted)">Memory Address &amp; Data Bus</text>
+
+    <!-- Step Micro-operations -->
+    <circle cx="18" cy="103" r="2.5" fill="var(--fetch-accent)" />
+    <text x="26" y="106" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="500" fill="var(--diagram-text)">PC holds next instruction addr</text>
+
+    <circle cx="18" cy="125" r="2.5" fill="var(--fetch-accent)" />
+    <text x="26" y="128" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="500" fill="var(--diagram-text)">Address sent to MAR via bus</text>
+
+    <circle cx="18" cy="147" r="2.5" fill="var(--fetch-accent)" />
+    <text x="26" y="150" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="500" fill="var(--diagram-text)">Opcode read from RAM into IR</text>
+
+    <circle cx="18" cy="169" r="2.5" fill="var(--fetch-accent)" />
+    <text x="26" y="172" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="500" fill="var(--diagram-text)">PC increments: PC ← PC + 4</text>
+
+    <!-- Outcome Badge -->
+    <rect x="12" y="188" width="178" height="36" rx="6" fill="var(--fetch-surface)" stroke="var(--fetch-border)" stroke-width="1" />
+    <text x="20" y="202" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--fetch-text)">Outcome: Opcode in IR</text>
+    <text x="20" y="216" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="500" fill="var(--fetch-text)">Ready for hardware decode</text>
+
+    <!-- 5. CRITICAL: Outer card border brought to the front as topmost stroke overlay -->
+    <rect width="202" height="236" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- Phase 2 Card: DECODE -->
+  <g id="card-decode" transform="translate(294, 108)">
+    <!-- 1. Background fill with drop shadow -->
+    <rect width="202" height="236" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)" />
+
+    <!-- 2. Header background fill -->
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 192 A 10 10 0 0 1 202 10 V 42 H 0 Z" fill="var(--decode-surface)" />
+
+    <!-- 3. Header separator line -->
+    <line x1="0" y1="42" x2="202" y2="42" stroke="var(--decode-border)" stroke-width="1" />
+
+    <!-- 4. Inner content -->
+    <circle cx="21" cy="21" r="10" fill="var(--decode-accent)" />
+    <text x="21" y="25" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+    <text x="38" y="19" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--decode-text)">DECODE</text>
+    <text x="38" y="33" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="500" fill="var(--decode-text)">Control Unit (CU Logic)</text>
+
+    <!-- Target Hardware Block -->
+    <rect x="12" y="52" width="178" height="36" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+    <text x="20" y="66" font-family="'SF Mono',Menlo,Monaco,Consolas,monospace" font-size="9.5" font-weight="700" fill="var(--decode-accent)">IR · CU · Register File</text>
+    <text x="20" y="80" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="500" fill="var(--diagram-text-muted)">Opcode &amp; Control Decoders</text>
+
+    <!-- Step Micro-operations -->
+    <circle cx="18" cy="103" r="2.5" fill="var(--decode-accent)" />
+    <text x="26" y="106" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="500" fill="var(--diagram-text)">CU inspects binary opcode in IR</text>
+
+    <circle cx="18" cy="125" r="2.5" fill="var(--decode-accent)" />
+    <text x="26" y="128" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="500" fill="var(--diagram-text)">Determines arithmetic/branch op</text>
+
+    <circle cx="18" cy="147" r="2.5" fill="var(--decode-accent)" />
+    <text x="26" y="150" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="500" fill="var(--diagram-text)">Identifies source &amp; dest operands</text>
+
+    <circle cx="18" cy="169" r="2.5" fill="var(--decode-accent)" />
+    <text x="26" y="172" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="500" fill="var(--diagram-text)">Asserts control bus pulses</text>
+
+    <!-- Outcome Badge -->
+    <rect x="12" y="188" width="178" height="36" rx="6" fill="var(--decode-surface)" stroke="var(--decode-border)" stroke-width="1" />
+    <text x="20" y="202" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--decode-text)">Outcome: Control Lines Set</text>
+    <text x="20" y="216" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="500" fill="var(--decode-text)">Operands routed to ALU inputs</text>
+
+    <!-- 5. CRITICAL: Outer card border brought to the front -->
+    <rect width="202" height="236" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- Phase 3 Card: EXECUTE -->
+  <g id="card-execute" transform="translate(544, 108)">
+    <!-- 1. Background fill with drop shadow -->
+    <rect width="202" height="236" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)" />
+
+    <!-- 2. Header background fill -->
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 192 A 10 10 0 0 1 202 10 V 42 H 0 Z" fill="var(--execute-surface)" />
+
+    <!-- 3. Header separator line -->
+    <line x1="0" y1="42" x2="202" y2="42" stroke="var(--execute-border)" stroke-width="1" />
+
+    <!-- 4. Inner content -->
+    <circle cx="21" cy="21" r="10" fill="var(--execute-accent)" />
+    <text x="21" y="25" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+    <text x="38" y="19" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--execute-text)">EXECUTE</text>
+    <text x="38" y="33" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="500" fill="var(--execute-text)">ALU &amp; Logic Circuits</text>
+
+    <!-- Target Hardware Block -->
+    <rect x="12" y="52" width="178" height="36" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+    <text x="20" y="66" font-family="'SF Mono',Menlo,Monaco,Consolas,monospace" font-size="9.5" font-weight="700" fill="var(--execute-accent)">ALU · Flags (NZCV) · Shifter</text>
+    <text x="20" y="80" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="500" fill="var(--diagram-text-muted)">High-Speed Compute Circuit</text>
+
+    <!-- Step Micro-operations -->
+    <circle cx="18" cy="103" r="2.5" fill="var(--execute-accent)" />
+    <text x="26" y="106" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="500" fill="var(--diagram-text)">Performs arithmetic/logical math</text>
+
+    <circle cx="18" cy="125" r="2.5" fill="var(--execute-accent)" />
+    <text x="26" y="128" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="500" fill="var(--diagram-text)">Evaluates branch condition</text>
+
+    <circle cx="18" cy="147" r="2.5" fill="var(--execute-accent)" />
+    <text x="26" y="150" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="500" fill="var(--diagram-text)">Calculates effective RAM offset</text>
+
+    <circle cx="18" cy="169" r="2.5" fill="var(--execute-accent)" />
+    <text x="26" y="172" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="500" fill="var(--diagram-text)">Updates condition flags (NZCV)</text>
+
+    <!-- Outcome Badge -->
+    <rect x="12" y="188" width="178" height="36" rx="6" fill="var(--execute-surface)" stroke="var(--execute-border)" stroke-width="1" />
+    <text x="20" y="202" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--execute-text)">Outcome: Computation Done</text>
+    <text x="20" y="216" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="500" fill="var(--execute-text)">Intermediate result in latch</text>
+
+    <!-- 5. CRITICAL: Outer card border brought to the front -->
+    <rect width="202" height="236" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- Phase 4 Card: STORE -->
+  <g id="card-store" transform="translate(794, 108)">
+    <!-- 1. Background fill with drop shadow -->
+    <rect width="202" height="236" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)" />
+
+    <!-- 2. Header background fill -->
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 192 A 10 10 0 0 1 202 10 V 42 H 0 Z" fill="var(--store-surface)" />
+
+    <!-- 3. Header separator line -->
+    <line x1="0" y1="42" x2="202" y2="42" stroke="var(--store-border)" stroke-width="1" />
+
+    <!-- 4. Inner content -->
+    <circle cx="21" cy="21" r="10" fill="var(--store-accent)" />
+    <text x="21" y="25" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+    <text x="38" y="19" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--store-text)">STORE</text>
+    <text x="38" y="33" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="500" fill="var(--store-text)">Writeback &amp; Commit</text>
+
+    <!-- Target Hardware Block -->
+    <rect x="12" y="52" width="178" height="36" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+    <text x="20" y="66" font-family="'SF Mono',Menlo,Monaco,Consolas,monospace" font-size="9.5" font-weight="700" fill="var(--store-accent)">ACC · Reg File · MDR · RAM</text>
+    <text x="20" y="80" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="500" fill="var(--diagram-text-muted)">Architectural State Commit</text>
+
+    <!-- Step Micro-operations -->
+    <circle cx="18" cy="103" r="2.5" fill="var(--store-accent)" />
+    <text x="26" y="106" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="500" fill="var(--diagram-text)">Writes result to dest register</text>
+
+    <circle cx="18" cy="125" r="2.5" fill="var(--store-accent)" />
+    <text x="26" y="128" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="500" fill="var(--diagram-text)">Stores to RAM if memory write</text>
+
+    <circle cx="18" cy="147" r="2.5" fill="var(--store-accent)" />
+    <text x="26" y="150" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="500" fill="var(--diagram-text)">Architectural state committed</text>
+
+    <circle cx="18" cy="169" r="2.5" fill="var(--store-accent)" />
+    <text x="26" y="172" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="500" fill="var(--diagram-text)">CPU readies for next opcode</text>
+
+    <!-- Outcome Badge -->
+    <rect x="12" y="188" width="178" height="36" rx="6" fill="var(--store-surface)" stroke="var(--store-border)" stroke-width="1" />
+    <text x="20" y="202" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--store-text)">Outcome: State Committed</text>
+    <text x="20" y="216" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="500" fill="var(--store-text)">Cycle complete; loop restarts</text>
+
+    <!-- 5. CRITICAL: Outer card border brought to the front -->
+    <rect width="202" height="236" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+</svg>
