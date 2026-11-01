@@ -1,0 +1,367 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Software Test Levels</title>
+  <desc id="desc">A testing pyramid showing four levels of software testing from bottom to top: Unit and Component Testing (widest base, fastest, cheapest), Integration Testing, System Testing, and Acceptance Testing (narrowest top, slowest, most expensive). Scope increases upward; speed and ease of fixing defects decrease upward.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #EFF8FF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EFF8FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #0F6CBD;
+        --diagram-accent-surface: #EFF8FF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+        --level-unit: #0F6CBD;
+        --level-integ: #059669;
+        --level-system: #B45309;
+        --level-accept: #7C3AED;
+        --level-unit-light: rgba(15,108,189,0.12);
+        --level-integ-light: rgba(5,150,105,0.12);
+        --level-system-light: rgba(180,83,9,0.12);
+        --level-accept-light: rgba(124,58,237,0.12);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-bg-start: #152232;
+          --diagram-bg-end: #172b42;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #1e3752;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-accent: #60A5FA;
+          --diagram-accent-surface: #1e3752;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .25;
+          --diagram-arrow-muted: #94A3B8;
+          --level-unit: #60A5FA;
+          --level-integ: #34D399;
+          --level-system: #FCD34D;
+          --level-accept: #A78BFA;
+          --level-unit-light: rgba(96,165,250,0.15);
+          --level-integ-light: rgba(52,211,153,0.15);
+          --level-system-light: rgba(252,211,77,0.15);
+          --level-accept-light: rgba(167,139,250,0.15);
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-bg-start: #152232;
+        --diagram-bg-end: #172b42;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #1e3752;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-accent: #60A5FA;
+        --diagram-accent-surface: #1e3752;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .25;
+        --diagram-arrow-muted: #94A3B8;
+        --level-unit: #60A5FA;
+        --level-integ: #34D399;
+        --level-system: #FCD34D;
+        --level-accept: #A78BFA;
+        --level-unit-light: rgba(96,165,250,0.15);
+        --level-integ-light: rgba(52,211,153,0.15);
+        --level-system-light: rgba(252,211,77,0.15);
+        --level-accept-light: rgba(167,139,250,0.15);
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #EFF8FF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EFF8FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #0F6CBD;
+        --diagram-accent-surface: #EFF8FF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+        --level-unit: #0F6CBD;
+        --level-integ: #059669;
+        --level-system: #B45309;
+        --level-accept: #7C3AED;
+        --level-unit-light: rgba(15,108,189,0.12);
+        --level-integ-light: rgba(5,150,105,0.12);
+        --level-system-light: rgba(180,83,9,0.12);
+        --level-accept-light: rgba(124,58,237,0.12);
+      }
+      .dot-rise {
+        animation: riseUp 3.6s ease-in-out infinite;
+        opacity: 0;
+      }
+      .dot-rise-2 {
+        animation: riseUp 3.6s ease-in-out 1.2s infinite;
+        opacity: 0;
+      }
+      .dot-rise-3 {
+        animation: riseUp 3.6s ease-in-out 2.4s infinite;
+        opacity: 0;
+      }
+      @keyframes riseUp {
+        0%   { opacity: 0; }
+        5%   { opacity: 0.9; }
+        90%  { opacity: 0.9; }
+        100% { opacity: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .dot-rise, .dot-rise-2, .dot-rise-3 {
+          animation: none !important;
+        }
+        animate,
+        animateMotion {
+          dur: 0s !important;
+          repeatCount: 0 !important;
+        }
+      }
+    </style>
+    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3"
+        flood-color="var(--diagram-shadow-color, #0F172A)"
+        flood-opacity="var(--diagram-shadow-opacity, .04)"/>
+    </filter>
+    <!-- Upward motion path for dots through pyramid center -->
+    <path id="rise-path" d="M480 435 L480 155" />
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="560" rx="20"
+    fill="var(--diagram-bg, #F8FAFC)"
+    stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+
+  <!-- ── Title area ─────────────────────────────── -->
+  <text x="480" y="34"
+    font-family="Inter,Arial,ui-sans-serif,sans-serif"
+    font-size="11" font-weight="700" letter-spacing="0.08em"
+    fill="var(--diagram-accent, #0F6CBD)" text-anchor="middle">
+    SOFTWARE TESTING / TEST LEVELS
+  </text>
+  <text x="480" y="64"
+    font-family="Inter,Arial,ui-sans-serif,sans-serif"
+    font-size="26" font-weight="700"
+    fill="var(--diagram-title, #0F172A)" text-anchor="middle">
+    Software Test Levels
+  </text>
+  <text x="480" y="88"
+    font-family="Inter,Arial,ui-sans-serif,sans-serif"
+    font-size="15" font-weight="400"
+    fill="var(--diagram-text-muted, #526176)" text-anchor="middle">
+    From unit isolation to full acceptance
+  </text>
+
+  <!-- ════════════════════════════════════════════
+       PYRAMID TRAPEZOIDS
+       Centered at x=480. Each level narrows by ~70px per side going up.
+       Pyramid x-bounds (left,right) at each y:
+         y=435  (bottom of unit):   left=170  right=790  (width=620)
+         y=355  (bottom of integ):  left=240  right=720  (width=480)
+         y=280  (bottom of system): left=310  right=650  (width=340)
+         y=210  (bottom of accept): left=370  right=590  (width=220)
+         y=150  (top of accept):    left=410  right=550  (width=140)
+
+       Each layer polygon goes: bottom-left, bottom-right, top-right, top-left
+       ════════════════════════════════════════════ -->
+
+  <!-- Level 4 — Acceptance (top, purple) -->
+  <polygon points="410,150 550,150 590,210 370,210"
+    fill="var(--level-accept, #7C3AED)" opacity="0.92"/>
+
+  <!-- Level 3 — System (amber) -->
+  <polygon points="370,212 590,212 650,278 310,278"
+    fill="var(--level-system, #B45309)" opacity="0.92"/>
+
+  <!-- Level 2 — Integration (green) -->
+  <polygon points="310,280 650,280 720,352 240,352"
+    fill="var(--level-integ, #059669)" opacity="0.92"/>
+
+  <!-- Level 1 — Unit &amp; Component (bottom, blue) -->
+  <polygon points="240,354 720,354 790,434 170,434"
+    fill="var(--level-unit, #0F6CBD)" opacity="0.92"/>
+
+  <!-- Thin separator lines between layers -->
+  <line x1="410" y1="150" x2="550" y2="150"
+    stroke="var(--diagram-bg, #F8FAFC)" stroke-width="1.5" opacity="0.4"/>
+  <line x1="370" y1="210" x2="590" y2="210"
+    stroke="var(--diagram-bg, #F8FAFC)" stroke-width="1.5" opacity="0.4"/>
+  <line x1="310" y1="278" x2="650" y2="278"
+    stroke="var(--diagram-bg, #F8FAFC)" stroke-width="1.5" opacity="0.4"/>
+  <line x1="240" y1="352" x2="720" y2="352"
+    stroke="var(--diagram-bg, #F8FAFC)" stroke-width="1.5" opacity="0.4"/>
+
+  <!-- ── Labels inside pyramid ──────────────────── -->
+  <!-- Acceptance -->
+  <text x="480" y="183"
+    font-family="Inter,Arial,ui-sans-serif,sans-serif"
+    font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">
+    Acceptance Testing
+  </text>
+
+  <!-- System -->
+  <text x="480" y="251"
+    font-family="Inter,Arial,ui-sans-serif,sans-serif"
+    font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">
+    System Testing
+  </text>
+  <text x="480" y="268"
+    font-family="Inter,Arial,ui-sans-serif,sans-serif"
+    font-size="11" font-weight="400" fill="rgba(255,255,255,0.85)" text-anchor="middle">
+    End-to-end behaviour
+  </text>
+
+  <!-- Integration -->
+  <text x="480" y="309"
+    font-family="Inter,Arial,ui-sans-serif,sans-serif"
+    font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">
+    Integration Testing
+  </text>
+  <text x="480" y="327"
+    font-family="Inter,Arial,ui-sans-serif,sans-serif"
+    font-size="11" font-weight="400" fill="rgba(255,255,255,0.85)" text-anchor="middle">
+    Modules working together
+  </text>
+
+  <!-- Unit -->
+  <text x="480" y="385"
+    font-family="Inter,Arial,ui-sans-serif,sans-serif"
+    font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">
+    Unit &amp; Component Testing
+  </text>
+  <text x="480" y="405"
+    font-family="Inter,Arial,ui-sans-serif,sans-serif"
+    font-size="11" font-weight="400" fill="rgba(255,255,255,0.85)" text-anchor="middle">
+    Isolated functions &amp; classes · fast · many
+  </text>
+
+  <!-- ── Left side annotation: Scope increases (bottom→top) ── -->
+  <!-- Arrow line going up, left of pyramid -->
+  <line x1="138" y1="434" x2="138" y2="150"
+    stroke="var(--diagram-text-muted, #526176)"
+    stroke-width="1.5" stroke-dasharray="4 3"/>
+  <!-- Arrowhead pointing up -->
+  <polygon points="138,142 133,156 143,156"
+    fill="var(--diagram-text-muted, #526176)"/>
+  <text
+    font-family="Inter,Arial,ui-sans-serif,sans-serif"
+    font-size="11" font-weight="600"
+    fill="var(--diagram-text-muted, #526176)"
+    text-anchor="middle"
+    transform="translate(116,292) rotate(-90)">
+    Scope increases →
+  </text>
+
+  <!-- ── Left side secondary annotation: Cost to fix decreases (top→bottom) ── -->
+  <!-- Arrow going down -->
+  <line x1="96" y1="150" x2="96" y2="434"
+    stroke="var(--diagram-text-muted, #526176)"
+    stroke-width="1.5" stroke-dasharray="4 3"/>
+  <!-- Arrowhead pointing down -->
+  <polygon points="96,442 91,428 101,428"
+    fill="var(--diagram-text-muted, #526176)"/>
+  <text
+    font-family="Inter,Arial,ui-sans-serif,sans-serif"
+    font-size="11" font-weight="600"
+    fill="var(--diagram-text-muted, #526176)"
+    text-anchor="middle"
+    transform="translate(76,292) rotate(-90)">
+    Cost to fix decreases ↓
+  </text>
+
+  <!-- ── Right side annotation: Speed decreases (top→bottom) ── -->
+  <!-- Arrow going down -->
+  <line x1="824" y1="150" x2="824" y2="434"
+    stroke="var(--diagram-text-muted, #526176)"
+    stroke-width="1.5" stroke-dasharray="4 3"/>
+  <!-- Arrowhead pointing down -->
+  <polygon points="824,442 819,428 829,428"
+    fill="var(--diagram-text-muted, #526176)"/>
+  <text
+    font-family="Inter,Arial,ui-sans-serif,sans-serif"
+    font-size="11" font-weight="600"
+    fill="var(--diagram-text-muted, #526176)"
+    text-anchor="middle"
+    transform="translate(846,292) rotate(90)">
+    Speed decreases →
+  </text>
+
+  <!-- ── Animated rising dots through pyramid center ── -->
+  <!-- Dot 1 -->
+  <circle r="4.5" fill="rgba(255,255,255,0.85)" class="dot-rise">
+    <animateMotion dur="3.6s" begin="0s" repeatCount="indefinite"
+      path="M480 435 L480 155"/>
+  </circle>
+  <!-- Dot 2 -->
+  <circle r="4.5" fill="rgba(255,255,255,0.85)" class="dot-rise-2">
+    <animateMotion dur="3.6s" begin="1.2s" repeatCount="indefinite"
+      path="M480 435 L480 155"/>
+  </circle>
+  <!-- Dot 3 -->
+  <circle r="4.5" fill="rgba(255,255,255,0.85)" class="dot-rise-3">
+    <animateMotion dur="3.6s" begin="2.4s" repeatCount="indefinite"
+      path="M480 435 L480 155"/>
+  </circle>
+
+  <!-- ── Bottom note ─────────────────────────────── -->
+  <line x1="48" y1="470" x2="912" y2="470"
+    stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="480" y="496"
+    font-family="Inter,Arial,ui-sans-serif,sans-serif"
+    font-size="13" font-weight="400"
+    fill="var(--diagram-text-muted, #526176)" text-anchor="middle">
+    Test early, test often — defects found later cost more to fix.
+  </text>
+
+  <!-- ── Legend strip (color key) ─────────────────── -->
+  <!-- Unit -->
+  <rect x="108" y="508" width="12" height="12" rx="3"
+    fill="var(--level-unit, #0F6CBD)"/>
+  <text x="126" y="519"
+    font-family="Inter,Arial,ui-sans-serif,sans-serif"
+    font-size="11" font-weight="500"
+    fill="var(--diagram-text-muted, #526176)">Unit</text>
+  <!-- Integration -->
+  <rect x="188" y="508" width="12" height="12" rx="3"
+    fill="var(--level-integ, #059669)"/>
+  <text x="206" y="519"
+    font-family="Inter,Arial,ui-sans-serif,sans-serif"
+    font-size="11" font-weight="500"
+    fill="var(--diagram-text-muted, #526176)">Integration</text>
+  <!-- System -->
+  <rect x="308" y="508" width="12" height="12" rx="3"
+    fill="var(--level-system, #B45309)"/>
+  <text x="326" y="519"
+    font-family="Inter,Arial,ui-sans-serif,sans-serif"
+    font-size="11" font-weight="500"
+    fill="var(--diagram-text-muted, #526176)">System</text>
+  <!-- Acceptance -->
+  <rect x="404" y="508" width="12" height="12" rx="3"
+    fill="var(--level-accept, #7C3AED)"/>
+  <text x="422" y="519"
+    font-family="Inter,Arial,ui-sans-serif,sans-serif"
+    font-size="11" font-weight="500"
+    fill="var(--diagram-text-muted, #526176)">Acceptance</text>
+
+  <!-- ── Count badges (right side legend) ─────────── -->
+  <text x="852" y="519"
+    font-family="Inter,Arial,ui-sans-serif,sans-serif"
+    font-size="11" font-weight="400"
+    fill="var(--diagram-text-muted, #526176)" text-anchor="end">
+    ↑ fewer, broader tests at top
+  </text>
+</svg>

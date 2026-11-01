@@ -151,6 +151,10 @@ Reference and further reading
   30 core interview questions and answers covering kernel architecture, processes, storage, networking, services, and security.
 - :doc:`Network Types by Geographic Scope <networking/network_types>`:
   compare PAN, LAN, CAN, MAN, and WAN by their approximate reach.
+- :doc:`OSI Model and Network Communication <networking/osi_model>`:
+  seven-layer abstraction stack, encapsulation, decapsulation, and troubleshooting from the lowest boundary.
+- :doc:`Software Development Life Cycle Models <software_engineering/sdlc_models>`:
+  Waterfall, V-model development-to-test pairings, incremental releases, and Agile methodologies.
 - :doc:`IP Addressing and Subnetting <networking/ip>`:
   IPv4 32-bit structure, octets, address classes (A–E), RFC 1918 private ranges, subnet masks, CIDR, and default gateway routing logic.
 - :doc:`Network Ports and Sockets <networking/ports>`:

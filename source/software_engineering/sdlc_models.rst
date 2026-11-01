@@ -47,6 +47,14 @@ Test planning begins while requirements and designs are defined; execution
 of those tests follows implementation. It emphasizes traceability from each
 requirement or design decision to a way of checking it.
 
+.. figure:: assets/sdlc-model-comparison.svg
+   :alt: The V-Model SDLC diagram illustrates development phases descending from requirements to module design and implementation, then ascending through unit, integration, system, and acceptance testing with horizontal correspondence arrows.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Development activities mirror testing activities across the V.
+
 .. list-table:: Typical V-model pairings
    :header-rows: 1
    :widths: 50 50
