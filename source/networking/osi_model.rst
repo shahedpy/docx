@@ -1,6 +1,14 @@
 OSI Model and Network Communication
 ===================================
 
+.. figure:: assets/osi-model-layer-stack.svg
+   :alt: The OSI model shown as a seven-layer vertical stack from Application at the top to Physical at the bottom, alongside an encapsulation breakdown showing data payload wrapped in segment, packet, and frame headers.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Data flows down the OSI stack on transmission and up during reception.
+
 The Open Systems Interconnection (OSI) model is a seven-layer framework for
 discussing how network functions fit together and where a failure may occur.
 Real protocols do not always map neatly to exactly one layer. Use the model

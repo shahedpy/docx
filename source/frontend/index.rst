@@ -15,6 +15,11 @@ Frontend Development
 Frontend development covers user interface implementation, client-side architecture,
 and modern framework ecosystems.
 
+Follow the step-by-step :doc:`Frontend Development Roadmap <roadmap>` for a
+structured 6-month, 26-week curriculum progressing from semantic markup and CSS
+to modern JavaScript, version control, React architecture, design systems, and
+production cloud deployment.
+
 Start with HTML, CSS, JavaScript, and browser APIs. Then study interface
 principles and components before choosing a framework. Flutter is a separate
 cross-platform application path that benefits from the same interface
@@ -24,6 +29,7 @@ principles.
    :maxdepth: 2
    :caption: Frontend Topics
 
+   roadmap
    html
    css
    javascript

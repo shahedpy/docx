@@ -3,6 +3,14 @@
 Software Testing and Quality Assurance
 =======================================
 
+.. figure:: assets/test-levels-pyramid.svg
+   :alt: A testing pyramid showing four levels of software testing from bottom to top: Unit and Component Testing, Integration Testing, System Testing, and Acceptance Testing.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Test early, test often: scope increases upward while defect remediation costs increase toward the top.
+
 A practical guide to software quality, testing techniques and test management.
 Start with quality fundamentals, learn how to design and execute tests at
 every level, and finish with release evidence, user acceptance and automation.

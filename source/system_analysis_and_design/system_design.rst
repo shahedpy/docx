@@ -176,6 +176,10 @@ Estimate other resources from the workload:
   reveals slow requests hidden by a healthy average and helps set realistic
   objectives and deadlines.
 
+For the mathematical foundations, interactive animations, and diagnostic
+workflows connecting round-trip delay, processing rate, and link capacity, see
+:doc:`Latency, Throughput, and Bandwidth <../networking/latency_throughput_bandwidth>`.
+
 To find a bottleneck, load-test a representative mix of requests and data,
 then correlate latency and errors with CPU, memory, disk I/O, network use,
 database query plans, connection pools, and queue depth. Profile the slow path

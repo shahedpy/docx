@@ -72,8 +72,8 @@ Projects and Guided Curricula
   from HTML and CSS through JavaScript and full-stack projects.
 
 For concepts and implementation guidance before attempting these projects, see
-the :doc:`HTML <html>`, :doc:`CSS <css>`, and :doc:`JavaScript <javascript>`
-guides.
+the :doc:`Frontend Development Roadmap <roadmap>`, :doc:`HTML <html>`,
+:doc:`CSS <css>`, and :doc:`JavaScript <javascript>` guides.
 
 Design Inspiration
 ------------------

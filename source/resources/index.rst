@@ -25,6 +25,7 @@ frontend section keeps the related design and practice directory; see
    learning
    utilities
    public_data
+   linkedin_profile_optimization
 
 Coding Websites
 ---------------

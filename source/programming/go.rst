@@ -189,6 +189,8 @@ Related Topics
 
 * :doc:`Programming Fundamentals <index>`
 * :doc:`Python <python>`
+* :doc:`Swift <swift>`
+* :doc:`Programming Language Domains and Ecosystems <programming_language_domains>`
 * :doc:`Bash Scripting and Task Automation <../devops/linux/bash_scripting>`
 * :doc:`Networking Automation <../networking/network_automation>`
 

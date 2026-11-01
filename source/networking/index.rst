@@ -14,9 +14,10 @@ Networking Fundamentals
 
 This section explains how web requests move from browser to server and back.
 Begin with how the internet works, network scope, protocols, addressing,
-transport, and ports, then learn DNS, HTTP, and the server request lifecycle. Load
-balancing, CDNs, secure remote shell access, network switches, diagnostic
-tools (ping and curl), and router administration build on that path.
+transport, ports, and network performance (latency, throughput, and bandwidth),
+then learn DNS, HTTP, and the server request lifecycle. Load balancing, CDNs,
+secure remote shell access, network switches, diagnostic tools (ping and curl),
+and router administration build on that path.
 
 .. toctree::
    :maxdepth: 2
@@ -31,6 +32,7 @@ tools (ping and curl), and router administration build on that path.
    ip
    tcp_ip
    ports
+   latency_throughput_bandwidth
    dns
    http
    server_request_lifecycle

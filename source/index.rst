@@ -12,8 +12,8 @@ consistency, resilience, and performance. The :doc:`architecture patterns guide
 gateways, CQRS, sagas, and durable execution alongside the canonical
 :doc:`event-driven systems guide <system_analysis_and_design/event_driven_systems>`.
 Networking Fundamentals begins with
-geographic network scope, then builds toward protocols, addressing, and web
-requests.
+geographic network scope, then builds toward protocols, the
+:doc:`OSI model <networking/osi_model>`, addressing, and web requests.
 For production web serving and reverse proxies, see the DevOps guide to
 :doc:`Nginx <devops/nginx/index>`.
 For AWS target health and multi-AZ EC2 capacity, see

@@ -11,7 +11,8 @@ Recommended learning path
 1. **Programming Fundamentals**: Learn computer system architecture, syntax,
    structured control flow, object-oriented modeling, and verifiable implementation
    in :doc:`Programming Fundamentals <programming/index>` (covering computer
-   organization, operating systems, developer vocabulary, Python, Go, and real projects).
+   organization, operating systems, developer vocabulary, Python, Go, Swift,
+   and programming language domains).
 2. **Version Control and Collaboration**: Track repository snapshots, manage
    branches, and resolve merges with :doc:`Git <git/index>`, then collaborate
    through pull requests, issue linking, GitHub CLI workflows, and Codespaces with :doc:`GitHub
@@ -32,12 +33,15 @@ Recommended learning path
 6. **Web and Networking Foundations**: Compare geographic network scope in
    :doc:`Network Types by Geographic Scope <networking/network_types>`, then trace
    how packets, addresses, and protocols traverse the internet—from the OSI Application Layer,
-   foundational protocols, and IPv4 addressing and subnetting through TCP/IP, :doc:`Network Ports and Sockets <networking/ports>`, network switches,
+   foundational protocols, and IPv4 addressing and subnetting through TCP/IP, :doc:`Network Ports and Sockets <networking/ports>`,
+   :doc:`Latency, Throughput, and Bandwidth <networking/latency_throughput_bandwidth>`, network switches,
    SSH, diagnostic tools (ping vs curl), and server request lifecycles—in
    :doc:`Networking Fundamentals <networking/index>`.
 7. **Frontend and Browser Technologies**: Build accessible, reactive user
    interfaces with semantic HTML, modern CSS, JavaScript, browser APIs, UX
-   principles, and frameworks in :doc:`Frontend Development <frontend/index>`.
+   principles, frameworks, and a structured 26-week curriculum in
+   :doc:`Frontend Development <frontend/index>` and
+   :doc:`Frontend Development Roadmap <frontend/roadmap>`.
 8. **Databases and Data Analysis**: Design normalized schemas, manage constraints,
    indexes, CTEs, views, stored procedures, and interview query patterns in
    :ref:`Real-World SQL Query Patterns <sql-real-world-query-patterns>`, run transactional queries, and enforce
@@ -90,7 +94,7 @@ Browse by goal
 .. container:: start-here
 
    * :doc:`Write code and master algorithms <programming/index>`
-     Programming paradigms, developer vocabulary, Python, Go, code quality, and data structures.
+     Programming paradigms, developer vocabulary, Python, Go, Swift, language domains, code quality, and data structures.
    * :doc:`Track revisions and collaborate <git/index>`
      Git branches, commit workflows, merge resolution, and GitHub pull requests.
    * :doc:`Ensure software quality and delivery <software_testing/index>`
@@ -100,7 +104,7 @@ Browse by goal
    * :doc:`Understand internet protocols and networking <networking/index>`
      PAN through WAN scope, addressing, OSI Application Layer protocols, DNS, TCP/IP, HTTP, switches, server request paths, and load balancers.
    * :doc:`Build modern browser interfaces <frontend/index>`
-     HTML, modern CSS, JavaScript, Web APIs, UX principles, React, and Angular.
+     HTML, modern CSS, JavaScript, Web APIs, UX principles, React, Angular, and the :doc:`step-by-step roadmap <frontend/roadmap>`.
    * :doc:`Model relational data and manage databases <sql/index>`
      Relational design, normalization, constraints, indexes, CTEs, views, stored procedures, transactions, :ref:`practical SQL query patterns <sql-real-world-query-patterns>`, PostgreSQL operations, and PostGIS.
    * :doc:`Analyze data and build analytics pipelines <data_analytics/index>`
@@ -151,10 +155,16 @@ Reference and further reading
   30 core interview questions and answers covering kernel architecture, processes, storage, networking, services, and security.
 - :doc:`Network Types by Geographic Scope <networking/network_types>`:
   compare PAN, LAN, CAN, MAN, and WAN by their approximate reach.
+- :doc:`OSI Model and Network Communication <networking/osi_model>`:
+  seven-layer abstraction stack, encapsulation, decapsulation, and troubleshooting from the lowest boundary.
+- :doc:`Software Development Life Cycle Models <software_engineering/sdlc_models>`:
+  Waterfall, V-model development-to-test pairings, incremental releases, and Agile methodologies.
 - :doc:`IP Addressing and Subnetting <networking/ip>`:
   IPv4 32-bit structure, octets, address classes (A–E), RFC 1918 private ranges, subnet masks, CIDR, and default gateway routing logic.
 - :doc:`Network Ports and Sockets <networking/ports>`:
   port numbers (0–65535), well-known vs. ephemeral ranges, socket 5-tuple, and Linux ss diagnostics.
+- :doc:`Network Performance: Latency, Throughput, and Bandwidth <networking/latency_throughput_bandwidth>`:
+  core performance metrics, four physical delay components, Little's Law, Bandwidth-Delay Product, and diagnostics.
 - :doc:`Data Analysis Fundamentals <data_analytics/data_analysis_fundamentals>`:
   the analysis workflow, structured and unstructured data, and the roles of spreadsheets, SQL, Python, R, and BI tools.
 - :doc:`Secure Shell (SSH) and Network Device Management <networking/ssh>`:
@@ -169,8 +179,13 @@ Reference and further reading
   classical tripartite framework from LESSON 1 covering planning, scheduling, and controlling with cybernetic replanning.
 - :doc:`Hidden Data Structures in Everyday Software <dsa/hidden_data_structures_in_everyday_software>`:
   how tries, dual stacks, B-trees, hash tables, heaps, graphs, and DAGs power autocomplete, browser navigation, database indexing, caching, schedulers, maps, and CI/CD pipelines.
-- :doc:`Developer tools <tools/index>` and :doc:`curated resources <resources/index>`:
-  vetted tools, learning portals, utilities, and public datasets.
+- :doc:`Programming Language Domains and Ecosystems <programming/programming_language_domains>`:
+  comparative execution models, ARC vs. GC, and flagship applications for Python, JavaScript, and Swift across AI, web, mobile, server-side, IoT, and automation.
+- :doc:`Swift Programming Language <programming/swift>`:
+  compiled systems and application development, ARC memory determinism, value types, SwiftPM, and structured concurrency.
+- :doc:`Developer tools <tools/index>`, :doc:`curated resources <resources/index>`,
+  and :doc:`LinkedIn Profile Optimization <resources/linkedin_profile_optimization>`:
+  vetted tools, learning portals, utilities, public datasets, and technical career presence.
 
 If you already know a command, error message, or API name, use the
 `documentation search <search.html>`__ instead of browsing the hierarchy.

@@ -1,0 +1,387 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">V-Model Software Development Life Cycle</title>
+  <desc id="desc">The V-Model SDLC diagram shows a V-shaped process. The left arm descends through Requirements, System Design, Architecture Design, and Module Design. At the bottom is Implementation. The right arm ascends through Unit Testing, Integration Testing, System Testing, and Acceptance Testing. Horizontal dashed arrows connect each left-side development activity to its corresponding right-side testing activity, illustrating that testing plans are defined during design, not after implementation.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #EFF8FF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EFF8FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #0F6CBD;
+        --diagram-accent-surface: #EFF8FF;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-bg-start: #152232;
+          --diagram-bg-end: #172b42;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #1e3752;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-accent: #60A5FA;
+          --diagram-accent-surface: #1e3752;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .25;
+          --diagram-arrow-muted: #94A3B8;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-bg-start: #152232;
+        --diagram-bg-end: #172b42;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #1e3752;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-accent: #60A5FA;
+        --diagram-accent-surface: #1e3752;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .25;
+        --diagram-arrow-muted: #94A3B8;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #EFF8FF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EFF8FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #0F6CBD;
+        --diagram-accent-surface: #EFF8FF;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .dot-left, .dot-right {
+          display: none !important;
+        }
+        animate,
+        animateMotion {
+          dur: 0s !important;
+          repeatCount: 0 !important;
+        }
+      }
+    </style>
+    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3"
+        flood-color="var(--diagram-shadow-color, #0F172A)"
+        flood-opacity="var(--diagram-shadow-opacity, .04)"/>
+    </filter>
+    <!-- Arrowhead for left-arm (blue, downward) -->
+    <marker id="arrow-accent" viewBox="-2 -2 18 16" refX="13" refY="6"
+      markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #0F6CBD)"/>
+    </marker>
+    <!-- Arrowhead for right-arm (green, upward) -->
+    <marker id="arrow-success" viewBox="-2 -2 18 16" refX="13" refY="6"
+      markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-success, #059669)"/>
+    </marker>
+    <!-- Arrowhead for dashed horizontal connections (muted) -->
+    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6"
+      markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-arrow-muted, #64748B)"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect width="960" height="580" rx="24"
+    fill="var(--diagram-bg, #F8FAFC)"
+    stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+
+  <!-- Eyebrow label -->
+  <text x="40" y="34" font-family="Inter,Arial,ui-sans-serif,sans-serif"
+    font-size="11" font-weight="700" letter-spacing="0.08em"
+    fill="var(--diagram-accent, #0F6CBD)" text-anchor="start">
+    SOFTWARE ENGINEERING / SDLC MODELS
+  </text>
+
+  <!-- Title -->
+  <text x="40" y="68" font-family="Inter,Arial,ui-sans-serif,sans-serif"
+    font-size="26" font-weight="700"
+    fill="var(--diagram-title, #0F172A)" text-anchor="start">
+    V-Model Development Life Cycle
+  </text>
+
+  <!-- Subtitle -->
+  <text x="40" y="95" font-family="Inter,Arial,ui-sans-serif,sans-serif"
+    font-size="14" font-weight="400"
+    fill="var(--diagram-text-muted, #526176)" text-anchor="start">
+    Development activities mirror testing activities across the V.
+  </text>
+
+  <!-- ═══════════════════════════════════════════════════
+       SECTION LABELS
+       ═══════════════════════════════════════════════════ -->
+
+  <!-- LEFT label: Development -->
+  <text x="140" y="118" font-family="Inter,Arial,ui-sans-serif,sans-serif"
+    font-size="12" font-weight="700" letter-spacing="0.06em"
+    fill="var(--diagram-accent, #0F6CBD)" text-anchor="middle">DEVELOPMENT</text>
+
+  <!-- RIGHT label: Testing -->
+  <text x="820" y="118" font-family="Inter,Arial,ui-sans-serif,sans-serif"
+    font-size="12" font-weight="700" letter-spacing="0.06em"
+    fill="var(--diagram-success, #059669)" text-anchor="middle">TESTING</text>
+
+  <!-- ═══════════════════════════════════════════════════
+       DASHED HORIZONTAL CORRESPONDENCE ARROWS
+       Left box right edge x=240, right box left edge x=720
+       ═══════════════════════════════════════════════════ -->
+
+  <!-- Level 1: Requirements ↔ Acceptance Testing (y center=151) -->
+  <line x1="243" y1="151" x2="717" y2="151"
+    stroke="var(--diagram-arrow-muted, #64748B)" stroke-width="1.5"
+    stroke-dasharray="6 5"
+    marker-end="url(#arrow-muted)"/>
+
+  <!-- Level 2: System Design ↔ System Testing (y center=239) -->
+  <line x1="243" y1="239" x2="717" y2="239"
+    stroke="var(--diagram-arrow-muted, #64748B)" stroke-width="1.5"
+    stroke-dasharray="6 5"
+    marker-end="url(#arrow-muted)"/>
+
+  <!-- Level 3: Architecture Design ↔ Integration Testing (y center=326) -->
+  <line x1="243" y1="326" x2="717" y2="326"
+    stroke="var(--diagram-arrow-muted, #64748B)" stroke-width="1.5"
+    stroke-dasharray="6 5"
+    marker-end="url(#arrow-muted)"/>
+
+  <!-- Level 4: Module Design ↔ Unit Testing (y center=413) -->
+  <line x1="243" y1="413" x2="717" y2="413"
+    stroke="var(--diagram-arrow-muted, #64748B)" stroke-width="1.5"
+    stroke-dasharray="6 5"
+    marker-end="url(#arrow-muted)"/>
+
+  <!-- ═══════════════════════════════════════════════════
+       V-SHAPE SPINE ARROWS (solid)
+       Placed BEHIND text cards so animating dots pass under them
+       ═══════════════════════════════════════════════════ -->
+
+  <!-- LEFT spine: Requirements → System Design -->
+  <path d="M140 177 L140 210"
+    fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="2.5"
+    stroke-linecap="round" marker-end="url(#arrow-accent)"/>
+
+  <!-- LEFT spine: System Design → Architecture Design -->
+  <path d="M140 265 L140 297"
+    fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="2.5"
+    stroke-linecap="round" marker-end="url(#arrow-accent)"/>
+
+  <!-- LEFT spine: Architecture Design → Module Design -->
+  <path d="M140 352 L140 384"
+    fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="2.5"
+    stroke-linecap="round" marker-end="url(#arrow-accent)"/>
+
+  <!-- LEFT spine: Module Design → Implementation (diagonal toward center-bottom) -->
+  <path d="M140 439 L330 490"
+    fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="2.5"
+    stroke-linecap="round" marker-end="url(#arrow-accent)"/>
+
+  <!-- RIGHT spine: Implementation → Unit Testing -->
+  <path d="M630 490 L820 439"
+    fill="none" stroke="var(--diagram-success, #059669)" stroke-width="2.5"
+    stroke-linecap="round" marker-end="url(#arrow-success)"/>
+
+  <!-- RIGHT spine: Unit Testing → Integration Testing -->
+  <path d="M820 384 L820 352"
+    fill="none" stroke="var(--diagram-success, #059669)" stroke-width="2.5"
+    stroke-linecap="round" marker-end="url(#arrow-success)"/>
+
+  <!-- RIGHT spine: Integration Testing → System Testing -->
+  <path d="M820 297 L820 265"
+    fill="none" stroke="var(--diagram-success, #059669)" stroke-width="2.5"
+    stroke-linecap="round" marker-end="url(#arrow-success)"/>
+
+  <!-- RIGHT spine: System Testing → Acceptance Testing -->
+  <path d="M820 210 L820 177"
+    fill="none" stroke="var(--diagram-success, #059669)" stroke-width="2.5"
+    stroke-linecap="round" marker-end="url(#arrow-success)"/>
+
+  <!-- ═══════════════════════════════════════════════════
+       ANIMATED DOTS (placed BEHIND cards)
+       Dots travel underneath cards and only appear along the arrows
+       ═══════════════════════════════════════════════════ -->
+
+  <!-- Dot travelling down left arm -->
+  <circle r="5" fill="var(--diagram-accent, #0F6CBD)" class="dot-left">
+    <animateMotion
+      path="M140 125 L140 177 L140 213 L140 265 L140 300 L140 352 L140 387 L140 439 L330 490"
+      dur="4s" begin="0s" repeatCount="indefinite" calcMode="linear"/>
+  </circle>
+
+  <!-- Dot travelling up right arm (staggered by 2s) -->
+  <circle r="5" fill="var(--diagram-success, #059669)" class="dot-right">
+    <animateMotion
+      path="M630 490 L820 439 L820 387 L820 352 L820 300 L820 265 L820 213 L820 177 L820 125"
+      dur="4s" begin="2s" repeatCount="indefinite" calcMode="linear"/>
+  </circle>
+
+  <!-- ═══════════════════════════════════════════════════
+       LEFT ARM BOXES (Development) — blue accent
+       x center=140, w=200, h=52, rx=10
+       y centers: 145, 230, 315, 400
+       ═══════════════════════════════════════════════════ -->
+
+  <!-- Box: Requirements (y=120, h=52 → y=120 to 172, center=146) -->
+  <rect x="40" y="125" width="200" height="52" rx="10"
+    fill="var(--diagram-accent-surface, #EFF8FF)"
+    stroke="var(--diagram-accent, #0F6CBD)" stroke-width="1.5"
+    filter="url(#shadow)"/>
+  <text x="140" y="147" font-family="Inter,Arial,ui-sans-serif,sans-serif"
+    font-size="14" font-weight="700"
+    fill="var(--diagram-accent, #0F6CBD)" text-anchor="middle">Requirements</text>
+  <text x="140" y="165" font-family="Inter,Arial,ui-sans-serif,sans-serif"
+    font-size="11" font-weight="400"
+    fill="var(--diagram-text-muted, #526176)" text-anchor="middle">Stakeholder needs</text>
+
+  <!-- Box: System Design (y=210) -->
+  <rect x="40" y="213" width="200" height="52" rx="10"
+    fill="var(--diagram-accent-surface, #EFF8FF)"
+    stroke="var(--diagram-accent, #0F6CBD)" stroke-width="1.5"
+    filter="url(#shadow)"/>
+  <text x="140" y="235" font-family="Inter,Arial,ui-sans-serif,sans-serif"
+    font-size="14" font-weight="700"
+    fill="var(--diagram-accent, #0F6CBD)" text-anchor="middle">System Design</text>
+  <text x="140" y="253" font-family="Inter,Arial,ui-sans-serif,sans-serif"
+    font-size="11" font-weight="400"
+    fill="var(--diagram-text-muted, #526176)" text-anchor="middle">High-level architecture</text>
+
+  <!-- Box: Architecture Design (y=300) -->
+  <rect x="40" y="300" width="200" height="52" rx="10"
+    fill="var(--diagram-accent-surface, #EFF8FF)"
+    stroke="var(--diagram-accent, #0F6CBD)" stroke-width="1.5"
+    filter="url(#shadow)"/>
+  <text x="140" y="322" font-family="Inter,Arial,ui-sans-serif,sans-serif"
+    font-size="14" font-weight="700"
+    fill="var(--diagram-accent, #0F6CBD)" text-anchor="middle">Architecture Design</text>
+  <text x="140" y="340" font-family="Inter,Arial,ui-sans-serif,sans-serif"
+    font-size="11" font-weight="400"
+    fill="var(--diagram-text-muted, #526176)" text-anchor="middle">Component structure</text>
+
+  <!-- Box: Module Design (y=387) -->
+  <rect x="40" y="387" width="200" height="52" rx="10"
+    fill="var(--diagram-accent-surface, #EFF8FF)"
+    stroke="var(--diagram-accent, #0F6CBD)" stroke-width="1.5"
+    filter="url(#shadow)"/>
+  <text x="140" y="409" font-family="Inter,Arial,ui-sans-serif,sans-serif"
+    font-size="14" font-weight="700"
+    fill="var(--diagram-accent, #0F6CBD)" text-anchor="middle">Module Design</text>
+  <text x="140" y="427" font-family="Inter,Arial,ui-sans-serif,sans-serif"
+    font-size="11" font-weight="400"
+    fill="var(--diagram-text-muted, #526176)" text-anchor="middle">Detailed low-level design</text>
+
+  <!-- ═══════════════════════════════════════════════════
+       BOTTOM BOX: Implementation — amber/warning
+       ═══════════════════════════════════════════════════ -->
+  <rect x="330" y="473" width="300" height="58" rx="10"
+    fill="var(--diagram-warning-surface, #FFFBEB)"
+    stroke="var(--diagram-warning, #D97706)" stroke-width="2"
+    filter="url(#shadow)"/>
+  <text x="480" y="497" font-family="Inter,Arial,ui-sans-serif,sans-serif"
+    font-size="15" font-weight="700"
+    fill="var(--diagram-warning, #D97706)" text-anchor="middle">Implementation</text>
+  <text x="480" y="518" font-family="Inter,Arial,ui-sans-serif,sans-serif"
+    font-size="11" font-weight="400"
+    fill="var(--diagram-text-muted, #526176)" text-anchor="middle">Coding &amp; Unit Build</text>
+
+  <!-- ═══════════════════════════════════════════════════
+       RIGHT ARM BOXES (Testing) — green success
+       x center=820, w=200, same y positions as left
+       ═══════════════════════════════════════════════════ -->
+
+  <!-- Box: Acceptance Testing (matches Requirements, y=125) -->
+  <rect x="720" y="125" width="200" height="52" rx="10"
+    fill="var(--diagram-success-surface, #ECFDF5)"
+    stroke="var(--diagram-success, #059669)" stroke-width="1.5"
+    filter="url(#shadow)"/>
+  <text x="820" y="147" font-family="Inter,Arial,ui-sans-serif,sans-serif"
+    font-size="14" font-weight="700"
+    fill="var(--diagram-success, #059669)" text-anchor="middle">Acceptance Testing</text>
+  <text x="820" y="165" font-family="Inter,Arial,ui-sans-serif,sans-serif"
+    font-size="11" font-weight="400"
+    fill="var(--diagram-text-muted, #526176)" text-anchor="middle">Validates requirements</text>
+
+  <!-- Box: System Testing (matches System Design, y=213) -->
+  <rect x="720" y="213" width="200" height="52" rx="10"
+    fill="var(--diagram-success-surface, #ECFDF5)"
+    stroke="var(--diagram-success, #059669)" stroke-width="1.5"
+    filter="url(#shadow)"/>
+  <text x="820" y="235" font-family="Inter,Arial,ui-sans-serif,sans-serif"
+    font-size="14" font-weight="700"
+    fill="var(--diagram-success, #059669)" text-anchor="middle">System Testing</text>
+  <text x="820" y="253" font-family="Inter,Arial,ui-sans-serif,sans-serif"
+    font-size="11" font-weight="400"
+    fill="var(--diagram-text-muted, #526176)" text-anchor="middle">Validates system design</text>
+
+  <!-- Box: Integration Testing (matches Architecture, y=300) -->
+  <rect x="720" y="300" width="200" height="52" rx="10"
+    fill="var(--diagram-success-surface, #ECFDF5)"
+    stroke="var(--diagram-success, #059669)" stroke-width="1.5"
+    filter="url(#shadow)"/>
+  <text x="820" y="322" font-family="Inter,Arial,ui-sans-serif,sans-serif"
+    font-size="14" font-weight="700"
+    fill="var(--diagram-success, #059669)" text-anchor="middle">Integration Testing</text>
+  <text x="820" y="340" font-family="Inter,Arial,ui-sans-serif,sans-serif"
+    font-size="11" font-weight="400"
+    fill="var(--diagram-text-muted, #526176)" text-anchor="middle">Validates architecture</text>
+
+  <!-- Box: Unit Testing (matches Module Design, y=387) -->
+  <rect x="720" y="387" width="200" height="52" rx="10"
+    fill="var(--diagram-success-surface, #ECFDF5)"
+    stroke="var(--diagram-success, #059669)" stroke-width="1.5"
+    filter="url(#shadow)"/>
+  <text x="820" y="409" font-family="Inter,Arial,ui-sans-serif,sans-serif"
+    font-size="14" font-weight="700"
+    fill="var(--diagram-success, #059669)" text-anchor="middle">Unit Testing</text>
+  <text x="820" y="427" font-family="Inter,Arial,ui-sans-serif,sans-serif"
+    font-size="11" font-weight="400"
+    fill="var(--diagram-text-muted, #526176)" text-anchor="middle">Validates module design</text>
+
+  <!-- ═══════════════════════════════════════════════════
+       CAPTION AREA
+       ═══════════════════════════════════════════════════ -->
+  <line x1="40" y1="545" x2="920" y2="545"
+    stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="480" y="562" font-family="Inter,Arial,ui-sans-serif,sans-serif"
+    font-size="12" font-weight="400"
+    fill="var(--diagram-text-muted, #526176)" text-anchor="middle">
+    Each development activity has a corresponding verification activity. Testing plans are defined during design, not after implementation.
+  </text>
+</svg>

@@ -2014,6 +2014,20 @@ References
 - `Python language reference: The import system
   <https://docs.python.org/3/reference/import.html>`__
 
+Related Topics
+--------------
+
+- :doc:`Programming Language Domains and Ecosystems <programming_language_domains>`:
+  Explore Python's ecosystem across artificial intelligence, machine learning,
+  data analytics, web frameworks (Django/FastAPI), automation, game development,
+  and hardware/IoT alongside JavaScript and Swift.
+- :doc:`Python for Data Analysis <../data_analytics/python_for_data_analysis>`:
+  Hands-on data wrangling with Pandas, NumPy, and statistical modeling.
+- :doc:`Swift <swift>`:
+  Compiled systems and application language featuring ARC memory determinism.
+- :doc:`Go for DevOps Tools <go>`:
+  Compiled command-line utilities and cloud-native services.
+
 Language References
 -------------------
 
