@@ -32,7 +32,8 @@ Recommended learning path
 6. **Web and Networking Foundations**: Compare geographic network scope in
    :doc:`Network Types by Geographic Scope <networking/network_types>`, then trace
    how packets, addresses, and protocols traverse the internet—from the OSI Application Layer,
-   foundational protocols, and IPv4 addressing and subnetting through TCP/IP, :doc:`Network Ports and Sockets <networking/ports>`, network switches,
+   foundational protocols, and IPv4 addressing and subnetting through TCP/IP, :doc:`Network Ports and Sockets <networking/ports>`,
+   :doc:`Latency, Throughput, and Bandwidth <networking/latency_throughput_bandwidth>`, network switches,
    SSH, diagnostic tools (ping vs curl), and server request lifecycles—in
    :doc:`Networking Fundamentals <networking/index>`.
 7. **Frontend and Browser Technologies**: Build accessible, reactive user
@@ -159,6 +160,8 @@ Reference and further reading
   IPv4 32-bit structure, octets, address classes (A–E), RFC 1918 private ranges, subnet masks, CIDR, and default gateway routing logic.
 - :doc:`Network Ports and Sockets <networking/ports>`:
   port numbers (0–65535), well-known vs. ephemeral ranges, socket 5-tuple, and Linux ss diagnostics.
+- :doc:`Network Performance: Latency, Throughput, and Bandwidth <networking/latency_throughput_bandwidth>`:
+  core performance metrics, four physical delay components, Little's Law, Bandwidth-Delay Product, and diagnostics.
 - :doc:`Data Analysis Fundamentals <data_analytics/data_analysis_fundamentals>`:
   the analysis workflow, structured and unstructured data, and the roles of spreadsheets, SQL, Python, R, and BI tools.
 - :doc:`Secure Shell (SSH) and Network Device Management <networking/ssh>`:

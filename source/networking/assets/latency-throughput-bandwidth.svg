@@ -1,0 +1,530 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1025" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Latency vs. Throughput vs. Bandwidth in Network Communication</title>
+  <desc id="desc">Animated comparative infographic illustrating the three foundational dimensions of network performance: 1. Latency (round-trip time for a single packet to travel to destination and back), 2. Throughput (number of requests or data units processed per second), and 3. Bandwidth (maximum carrying capacity of the network link).</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EFF6FF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+
+        /* Pillar 1: Latency (Sky Blue) */
+        --diagram-lat: #0284C7;
+        --diagram-lat-surface: #F0F9FF;
+        --diagram-lat-border: #BAE6FD;
+        --diagram-lat-badge: #E0F2FE;
+        --diagram-lat-text: #0369A1;
+
+        /* Pillar 2: Throughput (Emerald Green) */
+        --diagram-tp: #059669;
+        --diagram-tp-surface: #ECFDF5;
+        --diagram-tp-border: #A7F3D0;
+        --diagram-tp-badge: #D1FAE5;
+        --diagram-tp-text: #047857;
+
+        /* Pillar 3: Bandwidth (Indigo) */
+        --diagram-bw: #4F46E5;
+        --diagram-bw-surface: #EEF2FF;
+        --diagram-bw-border: #C7D2FE;
+        --diagram-bw-badge: #E0E7FF;
+        --diagram-bw-text: #4338CA;
+
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #172B4D;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+
+          --diagram-lat: #38BDF8;
+          --diagram-lat-surface: #0C4A6E;
+          --diagram-lat-border: #0284C7;
+          --diagram-lat-badge: #075985;
+          --diagram-lat-text: #BAE6FD;
+
+          --diagram-tp: #34D399;
+          --diagram-tp-surface: #064E3B;
+          --diagram-tp-border: #059669;
+          --diagram-tp-badge: #065F46;
+          --diagram-tp-text: #A7F3D0;
+
+          --diagram-bw: #818CF8;
+          --diagram-bw-surface: #1E1B4B;
+          --diagram-bw-border: #4F46E5;
+          --diagram-bw-badge: #312E81;
+          --diagram-bw-text: #C7D2FE;
+
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .35;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #172B4D;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+
+        --diagram-lat: #38BDF8;
+        --diagram-lat-surface: #0C4A6E;
+        --diagram-lat-border: #0284C7;
+        --diagram-lat-badge: #075985;
+        --diagram-lat-text: #BAE6FD;
+
+        --diagram-tp: #34D399;
+        --diagram-tp-surface: #064E3B;
+        --diagram-tp-border: #059669;
+        --diagram-tp-badge: #065F46;
+        --diagram-tp-text: #A7F3D0;
+
+        --diagram-bw: #818CF8;
+        --diagram-bw-surface: #1E1B4B;
+        --diagram-bw-border: #4F46E5;
+        --diagram-bw-badge: #312E81;
+        --diagram-bw-text: #C7D2FE;
+
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .35;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EFF6FF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+
+        --diagram-lat: #0284C7;
+        --diagram-lat-surface: #F0F9FF;
+        --diagram-lat-border: #BAE6FD;
+        --diagram-lat-badge: #E0F2FE;
+        --diagram-lat-text: #0369A1;
+
+        --diagram-tp: #059669;
+        --diagram-tp-surface: #ECFDF5;
+        --diagram-tp-border: #A7F3D0;
+        --diagram-tp-badge: #D1FAE5;
+        --diagram-tp-text: #047857;
+
+        --diagram-bw: #4F46E5;
+        --diagram-bw-surface: #EEF2FF;
+        --diagram-bw-border: #C7D2FE;
+        --diagram-bw-badge: #E0E7FF;
+        --diagram-bw-text: #4338CA;
+
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+      }
+
+      /* Animated dash streams */
+      .flow-stream-lat {
+        stroke-dasharray: 6 6;
+        animation: flowDash 2.0s linear infinite;
+      }
+      .flow-stream-tp {
+        stroke-dasharray: 6 6;
+        animation: flowDash 1.5s linear infinite;
+      }
+      .flow-stream-bw {
+        stroke-dasharray: 8 6;
+        animation: flowDash 1.2s linear infinite;
+      }
+      @keyframes flowDash {
+        to { stroke-dashoffset: -24; }
+      }
+      @keyframes pulseBeacon {
+        0%, 100% { opacity: 0.95; }
+        50% { opacity: 0.35; }
+      }
+      .pulse-beacon {
+        animation: pulseBeacon 1.8s ease-in-out infinite;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream-lat, .flow-stream-tp, .flow-stream-bw, .pulse-beacon {
+          animation: none !important;
+        }
+        animate, animateMotion {
+          dur: 0s !important;
+          repeatCount: 0 !important;
+        }
+      }
+    </style>
+    <filter id="shadow" x="-5%" y="-8%" width="110%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
+    </filter>
+    <marker id="arrow-lat" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-lat)" />
+    </marker>
+    <marker id="arrow-tp" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-tp)" />
+    </marker>
+    <marker id="arrow-bw" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-bw)" />
+    </marker>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="1200" height="1025" rx="20" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1" />
+
+  <!-- ==================== HEADER ZONE ==================== -->
+  <g id="header-group">
+    <rect x="50" y="24" width="270" height="24" rx="6" fill="var(--diagram-surface-strong)" stroke="var(--diagram-lat)" stroke-width="1" />
+    <text x="64" y="40" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-lat)" letter-spacing="0.6">NETWORKING / PERFORMANCE METRICS</text>
+
+    <text x="50" y="78" font-family="Inter,Arial,sans-serif" font-size="28" font-weight="800" fill="var(--diagram-title)">Latency vs Throughput vs Bandwidth</text>
+    <text x="50" y="105" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="400" fill="var(--diagram-text-muted)">The three fundamental pillars governing network speed, execution capacity, and data transfer efficiency.</text>
+  </g>
+
+  <!-- ==================== 1. LATENCY PANEL ==================== -->
+  <g id="panel-latency">
+    <!-- 1. Background fill with drop shadow -->
+    <rect x="50" y="130" width="1100" height="265" rx="14" fill="var(--diagram-surface)" filter="url(#shadow)" />
+
+    <!-- 2. Header background with top arcs and square bottom (Layering Rule) -->
+    <path d="M 50 144 A 14 14 0 0 1 64 130 H 1136 A 14 14 0 0 1 1150 144 V 166 H 50 Z" fill="var(--diagram-lat-surface)" />
+    <line x1="50" y1="166" x2="1150" y2="166" stroke="var(--diagram-lat-border)" stroke-width="1" />
+
+    <!-- Header content with 14px vertical breathing room -->
+    <circle cx="74" cy="148" r="11" fill="var(--diagram-lat)" />
+    <text x="74" y="152" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">1</text>
+    <text x="100" y="153" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="var(--diagram-lat-text)">1. Latency</text>
+    <text x="1130" y="152" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="600" fill="var(--diagram-lat-text)" text-anchor="end">Travel Time / Delay (RTT)</text>
+
+    <!-- Subtitle / Definition -->
+    <text x="75" y="194" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="500" fill="var(--diagram-text)">Time taken for a single request to travel from source to destination and back</text>
+
+    <!-- Client Node (Left) -->
+    <g id="lat-client">
+      <rect x="75" y="215" width="170" height="155" rx="10" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <!-- Laptop Icon -->
+      <rect x="115" y="235" width="90" height="58" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-lat)" stroke-width="2" />
+      <rect x="122" y="242" width="76" height="44" rx="2" fill="var(--diagram-lat-surface)" />
+      <polygon points="105,296 215,296 225,304 95,304" fill="var(--diagram-surface)" stroke="var(--diagram-lat)" stroke-width="2" />
+      <line x1="145" y1="298" x2="175" y2="298" stroke="var(--diagram-lat)" stroke-width="2" stroke-linecap="round" />
+      <!-- Label -->
+      <text x="160" y="328" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Client</text>
+      <text x="160" y="348" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Source Request</text>
+    </g>
+
+    <!-- Server Node (Right) -->
+    <g id="lat-server">
+      <rect x="955" y="215" width="170" height="155" rx="10" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <!-- Server Rack Icon -->
+      <rect x="1000" y="235" width="80" height="24" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-lat)" stroke-width="1.8" />
+      <circle cx="1068" cy="247" r="3" fill="var(--diagram-lat)" />
+      <line x1="1010" y1="247" x2="1055" y2="247" stroke="var(--diagram-border)" stroke-width="2" stroke-linecap="round" />
+
+      <rect x="1000" y="265" width="80" height="24" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-lat)" stroke-width="1.8" />
+      <circle cx="1068" cy="277" r="3" fill="var(--diagram-lat)" />
+      <line x1="1010" y1="277" x2="1055" y2="277" stroke="var(--diagram-border)" stroke-width="2" stroke-linecap="round" />
+
+      <rect x="1000" y="295" width="80" height="24" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-lat)" stroke-width="1.8" />
+      <circle cx="1068" cy="307" r="3" fill="var(--diagram-lat)" />
+      <line x1="1010" y1="307" x2="1055" y2="307" stroke="var(--diagram-border)" stroke-width="2" stroke-linecap="round" />
+      <!-- Label -->
+      <text x="1040" y="338" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Server</text>
+      <text x="1040" y="356" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Processing Target</text>
+    </g>
+
+    <!-- Center Interactive Flow -->
+    <g id="lat-flow">
+      <!-- Outbound Track: Client -> Server (y=245) -->
+      <line x1="245" y1="245" x2="955" y2="245" stroke="var(--diagram-border-subtle)" stroke-width="2" />
+      <line x1="245" y1="245" x2="955" y2="245" stroke="var(--diagram-lat)" stroke-width="2" class="flow-stream-lat" marker-end="url(#arrow-lat)" />
+      
+      <!-- Embedded Outbound Pill (Exactly vertically centered: 245 - 24/2 = 233) -->
+      <rect x="340" y="233" width="90" height="24" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-lat-border)" stroke-width="1" />
+      <text x="385" y="249" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-lat-text)" text-anchor="middle">Request ➔</text>
+
+      <!-- Inbound Track: Server -> Client (y=340) -->
+      <line x1="955" y1="340" x2="245" y2="340" stroke="var(--diagram-border-subtle)" stroke-width="2" />
+      <line x1="955" y1="340" x2="245" y2="340" stroke="var(--diagram-lat)" stroke-width="2" class="flow-stream-lat" marker-end="url(#arrow-lat)" />
+
+      <!-- Embedded Inbound Pill (Exactly vertically centered: 340 - 24/2 = 328) -->
+      <rect x="770" y="328" width="96" height="24" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-lat-border)" stroke-width="1" />
+      <text x="818" y="344" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-lat-text)" text-anchor="middle">⬅ Response</text>
+
+      <!-- Central Round-Trip Time Digital Timer Card (y=265 to 320) -->
+      <rect x="520" y="266" width="160" height="54" rx="8" fill="var(--diagram-lat-surface)" stroke="var(--diagram-lat-border)" stroke-width="1.5" />
+      <circle cx="546" cy="293" r="12" fill="var(--diagram-lat)" class="pulse-beacon" />
+      <!-- Timer Clock Icon -->
+      <circle cx="546" cy="293" r="7" fill="none" stroke="#FFFFFF" stroke-width="1.5" />
+      <polyline points="546,289 546,293 549,293" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" />
+      <text x="568" y="291" font-family="Inter,monospace,sans-serif" font-size="16" font-weight="800" fill="var(--diagram-title)">120 ms</text>
+      <text x="568" y="308" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-lat-text)">Round-Trip Time</text>
+
+      <!-- Animated Outbound Packet (Client -> Server) -->
+      <circle r="5" fill="var(--diagram-lat)">
+        <animateMotion path="M 245 245 H 955" dur="2.4s" begin="0.0s" repeatCount="indefinite" keyTimes="0; 0.45; 1" keyPoints="0; 1; 1" />
+      </circle>
+
+      <!-- Animated Inbound Packet (Server -> Client) -->
+      <circle r="5" fill="var(--diagram-lat)">
+        <animateMotion path="M 955 340 H 245" dur="2.4s" begin="0.9s" repeatCount="indefinite" keyTimes="0; 0.45; 1" keyPoints="0; 1; 1" />
+      </circle>
+    </g>
+
+    <!-- Topmost Card Border (Mandatory Layering Rule) -->
+    <rect x="50" y="130" width="1100" height="265" rx="14" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- ==================== 2. THROUGHPUT PANEL ==================== -->
+  <g id="panel-throughput">
+    <!-- 1. Background fill with drop shadow -->
+    <rect x="50" y="420" width="1100" height="265" rx="14" fill="var(--diagram-surface)" filter="url(#shadow)" />
+
+    <!-- 2. Header background with top arcs and square bottom (Layering Rule) -->
+    <path d="M 50 434 A 14 14 0 0 1 64 420 H 1136 A 14 14 0 0 1 1150 434 V 456 H 50 Z" fill="var(--diagram-tp-surface)" />
+    <line x1="50" y1="456" x2="1150" y2="456" stroke="var(--diagram-tp-border)" stroke-width="1" />
+
+    <!-- Header content with 14px vertical breathing room -->
+    <circle cx="74" cy="438" r="11" fill="var(--diagram-tp)" />
+    <text x="74" y="442" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">2</text>
+    <text x="100" y="443" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="var(--diagram-tp-text)">2. Throughput</text>
+    <text x="1130" y="442" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="600" fill="var(--diagram-tp-text)" text-anchor="end">Processing Rate / Flow Volume</text>
+
+    <!-- Subtitle / Definition -->
+    <text x="75" y="484" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="500" fill="var(--diagram-text)">Number of requests or data units processed per unit of time</text>
+
+    <!-- Incoming Requests Queue Box (Left) -->
+    <g id="tp-incoming">
+      <rect x="75" y="505" width="190" height="155" rx="10" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      
+      <!-- Queue stack elements -->
+      <rect x="95" y="525" width="150" height="28" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-tp-border)" stroke-width="1" />
+      <circle cx="110" cy="539" r="4" fill="var(--diagram-tp)" />
+      <text x="122" y="543" font-family="Inter,monospace,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-text)">Request #103</text>
+
+      <rect x="95" y="560" width="150" height="28" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-tp-border)" stroke-width="1" />
+      <circle cx="110" cy="574" r="4" fill="var(--diagram-tp)" />
+      <text x="122" y="578" font-family="Inter,monospace,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-text)">Request #102</text>
+
+      <rect x="95" y="595" width="150" height="28" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-tp-border)" stroke-width="1" />
+      <circle cx="110" cy="609" r="4" fill="var(--diagram-tp)" />
+      <text x="122" y="613" font-family="Inter,monospace,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-text)">Request #101</text>
+
+      <text x="170" y="646" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Incoming Queue</text>
+    </g>
+
+    <!-- Server / Processing Center (Middle) -->
+    <g id="tp-server">
+      <rect x="495" y="505" width="210" height="155" rx="10" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      
+      <!-- Server Processing Unit Icon -->
+      <rect x="520" y="522" width="160" height="50" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-tp)" stroke-width="1.8" />
+      <circle cx="538" cy="538" r="4" fill="var(--diagram-tp)" />
+      <circle cx="552" cy="538" r="4" fill="var(--diagram-tp)" />
+      <circle cx="566" cy="538" r="4" fill="var(--diagram-tp)" />
+      <!-- Worker Cores / Threads -->
+      <rect x="532" y="550" width="28" height="14" rx="2" fill="var(--diagram-tp-surface)" stroke="var(--diagram-tp-border)" stroke-width="1" />
+      <text x="546" y="561" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-tp-text)" text-anchor="middle">T1</text>
+      <rect x="568" y="550" width="28" height="14" rx="2" fill="var(--diagram-tp-surface)" stroke="var(--diagram-tp-border)" stroke-width="1" />
+      <text x="582" y="561" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-tp-text)" text-anchor="middle">T2</text>
+      <rect x="604" y="550" width="28" height="14" rx="2" fill="var(--diagram-tp-surface)" stroke="var(--diagram-tp-border)" stroke-width="1" />
+      <text x="618" y="561" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-tp-text)" text-anchor="middle">T3</text>
+      <rect x="640" y="550" width="28" height="14" rx="2" fill="var(--diagram-tp-surface)" stroke="var(--diagram-tp-border)" stroke-width="1" />
+      <text x="654" y="561" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-tp-text)" text-anchor="middle">T4</text>
+
+      <!-- Live Throughput Metric Pill -->
+      <rect x="530" y="584" width="140" height="34" rx="6" fill="var(--diagram-tp-surface)" stroke="var(--diagram-tp-border)" stroke-width="1.5" />
+      <text x="600" y="606" font-family="Inter,monospace,sans-serif" font-size="16" font-weight="800" fill="var(--diagram-title)" text-anchor="middle">45 req/s</text>
+
+      <text x="600" y="640" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Processing Server</text>
+      <text x="600" y="654" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Active execution pool</text>
+    </g>
+
+    <!-- Processed Stream Box (Right) -->
+    <g id="tp-processed">
+      <rect x="935" y="505" width="190" height="155" rx="10" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      
+      <!-- Completed items with checkmarks -->
+      <rect x="948" y="525" width="164" height="28" rx="5" fill="var(--diagram-tp-surface)" stroke="var(--diagram-tp-border)" stroke-width="1" />
+      <path d="M 960 539 L 964 543 L 972 535" fill="none" stroke="var(--diagram-tp)" stroke-width="2" stroke-linecap="round" />
+      <text x="980" y="543" font-family="Inter,monospace,sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-tp-text)">Done #101 (200 OK)</text>
+
+      <rect x="948" y="560" width="164" height="28" rx="5" fill="var(--diagram-tp-surface)" stroke="var(--diagram-tp-border)" stroke-width="1" />
+      <path d="M 960 574 L 964 578 L 972 570" fill="none" stroke="var(--diagram-tp)" stroke-width="2" stroke-linecap="round" />
+      <text x="980" y="578" font-family="Inter,monospace,sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-tp-text)">Done #102 (200 OK)</text>
+
+      <!-- Mini Sparkline showing steady throughput -->
+      <path d="M 960 615 L 980 610 L 1000 618 L 1020 605 L 1040 608 L 1060 598 L 1080 602 L 1095 595" fill="none" stroke="var(--diagram-tp)" stroke-width="2" stroke-linecap="round" />
+
+      <text x="1030" y="646" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Processed Output</text>
+    </g>
+
+    <!-- Connectors and In-Flight Packet Streams -->
+    <!-- Inflow Track (Queue -> Server, y=582) -->
+    <line x1="265" y1="582" x2="495" y2="582" stroke="var(--diagram-border-subtle)" stroke-width="2" />
+    <line x1="265" y1="582" x2="495" y2="582" stroke="var(--diagram-tp)" stroke-width="2" class="flow-stream-tp" marker-end="url(#arrow-tp)" />
+    
+    <!-- Outflow Track (Server -> Processed, y=582) -->
+    <line x1="705" y1="582" x2="935" y2="582" stroke="var(--diagram-border-subtle)" stroke-width="2" />
+    <line x1="705" y1="582" x2="935" y2="582" stroke="var(--diagram-tp)" stroke-width="2" class="flow-stream-tp" marker-end="url(#arrow-tp)" />
+
+    <!-- Animated Packet Dots along Inflow Stream -->
+    <circle r="4.5" fill="var(--diagram-tp)">
+      <animateMotion path="M 265 582 H 495" dur="1.8s" begin="0.0s" repeatCount="indefinite" />
+    </circle>
+    <circle r="4.5" fill="var(--diagram-tp)">
+      <animateMotion path="M 265 582 H 495" dur="1.8s" begin="0.6s" repeatCount="indefinite" />
+    </circle>
+    <circle r="4.5" fill="var(--diagram-tp)">
+      <animateMotion path="M 265 582 H 495" dur="1.8s" begin="1.2s" repeatCount="indefinite" />
+    </circle>
+
+    <!-- Animated Packet Dots along Outflow Stream -->
+    <circle r="4.5" fill="var(--diagram-tp)">
+      <animateMotion path="M 705 582 H 935" dur="1.8s" begin="0.3s" repeatCount="indefinite" />
+    </circle>
+    <circle r="4.5" fill="var(--diagram-tp)">
+      <animateMotion path="M 705 582 H 935" dur="1.8s" begin="0.9s" repeatCount="indefinite" />
+    </circle>
+    <circle r="4.5" fill="var(--diagram-tp)">
+      <animateMotion path="M 705 582 H 935" dur="1.8s" begin="1.5s" repeatCount="indefinite" />
+    </circle>
+
+    <!-- Topmost Card Border (Mandatory Layering Rule) -->
+    <rect x="50" y="420" width="1100" height="265" rx="14" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- ==================== 3. BANDWIDTH PANEL ==================== -->
+  <g id="panel-bandwidth">
+    <!-- 1. Background fill with drop shadow -->
+    <rect x="50" y="710" width="1100" height="265" rx="14" fill="var(--diagram-surface)" filter="url(#shadow)" />
+
+    <!-- 2. Header background with top arcs and square bottom (Layering Rule) -->
+    <path d="M 50 724 A 14 14 0 0 1 64 710 H 1136 A 14 14 0 0 1 1150 724 V 746 H 50 Z" fill="var(--diagram-bw-surface)" />
+    <line x1="50" y1="746" x2="1150" y2="746" stroke="var(--diagram-bw-border)" stroke-width="1" />
+
+    <!-- Header content with 14px vertical breathing room -->
+    <circle cx="74" cy="728" r="11" fill="var(--diagram-bw)" />
+    <text x="74" y="732" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">3</text>
+    <text x="100" y="733" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="var(--diagram-bw-text)">3. Bandwidth</text>
+    <text x="1130" y="732" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="600" fill="var(--diagram-bw-text)" text-anchor="end">Maximum Channel Capacity</text>
+
+    <!-- Subtitle / Definition -->
+    <text x="75" y="774" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="500" fill="var(--diagram-text)">Maximum capacity of the network link</text>
+
+    <!-- Sender Node (Left) -->
+    <g id="bw-sender">
+      <rect x="75" y="795" width="170" height="155" rx="10" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <!-- High-speed transmitter interface icon -->
+      <rect x="115" y="818" width="90" height="54" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-bw)" stroke-width="1.8" />
+      <line x1="125" y1="835" x2="195" y2="835" stroke="var(--diagram-bw)" stroke-width="2" stroke-linecap="round" />
+      <line x1="125" y1="845" x2="185" y2="845" stroke="var(--diagram-bw)" stroke-width="2" stroke-linecap="round" />
+      <line x1="125" y1="855" x2="175" y2="855" stroke="var(--diagram-bw)" stroke-width="2" stroke-linecap="round" />
+      <circle cx="190" cy="855" r="3" fill="var(--diagram-bw)" />
+      <!-- Label -->
+      <text x="160" y="904" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Sender</text>
+      <text x="160" y="922" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">NIC Transmission</text>
+    </g>
+
+    <!-- Receiver Node (Right) -->
+    <g id="bw-receiver">
+      <rect x="955" y="795" width="170" height="155" rx="10" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <!-- High-speed receiver interface icon -->
+      <rect x="995" y="818" width="90" height="54" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-bw)" stroke-width="1.8" />
+      <line x1="1005" y1="835" x2="1075" y2="835" stroke="var(--diagram-bw)" stroke-width="2" stroke-linecap="round" />
+      <line x1="1015" y1="845" x2="1075" y2="845" stroke="var(--diagram-bw)" stroke-width="2" stroke-linecap="round" />
+      <line x1="1025" y1="855" x2="1075" y2="855" stroke="var(--diagram-bw)" stroke-width="2" stroke-linecap="round" />
+      <circle cx="1010" cy="855" r="3" fill="var(--diagram-bw)" />
+      <!-- Label -->
+      <text x="1040" y="904" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Receiver</text>
+      <text x="1040" y="922" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">NIC Ingestion</text>
+    </g>
+
+    <!-- Center Wide Network Pipe / Conduit Visual -->
+    <g id="bw-pipe-visual">
+      <!-- 3D Network Transmission Cylinder / Conduit Body -->
+      <!-- Top and bottom contours for wide conduit -->
+      <path d="M 270 812 C 450 812, 750 812, 930 812 L 930 918 C 750 918, 450 918, 270 918 Z" fill="var(--diagram-bw-surface)" stroke="var(--diagram-bw-border)" stroke-width="1.5" />
+      
+      <!-- Left Pipe Rim (Opening) -->
+      <ellipse cx="270" cy="865" rx="14" ry="53" fill="var(--diagram-surface)" stroke="var(--diagram-bw)" stroke-width="2" />
+      
+      <!-- Right Pipe Rim (Exit) -->
+      <ellipse cx="930" cy="865" rx="14" ry="53" fill="var(--diagram-surface)" stroke="var(--diagram-bw)" stroke-width="2" />
+
+      <!-- Center Capacity Badge (Exactly centered at x=600, y=812) -->
+      <rect x="495" y="796" width="210" height="30" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-bw)" stroke-width="1.5" />
+      <text x="600" y="816" font-family="Inter,Arial,sans-serif" font-size="13.5" font-weight="800" fill="var(--diagram-title)" text-anchor="middle">1 Gbps (Max Capacity)</text>
+
+      <!-- Multi-Lane Data Tracks inside the Pipe -->
+      <!-- Lane 1 (y=840) -->
+      <line x1="284" y1="840" x2="916" y2="840" stroke="var(--diagram-bw-border)" stroke-width="1.5" stroke-dasharray="4 4" />
+      <!-- Lane 2 (y=865 - Center) -->
+      <line x1="284" y1="865" x2="916" y2="865" stroke="var(--diagram-bw-border)" stroke-width="1.5" stroke-dasharray="4 4" />
+      <!-- Lane 3 (y=890) -->
+      <line x1="284" y1="890" x2="916" y2="890" stroke="var(--diagram-bw-border)" stroke-width="1.5" stroke-dasharray="4 4" />
+
+      <!-- Multi-stream packet dots flowing in parallel (demonstrating wide channel capacity) -->
+      <!-- Lane 1 Animated Packets -->
+      <circle r="4.5" fill="var(--diagram-bw)">
+        <animateMotion path="M 284 840 H 916" dur="2.2s" begin="0.0s" repeatCount="indefinite" />
+      </circle>
+      <circle r="4.5" fill="var(--diagram-bw)">
+        <animateMotion path="M 284 840 H 916" dur="2.2s" begin="0.75s" repeatCount="indefinite" />
+      </circle>
+      <circle r="4.5" fill="var(--diagram-bw)">
+        <animateMotion path="M 284 840 H 916" dur="2.2s" begin="1.5s" repeatCount="indefinite" />
+      </circle>
+
+      <!-- Lane 2 Animated Packets (Staggered) -->
+      <circle r="4.5" fill="var(--diagram-bw)">
+        <animateMotion path="M 284 865 H 916" dur="2.2s" begin="0.25s" repeatCount="indefinite" />
+      </circle>
+      <circle r="4.5" fill="var(--diagram-bw)">
+        <animateMotion path="M 284 865 H 916" dur="2.2s" begin="1.0s" repeatCount="indefinite" />
+      </circle>
+      <circle r="4.5" fill="var(--diagram-bw)">
+        <animateMotion path="M 284 865 H 916" dur="2.2s" begin="1.75s" repeatCount="indefinite" />
+      </circle>
+
+      <!-- Lane 3 Animated Packets (Staggered) -->
+      <circle r="4.5" fill="var(--diagram-bw)">
+        <animateMotion path="M 284 890 H 916" dur="2.2s" begin="0.5s" repeatCount="indefinite" />
+      </circle>
+      <circle r="4.5" fill="var(--diagram-bw)">
+        <animateMotion path="M 284 890 H 916" dur="2.2s" begin="1.25s" repeatCount="indefinite" />
+      </circle>
+      <circle r="4.5" fill="var(--diagram-bw)">
+        <animateMotion path="M 284 890 H 916" dur="2.2s" begin="2.0s" repeatCount="indefinite" />
+      </circle>
+
+      <!-- Sub-caption below pipe -->
+      <text x="600" y="942" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="600" fill="var(--diagram-bw-text)" text-anchor="middle">The wider the pipe, the more data it can carry simultaneously</text>
+    </g>
+
+    <!-- Topmost Card Border (Mandatory Layering Rule) -->
+    <rect x="50" y="710" width="1100" height="265" rx="14" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- ==================== FOOTER TAKEAWAY ==================== -->
+  <g id="footer-summary">
+    <text x="600" y="1005" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Bandwidth is the maximum potential width; Throughput is the actual delivered payload rate; Latency is the round-trip travel time.</text>
+  </g>
+</svg>

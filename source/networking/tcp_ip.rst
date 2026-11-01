@@ -142,6 +142,10 @@ congestion, link quality, protocol overhead, or other bottlenecks. **Goodput**
 counts only useful application data delivered, excluding protocol overhead and
 retransmitted data.
 
+For a dedicated comparative analysis, interactive animations, and diagnostic
+workflows covering the differences between delay, capacity, and processing
+rate, see :doc:`latency_throughput_bandwidth`.
+
 Practical note
 --------------
 
