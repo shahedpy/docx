@@ -144,6 +144,53 @@
         --chart-axis: #94A3B8;
       }
 
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+
+        --c-blue: #2563EB;
+        --c-blue-soft: #EFF6FF;
+        --c-blue-border: #93C5FD;
+        --c-blue-text: #1E40AF;
+
+        --c-purple: #7C3AED;
+        --c-purple-soft: #F5F3FF;
+        --c-purple-border: #DDD6FE;
+        --c-purple-text: #5B21B6;
+
+        --c-rose: #E11D48;
+        --c-rose-soft: #FFF1F2;
+        --c-rose-border: #FECDD3;
+        --c-rose-text: #9F1239;
+
+        --c-emerald: #059669;
+        --c-emerald-soft: #ECFDF5;
+        --c-emerald-border: #A7F3D0;
+        --c-emerald-text: #065F46;
+
+        --c-amber: #D97706;
+        --c-amber-soft: #FFFBEB;
+        --c-amber-border: #FDE68A;
+        --c-amber-text: #92400E;
+
+        --c-cyan: #0891B2;
+        --c-cyan-soft: #ECFEFF;
+        --c-cyan-border: #A5F3FC;
+        --c-cyan-text: #155E75;
+
+        --chart-grid: #E2E8F0;
+        --chart-axis: #64748B;
+      }
+
       @keyframes pipePulse {
         0% { stroke-dashoffset: 16; }
         100% { stroke-dashoffset: 0; }
@@ -322,19 +369,19 @@
       <text x="69" y="41" font-family="ui-monospace, monospace" font-size="7.5" fill="var(--diagram-text-muted)" text-anchor="middle">μᵢ = mean(Cᵢ)</text>
     </g>
 
-    <!-- Clear Feedback Loop Corridor (y=100..132, ZERO overlap!) -->
-    <path d="M 451 100 L 451 114 L 305 114 L 305 102" fill="none" stroke="var(--c-amber)" stroke-width="1.6" class="animated-pipe" marker-end="url(#loop-arrow)" />
-    <rect x="330" y="105" width="134" height="18" rx="9" fill="var(--c-amber-soft)" stroke="var(--c-amber-border)" stroke-width="1" />
-    <text x="397" y="117" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c-amber-text)" text-anchor="middle">REPEAT STEPS 3 &amp; 4</text>
+    <!-- Feedback loop: Repeats Lloyd's EM cycle from Step 4 (Update) back to Step 3 (Assign) -->
+    <path d="M 451 100 L 451 128 L 305 128 L 305 101" fill="none" stroke="var(--c-amber)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" class="animated-pipe" marker-end="url(#loop-arrow)" />
+    <rect x="317" y="105" width="122" height="17" rx="8.5" fill="var(--c-amber-soft)" stroke="var(--c-amber-border)" stroke-width="1" />
+    <text x="378" y="117" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c-amber-text)" text-anchor="middle">REPEAT STEPS 3 &amp; 4</text>
 
-    <!-- Convergence Banner (y=136..204, clean separated container) -->
-    <g transform="translate(14, 136)">
-      <rect x="0" y="0" width="504" height="68" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
-      <text x="14" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--c-amber)">CONVERGENCE CRITERIA &amp; LLOYD'S ALGORITHM</text>
-      <text x="14" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="400" fill="var(--diagram-text)">
+    <!-- Convergence Banner (y=140..204, clean separated container) -->
+    <g transform="translate(14, 140)">
+      <rect x="0" y="0" width="504" height="64" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="14" y="17" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--c-amber)">CONVERGENCE CRITERIA &amp; LLOYD'S ALGORITHM</text>
+      <text x="14" y="33" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="400" fill="var(--diagram-text)">
         • Loop terminates when assignments freeze or centroid shift &lt; ε tolerance.
       </text>
-      <text x="14" y="49" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="400" fill="var(--diagram-text)">
+      <text x="14" y="48" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="400" fill="var(--diagram-text)">
         • Monotonically decreases WCSS; K-Means++ prevents poor local minima.
       </text>
     </g>

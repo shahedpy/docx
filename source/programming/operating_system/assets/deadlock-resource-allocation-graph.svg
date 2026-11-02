@@ -1,0 +1,329 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="100%" height="100%" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Resource-Allocation Graph (RAG) Circular Wait Deadlock</title>
+  <desc id="desc">Formal directed Resource-Allocation Graph demonstrating Coffman circular wait deadlock between Process P0 and Process P1 competing for single-instance Resource R1 and Resource R2, showing assignment and request edges.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --shadow-color: rgba(15, 23, 42, 0.08);
+
+        /* Process Nodes (Circles) */
+        --proc-bg: #EFF6FF;
+        --proc-border: #2563EB;
+        --proc-text: #1D4ED8;
+        --proc-label: #1E40AF;
+
+        /* Resource Nodes (Rectangles) */
+        --res-bg: #F8FAFC;
+        --res-border: #475569;
+        --res-text: #0F172A;
+        --res-slot: #E2E8F0;
+        --res-dot: #0284C7;
+
+        /* Edges */
+        --edge-alloc: #059669;
+        --edge-alloc-bg: #ECFDF5;
+        --edge-req: #E11D48;
+        --edge-req-bg: #FFF1F2;
+
+        /* Card and Callout */
+        --card-header-bg: #2563EB;
+        --card-badge-bg: rgba(255, 255, 255, 0.22);
+        --alert-bg: #FEF2F2;
+        --alert-border: #FECDD3;
+        --alert-text: #991B1B;
+        --alert-title: #7F1D1D;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --shadow-color: rgba(0, 0, 0, 0.35);
+
+          /* Process Nodes */
+          --proc-bg: #172554;
+          --proc-border: #3B82F6;
+          --proc-text: #BFDBFE;
+          --proc-label: #93C5FD;
+
+          /* Resource Nodes */
+          --res-bg: #0F172A;
+          --res-border: #64748B;
+          --res-text: #F8FAFC;
+          --res-slot: #1E293B;
+          --res-dot: #38BDF8;
+
+          /* Edges */
+          --edge-alloc: #10B981;
+          --edge-alloc-bg: rgba(16, 185, 129, 0.15);
+          --edge-req: #FB7185;
+          --edge-req-bg: rgba(244, 63, 94, 0.15);
+
+          /* Card and Callout */
+          --card-header-bg: #1D4ED8;
+          --card-badge-bg: rgba(255, 255, 255, 0.2);
+          --alert-bg: #450A0A;
+          --alert-border: #991B1B;
+          --alert-text: #FECDD3;
+          --alert-title: #FCA5A5;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --shadow-color: rgba(0, 0, 0, 0.35);
+
+        --proc-bg: #172554;
+        --proc-border: #3B82F6;
+        --proc-text: #BFDBFE;
+        --proc-label: #93C5FD;
+
+        --res-bg: #0F172A;
+        --res-border: #64748B;
+        --res-text: #F8FAFC;
+        --res-slot: #1E293B;
+        --res-dot: #38BDF8;
+
+        --edge-alloc: #10B981;
+        --edge-alloc-bg: rgba(16, 185, 129, 0.15);
+        --edge-req: #FB7185;
+        --edge-req-bg: rgba(244, 63, 94, 0.15);
+
+        --card-header-bg: #1D4ED8;
+        --card-badge-bg: rgba(255, 255, 255, 0.2);
+        --alert-bg: #450A0A;
+        --alert-border: #991B1B;
+        --alert-text: #FECDD3;
+        --alert-title: #FCA5A5;
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --shadow-color: rgba(15, 23, 42, 0.08);
+
+        --proc-bg: #EFF6FF;
+        --proc-border: #2563EB;
+        --proc-text: #1D4ED8;
+        --proc-label: #1E40AF;
+
+        --res-bg: #F8FAFC;
+        --res-border: #475569;
+        --res-text: #0F172A;
+        --res-slot: #E2E8F0;
+        --res-dot: #0284C7;
+
+        --edge-alloc: #059669;
+        --edge-alloc-bg: #ECFDF5;
+        --edge-req: #E11D48;
+        --edge-req-bg: #FFF1F2;
+
+        --card-header-bg: #2563EB;
+        --card-badge-bg: rgba(255, 255, 255, 0.22);
+        --alert-bg: #FEF2F2;
+        --alert-border: #FECDD3;
+        --alert-text: #991B1B;
+        --alert-title: #7F1D1D;
+      }
+
+      .text-title { font-family: Inter, system-ui, -apple-system, sans-serif; font-weight: 700; fill: var(--diagram-title); }
+      .text-header { font-family: Inter, system-ui, -apple-system, sans-serif; font-weight: 600; fill: var(--diagram-title); }
+      .text-body { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 11px; fill: var(--diagram-text); line-height: 1.4; }
+      .text-muted { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 11px; fill: var(--diagram-text-muted); }
+      .text-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; font-size: 10.5px; fill: var(--diagram-text); }
+      .badge-text { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 9.5px; font-weight: 700; fill: #ffffff; text-transform: uppercase; letter-spacing: 0.5px; }
+
+      /* Directed Edge Animation */
+      @keyframes edgeDash {
+        to { stroke-dashoffset: -24; }
+      }
+      .anim-req {
+        stroke-dasharray: 6 5;
+        animation: edgeDash 2.4s linear infinite;
+      }
+      .anim-alloc {
+        stroke-dasharray: 8 4;
+        animation: edgeDash 3s linear infinite;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .anim-req, .anim-alloc { animation: none !important; }
+      }
+    </style>
+
+    <!-- Markers for Directed Arrows -->
+    <marker id="arrow-alloc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--edge-alloc)"/>
+    </marker>
+    <marker id="arrow-req" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--edge-req)"/>
+    </marker>
+
+    <!-- Card Shadow -->
+    <filter id="box-shadow" x="-5%" y="-5%" width="110%" height="112%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="var(--shadow-color)"/>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="960" height="420" rx="14" fill="var(--diagram-bg)"/>
+
+  <!-- Top Title Banner -->
+  <g transform="translate(36, 20)">
+    <text class="text-title" x="0" y="20" font-size="18">Circular Wait &amp; Resource-Allocation Graph (RAG)</text>
+    <text class="text-muted" x="0" y="38" font-size="12">A closed directed cycle with single-instance resources produces an inescapable deadlock state.</text>
+  </g>
+
+  <!-- ==================== LEFT: RESOURCE-ALLOCATION GRAPH ==================== -->
+  <g transform="translate(36, 75)">
+    <!-- RAG Background Container -->
+    <rect width="524" height="325" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" filter="url(#box-shadow)"/>
+
+    <!-- Section Eyebrow -->
+    <text x="18" y="24" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700" fill="var(--diagram-text-muted)" letter-spacing="0.6" text-transform="uppercase">Directed Graph State (Single-Instance Units)</text>
+
+    <!--  DIRECTED EDGES (CYCLE)  -->
+    <!-- Edge 1: TOP (R1 -> P0) [Assignment: Allocated to P0] -->
+    <path d="M 380 145 L 202 145" fill="none" stroke="var(--edge-alloc)" stroke-width="2.5" class="anim-alloc" marker-end="url(#arrow-alloc)"/>
+    <rect x="236" y="127" width="108" height="18" rx="9" fill="var(--edge-alloc-bg)" stroke="var(--edge-alloc)" stroke-width="1"/>
+    <text x="290" y="139.5" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="var(--edge-alloc)">ALLOCATED TO P₀</text>
+
+    <!-- Edge 2: LEFT (P0 -> R2) [Request: P0 waits for R2] -->
+    <path d="M 160 183 L 160 238" fill="none" stroke="var(--edge-req)" stroke-width="2.5" class="anim-req" marker-end="url(#arrow-req)"/>
+    <rect x="52" y="202" width="96" height="18" rx="9" fill="var(--edge-req-bg)" stroke="var(--edge-req)" stroke-width="1"/>
+    <text x="100" y="214.5" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="var(--edge-req)">REQUESTS R₂</text>
+
+    <!-- Edge 3: BOTTOM (R2 -> P1) [Assignment: Allocated to P1] -->
+    <path d="M 210 275 L 388 275" fill="none" stroke="var(--edge-alloc)" stroke-width="2.5" class="anim-alloc" marker-end="url(#arrow-alloc)"/>
+    <rect x="246" y="283" width="108" height="18" rx="9" fill="var(--edge-alloc-bg)" stroke="var(--edge-alloc)" stroke-width="1"/>
+    <text x="300" y="295.5" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="var(--edge-alloc)">ALLOCATED TO P₁</text>
+
+    <!-- Edge 4: RIGHT (P1 -> R1) [Request: P1 waits for R1] -->
+    <path d="M 430 237 L 430 182" fill="none" stroke="var(--edge-req)" stroke-width="2.5" class="anim-req" marker-end="url(#arrow-req)"/>
+    <rect x="442" y="202" width="96" height="18" rx="9" fill="var(--edge-req-bg)" stroke="var(--edge-req)" stroke-width="1"/>
+    <text x="490" y="214.5" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="var(--edge-req)">REQUESTS R₁</text>
+
+    <!--  GRAPH NODES  -->
+
+    <!-- NODE P0: Process 0 (Top-Left Circle) -->
+    <g transform="translate(160, 145)">
+      <circle r="38" fill="var(--proc-bg)" stroke="var(--proc-border)" stroke-width="2.2" filter="url(#box-shadow)"/>
+      <text text-anchor="middle" y="-4" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="800" fill="var(--proc-text)">P₀</text>
+      <text text-anchor="middle" y="14" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="600" fill="var(--proc-label)" letter-spacing="0.5">PROCESS</text>
+    </g>
+
+    <!-- NODE R1: Resource 1 (Top-Right Rectangle) -->
+    <g transform="translate(380, 110)">
+      <rect width="100" height="70" rx="8" fill="var(--res-bg)" stroke="var(--res-border)" stroke-width="2" filter="url(#box-shadow)"/>
+      <text x="50" y="24" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="800" fill="var(--res-text)">R₁</text>
+      <text x="50" y="38" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-text-muted)">RESOURCE</text>
+      <!-- Single Unit Dot Slot -->
+      <rect x="36" y="44" width="28" height="18" rx="4" fill="var(--res-slot)" stroke="var(--res-border)" stroke-width="1"/>
+      <circle cx="50" cy="53" r="4.5" fill="var(--res-dot)"/>
+    </g>
+
+    <!-- NODE R2: Resource 2 (Bottom-Left Rectangle) -->
+    <g transform="translate(110, 240)">
+      <rect width="100" height="70" rx="8" fill="var(--res-bg)" stroke="var(--res-border)" stroke-width="2" filter="url(#box-shadow)"/>
+      <text x="50" y="24" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="800" fill="var(--res-text)">R₂</text>
+      <text x="50" y="38" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-text-muted)">RESOURCE</text>
+      <!-- Single Unit Dot Slot -->
+      <rect x="36" y="44" width="28" height="18" rx="4" fill="var(--res-slot)" stroke="var(--res-border)" stroke-width="1"/>
+      <circle cx="50" cy="53" r="4.5" fill="var(--res-dot)"/>
+    </g>
+
+    <!-- NODE P1: Process 1 (Bottom-Right Circle) -->
+    <g transform="translate(430, 275)">
+      <circle r="38" fill="var(--proc-bg)" stroke="var(--proc-border)" stroke-width="2.2" filter="url(#box-shadow)"/>
+      <text text-anchor="middle" y="-4" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="800" fill="var(--proc-text)">P₁</text>
+      <text text-anchor="middle" y="14" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="600" fill="var(--proc-label)" letter-spacing="0.5">PROCESS</text>
+    </g>
+
+    <!-- Cycle Indicator in Center -->
+    <g transform="translate(295, 210)">
+      <circle r="18" fill="var(--edge-req-bg)" stroke="var(--edge-req)" stroke-width="1.2"/>
+      <text text-anchor="middle" y="4" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="800" fill="var(--edge-req)">↻</text>
+    </g>
+
+    <!-- Bottom RAG Graph Legend -->
+    <g transform="translate(20, 305)">
+      <!-- Assignment Item -->
+      <line x1="10" y1="-2" x2="32" y2="-2" stroke="var(--edge-alloc)" stroke-width="2.2" marker-end="url(#arrow-alloc)"/>
+      <text x="40" y="1" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="600" fill="var(--diagram-text)">Assignment Edge (Rⱼ → Pᵢ: Holds Unit)</text>
+
+      <!-- Request Item -->
+      <line x1="265" y1="-2" x2="287" y2="-2" stroke="var(--edge-req)" stroke-width="2.2" stroke-dasharray="4 3" marker-end="url(#arrow-req)"/>
+      <text x="295" y="1" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="600" fill="var(--diagram-text)">Request Edge (Pᵢ → Rⱼ: Waiting)</text>
+    </g>
+  </g>
+
+  <!-- ==================== RIGHT: COFFMAN CHARACTERIZATION CARD ==================== -->
+  <g transform="translate(580, 75)">
+    <rect width="344" height="325" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" filter="url(#box-shadow)"/>
+
+    <!-- Header Banner with Square Bottom Corners -->
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 334 A 10 10 0 0 1 344 10 V 32 H 0 Z" fill="var(--card-header-bg)"/>
+    <text x="14" y="20.5" font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="12" fill="#ffffff">Deadlock Characterization</text>
+    <rect x="238" y="7" width="94" height="18" rx="9" fill="var(--card-badge-bg)"/>
+    <text class="badge-text" x="285" y="19.5" text-anchor="middle">Coffman RAG</text>
+
+    <!-- Condition Breakdown List -->
+    <g transform="translate(16, 44)">
+      <!-- Condition 1 -->
+      <text class="text-header" x="0" y="10" font-size="11.5">• 1. Mutual Exclusion</text>
+      <text class="text-muted" x="12" y="23">R₁ and R₂ are non-shareable (1 unit each).</text>
+
+      <!-- Condition 2 -->
+      <text class="text-header" x="0" y="47" font-size="11.5">• 2. Hold and Wait</text>
+      <text class="text-muted" x="12" y="60">P₀ holds R₁ &amp; waits for R₂; P₁ holds R₂ &amp; waits for R₁.</text>
+
+      <!-- Condition 3 -->
+      <text class="text-header" x="0" y="84" font-size="11.5">• 3. No Preemption</text>
+      <text class="text-muted" x="12" y="97">Neither resource can be forcibly seized by the OS.</text>
+
+      <!-- Condition 4 -->
+      <text class="text-header" x="0" y="121" font-size="11.5">• 4. Circular Wait (The Cycle)</text>
+      <text class="text-muted" x="12" y="134">Closed chain: P₀ → R₂ → P₁ → R₁ → P₀.</text>
+
+      <!-- Deadlock Proof & Inescapable State Callout -->
+      <g transform="translate(0, 154)">
+        <rect width="312" height="106" rx="8" fill="var(--alert-bg)" stroke="var(--alert-border)" stroke-width="1"/>
+        <text x="12" y="20" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700" fill="var(--alert-title)">Deterministic Deadlock Rule:</text>
+        <text class="text-muted" x="12" y="38">1. Single-instance resources + directed cycle</text>
+        <text class="text-muted" x="26" y="52">⇒ <tspan font-weight="700" fill="var(--alert-text)">Deadlock is guaranteed to exist</tspan>.</text>
+        <text class="text-muted" x="12" y="70">2. Neither process can proceed or release;</text>
+        <text class="text-muted" x="26" y="84">system is trapped in an permanent wait state.</text>
+      </g>
+    </g>
+    <rect width="344" height="325" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+</svg>

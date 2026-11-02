@@ -56,23 +56,13 @@ simultaneously (known as the **Coffman conditions**):
    - :math:`P_{n-1}` is waiting for a resource held by :math:`P_n`, and
    - :math:`P_n` is waiting for a resource held by :math:`P_0`.
 
-.. code-block:: text
+.. figure:: assets/deadlock-resource-allocation-graph.svg
+   :alt: Directed Resource-Allocation Graph (RAG) illustrating a circular wait deadlock between Process P0 and Process P1 competing for single-instance Resource R1 and Resource R2, showing assignment edges and request edges.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
 
-   +----------------+         Holds R1         +----------------+
-   |                | -----------------------> |                |
-   |   Process P0   |                          |   Resource R1  |
-   |                | <....................... |                |
-   +----------------+        Requests R1       +----------------+
-          |                                            ^
-          | Requests R2                                | Holds R1
-          v                                            |
-   +----------------+         Holds R2         +----------------+
-   |                | <....................... |                |
-   |   Resource R2  |                          |   Process P1   |
-   |                | -----------------------> |                |
-   +----------------+        Requests R2       +----------------+
-
-   Circular dependency: P0 holds R1 and waits for R2; P1 holds R2 and waits for R1.
+   Resource-Allocation Graph (RAG) demonstrating Coffman's circular wait condition: a closed directed dependency cycle with single-instance resources produces an inescapable deadlock.
 
 Resource-Allocation Graphs
 --------------------------
