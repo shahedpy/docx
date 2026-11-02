@@ -61,7 +61,10 @@ framework links point to their maintained official documentation.
    :doc:`shipping checklist <../backend/shipping_checklist>` and
    :doc:`security guidance <../devops/security>`; pick one hosting target and
    verify health checks, logs, and recovery before calling the release done.
-6. **Add model capabilities.** Learn model input and output, tokens, context
+6. **Add model capabilities.** Learn model input and output, tokens,
+   self-attention, temperature and sampling settings, fine-tuning, model
+   distillation, quantization, stateless architectures, prompt injection defenses,
+   mechanistic interpretability and activation steering, world models and interactive simulation, context
    limits, prompting, and evaluation in :doc:`AI Engineering Concepts
    <ai_engineering_concepts>`. Use :doc:`Ollama <ollama>` to experiment with a
    local model, or connect a hosted model through its provider API.
@@ -80,12 +83,16 @@ framework links point to their maintained official documentation.
 Core Topics
 -----------
 
-The engineering guide covers language models, retrieval, prompting, model
-evaluation, and agent concepts. The prompting guide turns task requirements
-into reusable instructions; the practical workflows guide connects those
-instructions to reviewed artifacts and products. The production RAG guide develops the
-ingestion-to-monitoring workflow, and the vector database guide expands
-semantic search. The agent protocols guide details four communication
+The engineering guide covers language models, the self-attention mechanism,
+sampling parameters (temperature, Top-P, Top-K), fine-tuning, model
+distillation, model quantization, stateless architectures, multi-turn conversation state,
+prompt injection and security boundaries, mechanistic interpretability, Sparse Autoencoders,
+activation steering, world models and interactive simulation, retrieval, prompting, model
+evaluation, and agent concepts. The prompting guide turns task requirements into
+reusable instructions; the practical workflows guide connects those
+instructions to reviewed artifacts and products. The production RAG guide
+develops the ingestion-to-monitoring workflow, and the vector database guide
+expands semantic search. The agent protocols guide details four communication
 boundaries (AG-UI, Function Calling, MCP, and Agent2Agent). Ollama provides a
 local model workflow. The resources directory keeps external references
 separate from reusable engineering guidance.

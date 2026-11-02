@@ -1,0 +1,420 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" role="img" aria-labelledby="def-title def-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="def-title">Prompt Injection Defense-in-Depth Architecture</title>
+  <desc id="def-desc">A comparative diagram illustrating four production defense layers against prompt injection in LLM systems: Structural Delimiters, Least Privilege Tool Partitioning, Dual-LLM Quarantine, and Egress Guardrails with Human-in-the-Loop Confirmation.</desc>
+  <defs>
+    <style>
+      :root {
+        --def-bg: #F8FAFC;
+        --def-surface: #FFFFFF;
+        --def-surface-subtle: #F1F5F9;
+        --def-title: #0F172A;
+        --def-text: #1E293B;
+        --def-text-muted: #64748B;
+        --def-border: #CBD5E1;
+        --def-border-subtle: #E2E8F0;
+        --def-shadow-color: #0F172A;
+        --def-shadow-opacity: .05;
+
+        /* Col 1: Structural Delimiters (Blue) */
+        --c1-surface: #EFF6FF;
+        --c1-header: #DBEAFE;
+        --c1-border: #93C5FD;
+        --c1-accent: #2563EB;
+        --c1-text: #1E40AF;
+
+        /* Col 2: Privilege Partitioning (Emerald) */
+        --c2-surface: #ECFDF5;
+        --c2-header: #D1FAE5;
+        --c2-border: #A7F3D0;
+        --c2-accent: #059669;
+        --c2-text: #065F46;
+
+        /* Col 3: Dual-LLM Quarantine (Indigo) */
+        --c3-surface: #EEF2FF;
+        --c3-header: #E0E7FF;
+        --c3-border: #C7D2FE;
+        --c3-accent: #4F46E5;
+        --c3-text: #3730A3;
+
+        /* Col 4: Egress and HITL (Amber) */
+        --c4-surface: #FFFBEB;
+        --c4-header: #FEF3C7;
+        --c4-border: #FDE68A;
+        --c4-accent: #D97706;
+        --c4-text: #92400E;
+
+        /* Evaluation Pills */
+        --pill-good-bg: #DCFCE7;
+        --pill-good-border: #86EFAC;
+        --pill-good-text: #166534;
+
+        --pill-warn-bg: #FEF3C7;
+        --pill-warn-border: #FCD34D;
+        --pill-warn-text: #92400E;
+
+        --pill-info-bg: #DBEAFE;
+        --pill-info-border: #93C5FD;
+        --pill-info-text: #1E40AF;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --def-bg: #0B1120;
+          --def-surface: #1E293B;
+          --def-surface-subtle: #152238;
+          --def-title: #F8FAFC;
+          --def-text: #E2E8F0;
+          --def-text-muted: #94A3B8;
+          --def-border: #334155;
+          --def-border-subtle: #243247;
+          --def-shadow-color: #000000;
+          --def-shadow-opacity: .35;
+
+          /* Col 1: Structural Delimiters */
+          --c1-surface: #102347;
+          --c1-header: #17356E;
+          --c1-border: #2563EB;
+          --c1-accent: #60A5FA;
+          --c1-text: #BFDBFE;
+
+          /* Col 2: Privilege Partitioning */
+          --c2-surface: #064E3B;
+          --c2-header: #065F46;
+          --c2-border: #059669;
+          --c2-accent: #34D399;
+          --c2-text: #A7F3D0;
+
+          /* Col 3: Dual-LLM Quarantine */
+          --c3-surface: #1E1B4B;
+          --c3-header: #312E81;
+          --c3-border: #4338CA;
+          --c3-accent: #818CF8;
+          --c3-text: #E0E7FF;
+
+          /* Col 4: Egress and HITL */
+          --c4-surface: #361E04;
+          --c4-header: #5C3206;
+          --c4-border: #B45309;
+          --c4-accent: #FBBF24;
+          --c4-text: #FDE68A;
+
+          /* Evaluation Pills */
+          --pill-good-bg: #064E3B;
+          --pill-good-border: #10B981;
+          --pill-good-text: #6EE7B7;
+
+          --pill-warn-bg: #5C3206;
+          --pill-warn-border: #D97706;
+          --pill-warn-text: #FDE68A;
+
+          --pill-info-bg: #172554;
+          --pill-info-border: #2563EB;
+          --pill-info-text: #BFDBFE;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --def-bg: #0B1120;
+        --def-surface: #1E293B;
+        --def-surface-subtle: #152238;
+        --def-title: #F8FAFC;
+        --def-text: #E2E8F0;
+        --def-text-muted: #94A3B8;
+        --def-border: #334155;
+        --def-border-subtle: #243247;
+        --def-shadow-color: #000000;
+        --def-shadow-opacity: .35;
+
+        --c1-surface: #102347;
+        --c1-header: #17356E;
+        --c1-border: #2563EB;
+        --c1-accent: #60A5FA;
+        --c1-text: #BFDBFE;
+
+        --c2-surface: #064E3B;
+        --c2-header: #065F46;
+        --c2-border: #059669;
+        --c2-accent: #34D399;
+        --c2-text: #A7F3D0;
+
+        --c3-surface: #1E1B4B;
+        --c3-header: #312E81;
+        --c3-border: #4338CA;
+        --c3-accent: #818CF8;
+        --c3-text: #E0E7FF;
+
+        --c4-surface: #361E04;
+        --c4-header: #5C3206;
+        --c4-border: #B45309;
+        --c4-accent: #FBBF24;
+        --c4-text: #FDE68A;
+
+        --pill-good-bg: #064E3B;
+        --pill-good-border: #10B981;
+        --pill-good-text: #6EE7B7;
+
+        --pill-warn-bg: #5C3206;
+        --pill-warn-border: #D97706;
+        --pill-warn-text: #FDE68A;
+
+        --pill-info-bg: #172554;
+        --pill-info-border: #2563EB;
+        --pill-info-text: #BFDBFE;
+      }
+
+      @keyframes shieldPulse {
+        0%, 100% { opacity: 0.85; }
+        50% { opacity: 0.45; }
+      }
+
+      .shield-glow {
+        animation: shieldPulse 3s ease-in-out infinite;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .shield-glow { animation: none !important; }
+      }
+    </style>
+    <filter id="card-shadow" x="-4%" y="-2%" width="108%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--def-shadow-color)" flood-opacity="var(--def-shadow-opacity)" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="420" fill="var(--def-bg)" rx="12" />
+
+  <!-- Title & Subtitle -->
+  <g transform="translate(24, 20)">
+    <text x="0" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="var(--def-title)">Prompt Injection Defense-in-Depth Architecture</text>
+    <text x="0" y="38" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="400" fill="var(--def-text-muted)">Multilayered engineering controls to isolate untrusted content, restrict agent capabilities, and prevent exfiltration</text>
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- COLUMN 1: Structural XML Framing                                          -->
+  <!-- ========================================================================= -->
+  <g transform="translate(24, 68)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="216" height="332" rx="9" fill="var(--def-surface)" />
+    <path d="M 0 9 A 9 9 0 0 1 9 0 H 207 A 9 9 0 0 1 216 9 V 42 H 0 Z" fill="var(--c1-header)" />
+    <circle cx="18" cy="21" r="9" fill="var(--c1-accent)" />
+    <text x="18" y="25" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+    <text x="34" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="var(--c1-text)">XML Framing</text>
+    <text x="34" y="33" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="500" fill="var(--c1-text)" opacity="0.85">Structural tag isolation</text>
+
+    <!-- Diagram -->
+    <g transform="translate(10, 50)">
+      <rect x="0" y="0" width="196" height="88" rx="5" fill="var(--c1-surface)" stroke="var(--c1-border)" stroke-width="1" />
+      
+      <rect x="8" y="8" width="180" height="20" rx="3" fill="var(--def-surface)" stroke="var(--c1-border)" />
+      <text x="14" y="22" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="var(--c1-accent)">&lt;untrusted_data&gt;</text>
+      
+      <rect x="8" y="32" width="180" height="26" rx="3" fill="var(--def-surface)" stroke="var(--c1-border)" />
+      <text x="14" y="44" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" font-weight="500" fill="var(--def-text)">Raw webpage/email tokens</text>
+      <text x="14" y="54" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" font-weight="400" fill="var(--def-text-muted)">Evaluated strictly as data</text>
+
+      <rect x="8" y="62" width="180" height="18" rx="3" fill="var(--def-surface)" stroke="var(--c1-border)" />
+      <text x="14" y="75" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="var(--c1-accent)">&lt;/untrusted_data&gt;</text>
+    </g>
+
+    <!-- Metrics -->
+    <g transform="translate(10, 148)">
+      <text x="2" y="12" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="600" fill="var(--def-text-muted)">Defense Type:</text>
+      <rect x="96" y="2" width="98" height="15" rx="3" fill="var(--pill-info-bg)" stroke="var(--pill-info-border)" stroke-width="0.8" />
+      <text x="145" y="13" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--pill-info-text)" text-anchor="middle">Syntactic Prompting</text>
+
+      <text x="2" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="600" fill="var(--def-text-muted)">Assurance Level:</text>
+      <rect x="96" y="22" width="98" height="15" rx="3" fill="var(--pill-warn-bg)" stroke="var(--pill-warn-border)" stroke-width="0.8" />
+      <text x="145" y="33" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--pill-warn-text)" text-anchor="middle">Partial (Heuristic)</text>
+
+      <text x="2" y="52" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="600" fill="var(--def-text-muted)">Implementation:</text>
+      <rect x="96" y="42" width="98" height="15" rx="3" fill="var(--pill-good-bg)" stroke="var(--pill-good-border)" stroke-width="0.8" />
+      <text x="145" y="53" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--pill-good-text)" text-anchor="middle">Zero Overhead</text>
+    </g>
+
+    <!-- Best Practices -->
+    <g transform="translate(10, 222)">
+      <rect x="0" y="0" width="196" height="98" rx="5" fill="var(--def-surface-subtle)" stroke="var(--def-border)" stroke-width="1" />
+      <text x="8" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--def-title)">How to Apply:</text>
+      <text x="8" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="400" fill="var(--def-text)">• Wrap user and web inputs</text>
+      <text x="8" y="48" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="400" fill="var(--def-text)">• Instruct model to treat tags</text>
+      <text x="8" y="64" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="400" fill="var(--def-text)">  as passive content only</text>
+      <text x="8" y="84" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="600" fill="var(--pill-warn-text)">Note: Not a silver bullet alone</text>
+    </g>
+
+    <rect x="0" y="0" width="216" height="332" rx="9" fill="none" stroke="var(--c1-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- COLUMN 2: Tool Privilege Partitioning                                     -->
+  <!-- ========================================================================= -->
+  <g transform="translate(256, 68)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="216" height="332" rx="9" fill="var(--def-surface)" />
+    <path d="M 0 9 A 9 9 0 0 1 9 0 H 207 A 9 9 0 0 1 216 9 V 42 H 0 Z" fill="var(--c2-header)" />
+    <circle cx="18" cy="21" r="9" fill="var(--c2-accent)" />
+    <text x="18" y="25" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+    <text x="34" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="var(--c2-text)">Tool Scoping</text>
+    <text x="34" y="33" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="500" fill="var(--c2-text)" opacity="0.85">Least privilege boundaries</text>
+
+    <!-- Diagram -->
+    <g transform="translate(10, 50)">
+      <rect x="0" y="0" width="196" height="88" rx="5" fill="var(--c2-surface)" stroke="var(--c2-border)" stroke-width="1" />
+      
+      <!-- Allowed tool -->
+      <rect x="8" y="8" width="180" height="22" rx="3" fill="var(--pill-good-bg)" stroke="var(--pill-good-border)" />
+      <text x="14" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--pill-good-text)">✓ fetch_web_page (Read-Only)</text>
+      
+      <!-- Denied tool 1 -->
+      <rect x="8" y="34" width="180" height="22" rx="3" fill="var(--def-surface)" stroke="var(--def-border)" opacity="0.8" />
+      <text x="14" y="48" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="#B91C1C">✕ read_passwords (Omitted)</text>
+
+      <!-- Denied tool 2 -->
+      <rect x="8" y="60" width="180" height="20" rx="3" fill="var(--def-surface)" stroke="var(--def-border)" opacity="0.8" />
+      <text x="14" y="74" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="#B91C1C">✕ send_email (Omitted)</text>
+    </g>
+
+    <!-- Metrics -->
+    <g transform="translate(10, 148)">
+      <text x="2" y="12" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="600" fill="var(--def-text-muted)">Defense Type:</text>
+      <rect x="96" y="2" width="98" height="15" rx="3" fill="var(--pill-info-bg)" stroke="var(--pill-info-border)" stroke-width="0.8" />
+      <text x="145" y="13" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--pill-info-text)" text-anchor="middle">Capability Isolation</text>
+
+      <text x="2" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="600" fill="var(--def-text-muted)">Assurance Level:</text>
+      <rect x="96" y="22" width="98" height="15" rx="3" fill="var(--pill-good-bg)" stroke="var(--pill-good-border)" stroke-width="0.8" />
+      <text x="145" y="33" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--pill-good-text)" text-anchor="middle">Architectural High</text>
+
+      <text x="2" y="52" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="600" fill="var(--def-text-muted)">Blast Radius:</text>
+      <rect x="96" y="42" width="98" height="15" rx="3" fill="var(--pill-good-bg)" stroke="var(--pill-good-border)" stroke-width="0.8" />
+      <text x="145" y="53" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--pill-good-text)" text-anchor="middle">Strictly Confined</text>
+    </g>
+
+    <!-- Best Practices -->
+    <g transform="translate(10, 222)">
+      <rect x="0" y="0" width="196" height="98" rx="5" fill="var(--def-surface-subtle)" stroke="var(--def-border)" stroke-width="1" />
+      <text x="8" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--def-title)">How to Apply:</text>
+      <text x="8" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="400" fill="var(--def-text)">• Never give secret tools to</text>
+      <text x="8" y="48" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="400" fill="var(--def-text)">  agents reading public web</text>
+      <text x="8" y="64" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="400" fill="var(--def-text)">• Restrict network &amp; file access</text>
+      <text x="8" y="84" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="600" fill="var(--pill-good-text)">Rule: Cannot exploit missing tools</text>
+    </g>
+
+    <rect x="0" y="0" width="216" height="332" rx="9" fill="none" stroke="var(--c2-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- COLUMN 3: Dual-LLM Quarantine                                             -->
+  <!-- ========================================================================= -->
+  <g transform="translate(488, 68)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="216" height="332" rx="9" fill="var(--def-surface)" />
+    <path d="M 0 9 A 9 9 0 0 1 9 0 H 207 A 9 9 0 0 1 216 9 V 42 H 0 Z" fill="var(--c3-header)" />
+    <circle cx="18" cy="21" r="9" fill="var(--c3-accent)" />
+    <text x="18" y="25" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+    <text x="34" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="var(--c3-text)">Dual-LLM Pattern</text>
+    <text x="34" y="33" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="500" fill="var(--c3-text)" opacity="0.85">Worker vs Controller roles</text>
+
+    <!-- Diagram -->
+    <g transform="translate(10, 50)">
+      <rect x="0" y="0" width="196" height="88" rx="5" fill="var(--c3-surface)" stroke="var(--c3-border)" stroke-width="1" />
+      
+      <!-- Worker LLM -->
+      <rect x="8" y="8" width="84" height="42" rx="3" fill="var(--def-surface)" stroke="var(--c3-border)" />
+      <text x="12" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--c3-accent)">Worker LLM</text>
+      <text x="12" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="7" font-weight="500" fill="var(--def-text)">Untrusted Parser</text>
+      <text x="12" y="42" font-family="system-ui, -apple-system, sans-serif" font-size="7" font-weight="600" fill="#B91C1C">Zero tools</text>
+
+      <!-- Arrow -->
+      <path d="M 96 29 H 108" stroke="var(--c3-accent)" stroke-width="1.5" />
+
+      <!-- Controller LLM -->
+      <rect x="112" y="8" width="76" height="42" rx="3" fill="var(--c3-header)" stroke="var(--c3-accent)" />
+      <text x="116" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--c3-text)">Controller</text>
+      <text x="116" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="7" font-weight="500" fill="var(--c3-text)">Privileged</text>
+      <text x="116" y="42" font-family="system-ui, -apple-system, sans-serif" font-size="7" font-weight="600" fill="var(--c3-text)">Schema-only</text>
+
+      <!-- JSON bridge -->
+      <rect x="8" y="56" width="180" height="24" rx="3" fill="var(--def-surface)" stroke="var(--c3-border)" />
+      <text x="98" y="71" font-family="ui-monospace, monospace" font-size="8" font-weight="600" fill="var(--c3-accent)" text-anchor="middle">Data sanitized into JSON schema</text>
+    </g>
+
+    <!-- Metrics -->
+    <g transform="translate(10, 148)">
+      <text x="2" y="12" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="600" fill="var(--def-text-muted)">Defense Type:</text>
+      <rect x="96" y="2" width="98" height="15" rx="3" fill="var(--pill-info-bg)" stroke="var(--pill-info-border)" stroke-width="0.8" />
+      <text x="145" y="13" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--pill-info-text)" text-anchor="middle">Process Isolation</text>
+
+      <text x="2" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="600" fill="var(--def-text-muted)">Assurance Level:</text>
+      <rect x="96" y="22" width="98" height="15" rx="3" fill="var(--pill-good-bg)" stroke="var(--pill-good-border)" stroke-width="0.8" />
+      <text x="145" y="33" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--pill-good-text)" text-anchor="middle">Very High</text>
+
+      <text x="2" y="52" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="600" fill="var(--def-text-muted)">Compute Cost:</text>
+      <rect x="96" y="42" width="98" height="15" rx="3" fill="var(--pill-warn-bg)" stroke="var(--pill-warn-border)" stroke-width="0.8" />
+      <text x="145" y="53" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--pill-warn-text)" text-anchor="middle">2x Model Invocations</text>
+    </g>
+
+    <!-- Best Practices -->
+    <g transform="translate(10, 222)">
+      <rect x="0" y="0" width="196" height="98" rx="5" fill="var(--def-surface-subtle)" stroke="var(--def-border)" stroke-width="1" />
+      <text x="8" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--def-title)">How to Apply:</text>
+      <text x="8" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="400" fill="var(--def-text)">• Quarantined LLM extracts facts</text>
+      <text x="8" y="48" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="400" fill="var(--def-text)">• Privileged LLM never touches</text>
+      <text x="8" y="64" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="400" fill="var(--def-text)">  unparsed third-party HTML</text>
+      <text x="8" y="84" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="600" fill="var(--c3-accent)">Standard for enterprise agents</text>
+    </g>
+
+    <rect x="0" y="0" width="216" height="332" rx="9" fill="none" stroke="var(--c3-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- COLUMN 4: Egress Filtering & HITL Confirmation                            -->
+  <!-- ========================================================================= -->
+  <g transform="translate(720, 68)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="216" height="332" rx="9" fill="var(--def-surface)" />
+    <path d="M 0 9 A 9 9 0 0 1 9 0 H 207 A 9 9 0 0 1 216 9 V 42 H 0 Z" fill="var(--c4-header)" />
+    <circle cx="18" cy="21" r="9" fill="var(--c4-accent)" />
+    <text x="18" y="25" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+    <text x="34" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="var(--c4-text)">Egress &amp; HITL</text>
+    <text x="34" y="33" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="500" fill="var(--c4-text)" opacity="0.85">Gatekeeping sensitive actions</text>
+
+    <!-- Diagram -->
+    <g transform="translate(10, 50)">
+      <rect x="0" y="0" width="196" height="88" rx="5" fill="var(--c4-surface)" stroke="var(--c4-border)" stroke-width="1" />
+      
+      <!-- Outgoing Scanner -->
+      <rect x="8" y="8" width="180" height="28" rx="3" fill="var(--def-surface)" stroke="var(--c4-border)" />
+      <text x="14" y="20" font-family="ui-monospace, monospace" font-size="8" font-weight="700" fill="var(--c4-accent)">Egress Filter (DLP / Regex):</text>
+      <text x="14" y="30" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" font-weight="500" fill="var(--def-text)">Blocks API keys, passwords, PII</text>
+
+      <!-- HITL Gate -->
+      <rect x="8" y="42" width="180" height="38" rx="3" fill="var(--c4-header)" stroke="var(--c4-accent)" class="shield-glow" />
+      <text x="14" y="55" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--c4-text)">Human Confirmation Gate:</text>
+      <text x="14" y="66" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" font-weight="500" fill="var(--c4-text)">Requires explicit user approval</text>
+      <text x="14" y="75" font-family="system-ui, -apple-system, sans-serif" font-size="7" font-weight="700" fill="var(--c4-accent)">for write, payment, or send actions</text>
+    </g>
+
+    <!-- Metrics -->
+    <g transform="translate(10, 148)">
+      <text x="2" y="12" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="600" fill="var(--def-text-muted)">Defense Type:</text>
+      <rect x="96" y="2" width="98" height="15" rx="3" fill="var(--pill-info-bg)" stroke="var(--pill-info-border)" stroke-width="0.8" />
+      <text x="145" y="13" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--pill-info-text)" text-anchor="middle">Output Interceptor</text>
+
+      <text x="2" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="600" fill="var(--def-text-muted)">Assurance Level:</text>
+      <rect x="96" y="22" width="98" height="15" rx="3" fill="var(--pill-good-bg)" stroke="var(--pill-good-border)" stroke-width="0.8" />
+      <text x="145" y="33" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--pill-good-text)" text-anchor="middle">Deterministic Stop</text>
+
+      <text x="2" y="52" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="600" fill="var(--def-text-muted)">Latency Impact:</text>
+      <rect x="96" y="42" width="98" height="15" rx="3" fill="var(--pill-warn-bg)" stroke="var(--pill-warn-border)" stroke-width="0.8" />
+      <text x="145" y="53" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--pill-warn-text)" text-anchor="middle">Requires User Action</text>
+    </g>
+
+    <!-- Best Practices -->
+    <g transform="translate(10, 222)">
+      <rect x="0" y="0" width="196" height="98" rx="5" fill="var(--def-surface-subtle)" stroke="var(--def-border)" stroke-width="1" />
+      <text x="8" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--def-title)">How to Apply:</text>
+      <text x="8" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="400" fill="var(--def-text)">• Intercept outgoing responses</text>
+      <text x="8" y="48" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="400" fill="var(--def-text)">• Never auto-execute destructive</text>
+      <text x="8" y="64" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="400" fill="var(--def-text)">  tool commands</text>
+      <text x="8" y="84" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="600" fill="var(--c4-accent)">Final line of defense</text>
+    </g>
+
+    <rect x="0" y="0" width="216" height="332" rx="9" fill="none" stroke="var(--c4-border)" stroke-width="1.5" />
+  </g>
+</svg>

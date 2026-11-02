@@ -1,0 +1,366 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Self-Attention Mathematical Mechanics and Token Scoring</title>
+  <desc id="desc">Architectural diagram illustrating the mathematical flow of self-attention: token embeddings project into Query, Key, and Value vectors; scaled dot-product attention computes compatibility scores; softmax normalization yields an attention weight matrix where bank assigns 88 percent weight to river; and weighted values produce a context-enriched token representation.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+
+        /* Vectors and Projections */
+        --q-color: #D97706;
+        --q-bg: #FEF3C7;
+        --q-border: #FCD34D;
+        --k-color: #2563EB;
+        --k-bg: #EFF6FF;
+        --k-border: #93C5FD;
+        --v-color: #7C3AED;
+        --v-bg: #FAF5FF;
+        --v-border: #D8B4FE;
+
+        /* Attention Matrix and Weights */
+        --heat-high-bg: #ECFDF5;
+        --heat-high-border: #10B981;
+        --heat-high-text: #047857;
+        --heat-med-bg: #FFFBEB;
+        --heat-med-border: #F59E0B;
+        --heat-med-text: #B45309;
+        --heat-low-bg: #F8FAFC;
+        --heat-low-border: #E2E8F0;
+        --heat-low-text: #64748B;
+
+        /* Output Vector */
+        --out-bg: #F0FDF4;
+        --out-border: #86EFAC;
+        --out-accent: #16A34A;
+        --out-text: #15803D;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .35;
+
+          --q-color: #FBBF24;
+          --q-bg: #451A03;
+          --q-border: #B45309;
+          --k-color: #60A5FA;
+          --k-bg: #172554;
+          --k-border: #2563EB;
+          --v-color: #A78BFA;
+          --v-bg: #2E1065;
+          --v-border: #6D28D9;
+
+          --heat-high-bg: #064E3B;
+          --heat-high-border: #10B981;
+          --heat-high-text: #A7F3D0;
+          --heat-med-bg: #78350F;
+          --heat-med-border: #F59E0B;
+          --heat-med-text: #FDE68A;
+          --heat-low-bg: #0F172A;
+          --heat-low-border: #334155;
+          --heat-low-text: #94A3B8;
+
+          --out-bg: #064E3B;
+          --out-border: #059669;
+          --out-accent: #34D399;
+          --out-text: #A7F3D0;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .35;
+
+        --q-color: #FBBF24;
+        --q-bg: #451A03;
+        --q-border: #B45309;
+        --k-color: #60A5FA;
+        --k-bg: #172554;
+        --k-border: #2563EB;
+        --v-color: #A78BFA;
+        --v-bg: #2E1065;
+        --v-border: #6D28D9;
+
+        --heat-high-bg: #064E3B;
+        --heat-high-border: #10B981;
+        --heat-high-text: #A7F3D0;
+        --heat-med-bg: #78350F;
+        --heat-med-border: #F59E0B;
+        --heat-med-text: #FDE68A;
+        --heat-low-bg: #0F172A;
+        --heat-low-border: #334155;
+        --heat-low-text: #94A3B8;
+
+        --out-bg: #064E3B;
+        --out-border: #059669;
+        --out-accent: #34D399;
+        --out-text: #A7F3D0;
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+
+        --q-color: #D97706;
+        --q-bg: #FEF3C7;
+        --q-border: #FCD34D;
+        --k-color: #2563EB;
+        --k-bg: #EFF6FF;
+        --k-border: #93C5FD;
+        --v-color: #7C3AED;
+        --v-bg: #FAF5FF;
+        --v-border: #D8B4FE;
+
+        --heat-high-bg: #ECFDF5;
+        --heat-high-border: #10B981;
+        --heat-high-text: #047857;
+        --heat-med-bg: #FFFBEB;
+        --heat-med-border: #F59E0B;
+        --heat-med-text: #B45309;
+        --heat-low-bg: #F8FAFC;
+        --heat-low-border: #E2E8F0;
+        --heat-low-text: #64748B;
+
+        --out-bg: #F0FDF4;
+        --out-border: #86EFAC;
+        --out-accent: #16A34A;
+        --out-text: #15803D;
+      }
+
+      .calc-flow {
+        stroke-dasharray: 4 4;
+        animation: calcDash 2s linear infinite;
+      }
+      @keyframes calcDash {
+        to { stroke-dashoffset: -16; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .calc-flow {
+          animation: none !important;
+        }
+        animate, animateMotion {
+          dur: 0s !important;
+          repeatCount: 0 !important;
+        }
+      }
+    </style>
+    <filter id="box-shadow" x="-5%" y="-5%" width="110%" height="114%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
+    </filter>
+    <marker id="marker-arr" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-border)" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="430" rx="14" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1" />
+
+  <!-- Header -->
+  <g id="header-group">
+    <rect x="36" y="16" width="220" height="22" rx="5" fill="var(--k-bg)" stroke="var(--k-border)" stroke-width="1" />
+    <text x="48" y="31" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--k-color)" letter-spacing="0.5">MATHEMATICAL VECTOR SCORING</text>
+
+    <text x="36" y="62" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="800" fill="var(--diagram-title)">Self-Attention Query, Key, and Value Mechanics</text>
+    <text x="36" y="83" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="400" fill="var(--diagram-text-muted)">Tokens project into Query, Key, and Value vectors; dot-product scores are normalized to weight the contextual representation.</text>
+  </g>
+
+  <!-- Left Column: Projections (Q, K, V) -->
+  <g id="col-projections" transform="translate(36, 102)">
+    <rect width="254" height="280" rx="10" fill="var(--diagram-surface)" filter="url(#box-shadow)" />
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 244 A 10 10 0 0 1 254 10 V 38 H 0 Z" fill="var(--diagram-surface-subtle)" />
+    <line x1="0" y1="38" x2="254" y2="38" stroke="var(--diagram-border)" stroke-width="1" />
+    <text x="16" y="24" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">1. Linear Projections</text>
+
+    <!-- Input Embedding -->
+    <g transform="translate(14, 50)">
+      <rect width="226" height="42" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="12" y="17" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-text-muted)">INPUT TOKEN EMBEDDING (X)</text>
+      <text x="12" y="32" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10.5" font-weight="700" fill="var(--diagram-title)">"bank" -> Vector [x₁, x₂... x_d]</text>
+    </g>
+
+    <!-- Projections Q, K, V -->
+    <!-- Query Q -->
+    <g transform="translate(14, 102)">
+      <rect width="226" height="48" rx="6" fill="var(--q-bg)" stroke="var(--q-border)" stroke-width="1" />
+      <text x="12" y="18" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="800" fill="var(--q-color)">Query (Q) = X · W_Q</text>
+      <text x="12" y="34" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="500" fill="var(--diagram-text)">"What am I looking for?"</text>
+    </g>
+
+    <!-- Key K -->
+    <g transform="translate(14, 158)">
+      <rect width="226" height="48" rx="6" fill="var(--k-bg)" stroke="var(--k-border)" stroke-width="1" />
+      <text x="12" y="18" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="800" fill="var(--k-color)">Key (K) = X · W_K</text>
+      <text x="12" y="34" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="500" fill="var(--diagram-text)">"What information do I offer?"</text>
+    </g>
+
+    <!-- Value V -->
+    <g transform="translate(14, 214)">
+      <rect width="226" height="48" rx="6" fill="var(--v-bg)" stroke="var(--v-border)" stroke-width="1" />
+      <text x="12" y="18" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="800" fill="var(--v-color)">Value (V) = X · W_V</text>
+      <text x="12" y="34" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="500" fill="var(--diagram-text)">"What content do I convey?"</text>
+    </g>
+
+    <!-- Outer border -->
+    <rect width="254" height="280" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+  </g>
+
+  <!-- Connector: Col 1 -> Col 2 -->
+  <line x1="290" y1="242" x2="318" y2="242" stroke="var(--diagram-border)" stroke-width="2" marker-end="url(#marker-arr)" class="calc-flow" />
+
+  <!-- Center Column: Attention Formula and Softmax -->
+  <g id="col-formula" transform="translate(322, 102)">
+    <rect width="296" height="280" rx="10" fill="var(--diagram-surface)" filter="url(#box-shadow)" />
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 286 A 10 10 0 0 1 296 10 V 38 H 0 Z" fill="var(--diagram-surface-subtle)" />
+    <line x1="0" y1="38" x2="296" y2="38" stroke="var(--diagram-border)" stroke-width="1" />
+    <text x="16" y="24" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">2. Scaled Dot-Product Scoring</text>
+
+    <!-- Formula Box -->
+    <g transform="translate(14, 48)">
+      <rect width="268" height="66" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="134" y="18" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-text-muted)" text-anchor="middle">SCALED DOT-PRODUCT ATTENTION</text>
+      <text x="134" y="38" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Attention(Q, K, V) =</text>
+      <text x="134" y="55" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">
+        softmax( <tspan fill="var(--q-color)">Q</tspan>·<tspan fill="var(--k-color)">K</tspan>ᵀ / √dₖ ) · <tspan fill="var(--v-color)">V</tspan>
+      </text>
+    </g>
+
+    <!-- Calculation Steps -->
+    <g transform="translate(14, 122)">
+      <!-- Step A: Dot Product -->
+      <g transform="translate(0, 0)">
+        <rect width="268" height="40" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+        <circle cx="16" cy="20" r="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+        <text x="16" y="24" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">A</text>
+        <text x="32" y="16" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">Compute Compatibility</text>
+        <text x="32" y="30" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text-muted)">Dot product Q_bank · K_token across sequence</text>
+      </g>
+
+      <!-- Step B: Scale by sqrt(d_k) -->
+      <g transform="translate(0, 47)">
+        <rect width="268" height="42" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+        <circle cx="16" cy="21" r="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+        <text x="16" y="25" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">B</text>
+        <text x="32" y="16" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">Scale by √d_k</text>
+        <text x="32" y="28" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">Prevents vanishing gradients</text>
+        <text x="32" y="38" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">at large vector dimensions</text>
+      </g>
+
+      <!-- Step C: Softmax Normalization -->
+      <g transform="translate(0, 96)">
+        <rect width="268" height="52" rx="6" fill="var(--heat-high-bg)" stroke="var(--heat-high-border)" stroke-width="1" />
+        <circle cx="16" cy="26" r="8" fill="var(--heat-high-border)" />
+        <text x="16" y="30" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">C</text>
+        <text x="32" y="17" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--heat-high-text)">Softmax Normalization</text>
+        <text x="32" y="31" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">Normalizes scores to probabilities</text>
+        <text x="32" y="44" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="600" fill="var(--heat-high-text)">All weights sum strictly to 1.0 (100%)</text>
+      </g>
+    </g>
+
+    <!-- Outer border -->
+    <rect width="296" height="280" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+  </g>
+
+  <!-- Connector: Col 2 -> Col 3 -->
+  <line x1="618" y1="242" x2="646" y2="242" stroke="var(--diagram-border)" stroke-width="2" marker-end="url(#marker-arr)" class="calc-flow" />
+
+  <!-- Right Column: Attention Matrix and Output Vector -->
+  <g id="col-output" transform="translate(650, 102)">
+    <rect width="274" height="280" rx="10" fill="var(--diagram-surface)" filter="url(#box-shadow)" />
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 264 A 10 10 0 0 1 274 10 V 38 H 0 Z" fill="var(--diagram-surface-subtle)" />
+    <line x1="0" y1="38" x2="274" y2="38" stroke="var(--diagram-border)" stroke-width="1" />
+    <text x="16" y="24" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">3. Weights &amp; Context Vector</text>
+
+    <!-- Attention Weight Breakdown Table for Query "bank" -->
+    <g transform="translate(14, 48)">
+      <rect width="246" height="118" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="10" y="16" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-title)">ATTENTION WEIGHTS FROM "bank"</text>
+
+      <!-- Key tokens and weights -->
+      <!-- Token: the -->
+      <g transform="translate(10, 24)">
+        <text x="0" y="12" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" fill="var(--diagram-text-muted)">Key: "the"</text>
+        <rect x="74" y="2" width="100" height="12" rx="3" fill="var(--diagram-border-subtle)" />
+        <rect x="74" y="2" width="4" height="12" rx="3" fill="var(--heat-low-text)" />
+        <text x="182" y="12" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" fill="var(--diagram-text-muted)">0.03</text>
+      </g>
+
+      <!-- Token: bank (Self-reference) -->
+      <g transform="translate(10, 44)">
+        <text x="0" y="12" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" fill="var(--q-color)" font-weight="700">Key: "bank"</text>
+        <rect x="74" y="2" width="100" height="12" rx="3" fill="var(--diagram-border-subtle)" />
+        <rect x="74" y="2" width="32" height="12" rx="3" fill="var(--q-color)" />
+        <text x="182" y="12" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" fill="var(--q-color)" font-weight="700">0.32</text>
+      </g>
+
+      <!-- Token: of -->
+      <g transform="translate(10, 64)">
+        <text x="0" y="12" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" fill="var(--diagram-text-muted)">Key: "of"</text>
+        <rect x="74" y="2" width="100" height="12" rx="3" fill="var(--diagram-border-subtle)" />
+        <rect x="74" y="2" width="6" height="12" rx="3" fill="var(--heat-low-text)" />
+        <text x="182" y="12" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" fill="var(--diagram-text-muted)">0.05</text>
+      </g>
+
+      <!-- Token: river (Primary Attention Target) -->
+      <g transform="translate(10, 84)">
+        <rect x="-4" y="-3" width="232" height="22" rx="4" fill="var(--heat-high-bg)" stroke="var(--heat-high-border)" stroke-width="1" />
+        <text x="0" y="12" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" fill="var(--heat-high-text)" font-weight="800">Key: "river"</text>
+        <rect x="74" y="2" width="100" height="12" rx="3" fill="var(--diagram-border-subtle)" />
+        <rect x="74" y="2" width="88" height="12" rx="3" fill="var(--out-accent)" />
+        <text x="182" y="12" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" fill="var(--heat-high-text)" font-weight="800">0.88 ★</text>
+      </g>
+    </g>
+
+    <!-- Contextual Output Vector Z -->
+    <g transform="translate(14, 174)">
+      <rect width="246" height="96" rx="8" fill="var(--out-bg)" stroke="var(--out-border)" stroke-width="1.5" />
+      <text x="12" y="18" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="800" fill="var(--out-text)">CONTEXTUAL VECTOR Z_bank</text>
+      <text x="12" y="34" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" fill="var(--diagram-title)">
+        Z = ∑ (Attention_Weight_i · V_i)
+      </text>
+      <text x="12" y="52" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">88% river semantics combined with</text>
+      <text x="12" y="66" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">32% bank features resolves ambiguity.</text>
+      <text x="12" y="82" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--out-accent)">Output is fully contextualized!</text>
+    </g>
+
+    <!-- Outer border -->
+    <rect width="274" height="280" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+  </g>
+
+  <!-- Global Footer Note -->
+  <text x="480" y="410" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Every token simultaneously acts as a Query, Key, and Value to generate enriched contextual embeddings across the entire sequence.</text>
+</svg>

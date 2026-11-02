@@ -1,0 +1,393 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" role="img" aria-labelledby="ft-trade-title ft-trade-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="ft-trade-title">Prompt Engineering vs Fine-Tuning Trade-Offs</title>
+  <desc id="ft-trade-desc">A comparative architectural diagram illustrating four key trade-off dimensions between prompt engineering and supervised fine-tuning: Development Velocity, Data Prerequisites, Token Economics and Latency, and Primary Engineering Objectives.</desc>
+  <defs>
+    <style>
+      :root {
+        --ft-bg: #F8FAFC;
+        --ft-surface: #FFFFFF;
+        --ft-surface-subtle: #F1F5F9;
+        --ft-title: #0F172A;
+        --ft-text: #1E293B;
+        --ft-text-muted: #64748B;
+        --ft-border: #CBD5E1;
+        --ft-border-subtle: #E2E8F0;
+        --ft-shadow-color: #0F172A;
+        --ft-shadow-opacity: .05;
+
+        /* Col 1: Velocity (Blue) */
+        --c1-surface: #EFF6FF;
+        --c1-header: #DBEAFE;
+        --c1-border: #93C5FD;
+        --c1-accent: #2563EB;
+        --c1-text: #1E40AF;
+
+        /* Col 2: Data Requirements (Emerald) */
+        --c2-surface: #ECFDF5;
+        --c2-header: #D1FAE5;
+        --c2-border: #A7F3D0;
+        --c2-accent: #059669;
+        --c2-text: #065F46;
+
+        /* Col 3: Token Economics (Amber) */
+        --c3-surface: #FFFBEB;
+        --c3-header: #FEF3C7;
+        --c3-border: #FDE68A;
+        --c3-accent: #D97706;
+        --c3-text: #92400E;
+
+        /* Col 4: Primary Fit (Purple) */
+        --c4-surface: #FAF5FF;
+        --c4-header: #F3E8FF;
+        --c4-border: #E9D5FF;
+        --c4-accent: #7E22CE;
+        --c4-text: #581C87;
+
+        /* Badges */
+        --pill-good-bg: #DCFCE7;
+        --pill-good-border: #86EFAC;
+        --pill-good-text: #166534;
+
+        --pill-warn-bg: #FEF3C7;
+        --pill-warn-border: #FCD34D;
+        --pill-warn-text: #92400E;
+
+        --pill-info-bg: #DBEAFE;
+        --pill-info-border: #93C5FD;
+        --pill-info-text: #1E40AF;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --ft-bg: #0B1120;
+          --ft-surface: #1E293B;
+          --ft-surface-subtle: #152238;
+          --ft-title: #F8FAFC;
+          --ft-text: #E2E8F0;
+          --ft-text-muted: #94A3B8;
+          --ft-border: #334155;
+          --ft-border-subtle: #243247;
+          --ft-shadow-color: #000000;
+          --ft-shadow-opacity: .35;
+
+          /* Col 1: Velocity */
+          --c1-surface: #102347;
+          --c1-header: #17356E;
+          --c1-border: #2563EB;
+          --c1-accent: #60A5FA;
+          --c1-text: #BFDBFE;
+
+          /* Col 2: Data Requirements */
+          --c2-surface: #064E3B;
+          --c2-header: #065F46;
+          --c2-border: #059669;
+          --c2-accent: #34D399;
+          --c2-text: #A7F3D0;
+
+          /* Col 3: Token Economics */
+          --c3-surface: #361E04;
+          --c3-header: #5C3206;
+          --c3-border: #B45309;
+          --c3-accent: #FBBF24;
+          --c3-text: #FDE68A;
+
+          /* Col 4: Primary Fit */
+          --c4-surface: #2E1065;
+          --c4-header: #3B0764;
+          --c4-border: #7E22CE;
+          --c4-accent: #C084FC;
+          --c4-text: #F3E8FF;
+
+          /* Badges */
+          --pill-good-bg: #064E3B;
+          --pill-good-border: #10B981;
+          --pill-good-text: #6EE7B7;
+
+          --pill-warn-bg: #5C3206;
+          --pill-warn-border: #D97706;
+          --pill-warn-text: #FDE68A;
+
+          --pill-info-bg: #172554;
+          --pill-info-border: #2563EB;
+          --pill-info-text: #BFDBFE;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --ft-bg: #0B1120;
+        --ft-surface: #1E293B;
+        --ft-surface-subtle: #152238;
+        --ft-title: #F8FAFC;
+        --ft-text: #E2E8F0;
+        --ft-text-muted: #94A3B8;
+        --ft-border: #334155;
+        --ft-border-subtle: #243247;
+        --ft-shadow-color: #000000;
+        --ft-shadow-opacity: .35;
+
+        --c1-surface: #102347;
+        --c1-header: #17356E;
+        --c1-border: #2563EB;
+        --c1-accent: #60A5FA;
+        --c1-text: #BFDBFE;
+
+        --c2-surface: #064E3B;
+        --c2-header: #065F46;
+        --c2-border: #059669;
+        --c2-accent: #34D399;
+        --c2-text: #A7F3D0;
+
+        --c3-surface: #361E04;
+        --c3-header: #5C3206;
+        --c3-border: #B45309;
+        --c3-accent: #FBBF24;
+        --c3-text: #FDE68A;
+
+        --c4-surface: #2E1065;
+        --c4-header: #3B0764;
+        --c4-border: #7E22CE;
+        --c4-accent: #C084FC;
+        --c4-text: #F3E8FF;
+
+        --pill-good-bg: #064E3B;
+        --pill-good-border: #10B981;
+        --pill-good-text: #6EE7B7;
+
+        --pill-warn-bg: #5C3206;
+        --pill-warn-border: #D97706;
+        --pill-warn-text: #FDE68A;
+
+        --pill-info-bg: #172554;
+        --pill-info-border: #2563EB;
+        --pill-info-text: #BFDBFE;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * { animation: none !important; }
+      }
+    </style>
+    <filter id="card-shadow" x="-4%" y="-2%" width="108%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--ft-shadow-color)" flood-opacity="var(--ft-shadow-opacity)" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="420" fill="var(--ft-bg)" rx="12" />
+
+  <!-- Title & Subtitle -->
+  <g transform="translate(24, 20)">
+    <text x="0" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="var(--ft-title)">Prompt Engineering vs. Fine-Tuning Architectural Trade-Offs</text>
+    <text x="0" y="38" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="400" fill="var(--ft-text-muted)">Comparative analysis of operational velocity, data prerequisites, inference costs, and behavioral stability</text>
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- COLUMN 1: Setup & Iteration Velocity                                      -->
+  <!-- ========================================================================= -->
+  <g transform="translate(24, 68)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="216" height="332" rx="9" fill="var(--ft-surface)" />
+    <path d="M 0 9 A 9 9 0 0 1 9 0 H 207 A 9 9 0 0 1 216 9 V 42 H 0 Z" fill="var(--c1-header)" />
+    <circle cx="18" cy="21" r="9" fill="var(--c1-accent)" />
+    <text x="18" y="25" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+    <text x="34" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="var(--c1-text)">Iteration Velocity</text>
+    <text x="34" y="33" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="500" fill="var(--c1-text)" opacity="0.85">Time from concept to test</text>
+
+    <!-- Visual Comparison -->
+    <g transform="translate(10, 50)">
+      <rect x="0" y="0" width="196" height="88" rx="5" fill="var(--c1-surface)" stroke="var(--c1-border)" stroke-width="1" />
+      
+      <!-- Prompting speed -->
+      <rect x="8" y="8" width="180" height="32" rx="3" fill="var(--def-surface)" stroke="var(--c1-border)" />
+      <text x="14" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c1-accent)">Prompting: Minutes</text>
+      <text x="14" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" font-weight="400" fill="var(--ft-text-muted)">Edit instructions &amp; run immediately</text>
+
+      <!-- Fine-tuning speed -->
+      <rect x="8" y="46" width="180" height="34" rx="3" fill="var(--def-surface)" stroke="var(--c1-border)" />
+      <text x="14" y="58" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--ft-text)">Fine-Tuning: Days/Weeks</text>
+      <text x="14" y="70" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" font-weight="400" fill="var(--ft-text-muted)">Curate pairs, train, test checkpoints</text>
+    </g>
+
+    <!-- Metrics -->
+    <g transform="translate(10, 148)">
+      <text x="2" y="12" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="600" fill="var(--ft-text-muted)">Prompt Agility:</text>
+      <rect x="96" y="2" width="98" height="15" rx="3" fill="var(--pill-good-bg)" stroke="var(--pill-good-border)" stroke-width="0.8" />
+      <text x="145" y="13" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--pill-good-text)" text-anchor="middle">Instant &amp; Agile</text>
+
+      <text x="2" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="600" fill="var(--ft-text-muted)">Tuning Agility:</text>
+      <rect x="96" y="22" width="98" height="15" rx="3" fill="var(--pill-warn-bg)" stroke="var(--pill-warn-border)" stroke-width="0.8" />
+      <text x="145" y="33" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--pill-warn-text)" text-anchor="middle">Slow Cycle Time</text>
+
+      <text x="2" y="52" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="600" fill="var(--ft-text-muted)">Tooling Overhead:</text>
+      <rect x="96" y="42" width="98" height="15" rx="3" fill="var(--pill-good-bg)" stroke="var(--pill-good-border)" stroke-width="0.8" />
+      <text x="145" y="53" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--pill-good-text)" text-anchor="middle">Zero GPU Infra</text>
+    </g>
+
+    <!-- Best Practice -->
+    <g transform="translate(10, 222)">
+      <rect x="0" y="0" width="196" height="98" rx="5" fill="var(--ft-surface-subtle)" stroke="var(--ft-border)" stroke-width="1" />
+      <text x="8" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--ft-title)">When to Leverage:</text>
+      <text x="8" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="400" fill="var(--ft-text)">• Always prototype with prompts</text>
+      <text x="8" y="48" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="400" fill="var(--ft-text)">• Test hypotheses in minutes</text>
+      <text x="8" y="64" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="400" fill="var(--ft-text)">• Pivot directions without retraining</text>
+      <text x="8" y="84" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="600" fill="var(--c1-accent)">Fastest path to production v1</text>
+    </g>
+
+    <rect x="0" y="0" width="216" height="332" rx="9" fill="none" stroke="var(--c1-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- COLUMN 2: Data Prerequisites                                              -->
+  <!-- ========================================================================= -->
+  <g transform="translate(256, 68)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="216" height="332" rx="9" fill="var(--ft-surface)" />
+    <path d="M 0 9 A 9 9 0 0 1 9 0 H 207 A 9 9 0 0 1 216 9 V 42 H 0 Z" fill="var(--c2-header)" />
+    <circle cx="18" cy="21" r="9" fill="var(--c2-accent)" />
+    <text x="18" y="25" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+    <text x="34" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="var(--c2-text)">Data Prerequisites</text>
+    <text x="34" y="33" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="500" fill="var(--c2-text)" opacity="0.85">Examples needed to work</text>
+
+    <!-- Visual Comparison -->
+    <g transform="translate(10, 50)">
+      <rect x="0" y="0" width="196" height="88" rx="5" fill="var(--c2-surface)" stroke="var(--c2-border)" stroke-width="1" />
+      
+      <rect x="8" y="8" width="180" height="32" rx="3" fill="var(--def-surface)" stroke="var(--c2-border)" />
+      <text x="14" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c2-accent)">Prompting: 0 to 5 Examples</text>
+      <text x="14" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" font-weight="400" fill="var(--ft-text-muted)">Zero-shot or few-shot in context</text>
+
+      <rect x="8" y="46" width="180" height="34" rx="3" fill="var(--def-surface)" stroke="var(--c2-border)" />
+      <text x="14" y="58" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--ft-text)">Tuning: 500+ Curated Pairs</text>
+      <text x="14" y="70" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" font-weight="400" fill="var(--ft-text-muted)">Clean input/output pairs required</text>
+    </g>
+
+    <!-- Metrics -->
+    <g transform="translate(10, 148)">
+      <text x="2" y="12" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="600" fill="var(--ft-text-muted)">Data Burden:</text>
+      <rect x="96" y="2" width="98" height="15" rx="3" fill="var(--pill-good-bg)" stroke="var(--pill-good-border)" stroke-width="0.8" />
+      <text x="145" y="13" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--pill-good-text)" text-anchor="middle">Minimal / Zero</text>
+
+      <text x="2" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="600" fill="var(--ft-text-muted)">Labeling Effort:</text>
+      <rect x="96" y="22" width="98" height="15" rx="3" fill="var(--pill-warn-bg)" stroke="var(--pill-warn-border)" stroke-width="0.8" />
+      <text x="145" y="33" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--pill-warn-text)" text-anchor="middle">High (500+ pairs)</text>
+
+      <text x="2" y="52" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="600" fill="var(--ft-text-muted)">Quality Sensitivity:</text>
+      <rect x="96" y="42" width="98" height="15" rx="3" fill="var(--pill-warn-bg)" stroke="var(--pill-warn-border)" stroke-width="0.8" />
+      <text x="145" y="53" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--pill-warn-text)" text-anchor="middle">Garbage In / Out</text>
+    </g>
+
+    <!-- Best Practice -->
+    <g transform="translate(10, 222)">
+      <rect x="0" y="0" width="196" height="98" rx="5" fill="var(--ft-surface-subtle)" stroke="var(--ft-border)" stroke-width="1" />
+      <text x="8" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--ft-title)">When to Leverage:</text>
+      <text x="8" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="400" fill="var(--ft-text)">• Only fine-tune if you have</text>
+      <text x="8" y="48" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="400" fill="var(--ft-text)">  vetted, consistent datasets</text>
+      <text x="8" y="64" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="400" fill="var(--ft-text)">• Bad examples ruin base reasoning</text>
+      <text x="8" y="84" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="600" fill="var(--c2-accent)">Curated data is the prerequisite</text>
+    </g>
+
+    <rect x="0" y="0" width="216" height="332" rx="9" fill="none" stroke="var(--c2-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- COLUMN 3: Token Economics & Latency                                       -->
+  <!-- ========================================================================= -->
+  <g transform="translate(488, 68)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="216" height="332" rx="9" fill="var(--ft-surface)" />
+    <path d="M 0 9 A 9 9 0 0 1 9 0 H 207 A 9 9 0 0 1 216 9 V 42 H 0 Z" fill="var(--c3-header)" />
+    <circle cx="18" cy="21" r="9" fill="var(--c3-accent)" />
+    <text x="18" y="25" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+    <text x="34" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="var(--c3-text)">Token Economics</text>
+    <text x="34" y="33" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="500" fill="var(--c3-text)" opacity="0.85">Inference cost &amp; TTFT latency</text>
+
+    <!-- Visual Comparison -->
+    <g transform="translate(10, 50)">
+      <rect x="0" y="0" width="196" height="88" rx="5" fill="var(--c3-surface)" stroke="var(--c3-border)" stroke-width="1" />
+      
+      <rect x="8" y="8" width="180" height="32" rx="3" fill="var(--def-surface)" stroke="var(--c3-border)" />
+      <text x="14" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--ft-text)">Prompting: Heavy Prompts</text>
+      <text x="14" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" font-weight="400" fill="var(--ft-text-muted)">Billed for repeated style on each call</text>
+
+      <rect x="8" y="46" width="180" height="34" rx="3" fill="var(--def-surface)" stroke="var(--c3-border)" />
+      <text x="14" y="58" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c3-accent)">Tuning: Lean Zero-Shot</text>
+      <text x="14" y="70" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" font-weight="400" fill="var(--ft-text-muted)">Style is baked in; prompts stay small</text>
+    </g>
+
+    <!-- Metrics -->
+    <g transform="translate(10, 148)">
+      <text x="2" y="12" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="600" fill="var(--ft-text-muted)">Prompt Token Cost:</text>
+      <rect x="96" y="2" width="98" height="15" rx="3" fill="var(--pill-warn-bg)" stroke="var(--pill-warn-border)" stroke-width="0.8" />
+      <text x="145" y="13" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--pill-warn-text)" text-anchor="middle">High Input Overhead</text>
+
+      <text x="2" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="600" fill="var(--ft-text-muted)">Tuned Token Cost:</text>
+      <rect x="96" y="22" width="98" height="15" rx="3" fill="var(--pill-good-bg)" stroke="var(--pill-good-border)" stroke-width="0.8" />
+      <text x="145" y="33" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--pill-good-text)" text-anchor="middle">50-80% Cheaper</text>
+
+      <text x="2" y="52" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="600" fill="var(--ft-text-muted)">Prefill Latency (TTFT):</text>
+      <rect x="96" y="42" width="98" height="15" rx="3" fill="var(--pill-good-bg)" stroke="var(--pill-good-border)" stroke-width="0.8" />
+      <text x="145" y="53" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--pill-good-text)" text-anchor="middle">Sub-second Stream</text>
+    </g>
+
+    <!-- Best Practice -->
+    <g transform="translate(10, 222)">
+      <rect x="0" y="0" width="196" height="98" rx="5" fill="var(--ft-surface-subtle)" stroke="var(--ft-border)" stroke-width="1" />
+      <text x="8" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--ft-title)">When to Leverage:</text>
+      <text x="8" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="400" fill="var(--ft-text)">• High-volume production apps</text>
+      <text x="8" y="48" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="400" fill="var(--ft-text)">• Millions of repeated requests</text>
+      <text x="8" y="64" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="400" fill="var(--ft-text)">• Strict SLA latency requirements</text>
+      <text x="8" y="84" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="600" fill="var(--c3-accent)">Saves money at high scale</text>
+    </g>
+
+    <rect x="0" y="0" width="216" height="332" rx="9" fill="none" stroke="var(--c3-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- COLUMN 4: Capability & Behavior Fit                                       -->
+  <!-- ========================================================================= -->
+  <g transform="translate(720, 68)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="216" height="332" rx="9" fill="var(--ft-surface)" />
+    <path d="M 0 9 A 9 9 0 0 1 9 0 H 207 A 9 9 0 0 1 216 9 V 42 H 0 Z" fill="var(--c4-header)" />
+    <circle cx="18" cy="21" r="9" fill="var(--c4-accent)" />
+    <text x="18" y="25" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+    <text x="34" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="var(--c4-text)">What to Fine-Tune</text>
+    <text x="34" y="33" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="500" fill="var(--c4-text)" opacity="0.85">Form &amp; style vs. facts</text>
+
+    <!-- Visual Comparison -->
+    <g transform="translate(10, 50)">
+      <rect x="0" y="0" width="196" height="88" rx="5" fill="var(--c4-surface)" stroke="var(--c4-border)" stroke-width="1" />
+      
+      <rect x="8" y="8" width="180" height="32" rx="3" fill="var(--def-surface)" stroke="var(--c4-border)" />
+      <text x="14" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c4-accent)">Fine-Tune FOR: Form &amp; Tone</text>
+      <text x="14" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" font-weight="400" fill="var(--ft-text-muted)">Output format, syntax, persona, style</text>
+
+      <rect x="8" y="46" width="180" height="34" rx="3" fill="var(--def-surface)" stroke="var(--c4-border)" />
+      <text x="14" y="58" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="#B91C1C">Do NOT Fine-Tune for Facts</text>
+      <text x="14" y="70" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" font-weight="400" fill="var(--ft-text-muted)">Use RAG for rapidly changing data</text>
+    </g>
+
+    <!-- Metrics -->
+    <g transform="translate(10, 148)">
+      <text x="2" y="12" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="600" fill="var(--ft-text-muted)">Style &amp; Format:</text>
+      <rect x="96" y="2" width="98" height="15" rx="3" fill="var(--pill-good-bg)" stroke="var(--pill-good-border)" stroke-width="0.8" />
+      <text x="145" y="13" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--pill-good-text)" text-anchor="middle">Permanent in Weights</text>
+
+      <text x="2" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="600" fill="var(--ft-text-muted)">Factual Updates:</text>
+      <rect x="96" y="22" width="98" height="15" rx="3" fill="var(--pill-warn-bg)" stroke="var(--pill-warn-border)" stroke-width="0.8" />
+      <text x="145" y="33" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--pill-warn-text)" text-anchor="middle">Requires Re-training</text>
+
+      <text x="2" y="52" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="600" fill="var(--ft-text-muted)">Knowledge Source:</text>
+      <rect x="96" y="42" width="98" height="15" rx="3" fill="var(--pill-info-bg)" stroke="var(--pill-info-border)" stroke-width="0.8" />
+      <text x="145" y="53" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--pill-info-text)" text-anchor="middle">Delegate to RAG</text>
+    </g>
+
+    <!-- Best Practice -->
+    <g transform="translate(10, 222)">
+      <rect x="0" y="0" width="196" height="98" rx="5" fill="var(--ft-surface-subtle)" stroke="var(--ft-border)" stroke-width="1" />
+      <text x="8" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--ft-title)">Architecture Summary:</text>
+      <text x="8" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="400" fill="var(--ft-text)">• RAG provides what to say</text>
+      <text x="8" y="48" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="400" fill="var(--ft-text)">• Fine-tuning teaches how to say it</text>
+      <text x="8" y="64" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="400" fill="var(--ft-text)">• Combine both for production</text>
+      <text x="8" y="84" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="600" fill="var(--c4-accent)">Form in weights, facts in RAG</text>
+    </g>
+
+    <rect x="0" y="0" width="216" height="332" rx="9" fill="none" stroke="var(--c4-border)" stroke-width="1.5" />
+  </g>
+</svg>

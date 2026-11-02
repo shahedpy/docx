@@ -1,0 +1,404 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 510" width="960" height="510" role="img" aria-labelledby="interp-title interp-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="interp-title">Mechanistic Interpretability and Feature Steering</title>
+  <desc id="interp-desc">An animated three-stage infographic illustrating mechanistic interpretability: Stage 1 explains how foundation models are dense black boxes where neurons are polysemantic; Stage 2 shows how Sparse Autoencoders isolate monosemantic concept features like the Golden Gate Bridge; and Stage 3 demonstrates feature clamping and activation steering to control model behavior from within latent space.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+
+        /* Card 1: Black Box and Polysemanticity (Purple/Slate) */
+        --card1-surface: #F5F3FF;
+        --card1-header: #EDE9FE;
+        --card1-border: #DDD6FE;
+        --card1-accent: #7C3AED;
+        --card1-text: #5B21B6;
+        --box-dash-stroke: #A78BFA;
+        --box-dash-fill: #FAF5FF;
+
+        /* Card 2: Monosemantic Features (Amber/Gold) */
+        --card2-surface: #FFFBEB;
+        --card2-header: #FEF3C7;
+        --card2-border: #FDE68A;
+        --card2-accent: #D97706;
+        --card2-text: #92400E;
+        --ggb-box-bg: #FEF3C7;
+        --ggb-box-border: #D97706;
+        --ggb-box-text: #78350F;
+
+        /* Card 3: Feature Steering (Teal/Emerald) */
+        --card3-surface: #ECFDF5;
+        --card3-header: #D1FAE5;
+        --card3-border: #A7F3D0;
+        --card3-accent: #059669;
+        --card3-text: #065F46;
+        --chat-user-bg: #E0F2FE;
+        --chat-user-border: #7DD3FC;
+        --chat-user-text: #0369A1;
+        --chat-steer-bg: #FEF3C7;
+        --chat-steer-border: #F59E0B;
+        --chat-steer-text: #92400E;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .35;
+
+          /* Card 1: Black Box and Polysemanticity */
+          --card1-surface: #2E1065;
+          --card1-header: #3B0764;
+          --card1-border: #6D28D9;
+          --card1-accent: #A78BFA;
+          --card1-text: #DDD6FE;
+          --box-dash-stroke: #7C3AED;
+          --box-dash-fill: #1E1B4B;
+
+          /* Card 2: Monosemantic Features */
+          --card2-surface: #361E04;
+          --card2-header: #5C3206;
+          --card2-border: #B45309;
+          --card2-accent: #FBBF24;
+          --card2-text: #FDE68A;
+          --ggb-box-bg: #5C3206;
+          --ggb-box-border: #F59E0B;
+          --ggb-box-text: #FEF3C7;
+
+          /* Card 3: Feature Steering */
+          --card3-surface: #064E3B;
+          --card3-header: #065F46;
+          --card3-border: #059669;
+          --card3-accent: #34D399;
+          --card3-text: #A7F3D0;
+          --chat-user-bg: #082F49;
+          --chat-user-border: #0284C7;
+          --chat-user-text: #BAE6FD;
+          --chat-steer-bg: #451A03;
+          --chat-steer-border: #D97706;
+          --chat-steer-text: #FDE68A;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .35;
+
+        --card1-surface: #2E1065;
+        --card1-header: #3B0764;
+        --card1-border: #6D28D9;
+        --card1-accent: #A78BFA;
+        --card1-text: #DDD6FE;
+        --box-dash-stroke: #7C3AED;
+        --box-dash-fill: #1E1B4B;
+
+        --card2-surface: #361E04;
+        --card2-header: #5C3206;
+        --card2-border: #B45309;
+        --card2-accent: #FBBF24;
+        --card2-text: #FDE68A;
+        --ggb-box-bg: #5C3206;
+        --ggb-box-border: #F59E0B;
+        --ggb-box-text: #FEF3C7;
+
+        --card3-surface: #064E3B;
+        --card3-header: #065F46;
+        --card3-border: #059669;
+        --card3-accent: #34D399;
+        --card3-text: #A7F3D0;
+        --chat-user-bg: #082F49;
+        --chat-user-border: #0284C7;
+        --chat-user-text: #BAE6FD;
+        --chat-steer-bg: #451A03;
+        --chat-steer-border: #D97706;
+        --chat-steer-text: #FDE68A;
+      }
+
+      @keyframes pulseGlow {
+        0%, 100% { opacity: 0.85; filter: drop-shadow(0 0 2px var(--card2-accent)); }
+        50% { opacity: 1; filter: drop-shadow(0 0 7px var(--card2-accent)); }
+      }
+
+      @keyframes scanBeam {
+        0% { stroke-dashoffset: 24; }
+        100% { stroke-dashoffset: 0; }
+      }
+
+      @keyframes subtleShift {
+        0%, 100% { opacity: 0.35; }
+        50% { opacity: 0.75; }
+      }
+
+      .pulse-feature {
+        animation: pulseGlow 2.5s ease-in-out infinite;
+      }
+
+      .flow-stream {
+        stroke-dasharray: 4 3;
+        animation: scanBeam 1.6s linear infinite;
+      }
+
+      .poly-active {
+        animation: subtleShift 3s ease-in-out infinite alternate;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .pulse-feature, .flow-stream, .poly-active {
+          animation: none !important;
+        }
+      }
+    </style>
+    <filter id="shadow" x="-4%" y="-2%" width="108%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="510" fill="var(--diagram-bg)" rx="12" />
+
+  <!-- Header -->
+  <g transform="translate(30, 24)">
+    <text x="0" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="var(--diagram-title)" letter-spacing="-0.01em">Mechanistic Interpretability and Feature Steering</text>
+    <text x="0" y="44" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="var(--diagram-text-muted)">Decomposing polysemantic neural networks into interpretable concept features using Sparse Autoencoders</text>
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- CARD 1: Nobody Hand-Wrote the Model (Left)                                -->
+  <!-- ========================================================================= -->
+  <g transform="translate(24, 84)" filter="url(#shadow)">
+    <rect x="0" y="0" width="292" height="402" rx="10" fill="var(--diagram-surface)" />
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 282 A 10 10 0 0 1 292 10 V 44 H 0 Z" fill="var(--card1-header)" />
+    <circle cx="22" cy="22" r="11" fill="var(--card1-accent)" />
+    <text x="22" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+    <text x="40" y="21" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="var(--card1-text)">Polysemantic Black Box</text>
+    <text x="40" y="35" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="500" fill="var(--card1-text)" opacity="0.85">Nobody hand-wrote what's inside a model</text>
+
+    <!-- Visual 3x7 Grid of Dashed Boxes with '?' (Slide 9 representation) -->
+    <g transform="translate(14, 56)">
+      <rect x="0" y="0" width="264" height="136" rx="6" fill="var(--card1-surface)" stroke="var(--card1-border)" stroke-width="1" />
+      <text x="10" y="16" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="var(--card1-accent)">RAW DENSE NEURONS IN SUPERPOSITION</text>
+
+      <!-- 3 Rows x 6 Columns of Dashed Boxes -->
+      <!-- Row 1 -->
+      <rect x="12" y="26" width="30" height="20" rx="3" fill="var(--box-dash-fill)" stroke="var(--box-dash-stroke)" stroke-dasharray="2 2" />
+      <rect x="48" y="26" width="30" height="20" rx="3" fill="var(--box-dash-fill)" stroke="var(--box-dash-stroke)" stroke-dasharray="2 2" />
+      <rect x="84" y="26" width="30" height="20" rx="3" fill="var(--card1-border)" stroke="var(--card1-accent)" stroke-dasharray="2 2" class="poly-active" />
+      <rect x="120" y="26" width="30" height="20" rx="3" fill="var(--box-dash-fill)" stroke="var(--box-dash-stroke)" stroke-dasharray="2 2" />
+      <rect x="156" y="26" width="30" height="20" rx="3" fill="var(--box-dash-fill)" stroke="var(--box-dash-stroke)" stroke-dasharray="2 2" />
+      <rect x="192" y="26" width="30" height="20" rx="3" fill="var(--box-dash-fill)" stroke="var(--box-dash-stroke)" stroke-dasharray="2 2" />
+
+      <!-- Row 2 -->
+      <rect x="12" y="52" width="30" height="20" rx="3" fill="var(--box-dash-fill)" stroke="var(--box-dash-stroke)" stroke-dasharray="2 2" />
+      <rect x="48" y="52" width="30" height="20" rx="3" fill="var(--card1-border)" stroke="var(--card1-accent)" stroke-dasharray="2 2" class="poly-active" />
+      <rect x="84" y="52" width="30" height="20" rx="3" fill="var(--box-dash-fill)" stroke="var(--box-dash-stroke)" stroke-dasharray="2 2" />
+      <rect x="120" y="52" width="30" height="20" rx="3" fill="var(--box-dash-fill)" stroke="var(--box-dash-stroke)" stroke-dasharray="2 2" />
+      <rect x="156" y="52" width="30" height="20" rx="3" fill="var(--card1-border)" stroke="var(--card1-accent)" stroke-dasharray="2 2" class="poly-active" />
+      <rect x="192" y="52" width="30" height="20" rx="3" fill="var(--box-dash-fill)" stroke="var(--box-dash-stroke)" stroke-dasharray="2 2" />
+
+      <!-- Row 3 -->
+      <rect x="12" y="78" width="30" height="20" rx="3" fill="var(--box-dash-fill)" stroke="var(--box-dash-stroke)" stroke-dasharray="2 2" />
+      <rect x="48" y="78" width="30" height="20" rx="3" fill="var(--box-dash-fill)" stroke="var(--box-dash-stroke)" stroke-dasharray="2 2" />
+      <rect x="84" y="78" width="30" height="20" rx="3" fill="var(--box-dash-fill)" stroke="var(--box-dash-stroke)" stroke-dasharray="2 2" />
+      <rect x="120" y="78" width="30" height="20" rx="3" fill="var(--card1-border)" stroke="var(--card1-accent)" stroke-dasharray="2 2" class="poly-active" />
+      <rect x="156" y="78" width="30" height="20" rx="3" fill="var(--box-dash-fill)" stroke="var(--box-dash-stroke)" stroke-dasharray="2 2" />
+      <rect x="192" y="78" width="30" height="20" rx="3" fill="var(--box-dash-fill)" stroke="var(--box-dash-stroke)" stroke-dasharray="2 2" />
+
+      <!-- Big Orange Question Mark from Slide 9 -->
+      <text x="240" y="72" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="800" fill="#F59E0B" text-anchor="middle">?</text>
+
+      <text x="12" y="116" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="var(--card1-text)">Polysemanticity: 1 neuron fires for 50+ unrelated concepts</text>
+      <text x="12" y="128" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="400" fill="var(--diagram-text-muted)">Poetry + Quantum physics + JavaScript code simultaneously</text>
+    </g>
+
+    <!-- The Nature of Training -->
+    <g transform="translate(14, 202)">
+      <rect x="0" y="0" width="264" height="68" rx="6" fill="var(--card1-surface)" stroke="var(--card1-border)" stroke-width="1" />
+      <text x="10" y="16" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--card1-accent)">EMERGENT GRADIENT DESCENT</text>
+      <text x="10" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="400" fill="var(--diagram-text)">• Trillions of tokens adjust weights automatically</text>
+      <text x="10" y="46" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="400" fill="var(--diagram-text)">• No human authored rules or concept variables</text>
+      <text x="10" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--card1-text)">• High-dimensional superposition masks thoughts</text>
+    </g>
+
+    <!-- Key Takeaway Box -->
+    <g transform="translate(14, 280)">
+      <rect x="0" y="0" width="264" height="108" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="12" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)">The Black-Box Problem:</text>
+      <text x="12" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="400" fill="var(--diagram-text)">Because features are packed into linear</text>
+      <text x="12" y="48" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="400" fill="var(--diagram-text)">combinations across neurons, standard model</text>
+      <text x="12" y="62" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="600" fill="var(--card1-text)">activations look like opaque mathematical noise.</text>
+
+      <rect x="10" y="74" width="244" height="24" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" />
+      <text x="122" y="90" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="var(--diagram-title)" text-anchor="middle">Superposition obscures internal cognition</text>
+    </g>
+
+    <rect x="0" y="0" width="292" height="402" rx="10" fill="none" stroke="var(--card1-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- CARD 2: Researchers Found Monosemantic Parts (Center)                     -->
+  <!-- ========================================================================= -->
+  <g transform="translate(334, 84)" filter="url(#shadow)">
+    <rect x="0" y="0" width="292" height="402" rx="10" fill="var(--diagram-surface)" />
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 282 A 10 10 0 0 1 292 10 V 44 H 0 Z" fill="var(--card2-header)" />
+    <circle cx="22" cy="22" r="11" fill="var(--card2-accent)" />
+    <text x="22" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+    <text x="40" y="21" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="var(--card2-text)">Monosemantic Features</text>
+    <text x="40" y="35" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="500" fill="var(--card2-text)" opacity="0.85">Researchers found parts that track one idea</text>
+
+    <!-- Visual SAE Decomposition and Golden Gate Bridge Feature (Slide 9 representation) -->
+    <g transform="translate(14, 56)">
+      <rect x="0" y="0" width="264" height="136" rx="6" fill="var(--card2-surface)" stroke="var(--card2-border)" stroke-width="1" />
+      <text x="10" y="16" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="var(--card2-accent)">SPARSE AUTOENCODER (SAE) DICTIONARY</text>
+
+      <!-- Row of feature boxes -->
+      <g transform="translate(8, 28)">
+        <rect x="0" y="0" width="22" height="24" rx="3" fill="var(--diagram-surface)" stroke="var(--card2-border)" stroke-dasharray="2 2" />
+        <rect x="26" y="0" width="22" height="24" rx="3" fill="var(--diagram-surface)" stroke="var(--card2-border)" stroke-dasharray="2 2" />
+        <rect x="52" y="0" width="22" height="24" rx="3" fill="var(--diagram-surface)" stroke="var(--card2-border)" stroke-dasharray="2 2" />
+
+        <!-- Illuminated Golden Gate Bridge Feature Box -->
+        <rect x="78" y="0" width="30" height="24" rx="3" fill="var(--card2-accent)" stroke="#B45309" stroke-width="1.5" class="pulse-feature" />
+        <circle cx="93" cy="12" r="3.5" fill="#FFFFFF" />
+
+        <rect x="112" y="0" width="22" height="24" rx="3" fill="var(--diagram-surface)" stroke="var(--card2-border)" stroke-dasharray="2 2" />
+        <rect x="138" y="0" width="22" height="24" rx="3" fill="var(--diagram-surface)" stroke="var(--card2-border)" stroke-dasharray="2 2" />
+        <rect x="164" y="0" width="22" height="24" rx="3" fill="var(--diagram-surface)" stroke="var(--card2-border)" stroke-dasharray="2 2" />
+
+        <!-- Bracket and Golden Gate Bridge Callout Box (Slide 9 exact match) -->
+        <path d="M 93 -4 V -10 H 190 V 6 H 182" fill="none" stroke="var(--card2-accent)" stroke-width="1.2" />
+        <g transform="translate(142, 6)">
+          <rect x="0" y="0" width="102" height="28" rx="4" fill="var(--ggb-box-bg)" stroke="var(--ggb-box-border)" stroke-width="1.2" />
+          <text x="51" y="13" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="800" fill="var(--ggb-box-text)" text-anchor="middle">Golden Gate</text>
+          <text x="51" y="23" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="800" fill="var(--ggb-box-text)" text-anchor="middle">Bridge</text>
+        </g>
+      </g>
+
+      <!-- SAE Mechanics -->
+      <g transform="translate(10, 78)">
+        <rect x="0" y="0" width="244" height="48" rx="4" fill="var(--diagram-surface)" stroke="var(--card2-border)" />
+        <text x="8" y="14" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="var(--card2-accent)">SAE Unpacks Latent Space:</text>
+        <text x="8" y="28" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="400" fill="var(--diagram-text)">• Expands 4K dense neurons into 100K+ sparse features</text>
+        <text x="8" y="40" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="600" fill="var(--card2-text)">• Each feature activates for exactly one human concept</text>
+      </g>
+    </g>
+
+    <!-- Discovered Features -->
+    <g transform="translate(14, 202)">
+      <rect x="0" y="0" width="264" height="68" rx="6" fill="var(--card2-surface)" stroke="var(--card2-border)" stroke-width="1" />
+      <text x="10" y="16" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--card2-accent)">EXAMPLES OF ISOLATED FEATURES</text>
+      <text x="10" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="400" fill="var(--diagram-text)">• Physical landmarks (Golden Gate Bridge)</text>
+      <text x="10" y="46" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="400" fill="var(--diagram-text)">• Abstract logic (Deception, safety guardrails)</text>
+      <text x="10" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--card2-text)">• Code vulnerabilities &amp; bug patterns</text>
+    </g>
+
+    <!-- Key Takeaway Box -->
+    <g transform="translate(14, 280)">
+      <rect x="0" y="0" width="264" height="108" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="12" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)">Monosemantic Breakthrough:</text>
+      <text x="12" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="400" fill="var(--diagram-text)">In 2024, Anthropic's "Scaling Monosemanticity"</text>
+      <text x="12" y="48" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="400" fill="var(--diagram-text)">mapped millions of features in Claude 3 Sonnet,</text>
+      <text x="12" y="62" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="600" fill="var(--card2-text)">proving deep learning is reverse-engineerable.</text>
+
+      <rect x="10" y="74" width="244" height="24" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" />
+      <text x="122" y="90" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="var(--diagram-title)" text-anchor="middle">Models have an internal language of concepts</text>
+    </g>
+
+    <rect x="0" y="0" width="292" height="402" rx="10" fill="none" stroke="var(--card2-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- CARD 3: Anthropic Clamped One and Claude Obsessed (Right)                 -->
+  <!-- ========================================================================= -->
+  <g transform="translate(644, 84)" filter="url(#shadow)">
+    <rect x="0" y="0" width="292" height="402" rx="10" fill="var(--diagram-surface)" />
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 282 A 10 10 0 0 1 292 10 V 44 H 0 Z" fill="var(--card3-header)" />
+    <circle cx="22" cy="22" r="11" fill="var(--card3-accent)" />
+    <text x="22" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+    <text x="40" y="21" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="var(--card3-text)">Activation Steering</text>
+    <text x="40" y="35" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="500" fill="var(--card3-text)" opacity="0.85">Anthropic turned one up and Claude got obsessed</text>
+
+    <!-- Visual Feature Clamping and Golden Gate Claude Chat (Slide 9 representation) -->
+    <g transform="translate(14, 56)">
+      <rect x="0" y="0" width="264" height="136" rx="6" fill="var(--card3-surface)" stroke="var(--card3-border)" stroke-width="1" />
+      <text x="10" y="16" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="var(--card3-accent)">FEATURE CLAMPING / STEERING IN VRAM</text>
+
+      <!-- Anthropic Sparkle Icon from Slide 9 -->
+      <g transform="translate(10, 26)">
+        <!-- Anthropic Sunburst Shape -->
+        <g transform="translate(8, 16)">
+          <path d="M 0 -8 L 0 8 M -8 0 L 8 0 M -6 -6 L 6 6 M -6 6 L 6 -6" stroke="#D97706" stroke-width="2.5" stroke-linecap="round" />
+        </g>
+
+        <!-- User Prompt Box -->
+        <rect x="30" y="0" width="130" height="22" rx="4" fill="var(--chat-user-bg)" stroke="var(--chat-user-border)" />
+        <text x="95" y="15" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--chat-user-text)" text-anchor="middle">How do I spend $10?</text>
+
+        <!-- Steering flow line -->
+        <line x1="164" y1="11" x2="182" y2="11" stroke="var(--card2-accent)" stroke-width="1.5" class="flow-stream" />
+        <rect x="186" y="2" width="34" height="18" rx="3" fill="#D97706" />
+        <text x="203" y="14" font-family="ui-monospace, monospace" font-size="7.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">+10x</text>
+
+        <!-- Steered Model Response (Slide 9 exact quote) -->
+        <g transform="translate(30, 28)">
+          <rect x="0" y="0" width="190" height="24" rx="4" fill="var(--chat-steer-bg)" stroke="var(--chat-steer-border)" stroke-width="1.2" />
+          <text x="95" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--chat-steer-text)" text-anchor="middle">Drive the Golden Gate Bridge</text>
+        </g>
+      </g>
+
+      <!-- Clamping explanation -->
+      <g transform="translate(10, 84)">
+        <rect x="0" y="0" width="244" height="42" rx="4" fill="var(--diagram-surface)" stroke="var(--card3-border)" />
+        <text x="8" y="14" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="var(--card3-accent)">Vector Clamping: h' = h + α · v_feature</text>
+        <text x="8" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="400" fill="var(--diagram-text)">Forcing feature activation overrides standard context</text>
+        <text x="8" y="37" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="600" fill="var(--card3-text)">The model relates every concept back to the bridge</text>
+      </g>
+    </g>
+
+    <!-- Why Interpretability Matters -->
+    <g transform="translate(14, 202)">
+      <rect x="0" y="0" width="264" height="68" rx="6" fill="var(--card3-surface)" stroke="var(--card3-border)" stroke-width="1" />
+      <text x="10" y="16" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--card3-accent)">SAFETY &amp; CONTROL IMPLICATIONS</text>
+      <text x="10" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="400" fill="var(--diagram-text)">• Detect deceit, sycophancy, or bias in real time</text>
+      <text x="10" y="46" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="400" fill="var(--diagram-text)">• Ablate (delete) dangerous cyber/bio knowledge</text>
+      <text x="10" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--card3-text)">• Direct latent control immune to prompt injection</text>
+    </g>
+
+    <!-- Key Takeaway Box -->
+    <g transform="translate(14, 280)">
+      <rect x="0" y="0" width="264" height="108" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="12" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)">From Black Box to Glass Box:</text>
+      <text x="12" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="400" fill="var(--diagram-text)">Interpretability transforms alignment from trial-</text>
+      <text x="12" y="48" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="400" fill="var(--diagram-text)">and-error prompting into precise engineering.</text>
+      <text x="12" y="62" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="600" fill="var(--card3-text)">We can read and steer the model's inner mind.</text>
+
+      <rect x="10" y="74" width="244" height="24" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" />
+      <text x="122" y="90" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="var(--diagram-title)" text-anchor="middle">Surgical steering replaces prompt guesswork</text>
+    </g>
+
+    <rect x="0" y="0" width="292" height="402" rx="10" fill="none" stroke="var(--card3-border)" stroke-width="1.5" />
+  </g>
+</svg>

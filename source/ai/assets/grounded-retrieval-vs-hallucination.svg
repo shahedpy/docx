@@ -1,0 +1,276 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Parametric Memory vs Grounded Evidence Retrieval</title>
+  <desc id="desc">Architectural comparison between pure parametric generation prone to hallucinations and non-parametric grounded generation using RAG, verifiable citations, and explicit refusal boundaries.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+
+        /* Parametric Risk (Red) */
+        --p-color: #E11D48;
+        --p-bg: #FFF1F2;
+        --p-border: #FECDD3;
+
+        /* Grounded RAG (Emerald) */
+        --g-color: #059669;
+        --g-bg: #ECFDF5;
+        --g-border: #A7F3D0;
+
+        /* Strategy Pillars (Blue) */
+        --s-color: #2563EB;
+        --s-bg: #EFF6FF;
+        --s-border: #93C5FD;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .35;
+
+          --p-color: #FB7185;
+          --p-bg: #4C0519;
+          --p-border: #BE123C;
+
+          --g-color: #34D399;
+          --g-bg: #064E3B;
+          --g-border: #059669;
+
+          --s-color: #60A5FA;
+          --s-bg: #172554;
+          --s-border: #2563EB;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .35;
+
+        --p-color: #FB7185;
+        --p-bg: #4C0519;
+        --p-border: #BE123C;
+
+        --g-color: #34D399;
+        --g-bg: #064E3B;
+        --g-border: #059669;
+
+        --s-color: #60A5FA;
+        --s-bg: #172554;
+        --s-border: #2563EB;
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+
+        --p-color: #E11D48;
+        --p-bg: #FFF1F2;
+        --p-border: #FECDD3;
+
+        --g-color: #059669;
+        --g-bg: #ECFDF5;
+        --g-border: #A7F3D0;
+
+        --s-color: #2563EB;
+        --s-bg: #EFF6FF;
+        --s-border: #93C5FD;
+      }
+
+      .flow-pulse {
+        stroke-dasharray: 4 4;
+        animation: flowDash 2s linear infinite;
+      }
+      @keyframes flowDash {
+        to { stroke-dashoffset: -16; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-pulse {
+          animation: none !important;
+        }
+      }
+    </style>
+    <filter id="box-shadow-ground" x="-5%" y="-5%" width="110%" height="114%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
+    </filter>
+    <marker id="marker-arr-ground" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-border)" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="430" rx="14" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1" />
+
+  <!-- Header -->
+  <g id="header-group">
+    <rect x="36" y="16" width="220" height="22" rx="5" fill="var(--g-bg)" stroke="var(--g-border)" stroke-width="1" />
+    <text x="48" y="31" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--g-color)" letter-spacing="0.5">GROUNDING ARCHITECTURE</text>
+
+    <text x="36" y="62" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="800" fill="var(--diagram-title)">Parametric Memory vs Grounded Retrieval</text>
+    <text x="36" y="83" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="400" fill="var(--diagram-text-muted)">Contrasting vulnerable statistical generation with verifiable retrieval-augmented context grounding.</text>
+  </g>
+
+  <!-- Column 1: Pure Parametric Memory -->
+  <g id="col-parametric" transform="translate(36, 102)">
+    <rect width="254" height="280" rx="10" fill="var(--diagram-surface)" filter="url(#box-shadow-ground)" />
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 244 A 10 10 0 0 1 254 10 V 38 H 0 Z" fill="var(--p-bg)" />
+    <line x1="0" y1="38" x2="254" y2="38" stroke="var(--p-border)" stroke-width="1" />
+    <text x="16" y="24" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--p-color)">1. Pure Parametric Memory</text>
+
+    <!-- Query Box -->
+    <g transform="translate(14, 50)">
+      <rect width="226" height="36" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="10" y="22" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-title)">Input: "What was Case X?"</text>
+    </g>
+
+    <!-- Unchecked LLM Weights -->
+    <g transform="translate(14, 96)">
+      <rect width="226" height="64" rx="6" fill="var(--p-bg)" stroke="var(--p-border)" stroke-width="1" />
+      <text x="10" y="18" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" fill="var(--p-color)">STATISTICAL MEMORY (WEIGHTS)</text>
+      <text x="10" y="34" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">• Frozen training cutoff</text>
+      <text x="10" y="46" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">• Lossy probabilistic recall</text>
+      <text x="10" y="58" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">• No external lookup verification</text>
+    </g>
+
+    <!-- Output Box: Hallucination Risk -->
+    <g transform="translate(14, 170)">
+      <rect width="226" height="96" rx="6" fill="var(--p-bg)" stroke="var(--p-border)" stroke-width="1.5" />
+      <text x="10" y="18" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" fill="var(--p-color)">HIGH HALLUCINATION RISK</text>
+      <text x="10" y="34" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">Generates plausible-sounding</text>
+      <text x="10" y="46" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">fabrications with high linguistic</text>
+      <text x="10" y="58" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">confidence (e.g. fake legal cases,</text>
+      <text x="10" y="70" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">invalid URLs, invented dates).</text>
+      <text x="10" y="86" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--p-color)">✕ Unverifiable output</text>
+    </g>
+
+    <rect width="254" height="280" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+  </g>
+
+  <!-- Connector: Col 1 -> Col 2 -->
+  <line x1="290" y1="242" x2="318" y2="242" stroke="var(--diagram-border)" stroke-width="2" marker-end="url(#marker-arr-ground)" class="flow-pulse" />
+
+  <!-- Column 2: Grounded Retrieval Pipeline -->
+  <g id="col-grounded" transform="translate(322, 102)">
+    <rect width="296" height="280" rx="10" fill="var(--diagram-surface)" filter="url(#box-shadow-ground)" />
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 286 A 10 10 0 0 1 296 10 V 38 H 0 Z" fill="var(--g-bg)" />
+    <line x1="0" y1="38" x2="296" y2="38" stroke="var(--g-border)" stroke-width="1" />
+    <text x="16" y="24" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--g-color)">2. Grounded Retrieval (RAG)</text>
+
+    <!-- Step A: Search External Index -->
+    <g transform="translate(14, 48)">
+      <rect width="268" height="42" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <circle cx="16" cy="21" r="8" fill="var(--s-color)" />
+      <text x="16" y="25" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">A</text>
+      <text x="32" y="16" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-title)">Query Vector Search / DB</text>
+      <text x="32" y="30" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">Retrieves top-k evidence passages</text>
+    </g>
+
+    <!-- Step B: Augmented Prompt Context -->
+    <g transform="translate(14, 98)">
+      <rect width="268" height="66" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+      <circle cx="16" cy="20" r="8" fill="var(--s-color)" />
+      <text x="16" y="24" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">B</text>
+      <text x="32" y="16" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-title)">Grounded Context Assembly</text>
+      <text x="32" y="30" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">Injects trusted passages with IDs:</text>
+      <text x="32" y="44" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="8.5" fill="var(--g-color)">[Doc 1] Official Legal Register...</text>
+      <text x="32" y="56" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)">Explicit instruction: "Cite sources only"</text>
+    </g>
+
+    <!-- Step C: Grounded Generation Output -->
+    <g transform="translate(14, 172)">
+      <rect width="268" height="94" rx="6" fill="var(--g-bg)" stroke="var(--g-border)" stroke-width="1.5" />
+      <circle cx="16" cy="20" r="8" fill="var(--g-color)" />
+      <text x="16" y="24" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">C</text>
+      <text x="32" y="16" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" fill="var(--g-color)">VERIFIED ANSWER + CITATIONS</text>
+      <text x="32" y="32" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">• Grounded in verified evidence</text>
+      <text x="32" y="44" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">• Inspectable source references [1]</text>
+      <text x="32" y="56" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">• Refuses if information is absent</text>
+      <text x="32" y="74" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--g-color)">✓ Fully audit-proof &amp; verifiable</text>
+    </g>
+
+    <rect width="296" height="280" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+  </g>
+
+  <!-- Connector: Col 2 -> Col 3 -->
+  <line x1="618" y1="242" x2="646" y2="242" stroke="var(--diagram-border)" stroke-width="2" marker-end="url(#marker-arr-ground)" class="flow-pulse" />
+
+  <!-- Column 3: 4-Pillar Mitigation Strategy -->
+  <g id="col-pillars" transform="translate(650, 102)">
+    <rect width="274" height="280" rx="10" fill="var(--diagram-surface)" filter="url(#box-shadow-ground)" />
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 264 A 10 10 0 0 1 274 10 V 38 H 0 Z" fill="var(--s-bg)" />
+    <line x1="0" y1="38" x2="274" y2="38" stroke="var(--s-border)" stroke-width="1" />
+    <text x="16" y="24" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--s-color)">3. Mitigation Architecture</text>
+
+    <!-- Pillar 1 -->
+    <g transform="translate(14, 48)">
+      <rect width="246" height="46" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="10" y="16" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--diagram-title)">1. EVIDENCE-FIRST (RAG)</text>
+      <text x="10" y="28" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)">Pass trusted context in prompt window;</text>
+      <text x="10" y="38" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)">never rely solely on model memory.</text>
+    </g>
+
+    <!-- Pillar 2 -->
+    <g transform="translate(14, 100)">
+      <rect width="246" height="46" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="10" y="16" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--diagram-title)">2. BOUNDED INSTRUCTIONS</text>
+      <text x="10" y="28" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)">Provide explicit permission to decline:</text>
+      <text x="10" y="38" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)">"If not in sources, say 'I don't know'."</text>
+    </g>
+
+    <!-- Pillar 3 -->
+    <g transform="translate(14, 152)">
+      <rect width="246" height="46" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="10" y="16" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--diagram-title)">3. LOW TEMPERATURE (T ≤ 0.2)</text>
+      <text x="10" y="28" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)">Sharpens sampling on top token;</text>
+      <text x="10" y="38" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)">suppresses speculative long-tail tokens.</text>
+    </g>
+
+    <!-- Pillar 4 -->
+    <g transform="translate(14, 204)">
+      <rect width="246" height="62" rx="5" fill="var(--g-bg)" stroke="var(--g-border)" stroke-width="1" />
+      <text x="10" y="16" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--g-color)">4. CITATION VALIDATION</text>
+      <text x="10" y="28" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text)">Require inline brackets [1] and</text>
+      <text x="10" y="38" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text)">verify citations against document IDs</text>
+      <text x="10" y="50" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" fill="var(--g-color)">before returning answers to the user.</text>
+    </g>
+
+    <rect width="274" height="280" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+  </g>
+
+  <!-- Global Footer Note -->
+  <text x="480" y="410" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Grounding transforms language models from creative storytellers into verifiable factual answer engines.</text>
+</svg>
+

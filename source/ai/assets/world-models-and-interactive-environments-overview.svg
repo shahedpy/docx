@@ -1,0 +1,421 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 510" width="960" height="510" role="img" aria-labelledby="wm-title wm-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="wm-title">World Models and Generative Interactive Simulation</title>
+  <desc id="wm-desc">An animated three-stage infographic illustrating world models: Stage 1 shows how LLMs like ChatGPT predict the next 1D discrete text word; Stage 2 demonstrates how a world model predicts the next spatiotemporal video frame; and Stage 3 shows how Google DeepMind's Genie generates interactive, playable worlds that react in real time to user actions.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+
+        /* Card 1: Next Word (Blue/Slate) */
+        --card1-surface: #F0F9FF;
+        --card1-header: #E0F2FE;
+        --card1-border: #BAE6FD;
+        --card1-accent: #0284C7;
+        --card1-text: #0369A1;
+        --tok-box-bg: #FFFFFF;
+        --tok-box-border: #0284C7;
+        --tok-box-text: #0F172A;
+        --tok-next-bg: #DCFCE7;
+        --tok-next-border: #16A34A;
+        --tok-next-text: #166534;
+
+        /* Card 2: Next Moment (Violet/Indigo) */
+        --card2-surface: #F5F3FF;
+        --card2-header: #EDE9FE;
+        --card2-border: #DDD6FE;
+        --card2-accent: #7C3AED;
+        --card2-text: #5B21B6;
+        --frame-bg: #1E293B;
+        --frame-border: #64748B;
+        --frame-avatar: #38BDF8;
+
+        /* Card 3: Interactive World (Emerald/Teal) */
+        --card3-surface: #ECFDF5;
+        --card3-header: #D1FAE5;
+        --card3-border: #A7F3D0;
+        --card3-accent: #059669;
+        --card3-text: #065F46;
+        --genie-box-bg: #E0F2FE;
+        --genie-box-border: #0284C7;
+        --genie-box-text: #0369A1;
+        --react-box-bg: #DCFCE7;
+        --react-box-border: #16A34A;
+        --react-box-text: #166534;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .35;
+
+          /* Card 1: Next Word */
+          --card1-surface: #082F49;
+          --card1-header: #0C4A6E;
+          --card1-border: #0284C7;
+          --card1-accent: #38BDF8;
+          --card1-text: #E0F2FE;
+          --tok-box-bg: #0F172A;
+          --tok-box-border: #38BDF8;
+          --tok-box-text: #F8FAFC;
+          --tok-next-bg: #064E3B;
+          --tok-next-border: #10B981;
+          --tok-next-text: #A7F3D0;
+
+          /* Card 2: Next Moment */
+          --card2-surface: #2E1065;
+          --card2-header: #3B0764;
+          --card2-border: #6D28D9;
+          --card2-accent: #A78BFA;
+          --card2-text: #DDD6FE;
+          --frame-bg: #020617;
+          --frame-border: #475569;
+          --frame-avatar: #38BDF8;
+
+          /* Card 3: Interactive World */
+          --card3-surface: #064E3B;
+          --card3-header: #065F46;
+          --card3-border: #059669;
+          --card3-accent: #34D399;
+          --card3-text: #A7F3D0;
+          --genie-box-bg: #082F49;
+          --genie-box-border: #38BDF8;
+          --genie-box-text: #E0F2FE;
+          --react-box-bg: #064E3B;
+          --react-box-border: #10B981;
+          --react-box-text: #A7F3D0;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .35;
+
+        --card1-surface: #082F49;
+        --card1-header: #0C4A6E;
+        --card1-border: #0284C7;
+        --card1-accent: #38BDF8;
+        --card1-text: #E0F2FE;
+        --tok-box-bg: #0F172A;
+        --tok-box-border: #38BDF8;
+        --tok-box-text: #F8FAFC;
+        --tok-next-bg: #064E3B;
+        --tok-next-border: #10B981;
+        --tok-next-text: #A7F3D0;
+
+        --card2-surface: #2E1065;
+        --card2-header: #3B0764;
+        --card2-border: #6D28D9;
+        --card2-accent: #A78BFA;
+        --card2-text: #DDD6FE;
+        --frame-bg: #020617;
+        --frame-border: #475569;
+        --frame-avatar: #38BDF8;
+
+        --card3-surface: #064E3B;
+        --card3-header: #065F46;
+        --card3-border: #059669;
+        --card3-accent: #34D399;
+        --card3-text: #A7F3D0;
+        --genie-box-bg: #082F49;
+        --genie-box-border: #38BDF8;
+        --genie-box-text: #E0F2FE;
+        --react-box-bg: #064E3B;
+        --react-box-border: #10B981;
+        --react-box-text: #A7F3D0;
+      }
+
+      @keyframes streamDot {
+        0% { stroke-dashoffset: 16; }
+        100% { stroke-dashoffset: 0; }
+      }
+
+      @keyframes pulseFrame {
+        0%, 100% { opacity: 0.8; }
+        50% { opacity: 1; filter: drop-shadow(0 0 5px var(--card2-accent)); }
+      }
+
+      @keyframes avatarMove {
+        0%, 100% { transform: translateX(0); }
+        50% { transform: translateX(4px); }
+      }
+
+      .flow-line {
+        stroke-dasharray: 4 3;
+        animation: streamDot 1.4s linear infinite;
+      }
+
+      .pulse-next {
+        animation: pulseFrame 2s ease-in-out infinite;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .flow-line, .pulse-next {
+          animation: none !important;
+        }
+      }
+    </style>
+    <filter id="shadow" x="-4%" y="-2%" width="108%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="510" fill="var(--diagram-bg)" rx="12" />
+
+  <!-- Header -->
+  <g transform="translate(30, 24)">
+    <text x="0" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="var(--diagram-title)" letter-spacing="-0.01em">World Models and Generative Interactive Simulation</text>
+    <text x="0" y="44" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="var(--diagram-text-muted)">From 1D autoregressive token prediction to spatiotemporal physics and interactive foundation world models</text>
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- CARD 1: ChatGPT Predicts the Next Word (Left)                             -->
+  <!-- ========================================================================= -->
+  <g transform="translate(24, 84)" filter="url(#shadow)">
+    <rect x="0" y="0" width="292" height="402" rx="10" fill="var(--diagram-surface)" />
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 282 A 10 10 0 0 1 292 10 V 44 H 0 Z" fill="var(--card1-header)" />
+    <circle cx="22" cy="22" r="11" fill="var(--card1-accent)" />
+    <text x="22" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+    <text x="40" y="21" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="var(--card1-text)">Next-Word Prediction</text>
+    <text x="40" y="35" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="500" fill="var(--card1-text)" opacity="0.85">ChatGPT predicts the next word</text>
+
+    <!-- Visual 1D Token Sequence (Slide 10 representation) -->
+    <g transform="translate(14, 56)">
+      <rect x="0" y="0" width="264" height="136" rx="6" fill="var(--card1-surface)" stroke="var(--card1-border)" stroke-width="1" />
+      <text x="10" y="16" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="var(--card1-accent)">1D DISCRETE SYMBOLIC TOKENS</text>
+
+      <!-- Token Boxes: the, cat, sat -> on (Slide 10 exact match) -->
+      <g transform="translate(10, 26)">
+        <!-- Token: the -->
+        <rect x="0" y="0" width="42" height="28" rx="4" fill="var(--tok-box-bg)" stroke="var(--tok-box-border)" stroke-width="1.2" />
+        <text x="21" y="18" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="var(--tok-box-text)" text-anchor="middle">the</text>
+
+        <!-- Token: cat -->
+        <rect x="48" y="0" width="42" height="28" rx="4" fill="var(--tok-box-bg)" stroke="var(--tok-box-border)" stroke-width="1.2" />
+        <text x="69" y="18" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="var(--tok-box-text)" text-anchor="middle">cat</text>
+
+        <!-- Token: sat -->
+        <rect x="96" y="0" width="42" height="28" rx="4" fill="var(--tok-box-bg)" stroke="var(--tok-box-border)" stroke-width="1.2" />
+        <text x="117" y="18" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="var(--tok-box-text)" text-anchor="middle">sat</text>
+
+        <!-- Connector Line -->
+        <line x1="142" y1="14" x2="174" y2="14" stroke="var(--card1-accent)" stroke-width="1.5" class="flow-line" />
+        <circle cx="172" cy="14" r="2.5" fill="#D97706" />
+
+        <!-- Next Token: on (Green box) -->
+        <rect x="180" y="0" width="60" height="28" rx="4" fill="var(--tok-next-bg)" stroke="var(--tok-next-border)" stroke-width="1.5" class="pulse-next" />
+        <text x="210" y="18" font-family="ui-monospace, monospace" font-size="11" font-weight="800" fill="var(--tok-next-text)" text-anchor="middle">on</text>
+      </g>
+
+      <!-- Token Math -->
+      <g transform="translate(10, 68)">
+        <rect x="0" y="0" width="244" height="56" rx="4" fill="var(--diagram-surface)" stroke="var(--card1-border)" />
+        <text x="8" y="15" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="var(--card1-accent)">Autoregressive Probability: P(w_t | w_&lt;t)</text>
+        <text x="8" y="30" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="400" fill="var(--diagram-text)">Operates over vocabulary strings (e.g. 100K tokens)</text>
+        <text x="8" y="44" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="600" fill="var(--card1-text)">Captures grammar, code, and concepts in 1D space</text>
+      </g>
+    </g>
+
+    <!-- Operational Properties -->
+    <g transform="translate(14, 202)">
+      <rect x="0" y="0" width="264" height="68" rx="6" fill="var(--card1-surface)" stroke="var(--card1-border)" stroke-width="1" />
+      <text x="10" y="16" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--card1-accent)">AUTOREGRESSIVE CHARACTERISTICS</text>
+      <text x="10" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="400" fill="var(--diagram-text)">• Purely symbolic text and code output</text>
+      <text x="10" y="46" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="400" fill="var(--diagram-text)">• Frozen parameters learn correlation, not physics</text>
+      <text x="10" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--card1-text)">• No native spatial geometry or mass conservation</text>
+    </g>
+
+    <!-- Key Takeaway Box -->
+    <g transform="translate(14, 280)">
+      <rect x="0" y="0" width="264" height="108" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="12" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)">The Physical Blindspot:</text>
+      <text x="12" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="400" fill="var(--diagram-text)">Language models describe the world using text,</text>
+      <text x="12" y="48" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="400" fill="var(--diagram-text)">but they cannot natively simulate object motion,</text>
+      <text x="12" y="62" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="600" fill="var(--card1-text)">inertia, or 3D physical interactions.</text>
+
+      <rect x="10" y="74" width="244" height="24" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" />
+      <text x="122" y="90" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="var(--diagram-title)" text-anchor="middle">Disembodied Symbolic Representation</text>
+    </g>
+
+    <rect x="0" y="0" width="292" height="402" rx="10" fill="none" stroke="var(--card1-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- CARD 2: A World Model Predicts the Next Moment (Center)                   -->
+  <!-- ========================================================================= -->
+  <g transform="translate(334, 84)" filter="url(#shadow)">
+    <rect x="0" y="0" width="292" height="402" rx="10" fill="var(--diagram-surface)" />
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 282 A 10 10 0 0 1 292 10 V 44 H 0 Z" fill="var(--card2-header)" />
+    <circle cx="22" cy="22" r="11" fill="var(--card2-accent)" />
+    <text x="22" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+    <text x="40" y="21" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="var(--card2-text)">Spatiotemporal Physics</text>
+    <text x="40" y="35" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="500" fill="var(--card2-text)" opacity="0.85">A world model predicts the next moment</text>
+
+    <!-- Visual Sequential Video Frame Boxes (Slide 10 representation) -->
+    <g transform="translate(14, 56)">
+      <rect x="0" y="0" width="264" height="136" rx="6" fill="var(--card2-surface)" stroke="var(--card2-border)" stroke-width="1" />
+      <text x="10" y="16" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="var(--card2-accent)">SPATIOTEMPORAL LATENT SIMULATION</text>
+
+      <!-- Video Frames: Avatar moving across frames (Slide 10 match) -->
+      <g transform="translate(6, 26)">
+        <!-- Frame 1 (Left position) -->
+        <rect x="0" y="0" width="46" height="34" rx="3" fill="var(--frame-bg)" stroke="var(--frame-border)" />
+        <circle cx="14" cy="17" r="5" fill="var(--frame-avatar)" />
+        <line x1="2" y1="28" x2="44" y2="28" stroke="#334155" stroke-width="1" />
+        <text x="23" y="32" font-family="ui-monospace, monospace" font-size="6" fill="#94A3B8" text-anchor="middle">t-2</text>
+
+        <!-- Frame 2 (Center position) -->
+        <rect x="52" y="0" width="46" height="34" rx="3" fill="var(--frame-bg)" stroke="var(--frame-border)" />
+        <circle cx="23" cy="17" r="5" fill="var(--frame-avatar)" />
+        <line x1="54" y1="28" x2="96" y2="28" stroke="#334155" stroke-width="1" />
+        <text x="75" y="32" font-family="ui-monospace, monospace" font-size="6" fill="#94A3B8" text-anchor="middle">t-1</text>
+
+        <!-- Frame 3 (Right position) -->
+        <rect x="104" y="0" width="46" height="34" rx="3" fill="var(--frame-bg)" stroke="var(--frame-border)" />
+        <circle cx="34" cy="17" r="5" fill="var(--frame-avatar)" />
+        <line x1="106" y1="28" x2="148" y2="28" stroke="#334155" stroke-width="1" />
+        <text x="127" y="32" font-family="ui-monospace, monospace" font-size="6" fill="#94A3B8" text-anchor="middle">t</text>
+
+        <!-- Connector Flow -->
+        <line x1="154" y1="17" x2="172" y2="17" stroke="var(--card2-accent)" stroke-width="1.5" class="flow-line" />
+        <circle cx="170" cy="17" r="2.5" fill="#10B981" />
+
+        <!-- Next Frame Box (Slide 10 green box) -->
+        <g transform="translate(176, 0)">
+          <rect x="0" y="0" width="72" height="34" rx="4" fill="var(--tok-next-bg)" stroke="var(--tok-next-border)" stroke-width="1.5" class="pulse-next" />
+          <text x="36" y="21" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--tok-next-text)" text-anchor="middle">Next frame</text>
+        </g>
+      </g>
+
+      <!-- World Model Mechanics -->
+      <g transform="translate(10, 68)">
+        <rect x="0" y="0" width="244" height="56" rx="4" fill="var(--diagram-surface)" stroke="var(--card2-border)" />
+        <text x="8" y="15" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="var(--card2-accent)">Dynamics Transition: s_{t+1} = f(s_t, a_t)</text>
+        <text x="8" y="30" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="400" fill="var(--diagram-text)">Predicts 3D geometry, inertia, gravity, and collisions</text>
+        <text x="8" y="44" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="600" fill="var(--card2-text)">Maintains object permanence even when occluded</text>
+      </g>
+    </g>
+
+    <!-- Physical Grounding Dividend -->
+    <g transform="translate(14, 202)">
+      <rect x="0" y="0" width="264" height="68" rx="6" fill="var(--card2-surface)" stroke="var(--card2-border)" stroke-width="1" />
+      <text x="10" y="16" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--card2-accent)">PHYSICAL GROUNDING CAPABILITIES</text>
+      <text x="10" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="400" fill="var(--diagram-text)">• Simulates continuous spatiotemporal dynamics</text>
+      <text x="10" y="46" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="400" fill="var(--diagram-text)">• Evaluates causal consequences of actions</text>
+      <text x="10" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--card2-text)">• Powers autonomous robotics and video engines</text>
+    </g>
+
+    <!-- Key Takeaway Box -->
+    <g transform="translate(14, 280)">
+      <rect x="0" y="0" width="264" height="108" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="12" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)">Mental Simulation Engine:</text>
+      <text x="12" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="400" fill="var(--diagram-text)">Like the human mind's intuitive physics engine,</text>
+      <text x="12" y="48" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="400" fill="var(--diagram-text)">a world model visualizes the future before acting,</text>
+      <text x="12" y="62" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="600" fill="var(--card2-text)">enabling embodied reasoning in the real world.</text>
+
+      <rect x="10" y="74" width="244" height="24" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" />
+      <text x="122" y="90" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="var(--diagram-title)" text-anchor="middle">Predicts Continuous Reality in Latent Space</text>
+    </g>
+
+    <rect x="0" y="0" width="292" height="402" rx="10" fill="none" stroke="var(--card2-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- CARD 3: Google's Genie Builds an Interactive World (Right)                -->
+  <!-- ========================================================================= -->
+  <g transform="translate(644, 84)" filter="url(#shadow)">
+    <rect x="0" y="0" width="292" height="402" rx="10" fill="var(--diagram-surface)" />
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 282 A 10 10 0 0 1 292 10 V 44 H 0 Z" fill="var(--card3-header)" />
+    <circle cx="22" cy="22" r="11" fill="var(--card3-accent)" />
+    <text x="22" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+    <text x="40" y="21" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="var(--card3-text)">Interactive Environments</text>
+    <text x="40" y="35" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="500" fill="var(--card3-text)" opacity="0.85">Google's Genie builds a world you explore</text>
+
+    <!-- Visual Genie Interactive Loop (Slide 10 representation) -->
+    <g transform="translate(14, 56)">
+      <rect x="0" y="0" width="264" height="136" rx="6" fill="var(--card3-surface)" stroke="var(--card3-border)" stroke-width="1" />
+      <text x="10" y="16" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="var(--card3-accent)">GENERATIVE INTERACTIVE ENVIRONMENTS</text>
+
+      <!-- Google Gemini Sparkle Star and Genie Box (Slide 10 representation) -->
+      <g transform="translate(8, 26)">
+        <!-- Gemini 4-Point Star -->
+        <g transform="translate(8, 14)">
+          <path d="M 0 -8 Q 0 0 8 0 Q 0 0 0 8 Q 0 0 -8 0 Q 0 0 0 -8 Z" fill="#7C3AED" />
+        </g>
+
+        <!-- Genie Box -->
+        <g transform="translate(22, 0)">
+          <rect x="0" y="0" width="76" height="28" rx="4" fill="var(--genie-box-bg)" stroke="var(--genie-box-border)" stroke-width="1.2" />
+          <text x="38" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="800" fill="var(--genie-box-text)" text-anchor="middle">Genie</text>
+        </g>
+
+        <!-- Dynamic Action Flow Line -->
+        <line x1="102" y1="14" x2="118" y2="14" stroke="var(--card3-accent)" stroke-width="1.5" class="flow-line" />
+        <circle cx="116" cy="14" r="2.5" fill="#D97706" />
+
+        <!-- Reacts as you move Box (Slide 10 green box) -->
+        <g transform="translate(122, 0)">
+          <rect x="0" y="0" width="124" height="28" rx="4" fill="var(--react-box-bg)" stroke="var(--react-box-border)" stroke-width="1.5" class="pulse-next" />
+          <text x="62" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--react-box-text)" text-anchor="middle">Reacts as you move</text>
+        </g>
+      </g>
+
+      <!-- Genie Mechanics Details -->
+      <g transform="translate(10, 68)">
+        <rect x="0" y="0" width="244" height="56" rx="4" fill="var(--diagram-surface)" stroke="var(--card3-border)" />
+        <text x="8" y="15" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="var(--card3-accent)">Unsupervised Latent Action Space</text>
+        <text x="8" y="30" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="400" fill="var(--diagram-text)">Trained on unlabelled gameplay video</text>
+        <text x="8" y="44" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="600" fill="var(--card3-text)">Turns any prompt or sketch into a playable simulation</text>
+      </g>
+    </g>
+
+    <!-- Why World Models Matter for AI -->
+    <g transform="translate(14, 202)">
+      <rect x="0" y="0" width="264" height="68" rx="6" fill="var(--card3-surface)" stroke="var(--card3-border)" stroke-width="1" />
+      <text x="10" y="16" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--card3-accent)">FOUNDATION WORLD MODEL IMPACT</text>
+      <text x="10" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="400" fill="var(--diagram-text)">• Generates real-time neural game engines</text>
+      <text x="10" y="46" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="400" fill="var(--diagram-text)">• Infinite simulation data for training robotic agents</text>
+      <text x="10" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--card3-text)">• Replaces hand-coded graphics and game physics</text>
+    </g>
+
+    <!-- Key Takeaway Box -->
+    <g transform="translate(14, 280)">
+      <rect x="0" y="0" width="264" height="108" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="12" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)">The Frontier of Agency:</text>
+      <text x="12" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="400" fill="var(--diagram-text)">World models empower autonomous agents to</text>
+      <text x="12" y="48" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="400" fill="var(--diagram-text)">explore counterfactual possibilities in safety</text>
+      <text x="12" y="62" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="600" fill="var(--card3-text)">before executing actions in the physical world.</text>
+
+      <rect x="10" y="74" width="244" height="24" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" />
+      <text x="122" y="90" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="var(--diagram-title)" text-anchor="middle">Neural Simulation of Controllable Reality</text>
+    </g>
+
+    <rect x="0" y="0" width="292" height="402" rx="10" fill="none" stroke="var(--card3-border)" stroke-width="1.5" />
+  </g>
+</svg>
