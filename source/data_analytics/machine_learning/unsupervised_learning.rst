@@ -26,7 +26,7 @@ measure, and algorithm assumptions.
      - Basic idea
      - Useful when
      - Watch for
-   * - **K-means**
+   * - :ref:`K-means <k-means-clustering>`
      - Assigns examples to a chosen number of centroids and reduces
        within-cluster squared distances
      - Clusters are compact and roughly similar in scale
@@ -49,6 +49,102 @@ label. Use domain knowledge and stability checks alongside internal scores.
 The silhouette coefficient compares within-cluster cohesion with separation
 from the nearest other cluster; higher values usually indicate clearer
 separation under the selected distance, but do not prove practical usefulness.
+
+.. _k-means-clustering:
+
+K-Means Clustering
+~~~~~~~~~~~~~~~~~~
+
+K-Means is an unsupervised partition-based algorithm that groups :math:`n` unlabeled
+observations into :math:`K` distinct, non-overlapping clusters. Each observation belongs
+to the cluster with the nearest centroid (mean vector), minimizing within-cluster
+variance.
+
+Key Equations and Mathematical Objective
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The objective of K-Means is to find cluster assignments :math:`C = \{C_1, C_2, \dots, C_K\}`
+that minimize the Within-Cluster Sum of Squares (WCSS), also known as inertia:
+
+.. math::
+
+   J = \sum_{i=1}^{K} \sum_{x \in C_i} \|x - \mu_i\|^2
+
+where:
+
+* :math:`K` is the predefined number of clusters.
+* :math:`C_i` is the set of data points assigned to cluster :math:`i`.
+* :math:`\mu_i` is the geometric centroid (mean coordinate) of cluster :math:`i`.
+* :math:`x` represents an individual data point vector in feature space.
+
+During each iteration, the cluster centroid :math:`\mu_i` is updated as the arithmetic
+mean of all sample vectors assigned to :math:`C_i`:
+
+.. math::
+
+   \mu_i = \frac{1}{|C_i|} \sum_{x \in C_i} x
+
+where :math:`|C_i|` denotes the number of observations belonging to cluster :math:`i`.
+
+When to Use K-Means
+^^^^^^^^^^^^^^^^^^^
+
+* When discovering natural, latent groupings in unlabeled numeric data.
+* When clusters are roughly spherical, convex, and of comparable variance and scale.
+* When working with large datasets where fast :math:`O(n \cdot K \cdot d \cdot \text{iterations})`
+  linear scalability is required compared to :math:`O(n^2)` or :math:`O(n^3)` hierarchical methods.
+
+.. figure:: ../assets/k-means-clustering-architecture.svg
+   :alt: K-Means clustering architecture and iterative loop: Step 1 sets K and initializes centroids; Step 2 assigns points to nearest centroids; Step 3 updates cluster centroids to sample means; and Step 4 checks convergence until assignments stabilize.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   K-Means partitions data by alternating between nearest-centroid assignment and centroid mean recalculation until convergence.
+
+How the Algorithm Works (Iterative Loop)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+K-Means executes Lloyd's algorithm through an iterative 4-step convergence cycle:
+
+1. **Choose :math:`K` and initialize centroids**: Select the number of clusters :math:`K`.
+   Initialize :math:`K` cluster centroids randomly or using the ``k-means++`` seeding
+   heuristic, which spaces out initial centers probabilistically to prevent poor local minima.
+2. **Assign points to nearest centroid**: Compute the Euclidean distance between every
+   point :math:`x` and each centroid :math:`\mu_i`. Assign :math:`x` to the cluster
+   whose center is closest:
+
+   .. math::
+
+      c^{(j)} = \arg\min_{i} \|x^{(j)} - \mu_i\|^2
+
+3. **Update centroids**: Recalculate each centroid :math:`\mu_i` as the arithmetic mean
+   of all data points newly assigned to that cluster.
+4. **Evaluate convergence**: Repeat steps 2 and 3 until cluster assignments no longer
+   change, centroid shifts fall below a tolerance threshold (:math:`\varepsilon`), or the
+   maximum iteration limit is reached.
+
+Implementation Example
+^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: python
+
+   import numpy as np
+   from sklearn.cluster import KMeans
+   from sklearn.datasets import make_blobs
+
+   # Generate synthetic two-dimensional cluster data
+   X, _ = make_blobs(n_samples=300, centers=3, cluster_std=0.60, random_state=42)
+
+   # Instantiate and fit K-Means with k-means++ centroid initialization
+   kmeans = KMeans(n_clusters=3, init="k-means++", max_iter=300, n_init=10, random_state=42)
+   cluster_labels = kmeans.fit_predict(X)
+
+   # Extract final centroids and within-cluster sum of squares (inertia)
+   centroids = kmeans.cluster_centers_
+   wcss = kmeans.inertia_
+   print(f"Cluster centroids:\n{centroids}")
+   print(f"Final WCSS (Inertia): {wcss:.2f}")
 
 Association Rule Learning
 -------------------------

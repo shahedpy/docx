@@ -181,6 +181,89 @@ critical catalyst that enabled modern generative artificial intelligence:
   Anthropic's Claude 3.5, and Google's Gemini, as well as open weights models
   such as Llama and Mistral.
 
+.. _ai-transformer-architecture:
+
+Transformer Architecture and Sequence-to-Sequence Modeling
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The canonical Transformer architecture consists of an **Encoder** stack and a **Decoder** stack,
+designed originally for sequence-to-sequence translation (such as translating French
+*"Je suis étudiant"* into English *"I am a student"*).
+
+.. figure:: assets/transformer-architecture-deep-dive.svg
+   :alt: Detailed Transformer architecture diagram illustrating Encoder and Decoder stacks, Multi-Head Attention mechanisms, Positional Encoding, and sequence-to-sequence machine translation matrix.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Full Transformer encoder-decoder architecture with Multi-Head Attention equations and sequence-to-sequence translation mechanics.
+
+Key Mathematical Equations
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+1. **Scaled Dot-Product Attention**:
+   Computes query-key alignment scaled by key dimension :math:`d_k` to maintain stable
+   variance and prevent vanishing gradients during softmax normalization:
+
+   .. math::
+
+      \text{Attention}(Q, K, V) = \text{softmax}\left(\frac{Q K^T}{\sqrt{d_k}}\right) V
+
+   where :math:`Q` is the Query matrix, :math:`K` is the Key matrix, :math:`V` is the
+   Value matrix, and :math:`d_k` is the projection dimensionality of the keys.
+
+2. **Multi-Head Attention**:
+   Rather than performing a single attention function, Multi-Head Attention projects
+   queries, keys, and values :math:`h` times with independently learned linear
+   projections :math:`W_i^Q, W_i^K, W_i^V`. This allows the model to jointly attend to
+   information from different representation subspaces at different positions:
+
+   .. math::
+
+      \text{MultiHead}(Q, K, V) = \text{Concat}(\text{head}_1, \text{head}_2, \dots, \text{head}_h) W^O
+
+   where each head is computed as:
+
+   .. math::
+
+      \text{head}_i = \text{Attention}(Q W_i^Q, K W_i^K, V W_i^V)
+
+   and :math:`W^O \in \mathbb{R}^{h d_v \times d_{\text{model}}}` is the output projection matrix.
+
+Encoder-Decoder Flow
+^^^^^^^^^^^^^^^^^^^^
+
+* **Encoder Stack**: Composed of :math:`N` identical layers. Each layer contains:
+
+  1. *Multi-Head Self-Attention*: Allows every input token to gather context from all
+     other tokens in the source sequence simultaneously.
+  2. *Add & Norm*: Residual connection :math:`x + \text{Sublayer}(x)` followed by
+     Layer Normalization (:math:`\text{LayerNorm}`).
+  3. *Feed-Forward Network (FFN)*: Two linear transformations with a non-linear activation
+     (e.g., ReLU or GELU) applied independently to each position:
+     :math:`\text{FFN}(x) = \max(0, x W_1 + b_1) W_2 + b_2`.
+  4. *Add & Norm*: Second residual connection and layer normalization.
+
+* **Decoder Stack**: Also composed of :math:`N` identical layers with an additional sublayer:
+
+  1. *Masked Multi-Head Self-Attention*: Prevents positions from attending to subsequent
+     future tokens (causal masking), ensuring predictions depend strictly on known generated tokens.
+  2. *Multi-Head Cross-Attention*: Queries (:math:`Q`) arrive from the preceding decoder
+     layer, while Keys (:math:`K`) and Values (:math:`V`) arrive directly from the output
+     of the Encoder stack. This connects target sequence positions with full representations
+     from the source sequence.
+  3. *Feed-Forward Network (FFN)*: Applies position-wise non-linear feature expansion.
+  4. *Linear & Softmax Projection*: Maps the final decoder hidden representations to
+     vocabulary logits, producing probability distributions over the target vocabulary.
+
+When to Use Transformers
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+* Sequence-to-sequence language translation (e.g., French to English).
+* Autoregressive generative modeling and Large Language Models (LLMs).
+* Long-range document summarization, question answering, and contextual reasoning.
+* Multimodal representation tasks including vision transformers (ViT) and speech processing.
+
 Vector Database
 ---------------
 

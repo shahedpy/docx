@@ -1,0 +1,427 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" width="1000" height="620" role="img" aria-labelledby="rf-title rf-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="rf-title">Random Forest: Bagging, Feature Subspaces &amp; Ensemble Voting</title>
+  <desc id="rf-desc">An interactive animated infographic explaining Random Forests. Card 1 covers bagging, majority voting, and averaging equations. Card 2 illustrates the parallel ensemble architecture with bootstrap sampling. Card 3 displays the combined low-variance decision boundary over tabular classification data.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+
+        --c-blue: #2563EB;
+        --c-blue-soft: #EFF6FF;
+        --c-blue-border: #93C5FD;
+        --c-blue-text: #1E40AF;
+
+        --c-purple: #7C3AED;
+        --c-purple-soft: #F5F3FF;
+        --c-purple-border: #DDD6FE;
+        --c-purple-text: #5B21B6;
+
+        --c-rose: #E11D48;
+        --c-rose-soft: #FFF1F2;
+        --c-rose-border: #FECDD3;
+        --c-rose-text: #9F1239;
+
+        --c-emerald: #059669;
+        --c-emerald-soft: #ECFDF5;
+        --c-emerald-border: #A7F3D0;
+        --c-emerald-text: #065F46;
+
+        --c-amber: #D97706;
+        --c-amber-soft: #FFFBEB;
+        --c-amber-border: #FDE68A;
+        --c-amber-text: #92400E;
+
+        --c-cyan: #0891B2;
+        --c-cyan-soft: #ECFEFF;
+        --c-cyan-border: #A5F3FC;
+        --c-cyan-text: #155E75;
+
+        --chart-grid: #E2E8F0;
+        --chart-axis: #64748B;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: 0.35;
+
+          --c-blue: #60A5FA;
+          --c-blue-soft: #1E3A8A;
+          --c-blue-border: #3B82F6;
+          --c-blue-text: #BFDBFE;
+
+          --c-purple: #A78BFA;
+          --c-purple-soft: #3B0764;
+          --c-purple-border: #7C3AED;
+          --c-purple-text: #DDD6FE;
+
+          --c-rose: #FB7185;
+          --c-rose-soft: #4C0519;
+          --c-rose-border: #E11D48;
+          --c-rose-text: #FECDD3;
+
+          --c-emerald: #34D399;
+          --c-emerald-soft: #064E3B;
+          --c-emerald-border: #059669;
+          --c-emerald-text: #A7F3D0;
+
+          --c-amber: #FBBF24;
+          --c-amber-soft: #451A03;
+          --c-amber-border: #D97706;
+          --c-amber-text: #FDE68A;
+
+          --c-cyan: #22D3EE;
+          --c-cyan-soft: #164E63;
+          --c-cyan-border: #0891B2;
+          --c-cyan-text: #A5F3FC;
+
+          --chart-grid: #243247;
+          --chart-axis: #94A3B8;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: 0.35;
+
+        --c-blue: #60A5FA;
+        --c-blue-soft: #1E3A8A;
+        --c-blue-border: #3B82F6;
+        --c-blue-text: #BFDBFE;
+
+        --c-purple: #A78BFA;
+        --c-purple-soft: #3B0764;
+        --c-purple-border: #7C3AED;
+        --c-purple-text: #DDD6FE;
+
+        --c-rose: #FB7185;
+        --c-rose-soft: #4C0519;
+        --c-rose-border: #E11D48;
+        --c-rose-text: #FECDD3;
+
+        --c-emerald: #34D399;
+        --c-emerald-soft: #064E3B;
+        --c-emerald-border: #059669;
+        --c-emerald-text: #A7F3D0;
+
+        --c-amber: #FBBF24;
+        --c-amber-soft: #451A03;
+        --c-amber-border: #D97706;
+        --c-amber-text: #FDE68A;
+
+        --c-cyan: #22D3EE;
+        --c-cyan-soft: #164E63;
+        --c-cyan-border: #0891B2;
+        --c-cyan-text: #A5F3FC;
+
+        --chart-grid: #243247;
+        --chart-axis: #94A3B8;
+      }
+
+      @keyframes pipePulse {
+        0% { stroke-dashoffset: 16; }
+        100% { stroke-dashoffset: 0; }
+      }
+
+      @keyframes probeBreathe {
+        0%, 100% { opacity: 0.85; }
+        50% { opacity: 0.3; }
+      }
+
+      @keyframes residualPulse {
+        0%, 100% { stroke-opacity: 0.5; }
+        50% { stroke-opacity: 1; }
+      }
+
+      .animated-pipe {
+        stroke-dasharray: 4 4;
+        animation: pipePulse 1.8s linear infinite;
+      }
+
+      .probe-pulse {
+        animation: probeBreathe 2.4s ease-in-out infinite;
+      }
+
+      .res-glow {
+        animation: residualPulse 2s ease-in-out infinite;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .animated-pipe, .probe-pulse, .res-glow, .flow-packet {
+          animation: none !important;
+        }
+        animate, animateMotion {
+          dur: 0s !important;
+          repeatCount: 0 !important;
+        }
+      }
+    </style>
+
+    <filter id="shadow" x="-3%" y="-2%" width="106%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8 5 L 1 8.5" fill="none" stroke="var(--c-purple)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8 5 L 1 8.5" fill="none" stroke="var(--c-blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8 5 L 1 8.5" fill="none" stroke="var(--c-emerald)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8 5 L 1 8.5" fill="none" stroke="var(--c-rose)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8 5 L 1 8.5" fill="none" stroke="var(--c-amber)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="axis-arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 7 5 L 1 8" fill="none" stroke="var(--chart-axis)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="loop-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8 5 L 1 8.5" fill="none" stroke="var(--c-amber)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="620" rx="14" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1.2" />
+  <!-- Title Header -->
+  <g transform="translate(32, 22)">
+    <text x="0" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--c-emerald)" letter-spacing="0.08em">SUPERVISED MACHINE LEARNING • ENSEMBLE (BAGGING)</text>
+    <text x="0" y="38" font-family="system-ui, -apple-system, sans-serif" font-size="21" font-weight="750" fill="var(--diagram-title)" letter-spacing="-0.01em">Random Forest: Bagging, Feature Subspaces &amp; Ensemble Voting</text>
+    <text x="0" y="55" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted)">Reduces decision tree variance by averaging decorrelated trees fit on bootstrap data subsets</text>
+  </g>
+
+  <!-- CARD 1: FORMULATION -->
+  <g transform="translate(32, 84)" filter="url(#shadow)">
+    <rect x="0" y="0" width="388" height="514" rx="10" fill="var(--diagram-surface)" />
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 378 A 10 10 0 0 1 388 10 V 44 H 0 Z" fill="var(--c-emerald-soft)" />
+    <circle cx="22" cy="22" r="11" fill="var(--c-emerald)" />
+    <text x="22" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+    <text x="42" y="21" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="var(--c-emerald-text)">Mathematical Model &amp; Bagging</text>
+    <text x="42" y="35" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="var(--c-emerald-text)" opacity="0.85">Bootstrap aggregation &amp; voting equations</text>
+
+    <!-- SECTION A -->
+    <g transform="translate(14, 52)">
+      <rect x="0" y="0" width="360" height="66" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="12" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--c-emerald)" letter-spacing="0.04em">WHAT IT IS</text>
+      <text x="12" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">
+        <tspan x="12" dy="0">An <tspan font-weight="700" fill="var(--c-emerald)">ensemble bagging</tspan> model training</tspan>
+        <tspan x="12" dy="14">multiple decorrelated decision trees</tspan>
+        <tspan x="12" dy="14">and combining their votes for stability.</tspan>
+      </text>
+    </g>
+
+    <!-- SECTION B -->
+    <g transform="translate(14, 126)">
+      <rect x="0" y="0" width="360" height="176" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="12" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--c-emerald)" letter-spacing="0.04em">KEY EQUATIONS &amp; AGGREGATION</text>
+
+      <!-- Eq 1: Classification (Full width container) -->
+      <text x="12" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-title)">1. Majority Voting (Classification)</text>
+      <rect x="12" y="38" width="336" height="26" rx="4" fill="var(--c-emerald-soft)" stroke="var(--c-emerald-border)" stroke-width="1" />
+      <text x="180" y="55" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="var(--c-emerald-text)" text-anchor="middle">ŷ = mode(h₁(x), h₂(x), ..., h_T(x))</text>
+
+      <!-- Eq 2: Regression (Full width container) -->
+      <text x="12" y="76" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-title)">2. Mean Ensemble (Regression)</text>
+      <rect x="12" y="82" width="336" height="26" rx="4" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1" />
+      <text x="180" y="99" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="var(--c-blue-text)" text-anchor="middle">ŷ = (1/T) Σₜ₌₁ᵀ hₜ(x)</text>
+
+      <!-- Legend: Wrapped to fit inside width 360 -->
+      <text x="12" y="122" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">
+        <tspan x="12" dy="0">hₜ(x) = prediction of individual tree t</tspan>
+        <tspan x="12" dy="13">T = total trees in forest (typically 100-500)</tspan>
+        <tspan x="12" dy="13">m = √p = random feature subset per split</tspan>
+      </text>
+    </g>
+
+    <!-- SECTION C -->
+    <g transform="translate(14, 310)">
+      <rect x="0" y="0" width="360" height="190" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="12" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--c-emerald)" letter-spacing="0.04em">WHEN TO USE &amp; ADVANTAGES</text>
+      <g transform="translate(12, 22)" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">
+        <text x="0" y="14">• Top accuracy on complex tabular data</text>
+        <text x="0" y="30">• Non-linear splits &amp; mixed data types</text>
+        <text x="0" y="46">• Drastically reduces tree variance</text>
+        <text x="0" y="62">• Out-of-Bag (OOB) validation error</text>
+        <text x="0" y="78">• Feature importance ranking (MDI)</text>
+        <text x="0" y="96" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="var(--c-emerald)">Parallel: trees fit across CPU cores</text>
+        <text x="0" y="114" font-weight="600" fill="var(--c-emerald-text)">✓ Resistant to overfitting • Robust</text>
+      </g>
+    </g>
+    <rect x="0" y="0" width="388" height="514" rx="10" fill="none" stroke="var(--c-emerald-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- CARD 2: ARCHITECTURE PIPELINE -->
+  <g transform="translate(436, 84)" filter="url(#shadow)">
+    <rect x="0" y="0" width="532" height="216" rx="10" fill="var(--diagram-surface)" />
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 522 A 10 10 0 0 1 532 10 V 44 H 0 Z" fill="var(--c-emerald-soft)" />
+    <circle cx="22" cy="22" r="11" fill="var(--c-emerald)" />
+    <text x="22" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+    <text x="42" y="21" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="var(--c-emerald-text)">How It Works: Bagging &amp; Subspace Ensemble</text>
+    <text x="42" y="35" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="var(--c-emerald-text)" opacity="0.85">Bootstrap data sampling and independent parallel tree voting</text>
+
+    <!-- Pipeline Visual -->
+    <!-- Input Box -->
+    <g transform="translate(12, 60)">
+      <rect x="0" y="0" width="76" height="50" rx="5" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1.2" />
+      <text x="38" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--c-blue-text)" text-anchor="middle">INPUT</text>
+      <text x="38" y="30" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Training Data</text>
+      <text x="38" y="42" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)" text-anchor="middle">(D, F)</text>
+    </g>
+
+    <!-- Branch Arrows to 3 Trees -->
+    <path d="M 88 85 L 118 65" stroke="var(--c-emerald)" stroke-width="1.6" marker-end="url(#arrow-emerald)" />
+    <path d="M 88 85 L 236 65" stroke="var(--c-emerald)" stroke-width="1.6" marker-end="url(#arrow-emerald)" />
+    <path d="M 88 85 L 360 65" stroke="var(--c-emerald)" stroke-width="1.6" marker-end="url(#arrow-emerald)" />
+
+    <!-- Tree 1 -->
+    <g transform="translate(120, 52)">
+      <rect x="0" y="0" width="102" height="56" rx="5" fill="var(--c-emerald-soft)" stroke="var(--c-emerald-border)" stroke-width="1.2" />
+      <text x="51" y="15" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--c-emerald-text)" text-anchor="middle">Tree 1 (D₁, F₁)</text>
+      <circle cx="51" cy="28" r="4" fill="var(--c-emerald)" />
+      <line x1="51" y1="32" x2="38" y2="44" stroke="var(--chart-axis)" stroke-width="1" />
+      <line x1="51" y1="32" x2="64" y2="44" stroke="var(--chart-axis)" stroke-width="1" />
+      <circle cx="38" cy="45" r="3.5" fill="var(--c-emerald-border)" />
+      <circle cx="64" cy="45" r="3.5" fill="var(--c-emerald-border)" />
+    </g>
+
+    <!-- Tree 2 -->
+    <g transform="translate(238, 52)">
+      <rect x="0" y="0" width="102" height="56" rx="5" fill="var(--c-purple-soft)" stroke="var(--c-purple-border)" stroke-width="1.2" />
+      <text x="51" y="15" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--c-purple-text)" text-anchor="middle">Tree 2 (D₂, F₂)</text>
+      <circle cx="51" cy="28" r="4" fill="var(--c-purple)" />
+      <line x1="51" y1="32" x2="38" y2="44" stroke="var(--chart-axis)" stroke-width="1" />
+      <line x1="51" y1="32" x2="64" y2="44" stroke="var(--chart-axis)" stroke-width="1" />
+      <circle cx="38" cy="45" r="3.5" fill="var(--c-purple-border)" />
+      <circle cx="64" cy="45" r="3.5" fill="var(--c-purple-border)" />
+    </g>
+
+    <!-- Tree T -->
+    <g transform="translate(362, 52)">
+      <rect x="0" y="0" width="102" height="56" rx="5" fill="var(--c-amber-soft)" stroke="var(--c-amber-border)" stroke-width="1.2" />
+      <text x="51" y="15" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--c-amber-text)" text-anchor="middle">Tree T (D_T, F_T)</text>
+      <circle cx="51" cy="28" r="4" fill="var(--c-amber)" />
+      <line x1="51" y1="32" x2="38" y2="44" stroke="var(--chart-axis)" stroke-width="1" />
+      <line x1="51" y1="32" x2="64" y2="44" stroke="var(--chart-axis)" stroke-width="1" />
+      <circle cx="38" cy="45" r="3.5" fill="var(--c-amber-border)" />
+      <circle cx="64" cy="45" r="3.5" fill="var(--c-amber-border)" />
+    </g>
+
+    <!-- Downward arrows to Prediction aggregation -->
+    <line x1="171" y1="108" x2="171" y2="124" stroke="var(--c-emerald)" stroke-width="1.4" marker-end="url(#arrow-emerald)" />
+    <line x1="289" y1="108" x2="289" y2="124" stroke="var(--c-purple)" stroke-width="1.4" marker-end="url(#arrow)" />
+    <line x1="413" y1="108" x2="413" y2="124" stroke="var(--c-amber)" stroke-width="1.4" marker-end="url(#arrow-amber)" />
+
+    <!-- Aggregation Banner Box -->
+    <g transform="translate(14, 134)">
+      <rect x="0" y="0" width="504" height="68" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <rect x="150" y="8" width="204" height="26" rx="4" fill="var(--c-emerald-soft)" stroke="var(--c-emerald-border)" stroke-width="1.2" />
+      <text x="252" y="25" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="750" fill="var(--c-emerald-text)" text-anchor="middle">Final Prediction (Voting / Average)</text>
+      <text x="14" y="48" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">
+        Each tree samples <tspan font-weight="700">m = √p</tspan> random features at each split to decorrelate individual trees.
+      </text>
+      <text x="14" y="61" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">
+        Unsampled Out-of-Bag (OOB ~37%) examples provide built-in cross-validation estimates.
+      </text>
+    </g>
+    <rect x="0" y="0" width="532" height="216" rx="10" fill="none" stroke="var(--c-emerald-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- CARD 3: COMBINED DECISION BOUNDARY -->
+  <g transform="translate(436, 312)" filter="url(#shadow)">
+    <rect x="0" y="0" width="532" height="286" rx="10" fill="var(--diagram-surface)" />
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 522 A 10 10 0 0 1 532 10 V 44 H 0 Z" fill="var(--c-emerald-soft)" />
+    <circle cx="22" cy="22" r="11" fill="var(--c-emerald)" />
+    <text x="22" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+    <text x="42" y="21" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="var(--c-emerald-text)">Decision Boundary: Ensemble Smoothing</text>
+    <text x="42" y="35" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="var(--c-emerald-text)" opacity="0.85">Combining varied tree splits produces a smooth decision boundary</text>
+
+    <!-- Scatter Plot Left Area -->
+    <g transform="translate(30, 60)">
+      <!-- Axes -->
+      <line x1="40" y1="180" x2="305" y2="180" stroke="var(--chart-axis)" stroke-width="1.5" marker-end="url(#axis-arrow)" />
+      <line x1="40" y1="180" x2="40" y2="20" stroke="var(--chart-axis)" stroke-width="1.5" marker-end="url(#axis-arrow)" />
+      <text x="170" y="200" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="600" fill="var(--chart-axis)" text-anchor="middle">Feature 1 (x₁)</text>
+      <text x="40" y="12" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="600" fill="var(--chart-axis)" text-anchor="middle">Feature 2 (x₂)</text>
+
+      <!-- Smooth Ensemble Decision Boundary -->
+      <path d="M 70 30 Q 140 100 200 120 T 300 170" fill="none" stroke="var(--c-emerald)" stroke-width="2.2" stroke-dasharray="5 3" />
+
+      <!-- Class 0 (Circles, blue) -->
+      <circle cx="65" cy="70" r="4.5" fill="var(--c-blue-soft)" stroke="var(--c-blue)" stroke-width="1.8" />
+      <circle cx="85" cy="110" r="4.5" fill="var(--c-blue-soft)" stroke="var(--c-blue)" stroke-width="1.8" />
+      <circle cx="100" cy="80" r="4.5" fill="var(--c-blue-soft)" stroke="var(--c-blue)" stroke-width="1.8" />
+      <circle cx="115" cy="130" r="4.5" fill="var(--c-blue-soft)" stroke="var(--c-blue)" stroke-width="1.8" />
+      <circle cx="140" cy="150" r="4.5" fill="var(--c-blue-soft)" stroke="var(--c-blue)" stroke-width="1.8" />
+      <circle cx="75" cy="140" r="4.5" fill="var(--c-blue-soft)" stroke="var(--c-blue)" stroke-width="1.8" />
+      <circle cx="170" cy="160" r="4.5" fill="var(--c-blue-soft)" stroke="var(--c-blue)" stroke-width="1.8" />
+      <circle cx="120" cy="165" r="4.5" fill="var(--c-blue-soft)" stroke="var(--c-blue)" stroke-width="1.8" />
+
+      <!-- Class 1 (Crosses, rose) -->
+      <g stroke="var(--c-rose)" stroke-width="2" stroke-linecap="round">
+        <line x1="160" y1="46" x2="168" y2="54" /><line x1="168" y1="46" x2="160" y2="54" />
+        <line x1="190" y1="66" x2="198" y2="74" /><line x1="198" y1="66" x2="190" y2="74" />
+        <line x1="220" y1="40" x2="228" y2="48" /><line x1="228" y1="40" x2="220" y2="48" />
+        <line x1="210" y1="86" x2="218" y2="94" /><line x1="218" y1="86" x2="210" y2="94" />
+        <line x1="240" y1="70" x2="248" y2="78" /><line x1="248" y1="70" x2="240" y2="78" />
+        <line x1="250" y1="110" x2="258" y2="118" /><line x1="258" y1="110" x2="250" y2="118" />
+        <line x1="270" y1="85" x2="278" y2="93" /><line x1="278" y1="85" x2="270" y2="93" />
+        <line x1="280" y1="130" x2="288" y2="138" /><line x1="288" y1="130" x2="280" y2="138" />
+      </g>
+    </g>
+
+    <!-- Legend & Summary Right Area -->
+    <g transform="translate(356, 60)">
+      <rect x="0" y="0" width="162" height="206" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="12" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--diagram-title)" letter-spacing="0.04em">ENSEMBLE GAIN</text>
+
+      <circle cx="18" cy="38" r="4" fill="var(--c-blue-soft)" stroke="var(--c-blue)" stroke-width="1.6" />
+      <text x="30" y="41" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="var(--diagram-text)">Class 0 Samples</text>
+
+      <g stroke="var(--c-rose)" stroke-width="1.8" stroke-linecap="round">
+        <line x1="14" y1="56" x2="22" y2="64" /><line x1="22" y1="56" x2="14" y2="64" />
+      </g>
+      <text x="30" y="63" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="var(--diagram-text)">Class 1 Samples</text>
+
+      <line x1="14" y1="80" x2="36" y2="80" stroke="var(--c-emerald)" stroke-width="2" stroke-dasharray="4 2" />
+      <text x="42" y="83" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c-emerald)">Ensemble Boundary</text>
+
+      <line x1="12" y1="96" x2="150" y2="96" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="12" y="112" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">
+        <tspan x="12" dy="0">Each individual tree has</tspan>
+        <tspan x="12" dy="13">a jagged, high-variance</tspan>
+        <tspan x="12" dy="13">decision boundary.</tspan>
+        <tspan x="12" dy="16" font-weight="700" fill="var(--c-emerald)">Random Forest averages</tspan>
+        <tspan x="12" dy="13">them into a smooth, robust</tspan>
+        <tspan x="12" dy="13">generalization line.</tspan>
+      </text>
+    </g>
+    <rect x="0" y="0" width="532" height="286" rx="10" fill="none" stroke="var(--c-emerald-border)" stroke-width="1.5" />
+  </g>
+</svg>

@@ -1,0 +1,481 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" width="1000" height="620" role="img" aria-labelledby="dt-title dt-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="dt-title">Decision Tree: Impurity, Information Gain &amp; Tree Splitting</title>
+  <desc id="dt-desc">An interactive animated infographic explaining Decision Trees. Card 1 covers entropy, information gain, and tree stopping criteria. Card 2 illustrates recursive tree splitting architecture from root to leaves. Card 3 details the Play Tennis decision tree with branching conditions and leaf node classification.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+
+        --c-blue: #2563EB;
+        --c-blue-soft: #EFF6FF;
+        --c-blue-border: #93C5FD;
+        --c-blue-text: #1E40AF;
+
+        --c-purple: #7C3AED;
+        --c-purple-soft: #F5F3FF;
+        --c-purple-border: #DDD6FE;
+        --c-purple-text: #5B21B6;
+
+        --c-rose: #E11D48;
+        --c-rose-soft: #FFF1F2;
+        --c-rose-border: #FECDD3;
+        --c-rose-text: #9F1239;
+
+        --c-emerald: #059669;
+        --c-emerald-soft: #ECFDF5;
+        --c-emerald-border: #A7F3D0;
+        --c-emerald-text: #065F46;
+
+        --c-amber: #D97706;
+        --c-amber-soft: #FFFBEB;
+        --c-amber-border: #FDE68A;
+        --c-amber-text: #92400E;
+
+        --c-cyan: #0891B2;
+        --c-cyan-soft: #ECFEFF;
+        --c-cyan-border: #A5F3FC;
+        --c-cyan-text: #155E75;
+
+        --chart-grid: #E2E8F0;
+        --chart-axis: #64748B;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: 0.35;
+
+          --c-blue: #60A5FA;
+          --c-blue-soft: #1E3A8A;
+          --c-blue-border: #3B82F6;
+          --c-blue-text: #BFDBFE;
+
+          --c-purple: #A78BFA;
+          --c-purple-soft: #3B0764;
+          --c-purple-border: #7C3AED;
+          --c-purple-text: #DDD6FE;
+
+          --c-rose: #FB7185;
+          --c-rose-soft: #4C0519;
+          --c-rose-border: #E11D48;
+          --c-rose-text: #FECDD3;
+
+          --c-emerald: #34D399;
+          --c-emerald-soft: #064E3B;
+          --c-emerald-border: #059669;
+          --c-emerald-text: #A7F3D0;
+
+          --c-amber: #FBBF24;
+          --c-amber-soft: #451A03;
+          --c-amber-border: #D97706;
+          --c-amber-text: #FDE68A;
+
+          --c-cyan: #22D3EE;
+          --c-cyan-soft: #164E63;
+          --c-cyan-border: #0891B2;
+          --c-cyan-text: #A5F3FC;
+
+          --chart-grid: #243247;
+          --chart-axis: #94A3B8;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: 0.35;
+
+        --c-blue: #60A5FA;
+        --c-blue-soft: #1E3A8A;
+        --c-blue-border: #3B82F6;
+        --c-blue-text: #BFDBFE;
+
+        --c-purple: #A78BFA;
+        --c-purple-soft: #3B0764;
+        --c-purple-border: #7C3AED;
+        --c-purple-text: #DDD6FE;
+
+        --c-rose: #FB7185;
+        --c-rose-soft: #4C0519;
+        --c-rose-border: #E11D48;
+        --c-rose-text: #FECDD3;
+
+        --c-emerald: #34D399;
+        --c-emerald-soft: #064E3B;
+        --c-emerald-border: #059669;
+        --c-emerald-text: #A7F3D0;
+
+        --c-amber: #FBBF24;
+        --c-amber-soft: #451A03;
+        --c-amber-border: #D97706;
+        --c-amber-text: #FDE68A;
+
+        --c-cyan: #22D3EE;
+        --c-cyan-soft: #164E63;
+        --c-cyan-border: #0891B2;
+        --c-cyan-text: #A5F3FC;
+
+        --chart-grid: #243247;
+        --chart-axis: #94A3B8;
+      }
+
+      @keyframes pipePulse {
+        0% { stroke-dashoffset: 16; }
+        100% { stroke-dashoffset: 0; }
+      }
+
+      @keyframes probeBreathe {
+        0%, 100% { opacity: 0.85; }
+        50% { opacity: 0.3; }
+      }
+
+      @keyframes residualPulse {
+        0%, 100% { stroke-opacity: 0.5; }
+        50% { stroke-opacity: 1; }
+      }
+
+      .animated-pipe {
+        stroke-dasharray: 4 4;
+        animation: pipePulse 1.8s linear infinite;
+      }
+
+      .probe-pulse {
+        animation: probeBreathe 2.4s ease-in-out infinite;
+      }
+
+      .res-glow {
+        animation: residualPulse 2s ease-in-out infinite;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .animated-pipe, .probe-pulse, .res-glow, .flow-packet {
+          animation: none !important;
+        }
+        animate, animateMotion {
+          dur: 0s !important;
+          repeatCount: 0 !important;
+        }
+      }
+    </style>
+
+    <filter id="shadow" x="-3%" y="-2%" width="106%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8 5 L 1 8.5" fill="none" stroke="var(--c-purple)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8 5 L 1 8.5" fill="none" stroke="var(--c-blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8 5 L 1 8.5" fill="none" stroke="var(--c-emerald)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8 5 L 1 8.5" fill="none" stroke="var(--c-rose)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8 5 L 1 8.5" fill="none" stroke="var(--c-amber)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="axis-arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 7 5 L 1 8" fill="none" stroke="var(--chart-axis)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="loop-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8 5 L 1 8.5" fill="none" stroke="var(--c-amber)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="620" rx="14" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1.2" />
+  <!-- Title Header -->
+  <g transform="translate(32, 22)">
+    <text x="0" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--c-purple)" letter-spacing="0.08em">SUPERVISED MACHINE LEARNING • TREE-BASED</text>
+    <text x="0" y="38" font-family="system-ui, -apple-system, sans-serif" font-size="21" font-weight="750" fill="var(--diagram-title)" letter-spacing="-0.01em">Decision Tree: Impurity, Information Gain &amp; Hierarchical Rules</text>
+    <text x="0" y="55" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted)">Recursive partitioning of feature space using entropy minimization to build interpretable decision paths</text>
+  </g>
+
+  <!-- CARD 1: FORMULATION -->
+  <g transform="translate(32, 84)" filter="url(#shadow)">
+    <rect x="0" y="0" width="388" height="514" rx="10" fill="var(--diagram-surface)" />
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 378 A 10 10 0 0 1 388 10 V 44 H 0 Z" fill="var(--c-purple-soft)" />
+    <circle cx="22" cy="22" r="11" fill="var(--c-purple)" />
+    <text x="22" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+    <text x="42" y="21" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="var(--c-purple-text)">Mathematical Model &amp; Impurity</text>
+    <text x="42" y="35" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="var(--c-purple-text)" opacity="0.85">Entropy, Gini impurity &amp; Information Gain</text>
+
+    <!-- SECTION A -->
+    <g transform="translate(14, 52)">
+      <rect x="0" y="0" width="360" height="66" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="12" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--c-purple)" letter-spacing="0.04em">WHAT IT IS</text>
+      <text x="12" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">
+        <tspan x="12" dy="0">Supervised <tspan font-weight="700" fill="var(--c-purple)">tree model</tspan> for both</tspan>
+        <tspan x="12" dy="14">classification and regression tasks.</tspan>
+        <tspan x="12" dy="14">Splits feature space into pure leaves.</tspan>
+      </text>
+    </g>
+
+    <!-- SECTION B -->
+    <g transform="translate(14, 126)">
+      <rect x="0" y="0" width="360" height="176" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="12" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--c-purple)" letter-spacing="0.04em">KEY EQUATIONS &amp; FORMULAS</text>
+
+      <!-- Eq 1: Entropy (Full width container) -->
+      <text x="12" y="28" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-title)">1. Entropy (Impurity Metric)</text>
+      <rect x="12" y="32" width="336" height="22" rx="4" fill="var(--c-purple-soft)" stroke="var(--c-purple-border)" stroke-width="1" />
+      <text x="180" y="47" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="var(--c-purple-text)" text-anchor="middle">H(S) = - Σᵢ₌₁ᶜ pᵢ log₂(pᵢ)</text>
+
+      <!-- Eq 2: Information Gain (Full width container) -->
+      <text x="12" y="66" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-title)">2. Information Gain (Split Selection)</text>
+      <rect x="12" y="70" width="336" height="22" rx="4" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1" />
+      <text x="180" y="85" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="var(--c-blue-text)" text-anchor="middle">IG(S,A) = H(S) - Σᵥ (|Sᵥ|/|S|) H(Sᵥ)</text>
+
+      <!-- Eq 3: Gini Impurity (Full width container) -->
+      <text x="12" y="104" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-title)">3. Gini Impurity (CART Metric)</text>
+      <rect x="12" y="108" width="336" height="22" rx="4" fill="var(--c-rose-soft)" stroke="var(--c-rose-border)" stroke-width="1" />
+      <text x="180" y="123" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="var(--c-rose-text)" text-anchor="middle">Gini(S) = 1 - Σᵢ₌₁ᶜ pᵢ²</text>
+
+      <!-- Legend: Wrapped to fit inside width 360 -->
+      <text x="12" y="144" font-family="system-ui, -apple-system, sans-serif" font-size="8.2" fill="var(--diagram-text-muted)">
+        <tspan x="12" dy="0">S = dataset; pᵢ = class proportion</tspan>
+        <tspan x="12" dy="12">Sᵥ = subset where feature A takes value v</tspan>
+      </text>
+    </g>
+
+    <!-- SECTION C -->
+    <g transform="translate(14, 310)">
+      <rect x="0" y="0" width="360" height="190" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="12" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--c-emerald)" letter-spacing="0.04em">WHEN TO USE &amp; PRUNING</text>
+      <g transform="translate(12, 22)" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">
+        <text x="0" y="14">• Interpretable visual logic and rules</text>
+        <text x="0" y="30">• Non-linear splits &amp; mixed data types</text>
+        <text x="0" y="46">• Scale-invariant: no scaling needed</text>
+        <text x="0" y="62">• High variance risk: deep trees overfit</text>
+        <text x="0" y="78">• Mitigation: max_depth, pruning</text>
+        <text x="0" y="96" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="var(--c-purple)">Regression: Split by variance (MSE)</text>
+        <text x="0" y="114" font-weight="600" fill="var(--c-purple-text)">✓ Explainable AI • Fast lookups</text>
+      </g>
+    </g>
+    <rect x="0" y="0" width="388" height="514" rx="10" fill="none" stroke="var(--c-purple-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- CARD 2: ARCHITECTURE PIPELINE -->
+  <g transform="translate(436, 84)" filter="url(#shadow)">
+    <rect x="0" y="0" width="532" height="216" rx="10" fill="var(--diagram-surface)" />
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 522 A 10 10 0 0 1 532 10 V 44 H 0 Z" fill="var(--c-purple-soft)" />
+    <circle cx="22" cy="22" r="11" fill="var(--c-purple)" />
+    <text x="22" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+    <text x="42" y="21" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="var(--c-purple-text)">How It Works: Recursive Tree Induction</text>
+    <text x="42" y="35" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="var(--c-purple-text)" opacity="0.85">Top-down greedy recursive partitioning from root to pure leaves</text>
+
+    <!-- 5 Pipeline Steps (height=48, y=52..100) -->
+    <!-- 1 -->
+    <g transform="translate(10, 52)">
+      <rect x="0" y="0" width="86" height="48" rx="5" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1.2" />
+      <text x="43" y="14" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--c-blue-text)" text-anchor="middle">STEP 1</text>
+      <text x="43" y="28" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Root Node</text>
+      <text x="43" y="41" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" fill="var(--diagram-text-muted)" text-anchor="middle">All Data in S</text>
+    </g>
+    <line x1="98" y1="76" x2="112" y2="76" stroke="var(--c-purple)" stroke-width="1.8" marker-end="url(#arrow)" />
+
+    <!-- 2 -->
+    <g transform="translate(114, 52)">
+      <rect x="0" y="0" width="94" height="48" rx="5" fill="var(--c-emerald-soft)" stroke="var(--c-emerald-border)" stroke-width="1.2" />
+      <text x="47" y="14" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--c-emerald-text)" text-anchor="middle">STEP 2</text>
+      <text x="47" y="28" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Best Split</text>
+      <text x="47" y="41" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" fill="var(--diagram-text-muted)" text-anchor="middle">Max Info Gain</text>
+    </g>
+    <line x1="210" y1="76" x2="224" y2="76" stroke="var(--c-purple)" stroke-width="1.8" marker-end="url(#arrow)" />
+
+    <!-- 3 -->
+    <g transform="translate(226, 52)">
+      <rect x="0" y="0" width="94" height="48" rx="5" fill="var(--c-rose-soft)" stroke="var(--c-rose-border)" stroke-width="1.2" />
+      <text x="47" y="14" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--c-rose-text)" text-anchor="middle">STEP 3</text>
+      <text x="47" y="28" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Child Nodes</text>
+      <text x="47" y="41" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" fill="var(--diagram-text-muted)" text-anchor="middle">Subsets Sᵥ</text>
+    </g>
+    <line x1="322" y1="76" x2="336" y2="76" stroke="var(--c-purple)" stroke-width="1.8" marker-end="url(#arrow)" />
+
+    <!-- 4 -->
+    <g transform="translate(338, 52)">
+      <rect x="0" y="0" width="94" height="48" rx="5" fill="var(--c-amber-soft)" stroke="var(--c-amber-border)" stroke-width="1.2" />
+      <text x="47" y="14" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--c-amber-text)" text-anchor="middle">STEP 4</text>
+      <text x="47" y="28" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Recurse</text>
+      <text x="47" y="41" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" fill="var(--diagram-text-muted)" text-anchor="middle">Until Stop Criteria</text>
+    </g>
+    <line x1="434" y1="76" x2="448" y2="76" stroke="var(--c-purple)" stroke-width="1.8" marker-end="url(#arrow)" />
+
+    <!-- 5 -->
+    <g transform="translate(450, 52)">
+      <rect x="0" y="0" width="72" height="48" rx="5" fill="var(--c-purple-soft)" stroke="var(--c-purple-border)" stroke-width="1.2" />
+      <text x="36" y="14" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--c-purple-text)" text-anchor="middle">STEP 5</text>
+      <text x="36" y="28" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Leaf</text>
+      <text x="36" y="41" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" fill="var(--diagram-text-muted)" text-anchor="middle">Prediction</text>
+    </g>
+
+    <!-- Clear Feedback Loop Corridor (y=100..132, ZERO overlap with text!) -->
+    <path d="M 385 100 L 385 114 L 161 114 L 161 102" fill="none" stroke="var(--c-amber)" stroke-width="1.6" class="animated-pipe" marker-end="url(#loop-arrow)" />
+    <rect x="200" y="105" width="156" height="18" rx="9" fill="var(--c-amber-soft)" stroke="var(--c-amber-border)" stroke-width="1" />
+    <text x="278" y="117" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c-amber-text)" text-anchor="middle">RECURSION UNTIL CONVERGENCE</text>
+
+    <!-- Stopping Conditions Banner (y=136..204, 100% clean separated container) -->
+    <g transform="translate(14, 136)">
+      <rect x="0" y="0" width="504" height="68" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="14" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--c-purple)">STOPPING CONDITIONS &amp; LEAF TERMINATION</text>
+      <text x="14" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="400" fill="var(--diagram-text)">
+        • Termination: (1) Node pure (H=0), (2) max_depth reached,
+      </text>
+      <text x="14" y="49" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="400" fill="var(--diagram-text)">
+        • or (3) Samples &lt; min_samples_split. Leaf assigns majority class.
+      </text>
+    </g>
+    <rect x="0" y="0" width="532" height="216" rx="10" fill="none" stroke="var(--c-purple-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- CARD 3: PLAY TENNIS DECISION TREE DIAGRAM -->
+  <g transform="translate(436, 312)" filter="url(#shadow)">
+    <rect x="0" y="0" width="532" height="286" rx="10" fill="var(--diagram-surface)" />
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 522 A 10 10 0 0 1 532 10 V 44 H 0 Z" fill="var(--c-blue-soft)" />
+    <circle cx="22" cy="22" r="11" fill="var(--c-blue)" />
+    <text x="22" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+    <text x="42" y="21" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="var(--c-blue-text)">Decision Tree Example: "Play Tennis"</text>
+    <text x="42" y="35" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="var(--c-blue-text)" opacity="0.85">Root decision on Outlook branches into Humidity and Wind sub-tests</text>
+
+    <!-- Tree Diagram Left Area -->
+    <g transform="translate(10, 50)">
+      <!-- ROOT NODE -->
+      <g transform="translate(136, 6)">
+        <rect x="0" y="0" width="96" height="32" rx="5" fill="var(--c-purple-soft)" stroke="var(--c-purple-border)" stroke-width="1.5" />
+        <text x="48" y="21" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="var(--c-purple-text)" text-anchor="middle">Outlook?</text>
+      </g>
+
+      <!-- BRANCH CONNECTORS FROM ROOT -->
+      <!-- Left: Sunny -> Humidity -->
+      <path d="M 154 38 L 76 76" stroke="var(--chart-axis)" stroke-width="1.6" marker-end="url(#arrow)" />
+      <rect x="92" y="42" width="38" height="16" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="0.8" />
+      <text x="111" y="54" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c-amber)" text-anchor="middle">Sunny</text>
+
+      <!-- Middle: Overcast -> Yes (Play) -->
+      <path d="M 184 38 L 184 144" stroke="var(--c-emerald)" stroke-width="1.8" marker-end="url(#arrow)" />
+      <rect x="160" y="78" width="48" height="16" rx="3" fill="var(--diagram-surface)" stroke="var(--c-emerald-border)" stroke-width="0.8" />
+      <text x="184" y="90" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c-emerald)" text-anchor="middle">Overcast</text>
+
+      <!-- Right: Rain -> Wind -->
+      <path d="M 214 38 L 292 76" stroke="var(--chart-axis)" stroke-width="1.6" marker-end="url(#arrow)" />
+      <rect x="240" y="42" width="32" height="16" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="0.8" />
+      <text x="256" y="54" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c-blue)" text-anchor="middle">Rain</text>
+
+      <!-- INTERNAL DECISION NODE 1: Humidity -->
+      <g transform="translate(32, 76)">
+        <rect x="0" y="0" width="88" height="30" rx="5" fill="var(--c-rose-soft)" stroke="var(--c-rose-border)" stroke-width="1.4" />
+        <text x="44" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--c-rose-text)" text-anchor="middle">Humidity?</text>
+      </g>
+      <!-- Sub-branches from Humidity -->
+      <path d="M 54 106 L 26 144" stroke="var(--chart-axis)" stroke-width="1.4" marker-end="url(#arrow)" />
+      <rect x="14" y="118" width="28" height="14" rx="2" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="0.6" />
+      <text x="28" y="129" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--c-rose)" text-anchor="middle">High</text>
+
+      <path d="M 98 106 L 126 144" stroke="var(--chart-axis)" stroke-width="1.4" marker-end="url(#arrow)" />
+      <rect x="102" y="118" width="36" height="14" rx="2" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="0.6" />
+      <text x="120" y="129" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--c-emerald)" text-anchor="middle">Normal</text>
+
+      <!-- INTERNAL DECISION NODE 2: Wind -->
+      <g transform="translate(248, 76)">
+        <rect x="0" y="0" width="88" height="30" rx="5" fill="var(--c-rose-soft)" stroke="var(--c-rose-border)" stroke-width="1.4" />
+        <text x="44" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--c-rose-text)" text-anchor="middle">Wind?</text>
+      </g>
+      <!-- Sub-branches from Wind -->
+      <path d="M 270 106 L 242 144" stroke="var(--chart-axis)" stroke-width="1.4" marker-end="url(#arrow)" />
+      <rect x="230" y="118" width="34" height="14" rx="2" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="0.6" />
+      <text x="247" y="129" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--c-rose)" text-anchor="middle">Strong</text>
+
+      <path d="M 314 106 L 342 144" stroke="var(--chart-axis)" stroke-width="1.4" marker-end="url(#arrow)" />
+      <rect x="324" y="118" width="32" height="14" rx="2" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="0.6" />
+      <text x="340" y="129" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--c-emerald)" text-anchor="middle">Weak</text>
+
+      <!-- LEAF NODES -->
+      <!-- Leaf 1: Sunny + High -> No -->
+      <g transform="translate(4, 146)">
+        <rect x="0" y="0" width="44" height="28" rx="4" fill="var(--c-rose-soft)" stroke="var(--c-rose-border)" stroke-width="1.5" />
+        <text x="22" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="750" fill="var(--c-rose-text)" text-anchor="middle">No</text>
+      </g>
+
+      <!-- Leaf 2: Sunny + Normal -> Yes -->
+      <g transform="translate(104, 146)">
+        <rect x="0" y="0" width="44" height="28" rx="4" fill="var(--c-emerald-soft)" stroke="var(--c-emerald-border)" stroke-width="1.5" />
+        <text x="22" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="750" fill="var(--c-emerald-text)" text-anchor="middle">Yes</text>
+      </g>
+
+      <!-- Leaf 3: Overcast -> Yes -->
+      <g transform="translate(162, 146)">
+        <rect x="0" y="0" width="44" height="28" rx="4" fill="var(--c-emerald-soft)" stroke="var(--c-emerald-border)" stroke-width="1.5" />
+        <text x="22" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="750" fill="var(--c-emerald-text)" text-anchor="middle">Yes</text>
+      </g>
+
+      <!-- Leaf 4: Rain + Strong -> No -->
+      <g transform="translate(220, 146)">
+        <rect x="0" y="0" width="44" height="28" rx="4" fill="var(--c-rose-soft)" stroke="var(--c-rose-border)" stroke-width="1.5" />
+        <text x="22" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="750" fill="var(--c-rose-text)" text-anchor="middle">No</text>
+      </g>
+
+      <!-- Leaf 5: Rain + Weak -> Yes -->
+      <g transform="translate(320, 146)">
+        <rect x="0" y="0" width="44" height="28" rx="4" fill="var(--c-emerald-soft)" stroke="var(--c-emerald-border)" stroke-width="1.5" />
+        <text x="22" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="750" fill="var(--c-emerald-text)" text-anchor="middle">Yes</text>
+      </g>
+
+      <!-- Animated inference packet traveling from Root down Overcast path -->
+      <circle class="flow-packet" r="3.5" fill="var(--c-emerald)">
+        <animateMotion dur="2s" repeatCount="indefinite" path="M 184 38 L 184 144" />
+      </circle>
+    </g>
+
+    <!-- Right Side Rule Summary -->
+    <g transform="translate(386, 54)">
+      <rect x="0" y="0" width="134" height="218" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="10" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--diagram-title)" letter-spacing="0.04em">TREE RULES</text>
+      <text x="10" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" fill="var(--diagram-text)">
+        <tspan x="10" dy="0" font-weight="700">Predict: Play Tennis?</tspan>
+        <tspan x="10" dy="14">• Overcast → <tspan font-weight="700" fill="var(--c-emerald)">Play</tspan></tspan>
+        <tspan x="10" dy="13">• Sunny +</tspan>
+        <tspan x="10" dy="11">  Normal → <tspan font-weight="700" fill="var(--c-emerald)">Play</tspan></tspan>
+        <tspan x="10" dy="13">• Sunny +</tspan>
+        <tspan x="10" dy="11">  High → <tspan font-weight="700" fill="var(--c-rose)">Don't</tspan></tspan>
+        <tspan x="10" dy="13">• Rain +</tspan>
+        <tspan x="10" dy="11">  Weak → <tspan font-weight="700" fill="var(--c-emerald)">Play</tspan></tspan>
+        <tspan x="10" dy="13">• Rain +</tspan>
+        <tspan x="10" dy="11">  Strong → <tspan font-weight="700" fill="var(--c-rose)">Don't</tspan></tspan>
+      </text>
+      <line x1="10" y1="146" x2="124" y2="146" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="10" y="160" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--c-blue)">COMPLEXITY</text>
+      <text x="10" y="174" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">
+        <tspan x="10" dy="0">Train: O(n·d·log n)</tspan>
+        <tspan x="10" dy="12">Inference: O(depth)</tspan>
+        <tspan x="10" dy="12">Ultra-fast lookups</tspan>
+      </text>
+    </g>
+    <rect x="0" y="0" width="532" height="286" rx="10" fill="none" stroke="var(--c-blue-border)" stroke-width="1.5" />
+  </g>
+</svg>

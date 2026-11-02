@@ -1,0 +1,430 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" width="1000" height="620" role="img" aria-labelledby="knn-title knn-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="knn-title">K-Nearest Neighbors (KNN): Distance Metrics &amp; Majority Voting</title>
+  <desc id="knn-desc">An interactive animated infographic explaining K-Nearest Neighbors. Card 1 covers Euclidean and Manhattan distance metrics alongside voting decision rules. Card 2 illustrates the lazy instance-based learning pipeline. Card 3 details query point neighborhood search with K=5 nearest neighbors.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+
+        --c-blue: #2563EB;
+        --c-blue-soft: #EFF6FF;
+        --c-blue-border: #93C5FD;
+        --c-blue-text: #1E40AF;
+
+        --c-purple: #7C3AED;
+        --c-purple-soft: #F5F3FF;
+        --c-purple-border: #DDD6FE;
+        --c-purple-text: #5B21B6;
+
+        --c-rose: #E11D48;
+        --c-rose-soft: #FFF1F2;
+        --c-rose-border: #FECDD3;
+        --c-rose-text: #9F1239;
+
+        --c-emerald: #059669;
+        --c-emerald-soft: #ECFDF5;
+        --c-emerald-border: #A7F3D0;
+        --c-emerald-text: #065F46;
+
+        --c-amber: #D97706;
+        --c-amber-soft: #FFFBEB;
+        --c-amber-border: #FDE68A;
+        --c-amber-text: #92400E;
+
+        --c-cyan: #0891B2;
+        --c-cyan-soft: #ECFEFF;
+        --c-cyan-border: #A5F3FC;
+        --c-cyan-text: #155E75;
+
+        --chart-grid: #E2E8F0;
+        --chart-axis: #64748B;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: 0.35;
+
+          --c-blue: #60A5FA;
+          --c-blue-soft: #1E3A8A;
+          --c-blue-border: #3B82F6;
+          --c-blue-text: #BFDBFE;
+
+          --c-purple: #A78BFA;
+          --c-purple-soft: #3B0764;
+          --c-purple-border: #7C3AED;
+          --c-purple-text: #DDD6FE;
+
+          --c-rose: #FB7185;
+          --c-rose-soft: #4C0519;
+          --c-rose-border: #E11D48;
+          --c-rose-text: #FECDD3;
+
+          --c-emerald: #34D399;
+          --c-emerald-soft: #064E3B;
+          --c-emerald-border: #059669;
+          --c-emerald-text: #A7F3D0;
+
+          --c-amber: #FBBF24;
+          --c-amber-soft: #451A03;
+          --c-amber-border: #D97706;
+          --c-amber-text: #FDE68A;
+
+          --c-cyan: #22D3EE;
+          --c-cyan-soft: #164E63;
+          --c-cyan-border: #0891B2;
+          --c-cyan-text: #A5F3FC;
+
+          --chart-grid: #243247;
+          --chart-axis: #94A3B8;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: 0.35;
+
+        --c-blue: #60A5FA;
+        --c-blue-soft: #1E3A8A;
+        --c-blue-border: #3B82F6;
+        --c-blue-text: #BFDBFE;
+
+        --c-purple: #A78BFA;
+        --c-purple-soft: #3B0764;
+        --c-purple-border: #7C3AED;
+        --c-purple-text: #DDD6FE;
+
+        --c-rose: #FB7185;
+        --c-rose-soft: #4C0519;
+        --c-rose-border: #E11D48;
+        --c-rose-text: #FECDD3;
+
+        --c-emerald: #34D399;
+        --c-emerald-soft: #064E3B;
+        --c-emerald-border: #059669;
+        --c-emerald-text: #A7F3D0;
+
+        --c-amber: #FBBF24;
+        --c-amber-soft: #451A03;
+        --c-amber-border: #D97706;
+        --c-amber-text: #FDE68A;
+
+        --c-cyan: #22D3EE;
+        --c-cyan-soft: #164E63;
+        --c-cyan-border: #0891B2;
+        --c-cyan-text: #A5F3FC;
+
+        --chart-grid: #243247;
+        --chart-axis: #94A3B8;
+      }
+
+      @keyframes pipePulse {
+        0% { stroke-dashoffset: 16; }
+        100% { stroke-dashoffset: 0; }
+      }
+
+      @keyframes probeBreathe {
+        0%, 100% { opacity: 0.85; }
+        50% { opacity: 0.3; }
+      }
+
+      @keyframes residualPulse {
+        0%, 100% { stroke-opacity: 0.5; }
+        50% { stroke-opacity: 1; }
+      }
+
+      .animated-pipe {
+        stroke-dasharray: 4 4;
+        animation: pipePulse 1.8s linear infinite;
+      }
+
+      .probe-pulse {
+        animation: probeBreathe 2.4s ease-in-out infinite;
+      }
+
+      .res-glow {
+        animation: residualPulse 2s ease-in-out infinite;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .animated-pipe, .probe-pulse, .res-glow, .flow-packet {
+          animation: none !important;
+        }
+        animate, animateMotion {
+          dur: 0s !important;
+          repeatCount: 0 !important;
+        }
+      }
+    </style>
+
+    <filter id="shadow" x="-3%" y="-2%" width="106%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8 5 L 1 8.5" fill="none" stroke="var(--c-purple)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8 5 L 1 8.5" fill="none" stroke="var(--c-blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8 5 L 1 8.5" fill="none" stroke="var(--c-emerald)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8 5 L 1 8.5" fill="none" stroke="var(--c-rose)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8 5 L 1 8.5" fill="none" stroke="var(--c-amber)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="axis-arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 7 5 L 1 8" fill="none" stroke="var(--chart-axis)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="loop-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8 5 L 1 8.5" fill="none" stroke="var(--c-amber)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="620" rx="14" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1.2" />
+  <!-- Title Header -->
+  <g transform="translate(32, 22)">
+    <text x="0" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--c-purple)" letter-spacing="0.08em">SUPERVISED MACHINE LEARNING • INSTANCE-BASED (LAZY LEARNING)</text>
+    <text x="0" y="38" font-family="system-ui, -apple-system, sans-serif" font-size="21" font-weight="750" fill="var(--diagram-title)" letter-spacing="-0.01em">K-Nearest Neighbors (KNN): Distance &amp; Voting</text>
+    <text x="0" y="55" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted)">Non-parametric lazy learning classifying new observations by majority vote of its K closest training points</text>
+  </g>
+
+  <!-- CARD 1: FORMULATION -->
+  <g transform="translate(32, 84)" filter="url(#shadow)">
+    <rect x="0" y="0" width="388" height="514" rx="10" fill="var(--diagram-surface)" />
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 378 A 10 10 0 0 1 388 10 V 44 H 0 Z" fill="var(--c-purple-soft)" />
+    <circle cx="22" cy="22" r="11" fill="var(--c-purple)" />
+    <text x="22" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+    <text x="42" y="21" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="var(--c-purple-text)">Mathematical Model &amp; Distance</text>
+    <text x="42" y="35" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="var(--c-purple-text)" opacity="0.85">Euclidean metric &amp; voting decision rules</text>
+
+    <!-- SECTION A -->
+    <g transform="translate(14, 52)">
+      <rect x="0" y="0" width="360" height="66" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="12" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--c-purple)" letter-spacing="0.04em">WHAT IT IS</text>
+      <text x="12" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">
+        <tspan x="12" dy="0">Instance-based <tspan font-weight="700" fill="var(--c-purple)">non-parametric</tspan> algorithm</tspan>
+        <tspan x="12" dy="14">predicting via majority vote or mean</tspan>
+        <tspan x="12" dy="14">of its K closest neighbor points.</tspan>
+      </text>
+    </g>
+
+    <!-- SECTION B -->
+    <g transform="translate(14, 126)">
+      <rect x="0" y="0" width="360" height="176" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="12" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--c-purple)" letter-spacing="0.04em">KEY EQUATIONS &amp; DISTANCE</text>
+
+      <!-- Eq 1: Euclidean Distance (Full width container) -->
+      <text x="12" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-title)">1. Distance Metric (Euclidean Space)</text>
+      <rect x="12" y="38" width="336" height="26" rx="4" fill="var(--c-purple-soft)" stroke="var(--c-purple-border)" stroke-width="1" />
+      <text x="180" y="55" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="var(--c-purple-text)" text-anchor="middle">d(x,y) = √[ Σᵢ₌₁ⁿ (xᵢ - yᵢ)² ]</text>
+
+      <!-- Eq 2: Prediction Rule (Full width container) -->
+      <text x="12" y="76" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-title)">2. Prediction Rule (Majority Vote / Mean Average)</text>
+      <rect x="12" y="82" width="336" height="26" rx="4" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1" />
+      <text x="180" y="99" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="var(--c-blue-text)" text-anchor="middle">ŷ = mode(y₁, ..., y_K)  or  (1/K) Σ yᵢ</text>
+
+      <!-- Legend: Wrapped to fit inside width 360 -->
+      <text x="12" y="122" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">
+        <tspan x="12" dy="0">K = neighbor count (odd K avoids ties)</tspan>
+        <tspan x="12" dy="13">d(x, y) = distance in feature space</tspan>
+        <tspan x="12" dy="13">n = feature space dimensions</tspan>
+      </text>
+    </g>
+
+    <!-- SECTION C -->
+    <g transform="translate(14, 310)">
+      <rect x="0" y="0" width="360" height="190" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="12" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--c-emerald)" letter-spacing="0.04em">WHEN TO USE &amp; PRACTICAL RULES</text>
+      <g transform="translate(12, 22)" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">
+        <text x="0" y="14">• Small to medium scaled datasets</text>
+        <text x="0" y="30">• Non-parametric: zero data assumptions</text>
+        <text x="0" y="46">• Zero training time: instant indexing</text>
+        <text x="0" y="62">• CRITICAL: Features MUST be scaled</text>
+        <text x="0" y="78">• Curse of dimensionality: use KD-Tree</text>
+        <text x="0" y="96" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="var(--c-purple)">Fast search: KD-Tree / BallTree</text>
+        <text x="0" y="114" font-weight="600" fill="var(--c-purple-text)">✓ Simple baseline • Local explanation</text>
+      </g>
+    </g>
+    <rect x="0" y="0" width="388" height="514" rx="10" fill="none" stroke="var(--c-purple-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- CARD 2: ARCHITECTURE PIPELINE -->
+  <g transform="translate(436, 84)" filter="url(#shadow)">
+    <rect x="0" y="0" width="532" height="216" rx="10" fill="var(--diagram-surface)" />
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 522 A 10 10 0 0 1 532 10 V 44 H 0 Z" fill="var(--c-purple-soft)" />
+    <circle cx="22" cy="22" r="11" fill="var(--c-purple)" />
+    <text x="22" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+    <text x="42" y="21" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="var(--c-purple-text)">How It Works: Instance Query Architecture</text>
+    <text x="42" y="35" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="var(--c-purple-text)" opacity="0.85">Lazy instance-based learning: computation deferred to query time</text>
+
+    <!-- 5 Pipeline Steps at y=52..100 (height=48) -->
+    <!-- 1 -->
+    <g transform="translate(10, 52)">
+      <rect x="0" y="0" width="86" height="48" rx="5" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1.2" />
+      <text x="43" y="14" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--c-blue-text)" text-anchor="middle">STEP 1</text>
+      <text x="43" y="28" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Store Data</text>
+      <text x="43" y="41" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" fill="var(--diagram-text-muted)" text-anchor="middle">Training points</text>
+    </g>
+    <line x1="98" y1="76" x2="112" y2="76" stroke="var(--c-purple)" stroke-width="1.8" marker-end="url(#arrow)" />
+
+    <!-- 2 -->
+    <g transform="translate(114, 52)">
+      <rect x="0" y="0" width="86" height="48" rx="5" fill="var(--c-emerald-soft)" stroke="var(--c-emerald-border)" stroke-width="1.2" />
+      <text x="43" y="14" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--c-emerald-text)" text-anchor="middle">STEP 2</text>
+      <text x="43" y="28" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Choose K</text>
+      <text x="43" y="41" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" fill="var(--diagram-text-muted)" text-anchor="middle">Odd neighbor count</text>
+    </g>
+    <line x1="202" y1="76" x2="216" y2="76" stroke="var(--c-purple)" stroke-width="1.8" marker-end="url(#arrow)" />
+
+    <!-- 3 -->
+    <g transform="translate(218, 52)">
+      <rect x="0" y="0" width="104" height="48" rx="5" fill="var(--c-rose-soft)" stroke="var(--c-rose-border)" stroke-width="1.2" />
+      <text x="52" y="14" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--c-rose-text)" text-anchor="middle">STEP 3</text>
+      <text x="52" y="28" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Compute Dist</text>
+      <text x="52" y="41" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" fill="var(--diagram-text-muted)" text-anchor="middle">d(query, all points)</text>
+    </g>
+    <line x1="324" y1="76" x2="338" y2="76" stroke="var(--c-purple)" stroke-width="1.8" marker-end="url(#arrow)" />
+
+    <!-- 4 -->
+    <g transform="translate(340, 52)">
+      <rect x="0" y="0" width="98" height="48" rx="5" fill="var(--c-amber-soft)" stroke="var(--c-amber-border)" stroke-width="1.2" />
+      <text x="49" y="14" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--c-amber-text)" text-anchor="middle">STEP 4</text>
+      <text x="49" y="28" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Select Top-K</text>
+      <text x="49" y="41" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" fill="var(--diagram-text-muted)" text-anchor="middle">Smallest distance</text>
+    </g>
+    <line x1="440" y1="76" x2="454" y2="76" stroke="var(--c-purple)" stroke-width="1.8" marker-end="url(#arrow)" />
+
+    <!-- 5 -->
+    <g transform="translate(456, 52)">
+      <rect x="0" y="0" width="66" height="48" rx="5" fill="var(--c-purple-soft)" stroke="var(--c-purple-border)" stroke-width="1.2" />
+      <text x="33" y="14" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--c-purple-text)" text-anchor="middle">STEP 5</text>
+      <text x="33" y="28" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Predict</text>
+      <text x="33" y="41" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" fill="var(--diagram-text-muted)" text-anchor="middle">Majority Vote</text>
+    </g>
+
+    <!-- Banner (y=124..200, clean separated container) -->
+    <g transform="translate(14, 124)">
+      <rect x="0" y="0" width="504" height="76" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="14" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--c-purple)">DISTANCE METRICS &amp; HYPERPARAMETER TUNING</text>
+      <text x="14" y="36" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text)">
+        Metrics: Euclidean (L2 straight-line), Manhattan (L1 grid), or Minkowski distance.
+      </text>
+      <text x="14" y="52" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text)">
+        Tuning K: Small K (K=1) leads to high variance; large K creates smooth generalized boundaries.
+      </text>
+      <text x="14" y="68" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text-muted)">
+        Weighted KNN weights neighbor votes inversely by distance: wᵢ = 1 / d(x, xᵢ).
+      </text>
+    </g>
+    <rect x="0" y="0" width="532" height="216" rx="10" fill="none" stroke="var(--c-purple-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- CARD 3: NEIGHBORHOOD SEARCH DIAGRAM -->
+  <g transform="translate(436, 312)" filter="url(#shadow)">
+    <rect x="0" y="0" width="532" height="286" rx="10" fill="var(--diagram-surface)" />
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 522 A 10 10 0 0 1 532 10 V 44 H 0 Z" fill="var(--c-purple-soft)" />
+    <circle cx="22" cy="22" r="11" fill="var(--c-purple)" />
+    <text x="22" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+    <text x="42" y="21" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="var(--c-purple-text)">Neighborhood Search (K=5 Example)</text>
+    <text x="42" y="35" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="var(--c-purple-text)" opacity="0.85">Query point searches radius until enclosing K=5 nearest neighbors</text>
+
+    <!-- Graph Left Area -->
+    <g transform="translate(30, 60)">
+      <!-- Axes -->
+      <line x1="40" y1="180" x2="305" y2="180" stroke="var(--chart-axis)" stroke-width="1.5" marker-end="url(#axis-arrow)" />
+      <line x1="40" y1="180" x2="40" y2="20" stroke="var(--chart-axis)" stroke-width="1.5" marker-end="url(#axis-arrow)" />
+      <text x="170" y="200" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="600" fill="var(--chart-axis)" text-anchor="middle">Feature 1 (x₁)</text>
+      <text x="40" y="12" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="600" fill="var(--chart-axis)" text-anchor="middle">Feature 2 (x₂)</text>
+
+      <!-- Search Neighborhood Circle centered at Query Star (165, 110) with r=50 -->
+      <circle cx="165" cy="110" r="50" fill="var(--c-purple-soft)" stroke="var(--c-purple)" stroke-width="1.6" stroke-dasharray="4 3" class="probe-pulse" />
+
+      <!-- Distance Rays from Query Star to 5 Neighbors -->
+      <line x1="165" y1="110" x2="140" y2="85" stroke="var(--c-blue)" stroke-width="1.4" stroke-dasharray="2 2" />
+      <line x1="165" y1="110" x2="135" y2="125" stroke="var(--c-blue)" stroke-width="1.4" stroke-dasharray="2 2" />
+      <line x1="165" y1="110" x2="160" y2="145" stroke="var(--c-blue)" stroke-width="1.4" stroke-dasharray="2 2" />
+      <line x1="165" y1="110" x2="195" y2="85" stroke="var(--c-rose)" stroke-width="1.4" stroke-dasharray="2 2" />
+      <line x1="165" y1="110" x2="200" y2="125" stroke="var(--c-rose)" stroke-width="1.4" stroke-dasharray="2 2" />
+
+      <!-- Query Star at (165, 110) -->
+      <polygon points="165,102 168,108 174,108 169,112 171,118 165,114 159,118 161,112 156,108 162,108" fill="var(--c-purple)" stroke="#FFFFFF" stroke-width="1" />
+
+      <!-- Class A points (blue circles, 3 inside circle) -->
+      <circle cx="140" cy="85" r="4.5" fill="var(--c-blue-soft)" stroke="var(--c-blue)" stroke-width="2" />
+      <circle cx="135" cy="125" r="4.5" fill="var(--c-blue-soft)" stroke="var(--c-blue)" stroke-width="2" />
+      <circle cx="160" cy="145" r="4.5" fill="var(--c-blue-soft)" stroke="var(--c-blue)" stroke-width="2" />
+      <!-- External Class A points -->
+      <circle cx="70" cy="140" r="4" fill="var(--c-blue-soft)" stroke="var(--c-blue)" stroke-width="1.6" />
+      <circle cx="95" cy="165" r="4" fill="var(--c-blue-soft)" stroke="var(--c-blue)" stroke-width="1.6" />
+      <circle cx="90" cy="120" r="4" fill="var(--c-blue-soft)" stroke="var(--c-blue)" stroke-width="1.6" />
+
+      <!-- Class B points (rose crosses, 2 inside circle) -->
+      <g stroke="var(--c-rose)" stroke-width="2" stroke-linecap="round">
+        <line x1="191" y1="81" x2="199" y2="89" /><line x1="199" y1="81" x2="191" y2="89" />
+        <line x1="196" y1="121" x2="204" y2="129" /><line x1="204" y1="121" x2="196" y2="129" />
+        <!-- External Class B points -->
+        <line x1="230" y1="50" x2="238" y2="58" /><line x1="238" y1="50" x2="230" y2="58" />
+        <line x1="250" y1="75" x2="258" y2="83" /><line x1="258" y1="75" x2="250" y2="83" />
+        <line x1="260" y1="120" x2="268" y2="128" /><line x1="268" y1="120" x2="260" y2="128" />
+      </g>
+    </g>
+
+    <!-- Legend & Summary Right Area -->
+    <g transform="translate(356, 60)">
+      <rect x="0" y="0" width="162" height="206" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="12" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--diagram-title)" letter-spacing="0.04em">K=5 VOTE BREAKDOWN</text>
+
+      <polygon points="20,33 22,37 26,37 23,40 24,44 20,41 16,44 17,40 14,37 18,37" fill="var(--c-purple)" />
+      <text x="34" y="40" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c-purple)">Query Point</text>
+
+      <circle cx="20" cy="56" r="4" fill="var(--c-blue-soft)" stroke="var(--c-blue)" stroke-width="1.8" />
+      <text x="34" y="59" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" fill="var(--diagram-text)">Class A (3 neighbors)</text>
+
+      <g stroke="var(--c-rose)" stroke-width="1.8" stroke-linecap="round">
+        <line x1="16" y1="72" x2="24" y2="80" /><line x1="24" y1="72" x2="16" y2="80" />
+      </g>
+      <text x="34" y="77" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" fill="var(--diagram-text)">Class B (2 neighbors)</text>
+
+      <line x1="12" y1="92" x2="150" y2="92" stroke="var(--diagram-border)" stroke-width="1" />
+      <rect x="12" y="104" width="138" height="42" rx="4" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1" />
+      <text x="81" y="120" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="600" fill="var(--c-blue-text)" text-anchor="middle">Majority Vote Result:</text>
+      <text x="81" y="136" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--c-blue-text)" text-anchor="middle">Predict → Class A (3 vs 2)</text>
+
+      <text x="12" y="166" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">
+        <tspan x="12" dy="0">Odd K avoids voting ties.</tspan>
+        <tspan x="12" dy="12">Weights wᵢ = 1/d(x, xᵢ)</tspan>
+        <tspan x="12" dy="12">give closer points more voice.</tspan>
+      </text>
+    </g>
+    <rect x="0" y="0" width="532" height="286" rx="10" fill="none" stroke="var(--c-purple-border)" stroke-width="1.5" />
+  </g>
+</svg>
