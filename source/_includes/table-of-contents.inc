@@ -113,12 +113,10 @@ Browse by goal
      Requirements analysis, system modeling, service architecture, data scaling, event systems, reliability, and capacity planning.
    * :doc:`Develop secure backend services <backend/index>`
      API design, authentication, token vaults, Django, FastAPI, and release checklists.
-     For Django layout choices, see :doc:`application organization
-     <backend/django/application_directory>`.
+     For Django layout choices, see :doc:`application organization <backend/django/application_directory>`.
    * :doc:`Deploy and operate production infrastructure <devops/index>`
      Linux servers, Proxmox virtualization, cloud platforms, Docker, Kubernetes,
-     :doc:`AWS Elastic Load Balancing and EC2 Auto Scaling
-     <devops/aws/elastic_load_balancing_and_auto_scaling>`,
+     :doc:`AWS Elastic Load Balancing and EC2 Auto Scaling <devops/aws/elastic_load_balancing_and_auto_scaling>`,
      :doc:`CI/CD <devops/delivery/cicd>`, VAPT, and observability. Nginx guides
      cover production routing, upstream resilience, TLS, caching, and deployment.
    * :doc:`Build AI and retrieval workflows <ai/index>`
