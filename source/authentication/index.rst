@@ -34,6 +34,8 @@ Authorization
 
 Authorization decides what an authenticated user can do. It is commonly based
 on roles, permissions, ownership, organization membership, or policy rules.
+For server-side object-level access control and IDOR vulnerability prevention,
+see :ref:`idor-prevention`.
 
 .. _authentication-jwt:
 

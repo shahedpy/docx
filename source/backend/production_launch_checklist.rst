@@ -254,12 +254,37 @@ Attackers bypass client-side UI restrictions by inspecting JavaScript bundles,
 extracting endpoint paths, and issuing raw HTTP requests directly via ``curl``
 or Postman.
 
+.. _idor-prevention:
+
 Insecure Direct Object References (IDOR)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-An Insecure Direct Object Reference occurs when an endpoint accepts a database
-identifier (such as ``/api/invoices/103``) without validating that the authenticated
-session has permission to access that specific record.
+An Insecure Direct Object Reference (IDOR) — also classified as Broken Object
+Level Authorization (BOLA, OWASP API #1) — occurs when an endpoint accepts a
+database identifier or resource key (such as ``/api/invoices/105``) from client
+input without verifying that the authenticated caller has permission to access
+that specific record.
+
+.. figure:: assets/idor-vulnerability-authorization-bypass.svg
+   :alt: Insecure Direct Object Reference (IDOR) exploit lifecycle and authorization guard. An authenticated client tampers with the object identifier in an HTTP request. In the vulnerable handler, direct database lookup exfiltrates another user's private invoice. In the secure handler, server-side object ownership and tenant scope verification blocks unauthorized access and returns HTTP 404 to prevent resource enumeration.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Insecure Direct Object Reference (IDOR) attack lifecycle and server-side object-level access control defense.
+
+Because the attacker is legally authenticated, boundary firewalls, API gateways,
+and rate limiters allow the traffic. If the application server fails to bind the
+caller's session identity to the target object, the database returns private
+records belonging to other users or tenants, enabling horizontal privilege
+escalation.
+
+Defensive Implementation
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+Never perform blind database queries using untrusted client-supplied keys.
+Always scope database lookups to the authenticated user's organization,
+tenant, and identity:
 
 .. code-block:: typescript
 
@@ -291,6 +316,30 @@ session has permission to access that specific record.
 
      return res.json(invoice);
    });
+
+In Python and Django applications, use scoped querysets rather than querying the
+model class directly:
+
+.. code-block:: python
+
+   # INSECURE: Blind lookup by primary key
+   def invoice_detail(request, pk):
+       invoice = get_object_or_404(Invoice, pk=pk)  # LEAK: Cross-tenant access
+       return JsonResponse(invoice.serialize())
+
+   # SECURE: Queryset scoped to authenticated user and tenant
+   def invoice_detail(request, pk):
+       if not request.user.is_authenticated:
+           return HttpResponse(status=401)
+
+       invoice = get_object_or_404(
+           Invoice.objects.filter(
+               tenant=request.user.tenant,
+               user=request.user,
+           ),
+           pk=pk,
+       )
+       return JsonResponse(invoice.serialize())
 
 6. Live Payment and Webhook Verification
 ----------------------------------------
