@@ -141,6 +141,10 @@ mandatory; the important boundary is exclusive ownership of each service's
 data and access through its contract. Shared tables and coordinated releases
 can erase the intended independence.
 
+For the comprehensive guide covering microservices architecture, communication
+patterns, database-per-service strategies, sagas, security, Spring Boot, Docker,
+Kubernetes, and observability, see :doc:`Microservices Architecture <microservices>`.
+
 .. _architecture-api-gateway-and-service-mesh:
 
 API Gateways and Service Meshes

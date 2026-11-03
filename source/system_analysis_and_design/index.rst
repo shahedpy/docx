@@ -45,7 +45,7 @@ copies of the same guidance.
      - :doc:`Load Balancing and Reverse Proxies <../networking/load_balancing>`
    * - Modular monoliths and microservices
      - :ref:`Modular Monolith <architecture-modular-monolith>` and
-       :ref:`Microservices <architecture-microservices>`
+       :doc:`Microservices <microservices>`
    * - CQRS and read projections
      - :ref:`Command Query Responsibility Segregation <architecture-cqrs>`
    * - API gateways and service meshes

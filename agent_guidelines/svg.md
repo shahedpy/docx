@@ -871,6 +871,41 @@ Every animated SVG must follow these technical requirements:
    beacon circles. Keep packet dot sizes consistent across parallel or
    related flow tracks.
 
+7. Preventing initial (0, 0) packet dot flash on load: When using
+   animateMotion with a start delay (begin > 0s), browsers render the
+   circle at its base coordinates (cx=0, cy=0) during the pre-start delay.
+   Always set opacity="0" on delayed circles and pair with a synchronized
+   SMIL trigger (<set attributeName="opacity" to="1" begin="X.Xs"/>) matching
+   the exact begin time of animateMotion so the dot is 100% invisible before
+   motion starts.
+
+8. Layer stacking order: packet streams travel behind nodes (DOM order):
+   In SVG DOM order, flow paths and moving packet dots that travel through
+   or underneath nodes, servers, databases, or key markers must be declared
+   in the DOM before the node shapes, fills, and text labels. Node backgrounds
+   (with solid fills) and labels must paint on top so that moving packets
+   glide underneath nodes without crossing over or obscuring text.
+
+---
+
+## Component Proportions and Storage Icon Geometry
+
+Storage icons, database cylinders, and composite component shapes must
+maintain balanced, user-friendly proportions:
+
+1. Balanced aspect ratio: A cylindrical database icon should have an aspect
+   ratio around ~2:1 to 2.5:1 (e.g., width 170px by height 70px–85px). Never
+   use a flat ~4:1 pancake shape (e.g., 170px by 44px).
+2. Vertical clearance for text: When containing two text lines (entity title
+   and engine subtitle), the cylinder body must have a minimum height of
+   65px–85px to provide at least 10px to 14px of breathing room from top and
+   bottom rims, and 10px–12px between text lines.
+3. Mathematically matched curves: Use an exact SVG elliptical arc
+   (A rx ry 0 0 0 width y) for the bottom cylinder rim that matches the
+   rx and ry of the top cap ellipse (<ellipse cx="..." cy="..." rx="rx" ry="ry"/>).
+4. Vertical card equilibrium: Center database cylinders inside parent cards
+   with balanced top and bottom padding (18px–24px) to prevent empty voids.
+
 ---
 
 ## Surgical SVG Edit Scope

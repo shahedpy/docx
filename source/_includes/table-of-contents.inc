@@ -135,6 +135,8 @@ Reference and further reading
 
 - :doc:`Architecture patterns <system_analysis_and_design/architecture_patterns>` and :doc:`system design <system_analysis_and_design/system_design>`:
   modular monoliths, gateways, CQRS, sagas, durable execution, and scaling trade-offs.
+- :doc:`Microservices architecture <system_analysis_and_design/microservices>`:
+  autonomous domain services, API gateways, database-per-service, sagas, Docker, Kubernetes, and observability.
 - :doc:`System design practice <system_analysis_and_design/interview_questions>`:
   realistic architecture interview scenarios and trade-off analyses.
 - :doc:`Django <backend/django/index>` and :doc:`FastAPI <backend/fastapi/index>`:

@@ -326,6 +326,78 @@ For every infographic that contains arrows or connectors:
    responsive or alternate layout; checking only SVG coordinates is not
    sufficient.
 
+### Layer Stacking Order and Packet Routing (DOM Z-Index)
+
+SVG renders elements strictly in document order (DOM order):
+
+1. **Packet streams must travel behind nodes and cards:** Flow paths, connectors,
+   and moving packet dots (`<circle ...><animateMotion .../></circle>`) that
+   travel between, through, or underneath nodes, servers, databases, or key
+   markers must be declared in the SVG DOM **before** the node shapes,
+   container fills, and text labels.
+2. **Nodes and cards must paint on top:** Node backgrounds (using solid theme
+   fills like `var(--diagram-surface)`) and labels must paint on top of flow
+   streams so that moving packet dots glide seamlessly underneath or behind node
+   shapes without crossing over node text, icons, or badges.
+3. **Bring outer borders and callout badges to the front:** Callout pills, badges,
+   and top-most card borders should be declared after paths and background fills
+   so borders remain 100% crisp and unbroken.
+
+### Preventing Initial Packet Dot Flash (The (0, 0) Corner Artifact)
+
+When using delayed `<animateMotion>` animations in SVG:
+
+1. **The pre-start delay trap:** In SVG SMIL, when `<animateMotion>` has a
+   positive start delay (`begin="0.3s"`, `begin="1.2s"`, etc.), browsers render
+   the target `<circle>` at its default un-animated base coordinates
+   `(cx=0, cy=0)` (the top-left corner of the parent coordinate space or SVG
+   canvas) during the delay window before `begin` fires. Users see stray dots
+   sitting in the top-left corner on page load for a few seconds before they
+   jump onto their paths.
+2. **Mandatory opacity hiding:** Every animated packet dot with a start delay
+   (`begin > 0s`) must include `opacity="0"` as its base attribute on the
+   `<circle>`, paired with a synchronized SMIL opacity trigger
+   (`<set attributeName="opacity" to="1" begin="X.Xs"/>` or
+   `<animate attributeName="opacity" from="1" to="1" dur="..." begin="X.Xs" repeatCount="indefinite" fill="freeze"/>`
+   matching the exact `begin` time of the `<animateMotion>`).
+3. **Zero opacity at load:** This guarantees that before the animation timer
+   starts, the packet circle is 100% invisible, completely eliminating the
+   stray top-left corner dot bug.
+4. **Reduced motion fallback:** Under `@media (prefers-reduced-motion: reduce)`,
+   include `.flow-packet { display: none; }` so that static motionless dots do
+   not linger on the canvas.
+
+### Component Proportions and Visual Balance (Storage & Database Shapes)
+
+1. **Avoid flat, squished entity icons:** Storage icons, database cylinders, and
+   composite component shapes must maintain balanced, user-friendly
+   proportions. A database cylinder should have an aspect ratio around ~2:1 to
+   2.5:1 (e.g. width 170px by height 70px–85px, never a flat ~4:1 ratio like
+   170px by 44px).
+2. **Adequate internal vertical clearance:** When a database cylinder contains
+   both an entity title (e.g., `User Database`) and an engine subtitle (e.g.,
+   `PostgreSQL (Relational)`), the cylinder body must have a minimum height of
+   65px–85px to provide at least 10px to 14px of breathing room from top and
+   bottom rims and 10px–12px between text lines.
+3. **Mathematically matched elliptical curves:** For 3D cylinder icons, use an
+   exact SVG elliptical arc (`A rx ry 0 0 0 width y`) for the bottom rim that
+   matches the `rx` and `ry` of the top cap ellipse (`<ellipse cx="..." cy="..." rx="rx" ry="ry"/>`),
+   ensuring visual consistency and perspective fidelity.
+4. **Card vertical equilibrium:** Center database icons and child components
+   inside parent cards with balanced top and bottom margins (e.g., 18px–24px
+   above and below) to avoid large empty voids.
+
+### Text Containment and Safe Horizontal Padding
+
+1. **Calculate string length vs card width:** Never size card containers or boxes
+   without measuring `char_count × glyph_width`. For bullet points and
+   descriptions, ensure a minimum of **16px to 24px of clear horizontal inner
+   padding** between the end of any text line (including bullets, punctuation,
+   and code tokens) and the right border of the enclosing shape.
+2. **Never allow text to overflow or touch borders:** If a bullet description
+   exceeds container width, either widen the container symmetrically across
+   related columns, break the text into two lines, or tighten the wording.
+
 ---
 
 ## Title Guidelines
@@ -706,6 +778,9 @@ Before completing any documentation change, verify:
 - Connector labels are visually attached to the connector they describe and
   do not collide with nodes, arrowheads, or other labels.
 - No infographic text escapes its intended container.
+- No delayed packet dots appear at `(0, 0)` in the top-left corner on page load (always use `opacity="0"` with `<set attributeName="opacity" to="1" begin="..."/>`).
+- Database cylinders and storage icons maintain balanced aspect ratios (minimum 65px–85px height when holding two text lines) with matched elliptical curves.
+- Minimum 16px to 24px of horizontal inner padding between text lines and container boundaries on all cards.
 - Point numbers, step badges, and icon circles maintain adequate vertical breathing room (at least 12px to 16px) from card headers.
 - Card header banners at the top of cards have square bottom corners (0 border radius on bottom-left and bottom-right) so they cleanly meet the card body without corner gaps or notches.
 - The documentation builds without warnings caused by the change.
@@ -761,7 +836,11 @@ Check for:
 - Monospace tokens, code strings, or closing braces/punctuation touching or overflowing container boundaries
 - Badges, pills, or category eyebrow tags where letter-spacing or text length causes characters to poke outside
 - Connector paths, feedback loops, or rollback curves crossing over text badges or labels
-- Insufficient horizontal padding (less than 12px) between text and enclosing shapes
+- Insufficient horizontal padding (less than 16px) between text and enclosing shapes
+- Packet dots passing in front of or obscuring node text
+- Delayed `<animateMotion>` packet dots rendering at `(0, 0)` in the top-left corner on page load
+- Flat, squished database cylinders (under 60px height) with cramped internal text
+- Text lines or bullet points overflowing container borders or touching right edges
 - SVG content outside the `viewBox`
 - Unreadable text at smaller viewport sizes
 - Hidden arrowheads
@@ -856,6 +935,10 @@ Do not:
 - Size category eyebrow tags, pills, or status badges with fixed widths that ignore `letter-spacing`, uppercase weights, or label lengths, causing trailing letters to poke outside.
 - Size badges or summary tags without maintaining at least 12px to 16px of horizontal inner padding between text and borders on both sides.
 - Apply CSS `transform: scale()` or translations to elements animated with `<animateMotion>`, which displaces markers from their flow lines.
+- Declare moving packet dots after node shapes in the DOM, allowing packets to cross over or obscure node text or labels.
+- Use delayed `<animateMotion>` (`begin > 0s`) without `opacity="0"` and a matching opacity trigger, causing dots to sit at `(0, 0)` on page load.
+- Draw flat, squished database cylinders (under 60px height) that cram internal text against rims while leaving large empty voids in parent cards.
+- Size service or process cards without calculating text width, allowing bullet lines to bleed through or touch card borders.
 - Place flow callout pills or description boxes tangentially along flow lines instead of vertically centering them on the line.
 - Create oversized or duplicate moving dots along flow paths that visually detach or distract from uniform packet flow.
 - Consider an SVG finished without rendering it.

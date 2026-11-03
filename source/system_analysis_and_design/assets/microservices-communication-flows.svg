@@ -1,0 +1,261 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Synchronous vs Asynchronous Communication Flows in Microservices</title>
+  <desc id="desc">Visual flow contrasting synchronous request-response over REST or gRPC where the caller blocks waiting for a reply versus asynchronous event-driven publish-subscribe through an event broker where multiple services consume independently without blocking the publisher.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EFF8FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-accent: #0F6CBD;
+        --diagram-accent-surface: #EFF8FF;
+        --diagram-teal: #0D9488;
+        --diagram-teal-surface: #F0FDFA;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-amber: #D97706;
+        --diagram-amber-surface: #FFFBEB;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+        --diagram-arrow-muted: #64748B;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #1E3752;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-accent: #60A5FA;
+          --diagram-accent-surface: #1E3752;
+          --diagram-teal: #2DD4BF;
+          --diagram-teal-surface: #134E4A;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-surface: #3B2D54;
+          --diagram-amber: #FBBF24;
+          --diagram-amber-surface: #45300B;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .35;
+          --diagram-arrow-muted: #94A3B8;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #1E3752;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-accent: #60A5FA;
+        --diagram-accent-surface: #1E3752;
+        --diagram-teal: #2DD4BF;
+        --diagram-teal-surface: #134E4A;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-surface: #3B2D54;
+        --diagram-amber: #FBBF24;
+        --diagram-amber-surface: #45300B;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .35;
+        --diagram-arrow-muted: #94A3B8;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EFF8FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-accent: #0F6CBD;
+        --diagram-accent-surface: #EFF8FF;
+        --diagram-teal: #0D9488;
+        --diagram-teal-surface: #F0FDFA;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-amber: #D97706;
+        --diagram-amber-surface: #FFFBEB;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+        --diagram-arrow-muted: #64748B;
+      }
+      text {
+        font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+      .flow-stream {
+        stroke-dasharray: 6 6;
+        animation: flowDash 2.4s linear infinite;
+      }
+      @keyframes flowDash {
+        to { stroke-dashoffset: -24; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream {
+          animation: none !important;
+          stroke-dasharray: none !important;
+        }
+        animate,
+        animateMotion {
+          dur: 0s !important;
+          repeatCount: 0 !important;
+        }
+        .flow-packet {
+          display: none;
+        }
+      }
+    </style>
+    <filter id="c-shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+    <marker id="c-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--diagram-accent)"/>
+    </marker>
+    <marker id="c-arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--diagram-teal)"/>
+    </marker>
+    <marker id="c-arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--diagram-purple)"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="450" rx="14" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1.2"/>
+
+  <!-- Top Half: Synchronous Communication (REST / gRPC) -->
+  <g transform="translate(30, 20)">
+    <rect width="900" height="190" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.2" filter="url(#c-shadow)"/>
+    <!-- Header banner with square bottom corners -->
+    <path d="M 0 10 Q 0 0 10 0 L 890 0 Q 900 0 900 10 L 900 32 L 0 32 Z" fill="var(--diagram-accent-surface)"/>
+    <text x="24" y="21" font-size="12.5" font-weight="700" fill="var(--diagram-accent)">PATTERN 1: SYNCHRONOUS REQUEST-RESPONSE (REST / gRPC)</text>
+    <text x="876" y="21" font-size="11" font-weight="700" fill="var(--diagram-accent)" text-anchor="end">Coupled in Time • Blocking Wait</text>
+
+    <!-- Caller: Order Service -->
+    <g transform="translate(25, 50)">
+      <rect width="225" height="104" rx="8" fill="var(--diagram-bg)" stroke="var(--diagram-accent)" stroke-width="1.2"/>
+      <text x="112" y="26" font-size="13" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">Order Service (Client)</text>
+      <text x="14" y="52" font-size="10.5" font-weight="600" fill="var(--diagram-title)">• Sends HTTP GET or gRPC call</text>
+      <text x="14" y="70" font-size="10.5" fill="var(--diagram-text-muted)">• Thread blocks awaiting reply</text>
+      <text x="14" y="88" font-size="10.5" fill="var(--diagram-text-muted)">• Circuit breaker &amp; timeout guard</text>
+    </g>
+
+    <!-- Center Request/Response Interaction -->
+    <g transform="translate(250, 60)">
+      <!-- Request Flow (Top arrow) -->
+      <path d="M 0 20 L 400 20" fill="none" stroke="var(--diagram-border)" stroke-width="2"/>
+      <path d="M 0 20 L 400 20" fill="none" stroke="var(--diagram-accent)" stroke-width="2" class="flow-stream" marker-end="url(#c-arrow-blue)"/>
+      <circle r="4" fill="var(--diagram-accent)" class="flow-packet">
+        <animateMotion path="M 0 20 L 400 20" dur="2.4s" begin="0.0s" repeatCount="indefinite"/>
+      </circle>
+      <rect x="75" y="2" width="250" height="24" rx="12" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="200" y="18" font-size="11" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">1. GET /products/{id} (HTTP/2 / Protobuf)</text>
+
+      <!-- Response Flow (Bottom arrow) -->
+      <path d="M 400 62 L 0 62" fill="none" stroke="var(--diagram-border)" stroke-width="2"/>
+      <path d="M 400 62 L 0 62" fill="none" stroke="var(--diagram-teal)" stroke-width="2" class="flow-stream" marker-end="url(#c-arrow-teal)"/>
+      <circle r="4" fill="var(--diagram-teal)" class="flow-packet" opacity="0">
+        <set attributeName="opacity" to="1" begin="1.2s"/>
+        <animateMotion path="M 400 62 L 0 62" dur="2.4s" begin="1.2s" repeatCount="indefinite"/>
+      </circle>
+      <rect x="75" y="50" width="250" height="24" rx="12" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="200" y="66" font-size="11" font-weight="700" fill="var(--diagram-teal)" text-anchor="middle">2. HTTP 200 OK (JSON / Protobuf binary)</text>
+    </g>
+
+    <!-- Callee: Product Service -->
+    <g transform="translate(650, 50)">
+      <rect width="225" height="104" rx="8" fill="var(--diagram-bg)" stroke="var(--diagram-teal)" stroke-width="1.2"/>
+      <text x="112" y="26" font-size="13" font-weight="700" fill="var(--diagram-teal)" text-anchor="middle">Product Service (Server)</text>
+      <text x="14" y="52" font-size="10.5" font-weight="600" fill="var(--diagram-title)">• Validates request parameters</text>
+      <text x="14" y="70" font-size="10.5" fill="var(--diagram-text-muted)">• Queries product catalog DB</text>
+      <text x="14" y="88" font-size="10.5" fill="var(--diagram-text-muted)">• Must be online &amp; reachable</text>
+    </g>
+
+    <!-- Note footer -->
+    <text x="450" y="174" font-size="11" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Best for immediate lookups where caller cannot proceed without returned data (e.g., price check at checkout).</text>
+  </g>
+
+  <!-- Bottom Half: Asynchronous Communication (Kafka / RabbitMQ) -->
+  <g transform="translate(30, 230)">
+    <rect width="900" height="200" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.2" filter="url(#c-shadow)"/>
+    <!-- Header banner with square bottom corners -->
+    <path d="M 0 10 Q 0 0 10 0 L 890 0 Q 900 0 900 10 L 900 32 L 0 32 Z" fill="var(--diagram-purple-surface)"/>
+    <text x="24" y="21" font-size="12.5" font-weight="700" fill="var(--diagram-purple)">PATTERN 2: ASYNCHRONOUS EVENT-DRIVEN &amp; PUB/SUB (KAFKA / RABBITMQ)</text>
+    <text x="876" y="21" font-size="11" font-weight="700" fill="var(--diagram-purple)" text-anchor="end">Decoupled in Time • Non-blocking</text>
+
+    <!-- Publisher: Order Service -->
+    <g transform="translate(25, 48)">
+      <rect width="220" height="118" rx="8" fill="var(--diagram-bg)" stroke="var(--diagram-purple)" stroke-width="1.2"/>
+      <text x="110" y="26" font-size="13" font-weight="700" fill="var(--diagram-purple)" text-anchor="middle">Order Service (Producer)</text>
+      <text x="14" y="52" font-size="10.5" font-weight="600" fill="var(--diagram-title)">• Commits local Order record</text>
+      <text x="14" y="72" font-size="10.5" fill="var(--diagram-text-muted)">• Emits event: order.created</text>
+      <text x="14" y="92" font-size="10.5" fill="var(--diagram-text-muted)">• Continues immediately</text>
+      <text x="14" y="108" font-size="10" font-weight="700" fill="var(--diagram-purple)">• Zero blocking wait</text>
+    </g>
+
+    <!-- Arrow to Broker with animation -->
+    <path d="M 245 107 L 310 107" fill="none" stroke="var(--diagram-border)" stroke-width="2"/>
+    <path d="M 245 107 L 310 107" fill="none" stroke="var(--diagram-purple)" stroke-width="2" class="flow-stream" marker-end="url(#c-arrow-purple)"/>
+    <circle r="4" fill="var(--diagram-purple)" class="flow-packet">
+      <animateMotion path="M 245 107 L 310 107" dur="2.4s" begin="0.0s" repeatCount="indefinite"/>
+    </circle>
+    <text x="277" y="97" font-size="10" font-weight="700" fill="var(--diagram-purple)" text-anchor="middle">1. Publish</text>
+
+    <!-- Message Broker / Event Bus -->
+    <g transform="translate(310, 46)">
+      <rect width="265" height="122" rx="8" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple)" stroke-width="1.5"/>
+      <text x="132" y="24" font-size="13" font-weight="700" fill="var(--diagram-purple)" text-anchor="middle">Message Broker / Kafka Topic</text>
+      <rect x="27" y="34" width="210" height="22" rx="11" fill="var(--diagram-surface)" stroke="var(--diagram-purple)" stroke-width="1"/>
+      <text x="132" y="49" font-size="10.5" font-weight="700" fill="var(--diagram-purple)" text-anchor="middle">Topic: "order.created"</text>
+      <text x="16" y="76" font-size="10.5" fill="var(--diagram-title)">• Durable log with partitioning</text>
+      <text x="16" y="94" font-size="10.5" fill="var(--diagram-text-muted)">• Independent consumer offsets</text>
+      <text x="16" y="112" font-size="10.5" fill="var(--diagram-text-muted)">• Buffers traffic spikes smoothly</text>
+    </g>
+
+    <!-- Fanout Arrows to Subscribers with synchronized animated packet dots -->
+    <path d="M 575 72 L 650 60" fill="none" stroke="var(--diagram-border)" stroke-width="1.8"/>
+    <path d="M 575 72 L 650 60" fill="none" stroke="var(--diagram-purple)" stroke-width="1.8" class="flow-stream" marker-end="url(#c-arrow-purple)"/>
+    <circle r="3.5" fill="var(--diagram-purple)" class="flow-packet" opacity="0">
+      <set attributeName="opacity" to="1" begin="1.2s"/>
+      <animateMotion path="M 575 72 L 650 60" dur="2.4s" begin="1.2s" repeatCount="indefinite"/>
+    </circle>
+
+    <path d="M 575 107 L 650 107" fill="none" stroke="var(--diagram-border)" stroke-width="1.8"/>
+    <path d="M 575 107 L 650 107" fill="none" stroke="var(--diagram-purple)" stroke-width="1.8" class="flow-stream" marker-end="url(#c-arrow-purple)"/>
+    <circle r="3.5" fill="var(--diagram-purple)" class="flow-packet" opacity="0">
+      <set attributeName="opacity" to="1" begin="1.2s"/>
+      <animateMotion path="M 575 107 L 650 107" dur="2.4s" begin="1.2s" repeatCount="indefinite"/>
+    </circle>
+
+    <path d="M 575 142 L 650 154" fill="none" stroke="var(--diagram-border)" stroke-width="1.8"/>
+    <path d="M 575 142 L 650 154" fill="none" stroke="var(--diagram-purple)" stroke-width="1.8" class="flow-stream" marker-end="url(#c-arrow-purple)"/>
+    <circle r="3.5" fill="var(--diagram-purple)" class="flow-packet" opacity="0">
+      <set attributeName="opacity" to="1" begin="1.2s"/>
+      <animateMotion path="M 575 142 L 650 154" dur="2.4s" begin="1.2s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Consumer Group (Subscribers) -->
+    <g transform="translate(650, 42)">
+      <!-- Consumer 1 -->
+      <rect x="0" y="0" width="225" height="36" rx="6" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="14" y="22" font-size="11.5" font-weight="600" fill="var(--diagram-title)">Payment Service: Process charge</text>
+
+      <!-- Consumer 2 -->
+      <rect x="0" y="44" width="225" height="36" rx="6" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="14" y="66" font-size="11.5" font-weight="600" fill="var(--diagram-title)">Inventory Service: Reserve stock</text>
+
+      <!-- Consumer 3 -->
+      <rect x="0" y="88" width="225" height="36" rx="6" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="14" y="110" font-size="11.5" font-weight="600" fill="var(--diagram-title)">Notification Service: Send email</text>
+    </g>
+
+    <!-- Note footer -->
+    <text x="450" y="184" font-size="11" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Best for state changes, background workflows, and notifications where consumer downtime does not prevent order placement.</text>
+  </g>
+</svg>

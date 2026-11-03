@@ -730,6 +730,7 @@ Architecture and distributed behavior
 
    architecture_patterns
    event_driven_systems
+   microservices
 
 Data and performance
 --------------------
@@ -770,6 +771,7 @@ Related Guides
 --------------
 
 - :doc:`Architecture Patterns <architecture_patterns>`
+- :doc:`Microservices Architecture <microservices>`
 - :doc:`Load balancing and reverse proxies <../networking/load_balancing>`
 - :doc:`CDNs and edge caching <../networking/cdn>`
 - :doc:`API fundamentals <../backend/api>`

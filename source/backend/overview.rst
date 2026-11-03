@@ -205,7 +205,7 @@ PHP Frameworks
 - Full-stack JavaScript development
 - Express.js framework
 - Real-time applications
-- Microservices architecture
+- :doc:`Microservices architecture <../system_analysis_and_design/microservices>`
 
 **Java**
 ^^^^^^^^
@@ -284,7 +284,7 @@ Containerization
 - **Docker** - Application packaging and deployment
 - Container orchestration
 - Multi-environment consistency
-- Microservices deployment
+- :doc:`Microservices deployment <../system_analysis_and_design/microservices>`
 
 Cloud Services
 ^^^^^^^^^^^^^^

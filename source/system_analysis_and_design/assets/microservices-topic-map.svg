@@ -1,0 +1,462 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Microservices Architecture and Distributed Ecosystem Blueprint</title>
+  <desc id="desc">A clear top-to-bottom microservices architecture topology showing client requests traversing an API gateway along dedicated routing paths to autonomous domain services with isolated databases, coordinated with service discovery, centralized configuration, an asynchronous event broker, and a distributed observability plane.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EFF8FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #0F6CBD;
+        --diagram-accent-surface: #EFF8FF;
+        --diagram-teal: #0D9488;
+        --diagram-teal-surface: #F0FDFA;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-amber: #D97706;
+        --diagram-amber-surface: #FFFBEB;
+        --diagram-rose: #E11D48;
+        --diagram-rose-surface: #FFF1F2;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+        --diagram-arrow-muted: #64748B;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #1E3752;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-border-subtle: #243447;
+          --diagram-accent: #60A5FA;
+          --diagram-accent-surface: #1E3752;
+          --diagram-teal: #2DD4BF;
+          --diagram-teal-surface: #134E4A;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-surface: #3B2D54;
+          --diagram-amber: #FBBF24;
+          --diagram-amber-surface: #45300B;
+          --diagram-rose: #FB7185;
+          --diagram-rose-surface: #4C1D24;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .35;
+          --diagram-arrow-muted: #94A3B8;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #1E3752;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-border-subtle: #243447;
+        --diagram-accent: #60A5FA;
+        --diagram-accent-surface: #1E3752;
+        --diagram-teal: #2DD4BF;
+        --diagram-teal-surface: #134E4A;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-surface: #3B2D54;
+        --diagram-amber: #FBBF24;
+        --diagram-amber-surface: #45300B;
+        --diagram-rose: #FB7185;
+        --diagram-rose-surface: #4C1D24;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .35;
+        --diagram-arrow-muted: #94A3B8;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EFF8FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #0F6CBD;
+        --diagram-accent-surface: #EFF8FF;
+        --diagram-teal: #0D9488;
+        --diagram-teal-surface: #F0FDFA;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-amber: #D97706;
+        --diagram-amber-surface: #FFFBEB;
+        --diagram-rose: #E11D48;
+        --diagram-rose-surface: #FFF1F2;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+        --diagram-arrow-muted: #64748B;
+      }
+      text {
+        font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+      .flow-stream {
+        stroke-dasharray: 6 6;
+        animation: flowDash 2.4s linear infinite;
+      }
+      .pulse-beacon {
+        animation: pulseFade 2.4s ease-in-out infinite;
+      }
+      @keyframes flowDash {
+        to { stroke-dashoffset: -24; }
+      }
+      @keyframes pulseFade {
+        0%, 100% { opacity: 0.35; }
+        50% { opacity: 1; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream,
+        .pulse-beacon {
+          animation: none !important;
+          stroke-dasharray: none !important;
+        }
+        animate,
+        animateMotion {
+          dur: 0s !important;
+          repeatCount: 0 !important;
+        }
+      }
+    </style>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--diagram-accent)"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--diagram-teal)"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--diagram-purple)"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--diagram-amber)"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--diagram-arrow-muted)"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Canvas Boundary -->
+  <rect width="1200" height="780" rx="16" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1.5"/>
+
+  <!-- Top Title & Architecture Eyebrow -->
+  <g transform="translate(40, 24)">
+    <rect x="0" y="0" width="145" height="24" rx="12" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1"/>
+    <text x="72" y="16" font-size="11" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle" letter-spacing="0.5">ARCHITECTURE MAP</text>
+    <text x="0" y="48" font-size="24" font-weight="800" fill="var(--diagram-title)">Microservices Architecture Blueprint</text>
+    <text x="0" y="70" font-size="13" fill="var(--diagram-text-muted)">Decomposed business capabilities, autonomous data ownership, and decoupled cross-cutting infrastructure</text>
+  </g>
+
+  <!-- ==================== ROW 1: EDGE & INGRESS LAYER ==================== -->
+  <!-- 1. Clients Box (Left) -->
+  <g transform="translate(40, 108)">
+    <rect width="210" height="120" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.2" filter="url(#shadow)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 200 0 Q 210 0 210 10 L 210 30 L 0 30 Z" fill="var(--diagram-accent-surface)"/>
+    <text x="105" y="20" font-size="12" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">CLIENT CONSUMERS</text>
+    <text x="16" y="54" font-size="11.5" font-weight="600" fill="var(--diagram-title)">• Web Single Page Apps (SPA)</text>
+    <text x="16" y="76" font-size="11.5" font-weight="600" fill="var(--diagram-title)">• Mobile Apps (iOS / Android)</text>
+    <text x="16" y="98" font-size="11.5" font-weight="500" fill="var(--diagram-text-muted)">• Third-Party Public APIs</text>
+  </g>
+
+  <!-- Ingress Connector: Clients to API Gateway -->
+  <path d="M 250 168 L 310 168" fill="none" stroke="var(--diagram-border)" stroke-width="2"/>
+  <path d="M 250 168 L 310 168" fill="none" stroke="var(--diagram-accent)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-blue)"/>
+  <circle r="4" fill="var(--diagram-accent)">
+    <animateMotion path="M 250 168 L 310 168" dur="2.4s" begin="0.0s" repeatCount="indefinite"/>
+  </circle>
+  <rect x="256" y="155" width="48" height="24" rx="12" fill="var(--diagram-surface)" stroke="var(--diagram-accent)" stroke-width="1.2"/>
+  <text x="280" y="171" font-size="10" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">HTTPS</text>
+
+  <!-- 2. Central API Gateway -->
+  <g transform="translate(310, 108)">
+    <rect width="450" height="120" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-accent)" stroke-width="1.5" filter="url(#shadow)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 440 0 Q 450 0 450 10 L 450 32 L 0 32 Z" fill="var(--diagram-accent-surface)"/>
+    <text x="225" y="21" font-size="13" font-weight="800" fill="var(--diagram-accent)" text-anchor="middle">API GATEWAY (SPRING CLOUD GATEWAY / KONG / ENVOY)</text>
+    <!-- Left Column Features -->
+    <g transform="translate(20, 48)">
+      <text x="0" y="15" font-size="11.5" font-weight="700" fill="var(--diagram-title)">• Reverse Proxy Routing</text>
+      <text x="12" y="31" font-size="10.5" fill="var(--diagram-text-muted)">Path, host &amp; method matching</text>
+      <text x="0" y="51" font-size="11.5" font-weight="700" fill="var(--diagram-title)">• Edge Security Offload</text>
+      <text x="12" y="67" font-size="10.5" fill="var(--diagram-text-muted)">JWT verification, OAuth2, SSL</text>
+    </g>
+    <!-- Right Column Features -->
+    <g transform="translate(235, 48)">
+      <text x="0" y="15" font-size="11.5" font-weight="700" fill="var(--diagram-title)">• Traffic Management</text>
+      <text x="12" y="31" font-size="10.5" fill="var(--diagram-text-muted)">Rate limiting &amp; load balancing</text>
+      <text x="0" y="51" font-size="11.5" font-weight="700" fill="var(--diagram-title)">• Edge Resilience</text>
+      <text x="12" y="67" font-size="10.5" fill="var(--diagram-text-muted)">Circuit breakers &amp; fallback routes</text>
+    </g>
+  </g>
+
+  <!-- 3. Service Discovery Registry -->
+  <g transform="translate(780, 108)">
+    <rect width="190" height="120" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.2" filter="url(#shadow)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 180 0 Q 190 0 190 10 L 190 30 L 0 30 Z" fill="var(--diagram-teal-surface)"/>
+    <circle cx="174" cy="15" r="5" fill="var(--diagram-teal)" class="pulse-beacon"/>
+    <text x="95" y="20" font-size="12" font-weight="700" fill="var(--diagram-teal)" text-anchor="middle">SERVICE REGISTRY</text>
+    <text x="14" y="50" font-size="11" font-weight="700" fill="var(--diagram-title)">Eureka / Consul / DNS</text>
+    <text x="14" y="68" font-size="10.5" fill="var(--diagram-text-muted)">• Dynamic IP:Port registration</text>
+    <text x="14" y="86" font-size="10.5" fill="var(--diagram-text-muted)">• Periodic health heartbeats</text>
+    <text x="14" y="104" font-size="10.5" fill="var(--diagram-text-muted)">• Client / server-side lookup</text>
+  </g>
+
+  <!-- 4. Centralized Configuration & Secrets -->
+  <g transform="translate(985, 108)">
+    <rect width="175" height="120" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.2" filter="url(#shadow)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 165 0 Q 175 0 175 10 L 175 30 L 0 30 Z" fill="var(--diagram-purple-surface)"/>
+    <circle cx="159" cy="15" r="5" fill="var(--diagram-purple)" class="pulse-beacon"/>
+    <text x="87" y="20" font-size="12" font-weight="700" fill="var(--diagram-purple)" text-anchor="middle">CONFIG &amp; SECRETS</text>
+    <text x="12" y="50" font-size="11" font-weight="700" fill="var(--diagram-title)">Spring Cloud / Vault</text>
+    <text x="12" y="68" font-size="10.5" fill="var(--diagram-text-muted)">• Profiles (dev/test/prod)</text>
+    <text x="12" y="86" font-size="10.5" fill="var(--diagram-text-muted)">• Dynamic config reload</text>
+    <text x="12" y="104" font-size="10.5" fill="var(--diagram-text-muted)">• Encrypted secret vault</text>
+  </g>
+
+  <!-- Bidirectional Discovery Connector: Gateway <-> Registry -->
+  <path d="M 760 168 L 780 168" fill="none" stroke="var(--diagram-teal)" stroke-width="1.8" class="flow-stream" marker-end="url(#arrow-teal)"/>
+  <circle r="3.5" fill="var(--diagram-teal)" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.4s"/>
+    <animateMotion path="M 760 168 L 780 168" dur="2.4s" begin="0.4s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- ==================== INDEPENDENT ROUTING PATHS (ZERO OVERLAP / CONFLICT) ==================== -->
+  <!-- Route 1: API Gateway -> User Service (Leaves Gateway at x=370, curves smoothly left to x=182) -->
+  <path d="M 370 228 C 370 250 182 245 182 278" fill="none" stroke="var(--diagram-border)" stroke-width="2"/>
+  <path d="M 370 228 C 370 250 182 245 182 278" fill="none" stroke="var(--diagram-accent)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-blue)"/>
+  <circle r="4" fill="var(--diagram-accent)" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.2s"/>
+    <animateMotion path="M 370 228 C 370 250 182 245 182 278" dur="2.4s" begin="0.2s" repeatCount="indefinite"/>
+  </circle>
+  <rect x="150" y="240" width="64" height="22" rx="11" fill="var(--diagram-surface)" stroke="var(--diagram-accent)" stroke-width="1.2"/>
+  <text x="182" y="255" font-size="10" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">/users/**</text>
+
+  <!-- Route 2: API Gateway -> Product Service (Leaves Gateway at x=462, drops straight down) -->
+  <path d="M 462 228 L 462 278" fill="none" stroke="var(--diagram-border)" stroke-width="2"/>
+  <path d="M 462 228 L 462 278" fill="none" stroke="var(--diagram-teal)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-teal)"/>
+  <circle r="4" fill="var(--diagram-teal)" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.7s"/>
+    <animateMotion path="M 462 228 L 462 278" dur="2.4s" begin="0.7s" repeatCount="indefinite"/>
+  </circle>
+  <rect x="427" y="240" width="70" height="22" rx="11" fill="var(--diagram-surface)" stroke="var(--diagram-teal)" stroke-width="1.2"/>
+  <text x="462" y="255" font-size="10" font-weight="700" fill="var(--diagram-teal)" text-anchor="middle">/products/**</text>
+
+  <!-- Route 3: API Gateway -> Order Service (Leaves Gateway at x=640, curves smoothly right to x=742) -->
+  <path d="M 640 228 C 640 250 742 245 742 278" fill="none" stroke="var(--diagram-border)" stroke-width="2"/>
+  <path d="M 640 228 C 640 250 742 245 742 278" fill="none" stroke="var(--diagram-purple)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-purple)"/>
+  <circle r="4" fill="var(--diagram-purple)" opacity="0">
+    <set attributeName="opacity" to="1" begin="1.2s"/>
+    <animateMotion path="M 640 228 C 640 250 742 245 742 278" dur="2.4s" begin="1.2s" repeatCount="indefinite"/>
+  </circle>
+  <rect x="710" y="240" width="64" height="22" rx="11" fill="var(--diagram-surface)" stroke="var(--diagram-purple)" stroke-width="1.2"/>
+  <text x="742" y="255" font-size="10" font-weight="700" fill="var(--diagram-purple)" text-anchor="middle">/orders/**</text>
+
+  <!-- Route 4: API Gateway -> Payment Service (Leaves Gateway at x=725, curves smoothly right to x=1017) -->
+  <path d="M 725 228 C 740 252 1017 240 1017 278" fill="none" stroke="var(--diagram-border)" stroke-width="2"/>
+  <path d="M 725 228 C 740 252 1017 240 1017 278" fill="none" stroke="var(--diagram-amber)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-amber)"/>
+  <circle r="4" fill="var(--diagram-amber)" opacity="0">
+    <set attributeName="opacity" to="1" begin="1.7s"/>
+    <animateMotion path="M 725 228 C 740 252 1017 240 1017 278" dur="2.4s" begin="1.7s" repeatCount="indefinite"/>
+  </circle>
+  <rect x="977" y="240" width="80" height="22" rx="11" fill="var(--diagram-surface)" stroke="var(--diagram-amber)" stroke-width="1.2"/>
+  <text x="1017" y="255" font-size="10" font-weight="700" fill="var(--diagram-amber)" text-anchor="middle">/payments/**</text>
+
+  <!-- ==================== ROW 2: CORE MICROSERVICES LAYER ==================== -->
+  <g transform="translate(40, 278)">
+    <rect width="1120" height="265" rx="12" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.2" filter="url(#shadow)"/>
+    <path d="M 0 12 Q 0 0 12 0 L 1108 0 Q 1120 0 1120 12 L 1120 32 L 0 32 Z" fill="var(--diagram-surface-strong)"/>
+    <text x="560" y="21" font-size="13" font-weight="800" fill="var(--diagram-title)" text-anchor="middle" letter-spacing="0.5">AUTONOMOUS CORE MICROSERVICES (DATABASE-PER-SERVICE PATTERN)</text>
+
+    <!-- Card 1: User Service -->
+    <g transform="translate(15, 42)">
+      <rect width="255" height="210" rx="8" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1.2"/>
+      <path d="M 0 8 Q 0 0 8 0 L 247 0 Q 255 0 255 8 L 255 30 L 0 30 Z" fill="var(--diagram-accent-surface)"/>
+      <text x="14" y="20" font-size="13" font-weight="700" fill="var(--diagram-accent)">User Service</text>
+      <rect x="180" y="7" width="65" height="18" rx="9" fill="var(--diagram-surface)" stroke="var(--diagram-accent)" stroke-width="1"/>
+      <text x="212" y="19" font-size="10" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">Port 8081</text>
+      <text x="14" y="52" font-size="11.5" font-weight="600" fill="var(--diagram-title)">Stack: Java 21 / Spring Boot 3</text>
+      <text x="14" y="72" font-size="11" fill="var(--diagram-text-muted)">• Profiles, Credentials, JWT roles</text>
+      <text x="14" y="90" font-size="11" fill="var(--diagram-text-muted)">• Synchronous REST / gRPC</text>
+      <!-- Database Cylinder -->
+      <g transform="translate(42, 108)">
+        <path d="M 0 12 L 0 72 A 85 10 0 0 0 170 72 L 170 12 Z" fill="var(--diagram-surface)" stroke="var(--diagram-accent)" stroke-width="1.5"/>
+        <ellipse cx="85" cy="12" rx="85" ry="10" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1.5"/>
+        <text x="85" y="42" font-size="12.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">User Database</text>
+        <text x="85" y="62" font-size="11" font-weight="600" fill="var(--diagram-accent)" text-anchor="middle">PostgreSQL (Relational)</text>
+      </g>
+      <line x1="127" y1="94" x2="127" y2="110" stroke="var(--diagram-accent)" stroke-width="1.5"/>
+    </g>
+
+    <!-- Card 2: Product Service -->
+    <g transform="translate(295, 42)">
+      <rect width="255" height="210" rx="8" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1.2"/>
+      <path d="M 0 8 Q 0 0 8 0 L 247 0 Q 255 0 255 8 L 255 30 L 0 30 Z" fill="var(--diagram-teal-surface)"/>
+      <text x="14" y="20" font-size="13" font-weight="700" fill="var(--diagram-teal)">Product Service</text>
+      <rect x="180" y="7" width="65" height="18" rx="9" fill="var(--diagram-surface)" stroke="var(--diagram-teal)" stroke-width="1"/>
+      <text x="212" y="19" font-size="10" font-weight="700" fill="var(--diagram-teal)" text-anchor="middle">Port 8082</text>
+      <text x="14" y="52" font-size="11.5" font-weight="600" fill="var(--diagram-title)">Stack: Node.js / Go Engine</text>
+      <text x="14" y="72" font-size="11" fill="var(--diagram-text-muted)">• Product Catalog &amp; Attributes</text>
+      <text x="14" y="90" font-size="11" fill="var(--diagram-text-muted)">• High Read Volume &amp; Cache</text>
+      <!-- Database Cylinder -->
+      <g transform="translate(42, 108)">
+        <path d="M 0 12 L 0 72 A 85 10 0 0 0 170 72 L 170 12 Z" fill="var(--diagram-surface)" stroke="var(--diagram-teal)" stroke-width="1.5"/>
+        <ellipse cx="85" cy="12" rx="85" ry="10" fill="var(--diagram-teal-surface)" stroke="var(--diagram-teal)" stroke-width="1.5"/>
+        <text x="85" y="42" font-size="12.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Product Database</text>
+        <text x="85" y="62" font-size="11" font-weight="600" fill="var(--diagram-teal)" text-anchor="middle">MongoDB (Document)</text>
+      </g>
+      <line x1="127" y1="94" x2="127" y2="110" stroke="var(--diagram-teal)" stroke-width="1.5"/>
+    </g>
+
+    <!-- Card 3: Order Service -->
+    <g transform="translate(575, 42)">
+      <rect width="255" height="210" rx="8" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1.2"/>
+      <path d="M 0 8 Q 0 0 8 0 L 247 0 Q 255 0 255 8 L 255 30 L 0 30 Z" fill="var(--diagram-purple-surface)"/>
+      <text x="14" y="20" font-size="13" font-weight="700" fill="var(--diagram-purple)">Order Service</text>
+      <rect x="180" y="7" width="65" height="18" rx="9" fill="var(--diagram-surface)" stroke="var(--diagram-purple)" stroke-width="1"/>
+      <text x="212" y="19" font-size="10" font-weight="700" fill="var(--diagram-purple)" text-anchor="middle">Port 8083</text>
+      <text x="14" y="52" font-size="11.5" font-weight="600" fill="var(--diagram-title)">Stack: Java / Spring Boot 3</text>
+      <text x="14" y="72" font-size="11" fill="var(--diagram-text-muted)">• Order Lifecycle &amp; State Machine</text>
+      <text x="14" y="90" font-size="11" fill="var(--diagram-text-muted)">• Saga Workflow Coordinator</text>
+      <!-- Database Cylinder -->
+      <g transform="translate(42, 108)">
+        <path d="M 0 12 L 0 72 A 85 10 0 0 0 170 72 L 170 12 Z" fill="var(--diagram-surface)" stroke="var(--diagram-purple)" stroke-width="1.5"/>
+        <ellipse cx="85" cy="12" rx="85" ry="10" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple)" stroke-width="1.5"/>
+        <text x="85" y="42" font-size="12.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Order Database</text>
+        <text x="85" y="62" font-size="11" font-weight="600" fill="var(--diagram-purple)" text-anchor="middle">PostgreSQL (Relational)</text>
+      </g>
+      <line x1="127" y1="94" x2="127" y2="110" stroke="var(--diagram-purple)" stroke-width="1.5"/>
+    </g>
+
+    <!-- Card 4: Payment Service -->
+    <g transform="translate(850, 42)">
+      <rect width="255" height="210" rx="8" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1.2"/>
+      <path d="M 0 8 Q 0 0 8 0 L 247 0 Q 255 0 255 8 L 255 30 L 0 30 Z" fill="var(--diagram-amber-surface)"/>
+      <text x="14" y="20" font-size="13" font-weight="700" fill="var(--diagram-amber)">Payment Service</text>
+      <rect x="180" y="7" width="65" height="18" rx="9" fill="var(--diagram-surface)" stroke="var(--diagram-amber)" stroke-width="1"/>
+      <text x="212" y="19" font-size="10" font-weight="700" fill="var(--diagram-amber)" text-anchor="middle">Port 8084</text>
+      <text x="14" y="52" font-size="11.5" font-weight="600" fill="var(--diagram-title)">Stack: Go / Java Microservice</text>
+      <text x="14" y="72" font-size="11" fill="var(--diagram-text-muted)">• Stripe, Card Processor, Invoicing</text>
+      <text x="14" y="90" font-size="11" fill="var(--diagram-text-muted)">• Idempotent Transaction API</text>
+      <!-- Database Cylinder -->
+      <g transform="translate(42, 108)">
+        <path d="M 0 12 L 0 72 A 85 10 0 0 0 170 72 L 170 12 Z" fill="var(--diagram-surface)" stroke="var(--diagram-amber)" stroke-width="1.5"/>
+        <ellipse cx="85" cy="12" rx="85" ry="10" fill="var(--diagram-amber-surface)" stroke="var(--diagram-amber)" stroke-width="1.5"/>
+        <text x="85" y="42" font-size="12.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Payment Database</text>
+        <text x="85" y="62" font-size="11" font-weight="600" fill="var(--diagram-amber)" text-anchor="middle">MySQL (Financial Ledger)</text>
+      </g>
+      <line x1="127" y1="94" x2="127" y2="110" stroke="var(--diagram-amber)" stroke-width="1.5"/>
+    </g>
+  </g>
+
+  <!-- ==================== ROW 3: OBSERVABILITY (LEFT) & EVENT STREAMING (RIGHT) ==================== -->
+  <!-- Left Box: Observability & Kubernetes (Positioned directly below User & Product services) -->
+  <g transform="translate(40, 568)">
+    <rect width="420" height="192" rx="12" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.2" filter="url(#shadow)"/>
+    <path d="M 0 12 Q 0 0 12 0 L 408 0 Q 420 0 420 12 L 420 32 L 0 32 Z" fill="var(--diagram-surface-strong)"/>
+    <text x="210" y="21" font-size="13" font-weight="800" fill="var(--diagram-title)" text-anchor="middle">UNIFIED OBSERVABILITY &amp; RUNTIME</text>
+
+    <!-- Grid 1: Metrics -->
+    <g transform="translate(14, 44)">
+      <rect width="190" height="64" rx="6" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="10" y="18" font-size="11.5" font-weight="700" fill="var(--diagram-accent)">1. Prometheus + Grafana</text>
+      <text x="10" y="34" font-size="10" fill="var(--diagram-text-muted)">• Scrapes /actuator/prometheus</text>
+      <text x="10" y="48" font-size="10" fill="var(--diagram-text-muted)">• RED metrics &amp; p99 latency</text>
+    </g>
+
+    <!-- Grid 2: Tracing -->
+    <g transform="translate(216, 44)">
+      <rect width="190" height="64" rx="6" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="10" y="18" font-size="11.5" font-weight="700" fill="var(--diagram-purple)">2. OpenTelemetry + Jaeger</text>
+      <text x="10" y="34" font-size="10" fill="var(--diagram-text-muted)">• W3C TraceId propagation</text>
+      <text x="10" y="48" font-size="10" fill="var(--diagram-text-muted)">• Multi-hop latency call graph</text>
+    </g>
+
+    <!-- Grid 3: Logging -->
+    <g transform="translate(14, 116)">
+      <rect width="190" height="64" rx="6" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="10" y="18" font-size="11.5" font-weight="700" fill="var(--diagram-teal)">3. Centralized ELK Stack</text>
+      <text x="10" y="34" font-size="10" fill="var(--diagram-text-muted)">• Structured JSON log stream</text>
+      <text x="10" y="48" font-size="10" fill="var(--diagram-text-muted)">• Correlates logs by TraceId</text>
+    </g>
+
+    <!-- Grid 4: Kubernetes -->
+    <g transform="translate(216, 116)">
+      <rect width="190" height="64" rx="6" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="10" y="18" font-size="11.5" font-weight="700" fill="var(--diagram-amber)">4. Kubernetes Orchestration</text>
+      <text x="10" y="34" font-size="10" fill="var(--diagram-text-muted)">• Pod auto-scaling with HPA</text>
+      <text x="10" y="48" font-size="10" fill="var(--diagram-text-muted)">• Rolling, Blue-Green, Canary</text>
+    </g>
+  </g>
+
+  <!-- Right Box: Asynchronous Messaging & Event Streaming (Positioned directly below Order & Payment services) -->
+  <g transform="translate(480, 568)">
+    <rect width="680" height="192" rx="12" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.2" filter="url(#shadow)"/>
+    <path d="M 0 12 Q 0 0 12 0 L 668 0 Q 680 0 680 12 L 680 32 L 0 32 Z" fill="var(--diagram-purple-surface)"/>
+    <text x="340" y="21" font-size="13" font-weight="800" fill="var(--diagram-purple)" text-anchor="middle">ASYNCHRONOUS EVENT STREAMING &amp; MESSAGE BROKER</text>
+
+    <!-- Kafka Topic Card (Directly beneath Order Service drop) -->
+    <g transform="translate(18, 44)">
+      <rect width="310" height="136" rx="8" fill="var(--diagram-bg)" stroke="var(--diagram-purple)" stroke-width="1.2"/>
+      <text x="155" y="24" font-size="13" font-weight="700" fill="var(--diagram-purple)" text-anchor="middle">Apache Kafka / RabbitMQ</text>
+      <rect x="25" y="34" width="260" height="22" rx="11" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple)" stroke-width="1"/>
+      <text x="155" y="49" font-size="10.5" font-weight="700" fill="var(--diagram-purple)" text-anchor="middle">Topic: order.created, payment.completed</text>
+      <text x="14" y="78" font-size="11" fill="var(--diagram-title)">• Partitioned append-only event log</text>
+      <text x="14" y="98" font-size="11" fill="var(--diagram-text-muted)">• Independent consumer group offsets</text>
+      <text x="14" y="118" font-size="11" fill="var(--diagram-text-muted)">• Buffers traffic spikes without data loss</text>
+    </g>
+
+    <!-- Downstream Consumers Card (Directly beneath Payment Service drop) -->
+    <g transform="translate(348, 44)">
+      <rect width="314" height="136" rx="8" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1.2"/>
+      <text x="157" y="24" font-size="13" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Downstream Event Consumers</text>
+      <text x="14" y="50" font-size="11.5" font-weight="600" fill="var(--diagram-title)">• Notification Service</text>
+      <text x="24" y="68" font-size="10.5" fill="var(--diagram-text-muted)">Sends order confirmation email, SMS &amp; push</text>
+      <text x="14" y="90" font-size="11.5" font-weight="600" fill="var(--diagram-title)">• Audit &amp; Analytics Service</text>
+      <text x="24" y="108" font-size="10.5" fill="var(--diagram-text-muted)">Streams transactions to Data Lake</text>
+      <text x="14" y="126" font-size="10.5" font-weight="600" fill="var(--diagram-rose)">• Dead Letter Queue (DLQ) for poison messages</text>
+    </g>
+  </g>
+
+  <!-- ==================== DIRECT VERTICAL EVENT CONNECTORS (ZERO HORIZONTAL COLLISION) ==================== -->
+  <!-- Order Service -> Kafka Broker: Drops straight down from Order DB (x=742) into Kafka Topic -->
+  <path d="M 742 543 L 742 568" fill="none" stroke="var(--diagram-border)" stroke-width="2"/>
+  <path d="M 742 543 L 742 568" fill="none" stroke="var(--diagram-purple)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-purple)"/>
+  <circle r="4" fill="var(--diagram-purple)" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.3s"/>
+    <animateMotion path="M 742 543 L 742 568" dur="2.4s" begin="0.3s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Payment Service -> Event Stream: Drops straight down from Payment DB (x=1017) into Consumers -->
+  <path d="M 1017 543 L 1017 568" fill="none" stroke="var(--diagram-border)" stroke-width="2"/>
+  <path d="M 1017 543 L 1017 568" fill="none" stroke="var(--diagram-amber)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-amber)"/>
+  <circle r="4" fill="var(--diagram-amber)" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.9s"/>
+    <animateMotion path="M 1017 543 L 1017 568" dur="2.4s" begin="0.9s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Internal Broker Fanout Stream: Kafka Topic -> Consumers (Inside the Right Box) -->
+  <path d="M 808 680 L 828 680" fill="none" stroke="var(--diagram-purple)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-purple)"/>
+  <circle r="3.5" fill="var(--diagram-purple)" opacity="0">
+    <set attributeName="opacity" to="1" begin="1.2s"/>
+    <animateMotion path="M 808 680 L 828 680" dur="2.4s" begin="1.2s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Telemetry Stream: Product Service (x=462) -> Observability Box (x=462 to x=250) -->
+  <path d="M 250 543 L 250 568" fill="none" stroke="var(--diagram-arrow-muted)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-muted)"/>
+  <circle r="3.5" fill="var(--diagram-arrow-muted)" opacity="0">
+    <set attributeName="opacity" to="1" begin="1.5s"/>
+    <animateMotion path="M 250 543 L 250 568" dur="2.4s" begin="1.5s" repeatCount="indefinite"/>
+  </circle>
+</svg>
