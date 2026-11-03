@@ -70,6 +70,9 @@ Recommended learning path
     Base Model <backend/django/model_base>` for shared fields and safe writes.
     For API schema generation and interactive documentation, see :doc:`OpenAPI 3
     with drf-spectacular <backend/django/rest_framework/drf_spectacular>`.
+    Before deployment, plan architecture with the :doc:`Backend Shipping Checklist
+    <backend/shipping_checklist>` and execute operational pre-launch gates with the
+    :doc:`Production Launch Checklist <backend/production_launch_checklist>`.
 11. **DevOps and Infrastructure**: Automate environments with :doc:`Linux
     administration <devops/linux/index>` and :doc:`interview notes <devops/linux/interview_questions>`, Proxmox VE virtualization, web servers, cloud platforms, containers,
     :doc:`AWS Elastic Load Balancing and EC2 Auto Scaling

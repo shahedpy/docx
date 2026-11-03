@@ -13,7 +13,10 @@ Backend Shipping Checklist
 
 Use this checklist before shipping a backend service. It follows the usual
 request path from frontend to response, then expands into security,
-scalability, and production readiness.
+scalability, and production readiness. For concrete, adversarial pre-launch
+verification checks—including database row-level security, client bundle secret
+scans, spend limits, live payment webhooks, and disaster recovery restore drills—see
+:doc:`Production Launch Checklist <production_launch_checklist>`.
 
 Request Path
 ------------
@@ -273,6 +276,7 @@ Final Checklist
 Related Guides
 --------------
 
+- :doc:`Production Launch Checklist <production_launch_checklist>`
 - :doc:`API <api>`
 - :doc:`REST API Design Patterns <rest_api_design_patterns>`
 - :doc:`Database <../system_analysis_and_design/database>`

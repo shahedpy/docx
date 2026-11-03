@@ -34,6 +34,9 @@ Choose a path
    * :doc:`Prepare a release <shipping_checklist>`
      Verify security, data,
      performance, observability, deployment, and rollback readiness.
+   * :doc:`Verify pre-launch gates <production_launch_checklist>`
+     Execute adversarial checks across database rules, secret leaks, spend limits,
+     payments, email deliverability, and backup restores.
 
 Backend learning path
 ---------------------
@@ -73,10 +76,13 @@ Browse backend guides
    fastapi/index
    third_party_api_examples
    shipping_checklist
+   production_launch_checklist
 
 Related Guides
 --------------
 
+- :doc:`Production Launch Checklist <production_launch_checklist>`
+- :doc:`Shipping Checklist <shipping_checklist>`
 - :doc:`System Design <../system_analysis_and_design/system_design>`
 - :doc:`SQL <../sql/index>`
 - :doc:`PostgreSQL <../postgres/index>`

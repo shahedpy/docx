@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title desc">
+  <title id="title">Database Backup Restoration Verification Drill</title>
+  <desc id="desc">Overcoming Schrödinger's Backup through automated restore drills. Backups are generated from production, transferred to isolated staging storage, restored into an ephemeral database instance, and validated for schema and row count integrity before confirming recovery readiness.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #f8fafc;
+        --diagram-surface: #ffffff;
+        --diagram-surface-subtle: #f1f5f9;
+        --diagram-text: #0f172a;
+        --diagram-muted: #526176;
+        --diagram-border: #cbd5e1;
+        --diagram-accent: #0f6cbd;
+        --diagram-accent-bg: #eff6ff;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ecfdf5;
+        --diagram-warning: #d97706;
+        --diagram-warning-bg: #fffbeb;
+        --diagram-line: #64748b;
+        --diagram-code-bg: #0f172a;
+        --diagram-code-text: #38bdf8;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0f172a;
+          --diagram-surface: #1e293b;
+          --diagram-surface-subtle: #172437;
+          --diagram-text: #f1f5f9;
+          --diagram-muted: #94a3b8;
+          --diagram-border: #334155;
+          --diagram-accent: #60a5fa;
+          --diagram-accent-bg: #1e3a5f;
+          --diagram-success: #34d399;
+          --diagram-success-bg: #13392f;
+          --diagram-warning: #fbbf24;
+          --diagram-warning-bg: #3d2f14;
+          --diagram-line: #94a3b8;
+          --diagram-code-bg: #030712;
+          --diagram-code-text: #7dd3fc;
+        }
+      }
+      [data-theme="dark"] {
+        --diagram-bg: #0f172a;
+        --diagram-surface: #1e293b;
+        --diagram-surface-subtle: #172437;
+        --diagram-text: #f1f5f9;
+        --diagram-muted: #94a3b8;
+        --diagram-border: #334155;
+        --diagram-accent: #60a5fa;
+        --diagram-accent-bg: #1e3a5f;
+        --diagram-success: #34d399;
+        --diagram-success-bg: #13392f;
+        --diagram-warning: #fbbf24;
+        --diagram-warning-bg: #3d2f14;
+        --diagram-line: #94a3b8;
+        --diagram-code-bg: #030712;
+        --diagram-code-text: #7dd3fc;
+      }
+      [data-theme="light"] {
+        --diagram-bg: #f8fafc;
+        --diagram-surface: #ffffff;
+        --diagram-surface-subtle: #f1f5f9;
+        --diagram-text: #0f172a;
+        --diagram-muted: #526176;
+        --diagram-border: #cbd5e1;
+        --diagram-accent: #0f6cbd;
+        --diagram-accent-bg: #eff6ff;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ecfdf5;
+        --diagram-warning: #d97706;
+        --diagram-warning-bg: #fffbeb;
+        --diagram-line: #64748b;
+        --diagram-code-bg: #0f172a;
+        --diagram-code-text: #38bdf8;
+      }
+      text { font-family: Inter, Arial, sans-serif; fill: var(--diagram-text); }
+      .muted { fill: var(--diagram-muted); }
+      .bold { font-weight: 700; }
+      .semi { font-weight: 600; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .flow-path { fill: none; stroke-width: 2.5; stroke-linecap: round; }
+      .flow-stream { stroke-dasharray: 6 10; animation: flow-dr 2s linear infinite; }
+      @keyframes flow-dr { to { stroke-dashoffset: -32; } }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream { animation: none !important; stroke-dasharray: none; }
+      }
+    </style>
+    <marker id="arrow-dr-accent" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 L13 6 L1 11 L4 6 Z" fill="var(--diagram-accent)"/>
+    </marker>
+    <marker id="arrow-dr-warning" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 L13 6 L1 11 L4 6 Z" fill="var(--diagram-warning)"/>
+    </marker>
+    <marker id="arrow-dr-success" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 L13 6 L1 11 L4 6 Z" fill="var(--diagram-success)"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="1" y="1" width="958" height="418" rx="16" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1.5"/>
+
+  <!-- Page Header -->
+  <text x="32" y="42" font-size="24" class="bold" data-safe-width="896" data-safe-height="30">Database Backup Restoration Verification Drill</text>
+  <text x="32" y="66" font-size="14.5" class="muted" data-safe-width="896" data-safe-height="20">Overcoming Schr&#246;dinger&#8217;s Backup: confirming recovery point and time objectives via automated restore</text>
+
+  <!-- Stage 1: Production Database -->
+  <g>
+    <rect x="32" y="94" width="200" height="254" rx="12" fill="var(--diagram-surface)"/>
+    <path d="M32 106 Q32 94 44 94 H220 Q232 94 232 106 V128 H32 Z" fill="var(--diagram-accent-bg)"/>
+    <text x="44" y="116" font-size="13" class="bold" style="fill:var(--diagram-accent);" data-safe-width="176" data-safe-height="16">1. Production DB</text>
+
+    <text x="46" y="152" font-size="12" class="bold" data-safe-width="170" data-safe-height="16">Live WAL Archiving</text>
+    <text x="46" y="170" font-size="11.5" class="muted" data-safe-width="170" data-safe-height="15">Continuous point-in-time</text>
+    <text x="46" y="186" font-size="11.5" class="muted" data-safe-width="170" data-safe-height="15">transaction logs</text>
+
+    <rect x="44" y="212" width="176" height="52" rx="6" fill="var(--diagram-surface-subtle)"/>
+    <text x="52" y="232" font-size="11.5" class="bold" data-safe-width="160" data-safe-height="15">Risk Vector</text>
+    <text x="52" y="250" font-size="10.5" class="mono muted" data-safe-width="160" data-safe-height="14">DELETE FROM users;</text>
+
+    <text x="46" y="294" font-size="11.5" class="muted" data-safe-width="170" data-safe-height="15">Incident: Bot or dev error</text>
+    <text x="46" y="310" font-size="11" class="muted" data-safe-width="170" data-safe-height="14">requires rapid recovery</text>
+
+    <rect x="32" y="94" width="200" height="254" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Connector 1 -> 2 -->
+  <path d="M232 221 H258" fill="none" stroke="var(--diagram-line)" stroke-width="2.5" opacity="0.3"/>
+  <path d="M232 221 H258" class="flow-path flow-stream" stroke="var(--diagram-accent)" stroke-width="2.5" marker-end="url(#arrow-dr-accent)"/>
+
+  <!-- Stage 2: Encrypted Storage Bucket -->
+  <g>
+    <rect x="260" y="94" width="200" height="254" rx="12" fill="var(--diagram-surface)"/>
+    <path d="M260 106 Q260 94 272 94 H448 Q460 94 460 106 V128 H260 Z" fill="var(--diagram-surface-subtle)"/>
+    <text x="272" y="116" font-size="13" class="bold" data-safe-width="176" data-safe-height="16">2. Backup Storage</text>
+
+    <text x="274" y="152" font-size="12" class="bold" data-safe-width="170" data-safe-height="16">Encrypted Bucket</text>
+    <text x="274" y="170" font-size="11.5" class="muted" data-safe-width="170" data-safe-height="15">AES-256 S3 or GCS</text>
+    <text x="274" y="186" font-size="11.5" class="muted" data-safe-width="170" data-safe-height="15">immutable object locks</text>
+
+    <rect x="272" y="212" width="176" height="52" rx="6" fill="var(--diagram-surface-subtle)"/>
+    <text x="280" y="232" font-size="11.5" class="bold" data-safe-width="160" data-safe-height="15">Validation Trap</text>
+    <text x="280" y="250" font-size="11" class="muted" data-safe-width="160" data-safe-height="14">File size &gt; 0 is not proof</text>
+
+    <text x="274" y="294" font-size="11.5" class="muted" data-safe-width="170" data-safe-height="15">Corrupt dump can pass</text>
+    <text x="274" y="310" font-size="11" class="muted" data-safe-width="170" data-safe-height="14">storage health metrics</text>
+
+    <rect x="260" y="94" width="200" height="254" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Connector 2 -> 3 -->
+  <path d="M460 221 H486" fill="none" stroke="var(--diagram-line)" stroke-width="2.5" opacity="0.3"/>
+  <path d="M460 221 H486" class="flow-path flow-stream" stroke="var(--diagram-warning)" stroke-width="2.5" marker-end="url(#arrow-dr-warning)"/>
+
+  <!-- Stage 3: Ephemeral Scratch Instance -->
+  <g>
+    <rect x="488" y="94" width="200" height="254" rx="12" fill="var(--diagram-surface)"/>
+    <path d="M488 106 Q488 94 500 94 H676 Q688 94 688 106 V128 H488 Z" fill="var(--diagram-warning-bg)"/>
+    <text x="500" y="116" font-size="13" class="bold" style="fill:var(--diagram-warning);" data-safe-width="176" data-safe-height="16">3. Restore Drill</text>
+
+    <text x="502" y="152" font-size="12" class="bold" data-safe-width="170" data-safe-height="16">Isolated Container</text>
+    <text x="502" y="170" font-size="11.5" class="muted" data-safe-width="170" data-safe-height="15">Automated spin-up</text>
+    <text x="502" y="186" font-size="11.5" class="muted" data-safe-width="170" data-safe-height="15">staging / scratch DB</text>
+
+    <rect x="500" y="212" width="176" height="52" rx="6" fill="var(--diagram-surface-subtle)"/>
+    <text x="508" y="232" font-size="11.5" class="bold" data-safe-width="160" data-safe-height="15">Execution Time</text>
+    <text x="508" y="250" font-size="11" class="muted" data-safe-width="160" data-safe-height="14">Measure RTO (minutes)</text>
+
+    <text x="502" y="294" font-size="11.5" class="muted" data-safe-width="170" data-safe-height="15">Replay transactions to</text>
+    <text x="502" y="310" font-size="11" class="muted" data-safe-width="170" data-safe-height="14">exact pre-incident point</text>
+
+    <rect x="488" y="94" width="200" height="254" rx="12" fill="none" stroke="var(--diagram-warning)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Connector 3 -> 4 -->
+  <path d="M688 221 H714" fill="none" stroke="var(--diagram-line)" stroke-width="2.5" opacity="0.3"/>
+  <path d="M688 221 H714" class="flow-path flow-stream" stroke="var(--diagram-success)" stroke-width="2.5" marker-end="url(#arrow-dr-success)"/>
+
+  <!-- Stage 4: Verified Recovery Certified -->
+  <g>
+    <rect x="716" y="94" width="212" height="254" rx="12" fill="var(--diagram-surface)"/>
+    <path d="M716 106 Q716 94 728 94 H916 Q928 94 928 106 V128 H716 Z" fill="var(--diagram-success-bg)"/>
+    <text x="728" y="116" font-size="13" class="bold" style="fill:var(--diagram-success);" data-safe-width="188" data-safe-height="16">4. Recovery Certified</text>
+
+    <text x="730" y="152" font-size="12" class="bold" data-safe-width="180" data-safe-height="16">Integrity Assertions</text>
+    <text x="730" y="170" font-size="11.5" class="muted" data-safe-width="180" data-safe-height="15">&#10003; Row counts match</text>
+    <text x="730" y="186" font-size="11.5" class="muted" data-safe-width="180" data-safe-height="15">&#10003; Constraints valid</text>
+
+    <rect x="728" y="212" width="188" height="52" rx="6" fill="var(--diagram-success-bg)"/>
+    <text x="736" y="232" font-size="11.5" class="bold" style="fill:var(--diagram-success);" data-safe-width="170" data-safe-height="15">Recovery Proven</text>
+    <text x="736" y="250" font-size="11" class="muted" data-safe-width="170" data-safe-height="14">No unverified assumptions</text>
+
+    <text x="730" y="294" font-size="11.5" class="muted" data-safe-width="180" data-safe-height="15">Run weekly drill in CI/CD</text>
+    <text x="730" y="310" font-size="11" class="muted" data-safe-width="180" data-safe-height="14">or staging pipeline</text>
+
+    <rect x="716" y="94" width="212" height="254" rx="12" fill="none" stroke="var(--diagram-success)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Bottom Principle Banner -->
+  <rect x="32" y="366" width="896" height="38" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+  <text x="480" y="390" text-anchor="middle" font-size="12" class="bold" data-safe-width="860" data-safe-height="16">Golden Rule: The condition of any backup is unknown until you have successfully restored it.</text>
+</svg>
+

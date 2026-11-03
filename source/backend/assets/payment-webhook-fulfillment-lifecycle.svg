@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title desc">
+  <title id="title">Live Payment and Webhook Verification Loop</title>
+  <desc id="desc">End-to-end verification of payment processing and asynchronous webhook fulfillment in live mode. A real test purchase initiates a payment event in Stripe Live, which dispatches a cryptographically signed webhook to the application server. The server verifies the signature, fulfills user access in the database, and processes an immediate refund.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #f8fafc;
+        --diagram-surface: #ffffff;
+        --diagram-surface-subtle: #f1f5f9;
+        --diagram-text: #0f172a;
+        --diagram-muted: #526176;
+        --diagram-border: #cbd5e1;
+        --diagram-accent: #0f6cbd;
+        --diagram-accent-bg: #eff6ff;
+        --diagram-stripe: #635bff;
+        --diagram-stripe-bg: #f4f3ff;
+        --diagram-stripe-border: #c4b5fd;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ecfdf5;
+        --diagram-warning: #d97706;
+        --diagram-warning-bg: #fffbeb;
+        --diagram-line: #64748b;
+        --diagram-code-bg: #0f172a;
+        --diagram-code-text: #38bdf8;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0f172a;
+          --diagram-surface: #1e293b;
+          --diagram-surface-subtle: #172437;
+          --diagram-text: #f1f5f9;
+          --diagram-muted: #94a3b8;
+          --diagram-border: #334155;
+          --diagram-accent: #60a5fa;
+          --diagram-accent-bg: #1e3a5f;
+          --diagram-stripe: #818cf8;
+          --diagram-stripe-bg: #1e1b4b;
+          --diagram-stripe-border: #4338ca;
+          --diagram-success: #34d399;
+          --diagram-success-bg: #13392f;
+          --diagram-warning: #fbbf24;
+          --diagram-warning-bg: #3d2f14;
+          --diagram-line: #94a3b8;
+          --diagram-code-bg: #030712;
+          --diagram-code-text: #7dd3fc;
+        }
+      }
+      [data-theme="dark"] {
+        --diagram-bg: #0f172a;
+        --diagram-surface: #1e293b;
+        --diagram-surface-subtle: #172437;
+        --diagram-text: #f1f5f9;
+        --diagram-muted: #94a3b8;
+        --diagram-border: #334155;
+        --diagram-accent: #60a5fa;
+        --diagram-accent-bg: #1e3a5f;
+        --diagram-stripe: #818cf8;
+        --diagram-stripe-bg: #1e1b4b;
+        --diagram-stripe-border: #4338ca;
+        --diagram-success: #34d399;
+        --diagram-success-bg: #13392f;
+        --diagram-warning: #fbbf24;
+        --diagram-warning-bg: #3d2f14;
+        --diagram-line: #94a3b8;
+        --diagram-code-bg: #030712;
+        --diagram-code-text: #7dd3fc;
+      }
+      [data-theme="light"] {
+        --diagram-bg: #f8fafc;
+        --diagram-surface: #ffffff;
+        --diagram-surface-subtle: #f1f5f9;
+        --diagram-text: #0f172a;
+        --diagram-muted: #526176;
+        --diagram-border: #cbd5e1;
+        --diagram-accent: #0f6cbd;
+        --diagram-accent-bg: #eff6ff;
+        --diagram-stripe: #635bff;
+        --diagram-stripe-bg: #f4f3ff;
+        --diagram-stripe-border: #c4b5fd;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ecfdf5;
+        --diagram-warning: #d97706;
+        --diagram-warning-bg: #fffbeb;
+        --diagram-line: #64748b;
+        --diagram-code-bg: #0f172a;
+        --diagram-code-text: #38bdf8;
+      }
+      text { font-family: Inter, Arial, sans-serif; fill: var(--diagram-text); }
+      .muted { fill: var(--diagram-muted); }
+      .bold { font-weight: 700; }
+      .semi { font-weight: 600; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .flow-path { fill: none; stroke-width: 2.5; stroke-linecap: round; }
+      .flow-stream { stroke-dasharray: 8 12; animation: flow-loop 2.4s linear infinite; }
+      @keyframes flow-loop { to { stroke-dashoffset: -40; } }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream { animation: none !important; stroke-dasharray: none; }
+      }
+    </style>
+    <marker id="arrow-stripe" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 L13 6 L1 11 L4 6 Z" fill="var(--diagram-stripe)"/>
+    </marker>
+    <marker id="arrow-success" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 L13 6 L1 11 L4 6 Z" fill="var(--diagram-success)"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 L13 6 L1 11 L4 6 Z" fill="var(--diagram-accent)"/>
+    </marker>
+    <marker id="arrow-warning" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 L13 6 L1 11 L4 6 Z" fill="var(--diagram-warning)"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="1" y="1" width="958" height="418" rx="16" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1.5"/>
+
+  <!-- Page Header -->
+  <text x="32" y="42" font-size="24" class="bold" data-safe-width="896" data-safe-height="30">Live Payment &amp; Webhook Verification Loop</text>
+  <text x="32" y="66" font-size="14.5" class="muted" data-safe-width="896" data-safe-height="20">End-to-end audit: test credentials vs live keys, webhook signature verification, and automated refund</text>
+
+  <!-- Node 1: Real Card Purchase (Top-Left) -->
+  <g>
+    <rect x="52" y="96" width="260" height="114" rx="12" fill="var(--diagram-surface)"/>
+    <path d="M52 108 Q52 96 64 96 H300 Q312 96 312 108 V128 H52 Z" fill="var(--diagram-accent-bg)"/>
+    <text x="66" y="118" font-size="13" class="bold" style="fill:var(--diagram-accent);" data-safe-width="230" data-safe-height="16">1. Real Card Purchase</text>
+    <text x="66" y="150" font-size="12" class="bold" data-safe-width="230" data-safe-height="16">Key: <tspan class="mono" style="fill:var(--diagram-accent);">sk_live_51Hx...</tspan></text>
+    <text x="66" y="172" font-size="11.5" class="muted" data-safe-width="230" data-safe-height="15">Initiate $1-$20 transaction</text>
+    <text x="66" y="192" font-size="11" class="muted" data-safe-width="230" data-safe-height="14">Confirms live publishable key</text>
+    <rect x="52" y="96" width="260" height="114" rx="12" fill="none" stroke="var(--diagram-accent)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Connector 1 -> 2: Top Horizontal -->
+  <path d="M312 153 H648" fill="none" stroke="var(--diagram-line)" stroke-width="2.5" opacity="0.3"/>
+  <path d="M312 153 H648" class="flow-path flow-stream" stroke="var(--diagram-stripe)" stroke-width="2.5" marker-end="url(#arrow-stripe)"/>
+  <rect x="424" y="138" width="112" height="30" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+  <text x="480" y="158" text-anchor="middle" font-size="11" class="semi" data-safe-width="100" data-safe-height="15">Live Charge</text>
+
+  <!-- Node 2: Stripe Gateway Event (Top-Right) -->
+  <g>
+    <rect x="648" y="96" width="260" height="114" rx="12" fill="var(--diagram-surface)"/>
+    <path d="M648 108 Q648 96 660 96 H896 Q908 96 908 108 V128 H648 Z" fill="var(--diagram-stripe-bg)"/>
+    <text x="662" y="118" font-size="13" class="bold" style="fill:var(--diagram-stripe);" data-safe-width="230" data-safe-height="16">2. Stripe Gateway Event</text>
+    <text x="662" y="150" font-size="12" class="bold" data-safe-width="230" data-safe-height="16">checkout.session.completed</text>
+    <text x="662" y="172" font-size="11.5" class="muted" data-safe-width="230" data-safe-height="15">Stripe-Signature header built</text>
+    <text x="662" y="192" font-size="11" class="muted" data-safe-width="230" data-safe-height="14">Asynchronous event dispatched</text>
+    <rect x="648" y="96" width="260" height="114" rx="12" fill="none" stroke="var(--diagram-stripe)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Connector 2 -> 3: Right Vertical -->
+  <path d="M778 210 V260" fill="none" stroke="var(--diagram-line)" stroke-width="2.5" opacity="0.3"/>
+  <path d="M778 210 V260" class="flow-path flow-stream" stroke="var(--diagram-success)" stroke-width="2.5" marker-end="url(#arrow-success)"/>
+
+  <!-- Node 3: Webhook Verification & Fulfillment (Bottom-Right) -->
+  <g>
+    <rect x="648" y="260" width="260" height="114" rx="12" fill="var(--diagram-surface)"/>
+    <path d="M648 272 Q648 260 660 260 H896 Q908 260 908 272 V292 H648 Z" fill="var(--diagram-success-bg)"/>
+    <text x="662" y="282" font-size="13" class="bold" style="fill:var(--diagram-success);" data-safe-width="230" data-safe-height="16">3. Webhook Fulfillment</text>
+    <text x="662" y="314" font-size="12" class="bold" data-safe-width="230" data-safe-height="16">Verify <tspan class="mono" style="fill:var(--diagram-success);">whsec_...</tspan> Secret</text>
+    <text x="662" y="336" font-size="11.5" class="muted" data-safe-width="230" data-safe-height="15">Idempotent database write</text>
+    <text x="662" y="356" font-size="11" class="muted" data-safe-width="230" data-safe-height="14">Account access unlocked</text>
+    <rect x="648" y="260" width="260" height="114" rx="12" fill="none" stroke="var(--diagram-success)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Connector 3 -> 4: Bottom Horizontal -->
+  <path d="M648 317 H312" fill="none" stroke="var(--diagram-line)" stroke-width="2.5" opacity="0.3"/>
+  <path d="M648 317 H312" class="flow-path flow-stream" stroke="var(--diagram-warning)" stroke-width="2.5" marker-end="url(#arrow-warning)"/>
+  <rect x="424" y="302" width="112" height="30" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+  <text x="480" y="322" text-anchor="middle" font-size="11" class="semi" data-safe-width="100" data-safe-height="15">Verify Access</text>
+
+  <!-- Node 4: Operator Refund Drill (Bottom-Left) -->
+  <g>
+    <rect x="52" y="260" width="260" height="114" rx="12" fill="var(--diagram-surface)"/>
+    <path d="M52 272 Q52 260 64 260 H300 Q312 260 312 272 V292 H52 Z" fill="var(--diagram-warning-bg)"/>
+    <text x="66" y="282" font-size="13" class="bold" style="fill:var(--diagram-warning);" data-safe-width="230" data-safe-height="16">4. Clean Refund Drill</text>
+    <text x="66" y="314" font-size="12" class="bold" data-safe-width="230" data-safe-height="16">Issue Immediate Refund</text>
+    <text x="66" y="336" font-size="11.5" class="muted" data-safe-width="230" data-safe-height="15">Zero net cost incurred</text>
+    <text x="66" y="356" font-size="11" class="muted" data-safe-width="230" data-safe-height="14">Confirms charge.refunded event</text>
+    <rect x="52" y="260" width="260" height="114" rx="12" fill="none" stroke="var(--diagram-warning)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Connector 4 -> 1: Left Vertical -->
+  <path d="M182 260 V210" fill="none" stroke="var(--diagram-line)" stroke-width="2.5" opacity="0.3"/>
+  <path d="M182 260 V210" class="flow-path flow-stream" stroke="var(--diagram-accent)" stroke-width="2.5" marker-end="url(#arrow-accent)"/>
+
+  <!-- Center Guidance Card -->
+  <g>
+    <rect x="344" y="200" width="272" height="72" rx="10" fill="var(--diagram-surface-subtle)"/>
+    <text x="480" y="225" text-anchor="middle" font-size="12" class="bold" style="fill:var(--diagram-accent);" data-safe-width="250" data-safe-height="16">Verification Requirement</text>
+    <text x="480" y="244" text-anchor="middle" font-size="11.5" class="muted" data-safe-width="250" data-safe-height="15">Never launch on test keys.</text>
+    <text x="480" y="260" text-anchor="middle" font-size="11" class="muted" data-safe-width="250" data-safe-height="14">whsec secret must match live endpoint</text>
+    <rect x="344" y="200" width="272" height="72" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Bottom Verification Footer -->
+  <text x="480" y="399" text-anchor="middle" font-size="12" class="bold" style="fill:var(--diagram-success);" data-safe-width="860" data-safe-height="16">Gate Cleared: Real card processed, webhook decrypted, database unlocked, and refund reconciled</text>
+</svg>
+
