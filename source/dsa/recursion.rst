@@ -232,6 +232,7 @@ an explicit stack data structure. Selecting between them involves evaluating tra
 .. list-table:: Architectural comparison
    :header-rows: 1
    :widths: 24 38 38
+   :class: wrapped-table
 
    * - Dimension
      - Recursive Approach
@@ -289,7 +290,8 @@ Troubleshooting Common Mistakes
 
 .. list-table:: Recursive anti-patterns and solutions
    :header-rows: 1
-   :widths: 30 35 35
+   :widths: 20 40 40
+   :class: wrapped-table
 
    * - Issue
      - Symptom

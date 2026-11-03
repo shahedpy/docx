@@ -3,9 +3,120 @@ GitHub
 ======
 
 GitHub hosts Git repositories and supports development collaboration through
-pull requests, issue linking, and the GitHub CLI (``gh``). This page covers
-collaboration workflows on GitHub alongside command-line management for
-authentication, repository inspection, pull requests, and Codespaces.
+SSH authentication, pull requests, issue linking, and the GitHub CLI (``gh``).
+This page covers SSH key verification, collaboration workflows on GitHub,
+and command-line management for authentication, repository inspection, pull
+requests, and Codespaces.
+
+.. _github-ssh-authentication:
+
+SSH Key Authentication
+----------------------
+
+GitHub supports public-key cryptography via OpenSSH for authenticating Git
+operations such as ``git clone``, ``git push``, and ``git fetch`` without
+transmitting passwords or personal access tokens in plain text.
+
+Test the SSH Connection
+~~~~~~~~~~~~~~~~~~~~~~~
+
+Verify that your local SSH key is properly registered and accepted by GitHub:
+
+.. code-block:: bash
+
+   ssh -T git@github.com
+
+Command breakdown:
+
+- ``ssh``: Invokes the OpenSSH client.
+- ``-T``: Disables pseudo-terminal (PTY) allocation. GitHub does not grant
+  interactive shell access; passing ``-T`` ensures SSH tests authentication
+  cleanly without attempting to allocate an interactive terminal session.
+- ``git@github.com``: Connects to the host ``github.com`` using the username
+  ``git``. GitHub identifies your personal account or repository from the
+  cryptographic public key presented during the handshake, not from the SSH
+  login username.
+
+Expected output upon successful authentication:
+
+.. code-block:: text
+
+   Hi USERNAME! You've successfully authenticated, but GitHub does not provide shell access.
+
+.. note::
+
+   GitHub greets you with your actual GitHub username, confirming that your public
+   key is correctly mapped to your account. The OpenSSH client exits with return
+   code ``1`` after printing this message because GitHub closes the connection
+   without starting an interactive shell. This is normal and indicates that
+   authentication succeeded.
+
+If you are using a repository-specific or organization deploy key rather than an
+individual account key, GitHub outputs the repository path instead:
+
+.. code-block:: text
+
+   Hi OWNER/REPOSITORY! You've successfully authenticated, but GitHub does not provide shell access.
+
+Specify a Custom Identity Key
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+When your system stores multiple SSH keys (such as work and personal keys), specify
+the private key directly with the ``-i`` flag:
+
+.. code-block:: bash
+
+   ssh -T -i ~/.ssh/id_ed25519 git@github.com
+
+Verbose Debugging
+~~~~~~~~~~~~~~~~~
+
+If authentication fails with ``git@github.com: Permission denied (publickey)``,
+run the test command with verbose logging to inspect the offered keys and
+handshake trace:
+
+.. code-block:: bash
+
+   ssh -Tv git@github.com
+
+Common root causes revealed in the debug output:
+
+* **Unloaded private key**: The SSH agent is not running or the key has not been
+  added. Check loaded identities with ``ssh-add -l``, or add your key with
+  ``ssh-add ~/.ssh/id_ed25519``.
+* **Unregistered public key**: The public key content (from ``~/.ssh/id_ed25519.pub``)
+  has not been added to your GitHub account under **Settings → SSH and GPG keys**.
+* **Overly permissive file permissions**: OpenSSH rejects keys with loose
+  permissions. Ensure strict POSIX permissions:
+
+  .. code-block:: bash
+
+     chmod 700 ~/.ssh
+     chmod 600 ~/.ssh/id_*
+     chmod 644 ~/.ssh/*.pub
+     chmod 600 ~/.ssh/config
+
+SSH over HTTPS Port 443
+~~~~~~~~~~~~~~~~~~~~~~~
+
+When working behind strict corporate firewalls, proxies, or restricted Wi-Fi
+networks that block outgoing traffic on TCP port ``22``, test the SSH
+connection over the HTTPS port (``443``) using GitHub's alternative hostname:
+
+.. code-block:: bash
+
+   ssh -T -p 443 git@ssh.github.com
+
+To route all future GitHub SSH operations through port 443 automatically, add
+this configuration to ``~/.ssh/config``:
+
+.. code-block:: text
+
+   Host github.com
+       HostName ssh.github.com
+       User git
+       Port 443
+       IdentityFile ~/.ssh/id_ed25519
 
 .. _github-pull-requests:
 
@@ -218,3 +329,17 @@ Verify the remaining Codespaces:
 .. code-block:: bash
 
    gh codespace list
+
+Related Topics
+--------------
+
+- :doc:`Git Command Reference <index>`
+- :doc:`Secure Shell (SSH) and Network Device Management <../networking/ssh>`
+
+References
+----------
+
+- `Testing your SSH connection to GitHub <https://docs.github.com/en/authentication/connecting-to-github-with-ssh/testing-your-ssh-connection>`__
+- `Using SSH over the HTTPS port <https://docs.github.com/en/authentication/troubleshooting-ssh/using-ssh-over-the-https-port>`__
+- `GitHub CLI Manual <https://cli.github.com/manual/>`__
+- `About Pull Requests <https://docs.github.com/en/pull-requests/get-started/about-pull-requests>`__

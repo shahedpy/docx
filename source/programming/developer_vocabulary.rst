@@ -2,12 +2,12 @@ Developer Vocabulary and Core Concepts
 =======================================
 
 .. figure:: assets/developer-vocabulary-core-concepts.svg
-   :alt: 20 developer vocabulary terms categorized across web architecture, application systems, version control, and operations and security.
+   :alt: Developer vocabulary domains and system lifecycle diagram showing Web and API Architecture, Application Layers and Systems, Version Control and Build, and Runtime Operations and Security.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Core developer vocabulary organized across the software engineering lifecycle.
+   Architectural domains and system lifecycle connecting developer vocabulary across the software engineering process.
 
 .. _developer-vocabulary:
 
@@ -33,11 +33,103 @@ This guide provides precise, production-grade definitions, concrete technical
 examples, and cross-references to the canonical implementation guides in this
 documentation.
 
+.. list-table:: Foundational Developer Vocabulary Quick-Reference
+   :header-rows: 1
+   :widths: 18 24 34 24
+   :class: wrapped-table
+
+   * - Term
+     - Domain
+     - Core Concept & Architectural Role
+     - Syntax / Tool Example
+   * - :ref:`API <vocab-term-api>`
+     - Web & API Architecture
+     - Formal communication contract decoupling consumers from service implementation details.
+     - REST, GraphQL, gRPC, SDKs
+   * - :ref:`Endpoint <vocab-term-endpoint>`
+     - Web & API Architecture
+     - Specific network URI and HTTP method combination exposing an accessible resource.
+     - ``POST /api/v1/orders``
+   * - :ref:`Payload <vocab-term-payload>`
+     - Web & API Architecture
+     - Actual structured data transmitted in the request or response body, separate from headers.
+     - ``{"user_id": 42, "role": "admin"}``
+   * - :ref:`Middleware <vocab-term-middleware>`
+     - Web & API Architecture
+     - Pipeline functions intercepting and transforming requests between ingress and handlers.
+     - Auth, CORS, Rate Limiters
+   * - :ref:`Cache <vocab-term-cache>`
+     - Web & API Architecture
+     - High-speed, in-memory data store reducing primary database load and round-trip latency.
+     - Redis, Memcached, CDNs
+   * - :ref:`Frontend <vocab-term-frontend>`
+     - Application Layers & Systems
+     - Client presentation and UI reactivity executing directly in the user browser or mobile app.
+     - React, Vue, HTML5, TypeScript
+   * - :ref:`Backend <vocab-term-backend>`
+     - Application Layers & Systems
+     - Server logic enforcing business rules, data persistence, transactions, and background tasks.
+     - FastAPI, Django, Go, Node.js
+   * - :ref:`Database <vocab-term-database>`
+     - Application Layers & Systems
+     - Dedicated storage engine providing persistent, indexed, transactional record management.
+     - PostgreSQL, MySQL, Redis, MongoDB
+   * - :ref:`Server <vocab-term-server>`
+     - Application Layers & Systems
+     - Physical machine, VM, or long-running software daemon listening on network interfaces.
+     - Nginx, Caddy, Gunicorn, Linux VM
+   * - :ref:`Cloud <vocab-term-cloud>`
+     - Application Layers & Systems
+     - On-demand, utility-billed delivery of remote compute, storage, networking, and services.
+     - AWS, GCP, Azure, Hetzner
+   * - :ref:`Branch <vocab-term-branch>`
+     - Version Control & Build
+     - Lightweight, movable pointer to a revision commit enabling isolated development.
+     - ``git checkout -b feature/auth``
+   * - :ref:`Merge <vocab-term-merge>`
+     - Version Control & Build
+     - Reconciling and integrating commit history from a divergent branch into a target trunk.
+     - ``git merge feature/auth``
+   * - :ref:`Bug <vocab-term-bug>`
+     - Version Control & Build
+     - Unintentional defect or logic flaw yielding unexpected crashes, faults, or erroneous output.
+     - Fixed via tests, linters & debugger
+   * - :ref:`Dependency <vocab-term-dependency>`
+     - Version Control & Build
+     - External third-party package or library required for the software to compile or execute.
+     - ``package.json``, ``pyproject.toml``
+   * - :ref:`Build <vocab-term-build>`
+     - Version Control & Build
+     - Automated transformation of raw source code into deployable, optimized runtime artifacts.
+     - Docker image, compiled binary, bundle
+   * - :ref:`Runtime <vocab-term-runtime>`
+     - Runtime, Operations & Security
+     - Underlying engine managing execution, memory allocation, and system resources while running.
+     - V8 engine, CPython, JVM, Go runtime
+   * - :ref:`Environment <vocab-term-environment>`
+     - Runtime, Operations & Security
+     - Isolated configuration tier (Dev, Staging, Prod) defining secrets, URLs, and data scopes.
+     - ``ENV=production``, ``DATABASE_URL``
+   * - :ref:`Deployment <vocab-term-deployment>`
+     - Runtime, Operations & Security
+     - Transferring and activating verified software builds across host server or cloud instances.
+     - Rolling release, Blue-Green, Canary
+   * - :ref:`Authentication (AuthN) <vocab-term-authentication>`
+     - Runtime, Operations & Security
+     - Cryptographic verification proving the declared identity of a user, service, or machine.
+     - OAuth 2.0, Passwords/Argon2, MFA
+   * - :ref:`Authorization (AuthZ) <vocab-term-authorization>`
+     - Runtime, Operations & Security
+     - Access-control validation determining what permissions an authenticated identity holds.
+     - RBAC, OAuth Scopes, ABAC policies
+
 Web and API Architecture
 ------------------------
 
 Modern distributed systems communicate across computer networks using structured
 contracts, standardized protocols, and layered processing pipelines.
+
+.. _vocab-term-api:
 
 API (Application Programming Interface)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -57,6 +149,8 @@ or execution logic.
 For end-to-end API design and structuring, see :doc:`Backend Development
 <../backend/index>`.
 
+.. _vocab-term-endpoint:
+
 Endpoint
 ~~~~~~~~
 
@@ -74,6 +168,8 @@ Common endpoint patterns include:
 
 For network routing and server packet traversal, see :doc:`Networking
 Fundamentals <../networking/index>`.
+
+.. _vocab-term-payload:
 
 Payload
 ~~~~~~~
@@ -97,6 +193,8 @@ or protocol metadata.
      "currency": "USD"
    }
 
+.. _vocab-term-middleware:
+
 Middleware
 ~~~~~~~~~~
 
@@ -111,6 +209,8 @@ response in a backend application.
 - **Example**: A rate-limiting middleware that inspects client IP addresses, checks
   a memory store, and rejects requests exceeding 100 queries per minute with HTTP
   ``429 Too Many Requests``.
+
+.. _vocab-term-cache:
 
 Cache
 ~~~~~
@@ -136,6 +236,8 @@ Enterprise software systems partition tasks across distinct architectural
 layers, separating user interactions, computational logic, persistent storage,
 and host hardware.
 
+.. _vocab-term-frontend:
+
 Frontend
 ~~~~~~~~
 
@@ -152,6 +254,8 @@ mobile app, or desktop client.
 For frontend architecture and responsive styling, see :doc:`Frontend Development
 <../frontend/index>`.
 
+.. _vocab-term-backend:
+
 Backend
 ~~~~~~~
 
@@ -166,6 +270,8 @@ orchestrating workflows, and calculating business operations.
 
 For backend architecture and framework guides, see :doc:`Backend Development
 <../backend/index>`.
+
+.. _vocab-term-database:
 
 Database
 ~~~~~~~~
@@ -183,6 +289,8 @@ indexed, queried, and managed by a dedicated Database Management System (DBMS).
 For relational schema design, indexing, and transactional SQL, see :doc:`SQL
 <../sql/index>` and :doc:`PostgreSQL Operations <../postgres/index>`.
 
+.. _vocab-term-server:
+
 Server
 ~~~~~~
 
@@ -198,6 +306,8 @@ from clients.
 
 For web server configuration and reverse proxy setups, see :doc:`DevOps and
 Infrastructure <../devops/index>`.
+
+.. _vocab-term-cloud:
 
 Cloud
 ~~~~~
@@ -222,6 +332,8 @@ Software engineering is a collaborative, iterative practice. Version control
 systems maintain lineage and history, while automated build processes package
 code safely for production.
 
+.. _vocab-term-branch:
+
 Branch
 ~~~~~~
 
@@ -233,6 +345,8 @@ the repository's directed acyclic graph (DAG) of revisions.
   (``main`` or ``master``).
 - **Common Workflow**: Feature branching (``feature/user-auth``), bugfix
   branching (``fix/payment-rounding``), or release staging branches.
+
+.. _vocab-term-merge:
 
 Merge
 ~~~~~
@@ -249,6 +363,8 @@ from one branch into another.
 
 For Git branch management and merge resolution, see :doc:`Git <../git/index>`.
 
+.. _vocab-term-bug:
+
 Bug
 ~~~
 
@@ -263,6 +379,8 @@ unexpected behavior, or system crashes.
 For code defect indicators and clean code practices, see
 :doc:`Code Quality Warning Signs <code_quality_warning_signs>`.
 
+.. _vocab-term-dependency:
+
 Dependency
 ~~~~~~~~~~
 
@@ -276,6 +394,8 @@ to execute functionality.
   (e.g., ``requirements.txt``, ``package.json``, ``go.mod``).
 - **Risk Management**: Dependencies must be scanned continuously for security
   vulnerabilities and breaking semantic version upgrades.
+
+.. _vocab-term-build:
 
 Build
 ~~~~~
@@ -297,6 +417,8 @@ Runtime, Operations, and Security
 Once built, software must execute within an operating context that isolates
 variables, exposes network listeners, and protects against unauthorized access.
 
+.. _vocab-term-runtime:
+
 Runtime
 ~~~~~~~
 
@@ -313,6 +435,8 @@ Standard runtimes include:
 - The V8 JavaScript engine powering Node.js and Google Chrome.
 - The Java Virtual Machine (JVM) executing ``.class`` bytecode.
 - The Go runtime managing goroutine scheduling and channel communication.
+
+.. _vocab-term-environment:
 
 Environment
 ~~~~~~~~~~~
@@ -338,6 +462,8 @@ at different lifecycle stages.
      - Live customer-facing system.
      - High availability, encrypted secrets, strict access control, active monitoring.
 
+.. _vocab-term-deployment:
+
 Deployment
 ~~~~~~~~~~
 
@@ -358,6 +484,8 @@ Common deployment strategies include:
 For production release strategies and pipelines, see :doc:`DevOps and
 Infrastructure <../devops/index>`.
 
+.. _vocab-term-authentication:
+
 Authentication (AuthN)
 ~~~~~~~~~~~~~~~~~~~~~~
 
@@ -368,6 +496,8 @@ process of proving **who** a user, service, or machine claims to be.
   Authentication (MFA), OAuth 2.0 / OpenID Connect (OIDC), SSH keypairs, and
   Client TLS Certificates (mTLS).
 - **Core Question**: *"Are you truly the identity associated with this account?"*
+
+.. _vocab-term-authorization:
 
 Authorization (AuthZ)
 ~~~~~~~~~~~~~~~~~~~~~

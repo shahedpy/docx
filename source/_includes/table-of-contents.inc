@@ -15,7 +15,7 @@ Recommended learning path
    and programming language domains).
 2. **Version Control and Collaboration**: Track repository snapshots, manage
    branches, and resolve merges with :doc:`Git <git/index>`, then collaborate
-   through pull requests, issue linking, GitHub CLI workflows, and Codespaces with :doc:`GitHub
+   through SSH authentication, pull requests, issue linking, GitHub CLI workflows, and Codespaces with :doc:`GitHub
    <git/github>`.
 3. **Data Structures and Algorithms**: Master memory representations, algorithmic
    complexity (Big O), recursion, sorting, searching, graph traversal, and reusable

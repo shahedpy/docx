@@ -36,9 +36,10 @@ Data Structures in Everyday Software Matrix
 The seven foundational pairings between everyday software features and their
 underlying data structures:
 
-.. list-table::
-   :widths: 22 18 20 18 22
+.. list-table:: Foundational Feature-to-Structure Mappings
+   :widths: 18 18 26 16 22
    :header-rows: 1
+   :class: wrapped-table
 
    * - Everyday Feature
      - Hidden Structure
@@ -590,9 +591,10 @@ Decision Framework: Choosing the Right Data Structure
 When designing a new service or feature, choose the underlying data structure
 by matching the primary access pattern and latency constraint:
 
-.. list-table::
-   :widths: 25 25 25 25
+.. list-table:: Decision Framework by Primary Access Pattern and Constraint
+   :widths: 22 16 26 36
    :header-rows: 1
+   :class: wrapped-table
 
    * - Primary Requirement
      - Chosen Data Structure

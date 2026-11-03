@@ -337,6 +337,19 @@ the client will ignore keys and abort connections:
    chmod 644 ~/.ssh/*.pub
    chmod 600 ~/.ssh/config
 
+.. tip::
+
+   To verify SSH public-key authentication against services that do not provide
+   interactive shell access (such as GitHub), use the ``-T`` flag to disable
+   pseudo-terminal allocation:
+
+   .. code-block:: bash
+
+      ssh -T git@github.com
+
+   For connection verification details, verbose debugging, and port 443 fallback,
+   see :ref:`github-ssh-authentication`.
+
 Configuring SSH on Cisco Network Devices
 ----------------------------------------
 

@@ -141,6 +141,20 @@ Optional: configure SSH for GitHub key selection:
        User git
        IdentityFile ~/.ssh/id_ed25519_[project_name]
 
+Verify the SSH connection to GitHub:
+
+.. code-block:: bash
+
+    ssh -T git@github.com
+
+When using a custom host alias defined in ``~/.ssh/config``:
+
+.. code-block:: bash
+
+    ssh -T git@github-[project_name]
+
+See :ref:`github-ssh-authentication` for expected output and troubleshooting guidance.
+
 Install Dependencies
 --------------------
 

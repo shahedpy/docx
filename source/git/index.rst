@@ -63,7 +63,7 @@ history back. Git can also be used with another host or without a remote.
 
    Git is version control; GitHub is a hosting and collaboration platform.
 
-For remote collaboration workflows, pull requests, issue linking, GitHub CLI commands, and Codespaces, see
+For remote collaboration workflows, SSH authentication, pull requests, issue linking, GitHub CLI commands, and Codespaces, see
 :doc:`GitHub <github>`.
 
 Installation
@@ -388,6 +388,12 @@ Remotes and Collaboration
    git fetch origin
    git push --set-upstream origin feature/search
    git pull --rebase origin main
+
+.. tip::
+
+   When working with SSH remotes (such as ``git@github.com:owner/repo.git``),
+   verify your public key authentication before pushing or fetching: see
+   :ref:`github-ssh-authentication`.
 
 ``fetch`` downloads remote commits without modifying the current branch.
 ``pull`` fetches and then integrates; whether it merges or rebases depends on

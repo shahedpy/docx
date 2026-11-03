@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 950" width="1200" height="950" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
-  <title id="title">20 Essential Developer Vocabulary Terms</title>
-  <desc id="desc">Visual reference guide to 20 foundational developer vocabulary terms organized into four core engineering domains: Web and APIs, Systems and Architecture, Version Control and Build, and Operations and Security.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Developer Vocabulary Domains and System Lifecycle</title>
+  <desc id="desc">Architectural map organizing foundational software engineering vocabulary into four core domains: Web and API Architecture, Application Layers and Systems, Version Control and Build, and Runtime Operations and Security.</desc>
   <defs>
     <style>
       :root {
@@ -31,12 +31,12 @@
         --c-git-bg: rgba(245, 158, 11, 0.12);
         --c-git-border: rgba(245, 158, 11, 0.35);
 
-        /* Group 4: Ops and Security (Violet/Rose) */
+        /* Group 4: Ops and Security (Violet) */
         --c-ops: #8B5CF6;
         --c-ops-bg: rgba(139, 92, 246, 0.12);
         --c-ops-border: rgba(139, 92, 246, 0.35);
 
-        --diagram-shadow: rgba(0, 0, 0, 0.4);
+        --diagram-shadow: rgba(0, 0, 0, 0.35);
       }
       @media (prefers-color-scheme: light) {
         :root {
@@ -50,29 +50,28 @@
           --diagram-border: #CBD5E1;
           --diagram-border-subtle: #E2E8F0;
           --diagram-accent: #0284C7;
-          --diagram-accent-bg: rgba(2, 132, 199, 0.1);
+          --diagram-accent-bg: rgba(2, 132, 199, 0.08);
 
           --c-api: #0891B2;
-          --c-api-bg: #CFFAFE;
-          --c-api-border: #A5F3FC;
+          --c-api-bg: rgba(8, 145, 178, 0.08);
+          --c-api-border: rgba(8, 145, 178, 0.3);
 
           --c-sys: #059669;
-          --c-sys-bg: #D1FAE5;
-          --c-sys-border: #A7F3D0;
+          --c-sys-bg: rgba(5, 150, 105, 0.08);
+          --c-sys-border: rgba(5, 150, 105, 0.3);
 
           --c-git: #D97706;
-          --c-git-bg: #FEF3C7;
-          --c-git-border: #FDE68A;
+          --c-git-bg: rgba(217, 119, 6, 0.08);
+          --c-git-border: rgba(217, 119, 6, 0.3);
 
           --c-ops: #7C3AED;
-          --c-ops-bg: #EDE9FE;
-          --c-ops-border: #DDD6FE;
+          --c-ops-bg: rgba(124, 58, 237, 0.08);
+          --c-ops-border: rgba(124, 58, 237, 0.3);
 
           --diagram-shadow: rgba(15, 23, 42, 0.06);
         }
       }
-      :root[data-theme="dark"] svg,
-      [data-theme="dark"] svg {
+      :root[data-theme="dark"] svg {
         --diagram-bg: #0F172A;
         --diagram-surface: #1E293B;
         --diagram-surface-card: #152238;
@@ -101,10 +100,9 @@
         --c-ops-bg: rgba(139, 92, 246, 0.12);
         --c-ops-border: rgba(139, 92, 246, 0.35);
 
-        --diagram-shadow: rgba(0, 0, 0, 0.4);
+        --diagram-shadow: rgba(0, 0, 0, 0.35);
       }
-      :root[data-theme="light"] svg,
-      [data-theme="light"] svg {
+      :root[data-theme="light"] svg {
         --diagram-bg: #F8FAFC;
         --diagram-surface: #FFFFFF;
         --diagram-surface-card: #F1F5F9;
@@ -115,469 +113,242 @@
         --diagram-border: #CBD5E1;
         --diagram-border-subtle: #E2E8F0;
         --diagram-accent: #0284C7;
-        --diagram-accent-bg: rgba(2, 132, 199, 0.1);
+        --diagram-accent-bg: rgba(2, 132, 199, 0.08);
 
         --c-api: #0891B2;
-        --c-api-bg: #CFFAFE;
-        --c-api-border: #A5F3FC;
+        --c-api-bg: rgba(8, 145, 178, 0.08);
+        --c-api-border: rgba(8, 145, 178, 0.3);
 
         --c-sys: #059669;
-        --c-sys-bg: #D1FAE5;
-        --c-sys-border: #A7F3D0;
+        --c-sys-bg: rgba(5, 150, 105, 0.08);
+        --c-sys-border: rgba(5, 150, 105, 0.3);
 
         --c-git: #D97706;
-        --c-git-bg: #FEF3C7;
-        --c-git-border: #FDE68A;
+        --c-git-bg: rgba(217, 119, 6, 0.08);
+        --c-git-border: rgba(217, 119, 6, 0.3);
 
         --c-ops: #7C3AED;
-        --c-ops-bg: #EDE9FE;
-        --c-ops-border: #DDD6FE;
+        --c-ops-bg: rgba(124, 58, 237, 0.08);
+        --c-ops-border: rgba(124, 58, 237, 0.3);
 
         --diagram-shadow: rgba(15, 23, 42, 0.06);
       }
     </style>
+
     <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
-      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="var(--diagram-shadow)"/>
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow)"/>
     </filter>
   </defs>
 
-  <!-- Background Canvas -->
-  <rect width="1200" height="950" rx="16" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
+  <!-- Canvas Background -->
+  <rect width="1200" height="540" rx="16" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
 
   <!-- ============================================== -->
-  <!-- HEADER GROUP                                   -->
+  <!-- HEADER BANNER                                  -->
   <!-- ============================================== -->
-  <g id="header-group">
-    <rect x="40" y="24" width="1120" height="78" rx="12" fill="var(--diagram-surface)" filter="url(#shadow)"/>
-    <text x="64" y="49" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent)" letter-spacing="1.5">SOFTWARE ENGINEERING / TECHNICAL VOCABULARY</text>
-    <text x="64" y="74" font-family="Inter,system-ui,sans-serif" font-size="21" font-weight="800" fill="var(--diagram-title)">20 Developer Terms Every Engineer Should Know</text>
-    <text x="64" y="91" font-family="Inter,system-ui,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text-muted)">Essential vocabulary heard in daily standups, pull requests, RFCs, and production debugging.</text>
+  <g id="header-group" transform="translate(40, 20)">
+    <rect width="1120" height="76" rx="12" fill="var(--diagram-surface)" filter="url(#shadow)"/>
+    <text x="24" y="27" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent)" letter-spacing="1.5">SOFTWARE ENGINEERING / ARCHITECTURAL DOMAINS</text>
+    <text x="24" y="52" font-family="Inter,system-ui,sans-serif" font-size="19" font-weight="800" fill="var(--diagram-title)">Developer Vocabulary Domains &amp; System Lifecycle</text>
+    <text x="24" y="68" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">Core architectural boundaries connecting code creation, application layers, network contracts, and secure runtime operations.</text>
 
-    <g transform="translate(940, 39)">
-      <rect x="0" y="0" width="196" height="46" rx="8" fill="var(--diagram-accent-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
-      <text x="98" y="21" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">4 CORE DOMAINS</text>
-      <text x="98" y="37" font-family="Inter,system-ui,sans-serif" font-size="9.5" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">20 Foundational Concepts</text>
+    <!-- Header Badge -->
+    <g transform="translate(908, 16)">
+      <rect width="188" height="44" rx="8" fill="var(--diagram-accent-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="94" y="20" font-family="Inter,system-ui,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">4 CORE DOMAINS</text>
+      <text x="94" y="34" font-family="Inter,system-ui,sans-serif" font-size="9" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">System Lifecycle Architecture</text>
     </g>
-    <rect x="40" y="24" width="1120" height="78" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    <!-- Border in front -->
+    <rect width="1120" height="76" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
   </g>
 
   <!-- ============================================== -->
-  <!-- ROW 1: WEB & API ARCHITECTURE (Cyan)           -->
+  <!-- 4 DOMAIN PILLAR CARDS                          -->
   <!-- ============================================== -->
-  <g id="domain-web-api" transform="translate(40, 114)">
-    <!-- Term 01: API -->
-    <g transform="translate(0, 0)">
-      <rect width="212" height="154" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)"/>
-      <path d="M 0 10 A 10 10 0 0 1 10 0 H 202 A 10 10 0 0 1 212 10 V 38 H 0 Z" fill="var(--c-api-bg)"/>
-      <line x1="0" y1="38" x2="212" y2="38" stroke="var(--c-api-border)" stroke-width="1.5"/>
-      <rect x="10" y="9" width="22" height="18" rx="3" fill="var(--c-api)" opacity="0.2"/>
-      <text x="21" y="22" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="800" fill="var(--c-api)" text-anchor="middle">01</text>
-      <text x="38" y="23" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="800" fill="var(--c-api)">API</text>
-      <text x="14" y="60" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Application Interface</text>
-      <text x="14" y="79" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">Defined rules &amp; contracts</text>
-      <text x="14" y="95" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">allowing different software</text>
-      <text x="14" y="111" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">systems to talk to each other.</text>
-      <rect x="12" y="125" width="188" height="20" rx="4" fill="var(--diagram-surface-card)"/>
-      <text x="16" y="139" font-family="monospace" font-size="9" fill="var(--diagram-accent)">Ex: REST, GraphQL, SDKs</text>
-      <rect width="212" height="154" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
-    </g>
 
-    <!-- Term 02: ENDPOINT -->
-    <g transform="translate(227, 0)">
-      <rect width="212" height="154" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)"/>
-      <path d="M 0 10 A 10 10 0 0 1 10 0 H 202 A 10 10 0 0 1 212 10 V 38 H 0 Z" fill="var(--c-api-bg)"/>
-      <line x1="0" y1="38" x2="212" y2="38" stroke="var(--c-api-border)" stroke-width="1.5"/>
-      <rect x="10" y="9" width="22" height="18" rx="3" fill="var(--c-api)" opacity="0.2"/>
-      <text x="21" y="22" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="800" fill="var(--c-api)" text-anchor="middle">02</text>
-      <text x="38" y="23" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="800" fill="var(--c-api)">ENDPOINT</text>
-      <text x="14" y="60" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">API Access URL</text>
-      <text x="14" y="79" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">A specific URL path and</text>
-      <text x="14" y="95" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">HTTP method where a</text>
-      <text x="14" y="111" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">service accepts requests.</text>
-      <rect x="12" y="125" width="188" height="20" rx="4" fill="var(--diagram-surface-card)"/>
-      <text x="16" y="139" font-family="monospace" font-size="9" fill="var(--diagram-accent)">POST /api/v1/orders</text>
-      <rect width="212" height="154" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
-    </g>
+  <!-- CARD 1: WEB & API ARCHITECTURE -->
+  <g id="card-web-api" transform="translate(40, 112)">
+    <rect width="268" height="330" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)"/>
+    <!-- Header with Square Bottom Corners -->
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 258 A 10 10 0 0 1 268 10 V 44 H 0 Z" fill="var(--c-api-bg)"/>
+    <line x1="0" y1="44" x2="268" y2="44" stroke="var(--c-api-border)" stroke-width="1.5"/>
+    <rect x="12" y="12" width="24" height="20" rx="4" fill="var(--c-api)" opacity="0.2"/>
+    <text x="24" y="26" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="800" fill="var(--c-api)" text-anchor="middle">01</text>
+    <text x="44" y="27" font-family="Inter,system-ui,sans-serif" font-size="11.5" font-weight="800" fill="var(--c-api)">WEB &amp; API ARCHITECTURE</text>
 
-    <!-- Term 03: PAYLOAD -->
-    <g transform="translate(454, 0)">
-      <rect width="212" height="154" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)"/>
-      <path d="M 0 10 A 10 10 0 0 1 10 0 H 202 A 10 10 0 0 1 212 10 V 38 H 0 Z" fill="var(--c-api-bg)"/>
-      <line x1="0" y1="38" x2="212" y2="38" stroke="var(--c-api-border)" stroke-width="1.5"/>
-      <rect x="10" y="9" width="22" height="18" rx="3" fill="var(--c-api)" opacity="0.2"/>
-      <text x="21" y="22" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="800" fill="var(--c-api)" text-anchor="middle">03</text>
-      <text x="38" y="23" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="800" fill="var(--c-api)">PAYLOAD</text>
-      <text x="14" y="60" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Transmitted Data</text>
-      <text x="14" y="79" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">The actual data payload</text>
-      <text x="14" y="95" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">carried inside the body of an</text>
-      <text x="14" y="111" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">HTTP request or response.</text>
-      <rect x="12" y="125" width="188" height="20" rx="4" fill="var(--diagram-surface-card)"/>
-      <text x="16" y="139" font-family="monospace" font-size="9" fill="var(--diagram-accent)">{"user_id": 42, "role": "admin"}</text>
-      <rect width="212" height="154" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
-    </g>
+    <!-- Role Scope Eyebrow -->
+    <text x="16" y="66" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)" text-transform="uppercase" letter-spacing="0.4">Network Contracts &amp; Routing</text>
 
-    <!-- Term 04: MIDDLEWARE -->
-    <g transform="translate(681, 0)">
-      <rect width="212" height="154" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)"/>
-      <path d="M 0 10 A 10 10 0 0 1 10 0 H 202 A 10 10 0 0 1 212 10 V 38 H 0 Z" fill="var(--c-api-bg)"/>
-      <line x1="0" y1="38" x2="212" y2="38" stroke="var(--c-api-border)" stroke-width="1.5"/>
-      <rect x="10" y="9" width="22" height="18" rx="3" fill="var(--c-api)" opacity="0.2"/>
-      <text x="21" y="22" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="800" fill="var(--c-api)" text-anchor="middle">04</text>
-      <text x="38" y="23" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="800" fill="var(--c-api)">MIDDLEWARE</text>
-      <text x="14" y="60" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Request Interceptor</text>
-      <text x="14" y="79" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">Functions executing</text>
-      <text x="14" y="95" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">between request ingress and</text>
-      <text x="14" y="111" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">controller response handling.</text>
-      <rect x="12" y="125" width="188" height="20" rx="4" fill="var(--diagram-surface-card)"/>
-      <text x="16" y="139" font-family="monospace" font-size="9" fill="var(--diagram-accent)">Auth, CORS, Rate Limit</text>
-      <rect width="212" height="154" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
-    </g>
+    <!-- Point 1: API & Contracts -->
+    <circle cx="20" cy="94" r="3.5" fill="var(--c-api)"/>
+    <text x="32" y="94" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">API Contracts &amp; Protocols</text>
+    <text x="32" y="108" font-family="Inter,system-ui,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">REST, GraphQL, gRPC interfaces</text>
 
-    <!-- Term 14: CACHE (Moved into Architecture group) -->
-    <g transform="translate(908, 0)">
-      <rect width="212" height="154" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)"/>
-      <path d="M 0 10 A 10 10 0 0 1 10 0 H 202 A 10 10 0 0 1 212 10 V 38 H 0 Z" fill="var(--c-api-bg)"/>
-      <line x1="0" y1="38" x2="212" y2="38" stroke="var(--c-api-border)" stroke-width="1.5"/>
-      <rect x="10" y="9" width="22" height="18" rx="3" fill="var(--c-api)" opacity="0.2"/>
-      <text x="21" y="22" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="800" fill="var(--c-api)" text-anchor="middle">05</text>
-      <text x="38" y="23" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="800" fill="var(--c-api)">CACHE</text>
-      <text x="14" y="60" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">High-Speed Storage</text>
-      <text x="14" y="79" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">Fast, temporary in-memory</text>
-      <text x="14" y="95" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">data layer so future requests</text>
-      <text x="14" y="111" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">are served with low latency.</text>
-      <rect x="12" y="125" width="188" height="20" rx="4" fill="var(--diagram-surface-card)"/>
-      <text x="16" y="139" font-family="monospace" font-size="9" fill="var(--diagram-accent)">Redis, Memcached, CDN</text>
-      <rect width="212" height="154" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
-    </g>
+    <!-- Point 2: Endpoints -->
+    <circle cx="20" cy="138" r="3.5" fill="var(--c-api)"/>
+    <text x="32" y="138" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Endpoints &amp; URI Routing</text>
+    <text x="32" y="152" font-family="Inter,system-ui,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">HTTP methods + specific resource paths</text>
+
+    <!-- Point 3: Payloads & Middleware -->
+    <circle cx="20" cy="182" r="3.5" fill="var(--c-api)"/>
+    <text x="32" y="182" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Payloads &amp; Middleware</text>
+    <text x="32" y="196" font-family="Inter,system-ui,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Structured bodies &amp; request interceptors</text>
+
+    <!-- Point 4: Caching Layer -->
+    <circle cx="20" cy="226" r="3.5" fill="var(--c-api)"/>
+    <text x="32" y="226" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Distributed In-Memory Cache</text>
+    <text x="32" y="240" font-family="Inter,system-ui,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Redis, Memcached &amp; edge CDN buffers</text>
+
+    <!-- Bottom Goal Chip -->
+    <rect x="14" y="278" width="240" height="38" rx="6" fill="var(--diagram-surface-card)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="134" y="294" font-family="Inter,system-ui,sans-serif" font-size="9.5" font-weight="700" fill="var(--c-api)" text-anchor="middle">PRIMARY ARCHITECTURAL ROLE</text>
+    <text x="134" y="307" font-family="Inter,system-ui,sans-serif" font-size="9" fill="var(--diagram-text-muted)" text-anchor="middle">Decouples consumers from service logic</text>
+
+    <!-- Border in front -->
+    <rect width="268" height="330" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- CARD 2: APPLICATION LAYERS & SYSTEMS -->
+  <g id="card-app-layers" transform="translate(324, 112)">
+    <rect width="268" height="330" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)"/>
+    <!-- Header with Square Bottom Corners -->
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 258 A 10 10 0 0 1 268 10 V 44 H 0 Z" fill="var(--c-sys-bg)"/>
+    <line x1="0" y1="44" x2="268" y2="44" stroke="var(--c-sys-border)" stroke-width="1.5"/>
+    <rect x="12" y="12" width="24" height="20" rx="4" fill="var(--c-sys)" opacity="0.2"/>
+    <text x="24" y="26" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="800" fill="var(--c-sys)" text-anchor="middle">02</text>
+    <text x="44" y="27" font-family="Inter,system-ui,sans-serif" font-size="11.5" font-weight="800" fill="var(--c-sys)">APPLICATION LAYERS</text>
+
+    <!-- Role Scope Eyebrow -->
+    <text x="16" y="66" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)" text-transform="uppercase" letter-spacing="0.4">Separation of Concerns</text>
+
+    <!-- Point 1: Frontend Client -->
+    <circle cx="20" cy="94" r="3.5" fill="var(--c-sys)"/>
+    <text x="32" y="94" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Frontend Client Presentation</text>
+    <text x="32" y="108" font-family="Inter,system-ui,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">User interface rendering &amp; browser DOM</text>
+
+    <!-- Point 2: Backend Business Logic -->
+    <circle cx="20" cy="138" r="3.5" fill="var(--c-sys)"/>
+    <text x="32" y="138" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Backend Business Logic</text>
+    <text x="32" y="152" font-family="Inter,system-ui,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Workflows, transactions &amp; data workers</text>
+
+    <!-- Point 3: Databases -->
+    <circle cx="20" cy="182" r="3.5" fill="var(--c-sys)"/>
+    <text x="32" y="182" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Persistent Database Engines</text>
+    <text x="32" y="196" font-family="Inter,system-ui,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">ACID relational &amp; NoSQL document stores</text>
+
+    <!-- Point 4: Servers & Cloud -->
+    <circle cx="20" cy="226" r="3.5" fill="var(--c-sys)"/>
+    <text x="32" y="226" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Server &amp; Cloud Infrastructure</text>
+    <text x="32" y="240" font-family="Inter,system-ui,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Web servers, VMs, IaaS &amp; container hosts</text>
+
+    <!-- Bottom Goal Chip -->
+    <rect x="14" y="278" width="240" height="38" rx="6" fill="var(--diagram-surface-card)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="134" y="294" font-family="Inter,system-ui,sans-serif" font-size="9.5" font-weight="700" fill="var(--c-sys)" text-anchor="middle">PRIMARY ARCHITECTURAL ROLE</text>
+    <text x="134" y="307" font-family="Inter,system-ui,sans-serif" font-size="9" fill="var(--diagram-text-muted)" text-anchor="middle">Partitions presentation, logic &amp; storage</text>
+
+    <!-- Border in front -->
+    <rect width="268" height="330" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- CARD 3: VERSION CONTROL & BUILD -->
+  <g id="card-version-control" transform="translate(608, 112)">
+    <rect width="268" height="330" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)"/>
+    <!-- Header with Square Bottom Corners -->
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 258 A 10 10 0 0 1 268 10 V 44 H 0 Z" fill="var(--c-git-bg)"/>
+    <line x1="0" y1="44" x2="268" y2="44" stroke="var(--c-git-border)" stroke-width="1.5"/>
+    <rect x="12" y="12" width="24" height="20" rx="4" fill="var(--c-git)" opacity="0.2"/>
+    <text x="24" y="26" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="800" fill="var(--c-git)" text-anchor="middle">03</text>
+    <text x="44" y="27" font-family="Inter,system-ui,sans-serif" font-size="11.5" font-weight="800" fill="var(--c-git)">VERSION CONTROL &amp; BUILD</text>
+
+    <!-- Role Scope Eyebrow -->
+    <text x="16" y="66" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)" text-transform="uppercase" letter-spacing="0.4">Lineage &amp; Quality Gates</text>
+
+    <!-- Point 1: Branching & Merging -->
+    <circle cx="20" cy="94" r="3.5" fill="var(--c-git)"/>
+    <text x="32" y="94" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Branching &amp; Commit History</text>
+    <text x="32" y="108" font-family="Inter,system-ui,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Isolated feature lines &amp; merge trees</text>
+
+    <!-- Point 2: Bug Remediation -->
+    <circle cx="20" cy="138" r="3.5" fill="var(--c-git)"/>
+    <text x="32" y="138" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Defect Detection &amp; Linters</text>
+    <text x="32" y="152" font-family="Inter,system-ui,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Automated test suites &amp; static analysis</text>
+
+    <!-- Point 3: Dependencies -->
+    <circle cx="20" cy="182" r="3.5" fill="var(--c-git)"/>
+    <text x="32" y="182" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Package Dependencies</text>
+    <text x="32" y="196" font-family="Inter,system-ui,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Version locking &amp; external library trees</text>
+
+    <!-- Point 4: Build Packaging -->
+    <circle cx="20" cy="226" r="3.5" fill="var(--c-git)"/>
+    <text x="32" y="226" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Build Artifact Packaging</text>
+    <text x="32" y="240" font-family="Inter,system-ui,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Compiling, bundling &amp; container creation</text>
+
+    <!-- Bottom Goal Chip -->
+    <rect x="14" y="278" width="240" height="38" rx="6" fill="var(--diagram-surface-card)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="134" y="294" font-family="Inter,system-ui,sans-serif" font-size="9.5" font-weight="700" fill="var(--c-git)" text-anchor="middle">PRIMARY ARCHITECTURAL ROLE</text>
+    <text x="134" y="307" font-family="Inter,system-ui,sans-serif" font-size="9" fill="var(--diagram-text-muted)" text-anchor="middle">Guards code lineage &amp; build repeatability</text>
+
+    <!-- Border in front -->
+    <rect width="268" height="330" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- CARD 4: RUNTIME, OPERATIONS & SECURITY -->
+  <g id="card-runtime-ops" transform="translate(892, 112)">
+    <rect width="268" height="330" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)"/>
+    <!-- Header with Square Bottom Corners -->
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 258 A 10 10 0 0 1 268 10 V 44 H 0 Z" fill="var(--c-ops-bg)"/>
+    <line x1="0" y1="44" x2="268" y2="44" stroke="var(--c-ops-border)" stroke-width="1.5"/>
+    <rect x="12" y="12" width="24" height="20" rx="4" fill="var(--c-ops)" opacity="0.2"/>
+    <text x="24" y="26" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="800" fill="var(--c-ops)" text-anchor="middle">04</text>
+    <text x="44" y="27" font-family="Inter,system-ui,sans-serif" font-size="11.5" font-weight="800" fill="var(--c-ops)">RUNTIME &amp; SECURITY</text>
+
+    <!-- Role Scope Eyebrow -->
+    <text x="16" y="66" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)" text-transform="uppercase" letter-spacing="0.4">Execution &amp; Identity Guards</text>
+
+    <!-- Point 1: Execution Runtime -->
+    <circle cx="20" cy="94" r="3.5" fill="var(--c-ops)"/>
+    <text x="32" y="94" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Dynamic Execution Engines</text>
+    <text x="32" y="108" font-family="Inter,system-ui,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">CPython, V8, JVM &amp; Go runtime memory</text>
+
+    <!-- Point 2: Isolated Environments -->
+    <circle cx="20" cy="138" r="3.5" fill="var(--c-ops)"/>
+    <text x="32" y="138" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Isolated Environments</text>
+    <text x="32" y="152" font-family="Inter,system-ui,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Dev, Staging &amp; Production configs/secrets</text>
+
+    <!-- Point 3: Release Deployments -->
+    <circle cx="20" cy="182" r="3.5" fill="var(--c-ops)"/>
+    <text x="32" y="182" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Release Deployments</text>
+    <text x="32" y="196" font-family="Inter,system-ui,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Rolling, Blue-Green &amp; Canary transitions</text>
+
+    <!-- Point 4: AuthN vs AuthZ -->
+    <circle cx="20" cy="226" r="3.5" fill="var(--c-ops)"/>
+    <text x="32" y="226" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">AuthN Identity &amp; AuthZ Rights</text>
+    <text x="32" y="240" font-family="Inter,system-ui,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">OAuth 2.0, tokens, RBAC &amp; permission gates</text>
+
+    <!-- Bottom Goal Chip -->
+    <rect x="14" y="278" width="240" height="38" rx="6" fill="var(--diagram-surface-card)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="134" y="294" font-family="Inter,system-ui,sans-serif" font-size="9.5" font-weight="700" fill="var(--c-ops)" text-anchor="middle">PRIMARY ARCHITECTURAL ROLE</text>
+    <text x="134" y="307" font-family="Inter,system-ui,sans-serif" font-size="9" fill="var(--diagram-text-muted)" text-anchor="middle">Protects live state, secrets &amp; access</text>
+
+    <!-- Border in front -->
+    <rect width="268" height="330" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
   </g>
 
   <!-- ============================================== -->
-  <!-- ROW 2: APPLICATION LAYERS & SYSTEMS (Emerald)  -->
+  <!-- BOTTOM TAKEAWAY CARD                           -->
   <!-- ============================================== -->
-  <g id="domain-systems" transform="translate(40, 280)">
-    <!-- Term 07: FRONTEND -->
-    <g transform="translate(0, 0)">
-      <rect width="212" height="154" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)"/>
-      <path d="M 0 10 A 10 10 0 0 1 10 0 H 202 A 10 10 0 0 1 212 10 V 38 H 0 Z" fill="var(--c-sys-bg)"/>
-      <line x1="0" y1="38" x2="212" y2="38" stroke="var(--c-sys-border)" stroke-width="1.5"/>
-      <rect x="10" y="9" width="22" height="18" rx="3" fill="var(--c-sys)" opacity="0.2"/>
-      <text x="21" y="22" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="800" fill="var(--c-sys)" text-anchor="middle">06</text>
-      <text x="38" y="23" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="800" fill="var(--c-sys)">FRONTEND</text>
-      <text x="14" y="60" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Client Interface</text>
-      <text x="14" y="79" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">The presentation layer that</text>
-      <text x="14" y="95" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">end users see, interact with,</text>
-      <text x="14" y="111" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">and navigate in a browser/app.</text>
-      <rect x="12" y="125" width="188" height="20" rx="4" fill="var(--diagram-surface-card)"/>
-      <text x="16" y="139" font-family="monospace" font-size="9" fill="var(--diagram-accent)">React, Vue, HTML5, CSS3</text>
-      <rect width="212" height="154" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
-    </g>
-
-    <!-- Term 08: BACKEND -->
-    <g transform="translate(227, 0)">
-      <rect width="212" height="154" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)"/>
-      <path d="M 0 10 A 10 10 0 0 1 10 0 H 202 A 10 10 0 0 1 212 10 V 38 H 0 Z" fill="var(--c-sys-bg)"/>
-      <line x1="0" y1="38" x2="212" y2="38" stroke="var(--c-sys-border)" stroke-width="1.5"/>
-      <rect x="10" y="9" width="22" height="18" rx="3" fill="var(--c-sys)" opacity="0.2"/>
-      <text x="21" y="22" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="800" fill="var(--c-sys)" text-anchor="middle">07</text>
-      <text x="38" y="23" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="800" fill="var(--c-sys)">BACKEND</text>
-      <text x="14" y="60" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Business Logic Layer</text>
-      <text x="14" y="79" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">Server-side execution</text>
-      <text x="14" y="95" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">handling authentication,</text>
-      <text x="14" y="111" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">data processing &amp; workflows.</text>
-      <rect x="12" y="125" width="188" height="20" rx="4" fill="var(--diagram-surface-card)"/>
-      <text x="16" y="139" font-family="monospace" font-size="9" fill="var(--diagram-accent)">Django, FastAPI, Node, Go</text>
-      <rect width="212" height="154" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
-    </g>
-
-    <!-- Term 05: DATABASE -->
-    <g transform="translate(454, 0)">
-      <rect width="212" height="154" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)"/>
-      <path d="M 0 10 A 10 10 0 0 1 10 0 H 202 A 10 10 0 0 1 212 10 V 38 H 0 Z" fill="var(--c-sys-bg)"/>
-      <line x1="0" y1="38" x2="212" y2="38" stroke="var(--c-sys-border)" stroke-width="1.5"/>
-      <rect x="10" y="9" width="22" height="18" rx="3" fill="var(--c-sys)" opacity="0.2"/>
-      <text x="21" y="22" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="800" fill="var(--c-sys)" text-anchor="middle">08</text>
-      <text x="38" y="23" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="800" fill="var(--c-sys)">DATABASE</text>
-      <text x="14" y="60" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Persistent Data Store</text>
-      <text x="14" y="79" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">An organized collection</text>
-      <text x="14" y="95" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">of structured records that can</text>
-      <text x="14" y="111" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">be queried and mutated safely.</text>
-      <rect x="12" y="125" width="188" height="20" rx="4" fill="var(--diagram-surface-card)"/>
-      <text x="16" y="139" font-family="monospace" font-size="9" fill="var(--diagram-accent)">Postgres, MySQL, Mongo</text>
-      <rect width="212" height="154" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
-    </g>
-
-    <!-- Term 06: SERVER -->
-    <g transform="translate(681, 0)">
-      <rect width="212" height="154" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)"/>
-      <path d="M 0 10 A 10 10 0 0 1 10 0 H 202 A 10 10 0 0 1 212 10 V 38 H 0 Z" fill="var(--c-sys-bg)"/>
-      <line x1="0" y1="38" x2="212" y2="38" stroke="var(--c-sys-border)" stroke-width="1.5"/>
-      <rect x="10" y="9" width="22" height="18" rx="3" fill="var(--c-sys)" opacity="0.2"/>
-      <text x="21" y="22" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="800" fill="var(--c-sys)" text-anchor="middle">09</text>
-      <text x="38" y="23" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="800" fill="var(--c-sys)">SERVER</text>
-      <text x="14" y="60" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Resource Host</text>
-      <text x="14" y="79" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">A computer or daemon</text>
-      <text x="14" y="95" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">that listens for connections</text>
-      <text x="14" y="111" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">and serves data or compute.</text>
-      <rect x="12" y="125" width="188" height="20" rx="4" fill="var(--diagram-surface-card)"/>
-      <text x="16" y="139" font-family="monospace" font-size="9" fill="var(--diagram-accent)">Nginx, Apache, Linux VM</text>
-      <rect width="212" height="154" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
-    </g>
-
-    <!-- Term 13: CLOUD -->
-    <g transform="translate(908, 0)">
-      <rect width="212" height="154" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)"/>
-      <path d="M 0 10 A 10 10 0 0 1 10 0 H 202 A 10 10 0 0 1 212 10 V 38 H 0 Z" fill="var(--c-sys-bg)"/>
-      <line x1="0" y1="38" x2="212" y2="38" stroke="var(--c-sys-border)" stroke-width="1.5"/>
-      <rect x="10" y="9" width="22" height="18" rx="3" fill="var(--c-sys)" opacity="0.2"/>
-      <text x="21" y="22" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="800" fill="var(--c-sys)" text-anchor="middle">10</text>
-      <text x="38" y="23" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="800" fill="var(--c-sys)">CLOUD</text>
-      <text x="14" y="60" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">On-Demand Compute</text>
-      <text x="14" y="79" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">Distributed hardware and</text>
-      <text x="14" y="95" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">managed services hosted</text>
-      <text x="14" y="111" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">in remote data centers.</text>
-      <rect x="12" y="125" width="188" height="20" rx="4" fill="var(--diagram-surface-card)"/>
-      <text x="16" y="139" font-family="monospace" font-size="9" fill="var(--diagram-accent)">AWS, GCP, Azure, Hetzner</text>
-      <rect width="212" height="154" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
-    </g>
-  </g>
-
-  <!-- ============================================== -->
-  <!-- ROW 3: VERSION CONTROL & BUILD (Amber)         -->
-  <!-- ============================================== -->
-  <g id="domain-git-build" transform="translate(40, 446)">
-    <!-- Term 09: BRANCH -->
-    <g transform="translate(0, 0)">
-      <rect width="212" height="154" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)"/>
-      <path d="M 0 10 A 10 10 0 0 1 10 0 H 202 A 10 10 0 0 1 212 10 V 38 H 0 Z" fill="var(--c-git-bg)"/>
-      <line x1="0" y1="38" x2="212" y2="38" stroke="var(--c-git-border)" stroke-width="1.5"/>
-      <rect x="10" y="9" width="22" height="18" rx="3" fill="var(--c-git)" opacity="0.2"/>
-      <text x="21" y="22" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="800" fill="var(--c-git)" text-anchor="middle">11</text>
-      <text x="38" y="23" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="800" fill="var(--c-git)">BRANCH</text>
-      <text x="14" y="60" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Isolated Code Line</text>
-      <text x="14" y="79" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">An independent pointer in</text>
-      <text x="14" y="95" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">Git allowing work on new</text>
-      <text x="14" y="111" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">features without breaking main.</text>
-      <rect x="12" y="125" width="188" height="20" rx="4" fill="var(--diagram-surface-card)"/>
-      <text x="16" y="139" font-family="monospace" font-size="9" fill="var(--diagram-accent)">git checkout -b feat/pay</text>
-      <rect width="212" height="154" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
-    </g>
-
-    <!-- Term 10: MERGE -->
-    <g transform="translate(227, 0)">
-      <rect width="212" height="154" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)"/>
-      <path d="M 0 10 A 10 10 0 0 1 10 0 H 202 A 10 10 0 0 1 212 10 V 38 H 0 Z" fill="var(--c-git-bg)"/>
-      <line x1="0" y1="38" x2="212" y2="38" stroke="var(--c-git-border)" stroke-width="1.5"/>
-      <rect x="10" y="9" width="22" height="18" rx="3" fill="var(--c-git)" opacity="0.2"/>
-      <text x="21" y="22" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="800" fill="var(--c-git)" text-anchor="middle">12</text>
-      <text x="38" y="23" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="800" fill="var(--c-git)">MERGE</text>
-      <text x="14" y="60" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Combining Commits</text>
-      <text x="14" y="79" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">Integrating historical changes</text>
-      <text x="14" y="95" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">and commit diffs from one</text>
-      <text x="14" y="111" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">branch into target branch.</text>
-      <rect x="12" y="125" width="188" height="20" rx="4" fill="var(--diagram-surface-card)"/>
-      <text x="16" y="139" font-family="monospace" font-size="9" fill="var(--diagram-accent)">git merge feat/pay</text>
-      <rect width="212" height="154" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
-    </g>
-
-    <!-- Term 11: BUG -->
-    <g transform="translate(454, 0)">
-      <rect width="212" height="154" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)"/>
-      <path d="M 0 10 A 10 10 0 0 1 10 0 H 202 A 10 10 0 0 1 212 10 V 38 H 0 Z" fill="var(--c-git-bg)"/>
-      <line x1="0" y1="38" x2="212" y2="38" stroke="var(--c-git-border)" stroke-width="1.5"/>
-      <rect x="10" y="9" width="22" height="18" rx="3" fill="var(--c-git)" opacity="0.2"/>
-      <text x="21" y="22" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="800" fill="var(--c-git)" text-anchor="middle">13</text>
-      <text x="38" y="23" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="800" fill="var(--c-git)">BUG</text>
-      <text x="14" y="60" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Code Defect</text>
-      <text x="14" y="79" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">An error, flaw, or edge-case</text>
-      <text x="14" y="95" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">failure that produces wrong</text>
-      <text x="14" y="111" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">results or unexpected crashes.</text>
-      <rect x="12" y="125" width="188" height="20" rx="4" fill="var(--diagram-surface-card)"/>
-      <text x="16" y="139" font-family="monospace" font-size="9" fill="var(--diagram-accent)">Fix via unit tests &amp; debug</text>
-      <rect width="212" height="154" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
-    </g>
-
-    <!-- Term 18: DEPENDENCY -->
-    <g transform="translate(681, 0)">
-      <rect width="212" height="154" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)"/>
-      <path d="M 0 10 A 10 10 0 0 1 10 0 H 202 A 10 10 0 0 1 212 10 V 38 H 0 Z" fill="var(--c-git-bg)"/>
-      <line x1="0" y1="38" x2="212" y2="38" stroke="var(--c-git-border)" stroke-width="1.5"/>
-      <rect x="10" y="9" width="22" height="18" rx="3" fill="var(--c-git)" opacity="0.2"/>
-      <text x="21" y="22" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="800" fill="var(--c-git)" text-anchor="middle">14</text>
-      <text x="38" y="23" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="800" fill="var(--c-git)">DEPENDENCY</text>
-      <text x="14" y="60" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">External Library</text>
-      <text x="14" y="79" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">Third-party packages and</text>
-      <text x="14" y="95" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">modules required for the</text>
-      <text x="14" y="111" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">application to compile or run.</text>
-      <rect x="12" y="125" width="188" height="20" rx="4" fill="var(--diagram-surface-card)"/>
-      <text x="16" y="139" font-family="monospace" font-size="9" fill="var(--diagram-accent)">package.json, pyproject.toml</text>
-      <rect width="212" height="154" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
-    </g>
-
-    <!-- Term 19: BUILD -->
-    <g transform="translate(908, 0)">
-      <rect width="212" height="154" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)"/>
-      <path d="M 0 10 A 10 10 0 0 1 10 0 H 202 A 10 10 0 0 1 212 10 V 38 H 0 Z" fill="var(--c-git-bg)"/>
-      <line x1="0" y1="38" x2="212" y2="38" stroke="var(--c-git-border)" stroke-width="1.5"/>
-      <rect x="10" y="9" width="22" height="18" rx="3" fill="var(--c-git)" opacity="0.2"/>
-      <text x="21" y="22" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="800" fill="var(--c-git)" text-anchor="middle">15</text>
-      <text x="38" y="23" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="800" fill="var(--c-git)">BUILD</text>
-      <text x="14" y="60" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Artifact Packaging</text>
-      <text x="14" y="79" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">Transpiling, compiling,</text>
-      <text x="14" y="95" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">bundling and minifying source</text>
-      <text x="14" y="111" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">code for production shipping.</text>
-      <rect x="12" y="125" width="188" height="20" rx="4" fill="var(--diagram-surface-card)"/>
-      <text x="16" y="139" font-family="monospace" font-size="9" fill="var(--diagram-accent)">Docker image, binary, bundle</text>
-      <rect width="212" height="154" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
-    </g>
-  </g>
-
-  <!-- ============================================== -->
-  <!-- ROW 4: RUNTIME, OPS & SECURITY (Violet)        -->
-  <!-- ============================================== -->
-  <g id="domain-ops-sec" transform="translate(40, 612)">
-    <!-- Term 20: RUNTIME -->
-    <g transform="translate(0, 0)">
-      <rect width="212" height="154" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)"/>
-      <path d="M 0 10 A 10 10 0 0 1 10 0 H 202 A 10 10 0 0 1 212 10 V 38 H 0 Z" fill="var(--c-ops-bg)"/>
-      <line x1="0" y1="38" x2="212" y2="38" stroke="var(--c-ops-border)" stroke-width="1.5"/>
-      <rect x="10" y="9" width="22" height="18" rx="3" fill="var(--c-ops)" opacity="0.2"/>
-      <text x="21" y="22" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="800" fill="var(--c-ops)" text-anchor="middle">16</text>
-      <text x="38" y="23" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="800" fill="var(--c-ops)">RUNTIME</text>
-      <text x="14" y="60" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Execution Environment</text>
-      <text x="14" y="79" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">The engine where your</text>
-      <text x="14" y="95" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">code runs, manages memory,</text>
-      <text x="14" y="111" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">and handles CPU I/O cycles.</text>
-      <rect x="12" y="125" width="188" height="20" rx="4" fill="var(--diagram-surface-card)"/>
-      <text x="16" y="139" font-family="monospace" font-size="9" fill="var(--diagram-accent)">Node.js, JVM, Python 3.12</text>
-      <rect width="212" height="154" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
-    </g>
-
-    <!-- Term 15: ENVIRONMENT -->
-    <g transform="translate(227, 0)">
-      <rect width="212" height="154" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)"/>
-      <path d="M 0 10 A 10 10 0 0 1 10 0 H 202 A 10 10 0 0 1 212 10 V 38 H 0 Z" fill="var(--c-ops-bg)"/>
-      <line x1="0" y1="38" x2="212" y2="38" stroke="var(--c-ops-border)" stroke-width="1.5"/>
-      <rect x="10" y="9" width="22" height="18" rx="3" fill="var(--c-ops)" opacity="0.2"/>
-      <text x="21" y="22" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="800" fill="var(--c-ops)" text-anchor="middle">17</text>
-      <text x="38" y="23" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="800" fill="var(--c-ops)">ENVIRONMENT</text>
-      <text x="14" y="60" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Configuration Scope</text>
-      <text x="14" y="79" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">Context-specific setup and</text>
-      <text x="14" y="95" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">variables (secrets, DB URLs)</text>
-      <text x="14" y="111" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">where software is executed.</text>
-      <rect x="12" y="125" width="188" height="20" rx="4" fill="var(--diagram-surface-card)"/>
-      <text x="16" y="139" font-family="monospace" font-size="9" fill="var(--diagram-accent)">Local, Staging, Production</text>
-      <rect width="212" height="154" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
-    </g>
-
-    <!-- Term 12: DEPLOYMENT -->
-    <g transform="translate(454, 0)">
-      <rect width="212" height="154" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)"/>
-      <path d="M 0 10 A 10 10 0 0 1 10 0 H 202 A 10 10 0 0 1 212 10 V 38 H 0 Z" fill="var(--c-ops-bg)"/>
-      <line x1="0" y1="38" x2="212" y2="38" stroke="var(--c-ops-border)" stroke-width="1.5"/>
-      <rect x="10" y="9" width="22" height="18" rx="3" fill="var(--c-ops)" opacity="0.2"/>
-      <text x="21" y="22" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="800" fill="var(--c-ops)" text-anchor="middle">18</text>
-      <text x="38" y="23" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="800" fill="var(--c-ops)">DEPLOYMENT</text>
-      <text x="14" y="60" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Release Shipping</text>
-      <text x="14" y="79" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">Transferring and starting</text>
-      <text x="14" y="95" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">application builds on server</text>
-      <text x="14" y="111" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">hosts for end-user traffic.</text>
-      <rect x="12" y="125" width="188" height="20" rx="4" fill="var(--diagram-surface-card)"/>
-      <text x="16" y="139" font-family="monospace" font-size="9" fill="var(--diagram-accent)">CI/CD, Rolling, Blue-Green</text>
-      <rect width="212" height="154" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
-    </g>
-
-    <!-- Term 16: AUTHENTICATION -->
-    <g transform="translate(681, 0)">
-      <rect width="212" height="154" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)"/>
-      <path d="M 0 10 A 10 10 0 0 1 10 0 H 202 A 10 10 0 0 1 212 10 V 38 H 0 Z" fill="var(--c-ops-bg)"/>
-      <line x1="0" y1="38" x2="212" y2="38" stroke="var(--c-ops-border)" stroke-width="1.5"/>
-      <rect x="10" y="9" width="22" height="18" rx="3" fill="var(--c-ops)" opacity="0.2"/>
-      <text x="21" y="22" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="800" fill="var(--c-ops)" text-anchor="middle">19</text>
-      <text x="38" y="23" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="800" fill="var(--c-ops)">AUTHENTICATION</text>
-      <text x="14" y="60" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Identity Proof (AuthN)</text>
-      <text x="14" y="79" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">Verifying who a user is</text>
-      <text x="14" y="95" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">via credentials (password,</text>
-      <text x="14" y="111" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">MFA token, passkey, or SSO).</text>
-      <rect x="12" y="125" width="188" height="20" rx="4" fill="var(--diagram-surface-card)"/>
-      <text x="16" y="139" font-family="monospace" font-size="9" fill="var(--diagram-accent)">"Who are you?"</text>
-      <rect width="212" height="154" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
-    </g>
-
-    <!-- Term 17: AUTHORIZATION -->
-    <g transform="translate(908, 0)">
-      <rect width="212" height="154" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)"/>
-      <path d="M 0 10 A 10 10 0 0 1 10 0 H 202 A 10 10 0 0 1 212 10 V 38 H 0 Z" fill="var(--c-ops-bg)"/>
-      <line x1="0" y1="38" x2="212" y2="38" stroke="var(--c-ops-border)" stroke-width="1.5"/>
-      <rect x="10" y="9" width="22" height="18" rx="3" fill="var(--c-ops)" opacity="0.2"/>
-      <text x="21" y="22" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="800" fill="var(--c-ops)" text-anchor="middle">20</text>
-      <text x="38" y="23" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="800" fill="var(--c-ops)">AUTHORIZATION</text>
-      <text x="14" y="60" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Access Rights (AuthZ)</text>
-      <text x="14" y="79" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">Determining what actions an</text>
-      <text x="14" y="95" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">authenticated user is</text>
-      <text x="14" y="111" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">permitted to perform.</text>
-      <rect x="12" y="125" width="188" height="20" rx="4" fill="var(--diagram-surface-card)"/>
-      <text x="16" y="139" font-family="monospace" font-size="9" fill="var(--diagram-accent)">"What can you do?" (RBAC)</text>
-      <rect width="212" height="154" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
-    </g>
-  </g>
-
-  <!-- ============================================== -->
-  <!-- BOTTOM ROW: GIT & COLLABORATION SUMMARY        -->
-  <!-- ============================================== -->
-  <g id="footer-group" transform="translate(40, 782)">
-    <rect x="0" y="0" width="1120" height="144" rx="12" fill="var(--diagram-surface)" filter="url(#shadow)"/>
+  <g id="bottom-takeaway" transform="translate(40, 458)">
+    <rect width="1120" height="62" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)"/>
     
-    <!-- Title Bar -->
-    <rect x="0" y="0" width="1120" height="34" rx="12" fill="var(--diagram-surface-card)"/>
-    <line x1="0" y1="34" x2="1120" y2="34" stroke="var(--diagram-border)" stroke-width="1"/>
-    <text x="24" y="22" font-family="Inter,system-ui,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-title)">ESSENTIAL VERSION CONTROL &amp; TEAM COLLABORATION TERMS</text>
-    <text x="520" y="22" font-family="Inter,system-ui,sans-serif" font-size="10.5" font-weight="400" fill="var(--diagram-text-muted)">The daily Git lifecycle: snapshotting, remote synchronization, and code reviews</text>
+    <!-- Chip Tag -->
+    <rect x="16" y="18" width="144" height="26" rx="5" fill="var(--diagram-accent-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="88" y="35" font-family="Inter,system-ui,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">SYSTEM CONTRACT</text>
 
-    <!-- 6 Sub-chips for Git terms -->
-    <g transform="translate(16, 46)">
-      <!-- Commit -->
-      <g transform="translate(0, 0)">
-        <rect width="174" height="42" rx="6" fill="var(--diagram-surface-card)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
-        <text x="12" y="18" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-accent)">COMMIT</text>
-        <text x="12" y="32" font-family="Inter,system-ui,sans-serif" font-size="9" fill="var(--diagram-text-muted)">Save local snapshot</text>
-      </g>
-      <!-- Push -->
-      <g transform="translate(182, 0)">
-        <rect width="174" height="42" rx="6" fill="var(--diagram-surface-card)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
-        <text x="12" y="18" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-accent)">PUSH</text>
-        <text x="12" y="32" font-family="Inter,system-ui,sans-serif" font-size="9" fill="var(--diagram-text-muted)">Upload to remote repo</text>
-      </g>
-      <!-- Pull -->
-      <g transform="translate(364, 0)">
-        <rect width="174" height="42" rx="6" fill="var(--diagram-surface-card)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
-        <text x="12" y="18" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-accent)">PULL</text>
-        <text x="12" y="32" font-family="Inter,system-ui,sans-serif" font-size="9" fill="var(--diagram-text-muted)">Fetch &amp; integrate remote</text>
-      </g>
-      <!-- Repository -->
-      <g transform="translate(546, 0)">
-        <rect width="174" height="42" rx="6" fill="var(--diagram-surface-card)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
-        <text x="12" y="18" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-accent)">REPOSITORY (REPO)</text>
-        <text x="12" y="32" font-family="Inter,system-ui,sans-serif" font-size="9" fill="var(--diagram-text-muted)">Project folder with history</text>
-      </g>
-      <!-- Issue -->
-      <g transform="translate(728, 0)">
-        <rect width="174" height="42" rx="6" fill="var(--diagram-surface-card)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
-        <text x="12" y="18" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-accent)">ISSUE</text>
-        <text x="12" y="32" font-family="Inter,system-ui,sans-serif" font-size="9" fill="var(--diagram-text-muted)">Task, bug, or feature ticket</text>
-      </g>
-      <!-- PR -->
-      <g transform="translate(910, 0)">
-        <rect width="174" height="42" rx="6" fill="var(--diagram-surface-card)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
-        <text x="12" y="18" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-accent)">PULL REQUEST (PR)</text>
-        <text x="12" y="32" font-family="Inter,system-ui,sans-serif" font-size="9" fill="var(--diagram-text-muted)">Merge request for review</text>
-      </g>
-    </g>
+    <!-- Text -->
+    <text x="176" y="29" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Engineering vocabulary connects code to production reality:</text>
+    <text x="176" y="46" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text-muted)">Source code is authored in Version Control, structured into Application Layers, exposed via standardized APIs, and executed in secure Runtimes.</text>
 
-    <!-- Bottom summary row -->
-    <rect x="16" y="98" width="1084" height="34" rx="6" fill="var(--diagram-surface-chip)"/>
-    <text x="32" y="119" font-family="Inter,system-ui,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-accent)">PROFESSIONAL BENEFIT:</text>
-    <text x="185" y="119" font-family="Inter,system-ui,sans-serif" font-size="10.5" font-weight="500" fill="var(--diagram-text)">Clear vocabulary enables concise architecture reviews, faster root-cause analysis, and frictionless team collaboration.</text>
-
-    <rect x="0" y="0" width="1120" height="144" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    <!-- Border in front -->
+    <rect width="1120" height="62" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
   </g>
 </svg>

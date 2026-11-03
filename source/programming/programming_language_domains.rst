@@ -47,6 +47,7 @@ strengths of Python, JavaScript, and Swift alongside Go:
 .. list-table:: Cross-Language Architecture and Domain Comparison
    :header-rows: 1
    :widths: 16 18 20 22 24
+   :class: wrapped-table
 
    * - Language
      - Execution Model
@@ -503,7 +504,8 @@ to balance performance, hardware targets, and ecosystem maturity:
 
 .. list-table:: Engineering Selection Guide by Domain
    :header-rows: 1
-   :widths: 24 24 52
+   :widths: 26 22 52
+   :class: wrapped-table
 
    * - Domain Requirement
      - Primary Choice

@@ -11,6 +11,8 @@ Comparison Sorts
 
 .. list-table:: Comparison sorting choices
    :header-rows: 1
+   :widths: 20 32 28 20
+   :class: wrapped-table
 
    * - Algorithm
      - Method
@@ -105,6 +107,8 @@ pairs of values.
 
 .. list-table:: Distribution sorting choices
    :header-rows: 1
+   :widths: 22 40 38
+   :class: wrapped-table
 
    * - Algorithm
      - Suitable input and method

@@ -191,24 +191,34 @@ footer {
     word-break: normal;
 }
 
-/* Table values should remain intact within the locally scrolling wrapper. */
-.document .wy-table-responsive code.literal {
-    white-space: nowrap;
-    overflow-wrap: normal;
-}
-
-/* Opt-in wrapping for prose-heavy tables. The RTD theme otherwise forces
-   every table cell onto a single line. */
-.document .wy-table-responsive table.wrapped-table {
+/* Enable multiline text wrapping on all documentation tables to avoid horizontal scrolling.
+   The RTD theme otherwise forces every table cell onto a single line. */
+.document .wy-table-responsive table.docutils,
+.document table.docutils {
     width: 100%;
-    table-layout: fixed;
 }
 
-.document .wy-table-responsive table.wrapped-table th,
-.document .wy-table-responsive table.wrapped-table td,
-.document .wy-table-responsive table.wrapped-table code.literal {
+.document .wy-table-responsive table.docutils thead,
+.document .wy-table-responsive table.docutils th,
+.document .wy-table-responsive table.docutils td,
+.document .wy-table-responsive table.docutils th p,
+.document .wy-table-responsive table.docutils td p,
+.document .wy-table-responsive table.docutils code.literal,
+.document table.docutils thead,
+.document table.docutils th,
+.document table.docutils td,
+.document table.docutils th p,
+.document table.docutils td p,
+.document table.docutils code.literal {
     white-space: normal;
     overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+/* Explicit fixed layout for tables with assigned column width percentages */
+.document .wy-table-responsive table.wrapped-table,
+.document table.wrapped-table {
+    table-layout: fixed;
 }
 
 /* Keep the three-column Django layout comparison readable on narrow screens. */

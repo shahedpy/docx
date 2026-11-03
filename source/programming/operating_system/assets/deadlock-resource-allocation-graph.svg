@@ -188,9 +188,9 @@
       <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--edge-req)"/>
     </marker>
 
-    <!-- Card Shadow -->
-    <filter id="box-shadow" x="-5%" y="-5%" width="110%" height="112%" filterUnits="userSpaceOnUse">
-      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="var(--shadow-color)"/>
+    <!-- Card and Node Shadow -->
+    <filter id="box-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--shadow-color)"/>
     </filter>
   </defs>
 
@@ -206,89 +206,92 @@
   <!-- ==================== LEFT: RESOURCE-ALLOCATION GRAPH ==================== -->
   <g transform="translate(36, 75)">
     <!-- RAG Background Container -->
-    <rect width="524" height="325" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" filter="url(#box-shadow)"/>
+    <rect width="524" height="325" rx="10" fill="var(--diagram-surface)" filter="url(#box-shadow)"/>
 
     <!-- Section Eyebrow -->
-    <text x="18" y="24" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700" fill="var(--diagram-text-muted)" letter-spacing="0.6" text-transform="uppercase">Directed Graph State (Single-Instance Units)</text>
+    <text x="20" y="26" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700" fill="var(--diagram-text-muted)" letter-spacing="0.6" text-transform="uppercase">Directed Graph State (Single-Instance Units)</text>
 
     <!--  DIRECTED EDGES (CYCLE)  -->
     <!-- Edge 1: TOP (R1 -> P0) [Assignment: Allocated to P0] -->
-    <path d="M 380 145 L 202 145" fill="none" stroke="var(--edge-alloc)" stroke-width="2.5" class="anim-alloc" marker-end="url(#arrow-alloc)"/>
-    <rect x="236" y="127" width="108" height="18" rx="9" fill="var(--edge-alloc-bg)" stroke="var(--edge-alloc)" stroke-width="1"/>
-    <text x="290" y="139.5" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="var(--edge-alloc)">ALLOCATED TO P₀</text>
+    <path d="M 332 100 L 182 100" fill="none" stroke="var(--edge-alloc)" stroke-width="2.5" class="anim-alloc" marker-end="url(#arrow-alloc)"/>
+    <rect x="202" y="78" width="106" height="18" rx="9" fill="var(--edge-alloc-bg)" stroke="var(--edge-alloc)" stroke-width="1"/>
+    <text x="255" y="90.5" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="var(--edge-alloc)">ALLOCATED TO P₀</text>
 
     <!-- Edge 2: LEFT (P0 -> R2) [Request: P0 waits for R2] -->
-    <path d="M 160 183 L 160 238" fill="none" stroke="var(--edge-req)" stroke-width="2.5" class="anim-req" marker-end="url(#arrow-req)"/>
-    <rect x="52" y="202" width="96" height="18" rx="9" fill="var(--edge-req-bg)" stroke="var(--edge-req)" stroke-width="1"/>
-    <text x="100" y="214.5" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="var(--edge-req)">REQUESTS R₂</text>
+    <path d="M 145 134 L 145 191" fill="none" stroke="var(--edge-req)" stroke-width="2.5" class="anim-req" marker-end="url(#arrow-req)"/>
+    <rect x="37" y="154" width="96" height="18" rx="9" fill="var(--edge-req-bg)" stroke="var(--edge-req)" stroke-width="1"/>
+    <text x="85" y="166.5" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="var(--edge-req)">REQUESTS R₂</text>
 
     <!-- Edge 3: BOTTOM (R2 -> P1) [Assignment: Allocated to P1] -->
-    <path d="M 210 275 L 388 275" fill="none" stroke="var(--edge-alloc)" stroke-width="2.5" class="anim-alloc" marker-end="url(#arrow-alloc)"/>
-    <rect x="246" y="283" width="108" height="18" rx="9" fill="var(--edge-alloc-bg)" stroke="var(--edge-alloc)" stroke-width="1"/>
-    <text x="300" y="295.5" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="var(--edge-alloc)">ALLOCATED TO P₁</text>
+    <path d="M 192 226 L 342 226" fill="none" stroke="var(--edge-alloc)" stroke-width="2.5" class="anim-alloc" marker-end="url(#arrow-alloc)"/>
+    <rect x="214" y="234" width="108" height="18" rx="9" fill="var(--edge-alloc-bg)" stroke="var(--edge-alloc)" stroke-width="1"/>
+    <text x="268" y="246.5" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="var(--edge-alloc)">ALLOCATED TO P₁</text>
 
     <!-- Edge 4: RIGHT (P1 -> R1) [Request: P1 waits for R1] -->
-    <path d="M 430 237 L 430 182" fill="none" stroke="var(--edge-req)" stroke-width="2.5" class="anim-req" marker-end="url(#arrow-req)"/>
-    <rect x="442" y="202" width="96" height="18" rx="9" fill="var(--edge-req-bg)" stroke="var(--edge-req)" stroke-width="1"/>
-    <text x="490" y="214.5" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="var(--edge-req)">REQUESTS R₁</text>
+    <path d="M 379 192 L 379 135" fill="none" stroke="var(--edge-req)" stroke-width="2.5" class="anim-req" marker-end="url(#arrow-req)"/>
+    <rect x="391" y="154" width="96" height="18" rx="9" fill="var(--edge-req-bg)" stroke="var(--edge-req)" stroke-width="1"/>
+    <text x="439" y="166.5" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="var(--edge-req)">REQUESTS R₁</text>
 
     <!--  GRAPH NODES  -->
 
     <!-- NODE P0: Process 0 (Top-Left Circle) -->
-    <g transform="translate(160, 145)">
-      <circle r="38" fill="var(--proc-bg)" stroke="var(--proc-border)" stroke-width="2.2" filter="url(#box-shadow)"/>
-      <text text-anchor="middle" y="-4" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="800" fill="var(--proc-text)">P₀</text>
-      <text text-anchor="middle" y="14" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="600" fill="var(--proc-label)" letter-spacing="0.5">PROCESS</text>
+    <g transform="translate(145, 100)">
+      <circle r="34" fill="var(--proc-bg)" stroke="var(--proc-border)" stroke-width="2.2" filter="url(#box-shadow)"/>
+      <text text-anchor="middle" y="-3" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="800" fill="var(--proc-text)">P₀</text>
+      <text text-anchor="middle" y="13" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" fill="var(--proc-label)" letter-spacing="0.5">PROCESS</text>
     </g>
 
     <!-- NODE R1: Resource 1 (Top-Right Rectangle) -->
-    <g transform="translate(380, 110)">
-      <rect width="100" height="70" rx="8" fill="var(--res-bg)" stroke="var(--res-border)" stroke-width="2" filter="url(#box-shadow)"/>
-      <text x="50" y="24" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="800" fill="var(--res-text)">R₁</text>
-      <text x="50" y="38" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-text-muted)">RESOURCE</text>
+    <g transform="translate(332, 68)">
+      <rect width="94" height="64" rx="8" fill="var(--res-bg)" stroke="var(--res-border)" stroke-width="2" filter="url(#box-shadow)"/>
+      <text x="47" y="21" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14.5" font-weight="800" fill="var(--res-text)">R₁</text>
+      <text x="47" y="34" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9" font-weight="600" fill="var(--diagram-text-muted)">RESOURCE</text>
       <!-- Single Unit Dot Slot -->
-      <rect x="36" y="44" width="28" height="18" rx="4" fill="var(--res-slot)" stroke="var(--res-border)" stroke-width="1"/>
-      <circle cx="50" cy="53" r="4.5" fill="var(--res-dot)"/>
+      <rect x="34" y="40" width="26" height="16" rx="4" fill="var(--res-slot)" stroke="var(--res-border)" stroke-width="1"/>
+      <circle cx="47" cy="48" r="4" fill="var(--res-dot)"/>
     </g>
 
     <!-- NODE R2: Resource 2 (Bottom-Left Rectangle) -->
-    <g transform="translate(110, 240)">
-      <rect width="100" height="70" rx="8" fill="var(--res-bg)" stroke="var(--res-border)" stroke-width="2" filter="url(#box-shadow)"/>
-      <text x="50" y="24" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="800" fill="var(--res-text)">R₂</text>
-      <text x="50" y="38" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-text-muted)">RESOURCE</text>
+    <g transform="translate(98, 194)">
+      <rect width="94" height="64" rx="8" fill="var(--res-bg)" stroke="var(--res-border)" stroke-width="2" filter="url(#box-shadow)"/>
+      <text x="47" y="21" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14.5" font-weight="800" fill="var(--res-text)">R₂</text>
+      <text x="47" y="34" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9" font-weight="600" fill="var(--diagram-text-muted)">RESOURCE</text>
       <!-- Single Unit Dot Slot -->
-      <rect x="36" y="44" width="28" height="18" rx="4" fill="var(--res-slot)" stroke="var(--res-border)" stroke-width="1"/>
-      <circle cx="50" cy="53" r="4.5" fill="var(--res-dot)"/>
+      <rect x="34" y="40" width="26" height="16" rx="4" fill="var(--res-slot)" stroke="var(--res-border)" stroke-width="1"/>
+      <circle cx="47" cy="48" r="4" fill="var(--res-dot)"/>
     </g>
 
     <!-- NODE P1: Process 1 (Bottom-Right Circle) -->
-    <g transform="translate(430, 275)">
-      <circle r="38" fill="var(--proc-bg)" stroke="var(--proc-border)" stroke-width="2.2" filter="url(#box-shadow)"/>
-      <text text-anchor="middle" y="-4" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="800" fill="var(--proc-text)">P₁</text>
-      <text text-anchor="middle" y="14" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="600" fill="var(--proc-label)" letter-spacing="0.5">PROCESS</text>
+    <g transform="translate(379, 226)">
+      <circle r="34" fill="var(--proc-bg)" stroke="var(--proc-border)" stroke-width="2.2" filter="url(#box-shadow)"/>
+      <text text-anchor="middle" y="-3" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="800" fill="var(--proc-text)">P₁</text>
+      <text text-anchor="middle" y="13" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" fill="var(--proc-label)" letter-spacing="0.5">PROCESS</text>
     </g>
 
     <!-- Cycle Indicator in Center -->
-    <g transform="translate(295, 210)">
+    <g transform="translate(262, 163)">
       <circle r="18" fill="var(--edge-req-bg)" stroke="var(--edge-req)" stroke-width="1.2"/>
-      <text text-anchor="middle" y="4" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="800" fill="var(--edge-req)">↻</text>
+      <text text-anchor="middle" y="5" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="800" fill="var(--edge-req)">↺</text>
     </g>
 
     <!-- Bottom RAG Graph Legend -->
-    <g transform="translate(20, 305)">
+    <g transform="translate(20, 298)">
       <!-- Assignment Item -->
-      <line x1="10" y1="-2" x2="32" y2="-2" stroke="var(--edge-alloc)" stroke-width="2.2" marker-end="url(#arrow-alloc)"/>
-      <text x="40" y="1" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="600" fill="var(--diagram-text)">Assignment Edge (Rⱼ → Pᵢ: Holds Unit)</text>
+      <line x1="16" y1="-3" x2="38" y2="-3" stroke="var(--edge-alloc)" stroke-width="2.2" marker-end="url(#arrow-alloc)"/>
+      <text x="46" y="0.5" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="600" fill="var(--diagram-text)">Assignment Edge (Rⱼ → Pᵢ: Holds Unit)</text>
 
       <!-- Request Item -->
-      <line x1="265" y1="-2" x2="287" y2="-2" stroke="var(--edge-req)" stroke-width="2.2" stroke-dasharray="4 3" marker-end="url(#arrow-req)"/>
-      <text x="295" y="1" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="600" fill="var(--diagram-text)">Request Edge (Pᵢ → Rⱼ: Waiting)</text>
+      <line x1="262" y1="-3" x2="284" y2="-3" stroke="var(--edge-req)" stroke-width="2.2" stroke-dasharray="4 3" marker-end="url(#arrow-req)"/>
+      <text x="292" y="0.5" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="600" fill="var(--diagram-text)">Request Edge (Pᵢ → Rⱼ: Waiting)</text>
     </g>
+
+    <!-- Outer Card Border in Front -->
+    <rect width="524" height="325" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
   </g>
 
   <!-- ==================== RIGHT: COFFMAN CHARACTERIZATION CARD ==================== -->
   <g transform="translate(580, 75)">
-    <rect width="344" height="325" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" filter="url(#box-shadow)"/>
+    <rect width="344" height="325" rx="10" fill="var(--diagram-surface)" filter="url(#box-shadow)"/>
 
     <!-- Header Banner with Square Bottom Corners -->
     <path d="M 0 10 A 10 10 0 0 1 10 0 H 334 A 10 10 0 0 1 344 10 V 32 H 0 Z" fill="var(--card-header-bg)"/>
@@ -303,27 +306,29 @@
       <text class="text-muted" x="12" y="23">R₁ and R₂ are non-shareable (1 unit each).</text>
 
       <!-- Condition 2 -->
-      <text class="text-header" x="0" y="47" font-size="11.5">• 2. Hold and Wait</text>
-      <text class="text-muted" x="12" y="60">P₀ holds R₁ &amp; waits for R₂; P₁ holds R₂ &amp; waits for R₁.</text>
+      <text class="text-header" x="0" y="44" font-size="11.5">• 2. Hold and Wait</text>
+      <text class="text-muted" x="12" y="57">P₀ holds R₁ &amp; waits for R₂;</text>
+      <text class="text-muted" x="12" y="70">P₁ holds R₂ &amp; waits for R₁.</text>
 
       <!-- Condition 3 -->
-      <text class="text-header" x="0" y="84" font-size="11.5">• 3. No Preemption</text>
-      <text class="text-muted" x="12" y="97">Neither resource can be forcibly seized by the OS.</text>
+      <text class="text-header" x="0" y="91" font-size="11.5">• 3. No Preemption</text>
+      <text class="text-muted" x="12" y="104">Neither resource can be preempted by the OS.</text>
 
       <!-- Condition 4 -->
-      <text class="text-header" x="0" y="121" font-size="11.5">• 4. Circular Wait (The Cycle)</text>
-      <text class="text-muted" x="12" y="134">Closed chain: P₀ → R₂ → P₁ → R₁ → P₀.</text>
+      <text class="text-header" x="0" y="125" font-size="11.5">• 4. Circular Wait (The Cycle)</text>
+      <text class="text-muted" x="12" y="138">Closed chain: P₀ → R₂ → P₁ → R₁ → P₀.</text>
 
       <!-- Deadlock Proof & Inescapable State Callout -->
-      <g transform="translate(0, 154)">
-        <rect width="312" height="106" rx="8" fill="var(--alert-bg)" stroke="var(--alert-border)" stroke-width="1"/>
-        <text x="12" y="20" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700" fill="var(--alert-title)">Deterministic Deadlock Rule:</text>
-        <text class="text-muted" x="12" y="38">1. Single-instance resources + directed cycle</text>
-        <text class="text-muted" x="26" y="52">⇒ <tspan font-weight="700" fill="var(--alert-text)">Deadlock is guaranteed to exist</tspan>.</text>
-        <text class="text-muted" x="12" y="70">2. Neither process can proceed or release;</text>
-        <text class="text-muted" x="26" y="84">system is trapped in an permanent wait state.</text>
+      <g transform="translate(0, 156)">
+        <rect width="312" height="102" rx="8" fill="var(--alert-bg)" stroke="var(--alert-border)" stroke-width="1"/>
+        <text x="12" y="19" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700" fill="var(--alert-title)">Deterministic Deadlock Rule:</text>
+        <text class="text-muted" x="12" y="36">1. Single-instance resources + directed cycle</text>
+        <text class="text-muted" x="26" y="50">⇒ <tspan font-weight="700" fill="var(--alert-text)">Deadlock is guaranteed to exist</tspan>.</text>
+        <text class="text-muted" x="12" y="68">2. Neither process can proceed or release;</text>
+        <text class="text-muted" x="26" y="82">system is trapped in a permanent wait state.</text>
       </g>
     </g>
+    <!-- Outer Card Border in Front -->
     <rect width="344" height="325" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
   </g>
 </svg>
