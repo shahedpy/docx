@@ -326,6 +326,49 @@ For every infographic that contains arrows or connectors:
    responsive or alternate layout; checking only SVG coordinates is not
    sufficient.
 
+### Explicit Connection Guarantee (Zero Disconnected Notes or Floating Badges)
+
+Every note, callout, level badge, bracket, or explanatory pill must be explicitly connected:
+
+1. **No orphaned or floating badges:** Never leave isolated abbreviations (e.g.,
+   floating "CA" or "WP" squares), level badges, or annotation pills sitting alone
+   in whitespace without a visible connector or hierarchy rail.
+2. **Dedicated hierarchy rails:** When annotating architectural tiers, phases, or
+   WBS levels, group the badges into a cohesive, connected rail with dashed vertical
+   trunk lines and horizontal leader arrows pointing directly into each tier's node.
+3. **Exact boundary contact:** The tip of every leader arrow must meet the target
+   component's outer border with zero gap and zero penetration into the node fill
+   (i.e. arrow tip `x` must match the target node's `x` or `x + width`).
+4. **Bracket cusps:** When using grouping brackets (e.g., curly brackets for legs
+   or modules), ensure pointer arrows connect seamlessly to the bracket cusp
+   without floating gaps or severed lines.
+
+### Canvas Boundary Clearance and Header Badge Margins
+
+All SVG infographics must maintain balanced, symmetrical outer margins:
+
+1. **Symmetrical canvas padding:** If the left content margin is 30px (e.g.,
+   `translate(30, ...)` on a 960px canvas), the right content boundary must terminate
+   at canvas `X=930` (local `X=900`), maintaining a matching 30px right margin.
+2. **No canvas-edge collisions:** Top-right header badges, pills, or status chips
+   must never extend to canvas `X=960` with 0px margin. When placed inside a
+   `translate(30, ...)` header group, ensure `x + width <= 900` so the badge
+   maintains at least 30px of breathing room from the outer canvas stroke.
+
+### Card Header Borders and Layering (Borders in Front)
+
+In all cards, mini-cards, and containers featuring colored header bands or title strips:
+
+1. **Outer border rendered on top:** The outer border rectangle
+   (`<rect width="..." height="..." rx="..." fill="none" stroke="..." stroke-width="..." />`)
+   must be declared as the **last child element** inside the card's `<g>` group in
+   the SVG DOM.
+2. **Never hide card borders under header fills:** Header background paths
+   (`<path ... fill="header-bg" />`) and divider lines paint before the outer
+   border. This guarantees that the top edge and rounded top corners of the card
+   have clean, crisp, visible borders that are not clipped, dimmed, or buried
+   behind header fills.
+
 ### Layer Stacking Order and Packet Routing (DOM Z-Index)
 
 SVG renders elements strictly in document order (DOM order):
@@ -397,6 +440,13 @@ When using delayed `<animateMotion>` animations in SVG:
 2. **Never allow text to overflow or touch borders:** If a bullet description
    exceeds container width, either widen the container symmetrically across
    related columns, break the text into two lines, or tighten the wording.
+3. **Dual-line explanation banner standard:** In SVG, text does NOT auto-wrap.
+   Bottom takeaway, principle, or summary banners (e.g., 900px wide boxes) must
+   never contain a single long paragraph (140–200+ characters). Instead, split
+   the text into two balanced lines using separate `<text>` blocks or `<tspan>`
+   tags with explicit `y` baselines (e.g., `y="22"` and `y="40"` in a 52px–56px
+   tall box), keeping each line under ~115–125 characters so text never spills
+   out of the bounding box.
 
 ---
 
