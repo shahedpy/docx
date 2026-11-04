@@ -214,6 +214,7 @@ flow metrics:
 Related Topics
 --------------
 
+- :doc:`work_breakdown_structure` — Hierarchical tree decomposition, divide-and-conquer strategy, 100% rule, and parallel team execution.
 - :doc:`fundamentals` — The Triple Constraint and project success factors.
 - :doc:`three_phases_of_project_management` — Classical tripartite model from LESSON 1: Planning, Scheduling, and Controlling.
 - :doc:`project_life_cycle` — Process groups and Stage-Gate governance reviews.

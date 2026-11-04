@@ -104,8 +104,8 @@ baseline against which progress is measured.
 Key Activities
 ~~~~~~~~~~~~~~
 
-1. **Scope Baseline:** Write the Scope Statement and build the **Work Breakdown
-   Structure (WBS)** to decompose deliverables into manageable work packages.
+1. **Scope Baseline:** Write the Scope Statement and build the :doc:`Work Breakdown
+   Structure (WBS) <work_breakdown_structure>` to decompose deliverables into manageable work packages.
 2. **Activity Scheduling:** Sequence tasks, identify dependencies, calculate
    critical paths using PERT/CPM, and construct Gantt charts.
 3. **Resource and Cost Estimation:** Estimate developer hours, infrastructure
@@ -220,6 +220,7 @@ market/funding clarity), or **Rework** (revise deliverables before reassessment)
 Related Topics
 --------------
 
+- :doc:`work_breakdown_structure` — Hierarchical tree decomposition, divide-and-conquer strategy, 100% rule, and parallel team execution.
 - :doc:`fundamentals` — Project characteristics and stakeholder dynamics.
 - :doc:`three_phases_of_project_management` — Classical tripartite model from LESSON 1: Planning, Scheduling, and Controlling.
 - :doc:`project_control_cycle` — Closed-loop variance analysis and corrective action workflows.

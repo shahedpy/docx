@@ -106,9 +106,11 @@ The planning phase encompasses four critical managerial activities:
 
 2. **Listing Tasks to Be Performed:**
    Decomposing project deliverables into manageable, trackable work units using a
-   **Work Breakdown Structure (WBS)**. Every high-level subsystem (e.g., authentication,
-   exam engine, grade reporting) is broken down into discrete work packages with
-   clear completion criteria.
+   :doc:`Work Breakdown Structure (WBS) <work_breakdown_structure>`. Every high-level
+   subsystem (e.g., authentication, exam engine, grade reporting) is broken down
+   into folders, subfolders, tasks, and subtasks down to discrete work packages with
+   clear completion criteria. This divide-and-conquer strategy allows work to be
+   performed simultaneously across team members.
 
 3. **Determining Resource Requirements:**
    Every technical project requires the coordination of three essential resource pools:
@@ -351,6 +353,7 @@ Common Pitfalls to Avoid
 Related Topics
 --------------
 
+- :doc:`work_breakdown_structure` — Hierarchical tree decomposition, divide-and-conquer strategy, 100% rule, and parallel team execution.
 - :doc:`fundamentals` — Software project distinctiveness, Triple Constraint, and SMART objectives.
 - :doc:`project_life_cycle` — The 5 PMBOK process groups (Initiation, Planning, Execution, Controlling, Closure) and Stage-Gate reviews.
 - :doc:`project_control_cycle` — Deep dive into closed-loop cybernetic control, EVM metrics, and variance analysis.

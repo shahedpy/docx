@@ -15,7 +15,14 @@ Work Breakdown Structure (WBS)
 
 A **Work Breakdown Structure (WBS)** is a hierarchical decomposition of the
 total scope of work to be carried out by the project team to accomplish project
-objectives and create deliverables.
+objectives and create deliverables. It breaks a project into folders, subfolders,
+tasks, and subtasks down to assignable work packages.
+
+.. seealso::
+
+   For complete architectural taxonomy, step-by-step construction methodology,
+   real-world university portal case study, and interactive hierarchical tree
+   visualization, see the dedicated canonical guide: :doc:`work_breakdown_structure`.
 
 The 100% Rule
 ~~~~~~~~~~~~~
@@ -376,6 +383,7 @@ For each identified risk, the team implements one of four responses:
 Related Topics
 --------------
 
+- :doc:`work_breakdown_structure` — Hierarchical tree decomposition, divide-and-conquer strategy, 100% rule, and parallel team execution.
 - :doc:`fundamentals` — Project characteristics and SMART objectives.
 - :doc:`three_phases_of_project_management` — Classical tripartite model from LESSON 1: Planning, Scheduling, and Controlling.
 - :doc:`project_life_cycle` — Process groups and Stage-Gate milestone reviews.

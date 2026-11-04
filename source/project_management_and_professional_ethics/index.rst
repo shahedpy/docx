@@ -15,6 +15,7 @@ safeguard public welfare, privacy, and systemic integrity.
    three_phases_of_project_management
    project_life_cycle
    project_control_cycle
+   work_breakdown_structure
    planning_estimation_and_risk
    information_systems_ethics
    engineering_ethics_and_conduct
@@ -54,19 +55,23 @@ Recommended reading order
 4. **Implement closed-loop control.** Apply :doc:`project_control_cycle` for
    cybernetic monitoring, Earned Value Management (EVM), variance analysis, and
    formal change control against scope creep.
-5. **Estimate, schedule, and evaluate risk.** Master
-   :doc:`planning_estimation_and_risk` for Work Breakdown Structures (WBS),
-   forecasting methods, Cost-Benefit Analysis (ROI, NPV, Payback), PERT/CPM
-   critical path calculation, and Decision Tree risk models.
-6. **Analyze systemic moral dimensions.** Read :doc:`information_systems_ethics`
+5. **Decompose scope with a WBS.** Master :doc:`work_breakdown_structure`
+   for the divide-and-conquer strategy, folder and subfolder hierarchies, the
+   100% rule, the 8/80 work package threshold, and unlocking simultaneous parallel
+   team execution.
+6. **Estimate, schedule, and evaluate risk.** Study
+   :doc:`planning_estimation_and_risk` for forecasting methods, Cost-Benefit
+   Analysis (ROI, NPV, Payback), PERT/CPM critical path calculation, and Decision
+   Tree risk models.
+7. **Analyze systemic moral dimensions.** Read :doc:`information_systems_ethics`
    for Laudon's "Calm Pond" ripple effect model, technology trends, and the Five
    Moral Dimensions (information rights, property rights, accountability, system
    quality, and quality of life).
-7. **Apply ethical reasoning and professional codes.** Practice
+8. **Apply ethical reasoning and professional codes.** Practice
    :doc:`engineering_ethics_and_conduct` for the 5-step ethical analysis
    framework, candidate principles, engineering theories, the ACM/IEEE-CS Code
    of Ethics, moral autonomy, and whistleblowing protocols.
-8. **Apply concepts to real-world scenarios.** Work through
+9. **Apply concepts to real-world scenarios.** Work through
    :doc:`applied_scenarios` for 50 scenario-based case studies covering project
    characteristics, SMART criteria, resource allocation, control cycles, cost-benefit
    analysis, PERT/CPM calculations, Gantt scheduling, conflict resolution, risk
