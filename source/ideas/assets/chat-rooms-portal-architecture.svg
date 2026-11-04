@@ -1,0 +1,328 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Chat Rooms and Private Messaging Portal Architecture</title>
+  <desc id="desc">System architecture for a real-time messaging portal, showing WebSocket gateway routing, Redis Pub/Sub fanout, channel and direct messaging, ephemeral presence, audio voice notes, and content moderation.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #E11D48;
+        --diagram-accent-surface: #FFF1F2;
+        --diagram-accent-border: #FECDD3;
+        --diagram-pink: #DB2777;
+        --diagram-pink-surface: #FDF2F8;
+        --diagram-pink-border: #FBCFE8;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-blue: #0284C7;
+        --diagram-blue-surface: #F0F9FF;
+        --diagram-blue-border: #BAE6FD;
+        --diagram-teal: #0D9488;
+        --diagram-teal-surface: #F0FDFA;
+        --diagram-teal-border: #99F6E4;
+        --diagram-amber: #D97706;
+        --diagram-amber-surface: #FFFBEB;
+        --diagram-amber-border: #FDE68A;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+        --diagram-arrow: #475569;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #090D16;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #334155;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-border-subtle: #1E293B;
+          --diagram-accent: #FB7185;
+          --diagram-accent-surface: #4C0519;
+          --diagram-accent-border: #881337;
+          --diagram-pink: #F472B6;
+          --diagram-pink-surface: #500724;
+          --diagram-pink-border: #831843;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-surface: #2E1065;
+          --diagram-purple-border: #5B21B6;
+          --diagram-blue: #38BDF8;
+          --diagram-blue-surface: #082F49;
+          --diagram-blue-border: #0369A1;
+          --diagram-teal: #2DD4BF;
+          --diagram-teal-surface: #134E4A;
+          --diagram-teal-border: #0F766E;
+          --diagram-amber: #FBBF24;
+          --diagram-amber-surface: #451A03;
+          --diagram-amber-border: #78350F;
+          --diagram-shadow-opacity: .25;
+          --diagram-arrow: #94A3B8;
+        }
+      }
+      .heading-title { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 20px; font-weight: 700; fill: var(--diagram-title); }
+      .heading-subtitle { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 12px; fill: var(--diagram-text-muted); }
+      .kpi-title { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 13px; font-weight: 700; fill: var(--diagram-title); }
+      .kpi-desc { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 10.5px; fill: var(--diagram-text-muted); }
+      .col-header { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 14px; font-weight: 700; fill: var(--diagram-title); }
+      .card-title { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 12px; font-weight: 700; fill: var(--diagram-title); }
+      .card-item { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 10px; fill: var(--diagram-text); }
+      .badge-text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9px; font-weight: 600; }
+      .flow-path { stroke: var(--diagram-arrow); stroke-width: 1.5; stroke-dasharray: 4 3; fill: none; }
+      .flow-packet { fill: var(--diagram-accent); opacity: 0; }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet { display: none; }
+      }
+    </style>
+    <filter id="card-shadow" x="-4%" y="-4%" width="108%" height="112%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-arrow)"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-accent)"/>
+    </marker>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="1200" height="700" rx="12" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
+  <rect width="100%" height="100%" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+
+  <!-- Flow Paths Layer (Underneath cards) -->
+  <path id="path-client-to-ws" class="flow-path" d="M 370 215 L 400 215" marker-end="url(#arrow-accent)"/>
+  <path id="path-ws-to-pubsub" class="flow-path" d="M 605 275 L 605 310" marker-end="url(#arrow-accent)"/>
+  <path id="path-ws-to-media" class="flow-path" d="M 810 220 L 830 220" marker-end="url(#arrow-accent)"/>
+  <path id="path-pubsub-to-mod" class="flow-path" d="M 810 370 L 830 370" marker-end="url(#arrow-accent)"/>
+  <path id="path-pubsub-to-persist" class="flow-path" d="M 605 440 L 605 520" marker-end="url(#arrow)"/>
+
+  <!-- Animated flow packets -->
+  <circle r="3" class="flow-packet">
+    <animateMotion dur="2.2s" repeatCount="indefinite" begin="0.1s" path="M 370 215 L 400 215"/>
+    <set attributeName="opacity" to="1" begin="0.1s"/>
+  </circle>
+  <circle r="3" class="flow-packet">
+    <animateMotion dur="1.8s" repeatCount="indefinite" begin="0.4s" path="M 605 275 L 605 310"/>
+    <set attributeName="opacity" to="1" begin="0.4s"/>
+  </circle>
+  <circle r="3" class="flow-packet">
+    <animateMotion dur="2.2s" repeatCount="indefinite" begin="0.8s" path="M 810 220 L 830 220"/>
+    <set attributeName="opacity" to="1" begin="0.8s"/>
+  </circle>
+  <circle r="3" class="flow-packet">
+    <animateMotion dur="2.2s" repeatCount="indefinite" begin="1.2s" path="M 810 370 L 830 370"/>
+    <set attributeName="opacity" to="1" begin="1.2s"/>
+  </circle>
+
+  <!-- Title Block -->
+  <g id="title-block" transform="translate(40, 34)">
+    <text class="heading-title" x="0" y="0">Chat Rooms and Private Messaging Portal Architecture</text>
+    <text class="heading-subtitle" x="0" y="18">Scalable real-time communications: WebSockets, Redis Pub/Sub, group channels, DMs, voice clips, presence &amp; moderation</text>
+  </g>
+
+  <!-- Top KPI Ribbon -->
+  <g id="kpi-ribbon" transform="translate(40, 72)">
+    <!-- KPI 1: Public & Private Groups -->
+    <g transform="translate(0, 0)">
+      <rect width="212" height="48" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" filter="url(#card-shadow)"/>
+      <rect width="4" height="48" rx="2" fill="var(--diagram-accent)"/>
+      <text class="kpi-title" x="16" y="20">Chat Rooms &amp; Groups</text>
+      <text class="kpi-desc" x="16" y="36">Public channels &amp; private rooms</text>
+    </g>
+    <!-- KPI 2: Direct Messages -->
+    <g transform="translate(226, 0)">
+      <rect width="212" height="48" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" filter="url(#card-shadow)"/>
+      <rect width="4" height="48" rx="2" fill="var(--diagram-pink)"/>
+      <text class="kpi-title" x="16" y="20">1-on-1 Direct Chats</text>
+      <text class="kpi-desc" x="16" y="36">Private messaging &amp; encryption</text>
+    </g>
+    <!-- KPI 3: Live Presence -->
+    <g transform="translate(452, 0)">
+      <rect width="212" height="48" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" filter="url(#card-shadow)"/>
+      <rect width="4" height="48" rx="2" fill="var(--diagram-teal)"/>
+      <text class="kpi-title" x="16" y="20">Live User Presence</text>
+      <text class="kpi-desc" x="16" y="36">Online, away &amp; typing states</text>
+    </g>
+    <!-- KPI 4: Nearby Users -->
+    <g transform="translate(678, 0)">
+      <rect width="212" height="48" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" filter="url(#card-shadow)"/>
+      <rect width="4" height="48" rx="2" fill="var(--diagram-blue)"/>
+      <text class="kpi-title" x="16" y="20">Nearby Community</text>
+      <text class="kpi-desc" x="16" y="36">Local discovery &amp; nearby chats</text>
+    </g>
+    <!-- KPI 5: Moderation & Abuse -->
+    <g transform="translate(904, 0)">
+      <rect width="216" height="48" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" filter="url(#card-shadow)"/>
+      <rect width="4" height="48" rx="2" fill="var(--diagram-amber)"/>
+      <text class="kpi-title" x="16" y="20">Abuse &amp; Complaints</text>
+      <text class="kpi-desc" x="16" y="36">Report triage &amp; automated bans</text>
+    </g>
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- COLUMN 1: Client Gateway & Ephemeral State (x: 40, w: 330) -->
+  <!-- ======================================================== -->
+  <g id="col-clients" transform="translate(40, 136)">
+    <!-- Column Header -->
+    <rect width="330" height="34" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)"/>
+    <text class="col-header" x="16" y="22">1. Client Apps &amp; Gateway Layer</text>
+    <rect x="238" y="8" width="76" height="18" rx="4" fill="var(--diagram-accent)" opacity="0.15"/>
+    <text class="badge-text" x="246" y="20" fill="var(--diagram-accent)">WEBSOCKET</text>
+
+    <!-- Card 1A: Web & Mobile Client Apps -->
+    <g transform="translate(0, 44)">
+      <rect width="330" height="162" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-accent)"/>
+      <text class="card-title" x="26" y="25">Client Experience &amp; UI Sync</text>
+      <text class="card-item" x="16" y="50">&#8226; Optimistic UI message dispatch with pending ACK</text>
+      <text class="card-item" x="16" y="70">&#8226; Reconnect socket manager with backoff</text>
+      <text class="card-item" x="16" y="90">&#8226; Read receipts: Sent, Delivered &amp; Read</text>
+      <text class="card-item" x="16" y="110">&#8226; Multi-tab sync via BroadcastChannel</text>
+      <rect x="16" y="128" width="134" height="20" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)"/>
+      <text class="badge-text" x="24" y="142" fill="var(--diagram-accent)">WSS_HEARTBEAT: 30S</text>
+      <rect x="160" y="128" width="108" height="20" rx="4" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)"/>
+      <text class="badge-text" x="168" y="142" fill="var(--diagram-text-muted)">OFFLINE_QUEUE</text>
+    </g>
+
+    <!-- Card 1B: Ephemeral Presence & Typing -->
+    <g transform="translate(0, 218)">
+      <rect width="330" height="150" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-teal)"/>
+      <text class="card-title" x="26" y="25">Presence &amp; Ephemeral Signals</text>
+      <text class="card-item" x="16" y="50">&#8226; Heartbeat daemon tracking Online / Away / Offline</text>
+      <text class="card-item" x="16" y="70">&#8226; Debounced typing broadcast with 3s TTL expiry</text>
+      <text class="card-item" x="16" y="90">&#8226; Nearby Users discovery via Redis GEORADIUS</text>
+      <text class="card-item" x="16" y="110">&#8226; Per-user last-seen timestamps and privacy masks</text>
+      <rect x="16" y="122" width="144" height="18" rx="4" fill="var(--diagram-teal-surface)" stroke="var(--diagram-teal-border)"/>
+      <text class="badge-text" x="24" y="134" fill="var(--diagram-teal)">REDIS_GEO_INDEX: 5KM</text>
+    </g>
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- COLUMN 2: Real-Time Engine & Pub/Sub (x: 395, w: 410)    -->
+  <!-- ======================================================== -->
+  <g id="col-engine" transform="translate(395, 136)">
+    <!-- Column Header -->
+    <rect width="410" height="34" rx="6" fill="var(--diagram-pink-surface)" stroke="var(--diagram-pink-border)"/>
+    <text class="col-header" x="16" y="22">2. WebSocket Routing &amp; Distributed Fanout</text>
+    <rect x="306" y="8" width="88" height="18" rx="4" fill="var(--diagram-pink)" opacity="0.15"/>
+    <text class="badge-text" x="314" y="20" fill="var(--diagram-pink)">PUB_SUB_BUS</text>
+
+    <!-- Card 2A: Gateway Cluster & Room Manager -->
+    <g transform="translate(0, 44)">
+      <rect width="410" height="126" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-pink)"/>
+      <text class="card-title" x="26" y="25">Gateway Cluster &amp; Room Channels</text>
+      <text class="card-item" x="16" y="48">&#8226; TLS termination &amp; HTTP-to-WebSocket connection upgrade</text>
+      <text class="card-item" x="16" y="68">&#8226; Public vs. Private channel ACL &amp; invitation tokens</text>
+      <text class="card-item" x="16" y="88">&#8226; Deterministic DM room keys: min(user_a, b) + max(user_a, b)</text>
+      <rect x="16" y="98" width="128" height="18" rx="4" fill="var(--diagram-pink-surface)" stroke="var(--diagram-pink-border)"/>
+      <text class="badge-text" x="24" y="110" fill="var(--diagram-pink)">SOCKET_POOL_SCALING</text>
+      <rect x="154" y="98" width="134" height="18" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)"/>
+      <text class="badge-text" x="162" y="110" fill="var(--diagram-accent)">JWT_AUTH_HANDSHAKE</text>
+    </g>
+
+    <!-- Card 2B: Redis Pub/Sub Fanout & Delivery -->
+    <g transform="translate(0, 180)">
+      <rect width="410" height="188" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-purple)"/>
+      <text class="card-title" x="26" y="25">Redis Pub/Sub Distributed Message Fanout</text>
+      <text class="card-item" x="16" y="50">&#8226; Multi-node broker fanout across distributed pod instances</text>
+      <text class="card-item" x="16" y="70">&#8226; Channel topic naming: room:{id} and direct:{user_pair}</text>
+      <text class="card-item" x="16" y="90">&#8226; Monotonic message sequencing with ULID / Snowflake IDs</text>
+      <text class="card-item" x="16" y="110">&#8226; Cursor-based history query: GET /messages?before={ulid}</text>
+      <text class="card-item" x="16" y="130">&#8226; Push notification fallback for offline channel recipients</text>
+      <rect x="16" y="148" width="144" height="24" rx="4" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)"/>
+      <text class="badge-text" x="24" y="164" fill="var(--diagram-purple)">AT_LEAST_ONCE_DELIVERY</text>
+      <rect x="168" y="148" width="142" height="24" rx="4" fill="var(--diagram-teal-surface)" stroke="var(--diagram-teal-border)"/>
+      <text class="badge-text" x="176" y="164" fill="var(--diagram-teal)">UNREAD_COUNTER_HASH</text>
+    </g>
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- COLUMN 3: Media, Audio & Moderation (x: 830, w: 330)      -->
+  <!-- ======================================================== -->
+  <g id="col-media" transform="translate(830, 136)">
+    <!-- Column Header -->
+    <rect width="330" height="34" rx="6" fill="var(--diagram-blue-surface)" stroke="var(--diagram-blue-border)"/>
+    <text class="col-header" x="16" y="22">3. Media, Audio &amp; Moderation</text>
+    <rect x="238" y="8" width="76" height="18" rx="4" fill="var(--diagram-blue)" opacity="0.15"/>
+    <text class="badge-text" x="246" y="20" fill="var(--diagram-blue)">SERVICES</text>
+
+    <!-- Card 3A: Audio Voice Notes & Media Storage -->
+    <g transform="translate(0, 44)">
+      <rect width="330" height="126" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-blue)"/>
+      <text class="card-title" x="26" y="25">Audio Player &amp; Media Vault</text>
+      <text class="card-item" x="16" y="48">&#8226; Audio voice notes with waveform peak JSON</text>
+      <text class="card-item" x="16" y="68">&#8226; Direct S3 / MinIO pre-signed upload URLs</text>
+      <text class="card-item" x="16" y="88">&#8226; Image compression and thumbnail generation</text>
+      <rect x="16" y="98" width="144" height="18" rx="4" fill="var(--diagram-blue-surface)" stroke="var(--diagram-blue-border)"/>
+      <text class="badge-text" x="22" y="110" fill="var(--diagram-blue)">OPUS_AUDIO_STREAM</text>
+    </g>
+
+    <!-- Card 3B: Moderation & Complaints -->
+    <g transform="translate(0, 180)">
+      <rect width="330" height="110" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-amber)"/>
+      <text class="card-title" x="26" y="25">Moderation &amp; Complaints Desk</text>
+      <text class="card-item" x="16" y="48">&#8226; User complaint reporting &amp; audit review queue</text>
+      <text class="card-item" x="16" y="68">&#8226; Token bucket spam throttling (5 msgs / 3s)</text>
+      <text class="card-item" x="16" y="88">&#8226; Mute, kick, shadowban &amp; IP block controls</text>
+    </g>
+
+    <!-- Card 3C: Group Directory & Roles -->
+    <g transform="translate(0, 300)">
+      <rect width="330" height="68" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-teal)"/>
+      <text class="card-title" x="26" y="25">Room Roles &amp; Membership</text>
+      <text class="card-item" x="16" y="46">&#8226; Owner, Moderator, Member &amp; Guest hierarchy</text>
+    </g>
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- BOTTOM INFRASTRUCTURE LAYER: Storage & Delivery          -->
+  <!-- ======================================================== -->
+  <g id="bottom-infrastructure" transform="translate(40, 520)">
+    <rect width="1120" height="150" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+
+    <!-- Layer Header -->
+    <rect x="0" y="0" width="1120" height="32" rx="10" fill="var(--diagram-surface-strong)"/>
+    <text class="col-header" x="20" y="21">Persistence &amp; Streaming Backbone: PostgreSQL, Redis Cluster &amp; S3 Object Storage</text>
+    <rect x="990" y="7" width="114" height="18" rx="4" fill="var(--diagram-pink)" opacity="0.15"/>
+    <text class="badge-text" x="998" y="19" fill="var(--diagram-pink)">HIGH_THROUGHPUT</text>
+
+    <!-- Block 1: Redis In-Memory Bus & Presence -->
+    <g transform="translate(20, 44)">
+      <rect width="340" height="92" rx="6" fill="var(--diagram-pink-surface)" stroke="var(--diagram-pink-border)"/>
+      <text class="card-title" x="14" y="22" fill="var(--diagram-pink)">Redis Cluster (Pub/Sub &amp; Presence)</text>
+      <text class="card-item" x="14" y="42">&#8226; Ephemeral presence hash sets with 30s TTL</text>
+      <text class="card-item" x="14" y="60">&#8226; High-speed Pub/Sub topic fanout for active sockets</text>
+      <text class="card-item" x="14" y="78">&#8226; Geospatial indices for nearby user discovery</text>
+    </g>
+
+    <!-- Block 2: Relational Database & Search Index -->
+    <g transform="translate(380, 44)">
+      <rect width="360" height="92" rx="6" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)"/>
+      <text class="card-title" x="14" y="22" fill="var(--diagram-purple)">PostgreSQL Persistent Archive</text>
+      <text class="card-item" x="14" y="42">&#8226; Partitioned message tables with monotonic ULID keys</text>
+      <text class="card-item" x="14" y="60">&#8226; Full-text search on message content with tsvector</text>
+      <text class="card-item" x="14" y="78">&#8226; Room membership, role permissions &amp; complaint records</text>
+    </g>
+
+    <!-- Block 3: Object Storage & Push Service -->
+    <g transform="translate(760, 44)">
+      <rect width="340" height="92" rx="6" fill="var(--diagram-blue-surface)" stroke="var(--diagram-blue-border)"/>
+      <text class="card-title" x="14" y="22" fill="var(--diagram-blue)">Object Storage &amp; Push Fallback</text>
+      <text class="card-item" x="14" y="42">&#8226; S3 / MinIO: Voice clips, images &amp; file attachments</text>
+      <text class="card-item" x="14" y="60">&#8226; CDN distribution with short-lived presigned URLs</text>
+      <text class="card-item" x="14" y="78">&#8226; WebPush &amp; FCM tokens for offline mobile devices</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,323 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Provably Fair Online Lottery Platform Architecture</title>
+  <desc id="desc">System architecture for an online lottery and sweepstakes platform, showing ticket purchase concurrency, commit-reveal provable fairness, draw state machines, pari-mutuel prize allocation, and responsible gaming ledgers.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #7C3AED;
+        --diagram-accent-surface: #F5F3FF;
+        --diagram-accent-border: #DDD6FE;
+        --diagram-purple: #6D28D9;
+        --diagram-purple-surface: #EDE9FE;
+        --diagram-purple-border: #C4B5FD;
+        --diagram-cyan: #0891B2;
+        --diagram-cyan-surface: #ECFEFF;
+        --diagram-cyan-border: #A5F3FC;
+        --diagram-amber: #D97706;
+        --diagram-amber-surface: #FFFBEB;
+        --diagram-amber-border: #FDE68A;
+        --diagram-teal: #0D9488;
+        --diagram-teal-surface: #F0FDFA;
+        --diagram-teal-border: #99F6E4;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+        --diagram-arrow: #475569;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #090B14;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #334155;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-border-subtle: #1E293B;
+          --diagram-accent: #A78BFA;
+          --diagram-accent-surface: #2E1065;
+          --diagram-accent-border: #5B21B6;
+          --diagram-purple: #C084FC;
+          --diagram-purple-surface: #3B0764;
+          --diagram-purple-border: #7E22CE;
+          --diagram-cyan: #22D3EE;
+          --diagram-cyan-surface: #083344;
+          --diagram-cyan-border: #0E7490;
+          --diagram-amber: #FBBF24;
+          --diagram-amber-surface: #451A03;
+          --diagram-amber-border: #78350F;
+          --diagram-teal: #2DD4BF;
+          --diagram-teal-surface: #134E4A;
+          --diagram-teal-border: #0F766E;
+          --diagram-shadow-opacity: .25;
+          --diagram-arrow: #94A3B8;
+        }
+      }
+      .heading-title { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 20px; font-weight: 700; fill: var(--diagram-title); }
+      .heading-subtitle { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 12px; fill: var(--diagram-text-muted); }
+      .kpi-title { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 13px; font-weight: 700; fill: var(--diagram-title); }
+      .kpi-desc { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 10.5px; fill: var(--diagram-text-muted); }
+      .col-header { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 14px; font-weight: 700; fill: var(--diagram-title); }
+      .card-title { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 12px; font-weight: 700; fill: var(--diagram-title); }
+      .card-item { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 10px; fill: var(--diagram-text); }
+      .badge-text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9px; font-weight: 600; }
+      .flow-path { stroke: var(--diagram-arrow); stroke-width: 1.5; stroke-dasharray: 4 3; fill: none; }
+      .flow-packet { fill: var(--diagram-accent); opacity: 0; }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet { display: none; }
+      }
+    </style>
+    <filter id="card-shadow" x="-4%" y="-4%" width="108%" height="112%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-arrow)"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-accent)"/>
+    </marker>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="1200" height="700" rx="12" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
+  <rect width="100%" height="100%" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+
+  <!-- Flow Paths Layer (Rendered underneath nodes) -->
+  <path id="path-ticket-to-draw" class="flow-path" d="M 370 215 L 400 215" marker-end="url(#arrow-accent)"/>
+  <path id="path-seed-to-engine" class="flow-path" d="M 605 275 L 605 310" marker-end="url(#arrow-accent)"/>
+  <path id="path-engine-to-payout" class="flow-path" d="M 810 220 L 830 220" marker-end="url(#arrow-accent)"/>
+  <path id="path-payout-to-ledger" class="flow-path" d="M 810 370 L 830 370" marker-end="url(#arrow-accent)"/>
+  <path id="path-engine-to-infra" class="flow-path" d="M 605 440 L 605 520" marker-end="url(#arrow)"/>
+
+  <!-- Animated flow packets -->
+  <circle r="3" class="flow-packet">
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.1s" path="M 370 215 L 400 215"/>
+    <set attributeName="opacity" to="1" begin="0.1s"/>
+  </circle>
+  <circle r="3" class="flow-packet">
+    <animateMotion dur="2.0s" repeatCount="indefinite" begin="0.4s" path="M 605 275 L 605 310"/>
+    <set attributeName="opacity" to="1" begin="0.4s"/>
+  </circle>
+  <circle r="3" class="flow-packet">
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.8s" path="M 810 220 L 830 220"/>
+    <set attributeName="opacity" to="1" begin="0.8s"/>
+  </circle>
+  <circle r="3" class="flow-packet">
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.2s" path="M 810 370 L 830 370"/>
+    <set attributeName="opacity" to="1" begin="1.2s"/>
+  </circle>
+
+  <!-- Title Block -->
+  <g id="title-block" transform="translate(40, 34)">
+    <text class="heading-title" x="0" y="0">Provably Fair Online Lottery Platform Architecture</text>
+    <text class="heading-subtitle" x="0" y="18">Tamper-evident lottery engine: High-concurrency ticket sales, commit-reveal RNG, pari-mutuel prize pools &amp; double-entry ledgers</text>
+  </g>
+
+  <!-- Top KPI Ribbon -->
+  <g id="kpi-ribbon" transform="translate(40, 72)">
+    <!-- KPI 1: Active Draws & Jackpots -->
+    <g transform="translate(0, 0)">
+      <rect width="212" height="48" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" filter="url(#card-shadow)"/>
+      <rect width="4" height="48" rx="2" fill="var(--diagram-accent)"/>
+      <text class="kpi-title" x="16" y="20">Lottery Calendar</text>
+      <text class="kpi-desc" x="16" y="36">Lotto 6/49 &amp; raffle countdowns</text>
+    </g>
+    <!-- KPI 2: High-Concurrency Purchases -->
+    <g transform="translate(226, 0)">
+      <rect width="212" height="48" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" filter="url(#card-shadow)"/>
+      <rect width="4" height="48" rx="2" fill="var(--diagram-cyan)"/>
+      <text class="kpi-title" x="16" y="20">Atomic Ticket Engine</text>
+      <text class="kpi-desc" x="16" y="36">Zero-collision ticket sales</text>
+    </g>
+    <!-- KPI 3: Provably Fair Seed Vault -->
+    <g transform="translate(452, 0)">
+      <rect width="212" height="48" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" filter="url(#card-shadow)"/>
+      <rect width="4" height="48" rx="2" fill="var(--diagram-purple)"/>
+      <text class="kpi-title" x="16" y="20">Provable Fairness</text>
+      <text class="kpi-desc" x="16" y="36">Commit-reveal &amp; drand beacon</text>
+    </g>
+    <!-- KPI 4: Pari-Mutuel Prize Pool -->
+    <g transform="translate(678, 0)">
+      <rect width="212" height="48" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" filter="url(#card-shadow)"/>
+      <rect width="4" height="48" rx="2" fill="var(--diagram-amber)"/>
+      <text class="kpi-title" x="16" y="20">Pari-Mutuel Prizes</text>
+      <text class="kpi-desc" x="16" y="36">Tiered prize splits &amp; jackpots</text>
+    </g>
+    <!-- KPI 5: Responsible Gaming & Audit -->
+    <g transform="translate(904, 0)">
+      <rect width="216" height="48" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" filter="url(#card-shadow)"/>
+      <rect width="4" height="48" rx="2" fill="var(--diagram-teal)"/>
+      <text class="kpi-title" x="16" y="20">Ledger &amp; Compliance</text>
+      <text class="kpi-desc" x="16" y="36">Deposit limits &amp; double-entry</text>
+    </g>
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- COLUMN 1: Player Portal & Ticket Engine (x: 40, w: 330)   -->
+  <!-- ======================================================== -->
+  <g id="col-tickets" transform="translate(40, 136)">
+    <!-- Column Header -->
+    <rect width="330" height="34" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)"/>
+    <text class="col-header" x="16" y="22">1. Player Portal &amp; Ticket Sales</text>
+    <rect x="238" y="8" width="76" height="18" rx="4" fill="var(--diagram-accent)" opacity="0.15"/>
+    <text class="badge-text" x="246" y="20" fill="var(--diagram-accent)">E-COMMERCE</text>
+
+    <!-- Card 1A: Lottery Catalog & Calendar -->
+    <g transform="translate(0, 44)">
+      <rect width="330" height="162" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-accent)"/>
+      <text class="card-title" x="26" y="25">Lottery Catalog &amp; Number Picker</text>
+      <text class="card-item" x="16" y="50">&#8226; Game Formats: Lotto 6/49, Powerball &amp; Raffles</text>
+      <text class="card-item" x="16" y="70">&#8226; Interactive Lucky Number Grid &amp; Quick Pick RNG</text>
+      <text class="card-item" x="16" y="90">&#8226; Scheduled Draw Calendar with Live Countdown</text>
+      <text class="card-item" x="16" y="110">&#8226; Bulk Bundle Purchasing &amp; Syndicate Pools</text>
+      <rect x="16" y="128" width="134" height="20" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)"/>
+      <text class="badge-text" x="24" y="142" fill="var(--diagram-accent)">QUICK_PICK_CSPRNG</text>
+      <rect x="160" y="128" width="108" height="20" rx="4" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)"/>
+      <text class="badge-text" x="168" y="142" fill="var(--diagram-text-muted)">DRAW_COUNTDOWN</text>
+    </g>
+
+    <!-- Card 1B: Atomic Purchase & Locking -->
+    <g transform="translate(0, 218)">
+      <rect width="330" height="150" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-cyan)"/>
+      <text class="card-title" x="26" y="25">Atomic Ticket Sales &amp; Wallet Debit</text>
+      <text class="card-item" x="16" y="50">&#8226; Distributed Ticket Lock (Prevent Double-Sell)</text>
+      <text class="card-item" x="16" y="70">&#8226; Atomic Wallet Balance Deductions &amp; Payments</text>
+      <text class="card-item" x="16" y="90">&#8226; Cryptographic Ticket Serial Hash Issuance</text>
+      <text class="card-item" x="16" y="110">&#8226; Digital Ticket Dossier &amp; Proof of Purchase</text>
+      <rect x="16" y="122" width="144" height="18" rx="4" fill="var(--diagram-cyan-surface)" stroke="var(--diagram-cyan-border)"/>
+      <text class="badge-text" x="24" y="134" fill="var(--diagram-cyan)">REDIS_REDLOCK_SALES</text>
+    </g>
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- COLUMN 2: Provable Fairness & Draw Engine (x: 395, w: 410)-->
+  <!-- ======================================================== -->
+  <g id="col-draw" transform="translate(395, 136)">
+    <!-- Column Header -->
+    <rect width="410" height="34" rx="6" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)"/>
+    <text class="col-header" x="16" y="22">2. Provable Fairness &amp; Draw Execution Engine</text>
+    <rect x="306" y="8" width="88" height="18" rx="4" fill="var(--diagram-purple)" opacity="0.15"/>
+    <text class="badge-text" x="314" y="20" fill="var(--diagram-purple)">CRYPTOGRAPHY</text>
+
+    <!-- Card 2A: Commit-Reveal Seed Vault -->
+    <g transform="translate(0, 44)">
+      <rect width="410" height="126" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-purple)"/>
+      <text class="card-title" x="26" y="25">Commit-Reveal Cryptographic Seed Vault</text>
+      <text class="card-item" x="16" y="48">&#8226; Pre-Commitment: Publish SHA-256(ServerSeed) Before Sales</text>
+      <text class="card-item" x="16" y="68">&#8226; Public Entropy: Future Bitcoin Block Hash / drand Beacon</text>
+      <text class="card-item" x="16" y="88">&#8226; Combined Deterministic Seed: HMAC_SHA256(Server, Client)</text>
+      <rect x="16" y="98" width="128" height="18" rx="4" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)"/>
+      <text class="badge-text" x="24" y="110" fill="var(--diagram-purple)">COMMIT_SHA256_HASH</text>
+      <rect x="154" y="98" width="134" height="18" rx="4" fill="var(--diagram-cyan-surface)" stroke="var(--diagram-cyan-border)"/>
+      <text class="badge-text" x="162" y="110" fill="var(--diagram-cyan)">PUBLIC_ENTROPY_INJECT</text>
+    </g>
+
+    <!-- Card 2B: Draw State Machine & Winner Match -->
+    <g transform="translate(0, 180)">
+      <rect width="410" height="188" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-accent)"/>
+      <text class="card-title" x="26" y="25">Draw State Machine &amp; High-Speed Matching</text>
+      <text class="card-item" x="16" y="50">&#8226; State Flow: SALES_OPEN &#8594; LOCKED &#8594; DRAWING &#8594; SETTLED</text>
+      <text class="card-item" x="16" y="70">&#8226; Draw Lockdown: Absolute Ticket Sale Cutoff 5m Prior</text>
+      <text class="card-item" x="16" y="90">&#8226; Bitwise Number Matching: Evaluate 100k Tickets in &lt; 2s</text>
+      <text class="card-item" x="16" y="110">&#8226; Winner Verification: Independent Public Audit Endpoint</text>
+      <text class="card-item" x="16" y="130">&#8226; Webcast Real-Time Ball Drop Animation via WebSockets</text>
+      <rect x="16" y="148" width="144" height="24" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)"/>
+      <text class="badge-text" x="24" y="164" fill="var(--diagram-accent)">BITWISE_SET_INTERSECT</text>
+      <rect x="168" y="148" width="142" height="24" rx="4" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)"/>
+      <text class="badge-text" x="176" y="164" fill="var(--diagram-purple)">PUBLIC_VERIFY_ENDPOINT</text>
+    </g>
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- COLUMN 3: Prize Escrow, Ledger & Rules (x: 830, w: 330)   -->
+  <!-- ======================================================== -->
+  <g id="col-payout" transform="translate(830, 136)">
+    <!-- Column Header -->
+    <rect width="330" height="34" rx="6" fill="var(--diagram-amber-surface)" stroke="var(--diagram-amber-border)"/>
+    <text class="col-header" x="16" y="22">3. Prize Escrow &amp; Compliance</text>
+    <rect x="238" y="8" width="76" height="18" rx="4" fill="var(--diagram-amber)" opacity="0.15"/>
+    <text class="badge-text" x="246" y="20" fill="var(--diagram-amber)">SETTLEMENT</text>
+
+    <!-- Card 3A: Pari-Mutuel Prize Pool -->
+    <g transform="translate(0, 44)">
+      <rect width="330" height="126" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-amber)"/>
+      <text class="card-title" x="26" y="25">Pari-Mutuel Prize Pool</text>
+      <text class="card-item" x="16" y="48">&#8226; Tiered Prize Matrix (Tier 1: 50%, Tier 2: 20%)</text>
+      <text class="card-item" x="16" y="68">&#8226; Unclaimed Rollovers Boost Next Jackpot</text>
+      <text class="card-item" x="16" y="88">&#8226; Equal Headcount Split Among Matching Winners</text>
+      <rect x="16" y="98" width="144" height="18" rx="4" fill="var(--diagram-amber-surface)" stroke="var(--diagram-amber-border)"/>
+      <text class="badge-text" x="22" y="110" fill="var(--diagram-amber)">ROLLOVER_ACCUMULATOR</text>
+    </g>
+
+    <!-- Card 3B: Double-Entry Financial Ledger -->
+    <g transform="translate(0, 180)">
+      <rect width="330" height="110" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-teal)"/>
+      <text class="card-title" x="26" y="25">Double-Entry Financial Ledger</text>
+      <text class="card-item" x="16" y="48">&#8226; Strict Escrow Ring-Fencing for Prize Funds</text>
+      <text class="card-item" x="16" y="68">&#8226; Operator House Margin &amp; Charity Retainers</text>
+      <text class="card-item" x="16" y="88">&#8226; Instant Automated Wallet Credits for Low Tiers</text>
+    </g>
+
+    <!-- Card 3C: Responsible Gaming & KYC -->
+    <g transform="translate(0, 300)">
+      <rect width="330" height="68" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-purple)"/>
+      <text class="card-title" x="26" y="25">Responsible Gaming &amp; Limits</text>
+      <text class="card-item" x="16" y="46">&#8226; Deposit Ceilings, Self-Exclusion &amp; KYC Proof</text>
+    </g>
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- BOTTOM INFRASTRUCTURE LAYER: Bus, Ledger & Verification  -->
+  <!-- ======================================================== -->
+  <g id="bottom-infrastructure" transform="translate(40, 520)">
+    <rect width="1120" height="150" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+
+    <!-- Layer Header -->
+    <rect x="0" y="0" width="1120" height="32" rx="10" fill="var(--diagram-surface-strong)"/>
+    <text class="col-header" x="20" y="21">Platform Backbone: Concurrency Locking, Asynchronous Winner Matchers &amp; Audit Trail</text>
+    <rect x="990" y="7" width="114" height="18" rx="4" fill="var(--diagram-accent)" opacity="0.15"/>
+    <text class="badge-text" x="998" y="19" fill="var(--diagram-accent)">PROVABLY_FAIR</text>
+
+    <!-- Block 1: Redis Distributed Lock & Cache -->
+    <g transform="translate(20, 44)">
+      <rect width="340" height="92" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)"/>
+      <text class="card-title" x="14" y="22" fill="var(--diagram-accent)">Distributed Ticket Locking (Redis)</text>
+      <text class="card-item" x="14" y="42">&#8226; Redlock algorithm preventing concurrent sales</text>
+      <text class="card-item" x="14" y="60">&#8226; Active draw countdown timers &amp; jackpot caches</text>
+      <text class="card-item" x="14" y="78">&#8226; Real-time WebSocket ball animation broadcast</text>
+    </g>
+
+    <!-- Block 2: Batch Winner Evaluation Workers -->
+    <g transform="translate(380, 44)">
+      <rect width="360" height="92" rx="6" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)"/>
+      <text class="card-title" x="14" y="22" fill="var(--diagram-purple)">Async Winner Matching Workers</text>
+      <text class="card-item" x="14" y="42">&#8226; Celery / BullMQ workers executing bitwise matching</text>
+      <text class="card-item" x="14" y="60">&#8226; Tiered prize calculation &amp; wallet credit batching</text>
+      <text class="card-item" x="14" y="78">&#8226; High-tier tax withholding &amp; KYC claim flags</text>
+    </g>
+
+    <!-- Block 3: Relational Persistence & Blockchain Anchor -->
+    <g transform="translate(760, 44)">
+      <rect width="340" height="92" rx="6" fill="var(--diagram-teal-surface)" stroke="var(--diagram-teal-border)"/>
+      <text class="card-title" x="14" y="22" fill="var(--diagram-teal)">Audit Persistence &amp; Blockchain Anchor</text>
+      <text class="card-item" x="14" y="42">&#8226; PostgreSQL: Immutable ledger, draws &amp; tickets</text>
+      <text class="card-item" x="14" y="60">&#8226; Public transparency hash log for seed verification</text>
+      <text class="card-item" x="14" y="78">&#8226; Strict double-entry balance accounting tables</text>
+    </g>
+  </g>
+</svg>
+

@@ -1,0 +1,322 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">School Management System and Campus ERP Architecture</title>
+  <desc id="desc">System architecture for a multi-branch school management and student information system, coordinating academic structures, attendance tracking, exam gradebooks, tuition fee billing, and campus operations.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-blue: #1D4ED8;
+        --diagram-blue-surface: #DBEAFE;
+        --diagram-blue-border: #93C5FD;
+        --diagram-amber: #D97706;
+        --diagram-amber-surface: #FFFBEB;
+        --diagram-amber-border: #FDE68A;
+        --diagram-teal: #0D9488;
+        --diagram-teal-surface: #F0FDFA;
+        --diagram-teal-border: #99F6E4;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+        --diagram-arrow: #475569;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #090D16;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #334155;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-border-subtle: #1E293B;
+          --diagram-accent: #60A5FA;
+          --diagram-accent-surface: #1E3A8A;
+          --diagram-accent-border: #1D4ED8;
+          --diagram-blue: #93C5FD;
+          --diagram-blue-surface: #1E40AF;
+          --diagram-blue-border: #3B82F6;
+          --diagram-amber: #FBBF24;
+          --diagram-amber-surface: #451A03;
+          --diagram-amber-border: #78350F;
+          --diagram-teal: #2DD4BF;
+          --diagram-teal-surface: #134E4A;
+          --diagram-teal-border: #0F766E;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-surface: #2E1065;
+          --diagram-purple-border: #5B21B6;
+          --diagram-shadow-opacity: .25;
+          --diagram-arrow: #94A3B8;
+        }
+      }
+      .heading-title { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 20px; font-weight: 700; fill: var(--diagram-title); }
+      .heading-subtitle { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 12px; fill: var(--diagram-text-muted); }
+      .kpi-title { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 13px; font-weight: 700; fill: var(--diagram-title); }
+      .kpi-desc { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 10.5px; fill: var(--diagram-text-muted); }
+      .col-header { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 14px; font-weight: 700; fill: var(--diagram-title); }
+      .card-title { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 12px; font-weight: 700; fill: var(--diagram-title); }
+      .card-item { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 10px; fill: var(--diagram-text); }
+      .badge-text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9px; font-weight: 600; }
+      .flow-path { stroke: var(--diagram-arrow); stroke-width: 1.5; stroke-dasharray: 4 3; fill: none; }
+      .flow-packet { fill: var(--diagram-accent); opacity: 0; }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet { display: none; }
+      }
+    </style>
+    <filter id="card-shadow" x="-4%" y="-4%" width="108%" height="112%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-arrow)"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-accent)"/>
+    </marker>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="1200" height="700" rx="12" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
+  <rect width="100%" height="100%" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+
+  <!-- Flow Paths Layer (Rendered underneath nodes) -->
+  <path id="path-academics-to-exam" class="flow-path" d="M 370 215 L 400 215" marker-end="url(#arrow-accent)"/>
+  <path id="path-exam-to-attendance" class="flow-path" d="M 605 275 L 605 310" marker-end="url(#arrow-accent)"/>
+  <path id="path-exam-to-fee" class="flow-path" d="M 810 220 L 830 220" marker-end="url(#arrow-accent)"/>
+  <path id="path-fee-to-logistics" class="flow-path" d="M 810 370 L 830 370" marker-end="url(#arrow-accent)"/>
+  <path id="path-attendance-to-infra" class="flow-path" d="M 605 440 L 605 520" marker-end="url(#arrow)"/>
+
+  <!-- Animated flow packets -->
+  <circle r="3" class="flow-packet">
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.1s" path="M 370 215 L 400 215"/>
+    <set attributeName="opacity" to="1" begin="0.1s"/>
+  </circle>
+  <circle r="3" class="flow-packet">
+    <animateMotion dur="2.0s" repeatCount="indefinite" begin="0.4s" path="M 605 275 L 605 310"/>
+    <set attributeName="opacity" to="1" begin="0.4s"/>
+  </circle>
+  <circle r="3" class="flow-packet">
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.8s" path="M 810 220 L 830 220"/>
+    <set attributeName="opacity" to="1" begin="0.8s"/>
+  </circle>
+  <circle r="3" class="flow-packet">
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.2s" path="M 810 370 L 830 370"/>
+    <set attributeName="opacity" to="1" begin="1.2s"/>
+  </circle>
+
+  <!-- Title Block -->
+  <g id="title-block" transform="translate(40, 34)">
+    <text class="heading-title" x="0" y="0">School Management System and Campus ERP Architecture</text>
+    <text class="heading-subtitle" x="0" y="18">Multi-branch institutional operations: Academic hierarchies, student/parent portals, exam gradebooks &amp; fee billing</text>
+  </g>
+
+  <!-- Top KPI Ribbon -->
+  <g id="kpi-ribbon" transform="translate(40, 72)">
+    <!-- KPI 1: Multi-Branch Strength -->
+    <g transform="translate(0, 0)">
+      <rect width="212" height="48" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" filter="url(#card-shadow)"/>
+      <rect width="4" height="48" rx="2" fill="var(--diagram-accent)"/>
+      <text class="kpi-title" x="16" y="20">All Branch Strength</text>
+      <text class="kpi-desc" x="16" y="36">Multi-campus institution stats</text>
+    </g>
+    <!-- KPI 2: Student & Parent Strength -->
+    <g transform="translate(226, 0)">
+      <rect width="212" height="48" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" filter="url(#card-shadow)"/>
+      <rect width="4" height="48" rx="2" fill="var(--diagram-blue)"/>
+      <text class="kpi-title" x="16" y="20">Students &amp; Parents</text>
+      <text class="kpi-desc" x="16" y="36">Family portal &amp; RFID cards</text>
+    </g>
+    <!-- KPI 3: Staff & Faculty -->
+    <g transform="translate(452, 0)">
+      <rect width="212" height="48" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" filter="url(#card-shadow)"/>
+      <rect width="4" height="48" rx="2" fill="var(--diagram-purple)"/>
+      <text class="kpi-title" x="16" y="20">Teachers &amp; Staff</text>
+      <text class="kpi-desc" x="16" y="36">Faculty assignments &amp; HR</text>
+    </g>
+    <!-- KPI 4: Tuition Fee Summary -->
+    <g transform="translate(678, 0)">
+      <rect width="212" height="48" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" filter="url(#card-shadow)"/>
+      <rect width="4" height="48" rx="2" fill="var(--diagram-amber)"/>
+      <text class="kpi-title" x="16" y="20">Tuition Fee Ledger</text>
+      <text class="kpi-desc" x="16" y="36">Collected, remaining &amp; dues</text>
+    </g>
+    <!-- KPI 5: Daily Attendance -->
+    <g transform="translate(904, 0)">
+      <rect width="216" height="48" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" filter="url(#card-shadow)"/>
+      <rect width="4" height="48" rx="2" fill="var(--diagram-teal)"/>
+      <text class="kpi-title" x="16" y="20">Daily Attendance</text>
+      <text class="kpi-desc" x="16" y="36">Biometric gate &amp; parent alerts</text>
+    </g>
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- COLUMN 1: Academic Structure & Portals (x: 40, w: 330)   -->
+  <!-- ======================================================== -->
+  <g id="col-academic" transform="translate(40, 136)">
+    <!-- Column Header -->
+    <rect width="330" height="34" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)"/>
+    <text class="col-header" x="16" y="22">1. Academic Structure &amp; Portals</text>
+    <rect x="238" y="8" width="76" height="18" rx="4" fill="var(--diagram-accent)" opacity="0.15"/>
+    <text class="badge-text" x="246" y="20" fill="var(--diagram-accent)">HIERARCHY</text>
+
+    <!-- Card 1A: Multi-Branch Academic Matrix -->
+    <g transform="translate(0, 44)">
+      <rect width="330" height="162" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-accent)"/>
+      <text class="card-title" x="26" y="25">Academic Hierarchy &amp; Timetable</text>
+      <text class="card-item" x="16" y="50">&#8226; Campuses &#8594; Academic Sessions (2024-2025)</text>
+      <text class="card-item" x="16" y="70">&#8226; Grades &amp; Sections (Grade 10-A, 10-B)</text>
+      <text class="card-item" x="16" y="90">&#8226; Subject Allocation &amp; Period Timetable Solver</text>
+      <text class="card-item" x="16" y="110">&#8226; Annual Batch Promotion &amp; Graduation Rollover</text>
+      <rect x="16" y="128" width="134" height="20" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)"/>
+      <text class="badge-text" x="24" y="142" fill="var(--diagram-accent)">SESSION_ROLLOVER</text>
+      <rect x="160" y="128" width="108" height="20" rx="4" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)"/>
+      <text class="badge-text" x="168" y="142" fill="var(--diagram-text-muted)">TIMETABLE_ENGINE</text>
+    </g>
+
+    <!-- Card 1B: Stakeholder Roles & Student CRM -->
+    <g transform="translate(0, 218)">
+      <rect width="330" height="150" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-blue)"/>
+      <text class="card-title" x="26" y="25">Stakeholder RBAC &amp; Student CRM</text>
+      <text class="card-item" x="16" y="50">&#8226; 4 Primary Roles: Admin, Teacher, Parent, Student</text>
+      <text class="card-item" x="16" y="70">&#8226; Student Dossier: Medical, Guardian &amp; Academic</text>
+      <text class="card-item" x="16" y="90">&#8226; Automated RFID / Barcode Student ID Generator</text>
+      <text class="card-item" x="16" y="110">&#8226; Parent Portal: Grades, Fee Invoices &amp; Alerts</text>
+      <rect x="16" y="122" width="144" height="18" rx="4" fill="var(--diagram-blue-surface)" stroke="var(--diagram-blue-border)"/>
+      <text class="badge-text" x="24" y="134" fill="var(--diagram-blue)">PARENT_STUDENT_APP</text>
+    </g>
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- COLUMN 2: Exam Master & Attendance (x: 395, w: 410)      -->
+  <!-- ======================================================== -->
+  <g id="col-evaluation" transform="translate(395, 136)">
+    <!-- Column Header -->
+    <rect width="410" height="34" rx="6" fill="var(--diagram-amber-surface)" stroke="var(--diagram-amber-border)"/>
+    <text class="col-header" x="16" y="22">2. Examination Master &amp; Attendance Hub</text>
+    <rect x="306" y="8" width="88" height="18" rx="4" fill="var(--diagram-amber)" opacity="0.15"/>
+    <text class="badge-text" x="314" y="20" fill="var(--diagram-amber)">ASSESSMENT</text>
+
+    <!-- Card 2A: Exam Master & Report Cards -->
+    <g transform="translate(0, 44)">
+      <rect width="410" height="126" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-amber)"/>
+      <text class="card-title" x="26" y="25">Exam Master &amp; Report Card Generator</text>
+      <text class="card-item" x="16" y="48">&#8226; Terms, Continuous Assessments &amp; Online CBT Exams</text>
+      <text class="card-item" x="16" y="68">&#8226; Grading Systems: GPA, Weighted Percentages, Letter Marks</text>
+      <text class="card-item" x="16" y="88">&#8226; Automated PDF Term Report Card Builder with Remarks</text>
+      <rect x="16" y="98" width="128" height="18" rx="4" fill="var(--diagram-amber-surface)" stroke="var(--diagram-amber-border)"/>
+      <text class="badge-text" x="24" y="110" fill="var(--diagram-amber)">GPA_SCALING_ENGINE</text>
+      <rect x="154" y="98" width="134" height="18" rx="4" fill="var(--diagram-teal-surface)" stroke="var(--diagram-teal-border)"/>
+      <text class="badge-text" x="162" y="110" fill="var(--diagram-teal)">PDF_REPORT_CARD_GEN</text>
+    </g>
+
+    <!-- Card 2B: Biometric Attendance & Parent Alerts -->
+    <g transform="translate(0, 180)">
+      <rect width="410" height="188" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-teal)"/>
+      <text class="card-title" x="26" y="25">Attendance Engine &amp; Biometric RFID Gateway</text>
+      <text class="card-item" x="16" y="50">&#8226; Gate Ingress: Biometric Fingerprint &amp; RFID Card Swipes</text>
+      <text class="card-item" x="16" y="70">&#8226; Real-Time Parent SMS Trigger on Entry and Exit Swipes</text>
+      <text class="card-item" x="16" y="90">&#8226; Period-Wise Classroom Attendance Recording for Teachers</text>
+      <text class="card-item" x="16" y="110">&#8226; Minimum Attendance Thresholds for Exam Eligibility (75%)</text>
+      <text class="card-item" x="16" y="130">&#8226; Staff Attendance, Leave Requests &amp; Payroll Timesheets</text>
+      <rect x="16" y="148" width="144" height="24" rx="4" fill="var(--diagram-teal-surface)" stroke="var(--diagram-teal-border)"/>
+      <text class="badge-text" x="24" y="164" fill="var(--diagram-teal)">RFID_GATE_TRIGGER</text>
+      <rect x="168" y="148" width="142" height="24" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)"/>
+      <text class="badge-text" x="176" y="164" fill="var(--diagram-accent)">PARENT_SMS_GATEWAY</text>
+    </g>
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- COLUMN 3: Fee Ledger & Campus Logistics (x: 830, w: 330) -->
+  <!-- ======================================================== -->
+  <g id="col-finance" transform="translate(830, 136)">
+    <!-- Column Header -->
+    <rect width="330" height="34" rx="6" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)"/>
+    <text class="col-header" x="16" y="22">3. Fees, Logistics &amp; Operations</text>
+    <rect x="238" y="8" width="76" height="18" rx="4" fill="var(--diagram-purple)" opacity="0.15"/>
+    <text class="badge-text" x="246" y="20" fill="var(--diagram-purple)">OPERATIONS</text>
+
+    <!-- Card 3A: Tuition Fee Ledger -->
+    <g transform="translate(0, 44)">
+      <rect width="330" height="126" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-amber)"/>
+      <text class="card-title" x="26" y="25">Tuition Fee Ledger &amp; Collections</text>
+      <text class="card-item" x="16" y="48">&#8226; Fee Heads: Tuition, Transport, Lab &amp; Hostel</text>
+      <text class="card-item" x="16" y="68">&#8226; Payment Plans: Monthly, Quarterly &amp; Annual</text>
+      <text class="card-item" x="16" y="88">&#8226; Automated Sibling Discounts &amp; Late Fee Penalties</text>
+      <rect x="16" y="98" width="144" height="18" rx="4" fill="var(--diagram-amber-surface)" stroke="var(--diagram-amber-border)"/>
+      <text class="badge-text" x="22" y="110" fill="var(--diagram-amber)">FEE_DISCOUNT_RULES</text>
+    </g>
+
+    <!-- Card 3B: Campus Logistics -->
+    <g transform="translate(0, 180)">
+      <rect width="330" height="110" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-purple)"/>
+      <text class="card-title" x="26" y="25">Campus Operations &amp; Logistics</text>
+      <text class="card-item" x="16" y="48">&#8226; Library: ISBN Cataloging, Loans &amp; Fines</text>
+      <text class="card-item" x="16" y="68">&#8226; Transport: Bus Routes, Stops &amp; GPS Tracking</text>
+      <text class="card-item" x="16" y="88">&#8226; Certificates: Transfer, Character &amp; Merit</text>
+    </g>
+
+    <!-- Card 3C: Homework & Virtual Classrooms -->
+    <g transform="translate(0, 300)">
+      <rect width="330" height="68" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-teal)"/>
+      <text class="card-title" x="26" y="25">Homework &amp; Virtual Classes</text>
+      <text class="card-item" x="16" y="46">&#8226; Assignments, Syllabus Uploads &amp; Live Rooms</text>
+    </g>
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- BOTTOM INFRASTRUCTURE LAYER: Bus, Sync & Persistence     -->
+  <!-- ======================================================== -->
+  <g id="bottom-infrastructure" transform="translate(40, 520)">
+    <rect width="1120" height="150" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+
+    <!-- Layer Header -->
+    <rect x="0" y="0" width="1120" height="32" rx="10" fill="var(--diagram-surface-strong)"/>
+    <text class="col-header" x="20" y="21">Platform Backbone: Biometric Ingestion Bus, Multi-Branch Partitioning &amp; Archival Store</text>
+    <rect x="990" y="7" width="114" height="18" rx="4" fill="var(--diagram-accent)" opacity="0.15"/>
+    <text class="badge-text" x="998" y="19" fill="var(--diagram-accent)">MULTI_BRANCH</text>
+
+    <!-- Block 1: Real-Time Event & SMS Bus -->
+    <g transform="translate(20, 44)">
+      <rect width="340" height="92" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)"/>
+      <text class="card-title" x="14" y="22" fill="var(--diagram-accent)">Biometric &amp; Notification Bus</text>
+      <text class="card-item" x="14" y="42">&#8226; Ingestion of RFID gate swipes from edge devices</text>
+      <text class="card-item" x="14" y="60">&#8226; Automated parent SMS triggers via telco APIs</text>
+      <text class="card-item" x="14" y="78">&#8226; Push notifications for homework and fee deadlines</text>
+    </g>
+
+    <!-- Block 2: Academic Promotion & Scheduler -->
+    <g transform="translate(380, 44)">
+      <rect width="360" height="92" rx="6" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)"/>
+      <text class="card-title" x="14" y="22" fill="var(--diagram-purple)">Promotion &amp; Scheduling Engine</text>
+      <text class="card-item" x="14" y="42">&#8226; Annual session rollover (Grade 9-A &#8594; Grade 10-A)</text>
+      <text class="card-item" x="14" y="60">&#8226; Timetable collision resolver (Teacher &amp; Room clashes)</text>
+      <text class="card-item" x="14" y="78">&#8226; Batch report card compilation with PDF caching</text>
+    </g>
+
+    <!-- Block 3: Relational DB & Document Store -->
+    <g transform="translate(760, 44)">
+      <rect width="340" height="92" rx="6" fill="var(--diagram-teal-surface)" stroke="var(--diagram-teal-border)"/>
+      <text class="card-title" x="14" y="22" fill="var(--diagram-teal)">Database &amp; Academic Records Vault</text>
+      <text class="card-item" x="14" y="42">&#8226; PostgreSQL: Multi-branch academic schema</text>
+      <text class="card-item" x="14" y="60">&#8226; S3 Vault: Report cards, certificates &amp; IDs</text>
+      <text class="card-item" x="14" y="78">&#8226; Double-entry ledger for school fee revenue</text>
+    </g>
+  </g>
+</svg>

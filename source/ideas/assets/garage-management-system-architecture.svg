@@ -1,0 +1,352 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Garage Management System Architecture and Workflow</title>
+  <desc id="desc">Domain architecture for a garage and auto repair workshop management system, linking customer vehicle intake, inspection observation checklists, job card lifecycle, bay scheduling, parts inventory, and split-tax invoicing.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #F5F3FF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #7C3AED;
+        --diagram-accent-surface: #F5F3FF;
+        --diagram-accent-border: #DDD6FE;
+        --diagram-blue: #0284C7;
+        --diagram-blue-surface: #F0F9FF;
+        --diagram-blue-border: #BAE6FD;
+        --diagram-emerald: #059669;
+        --diagram-emerald-surface: #ECFDF5;
+        --diagram-emerald-border: #A7F3D0;
+        --diagram-amber: #D97706;
+        --diagram-amber-surface: #FFFBEB;
+        --diagram-amber-border: #FDE68A;
+        --diagram-rose: #E11D48;
+        --diagram-rose-surface: #FFF1F2;
+        --diagram-rose-border: #FECDD3;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+        --diagram-arrow: #475569;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-bg-start: #152232;
+          --diagram-bg-end: #1E1B4B;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #334155;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-border-subtle: #1E293B;
+          --diagram-accent: #C084FC;
+          --diagram-accent-surface: #2E1065;
+          --diagram-accent-border: #581C87;
+          --diagram-blue: #38BDF8;
+          --diagram-blue-surface: #082F49;
+          --diagram-blue-border: #0369A1;
+          --diagram-emerald: #34D399;
+          --diagram-emerald-surface: #064E3B;
+          --diagram-emerald-border: #047857;
+          --diagram-amber: #FBBF24;
+          --diagram-amber-surface: #451A03;
+          --diagram-amber-border: #78350F;
+          --diagram-rose: #FB7185;
+          --diagram-rose-surface: #4C0519;
+          --diagram-rose-border: #881337;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .35;
+          --diagram-arrow: #94A3B8;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-bg-start: #152232;
+        --diagram-bg-end: #1E1B4B;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #334155;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-border-subtle: #1E293B;
+        --diagram-accent: #C084FC;
+        --diagram-accent-surface: #2E1065;
+        --diagram-accent-border: #581C87;
+        --diagram-blue: #38BDF8;
+        --diagram-blue-surface: #082F49;
+        --diagram-blue-border: #0369A1;
+        --diagram-emerald: #34D399;
+        --diagram-emerald-surface: #064E3B;
+        --diagram-emerald-border: #047857;
+        --diagram-amber: #FBBF24;
+        --diagram-amber-surface: #451A03;
+        --diagram-amber-border: #78350F;
+        --diagram-rose: #FB7185;
+        --diagram-rose-surface: #4C0519;
+        --diagram-rose-border: #881337;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .35;
+        --diagram-arrow: #94A3B8;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #F5F3FF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #7C3AED;
+        --diagram-accent-surface: #F5F3FF;
+        --diagram-accent-border: #DDD6FE;
+        --diagram-blue: #0284C7;
+        --diagram-blue-surface: #F0F9FF;
+        --diagram-blue-border: #BAE6FD;
+        --diagram-emerald: #059669;
+        --diagram-emerald-surface: #ECFDF5;
+        --diagram-emerald-border: #A7F3D0;
+        --diagram-amber: #D97706;
+        --diagram-amber-surface: #FFFBEB;
+        --diagram-amber-border: #FDE68A;
+        --diagram-rose: #E11D48;
+        --diagram-rose-surface: #FFF1F2;
+        --diagram-rose-border: #FECDD3;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+        --diagram-arrow: #475569;
+      }
+      text {
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-dot {
+          display: none;
+        }
+      }
+    </style>
+    <filter id="shadow" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-arrow)"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-blue)"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent)"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-emerald)"/>
+    </marker>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="1200" height="700" rx="20" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
+
+  <!-- Header Section -->
+  <text x="50" y="40" font-size="12" font-weight="700" letter-spacing="0.08em" fill="var(--diagram-accent)">IDEAS / FULL-STACK APPLICATION BLUEPRINT</text>
+  <text x="50" y="74" font-size="28" font-weight="800" fill="var(--diagram-title)">Garage Management System Architecture &amp; Workflow</text>
+  <text x="50" y="104" font-size="15" font-weight="400" fill="var(--diagram-text-muted)">Coordinating customer vehicle intake, inspection checklists, repair job cards, parts inventory, and split-tax billing.</text>
+
+  <!-- ==================== FLOW CONNECTORS (DOM Order: Behind Cards) ==================== -->
+  <!-- Connector 1: Intake to Job Card -->
+  <path id="path-intake-to-job" d="M380 255 L430 255" fill="none" stroke="var(--diagram-blue)" stroke-width="2" marker-end="url(#arrow-blue)"/>
+
+  <!-- Connector 2: Observation to Job Card -->
+  <path id="path-obs-to-job" d="M380 470 L405 470 L405 320 L430 320" fill="none" stroke="var(--diagram-arrow)" stroke-width="1.8" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+
+  <!-- Connector 3: Job Card to Bay Schedule -->
+  <path id="path-job-to-bay" d="M600 380 L600 405" fill="none" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#arrow-accent)"/>
+
+  <!-- Connector 4: Job Card to Inventory -->
+  <path id="path-job-to-inv" d="M770 255 L820 255" fill="none" stroke="var(--diagram-amber)" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Connector 5: Job Card to Billing -->
+  <path id="path-job-to-billing" d="M770 320 L795 320 L795 470 L820 470" fill="none" stroke="var(--diagram-emerald)" stroke-width="2" marker-end="url(#arrow-emerald)"/>
+
+  <!-- Animated flow dots -->
+  <circle cx="0" cy="0" r="3.5" fill="var(--diagram-blue)" class="flow-dot" opacity="0">
+    <animateMotion path="M380 255 L430 255" dur="2s" repeatCount="indefinite" begin="0.1s"/>
+    <set attributeName="opacity" to="1" begin="0.1s"/>
+  </circle>
+  <circle cx="0" cy="0" r="3.5" fill="var(--diagram-emerald)" class="flow-dot" opacity="0">
+    <animateMotion path="M770 320 L795 320 L795 470 L820 470" dur="2.4s" repeatCount="indefinite" begin="0.4s"/>
+    <set attributeName="opacity" to="1" begin="0.4s"/>
+  </circle>
+
+  <!-- ==================== COLUMN 1: INTAKE & DIAGNOSTICS ==================== -->
+  <!-- Container Column 1 -->
+  <rect x="50" y="140" width="330" height="490" rx="14" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.2" filter="url(#shadow)"/>
+  
+  <!-- Column 1 Header Pill -->
+  <rect x="66" y="156" width="170" height="26" rx="6" fill="var(--diagram-blue-surface)" stroke="var(--diagram-blue-border)" stroke-width="1"/>
+  <text x="76" y="173" font-size="12" font-weight="700" fill="var(--diagram-blue)">1. VEHICLE INTAKE &amp; LOGS</text>
+
+  <!-- Card 1.1: Customer & Vehicle Registry -->
+  <rect x="66" y="196" width="298" height="175" rx="10" fill="var(--diagram-bg)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  <text x="82" y="222" font-size="14" font-weight="700" fill="var(--diagram-title)">Customer &amp; Vehicle Registry</text>
+  <text x="82" y="242" font-size="12" font-weight="400" fill="var(--diagram-text-muted)">Owner profile &amp; vehicle identification</text>
+
+  <rect x="82" y="256" width="266" height="30" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  <text x="92" y="275" font-size="11" font-weight="600" fill="var(--diagram-text)">VIN, Plate, Make, Model &amp; Odometer</text>
+
+  <rect x="82" y="294" width="266" height="30" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  <text x="92" y="313" font-size="11" font-weight="600" fill="var(--diagram-text)">Service History &amp; Warranty Status</text>
+
+  <rect x="82" y="332" width="266" height="26" rx="5" fill="var(--diagram-blue-surface)" stroke="none"/>
+  <text x="92" y="349" font-size="10" font-weight="600" fill="var(--diagram-blue)">Intake: Fuel Level, Complaints &amp; Photos</text>
+
+  <!-- Card 1.2: Observation Library & Checklist -->
+  <rect x="66" y="385" width="298" height="230" rx="10" fill="var(--diagram-bg)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  <text x="82" y="411" font-size="14" font-weight="700" fill="var(--diagram-title)">Observation Library &amp; Inspection</text>
+  <text x="82" y="431" font-size="12" font-weight="400" fill="var(--diagram-text-muted)">Standardized multi-point diagnosis</text>
+
+  <!-- Inspection item pills -->
+  <g transform="translate(82, 445)">
+    <rect x="0" y="0" width="128" height="28" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="10" y="18" font-size="10.5" font-weight="500" fill="var(--diagram-text)">Brakes &amp; Suspension</text>
+
+    <rect x="138" y="0" width="128" height="28" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="148" y="18" font-size="10.5" font-weight="500" fill="var(--diagram-text)">Engine &amp; Gearbox</text>
+
+    <rect x="0" y="36" width="128" height="28" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="10" y="54" font-size="10.5" font-weight="500" fill="var(--diagram-text)">Tires &amp; Alignment</text>
+
+    <rect x="138" y="36" width="128" height="28" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="148" y="54" font-size="10.5" font-weight="500" fill="var(--diagram-text)">Battery &amp; Electrical</text>
+  </g>
+
+  <rect x="82" y="525" width="266" height="42" rx="6" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  <text x="92" y="543" font-size="11" font-weight="600" fill="var(--diagram-text)">Pre-defined Fault Codes &amp; Notes</text>
+  <text x="92" y="559" font-size="10" font-weight="400" fill="var(--diagram-text-muted)">Directly feeds repair estimates &amp; quotes</text>
+
+  <rect x="82" y="575" width="266" height="26" rx="5" fill="var(--diagram-amber-surface)" stroke="none"/>
+  <text x="92" y="592" font-size="10" font-weight="600" fill="var(--diagram-amber)">Requires Customer Estimate Approval</text>
+
+  <!-- ==================== COLUMN 2: JOB CARD CORE & BAY EXECUTION ==================== -->
+  <!-- Container Column 2 -->
+  <rect x="430" y="140" width="340" height="490" rx="14" fill="var(--diagram-surface)" stroke="var(--diagram-accent-border)" stroke-width="1.6" filter="url(#shadow)"/>
+  
+  <!-- Column 2 Header Pill -->
+  <rect x="446" y="156" width="185" height="26" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+  <text x="456" y="173" font-size="12" font-weight="700" fill="var(--diagram-accent)">2. WORK ORDER CORE ENGINE</text>
+
+  <!-- Card 2.1: Job Card State Machine -->
+  <rect x="446" y="196" width="308" height="184" rx="10" fill="var(--diagram-bg)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  <text x="462" y="222" font-size="14" font-weight="700" fill="var(--diagram-title)">Job Card State Machine</text>
+  <text x="462" y="242" font-size="12" font-weight="400" fill="var(--diagram-text-muted)">Repair order lifecycle &amp; mechanic tasks</text>
+
+  <!-- State steps pills -->
+  <g transform="translate(462, 256)">
+    <!-- Stage 1 -->
+    <rect x="0" y="0" width="84" height="26" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="8" y="17" font-size="10" font-weight="700" fill="var(--diagram-blue)">1. INTAKE</text>
+
+    <!-- Arrow right -->
+    <path d="M89 13 L97 13" stroke="var(--diagram-arrow)" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <!-- Stage 2 -->
+    <rect x="102" y="0" width="88" height="26" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="108" y="17" font-size="10" font-weight="700" fill="var(--diagram-amber)">2. ESTIMATE</text>
+
+    <!-- Arrow right -->
+    <path d="M195 13 L203 13" stroke="var(--diagram-arrow)" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <!-- Stage 3 -->
+    <rect x="208" y="0" width="68" height="26" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+    <text x="214" y="17" font-size="10" font-weight="700" fill="var(--diagram-accent)">3. ACTIVE</text>
+
+    <!-- Stage 4 & 5 Row -->
+    <rect x="0" y="34" width="134" height="26" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="8" y="51" font-size="9.5" font-weight="600" fill="var(--diagram-text)">4. QUALITY CHECK / TEST</text>
+
+    <!-- Arrow right -->
+    <path d="M139 47 L147 47" stroke="var(--diagram-arrow)" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <!-- Stage 5 -->
+    <rect x="152" y="34" width="124" height="26" rx="4" fill="var(--diagram-emerald-surface)" stroke="var(--diagram-emerald-border)" stroke-width="1"/>
+    <text x="158" y="51" font-size="9.5" font-weight="700" fill="var(--diagram-emerald)">5. INVOICED / CLOSED</text>
+  </g>
+
+  <!-- Job card details box -->
+  <rect x="462" y="326" width="276" height="42" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  <text x="472" y="344" font-size="11" font-weight="600" fill="var(--diagram-text)">Logged Labor Hours &amp; Flat Rate Catalog</text>
+  <text x="472" y="360" font-size="10" font-weight="400" fill="var(--diagram-text-muted)">Mechanic timesheet, notes &amp; sign-off</text>
+
+  <!-- Card 2.2: Bay Scheduling & Technician Calendar -->
+  <rect x="446" y="405" width="308" height="210" rx="10" fill="var(--diagram-bg)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  <text x="462" y="431" font-size="14" font-weight="700" fill="var(--diagram-title)">Bay Scheduling &amp; Calendar</text>
+  <text x="462" y="451" font-size="12" font-weight="400" fill="var(--diagram-text-muted)">Workstation lifts &amp; mechanic dispatch</text>
+
+  <!-- Calendar mini visualization -->
+  <rect x="462" y="465" width="276" height="74" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  <text x="472" y="485" font-size="11" font-weight="700" fill="var(--diagram-title)">Bay 1 (Lift): Brake Overhaul &#8226; John M.</text>
+  <text x="472" y="503" font-size="11" font-weight="700" fill="var(--diagram-title)">Bay 2 (Diagnostic): ECU Scan &#8226; Sarah K.</text>
+  <text x="472" y="521" font-size="10.5" font-weight="500" fill="var(--diagram-text-muted)">Bay 3 (Express): Ready &#8226; Next: 14:00 Service</text>
+
+  <rect x="462" y="549" width="276" height="52" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+  <text x="472" y="569" font-size="11" font-weight="700" fill="var(--diagram-accent)">Mechanic Productivity Metrics</text>
+  <text x="472" y="587" font-size="10" font-weight="500" fill="var(--diagram-text)">Billable vs actual hours, rework rate</text>
+
+  <!-- ==================== COLUMN 3: INVENTORY, BILLING & COMPLIANCE ==================== -->
+  <!-- Container Column 3 -->
+  <rect x="820" y="140" width="330" height="490" rx="14" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.2" filter="url(#shadow)"/>
+  
+  <!-- Column 3 Header Pill -->
+  <rect x="836" y="156" width="180" height="26" rx="6" fill="var(--diagram-emerald-surface)" stroke="var(--diagram-emerald-border)" stroke-width="1"/>
+  <text x="846" y="173" font-size="12" font-weight="700" fill="var(--diagram-emerald)">3. PARTS, BILLING &amp; AUDIT</text>
+
+  <!-- Card 3.1: Inventory & Parts Allocation -->
+  <rect x="836" y="196" width="298" height="175" rx="10" fill="var(--diagram-bg)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  <text x="852" y="222" font-size="14" font-weight="700" fill="var(--diagram-title)">Inventory &amp; Parts Management</text>
+  <text x="852" y="242" font-size="12" font-weight="400" fill="var(--diagram-text-muted)">Stock requisition &amp; counter sales</text>
+
+  <rect x="852" y="256" width="266" height="30" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  <text x="862" y="275" font-size="10.5" font-weight="600" fill="var(--diagram-text)">Job Card Requisition (Atomic Deduction)</text>
+
+  <rect x="852" y="294" width="266" height="30" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  <text x="862" y="313" font-size="10.5" font-weight="600" fill="var(--diagram-text)">Over-the-Counter Sales ("Sale Part")</text>
+
+  <rect x="852" y="332" width="266" height="26" rx="5" fill="var(--diagram-rose-surface)" stroke="none"/>
+  <text x="862" y="349" font-size="10" font-weight="600" fill="var(--diagram-rose)">Low Stock Threshold &amp; Supplier POs</text>
+
+  <!-- Card 3.2: Invoicing, Tax Rates & Compliance -->
+  <rect x="836" y="385" width="298" height="230" rx="10" fill="var(--diagram-bg)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  <text x="852" y="411" font-size="14" font-weight="700" fill="var(--diagram-title)">Split-Tax Invoicing &amp; Compliance</text>
+  <text x="852" y="431" font-size="12" font-weight="400" fill="var(--diagram-text-muted)">Automated settlement &amp; certificates</text>
+
+  <!-- Invoicing breakdown -->
+  <rect x="852" y="445" width="266" height="48" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  <text x="862" y="464" font-size="11" font-weight="600" fill="var(--diagram-text)">Itemized Split Tax Structure:</text>
+  <text x="862" y="482" font-size="10.5" font-weight="500" fill="var(--diagram-emerald)">Labor (Service Tax) + Parts (Sales Tax)</text>
+
+  <rect x="852" y="501" width="266" height="30" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  <text x="862" y="520" font-size="10.5" font-weight="600" fill="var(--diagram-text)">Payment: Card, Cash, Bank &amp; Partial</text>
+
+  <rect x="852" y="539" width="266" height="30" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  <text x="862" y="558" font-size="10.5" font-weight="600" fill="var(--diagram-text)">Safety &amp; Emissions Compliance Records</text>
+
+  <rect x="852" y="577" width="266" height="26" rx="5" fill="var(--diagram-blue-surface)" stroke="none"/>
+  <text x="862" y="594" font-size="10" font-weight="600" fill="var(--diagram-blue)">Service Due Reminders (SMS / Email)</text>
+
+  <!-- ==================== FOOTER BADGES ==================== -->
+  <rect x="50" y="646" width="1100" height="34" rx="8" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  <text x="66" y="668" font-size="11.5" font-weight="600" fill="var(--diagram-text)">Role Access Boundaries:</text>
+  <text x="215" y="668" font-size="11.5" font-weight="500" fill="var(--diagram-blue)">Service Advisor (Intake/Estimate)</text>
+  <text x="445" y="668" font-size="11.5" font-weight="500" fill="var(--diagram-accent)">Mechanic (Labor/Bay)</text>
+  <text x="615" y="668" font-size="11.5" font-weight="500" fill="var(--diagram-amber)">Storekeeper (Parts/Inventory)</text>
+  <text x="830" y="668" font-size="11.5" font-weight="500" fill="var(--diagram-emerald)">Cashier / Accountant (Invoice/Tax)</text>
+</svg>
