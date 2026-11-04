@@ -21,6 +21,28 @@ Project Collections
    :maxdepth: 1
 
    full_stack_projects
+   garage_management_system
+   live_support_chat_system
+   freelance_marketplace_portal
+   enterprise_resource_planning_system
+   multi_level_marketing_platform
+   project_management_system
+   customer_relationship_management_system
+   human_resource_management_system
+   clinic_management_system
+   hospital_management_system
+   advocate_management_system
+   chat_rooms_portal
+   restaurant_pos_system
+   job_portal_platform
+   online_lottery_platform
+   email_and_sms_marketing_platform
+   salon_management_system
+   school_management_system
+   social_network_platform
+   tour_and_travel_platform
+   digital_wallet_payment_platform
+   bus_ticket_booking_platform
 
 Language Wise
 -------------

@@ -70,7 +70,10 @@ small data model, and one straightforward deployment.
   availability.
 - **Budget Planner** - Set category budgets and compare them with actual
   spending.
-- **Newsletter Platform** - Manage subscribers, drafts, and delivery history.
+- **Newsletter & Marketing Automation Platform** - Manage subscriber lists,
+  dynamic behavioral segments, responsive MJML email templates, SMS campaigns,
+  rate-limited dispatch queues, and open/click telemetry. See
+  :doc:`email_and_sms_marketing_platform`.
 - **Wiki** - Edit linked pages and keep a simple revision history.
 - **Documentation Platform** - Organize versioned guides with navigation and
   full-text search.
@@ -82,7 +85,10 @@ small data model, and one straightforward deployment.
   offline experience to a small catalog.
 - **Online Course Platform** - Publish lessons and track course completion.
 - **Task Management App** - Assign tasks, due dates, labels, and status.
-- **Job Board** - Publish openings and accept searchable applications.
+- **Job Portal and Talent Recruitment Platform** - Build faceted job search,
+  employer job posting lifecycles, candidate CV profiles, recruiter ATS Kanban
+  pipelines, automated skill matching, and job alert digests. See
+  :doc:`job_portal_platform`.
 - **Inventory Management System** - Track products, stock movements, and
   low-stock alerts.
 
@@ -92,46 +98,97 @@ Intermediate
 Intermediate projects introduce multiple roles, real-time behavior, payments,
 file storage, richer workflows, or third-party integrations.
 
-- **Social Network** - Support profiles, posts, reactions, comments, follows,
-  and notifications; a visual variant can resemble Instagram or Twitter.
-- **Real-Time Chat** - Add conversations, presence, message history, and
-  reconnect-safe delivery.
+- **Social Network & Community Platform** - Build hybrid feed fanout
+  (push/pull), bidirectional friendships, 24-hour ephemeral stories,
+  real-time WebSocket chat with presence heartbeats, Adamic-Adar friend
+  recommendations, and sponsored post monetization. See
+  :doc:`social_network_platform`.
+- **Real-Time Chat & Private Messaging Portal** - Build public channels,
+  1-on-1 direct chats, WebSocket gateways, Redis Pub/Sub horizontal fanout,
+  ephemeral presence, voice clips, and abuse complaints. See
+  :doc:`chat_rooms_portal`.
+- **Live Support Chat System** - Build real-time visitor web chat, agent
+  presence, ticket escalation, canned responses, knowledge base deflection,
+  and CSAT feedback. See :doc:`live_support_chat_system`.
 - **Multiplayer Tic-Tac-Toe** - Synchronize turns, validate moves, handle
   disconnects, and keep each player's game state consistent.
+- **School Management System (Campus ERP)** - Coordinate multi-branch academic
+  hierarchies, parent-student-teacher portals, biometric RFID gate attendance,
+  exam gradebooks, report cards, and tuition fee ledgers. See
+  :doc:`school_management_system`.
 - **Learning Management System** - Manage instructors, courses, lessons,
   enrollment, assignments, and progress.
+- **Tour & Travel Booking Platform (Online Travel Agency)** - Build federated
+  multi-product availability search across hotels, flights, and tours, two-phase
+  date-range booking holds, dynamic vacation package bundling, supplier extranets,
+  and PDF travel vouchers with QR check-in codes. See
+  :doc:`tour_and_travel_platform`.
 - **Hotel Booking System** - Search availability, reserve rooms, and prevent
   overlapping bookings.
 - **Restaurant Reservation System** - Manage tables, time slots, party sizes,
   and confirmations.
 - **Movie Ticket Booking** - Select a show and seats while preventing
   conflicting reservations.
+- **Bus Ticket Booking Platform (Intercity Reservation System)** - Build
+  segment-based route seat locking across multi-hop intermediate stops,
+  interactive 2D lower/upper deck sleeper and seater layouts, 10-minute Redis
+  seat locks with WebSocket sync, gender-adjacent seat allocation policies, live
+  GPS fleet telemetry, and conductor QR boarding verification. See
+  :doc:`bus_ticket_booking_platform`.
 - **Calendar Scheduling App** - Coordinate availability, invitations,
   recurring events, and time zones.
 - **Grocery Delivery App** - Manage a catalog, cart, delivery address, order
   status, and substitutions.
+- **Digital Wallet & P2P Money Transfer Platform (PayPal Concept)** - Build
+  immutable double-entry accounting ledgers, zero-tolerance API idempotency key
+  protocols, instant P2P transfers, multi-currency wallets with FX spreads,
+  PCI-DSS card tokenization, and real-time AML fraud scoring. See
+  :doc:`digital_wallet_payment_platform`.
 - **Banking Application** - Model accounts, transfers, statements, and an
   auditable transaction ledger using test data.
+- **Online Lottery and Sweepstakes Platform** - Build provably fair numbers
+  draws, commit-reveal cryptographic seed vaults, high-concurrency ticket
+  locks, pari-mutuel prize pool rollovers, and double-entry escrows. See
+  :doc:`online_lottery_platform`.
 - **Cryptocurrency Dashboard** - Display market data, watchlists, and a
   simulated portfolio.
 - **Invoice Management System** - Create invoices, record payments, and track
   overdue balances.
-- **Doctor Appointment System** - Coordinate providers, schedules, patient
-  bookings, and reminders.
+- **Doctor Appointment & Clinic Management System** - Coordinate public web
+  booking, physician schedules, triage vitals, SOAP clinical notes, e-prescriptions,
+  outpatient billing, and PHI audit compliance. See
+  :doc:`clinic_management_system`.
+- **Salon & Beauty Parlour Management System** - Coordinate online client
+  self-booking, tri-resource scheduling (stylist, service, chair), split-phase
+  processing wait times, formula cards, retail POS, and commission payroll.
+  See :doc:`salon_management_system`.
 - **Car Rental System** - Track vehicles, availability, reservations, rates,
   and returns.
+- **Garage Management System** - Manage repair job cards, vehicle service
+  histories, mechanic bay assignments, spare parts inventory, appointment
+  calendars, split-rate taxation, and compliance. See
+  :doc:`garage_management_system`.
+- **Advocate & Legal Practice Management System** - Track litigation dockets,
+  daily court cause lists, hearing put-up dates (NDOH), opposing counsel,
+  digital evidence vaults, and IOLTA client trust accounting. See
+  :doc:`advocate_management_system`.
 - **Travel Planner** - Combine itineraries, reservations, maps, budgets, and
   shared notes.
 - **Real Estate and Rental Listings** - Publish searchable properties,
   inquiries, saved searches, and viewing appointments.
 - **Email Client** - Organize conversations, folders, drafts, attachments, and
   search against a test mail service.
-- **Customer Relationship Management App** - Track organizations, contacts,
-  deals, activities, and ownership.
+- **Customer Relationship Management (CRM) & Sales Operations** - Track lead
+  qualification funnels, atomic lead-to-customer conversion, proposal and
+  estimate e-signatures, recurring subscription invoicing, billable expenses,
+  customer 360 dossiers, and SLA support helpdesks. See
+  :doc:`customer_relationship_management_system`.
 - **Warehouse Management System** - Model storage locations, receipts, picks,
   transfers, and stock counts.
-- **Point of Sale System** - Build a product catalog, checkout flow, receipts,
-  returns, and daily totals.
+- **Restaurant POS and Kitchen Display System (KDS)** - Build touchscreen
+  registers, dining room table floor plans, multi-station KOT routing,
+  real-time KDS screens, split check settlement, and recipe inventory depletion.
+  See :doc:`restaurant_pos_system`.
 - **Photo-Sharing Platform** - Add uploads, feeds, albums, reactions, comments,
   and moderation.
 - **Admin Dashboard** - Manage roles, searchable records, metrics, audit
@@ -156,8 +213,11 @@ file storage, richer workflows, or third-party integrations.
   responses, and save test assertions.
 - **Data Visualization Dashboard** - Import data and build filterable charts
   with export support.
-- **Hospital Management System** - Coordinate patients, staff, appointments,
-  rooms, billing, and access roles.
+- **Hospital Management System (HMS / HIS)** - Coordinate inpatient bed
+  allocation (ADT), clinical EHR case files, computerized physician order entry
+  (CPOE), bedside eMAR medication verification, diagnostic labs, emergency
+  break-glass access, and consolidated discharge billing with TPA insurance. See
+  :doc:`hospital_management_system`.
 
 Advanced
 --------
@@ -169,6 +229,23 @@ workflows, media processing, security, or production operations.
   checkout, payments, returns, and order fulfillment.
 - **Multi-Vendor Marketplace** - Add seller onboarding, commissions, payouts,
   disputes, and per-vendor order management.
+- **Freelance Marketplace and Talent Portal** - Connect clients and freelancers
+  through packaged service gigs, custom job RFPs, proposal bidding, milestone
+  escrow, double-blind reviews, and payout ledgers. See
+  :doc:`freelance_marketplace_portal`.
+- **Enterprise Resource Planning (ERP) System** - Unify workforce management,
+  automated payroll, CRM sales pipelines, project timesheets, inventory, and
+  double-entry financial ledgers. See
+  :doc:`enterprise_resource_planning_system`.
+- **Human Resource Management System (HRMS)** - Coordinate multi-company
+  organizational structures, biometric attendance tracking, shift rosters,
+  attendance-driven payroll runs with statutory tax withholding, multi-tier
+  PTO leave approvals, and recruitment ATS pipelines. See
+  :doc:`human_resource_management_system`.
+- **Multi-Level Marketing (MLM) and Affiliate Platform** - Coordinate binary
+  network trees, business volume rollups, matching bonus engines, batch
+  settlement crons, and e-wallet ledgers. See
+  :doc:`multi_level_marketing_platform`.
 - **Fashion Store with AR Try-On** - Combine a storefront with an image or
   augmented-reality preview workflow.
 - **Professional Network** - Model profiles, connections, organizations, jobs,
@@ -189,7 +266,8 @@ workflows, media processing, security, or production operations.
   passengers, and issue test itineraries.
 - **Collaborative Project Workspace** - Combine boards, documents, issues,
   permissions, presence, and real-time editing; Trello, Notion, Jira, and
-  Kanban boards provide different scopes.
+  Kanban boards provide different scopes. See
+  :doc:`project_management_system`.
 - **Telemedicine Platform** - Add scheduling, secure messaging, video visits,
   consent, and strict access controls using non-sensitive test data.
 - **Ride-Sharing App** - Match riders and drivers, estimate routes, track trip

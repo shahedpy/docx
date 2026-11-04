@@ -1,0 +1,343 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Clinic Management and Appointment System Architecture</title>
+  <desc id="desc">Domain architecture for a clinic management and healthcare appointment platform, coordinating patient self-service booking, provider scheduling, medical visits, e-prescriptions, and billing.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #FFF1F2;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #E11D48;
+        --diagram-accent-surface: #FFF1F2;
+        --diagram-accent-border: #FECDD3;
+        --diagram-teal: #0D9488;
+        --diagram-teal-surface: #F0FDFA;
+        --diagram-teal-border: #99F6E4;
+        --diagram-blue: #0284C7;
+        --diagram-blue-surface: #F0F9FF;
+        --diagram-blue-border: #BAE6FD;
+        --diagram-amber: #D97706;
+        --diagram-amber-surface: #FFFBEB;
+        --diagram-amber-border: #FDE68A;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+        --diagram-arrow: #475569;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-bg-start: #152232;
+          --diagram-bg-end: #4C0519;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #334155;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-border-subtle: #1E293B;
+          --diagram-accent: #FB7185;
+          --diagram-accent-surface: #4C0519;
+          --diagram-accent-border: #881337;
+          --diagram-teal: #2DD4BF;
+          --diagram-teal-surface: #134E4A;
+          --diagram-teal-border: #0F766E;
+          --diagram-blue: #38BDF8;
+          --diagram-blue-surface: #082F49;
+          --diagram-blue-border: #0369A1;
+          --diagram-amber: #FBBF24;
+          --diagram-amber-surface: #451A03;
+          --diagram-amber-border: #78350F;
+          --diagram-purple: #C084FC;
+          --diagram-purple-surface: #2E1065;
+          --diagram-purple-border: #581C87;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .35;
+          --diagram-arrow: #94A3B8;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-bg-start: #152232;
+        --diagram-bg-end: #4C0519;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #334155;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-border-subtle: #1E293B;
+        --diagram-accent: #FB7185;
+        --diagram-accent-surface: #4C0519;
+        --diagram-accent-border: #881337;
+        --diagram-teal: #2DD4BF;
+        --diagram-teal-surface: #134E4A;
+        --diagram-teal-border: #0F766E;
+        --diagram-blue: #38BDF8;
+        --diagram-blue-surface: #082F49;
+        --diagram-blue-border: #0369A1;
+        --diagram-amber: #FBBF24;
+        --diagram-amber-surface: #451A03;
+        --diagram-amber-border: #78350F;
+        --diagram-purple: #C084FC;
+        --diagram-purple-surface: #2E1065;
+        --diagram-purple-border: #581C87;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .35;
+        --diagram-arrow: #94A3B8;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #FFF1F2;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #E11D48;
+        --diagram-accent-surface: #FFF1F2;
+        --diagram-accent-border: #FECDD3;
+        --diagram-teal: #0D9488;
+        --diagram-teal-surface: #F0FDFA;
+        --diagram-teal-border: #99F6E4;
+        --diagram-blue: #0284C7;
+        --diagram-blue-surface: #F0F9FF;
+        --diagram-blue-border: #BAE6FD;
+        --diagram-amber: #D97706;
+        --diagram-amber-surface: #FFFBEB;
+        --diagram-amber-border: #FDE68A;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+        --diagram-arrow: #475569;
+      }
+      text {
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-dot {
+          display: none;
+        }
+      }
+    </style>
+    <filter id="shadow" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-arrow)"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent)"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-teal)"/>
+    </marker>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="1200" height="700" rx="20" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
+
+  <!-- Header Section -->
+  <text x="50" y="40" font-size="12" font-weight="700" letter-spacing="0.08em" fill="var(--diagram-accent)">IDEAS / FULL-STACK HEALTHCARE BLUEPRINT</text>
+  <text x="50" y="74" font-size="28" font-weight="800" fill="var(--diagram-title)">Clinic Management &amp; Appointment Architecture</text>
+  <text x="50" y="104" font-size="15" font-weight="400" fill="var(--diagram-text-muted)">Coordinating public patient booking, provider scheduling, medical visits (EMR), e-prescriptions, and billing.</text>
+
+  <!-- ==================== FLOW CONNECTORS (DOM Order: Behind Cards) ==================== -->
+  <!-- Connector 1: Booking to Appointment Scheduler -->
+  <path id="path-book-to-sched" d="M380 255 L430 255" fill="none" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#arrow-accent)"/>
+
+  <!-- Connector 2: Appointment Check-in down to Clinical Visit -->
+  <path id="path-appt-to-visit" d="M600 380 L600 405" fill="none" stroke="var(--diagram-teal)" stroke-width="2" marker-end="url(#arrow-teal)"/>
+
+  <!-- Connector 3: Visit Completion to Billing -->
+  <path id="path-visit-to-bill" d="M770 480 L820 480" fill="none" stroke="var(--diagram-purple)" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Animated flow dots -->
+  <circle cx="0" cy="0" r="3.5" fill="var(--diagram-accent)" class="flow-dot" opacity="0">
+    <animateMotion path="M380 255 L430 255" dur="2s" repeatCount="indefinite" begin="0.1s"/>
+    <set attributeName="opacity" to="1" begin="0.1s"/>
+  </circle>
+  <circle cx="0" cy="0" r="3.5" fill="var(--diagram-teal)" class="flow-dot" opacity="0">
+    <animateMotion path="M600 380 L600 405" dur="1.8s" repeatCount="indefinite" begin="0.2s"/>
+    <set attributeName="opacity" to="1" begin="0.2s"/>
+  </circle>
+
+  <!-- ==================== COLUMN 1: PATIENT PORTAL & BOOKING ==================== -->
+  <!-- Container Column 1 -->
+  <rect x="50" y="140" width="330" height="490" rx="14" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.2" filter="url(#shadow)"/>
+  
+  <!-- Column 1 Header Pill -->
+  <rect x="66" y="156" width="186" height="26" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+  <text x="76" y="173" font-size="12" font-weight="700" fill="var(--diagram-accent)">1. PATIENT PORTAL &amp; WEB</text>
+
+  <!-- Card 1.1: Public Website & Booking Engine -->
+  <rect x="66" y="196" width="298" height="175" rx="10" fill="var(--diagram-bg)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  <text x="82" y="222" font-size="14" font-weight="700" fill="var(--diagram-title)">Web Appointment Booking</text>
+  <text x="82" y="242" font-size="12" font-weight="400" fill="var(--diagram-text-muted)">Public website &amp; slot selection</text>
+
+  <rect x="82" y="256" width="266" height="30" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  <text x="92" y="275" font-size="10.5" font-weight="600" fill="var(--diagram-text)">Doctor Directory &amp; Specializations</text>
+
+  <rect x="82" y="294" width="266" height="30" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  <text x="92" y="313" font-size="10.5" font-weight="600" fill="var(--diagram-text)">Real-time Provider Availability Slots</text>
+
+  <rect x="82" y="332" width="266" height="26" rx="5" fill="var(--diagram-accent-surface)" stroke="none"/>
+  <text x="92" y="349" font-size="10" font-weight="600" fill="var(--diagram-accent)">Instant Confirmation SMS &amp; Email Alerts</text>
+
+  <!-- Card 1.2: Patient Medical Registry -->
+  <rect x="66" y="385" width="298" height="230" rx="10" fill="var(--diagram-bg)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  <text x="82" y="411" font-size="14" font-weight="700" fill="var(--diagram-title)">Patient Registry (EMR ID)</text>
+  <text x="82" y="431" font-size="12" font-weight="400" fill="var(--diagram-text-muted)">Longitudinal health profile &amp; history</text>
+
+  <!-- Specialization pills -->
+  <g transform="translate(82, 445)">
+    <rect x="0" y="0" width="128" height="28" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="10" y="18" font-size="10.5" font-weight="500" fill="var(--diagram-text)">Cardiology &amp; General</text>
+
+    <rect x="138" y="0" width="128" height="28" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="148" y="18" font-size="10.5" font-weight="500" fill="var(--diagram-text)">Pediatrics &amp; Dental</text>
+
+    <rect x="0" y="36" width="128" height="28" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="10" y="54" font-size="10.5" font-weight="500" fill="var(--diagram-text)">Dermatology Clinic</text>
+
+    <rect x="138" y="36" width="128" height="28" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="148" y="54" font-size="10.5" font-weight="500" fill="var(--diagram-text)">Orthopedic Care</text>
+  </g>
+
+  <rect x="82" y="525" width="266" height="42" rx="6" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  <text x="92" y="543" font-size="11" font-weight="600" fill="var(--diagram-text)">Demographics, Allergies &amp; Vitals</text>
+  <text x="92" y="559" font-size="10" font-weight="400" fill="var(--diagram-text-muted)">Emergency contacts &amp; blood group data</text>
+
+  <rect x="82" y="575" width="266" height="26" rx="5" fill="var(--diagram-teal-surface)" stroke="none"/>
+  <text x="92" y="592" font-size="10" font-weight="600" fill="var(--diagram-teal)">Daily Patient Registrations Tracker</text>
+
+  <!-- ==================== COLUMN 2: CLINIC OPS & ENCOUNTERS ==================== -->
+  <!-- Container Column 2 -->
+  <rect x="430" y="140" width="340" height="490" rx="14" fill="var(--diagram-surface)" stroke="var(--diagram-teal-border)" stroke-width="1.6" filter="url(#shadow)"/>
+  
+  <!-- Column 2 Header Pill -->
+  <rect x="446" y="156" width="195" height="26" rx="6" fill="var(--diagram-teal-surface)" stroke="var(--diagram-teal-border)" stroke-width="1"/>
+  <text x="456" y="173" font-size="12" font-weight="700" fill="var(--diagram-teal)">2. APPOINTMENTS &amp; EMR</text>
+
+  <!-- Card 2.1: Appointment State Machine -->
+  <rect x="446" y="196" width="308" height="184" rx="10" fill="var(--diagram-bg)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  <text x="462" y="222" font-size="14" font-weight="700" fill="var(--diagram-title)">Appointment State Machine</text>
+  <text x="462" y="242" font-size="12" font-weight="400" fill="var(--diagram-text-muted)">Slot locking &amp; queue triage</text>
+
+  <!-- State steps pills -->
+  <g transform="translate(462, 256)">
+    <!-- Stage 1 -->
+    <rect x="0" y="0" width="80" height="26" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="8" y="17" font-size="9.5" font-weight="700" fill="var(--diagram-blue)">1. BOOKED</text>
+
+    <!-- Arrow right -->
+    <path d="M85 13 L93 13" stroke="var(--diagram-arrow)" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <!-- Stage 2 -->
+    <rect x="98" y="0" width="84" height="26" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="104" y="17" font-size="9.5" font-weight="700" fill="var(--diagram-amber)">2. ARRIVED</text>
+
+    <!-- Arrow right -->
+    <path d="M187 13 L195 13" stroke="var(--diagram-arrow)" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <!-- Stage 3 -->
+    <rect x="200" y="0" width="76" height="26" rx="4" fill="var(--diagram-teal-surface)" stroke="var(--diagram-teal-border)" stroke-width="1"/>
+    <text x="206" y="17" font-size="9.5" font-weight="700" fill="var(--diagram-teal)">3. IN CLINIC</text>
+
+    <!-- Stage 4 & 5 Row -->
+    <rect x="0" y="34" width="134" height="26" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="8" y="51" font-size="9.5" font-weight="600" fill="var(--diagram-text)">4. CONSULT DONE</text>
+
+    <!-- Arrow right -->
+    <path d="M139 47 L147 47" stroke="var(--diagram-arrow)" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <!-- Stage 5 -->
+    <rect x="152" y="34" width="124" height="26" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+    <text x="158" y="51" font-size="9.5" font-weight="700" fill="var(--diagram-accent)">5. INVOICED</text>
+  </g>
+
+  <rect x="462" y="326" width="276" height="42" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  <text x="472" y="344" font-size="11" font-weight="600" fill="var(--diagram-text)">Double-Booking Concurrency Guard</text>
+  <text x="472" y="360" font-size="10" font-weight="400" fill="var(--diagram-text-muted)">Locks provider time slot during checkout</text>
+
+  <!-- Card 2.2: Clinical Encounters & Prescriptions -->
+  <rect x="446" y="405" width="308" height="210" rx="10" fill="var(--diagram-bg)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  <text x="462" y="431" font-size="14" font-weight="700" fill="var(--diagram-title)">Encounters &amp; e-Prescriptions</text>
+  <text x="462" y="451" font-size="12" font-weight="400" fill="var(--diagram-text-muted)">Doctor visit notes &amp; pharmacy orders</text>
+
+  <!-- EMR clinical box -->
+  <rect x="462" y="465" width="276" height="74" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  <text x="472" y="485" font-size="11" font-weight="700" fill="var(--diagram-title)">SOAP Notes: Subjective &amp; Objective</text>
+  <text x="472" y="503" font-size="11" font-weight="600" fill="var(--diagram-text)">ICD-10 Diagnostic Codes &amp; Vitals Log</text>
+  <text x="472" y="521" font-size="10.5" font-weight="500" fill="var(--diagram-teal)">e-Rx: Medication, Dosage &amp; Schedule</text>
+
+  <rect x="462" y="549" width="276" height="52" rx="6" fill="var(--diagram-teal-surface)" stroke="var(--diagram-teal-border)" stroke-width="1"/>
+  <text x="472" y="569" font-size="11" font-weight="700" fill="var(--diagram-teal)">Doctor Daily Schedule &amp; Shifts</text>
+  <text x="472" y="587" font-size="10" font-weight="500" fill="var(--diagram-text)">Consultation durations &amp; break intervals</text>
+
+  <!-- ==================== COLUMN 3: BILLING, CMS & PRIVACY ==================== -->
+  <!-- Container Column 3 -->
+  <rect x="820" y="140" width="330" height="490" rx="14" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.2" filter="url(#shadow)"/>
+  
+  <!-- Column 3 Header Pill -->
+  <rect x="836" y="156" width="190" height="26" rx="6" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)" stroke-width="1"/>
+  <text x="846" y="173" font-size="12" font-weight="700" fill="var(--diagram-purple)">3. BILLING, CMS &amp; PRIVACY</text>
+
+  <!-- Card 3.1: Medical Billing & Point of Sale -->
+  <rect x="836" y="196" width="298" height="175" rx="10" fill="var(--diagram-bg)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  <text x="852" y="222" font-size="14" font-weight="700" fill="var(--diagram-title)">Consultation Billing &amp; POS</text>
+  <text x="852" y="242" font-size="12" font-weight="400" fill="var(--diagram-text-muted)">Automated fee calculation &amp; receipts</text>
+
+  <rect x="852" y="256" width="266" height="30" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  <text x="862" y="275" font-size="10.5" font-weight="600" fill="var(--diagram-text)">Fee Catalog: Consultation &amp; Labs</text>
+
+  <rect x="852" y="294" width="266" height="30" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  <text x="862" y="313" font-size="10.5" font-weight="600" fill="var(--diagram-text)">Insurance Co-pay &amp; Payment Ledger</text>
+
+  <rect x="852" y="332" width="266" height="26" rx="5" fill="var(--diagram-purple-surface)" stroke="none"/>
+  <text x="862" y="349" font-size="10" font-weight="600" fill="var(--diagram-purple)">Earnings From Appointments ($ 17,145)</text>
+
+  <!-- Card 3.2: Front CMS & Health Privacy -->
+  <rect x="836" y="385" width="298" height="230" rx="10" fill="var(--diagram-bg)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  <text x="852" y="411" font-size="14" font-weight="700" fill="var(--diagram-title)">Front CMS &amp; HIPAA Privacy</text>
+  <text x="852" y="431" font-size="12" font-weight="400" fill="var(--diagram-text-muted)">Public website &amp; protected health data</text>
+
+  <!-- Privacy breakdown box -->
+  <rect x="852" y="445" width="266" height="48" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  <text x="862" y="464" font-size="11" font-weight="600" fill="var(--diagram-text)">Role Access Boundaries (RBAC):</text>
+  <text x="862" y="482" font-size="10.5" font-weight="500" fill="var(--diagram-purple)">Receptionist (Admin) vs Doctor (EMR)</text>
+
+  <rect x="852" y="501" width="266" height="30" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  <text x="862" y="520" font-size="10.5" font-weight="600" fill="var(--diagram-text)">Front CMS: Services, Doctors &amp; News</text>
+
+  <rect x="852" y="539" width="266" height="30" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  <text x="862" y="558" font-size="10.5" font-weight="600" fill="var(--diagram-text)">Immutable Patient Record Access Logs</text>
+
+  <rect x="852" y="577" width="266" height="26" rx="5" fill="var(--diagram-accent-surface)" stroke="none"/>
+  <text x="862" y="594" font-size="10" font-weight="600" fill="var(--diagram-accent)">Encryption at Rest for Protected Health Data</text>
+
+  <!-- ==================== FOOTER BADGES ==================== -->
+  <rect x="50" y="646" width="1100" height="34" rx="8" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  <text x="66" y="668" font-size="11.5" font-weight="600" fill="var(--diagram-text)">Platform Access Roles:</text>
+  <text x="215" y="668" font-size="11.5" font-weight="500" fill="var(--diagram-accent)">Patient (Portal/Booking)</text>
+  <text x="430" y="668" font-size="11.5" font-weight="500" fill="var(--diagram-teal)">Receptionist (Check-in/Billing)</text>
+  <text x="690" y="668" font-size="11.5" font-weight="500" fill="var(--diagram-blue)">Doctor / Clinician (EMR/e-Rx)</text>
+  <text x="915" y="668" font-size="11.5" font-weight="500" fill="var(--diagram-purple)">Super Admin (CMS/Audit)</text>
+</svg>
+

@@ -1,0 +1,322 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Email and SMS Marketing Automation Platform Architecture</title>
+  <desc id="desc">System architecture for an email and SMS marketing platform, showing audience segmentation, template builders, asynchronous dispatch worker pools, open/click telemetry, and deliverability compliance.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-blue: #1D4ED8;
+        --diagram-blue-surface: #DBEAFE;
+        --diagram-blue-border: #93C5FD;
+        --diagram-amber: #D97706;
+        --diagram-amber-surface: #FFFBEB;
+        --diagram-amber-border: #FDE68A;
+        --diagram-teal: #0D9488;
+        --diagram-teal-surface: #F0FDFA;
+        --diagram-teal-border: #99F6E4;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+        --diagram-arrow: #475569;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #090D16;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #334155;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-border-subtle: #1E293B;
+          --diagram-accent: #60A5FA;
+          --diagram-accent-surface: #1E3A8A;
+          --diagram-accent-border: #1D4ED8;
+          --diagram-blue: #93C5FD;
+          --diagram-blue-surface: #1E40AF;
+          --diagram-blue-border: #3B82F6;
+          --diagram-amber: #FBBF24;
+          --diagram-amber-surface: #451A03;
+          --diagram-amber-border: #78350F;
+          --diagram-teal: #2DD4BF;
+          --diagram-teal-surface: #134E4A;
+          --diagram-teal-border: #0F766E;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-surface: #2E1065;
+          --diagram-purple-border: #5B21B6;
+          --diagram-shadow-opacity: .25;
+          --diagram-arrow: #94A3B8;
+        }
+      }
+      .heading-title { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 20px; font-weight: 700; fill: var(--diagram-title); }
+      .heading-subtitle { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 12px; fill: var(--diagram-text-muted); }
+      .kpi-title { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 13px; font-weight: 700; fill: var(--diagram-title); }
+      .kpi-desc { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 10.5px; fill: var(--diagram-text-muted); }
+      .col-header { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 14px; font-weight: 700; fill: var(--diagram-title); }
+      .card-title { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 12px; font-weight: 700; fill: var(--diagram-title); }
+      .card-item { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 10px; fill: var(--diagram-text); }
+      .badge-text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9px; font-weight: 600; }
+      .flow-path { stroke: var(--diagram-arrow); stroke-width: 1.5; stroke-dasharray: 4 3; fill: none; }
+      .flow-packet { fill: var(--diagram-accent); opacity: 0; }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet { display: none; }
+      }
+    </style>
+    <filter id="card-shadow" x="-4%" y="-4%" width="108%" height="112%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-arrow)"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-accent)"/>
+    </marker>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="1200" height="700" rx="12" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
+  <rect width="100%" height="100%" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+
+  <!-- Flow Paths Layer (Rendered underneath nodes) -->
+  <path id="path-segment-to-campaign" class="flow-path" d="M 370 215 L 400 215" marker-end="url(#arrow-accent)"/>
+  <path id="path-campaign-to-workers" class="flow-path" d="M 605 275 L 605 310" marker-end="url(#arrow-accent)"/>
+  <path id="path-workers-to-tracking" class="flow-path" d="M 810 220 L 830 220" marker-end="url(#arrow-accent)"/>
+  <path id="path-tracking-to-compliance" class="flow-path" d="M 810 370 L 830 370" marker-end="url(#arrow-accent)"/>
+  <path id="path-workers-to-infra" class="flow-path" d="M 605 440 L 605 520" marker-end="url(#arrow)"/>
+
+  <!-- Animated flow packets -->
+  <circle r="3" class="flow-packet">
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.1s" path="M 370 215 L 400 215"/>
+    <set attributeName="opacity" to="1" begin="0.1s"/>
+  </circle>
+  <circle r="3" class="flow-packet">
+    <animateMotion dur="2.0s" repeatCount="indefinite" begin="0.4s" path="M 605 275 L 605 310"/>
+    <set attributeName="opacity" to="1" begin="0.4s"/>
+  </circle>
+  <circle r="3" class="flow-packet">
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.8s" path="M 810 220 L 830 220"/>
+    <set attributeName="opacity" to="1" begin="0.8s"/>
+  </circle>
+  <circle r="3" class="flow-packet">
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.2s" path="M 810 370 L 830 370"/>
+    <set attributeName="opacity" to="1" begin="1.2s"/>
+  </circle>
+
+  <!-- Title Block -->
+  <g id="title-block" transform="translate(40, 34)">
+    <text class="heading-title" x="0" y="0">Email and SMS Marketing Automation Platform Architecture</text>
+    <text class="heading-subtitle" x="0" y="18">Multi-channel messaging engine: Audience segmentation, template builders, rate-limited dispatch, telemetry &amp; deliverability</text>
+  </g>
+
+  <!-- Top KPI Ribbon (Mirroring Dashboard General Report) -->
+  <g id="kpi-ribbon" transform="translate(40, 72)">
+    <!-- KPI 1: Audience & Segments -->
+    <g transform="translate(0, 0)">
+      <rect width="212" height="48" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" filter="url(#card-shadow)"/>
+      <rect width="4" height="48" rx="2" fill="var(--diagram-accent)"/>
+      <text class="kpi-title" x="16" y="20">Audience &amp; Groups</text>
+      <text class="kpi-desc" x="16" y="36">Dynamic segments &amp; tags</text>
+    </g>
+    <!-- KPI 2: Email Campaigns -->
+    <g transform="translate(226, 0)">
+      <rect width="212" height="48" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" filter="url(#card-shadow)"/>
+      <rect width="4" height="48" rx="2" fill="var(--diagram-blue)"/>
+      <text class="kpi-title" x="16" y="20">Email Broadcasts</text>
+      <text class="kpi-desc" x="16" y="36">HTML templates &amp; drips</text>
+    </g>
+    <!-- KPI 3: SMS Campaigns -->
+    <g transform="translate(452, 0)">
+      <rect width="212" height="48" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" filter="url(#card-shadow)"/>
+      <rect width="4" height="48" rx="2" fill="var(--diagram-amber)"/>
+      <text class="kpi-title" x="16" y="20">SMS Gateways</text>
+      <text class="kpi-desc" x="16" y="36">GSM-7 &amp; Unicode delivery</text>
+    </g>
+    <!-- KPI 4: Telemetry Analytics -->
+    <g transform="translate(678, 0)">
+      <rect width="212" height="48" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" filter="url(#card-shadow)"/>
+      <rect width="4" height="48" rx="2" fill="var(--diagram-teal)"/>
+      <text class="kpi-title" x="16" y="20">Tracking Telemetry</text>
+      <text class="kpi-desc" x="16" y="36">Opens, clicks &amp; DLR stats</text>
+    </g>
+    <!-- KPI 5: Quotas & Compliance -->
+    <g transform="translate(904, 0)">
+      <rect width="216" height="48" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" filter="url(#card-shadow)"/>
+      <rect width="4" height="48" rx="2" fill="var(--diagram-purple)"/>
+      <text class="kpi-title" x="16" y="20">Credits &amp; Compliance</text>
+      <text class="kpi-desc" x="16" y="36">Unsubscribes &amp; FBL loops</text>
+    </g>
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- COLUMN 1: Audience & Template Builders (x: 40, w: 330)   -->
+  <!-- ======================================================== -->
+  <g id="col-audience" transform="translate(40, 136)">
+    <!-- Column Header -->
+    <rect width="330" height="34" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)"/>
+    <text class="col-header" x="16" y="22">1. Audience &amp; Template Builders</text>
+    <rect x="238" y="8" width="76" height="18" rx="4" fill="var(--diagram-accent)" opacity="0.15"/>
+    <text class="badge-text" x="246" y="20" fill="var(--diagram-accent)">CONTACTS</text>
+
+    <!-- Card 1A: Contacts & Dynamic Segments -->
+    <g transform="translate(0, 44)">
+      <rect width="330" height="162" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-accent)"/>
+      <text class="card-title" x="26" y="25">Contacts, Lists &amp; Dynamic Segments</text>
+      <text class="card-item" x="16" y="50">&#8226; Contact Profile: Phone, Email, Custom Attributes</text>
+      <text class="card-item" x="16" y="70">&#8226; Dynamic Segments: Behavioral Filters</text>
+      <text class="card-item" x="16" y="90">&#8226; CSV / Excel Bulk Importer with Deduplication</text>
+      <text class="card-item" x="16" y="110">&#8226; Tag Manager: Lead Stage, Customer Tier &amp; Geo</text>
+      <rect x="16" y="128" width="134" height="20" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)"/>
+      <text class="badge-text" x="24" y="142" fill="var(--diagram-accent)">DYNAMIC_QUERY_BUILDER</text>
+      <rect x="160" y="128" width="108" height="20" rx="4" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)"/>
+      <text class="badge-text" x="168" y="142" fill="var(--diagram-text-muted)">TAG_HIERARCHY</text>
+    </g>
+
+    <!-- Card 1B: Visual Email & SMS Builders -->
+    <g transform="translate(0, 218)">
+      <rect width="330" height="150" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-blue)"/>
+      <text class="card-title" x="26" y="25">Visual Template Builders</text>
+      <text class="card-item" x="16" y="50">&#8226; Drag-and-Drop Responsive MJML Email Generator</text>
+      <text class="card-item" x="16" y="70">&#8226; Merge Tag Interpolation: {{first_name}}, {{code}}</text>
+      <text class="card-item" x="16" y="90">&#8226; SMS Character Counter: GSM-7 (160) vs. UCS-2 (70)</text>
+      <text class="card-item" x="16" y="110">&#8226; Real-Time Multi-Device Preview &amp; Test Dispatch</text>
+      <rect x="16" y="122" width="144" height="18" rx="4" fill="var(--diagram-blue-surface)" stroke="var(--diagram-blue-border)"/>
+      <text class="badge-text" x="24" y="134" fill="var(--diagram-blue)">MJML_RESPONSIVE_HTML</text>
+    </g>
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- COLUMN 2: Campaign Dispatch & Worker Pool (x: 395, w: 410)-->
+  <!-- ======================================================== -->
+  <g id="col-dispatch" transform="translate(395, 136)">
+    <!-- Column Header -->
+    <rect width="410" height="34" rx="6" fill="var(--diagram-blue-surface)" stroke="var(--diagram-blue-border)"/>
+    <text class="col-header" x="16" y="22">2. Campaign Orchestration &amp; Dispatch Pool</text>
+    <rect x="306" y="8" width="88" height="18" rx="4" fill="var(--diagram-blue)" opacity="0.15"/>
+    <text class="badge-text" x="314" y="20" fill="var(--diagram-blue)">WORKER_POOL</text>
+
+    <!-- Card 2A: Campaign Dispatcher & Drips -->
+    <g transform="translate(0, 44)">
+      <rect width="410" height="126" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-blue)"/>
+      <text class="card-title" x="26" y="25">Campaign Dispatcher &amp; Automated Drips</text>
+      <text class="card-item" x="16" y="48">&#8226; Broadcast Modes: Instant Fire, Scheduled, Recipient Timezone</text>
+      <text class="card-item" x="16" y="68">&#8226; Automated Drip Sequences: Multi-Step Conditional Funnels</text>
+      <text class="card-item" x="16" y="88">&#8226; A/B Split Testing: Subject Lines &amp; Content Variants</text>
+      <rect x="16" y="98" width="128" height="18" rx="4" fill="var(--diagram-blue-surface)" stroke="var(--diagram-blue-border)"/>
+      <text class="badge-text" x="24" y="110" fill="var(--diagram-blue)">TIMEZONE_BATCHING</text>
+      <rect x="154" y="98" width="134" height="18" rx="4" fill="var(--diagram-amber-surface)" stroke="var(--diagram-amber-border)"/>
+      <text class="badge-text" x="162" y="110" fill="var(--diagram-amber)">AB_SPLIT_WINNER</text>
+    </g>
+
+    <!-- Card 2B: Asynchronous High-Throughput Worker Pool -->
+    <g transform="translate(0, 180)">
+      <rect width="410" height="188" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-amber)"/>
+      <text class="card-title" x="26" y="25">Asynchronous Queue &amp; Multi-Relay Dispatch</text>
+      <text class="card-item" x="16" y="50">&#8226; High-Concurrency Dispatch: Celery / BullMQ Distributed Queues</text>
+      <text class="card-item" x="16" y="70">&#8226; Token Bucket Rate Limiting per SMTP Relay &amp; SMS Aggregator</text>
+      <text class="card-item" x="16" y="90">&#8226; Multi-Gateway Failover: SendGrid, Mailgun, Amazon SES, Twilio</text>
+      <text class="card-item" x="16" y="110">&#8226; Dedicated IP Warm-up Scheduler to Protect Sender Reputation</text>
+      <text class="card-item" x="16" y="130">&#8226; Webhook Receiver: Sub-second Delivery Status (DLR) Ingestion</text>
+      <rect x="16" y="148" width="144" height="24" rx="4" fill="var(--diagram-amber-surface)" stroke="var(--diagram-amber-border)"/>
+      <text class="badge-text" x="24" y="164" fill="var(--diagram-amber)">LEAKY_BUCKET_LIMITER</text>
+      <rect x="168" y="148" width="142" height="24" rx="4" fill="var(--diagram-teal-surface)" stroke="var(--diagram-teal-border)"/>
+      <text class="badge-text" x="176" y="164" fill="var(--diagram-teal)">MULTI_GATEWAY_ROUTING</text>
+    </g>
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- COLUMN 3: Telemetry, Compliance & Billing (x: 830, w: 330) -->
+  <!-- ======================================================== -->
+  <g id="col-telemetry" transform="translate(830, 136)">
+    <!-- Column Header -->
+    <rect width="330" height="34" rx="6" fill="var(--diagram-teal-surface)" stroke="var(--diagram-teal-border)"/>
+    <text class="col-header" x="16" y="22">3. Telemetry &amp; Deliverability</text>
+    <rect x="238" y="8" width="76" height="18" rx="4" fill="var(--diagram-teal)" opacity="0.15"/>
+    <text class="badge-text" x="246" y="20" fill="var(--diagram-teal)">DELIVERY</text>
+
+    <!-- Card 3A: Open & Click Telemetry -->
+    <g transform="translate(0, 44)">
+      <rect width="330" height="126" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-teal)"/>
+      <text class="card-title" x="26" y="25">Open &amp; Click Telemetry</text>
+      <text class="card-item" x="16" y="48">&#8226; 1x1 Transparent Tracking Pixel for Opens</text>
+      <text class="card-item" x="16" y="68">&#8226; Link Rewriting Engine for CTR Click Heatmaps</text>
+      <text class="card-item" x="16" y="88">&#8226; Apple MPP Filtering (Machine Open Detection)</text>
+      <rect x="16" y="98" width="144" height="18" rx="4" fill="var(--diagram-teal-surface)" stroke="var(--diagram-teal-border)"/>
+      <text class="badge-text" x="22" y="110" fill="var(--diagram-teal)">REALTIME_CTR_HEATMAP</text>
+    </g>
+
+    <!-- Card 3B: Compliance & Deliverability -->
+    <g transform="translate(0, 180)">
+      <rect width="330" height="110" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-purple)"/>
+      <text class="card-title" x="26" y="25">Compliance &amp; Spam Shield</text>
+      <text class="card-item" x="16" y="48">&#8226; One-Click Unsubscribe (RFC 8058 Header)</text>
+      <text class="card-item" x="16" y="68">&#8226; Hard Bounce Suppression List &amp; Spam Complaints</text>
+      <text class="card-item" x="16" y="88">&#8226; SMS Opt-Out Keyword Handler (STOP / CANCEL)</text>
+    </g>
+
+    <!-- Card 3C: Credits & Subscription Plans -->
+    <g transform="translate(0, 300)">
+      <rect width="330" height="68" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-accent)"/>
+      <text class="card-title" x="26" y="25">Credits &amp; Subscription Billing</text>
+      <text class="card-item" x="16" y="46">&#8226; Monthly Quotas, Credit Wallets &amp; Overage Billing</text>
+    </g>
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- BOTTOM INFRASTRUCTURE LAYER: Bus, Queue & Persistence    -->
+  <!-- ======================================================== -->
+  <g id="bottom-infrastructure" transform="translate(40, 520)">
+    <rect width="1120" height="150" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+
+    <!-- Layer Header -->
+    <rect x="0" y="0" width="1120" height="32" rx="10" fill="var(--diagram-surface-strong)"/>
+    <text class="col-header" x="20" y="21">Platform Backbone: Distributed Queue Bus, High-Throughput Ingestion &amp; Time-Series Store</text>
+    <rect x="990" y="7" width="114" height="18" rx="4" fill="var(--diagram-accent)" opacity="0.15"/>
+    <text class="badge-text" x="998" y="19" fill="var(--diagram-accent)">HIGH_THROUGHPUT</text>
+
+    <!-- Block 1: Redis / BullMQ Task Queue -->
+    <g transform="translate(20, 44)">
+      <rect width="340" height="92" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)"/>
+      <text class="card-title" x="14" y="22" fill="var(--diagram-accent)">Task Queue &amp; Rate Limiter</text>
+      <text class="card-item" x="14" y="42">&#8226; Redis-backed priority dispatch queues</text>
+      <text class="card-item" x="14" y="60">&#8226; Leaky bucket rate limiter per carrier gateway</text>
+      <text class="card-item" x="14" y="78">&#8226; Automatic retry with exponential jitter on 429/503</text>
+    </g>
+
+    <!-- Block 2: Webhook Telemetry Ingestor -->
+    <g transform="translate(380, 44)">
+      <rect width="360" height="92" rx="6" fill="var(--diagram-blue-surface)" stroke="var(--diagram-blue-border)"/>
+      <text class="card-title" x="14" y="22" fill="var(--diagram-blue)">Real-Time Webhook Ingestion Engine</text>
+      <text class="card-item" x="14" y="42">&#8226; Webhook listener for SendGrid, SES &amp; Twilio</text>
+      <text class="card-item" x="14" y="60">&#8226; Idempotent webhook event signature verify</text>
+      <text class="card-item" x="14" y="78">&#8226; Instant status transitions to DELIVERED / BOUNCED</text>
+    </g>
+
+    <!-- Block 3: Relational DB & Suppression Vault -->
+    <g transform="translate(760, 44)">
+      <rect width="340" height="92" rx="6" fill="var(--diagram-teal-surface)" stroke="var(--diagram-teal-border)"/>
+      <text class="card-title" x="14" y="22" fill="var(--diagram-teal)">Database &amp; Suppression Vault</text>
+      <text class="card-item" x="14" y="42">&#8226; PostgreSQL: Partitioned events &amp; campaigns</text>
+      <text class="card-item" x="14" y="60">&#8226; Global suppression list for unsubs &amp; bounces</text>
+      <text class="card-item" x="14" y="78">&#8226; S3 Vault: Responsive MJML email assets &amp; images</text>
+    </g>
+  </g>
+</svg>

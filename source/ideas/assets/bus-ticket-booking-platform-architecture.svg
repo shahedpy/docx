@@ -1,0 +1,384 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Bus Ticket Booking and Fleet Management Platform Architecture</title>
+  <desc id="desc">System architecture diagram for an intercity bus booking platform detailing route segment availability, interactive deck seat reservation, real-time WebSocket seat synchronization, and GPS fleet telemetry.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-blue: #1D4ED8;
+        --diagram-blue-surface: #DBEAFE;
+        --diagram-blue-border: #93C5FD;
+        --diagram-amber: #D97706;
+        --diagram-amber-surface: #FFFBEB;
+        --diagram-amber-border: #FDE68A;
+        --diagram-teal: #0D9488;
+        --diagram-teal-surface: #F0FDFA;
+        --diagram-teal-border: #99F6E4;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+        --diagram-arrow: #475569;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #090D16;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #334155;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-border-subtle: #1E293B;
+          --diagram-accent: #60A5FA;
+          --diagram-accent-surface: #1E3A8A;
+          --diagram-accent-border: #1D4ED8;
+          --diagram-blue: #93C5FD;
+          --diagram-blue-surface: #1E40AF;
+          --diagram-blue-border: #3B82F6;
+          --diagram-amber: #FBBF24;
+          --diagram-amber-surface: #451A03;
+          --diagram-amber-border: #78350F;
+          --diagram-teal: #2DD4BF;
+          --diagram-teal-surface: #134E4A;
+          --diagram-teal-border: #0F766E;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-surface: #2E1065;
+          --diagram-purple-border: #5B21B6;
+          --diagram-shadow-opacity: .25;
+          --diagram-arrow: #94A3B8;
+        }
+      }
+      .heading-title { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 20px; font-weight: 700; fill: var(--diagram-title); }
+      .heading-subtitle { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 12px; fill: var(--diagram-text-muted); }
+      .kpi-title { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 13px; font-weight: 700; fill: var(--diagram-title); }
+      .kpi-desc { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 10.5px; fill: var(--diagram-text-muted); }
+      .col-header { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 13px; font-weight: 700; fill: var(--diagram-title); letter-spacing: 0.3px; }
+      .card-title { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 12px; font-weight: 600; fill: var(--diagram-title); }
+      .card-item { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 10.5px; fill: var(--diagram-text); }
+      .badge-text { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 9.5px; font-weight: 700; letter-spacing: 0.4px; }
+      @media (prefers-reduced-motion: reduce) {
+        .animated-flow { stroke-dasharray: none !important; animation: none !important; }
+      }
+    </style>
+
+
+    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="115%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
+    </filter>
+
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--diagram-arrow)"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--diagram-accent)"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--diagram-purple)"/>
+    </marker>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="1200" height="700" rx="12" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
+
+  <!-- ======================================================== -->
+  <!-- HEADER SECTION                                           -->
+  <!-- ======================================================== -->
+  <g transform="translate(40, 24)">
+    <rect x="0" y="0" width="180" height="20" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)"/>
+    <text class="badge-text" x="8" y="14" fill="var(--diagram-accent)">TRANSIT &amp; FLEET ARCHITECTURE</text>
+    <text class="heading-title" x="0" y="44">Bus Ticket Booking &amp; Fleet Management Platform Architecture</text>
+    <text class="heading-subtitle" x="0" y="62">Route Segment Locking, Interactive Deck Seat Maps, 10-Minute Holds, GPS Telemetry &amp; M-Tickets</text>
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- TOP KPI / HIGHLIGHT METRIC CARDS                         -->
+  <!-- ======================================================== -->
+  <g transform="translate(40, 96)">
+    <!-- KPI 1: Route Segment Availability -->
+    <g transform="translate(0, 0)">
+      <rect width="265" height="52" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-blue-border)" filter="url(#card-shadow)"/>
+      <rect x="0" y="0" width="5" height="52" rx="2" fill="var(--diagram-blue)"/>
+      <text class="kpi-title" x="14" y="22">Route Segment Availability</text>
+      <text class="kpi-desc" x="14" y="38">Hop-by-hop seat allocation between stops</text>
+    </g>
+
+    <!-- KPI 2: Deck Seat Matrix & Holds -->
+    <g transform="translate(285, 0)">
+      <rect width="265" height="52" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-purple-border)" filter="url(#card-shadow)"/>
+      <rect x="0" y="0" width="5" height="52" rx="2" fill="var(--diagram-purple)"/>
+      <text class="kpi-title" x="14" y="22">Deck Seat Matrix &amp; Holds</text>
+      <text class="kpi-desc" x="14" y="38">2D lower/upper sleeper maps &amp; 10m locks</text>
+    </g>
+
+    <!-- KPI 3: Live GPS Telemetry -->
+    <g transform="translate(570, 0)">
+      <rect width="265" height="52" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-teal-border)" filter="url(#card-shadow)"/>
+      <rect x="0" y="0" width="5" height="52" rx="2" fill="var(--diagram-teal)"/>
+      <text class="kpi-title" x="14" y="22">Live GPS Fleet Telemetry</text>
+      <text class="kpi-desc" x="14" y="38">15s coordinate stream &amp; stop ETA tracking</text>
+    </g>
+
+    <!-- KPI 4: M-Ticket & Conductor QR -->
+    <g transform="translate(855, 0)">
+      <rect width="265" height="52" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-amber-border)" filter="url(#card-shadow)"/>
+      <rect x="0" y="0" width="5" height="52" rx="2" fill="var(--diagram-amber)"/>
+      <text class="kpi-title" x="14" y="22">M-Ticket &amp; Conductor QR</text>
+      <text class="kpi-desc" x="14" y="38">Instant SMS/WhatsApp e-tickets &amp; scan</text>
+    </g>
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- CONNECTORS & FLOW PATHS (Rendered behind node cards)    -->
+  <!-- ======================================================== -->
+  <g id="connectors-layer">
+    <!-- Clients -> Gateway -->
+    <path d="M 260 220 L 290 220" stroke="var(--diagram-accent)" stroke-width="1.8" fill="none" marker-end="url(#arrow-blue)"/>
+    <path d="M 260 295 L 290 295" stroke="var(--diagram-accent)" stroke-width="1.8" fill="none" marker-end="url(#arrow-blue)"/>
+    <path d="M 260 410 L 290 410" stroke="var(--diagram-teal)" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+
+    <!-- Gateway -> App Services -->
+    <path d="M 520 225 L 550 225" stroke="var(--diagram-accent)" stroke-width="1.8" fill="none" marker-end="url(#arrow-blue)"/>
+    <path d="M 520 300 L 550 300" stroke="var(--diagram-purple)" stroke-width="1.8" fill="none" marker-end="url(#arrow-purple)"/>
+    <path d="M 520 405 L 550 405" stroke="var(--diagram-teal)" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+
+    <!-- App Services -> Data & Cache Tier -->
+    <path d="M 880 225 L 910 225" stroke="var(--diagram-accent)" stroke-width="1.8" fill="none" marker-end="url(#arrow-blue)"/>
+    <path d="M 880 300 L 910 300" stroke="var(--diagram-purple)" stroke-width="1.8" fill="none" marker-end="url(#arrow-purple)"/>
+    <path d="M 880 405 L 910 405" stroke="var(--diagram-teal)" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+
+    <!-- App Services -> Bottom Operations -->
+    <path d="M 715 490 L 715 520" stroke="var(--diagram-arrow)" stroke-width="1.8" stroke-dasharray="4 3" fill="none" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- COLUMN 1: CLIENT SURFACES & INTERFACES (x: 40)           -->
+  <!-- ======================================================== -->
+  <g transform="translate(40, 168)">
+    <rect width="220" height="325" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+    
+    <!-- Col Header -->
+    <rect x="0" y="0" width="220" height="32" rx="10" fill="var(--diagram-surface-strong)"/>
+    <text class="col-header" x="14" y="21">Passenger &amp; Operator</text>
+    <rect x="156" y="7" width="50" height="18" rx="4" fill="var(--diagram-blue-surface)"/>
+    <text class="badge-text" x="163" y="19" fill="var(--diagram-blue)">PORTALS</text>
+
+    <!-- Card 1: Consumer Web & App -->
+    <g transform="translate(12, 42)">
+      <rect width="196" height="60" rx="6" fill="var(--diagram-blue-surface)" stroke="var(--diagram-blue-border)"/>
+      <text class="card-title" x="10" y="18" fill="var(--diagram-blue)">Passenger Booking App</text>
+      <text class="card-item" x="10" y="34">&#8226; Pickup &amp; Drop point search</text>
+      <text class="card-item" x="10" y="48">&#8226; AC/Non-AC coach filters</text>
+    </g>
+
+    <!-- Card 2: Interactive Deck Map -->
+    <g transform="translate(12, 110)">
+      <rect width="196" height="60" rx="6" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)"/>
+      <text class="card-title" x="10" y="18" fill="var(--diagram-purple)">2D Bus Deck Seat Picker</text>
+      <text class="card-item" x="10" y="34">&#8226; Lower &amp; upper sleeper berths</text>
+      <text class="card-item" x="10" y="48">&#8226; Ladies-adjacent seat policy</text>
+    </g>
+
+    <!-- Card 3: Live Bus Tracker -->
+    <g transform="translate(12, 178)">
+      <rect width="196" height="64" rx="6" fill="var(--diagram-teal-surface)" stroke="var(--diagram-teal-border)"/>
+      <text class="card-title" x="10" y="18" fill="var(--diagram-teal)">Live GPS Coach Tracker</text>
+      <text class="card-item" x="10" y="34">&#8226; Real-time vehicle location</text>
+      <text class="card-item" x="10" y="48">&#8226; Boarding stop arrival countdown</text>
+    </g>
+
+    <!-- Card 4: Conductor Scanner App -->
+    <g transform="translate(12, 250)">
+      <rect width="196" height="62" rx="6" fill="var(--diagram-amber-surface)" stroke="var(--diagram-amber-border)"/>
+      <text class="card-title" x="10" y="18" fill="var(--diagram-amber)">Conductor Scanner App</text>
+      <text class="card-item" x="10" y="34">&#8226; Offline QR boarding scan</text>
+      <text class="card-item" x="10" y="48">&#8226; Real-time manifest check</text>
+    </g>
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- COLUMN 2: GATEWAY & INGESTION SERVICES (x: 290)          -->
+  <!-- ======================================================== -->
+  <g transform="translate(290, 168)">
+    <rect width="230" height="325" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+    
+    <!-- Col Header -->
+    <rect x="0" y="0" width="230" height="32" rx="10" fill="var(--diagram-surface-strong)"/>
+    <text class="col-header" x="14" y="21">Gateway &amp; Telemetry</text>
+    <rect x="160" y="7" width="56" height="18" rx="4" fill="var(--diagram-accent-surface)"/>
+    <text class="badge-text" x="168" y="19" fill="var(--diagram-accent)">INGRESS</text>
+
+    <!-- Card 1: API Gateway -->
+    <g transform="translate(12, 42)">
+      <rect width="206" height="60" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)"/>
+      <text class="card-title" x="10" y="18" fill="var(--diagram-accent)">Edge API Gateway</text>
+      <text class="card-item" x="10" y="34">&#8226; Route lookup &amp; rate limit</text>
+      <text class="card-item" x="10" y="48">&#8226; Passenger session validation</text>
+    </g>
+
+    <!-- Card 2: WebSocket Seat Hub -->
+    <g transform="translate(12, 110)">
+      <rect width="206" height="60" rx="6" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)"/>
+      <text class="card-title" x="10" y="18" fill="var(--diagram-purple)">WebSocket Seat Sync</text>
+      <text class="card-item" x="10" y="34">&#8226; Sub-100ms lock broadcasting</text>
+      <text class="card-item" x="10" y="48">&#8226; Concurrent selection updates</text>
+    </g>
+
+    <!-- Card 3: GPS Telemetry Receiver -->
+    <g transform="translate(12, 178)">
+      <rect width="206" height="64" rx="6" fill="var(--diagram-teal-surface)" stroke="var(--diagram-teal-border)"/>
+      <text class="card-title" x="10" y="18" fill="var(--diagram-teal)">GPS Telemetry Pipeline</text>
+      <text class="card-item" x="10" y="34">&#8226; 15s vehicle coordinate stream</text>
+      <text class="card-item" x="10" y="48">&#8226; Speed, bearing &amp; geofence check</text>
+    </g>
+
+    <!-- Card 4: SMS / WhatsApp Dispatcher -->
+    <g transform="translate(12, 250)">
+      <rect width="206" height="62" rx="6" fill="var(--diagram-amber-surface)" stroke="var(--diagram-amber-border)"/>
+      <text class="card-title" x="10" y="18" fill="var(--diagram-amber)">M-Ticket Dispatcher</text>
+      <text class="card-item" x="10" y="34">&#8226; Instant SMS ticket confirmation</text>
+      <text class="card-item" x="10" y="48">&#8226; WhatsApp PDF ticket with QR</text>
+    </g>
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- COLUMN 3: DISTRIBUTED TRANSIT SERVICES (x: 550)          -->
+  <!-- ======================================================== -->
+  <g transform="translate(550, 168)">
+    <rect width="330" height="325" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+    
+    <!-- Col Header -->
+    <rect x="0" y="0" width="330" height="32" rx="10" fill="var(--diagram-surface-strong)"/>
+    <text class="col-header" x="14" y="21">Core Domain Services</text>
+    <rect x="238" y="7" width="78" height="18" rx="4" fill="var(--diagram-purple-surface)"/>
+    <text class="badge-text" x="246" y="19" fill="var(--diagram-purple)">MICROSERVICES</text>
+
+    <!-- Card 1: Route Segment Availability -->
+    <g transform="translate(12, 42)">
+      <rect width="306" height="60" rx="6" fill="var(--diagram-blue-surface)" stroke="var(--diagram-blue-border)"/>
+      <text class="card-title" x="10" y="18" fill="var(--diagram-blue)">Route Segment Availability Engine</text>
+      <text class="card-item" x="10" y="34">&#8226; Multi-stop route graph (Stop A &#8594; B &#8594; C &#8594; D)</text>
+      <text class="card-item" x="10" y="48">&#8226; Checks seat availability across booked hops</text>
+    </g>
+
+    <!-- Card 2: 10-Minute Seat Lock Controller -->
+    <g transform="translate(12, 110)">
+      <rect width="306" height="60" rx="6" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)"/>
+      <text class="card-title" x="10" y="18" fill="var(--diagram-purple)">10-Minute Seat Lock Controller</text>
+      <text class="card-item" x="10" y="34">&#8226; In-memory Redis lock on seat &amp; segment</text>
+      <text class="card-item" x="10" y="48">&#8226; Automatic timeout release &amp; WS broadcast</text>
+    </g>
+
+    <!-- Card 3: Dynamic Pricing & Gender Rules -->
+    <g transform="translate(12, 178)">
+      <rect width="306" height="64" rx="6" fill="var(--diagram-teal-surface)" stroke="var(--diagram-teal-border)"/>
+      <text class="card-title" x="10" y="18" fill="var(--diagram-teal)">Pricing &amp; Gender Policy Sentry</text>
+      <text class="card-item" x="10" y="34">&#8226; Demand-based surge pricing algorithms</text>
+      <text class="card-item" x="10" y="48">&#8226; Blocks male booking on female-adjacent seat</text>
+    </g>
+
+    <!-- Card 4: Operator Settlement & Payouts -->
+    <g transform="translate(12, 250)">
+      <rect width="306" height="62" rx="6" fill="var(--diagram-amber-surface)" stroke="var(--diagram-amber-border)"/>
+      <text class="card-title" x="10" y="18" fill="var(--diagram-amber)">Fleet Settlement &amp; Commission</text>
+      <text class="card-item" x="10" y="34">&#8226; Reconciles operator revenue minus commission</text>
+      <text class="card-item" x="10" y="48">&#8226; Automated post-trip bank payouts</text>
+    </g>
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- COLUMN 4: PERSISTENCE & DATA TIERS (x: 910)              -->
+  <!-- ======================================================== -->
+  <g transform="translate(910, 168)">
+    <rect width="250" height="325" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+    
+    <!-- Col Header -->
+    <rect x="0" y="0" width="250" height="32" rx="10" fill="var(--diagram-surface-strong)"/>
+    <text class="col-header" x="14" y="21">State &amp; Storage Tier</text>
+    <rect x="176" y="7" width="60" height="18" rx="4" fill="var(--diagram-teal-surface)"/>
+    <text class="badge-text" x="184" y="19" fill="var(--diagram-teal)">STORAGE</text>
+
+    <!-- Card 1: Relational Database -->
+    <g transform="translate(12, 42)">
+      <rect width="226" height="60" rx="6" fill="var(--diagram-blue-surface)" stroke="var(--diagram-blue-border)"/>
+      <text class="card-title" x="10" y="18" fill="var(--diagram-blue)">PostgreSQL Primary</text>
+      <text class="card-item" x="10" y="34">&#8226; Operators, Routes, Stops, Trips</text>
+      <text class="card-item" x="10" y="48">&#8226; Bookings, Seats &amp; M-Tickets</text>
+    </g>
+
+    <!-- Card 2: Redis State & Queues -->
+    <g transform="translate(12, 110)">
+      <rect width="226" height="60" rx="6" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)"/>
+      <text class="card-title" x="10" y="18" fill="var(--diagram-purple)">Redis Cluster</text>
+      <text class="card-item" x="10" y="34">&#8226; 10-minute temporary seat locks</text>
+      <text class="card-item" x="10" y="48">&#8226; Live bus ETA &amp; telemetry cache</text>
+    </g>
+
+    <!-- Card 3: Document & E-Ticket Store -->
+    <g transform="translate(12, 178)">
+      <rect width="226" height="64" rx="6" fill="var(--diagram-teal-surface)" stroke="var(--diagram-teal-border)"/>
+      <text class="card-title" x="10" y="18" fill="var(--diagram-teal)">S3 Object Storage</text>
+      <text class="card-item" x="10" y="34">&#8226; PDF M-Tickets &amp; QR images</text>
+      <text class="card-item" x="10" y="48">&#8226; Operator route permits &amp; insurance</text>
+    </g>
+
+    <!-- Card 4: GPS Telemetry TimeSeries -->
+    <g transform="translate(12, 250)">
+      <rect width="226" height="62" rx="6" fill="var(--diagram-amber-surface)" stroke="var(--diagram-amber-border)"/>
+      <text class="card-title" x="10" y="18" fill="var(--diagram-amber)">Timescale / IoT Database</text>
+      <text class="card-item" x="10" y="34">&#8226; Historical GPS route tracks</text>
+      <text class="card-item" x="10" y="48">&#8226; On-time transit performance data</text>
+    </g>
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- BOTTOM INFRASTRUCTURE LAYER: Operational Pipelines       -->
+  <!-- ======================================================== -->
+  <g id="bottom-infrastructure" transform="translate(40, 510)">
+    <rect width="1120" height="160" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+
+    <!-- Layer Header -->
+    <rect x="0" y="0" width="1120" height="32" rx="10" fill="var(--diagram-surface-strong)"/>
+    <text class="col-header" x="20" y="21">Mission-Critical Transit Operations: Segment Route Locking, Real-Time WS Sync &amp; Conductor QR Boarding</text>
+    <rect x="990" y="7" width="114" height="18" rx="4" fill="var(--diagram-accent)" opacity="0.15"/>
+    <text class="badge-text" x="998" y="19" fill="var(--diagram-accent)">DATA_FLOW</text>
+
+    <!-- Block 1: Segment Route Reservation Flow -->
+    <g transform="translate(20, 44)">
+      <rect width="340" height="102" rx="6" fill="var(--diagram-blue-surface)" stroke="var(--diagram-blue-border)"/>
+      <text class="card-title" x="14" y="22" fill="var(--diagram-blue)">1. Segment-Level Route Allocation</text>
+      <text class="card-item" x="14" y="42">&#8226; Route graph: City A &#8594; Stop B &#8594; Stop C &#8594; City D</text>
+      <text class="card-item" x="14" y="60">&#8226; Multi-Hop: Seat 12 booked for A&#8594;B can rebook B&#8594;D</text>
+      <text class="card-item" x="14" y="78">&#8226; Bitmask checking prevents overlapping segments</text>
+    </g>
+
+    <!-- Block 2: 10-Minute Lock & WS Broadcast Flow -->
+    <g transform="translate(380, 44)">
+      <rect width="360" height="102" rx="6" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)"/>
+      <text class="card-title" x="14" y="22" fill="var(--diagram-purple)">2. 10-Minute Lock &amp; Live WebSocket Sync</text>
+      <text class="card-item" x="14" y="42">&#8226; Passenger clicks seat: Redis SETNX lock EX 600s</text>
+      <text class="card-item" x="14" y="60">&#8226; WebSocket broadcast turns seat red across clients</text>
+      <text class="card-item" x="14" y="78">&#8226; Payment commit writes to DB; timeout releases lock</text>
+    </g>
+
+    <!-- Block 3: GPS Telemetry & Conductor Scan Flow -->
+    <g transform="translate(760, 44)">
+      <rect width="340" height="102" rx="6" fill="var(--diagram-amber-surface)" stroke="var(--diagram-amber-border)"/>
+      <text class="card-title" x="14" y="22" fill="var(--diagram-amber)">3. Live GPS Telemetry &amp; QR Validation</text>
+      <text class="card-item" x="14" y="42">&#8226; Coach IoT tracker streams GPS coordinates every 15s</text>
+      <text class="card-item" x="14" y="60">&#8226; Automated ETA updates calculated per boarding stop</text>
+      <text class="card-item" x="14" y="78">&#8226; Conductor scans M-Ticket QR to confirm boarding</text>
+    </g>
+  </g>
+</svg>

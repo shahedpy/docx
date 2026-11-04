@@ -1,0 +1,324 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Restaurant POS and Kitchen Display System Architecture</title>
+  <desc id="desc">System architecture for a restaurant point-of-sale platform, coordinating front-of-house order entry, graphical table floor plans, station-based kitchen routing (KDS), split billing, and inventory recipe depletion.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #EA580C;
+        --diagram-accent-surface: #FFF7ED;
+        --diagram-accent-border: #FFEDD5;
+        --diagram-orange: #C2410C;
+        --diagram-green: #059669;
+        --diagram-green-surface: #ECFDF5;
+        --diagram-green-border: #A7F3D0;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-blue: #0284C7;
+        --diagram-blue-surface: #F0F9FF;
+        --diagram-blue-border: #BAE6FD;
+        --diagram-amber: #D97706;
+        --diagram-amber-surface: #FFFBEB;
+        --diagram-amber-border: #FDE68A;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+        --diagram-arrow: #475569;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0C0F17;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #334155;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-border-subtle: #1E293B;
+          --diagram-accent: #FB923C;
+          --diagram-accent-surface: #431407;
+          --diagram-accent-border: #7C2D12;
+          --diagram-orange: #F97316;
+          --diagram-green: #34D399;
+          --diagram-green-surface: #064E3B;
+          --diagram-green-border: #047857;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-surface: #2E1065;
+          --diagram-purple-border: #5B21B6;
+          --diagram-blue: #38BDF8;
+          --diagram-blue-surface: #082F49;
+          --diagram-blue-border: #0369A1;
+          --diagram-amber: #FBBF24;
+          --diagram-amber-surface: #451A03;
+          --diagram-amber-border: #78350F;
+          --diagram-shadow-opacity: .25;
+          --diagram-arrow: #94A3B8;
+        }
+      }
+      .heading-title { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 20px; font-weight: 700; fill: var(--diagram-title); }
+      .heading-subtitle { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 12px; fill: var(--diagram-text-muted); }
+      .kpi-title { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 13px; font-weight: 700; fill: var(--diagram-title); }
+      .kpi-desc { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 10.5px; fill: var(--diagram-text-muted); }
+      .col-header { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 14px; font-weight: 700; fill: var(--diagram-title); }
+      .card-title { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 12px; font-weight: 700; fill: var(--diagram-title); }
+      .card-item { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 10px; fill: var(--diagram-text); }
+      .badge-text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9px; font-weight: 600; }
+      .flow-path { stroke: var(--diagram-arrow); stroke-width: 1.5; stroke-dasharray: 4 3; fill: none; }
+      .flow-packet { fill: var(--diagram-accent); opacity: 0; }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet { display: none; }
+      }
+    </style>
+    <filter id="card-shadow" x="-4%" y="-4%" width="108%" height="112%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-arrow)"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-accent)"/>
+    </marker>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="1200" height="700" rx="12" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
+  <rect width="100%" height="100%" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+
+  <!-- Flow Paths Layer (Rendered underneath nodes) -->
+  <path id="path-pos-to-kot" class="flow-path" d="M 370 215 L 400 215" marker-end="url(#arrow-accent)"/>
+  <path id="path-table-to-routing" class="flow-path" d="M 605 275 L 605 310" marker-end="url(#arrow-accent)"/>
+  <path id="path-routing-to-billing" class="flow-path" d="M 810 220 L 830 220" marker-end="url(#arrow-accent)"/>
+  <path id="path-routing-to-deplete" class="flow-path" d="M 810 370 L 830 370" marker-end="url(#arrow-accent)"/>
+  <path id="path-kds-to-bus" class="flow-path" d="M 605 440 L 605 520" marker-end="url(#arrow)"/>
+
+  <!-- Animated flow packets -->
+  <circle r="3" class="flow-packet">
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.1s" path="M 370 215 L 400 215"/>
+    <set attributeName="opacity" to="1" begin="0.1s"/>
+  </circle>
+  <circle r="3" class="flow-packet">
+    <animateMotion dur="2.0s" repeatCount="indefinite" begin="0.4s" path="M 605 275 L 605 310"/>
+    <set attributeName="opacity" to="1" begin="0.4s"/>
+  </circle>
+  <circle r="3" class="flow-packet">
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.8s" path="M 810 220 L 830 220"/>
+    <set attributeName="opacity" to="1" begin="0.8s"/>
+  </circle>
+  <circle r="3" class="flow-packet">
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.2s" path="M 810 370 L 830 370"/>
+    <set attributeName="opacity" to="1" begin="1.2s"/>
+  </circle>
+
+  <!-- Title Block -->
+  <g id="title-block" transform="translate(40, 34)">
+    <text class="heading-title" x="0" y="0">Restaurant POS and Kitchen Display System Architecture</text>
+    <text class="heading-subtitle" x="0" y="18">Touchscreen order entry, floor tables, station-based kitchen routing (KDS), split check billing &amp; recipe inventory</text>
+  </g>
+
+  <!-- Top KPI Ribbon -->
+  <g id="kpi-ribbon" transform="translate(40, 72)">
+    <!-- KPI 1: Active Running Orders -->
+    <g transform="translate(0, 0)">
+      <rect width="212" height="48" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" filter="url(#card-shadow)"/>
+      <rect width="4" height="48" rx="2" fill="var(--diagram-accent)"/>
+      <text class="kpi-title" x="16" y="20">Running Orders</text>
+      <text class="kpi-desc" x="16" y="36">Dine-in, takeaway &amp; delivery</text>
+    </g>
+    <!-- KPI 2: Table Floor Plan -->
+    <g transform="translate(226, 0)">
+      <rect width="212" height="48" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" filter="url(#card-shadow)"/>
+      <rect width="4" height="48" rx="2" fill="var(--diagram-purple)"/>
+      <text class="kpi-title" x="16" y="20">Floor &amp; Seating Plan</text>
+      <text class="kpi-desc" x="16" y="36">Vacant, occupied &amp; billed</text>
+    </g>
+    <!-- KPI 3: Kitchen Display KDS -->
+    <g transform="translate(452, 0)">
+      <rect width="212" height="48" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" filter="url(#card-shadow)"/>
+      <rect width="4" height="48" rx="2" fill="var(--diagram-green)"/>
+      <text class="kpi-title" x="16" y="20">Kitchen KOT &amp; KDS</text>
+      <text class="kpi-desc" x="16" y="36">Grill, bar, fry &amp; pantry</text>
+    </g>
+    <!-- KPI 4: Menu & Modifiers -->
+    <g transform="translate(678, 0)">
+      <rect width="212" height="48" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" filter="url(#card-shadow)"/>
+      <rect width="4" height="48" rx="2" fill="var(--diagram-amber)"/>
+      <text class="kpi-title" x="16" y="20">Menu &amp; Modifiers</text>
+      <text class="kpi-desc" x="16" y="36">Combos, dietary &amp; 86'd items</text>
+    </g>
+    <!-- KPI 5: Cash Drawer Float -->
+    <g transform="translate(904, 0)">
+      <rect width="216" height="48" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" filter="url(#card-shadow)"/>
+      <rect width="4" height="48" rx="2" fill="var(--diagram-blue)"/>
+      <text class="kpi-title" x="16" y="20">Cash Drawer &amp; Sales</text>
+      <text class="kpi-desc" x="16" y="36">Opening float &amp; X/Z audit totals</text>
+    </g>
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- COLUMN 1: Front-of-House (FOH) POS (x: 40, w: 330)         -->
+  <!-- ======================================================== -->
+  <g id="col-foh" transform="translate(40, 136)">
+    <!-- Column Header -->
+    <rect width="330" height="34" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)"/>
+    <text class="col-header" x="16" y="22">1. Front-of-House Order Register</text>
+    <rect x="238" y="8" width="76" height="18" rx="4" fill="var(--diagram-accent)" opacity="0.15"/>
+    <text class="badge-text" x="246" y="20" fill="var(--diagram-accent)">TOUCH_UI</text>
+
+    <!-- Card 1A: Touchscreen Order Entry -->
+    <g transform="translate(0, 44)">
+      <rect width="330" height="162" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-accent)"/>
+      <text class="card-title" x="26" y="25">Touchscreen Order Register</text>
+      <text class="card-item" x="16" y="50">&#8226; Fulfillment Toggles: Dine-In, Takeaway, Delivery</text>
+      <text class="card-item" x="16" y="70">&#8226; Visual Menu Grid with Category Filters &amp; Badges</text>
+      <text class="card-item" x="16" y="90">&#8226; Nested Item Modifiers (Spice, Add-ons, Size)</text>
+      <text class="card-item" x="16" y="110">&#8226; Walk-in Customers vs. Loyalty Account Linking</text>
+      <rect x="16" y="128" width="134" height="20" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)"/>
+      <text class="badge-text" x="24" y="142" fill="var(--diagram-accent)">QUICK_INVOICE_POS</text>
+      <rect x="160" y="128" width="108" height="20" rx="4" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)"/>
+      <text class="badge-text" x="168" y="142" fill="var(--diagram-text-muted)">ORDER_DRAFTING</text>
+    </g>
+
+    <!-- Card 1B: Floor Plan & Table Management -->
+    <g transform="translate(0, 218)">
+      <rect width="330" height="150" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-purple)"/>
+      <text class="card-title" x="26" y="25">Floor Plan &amp; Table State Engine</text>
+      <text class="card-item" x="16" y="50">&#8226; Graphical Seating Map: Dining Rooms, Bar &amp; Patio</text>
+      <text class="card-item" x="16" y="70">&#8226; Table Status: Vacant, Occupied, Billed, Dirty</text>
+      <text class="card-item" x="16" y="90">&#8226; Table Operations: Merge Tables, Transfer &amp; Split</text>
+      <text class="card-item" x="16" y="110">&#8226; Server Seat Assignments &amp; Turn Time Tracking</text>
+      <rect x="16" y="122" width="144" height="18" rx="4" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)"/>
+      <text class="badge-text" x="24" y="134" fill="var(--diagram-purple)">REALTIME_FLOOR_SYNC</text>
+    </g>
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- COLUMN 2: Kitchen Routing & KDS Engine (x: 395, w: 410)  -->
+  <!-- ======================================================== -->
+  <g id="col-kds" transform="translate(395, 136)">
+    <!-- Column Header -->
+    <rect width="410" height="34" rx="6" fill="var(--diagram-green-surface)" stroke="var(--diagram-green-border)"/>
+    <text class="col-header" x="16" y="22">2. Kitchen Order Ticket (KOT) &amp; KDS Engine</text>
+    <rect x="306" y="8" width="88" height="18" rx="4" fill="var(--diagram-green)" opacity="0.15"/>
+    <text class="badge-text" x="314" y="20" fill="var(--diagram-green)">DISPATCH_KDS</text>
+
+    <!-- Card 2A: Station-Based Item Routing -->
+    <g transform="translate(0, 44)">
+      <rect width="410" height="126" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-green)"/>
+      <text class="card-title" x="26" y="25">Station-Based KOT Routing Rules</text>
+      <text class="card-item" x="16" y="48">&#8226; Split Ticket Parsing: Bar, Hot Grill, Fryer, Salad Pantry</text>
+      <text class="card-item" x="16" y="68">&#8226; Thermal ESC/POS Network Printing &amp; Reprints</text>
+      <text class="card-item" x="16" y="88">&#8226; Allergy Warnings &amp; Kitchen Special Prep Instructions</text>
+      <rect x="16" y="98" width="128" height="18" rx="4" fill="var(--diagram-green-surface)" stroke="var(--diagram-green-border)"/>
+      <text class="badge-text" x="24" y="110" fill="var(--diagram-green)">STATION_FIRE_QUEUE</text>
+      <rect x="154" y="98" width="134" height="18" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)"/>
+      <text class="badge-text" x="162" y="110" fill="var(--diagram-accent)">KOT_SERIAL_COUNTER</text>
+    </g>
+
+    <!-- Card 2B: Real-Time Kitchen Display System (KDS) -->
+    <g transform="translate(0, 180)">
+      <rect width="410" height="188" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-orange)"/>
+      <text class="card-title" x="26" y="25">Kitchen Display System (KDS) &amp; Order Pipeline</text>
+      <text class="card-item" x="16" y="50">&#8226; Live Prep Queue: Color-Coded Timers (Green/Red)</text>
+      <text class="card-item" x="16" y="70">&#8226; State Transitions: QUEUED &#8594; IN_PREP &#8594; PLATED &#8594; SERVED</text>
+      <text class="card-item" x="16" y="90">&#8226; Expediter Station: Plate Aggregation Before Pickup</text>
+      <text class="card-item" x="16" y="110">&#8226; Real-Time "86" List: Instant Out-of-Stock Sync</text>
+      <text class="card-item" x="16" y="130">&#8226; Prep Metrics: Average Cook Times, Station Bottlenecks</text>
+      <rect x="16" y="148" width="144" height="24" rx="4" fill="var(--diagram-green-surface)" stroke="var(--diagram-green-border)"/>
+      <text class="badge-text" x="24" y="164" fill="var(--diagram-green)">EXPO_BUMP_DISPATCH</text>
+      <rect x="168" y="148" width="142" height="24" rx="4" fill="var(--diagram-amber-surface)" stroke="var(--diagram-amber-border)"/>
+      <text class="badge-text" x="176" y="164" fill="var(--diagram-amber)">86_OUT_OF_STOCK_SYNC</text>
+    </g>
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- COLUMN 3: Billing, Stock & Offline (x: 830, w: 330)       -->
+  <!-- ======================================================== -->
+  <g id="col-billing" transform="translate(830, 136)">
+    <!-- Column Header -->
+    <rect width="330" height="34" rx="6" fill="var(--diagram-blue-surface)" stroke="var(--diagram-blue-border)"/>
+    <text class="col-header" x="16" y="22">3. Billing, Recipe Stock &amp; Sync</text>
+    <rect x="238" y="8" width="76" height="18" rx="4" fill="var(--diagram-blue)" opacity="0.15"/>
+    <text class="badge-text" x="246" y="20" fill="var(--diagram-blue)">SETTLEMENT</text>
+
+    <!-- Card 3A: Split Billing & Multi-Tender -->
+    <g transform="translate(0, 44)">
+      <rect width="330" height="126" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-blue)"/>
+      <text class="card-title" x="26" y="25">Split Checks &amp; Payment Desk</text>
+      <text class="card-item" x="16" y="48">&#8226; Split Modes: Equal Split, By Seat, or Custom Pay</text>
+      <text class="card-item" x="16" y="68">&#8226; Multi-Tender: Cash, Credit Card, Gift &amp; Tips</text>
+      <text class="card-item" x="16" y="88">&#8226; Tax Matrices: VAT, GST &amp; Service Charge Calc</text>
+      <rect x="16" y="98" width="144" height="18" rx="4" fill="var(--diagram-blue-surface)" stroke="var(--diagram-blue-border)"/>
+      <text class="badge-text" x="22" y="110" fill="var(--diagram-blue)">SPLIT_BILL_RESOLVER</text>
+    </g>
+
+    <!-- Card 3B: Recipe Inventory Depletion -->
+    <g transform="translate(0, 180)">
+      <rect width="330" height="110" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-amber)"/>
+      <text class="card-title" x="26" y="25">Recipe Bill of Materials (BOM)</text>
+      <text class="card-item" x="16" y="48">&#8226; Real-Time Ingredient Depletion per Order Fired</text>
+      <text class="card-item" x="16" y="68">&#8226; Recipe Yield Ratios &amp; Portion Cost Tracking</text>
+      <text class="card-item" x="16" y="88">&#8226; Low Stock Alarms &amp; Waste Loss Ledger</text>
+    </g>
+
+    <!-- Card 3C: Local-First Offline Resilience -->
+    <g transform="translate(0, 300)">
+      <rect width="330" height="68" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-accent)"/>
+      <text class="card-title" x="26" y="25">Local-First Offline Resilience</text>
+      <text class="card-item" x="16" y="46">&#8226; IndexedDB Edge Cache: Print &amp; Order Without WiFi</text>
+    </g>
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- BOTTOM INFRASTRUCTURE LAYER: Bus, Sync & Persistence     -->
+  <!-- ======================================================== -->
+  <g id="bottom-infrastructure" transform="translate(40, 520)">
+    <rect width="1120" height="150" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+
+    <!-- Layer Header -->
+    <rect x="0" y="0" width="1120" height="32" rx="10" fill="var(--diagram-surface-strong)"/>
+    <text class="col-header" x="20" y="21">POS Platform Backbone: Real-Time Event Bus, Table Locks, Offline Sync &amp; Relational Store</text>
+    <rect x="990" y="7" width="114" height="18" rx="4" fill="var(--diagram-accent)" opacity="0.15"/>
+    <text class="badge-text" x="998" y="19" fill="var(--diagram-accent)">EDGE_RESILIENT</text>
+
+    <!-- Block 1: Event-Driven WebSocket & MQTT Bus -->
+    <g transform="translate(20, 44)">
+      <rect width="340" height="92" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)"/>
+      <text class="card-title" x="14" y="22" fill="var(--diagram-accent)">Real-Time Kitchen Event Broker</text>
+      <text class="card-item" x="14" y="42">&#8226; WebSockets / MQTT sub-second KDS order routing</text>
+      <text class="card-item" x="14" y="60">&#8226; Bump bar hardware &amp; touch trigger listeners</text>
+      <text class="card-item" x="14" y="78">&#8226; Broadcast station notifications on dish ready</text>
+    </g>
+
+    <!-- Block 2: Table State Lock & Cash Drawer Security -->
+    <g transform="translate(380, 44)">
+      <rect width="360" height="92" rx="6" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)"/>
+      <text class="card-title" x="14" y="22" fill="var(--diagram-purple)">Table Concurrency &amp; Cash Drawer Audit</text>
+      <text class="card-item" x="14" y="42">&#8226; Redis table locks preventing simultaneous edits</text>
+      <text class="card-item" x="14" y="60">&#8226; Cash float audit: Opening balance &amp; Z-reports</text>
+      <text class="card-item" x="14" y="78">&#8226; Role-based PIN verification for manager voids</text>
+    </g>
+
+    <!-- Block 3: Persistence & Background Sync Engine -->
+    <g transform="translate(760, 44)">
+      <rect width="340" height="92" rx="6" fill="var(--diagram-green-surface)" stroke="var(--diagram-green-border)"/>
+      <text class="card-title" x="14" y="22" fill="var(--diagram-green)">Database &amp; Two-Way Sync Engine</text>
+      <text class="card-item" x="14" y="42">&#8226; PostgreSQL: Orders, line items &amp; recipes</text>
+      <text class="card-item" x="14" y="60">&#8226; Offline sync conflict resolver with Lamport clocks</text>
+      <text class="card-item" x="14" y="78">&#8226; End-of-day reconciliation &amp; batch settlement</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,322 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Salon and Beauty Parlour Management System Architecture</title>
+  <desc id="desc">System architecture for a salon and beauty parlour platform, coordinating public online bookings, multi-resource scheduling (stylist, service, chair), client formula cards, retail POS checkout, and staff commissions.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #BE185D;
+        --diagram-accent-surface: #FDF2F8;
+        --diagram-accent-border: #FBCFE8;
+        --diagram-rose: #E11D48;
+        --diagram-rose-surface: #FFF1F2;
+        --diagram-rose-border: #FECDD3;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-amber: #D97706;
+        --diagram-amber-surface: #FFFBEB;
+        --diagram-amber-border: #FDE68A;
+        --diagram-teal: #0D9488;
+        --diagram-teal-surface: #F0FDFA;
+        --diagram-teal-border: #99F6E4;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+        --diagram-arrow: #475569;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0C0812;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #334155;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-border-subtle: #1E293B;
+          --diagram-accent: #F472B6;
+          --diagram-accent-surface: #500724;
+          --diagram-accent-border: #9D174D;
+          --diagram-rose: #FB7185;
+          --diagram-rose-surface: #4C0519;
+          --diagram-rose-border: #881337;
+          --diagram-purple: #C084FC;
+          --diagram-purple-surface: #2E1065;
+          --diagram-purple-border: #5B21B6;
+          --diagram-amber: #FBBF24;
+          --diagram-amber-surface: #451A03;
+          --diagram-amber-border: #78350F;
+          --diagram-teal: #2DD4BF;
+          --diagram-teal-surface: #134E4A;
+          --diagram-teal-border: #0F766E;
+          --diagram-shadow-opacity: .25;
+          --diagram-arrow: #94A3B8;
+        }
+      }
+      .heading-title { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 20px; font-weight: 700; fill: var(--diagram-title); }
+      .heading-subtitle { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 12px; fill: var(--diagram-text-muted); }
+      .kpi-title { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 13px; font-weight: 700; fill: var(--diagram-title); }
+      .kpi-desc { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 10.5px; fill: var(--diagram-text-muted); }
+      .col-header { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 14px; font-weight: 700; fill: var(--diagram-title); }
+      .card-title { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 12px; font-weight: 700; fill: var(--diagram-title); }
+      .card-item { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 10px; fill: var(--diagram-text); }
+      .badge-text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9px; font-weight: 600; }
+      .flow-path { stroke: var(--diagram-arrow); stroke-width: 1.5; stroke-dasharray: 4 3; fill: none; }
+      .flow-packet { fill: var(--diagram-accent); opacity: 0; }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet { display: none; }
+      }
+    </style>
+    <filter id="card-shadow" x="-4%" y="-4%" width="108%" height="112%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-arrow)"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-accent)"/>
+    </marker>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="1200" height="700" rx="12" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
+  <rect width="100%" height="100%" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+
+  <!-- Flow Paths Layer (Rendered underneath nodes) -->
+  <path id="path-booking-to-scheduler" class="flow-path" d="M 370 215 L 400 215" marker-end="url(#arrow-accent)"/>
+  <path id="path-scheduler-to-split" class="flow-path" d="M 605 275 L 605 310" marker-end="url(#arrow-accent)"/>
+  <path id="path-scheduler-to-pos" class="flow-path" d="M 810 220 L 830 220" marker-end="url(#arrow-accent)"/>
+  <path id="path-pos-to-commission" class="flow-path" d="M 810 370 L 830 370" marker-end="url(#arrow-accent)"/>
+  <path id="path-scheduler-to-infra" class="flow-path" d="M 605 440 L 605 520" marker-end="url(#arrow)"/>
+
+  <!-- Animated flow packets -->
+  <circle r="3" class="flow-packet">
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.1s" path="M 370 215 L 400 215"/>
+    <set attributeName="opacity" to="1" begin="0.1s"/>
+  </circle>
+  <circle r="3" class="flow-packet">
+    <animateMotion dur="2.0s" repeatCount="indefinite" begin="0.4s" path="M 605 275 L 605 310"/>
+    <set attributeName="opacity" to="1" begin="0.4s"/>
+  </circle>
+  <circle r="3" class="flow-packet">
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.8s" path="M 810 220 L 830 220"/>
+    <set attributeName="opacity" to="1" begin="0.8s"/>
+  </circle>
+  <circle r="3" class="flow-packet">
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.2s" path="M 810 370 L 830 370"/>
+    <set attributeName="opacity" to="1" begin="1.2s"/>
+  </circle>
+
+  <!-- Title Block -->
+  <g id="title-block" transform="translate(40, 34)">
+    <text class="heading-title" x="0" y="0">Salon and Beauty Parlour Management System Architecture</text>
+    <text class="heading-subtitle" x="0" y="18">Multi-resource booking: Stylists, stations, split-phase processing, client formula cards, retail POS &amp; commissions</text>
+  </g>
+
+  <!-- Top KPI Ribbon -->
+  <g id="kpi-ribbon" transform="translate(40, 72)">
+    <!-- KPI 1: Weekly & Total Bookings -->
+    <g transform="translate(0, 0)">
+      <rect width="212" height="48" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" filter="url(#card-shadow)"/>
+      <rect width="4" height="48" rx="2" fill="var(--diagram-accent)"/>
+      <text class="kpi-title" x="16" y="20">Salon Bookings</text>
+      <text class="kpi-desc" x="16" y="36">Web bookings &amp; walk-in queue</text>
+    </g>
+    <!-- KPI 2: Stylists & Specialists -->
+    <g transform="translate(226, 0)">
+      <rect width="212" height="48" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" filter="url(#card-shadow)"/>
+      <rect width="4" height="48" rx="2" fill="var(--diagram-rose)"/>
+      <text class="kpi-title" x="16" y="20">Stylists &amp; Agents</text>
+      <text class="kpi-desc" x="16" y="36">Skill matrices &amp; shift rosters</text>
+    </g>
+    <!-- KPI 3: Stations & Equipment -->
+    <g transform="translate(452, 0)">
+      <rect width="212" height="48" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" filter="url(#card-shadow)"/>
+      <rect width="4" height="48" rx="2" fill="var(--diagram-purple)"/>
+      <text class="kpi-title" x="16" y="20">Chairs &amp; Stations</text>
+      <text class="kpi-desc" x="16" y="36">Chairs, bowls &amp; spa suites</text>
+    </g>
+    <!-- KPI 4: Retail & Service POS -->
+    <g transform="translate(678, 0)">
+      <rect width="212" height="48" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" filter="url(#card-shadow)"/>
+      <rect width="4" height="48" rx="2" fill="var(--diagram-amber)"/>
+      <text class="kpi-title" x="16" y="20">Retail POS &amp; Tips</text>
+      <text class="kpi-desc" x="16" y="36">Hair products &amp; stylist tips</text>
+    </g>
+    <!-- KPI 5: Formulas & Gallery -->
+    <g transform="translate(904, 0)">
+      <rect width="216" height="48" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" filter="url(#card-shadow)"/>
+      <rect width="4" height="48" rx="2" fill="var(--diagram-teal)"/>
+      <text class="kpi-title" x="16" y="20">Client Profiles &amp; History</text>
+      <text class="kpi-desc" x="16" y="36">Color formulas &amp; patch tests</text>
+    </g>
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- COLUMN 1: Public Web Portal & Client CRM (x: 40, w: 330)   -->
+  <!-- ======================================================== -->
+  <g id="col-client" transform="translate(40, 136)">
+    <!-- Column Header -->
+    <rect width="330" height="34" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)"/>
+    <text class="col-header" x="16" y="22">1. Client Portal &amp; Self-Booking</text>
+    <rect x="238" y="8" width="76" height="18" rx="4" fill="var(--diagram-accent)" opacity="0.15"/>
+    <text class="badge-text" x="246" y="20" fill="var(--diagram-accent)">WEB_PORTAL</text>
+
+    <!-- Card 1A: Public Interactive Booking Widget -->
+    <g transform="translate(0, 44)">
+      <rect width="330" height="162" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-accent)"/>
+      <text class="card-title" x="26" y="25">Online Self-Service Booking Widget</text>
+      <text class="card-item" x="16" y="50">&#8226; Service Catalog: Hair, Facials, Nails &amp; Spa</text>
+      <text class="card-item" x="16" y="70">&#8226; Party Size Selector: Adults &amp; Children Counters</text>
+      <text class="card-item" x="16" y="90">&#8226; Stylist Pick: Specific Agent or Any</text>
+      <text class="card-item" x="16" y="110">&#8226; Date &amp; Time Picker with Live Slot Feasibility</text>
+      <rect x="16" y="128" width="134" height="20" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)"/>
+      <text class="badge-text" x="24" y="142" fill="var(--diagram-accent)">SLOT_RESERVATION: TTL</text>
+      <rect x="160" y="128" width="108" height="20" rx="4" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)"/>
+      <text class="badge-text" x="168" y="142" fill="var(--diagram-text-muted)">DEPOSIT_GATEWAY</text>
+    </g>
+
+    <!-- Card 1B: Client Beauty Dossier & Formulas -->
+    <g transform="translate(0, 218)">
+      <rect width="330" height="150" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-teal)"/>
+      <text class="card-title" x="26" y="25">Client Dossier &amp; Color Formula Cards</text>
+      <text class="card-item" x="16" y="50">&#8226; Technical Formula Records (Color Mix, Developer)</text>
+      <text class="card-item" x="16" y="70">&#8226; Allergy &amp; Skin Patch Test Verification Log</text>
+      <text class="card-item" x="16" y="90">&#8226; Before &amp; After Photo Gallery Linked to Visit</text>
+      <text class="card-item" x="16" y="110">&#8226; Client Lifetime Value (LTV) &amp; Visit Frequency</text>
+      <rect x="16" y="122" width="144" height="18" rx="4" fill="var(--diagram-teal-surface)" stroke="var(--diagram-teal-border)"/>
+      <text class="badge-text" x="24" y="134" fill="var(--diagram-teal)">FORMULA_CARD_VAULT</text>
+    </g>
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- COLUMN 2: Multi-Resource Scheduler (x: 395, w: 410)      -->
+  <!-- ======================================================== -->
+  <g id="col-scheduler" transform="translate(395, 136)">
+    <!-- Column Header -->
+    <rect width="410" height="34" rx="6" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)"/>
+    <text class="col-header" x="16" y="22">2. Multi-Resource Scheduling Engine</text>
+    <rect x="306" y="8" width="88" height="18" rx="4" fill="var(--diagram-purple)" opacity="0.15"/>
+    <text class="badge-text" x="314" y="20" fill="var(--diagram-purple)">SCHEDULER</text>
+
+    <!-- Card 2A: Tri-Resource Constraint Matcher -->
+    <g transform="translate(0, 44)">
+      <rect width="410" height="126" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-purple)"/>
+      <text class="card-title" x="26" y="25">Tri-Resource Constraint Resolver</text>
+      <text class="card-item" x="16" y="48">&#8226; Coordinates 3 Required Assets: Service + Stylist + Station</text>
+      <text class="card-item" x="16" y="68">&#8226; Skill Match: Certified Stylists for Treatments</text>
+      <text class="card-item" x="16" y="88">&#8226; Station Availability: Chairs, Bowls &amp; Rooms</text>
+      <rect x="16" y="98" width="128" height="18" rx="4" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)"/>
+      <text class="badge-text" x="24" y="110" fill="var(--diagram-purple)">RESOURCE_TRIPLET_LOCK</text>
+      <rect x="154" y="98" width="134" height="18" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)"/>
+      <text class="badge-text" x="162" y="110" fill="var(--diagram-accent)">BUFFER_CLEANUP_TIME</text>
+    </g>
+
+    <!-- Card 2B: Split-Phase Scheduling & Processing -->
+    <g transform="translate(0, 180)">
+      <rect width="410" height="188" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-rose)"/>
+      <text class="card-title" x="26" y="25">Split-Phase Processing &amp; Double-Booking</text>
+      <text class="card-item" x="16" y="50">&#8226; Phase 1 (Apply): 30m Active &#8594; Phase 2: 45m Wait</text>
+      <text class="card-item" x="16" y="70">&#8226; Interleaved Booking: Parallel Haircut in Wait Time</text>
+      <text class="card-item" x="16" y="90">&#8226; Phase 3 (Finish): 30m Wash, Tone &amp; Blow-Dry to Complete</text>
+      <text class="card-item" x="16" y="110">&#8226; Calendar Column Matrix: Stylist vs. Room Grid Visualization</text>
+      <text class="card-item" x="16" y="130">&#8226; Automated SMS &amp; WhatsApp Reminders (24h &amp; 2h Prior)</text>
+      <rect x="16" y="148" width="144" height="24" rx="4" fill="var(--diagram-rose-surface)" stroke="var(--diagram-rose-border)"/>
+      <text class="badge-text" x="24" y="164" fill="var(--diagram-rose)">SPLIT_PHASE_PARSER</text>
+      <rect x="168" y="148" width="142" height="24" rx="4" fill="var(--diagram-teal-surface)" stroke="var(--diagram-teal-border)"/>
+      <text class="badge-text" x="176" y="164" fill="var(--diagram-teal)">AUTO_SMS_DISPATCH</text>
+    </g>
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- COLUMN 3: Retail POS, Commission & Stock (x: 830, w: 330) -->
+  <!-- ======================================================== -->
+  <g id="col-pos" transform="translate(830, 136)">
+    <!-- Column Header -->
+    <rect width="330" height="34" rx="6" fill="var(--diagram-amber-surface)" stroke="var(--diagram-amber-border)"/>
+    <text class="col-header" x="16" y="22">3. Retail POS, Staff Pay &amp; Stock</text>
+    <rect x="238" y="8" width="76" height="18" rx="4" fill="var(--diagram-amber)" opacity="0.15"/>
+    <text class="badge-text" x="246" y="20" fill="var(--diagram-amber)">CHECKOUT</text>
+
+    <!-- Card 3A: Salon POS & Gratuity -->
+    <g transform="translate(0, 44)">
+      <rect width="330" height="126" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-amber)"/>
+      <text class="card-title" x="26" y="25">Salon POS Checkout &amp; Tips</text>
+      <text class="card-item" x="16" y="48">&#8226; Combined Ticket: Services + Retail Shampoos</text>
+      <text class="card-item" x="16" y="68">&#8226; Direct Stylist Tip Distribution (Card &amp; Cash)</text>
+      <text class="card-item" x="16" y="88">&#8226; Gift Vouchers, Package Bundles &amp; Loyalty Points</text>
+      <rect x="16" y="98" width="144" height="18" rx="4" fill="var(--diagram-amber-surface)" stroke="var(--diagram-amber-border)"/>
+      <text class="badge-text" x="22" y="110" fill="var(--diagram-amber)">COMBINED_CHECKOUT</text>
+    </g>
+
+    <!-- Card 3B: Stylist Commission & Booth Rental -->
+    <g transform="translate(0, 180)">
+      <rect width="330" height="110" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-accent)"/>
+      <text class="card-title" x="26" y="25">Commission &amp; Booth Rental</text>
+      <text class="card-item" x="16" y="48">&#8226; Tiered Service Commission (45% Service Rate)</text>
+      <text class="card-item" x="16" y="68">&#8226; Retail Sales Commission (10% on Products)</text>
+      <text class="card-item" x="16" y="88">&#8226; Independent Contractor Booth Rental Billing</text>
+    </g>
+
+    <!-- Card 3C: Consumables & Stock Tracking -->
+    <g transform="translate(0, 300)">
+      <rect width="330" height="68" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-purple)"/>
+      <text class="card-title" x="26" y="25">Backbar &amp; Retail Inventory</text>
+      <text class="card-item" x="16" y="46">&#8226; Shampoo Backbar Consumption &amp; Reorder Alarms</text>
+    </g>
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- BOTTOM INFRASTRUCTURE LAYER: Bus, Sync & Persistence     -->
+  <!-- ======================================================== -->
+  <g id="bottom-infrastructure" transform="translate(40, 520)">
+    <rect width="1120" height="150" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+
+    <!-- Layer Header -->
+    <rect x="0" y="0" width="1120" height="32" rx="10" fill="var(--diagram-surface-strong)"/>
+    <text class="col-header" x="20" y="21">Platform Backbone: Real-Time Calendar Locks, Multi-Channel SMS/Email &amp; Formula Vault</text>
+    <rect x="990" y="7" width="114" height="18" rx="4" fill="var(--diagram-accent)" opacity="0.15"/>
+    <text class="badge-text" x="998" y="19" fill="var(--diagram-accent)">MULTI_RESOURCE</text>
+
+    <!-- Block 1: Redis Distributed Calendar Lock -->
+    <g transform="translate(20, 44)">
+      <rect width="340" height="92" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)"/>
+      <text class="card-title" x="14" y="22" fill="var(--diagram-accent)">Calendar Concurrency &amp; Locks</text>
+      <text class="card-item" x="14" y="42">&#8226; Redis Redlock on stylist &amp; chair time slots</text>
+      <text class="card-item" x="14" y="60">&#8226; 10-minute temporary hold during checkout</text>
+      <text class="card-item" x="14" y="78">&#8226; Zero double-booking across web &amp; reception desk</text>
+    </g>
+
+    <!-- Block 2: Automated Notification Engine -->
+    <g transform="translate(380, 44)">
+      <rect width="360" height="92" rx="6" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)"/>
+      <text class="card-title" x="14" y="22" fill="var(--diagram-purple)">Multi-Channel Reminder Engine</text>
+      <text class="card-item" x="14" y="42">&#8226; Automated SMS &amp; WhatsApp appointment confirmations</text>
+      <text class="card-item" x="14" y="60">&#8226; 24h &amp; 2h pre-appointment alerts reducing no-shows</text>
+      <text class="card-item" x="14" y="78">&#8226; Interactive confirm: Client replies YES</text>
+    </g>
+
+    <!-- Block 3: Relational DB & Gallery Vault -->
+    <g transform="translate(760, 44)">
+      <rect width="340" height="92" rx="6" fill="var(--diagram-teal-surface)" stroke="var(--diagram-teal-border)"/>
+      <text class="card-title" x="14" y="22" fill="var(--diagram-teal)">Database &amp; Portfolio Media Vault</text>
+      <text class="card-item" x="14" y="42">&#8226; PostgreSQL: Bookings, formulas, rosters &amp; POS</text>
+      <text class="card-item" x="14" y="60">&#8226; S3 Vault: Encrypted client formula cards &amp; photos</text>
+      <text class="card-item" x="14" y="78">&#8226; Full audit trail for client patch test compliance</text>
+    </g>
+  </g>
+</svg>

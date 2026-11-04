@@ -1,0 +1,322 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Job Portal and Talent Recruitment Platform Architecture</title>
+  <desc id="desc">System architecture for a two-sided job board and recruitment platform, coordinating candidate faceted search, employer job postings, applicant tracking (ATS), automated skill matching, and notification alerts.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-blue: #1D4ED8;
+        --diagram-blue-surface: #DBEAFE;
+        --diagram-blue-border: #93C5FD;
+        --diagram-teal: #0D9488;
+        --diagram-teal-surface: #F0FDFA;
+        --diagram-teal-border: #99F6E4;
+        --diagram-amber: #D97706;
+        --diagram-amber-surface: #FFFBEB;
+        --diagram-amber-border: #FDE68A;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+        --diagram-arrow: #475569;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #090D16;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #334155;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-border-subtle: #1E293B;
+          --diagram-accent: #60A5FA;
+          --diagram-accent-surface: #1E3A8A;
+          --diagram-accent-border: #1D4ED8;
+          --diagram-blue: #93C5FD;
+          --diagram-blue-surface: #1E40AF;
+          --diagram-blue-border: #3B82F6;
+          --diagram-teal: #2DD4BF;
+          --diagram-teal-surface: #134E4A;
+          --diagram-teal-border: #0F766E;
+          --diagram-amber: #FBBF24;
+          --diagram-amber-surface: #451A03;
+          --diagram-amber-border: #78350F;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-surface: #2E1065;
+          --diagram-purple-border: #5B21B6;
+          --diagram-shadow-opacity: .25;
+          --diagram-arrow: #94A3B8;
+        }
+      }
+      .heading-title { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 20px; font-weight: 700; fill: var(--diagram-title); }
+      .heading-subtitle { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 12px; fill: var(--diagram-text-muted); }
+      .kpi-title { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 13px; font-weight: 700; fill: var(--diagram-title); }
+      .kpi-desc { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 10.5px; fill: var(--diagram-text-muted); }
+      .col-header { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 14px; font-weight: 700; fill: var(--diagram-title); }
+      .card-title { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 12px; font-weight: 700; fill: var(--diagram-title); }
+      .card-item { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 10px; fill: var(--diagram-text); }
+      .badge-text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9px; font-weight: 600; }
+      .flow-path { stroke: var(--diagram-arrow); stroke-width: 1.5; stroke-dasharray: 4 3; fill: none; }
+      .flow-packet { fill: var(--diagram-accent); opacity: 0; }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet { display: none; }
+      }
+    </style>
+    <filter id="card-shadow" x="-4%" y="-4%" width="108%" height="112%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-arrow)"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-accent)"/>
+    </marker>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="1200" height="700" rx="12" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
+  <rect width="100%" height="100%" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+
+  <!-- Flow Paths Layer (Rendered underneath nodes) -->
+  <path id="path-search-to-posting" class="flow-path" d="M 370 215 L 400 215" marker-end="url(#arrow-accent)"/>
+  <path id="path-apply-to-ats" class="flow-path" d="M 605 275 L 605 310" marker-end="url(#arrow-accent)"/>
+  <path id="path-posting-to-matcher" class="flow-path" d="M 810 220 L 830 220" marker-end="url(#arrow-accent)"/>
+  <path id="path-ats-to-alerts" class="flow-path" d="M 810 370 L 830 370" marker-end="url(#arrow-accent)"/>
+  <path id="path-ats-to-infra" class="flow-path" d="M 605 440 L 605 520" marker-end="url(#arrow)"/>
+
+  <!-- Animated flow packets -->
+  <circle r="3" class="flow-packet">
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.1s" path="M 370 215 L 400 215"/>
+    <set attributeName="opacity" to="1" begin="0.1s"/>
+  </circle>
+  <circle r="3" class="flow-packet">
+    <animateMotion dur="2.0s" repeatCount="indefinite" begin="0.4s" path="M 605 275 L 605 310"/>
+    <set attributeName="opacity" to="1" begin="0.4s"/>
+  </circle>
+  <circle r="3" class="flow-packet">
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.8s" path="M 810 220 L 830 220"/>
+    <set attributeName="opacity" to="1" begin="0.8s"/>
+  </circle>
+  <circle r="3" class="flow-packet">
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.2s" path="M 810 370 L 830 370"/>
+    <set attributeName="opacity" to="1" begin="1.2s"/>
+  </circle>
+
+  <!-- Title Block -->
+  <g id="title-block" transform="translate(40, 34)">
+    <text class="heading-title" x="0" y="0">Job Portal and Talent Recruitment Platform Architecture</text>
+    <text class="heading-subtitle" x="0" y="18">Two-sided talent marketplace: Faceted search, employer job postings, applicant tracking (ATS), skill matching &amp; job alerts</text>
+  </g>
+
+  <!-- Top KPI Ribbon -->
+  <g id="kpi-ribbon" transform="translate(40, 72)">
+    <!-- KPI 1: Active Job Openings -->
+    <g transform="translate(0, 0)">
+      <rect width="212" height="48" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" filter="url(#card-shadow)"/>
+      <rect width="4" height="48" rx="2" fill="var(--diagram-accent)"/>
+      <text class="kpi-title" x="16" y="20">Active Job Postings</text>
+      <text class="kpi-desc" x="16" y="36">Remote, hybrid &amp; on-site jobs</text>
+    </g>
+    <!-- KPI 2: Employer Companies -->
+    <g transform="translate(226, 0)">
+      <rect width="212" height="48" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" filter="url(#card-shadow)"/>
+      <rect width="4" height="48" rx="2" fill="var(--diagram-teal)"/>
+      <text class="kpi-title" x="16" y="20">Verified Employers</text>
+      <text class="kpi-desc" x="16" y="36">Company profiles &amp; recruiters</text>
+    </g>
+    <!-- KPI 3: Candidate Talent -->
+    <g transform="translate(452, 0)">
+      <rect width="212" height="48" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" filter="url(#card-shadow)"/>
+      <rect width="4" height="48" rx="2" fill="var(--diagram-purple)"/>
+      <text class="kpi-title" x="16" y="20">Candidate Profiles</text>
+      <text class="kpi-desc" x="16" y="36">CV resumes &amp; verified skills</text>
+    </g>
+    <!-- KPI 4: Applications in Pipeline -->
+    <g transform="translate(678, 0)">
+      <rect width="212" height="48" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" filter="url(#card-shadow)"/>
+      <rect width="4" height="48" rx="2" fill="var(--diagram-amber)"/>
+      <text class="kpi-title" x="16" y="20">Application Pipeline</text>
+      <text class="kpi-desc" x="16" y="36">Screening, interview &amp; offers</text>
+    </g>
+    <!-- KPI 5: Job Alerts & Digests -->
+    <g transform="translate(904, 0)">
+      <rect width="216" height="48" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" filter="url(#card-shadow)"/>
+      <rect width="4" height="48" rx="2" fill="var(--diagram-blue)"/>
+      <text class="kpi-title" x="16" y="20">Automated Job Alerts</text>
+      <text class="kpi-desc" x="16" y="36">Keyword matching &amp; email digests</text>
+    </g>
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- COLUMN 1: Candidate Search & Profile (x: 40, w: 330)      -->
+  <!-- ======================================================== -->
+  <g id="col-candidate" transform="translate(40, 136)">
+    <!-- Column Header -->
+    <rect width="330" height="34" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)"/>
+    <text class="col-header" x="16" y="22">1. Candidate Portal &amp; Discovery</text>
+    <rect x="238" y="8" width="76" height="18" rx="4" fill="var(--diagram-accent)" opacity="0.15"/>
+    <text class="badge-text" x="246" y="20" fill="var(--diagram-accent)">JOB_SEEKER</text>
+
+    <!-- Card 1A: Faceted Search & Filtering -->
+    <g transform="translate(0, 44)">
+      <rect width="330" height="162" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-accent)"/>
+      <text class="card-title" x="26" y="25">Faceted Job Search Engine</text>
+      <text class="card-item" x="16" y="50">&#8226; Multi-Filter: Industry, Location &amp; Keywords</text>
+      <text class="card-item" x="16" y="70">&#8226; Facets: Remote, Hybrid, On-site &amp; Experience</text>
+      <text class="card-item" x="16" y="90">&#8226; Salary Range Normalization (Annual vs. Hourly)</text>
+      <text class="card-item" x="16" y="110">&#8226; Popular Search Suggestions &amp; Auto-Complete</text>
+      <rect x="16" y="128" width="134" height="20" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)"/>
+      <text class="badge-text" x="24" y="142" fill="var(--diagram-accent)">ELASTIC_SEARCH_FTS</text>
+      <rect x="160" y="128" width="108" height="20" rx="4" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)"/>
+      <text class="badge-text" x="168" y="142" fill="var(--diagram-text-muted)">GEO_RADIUS_FILTER</text>
+    </g>
+
+    <!-- Card 1B: CV Profile & One-Click Apply -->
+    <g transform="translate(0, 218)">
+      <rect width="330" height="150" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-purple)"/>
+      <text class="card-title" x="26" y="25">Candidate Profile &amp; Easy Apply</text>
+      <text class="card-item" x="16" y="50">&#8226; Structured CV: Work History, Education &amp; Skills</text>
+      <text class="card-item" x="16" y="70">&#8226; PDF Resume Upload &amp; Automated Text Extraction</text>
+      <text class="card-item" x="16" y="90">&#8226; One-Click Easy Apply with Custom Cover Note</text>
+      <text class="card-item" x="16" y="110">&#8226; Live Application Status Tracker for Seekers</text>
+      <rect x="16" y="122" width="144" height="18" rx="4" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)"/>
+      <text class="badge-text" x="24" y="134" fill="var(--diagram-purple)">ONE_CLICK_APPLY</text>
+    </g>
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- COLUMN 2: Employer Hub & ATS Pipeline (x: 395, w: 410)   -->
+  <!-- ======================================================== -->
+  <g id="col-employer" transform="translate(395, 136)">
+    <!-- Column Header -->
+    <rect width="410" height="34" rx="6" fill="var(--diagram-teal-surface)" stroke="var(--diagram-teal-border)"/>
+    <text class="col-header" x="16" y="22">2. Employer Hub &amp; ATS Recruitment Pipeline</text>
+    <rect x="306" y="8" width="88" height="18" rx="4" fill="var(--diagram-teal)" opacity="0.15"/>
+    <text class="badge-text" x="314" y="20" fill="var(--diagram-teal)">ATS_PIPELINE</text>
+
+    <!-- Card 2A: Job Posting Lifecycle -->
+    <g transform="translate(0, 44)">
+      <rect width="410" height="126" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-teal)"/>
+      <text class="card-title" x="26" y="25">Job Posting Lifecycle &amp; Sponsorship</text>
+      <text class="card-item" x="16" y="48">&#8226; States: DRAFT &#8594; PENDING_REVIEW &#8594; ACTIVE &#8594; EXPIRED</text>
+      <text class="card-item" x="16" y="68">&#8226; Verified Employer Profile: Tech Stack, Perks &amp; Culture</text>
+      <text class="card-item" x="16" y="88">&#8226; Sponsored Listing Boost &amp; Featured Category Pinning</text>
+      <rect x="16" y="98" width="128" height="18" rx="4" fill="var(--diagram-teal-surface)" stroke="var(--diagram-teal-border)"/>
+      <text class="badge-text" x="24" y="110" fill="var(--diagram-teal)">FEATURED_POST_BOOST</text>
+      <rect x="154" y="98" width="134" height="18" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)"/>
+      <text class="badge-text" x="162" y="110" fill="var(--diagram-accent)">RECRUITER_SEAT_RBAC</text>
+    </g>
+
+    <!-- Card 2B: Applicant Tracking System (ATS) Kanban -->
+    <g transform="translate(0, 180)">
+      <rect width="410" height="188" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-blue)"/>
+      <text class="card-title" x="26" y="25">Applicant Tracking System (ATS) Pipeline</text>
+      <text class="card-item" x="16" y="50">&#8226; Kanban Pipeline: Applied &#8594; Screening &#8594; Interview &#8594; Offer</text>
+      <text class="card-item" x="16" y="70">&#8226; Recruiter Team Review: Star Ratings &amp; Private Notes</text>
+      <text class="card-item" x="16" y="90">&#8226; Calendar Integration: Schedule Technical &amp; HR Interviews</text>
+      <text class="card-item" x="16" y="110">&#8226; Automated Batch Rejection Emails with Constructive Feedback</text>
+      <text class="card-item" x="16" y="130">&#8226; EEOC &amp; Anti-Bias Compliance: Blind Resume Screening Mode</text>
+      <rect x="16" y="148" width="144" height="24" rx="4" fill="var(--diagram-blue-surface)" stroke="var(--diagram-blue-border)"/>
+      <text class="badge-text" x="24" y="164" fill="var(--diagram-blue)">ATS_KANBAN_DISPATCH</text>
+      <rect x="168" y="148" width="142" height="24" rx="4" fill="var(--diagram-amber-surface)" stroke="var(--diagram-amber-border)"/>
+      <text class="badge-text" x="176" y="164" fill="var(--diagram-amber)">INTERVIEW_CAL_SYNC</text>
+    </g>
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- COLUMN 3: Matching, Alerts & Billing (x: 830, w: 330)     -->
+  <!-- ======================================================== -->
+  <g id="col-matching" transform="translate(830, 136)">
+    <!-- Column Header -->
+    <rect width="330" height="34" rx="6" fill="var(--diagram-amber-surface)" stroke="var(--diagram-amber-border)"/>
+    <text class="col-header" x="16" y="22">3. Matching, Alerts &amp; Monetization</text>
+    <rect x="238" y="8" width="76" height="18" rx="4" fill="var(--diagram-amber)" opacity="0.15"/>
+    <text class="badge-text" x="246" y="20" fill="var(--diagram-amber)">SERVICES</text>
+
+    <!-- Card 3A: Skill Matching & Score -->
+    <g transform="translate(0, 44)">
+      <rect width="330" height="126" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-amber)"/>
+      <text class="card-title" x="26" y="25">Skill Matching &amp; Fit Score</text>
+      <text class="card-item" x="16" y="48">&#8226; Candidate Skills vs. Job Criteria Overlap</text>
+      <text class="card-item" x="16" y="68">&#8226; Weighted Scoring: Required vs. Preferred Skills</text>
+      <text class="card-item" x="16" y="88">&#8226; Highlight Missing Skills to Job Applicants</text>
+      <rect x="16" y="98" width="144" height="18" rx="4" fill="var(--diagram-amber-surface)" stroke="var(--diagram-amber-border)"/>
+      <text class="badge-text" x="22" y="110" fill="var(--diagram-amber)">MATCH_SCORE_CALC</text>
+    </g>
+
+    <!-- Card 3B: Automated Alerts & Digests -->
+    <g transform="translate(0, 180)">
+      <rect width="330" height="110" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-accent)"/>
+      <text class="card-title" x="26" y="25">Automated Job Alerts &amp; Digests</text>
+      <text class="card-item" x="16" y="48">&#8226; Saved Search Criteria &amp; Instant Email Triggers</text>
+      <text class="card-item" x="16" y="68">&#8226; Daily / Weekly Digest Cron for Matching Roles</text>
+      <text class="card-item" x="16" y="88">&#8226; WebPush &amp; Mobile Push Notification Engine</text>
+    </g>
+
+    <!-- Card 3C: Employer Monetization -->
+    <g transform="translate(0, 300)">
+      <rect width="330" height="68" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-teal)"/>
+      <text class="card-title" x="26" y="25">Monetization &amp; Job Slot Plans</text>
+      <text class="card-item" x="16" y="46">&#8226; Pay-Per-Post, Monthly Recruiter Subscriptions</text>
+    </g>
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- BOTTOM INFRASTRUCTURE LAYER: Bus, Search & Persistence    -->
+  <!-- ======================================================== -->
+  <g id="bottom-infrastructure" transform="translate(40, 520)">
+    <rect width="1120" height="150" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+
+    <!-- Layer Header -->
+    <rect x="0" y="0" width="1120" height="32" rx="10" fill="var(--diagram-surface-strong)"/>
+    <text class="col-header" x="20" y="21">Platform Backbone: Full-Text Search Cluster, Background Task Workers &amp; Resume Vault</text>
+    <rect x="990" y="7" width="114" height="18" rx="4" fill="var(--diagram-accent)" opacity="0.15"/>
+    <text class="badge-text" x="998" y="19" fill="var(--diagram-accent)">ENTERPRISE_ATS</text>
+
+    <!-- Block 1: Search Index & Faceting Engine -->
+    <g transform="translate(20, 44)">
+      <rect width="340" height="92" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)"/>
+      <text class="card-title" x="14" y="22" fill="var(--diagram-accent)">Search &amp; Aggregations Cluster</text>
+      <text class="card-item" x="14" y="42">&#8226; Inverted index for titles, summaries &amp; skills</text>
+      <text class="card-item" x="14" y="60">&#8226; Real-time facet aggregations for categories</text>
+      <text class="card-item" x="14" y="78">&#8226; Typo tolerance, stemming &amp; synonym expansion</text>
+    </g>
+
+    <!-- Block 2: Asynchronous Workers & Digest Dispatcher -->
+    <g transform="translate(380, 44)">
+      <rect width="360" height="92" rx="6" fill="var(--diagram-teal-surface)" stroke="var(--diagram-teal-border)"/>
+      <text class="card-title" x="14" y="22" fill="var(--diagram-teal)">Async Workers &amp; Email Queue</text>
+      <text class="card-item" x="14" y="42">&#8226; Background PDF text extraction &amp; resume parsing</text>
+      <text class="card-item" x="14" y="60">&#8226; Scheduled batch workers compiling daily job digests</text>
+      <text class="card-item" x="14" y="78">&#8226; Recruiter calendar invite generation (iCal/ICS)</text>
+    </g>
+
+    <!-- Block 3: Relational Persistence & S3 Vault -->
+    <g transform="translate(760, 44)">
+      <rect width="340" height="92" rx="6" fill="var(--diagram-blue-surface)" stroke="var(--diagram-blue-border)"/>
+      <text class="card-title" x="14" y="22" fill="var(--diagram-blue)">Relational DB &amp; S3 Storage Vault</text>
+      <text class="card-item" x="14" y="42">&#8226; PostgreSQL: Normalized jobs, applications &amp; ATS</text>
+      <text class="card-item" x="14" y="60">&#8226; S3 Vault: Encrypted candidate resumes &amp; portfolios</text>
+      <text class="card-item" x="14" y="78">&#8226; Redis: Session auth, rate limits &amp; recent views</text>
+    </g>
+  </g>
+</svg>

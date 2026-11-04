@@ -1,0 +1,384 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Digital Wallet and P2P Money Transfer Platform Architecture</title>
+  <desc id="desc">System architecture diagram for a digital wallet and P2P payment platform detailing double-entry accounting ledgers, idempotency protocols, multi-currency wallets, and anti-money laundering risk engines.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-blue: #1D4ED8;
+        --diagram-blue-surface: #DBEAFE;
+        --diagram-blue-border: #93C5FD;
+        --diagram-amber: #D97706;
+        --diagram-amber-surface: #FFFBEB;
+        --diagram-amber-border: #FDE68A;
+        --diagram-teal: #0D9488;
+        --diagram-teal-surface: #F0FDFA;
+        --diagram-teal-border: #99F6E4;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+        --diagram-arrow: #475569;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #090D16;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #334155;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-border-subtle: #1E293B;
+          --diagram-accent: #60A5FA;
+          --diagram-accent-surface: #1E3A8A;
+          --diagram-accent-border: #1D4ED8;
+          --diagram-blue: #93C5FD;
+          --diagram-blue-surface: #1E40AF;
+          --diagram-blue-border: #3B82F6;
+          --diagram-amber: #FBBF24;
+          --diagram-amber-surface: #451A03;
+          --diagram-amber-border: #78350F;
+          --diagram-teal: #2DD4BF;
+          --diagram-teal-surface: #134E4A;
+          --diagram-teal-border: #0F766E;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-surface: #2E1065;
+          --diagram-purple-border: #5B21B6;
+          --diagram-shadow-opacity: .25;
+          --diagram-arrow: #94A3B8;
+        }
+      }
+      .heading-title { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 20px; font-weight: 700; fill: var(--diagram-title); }
+      .heading-subtitle { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 12px; fill: var(--diagram-text-muted); }
+      .kpi-title { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 13px; font-weight: 700; fill: var(--diagram-title); }
+      .kpi-desc { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 10.5px; fill: var(--diagram-text-muted); }
+      .col-header { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 13px; font-weight: 700; fill: var(--diagram-title); letter-spacing: 0.3px; }
+      .card-title { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 12px; font-weight: 600; fill: var(--diagram-title); }
+      .card-item { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 10.5px; fill: var(--diagram-text); }
+      .badge-text { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 9.5px; font-weight: 700; letter-spacing: 0.4px; }
+      @media (prefers-reduced-motion: reduce) {
+        .animated-flow { stroke-dasharray: none !important; animation: none !important; }
+      }
+    </style>
+
+
+    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="115%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
+    </filter>
+
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--diagram-arrow)"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--diagram-accent)"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--diagram-purple)"/>
+    </marker>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="1200" height="700" rx="12" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
+
+  <!-- ======================================================== -->
+  <!-- HEADER SECTION                                           -->
+  <!-- ======================================================== -->
+  <g transform="translate(40, 24)">
+    <rect x="0" y="0" width="180" height="20" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)"/>
+    <text class="badge-text" x="8" y="14" fill="var(--diagram-accent)">FINTECH &amp; DIGITAL WALLET</text>
+    <text class="heading-title" x="0" y="44">Digital Wallet &amp; P2P Payment Platform Architecture</text>
+    <text class="heading-subtitle" x="0" y="62">Double-Entry Ledger, Idempotency Protocol, Multi-Currency FX, Card Vault &amp; AML Risk Engine</text>
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- TOP KPI / HIGHLIGHT METRIC CARDS                         -->
+  <!-- ======================================================== -->
+  <g transform="translate(40, 96)">
+    <!-- KPI 1: Double-Entry Ledger -->
+    <g transform="translate(0, 0)">
+      <rect width="265" height="52" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-blue-border)" filter="url(#card-shadow)"/>
+      <rect x="0" y="0" width="5" height="52" rx="2" fill="var(--diagram-blue)"/>
+      <text class="kpi-title" x="14" y="22">Double-Entry Ledger</text>
+      <text class="kpi-desc" x="14" y="38">Immutable debits &amp; credits balance integrity</text>
+    </g>
+
+    <!-- KPI 2: Idempotency Protocol -->
+    <g transform="translate(285, 0)">
+      <rect width="265" height="52" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-purple-border)" filter="url(#card-shadow)"/>
+      <rect x="0" y="0" width="5" height="52" rx="2" fill="var(--diagram-purple)"/>
+      <text class="kpi-title" x="14" y="22">Idempotency Protocol</text>
+      <text class="kpi-desc" x="14" y="38">SHA-256 keys prevent duplicate debits</text>
+    </g>
+
+    <!-- KPI 3: Multi-Currency Wallets -->
+    <g transform="translate(570, 0)">
+      <rect width="265" height="52" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-teal-border)" filter="url(#card-shadow)"/>
+      <rect x="0" y="0" width="5" height="52" rx="2" fill="var(--diagram-teal)"/>
+      <text class="kpi-title" x="14" y="22">Multi-Currency FX Engine</text>
+      <text class="kpi-desc" x="14" y="38">Real-time conversion with spread margins</text>
+    </g>
+
+    <!-- KPI 4: AML & Fraud Risk -->
+    <g transform="translate(855, 0)">
+      <rect width="265" height="52" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-amber-border)" filter="url(#card-shadow)"/>
+      <rect x="0" y="0" width="5" height="52" rx="2" fill="var(--diagram-amber)"/>
+      <text class="kpi-title" x="14" y="22">AML &amp; Fraud Risk Sentry</text>
+      <text class="kpi-desc" x="14" y="38">Velocity rules &amp; sanctions list screening</text>
+    </g>
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- CONNECTORS & FLOW PATHS (Rendered behind node cards)    -->
+  <!-- ======================================================== -->
+  <g id="connectors-layer">
+    <!-- Clients -> Gateway -->
+    <path d="M 260 220 L 290 220" stroke="var(--diagram-accent)" stroke-width="1.8" fill="none" marker-end="url(#arrow-blue)"/>
+    <path d="M 260 295 L 290 295" stroke="var(--diagram-accent)" stroke-width="1.8" fill="none" marker-end="url(#arrow-blue)"/>
+    <path d="M 260 410 L 290 410" stroke="var(--diagram-teal)" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+
+    <!-- Gateway -> App Services -->
+    <path d="M 520 225 L 550 225" stroke="var(--diagram-accent)" stroke-width="1.8" fill="none" marker-end="url(#arrow-blue)"/>
+    <path d="M 520 300 L 550 300" stroke="var(--diagram-purple)" stroke-width="1.8" fill="none" marker-end="url(#arrow-purple)"/>
+    <path d="M 520 405 L 550 405" stroke="var(--diagram-teal)" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+
+    <!-- App Services -> Data & Cache Tier -->
+    <path d="M 880 225 L 910 225" stroke="var(--diagram-accent)" stroke-width="1.8" fill="none" marker-end="url(#arrow-blue)"/>
+    <path d="M 880 300 L 910 300" stroke="var(--diagram-purple)" stroke-width="1.8" fill="none" marker-end="url(#arrow-purple)"/>
+    <path d="M 880 405 L 910 405" stroke="var(--diagram-teal)" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+
+    <!-- App Services -> Bottom Operations -->
+    <path d="M 715 490 L 715 520" stroke="var(--diagram-arrow)" stroke-width="1.8" stroke-dasharray="4 3" fill="none" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- COLUMN 1: CLIENT SURFACES & PORTALS (x: 40)              -->
+  <!-- ======================================================== -->
+  <g transform="translate(40, 168)">
+    <rect width="220" height="325" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+    
+    <!-- Col Header -->
+    <rect x="0" y="0" width="220" height="32" rx="10" fill="var(--diagram-surface-strong)"/>
+    <text class="col-header" x="14" y="21">User Touchpoints</text>
+    <rect x="156" y="7" width="50" height="18" rx="4" fill="var(--diagram-blue-surface)"/>
+    <text class="badge-text" x="163" y="19" fill="var(--diagram-blue)">PORTALS</text>
+
+    <!-- Card 1: Consumer Web & App -->
+    <g transform="translate(12, 42)">
+      <rect width="196" height="60" rx="6" fill="var(--diagram-blue-surface)" stroke="var(--diagram-blue-border)"/>
+      <text class="card-title" x="10" y="18" fill="var(--diagram-blue)">Consumer Wallet App</text>
+      <text class="card-item" x="10" y="34">&#8226; Multi-currency balances view</text>
+      <text class="card-item" x="10" y="48">&#8226; Instant P2P send &amp; request</text>
+    </g>
+
+    <!-- Card 2: Send & Request Money -->
+    <g transform="translate(12, 110)">
+      <rect width="196" height="60" rx="6" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)"/>
+      <text class="card-title" x="10" y="18" fill="var(--diagram-purple)">P2P Money Transfer</text>
+      <text class="card-item" x="10" y="34">&#8226; Send via email, phone, QR</text>
+      <text class="card-item" x="10" y="48">&#8226; Split bill payment links</text>
+    </g>
+
+    <!-- Card 3: Funding & Cards -->
+    <g transform="translate(12, 178)">
+      <rect width="196" height="64" rx="6" fill="var(--diagram-teal-surface)" stroke="var(--diagram-teal-border)"/>
+      <text class="card-title" x="10" y="18" fill="var(--diagram-teal)">Cards &amp; Bank Rails</text>
+      <text class="card-item" x="10" y="34">&#8226; Linked debit/credit cards</text>
+      <text class="card-item" x="10" y="48">&#8226; ACH &amp; SEPA bank accounts</text>
+    </g>
+
+    <!-- Card 4: Merchant Checkout -->
+    <g transform="translate(12, 250)">
+      <rect width="196" height="62" rx="6" fill="var(--diagram-amber-surface)" stroke="var(--diagram-amber-border)"/>
+      <text class="card-title" x="10" y="18" fill="var(--diagram-amber)">Merchant Checkout SDK</text>
+      <text class="card-item" x="10" y="34">&#8226; 1-Click online merchant pay</text>
+      <text class="card-item" x="10" y="48">&#8226; E-commerce webhook callbacks</text>
+    </g>
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- COLUMN 2: GATEWAY & INGESTION SERVICES (x: 290)          -->
+  <!-- ======================================================== -->
+  <g transform="translate(290, 168)">
+    <rect width="230" height="325" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+    
+    <!-- Col Header -->
+    <rect x="0" y="0" width="230" height="32" rx="10" fill="var(--diagram-surface-strong)"/>
+    <text class="col-header" x="14" y="21">Gateway &amp; Ingestion</text>
+    <rect x="160" y="7" width="56" height="18" rx="4" fill="var(--diagram-accent-surface)"/>
+    <text class="badge-text" x="168" y="19" fill="var(--diagram-accent)">INGRESS</text>
+
+    <!-- Card 1: API Gateway -->
+    <g transform="translate(12, 42)">
+      <rect width="206" height="60" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)"/>
+      <text class="card-title" x="10" y="18" fill="var(--diagram-accent)">Edge API Gateway</text>
+      <text class="card-item" x="10" y="34">&#8226; OAuth2 &amp; mTLS mutual auth</text>
+      <text class="card-item" x="10" y="48">&#8226; Token bucket rate limiting</text>
+    </g>
+
+    <!-- Card 2: Idempotency Filter -->
+    <g transform="translate(12, 110)">
+      <rect width="206" height="60" rx="6" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)"/>
+      <text class="card-title" x="10" y="18" fill="var(--diagram-purple)">Idempotency Ingress</text>
+      <text class="card-item" x="10" y="34">&#8226; Client Idempotency-Key guard</text>
+      <text class="card-item" x="10" y="48">&#8226; SHA-256 payload fingerprinting</text>
+    </g>
+
+    <!-- Card 3: Card Tokenization Vault -->
+    <g transform="translate(12, 178)">
+      <rect width="206" height="64" rx="6" fill="var(--diagram-teal-surface)" stroke="var(--diagram-teal-border)"/>
+      <text class="card-title" x="10" y="18" fill="var(--diagram-teal)">PCI-DSS Token Vault</text>
+      <text class="card-item" x="10" y="34">&#8226; Zero raw PAN storage policy</text>
+      <text class="card-item" x="10" y="48">&#8226; Network tokenization tokens</text>
+    </g>
+
+    <!-- Card 4: Bank Webhook Receiver -->
+    <g transform="translate(12, 250)">
+      <rect width="206" height="62" rx="6" fill="var(--diagram-amber-surface)" stroke="var(--diagram-amber-border)"/>
+      <text class="card-title" x="10" y="18" fill="var(--diagram-amber)">Bank Transfer Ingress</text>
+      <text class="card-item" x="10" y="34">&#8226; FedNow, ACH &amp; SEPA rails</text>
+      <text class="card-item" x="10" y="48">&#8226; Micro-deposit verification</text>
+    </g>
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- COLUMN 3: DISTRIBUTED FINTECH ENGINES (x: 550)           -->
+  <!-- ======================================================== -->
+  <g transform="translate(550, 168)">
+    <rect width="330" height="325" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+    
+    <!-- Col Header -->
+    <rect x="0" y="0" width="330" height="32" rx="10" fill="var(--diagram-surface-strong)"/>
+    <text class="col-header" x="14" y="21">Core Domain Services</text>
+    <rect x="238" y="7" width="78" height="18" rx="4" fill="var(--diagram-purple-surface)"/>
+    <text class="badge-text" x="246" y="19" fill="var(--diagram-purple)">MICROSERVICES</text>
+
+    <!-- Card 1: P2P Transfer & Request -->
+    <g transform="translate(12, 42)">
+      <rect width="306" height="60" rx="6" fill="var(--diagram-blue-surface)" stroke="var(--diagram-blue-border)"/>
+      <text class="card-title" x="10" y="18" fill="var(--diagram-blue)">P2P Transfer &amp; Request Engine</text>
+      <text class="card-item" x="10" y="34">&#8226; Recipient lookup: email, phone &amp; handle</text>
+      <text class="card-item" x="10" y="48">&#8226; Instant balance settlement in &lt;100ms</text>
+    </g>
+
+    <!-- Card 2: Double-Entry General Ledger -->
+    <g transform="translate(12, 110)">
+      <rect width="306" height="60" rx="6" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)"/>
+      <text class="card-title" x="10" y="18" fill="var(--diagram-purple)">Double-Entry Ledger Core</text>
+      <text class="card-item" x="10" y="34">&#8226; Immutable debits = credits invariant</text>
+      <text class="card-item" x="10" y="48">&#8226; Materialized account balance snapshots</text>
+    </g>
+
+    <!-- Card 3: Multi-Currency FX Engine -->
+    <g transform="translate(12, 178)">
+      <rect width="306" height="64" rx="6" fill="var(--diagram-teal-surface)" stroke="var(--diagram-teal-border)"/>
+      <text class="card-title" x="10" y="18" fill="var(--diagram-teal)">Multi-Currency FX Engine</text>
+      <text class="card-item" x="10" y="34">&#8226; Real-time forex rates with spread buffers</text>
+      <text class="card-item" x="10" y="48">&#8226; Multi-currency ledger balances per user</text>
+    </g>
+
+    <!-- Card 4: AML Sentry & Fraud Engine -->
+    <g transform="translate(12, 250)">
+      <rect width="306" height="62" rx="6" fill="var(--diagram-amber-surface)" stroke="var(--diagram-amber-border)"/>
+      <text class="card-title" x="10" y="18" fill="var(--diagram-amber)">Fraud Detection &amp; AML Sentry</text>
+      <text class="card-item" x="10" y="34">&#8226; Velocity checks: max $5k per 24 hours</text>
+      <text class="card-item" x="10" y="48">&#8226; Sanctions screening &amp; PEP checks</text>
+    </g>
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- COLUMN 4: PERSISTENCE & COMPLIANCE TIERS (x: 910)        -->
+  <!-- ======================================================== -->
+  <g transform="translate(910, 168)">
+    <rect width="250" height="325" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+    
+    <!-- Col Header -->
+    <rect x="0" y="0" width="250" height="32" rx="10" fill="var(--diagram-surface-strong)"/>
+    <text class="col-header" x="14" y="21">State &amp; Storage Tier</text>
+    <rect x="176" y="7" width="60" height="18" rx="4" fill="var(--diagram-teal-surface)"/>
+    <text class="badge-text" x="184" y="19" fill="var(--diagram-teal)">STORAGE</text>
+
+    <!-- Card 1: Relational Ledger -->
+    <g transform="translate(12, 42)">
+      <rect width="226" height="60" rx="6" fill="var(--diagram-blue-surface)" stroke="var(--diagram-blue-border)"/>
+      <text class="card-title" x="10" y="18" fill="var(--diagram-blue)">PostgreSQL Primary</text>
+      <text class="card-item" x="10" y="34">&#8226; Accounts, Ledgers, Entries</text>
+      <text class="card-item" x="10" y="48">&#8226; Transfers, Requests, Wallets</text>
+    </g>
+
+    <!-- Card 2: Redis Idempotency & Queues -->
+    <g transform="translate(12, 110)">
+      <rect width="226" height="60" rx="6" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)"/>
+      <text class="card-title" x="10" y="18" fill="var(--diagram-purple)">Redis &amp; BullMQ Queues</text>
+      <text class="card-item" x="10" y="34">&#8226; Idempotency key cache (TTL 24h)</text>
+      <text class="card-item" x="10" y="48">&#8226; Real-time velocity rate counters</text>
+    </g>
+
+    <!-- Card 3: Encrypted KYC Storage -->
+    <g transform="translate(12, 178)">
+      <rect width="226" height="64" rx="6" fill="var(--diagram-teal-surface)" stroke="var(--diagram-teal-border)"/>
+      <text class="card-title" x="10" y="18" fill="var(--diagram-teal)">Encrypted S3 Document Vault</text>
+      <text class="card-item" x="10" y="34">&#8226; Encrypted passports &amp; ID scans</text>
+      <text class="card-item" x="10" y="48">&#8226; Proof of address PDF documents</text>
+    </g>
+
+    <!-- Card 4: Compliance Audit Trail -->
+    <g transform="translate(12, 250)">
+      <rect width="226" height="62" rx="6" fill="var(--diagram-amber-surface)" stroke="var(--diagram-amber-border)"/>
+      <text class="card-title" x="10" y="18" fill="var(--diagram-amber)">Financial Audit Ledger</text>
+      <text class="card-item" x="10" y="34">&#8226; Write-once immutable audit logs</text>
+      <text class="card-item" x="10" y="48">&#8226; FinCEN / SAR regulatory filing</text>
+    </g>
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- BOTTOM INFRASTRUCTURE LAYER: Operational Pipelines       -->
+  <!-- ======================================================== -->
+  <g id="bottom-infrastructure" transform="translate(40, 510)">
+    <rect width="1120" height="160" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+
+    <!-- Layer Header -->
+    <rect x="0" y="0" width="1120" height="32" rx="10" fill="var(--diagram-surface-strong)"/>
+    <text class="col-header" x="20" y="21">Mission-Critical Financial Flows: Double-Entry P2P Transfer, Idempotency Guard &amp; Risk Scoring</text>
+    <rect x="990" y="7" width="114" height="18" rx="4" fill="var(--diagram-accent)" opacity="0.15"/>
+    <text class="badge-text" x="998" y="19" fill="var(--diagram-accent)">DATA_FLOW</text>
+
+    <!-- Block 1: Double-Entry P2P Transfer Flow -->
+    <g transform="translate(20, 44)">
+      <rect width="340" height="102" rx="6" fill="var(--diagram-blue-surface)" stroke="var(--diagram-blue-border)"/>
+      <text class="card-title" x="14" y="22" fill="var(--diagram-blue)">1. Atomic Double-Entry P2P Transfer</text>
+      <text class="card-item" x="14" y="42">&#8226; Sender Debit: Deducts funds from sender wallet</text>
+      <text class="card-item" x="14" y="60">&#8226; Recipient Credit: Credits target atomically</text>
+      <text class="card-item" x="14" y="78">&#8226; Zero-Sum Invariant: Debit + Credit = 0 enforced</text>
+    </g>
+
+    <!-- Block 2: Idempotency Key Flow -->
+    <g transform="translate(380, 44)">
+      <rect width="360" height="102" rx="6" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)"/>
+      <text class="card-title" x="14" y="22" fill="var(--diagram-purple)">2. Idempotency Key Deduplication Guard</text>
+      <text class="card-item" x="14" y="42">&#8226; Client generates unique UUID idempotency key</text>
+      <text class="card-item" x="14" y="60">&#8226; Redis SETNX locks key with 24h expiration</text>
+      <text class="card-item" x="14" y="78">&#8226; Network retries return identical cached receipt</text>
+    </g>
+
+    <!-- Block 3: Fraud & AML Scoring Flow -->
+    <g transform="translate(760, 44)">
+      <rect width="340" height="102" rx="6" fill="var(--diagram-amber-surface)" stroke="var(--diagram-amber-border)"/>
+      <text class="card-title" x="14" y="22" fill="var(--diagram-amber)">3. Real-Time Risk &amp; Sanctions Scoring</text>
+      <text class="card-item" x="14" y="42">&#8226; Velocity Rule: Max 5 transfers per hour</text>
+      <text class="card-item" x="14" y="60">&#8226; Geo Anomaly: Checks IP &amp; device fingerprint</text>
+      <text class="card-item" x="14" y="78">&#8226; High Risk: Triggers 2FA step-up or manual review</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,326 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Project Management and Client Portal Platform Architecture</title>
+  <desc id="desc">Domain architecture for a project management and client portal platform, coordinating task boards, billable time tracking, team capacity planning, client milestone reviews, and automated invoicing.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #EFF6FF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #F0F9FF;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-emerald: #059669;
+        --diagram-emerald-surface: #ECFDF5;
+        --diagram-emerald-border: #A7F3D0;
+        --diagram-amber: #D97706;
+        --diagram-amber-surface: #FFFBEB;
+        --diagram-amber-border: #FDE68A;
+        --diagram-rose: #E11D48;
+        --diagram-rose-surface: #FFF1F2;
+        --diagram-rose-border: #FECDD3;
+        --diagram-indigo: #4F46E5;
+        --diagram-indigo-surface: #EEF2FF;
+        --diagram-indigo-border: #C7D2FE;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+        --diagram-arrow: #475569;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-bg-start: #152232;
+          --diagram-bg-end: #082F49;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #334155;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-border-subtle: #1E293B;
+          --diagram-accent: #38BDF8;
+          --diagram-accent-surface: #082F49;
+          --diagram-accent-border: #0369A1;
+          --diagram-emerald: #34D399;
+          --diagram-emerald-surface: #064E3B;
+          --diagram-emerald-border: #047857;
+          --diagram-amber: #FBBF24;
+          --diagram-amber-surface: #451A03;
+          --diagram-amber-border: #78350F;
+          --diagram-rose: #FB7185;
+          --diagram-rose-surface: #4C0519;
+          --diagram-rose-border: #881337;
+          --diagram-indigo: #818CF8;
+          --diagram-indigo-surface: #1E1B4B;
+          --diagram-indigo-border: #3730A3;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .35;
+          --diagram-arrow: #94A3B8;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-bg-start: #152232;
+        --diagram-bg-end: #082F49;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #334155;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-border-subtle: #1E293B;
+        --diagram-accent: #38BDF8;
+        --diagram-accent-surface: #082F49;
+        --diagram-accent-border: #0369A1;
+        --diagram-emerald: #34D399;
+        --diagram-emerald-surface: #064E3B;
+        --diagram-emerald-border: #047857;
+        --diagram-amber: #FBBF24;
+        --diagram-amber-surface: #451A03;
+        --diagram-amber-border: #78350F;
+        --diagram-rose: #FB7185;
+        --diagram-rose-surface: #4C0519;
+        --diagram-rose-border: #881337;
+        --diagram-indigo: #818CF8;
+        --diagram-indigo-surface: #1E1B4B;
+        --diagram-indigo-border: #3730A3;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .35;
+        --diagram-arrow: #94A3B8;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #EFF6FF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #F0F9FF;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-emerald: #059669;
+        --diagram-emerald-surface: #ECFDF5;
+        --diagram-emerald-border: #A7F3D0;
+        --diagram-amber: #D97706;
+        --diagram-amber-surface: #FFFBEB;
+        --diagram-amber-border: #FDE68A;
+        --diagram-rose: #E11D48;
+        --diagram-rose-surface: #FFF1F2;
+        --diagram-rose-border: #FECDD3;
+        --diagram-indigo: #4F46E5;
+        --diagram-indigo-surface: #EEF2FF;
+        --diagram-indigo-border: #C7D2FE;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+        --diagram-arrow: #475569;
+      }
+      text {
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-dot {
+          display: none;
+        }
+      }
+    </style>
+    <filter id="shadow" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-arrow)"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent)"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-emerald)"/>
+    </marker>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="1200" height="700" rx="20" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
+
+  <!-- Header Section -->
+  <text x="50" y="40" font-size="12" font-weight="700" letter-spacing="0.08em" fill="var(--diagram-accent)">IDEAS / FULL-STACK WORKSPACE BLUEPRINT</text>
+  <text x="50" y="74" font-size="28" font-weight="800" fill="var(--diagram-title)">Project Management &amp; Client Portal Architecture</text>
+  <text x="50" y="104" font-size="15" font-weight="400" fill="var(--diagram-text-muted)">Coordinating task boards, timesheet tracking, team resource capacity, client milestones, and billing.</text>
+
+  <!-- ==================== FLOW CONNECTORS (DOM Order: Behind Cards) ==================== -->
+  <!-- Connector 1: Client Project Contract to Task Workspace -->
+  <path id="path-client-to-task" d="M380 255 L430 255" fill="none" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#arrow-accent)"/>
+
+  <!-- Connector 2: Task Execution to Team Resource Capacity -->
+  <path id="path-task-to-team" d="M770 255 L820 255" fill="none" stroke="var(--diagram-indigo)" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Connector 3: Logged Timesheets to Finance Invoices -->
+  <path id="path-time-to-invoice" d="M430 480 L380 480" fill="none" stroke="var(--diagram-emerald)" stroke-width="2" marker-end="url(#arrow-emerald)"/>
+
+  <!-- Animated flow dots -->
+  <circle cx="0" cy="0" r="3.5" fill="var(--diagram-accent)" class="flow-dot" opacity="0">
+    <animateMotion path="M380 255 L430 255" dur="2s" repeatCount="indefinite" begin="0.1s"/>
+    <set attributeName="opacity" to="1" begin="0.1s"/>
+  </circle>
+  <circle cx="0" cy="0" r="3.5" fill="var(--diagram-emerald)" class="flow-dot" opacity="0">
+    <animateMotion path="M430 480 L380 480" dur="2.2s" repeatCount="indefinite" begin="0.3s"/>
+    <set attributeName="opacity" to="1" begin="0.3s"/>
+  </circle>
+
+  <!-- ==================== COLUMN 1: CLIENT PORTAL & FINANCE ==================== -->
+  <!-- Container Column 1 -->
+  <rect x="50" y="140" width="330" height="490" rx="14" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.2" filter="url(#shadow)"/>
+  
+  <!-- Column 1 Header Pill -->
+  <rect x="66" y="156" width="186" height="26" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+  <text x="76" y="173" font-size="12" font-weight="700" fill="var(--diagram-accent)">1. CLIENT PORTAL &amp; BILLS</text>
+
+  <!-- Card 1.1: Client Portal & Contracts -->
+  <rect x="66" y="196" width="298" height="175" rx="10" fill="var(--diagram-bg)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  <text x="82" y="222" font-size="14" font-weight="700" fill="var(--diagram-title)">Client Portal &amp; Contracts</text>
+  <text x="82" y="242" font-size="12" font-weight="400" fill="var(--diagram-text-muted)">External stakeholder access &amp; milestones</text>
+
+  <rect x="82" y="256" width="266" height="30" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  <text x="92" y="275" font-size="10.5" font-weight="600" fill="var(--diagram-text)">Role-Scoped Client Sign-in &amp; Views</text>
+
+  <rect x="82" y="294" width="266" height="30" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  <text x="92" y="313" font-size="10.5" font-weight="600" fill="var(--diagram-text)">Digital Contract Agreements &amp; Estimates</text>
+
+  <rect x="82" y="332" width="266" height="26" rx="5" fill="var(--diagram-accent-surface)" stroke="none"/>
+  <text x="92" y="349" font-size="10" font-weight="600" fill="var(--diagram-accent)">Shared Milestone Review &amp; Sign-off</text>
+
+  <!-- Card 1.2: Finance & Invoicing Engine -->
+  <rect x="66" y="385" width="298" height="230" rx="10" fill="var(--diagram-bg)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  <text x="82" y="411" font-size="14" font-weight="700" fill="var(--diagram-title)">Invoicing, Estimates &amp; Bills</text>
+  <text x="82" y="431" font-size="12" font-weight="400" fill="var(--diagram-text-muted)">Time-and-materials &amp; milestone billings</text>
+
+  <!-- Financial pills -->
+  <g transform="translate(82, 445)">
+    <rect x="0" y="0" width="128" height="28" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="10" y="18" font-size="10.5" font-weight="500" fill="var(--diagram-text)">Estimates &amp; Quotes</text>
+
+    <rect x="138" y="0" width="128" height="28" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="148" y="18" font-size="10.5" font-weight="500" fill="var(--diagram-text)">AR Invoices &amp; Due</text>
+
+    <rect x="0" y="36" width="128" height="28" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="10" y="54" font-size="10.5" font-weight="500" fill="var(--diagram-text)">Online Payments</text>
+
+    <rect x="138" y="36" width="128" height="28" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="148" y="54" font-size="10.5" font-weight="500" fill="var(--diagram-text)">Project Expenses</text>
+  </g>
+
+  <rect x="82" y="525" width="266" height="42" rx="6" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  <text x="92" y="543" font-size="11" font-weight="600" fill="var(--diagram-text)">Automated Timesheet-to-Invoice</text>
+  <text x="92" y="559" font-size="10" font-weight="400" fill="var(--diagram-text-muted)">Converts billable hours to itemized lines</text>
+
+  <rect x="82" y="575" width="266" height="26" rx="5" fill="var(--diagram-emerald-surface)" stroke="none"/>
+  <text x="92" y="592" font-size="10" font-weight="600" fill="var(--diagram-emerald)">Tracks Total Earnings &amp; Overdue Invoices</text>
+
+  <!-- ==================== COLUMN 2: WORKSPACE & TASK BOARDS ==================== -->
+  <!-- Container Column 2 -->
+  <rect x="430" y="140" width="340" height="490" rx="14" fill="var(--diagram-surface)" stroke="var(--diagram-accent-border)" stroke-width="1.6" filter="url(#shadow)"/>
+  
+  <!-- Column 2 Header Pill -->
+  <rect x="446" y="156" width="205" height="26" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+  <text x="456" y="173" font-size="12" font-weight="700" fill="var(--diagram-accent)">2. WORKSPACE &amp; TIME LOGS</text>
+
+  <!-- Card 2.1: Task Boards & Gantt Roadmaps -->
+  <rect x="446" y="196" width="308" height="184" rx="10" fill="var(--diagram-bg)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  <text x="462" y="222" font-size="14" font-weight="700" fill="var(--diagram-title)">Tasks, Boards &amp; Roadmaps</text>
+  <text x="462" y="242" font-size="12" font-weight="400" fill="var(--diagram-text-muted)">Kanban lanes &amp; milestone dependency</text>
+
+  <!-- Task lane stages -->
+  <g transform="translate(462, 256)">
+    <rect x="0" y="0" width="64" height="26" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="7" y="17" font-size="9" font-weight="700" fill="var(--diagram-text-muted)">BACKLOG</text>
+
+    <rect x="70" y="0" width="66" height="26" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+    <text x="76" y="17" font-size="9" font-weight="700" fill="var(--diagram-accent)">ACTIVE</text>
+
+    <rect x="142" y="0" width="64" height="26" rx="4" fill="var(--diagram-amber-surface)" stroke="var(--diagram-amber-border)" stroke-width="1"/>
+    <text x="150" y="17" font-size="9" font-weight="700" fill="var(--diagram-amber)">REVIEW</text>
+
+    <rect x="212" y="0" width="64" height="26" rx="4" fill="var(--diagram-emerald-surface)" stroke="var(--diagram-emerald-border)" stroke-width="1"/>
+    <text x="224" y="17" font-size="9" font-weight="700" fill="var(--diagram-emerald)">DONE</text>
+  </g>
+
+  <rect x="462" y="294" width="276" height="74" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  <text x="472" y="314" font-size="11" font-weight="600" fill="var(--diagram-text)">Gantt Roadmaps &amp; Task Dependencies</text>
+  <text x="472" y="332" font-size="10" font-weight="400" fill="var(--diagram-text-muted)">Checklists, subtasks, file attachments &amp; bugs</text>
+  <text x="472" y="352" font-size="10" font-weight="600" fill="var(--diagram-accent)">Overdue Task Flags &amp; SLA Milestones</text>
+
+  <!-- Card 2.2: Time Tracking & Billable Timesheets -->
+  <rect x="446" y="405" width="308" height="210" rx="10" fill="var(--diagram-bg)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  <text x="462" y="431" font-size="14" font-weight="700" fill="var(--diagram-title)">Time Logs &amp; Timer Widget</text>
+  <text x="462" y="451" font-size="12" font-weight="400" fill="var(--diagram-text-muted)">Live start/stop clocks &amp; timesheets</text>
+
+  <!-- Timer mini visualization -->
+  <rect x="462" y="465" width="276" height="74" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  <text x="472" y="485" font-size="11" font-weight="700" fill="var(--diagram-accent)">Active Timer: Task #104 &#8226; 02:45:12</text>
+  <text x="472" y="503" font-size="11" font-weight="600" fill="var(--diagram-title)">Project: Client Alpha Mobile App</text>
+  <text x="472" y="521" font-size="10.5" font-weight="500" fill="var(--diagram-text-muted)">Billable: $85.00/hr &#8226; Logged by Sarah M.</text>
+
+  <rect x="462" y="549" width="276" height="52" rx="6" fill="var(--diagram-emerald-surface)" stroke="var(--diagram-emerald-border)" stroke-width="1"/>
+  <text x="472" y="569" font-size="11" font-weight="700" fill="var(--diagram-emerald)">Timesheet Approval Workflow</text>
+  <text x="472" y="587" font-size="10" font-weight="500" fill="var(--diagram-text)">Hours verified by manager prior to billing</text>
+
+  <!-- ==================== COLUMN 3: CAPACITY & WORKFORCE ==================== -->
+  <!-- Container Column 3 -->
+  <rect x="820" y="140" width="330" height="490" rx="14" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.2" filter="url(#shadow)"/>
+  
+  <!-- Column 3 Header Pill -->
+  <rect x="836" y="156" width="190" height="26" rx="6" fill="var(--diagram-indigo-surface)" stroke="var(--diagram-indigo-border)" stroke-width="1"/>
+  <text x="846" y="173" font-size="12" font-weight="700" fill="var(--diagram-indigo)">3. TEAM CAPACITY &amp; HR</text>
+
+  <!-- Card 3.1: Resource Allocation & Leaves -->
+  <rect x="836" y="196" width="298" height="175" rx="10" fill="var(--diagram-bg)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  <text x="852" y="222" font-size="14" font-weight="700" fill="var(--diagram-title)">Capacity &amp; Leave Tracking</text>
+  <text x="852" y="242" font-size="12" font-weight="400" fill="var(--diagram-text-muted)">Workload distribution &amp; attendance</text>
+
+  <rect x="852" y="256" width="266" height="30" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  <text x="862" y="275" font-size="10.5" font-weight="600" fill="var(--diagram-text)">Team Workload &amp; Overbooking Alerts</text>
+
+  <rect x="852" y="294" width="266" height="30" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  <text x="862" y="313" font-size="10.5" font-weight="600" fill="var(--diagram-text)">Pending Leaves (Annual, Sick, Unpaid)</text>
+
+  <rect x="852" y="332" width="266" height="26" rx="5" fill="var(--diagram-indigo-surface)" stroke="none"/>
+  <text x="862" y="349" font-size="10" font-weight="600" fill="var(--diagram-indigo)">Today Attendance &amp; Shift Calendar</text>
+
+  <!-- Card 3.2: Tickets, Notice Board & Knowledge -->
+  <rect x="836" y="385" width="298" height="230" rx="10" fill="var(--diagram-bg)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  <text x="852" y="411" font-size="14" font-weight="700" fill="var(--diagram-title)">Tickets, Knowledge &amp; Assets</text>
+  <text x="852" y="431" font-size="12" font-weight="400" fill="var(--diagram-text-muted)">Helpdesk triage &amp; team collaboration</text>
+
+  <!-- Ticket & asset details -->
+  <rect x="852" y="445" width="266" height="48" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  <text x="862" y="464" font-size="11" font-weight="600" fill="var(--diagram-text)">Client &amp; Internal Support Tickets:</text>
+  <text x="862" y="482" font-size="10.5" font-weight="500" fill="var(--diagram-rose)">Unresolved Tickets &#8226; SLA Priorities</text>
+
+  <rect x="852" y="501" width="266" height="30" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  <text x="862" y="520" font-size="10.5" font-weight="600" fill="var(--diagram-text)">Company Notice Board &amp; Team Discussions</text>
+
+  <rect x="852" y="539" width="266" height="30" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  <text x="862" y="558" font-size="10.5" font-weight="600" fill="var(--diagram-text)">Knowledge Base Runbooks &amp; File Manager</text>
+
+  <rect x="852" y="577" width="266" height="26" rx="5" fill="var(--diagram-amber-surface)" stroke="none"/>
+  <text x="862" y="594" font-size="10" font-weight="600" fill="var(--diagram-amber)">Aggregated Productivity &amp; Hours Reports</text>
+
+  <!-- ==================== FOOTER BADGES ==================== -->
+  <rect x="50" y="646" width="1100" height="34" rx="8" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  <text x="66" y="668" font-size="11.5" font-weight="600" fill="var(--diagram-text)">Platform Access Roles:</text>
+  <text x="215" y="668" font-size="11.5" font-weight="500" fill="var(--diagram-accent)">Client Contact (Portal/Review)</text>
+  <text x="445" y="668" font-size="11.5" font-weight="500" fill="var(--diagram-emerald)">Project Manager (Gantt/Tasks)</text>
+  <text x="675" y="668" font-size="11.5" font-weight="500" fill="var(--diagram-indigo)">Team Member (Timer/Timesheet)</text>
+  <text x="900" y="668" font-size="11.5" font-weight="500" fill="var(--diagram-amber)">Finance / Admin (Invoices/HR)</text>
+</svg>
