@@ -218,9 +218,9 @@ Test Django applications across these boundaries:
 * **Identity and access:** test login, logout, password reset, account
   recovery, session expiry, brute-force and rate-limit behavior. Compare
   anonymous, ordinary, staff, and cross-tenant accounts. Verify permissions
-  on each view and API action, especially object-level authorization/IDOR,
-  exports, admin functions, and writable serializer fields. Hiding a button
-  in a template does not enforce permission.
+  on each view and API action, especially object-level authorization/IDOR
+  (see :ref:`idor-prevention`), exports, admin functions, and writable serializer
+  fields. Hiding a button in a template does not enforce permission.
 * **Business rules and data:** try unauthorized state transitions and repeated
   actions. Inspect raw SQL, ``extra()``, and custom query construction for
   untrusted input. Check responses, logs, backups, and errors for sensitive
