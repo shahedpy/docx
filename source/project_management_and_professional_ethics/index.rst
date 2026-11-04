@@ -56,9 +56,9 @@ Recommended reading order
    cybernetic monitoring, Earned Value Management (EVM), variance analysis, and
    formal change control against scope creep.
 5. **Decompose scope with a WBS.** Master :doc:`work_breakdown_structure`
-   for the divide-and-conquer strategy, folder and subfolder hierarchies, the
-   100% rule, the 8/80 work package threshold, and unlocking simultaneous parallel
-   team execution.
+   for the divide-and-conquer strategy, deliverable-based vs. phase-based architectures,
+   quantitative work and budget roll-up, avoiding the over-decomposition trap, the 8/80
+   rule, and unlocking simultaneous parallel team execution.
 6. **Estimate, schedule, and evaluate risk.** Study
    :doc:`planning_estimation_and_risk` for forecasting methods, Cost-Benefit
    Analysis (ROI, NPV, Payback), PERT/CPM critical path calculation, and Decision

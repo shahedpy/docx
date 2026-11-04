@@ -163,6 +163,113 @@ Collectively Exhaustive*):
 
 ---
 
+Elements of a Work Breakdown Structure
+--------------------------------------
+
+In systems engineering curricula and professional project management standards
+(such as **LESSON 1: Elements of WBS**), constructing an effective Work Breakdown
+Structure requires three core structural elements: **WBS Levels**, **Control Accounts**,
+and the **WBS Dictionary**.
+
+.. figure:: assets/wbs-elements-and-control-accounts.svg
+   :alt: Elements of WBS diagram showing WBS Levels establishing hierarchy, Control Accounts grouping work packages for scope control and performance reporting, and the WBS Dictionary providing definitions and clarity for all stakeholders.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Core Elements of WBS (LESSON 1): (1) WBS Levels establish hierarchical decomposition; (2) Control Accounts group work packages to measure status and conduct project reporting; (3) The WBS Dictionary defines every element so stakeholders understand terminology and deliverable boundaries with complete clarity.
+
+1. WBS Levels
+~~~~~~~~~~~~~
+
+In academic lecture notes (**LESSON 1: Elements of WBS**):
+
+.. admonition:: Academic Lecture Definition — WBS Levels (LESSON 1)
+
+   *"The WBS levels are what determines the hierarchy of a WBS element.
+   Most work breakdown structures have 3 levels that represent the project's
+   main deliverable, control accounts, project deliverables and work packages."*
+
+WBS levels govern the depth of decomposition:
+
+- **Level 0 (Project Root):** The overall project endeavor authorized by the charter
+  (e.g., *University Examination Portal* or *Construction of a House*).
+- **Level 1 (Major Deliverables / Folders):** Primary architectural subsystems or
+  lifecycle stages.
+- **Level 2 (Control Accounts / Sub-Deliverables):** Management control points grouping
+  related operational work.
+- **Level 3 (Work Packages):** Terminal leaves representing atomic execution units.
+
+2. Control Accounts
+~~~~~~~~~~~~~~~~~~~
+
+In academic curricula and PMI PMBOK governance (**LESSON 1: Elements of WBS**):
+
+.. admonition:: Academic Lecture Definition — Control Accounts (LESSON 1)
+
+   *"Control accounts are used to group work packages and measure their status.
+   They're used to control areas of your project scope. Project reporting is
+   normally done in this stage."*
+
+A **Control Account (CA)** is a designated management control point where scope,
+budget (cost baseline), and schedule are integrated and compared to
+:doc:`Earned Value Management (EVM) <project_control_cycle>` metrics for performance
+measurement.
+
+Why Project Reporting Is Conducted at the Control Account Stage
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+In professional project governance, executive status reporting is performed at the
+**Control Account stage** rather than at the individual work package level:
+
+1. **Information Synthesis vs. Operational Noise:**
+   A large enterprise software initiative may contain hundreds or thousands of
+   individual work packages. If project managers presented status reports for every
+   atomic 20-hour package, executive sponsors would drown in operational minutiae.
+   Reporting at the Control Account level synthesizes status into actionable summaries.
+2. **Earned Value Measurement Baseline (PMB):**
+   The Performance Measurement Baseline integrates Planned Value (:math:`\text{PV}`),
+   Earned Value (:math:`\text{EV}`), and Actual Cost (:math:`\text{AC}`) at the
+   Control Account stage. Performance indexes (:math:`\text{CPI} = \text{EV} / \text{AC}`
+   and :math:`\text{SPI} = \text{EV} / \text{PV}`) are tracked here to detect genuine
+   cost and schedule variances.
+3. **Intersection with Organizational Structure (OBS):**
+   In project management theory, the intersection of the **Work Breakdown Structure (WBS)**
+   (which defines *what* will be built) and the **Organizational Breakdown Structure (OBS)**
+   (which defines *who* will build it) forms the **Control Account**. Each Control Account
+   is assigned to a single **Control Account Manager (CAM)** with direct financial
+   and delivery authority.
+4. **Boundary Integrity:**
+   Each work package is associated with **exactly one Control Account**. Work packages
+   never cross Control Account boundaries, ensuring distinct auditability. Control
+   accounts may also encompass *Planning Packages*—known future work whose work
+   packages have not yet been detailed.
+
+3. WBS Dictionary
+~~~~~~~~~~~~~~~~~
+
+In academic lecture notes (**LESSON 1: Elements of WBS**):
+
+.. admonition:: Academic Lecture Definition — WBS Dictionary (LESSON 1)
+
+   *"A WBS dictionary is a document that defines the various WBS elements.
+   It's an important component of a WBS because it allows the project participants
+   and stakeholders to understand the work breakdown structure terminology with
+   more clarity."*
+
+A WBS tree diagram alone only shows concise titles (e.g., *"1.2.2 Exam Runtime"*).
+Without supporting documentation, different stakeholders interpret titles
+differently, leading to scope disputes and missed requirements:
+
+- **Stakeholder Clarity:** Defines the precise scope boundaries, acceptance criteria,
+  and deliverables so engineering teams, QA, clients, and subcontractors share an
+  identical understanding.
+- **Core Contents:** For every work package, the WBS Dictionary documents its WBS code,
+  statement of work (SOW), responsible owner, milestone dates, required technical
+  resources, cost baseline, and formal acceptance criteria.
+
+---
+
 Hierarchical Levels and Taxonomy
 --------------------------------
 
@@ -170,33 +277,13 @@ In systems engineering curricula (such as **MGT 401, Slide 3**), a Work Breakdow
 Structure is structured as a hierarchical tree branching downward from the overall
 **PROJECT** root through three standardized tiers of decomposition:
 
-.. code-block:: text
+.. figure:: assets/wbs-hierarchical-levels-and-taxonomy.svg
+   :alt: Standardized 3-tier systems engineering decomposition diagram illustrating the hierarchy from the Project root through Level 1 Tasks (Folders), Level 2 Sub-Tasks (Subfolders), down to Level 3 Work Packages (Work Units).
+   :align: center
+   :width: 100%
+   :class: topic-infographic
 
-   ┌────────────────────────────────────────────────────────────────────────┐
-   │                                PROJECT                                 │
-   │               (Total Project Scope & 100% Scope Baseline)              │
-   └───────────────────────────────────┬────────────────────────────────────┘
-                                       │
-                 ┌─────────────────────┼─────────────────────┐
-                 ▼                     ▼                     ▼
-           ┌───────────┐         ┌───────────┐         ┌───────────┐
-           │   Task    │         │   Task    │         │   Task    │  Level 1
-           │ (Folder)  │         │ (Folder)  │         │ (Folder)  │
-           └───────────┘         └─────┬─────┘         └───────────┘
-                                       │
-                                 ┌─────┴─────┐
-                                 ▼           ▼
-                           ┌───────────┐ ┌───────────┐
-                           │ Sub-Task  │ │ Sub-Task  │                Level 2
-                           │(Subfolder)│ │(Subfolder)│
-                           └─────┬─────┘ └─────┬─────┘
-                                 │             │
-                           ┌─────┴─────┐       │
-                           ▼           ▼       ▼
-                     ┌───────────┐ ┌───────────┐ ┌───────────┐
-                     │WorkPackage│ │WorkPackage│ │WorkPackage│        Level 3
-                     │(Work Unit)│ │(Work Unit)│ │(Work Unit)│
-                     └───────────┘ └───────────┘ └───────────┘
+   Standardized 3-tier systems taxonomy (LESSON 1 / Slide 3): The project root decomposes into Level 1 Tasks (Folders) and Level 2 Sub-Tasks (Subfolders), terminating at Level 3 Work Packages (Work Units)—the core atomic unit of management, estimation, and single accountability.
 
 The 3-Tier Decomposition Model
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -258,6 +345,100 @@ granularity is the **8/80 Rule**:
   hours (two working weeks). If a package is larger than two weeks, estimation
   uncertainty increases dramatically and variance cannot be detected early.
 
+Be Cautious: The Over-Decomposition Trap (How Much Is Too Much?)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+In systems engineering curricula and project management examinations (such as
+**LESSON 1, Slide 9**), engineering managers are taught a crucial cautionary principle:
+
+.. warning::
+
+   **Academic Lecture Note — Be Cautious (LESSON 1 / Slide 9):**
+
+   *"It is possible to break the work down too much.*
+   
+   *How much is too much? Since cost and schedule data collection, analysis and
+   reporting are connected to the WBS, a very detailed WBS could require a
+   significant amount of unnecessary effort to manage."*
+
+Why Over-Decomposition Harms Projects
+'''''''''''''''''''''''''''''''''''''
+
+While breaking work down is essential for visibility, excessive decomposition creates
+severe unintended organizational penalties:
+
+1. **Massive Data Collection Overhead:**
+   Every single node in a WBS requires individual cost accounting, timesheet code
+   logging, purchase order allocation, invoice verification, and status monitoring.
+   If a team decomposes a 3-month project into 800 micro-tasks, engineers spend
+   more hours updating project tracking software than writing production code.
+2. **Administrative Reporting Paralysis:**
+   Progress reporting rolls up from leaf packages. When hundreds of microscopic
+   deliverables must be compiled, analyzed, and synthesized weekly, project
+   managers drown in operational trivia instead of addressing strategic risks,
+   unblocking architectural bottlenecks, or maintaining stakeholder alignment.
+3. **Scheduling Noise and False Variance Alerts:**
+   In :doc:`Earned Value Management (EVM) <project_control_cycle>` and PERT/CPM
+   network calculations, minor hourly variance on a 2-hour task creates noisy,
+   misleading fluctuations in Schedule Performance Index (:math:`\text{SPI}`)
+   and Cost Performance Index (:math:`\text{CPI}`). This "tracking noise" obscures
+   genuine systemic delays.
+4. **Micromanagement and Loss of Engineering Autonomy:**
+   Hyper-granular work packages dictate minute procedural steps rather than defining
+   meaningful deliverables. This stifles senior developer creativity, damages team
+   morale, and induces friction between management and delivery squads.
+
+Tests to Determine the Optimal Decomposition Boundary
+'''''''''''''''''''''''''''''''''''''''''''''''''''''
+
+To answer the fundamental question—*How much is too much?*—evaluate candidate work
+packages against four practical heuristic tests:
+
+.. list-table:: The Four Heuristic Tests for WBS Granularity
+   :header-rows: 1
+   :widths: 22 38 40
+
+   * - Heuristic Test
+     - Diagnostic Question
+     - Decision Rule
+   * - **The 8/80 Rule Test**
+     - Does the work package take between 8 developer hours (1 day) and 80 developer hours (2 weeks)?
+     - If :math:`< 8` hours, merge into a higher-level deliverable. If :math:`> 80` hours, decompose further.
+   * - **The Reporting Cycle Test**
+     - Is the package duration shorter than the team's regular reporting or sprint review cycle?
+     - A work package should generally not be shorter than a reporting interval (e.g., 1 sprint or 1 week), otherwise overhead exceeds visibility.
+   * - **The Measurable Deliverable Test**
+     - Does the package produce a concrete, independently testable product, service, or result with clear acceptance criteria?
+     - If the item is merely an internal activity (e.g., *"call API vendor"*, *"attend standup"*), it is a task inside a package, not a distinct WBS node.
+   * - **The Cost-to-Manage vs. Cost-to-Execute Test**
+     - Does the administrative cost of tracking, reviewing, and reporting this item exceed its technical execution risk?
+     - If tracking costs approach 10%–15% of execution cost, stop decomposing immediately.
+
+.. list-table:: Spectrum of WBS Granularity
+   :header-rows: 1
+   :widths: 20 26 27 27
+
+   * - Characteristic
+     - Under-Decomposed (Too Coarse)
+     - Optimal Granularity (Balanced)
+     - Over-Decomposed (Too Detailed)
+   * - **Scope Definition**
+     - Ambiguous "black boxes" (:math:`> 100` hrs).
+     - Discrete deliverables (8–80 hrs).
+     - Micro-activities (:math:`< 4` hrs).
+   * - **Management Effort**
+     - Very low overhead, but high risk of blind spots.
+     - Balanced, predictable governance effort.
+     - **Severe administrative burden;** reporting drains budget.
+   * - **Variance Detection**
+     - Discovered far too late when deadlines slip.
+     - Early, actionable variance detection.
+     - Meaningless daily noise and false variance alerts.
+   * - **Team Dynamic**
+     - Disconnected developers without clear ownership.
+     - Empowered leads with single accountability.
+     - Frustrated engineers subjected to micromanagement.
+
 Single Ownership Principle
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -273,35 +454,233 @@ Each work package must be assigned to **exactly one person or team lead**:
 Structural Patterns: Deliverable-Based vs. Phase-Based
 ------------------------------------------------------
 
-Teams structure their top-level folders according to two primary patterns:
+Teams organize their top-level decomposition according to two standardized
+architectural patterns: **Deliverable-Based (Product-Oriented)** and
+**Phase-Based (Process-Oriented)**. Understanding both structures is essential
+for professional engineering practice and academic examinations (such as
+**LESSON 1, Slides 7 & 8**).
 
-.. list-table:: Comparison of WBS Structural Patterns
+Deliverable-Based WBS (Product-Oriented)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+In formal project management curricula (**LESSON 1, Slide 7**):
+
+.. admonition:: Academic Lecture Definition — Deliverable-Based WBS (LESSON 1 / Slide 7)
+
+   *"A Deliverable-Based Work Breakdown Structure clearly demonstrates the
+   relationship between the project deliverables (products, services or results)
+   and the scope (work to be executed)."*
+   
+   **Delivery based WBS is widely followed** across modern engineering industries,
+   PMI PMBOK standards, and software organizations because it anchors work
+   strictly to tangible outcomes rather than open-ended activities.
+
+.. figure:: assets/deliverable-based-wbs.svg
+   :alt: Deliverable-Based Work Breakdown Structure diagram showing the Construction of a House decomposed into Internal, Foundation, and External deliverables, with assigned contractors, work percentages, budget roll-up, and WBS Leg callout.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Deliverable-Based WBS Architecture: The project root decomposes into Level 1 major deliverables (Internal, Foundation, External), further subdivided into concrete elements (work packages) with assigned contractors. Child work percentages and budgets roll up strictly to equal 100% of the parent leg and total project baseline.
+
+Structural Anatomy of a Deliverable-Based WBS
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+A deliverable-based WBS incorporates four core structural components:
+
+1. **Project Root:**
+   The ultimate deliverable of the project (e.g., *Construction of a House*, *University Examination Portal*).
+   Represents 100.00% of the project scope and 100% of the baseline budget.
+2. **Level 1 Deliverables:**
+   The highest tier of decomposition beneath the root. Partitions the project into
+   major physical, architectural, or functional deliverables (e.g., ``1. Internal``,
+   ``2. Foundation``, ``3. External``).
+3. **Elements (Sub-Deliverables / Work Packages):**
+   The granular building blocks directly under Level 1. Each element represents a
+   concrete product, service, or result (e.g., ``1.1 Electrical``, ``1.2 Plumbing``,
+   ``2.1 Excavate``, ``2.2 Steel Erection``).
+4. **WBS Leg:**
+   A complete vertical branch or subtree containing a single Level 1 deliverable and
+   all of its subordinate elements (e.g., the *External Leg* encompasses ``3. External``,
+   ``3.1 Masonry Work``, and ``3.2 Building Finishes``).
+
+Quantitative Work and Budget Roll-Up (The 100% Rule in Action)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+A primary advantage of a deliverable-based WBS is its mathematical rigor. Every
+element carries an estimated percentage of total project work and a baseline
+budget. Child elements roll up into their Level 1 parent leg, and parent legs
+sum to exactly 100.00% of the project root:
+
+.. list-table:: Quantitative Roll-Up in Deliverable-Based WBS (Construction of a House)
+   :header-rows: 1
+   :widths: 15 25 25 15 20
+
+   * - WBS Code
+     - Deliverable Node
+     - Responsible Contractor / Role
+     - Work %
+     - Budget ($)
+   * - **PROJECT**
+     - **Construction of a House**
+     - **General Contractor (Root)**
+     - **100.00%**
+     - **$215,500**
+   * - **1.0**
+     - **1. Internal (Leg 1)**
+     - **Interior Subcontractor Lead**
+     - **45.60%**
+     - **$86,000**
+   * - 1.1
+     - 1.1 Electrical
+     - Electrical Contractor
+     - 11.80%
+     - $25,000
+   * - 1.2
+     - 1.2 Plumbing
+     - Plumbing Contractor
+     - 33.80%
+     - $61,000
+   * - **2.0**
+     - **2. Foundation (Leg 2)**
+     - **Civil Subcontractor Lead**
+     - **24.00%**
+     - **$46,000**
+   * - 2.1
+     - 2.1 Excavate
+     - Labor Crew
+     - 18.20%
+     - $37,000
+   * - 2.2
+     - 2.2 Steel Erection
+     - G.C. Superintendent
+     - 5.80%
+     - $9,000
+   * - **3.0**
+     - **3. External (Leg 3)**
+     - **Exterior Subcontractor Lead**
+     - **30.40%**
+     - **$83,500**
+   * - 3.1
+     - 3.1 Masonry Work
+     - Masonry Contractor
+     - 16.20%
+     - $62,000
+   * - 3.2
+     - 3.2 Building Finishes
+     - Painting Contractor
+     - 14.20%
+     - $21,500
+
+.. note::
+
+   **Mathematical Verification:**
+
+   - **Leg 1 (Internal):** :math:`11.80\% + 33.80\% = 45.60\%`; :math:`\$25,000 + \$61,000 = \$86,000`.
+   - **Leg 2 (Foundation):** :math:`18.20\% + 5.80\% = 24.00\%`; :math:`\$37,000 + \$9,000 = \$46,000`.
+   - **Leg 3 (External):** :math:`16.20\% + 14.20\% = 30.40\%`; :math:`\$62,000 + \$21,500 = \$83,500`.
+   - **Project Total:** :math:`45.60\% + 24.00\% + 30.40\% = 100.00\%`; :math:`\$86,000 + \$46,000 + \$83,500 = \$215,500`.
+
+   This clean roll-up guarantees compliance with the **100% Rule**: no orphaned scope,
+   no double-counting, and seamless financial variance tracking.
+
+Phase-Based WBS (Process-Oriented)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+In classical project management curricula (**LESSON 1, Slide 8**):
+
+.. admonition:: Academic Lecture Definition — Phase-Based WBS (LESSON 1 / Slide 8)
+
+   *"A Phase-Based Work Breakdown Structure contains the 5 phases of the project
+   life cycle at the first level. It demonstrates a relationship between the phases
+   of the project life cycle and its scope."*
+
+.. figure:: assets/phase-based-wbs.svg
+   :alt: Phase-Based Work Breakdown Structure diagram showing the Construction of a House decomposed across the 5 life cycle phases at Level 1 (Design, Procurement, Construction, Inspections, Turnover) and their child work packages.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Phase-Based WBS Architecture: Level 1 contains the 5 phases of the project life cycle (Design, Procurement, Construction, Inspections, Turnover). Work packages represent activities executed during each sequential chronological stage.
+
+Structural Anatomy of a Phase-Based WBS
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+In a phase-based WBS, the first level of decomposition mirrors the chronological
+stages of the :doc:`project life cycle <project_life_cycle>`:
+
+1. **Level 1 Phase 1 — Design:**
+   Initial technical specifications, architectural blueprints, and regulatory approvals
+   (e.g., ``1.1 Permits``, ``1.2 Drawings``).
+2. **Level 1 Phase 2 — Procurement:**
+   Sourcing raw materials, vendor equipment, and subcontractor contracts
+   (e.g., ``2.1 Electrical Supply``, ``2.2 Plumbing Supply``, ``2.3 HVAC Units``).
+3. **Level 1 Phase 3 — Construction (Execution):**
+   Physical building, system integration, or coding activities
+   (e.g., ``3.1 Interior Framing``, ``3.2 Exterior Envelope``).
+4. **Level 1 Phase 4 — Inspections (Verification):**
+   Quality assurance, building code compliance, safety audits, and defect identification
+   (e.g., ``4.1 Masonry Work Inspection``, ``4.2 Building Finishes Quality Audit``).
+5. **Level 1 Phase 5 — Turnover (Commissioning & Closure):**
+   Client acceptance testing, final walkthrough, warranty documentation, and handover
+   (e.g., ``5.1 Walk Thru``, ``5.2 Closing & Final Occupancy Sign-Off``).
+
+Comparing How the Same Project Is Decomposed
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Contrasting how the exact same endeavor (*Construction of a House*) is organized
+under both paradigms reveals the fundamental conceptual shift:
+
+- **In Deliverable-Based WBS:**
+  All electrical work (contracting, wiring, fixtures) resides inside the
+  ``1. Internal`` deliverable leg. The focus is on **subsystem ownership**.
+- **In Phase-Based WBS:**
+  The same electrical work is fragmented chronologically across phases:
+  ordering cables is placed under ``2. Procurement``, pulling wire is placed under
+  ``3. Construction``, and testing breaker panels is placed under ``4. Inspections``.
+
+Side-by-Side Comparison Matrix
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table:: Comprehensive Comparison: Deliverable-Based vs. Phase-Based WBS
    :header-rows: 1
    :widths: 20 40 40
 
-   * - Aspect
+   * - Evaluation Criteria
      - Deliverable-Based (Product-Oriented)
      - Phase-Based (Process-Oriented)
-   * - **Top-Level Organization**
-     - Broken down by software subsystems, architecture components, or physical
-       deliverables (e.g., Auth, Exam Engine, Grading, DevOps).
-     - Broken down by SDLC lifecycle phases (e.g., Requirements, Design,
-       Implementation, Verification, Deployment).
-   * - **Primary Advantage**
-     - Direct alignment with system architecture, microservices, and cross-functional
-       feature teams; naturally enforces the 100% rule on concrete deliverables.
-     - Easily maps to waterfall contract stages, stage-gate governance audits,
-       and chronological invoicing.
+   * - **Curriculum Definition**
+       *(LESSON 1 / Slides 7 & 8)*
+     - Demonstrates the relationship between **project deliverables** (products,
+       services, or results) and **scope** (work to be executed).
+     - Contains the **5 phases of the project life cycle at the first level**;
+       demonstrates relationship between life cycle phases and scope.
+   * - **Level 1 Organization**
+     - Organized by architectural components, major subsystems, or tangible
+       products (e.g., *Internal, Foundation, External*).
+     - Organized by sequential life cycle stages (e.g., *Design, Procurement,
+       Construction, Inspections, Turnover*).
+   * - **Industry Prevalence**
+     - **Widely followed standard** in modern engineering, Agile environments,
+       and PMI PMBOK guidelines.
+     - Common in traditional civil engineering, defense procurement, and fixed-bid
+       stage-gate contracts.
+   * - **100% Rule Verification**
+     - Very easy to verify: the sum of physical components visibly equals the complete
+       finished system.
+     - Moderate difficulty: deliverables are split across chronological buckets,
+       increasing the risk of omitting operational handover steps.
+   * - **Team Ownership Alignment**
+     - High: Cross-functional feature squads own an entire vertical **WBS Leg**
+       from start to finish.
+     - Low: Encourages siloed handoffs where one department designs, another buys,
+       and another builds.
+   * - **Earned Value Management (EVM)**
+     - Work package completion delivers tangible, usable capability to the client.
+     - Milestones measure stage completion rather than functional product delivery.
    * - **Software Engineering Fit**
-     - **Preferred for modern software delivery**, Agile sprints, modular APIs,
-       and full-stack web applications.
-     - Preferred for heavily regulated defense, aerospace, or fixed-bid client
-       procurement contracts.
-   * - **Risk / Drawback**
-     - Cross-cutting concerns (e.g., integration testing, documentation) must be
-       explicitly included as distinct Level 2 folders.
-     - Encourages siloed "throw-it-over-the-wall" mentalities where coding,
-       testing, and ops are isolated into sequential buckets.
+     - Optimal for microservices, mobile apps, CI/CD pipelines, and web portals.
+     - Used in strict Waterfall SDLC projects with formal sign-off gates between phases.
 
 ---
 
@@ -548,3 +927,7 @@ References
 - Kerzner, H. *Project Management: A Systems Approach to Planning, Scheduling, and Controlling*. 13th ed., Wiley.
 - Hughes, B., & Cotterell, M. *Software Project Management*. 5th ed., McGraw-Hill.
 - Academic Lecture Notes: *LESSON 1 / Slide 3: Work Breakdown Structure (PMI Definition, Levels 1–3 Hierarchy, and Planning Fundamentals)*.
+- Academic Lecture Notes: *LESSON 1: Elements of WBS (WBS Dictionary, WBS Levels, and Control Accounts)*.
+- Academic Lecture Notes: *LESSON 1 / Slide 7: Deliverable-based WBS (Deliverables vs. Scope, Level 1, Elements, Legs, Contractor Allocation, and Roll-Up)*.
+- Academic Lecture Notes: *LESSON 1 / Slide 8: Phase-based WBS (5 Life Cycle Phases at Level 1, Life Cycle vs. Scope, and Stage Decomposition)*.
+- Academic Lecture Notes: *LESSON 1 / Slide 9: Be Cautious (The Over-Decomposition Trap, Data Collection Overhead, and Reporting Cost Limits)*.

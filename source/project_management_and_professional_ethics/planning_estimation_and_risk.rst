@@ -62,17 +62,27 @@ Teams organize their WBS according to one of two structural patterns:
      - Agile, iterative, and component-based software systems.
      - Regulated, contract-driven, or sequential software projects.
 
+.. tip::
+
+   For a complete architectural deep dive comparing Deliverable-Based vs.
+   Phase-Based WBS with structural diagrams, quantitative roll-up math, and
+   cautionary limits against over-decomposition, see :doc:`work_breakdown_structure`.
+
 Elements of an Effective WBS
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-1. **WBS Code (Index):** A hierarchical numbering scheme (e.g., 1.0, 1.1, 1.1.2)
+1. **WBS Code (Index):** A hierarchical numbering scheme (e.g., ``1.0``, ``1.1``, ``1.1.2``)
    enabling unambiguous referencing across systems.
-2. **Work Packages:** The lowest level of decomposition. A work package should
+2. **WBS Levels:** Determines the hierarchy of elements, typically spanning the project's
+   main deliverable, control accounts, and terminal work packages.
+3. **Control Accounts:** Management control points that group work packages to measure
+   status, control areas of scope, and conduct project performance reporting.
+4. **Work Packages:** The lowest level of decomposition. A work package should
    be small enough to estimate accurately (typically 8 to 80 developer hours)
    and assignable to a single owner or team.
-3. **WBS Dictionary:** A companion document that details each work package's
-   scope, acceptance criteria, required tools, dependencies, and assigned
-   engineer.
+5. **WBS Dictionary:** A companion document that defines each WBS element, detailing
+   its scope, acceptance criteria, required tools, dependencies, and assigned
+   engineer to ensure stakeholder clarity.
 
 Cost-Benefit Analysis (Financial Feasibility)
 ---------------------------------------------

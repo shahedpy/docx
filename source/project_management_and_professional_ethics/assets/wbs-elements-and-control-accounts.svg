@@ -1,0 +1,471 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 490" width="100%" height="100%" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Elements of WBS: Levels, Control Accounts, and WBS Dictionary</title>
+  <desc id="desc">Architectural diagram illustrating the core elements of a Work Breakdown Structure, showing WBS Levels, Control Accounts as the reporting and scope measurement boundary, child Work Packages, and the WBS Dictionary providing clarity and definitions.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-surface-strong: #EFF6FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+
+        --diagram-badge-bg: #F1F5F9;
+        --diagram-badge-border: #CBD5E1;
+        --diagram-badge-text: #334155;
+
+        --diagram-root: #1E40AF;
+        --diagram-root-surface: #EFF6FF;
+        --diagram-root-border: #3B82F6;
+
+        --diagram-ca: #0D9488;
+        --diagram-ca-surface: #F0FDFA;
+        --diagram-ca-border: #14B8A6;
+        --diagram-ca-badge-bg: #CCFBF1;
+        --diagram-ca-badge-text: #0F766E;
+
+        --diagram-wp: #7C3AED;
+        --diagram-wp-surface: #F5F3FF;
+        --diagram-wp-border: #8B5CF6;
+
+        --diagram-dict: #B45309;
+        --diagram-dict-surface: #FFFBEB;
+        --diagram-dict-border: #F59E0B;
+        --diagram-dict-header: #FEF3C7;
+
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-surface-strong: #172B4D;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #F1F5F9;
+          --diagram-text-muted: #CBD5E1;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+
+          --diagram-badge-bg: #0F172A;
+          --diagram-badge-border: #334155;
+          --diagram-badge-text: #E2E8F0;
+
+          --diagram-root: #93C5FD;
+          --diagram-root-surface: #172554;
+          --diagram-root-border: #3B82F6;
+
+          --diagram-ca: #2DD4BF;
+          --diagram-ca-surface: #042F2E;
+          --diagram-ca-border: #14B8A6;
+          --diagram-ca-badge-bg: #134E4A;
+          --diagram-ca-badge-text: #5EEAD4;
+
+          --diagram-wp: #C4B5FD;
+          --diagram-wp-surface: #2E1065;
+          --diagram-wp-border: #7C3AED;
+
+          --diagram-dict: #FCD34D;
+          --diagram-dict-surface: #451A03;
+          --diagram-dict-border: #F59E0B;
+          --diagram-dict-header: #78350F;
+
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: 0.45;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-surface-strong: #172B4D;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #F1F5F9;
+        --diagram-text-muted: #CBD5E1;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+
+        --diagram-badge-bg: #0F172A;
+        --diagram-badge-border: #334155;
+        --diagram-badge-text: #E2E8F0;
+
+        --diagram-root: #93C5FD;
+        --diagram-root-surface: #172554;
+        --diagram-root-border: #3B82F6;
+
+        --diagram-ca: #2DD4BF;
+        --diagram-ca-surface: #042F2E;
+        --diagram-ca-border: #14B8A6;
+        --diagram-ca-badge-bg: #134E4A;
+        --diagram-ca-badge-text: #5EEAD4;
+
+        --diagram-wp: #C4B5FD;
+        --diagram-wp-surface: #2E1065;
+        --diagram-wp-border: #7C3AED;
+
+        --diagram-dict: #FCD34D;
+        --diagram-dict-surface: #451A03;
+        --diagram-dict-border: #F59E0B;
+        --diagram-dict-header: #78350F;
+
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: 0.45;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-surface-strong: #EFF6FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+
+        --diagram-badge-bg: #F1F5F9;
+        --diagram-badge-border: #CBD5E1;
+        --diagram-badge-text: #334155;
+
+        --diagram-root: #1E40AF;
+        --diagram-root-surface: #EFF6FF;
+        --diagram-root-border: #3B82F6;
+
+        --diagram-ca: #0D9488;
+        --diagram-ca-surface: #F0FDFA;
+        --diagram-ca-border: #14B8A6;
+        --diagram-ca-badge-bg: #CCFBF1;
+        --diagram-ca-badge-text: #0F766E;
+
+        --diagram-wp: #7C3AED;
+        --diagram-wp-surface: #F5F3FF;
+        --diagram-wp-border: #8B5CF6;
+
+        --diagram-dict: #B45309;
+        --diagram-dict-surface: #FFFBEB;
+        --diagram-dict-border: #F59E0B;
+        --diagram-dict-header: #FEF3C7;
+
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+      }
+
+      .tree-connector {
+        fill: none;
+        stroke: var(--diagram-border);
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .tree-connector-ca {
+        fill: none;
+        stroke: var(--diagram-ca-border);
+        stroke-width: 2.2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .dict-pointer {
+        fill: none;
+        stroke: var(--diagram-dict-border);
+        stroke-width: 1.8;
+        stroke-dasharray: 4 4;
+      }
+      .pulse-line {
+        fill: none;
+        stroke: var(--diagram-ca-border);
+        stroke-width: 2;
+        stroke-dasharray: 4 6;
+        animation: pulseAnim 3s linear infinite;
+      }
+      @keyframes pulseAnim {
+        to { stroke-dashoffset: -20; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .pulse-line {
+          animation: none;
+          stroke-dasharray: none;
+        }
+      }
+    </style>
+
+    <filter id="card-shadow" x="-4%" y="-6%" width="108%" height="116%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="960" height="490" rx="14" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1.5" />
+
+  <!-- Diagram Header Bar -->
+  <g transform="translate(30, 20)">
+    <rect x="0" y="0" width="165" height="24" rx="12" fill="var(--diagram-ca-surface)" stroke="var(--diagram-ca-border)" stroke-width="1" />
+    <text x="82.5" y="16" font-family="Inter, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-ca)" text-anchor="middle" letter-spacing="0.4">ELEMENTS OF WBS</text>
+
+    <text x="180" y="18" font-family="Inter, -apple-system, sans-serif" font-size="15.5" font-weight="800" fill="var(--diagram-title)" letter-spacing="-0.2">Elements of WBS: Levels, Control Accounts, and Dictionary</text>
+
+    <rect x="700" y="0" width="200" height="24" rx="12" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+    <text x="800" y="16" font-family="Inter, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="middle">Hierarchy • Scope • EVM</text>
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- LAYER 1: CONNECTORS (DOM Order: Behind cards)                             -->
+  <!-- ========================================================================= -->
+
+  <!-- Root (320, 116) down to Control Accounts Bus (Y=134) -->
+  <path class="tree-connector" d="M 320 116 L 320 134" />
+
+  <!-- Level 1 Distribution Bus (X: 237.5 to 457.5, Y=134) -->
+  <path class="tree-connector" d="M 237.5 134 L 457.5 134" />
+  <path class="tree-connector" d="M 237.5 134 L 237.5 152" />
+  <path class="tree-connector-ca pulse-line" d="M 457.5 134 L 457.5 152" />
+
+  <!-- Control Account 1 (220, 252) drops to WorkPackage 1.1.1 -->
+  <path class="tree-connector" d="M 220 252 L 220 288" />
+
+  <!-- Control Account 2 (457.5, 252) drops to Work Packages Bus (Y=270) -->
+  <path class="tree-connector-ca pulse-line" d="M 457.5 252 L 457.5 270" />
+  <path class="tree-connector-ca pulse-line" d="M 392.5 270 L 552.5 270" />
+  <path class="tree-connector-ca pulse-line" d="M 392.5 270 L 392.5 288" />
+  <path class="tree-connector-ca pulse-line" d="M 552.5 270 L 552.5 288" />
+
+  <!-- Dictionary Cross-Reference Connectors to WBS nodes -->
+  <path class="dict-pointer" d="M 640 185 L 567 185" />
+  <polygon points="567,182 560,185 567,188" fill="var(--diagram-dict-border)" />
+
+  <path class="dict-pointer" d="M 640 330 L 632 330" />
+  <polygon points="632,327 625,330 632,333" fill="var(--diagram-dict-border)" />
+
+  <!-- ========================================================================= -->
+  <!-- LAYER 2: ROOT NODE (PROJECT MAIN DELIVERABLE)                             -->
+  <!-- ========================================================================= -->
+  <g transform="translate(180, 58)" filter="url(#card-shadow)">
+    <rect width="280" height="58" rx="8" fill="var(--diagram-surface)" />
+    <path d="M 0 8 Q 0 0 8 0 L 272 0 Q 280 0 280 8 L 280 24 L 0 24 Z" fill="var(--diagram-root-surface)" />
+    <line x1="0" y1="24" x2="280" y2="24" stroke="var(--diagram-root-border)" stroke-width="1.2" />
+
+    <text x="140" y="17" font-family="Inter, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-root)" text-anchor="middle">LEVEL 0 / ROOT: MAIN DELIVERABLE</text>
+    <text x="140" y="44" font-family="Inter, -apple-system, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">University Exam &amp; Student Portal</text>
+
+    <!-- Outer Border in front -->
+    <rect width="280" height="58" rx="8" fill="none" stroke="var(--diagram-root-border)" stroke-width="2" />
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- LAYER 3: CONTROL ACCOUNTS (LEVEL 1 / 2 SCOPE & REPORTING STAGE)           -->
+  <!-- ========================================================================= -->
+
+  <!-- Control Account 1 -->
+  <g transform="translate(140, 152)" filter="url(#card-shadow)">
+    <rect width="195" height="100" rx="8" fill="var(--diagram-surface)" />
+    <path d="M 0 8 Q 0 0 8 0 L 187 0 Q 195 0 195 8 L 195 28 L 0 28 Z" fill="var(--diagram-ca-surface)" />
+    <line x1="0" y1="28" x2="195" y2="28" stroke="var(--diagram-ca-border)" stroke-width="1.2" />
+
+    <text x="12" y="19" font-family="Inter, -apple-system, sans-serif" font-size="11" font-weight="700" fill="var(--diagram-ca)">1.1 Auth &amp; Identity</text>
+
+    <!-- Badge -->
+    <rect x="12" y="38" width="96" height="18" rx="4" fill="var(--diagram-ca-badge-bg)" stroke="var(--diagram-ca-border)" stroke-width="0.8" />
+    <text x="60" y="50" font-family="Inter, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-ca-badge-text)" text-anchor="middle">CONTROL ACCOUNT</text>
+
+    <text x="12" y="74" font-family="Inter, -apple-system, sans-serif" font-size="9" font-weight="500" fill="var(--diagram-text)">• Scope &amp; Budget Baseline</text>
+    <text x="12" y="90" font-family="Inter, -apple-system, sans-serif" font-size="9" font-weight="600" fill="var(--diagram-ca)">• Reporting: Monthly EVM</text>
+
+    <!-- Outer Border in front -->
+    <rect width="195" height="100" rx="8" fill="none" stroke="var(--diagram-ca-border)" stroke-width="1.8" />
+  </g>
+
+  <!-- Control Account 2 (Active/Detailed) -->
+  <g transform="translate(355, 152)" filter="url(#card-shadow)">
+    <rect width="205" height="100" rx="8" fill="var(--diagram-surface)" />
+    <path d="M 0 8 Q 0 0 8 0 L 197 0 Q 205 0 205 8 L 205 28 L 0 28 Z" fill="var(--diagram-ca-surface)" />
+    <line x1="0" y1="28" x2="205" y2="28" stroke="var(--diagram-ca-border)" stroke-width="1.2" />
+
+    <text x="12" y="19" font-family="Inter, -apple-system, sans-serif" font-size="11" font-weight="700" fill="var(--diagram-ca)">1.2 Online Exam Engine</text>
+
+    <!-- Badge -->
+    <rect x="12" y="38" width="96" height="18" rx="4" fill="var(--diagram-ca-badge-bg)" stroke="var(--diagram-ca-border)" stroke-width="0.8" />
+    <text x="60" y="50" font-family="Inter, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-ca-badge-text)" text-anchor="middle">CONTROL ACCOUNT</text>
+
+    <text x="12" y="74" font-family="Inter, -apple-system, sans-serif" font-size="9" font-weight="500" fill="var(--diagram-text)">• Groups WP 1.2.1 &amp; 1.2.2</text>
+    <text x="12" y="90" font-family="Inter, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--diagram-ca)">• Reporting Stage (SPI/CPI)</text>
+
+    <!-- Outer Border in front -->
+    <rect width="205" height="100" rx="8" fill="none" stroke="var(--diagram-ca-border)" stroke-width="2.2" />
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- LAYER 4: WORK PACKAGES (LEVEL 3 - TERMINAL WORK UNITS / MINI CARDS)       -->
+  <!-- ========================================================================= -->
+
+  <!-- WP 1.1.1 (Under CA 1) -->
+  <g transform="translate(140, 288)" filter="url(#card-shadow)">
+    <rect width="160" height="84" rx="7" fill="var(--diagram-surface)" />
+    <path d="M 0 7 Q 0 0 7 0 L 153 0 Q 160 0 160 7 L 160 24 L 0 24 Z" fill="var(--diagram-wp-surface)" />
+    <line x1="0" y1="24" x2="160" y2="24" stroke="var(--diagram-wp-border)" stroke-width="1.2" />
+
+    <text x="10" y="16" font-family="Inter, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-wp)">1.1.1 SSO Integration</text>
+    <text x="10" y="42" font-family="Inter, -apple-system, sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-title)">Work Package</text>
+    <text x="10" y="58" font-family="Inter, -apple-system, sans-serif" font-size="8.5" font-weight="500" fill="var(--diagram-text-muted)">Owner: Security Lead</text>
+    <text x="10" y="72" font-family="Inter, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="var(--diagram-wp)">Duration: 32 Hours</text>
+
+    <!-- Outer Border in front -->
+    <rect width="160" height="84" rx="7" fill="none" stroke="var(--diagram-wp-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- WP 1.2.1 (Under CA 2) -->
+  <g transform="translate(320, 288)" filter="url(#card-shadow)">
+    <rect width="145" height="84" rx="7" fill="var(--diagram-surface)" />
+    <path d="M 0 7 Q 0 0 7 0 L 138 0 Q 145 0 145 7 L 145 24 L 0 24 Z" fill="var(--diagram-wp-surface)" />
+    <line x1="0" y1="24" x2="145" y2="24" stroke="var(--diagram-wp-border)" stroke-width="1.2" />
+
+    <text x="10" y="16" font-family="Inter, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-wp)">1.2.1 Question Bank</text>
+    <text x="10" y="42" font-family="Inter, -apple-system, sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-title)">Work Package</text>
+    <text x="10" y="58" font-family="Inter, -apple-system, sans-serif" font-size="8.5" font-weight="500" fill="var(--diagram-text-muted)">Owner: Backend Lead</text>
+    <text x="10" y="72" font-family="Inter, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="var(--diagram-wp)">Duration: 40 Hours</text>
+
+    <!-- Outer Border in front -->
+    <rect width="145" height="84" rx="7" fill="none" stroke="var(--diagram-wp-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- WP 1.2.2 (Under CA 2) -->
+  <g transform="translate(480, 288)" filter="url(#card-shadow)">
+    <rect width="145" height="84" rx="7" fill="var(--diagram-surface)" />
+    <path d="M 0 7 Q 0 0 7 0 L 138 0 Q 145 0 145 7 L 145 24 L 0 24 Z" fill="var(--diagram-wp-surface)" />
+    <line x1="0" y1="24" x2="145" y2="24" stroke="var(--diagram-wp-border)" stroke-width="1.2" />
+
+    <text x="10" y="16" font-family="Inter, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-wp)">1.2.2 Exam Runtime</text>
+    <text x="10" y="42" font-family="Inter, -apple-system, sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-title)">Work Package</text>
+    <text x="10" y="58" font-family="Inter, -apple-system, sans-serif" font-size="8.5" font-weight="500" fill="var(--diagram-text-muted)">Owner: Full-Stack Dev</text>
+    <text x="10" y="72" font-family="Inter, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="var(--diagram-wp)">Duration: 56 Hours</text>
+
+    <!-- Outer Border in front -->
+    <rect width="145" height="84" rx="7" fill="none" stroke="var(--diagram-wp-border)" stroke-width="1.8" />
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- LAYER 4.5: LEFT-SIDE WBS LEVELS HIERARCHY RAIL (Fully Connected)          -->
+  <!-- ========================================================================= -->
+
+  <!-- Top Pill -->
+  <g transform="translate(20, 34)">
+    <rect x="0" y="0" width="86" height="22" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.2" />
+    <text x="43" y="15" font-family="Inter, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">WBS LEVELS</text>
+  </g>
+
+  <!-- Vertical Rail Line linking badges -->
+  <line x1="63" y1="56" x2="63" y2="68" stroke="var(--diagram-border)" stroke-width="1.5" stroke-dasharray="2 2" />
+  <line x1="63" y1="106" x2="63" y2="182" stroke="var(--diagram-border)" stroke-width="1.5" stroke-dasharray="2 2" />
+  <line x1="63" y1="220" x2="63" y2="310" stroke="var(--diagram-border)" stroke-width="1.5" stroke-dasharray="2 2" />
+
+  <!-- Level 0 Badge & Leader Line to Root Node -->
+  <g transform="translate(20, 68)">
+    <rect x="0" y="0" width="86" height="38" rx="6" fill="var(--diagram-root-surface)" stroke="var(--diagram-root-border)" stroke-width="1.2" />
+    <text x="43" y="16" font-family="Inter, -apple-system, sans-serif" font-size="9" font-weight="800" fill="var(--diagram-root)" text-anchor="middle">LEVEL 0</text>
+    <text x="43" y="30" font-family="Inter, -apple-system, sans-serif" font-size="8" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="middle">Main Deliverable</text>
+  </g>
+  <path d="M 106 87 L 174 87" stroke="var(--diagram-root-border)" stroke-width="1.5" stroke-dasharray="3 3" />
+  <polygon points="174,84 180,87 174,90" fill="var(--diagram-root-border)" />
+
+  <!-- Level 1 Badge & Leader Line to Control Account 1 -->
+  <g transform="translate(20, 182)">
+    <rect x="0" y="0" width="86" height="38" rx="6" fill="var(--diagram-ca-surface)" stroke="var(--diagram-ca-border)" stroke-width="1.2" />
+    <text x="43" y="16" font-family="Inter, -apple-system, sans-serif" font-size="9" font-weight="800" fill="var(--diagram-ca)" text-anchor="middle">LEVEL 1</text>
+    <text x="43" y="30" font-family="Inter, -apple-system, sans-serif" font-size="8" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="middle">Control Account</text>
+  </g>
+  <path d="M 106 201 L 134 201" stroke="var(--diagram-ca-border)" stroke-width="1.5" stroke-dasharray="3 3" />
+  <polygon points="134,198 140,201 134,204" fill="var(--diagram-ca-border)" />
+
+  <!-- Level 2 Badge & Leader Line to Work Package 1.1.1 -->
+  <g transform="translate(20, 310)">
+    <rect x="0" y="0" width="86" height="38" rx="6" fill="var(--diagram-wp-surface)" stroke="var(--diagram-wp-border)" stroke-width="1.2" />
+    <text x="43" y="16" font-family="Inter, -apple-system, sans-serif" font-size="9" font-weight="800" fill="var(--diagram-wp)" text-anchor="middle">LEVEL 2</text>
+    <text x="43" y="30" font-family="Inter, -apple-system, sans-serif" font-size="8" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="middle">Work Package</text>
+  </g>
+  <path d="M 106 329 L 134 329" stroke="var(--diagram-wp-border)" stroke-width="1.5" stroke-dasharray="3 3" />
+  <polygon points="134,326 140,329 134,332" fill="var(--diagram-wp-border)" />
+
+  <!-- ========================================================================= -->
+  <!-- LAYER 5: WBS DICTIONARY (THE DEFINITIONAL COMPONENT)                       -->
+  <!-- ========================================================================= -->
+  <g transform="translate(640, 58)" filter="url(#card-shadow)">
+    <!-- Document Card Base -->
+    <rect width="285" height="314" rx="10" fill="var(--diagram-surface)" />
+    <!-- Header banner Fill -->
+    <path d="M 0 10 Q 0 0 10 0 L 275 0 Q 285 0 285 10 L 285 38 L 0 38 Z" fill="var(--diagram-dict-header)" />
+    <!-- Header Divider Line -->
+    <line x1="0" y1="38" x2="285" y2="38" stroke="var(--diagram-dict-border)" stroke-width="1.2" />
+
+    <text x="14" y="24" font-family="Inter, -apple-system, sans-serif" font-size="12.5" font-weight="800" fill="var(--diagram-dict)">WBS DICTIONARY</text>
+    <rect x="180" y="10" width="92" height="18" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-dict-border)" stroke-width="0.8" />
+    <text x="226" y="22" font-family="Inter, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-dict)" text-anchor="middle">DEFINITIONS</text>
+
+    <!-- Subtitle -->
+    <text x="14" y="58" font-family="Inter, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">Defines Every WBS Element</text>
+    <text x="14" y="74" font-family="Inter, -apple-system, sans-serif" font-size="9" font-weight="500" fill="var(--diagram-text-muted)">Provides clarity to participants &amp; stakeholders</text>
+
+    <!-- Detailed Entry Sample Box -->
+    <g transform="translate(14, 88)">
+      <rect width="257" height="208" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+
+      <!-- Field 1: WBS Code -->
+      <text x="12" y="20" font-family="Inter, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--diagram-dict)">WBS Code:</text>
+      <text x="80" y="20" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700" fill="var(--diagram-title)">1.2.2</text>
+
+      <!-- Field 2: Name -->
+      <text x="12" y="38" font-family="Inter, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--diagram-dict)">Element:</text>
+      <text x="80" y="38" font-family="Inter, -apple-system, sans-serif" font-size="9" font-weight="600" fill="var(--diagram-text)">Proctored Exam Runtime</text>
+
+      <!-- Field 3: Control Account Ref -->
+      <text x="12" y="56" font-family="Inter, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--diagram-dict)">Parent CA:</text>
+      <text x="80" y="56" font-family="Inter, -apple-system, sans-serif" font-size="9" font-weight="600" fill="var(--diagram-ca)">1.2 Online Exam Engine</text>
+
+      <!-- Field 4: SOW / Scope -->
+      <text x="12" y="74" font-family="Inter, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--diagram-dict)">Scope (SOW):</text>
+      <text x="12" y="90" font-family="Inter, -apple-system, sans-serif" font-size="8.5" font-weight="400" fill="var(--diagram-text)">WebRTC streaming, client auto-save</text>
+      <text x="12" y="104" font-family="Inter, -apple-system, sans-serif" font-size="8.5" font-weight="400" fill="var(--diagram-text)">IndexedDB cache, countdown API</text>
+
+      <line x1="12" y1="116" x2="245" y2="116" stroke="var(--diagram-border-subtle)" stroke-width="0.8" />
+
+      <!-- Field 5: Responsible Owner -->
+      <text x="12" y="132" font-family="Inter, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--diagram-dict)">Owner:</text>
+      <text x="80" y="132" font-family="Inter, -apple-system, sans-serif" font-size="9" font-weight="600" fill="var(--diagram-title)">Senior Full-Stack Lead</text>
+
+      <!-- Field 6: Acceptance Criteria -->
+      <text x="12" y="150" font-family="Inter, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--diagram-dict)">Acceptance:</text>
+      <text x="12" y="166" font-family="Inter, -apple-system, sans-serif" font-size="8.5" font-weight="400" fill="var(--diagram-text)">Zero answer loss on 10-min disconnect</text>
+
+      <!-- Field 7: Baseline Budget -->
+      <text x="12" y="186" font-family="Inter, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--diagram-dict)">Budget:</text>
+      <text x="80" y="186" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="700" fill="var(--diagram-title)">56 hrs • $4,200</text>
+      <text x="165" y="186" font-family="Inter, -apple-system, sans-serif" font-size="8" font-weight="600" fill="var(--diagram-text-muted)">(Rolls up to CA)</text>
+    </g>
+
+    <!-- Outer Border in front -->
+    <rect width="285" height="314" rx="10" fill="none" stroke="var(--diagram-dict-border)" stroke-width="1.8" />
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- LAYER 6: BOTTOM EXPLANATORY BANNER (Zero Overflow)                        -->
+  <!-- ========================================================================= -->
+  <g transform="translate(30, 420)">
+    <rect width="900" height="52" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+    <text x="20" y="22" font-family="Inter, -apple-system, sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">
+      Core Elements of WBS:
+      <tspan font-weight="700" fill="var(--diagram-root)"> WBS Levels</tspan>
+      <tspan font-weight="500" fill="var(--diagram-text)"> define hierarchy • </tspan>
+      <tspan font-weight="700" fill="var(--diagram-ca)">Control Accounts</tspan>
+      <tspan font-weight="500" fill="var(--diagram-text)"> group work &amp; track reporting • </tspan>
+      <tspan font-weight="700" fill="var(--diagram-dict)">WBS Dictionary</tspan>
+      <tspan font-weight="500" fill="var(--diagram-text)"> details each scope unit.</tspan>
+    </text>
+    <text x="20" y="40" font-family="Inter, -apple-system, sans-serif" font-size="10" font-weight="600" fill="var(--diagram-text-muted)">
+      Reporting Rule:
+      <tspan font-weight="500" fill="var(--diagram-text)"> Project reporting (CPI/SPI) is conducted at the Control Account stage to measure performance without micromanagement.</tspan>
+    </text>
+  </g>
+</svg>
