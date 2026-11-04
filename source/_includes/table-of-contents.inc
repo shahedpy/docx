@@ -180,7 +180,7 @@ Reference and further reading
   first-product validation, automation, and system orchestration.
 - :doc:`Three Phases of Project Management <project_management_and_professional_ethics/three_phases_of_project_management>`
   and :doc:`Work Breakdown Structure (WBS) <project_management_and_professional_ethics/work_breakdown_structure>`:
-  classical tripartite framework from LESSON 1 covering planning, scheduling, and controlling, paired with hierarchical scope decomposition, the 100% rule, and parallel team execution.
+  classical tripartite framework from LESSON 1 covering planning, scheduling, and controlling, paired with deliverable-based vs. phase-based scope decomposition, the 100% rule roll-up, granularity limits, and parallel team execution.
 - :doc:`Hidden Data Structures in Everyday Software <dsa/hidden_data_structures_in_everyday_software>`:
   how tries, dual stacks, B-trees, hash tables, heaps, graphs, and DAGs power autocomplete, browser navigation, database indexing, caching, schedulers, maps, and CI/CD pipelines.
 - :doc:`Programming Language Domains and Ecosystems <programming/programming_language_domains>`:

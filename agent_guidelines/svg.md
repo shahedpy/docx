@@ -1006,6 +1006,17 @@ Common failures include:
   overflowing the pill border.
 - Failing to guarantee at least 12px to 16px of horizontal inner padding on
   both sides of any label, pill, or badge text.
+- Header pills, badges, or chips placed flush against the right canvas border
+  with 0px margin instead of maintaining symmetrical canvas boundary padding
+  matching the left margin (e.g., at least 24px–30px).
+- Isolated, floating note squares or acronym pills (e.g., detached "CA" or "WP"
+  boxes) placed in whitespace without leader lines or visual hierarchy rails
+  connecting them to their target components.
+- Leader arrowheads that stop in mid-air short of target cards, or penetrate
+  inside card fills instead of touching the exact outer boundary stroke.
+- Long explanation or summary banner lines (140–200+ characters) rendered in a
+  single SVG <text> tag without explicit dual-line splitting, spilling out of
+  the box boundaries.
 
 Every new SVG and every update to an existing SVG must explicitly avoid
 these problems.
@@ -1165,6 +1176,10 @@ Before finalizing any SVG change, confirm:
 - [ ] Confirmed no text is clipped
 - [ ] Confirmed no text leaves its card or label area
 - [ ] Confirmed no text touches container borders
+- [ ] Confirmed canvas margins are balanced and symmetrical (e.g. top-right badges maintain at least 24px–30px margin from canvas right boundary)
+- [ ] Confirmed every note, callout, level badge, and annotation is explicitly connected to its target node with leader lines or hierarchy rails (zero isolated, floating badges)
+- [ ] Confirmed all leader arrowheads touch the exact outer boundary of target nodes without stopping short or penetrating into node fills
+- [ ] Confirmed explanation banners use dual-line formatting with explicit <tspan> / <text> baselines and zero text overflow beyond the box boundary
 - [ ] Confirmed card and container borders are kept in front (topmost
       stroke overlay)
 - [ ] Confirmed no connector is hidden behind a card
