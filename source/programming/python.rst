@@ -21,8 +21,9 @@ standard library ("batteries included") and a vast ecosystem of third-party
 packages.
 
 This guide provides a comprehensive step-by-step curriculum organized across
-five developmental stages, followed by deep language references, modular package
-architecture, and production design patterns.
+five developmental stages, followed by deep language references, a fast-lookup
+syntax cheat sheet and quick reference, modular package architecture, and
+production design patterns.
 
 .. _python-learning-roadmap:
 
@@ -106,9 +107,14 @@ Core scalar data types include:
 
 * ``int``: Arbitrary-precision integers (e.g., ``42``, ``-1000``).
 * ``float``: IEEE 754 double-precision floating-point numbers (e.g., ``3.14159``).
-* ``str``: Immutable sequences of Unicode codepoints (e.g., ``"hello"``).
+* ``str``: Immutable sequences of Unicode codepoints surrounded by either single
+  quotes (``'hello'``) or double quotes (``"hello"``).
 * ``bool``: Truth values (``True`` or ``False``).
 * ``NoneType``: The singleton ``None``, representing the absence of a value.
+
+Beyond scalar primitives, Python provides built-in collection types to organize
+multiple values: lists (``[1, 2, 3]``), tuples (``(1, 2, 3)``), sets
+(``{1, 2, 3}``), and dictionaries (``{"key": "value"}``).
 
 Inspect runtime identity with ``id()`` and data types with ``type()``:
 
@@ -433,10 +439,20 @@ structured file I/O, robust error handling, and object-oriented architectures.
 Day 15: Dictionaries & Dictionary Methods
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Dictionaries map hashable keys to arbitrary values with :math:`O(1)` average
-lookup time:
+A dictionary in Python stores data in key-value pairs where each key is unique,
+hashable, and linked to a value. Dictionaries are mutable, insertion-ordered,
+and map keys with :math:`O(1)` average lookup time. Create them using literal
+curly braces ``{}`` or the ``dict()`` constructor:
 
 .. code-block:: python
+
+   # Define using literal curly braces or the dict() constructor
+   info = {
+       "name": "Shahed",
+       "city": "Dhaka",
+   }
+   # or with keyword arguments
+   info = dict(name="Shahed", city="Dhaka")
 
    config = {
        "host": "localhost",
