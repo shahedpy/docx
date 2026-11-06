@@ -21,8 +21,9 @@ standard library ("batteries included") and a vast ecosystem of third-party
 packages.
 
 This guide provides a comprehensive step-by-step curriculum organized across
-five developmental stages, followed by deep language references, modular package
-architecture, and production design patterns.
+five developmental stages, followed by deep language references, a fast-lookup
+syntax cheat sheet and quick reference, modular package architecture, and
+production design patterns.
 
 .. _python-learning-roadmap:
 
@@ -106,9 +107,14 @@ Core scalar data types include:
 
 * ``int``: Arbitrary-precision integers (e.g., ``42``, ``-1000``).
 * ``float``: IEEE 754 double-precision floating-point numbers (e.g., ``3.14159``).
-* ``str``: Immutable sequences of Unicode codepoints (e.g., ``"hello"``).
+* ``str``: Immutable sequences of Unicode codepoints surrounded by either single
+  quotes (``'hello'``) or double quotes (``"hello"``).
 * ``bool``: Truth values (``True`` or ``False``).
 * ``NoneType``: The singleton ``None``, representing the absence of a value.
+
+Beyond scalar primitives, Python provides built-in collection types to organize
+multiple values: lists (``[1, 2, 3]``), tuples (``(1, 2, 3)``), sets
+(``{1, 2, 3}``), and dictionaries (``{"key": "value"}``).
 
 Inspect runtime identity with ``id()`` and data types with ``type()``:
 
@@ -433,10 +439,20 @@ structured file I/O, robust error handling, and object-oriented architectures.
 Day 15: Dictionaries & Dictionary Methods
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Dictionaries map hashable keys to arbitrary values with :math:`O(1)` average
-lookup time:
+A dictionary in Python stores data in key-value pairs where each key is unique,
+hashable, and linked to a value. Dictionaries are mutable, insertion-ordered,
+and map keys with :math:`O(1)` average lookup time. Create them using literal
+curly braces ``{}`` or the ``dict()`` constructor:
 
 .. code-block:: python
+
+   # Define using literal curly braces or the dict() constructor
+   info = {
+       "name": "Shahed",
+       "city": "Dhaka",
+   }
+   # or with keyword arguments
+   info = dict(name="Shahed", city="Dhaka")
 
    config = {
        "host": "localhost",
@@ -1125,21 +1141,47 @@ instance: Python calls it after ``__new__`` returns the new object. See the
 <https://docs.python.org/3/reference/datamodel.html#object.__init__>`__ for
 the full special-method behavior.
 
-Swap Values without a Temporary Variable
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+.. _python-language-quick-reference:
+
+Python Syntax & Language Quick Reference
+----------------------------------------
+
+A fast-lookup syntax cheat sheet and practical reference summarizing essential
+Python syntax, foundational primitives, collection data types, control flow,
+functions, comprehensions, file I/O, error handling, and object-oriented
+patterns.
+
+Basic Syntax, Variables & I/O
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+In Python, variables are dynamically typed references bound to objects in
+memory. Text output is written with ``print()``, runtime data types are inspected
+with ``type()``, and user input is captured as a string using ``input()``.
+Multiple variables can be assigned or swapped concurrently without needing a
+temporary variable.
 
 .. code-block:: python
 
-   a = 10
-   b = 20
+   # Console output
+   print("Hello World!")     # Print output to stdout
 
+   # Variable assignment & type inspection
+   x = 10                    # Variable assignment
+   print(type(x))            # Get the type of a variable: <class 'int'>
+
+   # Taking user input (always returns a string)
+   user_val = input("Enter value: ")
+
+   # Swapping variable values without a temporary variable
+   a = 5
+   b = 3
    a, b = b, a
-
-Python Language Quick Reference
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   print(a, b)               # Output: 3 5
 
 Type Conversion (Casting)
-^^^^^^^^^^^^^^^^^^^^^^^^^
+~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Type conversion creates a value of another type. In Python, call a built-in
 type such as ``int``, ``float``, ``str``, or ``bool`` to request an explicit
@@ -1197,16 +1239,143 @@ raises ``ValueError``. Also, ``bool()`` checks whether a value is truthy rather
 than parsing words: even ``bool("False")`` is ``True`` because the string is
 not empty.
 
+Strings & String Methods
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+A string is an immutable sequence of Unicode characters surrounded by either
+single (``'...'``) or double (``"..."``) quotes. Common operations include case
+transformations, splitting, replacing substrings, and slicing:
+
+.. code-block:: python
+
+   s = "Python"
+
+   # Case transformations
+   print(s.lower())          # "python" (to lowercase)
+   print(s.upper())          # "PYTHON" (to uppercase)
+
+   # Splitting and replacing
+   print(s.split(" "))       # ['Python'] (split string by delimiter)
+   print(s.replace("Py", "My"))  # "Mython" (replace matching substring)
+
+   # Reversing a string with step slice
+   reversed_str = s[::-1]    # "nohtyP"
+
+Data Types Overview
+~~~~~~~~~~~~~~~~~~~
+
+Python includes four core built-in collection data types:
+
+.. list-table:: Foundational Python Collection Data Types
+   :header-rows: 1
+   :widths: 16 18 16 50
+
+   * - Data Type
+     - Syntax
+     - Mutability
+     - Primary Characteristics
+   * - **List**
+     - ``[1, 2, 3]``
+     - Mutable
+     - Ordered sequence; supports duplicates and index-based manipulation.
+   * - **Tuple**
+     - ``(1, 2, 3)``
+     - Immutable
+     - Ordered sequence; fixed records and hashable dictionary keys.
+   * - **Set**
+     - ``{1, 2, 3}``
+     - Mutable
+     - Unordered collection of unique items; optimized membership tests.
+   * - **Dictionary**
+     - ``{"key": "value"}``
+     - Mutable
+     - Key-value mappings; unique hashable keys linked to arbitrary values.
+
+.. code-block:: python
+
+   my_list = [1, 2, 3]         # List: ordered, mutable sequence
+   my_tuple = (1, 2, 3)        # Tuple: ordered, immutable sequence
+   my_set = {1, 2, 3}          # Set: unordered, unique elements
+   my_dict = {"key": "value"}  # Dictionary: key-value mapping
+
+Conditionals
+~~~~~~~~~~~~
+
+Control program execution flow using ``if``, ``elif``, and ``else`` conditional
+branching:
+
+.. code-block:: python
+
+   x = 10
+
+   if x > 5:
+       print("Greater than 5") # If-condition
+   elif x == 5:
+       print("Equal to 5")     # Else-if condition
+   else:
+       print("Less than 5")    # Else fallback
+
+   # Conditional expression (ternary operator)
+   status = "Admin" if x > 5 else "User"
+
+Loops
+~~~~~
+
+Iterate over collections with counted ``for`` loops, or execute repeating logic
+while a condition remains true with ``while`` loops:
+
+.. code-block:: python
+
+   # For loop over a range
+   for i in range(5):
+       print(i)  # Prints 0 through 4
+
+   # While loop with counter decrement
+   count = 3
+   while count > 0:
+       print(count)
+       count -= 1
+
+   # Loop control: break (terminate), continue (skip iteration), pass (placeholder)
+   for num in range(6):
+       if num == 2:
+           continue  # Skip 2
+       if num == 5:
+           break     # Stop loop
+       print(num)
+
+Defining and Calling Functions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Functions bundle reusable logic with clear inputs and return values. Define a
+function with ``def`` and return results using ``return``:
+
+.. code-block:: python
+
+   def greet(name: str) -> str:
+       """Return a greeting message for the specified recipient."""
+       return "Hello " + name
+
+   # Call function
+   print(greet("Shahed"))  # Output: "Hello Shahed"
+
 .. _python-lists:
 
 Lists
-^^^^^
+~~~~~
 
 A list is an ordered, mutable sequence that holds zero or more items. Create
 one with square brackets; lists can contain mixed types or nested lists, though
 keeping related items in a consistent shape usually makes code easier to use:
 
 .. code-block:: python
+
+   # Core list operations
+   my_list = [1, 2, 3]
+   my_list.append(4)      # Add element to end -> [1, 2, 3, 4]
+   my_list.remove(2)      # Remove element by value -> [1, 3, 4]
+   print(my_list[0])      # 1 (access by index)
+   print(my_list[::-1])   # [4, 3, 1] (reverse list)
 
    empty = []
    numbers = [10, 20, 30, 40, 50]
@@ -1309,8 +1478,187 @@ expression:
    even_squares = [number ** 2 for number in numbers if number % 2 == 0]
    print(even_squares)  # [4, 16, 36]
 
+Tuples
+~~~~~~
+
+A tuple is an ordered, immutable sequence. Create tuples with parentheses ``()``
+or a trailing comma for single-item tuples. Tuples are ideal for fixed records,
+heterogeneous data structures, and dictionary keys:
+
+.. code-block:: python
+
+   t = (1, 2, 3)
+
+   # Accessing elements and checking length
+   print(t[0])    # 1 (access index 0)
+   print(len(t))  # 3 (length of tuple)
+
+   # Single-element tuple requires a trailing comma
+   single = (42,)
+
+   # Sequence unpacking
+   x, y, z = t
+   print(x, y, z)  # 1 2 3
+
+Sets
+~~~~
+
+A set is an unordered collection of unique, hashable items defined with curly
+braces ``{}`` (use ``set()`` to initialize an empty set). Sets provide fast
+membership testing and standard mathematical set operations:
+
+.. code-block:: python
+
+   s = {1, 2, 3}
+
+   # Adding and removing elements
+   s.add(4)                 # Add element -> {1, 2, 3, 4}
+   s.remove(2)              # Remove element -> {1, 3, 4} (raises KeyError if absent)
+   s.discard(99)            # Safe removal without raising KeyError
+
+   # Mathematical set operations
+   print(s.union({5, 6}))          # {1, 3, 4, 5, 6} (or s | {5, 6})
+   print(s.intersection({2, 3}))   # {3} (or s & {2, 3})
+   print(s.difference({3, 4}))     # {1} (or s - {3, 4})
+   print(s.symmetric_difference({4, 5}))  # {1, 3, 5} (or s ^ {4, 5})
+
+Dictionaries
+~~~~~~~~~~~~
+
+A dictionary stores data in key-value pairs where each key must be unique and
+hashable. Dictionaries are mutable, insertion-ordered, and support fast
+key lookup:
+
+.. code-block:: python
+
+   # Creating a dictionary using curly braces {} or dict()
+   info = {
+       "name": "Shahed",
+       "city": "Dhaka",
+   }
+   # or keyword arguments
+   info = dict(name="Shahed", city="Dhaka")
+
+   # Accessing and modifying values
+   d = {"a": 1, "b": 2}
+   print(d["a"])           # 1 (access value; raises KeyError if key is missing)
+   print(d.get("c", 0))    # 0 (safe lookup with default value)
+
+   # Dictionary introspection methods
+   print(d.keys())         # dict_keys(['a', 'b'])
+   print(d.values())       # dict_values([1, 2])
+   print(d.items())        # dict_items([('a', 1), ('b', 2)])
+
+   # Iterating over key-value pairs
+   for key, val in d.items():
+       print(f"{key} -> {val}")
+
+Comprehensions
+~~~~~~~~~~~~~~
+
+Comprehensions provide a concise, declarative syntax for constructing lists,
+sets, and dictionaries from an iterable:
+
+.. code-block:: python
+
+   # List comprehension
+   squares = [i * i for i in range(5)]
+   print(squares)  # [0, 1, 4, 9, 16]
+
+   nums = [5, 7, 9, 10]
+   doubles = [x ** 2 for x in nums]
+   evens = [x for x in nums if x % 2 == 0]
+   print(doubles)  # [25, 49, 81, 100]
+   print(evens)    # [10]
+
+   # Set comprehension (automatically deduplicates)
+   unique_set = {i for i in range(5)}
+   print(unique_set)  # {0, 1, 2, 3, 4}
+
+   # Dictionary comprehension
+   dict_squares = {k: k * k for k in range(5)}
+   print(dict_squares)  # {0: 0, 1: 1, 2: 4, 3: 9, 4: 16}
+
+File Handling
+~~~~~~~~~~~~~
+
+Always manage file handles using context managers (the ``with`` statement) to
+ensure the file stream is deterministically closed even when exceptions occur:
+
+.. code-block:: python
+
+   # Writing to a file
+   with open("file.txt", "w", encoding="utf-8") as f:
+       f.write("Hello")         # Write string content
+
+   # Reading from a file
+   with open("file.txt", "r", encoding="utf-8") as f:
+       data = f.read()          # Read full file contents
+       print(data)              # "Hello"
+
+   # Reading line-by-line
+   with open("file.txt", "r", encoding="utf-8") as f:
+       for line in f:
+           print(line.strip())
+
+Modules and Importing
+~~~~~~~~~~~~~~~~~~~~~
+
+Organize and share reusable code by importing standard-library packages or
+external libraries. See :ref:`python-modules-and-packages` for complete package
+architecture guidelines:
+
+.. code-block:: python
+
+   # Import entire module
+   import math
+   print(math.sqrt(16))     # 4.0
+
+   # Import specific member
+   from math import pi
+   print(pi)                # 3.141592653589793
+
+   # Import with alias
+   import json as json_lib
+
+Exception Handling
+~~~~~~~~~~~~~~~~~~
+
+Handle runtime errors gracefully using ``try``, ``except``, ``else``, and
+``finally`` blocks:
+
+.. code-block:: python
+
+   try:
+       x = 10 / 0
+   except ZeroDivisionError as err:
+       print("Cannot divide by zero:", err)  # Handle error
+   else:
+       print("Operation succeeded:", x)      # Executes if no error was raised
+   finally:
+       print("Done")                         # Always runs (cleanup logic)
+
+Classes and Objects
+~~~~~~~~~~~~~~~~~~~
+
+Classes bundle instance attributes (state) and methods (behavior) into a
+reusable blueprint:
+
+.. code-block:: python
+
+   class Person:
+       def __init__(self, name: str) -> None:
+           self.name = name            # Constructor initializer
+
+       def greet(self) -> str:
+           return "Hello " + self.name # Instance method
+
+   # Instantiate class
+   p = Person("Akash")
+   print(p.greet())                    # Call method -> "Hello Akash"
+
 Accessing Collection Elements
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Lists and tuples are ordered sequences, so they support zero-based indexes,
 negative indexes from the end, and slices. Lists can be changed in place;
@@ -1369,7 +1717,7 @@ key and its value are needed:
 .. _python-mutability:
 
 Mutable and Immutable Objects
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Mutable objects can change in place. Dictionaries, sets, and most class
 instances are mutable. Immutable objects cannot change after creation;
@@ -1391,7 +1739,7 @@ such as lists and sets.
 .. _python-common-beginner-mistakes:
 
 Common Beginner Mistakes
-^^^^^^^^^^^^^^^^^^^^^^^^
+~~~~~~~~~~~~~~~~~~~~~~~~
 
 These errors are easy to make while learning Python:
 
@@ -1424,7 +1772,7 @@ These errors are easy to make while learning Python:
       print(add_item("b"))  # ["b"]
 
 Counting with ``collections.Counter``
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ``collections.Counter`` is a dictionary subclass for counting hashable
 elements. It accepts an iterable such as a list, tuple, or string, or an
@@ -1480,7 +1828,7 @@ library reference for Counter
 .. _python-assignment-equality-identity:
 
 Assignment, Equality, and Identity
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ``=`` binds a name to an object. ``==`` compares values, while ``is`` compares
 object identity.
@@ -1512,7 +1860,7 @@ to work; interpreter caching is an implementation detail.
 .. _python-sequence-slicing:
 
 Slicing
-^^^^^^^
+~~~~~~~
 
 The form ``sequence[start:stop:step]`` includes ``start`` and excludes
 ``stop``. Omitted bounds use the beginning or end of the sequence.
@@ -1527,7 +1875,7 @@ The form ``sequence[start:stop:step]`` includes ``start`` and excludes
    assert values[::-1] == [4, 3, 2, 1, 0]
 
 Ranges
-^^^^^^
+~~~~~~
 
 ``range()`` represents an immutable sequence of integers without building a
 list of all of them. ``range(stop)`` starts at zero. The three-argument form
@@ -1550,7 +1898,7 @@ list value:
        print(number)
 
 Membership and Logic
-^^^^^^^^^^^^^^^^^^^^
+~~~~~~~~~~~~~~~~~~~~
 
 ``in`` and ``not in`` test whether an item is present in a collection. For a
 dictionary, membership tests its keys. ``==`` checks value equality, while
@@ -1573,7 +1921,7 @@ literal ``True`` or ``False``.
    print(not (4 in numbers))           # True
 
 Iterables, Iterators, and Generators
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 An iterable can create an iterator. An iterator returns one value at a time
 through ``__next__()`` and raises ``StopIteration`` when exhausted. A generator
@@ -1595,7 +1943,7 @@ Generators evaluate lazily, which is useful for streams and large inputs, but
 they are normally consumed only once.
 
 Small Functions and Lambdas
-^^^^^^^^^^^^^^^^^^^^^^^^^^^
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 A ``lambda`` expression creates a small anonymous function using the form
 ``lambda parameters: expression``. It can accept zero or more arguments, but
@@ -1632,7 +1980,7 @@ and filters, comprehensions are often easier to read:
 list in place. Both accept a ``key`` function, often a short lambda.
 
 Object-Oriented Terms
-^^^^^^^^^^^^^^^^^^^^^
+~~~~~~~~~~~~~~~~~~~~~
 
 - **Encapsulation** keeps related state and behavior behind a clear interface.
   A leading underscore marks a non-public name by convention; it is not a
@@ -1647,7 +1995,7 @@ Object-Oriented Terms
   interpreter by default.
 
 Packages, Style, and Memory
-^^^^^^^^^^^^^^^^^^^^^^^^^^^
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - ``python -m pip install PACKAGE_NAME`` installs a package into the active
   interpreter environment. Prefer a virtual environment and record project
