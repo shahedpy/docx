@@ -17,12 +17,16 @@
           --red: #FCA5A5; --red-soft: #451A1A; --amber: #FCD34D; --amber-soft: #3B2A13;
         }
       }
+      :root[data-theme="dark"],
+      svg[data-theme="dark"],
       [data-theme="dark"] svg {
         --bg: #0B1120; --surface: #172033; --surface-alt: #1E293B; --title: #F8FAFC;
         --text: #E2E8F0; --muted: #B6C5D6; --border: #475569; --blue: #93C5FD;
         --blue-soft: #15264A; --green: #6EE7B7; --green-soft: #15392F;
         --red: #FCA5A5; --red-soft: #451A1A; --amber: #FCD34D; --amber-soft: #3B2A13;
       }
+      :root[data-theme="light"],
+      svg[data-theme="light"],
       [data-theme="light"] svg {
         --bg: #F8FAFC; --surface: #FFFFFF; --surface-alt: #F1F5F9; --title: #0F172A;
         --text: #334155; --muted: #526176; --border: #CBD5E1; --blue: #2563EB;
@@ -53,42 +57,55 @@
   <text x="42" y="52" class="title">Why does the cart disappear?</text>
   <text x="42" y="80" class="subtitle">Round-robin routing sends each request to the next instance, but process memory stays local.</text>
 
+  <!-- Top row: Routing & Instance State -->
+  <!-- Client (x=42, width=170, ends at 212) -->
   <rect x="42" y="126" width="170" height="150" rx="12" fill="var(--surface, #FFFFFF)" stroke="var(--border, #CBD5E1)" stroke-width="1.4"/>
-  <text x="62" y="158" class="heading">Client</text>
-  <rect x="62" y="174" width="130" height="34" rx="6" fill="var(--blue-soft, #EFF6FF)" stroke="var(--border, #CBD5E1)"/>
+  <text x="60" y="158" class="heading">Client</text>
+  <rect x="58" y="174" width="138" height="34" rx="6" fill="var(--blue-soft, #EFF6FF)" stroke="var(--border, #CBD5E1)"/>
   <text x="127" y="196" text-anchor="middle" class="body">session cookie</text>
-  <text x="62" y="239" class="body">GET /cart</text>
-  <text x="62" y="258" class="small">same browser each turn</text>
+  <text x="60" y="239" class="body">GET /cart</text>
+  <text x="60" y="258" class="small">same browser each turn</text>
 
-  <rect x="310" y="126" width="205" height="150" rx="12" fill="var(--surface, #FFFFFF)" stroke="var(--blue, #2563EB)" stroke-width="1.6"/>
-  <text x="330" y="158" class="heading">Load balancer</text>
-  <text x="330" y="190" class="body">Round robin</text>
-  <text x="330" y="215" class="body">No session affinity</text>
-  <text x="330" y="248" class="small">chooses the next instance</text>
+  <!-- Connector: Client -> Load Balancer (212 to 272) -->
+  <path d="M212 201H272" class="arrow"/>
+  <circle r="4" class="packet"><animateMotion path="M 216 201 H 268" dur="1.6s" repeatCount="indefinite"/></circle>
 
-  <path d="M212 201H310" class="arrow"/>
-  <path d="M515 201H650" class="arrow"/>
-  <circle r="4" class="packet"><animateMotion path="M 217 201 H 296" dur="1.6s" repeatCount="indefinite"/></circle>
-  <circle r="4" class="packet"><animateMotion path="M 520 201 H 636" dur="2.0s" begin="0.5s" repeatCount="indefinite"/></circle>
-  <text x="575" y="183" text-anchor="middle" class="small">request</text>
+  <!-- Load Balancer (x=272, width=180, ends at 452) -->
+  <rect x="272" y="126" width="180" height="150" rx="12" fill="var(--surface, #FFFFFF)" stroke="var(--blue, #2563EB)" stroke-width="1.6"/>
+  <text x="292" y="158" class="heading">Load balancer</text>
+  <text x="292" y="190" class="body">Round robin</text>
+  <text x="292" y="215" class="body">No session affinity</text>
+  <text x="292" y="248" class="small">chooses next instance</text>
 
-  <rect x="650" y="112" width="508" height="180" rx="12" fill="var(--surface, #FFFFFF)" stroke="var(--border, #CBD5E1)" stroke-width="1.4"/>
-  <text x="670" y="140" class="heading">Backend instances · separate process memory</text>
+  <!-- Connector: Load Balancer -> Backend instances (452 to 528) -->
+  <path d="M452 201H528" class="arrow"/>
+  <circle r="4" class="packet" opacity="0">
+    <animateMotion path="M 456 201 H 514" dur="2.0s" begin="0.5s" repeatCount="indefinite"/>
+    <set attributeName="opacity" to="1" begin="0.5s"/>
+  </circle>
+  <text x="490" y="183" text-anchor="middle" class="small">request</text>
 
-  <rect x="670" y="158" width="148" height="112" rx="8" fill="var(--green-soft, #ECFDF5)" stroke="var(--green, #047857)" stroke-width="1.4"/>
-  <text x="686" y="184" class="heading">Server 1</text>
-  <text x="686" y="215" class="body good">RAM: 1 bike</text>
-  <text x="686" y="244" class="small">has the session</text>
+  <!-- Backend instances container (x=528, width=630, ends at 1158) -->
+  <rect x="528" y="112" width="630" height="180" rx="12" fill="var(--surface, #FFFFFF)" stroke="var(--border, #CBD5E1)" stroke-width="1.4"/>
+  <text x="548" y="140" class="heading">Backend instances · separate process memory</text>
 
-  <rect x="830" y="158" width="148" height="112" rx="8" fill="var(--red-soft, #FEF2F2)" stroke="var(--red, #B91C1C)" stroke-width="1.4"/>
-  <text x="846" y="184" class="heading">Server 2</text>
-  <text x="846" y="215" class="body bad">RAM: empty</text>
-  <text x="846" y="244" class="small">no shared session</text>
+  <!-- Server 1 (x=548, width=186, ends at 734) -->
+  <rect x="548" y="158" width="186" height="112" rx="8" fill="var(--green-soft, #ECFDF5)" stroke="var(--green, #047857)" stroke-width="1.4"/>
+  <text x="566" y="184" class="heading">Server 1</text>
+  <text x="566" y="215" class="body good">RAM: 1 bike</text>
+  <text x="566" y="244" class="small">has the session</text>
 
-  <rect x="990" y="158" width="148" height="112" rx="8" fill="var(--red-soft, #FEF2F2)" stroke="var(--red, #B91C1C)" stroke-width="1.4"/>
-  <text x="1006" y="184" class="heading">Server 3</text>
-  <text x="1006" y="215" class="body bad">RAM: empty</text>
-  <text x="1006" y="244" class="small">no shared session</text>
+  <!-- Server 2 (x=750, width=186, ends at 936) -->
+  <rect x="750" y="158" width="186" height="112" rx="8" fill="var(--red-soft, #FEF2F2)" stroke="var(--red, #B91C1C)" stroke-width="1.4"/>
+  <text x="768" y="184" class="heading">Server 2</text>
+  <text x="768" y="215" class="body bad">RAM: empty</text>
+  <text x="768" y="244" class="small">no shared session</text>
+
+  <!-- Server 3 (x=952, width=186, ends at 1138) -->
+  <rect x="952" y="158" width="186" height="112" rx="8" fill="var(--red-soft, #FEF2F2)" stroke="var(--red, #B91C1C)" stroke-width="1.4"/>
+  <text x="970" y="184" class="heading">Server 3</text>
+  <text x="970" y="215" class="body bad">RAM: empty</text>
+  <text x="970" y="244" class="small">no shared session</text>
 
   <text x="42" y="323" class="heading">What the user sees as requests rotate</text>
   <g id="request-turn-1">

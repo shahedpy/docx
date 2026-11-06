@@ -5,14 +5,16 @@
     <style>
       :root { --bg:#F8FAFC; --surface:#FFFFFF; --surface-alt:#F1F5F9; --title:#0F172A; --text:#334155; --muted:#526176; --border:#CBD5E1; --blue:#2563EB; --blue-soft:#EFF6FF; --green:#047857; --green-soft:#ECFDF5; --red:#B91C1C; --red-soft:#FEF2F2; }
       @media (prefers-color-scheme: dark) { :root { --bg:#0B1120; --surface:#172033; --surface-alt:#1E293B; --title:#F8FAFC; --text:#E2E8F0; --muted:#B6C5D6; --border:#475569; --blue:#93C5FD; --blue-soft:#15264A; --green:#6EE7B7; --green-soft:#15392F; --red:#FCA5A5; --red-soft:#451A1A; } }
-      [data-theme="dark"] svg { --bg:#0B1120; --surface:#172033; --surface-alt:#1E293B; --title:#F8FAFC; --text:#E2E8F0; --muted:#B6C5D6; --border:#475569; --blue:#93C5FD; --blue-soft:#15264A; --green:#6EE7B7; --green-soft:#15392F; --red:#FCA5A5; --red-soft:#451A1A; }
-      [data-theme="light"] svg { --bg:#F8FAFC; --surface:#FFFFFF; --surface-alt:#F1F5F9; --title:#0F172A; --text:#334155; --muted:#526176; --border:#CBD5E1; --blue:#2563EB; --blue-soft:#EFF6FF; --green:#047857; --green-soft:#ECFDF5; --red:#B91C1C; --red-soft:#FEF2F2; }
+      :root[data-theme="dark"], svg[data-theme="dark"], [data-theme="dark"] svg { --bg:#0B1120; --surface:#172033; --surface-alt:#1E293B; --title:#F8FAFC; --text:#E2E8F0; --muted:#B6C5D6; --border:#475569; --blue:#93C5FD; --blue-soft:#15264A; --green:#6EE7B7; --green-soft:#15392F; --red:#FCA5A5; --red-soft:#451A1A; }
+      :root[data-theme="light"], svg[data-theme="light"], [data-theme="light"] svg { --bg:#F8FAFC; --surface:#FFFFFF; --surface-alt:#F1F5F9; --title:#0F172A; --text:#334155; --muted:#526176; --border:#CBD5E1; --blue:#2563EB; --blue-soft:#EFF6FF; --green:#047857; --green-soft:#ECFDF5; --red:#B91C1C; --red-soft:#FEF2F2; }
       text { font-family:Inter,Arial,sans-serif; }
       .title { font-size:30px; font-weight:750; fill:var(--title,#0F172A); }
       .subtitle { font-size:19px; fill:var(--muted,#526176); }
       .heading { font-size:25px; font-weight:700; fill:var(--title,#0F172A); }
+      .subheading { font-size:20px; font-weight:700; fill:var(--title,#0F172A); }
       .body { font-size:21px; fill:var(--text,#334155); }
       .small { font-size:19px; fill:var(--muted,#526176); }
+      .server-small { font-size:15px; fill:var(--muted,#526176); }
       .good { fill:var(--green,#047857); }
       .bad { fill:var(--red,#B91C1C); }
       .arrow { fill:none; stroke:var(--blue,#2563EB); stroke-width:3; marker-end:url(#arrow); }
@@ -37,22 +39,25 @@
   <text x="360" y="312" text-anchor="middle" class="heading">Load balancer · round robin</text>
   <text x="360" y="348" text-anchor="middle" class="body">No session affinity · chooses the next instance</text>
   <path d="M360 387V432" class="arrow"/>
-  <circle r="4.5" class="packet"><animateMotion path="M360 391V425" dur="1.8s" begin="0.5s" repeatCount="indefinite"/></circle>
+  <circle r="4.5" class="packet" opacity="0">
+    <animateMotion path="M360 391V425" dur="1.8s" begin="0.5s" repeatCount="indefinite"/>
+    <set attributeName="opacity" to="1" begin="0.5s"/>
+  </circle>
 
   <rect x="32" y="432" width="656" height="228" rx="12" fill="var(--surface,#FFFFFF)" stroke="var(--border,#CBD5E1)" stroke-width="1.5"/>
-  <text x="56" y="468" class="heading">Backend instances · separate process memory</text>
+  <text x="56" y="468" class="subheading">Backend instances · separate process memory</text>
   <rect x="56" y="492" width="184" height="144" rx="10" fill="var(--green-soft,#ECFDF5)" stroke="var(--green,#047857)" stroke-width="1.5"/>
   <text x="148" y="526" text-anchor="middle" class="body" font-weight="700">Server 1</text>
   <text x="148" y="560" text-anchor="middle" class="body good" font-weight="700">RAM: 1 bike</text>
-  <text x="148" y="596" text-anchor="middle" class="small">has the session</text>
+  <text x="148" y="596" text-anchor="middle" class="server-small">has the session</text>
   <rect x="268" y="492" width="184" height="144" rx="10" fill="var(--red-soft,#FEF2F2)" stroke="var(--red,#B91C1C)"/>
   <text x="360" y="526" text-anchor="middle" class="body" font-weight="700">Server 2</text>
   <text x="360" y="560" text-anchor="middle" class="body bad" font-weight="700">RAM: empty</text>
-  <text x="360" y="596" text-anchor="middle" class="small">no shared session</text>
+  <text x="360" y="596" text-anchor="middle" class="server-small">no shared session</text>
   <rect x="480" y="492" width="184" height="144" rx="10" fill="var(--red-soft,#FEF2F2)" stroke="var(--red,#B91C1C)"/>
   <text x="572" y="526" text-anchor="middle" class="body" font-weight="700">Server 3</text>
   <text x="572" y="560" text-anchor="middle" class="body bad" font-weight="700">RAM: empty</text>
-  <text x="572" y="596" text-anchor="middle" class="small">no shared session</text>
+  <text x="572" y="596" text-anchor="middle" class="server-small">no shared session</text>
 
   <text x="32" y="714" class="heading">What the user sees as requests rotate</text>
   <rect x="32" y="742" width="656" height="82" rx="11" fill="var(--surface,#FFFFFF)" stroke="var(--green,#047857)" stroke-width="1.5"/>
@@ -62,11 +67,19 @@
   <rect x="32" y="862" width="656" height="82" rx="11" fill="var(--surface,#FFFFFF)" stroke="var(--red,#B91C1C)"/>
   <text x="56" y="894" class="small" font-weight="700">2 · Refresh → S2</text>
   <text x="56" y="928" class="body bad" font-weight="700">Empty cart</text>
-  <path d="M360 944V982" class="arrow"/><circle r="4" class="packet"><animateMotion path="M360 947V976" dur="1.4s" begin="0.45s" repeatCount="indefinite"/></circle>
+  <path d="M360 944V982" class="arrow"/>
+  <circle r="4" class="packet" opacity="0">
+    <animateMotion path="M360 947V976" dur="1.4s" begin="0.45s" repeatCount="indefinite"/>
+    <set attributeName="opacity" to="1" begin="0.45s"/>
+  </circle>
   <rect x="32" y="982" width="656" height="82" rx="11" fill="var(--surface,#FFFFFF)" stroke="var(--red,#B91C1C)"/>
   <text x="56" y="1014" class="small" font-weight="700">3 · Refresh → S3</text>
   <text x="56" y="1048" class="body bad" font-weight="700">Empty cart</text>
-  <path d="M360 1064V1102" class="arrow"/><circle r="4" class="packet"><animateMotion path="M360 1067V1096" dur="1.4s" begin="0.9s" repeatCount="indefinite"/></circle>
+  <path d="M360 1064V1102" class="arrow"/>
+  <circle r="4" class="packet" opacity="0">
+    <animateMotion path="M360 1067V1096" dur="1.4s" begin="0.9s" repeatCount="indefinite"/>
+    <set attributeName="opacity" to="1" begin="0.9s"/>
+  </circle>
   <rect x="32" y="1102" width="656" height="82" rx="11" fill="var(--surface,#FFFFFF)" stroke="var(--green,#047857)" stroke-width="1.5"/>
   <text x="56" y="1134" class="small" font-weight="700">4 · Refresh → S1</text>
   <text x="56" y="1168" class="body good" font-weight="700">Cart returns</text>

@@ -1,157 +1,443 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
-  <title id="title">CDN cache decision flow</title>
-  <desc id="desc">A browser requests content from a CDN edge. If a usable fresh entry is present, the edge returns it directly. On a miss, the edge fetches from the origin and may store the response when policy permits. Both cases return content to the client; not every response is cacheable.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 735" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">CDN Cache Decision Flow: Hit vs. Miss</title>
+  <desc id="desc">Architectural sequence of CDN edge caching: client issues an HTTP request, the edge node evaluates cache key and freshness, returning cached assets on a HIT, or proxying to the origin and buffering responses on a MISS.</desc>
   <defs>
     <style>
       :root {
         --diagram-bg: #F8FAFC;
-        --diagram-bg-start: #FFFFFF;
-        --diagram-bg-end: #EEF2FF;
         --diagram-surface: #FFFFFF;
-        --diagram-surface-strong: #EEF2FF;
+        --diagram-surface-strong: #EFF6FF;
+        --diagram-surface-subtle: #F1F5F9;
         --diagram-title: #0F172A;
-        --diagram-text: #172033;
+        --diagram-text: #1E293B;
         --diagram-text-muted: #526176;
-        --diagram-border: #E2E8F0;
-        --diagram-accent: #4F46E5;
-        --diagram-accent-surface: #EEF2FF;
-        --diagram-code-bg: #101C2A;
-        --diagram-code-border: #25364A;
-        --diagram-code-header: #1E293B;
-        --diagram-code-header-text: #CBD5E1;
-        --diagram-code-text: #D9FBEF;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
         --diagram-shadow-color: #0F172A;
-        --diagram-shadow-opacity: .04;
-        --diagram-arrow-muted: #64748B;
+        --diagram-shadow-opacity: .06;
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --diagram-bg: #0F172A;
-          --diagram-bg-start: #152232;
-          --diagram-bg-end: #1c2142;
+          --diagram-bg: #0B1120;
           --diagram-surface: #1E293B;
-          --diagram-surface-strong: #272e59;
-          --diagram-title: #F0F6FC;
+          --diagram-surface-strong: #172B4D;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
           --diagram-text: #E2E8F0;
           --diagram-text-muted: #94A3B8;
-          --diagram-border: #334458;
-          --diagram-accent: #818CF8;
-          --diagram-accent-surface: #272e59;
-          --diagram-code-bg: #0B131E;
-          --diagram-code-border: #2D3F56;
-          --diagram-code-header: #152232;
-          --diagram-code-header-text: #94A3B8;
-          --diagram-code-text: #A7F3D0;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #60A5FA;
+          --diagram-accent-surface: #1E3A8A;
+          --diagram-accent-border: #2563EB;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #059669;
+          --diagram-danger: #F87171;
+          --diagram-danger-surface: #450A0A;
+          --diagram-danger-border: #DC2626;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #B45309;
           --diagram-shadow-color: #000000;
-          --diagram-shadow-opacity: .25;
-          --diagram-arrow-muted: #94A3B8;
+          --diagram-shadow-opacity: .35;
         }
       }
       :root[data-theme="dark"] svg,
       [data-theme="dark"] svg {
-        --diagram-bg: #0F172A;
-        --diagram-bg-start: #152232;
-        --diagram-bg-end: #1c2142;
+        --diagram-bg: #0B1120;
         --diagram-surface: #1E293B;
-        --diagram-surface-strong: #272e59;
-        --diagram-title: #F0F6FC;
+        --diagram-surface-strong: #172B4D;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
         --diagram-text: #E2E8F0;
         --diagram-text-muted: #94A3B8;
-        --diagram-border: #334458;
-        --diagram-accent: #818CF8;
-        --diagram-accent-surface: #272e59;
-        --diagram-code-bg: #0B131E;
-        --diagram-code-border: #2D3F56;
-        --diagram-code-header: #152232;
-        --diagram-code-header-text: #94A3B8;
-        --diagram-code-text: #A7F3D0;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #60A5FA;
+        --diagram-accent-surface: #1E3A8A;
+        --diagram-accent-border: #2563EB;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #059669;
+        --diagram-danger: #F87171;
+        --diagram-danger-surface: #450A0A;
+        --diagram-danger-border: #DC2626;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #B45309;
         --diagram-shadow-color: #000000;
-        --diagram-shadow-opacity: .25;
-        --diagram-arrow-muted: #94A3B8;
+        --diagram-shadow-opacity: .35;
       }
       :root[data-theme="light"] svg,
       [data-theme="light"] svg {
         --diagram-bg: #F8FAFC;
-        --diagram-bg-start: #FFFFFF;
-        --diagram-bg-end: #EEF2FF;
         --diagram-surface: #FFFFFF;
-        --diagram-surface-strong: #EEF2FF;
+        --diagram-surface-strong: #EFF6FF;
+        --diagram-surface-subtle: #F1F5F9;
         --diagram-title: #0F172A;
-        --diagram-text: #172033;
+        --diagram-text: #1E293B;
         --diagram-text-muted: #526176;
-        --diagram-border: #E2E8F0;
-        --diagram-accent: #4F46E5;
-        --diagram-accent-surface: #EEF2FF;
-        --diagram-code-bg: #101C2A;
-        --diagram-code-border: #25364A;
-        --diagram-code-header: #1E293B;
-        --diagram-code-header-text: #CBD5E1;
-        --diagram-code-text: #D9FBEF;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
         --diagram-shadow-color: #0F172A;
-        --diagram-shadow-opacity: .04;
-        --diagram-arrow-muted: #64748B;
+        --diagram-shadow-opacity: .06;
       }
-      .flow-packet {
-        pointer-events: none;
+
+      .flow-stream {
+        stroke-dasharray: 6 6;
+        animation: flowDash 2.4s linear infinite;
       }
+      .flow-stream-fast {
+        stroke-dasharray: 5 5;
+        animation: flowDash 1.4s linear infinite;
+      }
+      @keyframes flowDash {
+        to { stroke-dashoffset: -24; }
+      }
+      @keyframes pulseBeacon {
+        0%, 100% { opacity: 0.95; }
+        50% { opacity: 0.45; }
+      }
+      .pulse-beacon {
+        animation: pulseBeacon 2.0s ease-in-out infinite;
+      }
+
       @media (prefers-reduced-motion: reduce) {
-        .flow-packet,
-        animateMotion {
-          display: none !important;
-        }
-        animate, animateMotion {
-          dur: 0s !important;
-          repeatCount: 0 !important;
+        .flow-stream, .flow-stream-fast, .pulse-beacon {
+          animation: none !important;
         }
       }
     </style>
-    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/></filter>
-    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #4F46E5)"/></marker>
-    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-arrow-muted, #64748B)"/></marker>
+    <filter id="shadow" x="-5%" y="-8%" width="110%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #000000)" flood-opacity="var(--diagram-shadow-opacity, .35)" />
+    </filter>
+    <marker id="arrow-accent" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #60A5FA)" />
+    </marker>
+    <marker id="arrow-success" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-success, #34D399)" />
+    </marker>
+    <marker id="arrow-warning" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-warning, #FBBF24)" />
+    </marker>
   </defs>
-  <rect width="1200" height="720" rx="24" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
-  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent, #4F46E5)" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">NETWORKING / CDN CACHE DECISION FLOW</tspan></text>
-  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">CDN cache decision flow</tspan></text>
-  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">A fresh reusable cache entry avoids the origin round trip.</tspan></text>
-  <rect x="60" y="250" width="245" height="285" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
-  <path d="M 76 251 H 289 A 15 15 0 0 1 304 266 V 289 H 61 V 266 A 15 15 0 0 1 76 251 Z" fill="var(--diagram-surface-strong, #EEF2FF)" stroke="none" stroke-width="1.5"/>
-  <circle cx="78" cy="269" r="4" fill="var(--diagram-accent, #4F46E5)" stroke="none" stroke-width="2"/>
-  <circle cx="93" cy="269" r="4" fill="var(--diagram-accent, #4F46E5)" stroke="none" stroke-width="2"/>
-  <circle cx="108" cy="269" r="4" fill="var(--diagram-accent, #4F46E5)" stroke="none" stroke-width="2"/>
-  <text x="132" y="276" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="155" data-safe-height="28"><tspan x="132" dy="0">Client</tspan></text>
-  <text x="82" y="329" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="201" data-safe-height="218"><tspan x="82" dy="0">Request content</tspan><tspan x="82" dy="27"></tspan><tspan x="82" dy="27">Receive response</tspan></text>
-  <rect x="425" y="205" width="315" height="330" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
-  <rect x="447" y="225" width="271" height="24" rx="5" fill="var(--diagram-surface-strong, #EEF2FF)" stroke="var(--diagram-accent, #4F46E5)" stroke-width="1.5"/>
-  <circle cx="702" cy="237" r="3" fill="var(--diagram-accent, #4F46E5)" stroke="none" stroke-width="2"/>
-  <path d="M457 237h217" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="2" stroke-linejoin="round"/>
-  <rect x="447" y="255" width="271" height="24" rx="5" fill="var(--diagram-surface-strong, #EEF2FF)" stroke="var(--diagram-accent, #4F46E5)" stroke-width="1.5"/>
-  <circle cx="702" cy="267" r="3" fill="var(--diagram-accent, #4F46E5)" stroke="none" stroke-width="2"/>
-  <path d="M457 267h217" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="2" stroke-linejoin="round"/>
-  <text x="447" y="304" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="271" data-safe-height="30"><tspan x="447" dy="0">CDN edge</tspan></text>
-  <text x="447" y="342" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="271" data-safe-height="203"><tspan x="447" dy="0">Check cache key + freshness</tspan><tspan x="447" dy="26"></tspan><tspan x="447" dy="26">HIT: return cached data</tspan><tspan x="447" dy="26">MISS: fetch origin</tspan></text>
-  <rect x="885" y="250" width="255" height="285" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
-  <rect x="907" y="270" width="211" height="24" rx="5" fill="var(--diagram-surface-strong, #EEF2FF)" stroke="var(--diagram-accent, #4F46E5)" stroke-width="1.5"/>
-  <circle cx="1102" cy="282" r="3" fill="var(--diagram-accent, #4F46E5)" stroke="none" stroke-width="2"/>
-  <path d="M917 282h157" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="2" stroke-linejoin="round"/>
-  <rect x="907" y="300" width="211" height="24" rx="5" fill="var(--diagram-surface-strong, #EEF2FF)" stroke="var(--diagram-accent, #4F46E5)" stroke-width="1.5"/>
-  <circle cx="1102" cy="312" r="3" fill="var(--diagram-accent, #4F46E5)" stroke="none" stroke-width="2"/>
-  <path d="M917 312h157" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="2" stroke-linejoin="round"/>
-  <text x="907" y="349" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="211" data-safe-height="30"><tspan x="907" dy="0">Origin</tspan></text>
-  <text x="907" y="387" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="211" data-safe-height="158"><tspan x="907" dy="0">Generate or serve</tspan><tspan x="907" dy="26">fresh content</tspan></text>
-  <!-- Client request reaches CDN edge -->
-  <path d="M305 330H425" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #4F46E5)" opacity="0.9" aria-hidden="true" focusable="false"><animateMotion dur="2.8s" begin="0.00s" calcMode="linear" repeatCount="indefinite" path="M305 330H425" /></circle>
-  <text x="365" y="305" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-accent, #4F46E5)" text-anchor="middle" data-safe-width="105" data-safe-height="23"><tspan x="365" dy="0">Request</tspan></text>
-  <!-- CDN returns either cached or fetched content -->
-  <path d="M425 470H305" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <text x="365" y="445" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-accent, #4F46E5)" text-anchor="middle" data-safe-width="125" data-safe-height="23"><tspan x="365" dy="0">Response</tspan></text>
-  <!-- Cache miss causes an origin fetch -->
-  <path d="M740 330H885" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #4F46E5)" opacity="0.9" aria-hidden="true" focusable="false"><animateMotion dur="2.8s" begin="0.55s" calcMode="linear" repeatCount="indefinite" path="M740 330H885" /></circle>
-  <text x="812" y="305" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-accent, #4F46E5)" text-anchor="middle" data-safe-width="100" data-safe-height="23"><tspan x="812" dy="0">MISS</tspan></text>
-  <!-- Origin response returns to edge and may be cached -->
-  <path d="M885 470H740" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <text x="812" y="445" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-accent, #4F46E5)" text-anchor="middle" data-safe-width="145" data-safe-height="23"><tspan x="812" dy="0">Policy + TTL</tspan></text>
-  <path d="M60 630H1140" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1" stroke-linejoin="round"/>
-  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Cacheability, cache key, TTL, and revalidation rules determine whether an edge may reuse a response.</tspan></text>
+
+  <!-- Canvas Background -->
+  <rect width="1200" height="735" rx="18" fill="var(--diagram-bg, #0B1120)" stroke="var(--diagram-border, #334155)" stroke-width="1" />
+
+  <!-- Eyebrow Pill -->
+  <g transform="translate(50, 16)">
+    <rect width="190" height="22" rx="11" fill="var(--diagram-accent-surface, #1E3A8A)" stroke="var(--diagram-accent-border, #2563EB)" stroke-width="1" />
+    <text x="95" y="15" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-accent, #60A5FA)" text-anchor="middle" letter-spacing="0.5">NETWORKING / CDN CACHING</text>
+  </g>
+
+  <!-- Title & Subtitle -->
+  <text x="50" y="74" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="800" fill="var(--diagram-title, #F8FAFC)">CDN Cache Decision Flow: Hit vs. Miss</text>
+  <text x="50" y="98" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="400" fill="var(--diagram-text-muted, #94A3B8)">Edge servers evaluate cache freshness, serving cached assets locally or fetching from the origin on a miss.</text>
+
+  <!-- Flow Paths / Connecting Tracks (DOM order: behind node cards) -->
+  <g id="flow-connectors">
+    <!-- Stream 1: Client -> CDN Edge Request (y=255) -->
+    <path d="M 295 255 H 345" fill="none" stroke="var(--diagram-border, #334155)" stroke-width="2.5" />
+    <path d="M 295 255 H 345" fill="none" stroke="var(--diagram-accent, #60A5FA)" stroke-width="2.5" class="flow-stream" marker-end="url(#arrow-accent)" />
+
+    <!-- Stream 2: CDN Edge -> Client Cache HIT (y=345) -->
+    <path d="M 365 345 H 295" fill="none" stroke="var(--diagram-border, #334155)" stroke-width="2.5" />
+    <path d="M 365 345 H 295" fill="none" stroke="var(--diagram-success, #34D399)" stroke-width="2.5" class="flow-stream-fast" marker-end="url(#arrow-success)" />
+
+    <!-- Stream 3: CDN Edge -> Origin Request (Miss Path) (y=495) -->
+    <path d="M 835 495 H 895" fill="none" stroke="var(--diagram-border, #334155)" stroke-width="2.5" />
+    <path d="M 835 495 H 895" fill="none" stroke="var(--diagram-warning, #FBBF24)" stroke-width="2.5" class="flow-stream" marker-end="url(#arrow-warning)" />
+
+    <!-- Stream 4: Origin -> CDN Edge Response (y=545) -->
+    <path d="M 895 545 H 835" fill="none" stroke="var(--diagram-border, #334155)" stroke-width="2.5" />
+    <path d="M 895 545 H 835" fill="none" stroke="var(--diagram-accent, #60A5FA)" stroke-width="2.5" class="flow-stream" marker-end="url(#arrow-accent)" />
+  </g>
+
+  <!-- Main System Panel Container (x=50, y=118, width=1100, height=525) -->
+  <g id="main-container">
+    <!-- Base Card Surface -->
+    <rect x="50" y="118" width="1100" height="525" rx="14" fill="var(--diagram-surface, #1E293B)" filter="url(#shadow)" />
+
+    <!-- Arched Header Band -->
+    <path d="M 50 132 A 14 14 0 0 1 64 118 H 1136 A 14 14 0 0 1 1150 132 V 158 H 50 Z" fill="var(--diagram-surface-strong, #172B4D)" />
+    <line x1="50" y1="158" x2="1150" y2="158" stroke="var(--diagram-border-subtle, #243247)" stroke-width="1" />
+
+    <!-- Header Content -->
+    <rect x="66" y="128" width="22" height="22" rx="6" fill="var(--diagram-accent-surface, #1E3A8A)" stroke="var(--diagram-accent-border, #2563EB)" stroke-width="1" />
+    <path d="M 78 132 L 72 139.5 H 77 L 76 146 L 82 137.5 H 77.5 Z" fill="var(--diagram-accent, #60A5FA)" />
+
+    <text x="96" y="144" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title, #F8FAFC)">Edge Proxy Evaluation Architecture</text>
+    <text x="340" y="144" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted, #94A3B8)">Transparent distributed edge cache cluster between clients and backends</text>
+
+    <!-- Header Status Pill -->
+    <rect x="888" y="127" width="246" height="24" rx="12" fill="var(--diagram-surface, #1E293B)" stroke="var(--diagram-border, #334155)" stroke-width="1" />
+    <circle cx="902" cy="139" r="4" fill="var(--diagram-success, #34D399)" class="pulse-beacon" />
+    <text x="914" y="143.5" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="var(--diagram-text-muted, #94A3B8)">HTTP Caching Semantics · RFC 9111</text>
+  </g>
+
+  <!-- Left Node: Web Client / Browser (x=75, y=175, width=220, height=445) -->
+  <g id="node-client">
+    <rect x="75" y="175" width="220" height="445" rx="12" fill="var(--diagram-surface-subtle, #152238)" stroke="var(--diagram-border, #334155)" stroke-width="1.2" />
+
+    <!-- macOS Browser Window Titlebar -->
+    <path d="M 75 187 A 12 12 0 0 1 87 175 H 283 A 12 12 0 0 1 295 187 V 205 H 75 Z" fill="var(--diagram-surface, #1E293B)" />
+    <line x1="75" y1="205" x2="295" y2="205" stroke="var(--diagram-border, #334155)" stroke-width="1" />
+    <circle cx="91" cy="190" r="3.5" fill="#EF4444" />
+    <circle cx="102" cy="190" r="3.5" fill="#F59E0B" />
+    <circle cx="113" cy="190" r="3.5" fill="#10B981" />
+    <text x="190" y="194" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-text-muted, #94A3B8)" text-anchor="middle">Web Browser</text>
+
+    <!-- Browser URL Bar -->
+    <g transform="translate(87, 215)">
+      <rect width="196" height="26" rx="6" fill="var(--diagram-surface, #1E293B)" stroke="var(--diagram-border, #334155)" stroke-width="1" />
+      <text x="8" y="17" font-family="ui-monospace, monospace" font-size="9" fill="var(--diagram-accent, #60A5FA)">GET /assets/logo.png</text>
+    </g>
+
+    <!-- Client Request Box -->
+    <g transform="translate(87, 250)">
+      <rect width="196" height="66" rx="8" fill="var(--diagram-surface, #1E293B)" stroke="var(--diagram-border, #334155)" stroke-width="1" />
+      <text x="10" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent, #60A5FA)">1. Client Request</text>
+      <text x="10" y="34" font-family="ui-monospace, monospace" font-size="9" fill="var(--diagram-text-muted, #94A3B8)">Host: cdn.example.com</text>
+      <text x="10" y="47" font-family="ui-monospace, monospace" font-size="9" fill="var(--diagram-text-muted, #94A3B8)">Accept: image/webp,image/*</text>
+      <text x="10" y="60" font-family="ui-monospace, monospace" font-size="9" fill="var(--diagram-text-muted, #94A3B8)">If-None-Match: "3a5f9"</text>
+    </g>
+
+    <!-- Cache Hit Experience -->
+    <g transform="translate(87, 326)">
+      <rect width="196" height="88" rx="8" fill="var(--diagram-success-surface, #064E3B)" stroke="var(--diagram-success-border, #059669)" stroke-width="1" />
+      <text x="10" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="var(--diagram-success, #34D399)">Cache Hit Delivery</text>
+      <text x="10" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="var(--diagram-text, #E2E8F0)">• Instant local delivery</text>
+      <text x="10" y="49" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="var(--diagram-text, #E2E8F0)">• Edge round trip: &lt;15ms</text>
+      <text x="10" y="64" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="var(--diagram-text, #E2E8F0)">• Origin load: 0% impact</text>
+      <text x="10" y="79" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="var(--diagram-success, #34D399)">Status: 200 OK (Age: 42s)</text>
+    </g>
+
+    <!-- Cache Miss Experience -->
+    <g transform="translate(87, 424)">
+      <rect width="196" height="88" rx="8" fill="var(--diagram-warning-surface, #451A03)" stroke="var(--diagram-warning-border, #B45309)" stroke-width="1" />
+      <text x="10" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="var(--diagram-warning, #FBBF24)">Cache Miss Delivery</text>
+      <text x="10" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="var(--diagram-text, #E2E8F0)">• Proxied to origin server</text>
+      <text x="10" y="49" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="var(--diagram-text, #E2E8F0)">• Full WAN latency (~120ms)</text>
+      <text x="10" y="64" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="var(--diagram-text, #E2E8F0)">• Transparent to user</text>
+      <text x="10" y="79" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="var(--diagram-warning, #FBBF24)">Status: 200 OK (Age: 0s)</text>
+    </g>
+
+    <!-- Client summary note -->
+    <g transform="translate(87, 522)">
+      <rect width="196" height="86" rx="8" fill="var(--diagram-surface, #1E293B)" stroke="var(--diagram-border, #334155)" stroke-width="1" />
+      <text x="10" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title, #F8FAFC)">Client Perspective</text>
+      <text x="10" y="35" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text-muted, #94A3B8)">The client sends standard HTTP</text>
+      <text x="10" y="49" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text-muted, #94A3B8)">requests; the edge proxies or</text>
+      <text x="10" y="63" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text-muted, #94A3B8)">serves locally without custom</text>
+      <text x="10" y="77" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text-muted, #94A3B8)">client-side application code.</text>
+    </g>
+
+    <!-- Crisp outer border rendered last -->
+    <rect x="75" y="175" width="220" height="445" rx="12" fill="none" stroke="var(--diagram-border, #334155)" stroke-width="1.2" />
+  </g>
+
+  <!-- Center Node: CDN Edge Server & Cache Decision Engine (x=345, y=175, width=510, height=445) -->
+  <g id="node-edge-decision">
+    <rect x="345" y="175" width="510" height="445" rx="12" fill="var(--diagram-surface, #1E293B)" stroke="var(--diagram-border, #334155)" stroke-width="1.2" />
+
+    <!-- Edge Node Header Banner -->
+    <path d="M 345 187 A 12 12 0 0 1 357 175 H 843 A 12 12 0 0 1 855 187 V 213 H 345 Z" fill="var(--diagram-surface-strong, #172B4D)" />
+    <line x1="345" y1="213" x2="855" y2="213" stroke="var(--diagram-border-subtle, #243247)" stroke-width="1" />
+
+    <text x="365" y="196" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title, #F8FAFC)">CDN Edge Server (Anycast POP)</text>
+    <rect x="705" y="183" width="138" height="22" rx="11" fill="var(--diagram-surface, #1E293B)" stroke="var(--diagram-border, #334155)" stroke-width="1" />
+    <text x="774" y="197.5" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="600" fill="var(--diagram-accent, #60A5FA)" text-anchor="middle">Reverse Proxy Cache</text>
+
+    <!-- Top Card: Cache Key & Freshness Evaluator (x=365, y=223, width=470, height=56) -->
+    <g transform="translate(365, 223)">
+      <rect width="470" height="56" rx="8" fill="var(--diagram-surface-subtle, #152238)" stroke="var(--diagram-border, #334155)" stroke-width="1" />
+      <text x="12" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title, #F8FAFC)">2. Edge Cache Inspection &amp; Decision Matrix</text>
+      <text x="12" y="33" font-family="ui-monospace, monospace" font-size="9" fill="var(--diagram-accent, #60A5FA)">Cache Key: {https, GET, cdn.example.com/assets/logo.png, gzip}</text>
+      <text x="12" y="47" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="var(--diagram-text-muted, #94A3B8)">Evaluation: 1) Key in edge storage? · 2) TTL valid? · 3) Headers permit cache?</text>
+    </g>
+
+    <!-- BRANCH A: CACHE HIT (Upper green container) (x=365, y=289, width=470, height=136) -->
+    <g transform="translate(365, 289)">
+      <rect width="470" height="136" rx="10" fill="var(--diagram-success-surface, #064E3B)" stroke="var(--diagram-success-border, #059669)" stroke-width="1.2" />
+
+      <!-- Branch A Header Pill -->
+      <rect x="12" y="10" width="175" height="22" rx="11" fill="var(--diagram-surface, #1E293B)" stroke="var(--diagram-success-border, #059669)" stroke-width="1" />
+      <circle cx="23" cy="21" r="4" fill="var(--diagram-success, #34D399)" />
+      <text x="32" y="24.5" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="800" fill="var(--diagram-success, #34D399)">CACHE HIT · LOCAL RETURN</text>
+
+      <text x="198" y="24.5" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-success, #34D399)">Fresh asset found in local edge cache</text>
+
+      <!-- Hit Flow Steps -->
+      <g transform="translate(14, 40)">
+        <rect width="215" height="42" rx="6" fill="var(--diagram-surface, #1E293B)" stroke="var(--diagram-success-border, #059669)" stroke-width="1" />
+        <text x="8" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title, #F8FAFC)">A1. Edge RAM/NVMe Retrieval</text>
+        <text x="8" y="30" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="var(--diagram-text-muted, #94A3B8)">Extract payload from local RAM/NVMe</text>
+
+        <rect x="227" y="0" width="215" height="42" rx="6" fill="var(--diagram-surface, #1E293B)" stroke="var(--diagram-success-border, #059669)" stroke-width="1" />
+        <text x="235" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title, #F8FAFC)">A2. Response Assembly</text>
+        <text x="235" y="30" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="var(--diagram-text-muted, #94A3B8)">Attach Age &amp; X-Cache: HIT headers</text>
+      </g>
+
+      <!-- Terminal response headers box -->
+      <g transform="translate(14, 90)">
+        <rect width="442" height="36" rx="6" fill="var(--diagram-surface, #1E293B)" stroke="var(--diagram-success-border, #059669)" stroke-width="1" />
+        <text x="10" y="15" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--diagram-success, #34D399)">HTTP/2 200 OK  ·  X-Cache: HIT (Edge POP: ORD-01)</text>
+        <text x="10" y="28" font-family="ui-monospace, monospace" font-size="9" fill="var(--diagram-text-muted, #94A3B8)">Age: 42  ·  Cache-Control: public, max-age=86400  ·  ETag: "3a5f9"</text>
+      </g>
+    </g>
+
+    <!-- BRANCH B: CACHE MISS (Lower amber container) (x=365, y=435, width=470, height=172) -->
+    <g transform="translate(365, 435)">
+      <rect width="470" height="172" rx="10" fill="var(--diagram-warning-surface, #451A03)" stroke="var(--diagram-warning-border, #B45309)" stroke-width="1.2" />
+
+      <!-- Branch B Header Pill -->
+      <rect x="12" y="10" width="180" height="22" rx="11" fill="var(--diagram-surface, #1E293B)" stroke="var(--diagram-warning-border, #B45309)" stroke-width="1" />
+      <circle cx="23" cy="21" r="4" fill="var(--diagram-warning, #FBBF24)" />
+      <text x="32" y="24.5" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="800" fill="var(--diagram-warning, #FBBF24)">CACHE MISS · ORIGIN FETCH</text>
+
+      <text x="202" y="24.5" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-warning, #FBBF24)">Asset absent, expired, or bypassed</text>
+
+      <!-- Miss Flow Steps -->
+      <g transform="translate(14, 40)">
+        <!-- Step B1: Proxy Request to Origin -->
+        <rect width="215" height="50" rx="6" fill="var(--diagram-surface, #1E293B)" stroke="var(--diagram-warning-border, #B45309)" stroke-width="1" />
+        <text x="8" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title, #F8FAFC)">B1. Proxy to Origin DC</text>
+        <text x="8" y="30" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="var(--diagram-text-muted, #94A3B8)">Forward request via persistent TLS</text>
+        <text x="8" y="42" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="var(--diagram-text-muted, #94A3B8)">Deduplicate parallel cache misses</text>
+
+        <!-- Step B2: Receive & Populate Cache -->
+        <rect x="227" y="0" width="215" height="50" rx="6" fill="var(--diagram-surface, #1E293B)" stroke="var(--diagram-warning-border, #B45309)" stroke-width="1" />
+        <text x="235" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title, #F8FAFC)">B2. Cache Store &amp; Stream</text>
+        <text x="235" y="30" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="var(--diagram-text-muted, #94A3B8)">If permitted, store in edge RAM/SSD</text>
+        <text x="235" y="42" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="var(--diagram-text-muted, #94A3B8)">Stream response directly to client</text>
+      </g>
+
+      <!-- Terminal response headers box -->
+      <g transform="translate(14, 98)">
+        <rect width="442" height="64" rx="6" fill="var(--diagram-surface, #1E293B)" stroke="var(--diagram-warning-border, #B45309)" stroke-width="1" />
+        <text x="10" y="16" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--diagram-warning, #FBBF24)">HTTP/2 200 OK  ·  X-Cache: MISS (Edge POP: ORD-01)</text>
+        <text x="10" y="30" font-family="ui-monospace, monospace" font-size="9" fill="var(--diagram-text-muted, #94A3B8)">Age: 0  ·  Cache-Control: public, max-age=86400  ·  X-Origin-Time: 84ms</text>
+        <text x="10" y="46" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="600" fill="var(--diagram-accent, #60A5FA)">✓ Cached at edge: Subsequent requests will HIT locally until TTL expiration.</text>
+      </g>
+    </g>
+
+    <!-- Crisp outer border rendered last -->
+    <rect x="345" y="175" width="510" height="445" rx="12" fill="none" stroke="var(--diagram-border, #334155)" stroke-width="1.2" />
+  </g>
+
+  <!-- Right Node: Origin Server Chassis (x=895, y=175, width=230, height=445) -->
+  <g id="node-origin">
+    <rect x="895" y="175" width="230" height="445" rx="12" fill="var(--diagram-surface-subtle, #152238)" stroke="var(--diagram-border, #334155)" stroke-width="1.2" />
+
+    <!-- Server Header -->
+    <path d="M 895 187 A 12 12 0 0 1 907 175 H 1113 A 12 12 0 0 1 1125 187 V 205 H 895 Z" fill="var(--diagram-surface, #1E293B)" />
+    <line x1="895" y1="205" x2="1125" y2="205" stroke="var(--diagram-border, #334155)" stroke-width="1" />
+    <circle cx="911" cy="190" r="4" fill="var(--diagram-success, #34D399)" class="pulse-beacon" />
+    <text x="924" y="194" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title, #F8FAFC)">Origin Server (DC)</text>
+    <rect x="1066" y="181" width="46" height="18" rx="4" fill="var(--diagram-accent-surface, #1E3A8A)" stroke="var(--diagram-accent-border, #2563EB)" stroke-width="1" />
+    <text x="1089" y="193.5" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--diagram-accent, #60A5FA)" text-anchor="middle">:443</text>
+
+    <!-- Rack Server Chassis Unit 1 -->
+    <g transform="translate(907, 215)">
+      <rect width="206" height="46" rx="6" fill="var(--diagram-surface, #1E293B)" stroke="var(--diagram-border, #334155)" stroke-width="1" />
+      <circle cx="16" cy="16" r="3" fill="var(--diagram-success, #34D399)" />
+      <line x1="28" y1="16" x2="170" y2="16" stroke="var(--diagram-border-subtle, #243247)" stroke-width="2" stroke-dasharray="3 3" />
+      <text x="188" y="19" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--diagram-text-muted, #94A3B8)">U1</text>
+      <text x="16" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text-muted, #94A3B8)">Web &amp; Reverse Proxy Daemon</text>
+    </g>
+
+    <!-- Rack Server Chassis Unit 2 -->
+    <g transform="translate(907, 269)">
+      <rect width="206" height="46" rx="6" fill="var(--diagram-surface, #1E293B)" stroke="var(--diagram-border, #334155)" stroke-width="1" />
+      <circle cx="16" cy="16" r="3" fill="var(--diagram-success, #34D399)" />
+      <line x1="28" y1="16" x2="170" y2="16" stroke="var(--diagram-border-subtle, #243247)" stroke-width="2" stroke-dasharray="3 3" />
+      <text x="188" y="19" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--diagram-text-muted, #94A3B8)">U2</text>
+      <text x="16" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text-muted, #94A3B8)">App Runtime &amp; Storage IO</text>
+    </g>
+
+    <!-- Origin Fetch Processing Box -->
+    <g transform="translate(907, 325)">
+      <rect width="206" height="120" rx="8" fill="var(--diagram-surface, #1E293B)" stroke="var(--diagram-border, #334155)" stroke-width="1" />
+      <text x="10" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="var(--diagram-warning, #FBBF24)">Origin Fulfillment</text>
+      <text x="10" y="36" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text, #E2E8F0)">• Receives missed GET request</text>
+      <text x="10" y="52" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text, #E2E8F0)">• Reads static file or runs DB</text>
+      <text x="10" y="68" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text, #E2E8F0)">• Evaluates conditional ETag</text>
+      <text x="10" y="84" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text, #E2E8F0)">• Attaches caching policy</text>
+      <text x="10" y="104" font-family="ui-monospace, monospace" font-size="8" fill="var(--diagram-accent, #60A5FA)">Cache-Control: public, max-age=86400</text>
+    </g>
+
+    <!-- Origin Telemetry Note -->
+    <g transform="translate(907, 455)">
+      <rect width="206" height="153" rx="8" fill="var(--diagram-surface, #1E293B)" stroke="var(--diagram-border, #334155)" stroke-width="1" />
+      <text x="10" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title, #F8FAFC)">Cache-Control Directives</text>
+      <text x="10" y="36" font-family="ui-monospace, monospace" font-size="9" fill="var(--diagram-accent, #60A5FA)">public</text>
+      <text x="56" y="36" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="var(--diagram-text-muted, #94A3B8)">CDN &amp; browser may store</text>
+
+      <text x="10" y="52" font-family="ui-monospace, monospace" font-size="9" fill="var(--diagram-accent, #60A5FA)">private</text>
+      <text x="58" y="52" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="var(--diagram-text-muted, #94A3B8)">Browser only (no CDN)</text>
+
+      <text x="10" y="68" font-family="ui-monospace, monospace" font-size="9" fill="var(--diagram-warning, #FBBF24)">no-cache</text>
+      <text x="70" y="68" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="var(--diagram-text-muted, #94A3B8)">Revalidate before use</text>
+
+      <text x="10" y="84" font-family="ui-monospace, monospace" font-size="9" fill="var(--diagram-danger, #F87171)">no-store</text>
+      <text x="68" y="84" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="var(--diagram-text-muted, #94A3B8)">Never write to disk/RAM</text>
+
+      <text x="10" y="100" font-family="ui-monospace, monospace" font-size="9" fill="var(--diagram-success, #34D399)">s-maxage</text>
+      <text x="70" y="100" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="var(--diagram-text-muted, #94A3B8)">TTL for shared caches only</text>
+
+      <text x="10" y="122" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="600" fill="var(--diagram-text-muted, #94A3B8)">The origin maintains absolute</text>
+      <text x="10" y="136" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="600" fill="var(--diagram-text-muted, #94A3B8)">authority over cache validity.</text>
+    </g>
+
+    <!-- Crisp outer border rendered last -->
+    <rect x="895" y="175" width="230" height="445" rx="12" fill="none" stroke="var(--diagram-border, #334155)" stroke-width="1.2" />
+  </g>
+
+  <!-- Bottom Core Principle Banner (Dual-line Standard) (x=50, y=658, width=1100, height=56) -->
+  <g id="bottom-takeaway" transform="translate(50, 658)">
+    <rect width="1100" height="56" rx="10" fill="var(--diagram-surface-strong, #172B4D)" stroke="var(--diagram-accent-border, #2563EB)" stroke-width="1" />
+
+    <!-- Key/Bulb Icon Badge -->
+    <rect x="14" y="14" width="28" height="28" rx="6" fill="var(--diagram-accent, #60A5FA)" />
+    <path d="M 28 20 A 5.5 5.5 0 0 0 23.5 28 C 24.5 30 25.5 31 25.5 33 H 30.5 C 30.5 31 31.5 30 32.5 28 A 5.5 5.5 0 0 0 28 20 Z" fill="#ffffff" />
+    <rect x="26" y="34" width="4" height="1.2" rx="0.5" fill="#ffffff" />
+    <rect x="26.8" y="36" width="2.4" height="1.2" rx="0.5" fill="#ffffff" />
+
+    <!-- Dual-line Balanced Text Standard -->
+    <text x="54" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-title, #F8FAFC)">
+      Core Principle: A cache hit serves content directly from RAM/NVMe storage at the nearest edge POP, eliminating origin round-trip latency.
+    </text>
+    <text x="54" y="42" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted, #94A3B8)">
+      On a cache miss, the edge proxies the request to the origin, buffers the response, and populates its local cache when permitted by Cache-Control headers.
+    </text>
+  </g>
+
+  <!-- Outermost Canvas Border Overlay to guarantee 100% crisp corners -->
+  <rect x="1" y="1" width="1198" height="733" rx="18" fill="none" stroke="var(--diagram-border, #334155)" stroke-width="1.5" />
 </svg>

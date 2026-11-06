@@ -5,14 +5,15 @@
     <style>
       :root { --bg:#F8FAFC; --surface:#FFFFFF; --surface-alt:#F1F5F9; --title:#0F172A; --text:#334155; --muted:#526176; --border:#CBD5E1; --blue:#2563EB; --blue-soft:#EFF6FF; --green:#047857; --green-soft:#ECFDF5; --amber:#B45309; --amber-soft:#FFFBEB; }
       @media (prefers-color-scheme: dark) { :root { --bg:#0B1120; --surface:#172033; --surface-alt:#1E293B; --title:#F8FAFC; --text:#E2E8F0; --muted:#B6C5D6; --border:#475569; --blue:#93C5FD; --blue-soft:#15264A; --green:#6EE7B7; --green-soft:#15392F; --amber:#FCD34D; --amber-soft:#3B2A13; } }
-      [data-theme="dark"] svg { --bg:#0B1120; --surface:#172033; --surface-alt:#1E293B; --title:#F8FAFC; --text:#E2E8F0; --muted:#B6C5D6; --border:#475569; --blue:#93C5FD; --blue-soft:#15264A; --green:#6EE7B7; --green-soft:#15392F; --amber:#FCD34D; --amber-soft:#3B2A13; }
-      [data-theme="light"] svg { --bg:#F8FAFC; --surface:#FFFFFF; --surface-alt:#F1F5F9; --title:#0F172A; --text:#334155; --muted:#526176; --border:#CBD5E1; --blue:#2563EB; --blue-soft:#EFF6FF; --green:#047857; --green-soft:#ECFDF5; --amber:#B45309; --amber-soft:#FFFBEB; }
+      :root[data-theme="dark"], svg[data-theme="dark"], [data-theme="dark"] svg { --bg:#0B1120; --surface:#172033; --surface-alt:#1E293B; --title:#F8FAFC; --text:#E2E8F0; --muted:#B6C5D6; --border:#475569; --blue:#93C5FD; --blue-soft:#15264A; --green:#6EE7B7; --green-soft:#15392F; --amber:#FCD34D; --amber-soft:#3B2A13; }
+      :root[data-theme="light"], svg[data-theme="light"], [data-theme="light"] svg { --bg:#F8FAFC; --surface:#FFFFFF; --surface-alt:#F1F5F9; --title:#0F172A; --text:#334155; --muted:#526176; --border:#CBD5E1; --blue:#2563EB; --blue-soft:#EFF6FF; --green:#047857; --green-soft:#ECFDF5; --amber:#B45309; --amber-soft:#FFFBEB; }
       text { font-family:Inter,Arial,sans-serif; }
       .title { font-size:30px; font-weight:750; fill:var(--title,#0F172A); }
       .subtitle { font-size:19px; fill:var(--muted,#526176); }
       .heading { font-size:26px; font-weight:700; fill:var(--title,#0F172A); }
       .body { font-size:20px; fill:var(--text,#334155); }
       .small { font-size:19px; fill:var(--muted,#526176); }
+      .badge-text { font-size:13.5px; font-weight:700; letter-spacing:0.5px; }
       .good { fill:var(--green,#047857); }
       .amber { fill:var(--amber,#B45309); }
       .packet { fill:var(--blue,#2563EB); }
@@ -33,7 +34,7 @@
   <rect x="24" y="112" width="672" height="510" rx="14" fill="var(--surface,#FFFFFF)" stroke="var(--green,#047857)" stroke-width="1.7"/>
   <text x="48" y="155" class="heading">Shared session store</text>
   <rect x="400" y="128" width="272" height="34" rx="17" fill="var(--green-soft,#ECFDF5)" stroke="var(--green,#047857)"/>
-  <text x="536" y="151" text-anchor="middle" class="small good" font-weight="700">RECOMMENDED FOR SCALE</text>
+  <text x="536" y="150" text-anchor="middle" class="badge-text good">RECOMMENDED FOR SCALE</text>
 
   <rect x="48" y="215" width="130" height="96" rx="9" fill="var(--surface-alt,#F1F5F9)" stroke="var(--border,#CBD5E1)"/>
   <text x="113" y="252" text-anchor="middle" class="body" font-weight="700">Client</text>
@@ -50,12 +51,18 @@
   <path d="M178 263H225" class="arrow"/>
   <path d="M395 263H445" class="arrow"/>
   <circle r="4" class="packet"><animateMotion path="M182 263H219" dur="1.8s" repeatCount="indefinite"/></circle>
-  <circle r="4" class="packet"><animateMotion path="M399 263H439" dur="1.8s" begin="0.6s" repeatCount="indefinite"/></circle>
+  <circle r="4" class="packet" opacity="0">
+    <animateMotion path="M399 263H439" dur="1.8s" begin="0.6s" repeatCount="indefinite"/>
+    <set attributeName="opacity" to="1" begin="0.6s"/>
+  </circle>
 
   <path d="M557 355V407" fill="none" stroke="var(--blue,#2563EB)" stroke-width="3" marker-start="url(#arrow-back)" marker-end="url(#arrow)"/>
   <text x="525" y="388" text-anchor="end" class="small">read / write</text>
   <circle r="4" class="packet"><animateMotion path="M557 361V401" dur="1.8s" repeatCount="indefinite"/></circle>
-  <circle r="4" class="packet"><animateMotion path="M557 401V361" dur="1.8s" begin="0.9s" repeatCount="indefinite"/></circle>
+  <circle r="4" class="packet" opacity="0">
+    <animateMotion path="M557 401V361" dur="1.8s" begin="0.9s" repeatCount="indefinite"/>
+    <set attributeName="opacity" to="1" begin="0.9s"/>
+  </circle>
   <path d="M445 424 C445 414 501 407 557 407 C613 407 670 414 670 424 V508 C670 518 613 525 557 525 C501 525 445 518 445 508 Z" fill="var(--green-soft,#ECFDF5)" stroke="var(--green,#047857)" stroke-width="1.7"/>
   <ellipse cx="557" cy="424" rx="112.5" ry="17" fill="var(--surface,#FFFFFF)" stroke="var(--green,#047857)" stroke-width="1.7"/>
   <text x="557" y="458" text-anchor="middle" class="body" font-weight="700">Redis</text>
@@ -66,8 +73,8 @@
 
   <rect x="24" y="650" width="672" height="370" rx="14" fill="var(--surface,#FFFFFF)" stroke="var(--amber,#B45309)" stroke-width="1.7"/>
   <text x="48" y="693" class="heading">Sticky sessions</text>
-  <rect x="530" y="667" width="142" height="34" rx="17" fill="var(--amber-soft,#FFFBEB)" stroke="var(--amber,#B45309)"/>
-  <text x="601" y="690" text-anchor="middle" class="small amber" font-weight="700">ALTERNATIVE</text>
+  <rect x="510" y="667" width="162" height="34" rx="17" fill="var(--amber-soft,#FFFBEB)" stroke="var(--amber,#B45309)"/>
+  <text x="591" y="689" text-anchor="middle" class="badge-text amber">ALTERNATIVE</text>
   <rect x="48" y="735" width="152" height="98" rx="9" fill="var(--surface-alt,#F1F5F9)" stroke="var(--border,#CBD5E1)"/>
   <text x="124" y="772" text-anchor="middle" class="body" font-weight="700">Client</text>
   <text x="124" y="802" text-anchor="middle" class="small">affinity cookie</text>
@@ -80,7 +87,10 @@
   <path d="M200 784H270" class="arrow"/>
   <path d="M440 784H510" class="arrow"/>
   <circle r="4" class="packet"><animateMotion path="M204 784H264" dur="1.8s" repeatCount="indefinite"/></circle>
-  <circle r="4" class="packet"><animateMotion path="M444 784H504" dur="1.8s" begin="0.6s" repeatCount="indefinite"/></circle>
+  <circle r="4" class="packet" opacity="0">
+    <animateMotion path="M444 784H504" dur="1.8s" begin="0.6s" repeatCount="indefinite"/>
+    <set attributeName="opacity" to="1" begin="0.6s"/>
+  </circle>
   <text x="48" y="885" class="body" font-weight="700">Trade-offs</text>
   <text x="48" y="923" class="small">• Traffic can skew toward busy servers.</text>
   <text x="48" y="957" class="small">• A server failure can lose local sessions.</text>
