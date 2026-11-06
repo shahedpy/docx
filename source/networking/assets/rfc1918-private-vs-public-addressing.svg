@@ -1,0 +1,370 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 436" width="100%" height="100%" class="rfc1918-addressing" role="img" aria-labelledby="rfc-title rfc-desc">
+  <title id="rfc-title">RFC 1918 Private IP Ranges vs. Public Addressing</title>
+  <desc id="rfc-desc">Comparison diagram of RFC 1918 non-routable private IP address spaces, public Internet routing, NAT translation boundaries, and loopback/APIPA reserved spaces.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-surface-chip: #E2E8F0;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-text: #0F172A;
+        --diagram-text-muted: #64748B;
+        --diagram-title: #0F172A;
+
+        --diagram-accent-blue: #1D4ED8;
+        --diagram-accent-blue-bg: #EFF6FF;
+        --diagram-accent-cyan: #0284C7;
+        --diagram-accent-cyan-bg: #F0F9FF;
+        --diagram-accent-green: #15803D;
+        --diagram-accent-green-bg: #F0FDF4;
+        --diagram-accent-amber: #B45309;
+        --diagram-accent-amber-bg: #FFFBEB;
+        --diagram-accent-purple: #6D28D9;
+        --diagram-accent-purple-bg: #F5F3FF;
+
+        --header-bg-green: #15803D;
+        --header-bg-cyan: #0284C7;
+        --header-text: #FFFFFF;
+        --header-chip-bg: rgba(255, 255, 255, 0.22);
+        --header-chip-border: rgba(255, 255, 255, 0.35);
+
+        --header-pill-bg: #EFF6FF;
+        --header-pill-border: #BFDBFE;
+        --header-pill-text: #1D4ED8;
+        --shadow-color: rgba(15, 23, 42, 0.08);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-surface-chip: #1F2E47;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #24344D;
+          --diagram-text: #F8FAFC;
+          --diagram-text-muted: #94A3B8;
+          --diagram-title: #F1F5F9;
+
+          --diagram-accent-blue: #60A5FA;
+          --diagram-accent-blue-bg: rgba(59, 130, 246, 0.16);
+          --diagram-accent-cyan: #38BDF8;
+          --diagram-accent-cyan-bg: rgba(56, 189, 248, 0.16);
+          --diagram-accent-green: #4ADE80;
+          --diagram-accent-green-bg: rgba(34, 197, 94, 0.16);
+          --diagram-accent-amber: #FBBF24;
+          --diagram-accent-amber-bg: rgba(245, 158, 11, 0.16);
+          --diagram-accent-purple: #C084FC;
+          --diagram-accent-purple-bg: rgba(168, 85, 247, 0.16);
+
+          --header-bg-green: #064E3B;
+          --header-bg-cyan: #0C4A6E;
+          --header-text: #FFFFFF;
+          --header-chip-bg: rgba(255, 255, 255, 0.18);
+          --header-chip-border: rgba(255, 255, 255, 0.30);
+
+          --header-pill-bg: rgba(59, 130, 246, 0.18);
+          --header-pill-border: rgba(96, 165, 250, 0.35);
+          --header-pill-text: #93C5FD;
+          --shadow-color: rgba(0, 0, 0, 0.35);
+        }
+      }
+
+      svg[data-theme="dark"],
+      :root[data-theme="dark"] svg.rfc1918-addressing,
+      [data-theme="dark"] svg.rfc1918-addressing,
+      :root[data-theme="dark"] .rfc1918-addressing,
+      [data-theme="dark"] .rfc1918-addressing,
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-surface-chip: #1F2E47;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #24344D;
+        --diagram-text: #F8FAFC;
+        --diagram-text-muted: #94A3B8;
+        --diagram-title: #F1F5F9;
+
+        --diagram-accent-blue: #60A5FA;
+        --diagram-accent-blue-bg: rgba(59, 130, 246, 0.16);
+        --diagram-accent-cyan: #38BDF8;
+        --diagram-accent-cyan-bg: rgba(56, 189, 248, 0.16);
+        --diagram-accent-green: #4ADE80;
+        --diagram-accent-green-bg: rgba(34, 197, 94, 0.16);
+        --diagram-accent-amber: #FBBF24;
+        --diagram-accent-amber-bg: rgba(245, 158, 11, 0.16);
+        --diagram-accent-purple: #C084FC;
+        --diagram-accent-purple-bg: rgba(168, 85, 247, 0.16);
+
+        --header-bg-green: #064E3B;
+        --header-bg-cyan: #0C4A6E;
+        --header-text: #FFFFFF;
+        --header-chip-bg: rgba(255, 255, 255, 0.18);
+        --header-chip-border: rgba(255, 255, 255, 0.30);
+
+        --header-pill-bg: rgba(59, 130, 246, 0.18);
+        --header-pill-border: rgba(96, 165, 250, 0.35);
+        --header-pill-text: #93C5FD;
+        --shadow-color: rgba(0, 0, 0, 0.35);
+      }
+
+      svg[data-theme="light"],
+      :root[data-theme="light"] svg.rfc1918-addressing,
+      [data-theme="light"] svg.rfc1918-addressing,
+      :root[data-theme="light"] .rfc1918-addressing,
+      [data-theme="light"] .rfc1918-addressing,
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-surface-chip: #E2E8F0;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-text: #0F172A;
+        --diagram-text-muted: #64748B;
+        --diagram-title: #0F172A;
+
+        --diagram-accent-blue: #1D4ED8;
+        --diagram-accent-blue-bg: #EFF6FF;
+        --diagram-accent-cyan: #0284C7;
+        --diagram-accent-cyan-bg: #F0F9FF;
+        --diagram-accent-green: #15803D;
+        --diagram-accent-green-bg: #F0FDF4;
+        --diagram-accent-amber: #B45309;
+        --diagram-accent-amber-bg: #FFFBEB;
+        --diagram-accent-purple: #6D28D9;
+        --diagram-accent-purple-bg: #F5F3FF;
+
+        --header-bg-green: #15803D;
+        --header-bg-cyan: #0284C7;
+        --header-text: #FFFFFF;
+        --header-chip-bg: rgba(255, 255, 255, 0.22);
+        --header-chip-border: rgba(255, 255, 255, 0.35);
+
+        --header-pill-bg: #EFF6FF;
+        --header-pill-border: #BFDBFE;
+        --header-pill-text: #1D4ED8;
+        --shadow-color: rgba(15, 23, 42, 0.08);
+      }
+
+      .text-title { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-weight: 800; fill: var(--diagram-title, #0F172A); }
+      .text-header { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-weight: 700; fill: var(--diagram-title, #0F172A); }
+      .text-body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 11px; fill: var(--diagram-text, #0F172A); }
+      .text-muted { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 10.5px; fill: var(--diagram-text-muted, #64748B); }
+      .text-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; fill: var(--diagram-text, #0F172A); }
+      .badge-text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 10px; font-weight: 800; fill: #FFFFFF; text-transform: uppercase; letter-spacing: 0.5px; }
+    </style>
+
+    <filter id="card-shadow" x="-3%" y="-4%" width="106%" height="110%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--shadow-color, rgba(15, 23, 42, 0.08))"/>
+    </filter>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="100%" height="100%" fill="var(--diagram-bg, #F8FAFC)"/>
+
+  <!-- ==================== HEADER ==================== -->
+  <g transform="translate(30, 16)">
+    <rect x="0" y="0" width="180" height="20" rx="10" fill="var(--header-pill-bg, #EFF6FF)" stroke="var(--header-pill-border, #BFDBFE)" stroke-width="1"/>
+    <text x="90" y="13.5" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--header-pill-text, #1D4ED8)" letter-spacing="0.6">NETWORKING / IP SPACES</text>
+    <text class="text-title" x="0" y="42" font-size="19.5">RFC 1918 Private IP Ranges vs. Public Addressing</text>
+    <text class="text-muted" x="0" y="60" font-size="12">Internal non-routable LAN spaces, NAT gateway translation, and globally routable IPv4 blocks</text>
+  </g>
+
+  <!-- ==================== ROW 1: TWO COHESIVE CARDS ==================== -->
+
+  <!-- CARD 1: RFC 1918 Private Ranges (X=30, width=488) -->
+  <g transform="translate(30, 86)">
+    <rect width="488" height="258" rx="10" fill="var(--diagram-surface, #FFFFFF)" filter="url(#card-shadow)"/>
+    
+    <!-- Header Fill -->
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 478 A 10 10 0 0 1 488 10 V 38 H 0 Z" fill="var(--header-bg-green, #15803D)"/>
+    <line x1="0" y1="38" x2="488" y2="38" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+
+    <!-- Header Content: Lock Vector Icon & Title -->
+    <g transform="translate(14, 11)">
+      <rect x="2" y="6" width="12" height="9" rx="2" fill="var(--header-text, #FFFFFF)"/>
+      <path d="M 5 6 V 3.5 A 3 3 0 0 1 11 3.5 V 6" fill="none" stroke="var(--header-text, #FFFFFF)" stroke-width="1.8"/>
+    </g>
+    <text x="38" y="24" font-family="system-ui, -apple-system, sans-serif" font-weight="750" font-size="13.5" fill="var(--header-text, #FFFFFF)">Private IP Ranges (RFC 1918)</text>
+    <rect x="376" y="9" width="98" height="20" rx="10" fill="var(--header-chip-bg, rgba(255, 255, 255, 0.22))" stroke="var(--header-chip-border, rgba(255, 255, 255, 0.35))" stroke-width="1"/>
+    <text class="badge-text" x="425" y="22.5" text-anchor="middle">Non-Routable</text>
+
+    <!-- Card Body -->
+    <g transform="translate(14, 46)">
+      <!-- Block 1: 10.0.0.0/8 -->
+      <g transform="translate(0, 0)">
+        <rect width="460" height="42" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+        <rect x="8" y="3" width="112" height="22" rx="4" fill="var(--diagram-accent-green-bg, #F0FDF4)" stroke="var(--diagram-accent-green, #15803D)" stroke-width="1"/>
+        <text class="text-mono" x="64" y="17" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--diagram-accent-green, #15803D)">10.0.0.0/8</text>
+        <text class="text-mono" x="132" y="17.5" font-weight="700">10.0.0.0 – 10.255.255.255</text>
+        <text class="text-header" x="448" y="17.5" text-anchor="end" font-size="10.5" fill="var(--diagram-accent-green, #15803D)">16,777,214 Hosts</text>
+        <text class="text-muted" x="10" y="34">1 Class A net equivalent • Enterprise data centers, Cloud VPCs, Kubernetes pods</text>
+      </g>
+
+      <!-- Block 2: 172.16.0.0/12 -->
+      <g transform="translate(0, 48)">
+        <rect width="460" height="42" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+        <rect x="8" y="3" width="112" height="22" rx="4" fill="var(--diagram-accent-green-bg, #F0FDF4)" stroke="var(--diagram-accent-green, #15803D)" stroke-width="1"/>
+        <text class="text-mono" x="64" y="17" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--diagram-accent-green, #15803D)">172.16.0.0/12</text>
+        <text class="text-mono" x="132" y="17.5" font-weight="700">172.16.0.0 – 172.31.255.255</text>
+        <text class="text-header" x="448" y="17.5" text-anchor="end" font-size="10.5" fill="var(--diagram-accent-green, #15803D)">1,048,576 Hosts</text>
+        <text class="text-muted" x="10" y="34">16 Class B nets (172.16–172.31) • Medium corporate LANs, Docker subnets</text>
+      </g>
+
+      <!-- Block 3: 192.168.0.0/16 -->
+      <g transform="translate(0, 96)">
+        <rect width="460" height="42" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+        <rect x="8" y="3" width="112" height="22" rx="4" fill="var(--diagram-accent-green-bg, #F0FDF4)" stroke="var(--diagram-accent-green, #15803D)" stroke-width="1"/>
+        <text class="text-mono" x="64" y="17" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--diagram-accent-green, #15803D)">192.168.0.0/16</text>
+        <text class="text-mono" x="132" y="17.5" font-weight="700">192.168.0.0 – 192.168.255.255</text>
+        <text class="text-header" x="448" y="17.5" text-anchor="end" font-size="10.5" fill="var(--diagram-accent-green, #15803D)">65,536 Hosts</text>
+        <text class="text-muted" x="10" y="34">256 Class C nets • Home Wi-Fi routers, small branch offices, lab environments</text>
+      </g>
+
+      <!-- Memory Rule Box -->
+      <g transform="translate(0, 146)">
+        <rect width="460" height="54" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+        <text class="text-body" x="12" y="20">
+          <tspan font-weight="750" fill="var(--diagram-accent-green, #15803D)">Memory Anchor: </tspan>
+          <tspan font-family="ui-monospace, monospace" font-weight="700">10</tspan><tspan fill="var(--diagram-text-muted, #64748B)"> (/8) • </tspan>
+          <tspan font-family="ui-monospace, monospace" font-weight="700">172.16–31</tspan><tspan fill="var(--diagram-text-muted, #64748B)"> (16 Nets) • </tspan>
+          <tspan font-family="ui-monospace, monospace" font-weight="700">192.168</tspan><tspan fill="var(--diagram-text-muted, #64748B)"> (Home LANs)</tspan>
+        </text>
+        <text class="text-muted" x="12" y="38">
+          Non-routable on the Internet; reusable across private LANs without IP conflicts.
+        </text>
+      </g>
+    </g>
+
+    <!-- Outer Card Border (DOM Last) -->
+    <rect width="488" height="258" rx="10" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+  </g>
+
+  <!-- CARD 2: Public IP Addresses & Internet Routing (X=542, width=488) -->
+  <g transform="translate(542, 86)">
+    <rect width="488" height="258" rx="10" fill="var(--diagram-surface, #FFFFFF)" filter="url(#card-shadow)"/>
+    
+    <!-- Header Fill -->
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 478 A 10 10 0 0 1 488 10 V 38 H 0 Z" fill="var(--header-bg-cyan, #0284C7)"/>
+    <line x1="0" y1="38" x2="488" y2="38" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+
+    <!-- Header Content: Globe Vector Icon & Title -->
+    <g transform="translate(14, 11)">
+      <circle cx="8" cy="8" r="7" fill="none" stroke="var(--header-text, #FFFFFF)" stroke-width="1.6"/>
+      <ellipse cx="8" cy="8" rx="3.5" ry="7" fill="none" stroke="var(--header-text, #FFFFFF)" stroke-width="1.1"/>
+      <line x1="1" y1="8" x2="15" y2="8" stroke="var(--header-text, #FFFFFF)" stroke-width="1.1"/>
+    </g>
+    <text x="38" y="24" font-family="system-ui, -apple-system, sans-serif" font-weight="750" font-size="13.5" fill="var(--header-text, #FFFFFF)">Public IP Space &amp; Global Routing</text>
+    <rect x="360" y="9" width="114" height="20" rx="10" fill="var(--header-chip-bg, rgba(255, 255, 255, 0.22))" stroke="var(--header-chip-border, rgba(255, 255, 255, 0.35))" stroke-width="1"/>
+    <text class="badge-text" x="417" y="22.5" text-anchor="middle">Globally Routable</text>
+
+    <!-- Card Body -->
+    <g transform="translate(14, 46)">
+      <!-- Prominent Resolvers Row -->
+      <g transform="translate(0, 0)">
+        <text class="text-header" x="0" y="14" font-size="11">Public Resolvers:</text>
+        <rect x="98" y="1" width="58" height="18" rx="4" fill="var(--diagram-accent-cyan-bg, #F0F9FF)" stroke="var(--diagram-accent-cyan, #0284C7)" stroke-width="1"/>
+        <text class="text-mono" x="127" y="14" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--diagram-accent-cyan, #0284C7)">8.8.8.8</text>
+        <text class="text-muted" x="160" y="14" font-size="10.5">Google</text>
+        <rect x="210" y="1" width="58" height="18" rx="4" fill="var(--diagram-accent-cyan-bg, #F0F9FF)" stroke="var(--diagram-accent-cyan, #0284C7)" stroke-width="1"/>
+        <text class="text-mono" x="239" y="14" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--diagram-accent-cyan, #0284C7)">1.1.1.1</text>
+        <text class="text-muted" x="272" y="14" font-size="10.5">Cloudflare</text>
+        <rect x="338" y="1" width="58" height="18" rx="4" fill="var(--diagram-accent-cyan-bg, #F0F9FF)" stroke="var(--diagram-accent-cyan, #0284C7)" stroke-width="1"/>
+        <text class="text-mono" x="367" y="14" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--diagram-accent-cyan, #0284C7)">9.9.9.9</text>
+        <text class="text-muted" x="400" y="14" font-size="10.5">Quad9</text>
+      </g>
+
+      <!-- NAT Gateway Boundary Diagram Box -->
+      <g transform="translate(0, 24)">
+        <rect width="460" height="74" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+        <text class="text-header" x="12" y="17" font-size="10.5" fill="var(--diagram-accent-cyan, #0284C7)">Network Address Translation (NAT) Boundary</text>
+        
+        <!-- Step 1: Private Node -->
+        <g transform="translate(12, 26)">
+          <rect width="116" height="38" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+          <text class="text-header" x="58" y="16" text-anchor="middle" font-size="10">Private Client</text>
+          <text class="text-mono" x="58" y="30" text-anchor="middle" font-size="10" font-weight="700" fill="var(--diagram-accent-green, #15803D)">192.168.1.50</text>
+        </g>
+
+        <!-- Arrow 1 -->
+        <path d="M 134 45 H 158" stroke="var(--diagram-accent-blue, #1D4ED8)" stroke-width="1.5" stroke-dasharray="3 2"/>
+        <polygon points="158,42 164,45 158,48" fill="var(--diagram-accent-blue, #1D4ED8)"/>
+
+        <!-- Step 2: NAT Gateway / Router -->
+        <g transform="translate(168, 26)">
+          <rect width="124" height="38" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent-cyan, #0284C7)" stroke-width="1.2"/>
+          <text class="text-header" x="62" y="16" text-anchor="middle" font-size="10">Gateway (NAT/PAT)</text>
+          <text class="text-mono" x="62" y="30" text-anchor="middle" font-size="10" font-weight="700" fill="var(--diagram-accent-cyan, #0284C7)">WAN: 203.0.113.1</text>
+        </g>
+
+        <!-- Arrow 2 -->
+        <path d="M 298 45 H 322" stroke="var(--diagram-accent-cyan, #0284C7)" stroke-width="1.5"/>
+        <polygon points="322,42 328,45 322,48" fill="var(--diagram-accent-cyan, #0284C7)"/>
+
+        <!-- Step 3: Public Internet Target -->
+        <g transform="translate(332, 26)">
+          <rect width="116" height="38" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+          <text class="text-header" x="58" y="16" text-anchor="middle" font-size="10">Internet Target</text>
+          <text class="text-mono" x="58" y="30" text-anchor="middle" font-size="10" font-weight="700" fill="var(--diagram-accent-blue, #1D4ED8)">8.8.8.8:443</text>
+        </g>
+      </g>
+
+      <!-- Architectural Comparison Box (Dual-Line standard) -->
+      <g transform="translate(0, 106)">
+        <rect width="460" height="88" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+        <!-- Private bullet -->
+        <circle cx="16" cy="18" r="4" fill="var(--diagram-accent-green, #15803D)"/>
+        <text class="text-body" x="28" y="21">
+          <tspan font-weight="750">Private IP:</tspan> Local LAN only; dropped by internet core routers.
+        </text>
+        <text class="text-muted" x="28" y="37">
+          Requires a NAT/PAT router to communicate with outside public hosts.
+        </text>
+
+        <!-- Public bullet -->
+        <circle cx="16" cy="56" r="4" fill="var(--diagram-accent-cyan, #0284C7)"/>
+        <text class="text-body" x="28" y="59">
+          <tspan font-weight="750">Public IP:</tspan> Globally unique; allocated by IANA/regional registries.
+        </text>
+        <text class="text-muted" x="28" y="75">
+          Directly routable across internet backbones without address translation.
+        </text>
+      </g>
+    </g>
+
+    <!-- Outer Card Border (DOM Last) -->
+    <rect width="488" height="258" rx="10" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+  </g>
+
+  <!-- ==================== SPECIAL RESERVED ADDRESSES FOOTER BANNER ==================== -->
+  <g transform="translate(30, 356)">
+    <rect width="1000" height="64" rx="8" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    
+    <!-- Left Half: Loopback -->
+    <g transform="translate(16, 11)">
+      <rect x="0" y="2" width="144" height="20" rx="4" fill="var(--diagram-accent-purple-bg, #F5F3FF)" stroke="var(--diagram-accent-purple, #6D28D9)" stroke-width="1"/>
+      <text class="text-mono" x="72" y="15.5" text-anchor="middle" font-size="10" font-weight="700" fill="var(--diagram-accent-purple, #6D28D9)">Loopback: 127.0.0.0/8</text>
+      <text class="text-header" x="154" y="15.5" font-size="11">Host-Internal Stack (127.0.0.1 localhost)</text>
+      <text class="text-muted" x="0" y="36">Packets stay strictly within local OS stack; never put onto physical network wires.</text>
+    </g>
+
+    <!-- Vertical Divider -->
+    <line x1="514" y1="8" x2="514" y2="56" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+
+    <!-- Right Half: APIPA -->
+    <g transform="translate(530, 11)">
+      <rect x="0" y="2" width="144" height="20" rx="4" fill="var(--diagram-accent-amber-bg, #FFFBEB)" stroke="var(--diagram-accent-amber, #B45309)" stroke-width="1"/>
+      <text class="text-mono" x="72" y="15.5" text-anchor="middle" font-size="10" font-weight="700" fill="var(--diagram-accent-amber, #B45309)">APIPA: 169.254.0.0/16</text>
+      <text class="text-header" x="154" y="15.5" font-size="11">Link-Local Auto-Assignment</text>
+      <text class="text-muted" x="0" y="36">Auto-assigned when DHCP fails; enables LAN communication during network outages.</text>
+    </g>
+  </g>
+</svg>
