@@ -448,6 +448,69 @@ When using delayed `<animateMotion>` animations in SVG:
    tall box), keeping each line under ~115–125 characters so text never spills
    out of the bounding box.
 
+### Badge, Pill, and Step Indicator Text Contrast (Zero Washed-Out White Text in Dark Mode)
+
+1. **The Dark Mode Low-Contrast Trap (MANDATORY PREVENTION)**:
+   In dark mode, brand and status variables switch to bright, luminous pastel tones
+   (e.g., `--diagram-accent: #60A5FA` sky blue, `--diagram-success: #34D399` mint green,
+   `--diagram-warning: #FBBF24` amber).
+   Never hardcode `fill="#FFFFFF"` on shapes, pills, or circular step indicators filled
+   with `fill="var(--diagram-accent)"`, `fill="var(--diagram-success)"`, or
+   `fill="var(--diagram-warning)"`.
+   - White (`#FFFFFF`) on `#60A5FA` has a contrast ratio of only **2.54:1** (fails WCAG AA 4.5:1).
+   - White (`#FFFFFF`) on `#34D399` has a contrast ratio of only **1.92:1** (fails WCAG AA 4.5:1).
+   - White (`#FFFFFF`) on `#FBBF24` has a contrast ratio of only **1.42:1** (fails WCAG AA 4.5:1).
+   This creates washed-out, blurry, unreadable text on dark screens and is a repeated defect.
+
+2. **Approved Solution 1: Theme-Aware Badge Text Tokens (Recommended for standard solid pills)**:
+   Declare dedicated contrast tokens in all four theme blocks (`:root`,
+   `@media (prefers-color-scheme: dark)`, `[data-theme="dark"]`, `[data-theme="light"]`):
+   - In light mode (`:root`, `[data-theme="light"]`):
+     `--badge-accent-text: #FFFFFF;`
+     `--badge-success-text: #FFFFFF;`
+     `--badge-warning-text: #FFFFFF;`
+   - In dark mode (`@media (prefers-color-scheme: dark)`, `[data-theme="dark"]`):
+     `--badge-accent-text: #0F172A;` (achieves **7.24:1** contrast — WCAG AAA)
+     `--badge-success-text: #022C22;` (achieves **7.88:1** contrast — WCAG AAA)
+     `--badge-warning-text: #451A03;` (achieves **8.50:1** contrast — WCAG AAA)
+   Bind all badge text and step indicator numbers to these tokens:
+   `<text ... fill="var(--badge-accent-text, #FFFFFF)" font-weight="750">...</text>`
+
+3. **Approved Solution 2: Jewel-Tone Dark Fill with Luminous Border (When white text must be preserved)**:
+   If white text (`#FFFFFF`) is required, the badge surface must NEVER be a bright
+   pastel fill in dark mode. Instead, use a deep jewel-tone solid surface with a
+   luminous 1px stroke:
+   - Accent/Blue: `fill="var(--diagram-accent-solid, #1E40AF)" stroke="var(--diagram-accent, #60A5FA)" stroke-width="1"`
+   - Success/Green: `fill="var(--diagram-success-solid, #065F46)" stroke="var(--diagram-success, #34D399)" stroke-width="1"`
+   - Warning/Amber: `fill="var(--diagram-warning-solid, #78350F)" stroke="var(--diagram-warning, #FBBF24)" stroke-width="1"`
+   With `fill="#FFFFFF"`, this achieves $\ge 5:1$ contrast against the deep jewel surface.
+
+4. **Approved Solution 3: Soft Surface + Border + Accent Text (For secondary chips & tags)**:
+   For secondary labels, method badges, or status chips:
+   `<rect ... fill="var(--diagram-accent-surface, #EFF6FF)" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="1" />`
+   `<text ... fill="var(--diagram-accent, #2563EB)">...</text>`
+
+### Takeaway and Principle Banner Column Alignment Standards
+
+1. **Explicit Column Alignment (Zero Ragged Whitespace Spacers)**:
+   In bottom takeaway, principle, or diagnostic summary banners:
+   Never use multiple consecutive space characters (e.g. `xml:space="preserve"` with
+   `"IP Addressing:   "`) to push descriptions across.
+   Instead, use explicit column offsets on `<tspan x="...">` (e.g. bold label at
+   `x="62"` or `x="70"`, and description at `x="175"` or `x="215"`):
+   ```xml
+   <text x="70" y="691" font-size="12">
+     <tspan font-weight="700" fill="var(--diagram-title, #0F172A)">IP Addressing:</tspan>
+     <tspan x="215" fill="var(--diagram-text, #1E293B)">Uniquely identifies interfaces; private blocks (RFC 1918) cannot traverse backbones without NAT.</tspan>
+   </text>
+   ```
+   This guarantees that both rows align into a razor-sharp vertical reading rail
+   across all operating systems and browsers.
+
+2. **Safe Right Boundary Clearance**:
+   Always verify `char_count × glyph_width + column_offset <= container_width - 24px`.
+   Ensure descriptions maintain at least 24px of breathing room from the banner right border.
+
 ---
 
 ## Title Guidelines
