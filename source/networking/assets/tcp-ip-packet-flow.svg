@@ -1,102 +1,154 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
-  <title id="title">TCP/IP packet flow</title>
-  <desc id="desc">A sender divides an application stream into numbered TCP segments inside IP packets. Packets may arrive out of order or be lost. TCP at the receiver buffers data and uses acknowledgements and retransmission to deliver the original ordered byte stream. IP does not reorder or guarantee delivery.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 740" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">TCP/IP Packet Flow: Best-Effort IP Routing and TCP Stream Reassembly</title>
+  <desc id="desc">Architectural diagram showing how TCP and IP collaborate to deliver data. The sender breaks an application byte stream into numbered TCP segments inside IP packets. The underlying IP network routes packets independently across best-effort hops, causing packets to arrive out of order (Seq 2 before Seq 1). The receiver TCP layer buffers out-of-order segments, verifies sequence continuity, delivers an ordered byte stream to the application, and returns cumulative ACKs.</desc>
   <defs>
     <style>
       :root {
         --diagram-bg: #F8FAFC;
-        --diagram-bg-start: #FFFFFF;
-        --diagram-bg-end: #EEF2FF;
         --diagram-surface: #FFFFFF;
-        --diagram-surface-strong: #EEF2FF;
+        --diagram-surface-strong: #EFF6FF;
+        --diagram-surface-subtle: #F1F5F9;
         --diagram-title: #0F172A;
-        --diagram-text: #172033;
+        --diagram-text: #1E293B;
         --diagram-text-muted: #526176;
-        --diagram-border: #E2E8F0;
-        --diagram-accent: #4F46E5;
-        --diagram-accent-surface: #EEF2FF;
-        --diagram-code-bg: #101C2A;
-        --diagram-code-border: #25364A;
-        --diagram-code-header: #1E293B;
-        --diagram-code-header-text: #CBD5E1;
-        --diagram-code-text: #D9FBEF;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
         --diagram-shadow-color: #0F172A;
-        --diagram-shadow-opacity: .04;
-        --diagram-arrow-muted: #64748B;
+        --diagram-shadow-opacity: .06;
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --diagram-bg: #0F172A;
-          --diagram-bg-start: #152232;
-          --diagram-bg-end: #1c2142;
+          --diagram-bg: #0B1120;
           --diagram-surface: #1E293B;
-          --diagram-surface-strong: #272e59;
-          --diagram-title: #F0F6FC;
+          --diagram-surface-strong: #172B4D;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
           --diagram-text: #E2E8F0;
           --diagram-text-muted: #94A3B8;
-          --diagram-border: #334458;
-          --diagram-accent: #818CF8;
-          --diagram-accent-surface: #272e59;
-          --diagram-code-bg: #0B131E;
-          --diagram-code-border: #2D3F56;
-          --diagram-code-header: #152232;
-          --diagram-code-header-text: #94A3B8;
-          --diagram-code-text: #A7F3D0;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #60A5FA;
+          --diagram-accent-surface: #1E3A8A;
+          --diagram-accent-border: #2563EB;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #059669;
+          --diagram-danger: #F87171;
+          --diagram-danger-surface: #450A0A;
+          --diagram-danger-border: #DC2626;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #B45309;
+          --diagram-purple: #A855F7;
+          --diagram-purple-surface: #3B0764;
+          --diagram-purple-border: #7C3AED;
           --diagram-shadow-color: #000000;
-          --diagram-shadow-opacity: .25;
-          --diagram-arrow-muted: #94A3B8;
+          --diagram-shadow-opacity: .35;
         }
       }
       :root[data-theme="dark"] svg,
       [data-theme="dark"] svg {
-        --diagram-bg: #0F172A;
-        --diagram-bg-start: #152232;
-        --diagram-bg-end: #1c2142;
+        --diagram-bg: #0B1120;
         --diagram-surface: #1E293B;
-        --diagram-surface-strong: #272e59;
-        --diagram-title: #F0F6FC;
+        --diagram-surface-strong: #172B4D;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
         --diagram-text: #E2E8F0;
         --diagram-text-muted: #94A3B8;
-        --diagram-border: #334458;
-        --diagram-accent: #818CF8;
-        --diagram-accent-surface: #272e59;
-        --diagram-code-bg: #0B131E;
-        --diagram-code-border: #2D3F56;
-        --diagram-code-header: #152232;
-        --diagram-code-header-text: #94A3B8;
-        --diagram-code-text: #A7F3D0;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #60A5FA;
+        --diagram-accent-surface: #1E3A8A;
+        --diagram-accent-border: #2563EB;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #059669;
+        --diagram-danger: #F87171;
+        --diagram-danger-surface: #450A0A;
+        --diagram-danger-border: #DC2626;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #B45309;
+        --diagram-purple: #A855F7;
+        --diagram-purple-surface: #3B0764;
+        --diagram-purple-border: #7C3AED;
         --diagram-shadow-color: #000000;
-        --diagram-shadow-opacity: .25;
-        --diagram-arrow-muted: #94A3B8;
+        --diagram-shadow-opacity: .35;
       }
       :root[data-theme="light"] svg,
       [data-theme="light"] svg {
         --diagram-bg: #F8FAFC;
-        --diagram-bg-start: #FFFFFF;
-        --diagram-bg-end: #EEF2FF;
         --diagram-surface: #FFFFFF;
-        --diagram-surface-strong: #EEF2FF;
+        --diagram-surface-strong: #EFF6FF;
+        --diagram-surface-subtle: #F1F5F9;
         --diagram-title: #0F172A;
-        --diagram-text: #172033;
+        --diagram-text: #1E293B;
         --diagram-text-muted: #526176;
-        --diagram-border: #E2E8F0;
-        --diagram-accent: #4F46E5;
-        --diagram-accent-surface: #EEF2FF;
-        --diagram-code-bg: #101C2A;
-        --diagram-code-border: #25364A;
-        --diagram-code-header: #1E293B;
-        --diagram-code-header-text: #CBD5E1;
-        --diagram-code-text: #D9FBEF;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
         --diagram-shadow-color: #0F172A;
-        --diagram-shadow-opacity: .04;
-        --diagram-arrow-muted: #64748B;
+        --diagram-shadow-opacity: .06;
       }
-      .flow-packet {
-        pointer-events: none;
+
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
       }
+
+      .flow-stream {
+        stroke-dasharray: 6 6;
+        animation: flowDash 2.2s linear infinite;
+      }
+      .flow-stream-fast {
+        stroke-dasharray: 5 5;
+        animation: flowDash 1.4s linear infinite;
+      }
+      @keyframes flowDash {
+        to { stroke-dashoffset: -24; }
+      }
+
+      @keyframes pulseBeacon {
+        0%, 100% { opacity: 0.95; }
+        50% { opacity: 0.35; }
+      }
+      .pulse-beacon {
+        animation: pulseBeacon 2.0s ease-in-out infinite;
+      }
+
       @media (prefers-reduced-motion: reduce) {
-        .flow-packet,
-        animateMotion {
+        .flow-stream, .flow-stream-fast, .pulse-beacon {
+          animation: none !important;
+        }
+        .flow-packet {
           display: none !important;
         }
         animate, animateMotion {
@@ -105,52 +157,302 @@
         }
       }
     </style>
-    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/></filter>
-    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #4F46E5)"/></marker>
-    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-arrow-muted, #64748B)"/></marker>
+
+    <marker id="arrow-accent" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #2563EB)"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-purple, #7C3AED)"/>
+    </marker>
+    <marker id="arrow-success" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-success, #059669)"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-text-muted, #526176)"/>
+    </marker>
   </defs>
-  <rect width="1200" height="720" rx="24" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
-  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent, #4F46E5)" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">NETWORKING / TCP/IP PACKET FLOW</tspan></text>
-  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">TCP/IP packet flow</tspan></text>
-  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">IP forwards packets; TCP reconstructs an ordered byte stream.</tspan></text>
-  <rect x="60" y="195" width="310" height="150" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
-  <path d="M 76 196 H 354 A 15 15 0 0 1 369 211 V 234 H 61 V 211 A 15 15 0 0 1 76 196 Z" fill="var(--diagram-surface-strong, #EEF2FF)" stroke="none" stroke-width="1.5"/>
-  <circle cx="78" cy="214" r="4" fill="var(--diagram-accent, #4F46E5)" stroke="none" stroke-width="2"/>
-  <circle cx="93" cy="214" r="4" fill="var(--diagram-accent, #4F46E5)" stroke="none" stroke-width="2"/>
-  <circle cx="108" cy="214" r="4" fill="var(--diagram-accent, #4F46E5)" stroke="none" stroke-width="2"/>
-  <text x="132" y="221" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="220" data-safe-height="28"><tspan x="132" dy="0">SENDER</tspan></text>
-  <text x="82" y="274" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="266" data-safe-height="83"><tspan x="82" dy="0">Application bytes: A B C</tspan></text>
-  <rect x="830" y="195" width="310" height="150" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
-  <path d="M 846 196 H 1124 A 15 15 0 0 1 1139 211 V 234 H 831 V 211 A 15 15 0 0 1 846 196 Z" fill="var(--diagram-surface-strong, #EEF2FF)" stroke="none" stroke-width="1.5"/>
-  <circle cx="848" cy="214" r="4" fill="var(--diagram-accent, #4F46E5)" stroke="none" stroke-width="2"/>
-  <circle cx="863" cy="214" r="4" fill="var(--diagram-accent, #4F46E5)" stroke="none" stroke-width="2"/>
-  <circle cx="878" cy="214" r="4" fill="var(--diagram-accent, #4F46E5)" stroke="none" stroke-width="2"/>
-  <text x="902" y="221" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="220" data-safe-height="28"><tspan x="902" dy="0">RECEIVER</tspan></text>
-  <text x="852" y="274" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="266" data-safe-height="83"><tspan x="852" dy="0">Ordered bytes: A B C</tspan></text>
-  <rect x="60" y="385" width="245" height="62" rx="9" fill="var(--diagram-surface-strong, #EEF2FF)" stroke="var(--diagram-accent, #4F46E5)" stroke-width="1.5"/>
-  <text x="80" y="425" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="205" data-safe-height="30"><tspan x="80" dy="0">seq 1 / A</tspan></text>
-  <!-- IP packet carrying seq 1 / A traverses the network -->
-  <path d="M305 420C480 420 635 500 830 500" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #4F46E5)" opacity="0.9" aria-hidden="true" focusable="false"><animateMotion dur="2.8s" begin="0.00s" calcMode="linear" repeatCount="indefinite" path="M305 420C480 420 635 500 830 500" /></circle>
-  <rect x="830" y="465" width="310" height="62" rx="9" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent, #4F46E5)" stroke-width="1.5"/>
-  <text x="850" y="505" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="270" data-safe-height="30"><tspan x="850" dy="0">Buffer A</tspan></text>
-  <rect x="60" y="465" width="245" height="62" rx="9" fill="var(--diagram-surface-strong, #EEF2FF)" stroke="var(--diagram-accent, #4F46E5)" stroke-width="1.5"/>
-  <text x="80" y="505" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="205" data-safe-height="30"><tspan x="80" dy="0">seq 2 / B</tspan></text>
-  <!-- IP packet carrying seq 2 / B traverses the network -->
-  <path d="M305 500C480 500 635 420 830 420" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #4F46E5)" opacity="0.9" aria-hidden="true" focusable="false"><animateMotion dur="2.8s" begin="0.55s" calcMode="linear" repeatCount="indefinite" path="M305 500C480 500 635 420 830 420" /></circle>
-  <rect x="830" y="385" width="310" height="62" rx="9" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent, #4F46E5)" stroke-width="1.5"/>
-  <text x="850" y="425" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="270" data-safe-height="30"><tspan x="850" dy="0">Buffer B</tspan></text>
-  <rect x="60" y="545" width="245" height="62" rx="9" fill="var(--diagram-surface-strong, #EEF2FF)" stroke="var(--diagram-accent, #4F46E5)" stroke-width="1.5"/>
-  <text x="80" y="585" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="205" data-safe-height="30"><tspan x="80" dy="0">seq 3 / C</tspan></text>
-  <!-- IP packet carrying seq 3 / C traverses the network -->
-  <path d="M305 580C480 580 635 580 830 580" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #4F46E5)" opacity="0.9" aria-hidden="true" focusable="false"><animateMotion dur="2.8s" begin="1.10s" calcMode="linear" repeatCount="indefinite" path="M305 580C480 580 635 580 830 580" /></circle>
-  <rect x="830" y="545" width="310" height="62" rx="9" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent, #4F46E5)" stroke-width="1.5"/>
-  <text x="850" y="585" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="270" data-safe-height="30"><tspan x="850" dy="0">Buffer C</tspan></text>
-  <!-- TCP acknowledgements and retransmission provide reliable delivery -->
-  <path d="M830 655H305" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)" stroke-dasharray="8 7"/>
-  <text x="590" y="686" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-accent, #4F46E5)" text-anchor="middle" data-safe-width="650" data-safe-height="23"><tspan x="590" dy="0">TCP ACK / retransmit missing data</tspan></text>
-  <text x="430" y="210" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="25" font-weight="700" fill="var(--diagram-accent, #4F46E5)" text-anchor="start" data-safe-width="320" data-safe-height="32"><tspan x="430" dy="0">IP network</tspan></text>
-  <text x="430" y="254" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="320" data-safe-height="60"><tspan x="430" dy="0">Packets can be reordered</tspan><tspan x="430" dy="30">or lost in transit.</tspan></text>
+
+  <!-- Background Canvas -->
+  <rect x="1" y="1" width="1198" height="738" rx="16" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5"/>
+
+  <!-- ==================== HEADER ZONE ==================== -->
+  <g id="header-group">
+    <!-- Category Eyebrow Pill -->
+    <rect x="50" y="24" width="284" height="26" rx="13" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+    <circle cx="64" cy="37" r="4" fill="var(--diagram-accent, #2563EB)"/>
+    <text x="76" y="41" font-size="11" font-weight="700" letter-spacing="0.8" fill="var(--diagram-text-muted, #526176)">NETWORKING · TCP/IP PROTOCOL SUITE</text>
+
+    <!-- Main Title -->
+    <text x="50" y="78" font-size="26" font-weight="800" fill="var(--diagram-title, #0F172A)">TCP/IP Packet Flow &amp; Stream Reassembly</text>
+
+    <!-- Subtitle -->
+    <text x="50" y="104" font-size="14.5" fill="var(--diagram-text-muted, #526176)">IP routes packets across best-effort network hops; TCP guarantees in-order stream reconstruction.</text>
+  </g>
+
+  <!-- ==================== MAIN ARCHITECTURAL CONTAINER ==================== -->
+  <g id="main-container">
+    <!-- Outer Card Fill -->
+    <rect x="50" y="130" width="1100" height="474" rx="14" fill="var(--diagram-surface, #FFFFFF)"/>
+
+    <!-- Header Strip -->
+    <path d="M 50,144 a 14,14 0 0 1 14,-14 h 1072 a 14,14 0 0 1 14,14 v 28 h -1100 z" fill="var(--diagram-surface-strong, #EFF6FF)"/>
+    <line x1="50" y1="172" x2="1150" y2="172" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+
+    <!-- Header Strip Content -->
+    <circle cx="70" cy="151" r="9" fill="var(--diagram-accent, #2563EB)"/>
+    <text x="70" y="154.5" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">⇄</text>
+    <text x="88" y="156" font-size="13.5" font-weight="750" fill="var(--diagram-title, #0F172A)">End-to-End Journey: Host Segmentation, Independent Routing, and Buffer Reassembly</text>
+
+    <!-- Header Protocol Badges -->
+    <rect x="740" y="141" width="118" height="22" rx="4" fill="var(--diagram-accent-surface, #EFF6FF)" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="1"/>
+    <text x="799" y="155.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--diagram-accent, #2563EB)">SENDER: TCP (L4)</text>
+
+    <rect x="868" y="141" width="126" height="22" rx="4" fill="var(--diagram-warning-surface, #FFFBEB)" stroke="var(--diagram-warning-border, #FDE68A)" stroke-width="1"/>
+    <text x="931" y="155.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--diagram-warning, #D97706)">TRANSIT: IP (L3)</text>
+
+    <rect x="1004" y="141" width="128" height="22" rx="4" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1"/>
+    <text x="1068" y="155.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--diagram-success, #059669)">RECEIVER: TCP (L4)</text>
+
+    <!-- ==================== 1. SENDER SUB-CARD ==================== -->
+    <g id="sender-subcard">
+      <rect x="70" y="184" width="260" height="404" rx="10" fill="var(--diagram-surface-subtle, #F1F5F9)"/>
+      
+      <!-- Sender Header Strip -->
+      <rect x="70" y="184" width="260" height="30" rx="10" fill="var(--diagram-surface-strong, #EFF6FF)"/>
+      <text x="82" y="204" font-size="12.5" font-weight="750" fill="var(--diagram-title, #0F172A)">Sender Host (Client)</text>
+      <rect x="256" y="190" width="64" height="18" rx="3" fill="var(--diagram-accent-surface, #EFF6FF)" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="1"/>
+      <text x="288" y="202.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--diagram-accent, #2563EB)">L4 → L3</text>
+
+      <!-- Application Layer Stream -->
+      <rect x="80" y="222" width="240" height="48" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="1.2"/>
+      <text x="200" y="240" text-anchor="middle" font-size="10" font-weight="700" fill="var(--diagram-accent, #2563EB)">APPLICATION BYTE STREAM</text>
+      <text x="200" y="258" text-anchor="middle" font-size="13" font-weight="750" fill="var(--diagram-title, #0F172A)">Stream: "A B C"</text>
+
+      <!-- Downward Arrow with Clear Shaft -->
+      <path d="M 200 270 V 284" fill="none" stroke="var(--diagram-accent, #2563EB)" stroke-width="1.8" marker-end="url(#arrow-accent)"/>
+
+      <!-- TCP Segmentation Box -->
+      <rect x="80" y="286" width="240" height="198" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2"/>
+      <text x="200" y="303" text-anchor="middle" font-size="10" font-weight="700" fill="var(--diagram-text-muted, #526176)">TCP SEGMENTATION (LAYER 4)</text>
+
+      <!-- Segment 1 -->
+      <rect x="88" y="312" width="224" height="44" rx="5" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      <rect x="94" y="322" width="42" height="18" rx="3" fill="var(--diagram-surface-strong, #EFF6FF)" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="1"/>
+      <text x="115" y="334.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--diagram-accent, #2563EB)">IP Hdr</text>
+      <rect x="140" y="322" width="46" height="18" rx="3" fill="var(--diagram-purple-surface, #F5F3FF)" stroke="var(--diagram-purple-border, #DDD6FE)" stroke-width="1"/>
+      <text x="163" y="334.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--diagram-purple, #7C3AED)">Seq 1</text>
+      <rect x="190" y="322" width="48" height="18" rx="3" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1"/>
+      <text x="214" y="334.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--diagram-success, #059669)">Byte A</text>
+      <text x="286" y="335" text-anchor="middle" font-size="11" font-weight="750" fill="var(--diagram-text-muted, #526176)">#1</text>
+      <text x="190" y="349" text-anchor="middle" font-size="8.5" fill="var(--diagram-text-muted, #526176)">Congested route</text>
+
+      <!-- Segment 2 -->
+      <rect x="88" y="362" width="224" height="44" rx="5" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-accent, #2563EB)" stroke-width="1.5"/>
+      <rect x="94" y="372" width="42" height="18" rx="3" fill="var(--diagram-surface-strong, #EFF6FF)" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="1"/>
+      <text x="115" y="384.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--diagram-accent, #2563EB)">IP Hdr</text>
+      <rect x="140" y="372" width="46" height="18" rx="3" fill="var(--diagram-purple-surface, #F5F3FF)" stroke="var(--diagram-purple-border, #DDD6FE)" stroke-width="1"/>
+      <text x="163" y="384.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--diagram-purple, #7C3AED)">Seq 2</text>
+      <rect x="190" y="372" width="48" height="18" rx="3" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1"/>
+      <text x="214" y="384.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--diagram-success, #059669)">Byte B</text>
+      <text x="286" y="385" text-anchor="middle" font-size="11" font-weight="750" fill="var(--diagram-accent, #2563EB)">#2</text>
+      <text x="190" y="399" text-anchor="middle" font-size="8.5" font-weight="600" fill="var(--diagram-accent, #2563EB)">Fast path · Overtakes #1</text>
+
+      <!-- Segment 3 -->
+      <rect x="88" y="412" width="224" height="44" rx="5" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      <rect x="94" y="422" width="42" height="18" rx="3" fill="var(--diagram-surface-strong, #EFF6FF)" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="1"/>
+      <text x="115" y="434.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--diagram-accent, #2563EB)">IP Hdr</text>
+      <rect x="140" y="422" width="46" height="18" rx="3" fill="var(--diagram-purple-surface, #F5F3FF)" stroke="var(--diagram-purple-border, #DDD6FE)" stroke-width="1"/>
+      <text x="163" y="434.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--diagram-purple, #7C3AED)">Seq 3</text>
+      <rect x="190" y="422" width="48" height="18" rx="3" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1"/>
+      <text x="214" y="434.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--diagram-success, #059669)">Byte C</text>
+      <text x="286" y="435" text-anchor="middle" font-size="11" font-weight="750" fill="var(--diagram-text-muted, #526176)">#3</text>
+      <text x="190" y="449" text-anchor="middle" font-size="8.5" fill="var(--diagram-text-muted, #526176)">Standard transit</text>
+
+      <text x="200" y="471" text-anchor="middle" font-size="9" fill="var(--diagram-text-muted, #526176)">Byte sequence numbering</text>
+
+      <!-- Feedback: Sliding Window Box -->
+      <rect x="80" y="492" width="240" height="84" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="1.2"/>
+      <text x="200" y="512" text-anchor="middle" font-size="10" font-weight="700" fill="var(--diagram-accent, #2563EB)">FEEDBACK &amp; SLIDING WINDOW</text>
+      <text x="200" y="534" text-anchor="middle" font-size="13" font-weight="750" fill="var(--diagram-title, #0F172A)">Receives ACK 4</text>
+      <text x="200" y="552" text-anchor="middle" font-size="9.5" fill="var(--diagram-text-muted, #526176)">Bytes A, B, C acknowledged</text>
+      <text x="200" y="567" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--diagram-success, #059669)">Advances send window</text>
+
+      <!-- Border Rendered Last in Subcard -->
+      <rect x="70" y="184" width="260" height="404" rx="10" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2"/>
+    </g>
+
+    <!-- ==================== 2. CENTER IP NETWORK (TRANSIT CLOUD) ==================== -->
+    <g id="network-center-zone">
+      <!-- Container Background Fill -->
+      <rect x="345" y="184" width="510" height="404" rx="10" fill="var(--diagram-surface-subtle, #F1F5F9)"/>
+      
+      <!-- Network Header Strip -->
+      <rect x="345" y="184" width="510" height="30" rx="10" fill="var(--diagram-surface-strong, #EFF6FF)"/>
+      <text x="358" y="204" font-size="12.5" font-weight="750" fill="var(--diagram-title, #0F172A)">IP Network (Best-Effort Routing)</text>
+      <rect x="696" y="190" width="146" height="18" rx="3" fill="var(--diagram-warning-surface, #FFFBEB)" stroke="var(--diagram-warning-border, #FDE68A)" stroke-width="1"/>
+      <text x="769" y="202.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--diagram-warning, #D97706)">NO ORDER GUARANTEE</text>
+
+      <!-- Alert Callout Banner -->
+      <rect x="358" y="222" width="484" height="44" rx="6" fill="var(--diagram-warning-surface, #FFFBEB)" stroke="var(--diagram-warning-border, #FDE68A)" stroke-width="1.2"/>
+      <circle cx="376" cy="244" r="10" fill="var(--diagram-warning, #D97706)"/>
+      <text x="376" y="248" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">!</text>
+      <text x="394" y="239" font-size="11.5" font-weight="700" fill="var(--diagram-warning, #D97706)">Independent Routing: Seq 2 takes a fast link and overtakes Seq 1</text>
+      <text x="394" y="254" font-size="10" fill="var(--diagram-text-muted, #526176)">IP delivers datagrams as they arrive without ordering, sequencing, or reassembly.</text>
+    </g>
+
+    <!-- ==================== 3. RECEIVER SUB-CARD ==================== -->
+    <g id="receiver-subcard">
+      <rect x="870" y="184" width="260" height="404" rx="10" fill="var(--diagram-surface-subtle, #F1F5F9)"/>
+
+      <!-- Receiver Header Strip -->
+      <rect x="870" y="184" width="260" height="30" rx="10" fill="var(--diagram-surface-strong, #EFF6FF)"/>
+      <text x="882" y="204" font-size="12.5" font-weight="750" fill="var(--diagram-title, #0F172A)">Receiver Host (Server)</text>
+      <rect x="1056" y="190" width="64" height="18" rx="3" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1"/>
+      <text x="1088" y="202.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--diagram-success, #059669)">L3 → L4</text>
+
+      <!-- TCP Receive Buffer Box -->
+      <rect x="880" y="222" width="240" height="260" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1.2"/>
+      <text x="1000" y="240" text-anchor="middle" font-size="10" font-weight="700" fill="var(--diagram-text-muted, #526176)">TCP RECEIVE BUFFER (LAYER 4)</text>
+      <text x="1000" y="254" text-anchor="middle" font-size="8.5" fill="var(--diagram-text-muted, #526176)">Buffers out-of-order packets until sequential</text>
+
+      <!-- Slot 1: Seq 2 (Arrived 1st) -->
+      <rect x="888" y="264" width="224" height="44" rx="5" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-accent, #2563EB)" stroke-width="1.5"/>
+      <rect x="894" y="274" width="46" height="18" rx="3" fill="var(--diagram-purple-surface, #F5F3FF)" stroke="var(--diagram-purple-border, #DDD6FE)" stroke-width="1"/>
+      <text x="917" y="286.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--diagram-purple, #7C3AED)">Seq 2</text>
+      <rect x="944" y="274" width="48" height="18" rx="3" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1"/>
+      <text x="968" y="286.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--diagram-success, #059669)">Byte B</text>
+      <rect x="1022" y="274" width="82" height="18" rx="9" fill="var(--diagram-accent-surface, #EFF6FF)" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="1"/>
+      <text x="1063" y="286.5" text-anchor="middle" font-size="8.5" font-weight="750" fill="var(--diagram-accent, #2563EB)">ARRIVED 1ST</text>
+      <text x="1000" y="301" text-anchor="middle" font-size="8.5" font-weight="600" fill="var(--diagram-accent, #2563EB)">Buffered: Waiting for missing Seq 1</text>
+
+      <!-- Slot 2: Seq 1 (Arrived 2nd) -->
+      <rect x="888" y="314" width="224" height="44" rx="5" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-success, #059669)" stroke-width="1.5"/>
+      <rect x="894" y="324" width="46" height="18" rx="3" fill="var(--diagram-purple-surface, #F5F3FF)" stroke="var(--diagram-purple-border, #DDD6FE)" stroke-width="1"/>
+      <text x="917" y="336.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--diagram-purple, #7C3AED)">Seq 1</text>
+      <rect x="944" y="324" width="48" height="18" rx="3" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1"/>
+      <text x="968" y="336.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--diagram-success, #059669)">Byte A</text>
+      <rect x="1022" y="324" width="82" height="18" rx="9" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1"/>
+      <text x="1063" y="336.5" text-anchor="middle" font-size="8.5" font-weight="750" fill="var(--diagram-success, #059669)">ARRIVED 2ND</text>
+      <text x="1000" y="351" text-anchor="middle" font-size="8.5" font-weight="600" fill="var(--diagram-success, #059669)">Head gap filled: 1 &amp; 2 contiguous</text>
+
+      <!-- Slot 3: Seq 3 (Arrived 3rd) -->
+      <rect x="888" y="364" width="224" height="44" rx="5" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      <rect x="894" y="374" width="46" height="18" rx="3" fill="var(--diagram-purple-surface, #F5F3FF)" stroke="var(--diagram-purple-border, #DDD6FE)" stroke-width="1"/>
+      <text x="917" y="386.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--diagram-purple, #7C3AED)">Seq 3</text>
+      <rect x="944" y="374" width="48" height="18" rx="3" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1"/>
+      <text x="968" y="386.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--diagram-success, #059669)">Byte C</text>
+      <rect x="1022" y="374" width="82" height="18" rx="9" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      <text x="1063" y="386.5" text-anchor="middle" font-size="8.5" font-weight="750" fill="var(--diagram-text-muted, #526176)">ARRIVED 3RD</text>
+      <text x="1000" y="401" text-anchor="middle" font-size="8.5" fill="var(--diagram-text-muted, #526176)">Sequence 1-3 complete</text>
+
+      <!-- Reassembly Confirmation Pill -->
+      <rect x="918" y="420" width="164" height="20" rx="10" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1"/>
+      <text x="1000" y="433.5" text-anchor="middle" font-size="9" font-weight="750" fill="var(--diagram-success, #059669)">Reassembled: 1 → 2 → 3</text>
+
+      <!-- Downward Arrow -->
+      <path d="M 1000 448 V 480" fill="none" stroke="var(--diagram-success, #059669)" stroke-width="1.8" marker-end="url(#arrow-success)"/>
+
+      <!-- Application Delivery Box -->
+      <rect x="880" y="488" width="240" height="88" rx="6" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success, #059669)" stroke-width="1.5"/>
+      <text x="1000" y="508" text-anchor="middle" font-size="10" font-weight="700" fill="var(--diagram-success, #059669)">DELIVERED TO APP (IN ORDER)</text>
+      <text x="1000" y="530" text-anchor="middle" font-size="14" font-weight="800" fill="var(--diagram-title, #0F172A)">Stream: "A B C"</text>
+      <text x="1000" y="548" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--diagram-success, #059669)">Zero missing bytes · Fully ordered</text>
+      <text x="1000" y="563" text-anchor="middle" font-size="9" fill="var(--diagram-text-muted, #526176)">Continuous reliable byte stream</text>
+
+      <!-- Border Rendered Last in Subcard -->
+      <rect x="870" y="184" width="260" height="404" rx="10" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2"/>
+    </g>
+
+    <!-- ==================== FLOW STREAMS (PAINTED ON TOP OF CONTAINERS) ==================== -->
+    <g id="flow-streams-visible">
+      <!-- Stream 2: Fast Shortcut Path (Seq 2 curves up to Router R1 at y=286, arrives 1st at Receiver Slot 1) -->
+      <path id="path-seq2" d="M 330 384 C 430 384, 480 286, 546 286 H 870" fill="none" stroke="var(--diagram-accent, #2563EB)" stroke-width="2.5" marker-end="url(#arrow-accent)"/>
+      <circle class="flow-packet" r="4.5" fill="var(--diagram-accent, #2563EB)" opacity="0">
+        <animateMotion path="M 330 384 C 430 384, 480 286, 546 286 H 870" dur="2.0s" repeatCount="indefinite"/>
+        <set attributeName="opacity" to="1" begin="0.1s"/>
+      </circle>
+
+      <!-- Stream 1: Slower Route (Seq 1 curves down to Router R2 at y=350, arrives 2nd at Receiver Slot 2) -->
+      <path id="path-seq1" d="M 330 334 C 430 334, 480 350, 546 350 H 654 C 720 350, 780 336, 870 336" fill="none" stroke="var(--diagram-purple, #7C3AED)" stroke-width="2.5" marker-end="url(#arrow-purple)"/>
+      <circle class="flow-packet" r="4.5" fill="var(--diagram-purple, #7C3AED)" opacity="0">
+        <animateMotion path="M 330 334 C 430 334, 480 350, 546 350 H 654 C 720 350, 780 336, 870 336" dur="2.8s" begin="0.4s" repeatCount="indefinite"/>
+        <set attributeName="opacity" to="1" begin="0.4s"/>
+      </circle>
+
+      <!-- Stream 3: Standard Route (Seq 3 curves through Router R3 at y=410, arrives 3rd at Receiver Slot 3) -->
+      <path id="path-seq3" d="M 330 434 C 430 434, 480 410, 546 410 H 654 C 720 410, 780 386, 870 386" fill="none" stroke="var(--diagram-text-muted, #526176)" stroke-width="2" marker-end="url(#arrow-muted)"/>
+      <circle class="flow-packet" r="4" fill="var(--diagram-text-muted, #526176)" opacity="0">
+        <animateMotion path="M 330 434 C 430 434, 480 410, 546 410 H 654 C 720 410, 780 386, 870 386" dur="2.4s" begin="0.8s" repeatCount="indefinite"/>
+        <set attributeName="opacity" to="1" begin="0.8s"/>
+      </circle>
+
+      <!-- Reverse Stream: TCP ACK 4 Feedback Flow -->
+      <path id="path-ack" d="M 870 522 H 330" fill="none" stroke="var(--diagram-success, #059669)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-success)"/>
+      <circle class="flow-packet" r="4.5" fill="var(--diagram-success, #059669)" opacity="0">
+        <animateMotion path="M 870 522 H 330" dur="2.2s" begin="1.2s" repeatCount="indefinite"/>
+        <set attributeName="opacity" to="1" begin="1.2s"/>
+      </circle>
+    </g>
+
+    <!-- ==================== ROUTER NODES & ACK BADGE (OVER FLOW PATHS) ==================== -->
+    <g id="router-nodes-layer">
+      <!-- Router R1 (Fast Route on Path 2) -->
+      <g id="router-r1">
+        <rect x="546" y="270" width="108" height="32" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent, #2563EB)" stroke-width="1.4"/>
+        <circle cx="560" cy="286" r="4" fill="var(--diagram-accent, #2563EB)"/>
+        <text x="572" y="290" font-size="11" font-weight="750" fill="var(--diagram-title, #0F172A)">R1</text>
+        <text x="594" y="290" font-size="8.5" font-weight="600" fill="var(--diagram-accent, #2563EB)">Fast link</text>
+      </g>
+
+      <!-- Router R2 (Congested Route on Path 1) -->
+      <g id="router-r2">
+        <rect x="546" y="334" width="108" height="32" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-purple, #7C3AED)" stroke-width="1.4"/>
+        <circle cx="560" cy="350" r="4" fill="var(--diagram-purple, #7C3AED)"/>
+        <text x="572" y="354" font-size="11" font-weight="750" fill="var(--diagram-title, #0F172A)">R2</text>
+        <text x="594" y="354" font-size="8.5" font-weight="600" fill="var(--diagram-purple, #7C3AED)">Queue delay</text>
+      </g>
+
+      <!-- Router R3 (Standard Route on Path 3) -->
+      <g id="router-r3">
+        <rect x="546" y="394" width="108" height="32" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2"/>
+        <circle cx="560" cy="410" r="4" fill="var(--diagram-text-muted, #526176)"/>
+        <text x="572" y="414" font-size="11" font-weight="750" fill="var(--diagram-title, #0F172A)">R3</text>
+        <text x="594" y="414" font-size="8.5" font-weight="600" fill="var(--diagram-text-muted, #526176)">Standard</text>
+      </g>
+
+      <!-- TCP ACK 4 Badge Pill (Declared Over Reverse Stream) -->
+      <rect x="470" y="508" width="260" height="28" rx="14" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1.4"/>
+      <circle cx="488" cy="522" r="4.5" fill="var(--diagram-success, #059669)" class="pulse-beacon"/>
+      <text x="608" y="526" text-anchor="middle" font-size="11" font-weight="700" fill="var(--diagram-success, #059669)">TCP ACK 4 (Cumulative Confirmation)</text>
+    </g>
+
+    <!-- Center Zone Outer Border (Rendered Last) -->
+    <rect x="345" y="184" width="510" height="404" rx="10" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2"/>
+
+    <!-- Main Container Outer Border (Rendered Last) -->
+    <rect x="50" y="130" width="1100" height="474" rx="14" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5"/>
+  </g>
+
+  <!-- ==================== 4. ARCHITECTURAL PRINCIPLE BANNER ==================== -->
+  <g id="takeaway-banner">
+    <!-- Banner Fill -->
+    <rect x="50" y="622" width="1100" height="94" rx="12" fill="var(--diagram-surface-strong, #EFF6FF)"/>
+
+    <!-- Banner Header Pill -->
+    <rect x="70" y="635" width="350" height="22" rx="11" fill="var(--diagram-accent, #2563EB)"/>
+    <text x="245" y="650" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="0.4" fill="#FFFFFF">ARCHITECTURAL PRINCIPLE: END-TO-END DELIVERY</text>
+
+    <!-- Dual-line Explanation -->
+    <text x="70" y="678" font-size="12.5" xml:space="preserve">
+      <tspan font-weight="700" fill="var(--diagram-title, #0F172A)">IP (Layer 3) Contract: </tspan>
+      <tspan fill="var(--diagram-text, #1E293B)">Connectionless, best-effort packet delivery across hops with zero ordering or latency guarantees.</tspan>
+    </text>
+    <text x="70" y="700" font-size="12.5" xml:space="preserve">
+      <tspan font-weight="700" fill="var(--diagram-title, #0F172A)">TCP (Layer 4) Contract: </tspan>
+      <tspan fill="var(--diagram-text, #1E293B)">Reliable stream abstraction using sequence numbers, buffers, and ACKs to guarantee in-order delivery.</tspan>
+    </text>
+
+    <!-- Border Rendered Last -->
+    <rect x="50" y="622" width="1100" height="94" rx="12" fill="none" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="1.5"/>
+  </g>
 </svg>

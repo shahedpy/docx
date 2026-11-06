@@ -1,103 +1,167 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
-  <title id="title">HTTP request and response cycle</title>
-  <desc id="desc">A browser sends an HTTP request with method, path, headers, and optional body. An origin server returns a response with status, headers, and body. HTTPS protects this exchange with TLS; the displayed request and response lines are HTTP/1.1 examples.</desc>
+  <title id="title">HTTP Request and Response Cycle</title>
+  <desc id="desc">Architectural diagram of the HTTP request and response cycle between a web client and an origin server. The client issues an HTTP request with method, headers, and target path, while the origin server processes the request and returns an HTTP response with a status code, response headers, and payload over a secure TLS channel.</desc>
   <defs>
     <style>
       :root {
         --diagram-bg: #F8FAFC;
-        --diagram-bg-start: #FFFFFF;
-        --diagram-bg-end: #EEF2FF;
         --diagram-surface: #FFFFFF;
-        --diagram-surface-strong: #EEF2FF;
+        --diagram-surface-strong: #EFF6FF;
+        --diagram-surface-subtle: #F1F5F9;
         --diagram-title: #0F172A;
-        --diagram-text: #172033;
+        --diagram-text: #1E293B;
         --diagram-text-muted: #526176;
-        --diagram-border: #E2E8F0;
-        --diagram-accent: #4F46E5;
-        --diagram-accent-surface: #EEF2FF;
-        --diagram-code-bg: #101C2A;
-        --diagram-code-border: #25364A;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-code-bg: #0F172A;
+        --diagram-code-border: #1E293B;
         --diagram-code-header: #1E293B;
-        --diagram-code-header-text: #CBD5E1;
-        --diagram-code-text: #D9FBEF;
+        --diagram-code-header-text: #94A3B8;
+        --diagram-code-text: #38BDF8;
         --diagram-shadow-color: #0F172A;
-        --diagram-shadow-opacity: .04;
-        --diagram-arrow-muted: #64748B;
+        --diagram-shadow-opacity: .06;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --diagram-bg: #0F172A;
-          --diagram-bg-start: #152232;
-          --diagram-bg-end: #1c2142;
+          --diagram-bg: #0B1120;
           --diagram-surface: #1E293B;
-          --diagram-surface-strong: #272e59;
-          --diagram-title: #F0F6FC;
+          --diagram-surface-strong: #172B4D;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
           --diagram-text: #E2E8F0;
           --diagram-text-muted: #94A3B8;
-          --diagram-border: #334458;
-          --diagram-accent: #818CF8;
-          --diagram-accent-surface: #272e59;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #60A5FA;
+          --diagram-accent-surface: #1E3A8A;
+          --diagram-accent-border: #2563EB;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #059669;
+          --diagram-danger: #F87171;
+          --diagram-danger-surface: #450A0A;
+          --diagram-danger-border: #DC2626;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #B45309;
           --diagram-code-bg: #0B131E;
-          --diagram-code-border: #2D3F56;
-          --diagram-code-header: #152232;
-          --diagram-code-header-text: #94A3B8;
-          --diagram-code-text: #A7F3D0;
+          --diagram-code-border: #243247;
+          --diagram-code-header: #152238;
+          --diagram-code-header-text: #CBD5E1;
+          --diagram-code-text: #7DD3FC;
           --diagram-shadow-color: #000000;
-          --diagram-shadow-opacity: .25;
-          --diagram-arrow-muted: #94A3B8;
+          --diagram-shadow-opacity: .35;
+          --badge-accent-text: #0F172A;
+          --badge-success-text: #022C22;
         }
       }
       :root[data-theme="dark"] svg,
       [data-theme="dark"] svg {
-        --diagram-bg: #0F172A;
-        --diagram-bg-start: #152232;
-        --diagram-bg-end: #1c2142;
+        --diagram-bg: #0B1120;
         --diagram-surface: #1E293B;
-        --diagram-surface-strong: #272e59;
-        --diagram-title: #F0F6FC;
+        --diagram-surface-strong: #172B4D;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
         --diagram-text: #E2E8F0;
         --diagram-text-muted: #94A3B8;
-        --diagram-border: #334458;
-        --diagram-accent: #818CF8;
-        --diagram-accent-surface: #272e59;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #60A5FA;
+        --diagram-accent-surface: #1E3A8A;
+        --diagram-accent-border: #2563EB;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #059669;
+        --diagram-danger: #F87171;
+        --diagram-danger-surface: #450A0A;
+        --diagram-danger-border: #DC2626;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #B45309;
         --diagram-code-bg: #0B131E;
-        --diagram-code-border: #2D3F56;
-        --diagram-code-header: #152232;
-        --diagram-code-header-text: #94A3B8;
-        --diagram-code-text: #A7F3D0;
+        --diagram-code-border: #243247;
+        --diagram-code-header: #152238;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #7DD3FC;
         --diagram-shadow-color: #000000;
-        --diagram-shadow-opacity: .25;
-        --diagram-arrow-muted: #94A3B8;
+        --diagram-shadow-opacity: .35;
+        --badge-accent-text: #0F172A;
+        --badge-success-text: #022C22;
       }
       :root[data-theme="light"] svg,
       [data-theme="light"] svg {
         --diagram-bg: #F8FAFC;
-        --diagram-bg-start: #FFFFFF;
-        --diagram-bg-end: #EEF2FF;
         --diagram-surface: #FFFFFF;
-        --diagram-surface-strong: #EEF2FF;
+        --diagram-surface-strong: #EFF6FF;
+        --diagram-surface-subtle: #F1F5F9;
         --diagram-title: #0F172A;
-        --diagram-text: #172033;
+        --diagram-text: #1E293B;
         --diagram-text-muted: #526176;
-        --diagram-border: #E2E8F0;
-        --diagram-accent: #4F46E5;
-        --diagram-accent-surface: #EEF2FF;
-        --diagram-code-bg: #101C2A;
-        --diagram-code-border: #25364A;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-code-bg: #0F172A;
+        --diagram-code-border: #1E293B;
         --diagram-code-header: #1E293B;
-        --diagram-code-header-text: #CBD5E1;
-        --diagram-code-text: #D9FBEF;
+        --diagram-code-header-text: #94A3B8;
+        --diagram-code-text: #38BDF8;
         --diagram-shadow-color: #0F172A;
-        --diagram-shadow-opacity: .04;
-        --diagram-arrow-muted: #64748B;
+        --diagram-shadow-opacity: .06;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
       }
-      .flow-packet {
-        pointer-events: none;
+
+      /* Motion flows and pulse animations */
+      .flow-stream {
+        stroke-dasharray: 6 6;
+        animation: flowDash 2.4s linear infinite;
       }
+      .flow-stream-reverse {
+        stroke-dasharray: 6 6;
+        animation: flowDashReverse 2.4s linear infinite;
+      }
+      @keyframes flowDash {
+        to { stroke-dashoffset: -24; }
+      }
+      @keyframes flowDashReverse {
+        to { stroke-dashoffset: 24; }
+      }
+      @keyframes pulseBeacon {
+        0%, 100% { opacity: 0.95; }
+        50% { opacity: 0.45; }
+      }
+      .pulse-beacon {
+        animation: pulseBeacon 2.0s ease-in-out infinite;
+      }
+
       @media (prefers-reduced-motion: reduce) {
-        .flow-packet,
-        animateMotion {
-          display: none !important;
+        .flow-stream, .flow-stream-reverse, .pulse-beacon {
+          animation: none !important;
         }
         animate, animateMotion {
           dur: 0s !important;
@@ -105,50 +169,348 @@
         }
       }
     </style>
-    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/></filter>
-    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #4F46E5)"/></marker>
-    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-arrow-muted, #64748B)"/></marker>
+    <filter id="shadow" x="-5%" y="-8%" width="110%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+    <marker id="arrow-accent" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent)"/>
+    </marker>
+    <marker id="arrow-success" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-success)"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-text-muted)"/>
+    </marker>
   </defs>
-  <rect width="1200" height="720" rx="24" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
-  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent, #4F46E5)" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">NETWORKING / HTTP REQUEST AND RESPONSE CYCLE</tspan></text>
-  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">HTTP request and response cycle</tspan></text>
-  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">Request and response messages travel in opposite directions.</tspan></text>
-  <rect x="60" y="265" width="235" height="260" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
-  <path d="M 76 266 H 279 A 15 15 0 0 1 294 281 V 304 H 61 V 281 A 15 15 0 0 1 76 266 Z" fill="var(--diagram-surface-strong, #EEF2FF)" stroke="none" stroke-width="1.5"/>
-  <circle cx="78" cy="284" r="4" fill="var(--diagram-accent, #4F46E5)" stroke="none" stroke-width="2"/>
-  <circle cx="93" cy="284" r="4" fill="var(--diagram-accent, #4F46E5)" stroke="none" stroke-width="2"/>
-  <circle cx="108" cy="284" r="4" fill="var(--diagram-accent, #4F46E5)" stroke="none" stroke-width="2"/>
-  <text x="132" y="291" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="145" data-safe-height="28"><tspan x="132" dy="0">Client</tspan></text>
-  <text x="82" y="344" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="191" data-safe-height="193"><tspan x="82" dy="0">Browser or app</tspan></text>
-  <rect x="905" y="265" width="235" height="260" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
-  <rect x="927" y="285" width="191" height="24" rx="5" fill="var(--diagram-surface-strong, #EEF2FF)" stroke="var(--diagram-accent, #4F46E5)" stroke-width="1.5"/>
-  <circle cx="1102" cy="297" r="3" fill="var(--diagram-accent, #4F46E5)" stroke="none" stroke-width="2"/>
-  <path d="M937 297h137" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="2" stroke-linejoin="round"/>
-  <rect x="927" y="315" width="191" height="24" rx="5" fill="var(--diagram-surface-strong, #EEF2FF)" stroke="var(--diagram-accent, #4F46E5)" stroke-width="1.5"/>
-  <circle cx="1102" cy="327" r="3" fill="var(--diagram-accent, #4F46E5)" stroke="none" stroke-width="2"/>
-  <path d="M937 327h137" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="2" stroke-linejoin="round"/>
-  <text x="927" y="364" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="191" data-safe-height="30"><tspan x="927" dy="0">Server / API</tspan></text>
-  <text x="927" y="402" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="191" data-safe-height="133"><tspan x="927" dy="0">Route + execute</tspan></text>
-  <rect x="380" y="195" width="435" height="180" rx="18" fill="var(--diagram-code-bg, #101C2A)" stroke="var(--diagram-code-border, #25364A)" stroke-width="1.5" filter="url(#shadow)"/>
-  <path d="M 397 196 H 798 A 16 16 0 0 1 814 212 V 234 H 381 V 212 A 16 16 0 0 1 397 196 Z" fill="var(--diagram-code-header, #1E293B)" stroke="none" stroke-width="1.5"/>
-  <text x="402" y="221" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="17" font-weight="700" fill="var(--diagram-code-header-text, #CBD5E1)" text-anchor="start" data-safe-width="391" data-safe-height="22"><tspan x="402" dy="0">HTTP/1.1 REQUEST</tspan></text>
-  <text x="404" y="273" font-family="Menlo,monospace" font-size="21" font-weight="400" fill="var(--diagram-code-text, #D9FBEF)" text-anchor="start" data-safe-width="387" data-safe-height="112"><tspan x="404" dy="0">GET /items HTTP/1.1</tspan><tspan x="404" dy="27">Host: api.example.com</tspan><tspan x="404" dy="27">Accept: application/json</tspan></text>
-  <rect x="380" y="445" width="435" height="180" rx="18" fill="var(--diagram-code-bg, #101C2A)" stroke="var(--diagram-code-border, #25364A)" stroke-width="1.5" filter="url(#shadow)"/>
-  <path d="M 397 446 H 798 A 16 16 0 0 1 814 462 V 484 H 381 V 462 A 16 16 0 0 1 397 446 Z" fill="var(--diagram-code-header, #1E293B)" stroke="none" stroke-width="1.5"/>
-  <text x="402" y="471" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="17" font-weight="700" fill="var(--diagram-code-header-text, #CBD5E1)" text-anchor="start" data-safe-width="391" data-safe-height="22"><tspan x="402" dy="0">HTTP/1.1 RESPONSE</tspan></text>
-  <text x="404" y="523" font-family="Menlo,monospace" font-size="20" font-weight="400" fill="var(--diagram-code-text, #D9FBEF)" text-anchor="start" data-safe-width="387" data-safe-height="111"><tspan x="404" dy="0">HTTP/1.1 200 OK</tspan><tspan x="404" dy="26">Content-Type: application/json</tspan><tspan x="404" dy="26"></tspan><tspan x="404" dy="26">[ ... items ... ]</tspan></text>
-  <!-- Client sends the HTTP request -->
-  <path d="M295 325H328Q340 325 340 313V297Q340 285 352 285H380" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #4F46E5)" opacity="0.9" aria-hidden="true" focusable="false"><animateMotion dur="2.8s" begin="0.00s" calcMode="linear" repeatCount="indefinite" path="M295 325H328Q340 325 340 313V297Q340 285 352 285H380" /></circle>
-  <!-- Request reaches the server -->
-  <path d="M815 285H848Q860 285 860 297V313Q860 325 872 325H905" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #4F46E5)" opacity="0.9" aria-hidden="true" focusable="false"><animateMotion dur="2.8s" begin="0.55s" calcMode="linear" repeatCount="indefinite" path="M815 285H848Q860 285 860 297V313Q860 325 872 325H905" /></circle>
-  <!-- Server sends the HTTP response -->
-  <path d="M905 455H872Q860 455 860 467V523Q860 535 848 535H815" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #4F46E5)" opacity="0.9" aria-hidden="true" focusable="false"><animateMotion dur="2.8s" begin="1.10s" calcMode="linear" repeatCount="indefinite" path="M905 455H872Q860 455 860 467V523Q860 535 848 535H815" /></circle>
-  <!-- Response reaches the client -->
-  <path d="M380 535H352Q340 535 340 523V467Q340 455 328 455H295" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #4F46E5)" opacity="0.9" aria-hidden="true" focusable="false"><animateMotion dur="2.8s" begin="1.65s" calcMode="linear" repeatCount="indefinite" path="M380 535H352Q340 535 340 523V467Q340 455 328 455H295" /></circle>
-  <path d="M60 630H1140" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1" stroke-linejoin="round"/>
-  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">HTTPS encrypts and authenticates the connection using TLS; optional bodies depend on the operation.</tspan></text>
+
+  <!-- Background Canvas -->
+  <rect width="1200" height="720" rx="20" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
+
+  <!-- ==================== HEADER ZONE ==================== -->
+  <g id="header-group">
+    <rect x="50" y="24" width="235" height="24" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1"/>
+    <text x="64" y="40" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent)" letter-spacing="0.6">NETWORKING / HTTP PROTOCOL</text>
+
+    <text x="50" y="76" font-family="Inter,Arial,sans-serif" font-size="26" font-weight="800" fill="var(--diagram-title)">HTTP Request and Response Cycle</text>
+    <text x="50" y="100" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="400" fill="var(--diagram-text-muted)">Request and response messages travel in opposite directions across an end-to-end TCP/TLS connection.</text>
+  </g>
+
+  <!-- ==================== MAIN CYCLE PANEL ==================== -->
+  <g id="cycle-card">
+    <!-- Card Background with Shadow -->
+    <rect x="50" y="120" width="1100" height="505" rx="14" fill="var(--diagram-surface)" filter="url(#shadow)"/>
+
+    <!-- Header Fill with Top Radii -->
+    <path d="M 50 134 A 14 14 0 0 1 64 120 H 1136 A 14 14 0 0 1 1150 134 V 158 H 50 Z" fill="var(--diagram-surface-strong)"/>
+    <line x1="50" y1="158" x2="1150" y2="158" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+
+    <!-- Header Content -->
+    <circle cx="74" cy="139" r="11" fill="var(--diagram-accent)"/>
+    <text x="74" y="143" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--badge-accent-text, #FFFFFF)" text-anchor="middle">⇄</text>
+    <text x="96" y="144" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="700" fill="var(--diagram-title)">Full-Duplex Client-Server Exchange</text>
+    <rect x="880" y="129" width="250" height="20" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+    <text x="1005" y="143" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-accent)" text-anchor="middle">Stateless Application Layer · TLS 1.3</text>
+
+    <!-- ==================== UNDERLYING FLOW PATHS & ANIMATION ==================== -->
+    <!-- Top Flow: Request Path (Client -> Request Terminal -> Server) -->
+    <g id="request-flow-stream">
+      <path d="M 295 265 H 345" fill="none" stroke="var(--diagram-accent)" stroke-width="2.5" class="flow-stream" marker-end="url(#arrow-accent)"/>
+      <path d="M 855 265 H 905" fill="none" stroke="var(--diagram-accent)" stroke-width="2.5" class="flow-stream" marker-end="url(#arrow-accent)"/>
+      <circle r="4.5" fill="var(--diagram-accent)">
+        <animateMotion path="M 295 265 H 345" dur="1.4s" repeatCount="indefinite"/>
+      </circle>
+      <circle r="4.5" fill="var(--diagram-accent)">
+        <animateMotion path="M 855 265 H 905" dur="1.4s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+
+    <!-- Bottom Flow: Response Path (Server -> Response Terminal -> Client) -->
+    <g id="response-flow-stream">
+      <path d="M 905 485 H 855" fill="none" stroke="var(--diagram-success)" stroke-width="2.5" class="flow-stream" marker-end="url(#arrow-success)"/>
+      <path d="M 345 485 H 295" fill="none" stroke="var(--diagram-success)" stroke-width="2.5" class="flow-stream" marker-end="url(#arrow-success)"/>
+      <circle r="4.5" fill="var(--diagram-success)">
+        <animateMotion path="M 905 485 H 855" dur="1.4s" repeatCount="indefinite"/>
+      </circle>
+      <circle r="4.5" fill="var(--diagram-success)">
+        <animateMotion path="M 345 485 H 295" dur="1.4s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+
+    <!-- ==================== LEFT NODE: CLIENT (BROWSER) ==================== -->
+    <g id="client-node">
+      <rect x="75" y="175" width="220" height="425" rx="12" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1.2"/>
+
+      <!-- Window Title Bar -->
+      <path d="M 75 187 A 12 12 0 0 1 87 175 H 283 A 12 12 0 0 1 295 187 V 209 H 75 Z" fill="var(--diagram-surface)"/>
+      <line x1="75" y1="209" x2="295" y2="209" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+
+      <!-- 3 macOS Window Controls -->
+      <circle cx="92" cy="192" r="4.5" fill="#EF4444"/>
+      <circle cx="106" cy="192" r="4.5" fill="#F59E0B"/>
+      <circle cx="120" cy="192" r="4.5" fill="#10B981"/>
+
+      <!-- Mini URL Address Bar -->
+      <rect x="134" y="182" width="148" height="20" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="142" y="196" font-family="ui-monospace,monospace" font-size="9" fill="var(--diagram-accent)">https://api.example...</text>
+
+      <!-- Client Identity & Role -->
+      <g transform="translate(90, 222)">
+        <circle cx="20" cy="20" r="18" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1.5"/>
+        <!-- Laptop/Screen Icon -->
+        <rect x="10" y="11" width="20" height="13" rx="2" fill="none" stroke="var(--diagram-accent)" stroke-width="1.6"/>
+        <line x1="8" y1="26" x2="32" y2="26" stroke="var(--diagram-accent)" stroke-width="2"/>
+
+        <text x="48" y="16" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-title)">Web Client</text>
+        <text x="48" y="32" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text-muted)">Browser / Mobile App</text>
+      </g>
+
+      <!-- Client Protocol Details Card -->
+      <g transform="translate(90, 276)">
+        <rect width="190" height="56" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+        <text x="12" y="18" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-text-muted)">SOCKET IDENTITY</text>
+        <text x="12" y="34" font-family="ui-monospace,monospace" font-size="10" fill="var(--diagram-text)">IP: 198.51.100.24 (NAT)</text>
+        <text x="12" y="48" font-family="ui-monospace,monospace" font-size="10" fill="var(--diagram-text)">Port: 52140 (Ephemeral)</text>
+      </g>
+
+      <!-- Client Step Phases -->
+      <g transform="translate(90, 345)">
+        <rect width="190" height="235" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+        <text x="14" y="22" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">CLIENT WORKFLOW</text>
+
+        <!-- Phase 1 -->
+        <g transform="translate(14, 34)">
+          <circle cx="8" cy="8" r="8" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1.2"/>
+          <text x="8" y="11.5" font-family="Inter,sans-serif" font-size="9" font-weight="800" fill="var(--diagram-accent)" text-anchor="middle">1</text>
+          <text x="24" y="8" font-family="Inter,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-text)">Prepares Request</text>
+          <text x="24" y="21" font-family="Inter,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Builds method, path, headers</text>
+        </g>
+
+        <!-- Phase 2 -->
+        <g transform="translate(14, 78)">
+          <circle cx="8" cy="8" r="8" fill="var(--diagram-accent)"/>
+          <text x="8" y="11.5" font-family="Inter,sans-serif" font-size="9" font-weight="800" fill="var(--badge-accent-text, #FFFFFF)" text-anchor="middle">2</text>
+          <text x="24" y="8" font-family="Inter,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-accent)">Transmits Outward</text>
+          <text x="24" y="21" font-family="Inter,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Encapsulates into TCP frame</text>
+        </g>
+
+        <!-- Phase 3 -->
+        <g transform="translate(14, 122)">
+          <circle cx="8" cy="8" r="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1.2"/>
+          <text x="8" y="11.5" font-family="Inter,sans-serif" font-size="9" font-weight="800" fill="var(--diagram-text-muted)" text-anchor="middle">3</text>
+          <text x="24" y="8" font-family="Inter,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-text)">Awaits Response</text>
+          <text x="24" y="21" font-family="Inter,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Socket blocks or async wait</text>
+        </g>
+
+        <!-- Phase 4 -->
+        <g transform="translate(14, 166)">
+          <circle cx="8" cy="8" r="8" fill="var(--diagram-success)"/>
+          <text x="8" y="11.5" font-family="Inter,sans-serif" font-size="9" font-weight="800" fill="var(--badge-success-text, #FFFFFF)" text-anchor="middle">4</text>
+          <text x="24" y="8" font-family="Inter,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-success)">Parses Payload</text>
+          <text x="24" y="21" font-family="Inter,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Renders DOM or updates UI</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- ==================== CENTER ZONE: REQUEST & RESPONSE PAYLOADS ==================== -->
+
+    <!-- Top Card: HTTP/1.1 REQUEST TERMINAL -->
+    <g id="request-terminal">
+      <rect x="345" y="180" width="510" height="175" rx="10" fill="var(--diagram-code-bg)" stroke="var(--diagram-code-border)" stroke-width="1.5" filter="url(#shadow)"/>
+
+      <!-- Window Header Bar -->
+      <path d="M 345 190 A 10 10 0 0 1 355 180 H 845 A 10 10 0 0 1 855 190 V 212 H 345 Z" fill="var(--diagram-code-header)"/>
+      <line x1="345" y1="212" x2="855" y2="212" stroke="var(--diagram-code-border)" stroke-width="1"/>
+
+      <!-- Window dots -->
+      <circle cx="363" cy="196" r="3.5" fill="#EF4444"/>
+      <circle cx="375" cy="196" r="3.5" fill="#F59E0B"/>
+      <circle cx="387" cy="196" r="3.5" fill="#10B981"/>
+
+      <text x="404" y="200" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-code-header-text)">HTTP/1.1 REQUEST (OUTBOUND TO SERVER →)</text>
+
+      <!-- Request Method Badge -->
+      <rect x="765" y="187" width="80" height="18" rx="4" fill="var(--diagram-accent)"/>
+      <text x="805" y="200" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="800" fill="var(--badge-accent-text, #FFFFFF)" text-anchor="middle">GET METHOD</text>
+
+      <!-- Code Lines -->
+      <g transform="translate(365, 234)" font-family="ui-monospace,Menlo,Monaco,Consolas,monospace" font-size="12" line-height="1.5">
+        <text x="0" y="0">
+          <tspan font-weight="700" fill="#60A5FA">GET</tspan>
+          <tspan fill="#F8FAFC"> /items?category=networking </tspan>
+          <tspan fill="#94A3B8">HTTP/1.1</tspan>
+        </text>
+        <text x="0" y="22">
+          <tspan fill="#CBD5E1">Host: </tspan>
+          <tspan fill="#7DD3FC">api.example.com</tspan>
+        </text>
+        <text x="0" y="44">
+          <tspan fill="#CBD5E1">User-Agent: </tspan>
+          <tspan fill="#94A3B8">Mozilla/5.0 (Macintosh; Apple Silicon)</tspan>
+        </text>
+        <text x="0" y="66">
+          <tspan fill="#CBD5E1">Accept: </tspan>
+          <tspan fill="#34D399">application/json</tspan>
+        </text>
+        <text x="0" y="88">
+          <tspan fill="#CBD5E1">Connection: </tspan>
+          <tspan fill="#94A3B8">keep-alive</tspan>
+        </text>
+      </g>
+    </g>
+
+    <!-- Middle Security / Protocol Shield Bar -->
+    <g id="security-shield" transform="translate(425, 368)">
+      <rect width="350" height="26" rx="13" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1.2"/>
+      <!-- Lock Icon -->
+      <g transform="translate(20, 6)">
+        <rect x="2" y="5" width="10" height="8" rx="1.5" fill="var(--diagram-accent)"/>
+        <path d="M 4 5 V 3 A 3 3 0 0 1 10 3 V 5" fill="none" stroke="var(--diagram-accent)" stroke-width="1.5"/>
+      </g>
+      <text x="185" y="17.5" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle" letter-spacing="0.4">TLS 1.3 ENCRYPTED CHANNEL (PORT 443)</text>
+    </g>
+
+    <!-- Bottom Card: HTTP/1.1 RESPONSE TERMINAL -->
+    <g id="response-terminal">
+      <rect x="345" y="405" width="510" height="185" rx="10" fill="var(--diagram-code-bg)" stroke="var(--diagram-code-border)" stroke-width="1.5" filter="url(#shadow)"/>
+
+      <!-- Window Header Bar -->
+      <path d="M 345 415 A 10 10 0 0 1 355 405 H 845 A 10 10 0 0 1 855 415 V 437 H 345 Z" fill="var(--diagram-code-header)"/>
+      <line x1="345" y1="437" x2="855" y2="437" stroke="var(--diagram-code-border)" stroke-width="1"/>
+
+      <!-- Window dots -->
+      <circle cx="363" cy="421" r="3.5" fill="#EF4444"/>
+      <circle cx="375" cy="421" r="3.5" fill="#F59E0B"/>
+      <circle cx="387" cy="421" r="3.5" fill="#10B981"/>
+
+      <text x="404" y="425" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-code-header-text)">HTTP/1.1 RESPONSE (INBOUND TO CLIENT ←)</text>
+
+      <!-- Status Code Badge -->
+      <rect x="775" y="412" width="70" height="18" rx="4" fill="var(--diagram-success)"/>
+      <text x="810" y="425" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="800" fill="var(--badge-success-text, #FFFFFF)" text-anchor="middle">200 OK</text>
+
+      <!-- Code Lines -->
+      <g transform="translate(365, 458)" font-family="ui-monospace,Menlo,Monaco,Consolas,monospace" font-size="12" line-height="1.5">
+        <text x="0" y="0">
+          <tspan fill="#94A3B8">HTTP/1.1 </tspan>
+          <tspan font-weight="700" fill="#34D399">200 OK</tspan>
+        </text>
+        <text x="0" y="21">
+          <tspan fill="#CBD5E1">Content-Type: </tspan>
+          <tspan fill="#7DD3FC">application/json; charset=utf-8</tspan>
+        </text>
+        <text x="0" y="42">
+          <tspan fill="#CBD5E1">Content-Length: </tspan>
+          <tspan fill="#FBBF24">84</tspan>
+          <tspan fill="#94A3B8">  ·  Date: Thu, 05 Nov 2026 GMT</tspan>
+        </text>
+        <text x="0" y="63" fill="#64748B" font-size="11">[CRLF Header-Body Boundary]</text>
+        <text x="0" y="84" font-weight="600" fill="#34D399">[{"id": 101, "name": "Switch"}, {"id": 102, "name": "Router"}]</text>
+      </g>
+    </g>
+
+    <!-- ==================== RIGHT NODE: SERVER (ORIGIN API) ==================== -->
+    <g id="server-node">
+      <rect x="905" y="175" width="220" height="425" rx="12" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1.2"/>
+
+      <!-- Server Header Bar -->
+      <path d="M 905 187 A 12 12 0 0 1 917 175 H 1113 A 12 12 0 0 1 1125 187 V 209 H 905 Z" fill="var(--diagram-surface)"/>
+      <line x1="905" y1="209" x2="1125" y2="209" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+
+      <!-- Live Heartbeat LED -->
+      <circle cx="922" cy="192" r="4.5" fill="var(--diagram-success)" class="pulse-beacon"/>
+      <text x="934" y="196" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Origin Web Server</text>
+
+      <!-- Port Badge -->
+      <rect x="1062" y="182" width="50" height="20" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+      <text x="1087" y="196" font-family="ui-monospace,monospace" font-size="10" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">:443</text>
+
+      <!-- Server Chassis Rack Graphic -->
+      <g id="server-rack" transform="translate(920, 222)">
+        <rect width="190" height="110" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.2"/>
+        
+        <!-- Unit 1 -->
+        <rect x="8" y="8" width="174" height="28" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+        <circle cx="20" cy="22" r="3" fill="var(--diagram-success)"/>
+        <line x1="32" y1="19" x2="90" y2="19" stroke="var(--diagram-border)" stroke-width="1.5"/>
+        <line x1="32" y1="25" x2="90" y2="25" stroke="var(--diagram-border)" stroke-width="1.5"/>
+        <text x="166" y="25" font-family="ui-monospace,monospace" font-size="9" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="end">U1 API</text>
+
+        <!-- Unit 2 -->
+        <rect x="8" y="41" width="174" height="28" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+        <circle cx="20" cy="55" r="3" fill="var(--diagram-accent)"/>
+        <line x1="32" y1="52" x2="90" y2="52" stroke="var(--diagram-border)" stroke-width="1.5"/>
+        <line x1="32" y1="58" x2="90" y2="58" stroke="var(--diagram-border)" stroke-width="1.5"/>
+        <text x="166" y="58" font-family="ui-monospace,monospace" font-size="9" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="end">U2 ROUTE</text>
+
+        <!-- Unit 3 -->
+        <rect x="8" y="74" width="174" height="28" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+        <circle cx="20" cy="88" r="3" fill="var(--diagram-success)"/>
+        <line x1="32" y1="85" x2="90" y2="85" stroke="var(--diagram-border)" stroke-width="1.5"/>
+        <line x1="32" y1="91" x2="90" y2="91" stroke="var(--diagram-border)" stroke-width="1.5"/>
+        <text x="166" y="91" font-family="ui-monospace,monospace" font-size="9" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="end">U3 DB</text>
+      </g>
+
+      <!-- Server Workflow Phases -->
+      <g transform="translate(920, 345)">
+        <rect width="190" height="235" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+        <text x="14" y="22" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">SERVER WORKFLOW</text>
+
+        <!-- Phase 1 -->
+        <g transform="translate(14, 34)">
+          <circle cx="8" cy="8" r="8" fill="var(--diagram-accent)"/>
+          <text x="8" y="11.5" font-family="Inter,sans-serif" font-size="9" font-weight="800" fill="var(--badge-accent-text, #FFFFFF)" text-anchor="middle">1</text>
+          <text x="24" y="8" font-family="Inter,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-accent)">Receives Request</text>
+          <text x="24" y="21" font-family="Inter,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">TCP reassembly &amp; TLS decrypt</text>
+        </g>
+
+        <!-- Phase 2 -->
+        <g transform="translate(14, 78)">
+          <circle cx="8" cy="8" r="8" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1.2"/>
+          <text x="8" y="11.5" font-family="Inter,sans-serif" font-size="9" font-weight="800" fill="var(--diagram-accent)" text-anchor="middle">2</text>
+          <text x="24" y="8" font-family="Inter,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-text)">Routes &amp; Authorizes</text>
+          <text x="24" y="21" font-family="Inter,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Matches path &amp; inspects headers</text>
+        </g>
+
+        <!-- Phase 3 -->
+        <g transform="translate(14, 122)">
+          <circle cx="8" cy="8" r="8" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1.2"/>
+          <text x="8" y="11.5" font-family="Inter,sans-serif" font-size="9" font-weight="800" fill="var(--diagram-accent)" text-anchor="middle">3</text>
+          <text x="24" y="8" font-family="Inter,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-text)">Executes Logic</text>
+          <text x="24" y="21" font-family="Inter,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Queries database / serializes</text>
+        </g>
+
+        <!-- Phase 4 -->
+        <g transform="translate(14, 166)">
+          <circle cx="8" cy="8" r="8" fill="var(--diagram-success)"/>
+          <text x="8" y="11.5" font-family="Inter,sans-serif" font-size="9" font-weight="800" fill="var(--badge-success-text, #FFFFFF)" text-anchor="middle">4</text>
+          <text x="24" y="8" font-family="Inter,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-success)">Dispatches 200 OK</text>
+          <text x="24" y="21" font-family="Inter,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Streams response to client</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- Crisp Top Border Overlay for Main Card -->
+    <rect x="50" y="120" width="1100" height="505" rx="14" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- ==================== BOTTOM TAKEAWAY BANNER ==================== -->
+  <g id="bottom-takeaway-banner" transform="translate(50, 642)">
+    <rect width="1100" height="54" rx="10" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1.2"/>
+    
+    <!-- Bulb / Key Icon Badge -->
+    <g transform="translate(16, 11)">
+      <circle cx="16" cy="16" r="16" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1.2"/>
+      <path d="M 16 9 A 6 6 0 0 0 10 15 C 10 17.5 12 19.5 13 21 H 19 C 20 19.5 22 17.5 22 15 A 6 6 0 0 0 16 9 Z" fill="none" stroke="var(--diagram-accent)" stroke-width="1.4"/>
+      <line x1="13" y1="23" x2="19" y2="23" stroke="var(--diagram-accent)" stroke-width="1.4"/>
+    </g>
+
+    <!-- Two-Line Explanatory Prose (Strictly within container padding) -->
+    <text x="58" y="22" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">
+      Core Principle:
+      <tspan font-weight="500" fill="var(--diagram-text)"> HTTP is a stateless client-server protocol where requests and responses exchange independently over a TCP/TLS connection.</tspan>
+    </text>
+    <text x="58" y="40" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text-muted)">
+      Methods (GET, POST, PUT, DELETE) declare client intent; status codes (2xx, 4xx, 5xx) and structured headers deliver origin execution outcomes.
+    </text>
+  </g>
 </svg>
