@@ -317,6 +317,7 @@
             svg.setAttribute("aria-label", img.getAttribute("alt"));
           }
 
+          svg.dataset.theme = document.documentElement.dataset.theme || "light";
           img.replaceWith(svg);
         })
         .catch(function () {

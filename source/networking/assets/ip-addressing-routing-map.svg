@@ -1,148 +1,461 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
-  <title id="title">IP addressing and routing map</title>
-  <desc id="desc">A private IPv4 host sends packets through a LAN router performing NAT to a public address. Internet routers forward based on destination prefixes toward a destination interface. The sample 203.0.113.0/24 and 198.51.100.0/24 addresses are documentation-only ranges.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="100%" height="100%" role="img" aria-labelledby="title desc">
+  <title id="title">IP Addressing, NAT Gateway &amp; Internet Routing Map</title>
+  <desc id="desc">Architectural map illustrating how private IPv4 LAN packets are translated by a stateful NAT gateway and forwarded hop-by-hop across public internet routers to a public destination host, along with the reverse response path.</desc>
+
   <defs>
     <style>
       :root {
         --diagram-bg: #F8FAFC;
-        --diagram-bg-start: #FFFFFF;
-        --diagram-bg-end: #EEF2FF;
         --diagram-surface: #FFFFFF;
-        --diagram-surface-strong: #EEF2FF;
+        --diagram-surface-strong: #EFF6FF;
+        --diagram-surface-subtle: #F1F5F9;
         --diagram-title: #0F172A;
-        --diagram-text: #172033;
+        --diagram-text: #1E293B;
         --diagram-text-muted: #526176;
-        --diagram-border: #E2E8F0;
-        --diagram-accent: #4F46E5;
-        --diagram-accent-surface: #EEF2FF;
-        --diagram-code-bg: #101C2A;
-        --diagram-code-border: #25364A;
-        --diagram-code-header: #1E293B;
-        --diagram-code-header-text: #CBD5E1;
-        --diagram-code-text: #D9FBEF;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
         --diagram-shadow-color: #0F172A;
-        --diagram-shadow-opacity: .04;
-        --diagram-arrow-muted: #64748B;
+        --diagram-shadow-opacity: .06;
+        --badge-accent-text: #FFFFFF;
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --diagram-bg: #0F172A;
-          --diagram-bg-start: #152232;
-          --diagram-bg-end: #1c2142;
+          --diagram-bg: #0B1120;
           --diagram-surface: #1E293B;
-          --diagram-surface-strong: #272e59;
-          --diagram-title: #F0F6FC;
+          --diagram-surface-strong: #172B4D;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
           --diagram-text: #E2E8F0;
           --diagram-text-muted: #94A3B8;
-          --diagram-border: #334458;
-          --diagram-accent: #818CF8;
-          --diagram-accent-surface: #272e59;
-          --diagram-code-bg: #0B131E;
-          --diagram-code-border: #2D3F56;
-          --diagram-code-header: #152232;
-          --diagram-code-header-text: #94A3B8;
-          --diagram-code-text: #A7F3D0;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #60A5FA;
+          --diagram-accent-surface: #1E3A8A;
+          --diagram-accent-border: #2563EB;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #059669;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #B45309;
+          --diagram-danger: #F87171;
+          --diagram-danger-surface: #450A0A;
+          --diagram-danger-border: #DC2626;
           --diagram-shadow-color: #000000;
-          --diagram-shadow-opacity: .25;
-          --diagram-arrow-muted: #94A3B8;
+          --diagram-shadow-opacity: .35;
+          --badge-accent-text: #0F172A;
         }
       }
       :root[data-theme="dark"] svg,
       [data-theme="dark"] svg {
-        --diagram-bg: #0F172A;
-        --diagram-bg-start: #152232;
-        --diagram-bg-end: #1c2142;
+        --diagram-bg: #0B1120;
         --diagram-surface: #1E293B;
-        --diagram-surface-strong: #272e59;
-        --diagram-title: #F0F6FC;
+        --diagram-surface-strong: #172B4D;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
         --diagram-text: #E2E8F0;
         --diagram-text-muted: #94A3B8;
-        --diagram-border: #334458;
-        --diagram-accent: #818CF8;
-        --diagram-accent-surface: #272e59;
-        --diagram-code-bg: #0B131E;
-        --diagram-code-border: #2D3F56;
-        --diagram-code-header: #152232;
-        --diagram-code-header-text: #94A3B8;
-        --diagram-code-text: #A7F3D0;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #60A5FA;
+        --diagram-accent-surface: #1E3A8A;
+        --diagram-accent-border: #2563EB;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #059669;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #B45309;
+        --diagram-danger: #F87171;
+        --diagram-danger-surface: #450A0A;
+        --diagram-danger-border: #DC2626;
         --diagram-shadow-color: #000000;
-        --diagram-shadow-opacity: .25;
-        --diagram-arrow-muted: #94A3B8;
+        --diagram-shadow-opacity: .35;
+        --badge-accent-text: #0F172A;
       }
       :root[data-theme="light"] svg,
       [data-theme="light"] svg {
         --diagram-bg: #F8FAFC;
-        --diagram-bg-start: #FFFFFF;
-        --diagram-bg-end: #EEF2FF;
         --diagram-surface: #FFFFFF;
-        --diagram-surface-strong: #EEF2FF;
+        --diagram-surface-strong: #EFF6FF;
+        --diagram-surface-subtle: #F1F5F9;
         --diagram-title: #0F172A;
-        --diagram-text: #172033;
+        --diagram-text: #1E293B;
         --diagram-text-muted: #526176;
-        --diagram-border: #E2E8F0;
-        --diagram-accent: #4F46E5;
-        --diagram-accent-surface: #EEF2FF;
-        --diagram-code-bg: #101C2A;
-        --diagram-code-border: #25364A;
-        --diagram-code-header: #1E293B;
-        --diagram-code-header-text: #CBD5E1;
-        --diagram-code-text: #D9FBEF;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
         --diagram-shadow-color: #0F172A;
-        --diagram-shadow-opacity: .04;
-        --diagram-arrow-muted: #64748B;
+        --diagram-shadow-opacity: .06;
+        --badge-accent-text: #FFFFFF;
+      }
+
+      /* Stream and pulse styles */
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      }
+      .mono {
+        font-family: ui-monospace, "SF Pro Mono", "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      }
+      .flow-stream {
+        stroke-dasharray: 6 5;
+        animation: flowDash 2.0s linear infinite;
+      }
+      @keyframes flowDash {
+        to { stroke-dashoffset: -22; }
+      }
+      @keyframes pulseBeacon {
+        0%, 100% { opacity: 0.95; }
+        50% { opacity: 0.45; }
+      }
+      .pulse-beacon {
+        animation: pulseBeacon 2.0s ease-in-out infinite;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream, .pulse-beacon {
+          animation: none !important;
+        }
+        .flow-packet {
+          display: none !important;
+        }
+        animate, animateMotion {
+          dur: 0s !important;
+          repeatCount: 0 !important;
+        }
       }
     </style>
-    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/></filter>
-    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #4F46E5)"/></marker>
-    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-arrow-muted, #64748B)"/></marker>
+
+    <marker id="arrow-accent" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #2563EB)"/>
+    </marker>
+    <marker id="arrow-success" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-success, #059669)"/>
+    </marker>
+    <marker id="arrow-warning" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-warning, #D97706)"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-text-muted, #526176)"/>
+    </marker>
   </defs>
-  <rect width="1200" height="720" rx="24" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
-  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent, #4F46E5)" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">NETWORKING / IP ADDRESSING AND ROUTING MAP</tspan></text>
-  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">IP addressing and routing map</tspan></text>
-  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">Addresses identify interfaces; routers forward toward destination prefixes.</tspan></text>
-  <rect x="60" y="195" width="470" height="420" rx="24" fill="var(--diagram-surface-strong, #EEF2FF)" stroke="var(--diagram-accent, #4F46E5)" stroke-width="1.5"/>
-  <text x="85" y="235" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="700" fill="var(--diagram-accent, #4F46E5)" text-anchor="start" data-safe-width="420" data-safe-height="26"><tspan x="85" dy="0">PRIVATE LAN / 192.168.1.0/24</tspan></text>
-  <rect x="85" y="290" width="225" height="255" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
-  <path d="M 101 291 H 294 A 15 15 0 0 1 309 306 V 329 H 86 V 306 A 15 15 0 0 1 101 291 Z" fill="var(--diagram-surface-strong, #EEF2FF)" stroke="none" stroke-width="1.5"/>
-  <circle cx="103" cy="309" r="4" fill="var(--diagram-accent, #4F46E5)" stroke="none" stroke-width="2"/>
-  <circle cx="118" cy="309" r="4" fill="var(--diagram-accent, #4F46E5)" stroke="none" stroke-width="2"/>
-  <circle cx="133" cy="309" r="4" fill="var(--diagram-accent, #4F46E5)" stroke="none" stroke-width="2"/>
-  <text x="157" y="316" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="135" data-safe-height="28"><tspan x="157" dy="0">Host</tspan></text>
-  <text x="107" y="369" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="181" data-safe-height="188"><tspan x="107" dy="0">192.168.1.10</tspan></text>
-  <rect x="365" y="290" width="140" height="255" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
-  <rect x="387" y="310" width="96" height="24" rx="5" fill="var(--diagram-surface-strong, #EEF2FF)" stroke="var(--diagram-accent, #4F46E5)" stroke-width="1.5"/>
-  <circle cx="467" cy="322" r="3" fill="var(--diagram-accent, #4F46E5)" stroke="none" stroke-width="2"/>
-  <path d="M397 322h42" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="2" stroke-linejoin="round"/>
-  <rect x="387" y="340" width="96" height="24" rx="5" fill="var(--diagram-surface-strong, #EEF2FF)" stroke="var(--diagram-accent, #4F46E5)" stroke-width="1.5"/>
-  <circle cx="467" cy="352" r="3" fill="var(--diagram-accent, #4F46E5)" stroke="none" stroke-width="2"/>
-  <path d="M397 352h42" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="2" stroke-linejoin="round"/>
-  <text x="387" y="389" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="96" data-safe-height="30"><tspan x="387" dy="0">NAT</tspan></text>
-  <text x="387" y="427" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="96" data-safe-height="128"><tspan x="387" dy="0">LAN →</tspan><tspan x="387" dy="26">public</tspan></text>
-  <rect x="630" y="270" width="210" height="285" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
-  <rect x="652" y="290" width="166" height="24" rx="5" fill="var(--diagram-surface-strong, #EEF2FF)" stroke="var(--diagram-accent, #4F46E5)" stroke-width="1.5"/>
-  <circle cx="802" cy="302" r="3" fill="var(--diagram-accent, #4F46E5)" stroke="none" stroke-width="2"/>
-  <path d="M662 302h112" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="2" stroke-linejoin="round"/>
-  <rect x="652" y="320" width="166" height="24" rx="5" fill="var(--diagram-surface-strong, #EEF2FF)" stroke="var(--diagram-accent, #4F46E5)" stroke-width="1.5"/>
-  <circle cx="802" cy="332" r="3" fill="var(--diagram-accent, #4F46E5)" stroke="none" stroke-width="2"/>
-  <path d="M662 332h112" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="2" stroke-linejoin="round"/>
-  <text x="652" y="369" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="166" data-safe-height="30"><tspan x="652" dy="0">Router</tspan></text>
-  <text x="652" y="407" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="166" data-safe-height="158"><tspan x="652" dy="0">Forward by</tspan><tspan x="652" dy="26">destination prefix</tspan></text>
-  <rect x="965" y="270" width="175" height="285" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
-  <rect x="987" y="290" width="131" height="24" rx="5" fill="var(--diagram-surface-strong, #EEF2FF)" stroke="var(--diagram-accent, #4F46E5)" stroke-width="1.5"/>
-  <circle cx="1102" cy="302" r="3" fill="var(--diagram-accent, #4F46E5)" stroke="none" stroke-width="2"/>
-  <path d="M997 302h77" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="2" stroke-linejoin="round"/>
-  <rect x="987" y="320" width="131" height="24" rx="5" fill="var(--diagram-surface-strong, #EEF2FF)" stroke="var(--diagram-accent, #4F46E5)" stroke-width="1.5"/>
-  <circle cx="1102" cy="332" r="3" fill="var(--diagram-accent, #4F46E5)" stroke="none" stroke-width="2"/>
-  <path d="M997 332h77" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="2" stroke-linejoin="round"/>
-  <text x="987" y="369" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="131" data-safe-height="30"><tspan x="987" dy="0">Target</tspan></text>
-  <text x="987" y="407" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="131" data-safe-height="158"><tspan x="987" dy="0">198.51.100.20</tspan></text>
-  <!-- Private host sends packet to LAN gateway -->
-  <path d="M310 405H365" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <!-- NAT gateway sends translated packet into Internet -->
-  <path d="M530 405H630" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <!-- Internet router forwards packet toward destination -->
-  <path d="M840 405H965" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <text x="610" y="602" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="22" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="530" data-safe-height="29"><tspan x="610" dy="0">NAT public example: 203.0.113.10</tspan></text>
-  <path d="M60 630H1140" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1" stroke-linejoin="round"/>
-  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">NAT is common for private IPv4 LANs; routing itself does not require address translation.</tspan></text>
+
+  <!-- Background Canvas -->
+  <rect x="1" y="1" width="1198" height="758" rx="16" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5"/>
+
+  <!-- ==================== HEADER ZONE ==================== -->
+  <g id="header-group">
+    <!-- Category Eyebrow Pill -->
+    <rect x="50" y="24" width="280" height="26" rx="13" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+    <circle cx="64" cy="37" r="4" fill="var(--diagram-accent, #2563EB)"/>
+    <text x="76" y="41" font-size="11" font-weight="700" letter-spacing="0.8" fill="var(--diagram-text-muted, #526176)">NETWORKING · ADDRESSING &amp; ROUTING</text>
+
+    <!-- Main Title -->
+    <text x="50" y="78" font-size="26" font-weight="800" fill="var(--diagram-title, #0F172A)">IP Addressing, NAT Gateway &amp; Internet Routing Map</text>
+
+    <!-- Subtitle -->
+    <text x="50" y="104" font-size="14.5" fill="var(--diagram-text-muted, #526176)">How private LAN packets are translated by NAT gateways and forwarded across internet routing hops to public destinations.</text>
+  </g>
+
+  <!-- ==================== MAIN ARCHITECTURAL CONTAINER ==================== -->
+  <g id="main-container">
+    <!-- Outer Card Fill -->
+    <rect x="50" y="130" width="1100" height="490" rx="14" fill="var(--diagram-surface, #FFFFFF)"/>
+
+    <!-- Header Strip -->
+    <path d="M 50,144 a 14,14 0 0 1 14,-14 h 1072 a 14,14 0 0 1 14,14 v 28 h -1100 z" fill="var(--diagram-surface-strong, #EFF6FF)"/>
+    <line x1="50" y1="172" x2="1150" y2="172" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+
+    <!-- Header Strip Content -->
+    <circle cx="70" cy="151" r="9" fill="var(--diagram-accent-surface, #EFF6FF)" stroke="var(--diagram-accent, #2563EB)" stroke-width="1.8"/>
+    <circle cx="70" cy="151" r="3.5" fill="var(--diagram-accent, #2563EB)"/>
+    <text x="88" y="156" font-size="13.5" font-weight="750" fill="var(--diagram-title, #0F172A)">End-to-End Packet Path: Private Subnet → NAT Gateway → Public Internet → Target Host</text>
+
+    <!-- Header Badges -->
+    <rect x="736" y="141" width="124" height="22" rx="4" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    <text x="798" y="155.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--diagram-text-muted, #526176)">PRIVATE (RFC 1918)</text>
+
+    <rect x="868" y="141" width="128" height="22" rx="4" fill="var(--diagram-accent-surface, #EFF6FF)" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="1"/>
+    <text x="932" y="155.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--diagram-accent, #2563EB)">NAT TRANSLATION</text>
+
+    <rect x="1004" y="141" width="128" height="22" rx="4" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1"/>
+    <text x="1068" y="155.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--diagram-success, #059669)">PUBLIC INTERNET</text>
+
+    <!-- ==================== 1. ZONE 1: PRIVATE LAN ==================== -->
+    <g id="zone-private-lan">
+      <rect x="70" y="184" width="245" height="422" rx="10" fill="var(--diagram-surface-subtle, #F1F5F9)"/>
+      <rect x="70" y="184" width="245" height="30" rx="10" fill="var(--diagram-surface-strong, #EFF6FF)"/>
+      <text x="82" y="204" font-size="12" font-weight="750" fill="var(--diagram-title, #0F172A)">1. Private LAN (RFC 1918)</text>
+      <rect x="244" y="190" width="62" height="18" rx="3" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      <text x="275" y="202.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--diagram-text-muted, #526176)">Subnet: /24</text>
+
+      <!-- Row 1: Outbound Request (Original) -->
+      <rect x="80" y="224" width="225" height="92" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="1.3"/>
+      <rect x="80" y="224" width="225" height="20" rx="8" fill="var(--diagram-accent-surface, #EFF6FF)"/>
+      <text x="192" y="238" text-anchor="middle" font-size="9" font-weight="750" fill="var(--diagram-accent, #2563EB)">OUTBOUND REQUEST (ORIGINAL)</text>
+      <text x="92" y="263" font-size="10" font-weight="700" fill="var(--diagram-title, #0F172A)" class="mono">Src: 192.168.1.10:54321</text>
+      <text x="92" y="284" font-size="10" font-weight="600" fill="var(--diagram-text-muted, #526176)" class="mono">Dst: 198.51.100.20:443</text>
+      <text x="92" y="302" font-size="8.5" font-weight="600" fill="var(--diagram-accent, #2563EB)">L3 Source: Local Private IP</text>
+
+      <!-- Row 2: Host Identity & Config -->
+      <rect x="80" y="326" width="225" height="160" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2"/>
+      <rect x="80" y="326" width="225" height="22" rx="8" fill="var(--diagram-surface-subtle, #F1F5F9)"/>
+      <circle cx="92" cy="337" r="3" fill="var(--diagram-accent, #2563EB)"/>
+      <circle cx="102" cy="337" r="3" fill="var(--diagram-accent, #2563EB)"/>
+      <circle cx="112" cy="337" r="3" fill="var(--diagram-accent, #2563EB)"/>
+      <text x="124" y="341" font-size="10.5" font-weight="700" fill="var(--diagram-title, #0F172A)">Host Machine (Client)</text>
+
+      <text x="192" y="374" text-anchor="middle" font-size="15" font-weight="800" fill="var(--diagram-title, #0F172A)" class="mono">192.168.1.10</text>
+      <text x="192" y="394" text-anchor="middle" font-size="10" fill="var(--diagram-text-muted, #526176)">Mask: 255.255.255.0 (/24)</text>
+      <text x="192" y="412" text-anchor="middle" font-size="10" font-weight="600" fill="var(--diagram-accent, #2563EB)">Gateway: 192.168.1.1</text>
+
+      <rect x="94" y="426" width="197" height="22" rx="4" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+      <text x="192" y="440.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--diagram-text-muted, #526176)">RFC 1918 Private Range</text>
+
+      <text x="192" y="465" text-anchor="middle" font-size="8.5" fill="var(--diagram-text-muted, #526176)">Addresses non-routable on public</text>
+      <text x="192" y="478" text-anchor="middle" font-size="8.5" fill="var(--diagram-text-muted, #526176)">internet backbone networks</text>
+
+      <!-- Row 3: Inbound Response (Restored) -->
+      <rect x="80" y="496" width="225" height="100" rx="8" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1.3"/>
+      <text x="192" y="515" text-anchor="middle" font-size="9" font-weight="750" fill="var(--diagram-success, #059669)">INBOUND RESPONSE (RESTORED)</text>
+      <text x="192" y="536" text-anchor="middle" font-size="10.5" font-weight="750" fill="var(--diagram-title, #0F172A)" class="mono">Dst: 192.168.1.10:54321</text>
+      <text x="192" y="555" text-anchor="middle" font-size="9" fill="var(--diagram-text-muted, #526176)">NAT maps WAN port back to host</text>
+      <text x="192" y="572" text-anchor="middle" font-size="9" font-weight="600" fill="var(--diagram-success, #059669)">Application receives HTTP 200</text>
+
+      <!-- Border Rendered Last -->
+      <rect x="70" y="184" width="245" height="422" rx="10" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2"/>
+    </g>
+
+    <!-- ==================== 2. ZONE 2: NAT GATEWAY ==================== -->
+    <g id="zone-nat-gateway">
+      <rect x="335" y="184" width="255" height="422" rx="10" fill="var(--diagram-surface-subtle, #F1F5F9)"/>
+      <rect x="335" y="184" width="255" height="30" rx="10" fill="var(--diagram-surface-strong, #EFF6FF)"/>
+      <text x="347" y="204" font-size="12" font-weight="750" fill="var(--diagram-title, #0F172A)">2. Stateful NAT Gateway</text>
+      <rect x="525" y="190" width="56" height="18" rx="3" fill="var(--diagram-accent-surface, #EFF6FF)" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="1"/>
+      <text x="553" y="202.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--diagram-accent, #2563EB)">PAT / NAPT</text>
+
+      <!-- Row 1: Outbound Request (Translated) -->
+      <rect x="345" y="224" width="235" height="92" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1.3"/>
+      <rect x="345" y="224" width="235" height="20" rx="8" fill="var(--diagram-success-surface, #ECFDF5)"/>
+      <text x="462" y="238" text-anchor="middle" font-size="9" font-weight="750" fill="var(--diagram-success, #059669)">OUTBOUND REQUEST (TRANSLATED)</text>
+      <text x="357" y="263" font-size="10" font-weight="700" fill="var(--diagram-success, #059669)" class="mono">Src: 203.0.113.10:41002</text>
+      <text x="357" y="284" font-size="10" font-weight="600" fill="var(--diagram-text-muted, #526176)" class="mono">Dst: 198.51.100.20:443</text>
+      <text x="357" y="302" font-size="8.5" font-weight="600" fill="var(--diagram-success, #059669)">L3 Source: Public Gateway WAN IP</text>
+
+      <!-- Row 2: Dual Interfaces & State Table -->
+      <rect x="345" y="326" width="235" height="160" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="1.2"/>
+      
+      <!-- Dual Interfaces strip -->
+      <rect x="353" y="334" width="219" height="34" rx="5" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+      <text x="361" y="348" font-size="9" font-weight="700" fill="var(--diagram-accent, #2563EB)" class="mono">eth0 (LAN): 192.168.1.1</text>
+      <text x="361" y="361" font-size="9" font-weight="700" fill="var(--diagram-success, #059669)" class="mono">eth1 (WAN): 203.0.113.10</text>
+
+      <!-- State Table -->
+      <text x="462" y="383" text-anchor="middle" font-size="9" font-weight="750" fill="var(--diagram-accent, #2563EB)">STATEFUL TRANSLATION TABLE</text>
+      
+      <rect x="353" y="390" width="219" height="24" rx="4" fill="var(--diagram-surface-strong, #EFF6FF)"/>
+      <text x="357" y="405" font-size="8.5" font-weight="700" fill="var(--diagram-title, #0F172A)" class="mono">192.168.1.10:54321</text>
+      <text x="462" y="406" text-anchor="middle" font-size="10" font-weight="700" fill="var(--diagram-accent, #2563EB)">⇄</text>
+      <text x="473" y="405" font-size="8.5" font-weight="700" fill="var(--diagram-success, #059669)" class="mono">203.0.113.10:41002</text>
+
+      <text x="462" y="430" text-anchor="middle" font-size="8.5" fill="var(--diagram-text-muted, #526176)">Rewrites source IP &amp; ephemeral port</text>
+      <text x="462" y="445" text-anchor="middle" font-size="8.5" fill="var(--diagram-text-muted, #526176)">Maintains bidirectional TCP socket state</text>
+      <text x="462" y="460" text-anchor="middle" font-size="8.5" font-weight="600" fill="var(--diagram-accent, #2563EB)">Enables 1 public IP for many LAN hosts</text>
+
+      <!-- Row 3: Reverse Translation Box -->
+      <rect x="345" y="496" width="235" height="100" rx="8" fill="var(--diagram-surface-strong, #EFF6FF)" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="1.3"/>
+      <text x="462" y="515" text-anchor="middle" font-size="9" font-weight="750" fill="var(--diagram-accent, #2563EB)">REVERSE NAT DEMULTIPLEX</text>
+      <text x="462" y="534" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--diagram-title, #0F172A)" class="mono">Port 41002 → 192.168.1.10:54321</text>
+      <text x="462" y="553" text-anchor="middle" font-size="9" fill="var(--diagram-text-muted, #526176)">State table lookup maps reply to client</text>
+      <text x="462" y="572" text-anchor="middle" font-size="9" font-weight="600" fill="var(--diagram-accent, #2563EB)">Forwards frame via eth0 LAN interface</text>
+
+      <!-- Border Rendered Last -->
+      <rect x="335" y="184" width="255" height="422" rx="10" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2"/>
+    </g>
+
+    <!-- ==================== 3. ZONE 3: PUBLIC INTERNET ROUTING ==================== -->
+    <g id="zone-internet-routing">
+      <rect x="610" y="184" width="275" height="422" rx="10" fill="var(--diagram-surface-subtle, #F1F5F9)"/>
+      <rect x="610" y="184" width="275" height="30" rx="10" fill="var(--diagram-surface-strong, #EFF6FF)"/>
+      <text x="622" y="204" font-size="12" font-weight="750" fill="var(--diagram-title, #0F172A)">3. Public Internet Core Routing</text>
+      <rect x="822" y="190" width="56" height="18" rx="3" fill="var(--diagram-accent-surface, #EFF6FF)" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="1"/>
+      <text x="850" y="202.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--diagram-accent, #2563EB)">BGP / FIB</text>
+
+      <!-- Row 1: Hop-by-Hop Outbound Forwarding -->
+      <rect x="620" y="224" width="255" height="92" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.3"/>
+      <rect x="620" y="224" width="255" height="20" rx="8" fill="var(--diagram-surface-subtle, #F1F5F9)"/>
+      <text x="747" y="238" text-anchor="middle" font-size="9" font-weight="750" fill="var(--diagram-title, #0F172A)">HOP-BY-HOP ROUTING FORWARD</text>
+      
+      <text x="632" y="261" font-size="9.5" font-weight="700" fill="var(--diagram-title, #0F172A)">Hop 1: ISP Edge (TTL: 64 → 63)</text>
+      <text x="632" y="278" font-size="9" fill="var(--diagram-text-muted, #526176)">Forwards toward transit backbone AS200</text>
+      <text x="632" y="297" font-size="9.5" font-weight="700" fill="var(--diagram-accent, #2563EB)">Hop 2: Core Backbone (TTL: 63 → 62)</text>
+
+      <!-- Row 2: LPM & Core Routing Rules -->
+      <rect x="620" y="326" width="255" height="160" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="1.2"/>
+      
+      <!-- LPM Strip -->
+      <rect x="628" y="334" width="239" height="36" rx="5" fill="var(--diagram-surface-strong, #EFF6FF)" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="1"/>
+      <text x="747" y="348" text-anchor="middle" font-size="8.5" font-weight="750" fill="var(--diagram-accent, #2563EB)">LONGEST PREFIX MATCH (LPM)</text>
+      <text x="747" y="362" text-anchor="middle" font-size="9" font-weight="700" fill="var(--diagram-title, #0F172A)" class="mono">198.51.100.0/24 via Next Hop</text>
+
+      <!-- Invariant Bullets -->
+      <text x="632" y="389" font-size="9" font-weight="700" fill="var(--diagram-title, #0F172A)">Core Hop Invariants:</text>
+      <text x="632" y="407" font-size="8.5" fill="var(--diagram-text, #1E293B)">• Longest prefix match on destination IP</text>
+      <text x="632" y="423" font-size="8.5" fill="var(--diagram-text, #1E293B)">• Decrements TTL; drops if TTL reaches 0</text>
+      <text x="632" y="439" font-size="8.5" fill="var(--diagram-text, #1E293B)">• Recomputes IPv4 header checksum</text>
+      <text x="632" y="455" font-size="8.5" fill="var(--diagram-text, #1E293B)">• Forwards frame to next hop interface</text>
+      <text x="632" y="471" font-size="8.5" font-weight="600" fill="var(--diagram-accent, #2563EB)">• Payload (L4-L7) remains untouched</text>
+
+      <!-- Row 3: Return Internet Routing Box -->
+      <rect x="620" y="496" width="255" height="100" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1.3"/>
+      <text x="747" y="515" text-anchor="middle" font-size="9" font-weight="750" fill="var(--diagram-success, #059669)">INTERNET RETURN ROUTING</text>
+      <text x="747" y="534" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--diagram-title, #0F172A)" class="mono">Dst: 203.0.113.10 (NAT WAN)</text>
+      <text x="747" y="553" text-anchor="middle" font-size="9" fill="var(--diagram-text-muted, #526176)">Routed hop-by-hop by public destination</text>
+      <text x="747" y="572" text-anchor="middle" font-size="9" font-weight="600" fill="var(--diagram-success, #059669)">Arrives at NAT gateway WAN interface</text>
+
+      <!-- Border Rendered Last -->
+      <rect x="610" y="184" width="275" height="422" rx="10" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2"/>
+    </g>
+
+    <!-- ==================== 4. ZONE 4: TARGET HOST ==================== -->
+    <g id="zone-target-host">
+      <rect x="905" y="184" width="225" height="422" rx="10" fill="var(--diagram-surface-subtle, #F1F5F9)"/>
+      <rect x="905" y="184" width="225" height="30" rx="10" fill="var(--diagram-surface-strong, #EFF6FF)"/>
+      <text x="917" y="204" font-size="12" font-weight="750" fill="var(--diagram-title, #0F172A)">4. Target Public Host</text>
+      <rect x="1064" y="190" width="56" height="18" rx="3" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1"/>
+      <text x="1092" y="202.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--diagram-success, #059669)">PUBLIC IP</text>
+
+      <!-- Row 1: Received Request Box -->
+      <rect x="915" y="224" width="205" height="92" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="1.3"/>
+      <rect x="915" y="224" width="205" height="20" rx="8" fill="var(--diagram-accent-surface, #EFF6FF)"/>
+      <text x="1017" y="238" text-anchor="middle" font-size="9" font-weight="750" fill="var(--diagram-accent, #2563EB)">RECEIVED AT DESTINATION</text>
+      <text x="927" y="263" font-size="9.5" font-weight="700" fill="var(--diagram-success, #059669)" class="mono">Src: 203.0.113.10:41002</text>
+      <text x="927" y="284" font-size="9.5" font-weight="700" fill="var(--diagram-title, #0F172A)" class="mono">Dst: 198.51.100.20:443</text>
+      <text x="927" y="302" font-size="8.5" font-weight="600" fill="var(--diagram-text-muted, #526176)">Server sees only NAT WAN IP</text>
+
+      <!-- Row 2: Origin Server Identity & Config -->
+      <rect x="915" y="326" width="205" height="160" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2"/>
+      <rect x="915" y="326" width="205" height="22" rx="8" fill="var(--diagram-surface-subtle, #F1F5F9)"/>
+      <circle cx="927" cy="337" r="3" fill="var(--diagram-success, #059669)"/>
+      <circle cx="937" cy="337" r="3" fill="var(--diagram-success, #059669)"/>
+      <circle cx="947" cy="337" r="3" fill="var(--diagram-success, #059669)"/>
+      <text x="959" y="341" font-size="10.5" font-weight="700" fill="var(--diagram-title, #0F172A)">Origin Web Server</text>
+
+      <text x="1017" y="374" text-anchor="middle" font-size="15" font-weight="800" fill="var(--diagram-title, #0F172A)" class="mono">198.51.100.20</text>
+      <text x="1017" y="394" text-anchor="middle" font-size="9.5" fill="var(--diagram-text-muted, #526176)" class="mono">Prefix: 198.51.100.0/24</text>
+      <text x="1017" y="412" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--diagram-success, #059669)">Port 443 (HTTPS)</text>
+
+      <rect x="927" y="426" width="181" height="22" rx="4" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+      <text x="1017" y="440.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--diagram-text-muted, #526176)">RFC 5737 Test-Net-2</text>
+
+      <text x="1017" y="465" text-anchor="middle" font-size="8.5" fill="var(--diagram-text-muted, #526176)">Directly routable public documentation</text>
+      <text x="1017" y="478" text-anchor="middle" font-size="8.5" fill="var(--diagram-text-muted, #526176)">destination address</text>
+
+      <!-- Row 3: Response Generation Box -->
+      <rect x="915" y="496" width="205" height="100" rx="8" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success, #059669)" stroke-width="1.3"/>
+      <text x="1017" y="515" text-anchor="middle" font-size="9" font-weight="750" fill="var(--diagram-success, #059669)">RESPONSE GENERATION</text>
+      <text x="927" y="535" font-size="9.5" font-weight="700" fill="var(--diagram-title, #0F172A)" class="mono">Src: 198.51.100.20:443</text>
+      <text x="927" y="555" font-size="9.5" font-weight="700" fill="var(--diagram-success, #059669)" class="mono">Dst: 203.0.113.10:41002</text>
+      <text x="1017" y="575" text-anchor="middle" font-size="8.5" font-weight="600" fill="var(--diagram-success, #059669)">Routed back to NAT public IP</text>
+
+      <!-- Border Rendered Last -->
+      <rect x="905" y="184" width="225" height="422" rx="10" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2"/>
+    </g>
+
+    <!-- ==================== FLOW CONNECTORS & PACKET STREAMS ==================== -->
+    <g id="flow-streams-layer">
+      <!-- ===== ROW 1: FORWARD OUTBOUND STREAM (Left to Right at y=270) ===== -->
+      <!-- 1. LAN to NAT Gateway -->
+      <path id="path-fwd-1" d="M 305 270 H 345" fill="none" stroke="var(--diagram-accent, #2563EB)" stroke-width="2.5" marker-end="url(#arrow-accent)"/>
+      <circle class="flow-packet" r="4.5" fill="var(--diagram-accent, #2563EB)" opacity="0">
+        <animateMotion path="M 305 270 H 345" dur="1.0s" repeatCount="indefinite"/>
+        <set attributeName="opacity" to="1" begin="0.1s"/>
+      </circle>
+
+      <!-- 2. NAT Gateway to Internet Core -->
+      <path id="path-fwd-2" d="M 580 270 H 620" fill="none" stroke="var(--diagram-success, #059669)" stroke-width="2.5" marker-end="url(#arrow-success)"/>
+      <circle class="flow-packet" r="4.5" fill="var(--diagram-success, #059669)" opacity="0">
+        <animateMotion path="M 580 270 H 620" dur="1.0s" begin="0.3s" repeatCount="indefinite"/>
+        <set attributeName="opacity" to="1" begin="0.3s"/>
+      </circle>
+
+      <!-- 3. Internet Core to Target Host -->
+      <path id="path-fwd-3" d="M 875 270 H 915" fill="none" stroke="var(--diagram-accent, #2563EB)" stroke-width="2.5" marker-end="url(#arrow-accent)"/>
+      <circle class="flow-packet" r="4.5" fill="var(--diagram-accent, #2563EB)" opacity="0">
+        <animateMotion path="M 875 270 H 915" dur="1.0s" begin="0.6s" repeatCount="indefinite"/>
+        <set attributeName="opacity" to="1" begin="0.6s"/>
+      </circle>
+
+      <!-- ===== ROW 3: REVERSE INBOUND STREAM (Right to Left at y=546) ===== -->
+      <!-- 1. Target Host to Internet Core -->
+      <path id="path-ret-1" d="M 915 546 H 875" fill="none" stroke="var(--diagram-success, #059669)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-success)"/>
+      <circle class="flow-packet" r="4.5" fill="var(--diagram-success, #059669)" opacity="0">
+        <animateMotion path="M 915 546 H 875" dur="1.0s" begin="1.0s" repeatCount="indefinite"/>
+        <set attributeName="opacity" to="1" begin="1.0s"/>
+      </circle>
+
+      <!-- 2. Internet Core to NAT Gateway -->
+      <path id="path-ret-2" d="M 620 546 H 580" fill="none" stroke="var(--diagram-success, #059669)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-success)"/>
+      <circle class="flow-packet" r="4.5" fill="var(--diagram-success, #059669)" opacity="0">
+        <animateMotion path="M 620 546 H 580" dur="1.0s" begin="1.3s" repeatCount="indefinite"/>
+        <set attributeName="opacity" to="1" begin="1.3s"/>
+      </circle>
+
+      <!-- 3. NAT Gateway to LAN Host -->
+      <path id="path-ret-3" d="M 345 546 H 305" fill="none" stroke="var(--diagram-success, #059669)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-success)"/>
+      <circle class="flow-packet" r="4.5" fill="var(--diagram-success, #059669)" opacity="0">
+        <animateMotion path="M 345 546 H 305" dur="1.0s" begin="1.6s" repeatCount="indefinite"/>
+        <set attributeName="opacity" to="1" begin="1.6s"/>
+      </circle>
+    </g>
+
+    <!-- Main Container Outer Border (Rendered Last) -->
+    <rect x="50" y="130" width="1100" height="490" rx="14" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5"/>
+  </g>
+
+  <!-- ==================== 5. ARCHITECTURAL PRINCIPLE BANNER ==================== -->
+  <g id="takeaway-banner">
+    <!-- Banner Fill -->
+    <rect x="50" y="636" width="1100" height="96" rx="12" fill="var(--diagram-surface-strong, #EFF6FF)"/>
+
+    <!-- Banner Header Pill -->
+    <rect x="70" y="648" width="380" height="22" rx="11" fill="var(--diagram-accent, #2563EB)"/>
+    <text x="260" y="663.5" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="800" letter-spacing="0.4" fill="var(--badge-accent-text, #FFFFFF)">ARCHITECTURAL PRINCIPLE: ADDRESSING &amp; FORWARDING</text>
+
+    <!-- Dual-line Explanation -->
+    <text x="70" y="691" font-family="system-ui, -apple-system, sans-serif" font-size="12">
+      <tspan font-weight="700" fill="var(--diagram-title, #0F172A)">IP Addressing:</tspan>
+      <tspan x="215" fill="var(--diagram-text, #1E293B)">Uniquely identifies interfaces; private blocks (RFC 1918) cannot traverse internet backbones without NAT translation.</tspan>
+    </text>
+    <text x="70" y="713" font-family="system-ui, -apple-system, sans-serif" font-size="12">
+      <tspan font-weight="700" fill="var(--diagram-title, #0F172A)">Hop-by-Hop Routing:</tspan>
+      <tspan x="215" fill="var(--diagram-text, #1E293B)">Routers match the longest destination prefix in the FIB table, decrement TTL, and forward packets toward next hops.</tspan>
+    </text>
+
+    <!-- Border Rendered Last -->
+    <rect x="50" y="636" width="1100" height="96" rx="12" fill="none" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="1.5"/>
+  </g>
 </svg>

@@ -38,6 +38,9 @@
     document.documentElement.style.colorScheme = effective;
     if (document.body) {
       updateControls(effective);
+      document.querySelectorAll("svg.inlined-svg").forEach(function (svg) {
+        svg.dataset.theme = effective;
+      });
     }
   }
 

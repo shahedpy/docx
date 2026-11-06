@@ -147,16 +147,13 @@ A transmission channel moves both useful data and protocol overhead:
   delivered, strictly excluding all protocol overhead, retransmissions, and
   framing metadata.
 
-.. code-block:: text
+.. figure:: assets/bandwidth-throughput-goodput.svg
+   :alt: Architectural comparison of Bandwidth (theoretical 1,000 Mbps line capacity), Throughput (850 Mbps actual bytes on the wire including Ethernet, IP, TCP, and TLS headers), and Goodput (790 Mbps useful application payload delivered).
+   :align: center
+   :width: 100%
+   :class: topic-infographic
 
-   +---------------------------------------------------------------+
-   | Bandwidth: 1,000 Mbps (Maximum theoretical line capacity)      |
-   +---------------------------------------------------------------+
-   | Throughput: 850 Mbps (Actual bytes traversing interface)       |
-   | [ Ethernet (14B) | IP (20B) | TCP (20B) | TLS (29B) | Payload ]|
-   +---------------------------------------------------------------+
-   | Goodput: 790 Mbps (Useful application payload delivered)      |
-   +---------------------------------------------------------------+
+   Bandwidth sets the physical wire limit, throughput measures total traversing bytes including protocol headers and retransmissions, and goodput isolates delivered application payload.
 
 Little's Law and System Concurrency
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

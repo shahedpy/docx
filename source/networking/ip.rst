@@ -33,6 +33,14 @@ Public and Private Addressing
 IPv4 address space is categorized into globally routable **Public** addresses
 and reserved **Private** addresses governed by RFC 1918:
 
+.. figure:: assets/rfc1918-private-vs-public-addressing.svg
+   :alt: Architectural comparison of RFC 1918 non-routable private IP address ranges (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16), NAT gateway translation, public Internet routing, and loopback/APIPA reservations.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   RFC 1918 private IP ranges isolate internal networks from public routing, requiring Network Address Translation (NAT) to access Internet destinations.
+
 * **Public IP Addresses**: Globally unique numeric identifiers registered with
   and allocated by the Internet Assigned Numbers Authority (IANA) and regional
   internet registries (RIRs such as ARIN, RIPE, APNIC). Public addresses are
@@ -103,12 +111,12 @@ IPv4 Address Classes and Network Ranges
 ---------------------------------------
 
 .. figure:: assets/ipv4-address-classes-and-ranges.svg
-   :alt: Architectural cheatsheet of IPv4 Address Classes A through E, default subnet masks, loopback reservation, RFC 1918 private ranges, public IP routing, quick memory matrix, and interview guidance.
+   :alt: Architectural diagram of IPv4 Address Classes A through E, 32-bit address space allocation bar, default subnet masks, leading bit boundaries, network capacity, and CIDR modernization.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   IPv4 classful architecture partitions the 32-bit address space into five classes (A through E), complemented by RFC 1918 private blocks and public routing boundaries.
+   Classful architecture partitioned the 32-bit IPv4 space into Classes A through E based on leading bits, establishing historical network scales and default subnet masks.
 
 Historical IPv4 architecture divided the 32-bit address space into five distinct
 categories known as **Classes A through E**. Although Classless Inter-Domain
@@ -120,7 +128,7 @@ Address Classes Overview
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. list-table::
-   :widths: 12 26 18 14 12 28
+   :widths: 10 24 16 12 10 20 24
    :header-rows: 1
 
    * - Class
@@ -128,36 +136,42 @@ Address Classes Overview
      - Default Mask
      - First Octet
      - Leading Bits
+     - Usable Capacity
      - Primary Purpose
    * - **Class A**
      - ``1.0.0.0 – 126.255.255.255``
      - ``/8`` (``255.0.0.0``)
      - 1 – 126
      - ``0``
+     - 16,777,214 hosts (126 nets)
      - Very large networks (~16.7M hosts/net)
    * - **Class B**
      - ``128.0.0.0 – 191.255.255.255``
      - ``/16`` (``255.255.0.0``)
      - 128 – 191
      - ``10``
+     - 65,534 hosts (16,384 nets)
      - Medium-sized networks (65,534 hosts/net)
    * - **Class C**
      - ``192.0.0.0 – 223.255.255.255``
      - ``/24`` (``255.255.255.0``)
      - 192 – 223
      - ``110``
+     - 254 hosts (2,097,152 nets)
      - Small networks (254 hosts/net)
    * - **Class D**
      - ``224.0.0.0 – 239.255.255.255``
      - None (no host bits)
      - 224 – 239
      - ``1110``
+     - Dynamic Multicast Groups
      - Multicast group streaming & protocols
    * - **Class E**
      - ``240.0.0.0 – 255.255.255.255``
      - Reserved / Undefined
      - 240 – 255
      - ``1111``
+     - Experimental Space
      - Experimental and research space
 
 Key Architectural Details

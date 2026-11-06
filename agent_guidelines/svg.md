@@ -453,20 +453,78 @@ and never obscured by child elements or header fills.
 
 ## Color Contrast and Dark Mode Legibility
 
-Never hardcode dark text colors (such as #047857, #1D4ED8, #92400E,
-#1E293B) on surfaces that become dark in dark mode:
+### 1. Dual-Sided Contrast Rule (Zero Dark-on-Dark and Zero Light-on-Light)
 
-- Always bind text colors, borders, and fills to CSS variables
-  (var(--diagram-...)).
-- Provide distinct values in :root (light mode) and
-  @media (prefers-color-scheme: dark) / [data-theme="dark"] (dark mode).
-- Ensure all text passes minimum WCAG AA contrast (at least 4.5:1 against
-  its immediate background) in BOTH light and dark modes.
-- Header texts on colored banner surfaces must switch to luminous,
-  high-contrast tints in dark mode (e.g., #A7F3D0 on dark green,
-  #BFDBFE on dark blue, #FDE68A on dark amber).
-- Never allow dark text on a dark surface or light text on a light surface
-  in either mode.
+Never hardcode dark text colors (such as `#047857`, `#1D4ED8`, `#92400E`, `#1E293B`)
+on surfaces that become dark in dark mode.
+
+Equally critically: **Never hardcode white text (`#FFFFFF`) on solid fills, badges, pills, or circular step indicators (`fill="var(--diagram-accent)"`, `fill="var(--diagram-success)"`, `fill="var(--diagram-warning)"`)!**
+
+In dark mode, brand and status tokens adapt to bright, luminous pastel shades so they pop against dark backgrounds:
+- `--diagram-accent`: `#60A5FA` (Sky Blue)
+- `--diagram-success`: `#34D399` (Mint Green)
+- `--diagram-warning`: `#FBBF24` (Amber)
+
+When white text (`#FFFFFF`) is placed on these luminous fills, contrast plummets:
+- White on `#60A5FA`: **2.54:1** (fails WCAG AA 4.5:1)
+- White on `#34D399`: **1.92:1** (fails WCAG AA 4.5:1)
+- White on `#FBBF24`: **1.42:1** (fails WCAG AA 4.5:1)
+
+This results in washed-out, blurry, unreadable text on dark screens.
+
+### 2. Standard Contrast Solutions for Badges and Pills
+
+Always implement one of the three verified patterns below:
+
+#### Pattern A: Theme-Aware Badge Text Tokens (Default for Solid Pills)
+Define contrast tokens across all four theme blocks (`:root`, `@media (prefers-color-scheme: dark)`, `[data-theme="dark"]`, `[data-theme="light"]`):
+```css
+/* Light Mode */
+--badge-accent-text: #FFFFFF;
+--badge-success-text: #FFFFFF;
+--badge-warning-text: #FFFFFF;
+
+/* Dark Mode */
+--badge-accent-text: #0F172A;   /* 7.24:1 against #60A5FA (WCAG AAA) */
+--badge-success-text: #022C22;  /* 7.88:1 against #34D399 (WCAG AAA) */
+--badge-warning-text: #451A03;  /* 8.50:1 against #FBBF24 (WCAG AAA) */
+```
+Bind text elements to these tokens with fallback:
+```xml
+<rect x="765" y="187" width="80" height="18" rx="4" fill="var(--diagram-accent, #2563EB)"/>
+<text x="805" y="200" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="800" fill="var(--badge-accent-text, #FFFFFF)" text-anchor="middle">GET METHOD</text>
+```
+
+#### Pattern B: Jewel-Tone Surface with Luminous Border (When White Text Must Be Preserved)
+When white text is required for branding, swap the badge background in dark mode from bright pastel to deep jewel-tone solid fill, accented by a 1px glowing border:
+```xml
+<rect width="84" height="24" rx="4" fill="var(--diagram-accent-solid, #1E40AF)" stroke="var(--diagram-accent, #60A5FA)" stroke-width="1"/>
+<text x="42" y="16" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="750" text-anchor="middle" fill="#FFFFFF">8080</text>
+```
+
+#### Pattern C: Tinted Surface + Border + Accent Text (For Secondary Chips & Tags)
+For secondary status chips, HTTP method tags, or category tags:
+```xml
+<rect width="128" height="22" rx="4" fill="var(--diagram-accent-surface, #EFF6FF)" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="1"/>
+<text x="64" y="15" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--diagram-accent, #2563EB)">NAT TRANSLATION</text>
+```
+
+### 3. Takeaway and Principle Banner Standards
+
+In bottom takeaway, principle, or diagnostic summary banners:
+1. **Never use repeated whitespace characters:** Do not use `xml:space="preserve"` with strings like `"IP Addressing:   "` to push descriptions across. Whitespace rendering varies unpredictably across browsers.
+2. **Explicit column alignment:** Use `<tspan x="...">` with dedicated column offsets so labels and descriptions align on crisp vertical rails:
+```xml
+<text x="70" y="691" font-size="12">
+  <tspan font-weight="700" fill="var(--diagram-title, #0F172A)">IP Addressing:</tspan>
+  <tspan x="215" fill="var(--diagram-text, #1E293B)">Uniquely identifies interfaces; private blocks (RFC 1918) cannot traverse backbones without NAT.</tspan>
+</text>
+<text x="70" y="713" font-size="12">
+  <tspan font-weight="700" fill="var(--diagram-title, #0F172A)">Hop-by-Hop Routing:</tspan>
+  <tspan x="215" fill="var(--diagram-text, #1E293B)">Routers match the longest destination prefix in the FIB table, decrement TTL, and forward packets toward next hops.</tspan>
+</text>
+```
+3. **Safe right margin:** Ensure `column_offset + description_width <= banner_width - 24px` to guarantee breathing room before the right border.
 
 ---
 
@@ -1179,7 +1237,8 @@ Before finalizing any SVG change, confirm:
 - [ ] Confirmed canvas margins are balanced and symmetrical (e.g. top-right badges maintain at least 24px–30px margin from canvas right boundary)
 - [ ] Confirmed every note, callout, level badge, and annotation is explicitly connected to its target node with leader lines or hierarchy rails (zero isolated, floating badges)
 - [ ] Confirmed all leader arrowheads touch the exact outer boundary of target nodes without stopping short or penetrating into node fills
-- [ ] Confirmed explanation banners use dual-line formatting with explicit <tspan> / <text> baselines and zero text overflow beyond the box boundary
+- [ ] Confirmed zero washed-out white text (#FFFFFF) on solid accent/success/warning fills in dark mode (used theme-aware --badge-*-text tokens or jewel-tone surfaces to ensure >= 4.5:1 WCAG AA and >= 7:1 WCAG AAA contrast)
+- [ ] Confirmed explanation banners use dual-line formatting with explicit <tspan x="..."> column alignment rather than multiple whitespace characters, with zero text overflow beyond the box boundary
 - [ ] Confirmed card and container borders are kept in front (topmost
       stroke overlay)
 - [ ] Confirmed no connector is hidden behind a card

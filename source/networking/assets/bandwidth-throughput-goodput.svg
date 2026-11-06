@@ -1,0 +1,469 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 645" width="100%" height="100%" class="bandwidth-goodput-map" role="img" aria-labelledby="title desc">
+  <title id="title">Bandwidth vs. Throughput vs. Goodput</title>
+  <desc id="desc">Architectural comparison of Bandwidth (theoretical 1,000 Mbps line capacity), Throughput (850 Mbps actual bytes on the wire including Ethernet, IP, TCP, and TLS headers), and Goodput (790 Mbps useful application payload delivered).</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #f8fafc;
+        --diagram-surface: #ffffff;
+        --diagram-surface-card: #f1f5f9;
+        --diagram-border: #cbd5e1;
+        --diagram-border-subtle: #e2e8f0;
+        --diagram-text: #0f172a;
+        --diagram-text-muted: #475569;
+        --diagram-title: #0f172a;
+
+        --c-bw: #0284c7;
+        --c-bw-bg: #e0f2fe;
+        --c-bw-border: #38bdf8;
+        --c-bw-text: #0369a1;
+
+        --c-tp: #4f46e5;
+        --c-tp-bg: #eef2ff;
+        --c-tp-border: #818cf8;
+        --c-tp-text: #3730a3;
+
+        --c-gp: #059669;
+        --c-gp-bg: #dcfce7;
+        --c-gp-border: #34d399;
+        --c-gp-text: #166534;
+
+        --c-eth-bg: #f1f5f9;
+        --c-eth-border: #cbd5e1;
+        --c-eth-text: #0f172a;
+
+        --c-ip-bg: #eff6ff;
+        --c-ip-border: #93c5fd;
+        --c-ip-text: #1e40af;
+
+        --c-tcp-bg: #eef2ff;
+        --c-tcp-border: #a5b4fc;
+        --c-tcp-text: #3730a3;
+
+        --c-tls-bg: #faf5ff;
+        --c-tls-border: #d8b4fe;
+        --c-tls-text: #6b21a8;
+
+        --c-pay-bg: #ecfdf5;
+        --c-pay-border: #6ee7b7;
+        --c-pay-text: #065f46;
+
+        --c-gap-bg: #f8fafc;
+        --c-gap-border: #94a3b8;
+        --c-gap-text: #64748b;
+
+        --c-tax-bg: #fffbeb;
+        --c-tax-border: #f59e0b;
+        --c-tax-text: #b45309;
+
+        --shadow-color: rgba(15, 23, 42, 0.08);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0b1120;
+          --diagram-surface: #1e293b;
+          --diagram-surface-card: #152238;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #223249;
+          --diagram-text: #f8fafc;
+          --diagram-text-muted: #94a3b8;
+          --diagram-title: #f1f5f9;
+
+          --c-bw: #38bdf8;
+          --c-bw-bg: rgba(56, 189, 248, 0.15);
+          --c-bw-border: rgba(56, 189, 248, 0.4);
+          --c-bw-text: #7dd3fc;
+
+          --c-tp: #818cf8;
+          --c-tp-bg: rgba(129, 140, 248, 0.15);
+          --c-tp-border: rgba(129, 140, 248, 0.4);
+          --c-tp-text: #a5b4fc;
+
+          --c-gp: #34d399;
+          --c-gp-bg: rgba(16, 185, 129, 0.18);
+          --c-gp-border: rgba(16, 185, 129, 0.4);
+          --c-gp-text: #6ee7b7;
+
+          --c-eth-bg: #152238;
+          --c-eth-border: #334155;
+          --c-eth-text: #cbd5e1;
+
+          --c-ip-bg: rgba(59, 130, 246, 0.2);
+          --c-ip-border: rgba(59, 130, 246, 0.4);
+          --c-ip-text: #93c5fd;
+
+          --c-tcp-bg: rgba(99, 102, 241, 0.2);
+          --c-tcp-border: rgba(99, 102, 241, 0.4);
+          --c-tcp-text: #c7d2fe;
+
+          --c-tls-bg: rgba(168, 85, 247, 0.2);
+          --c-tls-border: rgba(168, 85, 247, 0.4);
+          --c-tls-text: #e9d5ff;
+
+          --c-pay-bg: rgba(16, 185, 129, 0.2);
+          --c-pay-border: rgba(16, 185, 129, 0.4);
+          --c-pay-text: #a7f3d0;
+
+          --c-gap-bg: rgba(15, 23, 42, 0.5);
+          --c-gap-border: #475569;
+          --c-gap-text: #94a3b8;
+
+          --c-tax-bg: rgba(245, 158, 11, 0.18);
+          --c-tax-border: rgba(245, 158, 11, 0.4);
+          --c-tax-text: #fde68a;
+
+          --shadow-color: rgba(0, 0, 0, 0.35);
+        }
+      }
+
+      :root[data-theme="dark"] svg.bandwidth-goodput-map,
+      [data-theme="dark"] svg.bandwidth-goodput-map,
+      :root[data-theme="dark"] .bandwidth-goodput-map,
+      [data-theme="dark"] .bandwidth-goodput-map,
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0b1120;
+        --diagram-surface: #1e293b;
+        --diagram-surface-card: #152238;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #223249;
+        --diagram-text: #f8fafc;
+        --diagram-text-muted: #94a3b8;
+        --diagram-title: #f1f5f9;
+
+        --c-bw: #38bdf8;
+        --c-bw-bg: rgba(56, 189, 248, 0.15);
+        --c-bw-border: rgba(56, 189, 248, 0.4);
+        --c-bw-text: #7dd3fc;
+
+        --c-tp: #818cf8;
+        --c-tp-bg: rgba(129, 140, 248, 0.15);
+        --c-tp-border: rgba(129, 140, 248, 0.4);
+        --c-tp-text: #a5b4fc;
+
+        --c-gp: #34d399;
+        --c-gp-bg: rgba(16, 185, 129, 0.18);
+        --c-gp-border: rgba(16, 185, 129, 0.4);
+        --c-gp-text: #6ee7b7;
+
+        --c-eth-bg: #152238;
+        --c-eth-border: #334155;
+        --c-eth-text: #cbd5e1;
+
+        --c-ip-bg: rgba(59, 130, 246, 0.2);
+        --c-ip-border: rgba(59, 130, 246, 0.4);
+        --c-ip-text: #93c5fd;
+
+        --c-tcp-bg: rgba(99, 102, 241, 0.2);
+        --c-tcp-border: rgba(99, 102, 241, 0.4);
+        --c-tcp-text: #c7d2fe;
+
+        --c-tls-bg: rgba(168, 85, 247, 0.2);
+        --c-tls-border: rgba(168, 85, 247, 0.4);
+        --c-tls-text: #e9d5ff;
+
+        --c-pay-bg: rgba(16, 185, 129, 0.2);
+        --c-pay-border: rgba(16, 185, 129, 0.4);
+        --c-pay-text: #a7f3d0;
+
+        --c-gap-bg: rgba(15, 23, 42, 0.5);
+        --c-gap-border: #475569;
+        --c-gap-text: #94a3b8;
+
+        --c-tax-bg: rgba(245, 158, 11, 0.18);
+        --c-tax-border: rgba(245, 158, 11, 0.4);
+        --c-tax-text: #fde68a;
+
+        --shadow-color: rgba(0, 0, 0, 0.35);
+      }
+
+      :root[data-theme="light"] svg.bandwidth-goodput-map,
+      [data-theme="light"] svg.bandwidth-goodput-map,
+      :root[data-theme="light"] .bandwidth-goodput-map,
+      [data-theme="light"] .bandwidth-goodput-map,
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #f8fafc;
+        --diagram-surface: #ffffff;
+        --diagram-surface-card: #f1f5f9;
+        --diagram-border: #cbd5e1;
+        --diagram-border-subtle: #e2e8f0;
+        --diagram-text: #0f172a;
+        --diagram-text-muted: #475569;
+        --diagram-title: #0f172a;
+
+        --c-bw: #0284c7;
+        --c-bw-bg: #e0f2fe;
+        --c-bw-border: #38bdf8;
+        --c-bw-text: #0369a1;
+
+        --c-tp: #4f46e5;
+        --c-tp-bg: #eef2ff;
+        --c-tp-border: #818cf8;
+        --c-tp-text: #3730a3;
+
+        --c-gp: #059669;
+        --c-gp-bg: #dcfce7;
+        --c-gp-border: #34d399;
+        --c-gp-text: #166534;
+
+        --c-eth-bg: #f1f5f9;
+        --c-eth-border: #cbd5e1;
+        --c-eth-text: #0f172a;
+
+        --c-ip-bg: #eff6ff;
+        --c-ip-border: #93c5fd;
+        --c-ip-text: #1e40af;
+
+        --c-tcp-bg: #eef2ff;
+        --c-tcp-border: #a5b4fc;
+        --c-tcp-text: #3730a3;
+
+        --c-tls-bg: #faf5ff;
+        --c-tls-border: #d8b4fe;
+        --c-tls-text: #6b21a8;
+
+        --c-pay-bg: #ecfdf5;
+        --c-pay-border: #6ee7b7;
+        --c-pay-text: #065f46;
+
+        --c-gap-bg: #f8fafc;
+        --c-gap-border: #94a3b8;
+        --c-gap-text: #64748b;
+
+        --c-tax-bg: #fffbeb;
+        --c-tax-border: #f59e0b;
+        --c-tax-text: #b45309;
+
+        --shadow-color: rgba(15, 23, 42, 0.08);
+      }
+    </style>
+
+    <filter id="card-shadow" x="-3%" y="-5%" width="106%" height="112%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--shadow-color)"/>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect x="1" y="1" width="998" height="643" rx="16" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1.2"/>
+
+  <!-- Top Header Banner -->
+  <g transform="translate(35, 24)">
+    <rect width="180" height="20" rx="10" fill="var(--c-bw)" fill-opacity="0.12"/>
+    <text x="90" y="14" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="var(--c-bw)" text-anchor="middle" letter-spacing="0.5">NETWORKING / PERFORMANCE</text>
+    
+    <text x="0" y="44" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="var(--diagram-title)">Bandwidth vs. Throughput vs. Goodput</text>
+    <text x="0" y="64" font-family="system-ui, sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted)">The Protocol Tax: Physical Link Capacity, Actual Wire Bytes, and Usable Application Payload</text>
+
+    <!-- Top Right Baseline Chip -->
+    <g transform="translate(740, 10)">
+      <rect width="190" height="34" rx="8" fill="var(--diagram-surface)" stroke="var(--c-bw)" stroke-width="1.2" filter="url(#card-shadow)"/>
+      <circle cx="18" cy="17" r="4" fill="var(--c-bw)"/>
+      <text x="30" y="21" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">1,000 Mbps Baseline Link</text>
+    </g>
+  </g>
+
+  <!-- ==================== TIER 1: BANDWIDTH ==================== -->
+  <g transform="translate(35, 105)">
+    <rect width="930" height="96" rx="12" fill="var(--diagram-surface)" filter="url(#card-shadow)"/>
+    
+    <!-- Header strip -->
+    <g transform="translate(18, 14)">
+      <rect width="116" height="22" rx="6" fill="var(--c-bw)" fill-opacity="0.15"/>
+      <text x="58" y="15" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="var(--c-bw)">1. BANDWIDTH</text>
+      
+      <text x="130" y="15" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="var(--diagram-title)">Theoretical Line Capacity</text>
+      <text x="290" y="15" font-family="system-ui, sans-serif" font-size="11" fill="var(--diagram-text-muted)">— Maximum physical link capacity of the medium (e.g. 1 Gbps NIC)</text>
+      
+      <!-- Right Metric Badge -->
+      <rect x="750" y="-3" width="144" height="24" rx="6" fill="var(--c-bw-bg)" stroke="var(--c-bw-border)" stroke-width="1"/>
+      <text x="822" y="13" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="var(--c-bw-text)">1,000 Mbps (100%)</text>
+    </g>
+
+    <!-- Visual Bar -->
+    <g transform="translate(18, 48)">
+      <rect width="894" height="34" rx="6" fill="var(--c-bw-bg)" stroke="var(--c-bw-border)" stroke-width="1.2"/>
+      <text x="14" y="21" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="var(--c-bw-text)">Physical Link Envelope (100% Line Rate):</text>
+      <text x="270" y="21" font-family="system-ui, sans-serif" font-size="11" fill="var(--c-bw-text)">Maximum transmission bit rate without contention</text>
+      <text x="878" y="21" text-anchor="end" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="var(--c-bw-text)">1,000 Mbps</text>
+    </g>
+    <!-- Card Border -->
+    <rect width="930" height="96" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- ==================== TIER 2: THROUGHPUT ==================== -->
+  <g transform="translate(35, 213)">
+    <rect width="930" height="135" rx="12" fill="var(--diagram-surface)" filter="url(#card-shadow)"/>
+    
+    <!-- Header strip -->
+    <g transform="translate(18, 14)">
+      <rect width="124" height="22" rx="6" fill="var(--c-tp)" fill-opacity="0.15"/>
+      <text x="62" y="15" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="var(--c-tp)">2. THROUGHPUT</text>
+      
+      <text x="138" y="15" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="var(--diagram-title)">Actual Wire Data Rate</text>
+      <text x="285" y="15" font-family="system-ui, sans-serif" font-size="11" fill="var(--diagram-text-muted)">— Total bytes traversing the wire (Headers + Data + Retries)</text>
+      
+      <!-- Right Metric Badge -->
+      <rect x="750" y="-3" width="144" height="24" rx="6" fill="var(--c-tp-bg)" stroke="var(--c-tp-border)" stroke-width="1"/>
+      <text x="822" y="13" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="var(--c-tp-text)">850 Mbps (85%)</text>
+    </g>
+
+    <!-- Visual Bar Breakdown (Total width = 894px; 85% = 760px; Gap = 134px) -->
+    <g transform="translate(18, 48)">
+      <!-- Segment 1: Ethernet Header (14 Bytes) w=80 -->
+      <g transform="translate(0, 0)">
+        <rect width="78" height="42" rx="5" fill="var(--c-eth-bg)" stroke="var(--c-eth-border)" stroke-width="1"/>
+        <text x="39" y="17" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="var(--c-eth-text)">Ethernet</text>
+        <text x="39" y="32" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" fill="var(--diagram-text-muted)">14 Bytes</text>
+      </g>
+
+      <!-- Segment 2: IPv4 Header (20 Bytes) w=80 -->
+      <g transform="translate(82, 0)">
+        <rect width="78" height="42" rx="5" fill="var(--c-ip-bg)" stroke="var(--c-ip-border)" stroke-width="1"/>
+        <text x="39" y="17" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="var(--c-ip-text)">IPv4</text>
+        <text x="39" y="32" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" fill="var(--c-ip-text)">20 Bytes</text>
+      </g>
+
+      <!-- Segment 3: TCP Header (20 Bytes) w=80 -->
+      <g transform="translate(164, 0)">
+        <rect width="78" height="42" rx="5" fill="var(--c-tcp-bg)" stroke="var(--c-tcp-border)" stroke-width="1"/>
+        <text x="39" y="17" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="var(--c-tcp-text)">TCP</text>
+        <text x="39" y="32" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" fill="var(--c-tcp-text)">20 Bytes</text>
+      </g>
+
+      <!-- Segment 4: TLS Record Layer (29 Bytes) w=86 -->
+      <g transform="translate(246, 0)">
+        <rect width="84" height="42" rx="5" fill="var(--c-tls-bg)" stroke="var(--c-tls-border)" stroke-width="1"/>
+        <text x="42" y="17" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="var(--c-tls-text)">TLS Crypto</text>
+        <text x="42" y="32" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" fill="var(--c-tls-text)">~29 Bytes</text>
+      </g>
+
+      <!-- Segment 5: Application Payload w=426 (Total Throughput = 756px) -->
+      <g transform="translate(334, 0)">
+        <rect width="422" height="42" rx="5" fill="var(--c-pay-bg)" stroke="var(--c-pay-border)" stroke-width="1.2"/>
+        <text x="211" y="18" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="var(--c-pay-text)">Application Data Payload (790 Mbps)</text>
+        <text x="211" y="32" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="var(--c-pay-text)">Raw useful file data, JSON responses, or media stream</text>
+      </g>
+
+      <!-- Gap Segment: 150 Mbps Idle / Congestion Gap (w=134px) -->
+      <g transform="translate(760, 0)">
+        <rect width="134" height="42" rx="5" fill="var(--c-gap-bg)" stroke="var(--c-gap-border)" stroke-width="1" stroke-dasharray="3 3"/>
+        <text x="67" y="17" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="var(--c-gap-text)">150 Mbps Gap</text>
+        <text x="67" y="31" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.5" fill="var(--c-gap-text)">IFS &amp; TCP Cwnd throttle</text>
+      </g>
+    </g>
+
+    <!-- Explanatory note below bar -->
+    <g transform="translate(18, 101)">
+      <text x="0" y="12" font-family="system-ui, sans-serif" font-size="10.5" fill="var(--diagram-text-muted)">
+        <tspan font-weight="bold" fill="var(--c-tp-text)">Protocol Tax Breakdown:</tspan> Delivering 790 Mbps payload requires transmitting 850 Mbps across the wire.
+      </text>
+      <text x="0" y="25" font-family="system-ui, sans-serif" font-size="10" fill="var(--diagram-text-muted)">
+        60 Mbps (7.1% of wire traffic) is consumed by L2–L6 encapsulation headers (Ethernet, IP, TCP, TLS) and TCP ACKs.
+      </text>
+    </g>
+    <!-- Card Border -->
+    <rect width="930" height="135" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- ==================== TIER 3: GOODPUT ==================== -->
+  <g transform="translate(35, 360)">
+    <rect width="930" height="110" rx="12" fill="var(--diagram-surface)" filter="url(#card-shadow)"/>
+    
+    <!-- Header strip -->
+    <g transform="translate(18, 14)">
+      <rect width="108" height="22" rx="6" fill="var(--c-gp)" fill-opacity="0.15"/>
+      <text x="54" y="15" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="var(--c-gp)">3. GOODPUT</text>
+      
+      <text x="122" y="15" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="var(--diagram-title)">Delivered Useful Payload</text>
+      <text x="280" y="15" font-family="system-ui, sans-serif" font-size="11" fill="var(--diagram-text-muted)">— Pure application data delivered to process (Zero headers)</text>
+      
+      <!-- Right Metric Badge -->
+      <rect x="750" y="-3" width="144" height="24" rx="6" fill="var(--c-gp-bg)" stroke="var(--c-gp-border)" stroke-width="1"/>
+      <text x="822" y="13" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="var(--c-gp-text)">790 Mbps (79%)</text>
+    </g>
+
+    <!-- Visual Bar -->
+    <g transform="translate(18, 48)">
+      <!-- Pure Payload Bar w=706px (790 Mbps) -->
+      <g transform="translate(0, 0)">
+        <rect width="706" height="38" rx="6" fill="var(--c-gp-bg)" stroke="var(--c-gp-border)" stroke-width="1.5"/>
+        <text x="16" y="23" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="var(--c-gp-text)">Delivered Goodput: 790 Mbps</text>
+        <text x="200" y="23" font-family="system-ui, sans-serif" font-size="10.5" fill="var(--c-gp-text)">Payload received into application buffer (excl. headers)</text>
+        <text x="690" y="23" text-anchor="end" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="var(--c-gp-text)">790 Mbps</text>
+      </g>
+
+      <!-- Protocol Tax Callout w=50px -->
+      <g transform="translate(710, 0)">
+        <rect width="46" height="38" rx="4" fill="var(--c-tax-bg)" stroke="var(--c-tax-border)" stroke-width="1"/>
+        <text x="23" y="16" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.5" font-weight="700" fill="var(--c-tax-text)">60 Mbps</text>
+        <text x="23" y="29" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.5" fill="var(--c-tax-text)">Headers</text>
+      </g>
+
+      <!-- Idle/Contention Gap w=134px -->
+      <g transform="translate(760, 0)">
+        <rect width="134" height="38" rx="4" fill="var(--c-gap-bg)" stroke="var(--c-gap-border)" stroke-width="1" stroke-dasharray="3 3"/>
+        <text x="67" y="16" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="var(--c-gap-text)">150 Mbps Gap</text>
+        <text x="67" y="29" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" fill="var(--c-gap-text)">Physical Link Idle/Loss</text>
+      </g>
+    </g>
+    <!-- Card Border -->
+    <rect width="930" height="110" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- ==================== BOTTOM ROW: FORMULA & ANALOGY ==================== -->
+  <!-- Left Card: The Engineering Formula -->
+  <g transform="translate(35, 482)">
+    <rect width="455" height="136" rx="10" fill="var(--diagram-surface)" filter="url(#card-shadow)"/>
+    <rect width="455" height="28" rx="10" fill="var(--diagram-surface-card)"/>
+    <text x="14" y="18" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">THE MATHEMATICAL RELATIONSHIP</text>
+    
+    <g transform="translate(14, 38)">
+      <rect width="427" height="30" rx="6" fill="var(--c-bw-bg)" stroke="var(--c-bw-border)" stroke-width="1"/>
+      <text x="213" y="19" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="var(--c-bw-text)">Goodput = Throughput − Header Tax − Retransmissions</text>
+    </g>
+
+    <text x="14" y="86" font-family="system-ui, sans-serif" font-size="10" fill="var(--diagram-text-muted)">
+      • <tspan font-weight="bold" fill="var(--diagram-title)">Wire Efficiency:</tspan> Goodput / Throughput = 790 / 850 = <tspan font-weight="bold" fill="var(--c-gp-text)">92.9%</tspan> of wire traffic
+    </text>
+    <text x="14" y="103" font-family="system-ui, sans-serif" font-size="10" fill="var(--diagram-text-muted)">
+      • <tspan font-weight="bold" fill="var(--diagram-title)">Link Yield:</tspan> Goodput / Bandwidth = 790 / 1,000 = <tspan font-weight="bold" fill="var(--c-bw-text)">79.0%</tspan> usable payload yield
+    </text>
+    <text x="14" y="120" font-family="system-ui, sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">
+      • <tspan font-weight="bold" fill="var(--diagram-title)">Protocol Tax:</tspan> 60 Mbps across L2–L6 (Ethernet, IPv4, TCP, TLS)
+    </text>
+    <rect width="455" height="136" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Right Card: The Highway & Pipeline Mental Model -->
+  <g transform="translate(510, 482)">
+    <rect width="455" height="136" rx="10" fill="var(--diagram-surface)" filter="url(#card-shadow)"/>
+    <rect width="455" height="28" rx="10" fill="var(--diagram-surface-card)"/>
+    <text x="14" y="18" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">THE WATER PIPELINE MENTAL MODEL</text>
+    
+    <g transform="translate(14, 38)">
+      <text x="0" y="12" font-family="system-ui, sans-serif" font-size="10" fill="var(--diagram-text)">
+        <tspan font-weight="bold" fill="var(--c-bw)">• Bandwidth:</tspan> Pipe diameter (maximum physical flow capacity).
+      </text>
+      <text x="0" y="27" font-family="system-ui, sans-serif" font-size="10" fill="var(--diagram-text)">
+        <tspan font-weight="bold" fill="var(--c-tp)">• Throughput:</tspan> Total liquid volume flowing (water + sediment + air bubbles).
+      </text>
+      <text x="0" y="42" font-family="system-ui, sans-serif" font-size="10" fill="var(--diagram-text)">
+        <tspan font-weight="bold" fill="var(--c-gp)">• Goodput:</tspan> Clean, filtered drinking water that actually fills the user’s glass.
+      </text>
+      
+      <!-- Key Takeaway Banner Box (Dual-line Standard) -->
+      <g transform="translate(0, 52)">
+        <rect width="427" height="34" rx="6" fill="var(--c-tax-bg)" stroke="var(--c-tax-border)" stroke-width="1"/>
+        <text x="213" y="14" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="var(--c-tax-text)">
+          Key Takeaway: You pay for Bandwidth, the NIC transfers Throughput,
+        </text>
+        <text x="213" y="26" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="var(--c-tax-text)">
+          but end users only experience and care about Goodput.
+        </text>
+      </g>
+    </g>
+    <rect width="455" height="136" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+</svg>

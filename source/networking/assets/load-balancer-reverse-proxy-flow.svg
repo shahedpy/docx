@@ -1,162 +1,453 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
-  <title id="title">Load balancer and reverse proxy flow</title>
-  <desc id="desc">Clients connect to a front layer that terminates TLS, routes by host or path, and chooses a healthy backend. Backend A and B access a shared state service when needed. The diagram distinguishes request ingress, backend selection, and shared data relationships.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 740" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Load Balancer and Reverse Proxy Flow: Traffic Routing and Backend Convergence</title>
+  <desc id="desc">Architectural diagram illustrating how clients connect through a public reverse proxy and load balancer layer that terminates TLS, routes by host or path, and distributes traffic to stateless backend instances connected to a shared state layer.</desc>
   <defs>
     <style>
       :root {
         --diagram-bg: #F8FAFC;
-        --diagram-bg-start: #FFFFFF;
-        --diagram-bg-end: #EEF2FF;
         --diagram-surface: #FFFFFF;
-        --diagram-surface-strong: #EEF2FF;
+        --diagram-surface-strong: #EFF6FF;
+        --diagram-surface-subtle: #F1F5F9;
         --diagram-title: #0F172A;
-        --diagram-text: #172033;
+        --diagram-text: #1E293B;
         --diagram-text-muted: #526176;
-        --diagram-border: #E2E8F0;
-        --diagram-accent: #4F46E5;
-        --diagram-accent-surface: #EEF2FF;
-        --diagram-code-bg: #101C2A;
-        --diagram-code-border: #25364A;
-        --diagram-code-header: #1E293B;
-        --diagram-code-header-text: #CBD5E1;
-        --diagram-code-text: #D9FBEF;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
         --diagram-shadow-color: #0F172A;
-        --diagram-shadow-opacity: .04;
-        --diagram-arrow-muted: #64748B;
+        --diagram-shadow-opacity: .06;
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --diagram-bg: #0F172A;
-          --diagram-bg-start: #152232;
-          --diagram-bg-end: #1c2142;
+          --diagram-bg: #0B1120;
           --diagram-surface: #1E293B;
-          --diagram-surface-strong: #272e59;
-          --diagram-title: #F0F6FC;
+          --diagram-surface-strong: #172B4D;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
           --diagram-text: #E2E8F0;
           --diagram-text-muted: #94A3B8;
-          --diagram-border: #334458;
-          --diagram-accent: #818CF8;
-          --diagram-accent-surface: #272e59;
-          --diagram-code-bg: #0B131E;
-          --diagram-code-border: #2D3F56;
-          --diagram-code-header: #152232;
-          --diagram-code-header-text: #94A3B8;
-          --diagram-code-text: #A7F3D0;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #60A5FA;
+          --diagram-accent-surface: #1E3A8A;
+          --diagram-accent-border: #2563EB;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #059669;
+          --diagram-danger: #F87171;
+          --diagram-danger-surface: #450A0A;
+          --diagram-danger-border: #DC2626;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #B45309;
           --diagram-shadow-color: #000000;
-          --diagram-shadow-opacity: .25;
-          --diagram-arrow-muted: #94A3B8;
+          --diagram-shadow-opacity: .35;
         }
       }
       :root[data-theme="dark"] svg,
       [data-theme="dark"] svg {
-        --diagram-bg: #0F172A;
-        --diagram-bg-start: #152232;
-        --diagram-bg-end: #1c2142;
+        --diagram-bg: #0B1120;
         --diagram-surface: #1E293B;
-        --diagram-surface-strong: #272e59;
-        --diagram-title: #F0F6FC;
+        --diagram-surface-strong: #172B4D;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
         --diagram-text: #E2E8F0;
         --diagram-text-muted: #94A3B8;
-        --diagram-border: #334458;
-        --diagram-accent: #818CF8;
-        --diagram-accent-surface: #272e59;
-        --diagram-code-bg: #0B131E;
-        --diagram-code-border: #2D3F56;
-        --diagram-code-header: #152232;
-        --diagram-code-header-text: #94A3B8;
-        --diagram-code-text: #A7F3D0;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #60A5FA;
+        --diagram-accent-surface: #1E3A8A;
+        --diagram-accent-border: #2563EB;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #059669;
+        --diagram-danger: #F87171;
+        --diagram-danger-surface: #450A0A;
+        --diagram-danger-border: #DC2626;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #B45309;
         --diagram-shadow-color: #000000;
-        --diagram-shadow-opacity: .25;
-        --diagram-arrow-muted: #94A3B8;
+        --diagram-shadow-opacity: .35;
       }
       :root[data-theme="light"] svg,
       [data-theme="light"] svg {
         --diagram-bg: #F8FAFC;
-        --diagram-bg-start: #FFFFFF;
-        --diagram-bg-end: #EEF2FF;
         --diagram-surface: #FFFFFF;
-        --diagram-surface-strong: #EEF2FF;
+        --diagram-surface-strong: #EFF6FF;
+        --diagram-surface-subtle: #F1F5F9;
         --diagram-title: #0F172A;
-        --diagram-text: #172033;
+        --diagram-text: #1E293B;
         --diagram-text-muted: #526176;
-        --diagram-border: #E2E8F0;
-        --diagram-accent: #4F46E5;
-        --diagram-accent-surface: #EEF2FF;
-        --diagram-code-bg: #101C2A;
-        --diagram-code-border: #25364A;
-        --diagram-code-header: #1E293B;
-        --diagram-code-header-text: #CBD5E1;
-        --diagram-code-text: #D9FBEF;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
         --diagram-shadow-color: #0F172A;
-        --diagram-shadow-opacity: .04;
-        --diagram-arrow-muted: #64748B;
+        --diagram-shadow-opacity: .06;
       }
-      .flow-packet {
-        pointer-events: none;
+
+      .flow-stream {
+        stroke-dasharray: 6 6;
+        animation: flowDash 2.4s linear infinite;
       }
+      .flow-stream-fast {
+        stroke-dasharray: 5 5;
+        animation: flowDash 1.4s linear infinite;
+      }
+      @keyframes flowDash {
+        to { stroke-dashoffset: -24; }
+      }
+      @keyframes pulseBeacon {
+        0%, 100% { opacity: 0.95; }
+        50% { opacity: 0.45; }
+      }
+      .pulse-beacon {
+        animation: pulseBeacon 2.0s ease-in-out infinite;
+      }
+
       @media (prefers-reduced-motion: reduce) {
-        .flow-packet,
-        animateMotion {
-          display: none !important;
-        }
-        animate, animateMotion {
-          dur: 0s !important;
-          repeatCount: 0 !important;
+        .flow-stream, .flow-stream-fast, .pulse-beacon {
+          animation: none !important;
         }
       }
     </style>
-    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/></filter>
-    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #4F46E5)"/></marker>
-    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-arrow-muted, #64748B)"/></marker>
+    <filter id="shadow" x="-5%" y="-8%" width="110%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
+    </filter>
+    <marker id="arrow-accent" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent)" />
+    </marker>
+    <marker id="arrow-success" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-success)" />
+    </marker>
+    <marker id="arrow-warning" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-warning)" />
+    </marker>
+    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-text-muted)" />
+    </marker>
   </defs>
-  <rect width="1200" height="720" rx="24" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
-  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent, #4F46E5)" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">NETWORKING / LOAD BALANCER AND REVERSE PROXY FLOW</tspan></text>
-  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">Load balancer and reverse proxy flow</tspan></text>
-  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">A reverse proxy routes requests; a load balancer distributes them.</tspan></text>
-  <rect x="60" y="250" width="230" height="260" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
-  <path d="M 76 251 H 274 A 15 15 0 0 1 289 266 V 289 H 61 V 266 A 15 15 0 0 1 76 251 Z" fill="var(--diagram-surface-strong, #EEF2FF)" stroke="none" stroke-width="1.5"/>
-  <circle cx="78" cy="269" r="4" fill="var(--diagram-accent, #4F46E5)" stroke="none" stroke-width="2"/>
-  <circle cx="93" cy="269" r="4" fill="var(--diagram-accent, #4F46E5)" stroke="none" stroke-width="2"/>
-  <circle cx="108" cy="269" r="4" fill="var(--diagram-accent, #4F46E5)" stroke="none" stroke-width="2"/>
-  <text x="132" y="276" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="140" data-safe-height="28"><tspan x="132" dy="0">Clients</tspan></text>
-  <text x="82" y="329" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="186" data-safe-height="193"><tspan x="82" dy="0">One public</tspan><tspan x="82" dy="27">endpoint</tspan></text>
-  <rect x="390" y="250" width="275" height="260" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
-  <rect x="412" y="270" width="231" height="24" rx="5" fill="var(--diagram-surface-strong, #EEF2FF)" stroke="var(--diagram-accent, #4F46E5)" stroke-width="1.5"/>
-  <circle cx="627" cy="282" r="3" fill="var(--diagram-accent, #4F46E5)" stroke="none" stroke-width="2"/>
-  <path d="M422 282h177" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="2" stroke-linejoin="round"/>
-  <rect x="412" y="300" width="231" height="24" rx="5" fill="var(--diagram-surface-strong, #EEF2FF)" stroke="var(--diagram-accent, #4F46E5)" stroke-width="1.5"/>
-  <circle cx="627" cy="312" r="3" fill="var(--diagram-accent, #4F46E5)" stroke="none" stroke-width="2"/>
-  <path d="M422 312h177" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="2" stroke-linejoin="round"/>
-  <text x="412" y="349" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="231" data-safe-height="30"><tspan x="412" dy="0">Front layer</tspan></text>
-  <text x="412" y="387" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="231" data-safe-height="133"><tspan x="412" dy="0">TLS + host/path routing</tspan><tspan x="412" dy="26">Health-aware selection</tspan></text>
-  <rect x="790" y="195" width="190" height="195" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
-  <rect x="812" y="215" width="146" height="24" rx="5" fill="var(--diagram-surface-strong, #EEF2FF)" stroke="var(--diagram-accent, #4F46E5)" stroke-width="1.5"/>
-  <circle cx="942" cy="227" r="3" fill="var(--diagram-accent, #4F46E5)" stroke="none" stroke-width="2"/>
-  <path d="M822 227h92" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="2" stroke-linejoin="round"/>
-  <rect x="812" y="245" width="146" height="24" rx="5" fill="var(--diagram-surface-strong, #EEF2FF)" stroke="var(--diagram-accent, #4F46E5)" stroke-width="1.5"/>
-  <circle cx="942" cy="257" r="3" fill="var(--diagram-accent, #4F46E5)" stroke="none" stroke-width="2"/>
-  <path d="M822 257h92" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="2" stroke-linejoin="round"/>
-  <text x="812" y="294" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="146" data-safe-height="30"><tspan x="812" dy="0">Backend A</tspan></text>
-  <rect x="790" y="440" width="190" height="195" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
-  <rect x="812" y="460" width="146" height="24" rx="5" fill="var(--diagram-surface-strong, #EEF2FF)" stroke="var(--diagram-accent, #4F46E5)" stroke-width="1.5"/>
-  <circle cx="942" cy="472" r="3" fill="var(--diagram-accent, #4F46E5)" stroke="none" stroke-width="2"/>
-  <path d="M822 472h92" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="2" stroke-linejoin="round"/>
-  <rect x="812" y="490" width="146" height="24" rx="5" fill="var(--diagram-surface-strong, #EEF2FF)" stroke="var(--diagram-accent, #4F46E5)" stroke-width="1.5"/>
-  <circle cx="942" cy="502" r="3" fill="var(--diagram-accent, #4F46E5)" stroke="none" stroke-width="2"/>
-  <path d="M822 502h92" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="2" stroke-linejoin="round"/>
-  <text x="812" y="539" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="146" data-safe-height="30"><tspan x="812" dy="0">Backend B</tspan></text>
-  <path d="M1045 336v158c0 35 95 35 95 0V336Z" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent, #4F46E5)" stroke-width="2" filter="url(#shadow)"/>
-  <ellipse cx="1092.5" cy="336" rx="47.5" ry="26" fill="var(--diagram-surface-strong, #EEF2FF)" stroke="var(--diagram-accent, #4F46E5)" stroke-width="2"/>
-  <text x="1092.5" y="428" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="middle" data-safe-width="55" data-safe-height="30"><tspan x="1092.5" dy="0">State</tspan></text>
-  <!-- Clients connect to public front layer -->
-  <path d="M290 345H390" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #4F46E5)" opacity="0.9" aria-hidden="true" focusable="false"><animateMotion dur="2.8s" begin="0.00s" calcMode="linear" repeatCount="indefinite" path="M290 345H390" /></circle>
-  <!-- Front layer forwards to healthy backend A -->
-  <path d="M665 330H713Q725 330 725 318V297Q725 285 737 285H790" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <!-- Front layer forwards to healthy backend B -->
-  <path d="M665 455H713Q725 455 725 467V518Q725 530 737 530H790" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <path d="M980 310H1015V390H1045" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="3.5" stroke-linejoin="round"/>
-  <path d="M980 535H1015V445H1045" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="3.5" stroke-linejoin="round"/>
-  <path d="M60 630H1140" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1" stroke-linejoin="round"/>
-  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Backends should share or externalize required state when requests can reach different instances.</tspan></text>
+
+  <!-- Canvas Background -->
+  <rect width="1200" height="740" rx="18" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1" />
+
+  <!-- Eyebrow Pill -->
+  <g transform="translate(50, 20)">
+    <rect width="242" height="22" rx="11" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+    <text x="121" y="15" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle" letter-spacing="0.5">NETWORKING / LOAD BALANCING</text>
+  </g>
+
+  <!-- Title & Subtitle -->
+  <text x="50" y="75" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="800" fill="var(--diagram-title)">Load Balancer and Reverse Proxy Flow</text>
+  <text x="50" y="100" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="400" fill="var(--diagram-text-muted)">The front layer terminates TLS, evaluates routing rules, and distributes requests across stateless backends sharing state.</text>
+
+  <!-- Flow Paths / Connecting Tracks (DOM order: behind node cards) -->
+  <g id="flow-connectors">
+    <!-- Stream 1: Clients -> Front Layer (y=320) -->
+    <path d="M 275 320 H 330" fill="none" stroke="var(--diagram-border)" stroke-width="2.5" />
+    <path d="M 275 320 H 330" fill="none" stroke="var(--diagram-accent)" stroke-width="2.5" class="flow-stream" marker-end="url(#arrow-accent)" />
+
+    <!-- Stream 2: Front Layer -> Backend A (Upper branch, y=285) -->
+    <path d="M 650 310 C 675 310, 680 285, 710 285" fill="none" stroke="var(--diagram-border)" stroke-width="2.5" />
+    <path d="M 650 310 C 675 310, 680 285, 710 285" fill="none" stroke="var(--diagram-success)" stroke-width="2.5" class="flow-stream" marker-end="url(#arrow-success)" />
+
+    <!-- Stream 3: Front Layer -> Backend B (Lower branch, y=475) -->
+    <path d="M 650 420 C 675 420, 680 475, 710 475" fill="none" stroke="var(--diagram-border)" stroke-width="2.5" />
+    <path d="M 650 420 C 675 420, 680 475, 710 475" fill="none" stroke="var(--diagram-accent)" stroke-width="2.5" class="flow-stream" marker-end="url(#arrow-accent)" />
+
+    <!-- Stream 4: Backend A -> Shared State (y=285 to y=344) -->
+    <path d="M 930 285 C 950 285, 955 344, 975 344" fill="none" stroke="var(--diagram-border)" stroke-width="2" />
+    <path d="M 930 285 C 950 285, 955 344, 975 344" fill="none" stroke="var(--diagram-warning)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-warning)" />
+
+    <!-- Stream 5: Backend B -> Shared State (y=475 to y=421) -->
+    <path d="M 930 475 C 950 475, 955 421, 975 421" fill="none" stroke="var(--diagram-border)" stroke-width="2" />
+    <path d="M 930 475 C 950 475, 955 421, 975 421" fill="none" stroke="var(--diagram-warning)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-warning)" />
+  </g>
+
+  <!-- Main System Panel Container (x=50, y=118, width=1100, height=530) -->
+  <g id="main-container">
+    <!-- Base Card Surface -->
+    <rect x="50" y="118" width="1100" height="530" rx="14" fill="var(--diagram-surface)" filter="url(#shadow)" />
+
+    <!-- Arched Header Band -->
+    <path d="M 50 132 A 14 14 0 0 1 64 118 H 1136 A 14 14 0 0 1 1150 132 V 158 H 50 Z" fill="var(--diagram-surface-strong)" />
+    <line x1="50" y1="158" x2="1150" y2="158" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+
+    <!-- Header Content -->
+    <rect x="66" y="128" width="22" height="22" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+    <text x="77" y="143" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">🔀</text>
+
+    <text x="96" y="144" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title)">Edge Ingress, Dispatch, and Converged Storage</text>
+    <text x="390" y="144" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted)">Single ingress point decouples public clients from horizontally scalable backend pools</text>
+
+    <!-- Header Status Pill -->
+    <rect x="918" y="127" width="216" height="24" rx="12" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+    <circle cx="932" cy="139" r="4" fill="var(--diagram-success)" class="pulse-beacon" />
+    <text x="944" y="143.5" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="var(--diagram-text-muted)">Layer 7 Ingress · High Availability</text>
+  </g>
+
+  <!-- Left Node: Clients / Public Ingress (x=75, y=175, width=200, height=450) -->
+  <g id="node-clients">
+    <rect x="75" y="175" width="200" height="450" rx="12" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1.2" />
+
+    <!-- macOS Browser Window Titlebar -->
+    <path d="M 75 187 A 12 12 0 0 1 87 175 H 263 A 12 12 0 0 1 275 187 V 205 H 75 Z" fill="var(--diagram-surface)" />
+    <line x1="75" y1="205" x2="275" y2="205" stroke="var(--diagram-border)" stroke-width="1" />
+    <circle cx="89" cy="190" r="3.5" fill="#EF4444" />
+    <circle cx="100" cy="190" r="3.5" fill="#F59E0B" />
+    <circle cx="111" cy="190" r="3.5" fill="#10B981" />
+    <text x="185" y="194" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="middle">Client Ingress</text>
+
+    <!-- URL Box -->
+    <g transform="translate(85, 215)">
+      <rect width="180" height="26" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="8" y="17" font-family="ui-monospace, monospace" font-size="8.5" fill="var(--diagram-accent)">https://api.example.com</text>
+    </g>
+
+    <!-- Client Traffic Card -->
+    <g transform="translate(85, 250)">
+      <rect width="180" height="106" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="10" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent)">Public Client Pool</text>
+      <text x="10" y="36" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">• Web browsers</text>
+      <text x="10" y="52" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">• Mobile mobile apps</text>
+      <text x="10" y="68" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">• External API consumers</text>
+      <text x="10" y="86" font-family="ui-monospace, monospace" font-size="8.5" fill="var(--diagram-text-muted)">Port 443 · TLS 1.3</text>
+    </g>
+
+    <!-- Single Endpoint Benefit Box -->
+    <g transform="translate(85, 366)">
+      <rect width="180" height="110" rx="8" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+      <text x="10" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-accent)">Unified Public IP</text>
+      <text x="10" y="36" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">• Clients know only one IP</text>
+      <text x="10" y="52" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">• Internal IPs hidden</text>
+      <text x="10" y="68" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">• Direct server DDoS blocked</text>
+      <text x="10" y="90" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="var(--diagram-accent)">VIP: 203.0.113.10</text>
+    </g>
+
+    <!-- Note Box -->
+    <g transform="translate(85, 486)">
+      <rect width="180" height="125" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="10" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)">Zero Client Reconfig</text>
+      <text x="10" y="36" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Backends can scale up,</text>
+      <text x="10" y="50" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">restart, or fail without</text>
+      <text x="10" y="64" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">updating public DNS or</text>
+      <text x="10" y="78" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">client configurations.</text>
+    </g>
+
+    <!-- Crisp outer border rendered last -->
+    <rect x="75" y="175" width="200" height="450" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1.2" />
+  </g>
+
+  <!-- Center Node: Reverse Proxy & Load Balancer Layer (x=330, y=175, width=320, height=450) -->
+  <g id="node-front-layer">
+    <rect x="330" y="175" width="320" height="450" rx="12" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.2" />
+
+    <!-- Front Layer Header Banner -->
+    <path d="M 330 187 A 12 12 0 0 1 342 175 H 638 A 12 12 0 0 1 650 187 V 213 H 330 Z" fill="var(--diagram-surface-strong)" />
+    <line x1="330" y1="213" x2="650" y2="213" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+
+    <text x="345" y="196" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="var(--diagram-title)">Front Layer: Proxy &amp; LB</text>
+    <rect x="515" y="183" width="125" height="22" rx="11" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+    <text x="577" y="197.5" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="600" fill="var(--diagram-accent)" text-anchor="middle">NGINX / HAProxy</text>
+
+    <!-- Section 1: Reverse Proxy Duties (Upper Box) -->
+    <g transform="translate(345, 225)">
+      <rect width="290" height="125" rx="8" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+      <text x="12" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent)">1. Reverse Proxy Roles (Security &amp; Routing)</text>
+      
+      <text x="12" y="38" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">• <tspan font-weight="bold">TLS Termination:</tspan> Offloads CPU decryption</text>
+      <text x="12" y="54" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">• <tspan font-weight="bold">Host &amp; Path Routing:</tspan> /api → Backends, / → Static</text>
+      <text x="12" y="70" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">• <tspan font-weight="bold">Header Normalization:</tspan> Sets X-Forwarded-For</text>
+      <text x="12" y="86" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">• <tspan font-weight="bold">Gzip / Brotli:</tspan> Compresses outgoing payloads</text>
+      <text x="12" y="106" font-family="ui-monospace, monospace" font-size="8.5" fill="var(--diagram-text-muted)">proxy_pass http://backend_upstream;</text>
+    </g>
+
+    <!-- Section 2: Load Balancer Duties (Lower Box) -->
+    <g transform="translate(345, 360)">
+      <rect width="290" height="150" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="12" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">2. Load Balancer Roles (Traffic Distribution)</text>
+
+      <text x="12" y="38" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">• <tspan font-weight="bold">Routing Algorithms:</tspan> Round-Robin, Least Conn</text>
+      <text x="12" y="54" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">• <tspan font-weight="bold">Active Health Checks:</tspan> GET /health probe (5s)</text>
+      <text x="12" y="70" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">• <tspan font-weight="bold">Instant Circuit Breaking:</tspan> Drops dead nodes</text>
+      <text x="12" y="86" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">• <tspan font-weight="bold">Connection Reuse:</tspan> Keeps HTTP/2 keep-alive</text>
+
+      <g transform="translate(12, 98)">
+        <rect width="266" height="40" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+        <circle cx="14" cy="20" r="4" fill="var(--diagram-success)" class="pulse-beacon" />
+        <text x="24" y="17" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-success)">Health Check Engine Active</text>
+        <text x="24" y="30" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">Unhealthy targets removed automatically in &lt;5s</text>
+      </g>
+    </g>
+
+    <!-- Ingress/Egress Summary Badge -->
+    <g transform="translate(345, 520)">
+      <rect width="290" height="92" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="12" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)">Architectural Separation</text>
+      <text x="12" y="36" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">A reverse proxy faces the client on behalf</text>
+      <text x="12" y="50" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">of servers; a load balancer distributes that</text>
+      <text x="12" y="64" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">traffic among interchangeable nodes.</text>
+      <text x="12" y="80" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-accent)">Frequently co-located in a single process.</text>
+    </g>
+
+    <!-- Crisp outer border rendered last -->
+    <rect x="330" y="175" width="320" height="450" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1.2" />
+  </g>
+
+  <!-- Right-Center Node: Stateless Backend Instances (x=710, y=175, width=220, height=450) -->
+  <g id="node-backends">
+    <rect x="710" y="175" width="220" height="450" rx="12" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1.2" />
+
+    <!-- Backends Header Banner -->
+    <path d="M 710 187 A 12 12 0 0 1 722 175 H 918 A 12 12 0 0 1 930 187 V 213 H 710 Z" fill="var(--diagram-surface-strong)" />
+    <line x1="710" y1="213" x2="930" y2="213" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+
+    <text x="725" y="196" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Stateless Backend Pool</text>
+    <rect x="858" y="183" width="62" height="22" rx="11" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+    <text x="889" y="197.5" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-success)" text-anchor="middle">Stateless</text>
+
+    <!-- Backend Instance A (Upper Chassis Blade) -->
+    <g transform="translate(722, 225)">
+      <rect width="196" height="120" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-success-border)" stroke-width="1.2" />
+      <rect width="196" height="24" rx="8" fill="var(--diagram-success-surface)" />
+      <line x1="0" y1="24" x2="196" y2="24" stroke="var(--diagram-success-border)" stroke-width="1" />
+      <circle cx="12" cy="12" r="3.5" fill="var(--diagram-success)" class="pulse-beacon" />
+      <text x="22" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-success)">Backend A (Instance 1)</text>
+      <rect x="154" y="5" width="34" height="14" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-success-border)" stroke-width="0.8" />
+      <text x="171" y="15" font-family="ui-monospace, monospace" font-size="8" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="middle">:8080</text>
+
+      <text x="10" y="42" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">• Runs app code / worker</text>
+      <text x="10" y="58" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">• 0 local session state in RAM</text>
+      <text x="10" y="74" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">• Passes health check (200 OK)</text>
+      <text x="10" y="92" font-family="ui-monospace, monospace" font-size="8.5" fill="var(--diagram-accent)">Load: 42 req/s · Healthy</text>
+      <text x="10" y="106" font-family="ui-monospace, monospace" font-size="8.5" fill="var(--diagram-text-muted)">IP: 10.0.1.20 (Private VPC)</text>
+    </g>
+
+    <!-- Backend Instance B (Lower Chassis Blade) -->
+    <g transform="translate(722, 355)">
+      <rect width="196" height="120" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-accent-border)" stroke-width="1.2" />
+      <rect width="196" height="24" rx="8" fill="var(--diagram-accent-surface)" />
+      <line x1="0" y1="24" x2="196" y2="24" stroke="var(--diagram-accent-border)" stroke-width="1" />
+      <circle cx="12" cy="12" r="3.5" fill="var(--diagram-accent)" class="pulse-beacon" />
+      <text x="22" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-accent)">Backend B (Instance 2)</text>
+      <rect x="154" y="5" width="34" height="14" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-accent-border)" stroke-width="0.8" />
+      <text x="171" y="15" font-family="ui-monospace, monospace" font-size="8" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="middle">:8080</text>
+
+      <text x="10" y="42" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">• Runs identical code clone</text>
+      <text x="10" y="58" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">• Can serve any client turn</text>
+      <text x="10" y="74" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">• Passes health check (200 OK)</text>
+      <text x="10" y="92" font-family="ui-monospace, monospace" font-size="8.5" fill="var(--diagram-accent)">Load: 39 req/s · Healthy</text>
+      <text x="10" y="106" font-family="ui-monospace, monospace" font-size="8.5" fill="var(--diagram-text-muted)">IP: 10.0.1.21 (Private VPC)</text>
+    </g>
+
+    <!-- Stateless Property Card -->
+    <g transform="translate(722, 485)">
+      <rect width="196" height="126" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="10" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)">Stateless Guarantee</text>
+      <text x="10" y="36" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">No user cart or auth tokens</text>
+      <text x="10" y="50" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">are saved in server memory.</text>
+      <text x="10" y="64" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Every request can go to either</text>
+      <text x="10" y="78" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">node without session loss.</text>
+      <text x="10" y="98" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="600" fill="var(--diagram-success)">Enables Autoscaling</text>
+    </g>
+
+    <!-- Crisp outer border rendered last -->
+    <rect x="710" y="175" width="220" height="450" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1.2" />
+  </g>
+
+  <!-- Far-Right Node: Shared State & Persistence Layer (x=975, y=175, width=150, height=450) -->
+  <g id="node-shared-state">
+    <rect x="975" y="175" width="150" height="450" rx="12" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.2" />
+
+    <!-- Shared State Header Banner -->
+    <path d="M 975 187 A 12 12 0 0 1 987 175 H 1113 A 12 12 0 0 1 1125 187 V 213 H 975 Z" fill="var(--diagram-surface-strong)" />
+    <line x1="975" y1="213" x2="1125" y2="213" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+
+    <text x="988" y="196" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Shared State</text>
+    <rect x="1068" y="183" width="50" height="22" rx="11" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+    <text x="1093" y="197.5" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="600" fill="var(--diagram-warning)" text-anchor="middle">Redis/DB</text>
+
+    <!-- Redis Cylinder Shape (Upper) -->
+    <g transform="translate(987, 224)">
+      <!-- Cylinder Path (width=126, cy=13/77, rx=63, ry=9) -->
+      <path d="M 0 13 V 77 A 63 9 0 0 0 126 77 V 13 Z" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger)" stroke-width="1.2" />
+      <ellipse cx="63" cy="13" rx="63" ry="9" fill="var(--diagram-surface)" stroke="var(--diagram-danger)" stroke-width="1.2" />
+      <text x="63" y="41" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="800" fill="var(--diagram-danger)" text-anchor="middle">Redis Cache</text>
+      <text x="63" y="55" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="var(--diagram-text-muted)" text-anchor="middle">Session State</text>
+      <text x="63" y="68" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)" text-anchor="middle">Rate Limit Counters</text>
+    </g>
+
+    <!-- Data Flow Arrows Note (Clear separation above and below) -->
+    <g transform="translate(987, 326)">
+      <rect width="126" height="36" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="63" y="15" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-warning)" text-anchor="middle">read / write</text>
+      <text x="63" y="28" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)" text-anchor="middle">Low-latency TCP</text>
+    </g>
+
+    <!-- PostgreSQL / Database Cylinder (Lower) -->
+    <g transform="translate(987, 376)">
+      <!-- Cylinder Path (width=126, cy=13/77, rx=63, ry=9) -->
+      <path d="M 0 13 V 77 A 63 9 0 0 0 126 77 V 13 Z" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1.2" />
+      <ellipse cx="63" cy="13" rx="63" ry="9" fill="var(--diagram-surface)" stroke="var(--diagram-accent)" stroke-width="1.2" />
+      <text x="63" y="41" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="800" fill="var(--diagram-accent)" text-anchor="middle">Database Tier</text>
+      <text x="63" y="55" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="var(--diagram-text-muted)" text-anchor="middle">PostgreSQL / MySQL</text>
+      <text x="63" y="68" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)" text-anchor="middle">ACID Source of Truth</text>
+    </g>
+
+    <!-- Storage Principle Note -->
+    <g transform="translate(987, 478)">
+      <rect width="126" height="126" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="10" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">Convergence</text>
+      <text x="10" y="36" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="var(--diagram-text-muted)">State survives</text>
+      <text x="10" y="50" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="var(--diagram-text-muted)">backend crashes,</text>
+      <text x="10" y="64" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="var(--diagram-text-muted)">deployments, and</text>
+      <text x="10" y="78" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="var(--diagram-text-muted)">dynamic auto-</text>
+      <text x="10" y="92" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="var(--diagram-text-muted)">scaling events.</text>
+    </g>
+
+    <!-- Crisp outer border rendered last -->
+    <rect x="975" y="175" width="150" height="450" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1.2" />
+  </g>
+
+  <!-- Bottom Core Principle Banner (Dual-line Standard) (x=50, y=662, width=1100, height=56) -->
+  <g id="bottom-takeaway" transform="translate(50, 662)">
+    <rect width="1100" height="56" rx="10" fill="var(--diagram-surface-strong)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+
+    <!-- Key/Bulb Icon Badge -->
+    <rect x="14" y="14" width="28" height="28" rx="6" fill="var(--diagram-accent)" />
+    <text x="28" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle">💡</text>
+
+    <!-- Dual-line Balanced Text Standard -->
+    <text x="54" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-title)">
+      Core Principle: A reverse proxy acts on behalf of the servers (terminating TLS and routing paths), while a load balancer distributes load across instances.
+    </text>
+    <text x="54" y="42" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">
+      Backends remain strictly stateless by delegating session state and durable records to a shared data tier, enabling seamless horizontal scaling and zero-downtime failover.
+    </text>
+  </g>
+
+  <!-- Outermost Canvas Border Overlay to guarantee 100% crisp corners -->
+  <rect x="1" y="1" width="1198" height="738" rx="18" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
 </svg>
