@@ -3,42 +3,88 @@
 Networking Quick Reference
 ==========================
 
-.. figure:: assets/http-quick-reference-map.svg
-   :alt: A two-sided HTTP reference contrasts request methods and response status classes. GET
-         reads, POST creates or triggers work, PUT replaces, PATCH modifies, and DELETE removes.
-         Response categories include informational 1xx, successful 2xx, redirection 3xx, client
-         errors 4xx, and server errors 5xx.
-   :align: center
-   :width: 100%
-   :class: topic-infographic
+A consolidated reference for HTTP request methods, response status classes, core protocols, default ports, network devices, and command-line diagnostic tools.
 
-   Methods describe the request; status categories describe the response.
+HTTP Request Methods and Intent
+-------------------------------
 
-HTTP Verbs
-----------
+Methods describe the client's request intent; status categories describe the server's response.
 
-- GET : Retrieve data from the server.
-- POST : Send data to the server to create a resource.
-- PUT : Send data to the server to update or replace a resource.
-- PATCH : Send data to the server to update a resource partially.
-- DELETE : Delete a resource on the server.
-- TRACE : Returns the full HTTP request received by the server (diagnostics).
-- OPTIONS : Returns the HTTP methods supported by the server for the requested URL.
-- CONNECT : Converts the request connection to a transparent TCP/IP tunnel (used for proxies/TLS).
-- PURGE : Invalidate a cached resource (used by some caches/CDNs).
-- LOCK : Lock a resource for exclusive use by the client (WebDAV).
-- UNLOCK : Unlock a previously locked resource (WebDAV).
-- MKCOL : Create a new collection resource (WebDAV).
-- COPY : Copy the resource identified by the Request-URI to the destination URI.
+.. list-table:: Core HTTP Request Methods
+   :header-rows: 1
+   :widths: 15 25 60
 
-HTTP Status Codes (categories)
-------------------------------
+   * - Method
+     - Primary Intent
+     - Description
+   * - ``GET``
+     - Read representation
+     - Retrieve a representation of the target resource without modifying server state (safe and idempotent).
+   * - ``POST``
+     - Create / trigger work
+     - Send data to create a subordinate resource or trigger server-side processing (neither safe nor idempotent).
+   * - ``PUT``
+     - Replace representation
+     - Create or completely replace the target resource state with the request payload (idempotent).
+   * - ``PATCH``
+     - Modify partially
+     - Apply partial modifications or delta updates to an existing resource.
+   * - ``DELETE``
+     - Remove resource
+     - Delete the specified resource on the server (idempotent).
+   * - ``HEAD``
+     - Header inspection
+     - Retrieve headers identical to a ``GET`` request without the response body.
+   * - ``OPTIONS``
+     - Capability inquiry
+     - Return supported HTTP methods and communication options for the target URL (CORS preflight).
+   * - ``TRACE``
+     - Diagnostic loopback
+     - Echo the received request back to the client for end-to-end diagnostics and path inspection.
+   * - ``CONNECT``
+     - Tunnel establishment
+     - Establish a two-way TCP tunnel (commonly used for SSL/TLS traffic through forward proxies).
 
-- 1xx : Informational
-- 2xx : Success
-- 3xx : Redirection
-- 4xx : Client Errors
-- 5xx : Server Errors
+Extended and WebDAV Methods
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- ``PURGE``: Invalidate a cached resource (used by some caches and CDNs).
+- ``LOCK``: Lock a resource for exclusive client use (WebDAV, RFC 4918).
+- ``UNLOCK``: Release an exclusive resource lock (WebDAV).
+- ``MKCOL``: Create a new collection or directory resource (WebDAV).
+- ``COPY``: Copy the resource identified by the Request-URI to a destination URI (WebDAV).
+
+HTTP Status Code Categories
+---------------------------
+
+HTTP response status codes are 3-digit integers categorized by their first digit:
+
+.. list-table:: HTTP Status Code Categories
+   :header-rows: 1
+   :widths: 15 25 60
+
+   * - Status Class
+     - Category Meaning
+     - Description and Common Usage
+   * - ``1xx``
+     - Informational
+     - Request received, continuing process (e.g., protocol switching, interim progress).
+   * - ``2xx``
+     - Success
+     - Action successfully received, understood, and accepted (e.g., ``200 OK``, ``201 Created``, ``204 No Content``).
+   * - ``3xx``
+     - Redirect / conditional
+     - Further action needed to complete request (e.g., ``301 Moved Permanently``, ``302 Found``, ``304 Not Modified``).
+   * - ``4xx``
+     - Client-side problem
+     - Request contains syntax errors or cannot be fulfilled (e.g., ``400 Bad Request``, ``401 Unauthorized``, ``403 Forbidden``, ``404 Not Found``).
+   * - ``5xx``
+     - Server-side failure
+     - Server failed to fulfill an apparently valid request (e.g., ``500 Internal Server Error``, ``502 Bad Gateway``, ``503 Service Unavailable``).
+
+.. note::
+
+   A status code and response body work together: distinguish transport failures from application errors. For specific status code descriptions, see :doc:`http`.
 
 Common Protocols and Ports
 --------------------------

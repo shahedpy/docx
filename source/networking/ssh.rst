@@ -137,19 +137,63 @@ engineer can run administrative commands:
 
 .. _essential-ssh-commands:
 
-10 Essential SSH Commands (Client Administration Toolkit)
----------------------------------------------------------
+Essential SSH Commands (Client Administration Toolkit)
+------------------------------------------------------
 
-.. figure:: assets/ssh-essential-commands-cheatsheet.svg
-   :alt: Cheatsheet illustrating 10 essential SSH commands for remote administration, key generation, SCP file copying, SFTP interactive transfers, port forwarding, jump bastions, and verbose debugging.
-   :align: center
-   :width: 100%
-   :class: topic-infographic
+Day-to-day administration of Linux servers, cloud infrastructure, and network
+appliances relies on a core set of client-side SSH commands, utilities, and
+runtime flags. The following reference matrix provides an executive cheatsheet of
+the essential commands, followed by detailed usage guidelines and practical
+examples:
 
-   The modern SSH client toolkit spans interactive remote shells, keypair generation, secure file transfer, local port forwarding, and bastion traversal.
+.. list-table:: Essential SSH Commands and Access Patterns Cheatsheet
+   :header-rows: 1
+   :widths: 22 34 16 28
 
-Day-to-day administration of Linux servers and network appliances relies on a
-core set of client-side SSH commands and flags:
+   * - Operation / Task
+     - Command Syntax & Example
+     - Mode / Flag
+     - Operational Behavior & Notes
+   * - **Basic Remote Shell**
+     - ``ssh user@host``
+     - Default (TCP ``22``)
+     - Connects to remote host on default port. Prompts for password or authenticates automatically via active SSH agent key.
+   * - **Custom Port Access**
+     - ``ssh -p 2222 user@host``
+     - ``-p <port>``
+     - Targets non-standard port to evade automated scanners, access port-forwarded NAT rules, or reach containerized daemons.
+   * - **Identity Key Selection**
+     - ``ssh -i ~/.ssh/id_ed25519 user@host``
+     - ``-i <identity>``
+     - Bypasses default key discovery order; prevents ``Too many authentication failures`` when multiple private keys exist.
+   * - **Generate Keypair**
+     - ``ssh-keygen -t ed25519 -C "admin@corp"``
+     - Asymmetric PKI
+     - Generates modern elliptic-curve public/private keypair (Ed25519 offers faster handshakes and superior security over legacy RSA).
+   * - **Install Public Key**
+     - ``ssh-copy-id -i ~/.ssh/id_ed25519.pub user@host``
+     - Passwordless
+     - Appends public key directly into remote ``~/.ssh/authorized_keys`` with strict ``0600`` permissions for passwordless access.
+   * - **Secure File Copy (SCP)**
+     - ``scp config.tar.gz user@host:/var/backups/``
+     - Push / Pull
+     - Transfers files encrypted over SSH. Use ``-r`` for recursive directories and uppercase ``-P <port>`` for custom ports.
+   * - **Interactive SFTP**
+     - ``sftp user@host``
+     - Interactive
+     - Opens secure interactive file management session supporting ``ls``, ``cd``, ``get <remote>``, and ``put <local>``.
+   * - **Local Port Forwarding**
+     - ``ssh -L 8080:localhost:80 user@host``
+     - ``-L [bind:]port:host:hostport``
+     - Tunnels remote service to local workstation. Accessing ``http://localhost:8080`` securely reaches remote private service.
+   * - **Bastion Jump Host**
+     - ``ssh -J jump@bastion:22 user@target``
+     - ``-J <bastion>``
+     - Transparently traverses an intermediate DMZ jump host or bastion proxy to reach isolated internal private network nodes.
+   * - **Verbose Debugging**
+     - ``ssh -v user@host`` (or ``-vv``, ``-vvv``)
+     - Diagnostics
+     - Outputs detailed traces of cipher negotiation, offered public keys, server responses, and reasons for authentication failure.
 
 1. Basic Remote Shell Connection
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
