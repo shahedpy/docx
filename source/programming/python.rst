@@ -1141,21 +1141,47 @@ instance: Python calls it after ``__new__`` returns the new object. See the
 <https://docs.python.org/3/reference/datamodel.html#object.__init__>`__ for
 the full special-method behavior.
 
-Swap Values without a Temporary Variable
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+
+.. _python-language-quick-reference:
+
+Python Syntax & Language Quick Reference
+----------------------------------------
+
+A fast-lookup syntax cheat sheet and practical reference summarizing essential
+Python syntax, foundational primitives, collection data types, control flow,
+functions, comprehensions, file I/O, error handling, and object-oriented
+patterns.
+
+Basic Syntax, Variables & I/O
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+In Python, variables are dynamically typed references bound to objects in
+memory. Text output is written with ``print()``, runtime data types are inspected
+with ``type()``, and user input is captured as a string using ``input()``.
+Multiple variables can be assigned or swapped concurrently without needing a
+temporary variable.
 
 .. code-block:: python
 
-   a = 10
-   b = 20
+   # Console output
+   print("Hello World!")     # Print output to stdout
 
+   # Variable assignment & type inspection
+   x = 10                    # Variable assignment
+   print(type(x))            # Get the type of a variable: <class 'int'>
+
+   # Taking user input (always returns a string)
+   user_val = input("Enter value: ")
+
+   # Swapping variable values without a temporary variable
+   a = 5
+   b = 3
    a, b = b, a
-
-Python Language Quick Reference
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   print(a, b)               # Output: 3 5
 
 Type Conversion (Casting)
-^^^^^^^^^^^^^^^^^^^^^^^^^
+~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Type conversion creates a value of another type. In Python, call a built-in
 type such as ``int``, ``float``, ``str``, or ``bool`` to request an explicit
@@ -1213,14 +1239,143 @@ raises ``ValueError``. Also, ``bool()`` checks whether a value is truthy rather
 than parsing words: even ``bool("False")`` is ``True`` because the string is
 not empty.
 
+Strings & String Methods
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+A string is an immutable sequence of Unicode characters surrounded by either
+single (``'...'``) or double (``"..."``) quotes. Common operations include case
+transformations, splitting, replacing substrings, and slicing:
+
+.. code-block:: python
+
+   s = "Python"
+
+   # Case transformations
+   print(s.lower())          # "python" (to lowercase)
+   print(s.upper())          # "PYTHON" (to uppercase)
+
+   # Splitting and replacing
+   print(s.split(" "))       # ['Python'] (split string by delimiter)
+   print(s.replace("Py", "My"))  # "Mython" (replace matching substring)
+
+   # Reversing a string with step slice
+   reversed_str = s[::-1]    # "nohtyP"
+
+Data Types Overview
+~~~~~~~~~~~~~~~~~~~
+
+Python includes four core built-in collection data types:
+
+.. list-table:: Foundational Python Collection Data Types
+   :header-rows: 1
+   :widths: 16 18 16 50
+
+   * - Data Type
+     - Syntax
+     - Mutability
+     - Primary Characteristics
+   * - **List**
+     - ``[1, 2, 3]``
+     - Mutable
+     - Ordered sequence; supports duplicates and index-based manipulation.
+   * - **Tuple**
+     - ``(1, 2, 3)``
+     - Immutable
+     - Ordered sequence; fixed records and hashable dictionary keys.
+   * - **Set**
+     - ``{1, 2, 3}``
+     - Mutable
+     - Unordered collection of unique items; optimized membership tests.
+   * - **Dictionary**
+     - ``{"key": "value"}``
+     - Mutable
+     - Key-value mappings; unique hashable keys linked to arbitrary values.
+
+.. code-block:: python
+
+   my_list = [1, 2, 3]         # List: ordered, mutable sequence
+   my_tuple = (1, 2, 3)        # Tuple: ordered, immutable sequence
+   my_set = {1, 2, 3}          # Set: unordered, unique elements
+   my_dict = {"key": "value"}  # Dictionary: key-value mapping
+
+Conditionals
+~~~~~~~~~~~~
+
+Control program execution flow using ``if``, ``elif``, and ``else`` conditional
+branching:
+
+.. code-block:: python
+
+   x = 10
+
+   if x > 5:
+       print("Greater than 5") # If-condition
+   elif x == 5:
+       print("Equal to 5")     # Else-if condition
+   else:
+       print("Less than 5")    # Else fallback
+
+   # Conditional expression (ternary operator)
+   status = "Admin" if x > 5 else "User"
+
+Loops
+~~~~~
+
+Iterate over collections with counted ``for`` loops, or execute repeating logic
+while a condition remains true with ``while`` loops:
+
+.. code-block:: python
+
+   # For loop over a range
+   for i in range(5):
+       print(i)  # Prints 0 through 4
+
+   # While loop with counter decrement
+   count = 3
+   while count > 0:
+       print(count)
+       count -= 1
+
+   # Loop control: break (terminate), continue (skip iteration), pass (placeholder)
+   for num in range(6):
+       if num == 2:
+           continue  # Skip 2
+       if num == 5:
+           break     # Stop loop
+       print(num)
+
+Defining and Calling Functions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Functions bundle reusable logic with clear inputs and return values. Define a
+function with ``def`` and return results using ``return``:
+
+.. code-block:: python
+
+   def greet(name: str) -> str:
+       """Return a greeting message for the specified recipient."""
+       return "Hello " + name
+
+   # Call function
+   print(greet("Shahed"))  # Output: "Hello Shahed"
+
 .. _python-lists:
 
 Lists
-^^^^^
+~~~~~
 
 A list is an ordered, mutable sequence that holds zero or more items. Create
 one with square brackets; lists can contain mixed types or nested lists, though
 keeping related items in a consistent shape usually makes code easier to use:
+
+.. code-block:: python
+
+   # Core list operations
+   my_list = [1, 2, 3]
+   my_list.append(4)      # Add element to end -> [1, 2, 3, 4]
+   my_list.remove(2)      # Remove element by value -> [1, 3, 4]
+   print(my_list[0])      # 1 (access by index)
+   print(my_list[::-1])   # [4, 3, 1] (reverse list)
 
 .. code-block:: python
 
