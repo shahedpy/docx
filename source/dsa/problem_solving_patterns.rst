@@ -45,6 +45,39 @@ the left pointer is the only way to increase it. The scan takes O(n) time and
 O(1) extra space. Sorting an unsorted input first changes the total cost and
 may change the original positions.
 
+Symmetric Verification (Palindromes)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Another common use of converging pointers is verifying symmetry, such as testing
+whether a sequence or string is a palindrome. Starting pointers at opposite ends
+and stepping inward avoids allocating additional memory for a reversed copy and
+terminates immediately on the first mismatched character:
+
+.. code-block:: cpp
+
+   #include <cstddef>
+   #include <string>
+
+   bool is_palindrome(const std::string& text) {
+       std::size_t left = 0;
+       std::size_t right = text.empty() ? 0 : text.size() - 1;
+
+       while (left < right) {
+           if (text[left] != text[right]) {
+               return false;
+           }
+           ++left;
+           --right;
+       }
+
+       return true;
+   }
+
+This approach requires :math:`O(n)` time in the worst case and uses strictly
+:math:`O(1)` auxiliary space. In Python, sequence reversal can also be written
+concisely as ``text == text[::-1]``; see :ref:`python-palindrome-check` for
+the slicing idiom and phrase normalization.
+
 Sliding Window
 --------------
 
