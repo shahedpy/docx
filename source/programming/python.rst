@@ -201,7 +201,12 @@ Strings are immutable sequences. Modifying a string creates a new string object:
    print(cleaned.startswith("python"))  # True
    print("arch" in cleaned)             # True (substring check)
    print(cleaned[:6])                   # "python" (slicing)
-   print(cleaned[::-1])                 # Reversed string
+   print(cleaned[::-1])                 # Reversed string: "ngised dna erutcetihcra nohtyp"
+   print(cleaned == cleaned[::-1])      # False (palindrome check)
+
+A negative slice step ``[::-1]`` reverses a sequence. For full palindrome
+verification patterns, phrase normalization, and performance trade-offs, see
+:ref:`python-palindrome-check`.
 
 Day 6: Lists & List Methods
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1696,6 +1701,73 @@ The form ``sequence[start:stop:step]`` includes ``start`` and excludes
    assert values[:2] == [0, 1]
    assert values[::2] == [0, 2, 4]
    assert values[::-1] == [4, 3, 2, 1, 0]
+
+.. _python-palindrome-check:
+
+Palindrome Checking
+^^^^^^^^^^^^^^^^^^^
+
+A classic, idiomatic application of negative step slicing (``[::-1]``) is
+verifying whether a sequence is a **palindrome** (reads identically forward
+and backward):
+
+.. code-block:: python
+
+   def is_palindrome(text: str) -> bool:
+       """Check whether a string reads identically forward and backward."""
+       return text == text[::-1]
+
+   assert is_palindrome("racecar") is True
+   assert is_palindrome("radar") is True
+   assert is_palindrome("python") is False
+   assert is_palindrome("") is True  # An empty string is symmetric
+
+Understanding the Slicing Mechanism
+"""""""""""""""""""""""""""""""""""
+
+When executing ``text[::-1]``:
+
+1. Python allocates a new string in memory containing the characters in reverse
+   order by stepping backward from the last element to the first.
+2. The comparison ``text == text[::-1]`` checks value equality across both
+   strings in :math:`O(n)` time.
+3. This creates a temporary reversed string in memory, requiring :math:`O(n)` space.
+   Because Python string slicing executes directly in optimized C loops within
+   CPython, this is fast and expressive for typical in-memory strings.
+
+Handling Real-World Phrases (Ignoring Punctuation and Case)
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+Real-world strings often contain mixed casing, spaces, or punctuation (such as
+*"A man, a plan, a canal: Panama"*). To verify such phrases, normalize the
+string first by filtering alphanumeric characters and converting to lowercase:
+
+.. code-block:: python
+
+   def is_palindrome_phrase(text: str) -> bool:
+       """Verify palindrome property ignoring casing, spaces, and punctuation."""
+       cleaned = "".join(char.lower() for char in text if char.isalnum())
+       return cleaned == cleaned[::-1]
+
+   assert is_palindrome_phrase("A man, a plan, a canal: Panama") is True
+   assert is_palindrome_phrase("Was it a car or a cat I saw?") is True
+   assert is_palindrome_phrase("No lemon, no melon") is True
+   assert is_palindrome_phrase("Not a palindrome") is False
+
+Slicing vs. In-Place Two Pointers
+"""""""""""""""""""""""""""""""""
+
+When working with very long text, large data streams, or memory-constrained
+environments, allocating a complete reversed copy of the string in memory can
+be inefficient. The alternative is the **Two Pointers** algorithm:
+
+- Pointers start at opposite ends (index ``0`` and ``len - 1``) and move inward.
+- Characters are compared pair by pair, terminating early on the first mismatch.
+- Achieves :math:`O(n)` time complexity while using strictly :math:`O(1)` auxiliary
+  space.
+
+For the algorithmic implementation of this pattern, see
+:ref:`Two Pointers in DSA Patterns <dsa-two-pointers>`.
 
 Ranges
 ^^^^^^
