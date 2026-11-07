@@ -325,6 +325,46 @@ For every infographic that contains arrows or connectors:
    full and reduced widths, in both themes. Repeat the inspection for each
    responsive or alternate layout; checking only SVG coordinates is not
    sufficient.
+5. Exact boundary contact (Zero floating gaps or mid-air terminations):
+   The start coordinate and end coordinate of every line or arrow MUST
+   mathematically coincide with the outer border of the source and target
+   elements. Never estimate endpoints by eye; verify that line start/end
+   coordinates match `node_x`, `node_x + width`, `node_y`, or `node_y + height`.
+
+### Mandatory Node Face Midpoint Rule (Zero Corner or Arbitrary Edge Anchoring)
+
+When connecting nodes, cards, or boxes via top, bottom, left, or right faces:
+
+1. **Top and Bottom Connections (Vertical Face Midpoint)**:
+   Any connector originating from or terminating at a top or bottom boundary of a
+   card or node MUST anchor at the exact horizontal midpoint of that face:
+   `anchor_x = node_x + (node_width / 2)`
+   - **Never anchor to corners or arbitrary bounding coordinates:** Never grab
+     `x = node_x` (the top-left corner) or `x = node_x + width` (the right edge)
+     when drawing a vertical drop, bypass, or lifecycle return connector. This
+     causes the connector to sprout awkwardly from a rounded corner or sidewall
+     instead of the node's architectural anchor.
+   - For example, if a View node is declared as `<rect x="660" y="260" width="215" .../>`,
+     any return connector from its bottom face MUST start at `x = 660 + (215 / 2) = 767.5`,
+     never at `x = 660`.
+2. **Left and Right Connections (Horizontal Face Midpoint)**:
+   Any connector originating from or terminating at a left or right boundary of a
+   card or node MUST anchor at the exact vertical midpoint of that face:
+   `anchor_y = node_y + (node_height / 2)`
+   - Never anchor to top or bottom corners when drawing horizontal connectors.
+3. **Multi-Port Symmetrical Distribution**:
+   When multiple distinct connectors attach to the same node boundary (e.g. separate
+   Read and Write channels, or multiple dependency arrows):
+   - Space the connection ports symmetrically around the face midpoint.
+   - Never bunch them into a corner or leave one centered while another is jammed
+     against an edge.
+4. **Multi-Segment Connector Label Centering**:
+   When a connector runs orthogonally (e.g. View → down → horizontal → up → Browser):
+   - Any accompanying explanatory text label along the horizontal return segment
+     MUST be centered at the exact midpoint of that segment:
+     `label_x = (source_x + dest_x) / 2`
+   - Re-calculate and update this center whenever connector anchor coordinates change
+     so labels never appear lopsided.
 
 ### Explicit Connection Guarantee (Zero Disconnected Notes or Floating Badges)
 
@@ -430,23 +470,42 @@ When using delayed `<animateMotion>` animations in SVG:
    inside parent cards with balanced top and bottom margins (e.g., 18px–24px
    above and below) to avoid large empty voids.
 
-### Text Containment and Safe Horizontal Padding
+### Text Containment and Safe Horizontal Padding (Zero "Content Goes Out of the Box")
 
-1. **Calculate string length vs card width:** Never size card containers or boxes
-   without measuring `char_count × glyph_width`. For bullet points and
-   descriptions, ensure a minimum of **16px to 24px of clear horizontal inner
-   padding** between the end of any text line (including bullets, punctuation,
-   and code tokens) and the right border of the enclosing shape.
-2. **Never allow text to overflow or touch borders:** If a bullet description
-   exceeds container width, either widen the container symmetrically across
-   related columns, break the text into two lines, or tighten the wording.
-3. **Dual-line explanation banner standard:** In SVG, text does NOT auto-wrap.
-   Bottom takeaway, principle, or summary banners (e.g., 900px wide boxes) must
-   never contain a single long paragraph (140–200+ characters). Instead, split
-   the text into two balanced lines using separate `<text>` blocks or `<tspan>`
-   tags with explicit `y` baselines (e.g., `y="22"` and `y="40"` in a 52px–56px
-   tall box), keeping each line under ~115–125 characters so text never spills
-   out of the bounding box.
+1. **Calculate string length vs container width before coding**:
+   Never size flow pills, step capsules, badges, or card boxes using an arbitrary
+   fixed width (e.g. standardizing on 280px) without calculating the actual text length:
+   - For 11px–13px text: allocate at least **7.5px per character**.
+   - For 14px–16px text: allocate at least **8.5px per character**.
+   - For uppercase, bold, or monospace tokens: allocate at least **9.0px to 9.5px per character**.
+
+2. **Mandatory 16px to 24px inner horizontal clearance**:
+   Every pill, capsule, or container box MUST provide at least **16px to 24px of clear horizontal
+   inner padding on both sides** (32px to 48px total width beyond text length):
+   `container_width >= (char_count × glyph_width) + 32px`
+   - Text must never touch, graze, or collide with rounded corners (`rx`) or borders.
+   - If a flow capsule contains a 40-character string (e.g. `"2. Return Fresh Access Token (+ Rotated Refresh Token)"`),
+     the text alone takes ~310px; the container width MUST be at least **360px–390px**,
+     never squeezed into a 280px capsule.
+
+3. **Uniform vs Content-Sized Flow Capsules**:
+   In vertical sequence diagrams or step-by-step flows:
+   - Either make all step capsules uniform in width based on the **longest** step string
+     in the sequence plus safe padding, OR size each capsule dynamically and center it
+     on the flow line.
+   - Never allow any line of text to extend beyond its capsule border.
+
+4. **Never allow text to overflow or touch borders in cards**:
+   If a bullet description exceeds container width, either widen the container symmetrically
+   across related columns, break the text into two lines, or tighten the wording.
+
+5. **Dual-line explanation banner standard**:
+   In SVG, text does NOT auto-wrap. Bottom takeaway, principle, or summary banners
+   (e.g., 900px wide boxes) must never contain a single long paragraph (140–200+ characters).
+   Instead, split the text into two balanced lines using separate `<text>` blocks or
+   `<tspan>` tags with explicit `y` baselines (e.g., `y="22"` and `y="40"` in a 52px–56px
+   tall box), keeping each line under ~115–125 characters so text never spills out of the
+   bounding box.
 
 ### Badge, Pill, and Step Indicator Text Contrast (Zero Washed-Out White Text in Dark Mode)
 
@@ -489,6 +548,15 @@ When using delayed `<animateMotion>` animations in SVG:
    For secondary labels, method badges, or status chips:
    `<rect ... fill="var(--diagram-accent-surface, #EFF6FF)" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="1" />`
    `<text ... fill="var(--diagram-accent, #2563EB)">...</text>`
+
+5. **Modern Typography for Badges vs Monospace for Code (Zero Slab Courier Badges)**:
+   - **UI Action Badges, Status Codes, and Step Pills** (e.g. `GET`, `POST`, `PUT`, `DELETE`, `200`, `404`, `500`):
+     Use modern sans-serif `font-family="Inter,system-ui,-apple-system,sans-serif"` with `font-weight="700"` or `800`
+     and `letter-spacing="0.04em"`. NEVER use typewriter slab-serif `Courier,monospace,sans-serif` on action badges
+     or status indicators.
+   - **Endpoint Paths, Tokens, and Code Payloads** (e.g. `/listings`, `Bearer <token>`):
+     Use modern clean monospace `font-family="ui-monospace,SFMono-Regular,Consolas,monospace"` with `font-size="11.5"`
+     or `12` and `font-weight="600"` or `700`.
 
 ### Takeaway and Principle Banner Column Alignment Standards
 
