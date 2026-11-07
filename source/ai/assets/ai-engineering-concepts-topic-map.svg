@@ -108,7 +108,10 @@
         .flow-stream,
         .flow-stream-index {
           animation: none !important;
+        .flow-packet {
+          display: none !important;
         }
+      }
         animate,
         animateMotion {
           dur: 0s !important;
@@ -143,14 +146,15 @@
   <!-- User question to query embedding -->
   <path d="M280 300H345" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
   <path d="M280 300H345" fill="none" stroke="var(--diagram-accent, #6D4AFF)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
-  <circle r="4" fill="var(--diagram-accent, #6D4AFF)">
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #6D4AFF)">
     <animateMotion path="M280 300H345" dur="1.8s" repeatCount="indefinite"/>
   </circle>
 
   <!-- Query embedding to vector search -->
   <path d="M595 300H665" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
   <path d="M595 300H665" fill="none" stroke="var(--diagram-accent, #6D4AFF)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
-  <circle r="4" fill="var(--diagram-accent, #6D4AFF)">
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #6D4AFF)" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.45s" />
     <animateMotion path="M595 300H665" dur="1.8s" begin="0.45s" repeatCount="indefinite"/>
   </circle>
 
@@ -161,7 +165,7 @@
   <!-- Indexed document chunks feed vector search -->
   <path d="M180 465V450.818Q180 439 191.818 439H773Q785 439 785 427V405" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
   <path d="M180 465V450.818Q180 439 191.818 439H773Q785 439 785 427V405" fill="none" stroke="var(--diagram-accent, #6D4AFF)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream-index" marker-end="url(#arrow)"/>
-  <circle r="4" fill="var(--diagram-accent, #6D4AFF)">
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #6D4AFF)">
     <animateMotion path="M180 465V450.818Q180 439 191.818 439H773Q785 439 785 427V405" dur="3.2s" repeatCount="indefinite"/>
   </circle>
   <text x="450" y="430" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-accent, #6D4AFF)" text-anchor="middle" data-safe-width="140" data-safe-height="23"><tspan x="450" dy="0">Indexing</tspan></text>
@@ -171,7 +175,8 @@
   <!-- Search returns retrieved context -->
   <path d="M905 300H965" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
   <path d="M905 300H965" fill="none" stroke="var(--diagram-accent, #6D4AFF)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
-  <circle r="4" fill="var(--diagram-accent, #6D4AFF)">
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #6D4AFF)" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.9s" />
     <animateMotion path="M905 300H965" dur="1.8s" begin="0.9s" repeatCount="indefinite"/>
   </circle>
   <rect x="610" y="470" width="530" height="145" rx="18" fill="var(--diagram-code-bg, #101C2A)" stroke="var(--diagram-code-border, #25364A)" stroke-width="1.5" filter="url(#shadow)"/>
@@ -181,7 +186,8 @@
   <!-- Retrieved context is added to the LLM prompt -->
   <path d="M1050 405V470" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
   <path d="M1050 405V470" fill="none" stroke="var(--diagram-accent, #6D4AFF)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
-  <circle r="4" fill="var(--diagram-accent, #6D4AFF)">
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #6D4AFF)" opacity="0">
+    <set attributeName="opacity" to="1" begin="1.35s" />
     <animateMotion path="M1050 405V470" dur="1.8s" begin="1.35s" repeatCount="indefinite"/>
   </circle>
   <text x="1120" y="442" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-accent, #6D4AFF)" text-anchor="middle" data-safe-width="130" data-safe-height="23"><tspan x="1120" dy="0">Add context</tspan></text>

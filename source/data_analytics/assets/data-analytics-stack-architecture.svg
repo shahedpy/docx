@@ -68,7 +68,9 @@
       .packet { fill: var(--diagram-blue, #2563EB); }
       @media (prefers-reduced-motion: reduce) {
         .packet { display: none !important; }
-        animate, animateMotion { dur: 0s !important; repeatCount: 0 !important; }
+        .flow-packet {
+          display: none !important;
+        }
       }
     </style>
     <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
@@ -117,9 +119,11 @@
   <path d="M294 247H330" class="arrow"/>
   <path d="M582 247H618" class="arrow"/>
   <path d="M870 247H906" class="arrow"/>
-  <circle r="4" class="packet"><animateMotion path="M 297 247 H 318" dur="2.2s" repeatCount="indefinite"/></circle>
-  <circle r="4" class="packet"><animateMotion path="M 585 247 H 606" dur="2.2s" begin="0.7s" repeatCount="indefinite"/></circle>
-  <circle r="4" class="packet"><animateMotion path="M 873 247 H 894" dur="2.2s" begin="1.4s" repeatCount="indefinite"/></circle>
+  <circle r="4" class="packet flow-packet"><animateMotion path="M 297 247 H 318" dur="2.2s" repeatCount="indefinite"/></circle>
+  <circle r="4" class="packet flow-packet" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.7s" /><animateMotion path="M 585 247 H 606" dur="2.2s" begin="0.7s" repeatCount="indefinite"/></circle>
+  <circle r="4" class="packet flow-packet" opacity="0">
+    <set attributeName="opacity" to="1" begin="1.4s" /><animateMotion path="M 873 247 H 894" dur="2.2s" begin="1.4s" repeatCount="indefinite"/></circle>
 
   <g id="cross-cutting-capabilities">
     <rect x="42" y="400" width="1116" height="76" rx="12" fill="var(--diagram-band, #EFF6FF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2"/>

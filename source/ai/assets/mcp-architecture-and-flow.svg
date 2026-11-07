@@ -86,7 +86,10 @@
       @media (prefers-reduced-motion: reduce) {
         .flow-stream {
           animation: none !important;
+        .flow-packet {
+          display: none !important;
         }
+      }
         animate, animateMotion {
           dur: 0s !important;
           repeatCount: 0 !important;
@@ -143,7 +146,7 @@
   <!-- Forward Request: Host -> Server (tools/call) at y=190 -->
   <path d="M 286 190 H 640" fill="none" stroke="var(--diagram-border)" stroke-width="2" />
   <path d="M 286 190 H 640" fill="none" stroke="var(--diagram-warning)" stroke-width="2" class="flow-stream" marker-end="url(#arr-warning)" />
-  <circle r="4" fill="var(--diagram-warning)">
+  <circle class="flow-packet" r="4" fill="var(--diagram-warning)">
     <animateMotion path="M 286 190 H 640" dur="2s" repeatCount="indefinite" />
   </circle>
 
@@ -157,7 +160,8 @@
   <!-- Return Response: Server -> Host (result) at y=260 -->
   <path d="M 640 260 H 286" fill="none" stroke="var(--diagram-border)" stroke-width="2" />
   <path d="M 640 260 H 286" fill="none" stroke="var(--diagram-warning)" stroke-width="2" class="flow-stream" marker-end="url(#arr-warning)" />
-  <circle r="4" fill="var(--diagram-warning)">
+  <circle class="flow-packet" r="4" fill="var(--diagram-warning)" opacity="0">
+    <set attributeName="opacity" to="1" begin="1s" />
     <animateMotion path="M 640 260 H 286" dur="2s" begin="1s" repeatCount="indefinite" />
   </circle>
 

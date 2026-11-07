@@ -99,7 +99,10 @@
       @media (prefers-reduced-motion: reduce) {
         .flow-stream, .flow-stream-reverse, .btn-pulse {
           animation: none !important;
+        .flow-packet {
+          display: none !important;
         }
+      }
         animate, animateMotion {
           dur: 0s !important;
           repeatCount: 0 !important;
@@ -191,7 +194,7 @@
     <!-- Continuous connector path from Current Page (x=330) leftward to Back Stack (x=231) -->
     <path d="M 330 206 H 231" fill="none" stroke="var(--diagram-accent)" stroke-width="2.2" class="flow-stream-reverse" marker-end="url(#arrow-stack)" />
     <!-- Moving packet dot along connector traveling right-to-left (placed before label so it is behind) -->
-    <circle r="4" fill="var(--diagram-accent)">
+    <circle class="flow-packet" r="4" fill="var(--diagram-accent)">
       <animateMotion path="M 330 206 H 239" dur="1.8s" repeatCount="indefinite" />
     </circle>
     <!-- Label badge positioned below connecting line -->
@@ -234,7 +237,8 @@
     <!-- Connector path from Current Page (x=630) to Forward Stack (x=729) -->
     <path d="M 630 206 H 729" fill="none" stroke="var(--diagram-accent)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-stack)" />
     <!-- Moving packet dot along connector (placed before label so it is behind) -->
-    <circle r="4" fill="var(--diagram-accent)">
+    <circle class="flow-packet" r="4" fill="var(--diagram-accent)" opacity="0">
+      <set attributeName="opacity" to="1" begin="0.9s" />
       <animateMotion path="M 630 206 H 721" dur="1.8s" begin="0.9s" repeatCount="indefinite" />
     </circle>
     <!-- Label badge positioned below connecting line -->

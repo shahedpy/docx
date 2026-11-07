@@ -103,7 +103,10 @@
       @media (prefers-reduced-motion: reduce) {
         .flow-stream {
           animation: none !important;
+        .flow-packet {
+          display: none !important;
         }
+      }
         animate,
         animateMotion {
           dur: 0s !important;
@@ -142,14 +145,15 @@
   <!-- Browser session identifier is resolved by application -->
   <path d="M185 380V440" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
   <path d="M185 380V440" fill="none" stroke="var(--diagram-accent, #2563EB)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
-  <circle r="4" fill="var(--diagram-accent, #2563EB)">
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #2563EB)">
     <animateMotion path="M185 380V440" dur="1.8s" repeatCount="indefinite"/>
   </circle>
 
   <!-- Application reads server-side session state -->
   <path d="M290 535H375" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
   <path d="M290 535H375" fill="none" stroke="var(--diagram-accent, #2563EB)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
-  <circle r="4" fill="var(--diagram-accent, #2563EB)">
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #2563EB)" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.5s" />
     <animateMotion path="M290 535H375" dur="1.8s" begin="0.5s" repeatCount="indefinite"/>
   </circle>
   <text x="650" y="213" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="25" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="490" data-safe-height="32"><tspan x="650" dy="0">JWT bearer example</tspan></text>
@@ -172,7 +176,7 @@
   <!-- Application verifies bearer JWT and its claims -->
   <path d="M895 380V440" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
   <path d="M895 380V440" fill="none" stroke="var(--diagram-accent, #2563EB)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
-  <circle r="4" fill="var(--diagram-accent, #2563EB)">
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #2563EB)">
     <animateMotion path="M895 380V440" dur="1.8s" repeatCount="indefinite"/>
   </circle>
   <path d="M60 630H1140" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1" stroke-linejoin="round"/>

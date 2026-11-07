@@ -154,7 +154,10 @@
       @media (prefers-reduced-motion: reduce) {
         .flow-stream {
           animation: none !important;
+        .flow-packet {
+          display: none !important;
         }
+      }
         animate, animateMotion {
           dur: 0s !important;
           repeatCount: 0 !important;
@@ -220,7 +223,7 @@
 
   <!-- Connector S -> M (y=210) -->
   <path d="M 195 210 H 210" fill="none" stroke="var(--diagram-border)" stroke-width="2" marker-end="url(#arr-next)" />
-  <circle r="3" fill="var(--diagram-s)">
+  <circle class="flow-packet" r="3" fill="var(--diagram-s)">
     <animateMotion path="M 195 210 H 210" dur="1.5s" repeatCount="indefinite" />
   </circle>
 
@@ -260,7 +263,8 @@
 
   <!-- Connector M -> A (y=210) -->
   <path d="M 380 210 H 395" fill="none" stroke="var(--diagram-border)" stroke-width="2" marker-end="url(#arr-next)" />
-  <circle r="3" fill="var(--diagram-m)">
+  <circle class="flow-packet" r="3" fill="var(--diagram-m)" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.3s" />
     <animateMotion path="M 380 210 H 395" dur="1.5s" begin="0.3s" repeatCount="indefinite" />
   </circle>
 
@@ -300,7 +304,8 @@
 
   <!-- Connector A -> R (y=210) -->
   <path d="M 565 210 H 580" fill="none" stroke="var(--diagram-border)" stroke-width="2" marker-end="url(#arr-next)" />
-  <circle r="3" fill="var(--diagram-a)">
+  <circle class="flow-packet" r="3" fill="var(--diagram-a)" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.6s" />
     <animateMotion path="M 565 210 H 580" dur="1.5s" begin="0.6s" repeatCount="indefinite" />
   </circle>
 
@@ -340,7 +345,8 @@
 
   <!-- Connector R -> T (y=210) -->
   <path d="M 750 210 H 765" fill="none" stroke="var(--diagram-border)" stroke-width="2" marker-end="url(#arr-next)" />
-  <circle r="3" fill="var(--diagram-r)">
+  <circle class="flow-packet" r="3" fill="var(--diagram-r)" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.9s" />
     <animateMotion path="M 750 210 H 765" dur="1.5s" begin="0.9s" repeatCount="indefinite" />
   </circle>
 
@@ -385,7 +391,7 @@
     <!-- Moving Pipeline Flow Stream at y=17 -->
     <path d="M 20 17 H 890" fill="none" stroke="var(--diagram-border-subtle)" stroke-width="2" />
     <path d="M 20 17 H 890" fill="none" stroke="var(--diagram-a)" stroke-width="2" class="flow-stream" marker-end="url(#arr-track)" />
-    <circle r="3.5" fill="var(--diagram-a)">
+    <circle class="flow-packet" r="3.5" fill="var(--diagram-a)">
       <animateMotion path="M 20 17 H 890" dur="3s" repeatCount="indefinite" />
     </circle>
 

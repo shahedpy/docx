@@ -103,7 +103,10 @@
       @media (prefers-reduced-motion: reduce) {
         .flow-stream {
           animation: none !important;
+        .flow-packet {
+          display: none !important;
         }
+      }
         animate,
         animateMotion {
           dur: 0s !important;
@@ -142,7 +145,7 @@
   <!-- Client sends HTTP request -->
   <path d="M320 325H485" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
   <path d="M320 325H485" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
-  <circle r="4" fill="var(--diagram-accent, #0F6CBD)">
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #0F6CBD)">
     <animateMotion path="M320 325H485" dur="2.4s" repeatCount="indefinite"/>
   </circle>
   <text x="402" y="297" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" text-anchor="middle" data-safe-width="130" data-safe-height="23"><tspan x="402" dy="0">Request</tspan></text>
@@ -150,7 +153,8 @@
   <!-- API accesses storage or another service -->
   <path d="M770 325H915" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
   <path d="M770 325H915" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
-  <circle r="4" fill="var(--diagram-accent, #0F6CBD)">
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #0F6CBD)" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.6s" />
     <animateMotion path="M770 325H915" dur="2.4s" begin="0.6s" repeatCount="indefinite"/>
   </circle>
   <text x="842" y="297" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" text-anchor="middle" data-safe-width="125" data-safe-height="23"><tspan x="842" dy="0">Operation</tspan></text>
@@ -158,7 +162,8 @@
   <!-- Dependency returns its result -->
   <path d="M915 447H770" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
   <path d="M915 447H770" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
-  <circle r="4" fill="var(--diagram-accent, #0F6CBD)">
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #0F6CBD)" opacity="0">
+    <set attributeName="opacity" to="1" begin="1.2s" />
     <animateMotion path="M915 447H770" dur="2.4s" begin="1.2s" repeatCount="indefinite"/>
   </circle>
   <text x="842" y="422" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" text-anchor="middle" data-safe-width="100" data-safe-height="23"><tspan x="842" dy="0">Result</tspan></text>
@@ -166,7 +171,8 @@
   <!-- API returns HTTP response -->
   <path d="M485 447H320" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
   <path d="M485 447H320" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
-  <circle r="4" fill="var(--diagram-accent, #0F6CBD)">
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #0F6CBD)" opacity="0">
+    <set attributeName="opacity" to="1" begin="1.8s" />
     <animateMotion path="M485 447H320" dur="2.4s" begin="1.8s" repeatCount="indefinite"/>
   </circle>
   <text x="401" y="422" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" text-anchor="middle" data-safe-width="155" data-safe-height="23"><tspan x="401" dy="0">Status + result</tspan></text>
