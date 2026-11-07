@@ -340,6 +340,22 @@ Control loop execution with ``break`` (immediate termination), ``continue``
            return False
        return True
 
+   # The loop else clause is also the classic idiom for primality testing:
+   def is_prime_check(number: int) -> bool:
+       if number < 2:
+           return False
+       for divisor in range(2, int(number ** 0.5) + 1):
+           if number % divisor == 0:
+               break  # Factor found; not prime
+       else:
+           return True  # Completed loop without finding a factor
+       return False
+
+The ``for...else`` construct is particularly useful for search and verification
+algorithms that terminate on the first counterexample. For comprehensive prime
+number verification, streaming generators, and the Sieve of Eratosthenes, see
+:ref:`python-prime-numbers`.
+
 Day 11: Functions – Defining & Calling
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -355,6 +371,11 @@ Functions encapsulate reusable logic with explicit parameters and return values:
 
    final_price = calculate_discount(100.0, percentage=0.15)
    print(f"Final: ${final_price:.2f}")
+
+Functions can also invoke themselves to decompose problems into self-similar
+subproblems (recursion), such as calculating mathematical factorials. See
+:ref:`python-factorial` for recursive, iterative, and built-in implementations,
+and :ref:`dsa-recursion` for the complete call-stack execution model.
 
 Day 12: Function Arguments (``*args``, ``**kwargs``)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1768,6 +1789,455 @@ be inefficient. The alternative is the **Two Pointers** algorithm:
 
 For the algorithmic implementation of this pattern, see
 :ref:`Two Pointers in DSA Patterns <dsa-two-pointers>`.
+
+.. _python-armstrong-number:
+
+Armstrong Number (Narcissistic Number) Verification
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+An **Armstrong number** (also termed a **narcissistic number**, **pluperfect
+digital invariant**, or **plus-perfect number**) of :math:`k` digits is a
+non-negative integer equal to the sum of each of its digits raised to the power
+of :math:`k`:
+
+.. math::
+
+   N = \sum_{i=1}^{k} d_i^k \quad \text{where } d_i \text{ is the } i\text{-th digit and } k = \lfloor \log_{10} N \rfloor + 1
+
+Examples across different digit lengths:
+
+- **1-digit numbers** (:math:`0` to :math:`9`): All are trivially Armstrong numbers (:math:`7^1 = 7`, :math:`0^1 = 0`).
+- **3-digit numbers**: :math:`153 = 1^3 + 5^3 + 3^3 = 1 + 125 + 27 = 153`, :math:`370 = 3^3 + 7^3 + 0^3 = 27 + 343 + 0 = 370`, :math:`371`, and :math:`407`.
+- **4-digit numbers**: :math:`1634 = 1^4 + 6^4 + 3^4 + 4^4 = 1 + 1296 + 81 + 256 = 1634`, :math:`8208`, and :math:`9474`.
+
+Negative numbers are not Armstrong numbers.
+
+Idiomatic Pythonic Implementation
+"""""""""""""""""""""""""""""""""
+
+The most readable and idiomatic implementation in Python converts the integer to
+a string. This provides instant access to the digit count (:math:`k = \text{len(digits)}`)
+and allows summing digit powers cleanly using a generator expression:
+
+.. code-block:: python
+
+   def is_armstrong(number: int) -> bool:
+       """Check whether a non-negative integer is an Armstrong (narcissistic) number."""
+       if number < 0:
+           return False
+       digits = str(number)
+       num_digits = len(digits)
+       total = sum(int(digit) ** num_digits for digit in digits)
+       return total == number
+
+   # Unit assertions across various digit widths
+   assert is_armstrong(0) is True
+   assert is_armstrong(7) is True
+   assert is_armstrong(153) is True
+   assert is_armstrong(370) is True
+   assert is_armstrong(371) is True
+   assert is_armstrong(407) is True
+   assert is_armstrong(1634) is True
+   assert is_armstrong(8208) is True
+   assert is_armstrong(9474) is True
+   assert is_armstrong(10) is False
+   assert is_armstrong(100) is False
+   assert is_armstrong(-153) is False
+
+Interactive Command-Line Execution
+""""""""""""""""""""""""""""""""""
+
+For standalone scripts and interactive practice, read an integer from standard
+input and report the verification result:
+
+.. code-block:: python
+
+   def is_armstrong(number: int) -> bool:
+       if number < 0:
+           return False
+       digits = str(number)
+       num_digits = len(digits)
+       total = sum(int(digit) ** num_digits for digit in digits)
+       return total == number
+
+   if __name__ == "__main__":
+       num = int(input("Enter a number: "))
+       if is_armstrong(num):
+           print(f"{num} is an Armstrong number.")
+       else:
+           print(f"{num} is not an Armstrong number.")
+
+Pure Mathematical Digit Extraction (O(1) Space)
+"""""""""""""""""""""""""""""""""""""""""""""""
+
+In memory-constrained environments or to avoid allocating temporary string
+objects, count and extract digits arithmetically using modulo (``% 10``) and
+integer division (``// 10``):
+
+.. code-block:: python
+
+   def is_armstrong_math(number: int) -> bool:
+       """Verify Armstrong property mathematically without string allocation."""
+       if number < 0:
+           return False
+       if number == 0:
+           return True
+
+       # Count total digits k
+       temp = number
+       num_digits = 0
+       while temp > 0:
+           num_digits += 1
+           temp //= 10
+
+       # Accumulate each digit raised to power k
+       temp = number
+       total = 0
+       while temp > 0:
+           digit = temp % 10
+           total += digit ** num_digits
+           temp //= 10
+
+       return total == number
+
+   assert is_armstrong_math(153) is True
+   assert is_armstrong_math(9474) is True
+   assert is_armstrong_math(123) is False
+
+Finding Armstrong Numbers in a Range
+""""""""""""""""""""""""""""""""""""
+
+Use a list comprehension to filter all Armstrong numbers within a given numerical
+range:
+
+.. code-block:: python
+
+   def find_armstrong_numbers(start: int, stop: int) -> list[int]:
+       """Return all Armstrong numbers within the interval [start, stop)."""
+       return [num for num in range(max(0, start), stop) if is_armstrong(num)]
+
+   assert find_armstrong_numbers(1, 1000) == [
+       1, 2, 3, 4, 5, 6, 7, 8, 9, 153, 370, 371, 407
+   ]
+
+Complexity and Trade-offs
+"""""""""""""""""""""""""
+
+- **Time Complexity**: :math:`O(d)` where :math:`d = \lfloor \log_{10} N \rfloor + 1` is the number of digits. Each digit is processed twice (once to count, once to exponentiate and sum).
+- **Space Complexity**:
+  - String conversion: :math:`O(d)` auxiliary space to store the string representation.
+  - Mathematical modulo: :math:`O(1)` auxiliary space using only scalar integer variables.
+
+.. _python-prime-numbers:
+
+Prime Number Verification and Generation
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+A **prime number** is a natural number strictly greater than :math:`1` that has
+no positive integer divisors other than :math:`1` and itself. The sequence of
+prime numbers begins:
+
+.. math::
+
+   2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, \dots
+
+Core properties:
+
+- :math:`0` and :math:`1` are not prime numbers.
+- Negative integers are not prime numbers.
+- :math:`2` is the smallest and only even prime number; all other even integers are composite.
+- Any non-prime integer :math:`n > 1` has at least one prime factor :math:`p \le \sqrt{n}`.
+
+Baseline Trial Division (O(n))
+""""""""""""""""""""""""""""""
+
+The baseline trial division approach checks whether any integer between :math:`2`
+and :math:`x - 1` divides :math:`x` without a remainder:
+
+.. code-block:: python
+
+   def is_prime_naive(x: int) -> bool:
+       """Test primality by checking all integers up to x - 1."""
+       if x < 2:
+           return False
+       elif x == 2:
+           return True
+       for n in range(2, x):
+           if x % n == 0:
+               return False
+       return True
+
+   assert is_prime_naive(2) is True
+   assert is_prime_naive(13) is True
+   assert is_prime_naive(15) is False
+
+While intuitive, this algorithm performs up to :math:`O(n)` division operations,
+making it slow for large numbers.
+
+Optimized Trial Division (O(sqrt(n)))
+"""""""""""""""""""""""""""""""""""""
+
+If :math:`n` is composite, it can be factored into :math:`n = a \times b`. If both
+factors were strictly greater than :math:`\sqrt{n}`, their product would exceed
+:math:`n`, which is impossible. Thus, at least one factor must satisfy
+:math:`a \le \sqrt{n}`.
+
+Furthermore, after checking :math:`2` and :math:`3`, all subsequent primes follow
+the form :math:`6k \pm 1` (:math:`5, 7, 11, 13, 17, 19, \dots`), allowing us to
+skip multiples of :math:`2` and :math:`3`:
+
+.. code-block:: python
+
+   def is_prime(x: int) -> bool:
+       """Check primality using optimized O(sqrt(n)) trial division."""
+       if x < 2:
+           return False
+       if x in (2, 3):
+           return True
+       if x % 2 == 0 or x % 3 == 0:
+           return False
+
+       divisor = 5
+       while divisor * divisor <= x:
+           if x % divisor == 0 or x % (divisor + 2) == 0:
+               return False
+           divisor += 6
+       return True
+
+   assert is_prime(29) is True
+   assert is_prime(49) is False  # 7 * 7
+   assert is_prime(1) is False
+   assert is_prime(0) is False
+
+Generating Prime Numbers in a Range: List Accumulation
+""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+Iterate through the half-open range :math:`[a, b)` and filter primes into an
+accumulator list:
+
+.. code-block:: python
+
+   def prime_generator(a: int, b: int) -> list[int]:
+       """Return a list of all prime numbers in the range [a, b)."""
+       prime_numbers = []
+       for i in range(a, b):
+           if is_prime(i):
+               prime_numbers.append(i)
+       return prime_numbers
+
+   # Interactive range execution
+   if __name__ == "__main__":
+       # Example: collect primes between 10 and 30
+       start_val = 10
+       end_val = 30
+       print(list(prime_generator(start_val, end_val)))
+       # Output: [11, 13, 17, 19, 23, 29]
+
+Memory-Efficient Streaming Generator with ``yield``
+"""""""""""""""""""""""""""""""""""""""""""""""""""
+
+When scanning broad numerical ranges, materializing all primes into a single list
+can consume excessive memory. A generator function using ``yield`` computes primes
+lazily on demand:
+
+.. code-block:: python
+
+   from typing import Iterator
+
+   def stream_primes(start: int, stop: int) -> Iterator[int]:
+       """Yield primes in [start, stop) lazily without storing the entire sequence."""
+       for number in range(max(2, start), stop):
+           if is_prime(number):
+               yield number
+
+   # Stream only the first 5 primes >= 100
+   first_five = [prime for _, prime in zip(range(5), stream_primes(100, 1000))]
+   assert first_five == [101, 103, 107, 109, 113]
+
+Bulk Prime Generation: Sieve of Eratosthenes
+""""""""""""""""""""""""""""""""""""""""""""
+
+When generating all primes up to a fixed limit :math:`N`, individual trial
+division takes :math:`O(N \sqrt{N})` time. The **Sieve of Eratosthenes** computes
+all primes up to :math:`N` simultaneously in :math:`O(N \log \log N)` time by
+crossing off composite multiples in a Boolean array:
+
+.. code-block:: python
+
+   def sieve_of_eratosthenes(limit: int) -> list[int]:
+       """Compute all primes <= limit using the Sieve of Eratosthenes."""
+       if limit < 2:
+           return []
+
+       is_prime_table = [True] * (limit + 1)
+       is_prime_table[0] = is_prime_table[1] = False
+
+       for factor in range(2, int(limit**0.5) + 1):
+           if is_prime_table[factor]:
+               # Mark multiples of factor starting from factor^2
+               for multiple in range(factor * factor, limit + 1, factor):
+                   is_prime_table[multiple] = False
+
+       return [num for num, prime in enumerate(is_prime_table) if prime]
+
+   assert sieve_of_eratosthenes(30) == [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]
+
+Primality and Generation Complexity Comparison
+""""""""""""""""""""""""""""""""""""""""""""""
+
+.. list-table:: Primality and prime generation trade-offs
+   :header-rows: 1
+   :widths: 25 25 25 25
+   :class: wrapped-table
+
+   * - Method
+     - Time Complexity
+     - Space Complexity
+     - Recommended Use Case
+   * - **Naive Trial Division**
+     - :math:`O(n)` per test
+     - :math:`O(1)`
+     - Small values (:math:`n < 50`), introductory demonstrations.
+   * - **Optimized Trial Division**
+     - :math:`O(\sqrt{n})` per test
+     - :math:`O(1)`
+     - Verifying individual large candidate numbers (e.g., cryptographic keys).
+   * - **Sieve of Eratosthenes**
+     - :math:`O(n \log \log n)` total
+     - :math:`O(n)`
+     - Generating all primes up to a fixed bound :math:`N` (e.g., :math:`N \le 10^7`).
+
+For algorithmic details and the C++ implementation of the sieve pattern, see
+:ref:`dsa-prime-sieve`.
+
+.. _python-factorial:
+
+Factorial Calculation
+^^^^^^^^^^^^^^^^^^^^^
+
+The **factorial** of a non-negative integer :math:`n` (written :math:`n!`) is the
+product of all positive integers less than or equal to :math:`n`:
+
+.. math::
+
+   n! = \prod_{i=1}^{n} i = n \times (n - 1) \times (n - 2) \times \dots \times 1
+
+Key properties:
+
+- :math:`0! = 1` by mathematical definition (the empty product).
+- :math:`1! = 1`.
+- Factorial is undefined for negative integers.
+- Growth rate is super-exponential: :math:`5! = 120`, :math:`10! = 3{,}628{,}800`, :math:`20! \approx 2.43 \times 10^{18}`.
+
+Recursive Implementation
+""""""""""""""""""""""""
+
+A recursive function computes factorial by expressing :math:`n!` in terms of
+:math:`(n - 1)!`:
+
+.. code-block:: python
+
+   def factorial(x: int) -> int:
+       """Calculate factorial recursively."""
+       if x < 0:
+           raise ValueError("Factorial is undefined for negative integers.")
+       if x <= 1:
+           return 1
+       return x * factorial(x - 1)
+
+   print(factorial(5))  # Output: 120
+   assert factorial(0) == 1
+   assert factorial(1) == 1
+   assert factorial(5) == 120
+
+Recursive Execution Model and Depth Limits
+""""""""""""""""""""""""""""""""""""""""""
+
+Each recursive invocation allocates a new activation frame on Python's call
+stack. When evaluating ``factorial(5)``:
+
+.. code-block:: text
+
+   factorial(5)
+     ↳ 5 * factorial(4)
+             ↳ 4 * factorial(3)
+                     ↳ 3 * factorial(2)
+                             ↳ 2 * factorial(1)
+                                     ↳ returns 1
+                             ↳ 2 * 1 = 2
+                     ↳ 3 * 2 = 6
+             ↳ 4 * 6 = 24
+     ↳ 5 * 24 = 120
+
+Python enforces a maximum recursion depth limit (typically 1,000 frames) to
+prevent stack overflow. Evaluating ``factorial(1500)`` recursively raises:
+
+.. code-block:: text
+
+   RecursionError: maximum recursion depth exceeded in comparison
+
+For activation records, stack push/pop dynamics, and tail recursion analysis, see
+:ref:`dsa-recursion`.
+
+Iterative Implementation (O(1) Auxiliary Space)
+"""""""""""""""""""""""""""""""""""""""""""""""
+
+To avoid call stack overhead and compute factorials safely for large :math:`n`,
+use an iterative ``for`` loop with an accumulator:
+
+.. code-block:: python
+
+   def factorial_iterative(x: int) -> int:
+       """Calculate factorial iteratively using O(1) auxiliary memory."""
+       if x < 0:
+           raise ValueError("Factorial is undefined for negative integers.")
+       result = 1
+       for i in range(2, x + 1):
+           result *= i
+       return result
+
+   assert factorial_iterative(5) == 120
+   assert factorial_iterative(10) == 3628800
+
+Built-in Standard Library: math.factorial
+"""""""""""""""""""""""""""""""""""""""""
+
+For production workflows, use Python's built-in ``math.factorial()``. It is
+implemented directly in C, performs fast arbitrary-precision integer arithmetic,
+and validates non-negative inputs:
+
+.. code-block:: python
+
+   import math
+
+   assert math.factorial(5) == 120
+   assert math.factorial(0) == 1
+   assert math.factorial(20) == 2432902008176640000
+
+Method Comparison
+"""""""""""""""""
+
+.. list-table:: Factorial implementation trade-offs
+   :header-rows: 1
+   :widths: 22 26 26 26
+   :class: wrapped-table
+
+   * - Method
+     - Time Complexity
+     - Space Complexity
+     - Notes
+   * - **Recursive**
+     - :math:`O(n)`
+     - :math:`O(n)` stack frames
+     - Expressive and mathematically direct; constrained by call stack limit (:math:`n < 1000`).
+   * - **Iterative**
+     - :math:`O(n)`
+     - :math:`O(1)` memory
+     - Safe for large :math:`n`; no recursion depth limit.
+   * - **math.factorial**
+     - :math:`O(n)`
+     - :math:`O(1)` auxiliary memory
+     - Fastest in CPython; optimized C implementation handling arbitrary-precision integers.
 
 Ranges
 ^^^^^^

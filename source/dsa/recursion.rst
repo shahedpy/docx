@@ -93,6 +93,10 @@ Implementation
        # Recursive step: self-call on a smaller problem
        return n * factorial(n - 1)
 
+In Python, factorials can also be computed iteratively in :math:`O(1)` memory or
+using the standard library's C-optimized ``math.factorial()``; see
+:ref:`python-factorial`.
+
 In C or Java:
 
 .. code-block:: c
@@ -317,3 +321,4 @@ Related Topics
 - :doc:`sorting`: Explore divide-and-conquer recursion in merge sort and quick sort.
 - :doc:`graph_algorithms`: Trace depth-first search (DFS) traversals across graph edges.
 - :doc:`problem_solving_patterns`: Apply recursive backtracking and divide-and-conquer patterns.
+- :ref:`python-factorial`: Compare recursive factorial with iterative accumulator loops and ``math.factorial``.

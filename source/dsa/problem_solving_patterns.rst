@@ -239,6 +239,59 @@ link. Return the new head after the original head points to ``nullptr``:
 The method uses O(n) time and O(1) extra space. Save ``next_node`` before
 rewiring, or the rest of the list becomes unreachable.
 
+.. _dsa-prime-sieve:
+
+Prime Sieve (Sieve of Eratosthenes)
+-----------------------------------
+
+When an algorithm requires generating all primes or performing repeated primality
+queries across a bounded range :math:`[2, n]`, evaluating each number with individual
+trial division takes :math:`O(n \sqrt{n})` time.
+
+The **Sieve of Eratosthenes** replaces repeated factor checks with an elimination
+pattern: starting from the first prime :math:`2`, mark all its multiples as composite.
+Advance to the next unmarked number, mark its multiples starting from :math:`p^2`,
+and repeat up to :math:`\sqrt{n}`:
+
+.. code-block:: cpp
+
+   #include <vector>
+
+   std::vector<int> sieve_of_eratosthenes(int limit) {
+       if (limit < 2) {
+           return {};
+       }
+
+       std::vector<bool> is_prime(limit + 1, true);
+       is_prime[0] = false;
+       is_prime[1] = false;
+
+       for (int p = 2; p * p <= limit; ++p) {
+           if (is_prime[p]) {
+               for (int multiple = p * p; multiple <= limit; multiple += p) {
+                   is_prime[multiple] = false;
+               }
+           }
+       }
+
+       std::vector<int> primes;
+       for (int i = 2; i <= limit; ++i) {
+           if (is_prime[i]) {
+               primes.push_back(i);
+           }
+       }
+       return primes;
+   }
+
+Starting elimination at :math:`p^2` is an essential optimization: any composite
+smaller than :math:`p^2` that has :math:`p` as a factor must also have a prime
+factor strictly smaller than :math:`p`, meaning it was already marked by a
+previous iteration.
+
+The sieve requires :math:`O(n \log \log n)` time and :math:`O(n)` auxiliary
+space. For Python implementations, streaming generators with ``yield``, and
+individual trial-division patterns, see :ref:`python-prime-numbers`.
+
 Choosing a Pattern
 ------------------
 
