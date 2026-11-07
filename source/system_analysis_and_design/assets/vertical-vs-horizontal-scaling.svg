@@ -138,7 +138,10 @@
       @media (prefers-reduced-motion: reduce) {
         .flow-stream, .pulse-alert, .pulse-green {
           animation: none !important;
+        .flow-packet {
+          display: none !important;
         }
+      }
         animate, animateMotion {
           dur: 0s !important;
           repeatCount: 0 !important;
@@ -231,21 +234,23 @@
     <!-- Path 1 (Client A) -->
     <path d="M 290 235 H 616" fill="none" stroke="var(--diagram-border)" stroke-width="2" />
     <path d="M 290 235 H 616" fill="none" stroke="var(--diagram-warning)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-warning)" />
-    <circle r="4" fill="var(--diagram-warning)">
+    <circle class="flow-packet" r="4" fill="var(--diagram-warning)">
       <animateMotion path="M 290 235 H 616" dur="2s" repeatCount="indefinite" />
     </circle>
 
     <!-- Path 2 (Client B - Center) -->
     <path d="M 290 281 H 616" fill="none" stroke="var(--diagram-border)" stroke-width="2" />
     <path d="M 290 281 H 616" fill="none" stroke="var(--diagram-warning)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-warning)" />
-    <circle r="4" fill="var(--diagram-warning)">
+    <circle class="flow-packet" r="4" fill="var(--diagram-warning)" opacity="0">
+      <set attributeName="opacity" to="1" begin="0.4s" />
       <animateMotion path="M 290 281 H 616" dur="2s" begin="0.4s" repeatCount="indefinite" />
     </circle>
 
     <!-- Path 3 (Client C) -->
     <path d="M 290 327 H 616" fill="none" stroke="var(--diagram-border)" stroke-width="2" />
     <path d="M 290 327 H 616" fill="none" stroke="var(--diagram-warning)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-warning)" />
-    <circle r="4" fill="var(--diagram-warning)">
+    <circle class="flow-packet" r="4" fill="var(--diagram-warning)" opacity="0">
+      <set attributeName="opacity" to="1" begin="0.8s" />
       <animateMotion path="M 290 327 H 616" dur="2s" begin="0.8s" repeatCount="indefinite" />
     </circle>
 
@@ -369,7 +374,7 @@
     <!-- Center Connector: Hardware Upgrade Transition -->
     <path d="M 260 555 H 392" fill="none" stroke="var(--diagram-border)" stroke-width="2" />
     <path d="M 260 555 H 392" fill="none" stroke="var(--diagram-accent)" stroke-width="2.5" class="flow-stream" marker-end="url(#arrow-accent)" />
-    <circle r="4" fill="var(--diagram-accent)">
+    <circle class="flow-packet" r="4" fill="var(--diagram-accent)">
       <animateMotion path="M 260 555 H 392" dur="1.8s" repeatCount="indefinite" />
     </circle>
 
@@ -493,25 +498,28 @@
 
     <!-- Branch to Instance 1 -->
     <path d="M 334 746 V 762" fill="none" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#arrow-accent)" />
-    <circle r="4" fill="var(--diagram-accent)">
+    <circle class="flow-packet" r="4" fill="var(--diagram-accent)">
       <animateMotion path="M 235 777 H 255 V 746 H 334 V 762" dur="2.4s" repeatCount="indefinite" />
     </circle>
 
     <!-- Branch to Instance 2 -->
     <path d="M 509 746 V 762" fill="none" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#arrow-accent)" />
-    <circle r="4" fill="var(--diagram-accent)">
+    <circle class="flow-packet" r="4" fill="var(--diagram-accent)" opacity="0">
+      <set attributeName="opacity" to="1" begin="0.6s" />
       <animateMotion path="M 235 777 H 255 V 746 H 509 V 762" dur="2.4s" begin="0.6s" repeatCount="indefinite" />
     </circle>
 
     <!-- Branch to Instance 3 -->
     <path d="M 684 746 V 762" fill="none" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#arrow-accent)" />
-    <circle r="4" fill="var(--diagram-accent)">
+    <circle class="flow-packet" r="4" fill="var(--diagram-accent)" opacity="0">
+      <set attributeName="opacity" to="1" begin="1.2s" />
       <animateMotion path="M 235 777 H 255 V 746 H 684 V 762" dur="2.4s" begin="1.2s" repeatCount="indefinite" />
     </circle>
 
     <!-- Branch to Instance 4 (Auto-scaled node) -->
     <path d="M 860 746 V 762" fill="none" stroke="var(--diagram-success)" stroke-width="2" marker-end="url(#arrow-success)" />
-    <circle r="4" fill="var(--diagram-success)">
+    <circle class="flow-packet" r="4" fill="var(--diagram-success)" opacity="0">
+      <set attributeName="opacity" to="1" begin="1.8s" />
       <animateMotion path="M 235 777 H 255 V 746 H 860 V 762" dur="2.4s" begin="1.8s" repeatCount="indefinite" />
     </circle>
 

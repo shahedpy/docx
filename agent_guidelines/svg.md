@@ -898,15 +898,18 @@ Every animated SVG must follow these technical requirements:
    (typically 1.5s to 3s per cycle). Do not use jarringly fast movements.
 
 3. Accessibility (Mandatory): Always include a reduced-motion media query
-   to completely disable animations for users with motion sensitivity:
+   to completely disable animations for users with motion sensitivity.
+   Because SMIL timing attributes (dur, repeatCount) cannot be overridden
+   via CSS, animated packet dots and moving markers must be hidden using
+   display: none, while CSS stroke/dash animations are stopped with
+   animation: none:
 
      @media (prefers-reduced-motion: reduce) {
-       .flow-stream, .pulse-beacon, .animated-element {
+       .flow-stream, .pulse-beacon, .animated-element, .flow-path {
          animation: none !important;
        }
-       animate, animateMotion {
-         dur: 0s !important;
-         repeatCount: 0 !important;
+       .flow-packet, circle[class*="dot"], circle[class*="packet"] {
+         display: none !important;
        }
      }
 

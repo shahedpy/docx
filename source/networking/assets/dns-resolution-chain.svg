@@ -156,7 +156,10 @@
       @media (prefers-reduced-motion: reduce) {
         .flow-stream, .flow-stream-reverse, .flow-stream-fast, .pulse-beacon, .glow-badge, .cache-pulse {
           animation: none !important;
+        .flow-packet {
+          display: none !important;
         }
+      }
         animate, animateMotion {
           dur: 0s !important;
           repeatCount: 0 !important;
@@ -227,7 +230,7 @@
       <path d="M 300 230 H 830" fill="none" stroke="var(--diagram-accent)" stroke-width="2.5" class="flow-stream" marker-end="url(#arrow-accent)" />
 
       <!-- Glowing traveling packet -->
-      <circle r="5" fill="var(--diagram-accent)">
+      <circle class="flow-packet" r="5" fill="var(--diagram-accent)">
         <animateMotion path="M 300 230 H 830" dur="2.4s" repeatCount="indefinite" />
       </circle>
 
@@ -293,12 +296,13 @@
     <g id="step2-client-resolver-flow">
       <!-- Query: Client -> Resolver -->
       <path d="M 185 450 H 240" fill="none" stroke="var(--diagram-accent)" stroke-width="2.5" class="flow-stream" marker-end="url(#arrow-accent)" />
-      <circle r="4" fill="var(--diagram-accent)">
+      <circle class="flow-packet" r="4" fill="var(--diagram-accent)">
         <animateMotion path="M 185 450 H 240" dur="1.5s" repeatCount="indefinite" />
       </circle>
       <!-- Final Answer: Resolver -> Client -->
       <path d="M 240 510 H 185" fill="none" stroke="var(--diagram-success)" stroke-width="2.5" class="flow-stream-reverse" marker-end="url(#arrow-success)" />
-      <circle r="4" fill="var(--diagram-success)">
+      <circle class="flow-packet" r="4" fill="var(--diagram-success)" opacity="0">
+        <set attributeName="opacity" to="1" begin="0.8s" />
         <animateMotion path="M 240 510 H 185" dur="1.5s" begin="0.8s" repeatCount="indefinite" />
       </circle>
       <text x="212" y="442" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-accent)" text-anchor="middle">Query</text>
@@ -437,10 +441,11 @@
       <path d="M 490 762 H 300" fill="none" stroke="var(--diagram-success)" stroke-width="2.5" class="flow-stream-fast" marker-end="url(#arrow-success)" />
 
       <!-- Moving dots -->
-      <circle r="4.5" fill="var(--diagram-accent)">
+      <circle class="flow-packet" r="4.5" fill="var(--diagram-accent)">
         <animateMotion path="M 300 722 H 490" dur="1s" repeatCount="indefinite" />
       </circle>
-      <circle r="4.5" fill="var(--diagram-success)">
+      <circle class="flow-packet" r="4.5" fill="var(--diagram-success)" opacity="0">
+        <set attributeName="opacity" to="1" begin="0.5s" />
         <animateMotion path="M 490 762 H 300" dur="1s" begin="0.5s" repeatCount="indefinite" />
       </circle>
 
@@ -485,9 +490,12 @@
   </g>
 
   <!-- ==================== FOOTER TAKEAWAY ==================== -->
-  <line x1="50" y1="832" x2="1150" y2="832" stroke="var(--diagram-border)" stroke-width="1" />
-  <text x="60" y="852" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="500" fill="var(--diagram-text-muted)">
+  <line x1="50" y1="830" x2="1150" y2="830" stroke="var(--diagram-border)" stroke-width="1" />
+  <text x="60" y="848" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="var(--diagram-text-muted)">
     <tspan font-weight="700" fill="var(--diagram-accent)">Key Takeaway:</tspan>
-    <tspan dx="5">On cache misses, resolvers iteratively consult Root, TLD, and Authoritative servers. Once resolved, the record is cached for the TTL duration, shielding upstream nameservers from excessive load.</tspan>
+    <tspan dx="6">On cache misses, resolvers iteratively consult Root, TLD, and Authoritative servers.</tspan>
+  </text>
+  <text x="60" y="864" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="var(--diagram-text-muted)">
+    Once resolved, the DNS record is cached for its TTL duration, shielding upstream nameservers from excessive query load.
   </text>
 </svg>

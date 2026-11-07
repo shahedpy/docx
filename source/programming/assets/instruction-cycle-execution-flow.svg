@@ -172,7 +172,10 @@
         .flow-stream {
           animation: none !important;
           stroke-dasharray: none !important;
+        .flow-packet {
+          display: none !important;
         }
+      }
         .flow-packet,
         animate,
         animateMotion {
@@ -219,10 +222,12 @@
   <path d="M 895 344 V 380 Q 895 392 883 392 H 157 Q 145 392 145 380 V 344" fill="none" stroke="var(--fetch-accent)" stroke-width="2" stroke-linecap="butt" class="flow-stream" marker-end="url(#arr-fetch-up)" />
 
   <!-- Return Flow Moving Packet Dots -->
-  <circle class="flow-packet" r="4" fill="var(--fetch-accent)">
+  <circle class="flow-packet" r="4" fill="var(--fetch-accent)" opacity="0">
+    <set attributeName="opacity" to="1" begin="1.35s" />
     <animateMotion path="M 895 344 V 380 Q 895 392 883 392 H 157 Q 145 392 145 380 V 344" dur="3.6s" begin="1.35s" repeatCount="indefinite" />
   </circle>
-  <circle class="flow-packet" r="4" fill="var(--fetch-accent)">
+  <circle class="flow-packet" r="4" fill="var(--fetch-accent)" opacity="0">
+    <set attributeName="opacity" to="1" begin="3.15s" />
     <animateMotion path="M 895 344 V 380 Q 895 392 883 392 H 157 Q 145 392 145 380 V 344" dur="3.6s" begin="3.15s" repeatCount="indefinite" />
   </circle>
 
@@ -247,14 +252,16 @@
   <!-- 2. Decode -> Execute (x: 496 to 544) -->
   <path d="M 496 129 H 544" fill="none" stroke="var(--diagram-border)" stroke-width="2" stroke-linecap="butt" />
   <path d="M 496 129 H 544" fill="none" stroke="var(--execute-accent)" stroke-width="2" stroke-linecap="butt" class="flow-stream" marker-end="url(#arr-execute)" />
-  <circle class="flow-packet" r="4" fill="var(--execute-accent)">
+  <circle class="flow-packet" r="4" fill="var(--execute-accent)" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.45s" />
     <animateMotion path="M 496 129 H 544" dur="1.8s" begin="0.45s" repeatCount="indefinite" />
   </circle>
 
   <!-- 3. Execute -> Store (x: 746 to 794) -->
   <path d="M 746 129 H 794" fill="none" stroke="var(--diagram-border)" stroke-width="2" stroke-linecap="butt" />
   <path d="M 746 129 H 794" fill="none" stroke="var(--store-accent)" stroke-width="2" stroke-linecap="butt" class="flow-stream" marker-end="url(#arr-store)" />
-  <circle class="flow-packet" r="4" fill="var(--store-accent)">
+  <circle class="flow-packet" r="4" fill="var(--store-accent)" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.9s" />
     <animateMotion path="M 746 129 H 794" dur="1.8s" begin="0.9s" repeatCount="indefinite" />
   </circle>
 

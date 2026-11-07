@@ -282,6 +282,10 @@
             el.id = newId;
           });
 
+          var scopeId = prefix + "root";
+          svg.id = scopeId;
+          svg.setAttribute("data-diagram-id", prefix);
+
           var labelledBy = svg.getAttribute("aria-labelledby");
           if (labelledBy) {
             var newLabelledBy = labelledBy.split(/\s+/).map(function (id) {
@@ -301,6 +305,31 @@
                 el.setAttribute(attr, updated);
               }
             });
+          });
+
+          // Scope internal <style> blocks so animations, theme tokens, and keyframes do not leak globally
+          svg.querySelectorAll("style").forEach(function (styleEl) {
+            if (!styleEl.textContent) {
+              return;
+            }
+            var css = styleEl.textContent;
+            var keyframeMap = {};
+            css = css.replace(/@keyframes\s+([a-zA-Z0-9_-]+)/g, function (_, name) {
+              var newName = prefix + name;
+              keyframeMap[name] = newName;
+              return "@keyframes " + newName;
+            });
+            Object.keys(keyframeMap).forEach(function (name) {
+              var re = new RegExp("\\b" + name + "\\b", "g");
+              css = css.replace(re, keyframeMap[name]);
+            });
+            var scopeSelector = "svg#" + scopeId;
+            css = css.replace(/:root\[data-theme=["']([^"']+)["']\]\s*svg,\s*\[data-theme=["']\1["']\]\s*svg/g,
+              '[data-theme="$1"] ' + scopeSelector + ', ' + scopeSelector + '[data-theme="$1"]');
+            css = css.replace(/\[data-theme=["']([^"']+)["']\]\s*svg/g,
+              '[data-theme="$1"] ' + scopeSelector + ', ' + scopeSelector + '[data-theme="$1"]');
+            css = css.replace(/:root\s*\{/g, scopeSelector + " {");
+            styleEl.textContent = css;
           });
 
           var existingClass = img.getAttribute("class") || "topic-infographic";

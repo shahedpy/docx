@@ -35,7 +35,10 @@
       @media (prefers-reduced-motion: reduce) {
         .flow-stream {
           animation: none !important;
+        .flow-packet {
+          display: none !important;
         }
+      }
         animate,
         animateMotion {
           dur: 0s !important;
@@ -160,7 +163,8 @@
   <!-- 2. Django returns Product, version 1 to System A -->
   <path d="M600 295H190" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="6 4"/>
   <path d="M600 295H190" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
-  <circle r="4" fill="var(--diagram-accent, #087F5B)">
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #087F5B)" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.4s" />
     <animateMotion path="M600 295H190" dur="6.4s" begin="0.4s" repeatCount="indefinite"/>
   </circle>
   <text x="395" y="287" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="15" font-weight="600" fill="var(--diagram-text-muted, #526176)" text-anchor="middle">Product, version 1</text>
@@ -168,7 +172,8 @@
   <!-- 3. System B reads product -->
   <path d="M1010 335H600" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="round"/>
   <path d="M1010 335H600" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
-  <circle r="4" fill="var(--diagram-accent, #087F5B)">
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #087F5B)" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.8s" />
     <animateMotion path="M1010 335H600" dur="6.4s" begin="0.8s" repeatCount="indefinite"/>
   </circle>
   <text x="805" y="327" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="15" font-weight="600" fill="var(--diagram-text, #172033)" text-anchor="middle">Read product</text>
@@ -176,7 +181,8 @@
   <!-- 4. Django returns Product, version 1 to System B -->
   <path d="M600 370H1010" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="6 4"/>
   <path d="M600 370H1010" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
-  <circle r="4" fill="var(--diagram-accent, #087F5B)">
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #087F5B)" opacity="0">
+    <set attributeName="opacity" to="1" begin="1.2s" />
     <animateMotion path="M600 370H1010" dur="6.4s" begin="1.2s" repeatCount="indefinite"/>
   </circle>
   <text x="805" y="362" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="15" font-weight="600" fill="var(--diagram-text-muted, #526176)" text-anchor="middle">Product, version 1</text>
@@ -184,7 +190,8 @@
   <!-- 5. System A updates where version = 1 -->
   <path d="M190 415H600" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="round"/>
   <path d="M190 415H600" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
-  <circle r="4" fill="var(--diagram-accent, #087F5B)">
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #087F5B)" opacity="0">
+    <set attributeName="opacity" to="1" begin="1.8s" />
     <animateMotion path="M190 415H600" dur="6.4s" begin="1.8s" repeatCount="indefinite"/>
   </circle>
   <text x="395" y="407" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="15" font-weight="600" fill="var(--diagram-text, #172033)" text-anchor="middle">Update where version = 1</text>
@@ -192,7 +199,8 @@
   <!-- 6. Django confirms System A write: 1 row changed, version 2 -->
   <path d="M600 455H190" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="6 4"/>
   <path d="M600 455H190" fill="none" stroke="var(--diagram-success, #16A34A)" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow-success)"/>
-  <circle r="4" fill="var(--diagram-success, #16A34A)">
+  <circle class="flow-packet" r="4" fill="var(--diagram-success, #16A34A)" opacity="0">
+    <set attributeName="opacity" to="1" begin="2.3s" />
     <animateMotion path="M600 455H190" dur="6.4s" begin="2.3s" repeatCount="indefinite"/>
   </circle>
   <rect x="270" y="433" width="250" height="22" rx="11" fill="var(--diagram-success-surface, #F0FDF4)" stroke="var(--diagram-success, #16A34A)" stroke-width="1"/>
@@ -201,7 +209,8 @@
   <!-- 7. System B attempts update where version = 1 (stale!) -->
   <path d="M1010 500H600" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="round"/>
   <path d="M1010 500H600" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
-  <circle r="4" fill="var(--diagram-accent, #087F5B)">
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #087F5B)" opacity="0">
+    <set attributeName="opacity" to="1" begin="3.0s" />
     <animateMotion path="M1010 500H600" dur="6.4s" begin="3.0s" repeatCount="indefinite"/>
   </circle>
   <text x="805" y="492" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="15" font-weight="600" fill="var(--diagram-text, #172033)" text-anchor="middle">Update where version = 1 (stale)</text>
@@ -209,7 +218,8 @@
   <!-- 8. Django rejects System B: 0 rows changed, conflict -->
   <path d="M600 540H1010" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="6 4"/>
   <path d="M600 540H1010" fill="none" stroke="var(--diagram-danger, #DC2626)" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow-danger)"/>
-  <circle r="4" fill="var(--diagram-danger, #DC2626)">
+  <circle class="flow-packet" r="4" fill="var(--diagram-danger, #DC2626)" opacity="0">
+    <set attributeName="opacity" to="1" begin="3.5s" />
     <animateMotion path="M600 540H1010" dur="6.4s" begin="3.5s" repeatCount="indefinite"/>
   </circle>
   <rect x="680" y="518" width="250" height="22" rx="11" fill="var(--diagram-danger-surface, #FEF2F2)" stroke="var(--diagram-danger, #DC2626)" stroke-width="1"/>
@@ -218,7 +228,8 @@
   <!-- 9. System B reloads product -->
   <path d="M1010 585H600" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="round"/>
   <path d="M1010 585H600" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
-  <circle r="4" fill="var(--diagram-accent, #087F5B)">
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #087F5B)" opacity="0">
+    <set attributeName="opacity" to="1" begin="4.2s" />
     <animateMotion path="M1010 585H600" dur="6.4s" begin="4.2s" repeatCount="indefinite"/>
   </circle>
   <text x="805" y="577" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="15" font-weight="600" fill="var(--diagram-text, #172033)" text-anchor="middle">Reload product</text>
@@ -226,7 +237,8 @@
   <!-- 10. Django returns Product, version 2 to System B -->
   <path d="M600 620H1010" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="6 4"/>
   <path d="M600 620H1010" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
-  <circle r="4" fill="var(--diagram-accent, #087F5B)">
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #087F5B)" opacity="0">
+    <set attributeName="opacity" to="1" begin="4.6s" />
     <animateMotion path="M600 620H1010" dur="6.4s" begin="4.6s" repeatCount="indefinite"/>
   </circle>
   <text x="805" y="612" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="15" font-weight="600" fill="var(--diagram-text-muted, #526176)" text-anchor="middle">Product, version 2</text>
@@ -238,7 +250,8 @@
   <!-- 12. System B retries where version = 2 -->
   <path d="M1010 710H600" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="round"/>
   <path d="M1010 710H600" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
-  <circle r="4" fill="var(--diagram-accent, #087F5B)">
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #087F5B)" opacity="0">
+    <set attributeName="opacity" to="1" begin="5.2s" />
     <animateMotion path="M1010 710H600" dur="6.4s" begin="5.2s" repeatCount="indefinite"/>
   </circle>
   <text x="805" y="702" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="15" font-weight="600" fill="var(--diagram-text, #172033)" text-anchor="middle">Retry where version = 2</text>
@@ -246,7 +259,8 @@
   <!-- 13. Django confirms System B retry write: 1 row changed, version 3 -->
   <path d="M600 750H1010" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="6 4"/>
   <path d="M600 750H1010" fill="none" stroke="var(--diagram-success, #16A34A)" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow-success)"/>
-  <circle r="4" fill="var(--diagram-success, #16A34A)">
+  <circle class="flow-packet" r="4" fill="var(--diagram-success, #16A34A)" opacity="0">
+    <set attributeName="opacity" to="1" begin="5.7s" />
     <animateMotion path="M600 750H1010" dur="6.4s" begin="5.7s" repeatCount="indefinite"/>
   </circle>
   <rect x="680" y="728" width="250" height="22" rx="11" fill="var(--diagram-success-surface, #F0FDF4)" stroke="var(--diagram-success, #16A34A)" stroke-width="1"/>

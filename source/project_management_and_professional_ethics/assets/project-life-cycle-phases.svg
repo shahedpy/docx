@@ -209,7 +209,10 @@
       @media (prefers-reduced-motion: reduce) {
         .flow-stream, .flow-stream-fast, .flow-stream-reverse, .pulse-beacon {
           animation: none !important;
+        .flow-packet {
+          display: none !important;
         }
+      }
         animate, animateMotion {
           dur: 0s !important;
           repeatCount: 0 !important;
@@ -432,7 +435,7 @@
   <g id="flow-1-to-2">
     <path d="M 238 277 H 278" fill="none" stroke="var(--diagram-border)" stroke-width="2"/>
     <path d="M 238 277 H 278" fill="none" stroke="var(--diagram-initiation)" stroke-width="2.5" class="flow-stream" marker-end="url(#arrow-initiation)"/>
-    <circle r="4" fill="var(--diagram-initiation)">
+    <circle class="flow-packet" r="4" fill="var(--diagram-initiation)">
       <animateMotion path="M 238 277 H 278" dur="1.8s" repeatCount="indefinite"/>
     </circle>
   </g>
@@ -441,7 +444,8 @@
   <g id="flow-2-to-3">
     <path d="M 466 277 H 506" fill="none" stroke="var(--diagram-border)" stroke-width="2"/>
     <path d="M 466 277 H 506" fill="none" stroke="var(--diagram-planning)" stroke-width="2.5" class="flow-stream" marker-end="url(#arrow-planning)"/>
-    <circle r="4" fill="var(--diagram-planning)">
+    <circle class="flow-packet" r="4" fill="var(--diagram-planning)" opacity="0">
+      <set attributeName="opacity" to="1" begin="0.45s" />
       <animateMotion path="M 466 277 H 506" dur="1.8s" begin="0.45s" repeatCount="indefinite"/>
     </circle>
   </g>
@@ -451,7 +455,8 @@
   <g id="flow-3-to-4">
     <path d="M 694 255 H 734" fill="none" stroke="var(--diagram-border)" stroke-width="2"/>
     <path d="M 694 255 H 734" fill="none" stroke="var(--diagram-execution)" stroke-width="2.5" class="flow-stream" marker-end="url(#arrow-execution)"/>
-    <circle r="4" fill="var(--diagram-execution)">
+    <circle class="flow-packet" r="4" fill="var(--diagram-execution)" opacity="0">
+      <set attributeName="opacity" to="1" begin="0.9s" />
       <animateMotion path="M 694 255 H 734" dur="1.8s" begin="0.9s" repeatCount="indefinite"/>
     </circle>
   </g>
@@ -460,7 +465,8 @@
   <g id="flow-4-to-3">
     <path d="M 734 295 H 694" fill="none" stroke="var(--diagram-border)" stroke-width="2"/>
     <path d="M 734 295 H 694" fill="none" stroke="var(--diagram-monitoring)" stroke-width="2.5" class="flow-stream-reverse" marker-end="url(#arrow-monitoring)"/>
-    <circle r="4" fill="var(--diagram-monitoring)">
+    <circle class="flow-packet" r="4" fill="var(--diagram-monitoring)" opacity="0">
+      <set attributeName="opacity" to="1" begin="0.9s" />
       <animateMotion path="M 734 295 H 694" dur="1.8s" begin="0.9s" repeatCount="indefinite"/>
     </circle>
   </g>
@@ -469,7 +475,8 @@
   <g id="flow-4-to-5">
     <path d="M 922 277 H 962" fill="none" stroke="var(--diagram-border)" stroke-width="2"/>
     <path d="M 922 277 H 962" fill="none" stroke="var(--diagram-closure)" stroke-width="2.5" class="flow-stream" marker-end="url(#arrow-closure)"/>
-    <circle r="4" fill="var(--diagram-closure)">
+    <circle class="flow-packet" r="4" fill="var(--diagram-closure)" opacity="0">
+      <set attributeName="opacity" to="1" begin="1.35s" />
       <animateMotion path="M 922 277 H 962" dur="1.8s" begin="1.35s" repeatCount="indefinite"/>
     </circle>
   </g>
@@ -482,7 +489,7 @@
     <path d="M 828 432 V 464 H 372 V 432" fill="none" stroke="var(--diagram-monitoring)" stroke-width="2.5" class="flow-stream-reverse" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-monitoring)"/>
 
     <!-- Moving dot along the feedback loop -->
-    <circle r="4" fill="var(--diagram-monitoring)">
+    <circle class="flow-packet" r="4" fill="var(--diagram-monitoring)">
       <animateMotion path="M 828 432 V 464 H 372 V 432" dur="3s" repeatCount="indefinite"/>
     </circle>
 
@@ -617,7 +624,7 @@
     <!-- Transition Connector between Closure and Operations -->
     <g id="handoff-flow">
       <path d="M 954 629 H 970" fill="none" stroke="var(--diagram-ops)" stroke-width="2" class="flow-stream-fast" marker-end="url(#arrow-ops)"/>
-      <circle r="3" fill="var(--diagram-ops)">
+      <circle class="flow-packet" r="3" fill="var(--diagram-ops)">
         <animateMotion path="M 954 629 H 970" dur="1.5s" repeatCount="indefinite"/>
       </circle>
     </g>

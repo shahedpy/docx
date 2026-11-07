@@ -96,7 +96,10 @@
       @media (prefers-reduced-motion: reduce) {
         .flow-stream, .match-pulse {
           animation: none !important;
+        .flow-packet {
+          display: none !important;
         }
+      }
         animate, animateMotion {
           dur: 0s !important;
           repeatCount: 0 !important;
@@ -177,7 +180,7 @@
   <path d="M 589 150 L 730 200" stroke="var(--diagram-border)" stroke-width="1.5" marker-end="url(#arrow-muted)" stroke-dasharray="3 3" />
 
   <!-- Animated traversal beam down active center branch -->
-  <circle r="4" fill="var(--diagram-accent)">
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent)">
     <animateMotion path="M 505 150 V 196" dur="1.8s" repeatCount="indefinite" />
   </circle>
 
@@ -212,7 +215,8 @@
 
   <!-- Connector from 100-499 to Leaf Level (continuous unobstructed path) -->
   <path d="M 505 246 V 292" stroke="var(--diagram-accent)" stroke-width="2.5" class="flow-stream" marker-end="url(#arrow-btree)" />
-  <circle r="4" fill="var(--diagram-accent)">
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent)" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.9s" />
     <animateMotion path="M 505 246 V 288" dur="1.8s" begin="0.9s" repeatCount="indefinite" />
   </circle>
 

@@ -121,7 +121,10 @@
         .pulse-beacon {
           animation: none !important;
           stroke-dasharray: none !important;
+        .flow-packet {
+          display: none !important;
         }
+      }
         animate,
         animateMotion {
           dur: 0s !important;
@@ -227,7 +230,7 @@
 
   <!-- Bidirectional Discovery Connector: Gateway <-> Registry -->
   <path d="M 760 168 L 780 168" fill="none" stroke="var(--diagram-teal)" stroke-width="1.8" class="flow-stream" marker-end="url(#arrow-teal)"/>
-  <circle r="3.5" fill="var(--diagram-teal)" opacity="0">
+  <circle class="flow-packet" r="3.5" fill="var(--diagram-teal)" opacity="0">
     <set attributeName="opacity" to="1" begin="0.4s"/>
     <animateMotion path="M 760 168 L 780 168" dur="2.4s" begin="0.4s" repeatCount="indefinite"/>
   </circle>
@@ -236,7 +239,7 @@
   <!-- Route 1: API Gateway -> User Service (Leaves Gateway at x=370, curves smoothly left to x=182) -->
   <path d="M 370 228 C 370 250 182 245 182 278" fill="none" stroke="var(--diagram-border)" stroke-width="2"/>
   <path d="M 370 228 C 370 250 182 245 182 278" fill="none" stroke="var(--diagram-accent)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-blue)"/>
-  <circle r="4" fill="var(--diagram-accent)" opacity="0">
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent)" opacity="0">
     <set attributeName="opacity" to="1" begin="0.2s"/>
     <animateMotion path="M 370 228 C 370 250 182 245 182 278" dur="2.4s" begin="0.2s" repeatCount="indefinite"/>
   </circle>
@@ -246,7 +249,7 @@
   <!-- Route 2: API Gateway -> Product Service (Leaves Gateway at x=462, drops straight down) -->
   <path d="M 462 228 L 462 278" fill="none" stroke="var(--diagram-border)" stroke-width="2"/>
   <path d="M 462 228 L 462 278" fill="none" stroke="var(--diagram-teal)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-teal)"/>
-  <circle r="4" fill="var(--diagram-teal)" opacity="0">
+  <circle class="flow-packet" r="4" fill="var(--diagram-teal)" opacity="0">
     <set attributeName="opacity" to="1" begin="0.7s"/>
     <animateMotion path="M 462 228 L 462 278" dur="2.4s" begin="0.7s" repeatCount="indefinite"/>
   </circle>
@@ -256,7 +259,7 @@
   <!-- Route 3: API Gateway -> Order Service (Leaves Gateway at x=640, curves smoothly right to x=742) -->
   <path d="M 640 228 C 640 250 742 245 742 278" fill="none" stroke="var(--diagram-border)" stroke-width="2"/>
   <path d="M 640 228 C 640 250 742 245 742 278" fill="none" stroke="var(--diagram-purple)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-purple)"/>
-  <circle r="4" fill="var(--diagram-purple)" opacity="0">
+  <circle class="flow-packet" r="4" fill="var(--diagram-purple)" opacity="0">
     <set attributeName="opacity" to="1" begin="1.2s"/>
     <animateMotion path="M 640 228 C 640 250 742 245 742 278" dur="2.4s" begin="1.2s" repeatCount="indefinite"/>
   </circle>
@@ -266,7 +269,7 @@
   <!-- Route 4: API Gateway -> Payment Service (Leaves Gateway at x=725, curves smoothly right to x=1017) -->
   <path d="M 725 228 C 740 252 1017 240 1017 278" fill="none" stroke="var(--diagram-border)" stroke-width="2"/>
   <path d="M 725 228 C 740 252 1017 240 1017 278" fill="none" stroke="var(--diagram-amber)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-amber)"/>
-  <circle r="4" fill="var(--diagram-amber)" opacity="0">
+  <circle class="flow-packet" r="4" fill="var(--diagram-amber)" opacity="0">
     <set attributeName="opacity" to="1" begin="1.7s"/>
     <animateMotion path="M 725 228 C 740 252 1017 240 1017 278" dur="2.4s" begin="1.7s" repeatCount="indefinite"/>
   </circle>
@@ -433,7 +436,7 @@
   <!-- Order Service -> Kafka Broker: Drops straight down from Order DB (x=742) into Kafka Topic -->
   <path d="M 742 543 L 742 568" fill="none" stroke="var(--diagram-border)" stroke-width="2"/>
   <path d="M 742 543 L 742 568" fill="none" stroke="var(--diagram-purple)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-purple)"/>
-  <circle r="4" fill="var(--diagram-purple)" opacity="0">
+  <circle class="flow-packet" r="4" fill="var(--diagram-purple)" opacity="0">
     <set attributeName="opacity" to="1" begin="0.3s"/>
     <animateMotion path="M 742 543 L 742 568" dur="2.4s" begin="0.3s" repeatCount="indefinite"/>
   </circle>
@@ -441,21 +444,21 @@
   <!-- Payment Service -> Event Stream: Drops straight down from Payment DB (x=1017) into Consumers -->
   <path d="M 1017 543 L 1017 568" fill="none" stroke="var(--diagram-border)" stroke-width="2"/>
   <path d="M 1017 543 L 1017 568" fill="none" stroke="var(--diagram-amber)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-amber)"/>
-  <circle r="4" fill="var(--diagram-amber)" opacity="0">
+  <circle class="flow-packet" r="4" fill="var(--diagram-amber)" opacity="0">
     <set attributeName="opacity" to="1" begin="0.9s"/>
     <animateMotion path="M 1017 543 L 1017 568" dur="2.4s" begin="0.9s" repeatCount="indefinite"/>
   </circle>
 
   <!-- Internal Broker Fanout Stream: Kafka Topic -> Consumers (Inside the Right Box) -->
   <path d="M 808 680 L 828 680" fill="none" stroke="var(--diagram-purple)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-purple)"/>
-  <circle r="3.5" fill="var(--diagram-purple)" opacity="0">
+  <circle class="flow-packet" r="3.5" fill="var(--diagram-purple)" opacity="0">
     <set attributeName="opacity" to="1" begin="1.2s"/>
     <animateMotion path="M 808 680 L 828 680" dur="2.4s" begin="1.2s" repeatCount="indefinite"/>
   </circle>
 
   <!-- Telemetry Stream: Product Service (x=462) -> Observability Box (x=462 to x=250) -->
   <path d="M 250 543 L 250 568" fill="none" stroke="var(--diagram-arrow-muted)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-muted)"/>
-  <circle r="3.5" fill="var(--diagram-arrow-muted)" opacity="0">
+  <circle class="flow-packet" r="3.5" fill="var(--diagram-arrow-muted)" opacity="0">
     <set attributeName="opacity" to="1" begin="1.5s"/>
     <animateMotion path="M 250 543 L 250 568" dur="2.4s" begin="1.5s" repeatCount="indefinite"/>
   </circle>

@@ -36,7 +36,10 @@
       @media (prefers-reduced-motion: reduce) {
         .flow-stream {
           animation: none !important;
+        .flow-packet {
+          display: none !important;
         }
+      }
         animate,
         animateMotion {
           dur: 0s !important;
@@ -140,14 +143,15 @@
   <!-- Application sends a provider-specific authenticated request -->
   <path d="M350 305H780" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
   <path d="M350 305H780" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
-  <circle r="4" fill="var(--diagram-accent, #0F6CBD)">
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #0F6CBD)">
     <animateMotion path="M350 305H780" dur="2.4s" repeatCount="indefinite"/>
   </circle>
   <text x="565" y="278" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" text-anchor="middle" data-safe-width="320" data-safe-height="23"><tspan x="565" dy="0">Request</tspan></text>
   <!-- Provider returns a response for status and schema validation -->
   <path d="M780 380H350" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
   <path d="M780 380H350" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
-  <circle r="4" fill="var(--diagram-accent, #0F6CBD)">
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #0F6CBD)" opacity="0">
+    <set attributeName="opacity" to="1" begin="1.2s" />
     <animateMotion path="M780 380H350" dur="2.4s" begin="1.2s" repeatCount="indefinite"/>
   </circle>
   <text x="565" y="360" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" text-anchor="middle" data-safe-width="400" data-safe-height="23"><tspan x="565" dy="0">Response: validate status + shape</tspan></text>
@@ -159,7 +163,8 @@
   <!-- Provider can deliver an independent webhook -->
   <path d="M960 430V495" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
   <path d="M960 430V495" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
-  <circle r="4" fill="var(--diagram-accent, #0F6CBD)">
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #0F6CBD)" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.6s" />
     <animateMotion path="M960 430V495" dur="2.4s" begin="0.6s" repeatCount="indefinite"/>
   </circle>
   <text x="945" y="468" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="15" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" text-anchor="end" data-safe-width="200" data-safe-height="20"><tspan x="945" dy="0">Async event</tspan></text>

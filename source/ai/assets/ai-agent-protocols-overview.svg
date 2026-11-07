@@ -103,39 +103,10 @@
         --diagram-shadow-color: #0F172A;
         --diagram-shadow-opacity: .05;
       }
-
-      .flow-stream {
-        stroke-dasharray: 4 4;
-        animation: flowDash 2s linear infinite;
-      }
-      @keyframes flowDash {
-        to { stroke-dashoffset: -16; }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .flow-stream {
-          animation: none !important;
-        }
-        animate, animateMotion {
-          dur: 0s !important;
-          repeatCount: 0 !important;
-        }
-      }
     </style>
     <filter id="shadow" x="-5%" y="-5%" width="110%" height="114%">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
     </filter>
-    <marker id="arr-accent" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
-      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent)" />
-    </marker>
-    <marker id="arr-purple" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
-      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-purple)" />
-    </marker>
-    <marker id="arr-warning" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
-      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-warning)" />
-    </marker>
-    <marker id="arr-success" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
-      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-success)" />
-    </marker>
   </defs>
 
   <!-- Background -->
@@ -175,13 +146,6 @@
     <rect width="206" height="236" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
   </g>
 
-  <!-- Flow Connector 1 -> 2 -->
-  <path d="M 242 228 H 264" fill="none" stroke="var(--diagram-border)" stroke-width="2" />
-  <path d="M 242 228 H 264" fill="none" stroke="var(--diagram-accent)" stroke-width="2" class="flow-stream" marker-end="url(#arr-accent)" />
-  <circle r="3.5" fill="var(--diagram-accent)">
-    <animateMotion path="M 242 228 H 264" dur="1.6s" repeatCount="indefinite" />
-  </circle>
-
   <!-- 2. Function Calling Card -->
   <g id="card-fn-call" transform="translate(264, 110)">
     <rect width="206" height="236" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)" />
@@ -206,13 +170,6 @@
     <rect width="206" height="236" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
   </g>
 
-  <!-- Flow Connector 2 -> 3 -->
-  <path d="M 470 228 H 492" fill="none" stroke="var(--diagram-border)" stroke-width="2" />
-  <path d="M 470 228 H 492" fill="none" stroke="var(--diagram-purple)" stroke-width="2" class="flow-stream" marker-end="url(#arr-purple)" />
-  <circle r="3.5" fill="var(--diagram-purple)">
-    <animateMotion path="M 470 228 H 492" dur="1.6s" begin="0.4s" repeatCount="indefinite" />
-  </circle>
-
   <!-- 3. MCP Card -->
   <g id="card-mcp" transform="translate(492, 110)">
     <rect width="206" height="236" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)" />
@@ -236,13 +193,6 @@
 
     <rect width="206" height="236" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
   </g>
-
-  <!-- Flow Connector 3 -> 4 -->
-  <path d="M 698 228 H 720" fill="none" stroke="var(--diagram-border)" stroke-width="2" />
-  <path d="M 698 228 H 720" fill="none" stroke="var(--diagram-warning)" stroke-width="2" class="flow-stream" marker-end="url(#arr-warning)" />
-  <circle r="3.5" fill="var(--diagram-warning)">
-    <animateMotion path="M 698 228 H 720" dur="1.6s" begin="0.8s" repeatCount="indefinite" />
-  </circle>
 
   <!-- 4. Agent2Agent Card -->
   <g id="card-a2a" transform="translate(720, 110)">
