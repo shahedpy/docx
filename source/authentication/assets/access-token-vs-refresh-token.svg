@@ -248,8 +248,8 @@
 
     <!-- Bottom summary chip -->
     <rect x="20" y="255" width="505" height="34" rx="6" fill="var(--diagram-surface-card)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
-    <text x="35" y="276" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600" fill="var(--c-access)">RULE:</text>
-    <text x="82" y="276" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">Never persist access tokens to localStorage; keep in active client memory.</text>
+    <text x="32" y="276" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600" fill="var(--c-access)">RULE:</text>
+    <text x="74" y="276" font-family="Inter,system-ui,sans-serif" font-size="10.5" font-weight="400" fill="var(--diagram-text-muted)">Never persist access tokens to localStorage; keep in active client memory.</text>
 
     <rect x="0" y="0" width="545" height="305" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
   </g>
@@ -300,8 +300,8 @@
 
     <!-- Bottom summary chip -->
     <rect x="20" y="255" width="505" height="34" rx="6" fill="var(--diagram-surface-card)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
-    <text x="35" y="276" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600" fill="var(--c-refresh)">RULE:</text>
-    <text x="82" y="276" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">Always enforce Refresh Token Rotation (RTR); revoke token family on reuse.</text>
+    <text x="32" y="276" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600" fill="var(--c-refresh)">RULE:</text>
+    <text x="74" y="276" font-family="Inter,system-ui,sans-serif" font-size="10.5" font-weight="400" fill="var(--diagram-text-muted)">Always enforce Refresh Token Rotation (RTR); revoke token family on reuse.</text>
 
     <rect x="0" y="0" width="545" height="305" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
   </g>
@@ -359,31 +359,43 @@
     <!-- ============================================== -->
     <!-- CONNECTORS & FLOW ARROWS                       -->
     <!-- ============================================== -->
-    <!-- FLOW 1 & 2: Client <-> Auth Server (Diagonal / Stepped) -->
+    <!-- FLOW 1 & 2: Client <-> Auth Server (Silent Renewal & Token Rotation) -->
     <!-- Arrow 1: Client -> Auth Server (Refresh Token) -->
-    <path d="M 220 90 L 840 76" fill="none" stroke="var(--c-refresh)" stroke-width="2" marker-end="url(#arrow-refresh)"/>
-    <circle class="flow-packet" r="4" fill="var(--c-refresh)" opacity="0.9" aria-hidden="true" focusable="false">
-    <set attributeName="opacity" to="1" begin="0.00s" /><animateMotion dur="2.8s" begin="0.00s" calcMode="linear" repeatCount="indefinite" path="M 220 90 L 840 76" /></circle>
-    <rect x="360" y="65" width="280" height="20" rx="4" fill="var(--diagram-bg)" stroke="var(--c-refresh-border)" stroke-width="1"/>
-    <text x="500" y="79" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" fill="var(--c-refresh)" text-anchor="middle">1. Send Refresh Token (Silent renewal on 401 / expiry)</text>
+    <path d="M 220 78 L 840 78" fill="none" stroke="var(--c-refresh)" stroke-width="2" marker-end="url(#arrow-refresh)"/>
+    <circle class="flow-packet" r="4" fill="var(--c-refresh)" opacity="0" aria-hidden="true" focusable="false">
+      <animateMotion dur="2.8s" begin="0.00s" calcMode="linear" repeatCount="indefinite" path="M 220 78 L 840 78" />
+      <set attributeName="opacity" to="1" begin="0.00s" />
+    </circle>
+    <rect x="335" y="66" width="390" height="24" rx="6" fill="var(--diagram-bg)" stroke="var(--c-refresh-border)" stroke-width="1.2"/>
+    <text x="530" y="82" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" fill="var(--c-refresh)" text-anchor="middle">1. Send Refresh Token (Silent renewal on 401 / expiry)</text>
 
     <!-- Arrow 2: Auth Server -> Client (Access Token) -->
-    <path d="M 840 108 L 220 122" fill="none" stroke="var(--c-access)" stroke-width="2" marker-end="url(#arrow-access)"/>
-    <rect x="360" y="112" width="280" height="20" rx="4" fill="var(--diagram-bg)" stroke="var(--c-access-border)" stroke-width="1"/>
-    <text x="500" y="126" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" fill="var(--c-access)" text-anchor="middle">2. Return Fresh Access Token (+ Rotated Refresh Token)</text>
+    <path d="M 840 114 L 220 114" fill="none" stroke="var(--c-access)" stroke-width="2" marker-end="url(#arrow-access)"/>
+    <circle class="flow-packet" r="4" fill="var(--c-access)" opacity="0" aria-hidden="true" focusable="false">
+      <animateMotion dur="2.8s" begin="0.70s" calcMode="linear" repeatCount="indefinite" path="M 840 114 L 220 114" />
+      <set attributeName="opacity" to="1" begin="0.70s" />
+    </circle>
+    <rect x="335" y="102" width="390" height="24" rx="6" fill="var(--diagram-bg)" stroke="var(--c-access-border)" stroke-width="1.2"/>
+    <text x="530" y="118" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" fill="var(--c-access)" text-anchor="middle">2. Return Fresh Access Token (+ Rotated Refresh Token)</text>
 
-    <!-- FLOW 3 & 4: Client <-> Resource Server -->
+    <!-- FLOW 3 & 4: Client <-> Resource Server (Protected API Access) -->
     <!-- Arrow 3: Client -> Resource Server (Access Token) -->
     <path d="M 220 180 L 840 180" fill="none" stroke="var(--c-access)" stroke-width="2" marker-end="url(#arrow-access)"/>
-    <circle class="flow-packet" r="4" fill="var(--c-access)" opacity="0.9" aria-hidden="true" focusable="false">
-    <set attributeName="opacity" to="1" begin="0.55s" /><animateMotion dur="2.8s" begin="0.55s" calcMode="linear" repeatCount="indefinite" path="M 220 180 L 840 180" /></circle>
-    <rect x="360" y="168" width="280" height="20" rx="4" fill="var(--diagram-bg)" stroke="var(--c-access-border)" stroke-width="1"/>
-    <text x="500" y="182" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" fill="var(--c-access)" text-anchor="middle">3. Send Access Token (Authorization: Bearer &lt;jwt&gt;)</text>
+    <circle class="flow-packet" r="4" fill="var(--c-access)" opacity="0" aria-hidden="true" focusable="false">
+      <animateMotion dur="2.8s" begin="1.40s" calcMode="linear" repeatCount="indefinite" path="M 220 180 L 840 180" />
+      <set attributeName="opacity" to="1" begin="1.40s" />
+    </circle>
+    <rect x="335" y="168" width="390" height="24" rx="6" fill="var(--diagram-bg)" stroke="var(--c-access-border)" stroke-width="1.2"/>
+    <text x="530" y="184" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" fill="var(--c-access)" text-anchor="middle">3. Send Access Token (Authorization: Bearer &lt;jwt&gt;)</text>
 
     <!-- Arrow 4: Resource Server -> Client (Access Granted) -->
-    <path d="M 840 215 L 220 215" fill="none" stroke="var(--c-resource)" stroke-width="2" marker-end="url(#arrow-grant)"/>
-    <rect x="360" y="206" width="280" height="20" rx="4" fill="var(--diagram-bg)" stroke="var(--c-resource-border)" stroke-width="1"/>
-    <text x="500" y="220" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" fill="var(--c-resource)" text-anchor="middle">4. Access Granted (200 OK + Requested Resource Data)</text>
+    <path d="M 840 216 L 220 216" fill="none" stroke="var(--c-resource)" stroke-width="2" marker-end="url(#arrow-grant)"/>
+    <circle class="flow-packet" r="4" fill="var(--c-resource)" opacity="0" aria-hidden="true" focusable="false">
+      <animateMotion dur="2.8s" begin="2.10s" calcMode="linear" repeatCount="indefinite" path="M 840 216 L 220 216" />
+      <set attributeName="opacity" to="1" begin="2.10s" />
+    </circle>
+    <rect x="335" y="204" width="390" height="24" rx="6" fill="var(--diagram-bg)" stroke="var(--c-resource-border)" stroke-width="1.2"/>
+    <text x="530" y="220" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" fill="var(--c-resource)" text-anchor="middle">4. Access Granted (200 OK + Requested Resource Data)</text>
 
     <!-- Keep Card Border in Front -->
     <rect x="0" y="0" width="1120" height="270" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>

@@ -45,6 +45,8 @@
         --c-cyan-border: #A5F3FC;
         --c-cyan-text: #155E75;
 
+        --badge-num-text: #FFFFFF;
+
         --chart-grid: #E2E8F0;
         --chart-axis: #64748B;
       }
@@ -91,6 +93,8 @@
           --c-cyan-soft: #164E63;
           --c-cyan-border: #0891B2;
           --c-cyan-text: #A5F3FC;
+
+          --badge-num-text: #0F172A;
 
           --chart-grid: #243247;
           --chart-axis: #94A3B8;
@@ -140,6 +144,8 @@
         --c-cyan-border: #0891B2;
         --c-cyan-text: #A5F3FC;
 
+        --badge-num-text: #0F172A;
+
         --chart-grid: #243247;
         --chart-axis: #94A3B8;
       }
@@ -186,6 +192,8 @@
         --c-cyan-soft: #ECFEFF;
         --c-cyan-border: #A5F3FC;
         --c-cyan-text: #155E75;
+
+        --badge-num-text: #FFFFFF;
 
         --chart-grid: #E2E8F0;
         --chart-axis: #64748B;
@@ -269,7 +277,7 @@
     <rect x="0" y="0" width="388" height="514" rx="10" fill="var(--diagram-surface)" />
     <path d="M 0 10 A 10 10 0 0 1 10 0 H 378 A 10 10 0 0 1 388 10 V 44 H 0 Z" fill="var(--c-purple-soft)" />
     <circle cx="22" cy="22" r="11" fill="var(--c-purple)" />
-    <text x="22" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+    <text x="22" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="var(--badge-num-text, #FFFFFF)" text-anchor="middle">1</text>
     <text x="42" y="21" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="var(--c-purple-text)">Mathematical Model &amp; Attention</text>
     <text x="42" y="35" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="var(--c-purple-text)" opacity="0.85">Scaled dot-product &amp; multi-head</text>
 
@@ -292,7 +300,7 @@
       <!-- Eq 1: Scaled Dot-Product Attention (Full width container) -->
       <text x="12" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-title)">1. Scaled Dot-Product Attention</text>
       <rect x="12" y="38" width="336" height="26" rx="4" fill="var(--c-purple-soft)" stroke="var(--c-purple-border)" stroke-width="1" />
-      <text x="180" y="55" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="var(--c-purple-text)" text-anchor="middle">Attn(Q,K,V) = softmax(QKᵀ / √dₖ) V</text>
+      <text x="180" y="55" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="var(--c-purple-text)" text-anchor="middle">Attn(Q,K,V) = softmax(QKᵀ / √d_k) V</text>
 
       <!-- Eq 2: Multi-Head Attention (Full width container) -->
       <text x="12" y="76" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-title)">2. Multi-Head Attention (MHA)</text>
@@ -301,8 +309,8 @@
 
       <!-- Legend: Wrapped to fit inside width 360 -->
       <text x="12" y="122" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">
-        <tspan x="12" dy="0">headᵢ = Attention(Q Wᵢᵠ, K Wᵢᴷ, V Wᵢⱽ)</tspan>
-        <tspan x="12" dy="13">dₖ = key projection dimension; Wᴼ = output projection</tspan>
+        <tspan x="12" dy="0">head_i = Attention(Q W_i^Q, K W_i^K, V W_i^V)</tspan>
+        <tspan x="12" dy="13">d_k = key projection dimension; Wᴼ = output projection</tspan>
         <tspan x="12" dy="13">Self-Attention: Q, K, V originate from same input</tspan>
       </text>
     </g>
@@ -329,58 +337,81 @@
     <rect x="0" y="0" width="532" height="216" rx="10" fill="var(--diagram-surface)" />
     <path d="M 0 10 A 10 10 0 0 1 10 0 H 522 A 10 10 0 0 1 532 10 V 44 H 0 Z" fill="var(--c-purple-soft)" />
     <circle cx="22" cy="22" r="11" fill="var(--c-purple)" />
-    <text x="22" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+    <text x="22" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="var(--badge-num-text, #FFFFFF)" text-anchor="middle">2</text>
     <text x="42" y="21" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="var(--c-purple-text)">How It Works: Encoder-Decoder Pipeline</text>
     <text x="42" y="35" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="var(--c-purple-text)" opacity="0.85">Encoder-Decoder stacks: Self-Attention &amp; Cross-Attention</text>
 
     <!-- Architecture Visual: 2 Column Stacks (Encoder & Decoder) -->
-    <!-- ENCODER STACK (Left Column, x=24..240) -->
-    <g transform="translate(24, 52)">
-      <rect x="0" y="0" width="216" height="152" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--c-blue-border)" stroke-width="1.2" />
-      <text x="12" y="15" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c-blue-text)">ENCODER STACK (× N)</text>
+    <!-- ENCODER STACK (Left Column, x=18..214) -->
+    <g transform="translate(18, 52)">
+      <rect x="0" y="0" width="196" height="152" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--c-blue-border)" stroke-width="1.2" />
+      <text x="12" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c-blue-text)">ENCODER STACK (× N)</text>
 
       <!-- Input Embedding + Positional Encoding -->
-      <rect x="12" y="118" width="192" height="24" rx="4" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1" />
-      <text x="108" y="134" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="var(--c-blue-text)" text-anchor="middle">Input Embedding + Positional Enc</text>
+      <rect x="12" y="112" width="172" height="26" rx="4" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1" />
+      <text x="98" y="128" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="var(--c-blue-text)" text-anchor="middle">Input Embed + Positional Enc</text>
 
       <!-- Multi-Head Self-Attention -->
-      <rect x="12" y="74" width="192" height="24" rx="4" fill="var(--c-purple-soft)" stroke="var(--c-purple-border)" stroke-width="1" />
-      <text x="108" y="90" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c-purple-text)" text-anchor="middle">Multi-Head Self-Attention + Norm</text>
+      <rect x="12" y="70" width="172" height="26" rx="4" fill="var(--c-purple-soft)" stroke="var(--c-purple-border)" stroke-width="1" />
+      <text x="98" y="86" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c-purple-text)" text-anchor="middle">Multi-Head Self-Attn + Norm</text>
 
       <!-- Feed Forward -->
-      <rect x="12" y="30" width="192" height="24" rx="4" fill="var(--c-amber-soft)" stroke="var(--c-amber-border)" stroke-width="1" />
-      <text x="108" y="46" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c-amber-text)" text-anchor="middle">Feed-Forward Network (FFN) + Norm</text>
+      <rect x="12" y="28" width="172" height="26" rx="4" fill="var(--c-amber-soft)" stroke="var(--c-amber-border)" stroke-width="1" />
+      <text x="98" y="44" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c-amber-text)" text-anchor="middle">Feed-Forward (FFN) + Norm</text>
 
       <!-- Flow line within encoder -->
-      <line x1="108" y1="118" x2="108" y2="98" stroke="var(--chart-axis)" stroke-width="1.4" marker-end="url(#arrow)" />
-      <line x1="108" y1="74" x2="108" y2="54" stroke="var(--chart-axis)" stroke-width="1.4" marker-end="url(#arrow)" />
+      <line x1="98" y1="112" x2="98" y2="98" stroke="var(--c-blue)" stroke-width="1.4" marker-end="url(#arrow-blue)" />
+      <line x1="98" y1="70" x2="98" y2="56" stroke="var(--c-blue)" stroke-width="1.4" marker-end="url(#arrow-blue)" />
     </g>
 
-    <!-- Cross-Attention Connector Line from Encoder to Decoder -->
-    <path d="M 240 94 L 288 94" fill="none" stroke="var(--c-purple)" stroke-width="2" class="animated-pipe" marker-end="url(#arrow)" />
-    <rect x="246" y="82" width="36" height="16" rx="3" fill="var(--diagram-surface)" stroke="var(--c-purple-border)" stroke-width="0.8" />
-    <text x="264" y="94" font-family="ui-monospace, monospace" font-size="8" font-weight="700" fill="var(--c-purple)" text-anchor="middle">K, V</text>
+    <!-- Cross-Attention Flow Connector from Encoder to Decoder (Channel: x=214..318) -->
+    <!-- Flow Path: Starts at Encoder FFN (y=93), steps down to Decoder Cross-Attn (y=135) -->
+    <path id="cross-attn-path" d="M 214 93 H 258 C 264 93 266 95 266 101 V 127 C 266 133 268 135 274 135 H 317" fill="none" stroke="var(--c-purple)" stroke-width="2" class="animated-pipe" marker-end="url(#arrow)" />
 
-    <!-- DECODER STACK (Right Column, x=292..508) -->
-    <g transform="translate(292, 52)">
-      <rect x="0" y="0" width="216" height="152" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--c-rose-border)" stroke-width="1.2" />
-      <text x="12" y="15" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c-rose-text)">DECODER STACK (× N)</text>
+    <!-- Animated Packet Dots along the connector -->
+    <circle r="3.5" fill="var(--c-purple)" class="flow-packet" opacity="0">
+      <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.1s">
+        <mpath href="#cross-attn-path"/>
+      </animateMotion>
+      <set attributeName="opacity" to="1" begin="0.1s"/>
+    </circle>
+    <circle r="3.5" fill="var(--c-purple)" class="flow-packet" opacity="0">
+      <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.3s">
+        <mpath href="#cross-attn-path"/>
+      </animateMotion>
+      <set attributeName="opacity" to="1" begin="1.3s"/>
+    </circle>
 
-      <!-- Output Embedding + Positional Encoding -->
-      <rect x="12" y="118" width="192" height="24" rx="4" fill="var(--c-rose-soft)" stroke="var(--c-rose-border)" stroke-width="1" />
-      <text x="108" y="134" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="var(--c-rose-text)" text-anchor="middle">Output Embedding + Positional Enc</text>
+    <!-- Elevated K, V Badge above Flow Stream -->
+    <rect x="244" y="60" width="44" height="18" rx="4" fill="var(--c-purple-soft)" stroke="var(--c-purple-border)" stroke-width="1" />
+    <text x="266" y="73" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--c-purple-text)" text-anchor="middle">K, V</text>
+    <line x1="266" y1="78" x2="266" y2="86" stroke="var(--c-purple-border)" stroke-width="1" stroke-dasharray="2 2" />
 
-      <!-- Masked Self-Attention -->
-      <rect x="12" y="74" width="192" height="24" rx="4" fill="var(--c-purple-soft)" stroke="var(--c-purple-border)" stroke-width="1" />
-      <text x="108" y="90" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c-purple-text)" text-anchor="middle">Masked Self-Attention + Cross-Attn</text>
+    <!-- Explanatory Subtitle below Flow Stream -->
+    <text x="266" y="156" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c-purple)" text-anchor="middle">Cross-Attention</text>
+    <text x="266" y="169" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Keys &amp; Values</text>
+    <text x="266" y="180" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">from Encoder</text>
+
+    <!-- DECODER STACK (Right Column, x=318..514) -->
+    <g transform="translate(318, 52)">
+      <rect x="0" y="0" width="196" height="152" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--c-rose-border)" stroke-width="1.2" />
+      <text x="12" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c-rose-text)">DECODER STACK (× N)</text>
+
+      <!-- Output Embedding + Masked Self-Attention -->
+      <rect x="12" y="112" width="172" height="26" rx="4" fill="var(--c-rose-soft)" stroke="var(--c-rose-border)" stroke-width="1" />
+      <text x="98" y="128" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="var(--c-rose-text)" text-anchor="middle">Masked Self-Attn + Target Emb</text>
+
+      <!-- Multi-Head Cross-Attention -->
+      <rect x="12" y="70" width="172" height="26" rx="4" fill="var(--c-purple-soft)" stroke="var(--c-purple-border)" stroke-width="1" />
+      <text x="98" y="86" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c-purple-text)" text-anchor="middle">Multi-Head Cross-Attention</text>
 
       <!-- Linear & Softmax Output -->
-      <rect x="12" y="30" width="192" height="24" rx="4" fill="var(--c-emerald-soft)" stroke="var(--c-emerald-border)" stroke-width="1" />
-      <text x="108" y="46" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c-emerald-text)" text-anchor="middle">Feed-Forward → Linear → Softmax</text>
+      <rect x="12" y="28" width="172" height="26" rx="4" fill="var(--c-emerald-soft)" stroke="var(--c-emerald-border)" stroke-width="1" />
+      <text x="98" y="44" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c-emerald-text)" text-anchor="middle">Feed-Forward → Softmax</text>
 
       <!-- Flow line within decoder -->
-      <line x1="108" y1="118" x2="108" y2="98" stroke="var(--chart-axis)" stroke-width="1.4" marker-end="url(#arrow)" />
-      <line x1="108" y1="74" x2="108" y2="54" stroke="var(--chart-axis)" stroke-width="1.4" marker-end="url(#arrow)" />
+      <line x1="98" y1="112" x2="98" y2="98" stroke="var(--c-rose)" stroke-width="1.4" marker-end="url(#arrow-rose)" />
+      <line x1="98" y1="70" x2="98" y2="56" stroke="var(--c-rose)" stroke-width="1.4" marker-end="url(#arrow-rose)" />
     </g>
     <rect x="0" y="0" width="532" height="216" rx="10" fill="none" stroke="var(--c-purple-border)" stroke-width="1.5" />
   </g>
@@ -390,7 +421,7 @@
     <rect x="0" y="0" width="532" height="286" rx="10" fill="var(--diagram-surface)" />
     <path d="M 0 10 A 10 10 0 0 1 10 0 H 522 A 10 10 0 0 1 532 10 V 44 H 0 Z" fill="var(--c-purple-soft)" />
     <circle cx="22" cy="22" r="11" fill="var(--c-purple)" />
-    <text x="22" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+    <text x="22" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="var(--badge-num-text, #FFFFFF)" text-anchor="middle">3</text>
     <text x="42" y="21" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="var(--c-purple-text)">Sequence-to-Sequence Translation Example</text>
     <text x="42" y="35" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="var(--c-purple-text)" opacity="0.85">Sequence-to-sequence translation and self-attention heatmap</text>
 
