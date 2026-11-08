@@ -92,7 +92,9 @@ evaluation, and agent concepts. The prompting guide turns task requirements into
 reusable instructions; the practical workflows guide connects those
 instructions to reviewed artifacts and products. The production RAG guide
 develops the ingestion-to-monitoring workflow, and the vector database guide
-expands semantic search. The agent protocols guide details four communication
+expands semantic search. The Agentic RAG guide compares traditional pipeline
+retrieval with autonomous multi-agent federation across MCP servers, web search,
+and cloud engines. The agent protocols guide details four communication
 boundaries (AG-UI, Function Calling, MCP, and Agent2Agent). Ollama provides a
 local model workflow. The resources directory keeps external references
 separate from reusable engineering guidance.
@@ -106,6 +108,7 @@ separate from reusable engineering guidance.
     practical_ai_workflows
     vector_database
     production_rag
+    agentic_rag
     agent_protocols
     ollama
     resources

@@ -87,7 +87,8 @@ Recommended learning path
     backend roadmap, then extend applications with local models, embeddings,
     and vector databases in :doc:`Artificial Intelligence <ai/index>`. For
     production ingestion, retrieval, evaluation, and monitoring, see
-    :doc:`Production RAG <ai/production_rag>`. For tool selection, ART and
+    :doc:`Production RAG <ai/production_rag>` and
+    :doc:`Agentic RAG <ai/agentic_rag>`. For tool selection, ART and
     CO-STAR prompting, repeatable workflows, creative production, and product
     validation, follow :doc:`Practical Prompt Engineering <ai/prompt_engineering>`
     and :doc:`Practical AI Workflows <ai/practical_ai_workflows>`.

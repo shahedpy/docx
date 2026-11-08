@@ -308,9 +308,23 @@ evaluating them against these requirements and your own data. A familiar stack
 is useful only if it provides the retrieval, security, lifecycle, and
 operational behavior the application needs.
 
+Beyond Pipeline RAG: Agentic RAG
+--------------------------------
+
+While this guide focuses on deterministic sequential RAG pipelines, production
+systems frequently encounter complex queries that require multi-hop reasoning,
+dynamic query reformulation, and cross-system federation across local databases,
+live web search APIs, and cloud infrastructure telemetry.
+
+For these multi-faceted challenges, see :doc:`agentic_rag`, which details how
+an **Aggregator Agent** leverages working memory and ReAct/Chain-of-Thought
+planning to orchestrate specialized subagents across MCP servers, web search,
+and cloud environments.
+
 Related Topics
 --------------
 
+* :doc:`agentic_rag` covers autonomous multi-agent retrieval, memory, and federation.
 * :ref:`ai-rag` introduces the retrieval-augmented generation pattern.
 * :doc:`vector_database` covers embeddings, vector search, filters, and hybrid
   retrieval.

@@ -673,6 +673,8 @@ Troubleshooting and Best Practices
 Related Topics
 --------------
 
+- :doc:`agentic_rag`: Multi-agent retrieval orchestration, MCP integration, and
+  heterogeneous source federation.
 - :doc:`ai_engineering_concepts`: Core language model mechanics, context
   windows, tokens, and RAG architectures.
 - :doc:`vector_database`: Vector embeddings and semantic document search.

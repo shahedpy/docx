@@ -318,7 +318,9 @@ Common data sources include PDFs, documents, FAQs, SQL or NoSQL databases,
 websites, knowledge bases, APIs, internal tools, chat history, and user data.
 For production decisions across ingestion, retrieval, evaluation, and
 monitoring, see :doc:`Production Retrieval-Augmented Generation
-<production_rag>`.
+<production_rag>`. For multi-agent orchestration, dynamic query decomposition,
+and federation across local MCP tools, web search, and cloud engines, see
+:doc:`Agentic RAG <agentic_rag>`.
 
 .. _ai-fine-tuning-prompt-engineering:
 
@@ -1941,6 +1943,7 @@ Related Topics
 
 * See :doc:`agent_protocols` for AG-UI, Function Calling, MCP, and Agent2Agent
   interfaces.
+* See :doc:`agentic_rag` for multi-agent retrieval orchestration and federation.
 * See :ref:`ai-rag` for retrieving external knowledge to ground a model's
   response.
 * See :ref:`ai-hallucinations` for common causes of unsupported model output.
