@@ -502,14 +502,6 @@ following defensive engineering practices:
 Access Token vs. Refresh Token
 ------------------------------
 
-.. figure:: assets/access-token-vs-refresh-token.svg
-   :alt: Architectural comparison and 3-party token lifecycle flow showing Client, Authorization Server, and Resource Server interactions for short-lived access tokens and long-lived refresh tokens with rotation.
-   :align: center
-   :width: 100%
-   :class: topic-infographic
-
-   Access tokens authorize immediate API requests statelessly; refresh tokens securely obtain new access tokens from the authorization server using Refresh Token Rotation (RTR).
-
 In modern distributed systems, single-token architectures create an inherent
 security dilemma:
 
@@ -569,9 +561,20 @@ Core Architectural Differences
    * - **Compromise Risk**
      - Minimal exposure: Attacker window closes automatically within minutes.
      - Severe exposure: Attacker can generate access tokens indefinitely unless rotated/revoked.
+   * - **Enforcement Rule**
+     - **Never persist to storage**: Keep strictly in active client memory (closures/state); never store in ``localStorage``.
+     - **Enforce Token Rotation (RTR)**: Revoke the entire token family immediately upon detecting any token reuse attempt.
 
 3-Party Token Lifecycle & Exchange Flow
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. figure:: assets/access-token-vs-refresh-token.svg
+   :alt: 3-party token lifecycle flow showing Client, Authorization Server, and Resource Server interactions for short-lived access tokens and long-lived refresh tokens with rotation.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   3-party token lifecycle exchange: access tokens authorize immediate API requests statelessly, while refresh tokens securely obtain new access tokens from the authorization server using Refresh Token Rotation (RTR).
 
 The dual-token interaction spans three distinct architectural entities:
 
