@@ -68,6 +68,9 @@ Recommended learning path
     <backend/django/application_directory>` to choose a layout and move apps safely.
     Continue with Django → Model Design → :doc:`Designing a Reusable Django
     Base Model <backend/django/model_base>` for shared fields and safe writes.
+    For detail views and focused updates, see :doc:`Inline Editing on Detail Pages
+    <backend/django/inline_editing>` for field-level interaction, partial PATCH APIs,
+    and scoped persistence.
     For API schema generation and interactive documentation, see :doc:`OpenAPI 3
     with drf-spectacular <backend/django/rest_framework/drf_spectacular>`.
     Before deployment, plan architecture with the :doc:`Backend Shipping Checklist

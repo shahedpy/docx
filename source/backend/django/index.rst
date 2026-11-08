@@ -51,6 +51,7 @@ settings, and infrastructure, see :ref:`VAPT for Django applications
    :caption: Admin, Templates, and Output
 
    admin
+   inline_editing
    grouper
    pagination
    multi_language/index

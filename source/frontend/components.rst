@@ -60,3 +60,9 @@ Feedback Components
 - Alert/Notification
 - Toast Message
 - Skeleton Screen
+
+Related Patterns
+----------------
+
+- :doc:`../backend/django/inline_editing`: Field-level inline editing on detail pages with dynamic inputs, contextual error feedback, and partial REST APIs.
+- :doc:`ui_ux_principles`: Fundamental interaction laws, target sizing (Fitts's Law), and error visibility.

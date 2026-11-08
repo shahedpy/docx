@@ -30,6 +30,8 @@ Django's Model Design guides cover :doc:`reusable base models
 For application layout choices, follow Django → Project Structure and Best
 Practices → :doc:`Organizing Django Applications Using an apps/ Directory
 <backend/django/application_directory>`.
+For field-level updates on detail views, see :doc:`Inline Editing on Detail Pages
+<backend/django/inline_editing>`.
 For additional SQL exercises, see :ref:`Real-World SQL Query Patterns
 <sql-real-world-query-patterns>`.
 Software Testing and Quality Assurance progresses from quality and test
