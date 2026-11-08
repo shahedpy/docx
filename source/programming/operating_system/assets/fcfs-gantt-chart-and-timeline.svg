@@ -1,0 +1,396 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="100%" height="100%" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">First Come First Serve (FCFS) Gantt Chart and Performance Metrics</title>
+  <desc id="desc">Gantt chart timeline and comprehensive performance calculation table for five processes scheduled under First Come First Serve (FCFS), illustrating completion time, turnaround time, waiting time, and system averages.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --shadow-color: rgba(15, 23, 42, 0.08);
+
+        /* Process Segment Colors - Light Theme */
+        --gantt-p1-bg: #FFE4E6;
+        --gantt-p1-border: #F43F5E;
+        --gantt-p1-text: #9F1239;
+        --gantt-p2-bg: #E0F2FE;
+        --gantt-p2-border: #0284C7;
+        --gantt-p2-text: #0369A1;
+        --gantt-p3-bg: #DCFCE7;
+        --gantt-p3-border: #10B981;
+        --gantt-p3-text: #15803D;
+        --gantt-p4-bg: #FEF3C7;
+        --gantt-p4-border: #F59E0B;
+        --gantt-p4-text: #B45309;
+        --gantt-p5-bg: #F3E8FF;
+        --gantt-p5-border: #A855F7;
+        --gantt-p5-text: #7E22CE;
+
+        /* Metrics and Highlights */
+        --metric-avg-bg: #EFF6FF;
+        --metric-avg-border: #3B82F6;
+        --metric-avg-text: #1D4ED8;
+        --metric-tat-val: #047857;
+        --metric-wt-val: #B45309;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --shadow-color: rgba(0, 0, 0, 0.35);
+
+          /* Process Segment Colors - Dark Theme */
+          --gantt-p1-bg: #4C0519;
+          --gantt-p1-border: #FB7185;
+          --gantt-p1-text: #FECDD3;
+          --gantt-p2-bg: #082F49;
+          --gantt-p2-border: #38BDF8;
+          --gantt-p2-text: #BAE6FD;
+          --gantt-p3-bg: #022C22;
+          --gantt-p3-border: #34D399;
+          --gantt-p3-text: #A7F3D0;
+          --gantt-p4-bg: #451A03;
+          --gantt-p4-border: #FBBF24;
+          --gantt-p4-text: #FDE68A;
+          --gantt-p5-bg: #3B0764;
+          --gantt-p5-border: #C084FC;
+          --gantt-p5-text: #E9D5FF;
+
+          /* Metrics and Highlights */
+          --metric-avg-bg: #172554;
+          --metric-avg-border: #60A5FA;
+          --metric-avg-text: #BFDBFE;
+          --metric-tat-val: #34D399;
+          --metric-wt-val: #FBBF24;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --shadow-color: rgba(0, 0, 0, 0.35);
+
+        --gantt-p1-bg: #4C0519;
+        --gantt-p1-border: #FB7185;
+        --gantt-p1-text: #FECDD3;
+        --gantt-p2-bg: #082F49;
+        --gantt-p2-border: #38BDF8;
+        --gantt-p2-text: #BAE6FD;
+        --gantt-p3-bg: #022C22;
+        --gantt-p3-border: #34D399;
+        --gantt-p3-text: #A7F3D0;
+        --gantt-p4-bg: #451A03;
+        --gantt-p4-border: #FBBF24;
+        --gantt-p4-text: #FDE68A;
+        --gantt-p5-bg: #3B0764;
+        --gantt-p5-border: #C084FC;
+        --gantt-p5-text: #E9D5FF;
+
+        --metric-avg-bg: #172554;
+        --metric-avg-border: #60A5FA;
+        --metric-avg-text: #BFDBFE;
+        --metric-tat-val: #34D399;
+        --metric-wt-val: #FBBF24;
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --shadow-color: rgba(15, 23, 42, 0.08);
+
+        --gantt-p1-bg: #FFE4E6;
+        --gantt-p1-border: #F43F5E;
+        --gantt-p1-text: #9F1239;
+        --gantt-p2-bg: #E0F2FE;
+        --gantt-p2-border: #0284C7;
+        --gantt-p2-text: #0369A1;
+        --gantt-p3-bg: #DCFCE7;
+        --gantt-p3-border: #10B981;
+        --gantt-p3-text: #15803D;
+        --gantt-p4-bg: #FEF3C7;
+        --gantt-p4-border: #F59E0B;
+        --gantt-p4-text: #B45309;
+        --gantt-p5-bg: #F3E8FF;
+        --gantt-p5-border: #A855F7;
+        --gantt-p5-text: #7E22CE;
+
+        --metric-avg-bg: #EFF6FF;
+        --metric-avg-border: #3B82F6;
+        --metric-avg-text: #1D4ED8;
+        --metric-tat-val: #047857;
+        --metric-wt-val: #B45309;
+      }
+
+      .text-title { font-family: Inter, system-ui, -apple-system, sans-serif; font-weight: 700; fill: var(--diagram-title); }
+      .text-header { font-family: Inter, system-ui, -apple-system, sans-serif; font-weight: 600; fill: var(--diagram-title); }
+      .text-body { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 11px; fill: var(--diagram-text); line-height: 1.4; }
+      .text-muted { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 11px; fill: var(--diagram-text-muted); }
+      .text-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; font-size: 10.5px; fill: var(--diagram-text); }
+      .badge-text { font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+
+      /* Animation for Active Timeline Runner */
+      @keyframes timelinePulse {
+        0%, 100% { opacity: 0.6; }
+        50% { opacity: 1; }
+      }
+      .anim-pulse {
+        animation: timelinePulse 2s ease-in-out infinite;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .anim-pulse { animation: none !important; }
+      }
+    </style>
+
+    <filter id="box-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--shadow-color)"/>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="960" height="440" rx="14" fill="var(--diagram-bg)"/>
+
+  <!-- Top Title Banner -->
+  <g transform="translate(30, 20)">
+    <text class="text-title" x="0" y="20" font-size="18">FCFS Execution Timeline and Performance Calculations</text>
+    <text class="text-muted" x="0" y="38" font-size="12">Gantt chart scheduling trace and exact mathematical derivations for Completion, Turnaround, and Waiting times.</text>
+    <rect x="760" y="4" width="140" height="22" rx="11" fill="var(--metric-avg-bg)" stroke="var(--metric-avg-border)" stroke-width="1"/>
+    <text class="badge-text" x="830" y="18.5" text-anchor="middle" fill="var(--metric-avg-text)">GANTT TRACE</text>
+  </g>
+
+  <!-- ==================== GANTT CHART CONTAINER ==================== -->
+  <g transform="translate(30, 75)">
+    <rect width="900" height="96" rx="10" fill="var(--diagram-surface)" filter="url(#box-shadow)"/>
+
+    <!-- Section Sub-Header -->
+    <text class="badge-text" x="18" y="20" fill="var(--diagram-text-muted)">GANTT CHART: PROCESS TIMELINE (TOTAL DURATION = 28 TIME UNITS)</text>
+
+    <!-- Gantt Chart Blocks Group (Width = 840, Scale = 30px per unit) -->
+    <g transform="translate(30, 30)">
+      <!-- P1: 0 -> 8 (Width = 240) -->
+      <g transform="translate(0, 0)">
+        <rect width="240" height="42" rx="4" fill="var(--gantt-p1-bg)" stroke="var(--gantt-p1-border)" stroke-width="1.4"/>
+        <text class="text-header" x="120" y="22" text-anchor="middle" font-size="13" fill="var(--gantt-p1-text)">P₁</text>
+        <text class="text-mono" x="120" y="35" text-anchor="middle" font-size="9" fill="var(--gantt-p1-text)">BT = 8</text>
+      </g>
+
+      <!-- P2: 8 -> 12 (Width = 120) -->
+      <g transform="translate(240, 0)">
+        <rect width="120" height="42" rx="4" fill="var(--gantt-p2-bg)" stroke="var(--gantt-p2-border)" stroke-width="1.4"/>
+        <text class="text-header" x="60" y="22" text-anchor="middle" font-size="13" fill="var(--gantt-p2-text)">P₂</text>
+        <text class="text-mono" x="60" y="35" text-anchor="middle" font-size="9" fill="var(--gantt-p2-text)">BT = 4</text>
+      </g>
+
+      <!-- P3: 12 -> 21 (Width = 270) -->
+      <g transform="translate(360, 0)">
+        <rect width="270" height="42" rx="4" fill="var(--gantt-p3-bg)" stroke="var(--gantt-p3-border)" stroke-width="1.4"/>
+        <text class="text-header" x="135" y="22" text-anchor="middle" font-size="13" fill="var(--gantt-p3-text)">P₃</text>
+        <text class="text-mono" x="135" y="35" text-anchor="middle" font-size="9" fill="var(--gantt-p3-text)">BT = 9</text>
+      </g>
+
+      <!-- P4: 21 -> 26 (Width = 150) -->
+      <g transform="translate(630, 0)">
+        <rect width="150" height="42" rx="4" fill="var(--gantt-p4-bg)" stroke="var(--gantt-p4-border)" stroke-width="1.4"/>
+        <text class="text-header" x="75" y="22" text-anchor="middle" font-size="13" fill="var(--gantt-p4-text)">P₄</text>
+        <text class="text-mono" x="75" y="35" text-anchor="middle" font-size="9" fill="var(--gantt-p4-text)">BT = 5</text>
+      </g>
+
+      <!-- P5: 26 -> 28 (Width = 60) -->
+      <g transform="translate(780, 0)">
+        <rect width="60" height="42" rx="4" fill="var(--gantt-p5-bg)" stroke="var(--gantt-p5-border)" stroke-width="1.4"/>
+        <text class="text-header" x="30" y="22" text-anchor="middle" font-size="13" fill="var(--gantt-p5-text)">P₅</text>
+        <text class="text-mono" x="30" y="35" text-anchor="middle" font-size="9" fill="var(--gantt-p5-text)">BT = 2</text>
+      </g>
+
+      <!-- Timeline Axis Markers (Time Points: 0, 8, 12, 21, 26, 28) -->
+      <line x1="0" y1="42" x2="0" y2="48" stroke="var(--diagram-title)" stroke-width="1.5"/>
+      <text class="text-mono" x="0" y="59" text-anchor="middle" font-weight="700">0</text>
+
+      <line x1="240" y1="42" x2="240" y2="48" stroke="var(--diagram-title)" stroke-width="1.5"/>
+      <text class="text-mono" x="240" y="59" text-anchor="middle" font-weight="700">8</text>
+
+      <line x1="360" y1="42" x2="360" y2="48" stroke="var(--diagram-title)" stroke-width="1.5"/>
+      <text class="text-mono" x="360" y="59" text-anchor="middle" font-weight="700">12</text>
+
+      <line x1="630" y1="42" x2="630" y2="48" stroke="var(--diagram-title)" stroke-width="1.5"/>
+      <text class="text-mono" x="630" y="59" text-anchor="middle" font-weight="700">21</text>
+
+      <line x1="780" y1="42" x2="780" y2="48" stroke="var(--diagram-title)" stroke-width="1.5"/>
+      <text class="text-mono" x="780" y="59" text-anchor="middle" font-weight="700">26</text>
+
+      <line x1="840" y1="42" x2="840" y2="48" stroke="var(--diagram-title)" stroke-width="1.5"/>
+      <text class="text-mono" x="840" y="59" text-anchor="middle" font-weight="700">28</text>
+    </g>
+
+    <!-- Outer Card Border -->
+    <rect width="900" height="96" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.2"/>
+  </g>
+
+  <!-- ==================== MIDDLE: CALCULATION MATRIX & FORMULAS ==================== -->
+
+  <!-- LEFT: CALCULATION TABLE CARD (Width = 530) -->
+  <g transform="translate(30, 185)">
+    <rect width="530" height="175" rx="10" fill="var(--diagram-surface)" filter="url(#box-shadow)"/>
+
+    <!-- Header bar -->
+    <path d="M 0 10 A 10 10 0 0 1 10 0 L 520 0 A 10 10 0 0 1 530 10 L 530 32 L 0 32 Z" fill="var(--diagram-surface-subtle)"/>
+    <line x1="0" y1="32" x2="530" y2="32" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text class="text-header" x="16" y="21" font-size="11.5">Process Execution Calculation Table</text>
+
+    <!-- Table Column Headers -->
+    <g transform="translate(16, 46)">
+      <text class="text-mono" x="10" y="0" font-weight="700" fill="var(--diagram-text-muted)">Process</text>
+      <text class="text-mono" x="76" y="0" font-weight="700" fill="var(--diagram-text-muted)">AT</text>
+      <text class="text-mono" x="120" y="0" font-weight="700" fill="var(--diagram-text-muted)">BT</text>
+      <text class="text-mono" x="168" y="0" font-weight="700" fill="var(--diagram-text-muted)">CT</text>
+      <text class="text-mono" x="220" y="0" font-weight="700" fill="var(--diagram-text-muted)">TAT = CT - AT</text>
+      <text class="text-mono" x="360" y="0" font-weight="700" fill="var(--diagram-text-muted)">WT = TAT - BT</text>
+    </g>
+    <line x1="16" y1="52" x2="514" y2="52" stroke="var(--diagram-border)" stroke-width="1"/>
+
+    <!-- Row 1: P1 -->
+    <g transform="translate(16, 70)">
+      <rect x="0" y="-12" width="498" height="20" rx="3" fill="var(--gantt-p1-bg)" opacity="0.45"/>
+      <text class="text-mono" x="18" y="2" font-weight="700" fill="var(--gantt-p1-text)">P₁</text>
+      <text class="text-mono" x="80" y="2">0</text>
+      <text class="text-mono" x="125" y="2">8</text>
+      <text class="text-mono" x="173" y="2" font-weight="700">8</text>
+      <text class="text-mono" x="220" y="2">8 - 0 = <tspan font-weight="700" fill="var(--metric-tat-val)">8</tspan></text>
+      <text class="text-mono" x="360" y="2">8 - 8 = <tspan font-weight="700" fill="var(--metric-wt-val)">0</tspan></text>
+    </g>
+
+    <!-- Row 2: P2 -->
+    <g transform="translate(16, 92)">
+      <text class="text-mono" x="18" y="2" font-weight="700" fill="var(--gantt-p2-text)">P₂</text>
+      <text class="text-mono" x="80" y="2">1</text>
+      <text class="text-mono" x="125" y="2">4</text>
+      <text class="text-mono" x="173" y="2" font-weight="700">12</text>
+      <text class="text-mono" x="220" y="2">12 - 1 = <tspan font-weight="700" fill="var(--metric-tat-val)">11</tspan></text>
+      <text class="text-mono" x="360" y="2">11 - 4 = <tspan font-weight="700" fill="var(--metric-wt-val)">7</tspan></text>
+    </g>
+
+    <!-- Row 3: P3 -->
+    <g transform="translate(16, 114)">
+      <rect x="0" y="-12" width="498" height="20" rx="3" fill="var(--gantt-p3-bg)" opacity="0.45"/>
+      <text class="text-mono" x="18" y="2" font-weight="700" fill="var(--gantt-p3-text)">P₃</text>
+      <text class="text-mono" x="80" y="2">2</text>
+      <text class="text-mono" x="125" y="2">9</text>
+      <text class="text-mono" x="173" y="2" font-weight="700">21</text>
+      <text class="text-mono" x="220" y="2">21 - 2 = <tspan font-weight="700" fill="var(--metric-tat-val)">19</tspan></text>
+      <text class="text-mono" x="360" y="2">19 - 9 = <tspan font-weight="700" fill="var(--metric-wt-val)">10</tspan></text>
+    </g>
+
+    <!-- Row 4: P4 -->
+    <g transform="translate(16, 136)">
+      <text class="text-mono" x="18" y="2" font-weight="700" fill="var(--gantt-p4-text)">P₄</text>
+      <text class="text-mono" x="80" y="2">3</text>
+      <text class="text-mono" x="125" y="2">5</text>
+      <text class="text-mono" x="173" y="2" font-weight="700">26</text>
+      <text class="text-mono" x="220" y="2">26 - 3 = <tspan font-weight="700" fill="var(--metric-tat-val)">23</tspan></text>
+      <text class="text-mono" x="360" y="2">23 - 5 = <tspan font-weight="700" fill="var(--metric-wt-val)">18</tspan></text>
+    </g>
+
+    <!-- Row 5: P5 -->
+    <g transform="translate(16, 158)">
+      <rect x="0" y="-12" width="498" height="20" rx="3" fill="var(--gantt-p5-bg)" opacity="0.45"/>
+      <text class="text-mono" x="18" y="2" font-weight="700" fill="var(--gantt-p5-text)">P₅</text>
+      <text class="text-mono" x="80" y="2">4</text>
+      <text class="text-mono" x="125" y="2">2</text>
+      <text class="text-mono" x="173" y="2" font-weight="700">28</text>
+      <text class="text-mono" x="220" y="2">28 - 4 = <tspan font-weight="700" fill="var(--metric-tat-val)">24</tspan></text>
+      <text class="text-mono" x="360" y="2">24 - 2 = <tspan font-weight="700" fill="var(--metric-wt-val)">22</tspan></text>
+    </g>
+
+    <!-- Outer card border -->
+    <rect width="530" height="175" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.2"/>
+  </g>
+
+  <!-- RIGHT: FORMULAS & AVERAGES CARD (Width = 350) -->
+  <g transform="translate(580, 185)">
+    <rect width="350" height="175" rx="10" fill="var(--diagram-surface)" filter="url(#box-shadow)"/>
+
+    <!-- Header bar -->
+    <path d="M 0 10 A 10 10 0 0 1 10 0 L 340 0 A 10 10 0 0 1 350 10 L 350 32 L 0 32 Z" fill="var(--diagram-surface-subtle)"/>
+    <line x1="0" y1="32" x2="350" y2="32" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text class="text-header" x="16" y="21" font-size="11.5">Core Formulas and System Averages</text>
+
+    <!-- Formulas section -->
+    <g transform="translate(16, 44)">
+      <text class="text-body" x="0" y="11" font-size="10.5">
+        <tspan font-weight="700" fill="var(--diagram-title)">Completion Time (CT):</tspan> Finish timestamp
+      </text>
+      <text class="text-body" x="0" y="27" font-size="10.5">
+        <tspan font-weight="700" fill="var(--diagram-title)">Turnaround (TAT):</tspan> <tspan font-family="ui-monospace, monospace" font-size="10">CT - AT</tspan>
+      </text>
+      <text class="text-body" x="0" y="43" font-size="10.5">
+        <tspan font-weight="700" fill="var(--diagram-title)">Waiting Time (WT):</tspan> <tspan font-family="ui-monospace, monospace" font-size="10">TAT - BT = CT - AT - BT</tspan>
+      </text>
+    </g>
+
+    <!-- Divider line -->
+    <line x1="16" y1="96" x2="334" y2="96" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+
+    <!-- Average Results Highlight Boxes -->
+    <g transform="translate(16, 106)">
+      <!-- Average TAT Box -->
+      <g transform="translate(0, 0)">
+        <rect width="152" height="56" rx="6" fill="var(--metric-avg-bg)" stroke="var(--metric-avg-border)" stroke-width="1.2"/>
+        <text class="badge-text" x="76" y="18" text-anchor="middle" fill="var(--metric-avg-text)">AVERAGE TAT</text>
+        <text class="text-header" x="76" y="38" text-anchor="middle" font-size="16" fill="var(--metric-avg-text)">17.00</text>
+        <text class="text-muted" x="76" y="50" text-anchor="middle" font-size="8.5">(8+11+19+23+24)/5</text>
+      </g>
+
+      <!-- Average WT Box -->
+      <g transform="translate(166, 0)">
+        <rect width="152" height="56" rx="6" fill="var(--metric-avg-bg)" stroke="var(--metric-avg-border)" stroke-width="1.2"/>
+        <text class="badge-text" x="76" y="18" text-anchor="middle" fill="var(--metric-avg-text)">AVERAGE WT</text>
+        <text class="text-header" x="76" y="38" text-anchor="middle" font-size="16" fill="var(--metric-avg-text)">11.40</text>
+        <text class="text-muted" x="76" y="50" text-anchor="middle" font-size="8.5">(0+7+10+18+22)/5</text>
+      </g>
+    </g>
+
+    <!-- Outer card border -->
+    <rect width="350" height="175" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.2"/>
+  </g>
+
+  <!-- ==================== BOTTOM TAKEAWAY BANNER ==================== -->
+  <g transform="translate(30, 372)">
+    <rect width="900" height="52" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.2" filter="url(#box-shadow)"/>
+    <path d="M 0 8 A 8 8 0 0 1 8 0 L 8 52 A 8 8 0 0 1 0 44 Z" fill="var(--metric-avg-border)"/>
+
+    <text class="text-body" x="22" y="21" font-size="11.5">
+      <tspan font-weight="700" fill="var(--diagram-title)">Waiting Time Inequity:</tspan>
+      <tspan fill="var(--diagram-text)"> P₅ requires only 2 burst units but is forced to wait 22 units because preceding processes arrived first.</tspan>
+    </text>
+    <text class="text-body" x="22" y="40" font-size="11.5">
+      <tspan font-weight="700" fill="var(--diagram-title)">Latency Penalty:</tspan>
+      <tspan fill="var(--diagram-text)"> Without preemption, FCFS incurs elevated average waiting time (11.40 time units) under mixed workloads.</tspan>
+    </text>
+  </g>
+</svg>

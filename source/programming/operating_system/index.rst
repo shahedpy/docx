@@ -19,6 +19,7 @@ processing units (CPUs), physical memory, persistent storage, and input/output
    :caption: Operating System Topics
 
    deadlock
+   fcfs_scheduling
 
 Without an operating system, every application program would require custom code
 to interact directly with specific processor architectures, disk controllers,
@@ -317,6 +318,10 @@ Processes circulate among specialized kernel queues:
 - **Device Queues**: Stores processes waiting for a specific I/O device (such as
   a disk controller or network interface).
 
+For an in-depth analysis of non-preemptive queue scheduling, Gantt chart
+construction, performance metrics, and the convoy effect, see
+:doc:`First Come First Serve (FCFS) Scheduling <fcfs_scheduling>`.
+
 Multitasking in Mobile Systems
 ------------------------------
 
@@ -503,6 +508,7 @@ and prevention strategies, see :doc:`Deadlock <deadlock>`.
 Related Topics
 --------------
 
+- :doc:`First Come First Serve (FCFS) Scheduling <fcfs_scheduling>`: Non-preemptive queue scheduling, turnaround/waiting formulas, and the convoy effect.
 - :doc:`Deadlock <deadlock>`: Detailed analysis of Coffman conditions and prevention mechanisms.
 - :doc:`../computer_architecture`: Central processing unit, memory hierarchy, and hardware buses.
 - :doc:`../fundamentals`: Programming language compilation, interpreters, and runtime execution.

@@ -319,6 +319,7 @@ Related Topics
 --------------
 
 - :doc:`index`: The primary Operating System guide covering processes, PCB, context switching, and IPC.
+- :doc:`First Come First Serve (FCFS) Scheduling <fcfs_scheduling>`: CPU scheduling mechanics, Gantt chart construction, and the convoy effect.
 - :doc:`../computer_architecture`: Hardware-level CPU execution, registers, and memory hierarchy.
 - :doc:`../../system_analysis_and_design/database`: Database concurrency, locking mechanisms, and deadlock detection.
 - :doc:`../../dsa/graph_algorithms`: Graph traversal algorithms, topological sorting, and cycle detection.
