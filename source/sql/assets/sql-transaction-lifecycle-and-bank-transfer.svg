@@ -1,0 +1,277 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="100%" height="100%" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Database Transaction Lifecycle and Atomic Bank Transfer</title>
+  <desc id="desc">Visual diagram illustrating a database transaction as an atomic unit of work through a bank transfer between Alice and Bob, alongside the complete transaction lifecycle state machine showing BEGIN, DML operations, SAVEPOINT, COMMIT, and ROLLBACK.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-primary: #2563EB;
+        --diagram-primary-bg: #EFF6FF;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ECFDF5;
+        --diagram-danger: #DC2626;
+        --diagram-danger-bg: #FEF2F2;
+        --diagram-warning: #D97706;
+        --diagram-warning-bg: #FFFBEB;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-bg: #F5F3FF;
+        --shadow-color: rgba(15, 23, 42, 0.08);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-primary: #3B82F6;
+          --diagram-primary-bg: #172554;
+          --diagram-success: #10B981;
+          --diagram-success-bg: #064E3B;
+          --diagram-danger: #EF4444;
+          --diagram-danger-bg: #450A0A;
+          --diagram-warning: #F59E0B;
+          --diagram-warning-bg: #451A03;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-bg: #2E1065;
+          --shadow-color: rgba(0, 0, 0, 0.35);
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg,
+      html[data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-primary: #3B82F6;
+        --diagram-primary-bg: #172554;
+        --diagram-success: #10B981;
+        --diagram-success-bg: #064E3B;
+        --diagram-danger: #EF4444;
+        --diagram-danger-bg: #450A0A;
+        --diagram-warning: #F59E0B;
+        --diagram-warning-bg: #451A03;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-bg: #2E1065;
+        --shadow-color: rgba(0, 0, 0, 0.35);
+      }
+
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+
+      .code-font {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet {
+          display: none;
+        }
+      }
+    </style>
+
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--diagram-primary, #2563EB)" />
+    </marker>
+    <marker id="arrow-success" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--diagram-success, #059669)" />
+    </marker>
+    <marker id="arrow-danger" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--diagram-danger, #DC2626)" />
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--diagram-text-muted, #475569)" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="100%" height="100%" fill="var(--diagram-bg, #F8FAFC)" />
+
+  <!-- Canvas Header -->
+  <g id="header-group" transform="translate(30, 20)">
+    <rect x="0" y="0" width="168" height="24" rx="12" fill="var(--diagram-primary-bg, #EFF6FF)" stroke="var(--diagram-primary, #2563EB)" stroke-width="1" />
+    <text x="84" y="16" fill="var(--diagram-primary, #2563EB)" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="0.5">DATABASE TRANSACTIONS</text>
+
+    <text x="0" y="52" fill="var(--diagram-title, #0F172A)" font-size="22" font-weight="800">Transaction Lifecycle and Atomic Unit of Work</text>
+    <text x="0" y="74" fill="var(--diagram-text-muted, #475569)" font-size="13" font-weight="400">All-or-nothing execution ensures reliable state transitions across concurrent and multi-step SQL queries.</text>
+  </g>
+
+  <!-- Top-Right Pill -->
+  <g transform="translate(740, 25)">
+    <rect x="0" y="0" width="190" height="28" rx="14" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
+    <circle cx="16" cy="14" r="5" fill="var(--diagram-success, #059669)" />
+    <text x="30" y="18" fill="var(--diagram-text, #1E293B)" font-size="11" font-weight="600">ACID: Atomicity Core</text>
+  </g>
+
+  <!-- ==================== LEFT CARD: BANK TRANSFER EXAMPLE ==================== -->
+  <g id="card-bank-transfer" transform="translate(30, 115)">
+    <!-- Card Surface -->
+    <rect x="0" y="0" width="425" height="305" rx="12" fill="var(--diagram-surface, #FFFFFF)" filter="drop-shadow(0 2px 4px var(--shadow-color, rgba(15, 23, 42, 0.08)))" />
+
+    <!-- Header Band -->
+    <path d="M 0 12 A 12 12 0 0 1 12 0 L 413 0 A 12 12 0 0 1 425 12 L 425 40 L 0 40 Z" fill="var(--diagram-primary-bg, #EFF6FF)" />
+    <text x="18" y="26" fill="var(--diagram-primary, #2563EB)" font-size="13" font-weight="700">Bank Transfer: All-or-Nothing Guarantee</text>
+
+    <!-- Background Connector Path for Packet (underneath nodes) -->
+    <path id="money-transfer-path" d="M 140 105 L 285 105" fill="none" stroke="var(--diagram-primary, #2563EB)" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#arrow)" />
+
+    <!-- Animated Money Packet -->
+    <circle class="flow-packet" r="5" fill="var(--diagram-success, #059669)" opacity="0">
+      <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.3s">
+        <mpath href="#money-transfer-path" />
+      </animateMotion>
+      <set attributeName="opacity" to="1" begin="0.3s" />
+    </circle>
+
+    <!-- Alice Account Box -->
+    <g transform="translate(20, 60)">
+      <rect x="0" y="0" width="120" height="90" rx="8" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5" />
+      <circle cx="60" cy="28" r="16" fill="var(--diagram-primary-bg, #EFF6FF)" stroke="var(--diagram-primary, #2563EB)" stroke-width="1.5" />
+      <!-- User Icon -->
+      <path d="M 54 36 A 6 6 0 0 1 66 36 Z M 60 26 A 5 5 0 1 0 60 16 A 5 5 0 0 0 60 26 Z" fill="var(--diagram-primary, #2563EB)" />
+      <text x="60" y="58" fill="var(--diagram-title, #0F172A)" font-size="12" font-weight="700" text-anchor="middle">Alice (Acc A)</text>
+      <text x="60" y="74" fill="var(--diagram-danger, #DC2626)" font-size="11" font-weight="600" text-anchor="middle">- $100 Debit</text>
+    </g>
+
+    <!-- Transfer Pill above path -->
+    <g transform="translate(165, 78)">
+      <rect x="0" y="0" width="95" height="22" rx="11" fill="var(--diagram-warning-bg, #FFFBEB)" stroke="var(--diagram-warning, #D97706)" stroke-width="1" />
+      <text x="47.5" y="15" fill="var(--diagram-warning, #D97706)" font-size="11" font-weight="700" text-anchor="middle">Transfer $100</text>
+    </g>
+
+    <!-- Bob Account Box -->
+    <g transform="translate(285, 60)">
+      <rect x="0" y="0" width="120" height="90" rx="8" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5" />
+      <circle cx="60" cy="28" r="16" fill="var(--diagram-purple-bg, #F5F3FF)" stroke="var(--diagram-purple, #7C3AED)" stroke-width="1.5" />
+      <!-- User Icon -->
+      <path d="M 54 36 A 6 6 0 0 1 66 36 Z M 60 26 A 5 5 0 1 0 60 16 A 5 5 0 0 0 60 26 Z" fill="var(--diagram-purple, #7C3AED)" />
+      <text x="60" y="58" fill="var(--diagram-title, #0F172A)" font-size="12" font-weight="700" text-anchor="middle">Bob (Acc B)</text>
+      <text x="60" y="74" fill="var(--diagram-success, #059669)" font-size="11" font-weight="600" text-anchor="middle">+ $100 Credit</text>
+    </g>
+
+    <!-- DML Operations Breakdown -->
+    <g transform="translate(20, 165)">
+      <!-- Step 1 -->
+      <rect x="0" y="0" width="385" height="34" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
+      <rect x="10" y="8" width="22" height="18" rx="3" fill="var(--diagram-primary-bg, #EFF6FF)" />
+      <text x="21" y="21" fill="var(--diagram-primary, #2563EB)" font-size="10" font-weight="700" text-anchor="middle">1</text>
+      <text x="40" y="22" fill="var(--diagram-text, #1E293B)" font-size="11" class="code-font">UPDATE accounts SET bal = bal - 100 WHERE id = 'A';</text>
+
+      <!-- Step 2 -->
+      <rect x="0" y="42" width="385" height="34" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
+      <rect x="10" y="50" width="22" height="18" rx="3" fill="var(--diagram-primary-bg, #EFF6FF)" />
+      <text x="21" y="63" fill="var(--diagram-primary, #2563EB)" font-size="10" font-weight="700" text-anchor="middle">2</text>
+      <text x="40" y="64" fill="var(--diagram-text, #1E293B)" font-size="11" class="code-font">UPDATE accounts SET bal = bal + 100 WHERE id = 'B';</text>
+    </g>
+
+    <!-- Invariant Preservation Callout -->
+    <g transform="translate(20, 252)">
+      <rect x="0" y="0" width="385" height="40" rx="6" fill="var(--diagram-success-bg, #ECFDF5)" stroke="var(--diagram-success, #059669)" stroke-width="1" />
+      <!-- Check Shield Icon -->
+      <path d="M 16 12 L 26 8 L 36 12 L 36 22 C 36 28 26 32 26 32 C 26 32 16 28 16 22 Z" fill="none" stroke="var(--diagram-success, #059669)" stroke-width="2" />
+      <path d="M 22 20 L 25 23 L 30 17" fill="none" stroke="var(--diagram-success, #059669)" stroke-width="2" stroke-linecap="round" />
+      <text x="46" y="18" fill="var(--diagram-title, #0F172A)" font-size="11" font-weight="700">Integrity Invariant: Sum(Balances) = Constant</text>
+      <text x="46" y="32" fill="var(--diagram-text-muted, #475569)" font-size="10.5">Either both updates commit together, or both are fully rolled back.</text>
+    </g>
+
+    <!-- Card Outer Border on top -->
+    <rect x="0" y="0" width="425" height="305" rx="12" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5" />
+  </g>
+
+  <!-- ==================== RIGHT CARD: TRANSACTION LIFECYCLE ==================== -->
+  <g id="card-lifecycle" transform="translate(475, 115)">
+    <!-- Card Surface -->
+    <rect x="0" y="0" width="455" height="305" rx="12" fill="var(--diagram-surface, #FFFFFF)" filter="drop-shadow(0 2px 4px var(--shadow-color, rgba(15, 23, 42, 0.08)))" />
+
+    <!-- Header Band -->
+    <path d="M 0 12 A 12 12 0 0 1 12 0 L 443 0 A 12 12 0 0 1 455 12 L 455 40 L 0 40 Z" fill="var(--diagram-primary-bg, #EFF6FF)" />
+    <text x="18" y="26" fill="var(--diagram-primary, #2563EB)" font-size="13" font-weight="700">Transaction State Machine &amp; Commands</text>
+
+    <!-- Lifecycle Connector Lines (declared before nodes) -->
+    <!-- BEGIN -> DML -->
+    <line x1="125" y1="85" x2="160" y2="85" stroke="var(--diagram-primary, #2563EB)" stroke-width="2" marker-end="url(#arrow)" />
+
+    <!-- DML -> COMMIT -->
+    <path d="M 290 75 L 320 75 L 320 65 L 340 65" fill="none" stroke="var(--diagram-success, #059669)" stroke-width="2" marker-end="url(#arrow-success)" />
+
+    <!-- DML -> ROLLBACK -->
+    <path d="M 290 95 L 320 95 L 320 115 L 340 115" fill="none" stroke="var(--diagram-danger, #DC2626)" stroke-width="2" marker-end="url(#arrow-danger)" />
+
+    <!-- Animated Packet for State Machine -->
+    <circle class="flow-packet" r="4.5" fill="var(--diagram-primary, #2563EB)" opacity="0">
+      <animateMotion path="M 125 85 L 160 85" dur="2.4s" repeatCount="indefinite" begin="0.2s" />
+      <set attributeName="opacity" to="1" begin="0.2s" />
+    </circle>
+
+    <!-- Step 1: BEGIN Node -->
+    <g transform="translate(20, 60)">
+      <rect x="0" y="0" width="105" height="50" rx="8" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-primary, #2563EB)" stroke-width="1.5" />
+      <text x="52.5" y="22" fill="var(--diagram-primary, #2563EB)" font-size="11" font-weight="700" text-anchor="middle" class="code-font">BEGIN;</text>
+      <text x="52.5" y="38" fill="var(--diagram-text-muted, #475569)" font-size="10" text-anchor="middle">Start Transaction</text>
+    </g>
+
+    <!-- Step 2: In-Flight DML Node -->
+    <g transform="translate(160, 60)">
+      <rect x="0" y="0" width="130" height="50" rx="8" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5" />
+      <text x="65" y="22" fill="var(--diagram-title, #0F172A)" font-size="11" font-weight="700" text-anchor="middle">READ / WRITE</text>
+      <text x="65" y="38" fill="var(--diagram-text-muted, #475569)" font-size="10" text-anchor="middle" class="code-font">INSERT / UPDATE</text>
+    </g>
+
+    <!-- Success Outcome: COMMIT Node -->
+    <g transform="translate(340, 42)">
+      <rect x="0" y="0" width="95" height="42" rx="7" fill="var(--diagram-success-bg, #ECFDF5)" stroke="var(--diagram-success, #059669)" stroke-width="1.5" />
+      <text x="47.5" y="19" fill="var(--diagram-success, #059669)" font-size="11" font-weight="700" text-anchor="middle" class="code-font">COMMIT;</text>
+      <text x="47.5" y="33" fill="var(--diagram-text, #1E293B)" font-size="9.5" text-anchor="middle">Permanent (WAL)</text>
+    </g>
+
+    <!-- Failure Outcome: ROLLBACK Node -->
+    <g transform="translate(340, 96)">
+      <rect x="0" y="0" width="95" height="42" rx="7" fill="var(--diagram-danger-bg, #FEF2F2)" stroke="var(--diagram-danger, #DC2626)" stroke-width="1.5" />
+      <text x="47.5" y="19" fill="var(--diagram-danger, #DC2626)" font-size="11" font-weight="700" text-anchor="middle" class="code-font">ROLLBACK;</text>
+      <text x="47.5" y="33" fill="var(--diagram-text, #1E293B)" font-size="9.5" text-anchor="middle">Undoes Changes</text>
+    </g>
+
+    <!-- Savepoint Nested Capability -->
+    <g transform="translate(20, 155)">
+      <rect x="0" y="0" width="415" height="66" rx="8" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
+      <rect x="12" y="10" width="75" height="20" rx="4" fill="var(--diagram-purple-bg, #F5F3FF)" />
+      <text x="49.5" y="24" fill="var(--diagram-purple, #7C3AED)" font-size="10" font-weight="700" text-anchor="middle">SAVEPOINT</text>
+      <text x="96" y="24" fill="var(--diagram-title, #0F172A)" font-size="11" font-weight="700">Partial Rollback Control</text>
+
+      <text x="12" y="44" fill="var(--diagram-text, #1E293B)" font-size="10.5" class="code-font">SAVEPOINT sp1;  -- Mark point in transaction</text>
+      <text x="12" y="58" fill="var(--diagram-text, #1E293B)" font-size="10.5" class="code-font">ROLLBACK TO sp1; -- Discard work back to sp1</text>
+    </g>
+
+    <!-- Autocommit Mode Warning / Callout -->
+    <g transform="translate(20, 230)">
+      <rect x="0" y="0" width="415" height="62" rx="8" fill="var(--diagram-warning-bg, #FFFBEB)" stroke="var(--diagram-warning, #D97706)" stroke-width="1" />
+      <!-- Bulb Icon -->
+      <path d="M 22 14 C 18 14 15 17 15 21 C 15 23 16 25 18 27 L 18 30 L 26 30 L 26 27 C 28 25 29 23 29 21 C 29 17 26 14 22 14 Z M 19 32 L 25 32 M 20 34 L 24 34" fill="none" stroke="var(--diagram-warning, #D97706)" stroke-width="1.8" stroke-linecap="round" />
+      <text x="38" y="22" fill="var(--diagram-warning, #D97706)" font-size="11" font-weight="700">DBMS Default: AUTOCOMMIT = ON</text>
+      <text x="38" y="37" fill="var(--diagram-text, #1E293B)" font-size="10.5">Every standalone SQL query automatically commits immediately.</text>
+      <text x="38" y="50" fill="var(--diagram-text-muted, #475569)" font-size="10.5">To group multiple statements atomically, explicitly open with <tspan class="code-font" font-weight="600">BEGIN;</tspan></text>
+    </g>
+
+    <!-- Card Outer Border on top -->
+    <rect x="0" y="0" width="455" height="305" rx="12" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5" />
+  </g>
+</svg>

@@ -1,0 +1,297 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 435" width="100%" height="100%" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Concurrency Control Paradigms: Pessimistic, Optimistic, and MVCC</title>
+  <desc id="desc">Architectural comparison of three core concurrency control techniques: Pessimistic Concurrency Control (lock-based), Optimistic Concurrency Control (validation-based), and Multi-Version Concurrency Control (snapshot-based tuple versioning).</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-primary: #2563EB;
+        --diagram-primary-bg: #EFF6FF;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ECFDF5;
+        --diagram-danger: #DC2626;
+        --diagram-danger-bg: #FEF2F2;
+        --diagram-warning: #D97706;
+        --diagram-warning-bg: #FFFBEB;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-bg: #F5F3FF;
+        --shadow-color: rgba(15, 23, 42, 0.08);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-primary: #3B82F6;
+          --diagram-primary-bg: #172554;
+          --diagram-success: #10B981;
+          --diagram-success-bg: #064E3B;
+          --diagram-danger: #EF4444;
+          --diagram-danger-bg: #450A0A;
+          --diagram-warning: #F59E0B;
+          --diagram-warning-bg: #451A03;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-bg: #2E1065;
+          --shadow-color: rgba(0, 0, 0, 0.35);
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg,
+      html[data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-primary: #3B82F6;
+        --diagram-primary-bg: #172554;
+        --diagram-success: #10B981;
+        --diagram-success-bg: #064E3B;
+        --diagram-danger: #EF4444;
+        --diagram-danger-bg: #450A0A;
+        --diagram-warning: #F59E0B;
+        --diagram-warning-bg: #451A03;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-bg: #2E1065;
+        --shadow-color: rgba(0, 0, 0, 0.35);
+      }
+
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+
+      .code-font {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet {
+          display: none;
+        }
+      }
+    </style>
+
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--diagram-primary, #2563EB)" />
+    </marker>
+    <marker id="arrow-success" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--diagram-success, #059669)" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="100%" height="100%" fill="var(--diagram-bg, #F8FAFC)" />
+
+  <!-- Canvas Header -->
+  <g id="header-group" transform="translate(30, 20)">
+    <rect x="0" y="0" width="168" height="24" rx="12" fill="var(--diagram-primary-bg, #EFF6FF)" stroke="var(--diagram-primary, #2563EB)" stroke-width="1" />
+    <text x="84" y="16" fill="var(--diagram-primary, #2563EB)" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="0.5">CONCURRENCY STRATEGIES</text>
+
+    <text x="0" y="52" fill="var(--diagram-title, #0F172A)" font-size="22" font-weight="800">Concurrency Control Techniques: PCC vs. OCC vs. MVCC</text>
+    <text x="0" y="74" fill="var(--diagram-text-muted, #475569)" font-size="13" font-weight="400">Comparing lock-based locking, validation-based optimistic execution, and multi-version snapshot concurrency.</text>
+  </g>
+
+  <!-- Top-Right Badge -->
+  <g transform="translate(730, 25)">
+    <rect x="0" y="0" width="200" height="28" rx="14" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
+    <circle cx="16" cy="14" r="5" fill="var(--diagram-purple, #7C3AED)" />
+    <text x="30" y="18" fill="var(--diagram-text, #1E293B)" font-size="11" font-weight="600">Engine Implementations</text>
+  </g>
+
+  <!-- ==================== CARD 1: PESSIMISTIC (x=30) ==================== -->
+  <g id="card-pessimistic" transform="translate(30, 110)">
+    <rect x="0" y="0" width="286" height="262" rx="10" fill="var(--diagram-surface, #FFFFFF)" filter="drop-shadow(0 2px 4px var(--shadow-color, rgba(15, 23, 42, 0.08)))" />
+
+    <!-- Header Band -->
+    <path d="M 0 10 A 10 10 0 0 1 10 0 L 276 0 A 10 10 0 0 1 286 10 L 286 44 L 0 44 Z" fill="var(--diagram-primary-bg, #EFF6FF)" />
+    <!-- Lock Icon -->
+    <path d="M 18 20 L 28 20 L 28 28 L 18 28 Z M 20 20 L 20 15 A 3 3 0 0 1 26 15 L 26 20" fill="none" stroke="var(--diagram-primary, #2563EB)" stroke-width="1.8" />
+    <text x="36" y="24" fill="var(--diagram-title, #0F172A)" font-size="12.5" font-weight="800">1. Pessimistic (Lock-Based)</text>
+    <text x="36" y="37" fill="var(--diagram-primary, #2563EB)" font-size="10" font-weight="600">Assumes conflicts WILL occur</text>
+
+    <!-- Mini Visual Diagram -->
+    <g transform="translate(14, 54)">
+      <rect x="0" y="0" width="258" height="64" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
+
+      <!-- Step 1: Acquire Lock -->
+      <rect x="10" y="10" width="70" height="44" rx="5" fill="var(--diagram-danger-bg, #FEF2F2)" stroke="var(--diagram-danger, #DC2626)" stroke-width="1" />
+      <text x="45" y="28" fill="var(--diagram-danger, #DC2626)" font-size="9.5" font-weight="700" text-anchor="middle">Lock Row</text>
+      <text x="45" y="42" fill="var(--diagram-text-muted, #475569)" font-size="8.5" text-anchor="middle" class="code-font">FOR UPDATE</text>
+
+      <path d="M 82 32 L 96 32" stroke="var(--diagram-primary, #2563EB)" stroke-width="1.5" marker-end="url(#arrow)" />
+
+      <!-- Step 2: Access Data -->
+      <rect x="100" y="10" width="65" height="44" rx="5" fill="var(--diagram-primary-bg, #EFF6FF)" stroke="var(--diagram-primary, #2563EB)" stroke-width="1" />
+      <text x="132.5" y="28" fill="var(--diagram-primary, #2563EB)" font-size="9.5" font-weight="700" text-anchor="middle">Read / Write</text>
+      <text x="132.5" y="42" fill="var(--diagram-text-muted, #475569)" font-size="8.5" text-anchor="middle">Mutate Data</text>
+
+      <path d="M 167 32 L 181 32" stroke="var(--diagram-primary, #2563EB)" stroke-width="1.5" marker-end="url(#arrow)" />
+
+      <!-- Step 3: Unlock -->
+      <rect x="185" y="10" width="63" height="44" rx="5" fill="var(--diagram-success-bg, #ECFDF5)" stroke="var(--diagram-success, #059669)" stroke-width="1" />
+      <text x="216.5" y="28" fill="var(--diagram-success, #059669)" font-size="9.5" font-weight="700" text-anchor="middle">Commit</text>
+      <text x="216.5" y="42" fill="var(--diagram-text-muted, #475569)" font-size="8.5" text-anchor="middle">Unlock Row</text>
+    </g>
+
+    <!-- Characteristics List -->
+    <g transform="translate(14, 128)">
+      <circle cx="6" cy="10" r="3.5" fill="var(--diagram-primary, #2563EB)" />
+      <text x="16" y="14" fill="var(--diagram-text, #1E293B)" font-size="10.5">Locks data before executing changes.</text>
+
+      <circle cx="6" cy="30" r="3.5" fill="var(--diagram-primary, #2563EB)" />
+      <text x="16" y="34" fill="var(--diagram-text, #1E293B)" font-size="10.5">Guarantees zero concurrent update aborts.</text>
+
+      <circle cx="6" cy="50" r="3.5" fill="var(--diagram-danger, #DC2626)" />
+      <text x="16" y="54" fill="var(--diagram-danger, #DC2626)" font-size="10.5" font-weight="600">Trade-off: Blocked threads &amp; deadlocks.</text>
+    </g>
+
+    <!-- Badge / Use Case -->
+    <g transform="translate(14, 222)">
+      <rect x="0" y="0" width="258" height="26" rx="5" fill="var(--diagram-primary-bg, #EFF6FF)" stroke="var(--diagram-primary, #2563EB)" stroke-width="1" />
+      <text x="129" y="17" fill="var(--diagram-primary, #2563EB)" font-size="10" font-weight="700" text-anchor="middle">Best: High Contention &amp; Banking</text>
+    </g>
+
+    <rect x="0" y="0" width="286" height="262" rx="10" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5" />
+  </g>
+
+  <!-- ==================== CARD 2: OPTIMISTIC (x=337) ==================== -->
+  <g id="card-optimistic" transform="translate(337, 110)">
+    <rect x="0" y="0" width="286" height="262" rx="10" fill="var(--diagram-surface, #FFFFFF)" filter="drop-shadow(0 2px 4px var(--shadow-color, rgba(15, 23, 42, 0.08)))" />
+
+    <!-- Header Band -->
+    <path d="M 0 10 A 10 10 0 0 1 10 0 L 276 0 A 10 10 0 0 1 286 10 L 286 44 L 0 44 Z" fill="var(--diagram-success-bg, #ECFDF5)" />
+    <!-- Refresh / Validation Icon -->
+    <path d="M 24 16 A 6 6 0 1 1 18 22 M 18 17 L 18 22 L 23 22" fill="none" stroke="var(--diagram-success, #059669)" stroke-width="1.8" stroke-linecap="round" />
+    <text x="36" y="24" fill="var(--diagram-title, #0F172A)" font-size="12.5" font-weight="800">2. Optimistic (OCC / Validate)</text>
+    <text x="36" y="37" fill="var(--diagram-success, #059669)" font-size="10" font-weight="600">Assumes conflicts are RARE</text>
+
+    <!-- Mini Visual Diagram -->
+    <g transform="translate(14, 54)">
+      <rect x="0" y="0" width="258" height="64" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
+
+      <!-- Step 1: Read without locks -->
+      <rect x="10" y="10" width="65" height="44" rx="5" fill="var(--diagram-success-bg, #ECFDF5)" stroke="var(--diagram-success, #059669)" stroke-width="1" />
+      <text x="42.5" y="28" fill="var(--diagram-success, #059669)" font-size="9.5" font-weight="700" text-anchor="middle">Read Copy</text>
+      <text x="42.5" y="42" fill="var(--diagram-text-muted, #475569)" font-size="8.5" text-anchor="middle">No Locks Held</text>
+
+      <path d="M 77 32 L 91 32" stroke="var(--diagram-success, #059669)" stroke-width="1.5" marker-end="url(#arrow-success)" />
+
+      <!-- Step 2: Validate Version -->
+      <rect x="95" y="10" width="70" height="44" rx="5" fill="var(--diagram-warning-bg, #FFFBEB)" stroke="var(--diagram-warning, #D97706)" stroke-width="1" />
+      <text x="130" y="28" fill="var(--diagram-warning, #D97706)" font-size="9.5" font-weight="700" text-anchor="middle">Validate</text>
+      <text x="130" y="42" fill="var(--diagram-text-muted, #475569)" font-size="8.5" text-anchor="middle" class="code-font">v == old_v?</text>
+
+      <path d="M 167 32 L 181 32" stroke="var(--diagram-success, #059669)" stroke-width="1.5" marker-end="url(#arrow-success)" />
+
+      <!-- Step 3: Write or Abort -->
+      <rect x="185" y="10" width="63" height="44" rx="5" fill="var(--diagram-success-bg, #ECFDF5)" stroke="var(--diagram-success, #059669)" stroke-width="1" />
+      <text x="216.5" y="28" fill="var(--diagram-success, #059669)" font-size="9.5" font-weight="700" text-anchor="middle">Commit</text>
+      <text x="216.5" y="42" fill="var(--diagram-text-muted, #475569)" font-size="8.5" text-anchor="middle">Write / Retry</text>
+    </g>
+
+    <!-- Characteristics List -->
+    <g transform="translate(14, 128)">
+      <circle cx="6" cy="10" r="3.5" fill="var(--diagram-success, #059669)" />
+      <text x="16" y="14" fill="var(--diagram-text, #1E293B)" font-size="10.5">Executes without holding row locks.</text>
+
+      <circle cx="6" cy="30" r="3.5" fill="var(--diagram-success, #059669)" />
+      <text x="16" y="34" fill="var(--diagram-text, #1E293B)" font-size="10.5">Validates version column before commit.</text>
+
+      <circle cx="6" cy="50" r="3.5" fill="var(--diagram-warning, #D97706)" />
+      <text x="16" y="54" fill="var(--diagram-warning, #D97706)" font-size="10.5" font-weight="600">Trade-off: Costly abort/retry loops on conflict.</text>
+    </g>
+
+    <!-- Badge / Use Case -->
+    <g transform="translate(14, 222)">
+      <rect x="0" y="0" width="258" height="26" rx="5" fill="var(--diagram-success-bg, #ECFDF5)" stroke="var(--diagram-success, #059669)" stroke-width="1" />
+      <text x="129" y="17" fill="var(--diagram-success, #059669)" font-size="10" font-weight="700" text-anchor="middle">Best: Read-Heavy Web Applications</text>
+    </g>
+
+    <rect x="0" y="0" width="286" height="262" rx="10" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5" />
+  </g>
+
+  <!-- ==================== CARD 3: MVCC (x=644) ==================== -->
+  <g id="card-mvcc" transform="translate(644, 110)">
+    <rect x="0" y="0" width="286" height="262" rx="10" fill="var(--diagram-surface, #FFFFFF)" filter="drop-shadow(0 2px 4px var(--shadow-color, rgba(15, 23, 42, 0.08)))" />
+
+    <!-- Header Band -->
+    <path d="M 0 10 A 10 10 0 0 1 10 0 L 276 0 A 10 10 0 0 1 286 10 L 286 44 L 0 44 Z" fill="var(--diagram-purple-bg, #F5F3FF)" />
+    <!-- Multi-Layer Cylinder Icon -->
+    <ellipse cx="22" cy="18" rx="8" ry="3" fill="none" stroke="var(--diagram-purple, #7C3AED)" stroke-width="1.5" />
+    <path d="M 14 18 L 14 26 A 8 3 0 0 0 30 26 L 30 18" fill="none" stroke="var(--diagram-purple, #7C3AED)" stroke-width="1.5" />
+    <text x="36" y="24" fill="var(--diagram-title, #0F172A)" font-size="12.5" font-weight="800">3. MVCC (Multi-Version)</text>
+    <text x="36" y="37" fill="var(--diagram-purple, #7C3AED)" font-size="10" font-weight="600">Readers never block writers</text>
+
+    <!-- Mini Visual Diagram: Version Chain -->
+    <g transform="translate(14, 54)">
+      <rect x="0" y="0" width="258" height="64" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
+
+      <!-- Version 1 -->
+      <rect x="10" y="10" width="65" height="44" rx="5" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
+      <text x="42.5" y="27" fill="var(--diagram-title, #0F172A)" font-size="9.5" font-weight="700" text-anchor="middle">Tuple V1</text>
+      <text x="42.5" y="42" fill="var(--diagram-text-muted, #475569)" font-size="8" text-anchor="middle" class="code-font">xmin: 100</text>
+
+      <path d="M 77 32 L 91 32" stroke="var(--diagram-purple, #7C3AED)" stroke-width="1.5" marker-end="url(#arrow)" />
+
+      <!-- Version 2 -->
+      <rect x="95" y="10" width="68" height="44" rx="5" fill="var(--diagram-purple-bg, #F5F3FF)" stroke="var(--diagram-purple, #7C3AED)" stroke-width="1" />
+      <text x="129" y="27" fill="var(--diagram-purple, #7C3AED)" font-size="9.5" font-weight="700" text-anchor="middle">Tuple V2</text>
+      <text x="129" y="42" fill="var(--diagram-text-muted, #475569)" font-size="8" text-anchor="middle" class="code-font">xmin: 105</text>
+
+      <path d="M 165 32 L 179 32" stroke="var(--diagram-purple, #7C3AED)" stroke-width="1.5" marker-end="url(#arrow)" />
+
+      <!-- Reader Snapshot Pin -->
+      <rect x="183" y="10" width="65" height="44" rx="5" fill="var(--diagram-success-bg, #ECFDF5)" stroke="var(--diagram-success, #059669)" stroke-width="1" />
+      <text x="215.5" y="27" fill="var(--diagram-success, #059669)" font-size="9.5" font-weight="700" text-anchor="middle">Reader</text>
+      <text x="215.5" y="42" fill="var(--diagram-text, #1E293B)" font-size="8" text-anchor="middle">Sees V1</text>
+    </g>
+
+    <!-- Characteristics List -->
+    <g transform="translate(14, 128)">
+      <circle cx="6" cy="10" r="3.5" fill="var(--diagram-purple, #7C3AED)" />
+      <text x="16" y="14" fill="var(--diagram-text, #1E293B)" font-size="10.5">Maintains multiple physical versions of rows.</text>
+
+      <circle cx="6" cy="30" r="3.5" fill="var(--diagram-purple, #7C3AED)" />
+      <text x="16" y="34" fill="var(--diagram-text, #1E293B)" font-size="10.5">Readers read consistent snapshot without locks.</text>
+
+      <circle cx="6" cy="50" r="3.5" fill="var(--diagram-warning, #D97706)" />
+      <text x="16" y="54" fill="var(--diagram-warning, #D97706)" font-size="10.5" font-weight="600">Trade-off: Requires VACUUM / purge for dead rows.</text>
+    </g>
+
+    <!-- Badge / Use Case -->
+    <g transform="translate(14, 222)">
+      <rect x="0" y="0" width="258" height="26" rx="5" fill="var(--diagram-purple-bg, #F5F3FF)" stroke="var(--diagram-purple, #7C3AED)" stroke-width="1" />
+      <text x="129" y="17" fill="var(--diagram-purple, #7C3AED)" font-size="10" font-weight="700" text-anchor="middle">Core In: PostgreSQL &amp; MySQL InnoDB</text>
+    </g>
+
+    <rect x="0" y="0" width="286" height="262" rx="10" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5" />
+  </g>
+
+  <!-- ==================== BOTTOM SUMMARY BANNER ==================== -->
+  <g transform="translate(30, 382)">
+    <rect x="0" y="0" width="900" height="40" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2" />
+    <circle cx="24" cy="20" r="9" fill="var(--diagram-purple-bg, #F5F3FF)" />
+    <text x="24" y="24" fill="var(--diagram-purple, #7C3AED)" font-size="11" font-weight="800" text-anchor="middle">⚡</text>
+    <text x="44" y="17" fill="var(--diagram-title, #0F172A)" font-size="11.5" font-weight="700">Paradigms in Practice:</text>
+    <text x="180" y="17" fill="var(--diagram-text, #1E293B)" font-size="11">Modern RDBMS combine MVCC for fast concurrent SELECT queries with row-level PCC locks for explicit mutations.</text>
+    <text x="44" y="32" fill="var(--diagram-text-muted, #475569)" font-size="10.5">OCC remains the premier pattern for application-level optimistic locking with version columns (<tspan class="code-font">WHERE version = expected</tspan>).</text>
+  </g>
+</svg>

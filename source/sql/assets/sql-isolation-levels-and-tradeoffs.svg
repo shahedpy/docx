@@ -1,0 +1,248 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 415" width="100%" height="100%" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">SQL Transaction Isolation Levels and Anomaly Matrix</title>
+  <desc id="desc">Comprehensive matrix comparing the four ANSI SQL-92 transaction isolation levels (Read Uncommitted, Read Committed, Repeatable Read, and Serializable) across Dirty Read, Non-Repeatable Read, Phantom Read, and Write Skew anomalies, with concurrency performance trade-offs.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-primary: #2563EB;
+        --diagram-primary-bg: #EFF6FF;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ECFDF5;
+        --diagram-danger: #DC2626;
+        --diagram-danger-bg: #FEF2F2;
+        --diagram-warning: #D97706;
+        --diagram-warning-bg: #FFFBEB;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-bg: #F5F3FF;
+        --shadow-color: rgba(15, 23, 42, 0.08);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-primary: #3B82F6;
+          --diagram-primary-bg: #172554;
+          --diagram-success: #10B981;
+          --diagram-success-bg: #064E3B;
+          --diagram-danger: #EF4444;
+          --diagram-danger-bg: #450A0A;
+          --diagram-warning: #F59E0B;
+          --diagram-warning-bg: #451A03;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-bg: #2E1065;
+          --shadow-color: rgba(0, 0, 0, 0.35);
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg,
+      html[data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-primary: #3B82F6;
+        --diagram-primary-bg: #172554;
+        --diagram-success: #10B981;
+        --diagram-success-bg: #064E3B;
+        --diagram-danger: #EF4444;
+        --diagram-danger-bg: #450A0A;
+        --diagram-warning: #F59E0B;
+        --diagram-warning-bg: #451A03;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-bg: #2E1065;
+        --shadow-color: rgba(0, 0, 0, 0.35);
+      }
+
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+
+      .code-font {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="100%" height="100%" fill="var(--diagram-bg, #F8FAFC)" />
+
+  <!-- Canvas Header -->
+  <g id="header-group" transform="translate(30, 20)">
+    <rect x="0" y="0" width="160" height="24" rx="12" fill="var(--diagram-purple-bg, #F5F3FF)" stroke="var(--diagram-purple, #7C3AED)" stroke-width="1" />
+    <text x="80" y="16" fill="var(--diagram-purple, #7C3AED)" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="0.5">ISOLATION LEVELS</text>
+
+    <text x="0" y="52" fill="var(--diagram-title, #0F172A)" font-size="22" font-weight="800">SQL Transaction Isolation Levels &amp; Anomaly Matrix</text>
+    <text x="0" y="74" fill="var(--diagram-text-muted, #475569)" font-size="13" font-weight="400">Balancing concurrency throughput against consistency guarantees from Read Uncommitted to Serializable.</text>
+  </g>
+
+  <!-- Top-Right Badge -->
+  <g transform="translate(740, 25)">
+    <rect x="0" y="0" width="190" height="28" rx="14" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
+    <circle cx="16" cy="14" r="5" fill="var(--diagram-success, #059669)" />
+    <text x="30" y="18" fill="var(--diagram-text, #1E293B)" font-size="11" font-weight="600">ANSI SQL-92 Standard</text>
+  </g>
+
+  <!-- ==================== ANOMALY MATRIX TABLE ==================== -->
+  <g id="isolation-table" transform="translate(30, 105)">
+    <!-- Base Table Surface -->
+    <rect x="0" y="0" width="900" height="225" rx="10" fill="var(--diagram-surface, #FFFFFF)" filter="drop-shadow(0 2px 4px var(--shadow-color, rgba(15, 23, 42, 0.08)))" />
+
+    <!-- Table Header Row -->
+    <path d="M 0 10 A 10 10 0 0 1 10 0 L 890 0 A 10 10 0 0 1 900 10 L 900 38 L 0 38 Z" fill="var(--diagram-surface-subtle, #F1F5F9)" />
+    <text x="20" y="24" fill="var(--diagram-title, #0F172A)" font-size="11" font-weight="800">ISOLATION LEVEL</text>
+    <text x="270" y="24" fill="var(--diagram-text, #1E293B)" font-size="11" font-weight="700" text-anchor="middle">DIRTY READ</text>
+    <text x="420" y="24" fill="var(--diagram-text, #1E293B)" font-size="11" font-weight="700" text-anchor="middle">NON-REPEATABLE READ</text>
+    <text x="580" y="24" fill="var(--diagram-text, #1E293B)" font-size="11" font-weight="700" text-anchor="middle">PHANTOM READ</text>
+    <text x="735" y="24" fill="var(--diagram-text, #1E293B)" font-size="11" font-weight="700" text-anchor="middle">WRITE SKEW</text>
+    <text x="840" y="24" fill="var(--diagram-text, #1E293B)" font-size="11" font-weight="700" text-anchor="middle">DEFAULTS</text>
+
+    <!-- Horizontal Dividers -->
+    <line x1="0" y1="38" x2="900" y2="38" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
+    <line x1="0" y1="84" x2="900" y2="84" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
+    <line x1="0" y1="130" x2="900" y2="130" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
+    <line x1="0" y1="176" x2="900" y2="176" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
+
+    <!-- ================= ROW 1: READ UNCOMMITTED ================= -->
+    <g transform="translate(0, 38)">
+      <text x="20" y="27" fill="var(--diagram-danger, #DC2626)" font-size="12" font-weight="700" class="code-font">Read Uncommitted</text>
+
+      <!-- Dirty: Allowed -->
+      <rect x="220" y="10" width="100" height="26" rx="5" fill="var(--diagram-danger-bg, #FEF2F2)" />
+      <text x="270" y="27" fill="var(--diagram-danger, #DC2626)" font-size="10.5" font-weight="700" text-anchor="middle">✗ Allowed</text>
+
+      <!-- Non-Repeatable: Allowed -->
+      <rect x="370" y="10" width="100" height="26" rx="5" fill="var(--diagram-danger-bg, #FEF2F2)" />
+      <text x="420" y="27" fill="var(--diagram-danger, #DC2626)" font-size="10.5" font-weight="700" text-anchor="middle">✗ Allowed</text>
+
+      <!-- Phantom: Allowed -->
+      <rect x="530" y="10" width="100" height="26" rx="5" fill="var(--diagram-danger-bg, #FEF2F2)" />
+      <text x="580" y="27" fill="var(--diagram-danger, #DC2626)" font-size="10.5" font-weight="700" text-anchor="middle">✗ Allowed</text>
+
+      <!-- Write Skew: Allowed -->
+      <rect x="685" y="10" width="100" height="26" rx="5" fill="var(--diagram-danger-bg, #FEF2F2)" />
+      <text x="735" y="27" fill="var(--diagram-danger, #DC2626)" font-size="10.5" font-weight="700" text-anchor="middle">✗ Allowed</text>
+
+      <!-- Engine tag -->
+      <text x="840" y="27" fill="var(--diagram-text-muted, #475569)" font-size="10" text-anchor="middle">Rarely Used</text>
+    </g>
+
+    <!-- ================= ROW 2: READ COMMITTED ================= -->
+    <g transform="translate(0, 84)">
+      <text x="20" y="27" fill="var(--diagram-primary, #2563EB)" font-size="12" font-weight="700" class="code-font">Read Committed</text>
+
+      <!-- Dirty: Prevented -->
+      <rect x="220" y="10" width="100" height="26" rx="5" fill="var(--diagram-success-bg, #ECFDF5)" />
+      <text x="270" y="27" fill="var(--diagram-success, #059669)" font-size="10.5" font-weight="700" text-anchor="middle">✓ Prevented</text>
+
+      <!-- Non-Repeatable: Allowed -->
+      <rect x="370" y="10" width="100" height="26" rx="5" fill="var(--diagram-danger-bg, #FEF2F2)" />
+      <text x="420" y="27" fill="var(--diagram-danger, #DC2626)" font-size="10.5" font-weight="700" text-anchor="middle">✗ Allowed</text>
+
+      <!-- Phantom: Allowed -->
+      <rect x="530" y="10" width="100" height="26" rx="5" fill="var(--diagram-danger-bg, #FEF2F2)" />
+      <text x="580" y="27" fill="var(--diagram-danger, #DC2626)" font-size="10.5" font-weight="700" text-anchor="middle">✗ Allowed</text>
+
+      <!-- Write Skew: Allowed -->
+      <rect x="685" y="10" width="100" height="26" rx="5" fill="var(--diagram-danger-bg, #FEF2F2)" />
+      <text x="735" y="27" fill="var(--diagram-danger, #DC2626)" font-size="10.5" font-weight="700" text-anchor="middle">✗ Allowed</text>
+
+      <!-- Engine tag: Default in Postgres / Oracle -->
+      <rect x="795" y="10" width="90" height="26" rx="4" fill="var(--diagram-primary-bg, #EFF6FF)" stroke="var(--diagram-primary, #2563EB)" stroke-width="0.8" />
+      <text x="840" y="26" fill="var(--diagram-primary, #2563EB)" font-size="9.5" font-weight="700" text-anchor="middle">PG / Oracle Def</text>
+    </g>
+
+    <!-- ================= ROW 3: REPEATABLE READ ================= -->
+    <g transform="translate(0, 130)">
+      <text x="20" y="27" fill="var(--diagram-warning, #D97706)" font-size="12" font-weight="700" class="code-font">Repeatable Read</text>
+
+      <!-- Dirty: Prevented -->
+      <rect x="220" y="10" width="100" height="26" rx="5" fill="var(--diagram-success-bg, #ECFDF5)" />
+      <text x="270" y="27" fill="var(--diagram-success, #059669)" font-size="10.5" font-weight="700" text-anchor="middle">✓ Prevented</text>
+
+      <!-- Non-Repeatable: Prevented -->
+      <rect x="370" y="10" width="100" height="26" rx="5" fill="var(--diagram-success-bg, #ECFDF5)" />
+      <text x="420" y="27" fill="var(--diagram-success, #059669)" font-size="10.5" font-weight="700" text-anchor="middle">✓ Prevented</text>
+
+      <!-- Phantom: Prevented in MVCC / Allowed in SQL92 -->
+      <rect x="530" y="10" width="100" height="26" rx="5" fill="var(--diagram-warning-bg, #FFFBEB)" stroke="var(--diagram-warning, #D97706)" stroke-width="0.8" />
+      <text x="580" y="27" fill="var(--diagram-warning, #D97706)" font-size="10" font-weight="700" text-anchor="middle">✓ MVCC Safe</text>
+
+      <!-- Write Skew: Allowed -->
+      <rect x="685" y="10" width="100" height="26" rx="5" fill="var(--diagram-danger-bg, #FEF2F2)" />
+      <text x="735" y="27" fill="var(--diagram-danger, #DC2626)" font-size="10.5" font-weight="700" text-anchor="middle">✗ Allowed</text>
+
+      <!-- Engine tag: Default in MySQL -->
+      <rect x="795" y="10" width="90" height="26" rx="4" fill="var(--diagram-warning-bg, #FFFBEB)" stroke="var(--diagram-warning, #D97706)" stroke-width="0.8" />
+      <text x="840" y="26" fill="var(--diagram-warning, #D97706)" font-size="9.5" font-weight="700" text-anchor="middle">InnoDB Default</text>
+    </g>
+
+    <!-- ================= ROW 4: SERIALIZABLE ================= -->
+    <g transform="translate(0, 176)">
+      <text x="20" y="30" fill="var(--diagram-success, #059669)" font-size="12" font-weight="700" class="code-font">Serializable</text>
+
+      <!-- Dirty: Prevented -->
+      <rect x="220" y="12" width="100" height="26" rx="5" fill="var(--diagram-success-bg, #ECFDF5)" />
+      <text x="270" y="29" fill="var(--diagram-success, #059669)" font-size="10.5" font-weight="700" text-anchor="middle">✓ Prevented</text>
+
+      <!-- Non-Repeatable: Prevented -->
+      <rect x="370" y="12" width="100" height="26" rx="5" fill="var(--diagram-success-bg, #ECFDF5)" />
+      <text x="420" y="29" fill="var(--diagram-success, #059669)" font-size="10.5" font-weight="700" text-anchor="middle">✓ Prevented</text>
+
+      <!-- Phantom: Prevented -->
+      <rect x="530" y="12" width="100" height="26" rx="5" fill="var(--diagram-success-bg, #ECFDF5)" />
+      <text x="580" y="29" fill="var(--diagram-success, #059669)" font-size="10.5" font-weight="700" text-anchor="middle">✓ Prevented</text>
+
+      <!-- Write Skew: Prevented -->
+      <rect x="685" y="12" width="100" height="26" rx="5" fill="var(--diagram-success-bg, #ECFDF5)" />
+      <text x="735" y="29" fill="var(--diagram-success, #059669)" font-size="10.5" font-weight="700" text-anchor="middle">✓ Prevented</text>
+
+      <!-- Engine tag -->
+      <rect x="795" y="12" width="90" height="26" rx="4" fill="var(--diagram-success-bg, #ECFDF5)" stroke="var(--diagram-success, #059669)" stroke-width="0.8" />
+      <text x="840" y="28" fill="var(--diagram-success, #059669)" font-size="9.5" font-weight="700" text-anchor="middle">Strict SSI</text>
+    </g>
+
+    <!-- Table Outer Border on top -->
+    <rect x="0" y="0" width="900" height="225" rx="10" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5" />
+  </g>
+
+  <!-- ==================== BOTTOM TRADEOFF SPECTRUM ==================== -->
+  <g id="tradeoff-bar" transform="translate(30, 345)">
+    <rect x="0" y="0" width="900" height="52" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2" />
+
+    <!-- Left: Concurrency Pill -->
+    <rect x="15" y="11" width="220" height="30" rx="6" fill="var(--diagram-primary-bg, #EFF6FF)" stroke="var(--diagram-primary, #2563EB)" stroke-width="1" />
+    <text x="125" y="30" fill="var(--diagram-primary, #2563EB)" font-size="11" font-weight="700" text-anchor="middle">◄ Maximum Concurrency &amp; Speed</text>
+
+    <!-- Center Spectrum Arrow / Text -->
+    <g transform="translate(245, 16)">
+      <line x1="15" y1="10" x2="395" y2="10" stroke="var(--diagram-text-muted, #475569)" stroke-width="2" stroke-dasharray="4 4" />
+      <text x="205" y="7" fill="var(--diagram-title, #0F172A)" font-size="11" font-weight="700" text-anchor="middle">Increasing Isolation &amp; Lock Overhead ──►</text>
+      <text x="205" y="22" fill="var(--diagram-text-muted, #475569)" font-size="9.5" text-anchor="middle">Higher consistency requires retrying serialization failures</text>
+    </g>
+
+    <!-- Right: Consistency Pill -->
+    <rect x="665" y="11" width="220" height="30" rx="6" fill="var(--diagram-success-bg, #ECFDF5)" stroke="var(--diagram-success, #059669)" stroke-width="1" />
+    <text x="775" y="30" fill="var(--diagram-success, #059669)" font-size="11" font-weight="700" text-anchor="middle">Maximum Data Correctness ►</text>
+  </g>
+</svg>

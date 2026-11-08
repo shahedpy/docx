@@ -177,12 +177,14 @@ from a technology category alone.
 Advanced Database Concepts
 --------------------------
 
-1. **MVCC (Multi-Version Concurrency Control)** - Enables non-blocking reads by serving snapshot versions of data.
+1. **MVCC (Multi-Version Concurrency Control)** - Enables non-blocking reads by
+   serving snapshot versions of data. For full architecture, see
+   :doc:`Transactions and Concurrency Control <../sql/transactions_and_concurrency>`.
 2. **Write-Ahead Log (WAL)** - Logs changes before applying them to ensure durability and crash recovery.
-3. **Deadlocks** - Circular waits between transactions; database engines commonly
-   detect them and abort a transaction so work can continue.
-4. **Phantom Reads** - A type of anomaly where new rows appear in re-run queries during a transaction.
-5. **Isolation Levels** - Define how transactions interact (Read Uncommitted → Serializable).
+3. **Deadlocks** - Circular waits between transactions; database engines detect them
+   via Wait-For Graphs and abort a victim transaction so work can continue.
+4. **Phantom Reads** - A concurrency anomaly where new rows appear in re-run queries during a transaction.
+5. **Isolation Levels** - Define how transactions interact and prevent anomalies (Read Uncommitted → Serializable).
 6. **Query Planner** - Decides how to execute a SQL query (for index lookup
    trade-offs and examples, see :ref:`sql-indexes`).
 7. **Execution Plan** - A step-by-step breakdown of how the database will run your query.

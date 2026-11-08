@@ -27,9 +27,11 @@ Common RDBMS capabilities include:
   additional work when data changes; see :ref:`sql-indexes`.
 * Normalization techniques that reduce repeated facts and update anomalies;
   see :ref:`sql-normalization`.
+* Transactions that guarantee atomic execution, ACID properties, and isolation;
+  see :doc:`transactions_and_concurrency`.
 * User roles and privileges in many systems. Concurrent sessions are also
   common, but access-control features and transaction-isolation behavior vary
-  by engine and configuration.
+  by engine and configuration; see :ref:`sql-transaction`.
 
 Common Data Types
 -----------------
@@ -886,52 +888,41 @@ Query Optimization Checklist
 
 .. _sql-transaction:
 
-Transaction
------------
+Transactions and Concurrency Control
+------------------------------------
 
-A transaction groups database operations so they either all succeed or all fail.
-
-.. code:: sql
-
-   START TRANSACTION;
-
-   UPDATE accounts
-   SET balance = balance - 100
-   WHERE id = 1;
-
-   UPDATE accounts
-   SET balance = balance + 100
-   WHERE id = 2;
-
-   COMMIT;
-
-This illustrates grouping only. A real transfer must verify both accounts,
-permissions, amount, currency, and sufficient funds; lock or conditionally
-update the relevant rows, check affected-row counts, and roll back on failure.
-Application code must handle errors and issue ``ROLLBACK``; a failed statement
-does not universally roll back the whole transaction automatically.
+A database transaction groups one or more SQL operations into a single logical
+unit of work that either completely succeeds or leaves the database completely
+unchanged. Transactions are governed by the four **ACID** guarantees (Atomicity,
+Consistency, Isolation, and Durability) to ensure data reliability across multi-user
+environments, system crashes, and concurrent workloads.
 
 .. _sql-acid:
 
-ACID
-----
+The ACID Guarantees
+~~~~~~~~~~~~~~~~~~~
 
-ACID describes the reliability guarantees expected from database transactions.
+- **Atomicity**: All operations in a transaction succeed, or none are kept. Partial
+  failures trigger automatic rollback via undo logs.
+- **Consistency**: The transaction transitions the database strictly between valid
+  states, preserving all schema constraints and domain invariants.
+- **Isolation**: Controls visibility and interference between concurrent transactions,
+  preventing race conditions like Dirty Reads, Non-Repeatable Reads, and Lost Updates.
+- **Durability**: Once committed, modifications survive system crashes and power
+  failures via non-volatile Write-Ahead Logging (WAL).
 
-- **Atomicity** - All operations in a transaction succeed, or none are kept.
-- **Consistency** - Data moves from one valid state to another valid state.
-- **Isolation** - Controls visibility and interference between concurrent
-  transactions; the chosen level determines which anomalies remain possible.
-- **Durability** - Committed data survives crashes and restarts.
+For in-depth architectural coverage, including the complete transaction lifecycle,
+locking protocols (Shared vs. Exclusive, Two-Phase Locking), concurrency control
+paradigms (Pessimistic, Optimistic OCC, and Multi-Version MVCC), ANSI SQL-92
+isolation levels, two-session verification scripts, and production troubleshooting:
 
-Isolation and Schema Design
----------------------------
+* See the comprehensive canonical guide: :doc:`transactions_and_concurrency`.
 
-Isolation levels differ between database engines. Read Committed generally
-prevents dirty reads, but repeated queries can observe newer committed data.
-Serializable provides behavior equivalent to some serial execution, often at
-the cost of blocking or transaction retries. Use the engine's documentation,
-constraints, and two-session tests to validate the operation's invariant.
+.. toctree::
+   :maxdepth: 2
+   :caption: Transactions and Concurrency Control
+
+   transactions_and_concurrency
 
 .. _sql-normalization:
 

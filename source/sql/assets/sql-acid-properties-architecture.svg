@@ -1,0 +1,298 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 435" width="100%" height="100%" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">ACID Properties of Relational Database Systems</title>
+  <desc id="desc">Architectural breakdown of the four ACID guarantees: Atomicity (all-or-nothing rollback), Consistency (valid-to-valid state transitions), Isolation (independent concurrent execution without interference), and Durability (persistence via Write-Ahead Logging).</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-primary: #2563EB;
+        --diagram-primary-bg: #EFF6FF;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ECFDF5;
+        --diagram-danger: #DC2626;
+        --diagram-danger-bg: #FEF2F2;
+        --diagram-warning: #D97706;
+        --diagram-warning-bg: #FFFBEB;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-bg: #F5F3FF;
+        --shadow-color: rgba(15, 23, 42, 0.08);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-primary: #3B82F6;
+          --diagram-primary-bg: #172554;
+          --diagram-success: #10B981;
+          --diagram-success-bg: #064E3B;
+          --diagram-danger: #EF4444;
+          --diagram-danger-bg: #450A0A;
+          --diagram-warning: #F59E0B;
+          --diagram-warning-bg: #451A03;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-bg: #2E1065;
+          --shadow-color: rgba(0, 0, 0, 0.35);
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg,
+      html[data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-primary: #3B82F6;
+        --diagram-primary-bg: #172554;
+        --diagram-success: #10B981;
+        --diagram-success-bg: #064E3B;
+        --diagram-danger: #EF4444;
+        --diagram-danger-bg: #450A0A;
+        --diagram-warning: #F59E0B;
+        --diagram-warning-bg: #451A03;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-bg: #2E1065;
+        --shadow-color: rgba(0, 0, 0, 0.35);
+      }
+
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+
+      .code-font {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="100%" height="100%" fill="var(--diagram-bg, #F8FAFC)" />
+
+  <!-- Canvas Header -->
+  <g id="header-group" transform="translate(30, 20)">
+    <rect x="0" y="0" width="140" height="24" rx="12" fill="var(--diagram-primary-bg, #EFF6FF)" stroke="var(--diagram-primary, #2563EB)" stroke-width="1" />
+    <text x="70" y="16" fill="var(--diagram-primary, #2563EB)" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="0.5">ACID PRINCIPLES</text>
+
+    <text x="0" y="52" fill="var(--diagram-title, #0F172A)" font-size="22" font-weight="800">ACID Properties of Relational Database Systems</text>
+    <text x="0" y="74" fill="var(--diagram-text-muted, #475569)" font-size="13" font-weight="400">Four foundational pillars guaranteeing data correctness, integrity, and fault tolerance across concurrent workloads.</text>
+  </g>
+
+  <!-- Top-Right Badge -->
+  <g transform="translate(730, 25)">
+    <rect x="0" y="0" width="200" height="28" rx="14" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
+    <circle cx="16" cy="14" r="5" fill="var(--diagram-primary, #2563EB)" />
+    <text x="30" y="18" fill="var(--diagram-text, #1E293B)" font-size="11" font-weight="600">RDBMS Reliability Core</text>
+  </g>
+
+  <!-- ==================== CARD 1: ATOMICITY (x=30) ==================== -->
+  <g id="card-atomicity" transform="translate(30, 105)">
+    <rect x="0" y="0" width="210" height="260" rx="10" fill="var(--diagram-surface, #FFFFFF)" filter="drop-shadow(0 2px 4px var(--shadow-color, rgba(15, 23, 42, 0.08)))" />
+
+    <!-- Header Band -->
+    <path d="M 0 10 A 10 10 0 0 1 10 0 L 200 0 A 10 10 0 0 1 210 10 L 210 46 L 0 46 Z" fill="var(--diagram-primary-bg, #EFF6FF)" />
+    <!-- Big Letter Badge -->
+    <rect x="12" y="8" width="30" height="30" rx="6" fill="var(--diagram-primary, #2563EB)" />
+    <text x="27" y="29" fill="#FFFFFF" font-size="18" font-weight="800" text-anchor="middle">A</text>
+    <text x="50" y="23" fill="var(--diagram-title, #0F172A)" font-size="13" font-weight="800">Atomicity</text>
+    <text x="50" y="38" fill="var(--diagram-primary, #2563EB)" font-size="10.5" font-weight="600">All or Nothing</text>
+
+    <!-- Mini Visual Diagram -->
+    <g transform="translate(15, 56)">
+      <rect x="0" y="0" width="180" height="66" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
+      <!-- Step 1 OK -->
+      <rect x="10" y="8" width="160" height="15" rx="3" fill="var(--diagram-success-bg, #ECFDF5)" />
+      <text x="18" y="19" fill="var(--diagram-success, #059669)" font-size="9" font-weight="700">✓ Op 1: Debit Account</text>
+      <!-- Step 2 FAIL -->
+      <rect x="10" y="27" width="160" height="15" rx="3" fill="var(--diagram-danger-bg, #FEF2F2)" />
+      <text x="18" y="38" fill="var(--diagram-danger, #DC2626)" font-size="9" font-weight="700">✗ Op 2: System Crash</text>
+      <!-- Rollback result -->
+      <path d="M 15 48 L 165 48" stroke="var(--diagram-danger, #DC2626)" stroke-width="1.5" stroke-dasharray="3 3" />
+      <text x="90" y="60" fill="var(--diagram-danger, #DC2626)" font-size="9" font-weight="700" text-anchor="middle">↩ Total Undo via Rollback</text>
+    </g>
+
+    <!-- Description -->
+    <text x="15" y="142" fill="var(--diagram-text, #1E293B)" font-size="11" font-weight="500">
+      <tspan x="15" dy="0">All operations succeed as</tspan>
+      <tspan x="15" dy="16">one atomic block, or none</tspan>
+      <tspan x="15" dy="16">are kept. Crash recovery</tspan>
+      <tspan x="15" dy="16">discards partial work.</tspan>
+    </text>
+
+    <!-- Mechanism Pill -->
+    <g transform="translate(15, 218)">
+      <rect x="0" y="0" width="180" height="28" rx="6" fill="var(--diagram-primary-bg, #EFF6FF)" stroke="var(--diagram-primary, #2563EB)" stroke-width="1" />
+      <text x="90" y="18" fill="var(--diagram-primary, #2563EB)" font-size="10" font-weight="700" text-anchor="middle">Engine: Undo Logs / Rollback</text>
+    </g>
+
+    <rect x="0" y="0" width="210" height="260" rx="10" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5" />
+  </g>
+
+  <!-- ==================== CARD 2: CONSISTENCY (x=260) ==================== -->
+  <g id="card-consistency" transform="translate(260, 105)">
+    <rect x="0" y="0" width="210" height="260" rx="10" fill="var(--diagram-surface, #FFFFFF)" filter="drop-shadow(0 2px 4px var(--shadow-color, rgba(15, 23, 42, 0.08)))" />
+
+    <!-- Header Band -->
+    <path d="M 0 10 A 10 10 0 0 1 10 0 L 200 0 A 10 10 0 0 1 210 10 L 210 46 L 0 46 Z" fill="var(--diagram-success-bg, #ECFDF5)" />
+    <!-- Big Letter Badge -->
+    <rect x="12" y="8" width="30" height="30" rx="6" fill="var(--diagram-success, #059669)" />
+    <text x="27" y="29" fill="#FFFFFF" font-size="18" font-weight="800" text-anchor="middle">C</text>
+    <text x="50" y="23" fill="var(--diagram-title, #0F172A)" font-size="13" font-weight="800">Consistency</text>
+    <text x="50" y="38" fill="var(--diagram-success, #059669)" font-size="10.5" font-weight="600">Preserve Invariants</text>
+
+    <!-- Mini Visual Diagram -->
+    <g transform="translate(15, 56)">
+      <rect x="0" y="0" width="180" height="66" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
+      <!-- State Transition -->
+      <rect x="10" y="10" width="45" height="22" rx="4" fill="var(--diagram-success-bg, #ECFDF5)" stroke="var(--diagram-success, #059669)" stroke-width="1" />
+      <text x="32.5" y="25" fill="var(--diagram-success, #059669)" font-size="9" font-weight="700" text-anchor="middle">Valid S₀</text>
+
+      <path d="M 60 21 L 115 21" stroke="var(--diagram-success, #059669)" stroke-width="1.8" marker-end="url(#arrow-success)" />
+      <text x="88" y="15" fill="var(--diagram-text-muted, #475569)" font-size="8.5" text-anchor="middle">Tx Commit</text>
+
+      <rect x="122" y="10" width="48" height="22" rx="4" fill="var(--diagram-success-bg, #ECFDF5)" stroke="var(--diagram-success, #059669)" stroke-width="1" />
+      <text x="146" y="25" fill="var(--diagram-success, #059669)" font-size="9" font-weight="700" text-anchor="middle">Valid S₁</text>
+
+      <!-- Subtitle rule -->
+      <text x="90" y="52" fill="var(--diagram-text, #1E293B)" font-size="9" font-weight="600" text-anchor="middle">Enforces Foreign Keys &amp; CHECK</text>
+    </g>
+
+    <!-- Description -->
+    <text x="15" y="142" fill="var(--diagram-text, #1E293B)" font-size="11" font-weight="500">
+      <tspan x="15" dy="0">Data transitions strictly</tspan>
+      <tspan x="15" dy="16">between valid states. All</tspan>
+      <tspan x="15" dy="16">entity, schema, and domain</tspan>
+      <tspan x="15" dy="16">rules must remain intact.</tspan>
+    </text>
+
+    <!-- Mechanism Pill -->
+    <g transform="translate(15, 218)">
+      <rect x="0" y="0" width="180" height="28" rx="6" fill="var(--diagram-success-bg, #ECFDF5)" stroke="var(--diagram-success, #059669)" stroke-width="1" />
+      <text x="90" y="18" fill="var(--diagram-success, #059669)" font-size="10" font-weight="700" text-anchor="middle">Engine: Schema Constraints</text>
+    </g>
+
+    <rect x="0" y="0" width="210" height="260" rx="10" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5" />
+  </g>
+
+  <!-- ==================== CARD 3: ISOLATION (x=490) ==================== -->
+  <g id="card-isolation" transform="translate(490, 105)">
+    <rect x="0" y="0" width="210" height="260" rx="10" fill="var(--diagram-surface, #FFFFFF)" filter="drop-shadow(0 2px 4px var(--shadow-color, rgba(15, 23, 42, 0.08)))" />
+
+    <!-- Header Band -->
+    <path d="M 0 10 A 10 10 0 0 1 10 0 L 200 0 A 10 10 0 0 1 210 10 L 210 46 L 0 46 Z" fill="var(--diagram-purple-bg, #F5F3FF)" />
+    <!-- Big Letter Badge -->
+    <rect x="12" y="8" width="30" height="30" rx="6" fill="var(--diagram-purple, #7C3AED)" />
+    <text x="27" y="29" fill="#FFFFFF" font-size="18" font-weight="800" text-anchor="middle">I</text>
+    <text x="50" y="23" fill="var(--diagram-title, #0F172A)" font-size="13" font-weight="800">Isolation</text>
+    <text x="50" y="38" fill="var(--diagram-purple, #7C3AED)" font-size="10.5" font-weight="600">No Interference</text>
+
+    <!-- Mini Visual Diagram -->
+    <g transform="translate(15, 56)">
+      <rect x="0" y="0" width="180" height="66" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
+      <!-- Parallel Tx with Wall -->
+      <rect x="10" y="10" width="65" height="46" rx="4" fill="var(--diagram-purple-bg, #F5F3FF)" stroke="var(--diagram-purple, #7C3AED)" stroke-width="1" />
+      <text x="42.5" y="28" fill="var(--diagram-purple, #7C3AED)" font-size="9.5" font-weight="700" text-anchor="middle">Tx 1</text>
+      <text x="42.5" y="44" fill="var(--diagram-text-muted, #475569)" font-size="8.5" text-anchor="middle">In-Flight</text>
+
+      <!-- Isolation Wall -->
+      <line x1="90" y1="8" x2="90" y2="58" stroke="var(--diagram-danger, #DC2626)" stroke-width="2.5" stroke-dasharray="3 3" />
+
+      <rect x="105" y="10" width="65" height="46" rx="4" fill="var(--diagram-purple-bg, #F5F3FF)" stroke="var(--diagram-purple, #7C3AED)" stroke-width="1" />
+      <text x="137.5" y="28" fill="var(--diagram-purple, #7C3AED)" font-size="9.5" font-weight="700" text-anchor="middle">Tx 2</text>
+      <text x="137.5" y="44" fill="var(--diagram-text-muted, #475569)" font-size="8.5" text-anchor="middle">Isolated</text>
+    </g>
+
+    <!-- Description -->
+    <text x="15" y="142" fill="var(--diagram-text, #1E293B)" font-size="11" font-weight="500">
+      <tspan x="15" dy="0">Concurrent transactions</tspan>
+      <tspan x="15" dy="16">cannot see uncommitted</tspan>
+      <tspan x="15" dy="16">intermediate data. Each</tspan>
+      <tspan x="15" dy="16">appears to run alone.</tspan>
+    </text>
+
+    <!-- Mechanism Pill -->
+    <g transform="translate(15, 218)">
+      <rect x="0" y="0" width="180" height="28" rx="6" fill="var(--diagram-purple-bg, #F5F3FF)" stroke="var(--diagram-purple, #7C3AED)" stroke-width="1" />
+      <text x="90" y="18" fill="var(--diagram-purple, #7C3AED)" font-size="10" font-weight="700" text-anchor="middle">Engine: Locks (2PL) / MVCC</text>
+    </g>
+
+    <rect x="0" y="0" width="210" height="260" rx="10" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5" />
+  </g>
+
+  <!-- ==================== CARD 4: DURABILITY (x=720) ==================== -->
+  <g id="card-durability" transform="translate(720, 105)">
+    <rect x="0" y="0" width="210" height="260" rx="10" fill="var(--diagram-surface, #FFFFFF)" filter="drop-shadow(0 2px 4px var(--shadow-color, rgba(15, 23, 42, 0.08)))" />
+
+    <!-- Header Band -->
+    <path d="M 0 10 A 10 10 0 0 1 10 0 L 200 0 A 10 10 0 0 1 210 10 L 210 46 L 0 46 Z" fill="var(--diagram-warning-bg, #FFFBEB)" />
+    <!-- Big Letter Badge -->
+    <rect x="12" y="8" width="30" height="30" rx="6" fill="var(--diagram-warning, #D97706)" />
+    <text x="27" y="29" fill="#FFFFFF" font-size="18" font-weight="800" text-anchor="middle">D</text>
+    <text x="50" y="23" fill="var(--diagram-title, #0F172A)" font-size="13" font-weight="800">Durability</text>
+    <text x="50" y="38" fill="var(--diagram-warning, #D97706)" font-size="10.5" font-weight="600">Crash Survival</text>
+
+    <!-- Mini Visual Diagram -->
+    <g transform="translate(15, 56)">
+      <rect x="0" y="0" width="180" height="66" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
+      <!-- RAM buffer -> WAL Disk -->
+      <rect x="10" y="12" width="52" height="42" rx="4" fill="var(--diagram-warning-bg, #FFFBEB)" stroke="var(--diagram-warning, #D97706)" stroke-width="1" />
+      <text x="36" y="28" fill="var(--diagram-warning, #D97706)" font-size="9" font-weight="700" text-anchor="middle">RAM</text>
+      <text x="36" y="42" fill="var(--diagram-text-muted, #475569)" font-size="8" text-anchor="middle">Buffer Pool</text>
+
+      <!-- Sync Arrow -->
+      <path d="M 68 33 L 105 33" stroke="var(--diagram-warning, #D97706)" stroke-width="2" marker-end="url(#arrow)" />
+      <text x="86" y="26" fill="var(--diagram-warning, #D97706)" font-size="7.5" font-weight="700" text-anchor="middle">fsync</text>
+
+      <!-- Disk Cylinder -->
+      <g transform="translate(112, 10)">
+        <ellipse cx="28" cy="10" rx="26" ry="7" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-title, #0F172A)" stroke-width="1.2" />
+        <path d="M 2 10 L 2 36 A 26 7 0 0 0 54 36 L 54 10" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-title, #0F172A)" stroke-width="1.2" />
+        <text x="28" y="28" fill="var(--diagram-title, #0F172A)" font-size="9" font-weight="700" text-anchor="middle">WAL Disk</text>
+      </g>
+    </g>
+
+    <!-- Description -->
+    <text x="15" y="142" fill="var(--diagram-text, #1E293B)" font-size="11" font-weight="500">
+      <tspan x="15" dy="0">Once committed, changes</tspan>
+      <tspan x="15" dy="16">persist permanently on non-</tspan>
+      <tspan x="15" dy="16">volatile storage, even if</tspan>
+      <tspan x="15" dy="16">the database server crashes.</tspan>
+    </text>
+
+    <!-- Mechanism Pill -->
+    <g transform="translate(15, 218)">
+      <rect x="0" y="0" width="180" height="28" rx="6" fill="var(--diagram-warning-bg, #FFFBEB)" stroke="var(--diagram-warning, #D97706)" stroke-width="1" />
+      <text x="90" y="18" fill="var(--diagram-warning, #D97706)" font-size="10" font-weight="700" text-anchor="middle">Engine: Write-Ahead Log (WAL)</text>
+    </g>
+
+    <rect x="0" y="0" width="210" height="260" rx="10" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5" />
+  </g>
+
+  <!-- ==================== BOTTOM SUMMARY BANNER ==================== -->
+  <g transform="translate(30, 380)">
+    <rect x="0" y="0" width="900" height="42" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2" />
+    <circle cx="24" cy="21" r="9" fill="var(--diagram-primary-bg, #EFF6FF)" />
+    <text x="24" y="25" fill="var(--diagram-primary, #2563EB)" font-size="11" font-weight="800" text-anchor="middle">★</text>
+    <text x="44" y="18" fill="var(--diagram-title, #0F172A)" font-size="11.5" font-weight="700">Production Summary:</text>
+    <text x="180" y="18" fill="var(--diagram-text, #1E293B)" font-size="11">Atomicity and Durability protect against system crashes; Consistency and Isolation preserve multi-user correctness.</text>
+    <text x="44" y="33" fill="var(--diagram-text-muted, #475569)" font-size="10.5">ACID guarantees are implemented through the collaborative interplay of Undo Logs, Redo Logs (WAL), and Lock/Snapshot engines.</text>
+  </g>
+</svg>
