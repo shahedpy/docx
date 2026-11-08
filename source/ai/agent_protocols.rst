@@ -72,7 +72,31 @@ universal protocol, every agent framework or host application must build bespoke
 proprietary connectors for every database, issue tracker, filesystem, and third-party
 API. MCP replaces this fragmented ecosystem with a single open standard that allows
 any foundation model, agent client, and external service to communicate
-seamlessly.
+seamlessly:
+
+.. note::
+   **Guiding Architecture Maxim**:
+
+   *MCP decouples AI from systems. Change servers, not your agent.*
+   *Connect once. Integrate anything. Scale everywhere.*
+
+Five Core Architectural Goals
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+MCP is engineered around five fundamental goals designed to support scalable enterprise
+AI deployments:
+
+1. **Standardized Interactions**: Replaces disparate REST, GraphQL, SDK, and ad-hoc
+   interfaces with uniform JSON-RPC 2.0 message framing and typed schemas.
+2. **Secure by Design**: Mandates explicit cryptographic authentication, least-privilege
+   authorization, root directory sandboxing, and Human-in-the-Loop approval gates.
+3. **Extensible and Future-Proof**: Allows developers to add, update, or replace backend
+   tools and storage engines without modifying the foundation model or host agent.
+4. **Model and Platform Agnostic**: Functions uniformly across local and cloud models
+   (Anthropic Claude, OpenAI GPT, Google Gemini, Ollama, open-weight models) and hosts
+   (VS Code, JetBrains, terminal agents, headless autonomous pipelines).
+5. **Reliable and Observable**: Delivers deterministic capability handshakes, timeout
+   governance, structured error codes, and distributed audit logging.
 
 .. figure:: assets/mcp-architecture-and-flow.svg
    :alt: Detailed architecture diagram of the Model Context Protocol (MCP): An MCP Host coordinates embedded MCP Clients, each communicating over stdio or Streamable HTTP with an external MCP Server exposing Tools, Resources, and Prompts using JSON-RPC 2.0.
@@ -82,26 +106,42 @@ seamlessly.
 
    Model Context Protocol (MCP) host-client-server architecture, server primitives, and JSON-RPC 2.0 request flow.
 
-Core Architecture and Coordination Roles
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+The 5-Layer Stack Architecture
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-MCP establishes three distinct operational roles with explicit separation of
-concerns:
+MCP structures agent integrations into five distinct abstraction layers, providing
+clear separation of concerns from user-facing agent harnesses down to physical
+storage engines and third-party APIs:
 
-- **MCP Host**: The coordinating application environment (such as an IDE,
-  command-line agent, chat interface, or autonomous workflow runner). The host
-  orchestrates client lifecycles, aggregates capabilities across multiple servers,
-  injects retrieved context into the model's prompt window, and enforces security
-  and user consent policies.
-- **MCP Client**: A protocol participant embedded within the host application.
-  MCP enforces a strict **1:1 client-to-server connection model**: each client
-  maintains an isolated, stateful connection to exactly one MCP server over a
-  defined transport, handling protocol negotiation, request framing, and event
-  dispatching.
-- **MCP Server**: A specialized, lightweight program or microservice that exposes
-  specific capabilities to models. A server can be a local command-line executable
-  accessing local files or a remote service providing enterprise database queries,
-  Git operations, or CRM lookups.
+1. **Application Layer (AI Agents & Host LLMs)**:
+   The top-level operational environment (such as an IDE, CLI assistant, or autonomous
+   workflow harness). The application layer coordinates model reasoning, formulates
+   prompts, manages memory budgets, and requests tool executions based on user objectives.
+2. **Client Layer (MCP Client Protocol Instance)**:
+   An embedded client residing inside the host application. MCP enforces a strict **1:1
+   client-to-server connection model**: each client instance maintains an isolated,
+   stateful session with one MCP server, executing capability negotiation, request
+   dispatching, response sanitization, and reverse primitive routing.
+3. **Protocol & Transport Layer (JSON-RPC 2.0 Framing)**:
+   The standardized communication conduit. Encapsulates messages using JSON-RPC 2.0 framing,
+   providing bidirectional request-response pairing, streaming notifications, and
+   transport-agnostic delivery across local and network channels.
+4. **Server Layer (MCP Server Instance)**:
+   A lightweight program or microservice that exposes domain-specific capabilities. The
+   server registers available primitives, validates parameters against declared schemas,
+   and invokes backend systems within authorized boundaries.
+5. **Resource Layer (External Systems & Infrastructure)**:
+   The physical systems of record and action: local filesystems, relational databases
+   (PostgreSQL, SQLite), cloud SaaS platforms (GitHub, Jira, Salesforce), REST/gRPC
+   APIs, and hardware/IoT interfaces.
+
+.. figure:: assets/mcp-layered-architecture-and-transports.svg
+   :alt: Detailed architectural diagram showing the 5-layer MCP abstraction stack (Application, Client, Protocol, Server, Resource) mapped against 5 production transport topologies (stdio, Streamable HTTP, WebSocket, Cloud Gateway, Message Queue).
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Model Context Protocol 5-layer abstraction stack and transport topology matrix.
 
 Server Primitives and Control Hierarchy
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -156,25 +196,53 @@ it is invoked:
      - Triggered explicitly by human (e.g. ``/slash-command``)
      - Packaging reusable workflows and standardized instructions with parameter injection.
 
-Transports and JSON-RPC 2.0 Framing
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Transports, Framing, and Reliability Mechanics
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 All MCP communication is framed using **JSON-RPC 2.0** (supporting requests,
-responses, and one-way notifications). MCP defines two primary transports to suit
-different deployment topologies:
+responses, and one-way notifications). MCP defines multiple transport options to suit
+varying deployment topologies:
 
-- **Local Transport (``stdio``)**:
+- **Local Standard I/O (``stdio``)**:
   The host spawns the MCP server as a local child subprocess and communicates over
   its standard input (``stdin``) and standard output (``stdout``). Standard I/O
-  transport delivers high throughput and sub-millisecond latency with zero open
-  network ports, simplifying local process isolation and desktop application
-  security.
-- **Remote Transport (``Streamable HTTP`` / SSE)**:
-  Designed for distributed, multi-tenant cloud services and enterprise
-  microservices. Clients initiate HTTP connections using modern Streamable HTTP (or
-  Server-Sent Events) to stream server responses, and deliver client-to-server
-  requests via standard HTTP POST calls, enabling firewall traversal and enterprise
-  reverse-proxy integration.
+  transport delivers sub-millisecond latency with zero open network ports,
+  simplifying desktop application security and operating system process sandboxing.
+- **Remote Streamable HTTP (SSE / Streamable HTTP)**:
+  Designed for distributed, multi-tenant cloud microservices. Clients send JSON-RPC
+  requests using standard HTTP POST calls, and servers stream real-time updates and
+  results over Server-Sent Events (SSE) or HTTP/2 chunked streams.
+- **Persistent Duplex Socket (WebSocket)**:
+  Provides persistent bidirectional communication over a single TCP connection. Ideal
+  for real-time interactive multi-agent sessions requiring low handshake overhead
+  and continuous bi-directional event emission.
+- **Managed Cloud Gateway**:
+  An enterprise ingress proxy that terminates client traffic, validates user identity,
+  injects organization OAuth tokens, enforces team rate limits, and routes requests to
+  internal MCP servers.
+- **Asynchronous Message Queue**:
+  Integrates Kafka, RabbitMQ, or AWS SQS brokers between agents and background tool
+  workers. Useful for long-running batch tasks where immediate synchronous response
+  is not required.
+
+Protocol Reliability and Fault Tolerance
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Production MCP deployments implement explicit reliability patterns to prevent agent
+hangs and partial failures:
+
+1. **Idempotency Keys**: Mutating tool calls (such as creating Jira tickets or database
+   inserts) include client-generated idempotency keys in request parameters to prevent
+   duplicate execution on network retries.
+2. **Bounded Request Timeouts**: Clients enforce strict per-tool timeouts (e.g., 5 seconds
+   for database queries, 30 seconds for web searches), aborting delayed calls and
+   returning structured timeout errors to the model.
+3. **Exponential Backoff and Retries**: Transient transport disconnects trigger automated
+   exponential backoff retries with randomized jitter.
+4. **Structured JSON-RPC Error Codes**: Errors return standard JSON-RPC codes (e.g.,
+   ``-32700`` Parse error, ``-32600`` Invalid request, ``-32601`` Method not found,
+   ``-32602`` Invalid params, ``-32603`` Internal error) alongside human-readable
+   diagnostic messages.
 
 Example Tool Invocation Request (JSON-RPC 2.0):
 
@@ -209,6 +277,49 @@ Example Server Response:
        "isError": false
      }
    }
+
+End-to-End Runtime Message Flow
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+MCP executes requests through a deterministic 6-stage operational cycle: **Discover →
+Select → Request → Receive → Process → Observe**. This cycle governs the interaction
+between the AI Application, MCP Client, MCP Server, and External System:
+
+.. figure:: assets/mcp-message-flow-sequence.svg
+   :alt: Chronological sequence diagram showing the 6-stage MCP execution lifecycle across AI Agent, MCP Client, MCP Server, and External System lifelines (Discover, Select, Request, Receive, Process, Observe).
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   MCP runtime message flow and the 6-stage operational execution lifecycle.
+
+The six sequential stages progress as follows:
+
+1. **Stage 1 (Discover)**:
+   The MCP Client queries the MCP Server for available capabilities via ``tools/list``,
+   ``resources/list``, and ``prompts/list``. The server responds with a structured
+   manifest declaring tool names, descriptions, and JSON Schema argument specifications.
+2. **Stage 2 (Select)**:
+   The AI Application evaluates user prompts and context. When tool assistance is required,
+   the model formulates an execution plan and selects the target capability and parameters.
+   The MCP Client validates parameters against the declared schema and returns an internal
+   acknowledgment.
+3. **Stage 3 (Request & Execute)**:
+   The client issues a framed ``tools/call`` JSON-RPC request to the server. The server
+   verifies permissions, executes the corresponding action or query against the external
+   system (such as running SQL on PostgreSQL or reading a disk file), and collects raw output.
+4. **Stage 4 (Receive)**:
+   The server wraps external system outputs into a standardized JSON-RPC result payload
+   (``result: { content: [...] }``) and dispatches it back across the transport to the
+   MCP client.
+5. **Stage 5 (Process)**:
+   The MCP client receives and sanitizes the tool payload. It injects the structured
+   result directly into the host LLM's active prompt context. The foundation model evaluates
+   the data and synthesizes its conversational answer or plans subsequent actions.
+6. **Stage 6 (Observe)**:
+   Telemetry hooks log structured execution metrics across both client and server: request
+   IDs, latency, token overhead, tool success rates, and user approval decisions for
+   compliance and forensic auditing.
 
 Connection Lifecycle and Capability Negotiation
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -335,33 +446,148 @@ Example Sampling Request Initiated by Server:
      }
    }
 
-MCP Security Architecture and Threat Model
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Reference Implementation: File System MCP Server
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Connecting foundation models to live execution environments and third-party tools
-introduces substantial security and privacy attack vectors. MCP implements
-defense-in-depth across four fundamental layers:
+To understand MCP in production, consider the reference **File System MCP Server**.
+This server runs as a local ``stdio`` process, exposing controlled disk access to the
+AI host application while strictly confining file operations to designated workspace
+roots.
 
-1. **Authorization and Token Scoping**:
-   Remote MCP servers require strong authentication using standard OAuth 2.0
-   bearer tokens or mutual TLS. Capabilities are granted using the principle of
-   least privilege: read-only servers must not be granted mutating write scopes.
-2. **Boundary Sandboxing and Roots**:
-   Local ``stdio`` servers must execute within restricted sandbox boundaries (such
-   as containerized processes or restricted OS users). Filesystem access must be
-   strictly bound to roots declared by the host application.
-3. **Human-in-the-Loop (HITL) Approval Gates**:
-   The host application must intercept high-risk or side-effecting tool calls
-   (such as database mutations, file overwrites, code execution, or sending emails)
-   and prompt the user for explicit confirmation before permitting execution.
-4. **Untrusted Tool Result Defense (Indirect Prompt Injection)**:
-   A critical tenet of AI security is: **A tool result is untrusted input. Treat it
-   like user input, not instruction.** External data fetched by tools (such as web
-   page bodies, issue tracker comments, or database records) may contain malicious
-   prompt injection payloads designed to override system instructions. Host
-   applications must isolate tool outputs within structured XML or JSON data
-   boundaries, sanitize control tokens, and evaluate content strictly as data
-   rather than authoritative instructions.
+.. figure:: assets/mcp-filesystem-server-and-governance.svg
+   :alt: Visual guide showing the reference File System MCP Server capability model, the 5 security and governance pillars, and the 6 foundational MCP design principles.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   File System MCP Server capability model, security governance framework, and core design principles.
+
+Core Filesystem Capabilities
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The File System server publishes five essential capability methods:
+
+1. ``list_files(path)``:
+   Recursively or shallowly inspects directory entries, returning file names, sizes,
+   and directory structures. Classified as **Read-Only**; executed automatically.
+2. ``read_file(path)``:
+   Streams text or binary content into the host application. Incorporates chunking and
+   token budgeting to prevent context window overflow. Classified as **Read-Only**;
+   executed automatically.
+3. ``write_file(path, content)``:
+   Performs atomic file creation or overwriting within authorized roots. Classified as
+   **Mutating**; requires host-managed **Human-in-the-Loop (HITL)** approval before execution.
+4. ``search_files(query)``:
+   Executes high-speed glob and regex matching across the workspace tree. Classified as
+   **Read-Only**; executed automatically.
+5. ``delete_file(path)``:
+   Permanently deletes designated files. Classified as **Destructive**; mandates explicit
+   user confirmation and detailed audit log generation.
+
+Example File System Tool Call (``read_file``):
+
+.. code-block:: json
+
+   {
+     "jsonrpc": "2.0",
+     "id": "fs-10",
+     "method": "tools/call",
+     "params": {
+       "name": "read_file",
+       "arguments": {
+         "path": "src/auth/jwt_handler.py"
+       }
+     }
+   }
+
+Server Tool Execution Result:
+
+.. code-block:: json
+
+   {
+     "jsonrpc": "2.0",
+     "id": "fs-10",
+     "result": {
+       "content": [
+         {
+           "type": "text",
+           "text": "import jwt\n\ndef decode_token(token: str) -> dict:\n    return jwt.decode(token, verify=True)"
+         }
+       ],
+       "isError": false
+     }
+   }
+
+Security, Governance, and Policy Enforcement
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Connecting foundation models to live execution environments, operating systems, and
+cloud resources creates substantial security, privacy, and integrity risks. MCP
+establishes a comprehensive **5-Pillar Security and Governance Framework**:
+
+1. **Authentication**:
+   Cryptographic identity verification for all participants. Local ``stdio`` servers
+   inherit process-level identity from the spawning OS user. Remote HTTP and WebSocket
+   servers mandate standard **OAuth 2.0 bearer tokens** or **mutual TLS (mTLS)**
+   with rotating certificates.
+2. **Granular Authorization**:
+   Applies strict principle of least privilege. Servers separate read privileges from
+   write scopes. An analytics server can read database tables but cannot drop tables
+   or modify schema definitions.
+3. **In-Transit and At-Rest Encryption**:
+   All network transports enforce modern **TLS 1.3** encryption. Sensitive payloads
+   (such as database credentials or private user records) leverage envelope encryption
+   before transmission.
+4. **Structured Auditing & Observability**:
+   Immutable JSON-RPC trace logs record every request ID, method name, caller identity,
+   input argument, execution duration, and outcome status for compliance tracking
+   and post-incident forensics.
+5. **Policy Enforcement & HITL Gates**:
+   Host environments enforce rate limits, token quotas, and workspace root boundaries
+   (via ``roots/list``). Crucially, the host enforces **Human-in-the-Loop (HITL)** approval
+   gates: any tool call that performs mutating actions (database writes, file deletions,
+   financial transactions, code execution) must pause execution and obtain explicit human
+   confirmation before proceeding.
+
+Defense Against Untrusted Tool Outputs (Indirect Prompt Injection)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+A foundational rule of autonomous AI security is:
+
+.. important::
+   **A tool result is untrusted external input. Treat it like user data, never as system instructions.**
+
+When an MCP tool queries external systems (reading issue trackers, web scrapers, database
+comments, or customer emails), those external records may contain malicious prompt
+injection payloads crafted by adversaries. If an agent naively treats tool outputs as
+authoritative system prompts, the injected instructions can hijack the agent's reasoning loop.
+
+MCP mitigates indirect prompt injection through three defense layers:
+
+- **Strict Data Delimiting**: Tool outputs are wrapped within structured JSON or XML
+  data tags, instructing the model to treat the content exclusively as raw text data.
+- **Context Isolation**: Tool data is separated from system instructions in the model's
+  input context, preventing privilege escalation.
+- **Output Sanitization**: The MCP Client strips control tokens, script tags, and
+  anomalous instructions before passing results to the model context.
+
+The Six Foundational Design Principles
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+MCP is built upon six timeless architectural design principles:
+
+- **Open**: An open specification with an open-source ecosystem. Prevents vendor lock-in
+  and enables community-driven tool and server development.
+- **Human-Centric**: Humans retain ultimate control. Destructive or side-effecting operations
+  always require explicit human confirmation.
+- **Secure**: Zero-trust security is the default architecture, not an afterthought. Every
+  server, capability, and parameter is verified and bounded.
+- **Reliable**: Built for enterprise production with deterministic handshakes, bounded
+  timeouts, idempotency keys, and structured error codes.
+- **Composable**: Mix and match independent, specialized MCP servers into a single
+  coherent agent workspace.
+- **Future-Proof**: Evolve foundation models, update tool implementations, or swap
+  underlying databases without breaking application integrations.
 
 .. note::
    **Guiding Engineering Maxim**:
