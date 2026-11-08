@@ -307,6 +307,31 @@ Every text block must have a defined safe zone.
   center.
 - Keep text fully inside cards, illustration regions, or label zones.
 
+### Mathematical Container Sizing for Pills, Capsules, and Badges
+
+1. **Calculate string length vs container width before coding**:
+   Never draw a pill, capsule, badge, or container box using an arbitrary fixed width
+   (e.g., standardizing on 280px) without calculating the actual text length:
+   - For 11px–13px text: allocate at least **7.5px per character**.
+   - For 14px–16px text: allocate at least **8.5px per character**.
+   - For uppercase, bold, or monospace tokens: allocate at least **9.0px to 9.5px per character**.
+
+2. **Mandatory 16px to 24px inner horizontal clearance**:
+   Every pill, capsule, or container box MUST provide at least **16px to 24px of clear horizontal
+   inner padding on both sides** (32px to 48px total width beyond text length):
+   `container_width >= (char_count × glyph_width) + 32px`
+   - Text must never touch, graze, or collide with rounded corners (`rx`) or borders.
+   - If a flow capsule contains a 40-character string (e.g. `"2. Return Fresh Access Token (+ Rotated Refresh Token)"`),
+     the text alone takes ~310px; the container width MUST be at least **360px–390px**,
+     never squeezed into a 280px capsule.
+
+3. **Uniform vs Content-Sized Flow Capsules**:
+   In vertical sequence diagrams or step-by-step flows:
+   - Either make all step capsules uniform in width based on the **longest** step string
+     in the sequence plus safe padding, OR size each capsule dynamically and center it
+     on the flow line.
+   - Never allow any line of text to extend beyond its capsule border.
+
 ### Final Text-Fit Gate
 
 SVG <text> does not wrap automatically. Before accepting a new or edited
@@ -574,6 +599,41 @@ embedded callout pill, badge, or description box:
 4. Clean layering: Ensure the callout box has a solid or surface fill and
    is ordered after the path in the SVG DOM so the line neatly enters the
    box's left side and exits its right side.
+
+### Mandatory Node Face Midpoint Rule (Zero Corner or Arbitrary Edge Anchoring)
+
+When connecting nodes, cards, or boxes via top, bottom, left, or right faces:
+
+1. **Top and Bottom Connections (Vertical Face Midpoint)**:
+   Any connector originating from or terminating at a top or bottom boundary of a
+   card or node MUST anchor at the exact horizontal midpoint of that face:
+   `anchor_x = node_x + (node_width / 2)`
+   - **Never anchor to corners or arbitrary bounding coordinates:** Never grab
+     `x = node_x` (the top-left corner) or `x = node_x + width` (the right edge)
+     when drawing a vertical drop, bypass, or lifecycle return connector. This
+     causes the connector to sprout awkwardly from a rounded corner or sidewall
+     instead of the node's architectural anchor.
+   - For example, if a View node is declared as `<rect x="660" y="260" width="215" .../>`,
+     any return connector from its bottom face MUST start at `x = 660 + (215 / 2) = 767.5`,
+     never at `x = 660`.
+2. **Left and Right Connections (Horizontal Face Midpoint)**:
+   Any connector originating from or terminating at a left or right boundary of a
+   card or node MUST anchor at the exact vertical midpoint of that face:
+   `anchor_y = node_y + (node_height / 2)`
+   - Never anchor to top or bottom corners when drawing horizontal connectors.
+3. **Multi-Port Symmetrical Distribution**:
+   When multiple distinct connectors attach to the same node boundary (e.g. separate
+   Read and Write channels, or multiple dependency arrows):
+   - Space the connection ports symmetrically around the face midpoint.
+   - Never bunch them into a corner or leave one centered while another is jammed
+     against an edge.
+4. **Multi-Segment Connector Label Centering**:
+   When a connector runs orthogonally (e.g. View → down → horizontal → up → Browser):
+   - Any accompanying explanatory text label along the horizontal return segment
+     MUST be centered at the exact midpoint of that segment:
+     `label_x = (source_x + dest_x) / 2`
+   - Re-calculate and update this center whenever connector anchor coordinates change
+     so labels never appear lopsided.
 
 ### Directed SVG Connectors
 

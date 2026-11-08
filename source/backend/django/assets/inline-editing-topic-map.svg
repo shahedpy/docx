@@ -1,0 +1,403 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" role="img" aria-labelledby="inline-editing-title inline-editing-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="inline-editing-title">Detail Page Inline Editing Architecture and Animated Lifecycle</title>
+  <desc id="inline-editing-desc">Interactive field-level inline editing workflow. A detail page displays citizen fields with permission-gated pencil buttons. Clicking switches to an active input with blinking cursor, explicit Save and Cancel controls, and dynamic validation. Submitting sends a PATCH request with partial fields. The backend verifies permissions, enforces optimistic concurrency, and restricts database updates using update_fields before returning refreshed data with zero page reload.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #F0F9FF;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-header-bg: #0369A1;
+        --diagram-header-text: #FFFFFF;
+        --diagram-success: #16A34A;
+        --diagram-success-surface: #F0FDF4;
+        --diagram-success-border: #BBF7D0;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-code-bg: #0F172A;
+        --diagram-code-text: #38BDF8;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #152238;
+          --diagram-surface-subtle: #0F172A;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #38BDF8;
+          --diagram-accent-surface: #0C2942;
+          --diagram-accent-border: #0369A1;
+          --diagram-header-bg: #075985;
+          --diagram-header-text: #F0F9FF;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #047857;
+          --diagram-danger: #F87171;
+          --diagram-danger-surface: #450A0A;
+          --diagram-danger-border: #991B1B;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #92400E;
+          --diagram-code-bg: #020617;
+          --diagram-code-text: #7DD3FC;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .25;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #152238;
+        --diagram-surface-subtle: #0F172A;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #38BDF8;
+        --diagram-accent-surface: #0C2942;
+        --diagram-accent-border: #0369A1;
+        --diagram-header-bg: #075985;
+        --diagram-header-text: #F0F9FF;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #047857;
+        --diagram-danger: #F87171;
+        --diagram-danger-surface: #450A0A;
+        --diagram-danger-border: #991B1B;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #92400E;
+        --diagram-code-bg: #020617;
+        --diagram-code-text: #7DD3FC;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .25;
+      }
+
+      /* Stream Flow Animations */
+      @keyframes streamFlowForward {
+        to { stroke-dashoffset: -20; }
+      }
+      @keyframes streamFlowReturn {
+        to { stroke-dashoffset: -20; }
+      }
+      .flow-path-forward {
+        stroke-dasharray: 6 4;
+        animation: streamFlowForward 1.6s linear infinite;
+      }
+      .flow-path-return {
+        stroke-dasharray: 6 4;
+        animation: streamFlowReturn 1.6s linear infinite;
+      }
+
+      /* Cursor Blinking in Active Input */
+      @keyframes cursorBlink {
+        0%, 49% { opacity: 1; }
+        50%, 100% { opacity: 0; }
+      }
+      .blinking-cursor {
+        animation: cursorBlink 1s ease-in-out infinite;
+      }
+
+      /* Interactive Button and Border Pulses */
+      @keyframes editBtnGlow {
+        0%, 100% { stroke: var(--diagram-accent-border); }
+        50% { stroke: var(--diagram-accent); }
+      }
+      .edit-btn-glow {
+        animation: editBtnGlow 2.5s ease-in-out infinite;
+      }
+
+      @keyframes saveGlow {
+        0%, 100% { opacity: 0.94; }
+        50% { opacity: 1; filter: drop-shadow(0 0 3px rgba(2, 132, 199, 0.5)); }
+      }
+      .save-active {
+        animation: saveGlow 2.2s ease-in-out infinite;
+      }
+
+      @keyframes dbScopedGlow {
+        0%, 100% { stroke: var(--diagram-success-border); }
+        50% { stroke: var(--diagram-success); }
+      }
+      .scoped-border-anim {
+        animation: dbScopedGlow 2.5s ease-in-out infinite;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet {
+          display: none !important;
+        }
+        .flow-path-forward,
+        .flow-path-return,
+        .blinking-cursor,
+        .edit-btn-glow,
+        .save-active,
+        .scoped-border-anim {
+          animation: none !important;
+        }
+      }
+    </style>
+    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
+    </filter>
+    <marker id="arrow-forward" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-accent)" />
+    </marker>
+    <marker id="arrow-return" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-success)" />
+    </marker>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="960" height="450" fill="var(--diagram-bg)" rx="12" />
+
+  <!-- Flow Paths and Animated Stream (Declared first in DOM so they paint behind cards) -->
+  <g id="flow-streams">
+    <!-- Forward Stream: Browser UI -> API -> Backend -->
+    <path id="path-forward" class="flow-path-forward" d="M 302 168 L 590 168" fill="none" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#arrow-forward)" />
+    <circle class="flow-packet" r="4.5" fill="var(--diagram-accent)" opacity="0">
+      <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.2s" path="M 302 168 L 582 168" />
+      <set attributeName="opacity" to="1" begin="0.2s" />
+    </circle>
+
+    <!-- Return Stream: Backend -> API -> Browser UI -->
+    <path id="path-return" class="flow-path-return" d="M 590 252 L 302 252" fill="none" stroke="var(--diagram-success)" stroke-width="2" marker-end="url(#arrow-return)" />
+    <circle class="flow-packet" r="4.5" fill="var(--diagram-success)" opacity="0">
+      <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.4s" path="M 590 252 L 310 252" />
+      <set attributeName="opacity" to="1" begin="1.4s" />
+    </circle>
+  </g>
+
+  <!-- Top Header Banner -->
+  <g id="header-group" transform="translate(26, 20)">
+    <rect width="908" height="48" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" filter="url(#card-shadow)" />
+    <rect width="6" height="48" rx="3" fill="var(--diagram-accent)" />
+    <text x="22" y="22" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="700" fill="var(--diagram-title)">
+      Detail Page Inline Editing: Field-Level Interaction, Partial PATCH APIs, and Scoped Persistence
+    </text>
+    <text x="22" y="39" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">
+      Single-field corrections without full-page reloads: pencil trigger, explicit Save/Cancel, update_fields safety, and concurrency control.
+    </text>
+    <rect x="756" y="12" width="138" height="24" rx="12" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+    <text x="825" y="28" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" fill="var(--diagram-accent)" text-anchor="middle">
+      REST + ORM Protocol
+    </text>
+  </g>
+
+  <!-- Left Card: Detail Page UI and Interaction -->
+  <g id="card-frontend" transform="translate(26, 82)">
+    <rect width="276" height="282" rx="8" fill="var(--diagram-surface)" filter="url(#card-shadow)" />
+    <!-- Header Band -->
+    <path d="M 0 8 Q 0 0 8 0 L 268 0 Q 276 0 276 8 L 276 32 L 0 32 Z" fill="var(--diagram-header-bg)" />
+    <text x="14" y="21" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-header-text)">
+      1. Citizen Detail Page (Client UI)
+    </text>
+
+    <!-- Field State 1: Static Read View with Pencil on Right Side -->
+    <g transform="translate(12, 44)">
+      <rect width="252" height="44" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="10" y="18" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-text-muted)">FULL NAME (ENGLISH)</text>
+      <text x="10" y="34" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600" fill="var(--diagram-title)">Shahed Mohammad Hridoy</text>
+      <!-- Pencil Button on Right Side (gated by edit perm) -->
+      <rect class="edit-btn-glow" x="220" y="10" width="24" height="24" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+      <path d="M 226 26 L 228.5 26 L 236 18.5 L 233.5 16 L 226 23.5 Z M 234.5 15 L 237 17.5" fill="none" stroke="var(--diagram-accent)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    <!-- Field State 2: Active Inline Editing Input with Blinking Cursor -->
+    <g transform="translate(12, 98)">
+      <rect width="252" height="76" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1.5" />
+      <text x="10" y="17" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-accent)">ACTIVE EDIT (CLICKED PENCIL)</text>
+      <!-- Input Mockup -->
+      <rect x="8" y="24" width="236" height="24" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="14" y="40" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text)">Shahed Mohammad Hridoy</text>
+      <!-- Blinking Vertical Insertion Cursor -->
+      <line class="blinking-cursor" x1="154" y1="29" x2="154" y2="43" stroke="var(--diagram-accent)" stroke-width="1.6" />
+      <!-- Save and Cancel Buttons -->
+      <g class="save-active">
+        <rect x="132" y="53" width="50" height="18" rx="3" fill="var(--diagram-accent)" />
+        <text x="157" y="66" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="600" fill="#FFFFFF" text-anchor="middle">Save</text>
+      </g>
+      <rect x="188" y="53" width="56" height="18" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="216" y="66" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Cancel</text>
+    </g>
+
+    <!-- Contextual Validation Error Capsule -->
+    <g transform="translate(12, 182)">
+      <rect width="252" height="24" rx="4" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
+      <text x="10" y="16" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9" font-weight="500" fill="var(--diagram-danger)">
+        Error: Latin characters only (a-z, A-Z)
+      </text>
+    </g>
+
+    <!-- Live Status and Timestamp Footer with Animated Beacon -->
+    <g transform="translate(12, 214)">
+      <rect width="252" height="56" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <!-- Outward-expanding radar ping (strictly outward, never shrinks back) -->
+      <circle cx="18" cy="17.5" r="2.5" fill="none" stroke="var(--diagram-success)" stroke-width="1.5">
+        <animate attributeName="r" values="2.5; 8" dur="1.8s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0.85; 0" dur="1.8s" repeatCount="indefinite" />
+      </circle>
+      <!-- Steady solid status core -->
+      <circle cx="18" cy="17.5" r="3" fill="var(--diagram-success)" />
+      <text x="32" y="21" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="600" fill="var(--diagram-success)">
+        Saved without page reload
+      </text>
+      <text x="10" y="42" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="500" fill="var(--diagram-text-muted)">
+        Updated: Just now <tspan fill="var(--diagram-text-muted)">•</tspan> <tspan font-weight="600" fill="var(--diagram-accent)">Full Edit Form ↗</tspan>
+      </text>
+    </g>
+
+    <!-- Card Outer Border on top -->
+    <rect width="276" height="282" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+  </g>
+
+  <!-- Center Column: API Contract and Lifecycle -->
+  <g id="card-api" transform="translate(318, 82)">
+    <rect width="256" height="282" rx="8" fill="var(--diagram-surface)" filter="url(#card-shadow)" />
+    <!-- Header Band -->
+    <path d="M 0 8 Q 0 0 8 0 L 248 0 Q 256 0 256 8 L 256 32 L 0 32 Z" fill="var(--diagram-code-bg)" />
+    <text x="14" y="21" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-code-text)">
+      2. REST API Contract (PATCH)
+    </text>
+
+    <!-- Outgoing Request Box -->
+    <g transform="translate(10, 44)">
+      <rect width="236" height="92" rx="6" fill="var(--diagram-code-bg)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+      <text x="10" y="17" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#38BDF8">PATCH /api/citizens/&lt;id&gt;/</text>
+      <text x="10" y="32" font-family="ui-monospace, monospace" font-size="8.2" fill="#94A3B8">Content-Type: application/json</text>
+      <text x="10" y="48" font-family="ui-monospace, monospace" font-size="9" fill="#E2E8F0">{"name_en":</text>
+      <text x="18" y="63" font-family="ui-monospace, monospace" font-size="9" font-weight="600" fill="#FDE047">  "Shahed Mohammad Hridoy",</text>
+      <text x="10" y="78" font-family="ui-monospace, monospace" font-size="8.2" fill="#94A3B8"> "expected_version": 3}</text>
+    </g>
+
+    <!-- Connector Flow Labels in Center -->
+    <g transform="translate(10, 144)">
+      <rect width="236" height="42" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+      <text x="118" y="18" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-accent)" text-anchor="middle">
+        Partial Update (Only 1 Field)
+      </text>
+      <text x="118" y="32" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.8" font-weight="400" fill="var(--diagram-text-muted)" text-anchor="middle">
+        Enforces user.has_perm('change_citizen')
+      </text>
+    </g>
+
+    <!-- Return Responses Box -->
+    <g transform="translate(10, 196)">
+      <rect width="236" height="74" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <!-- 200 OK -->
+      <circle cx="16" cy="16" r="4.5" fill="var(--diagram-success)" />
+      <text x="28" y="20" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--diagram-success)">200 OK</text>
+      <text x="74" y="20" font-family="Inter, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">Refreshed data and version</text>
+      <!-- 422 Unprocessable -->
+      <circle cx="16" cy="37" r="4.5" fill="var(--diagram-warning)" />
+      <text x="28" y="41" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--diagram-warning)">422</text>
+      <text x="54" y="41" font-family="Inter, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">Inline validation error</text>
+      <!-- 409 Conflict -->
+      <circle cx="16" cy="58" r="4.5" fill="var(--diagram-danger)" />
+      <text x="28" y="62" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--diagram-danger)">409</text>
+      <text x="54" y="62" font-family="Inter, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">Conflict (concurrent edit)</text>
+    </g>
+
+    <!-- Card Outer Border on top -->
+    <rect width="256" height="282" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+  </g>
+
+  <!-- Right Card: Backend ORM and Safe Persistence (Widened to 344px) -->
+  <g id="card-backend" transform="translate(590, 82)">
+    <rect width="344" height="282" rx="8" fill="var(--diagram-surface)" filter="url(#card-shadow)" />
+    <!-- Header Band -->
+    <path d="M 0 8 Q 0 0 8 0 L 336 0 Q 344 0 344 8 L 344 32 L 0 32 Z" fill="#047857" />
+    <text x="14" y="21" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">
+      3. Backend and ORM Persistence
+    </text>
+
+    <!-- Backend Step 1: Permission and Validation -->
+    <g transform="translate(12, 44)">
+      <rect width="320" height="54" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="12" y="18" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">
+        Permission Gate and DRF Serializer
+      </text>
+      <text x="12" y="33" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.8" fill="var(--diagram-text-muted)">
+        Verify object permissions; validate partial payload schema.
+      </text>
+      <text x="12" y="45" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">
+        Rejects unauthorized PATCH requests immediately with 403.
+      </text>
+    </g>
+
+    <!-- Backend Step 2: Explicit update_fields Restriction with Glow -->
+    <g transform="translate(12, 110)">
+      <rect class="scoped-border-anim" width="320" height="84" rx="6" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1.5" />
+      <text x="12" y="18" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-success)">
+        Strict Database Update Restriction
+      </text>
+      <text x="12" y="34" font-family="ui-monospace, monospace" font-size="8.8" font-weight="600" fill="var(--diagram-title)">
+        citizen.save(update_fields=['name_en', 'version'])
+      </text>
+      <text x="12" y="50" font-family="ui-monospace, monospace" font-size="8.2" fill="var(--diagram-text-muted)">
+        SET name_en = 'Shahed Mohammad Hridoy', updated_at = ...
+      </text>
+      <text x="12" y="64" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">
+        Touches strictly submitted columns; prevents silent overwrite.
+      </text>
+      <text x="12" y="76" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.2" fill="var(--diagram-text-muted)">
+        Preserves concurrent background changes to other fields.
+      </text>
+    </g>
+
+    <!-- Backend Step 3: Optimistic Concurrency Evaluation -->
+    <g transform="translate(12, 206)">
+      <rect width="320" height="58" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="12" y="18" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">
+        Optimistic Concurrency Check
+      </text>
+      <text x="12" y="33" font-family="ui-monospace, monospace" font-size="8.5" fill="var(--diagram-text-muted)">
+        WHERE id = :id AND version = :expected
+      </text>
+      <text x="12" y="47" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">
+        Atomic version increment; raises 409 Conflict if modified.
+      </text>
+    </g>
+
+    <!-- Card Outer Border on top -->
+    <rect width="344" height="282" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+  </g>
+
+  <!-- Bottom Takeaway Banner -->
+  <g id="footer-group" transform="translate(26, 378)">
+    <rect width="908" height="54" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" filter="url(#card-shadow)" />
+    <!-- Visual Indicator Pill -->
+    <rect x="12" y="11" width="130" height="32" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+    <text x="77" y="29" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">
+      Core Principle
+    </text>
+    <!-- Dual-line Explanation Banner -->
+    <text x="156" y="24" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="500" fill="var(--diagram-title)">
+      Inline editing requires end-to-end synchronization: explicit Save buttons prevent accidental triggers, while scoped update_fields
+    </text>
+    <text x="156" y="41" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">
+      and optimistic locking guarantee that partial PATCH requests cannot overwrite concurrent field modifications made by other users.
+    </text>
+  </g>
+</svg>

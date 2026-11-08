@@ -149,7 +149,9 @@ Guidelines:
   logging and metrics are compatible with safe methods.
 * Return ``201 Created`` when POST creates a resource; other operations may
   use ``200``, ``202``, or ``204`` as appropriate.
-* PATCH updates partial fields.
+* PATCH updates partial fields. For a complete full-stack implementation covering
+  field-level interaction, optimistic locking, and scoped backend updates, see
+  :doc:`django/inline_editing`.
 * PUT replaces the full resource.
 
 4. Consistent Error Responses
