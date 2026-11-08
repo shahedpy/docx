@@ -1,0 +1,529 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 860" width="100%" height="100%" role="img" aria-labelledby="tv-title tv-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="tv-title">Traditional Databases vs. Vector Databases: Architectural Comparison</title>
+  <desc id="tv-desc">An interactive animated infographic comparing Traditional Databases and Vector Databases across four core dimensions: Data Type (scalar data vs. high-dimensional vector embeddings), Structure (rows and columns vs. multi-dimensional space), Optimized Workload (transactional OLTP data vs. AI and machine learning), and Search Method (deterministic SQL queries vs. approximate nearest neighbor similarity search).</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-surface-code: #0F172A;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+
+        /* Traditional DB / SQL Theme (Blue / Slate) */
+        --c-sql: #2563EB;
+        --c-sql-soft: #EFF6FF;
+        --c-sql-border: #93C5FD;
+        --c-sql-text: #1E40AF;
+        --c-sql-badge-bg: #DBEAFE;
+        --c-sql-badge-text: #1E3A8A;
+
+        /* Vector DB Theme (Purple / Violet) */
+        --c-vec: #7C3AED;
+        --c-vec-soft: #F5F3FF;
+        --c-vec-border: #DDD6FE;
+        --c-vec-text: #5B21B6;
+        --c-vec-badge-bg: #EDE9FE;
+        --c-vec-badge-text: #4C1D95;
+
+        /* Status and Accents */
+        --c-emerald: #059669;
+        --c-emerald-soft: #ECFDF5;
+        --c-emerald-border: #A7F3D0;
+        --c-emerald-text: #065F46;
+
+        --c-amber: #D97706;
+        --c-amber-soft: #FFFBEB;
+        --c-amber-border: #FDE68A;
+        --c-amber-text: #92400E;
+
+        --c-cyan: #0891B2;
+        --c-cyan-soft: #ECFEFF;
+        --c-cyan-border: #A5F3FC;
+        --c-cyan-text: #155E75;
+
+        --badge-contrast-text: #FFFFFF;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-surface-code: #070D18;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: 0.35;
+
+          /* Traditional DB / SQL Theme Dark Mode */
+          --c-sql: #60A5FA;
+          --c-sql-soft: #1E3A8A;
+          --c-sql-border: #3B82F6;
+          --c-sql-text: #BFDBFE;
+          --c-sql-badge-bg: #1E293B;
+          --c-sql-badge-text: #93C5FD;
+
+          /* Vector DB Theme Dark Mode */
+          --c-vec: #A78BFA;
+          --c-vec-soft: #3B1D82;
+          --c-vec-border: #6D28D9;
+          --c-vec-text: #DDD6FE;
+          --c-vec-badge-bg: #1E293B;
+          --c-vec-badge-text: #C4B5FD;
+
+          /* Status and Accents Dark Mode */
+          --c-emerald: #34D399;
+          --c-emerald-soft: #064E3B;
+          --c-emerald-border: #059669;
+          --c-emerald-text: #A7F3D0;
+
+          --c-amber: #FBBF24;
+          --c-amber-soft: #78350F;
+          --c-amber-border: #D97706;
+          --c-amber-text: #FDE68A;
+
+          --c-cyan: #22D3EE;
+          --c-cyan-soft: #164E63;
+          --c-cyan-border: #0891B2;
+          --c-cyan-text: #A5F3FC;
+
+          --badge-contrast-text: #0F172A;
+        }
+      }
+
+      [data-theme="dark"] {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-surface-code: #070D18;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: 0.35;
+
+        --c-sql: #60A5FA;
+        --c-sql-soft: #1E3A8A;
+        --c-sql-border: #3B82F6;
+        --c-sql-text: #BFDBFE;
+        --c-sql-badge-bg: #1E293B;
+        --c-sql-badge-text: #93C5FD;
+
+        --c-vec: #A78BFA;
+        --c-vec-soft: #3B1D82;
+        --c-vec-border: #6D28D9;
+        --c-vec-text: #DDD6FE;
+        --c-vec-badge-bg: #1E293B;
+        --c-vec-badge-text: #C4B5FD;
+
+        --c-emerald: #34D399;
+        --c-emerald-soft: #064E3B;
+        --c-emerald-border: #059669;
+        --c-emerald-text: #A7F3D0;
+
+        --c-amber: #FBBF24;
+        --c-amber-soft: #78350F;
+        --c-amber-border: #D97706;
+        --c-amber-text: #FDE68A;
+
+        --c-cyan: #22D3EE;
+        --c-cyan-soft: #164E63;
+        --c-cyan-border: #0891B2;
+        --c-cyan-text: #A5F3FC;
+
+        --badge-contrast-text: #0F172A;
+      }
+
+      [data-theme="light"] {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-surface-code: #0F172A;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+
+        --c-sql: #2563EB;
+        --c-sql-soft: #EFF6FF;
+        --c-sql-border: #93C5FD;
+        --c-sql-text: #1E40AF;
+        --c-sql-badge-bg: #DBEAFE;
+        --c-sql-badge-text: #1E3A8A;
+
+        --c-vec: #7C3AED;
+        --c-vec-soft: #F5F3FF;
+        --c-vec-border: #DDD6FE;
+        --c-vec-text: #5B21B6;
+        --c-vec-badge-bg: #EDE9FE;
+        --c-vec-badge-text: #4C1D95;
+
+        --c-emerald: #059669;
+        --c-emerald-soft: #ECFDF5;
+        --c-emerald-border: #A7F3D0;
+        --c-emerald-text: #065F46;
+
+        --c-amber: #D97706;
+        --c-amber-soft: #FFFBEB;
+        --c-amber-border: #FDE68A;
+        --c-amber-text: #92400E;
+
+        --c-cyan: #0891B2;
+        --c-cyan-soft: #ECFEFF;
+        --c-cyan-border: #A5F3FC;
+        --c-cyan-text: #155E75;
+
+        --badge-contrast-text: #FFFFFF;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream, .pulse-beacon, .animated-element, .flow-path {
+          animation: none !important;
+        }
+        .flow-packet, circle[class*="dot"], circle[class*="packet"] {
+          display: none !important;
+        }
+      }
+    </style>
+    <marker id="sql-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 Z" fill="var(--c-sql)" />
+    </marker>
+    <marker id="vec-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 Z" fill="var(--c-vec)" />
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1100" height="860" fill="var(--diagram-bg)" />
+
+  <!-- ================= TOP HEADER GROUP ================= -->
+  <g id="header-group" transform="translate(40, 26)">
+    <rect x="0" y="0" width="320" height="22" rx="4" fill="var(--c-sql-soft)" stroke="var(--c-sql-border)" stroke-width="1" />
+    <text x="160" y="15" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--c-sql-text)" text-anchor="middle" letter-spacing="0.5">DATABASE ARCHITECTURES &amp; RETRIEVAL PARADIGMS</text>
+    <text x="0" y="46" font-family="system-ui, -apple-system, sans-serif" font-size="21" font-weight="750" fill="var(--diagram-title)" letter-spacing="-0.01em">Traditional Databases vs. Vector Databases: Core Architectural Paradigms</text>
+    <text x="0" y="66" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="var(--diagram-text-muted)">Contrasting relational scalar storage, tabular schemas, and SQL logic against high-dimensional vector spaces, ANN indexing, and semantic similarity search.</text>
+  </g>
+
+  <!-- ================= LEFT COLUMN: TRADITIONAL DATABASES ================= -->
+  <g id="traditional-column">
+    <!-- Card Container Surface -->
+    <rect x="40" y="115" width="495" height="625" rx="10" fill="var(--diagram-surface)" />
+    
+    <!-- Card Header Band -->
+    <path d="M 40 125 A 10 10 0 0 1 50 115 L 525 115 A 10 10 0 0 1 535 125 L 535 175 L 40 175 Z" fill="var(--c-sql-soft)" />
+    <line x1="40" y1="175" x2="535" y2="175" stroke="var(--c-sql-border)" stroke-width="1" />
+
+    <!-- Header Icon -->
+    <rect x="54" y="126" width="28" height="28" rx="6" fill="var(--c-sql)" />
+    <ellipse cx="68" cy="135" rx="7" ry="2.5" fill="var(--badge-contrast-text)" />
+    <path d="M 61 135 L 61 145 A 7 2.5 0 0 0 75 145 L 75 135" fill="none" stroke="var(--badge-contrast-text)" stroke-width="1.5" />
+
+    <!-- Header Title & Subtitle (Clean horizontal bounds) -->
+    <text x="92" y="141" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="750" fill="var(--diagram-title)">Traditional Databases</text>
+    <text x="92" y="161" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="var(--diagram-text-muted)">Relational Tables · B-Tree Indexing</text>
+
+    <!-- Engine Pills in Header (Badge placed in upper row, zero overlap) -->
+    <rect x="355" y="125" width="165" height="22" rx="4" fill="var(--c-sql-badge-bg)" stroke="var(--c-sql-border)" stroke-width="1" />
+    <text x="437" y="140" font-family="ui-monospace, monospace" font-size="8" font-weight="700" fill="var(--c-sql-badge-text)" text-anchor="middle">PostgreSQL · MySQL · SQLite</text>
+
+    <!-- ====== Pillar 1: Data Type (Scalar Data) ====== -->
+    <g id="sql-pillar-1">
+      <rect x="55" y="180" width="465" height="115" rx="8" fill="var(--diagram-surface-subtle)" />
+      <text x="70" y="201" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="750" fill="var(--c-sql)">1. DATA TYPE: SCALAR DATA</text>
+      <rect x="380" y="189" width="128" height="17" rx="3.5" fill="var(--c-sql-soft)" stroke="var(--c-sql-border)" stroke-width="1" />
+      <text x="444" y="201" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c-sql-text)" text-anchor="middle">ATOMIC ATTRIBUTES</text>
+      
+      <text x="70" y="222" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="var(--diagram-text)">Stores atomic scalar values: integers, strings, booleans.</text>
+      <text x="70" y="237" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="var(--diagram-text)">Each literal value binds to a rigid column schema.</text>
+
+      <!-- Data sample box -->
+      <rect x="70" y="248" width="435" height="36" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="82" y="270" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="600" fill="var(--diagram-title)">
+        <tspan fill="var(--c-sql)">id:</tspan> 1042  |  <tspan fill="var(--c-sql)">user:</tspan> &quot;alice&quot;  |  <tspan fill="var(--c-sql)">balance:</tspan> 4850.00  |  <tspan fill="var(--c-sql)">active:</tspan> true
+      </text>
+      <!-- Pillar 1 Border in front -->
+      <rect x="55" y="180" width="465" height="115" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+    </g>
+
+    <!-- ====== Pillar 2: Structure (Rows & Columns) ====== -->
+    <g id="sql-pillar-2">
+      <rect x="55" y="305" width="465" height="120" rx="8" fill="var(--diagram-surface-subtle)" />
+      <text x="70" y="326" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="750" fill="var(--c-sql)">2. STRUCTURE: ROWS &amp; COLUMNS</text>
+      <rect x="380" y="314" width="128" height="17" rx="3.5" fill="var(--c-sql-soft)" stroke="var(--c-sql-border)" stroke-width="1" />
+      <text x="444" y="326" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c-sql-text)" text-anchor="middle">TABULAR RELATIONS</text>
+      
+      <text x="70" y="347" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="var(--diagram-text)">Two-dimensional tables with keys and foreign constraints.</text>
+      <text x="70" y="362" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="var(--diagram-text)">Indexed with balanced B-Trees for O(log N) lookup path.</text>
+
+      <!-- Mini table representation -->
+      <g transform="translate(70, 372)">
+        <rect x="0" y="0" width="435" height="44" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+        <!-- Table Header -->
+        <rect x="0" y="0" width="435" height="20" rx="4" fill="var(--c-sql-soft)" />
+        <text x="14" y="14" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="var(--c-sql-text)">USER_ID [PK]</text>
+        <text x="105" y="14" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="var(--c-sql-text)">USERNAME</text>
+        <text x="195" y="14" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="var(--c-sql-text)">ROLE</text>
+        <text x="275" y="14" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="var(--c-sql-text)">INDEX: B-TREE</text>
+        <!-- Table Row -->
+        <text x="14" y="35" font-family="ui-monospace, monospace" font-size="9" fill="var(--diagram-text)">1042</text>
+        <text x="105" y="35" font-family="ui-monospace, monospace" font-size="9" fill="var(--diagram-text)">alice_dev</text>
+        <text x="195" y="35" font-family="ui-monospace, monospace" font-size="9" fill="var(--diagram-text)">admin</text>
+        <text x="275" y="35" font-family="ui-monospace, monospace" font-size="9" fill="var(--c-emerald)">✓ Clustered PK Scan</text>
+      </g>
+      <!-- Pillar 2 Border in front -->
+      <rect x="55" y="305" width="465" height="120" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+    </g>
+
+    <!-- ====== Pillar 3: Optimized For (Transactional OLTP) ====== -->
+    <g id="sql-pillar-3">
+      <rect x="55" y="435" width="465" height="115" rx="8" fill="var(--diagram-surface-subtle)" />
+      <text x="70" y="456" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="750" fill="var(--c-sql)">3. OPTIMIZED FOR: TRANSACTIONAL DATA</text>
+      <rect x="380" y="444" width="128" height="17" rx="3.5" fill="var(--c-sql-soft)" stroke="var(--c-sql-border)" stroke-width="1" />
+      <text x="444" y="456" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c-sql-text)" text-anchor="middle">OLTP &amp; ACID</text>
+      
+      <text x="70" y="477" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="var(--diagram-text)">High-concurrency writes, atomic commits, and auditability.</text>
+      <text x="70" y="492" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="var(--diagram-text)">Guarantees ACID consistency across transactional updates.</text>
+
+      <!-- 3 Feature Chips -->
+      <g transform="translate(70, 502)">
+        <rect x="0" y="0" width="130" height="28" rx="4" fill="var(--diagram-surface)" stroke="var(--c-sql-border)" stroke-width="1" />
+        <text x="65" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c-sql-text)" text-anchor="middle">✓ ACID Compliance</text>
+
+        <rect x="140" y="0" width="145" height="28" rx="4" fill="var(--diagram-surface)" stroke="var(--c-sql-border)" stroke-width="1" />
+        <text x="212" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c-sql-text)" text-anchor="middle">✓ Foreign Key Checks</text>
+
+        <rect x="295" y="0" width="140" height="28" rx="4" fill="var(--diagram-surface)" stroke="var(--c-sql-border)" stroke-width="1" />
+        <text x="365" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c-sql-text)" text-anchor="middle">✓ Financial Ledgers</text>
+      </g>
+      <!-- Pillar 3 Border in front -->
+      <rect x="55" y="435" width="465" height="115" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+    </g>
+
+    <!-- ====== Pillar 4: Search Method (Deterministic SQL Queries) ====== -->
+    <g id="sql-pillar-4">
+      <rect x="55" y="560" width="465" height="165" rx="8" fill="var(--diagram-surface-subtle)" />
+      <text x="70" y="581" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="750" fill="var(--c-sql)">4. SEARCH METHOD: SQL QUERIES</text>
+      <rect x="355" y="569" width="155" height="17" rx="3.5" fill="var(--c-sql-soft)" stroke="var(--c-sql-border)" stroke-width="1" />
+      <text x="432" y="581" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--c-sql-text)" text-anchor="middle">DETERMINISTIC EXACT MATCH</text>
+      
+      <text x="70" y="602" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="var(--diagram-text)">Deterministic SQL boolean evaluation (SELECT ... WHERE).</text>
+      <text x="70" y="617" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="var(--diagram-text)">Exact binary matching: a row either matches or does not.</text>
+
+      <!-- Animated query visual -->
+      <path id="sql-flow-path" d="M 250 645 L 318 645" stroke="var(--c-sql)" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#sql-arrow)" />
+
+      <!-- Animated packet dot -->
+      <circle class="flow-packet" r="4.5" fill="var(--c-sql)" opacity="0">
+        <animateMotion dur="2.4s" repeatCount="indefinite" path="M 250 645 L 318 645" />
+        <set attributeName="opacity" to="1" begin="0.1s" />
+      </circle>
+
+      <!-- Left Box: SQL Query -->
+      <rect x="70" y="626" width="180" height="38" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="78" y="641" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="var(--c-sql)">SELECT * FROM users</text>
+      <text x="78" y="654" font-family="ui-monospace, monospace" font-size="8.5" fill="var(--diagram-text)">WHERE id = 1042;</text>
+
+      <!-- Right Box: Exact Result -->
+      <rect x="324" y="626" width="181" height="38" rx="4" fill="var(--c-sql-soft)" stroke="var(--c-sql-border)" stroke-width="1" />
+      <text x="332" y="641" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="var(--c-sql-text)">Row 1042: [Alice, Admin]</text>
+      <text x="332" y="654" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c-emerald)">✓ Exact Match (Binary Yes/No)</text>
+
+      <!-- Execution Plan Capsule -->
+      <rect x="70" y="676" width="435" height="34" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="80" y="692" font-family="ui-monospace, monospace" font-size="8.5" fill="var(--diagram-text-muted)">Query Plan: Index Scan on users_pkey (cost=0.15..8.17 rows=1)</text>
+      <text x="80" y="704" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="var(--c-sql-text)">Outcome: 100% exact match. No native semantic similarity.</text>
+
+      <!-- Pillar 4 Border in front -->
+      <rect x="55" y="560" width="465" height="165" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+    </g>
+
+    <!-- Traditional Column Outer Border (in front) -->
+    <rect x="40" y="115" width="495" height="625" rx="10" fill="none" stroke="var(--c-sql-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- ================= RIGHT COLUMN: VECTOR DATABASES ================= -->
+  <g id="vector-column">
+    <!-- Card Container Surface -->
+    <rect x="565" y="115" width="495" height="625" rx="10" fill="var(--diagram-surface)" />
+    
+    <!-- Card Header Band -->
+    <path d="M 565 125 A 10 10 0 0 1 575 115 L 1050 115 A 10 10 0 0 1 1060 125 L 1060 175 L 565 175 Z" fill="var(--c-vec-soft)" />
+    <line x1="565" y1="175" x2="1060" y2="175" stroke="var(--c-vec-border)" stroke-width="1" />
+
+    <!-- Header Icon -->
+    <rect x="579" y="126" width="28" height="28" rx="6" fill="var(--c-vec)" />
+    <circle cx="587" cy="143" r="2.5" fill="var(--badge-contrast-text)" />
+    <circle cx="593" cy="133" r="2.5" fill="var(--badge-contrast-text)" />
+    <circle cx="599" cy="142" r="2.5" fill="var(--badge-contrast-text)" />
+    <line x1="587" y1="143" x2="593" y2="133" stroke="var(--badge-contrast-text)" stroke-width="1" opacity="0.7" />
+    <line x1="593" y1="133" x2="599" y2="142" stroke="var(--badge-contrast-text)" stroke-width="1" opacity="0.7" />
+
+    <!-- Header Title & Subtitle (Clean horizontal bounds) -->
+    <text x="617" y="141" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="750" fill="var(--diagram-title)">Vector Databases</text>
+    <text x="617" y="161" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="var(--diagram-text-muted)">Dense Embeddings · Spatial Indexing</text>
+
+    <!-- Engine Pills in Header (Badge placed in upper row, zero overlap) -->
+    <rect x="880" y="125" width="165" height="22" rx="4" fill="var(--c-vec-badge-bg)" stroke="var(--c-vec-border)" stroke-width="1" />
+    <text x="962" y="140" font-family="ui-monospace, monospace" font-size="8" font-weight="700" fill="var(--c-vec-badge-text)" text-anchor="middle">Pinecone · Qdrant · Milvus</text>
+
+    <!-- ====== Pillar 1: Data Type (Vector Data) ====== -->
+    <g id="vec-pillar-1">
+      <rect x="580" y="180" width="465" height="115" rx="8" fill="var(--diagram-surface-subtle)" />
+      <text x="595" y="201" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="750" fill="var(--c-vec)">1. DATA TYPE: VECTOR DATA</text>
+      <rect x="900" y="189" width="132" height="17" rx="3.5" fill="var(--c-vec-soft)" stroke="var(--c-vec-border)" stroke-width="1" />
+      <text x="966" y="201" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c-vec-text)" text-anchor="middle">DENSE EMBEDDINGS</text>
+      
+      <text x="595" y="222" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="var(--diagram-text)">Dense floating-point arrays (e.g. 768 to 1536+ dimensions).</text>
+      <text x="595" y="237" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="var(--diagram-text)">Encodes semantic concepts from unstructured text or media.</text>
+
+      <!-- Data sample box -->
+      <rect x="595" y="248" width="435" height="36" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="607" y="270" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="9" font-weight="600" fill="var(--diagram-title)">
+        <tspan fill="var(--c-vec)">doc_id:</tspan> 8941  |  <tspan fill="var(--c-vec)">vec:</tspan> [0.042, -0.318, 0.905, ... 0.284] <tspan fill="var(--diagram-text-muted)">(1536d)</tspan>
+      </text>
+      <!-- Pillar 1 Border in front -->
+      <rect x="580" y="180" width="465" height="115" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+    </g>
+
+    <!-- ====== Pillar 2: Structure (Multi-dimensional Space) ====== -->
+    <g id="vec-pillar-2">
+      <rect x="580" y="305" width="465" height="120" rx="8" fill="var(--diagram-surface-subtle)" />
+      <text x="595" y="326" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="750" fill="var(--c-vec)">2. STRUCTURE: MULTI-DIMENSIONAL SPACE</text>
+      <rect x="900" y="314" width="132" height="17" rx="3.5" fill="var(--c-vec-soft)" stroke="var(--c-vec-border)" stroke-width="1" />
+      <text x="966" y="326" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c-vec-text)" text-anchor="middle">SPATIAL GEOMETRY</text>
+      
+      <text x="595" y="347" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="var(--diagram-text)">Geometric coordinates in continuous multidimensional space.</text>
+      <text x="595" y="362" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="var(--diagram-text)">Indexed via proximity graphs (HNSW) or Voronoi cells (IVF).</text>
+
+      <!-- Mini spatial representation -->
+      <g transform="translate(595, 372)">
+        <rect x="0" y="0" width="435" height="44" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+        <!-- Axis line -->
+        <line x1="15" y1="22" x2="115" y2="22" stroke="var(--diagram-border)" stroke-width="1" />
+        <line x1="55" y1="6" x2="55" y2="38" stroke="var(--diagram-border)" stroke-width="1" />
+        
+        <!-- Cluster A -->
+        <circle cx="38" cy="16" r="3.5" fill="var(--c-vec)" />
+        <text x="16" y="35" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" font-weight="700" fill="var(--c-vec-text)">Cluster A (Text)</text>
+        
+        <!-- Cluster B -->
+        <circle cx="90" cy="28" r="3.5" fill="var(--c-cyan)" />
+        <text x="72" y="14" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" font-weight="700" fill="var(--c-cyan-text)">Cluster B (Code)</text>
+
+        <!-- Dynamic expanding search radius around Cluster A -->
+        <circle cx="38" cy="16" r="12" fill="none" stroke="var(--c-vec)" stroke-width="1.2" stroke-dasharray="2.5 2.5" opacity="0.7" class="flow-stream">
+          <animate attributeName="r" values="8;18;8" dur="3s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0.8;0.2;0.8" dur="3s" repeatCount="indefinite" />
+        </circle>
+
+        <!-- Right Label (Starts at 140, ends well before 435) -->
+        <text x="140" y="18" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--c-vec-text)">INDEX: HNSW GRAPH / IVF CELLS</text>
+        <text x="140" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">Navigates high-dimensional clusters via skip-graphs</text>
+      </g>
+      <!-- Pillar 2 Border in front -->
+      <rect x="580" y="305" width="465" height="120" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+    </g>
+
+    <!-- ====== Pillar 3: Optimized For (AI & Machine Learning) ====== -->
+    <g id="vec-pillar-3">
+      <rect x="580" y="435" width="465" height="115" rx="8" fill="var(--diagram-surface-subtle)" />
+      <text x="595" y="456" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="750" fill="var(--c-vec)">3. OPTIMIZED FOR: AI &amp; MACHINE LEARNING</text>
+      <rect x="900" y="444" width="132" height="17" rx="3.5" fill="var(--c-vec-soft)" stroke="var(--c-vec-border)" stroke-width="1" />
+      <text x="966" y="456" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c-vec-text)" text-anchor="middle">SEMANTIC RETRIEVAL</text>
+      
+      <text x="595" y="477" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="var(--diagram-text)">Context retrieval for RAG, recommendation systems, and AI.</text>
+      <text x="595" y="492" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="var(--diagram-text)">Finds conceptual relevance without requiring exact keywords.</text>
+
+      <!-- 3 Feature Chips -->
+      <g transform="translate(595, 502)">
+        <rect x="0" y="0" width="135" height="28" rx="4" fill="var(--diagram-surface)" stroke="var(--c-vec-border)" stroke-width="1" />
+        <text x="67" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c-vec-text)" text-anchor="middle">✓ RAG Augmentation</text>
+
+        <rect x="145" y="0" width="145" height="28" rx="4" fill="var(--diagram-surface)" stroke="var(--c-vec-border)" stroke-width="1" />
+        <text x="217" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c-vec-text)" text-anchor="middle">✓ Semantic Relevance</text>
+
+        <rect x="300" y="0" width="135" height="28" rx="4" fill="var(--diagram-surface)" stroke="var(--c-vec-border)" stroke-width="1" />
+        <text x="367" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c-vec-text)" text-anchor="middle">✓ Multimodal Search</text>
+      </g>
+      <!-- Pillar 3 Border in front -->
+      <rect x="580" y="435" width="465" height="115" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+    </g>
+
+    <!-- ====== Pillar 4: Search Method (Similarity Search) ====== -->
+    <g id="vec-pillar-4">
+      <rect x="580" y="560" width="465" height="165" rx="8" fill="var(--diagram-surface-subtle)" />
+      <text x="595" y="581" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="750" fill="var(--c-vec)">4. SEARCH METHOD: SIMILARITY</text>
+      <rect x="865" y="569" width="170" height="17" rx="3.5" fill="var(--c-vec-soft)" stroke="var(--c-vec-border)" stroke-width="1" />
+      <text x="950" y="581" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--c-vec-text)" text-anchor="middle">APPROXIMATE NEAREST NEIGHBOR</text>
+      
+      <text x="595" y="602" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="var(--diagram-text)">Vector distance metrics: Cosine Similarity, L2, Dot Product.</text>
+      <text x="595" y="617" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="var(--diagram-text)">Returns ranked Top-K candidates ordered by proximity.</text>
+
+      <!-- Animated query visual -->
+      <path id="vec-flow-path" d="M 775 645 L 843 645" stroke="var(--c-vec)" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#vec-arrow)" />
+
+      <!-- Animated packet dot -->
+      <circle class="flow-packet" r="4.5" fill="var(--c-vec)" opacity="0">
+        <animateMotion dur="2.4s" repeatCount="indefinite" path="M 775 645 L 843 645" />
+        <set attributeName="opacity" to="1" begin="0.1s" />
+      </circle>
+
+      <!-- Left Box: Query Vector -->
+      <rect x="595" y="626" width="180" height="38" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="603" y="641" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="var(--c-vec)">&quot;payment fraud alert&quot;</text>
+      <text x="603" y="654" font-family="ui-monospace, monospace" font-size="8.5" fill="var(--diagram-text)">vec: [0.81, -0.42, 0.19...]</text>
+
+      <!-- Right Box: Nearest Neighbor Result -->
+      <rect x="849" y="626" width="181" height="38" rx="4" fill="var(--c-vec-soft)" stroke="var(--c-vec-border)" stroke-width="1" />
+      <text x="857" y="641" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="var(--c-vec-text)">Doc: &quot;Suspicious activity&quot;</text>
+      <text x="857" y="654" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c-emerald)">cos θ = 0.94 (Top-1 Match)</text>
+
+      <!-- Traversal Capsule -->
+      <rect x="595" y="676" width="435" height="34" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="605" y="692" font-family="ui-monospace, monospace" font-size="8.5" fill="var(--diagram-text-muted)">ANN Traversal: HNSW Graph Entry -&gt; Layer Hop -&gt; Nearest Nodes</text>
+      <text x="605" y="704" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="var(--c-vec-text)">Outcome: Semantic recall finds related meaning across terms.</text>
+
+      <!-- Pillar 4 Border in front -->
+      <rect x="580" y="560" width="465" height="165" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+    </g>
+
+    <!-- Vector Column Outer Border (in front) -->
+    <rect x="565" y="115" width="495" height="625" rx="10" fill="none" stroke="var(--c-vec-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- ================= BOTTOM SYNTHESIS / DECISION MATRIX BANNER ================= -->
+  <g id="bottom-banner">
+    <rect x="40" y="755" width="1020" height="82" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.2" />
+    
+    <!-- Banner Tag Pill -->
+    <rect x="56" y="763" width="285" height="18" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+    <text x="198" y="776" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-title)" text-anchor="middle">ARCHITECTURAL SELECTION &amp; HYBRID CONVERGENCE</text>
+
+    <!-- Row 1: Traditional DB Selection -->
+    <text x="56" y="798" font-family="system-ui, -apple-system, sans-serif" font-size="11">
+      <tspan font-weight="750" fill="var(--c-sql)">Traditional Databases:</tspan>
+      <tspan x="185" fill="var(--diagram-text)">Best for exact relational lookups, strict ACID transactions, and structured business rules.</tspan>
+    </text>
+
+    <!-- Row 2: Vector DB & Hybrid Selection -->
+    <text x="56" y="820" font-family="system-ui, -apple-system, sans-serif" font-size="11">
+      <tspan font-weight="750" fill="var(--c-vec)">Vector &amp; Hybrid DBs:</tspan>
+      <tspan x="185" fill="var(--diagram-text)">Best for semantic retrieval, RAG grounding, and multimodal AI. Unified engines (e.g. pgvector) combine both.</tspan>
+    </text>
+  </g>
+</svg>
