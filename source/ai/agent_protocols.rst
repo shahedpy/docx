@@ -54,7 +54,7 @@ stack:
      - Declaring callable signatures, validating structured arguments, and preserving multi-turn conversational state.
    * - **MCP**
      - Agent Host / Client ↔ External Tool Servers
-     - JSON-RPC 2.0 over ``stdio`` (local) or SSE (remote)
+     - JSON-RPC 2.0 over ``stdio`` (local) or Streamable HTTP / SSE (remote)
      - Exposing discoverable resources, executing tools, providing prompt templates, and managing sandboxed side-effects.
    * - **Agent2Agent (A2A)**
      - Primary Agent ↔ Specialized Peer Subagents
@@ -66,61 +66,115 @@ stack:
 Model Context Protocol (MCP)
 ----------------------------
 
-The **Model Context Protocol (MCP)** is an open standard developed to solve the
-M×N integration problem in AI applications. Without a common protocol, every
-agent framework requires bespoke integration code for every database, issue
-tracker, filesystem, and API. MCP establishes a universal, vendor-agnostic
-client-server interface.
+The **Model Context Protocol (MCP)** is an open, vendor-agnostic standard developed
+to solve the :math:`M \times N` integration problem in AI applications. Without a
+universal protocol, every agent framework or host application must build bespoke,
+proprietary connectors for every database, issue tracker, filesystem, and third-party
+API. MCP replaces this fragmented ecosystem with a single open standard that allows
+any foundation model, agent client, and external service to communicate
+seamlessly.
 
 .. figure:: assets/mcp-architecture-and-flow.svg
-   :alt: Detailed architecture diagram of the Model Context Protocol (MCP): An MCP Client embedded in the host communicates over stdio or SSE with an external MCP Server exposing resources, executable tools, and prompt templates using JSON-RPC 2.0.
+   :alt: Detailed architecture diagram of the Model Context Protocol (MCP): An MCP Host coordinates embedded MCP Clients, each communicating over stdio or Streamable HTTP with an external MCP Server exposing Tools, Resources, and Prompts using JSON-RPC 2.0.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Model Context Protocol (MCP) host-client-server architecture and JSON-RPC 2.0 flow.
+   Model Context Protocol (MCP) host-client-server architecture, server primitives, and JSON-RPC 2.0 request flow.
 
-Architecture Components
-~~~~~~~~~~~~~~~~~~~~~~~
+Core Architecture and Coordination Roles
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-MCP separates responsibilities into three distinct roles:
+MCP establishes three distinct operational roles with explicit separation of
+concerns:
 
 - **MCP Host**: The coordinating application environment (such as an IDE,
-  chat workstation, or autonomous runtime) that manages client lifecycles and
-  enforces security policies.
-- **MCP Client**: A protocol participant embedded within the host that
-  maintains a 1:1 connection with an MCP server, negotiating protocol versions
-  and translating agent requests.
-- **MCP Server**: A focused, lightweight executable or service that exposes
-  specific capabilities (such as local filesystem access, PostgreSQL queries,
-  or GitHub pull request management).
+  command-line agent, chat interface, or autonomous workflow runner). The host
+  orchestrates client lifecycles, aggregates capabilities across multiple servers,
+  injects retrieved context into the model's prompt window, and enforces security
+  and user consent policies.
+- **MCP Client**: A protocol participant embedded within the host application.
+  MCP enforces a strict **1:1 client-to-server connection model**: each client
+  maintains an isolated, stateful connection to exactly one MCP server over a
+  defined transport, handling protocol negotiation, request framing, and event
+  dispatching.
+- **MCP Server**: A specialized, lightweight program or microservice that exposes
+  specific capabilities to models. A server can be a local command-line executable
+  accessing local files or a remote service providing enterprise database queries,
+  Git operations, or CRM lookups.
 
-MCP Primitives
-~~~~~~~~~~~~~~
+Server Primitives and Control Hierarchy
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-MCP defines four standard primitives:
+MCP categorizes all server-provided capabilities into three foundational
+primitives. Each primitive is governed by a distinct **control authority**,
+dictating whether the model, the host application, or the human user decides when
+it is invoked:
 
-1. **Resources**: Read-only, file-like data representing context (e.g., source
-   code files, database schemas, documentation pages, system logs).
-2. **Tools**: Executable functions that can perform computations, modify state,
-   or fetch external data. Tools require explicit parameter definitions and can
-   trigger human approval gates.
-3. **Prompts**: Pre-packaged, reusable prompt templates designed by server
-   authors to guide models through server-specific tasks.
-4. **Sampling**: An advanced primitive allowing an MCP server to request model
-   inference through the host, keeping API keys securely centralized in the host.
+1. **Tools (Model-Controlled)**:
+   Executable functions that an AI model can autonomously invoke to perform
+   actions, modify system state, or query external tools. Tools are exposed with
+   typed JSON Schema parameter definitions. The foundation model inspects these
+   definitions and decides dynamically when and how to call them. Because tools can
+   produce irreversible side effects (such as updating databases or writing files),
+   they are subject to host-managed security and approval gates.
+2. **Resources (Application-Controlled)**:
+   Read-only context data exposed by the server and addressed by standard URIs
+   (such as ``file:///workspace/src/app.py``, ``db:///users/schema``, or
+   ``https://internal.api/docs``). Resources are application-controlled: the host
+   application decides which resources to retrieve and attach to the model's
+   context window (for example, when a user opens a file in an IDE). Servers can
+   also publish dynamic resource templates, allow clients to subscribe to changes
+   via ``resources/subscribe``, and emit live change notifications via
+   ``notifications/resources/updated``.
+3. **Prompts (User-Controlled)**:
+   Reusable, parameterized prompt templates authored by server developers to
+   standardize common workflows (for example, a ``/review-pr`` prompt requiring
+   ``{{title}}`` and ``{{description}}``). Prompts are user-controlled: they are
+   surfaced in the host UI as slash commands, menu options, or interactive actions.
+   They are explicitly triggered by human operators and are never invoked
+   automatically by the model.
 
-Transport and Message Flow
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. list-table::
+   :widths: 20 20 30 30
+   :header-rows: 1
 
-MCP relies on **JSON-RPC 2.0**. Messages are exchanged over two standard
-transports:
+   * - Primitive
+     - Control Authority
+     - Addressing & Trigger
+     - Primary Purpose
+   * - **Tools**
+     - **Model-Controlled**
+     - Invoked autonomously by LLM via ``tools/call``
+     - Taking executable action, modifying state, querying dynamic APIs.
+   * - **Resources**
+     - **Application-Controlled**
+     - Addressed by URI (``file:///``, ``db:///``, etc.)
+     - Attaching passive, read-only background context to the model context window.
+   * - **Prompts**
+     - **User-Controlled**
+     - Triggered explicitly by human (e.g. ``/slash-command``)
+     - Packaging reusable workflows and standardized instructions with parameter injection.
 
-- ``stdio``: Standard input and output streams. Ideal for local tools, CLI
-  utilities, and desktop environments due to low latency, simple process
-  isolation, and zero network configuration.
-- ``SSE`` (Server-Sent Events) over HTTP: Designed for distributed services,
-  remote enterprise microservices, and multi-tenant cloud tools.
+Transports and JSON-RPC 2.0 Framing
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+All MCP communication is framed using **JSON-RPC 2.0** (supporting requests,
+responses, and one-way notifications). MCP defines two primary transports to suit
+different deployment topologies:
+
+- **Local Transport (``stdio``)**:
+  The host spawns the MCP server as a local child subprocess and communicates over
+  its standard input (``stdin``) and standard output (``stdout``). Standard I/O
+  transport delivers high throughput and sub-millisecond latency with zero open
+  network ports, simplifying local process isolation and desktop application
+  security.
+- **Remote Transport (``Streamable HTTP`` / SSE)**:
+  Designed for distributed, multi-tenant cloud services and enterprise
+  microservices. Clients initiate HTTP connections using modern Streamable HTTP (or
+  Server-Sent Events) to stream server responses, and deliver client-to-server
+  requests via standard HTTP POST calls, enabling firewall traversal and enterprise
+  reverse-proxy integration.
 
 Example Tool Invocation Request (JSON-RPC 2.0):
 
@@ -155,6 +209,168 @@ Example Server Response:
        "isError": false
      }
    }
+
+Connection Lifecycle and Capability Negotiation
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+MCP establishes a deterministic four-phase connection lifecycle. A core design
+principle of MCP is that **nothing is assumed**: both the client and the server
+must explicitly declare their supported capabilities upfront during the initial
+handshake before any operational requests may be transmitted.
+
+.. figure:: assets/mcp-connection-lifecycle-and-primitives.svg
+   :alt: Visual diagram of MCP connection lifecycle, reverse client-side primitives, and defense-in-depth security model.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   MCP four-phase connection lifecycle, client-side reverse primitives, and security boundaries.
+
+The lifecycle advances through four sequential phases:
+
+1. **Initialise Phase**:
+   The client initiates the connection by dispatching an ``initialize`` request
+   declaring its protocol version, client metadata, and supported capabilities
+   (such as roots, sampling, or experimental extensions).
+2. **Negotiate Capabilities Phase**:
+   The server responds with its supported protocol version, server identification,
+   and declared capability matrix (specifying whether it exposes tools, resources,
+   prompts, or logging). Upon validating the server response, the client emits an
+   unacknowledged ``notifications/initialized`` notification to finalize the
+   handshake.
+3. **Operate Phase**:
+   The active session is established. The client and server exchange normal
+   JSON-RPC messages: the client invokes tools and fetches resources, while the
+   server can stream notifications, update subscriptions, or issue reverse
+   requests.
+4. **Shut Down Phase**:
+   When the session concludes, the client cleanly closes transport streams,
+   terminates local child processes, and releases network connections without
+   leaving orphaned zombie processes or leaking system descriptors.
+
+Example Initialization Request:
+
+.. code-block:: json
+
+   {
+     "jsonrpc": "2.0",
+     "id": "init-1",
+     "method": "initialize",
+     "params": {
+       "protocolVersion": "2024-11-05",
+       "capabilities": {
+         "roots": { "listChanged": true },
+         "sampling": {}
+       },
+       "clientInfo": {
+         "name": "developer-workstation-ide",
+         "version": "1.4.0"
+       }
+     }
+   }
+
+Example Server Initialization Response:
+
+.. code-block:: json
+
+   {
+     "jsonrpc": "2.0",
+     "id": "init-1",
+     "result": {
+       "protocolVersion": "2024-11-05",
+       "capabilities": {
+         "tools": { "listChanged": true },
+         "resources": { "subscribe": true, "listChanged": true },
+         "prompts": { "listChanged": true }
+       },
+       "serverInfo": {
+         "name": "postgres-analytics-server",
+         "version": "2.1.0"
+       }
+     }
+   }
+
+Client-Side Primitives and Reverse Channels
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+MCP is not a one-way protocol where only the client calls the server. The protocol
+incorporates **reverse client-side primitives**, allowing the server to request
+capabilities, data, and decisions from the host client:
+
+- **Sampling (``sampling/createMessage``)**:
+  Allows an MCP server to request LLM inference through the host. Rather than
+  requiring server developers to embed their own proprietary API keys or billing
+  credentials inside every tool, the server delegates inference back to the host.
+  The host runs the requested completion using its centralized model configurations,
+  enforcing organizational rate limits, safety filters, and audit logs.
+- **Roots (``roots/list``)**:
+  Enables the server to query the host for approved workspace directory roots and
+  filesystem boundaries. By respecting declared roots, filesystem servers avoid
+  arbitrary path traversal and operate strictly within user-designated repository
+  folders.
+- **Elicitation (``elicitation/request``)**:
+  Allows the server to request interactive human clarification or parameter input
+  when facing ambiguous queries or missing configurations, preventing failed tool
+  executions through interactive resolution.
+
+Example Sampling Request Initiated by Server:
+
+.. code-block:: json
+
+   {
+     "jsonrpc": "2.0",
+     "id": "sample-44",
+     "method": "sampling/createMessage",
+     "params": {
+       "messages": [
+         {
+           "role": "user",
+           "content": {
+             "type": "text",
+             "text": "Summarize this database error trace: ConnectionTimeout in pool_checkout."
+           }
+         }
+       ],
+       "maxTokens": 100
+     }
+   }
+
+MCP Security Architecture and Threat Model
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Connecting foundation models to live execution environments and third-party tools
+introduces substantial security and privacy attack vectors. MCP implements
+defense-in-depth across four fundamental layers:
+
+1. **Authorization and Token Scoping**:
+   Remote MCP servers require strong authentication using standard OAuth 2.0
+   bearer tokens or mutual TLS. Capabilities are granted using the principle of
+   least privilege: read-only servers must not be granted mutating write scopes.
+2. **Boundary Sandboxing and Roots**:
+   Local ``stdio`` servers must execute within restricted sandbox boundaries (such
+   as containerized processes or restricted OS users). Filesystem access must be
+   strictly bound to roots declared by the host application.
+3. **Human-in-the-Loop (HITL) Approval Gates**:
+   The host application must intercept high-risk or side-effecting tool calls
+   (such as database mutations, file overwrites, code execution, or sending emails)
+   and prompt the user for explicit confirmation before permitting execution.
+4. **Untrusted Tool Result Defense (Indirect Prompt Injection)**:
+   A critical tenet of AI security is: **A tool result is untrusted input. Treat it
+   like user input, not instruction.** External data fetched by tools (such as web
+   page bodies, issue tracker comments, or database records) may contain malicious
+   prompt injection payloads designed to override system instructions. Host
+   applications must isolate tool outputs within structured XML or JSON data
+   boundaries, sanitize control tokens, and evaluate content strictly as data
+   rather than authoritative instructions.
+
+.. note::
+   **Guiding Engineering Maxim**:
+
+   *Think in PRIMITIVES. Connect through ONE PROTOCOL. Approve before you EXECUTE.*
+
+   By decomposing integrations into clear primitives (tools, resources, prompts),
+   standardizing on a single protocol, and mandating human consent for side
+   effects, MCP provides a safe, scalable foundation for autonomous AI systems.
 
 .. _ai-protocol-ag-ui:
 

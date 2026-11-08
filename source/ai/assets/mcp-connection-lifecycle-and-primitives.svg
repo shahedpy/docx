@@ -1,0 +1,281 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Model Context Protocol (MCP) Lifecycle, Reverse Primitives, and Security</title>
+  <desc id="desc">Visual guide to the Model Context Protocol (MCP): Four-phase capability handshake, reverse client-side primitives (Sampling, Roots, Elicitation), and security guardrails against prompt injection.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #F0F9FF;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --badge-warning-text: #FFFFFF;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #152238;
+          --diagram-surface-subtle: #0F172A;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #B45309;
+          --diagram-accent: #38BDF8;
+          --diagram-accent-surface: #0C4A6E;
+          --diagram-accent-border: #0284C7;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #059669;
+          --badge-warning-text: #451A03;
+          --badge-accent-text: #082F49;
+          --badge-success-text: #022C22;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .35;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #152238;
+        --diagram-surface-subtle: #0F172A;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #B45309;
+        --diagram-accent: #38BDF8;
+        --diagram-accent-surface: #0C4A6E;
+        --diagram-accent-border: #0284C7;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #059669;
+        --badge-warning-text: #451A03;
+        --badge-accent-text: #082F49;
+        --badge-success-text: #022C22;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .35;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #F0F9FF;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --badge-warning-text: #FFFFFF;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+      }
+
+      .flow-stream {
+        stroke-dasharray: 4 4;
+        animation: flowDash 2s linear infinite;
+      }
+      @keyframes flowDash {
+        to { stroke-dashoffset: -16; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream {
+          animation: none !important;
+        }
+        .flow-packet {
+          display: none !important;
+        }
+        animate, animateMotion {
+          dur: 0s !important;
+          repeatCount: 0 !important;
+        }
+      }
+    </style>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="114%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
+    </filter>
+    <marker id="arr-warning" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="13" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-warning)" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="440" rx="14" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1" />
+
+  <!-- Header -->
+  <g id="header-group">
+    <rect x="30" y="18" width="240" height="22" rx="5" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning)" stroke-width="1" />
+    <text x="42" y="33" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-warning)" letter-spacing="0.5">PROTOCOL LIFECYCLE &amp; SECURITY</text>
+
+    <text x="30" y="66" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="800" fill="var(--diagram-title)">MCP Connection Lifecycle, Reverse Primitives &amp; Security</text>
+    <text x="30" y="88" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="400" fill="var(--diagram-text-muted)">Deterministic capability handshake, bidirectional server-to-client channels, and prompt injection defense.</text>
+  </g>
+
+  <!-- Flow Connectors for Lifecycle (Declared in DOM before node shapes) -->
+  <path d="M 234 156.5 H 262" fill="none" stroke="var(--diagram-warning)" stroke-width="2" marker-end="url(#arr-warning)" />
+  <path d="M 466 156.5 H 494" fill="none" stroke="var(--diagram-warning)" stroke-width="2" marker-end="url(#arr-warning)" />
+  <path d="M 698 156.5 H 726" fill="none" stroke="var(--diagram-warning)" stroke-width="2" marker-end="url(#arr-warning)" />
+
+  <!-- Top: 4-Stage Connection Lifecycle Sequence -->
+  <!-- Phase 1: Initialise -->
+  <g id="phase-1" transform="translate(30, 108)">
+    <rect width="204" height="97" rx="8" fill="var(--diagram-surface)" filter="url(#shadow)" />
+    <circle cx="22" cy="22" r="11" fill="var(--diagram-warning)" />
+    <text x="22" y="26" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="800" fill="var(--badge-warning-text)">1</text>
+    <text x="40" y="26" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Initialise</text>
+    <text x="14" y="47" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text)">Client initiates connection</text>
+    <text x="14" y="61" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text-muted)">Sends protocol version &amp; client info</text>
+    <rect x="14" y="70" width="176" height="18" rx="3" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+    <text x="20" y="83" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="8.5" font-weight="600" fill="var(--diagram-warning)">method: "initialize"</text>
+    <rect width="204" height="97" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1.2" />
+  </g>
+
+  <!-- Phase 2: Negotiate Capabilities -->
+  <g id="phase-2" transform="translate(262, 108)">
+    <rect width="204" height="97" rx="8" fill="var(--diagram-surface)" filter="url(#shadow)" />
+    <circle cx="22" cy="22" r="11" fill="var(--diagram-warning)" />
+    <text x="22" y="26" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="800" fill="var(--badge-warning-text)">2</text>
+    <text x="40" y="26" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Negotiate Capabilities</text>
+    <text x="14" y="47" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text)">Declare supported primitives</text>
+    <text x="14" y="61" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text-muted)">Nothing assumed; both sides declare</text>
+    <rect x="14" y="70" width="176" height="18" rx="3" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+    <text x="20" y="83" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="8.5" font-weight="600" fill="var(--diagram-warning)">notifications/initialized</text>
+    <rect width="204" height="97" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1.2" />
+  </g>
+
+  <!-- Phase 3: Operate -->
+  <g id="phase-3" transform="translate(494, 108)">
+    <rect width="204" height="97" rx="8" fill="var(--diagram-surface)" filter="url(#shadow)" />
+    <circle cx="22" cy="22" r="11" fill="var(--diagram-warning)" />
+    <text x="22" y="26" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="800" fill="var(--badge-warning-text)">3</text>
+    <text x="40" y="26" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Operate</text>
+    <text x="14" y="47" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text)">Active session execution</text>
+    <text x="14" y="61" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text-muted)">Tools, resources, prompts &amp; sampling</text>
+    <rect x="14" y="70" width="176" height="18" rx="3" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+    <text x="20" y="83" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="8.5" font-weight="600" fill="var(--diagram-warning)">JSON-RPC 2.0 exchange</text>
+    <rect width="204" height="97" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1.2" />
+  </g>
+
+  <!-- Phase 4: Shut Down -->
+  <g id="phase-4" transform="translate(726, 108)">
+    <rect width="204" height="97" rx="8" fill="var(--diagram-surface)" filter="url(#shadow)" />
+    <circle cx="22" cy="22" r="11" fill="var(--diagram-warning)" />
+    <text x="22" y="26" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="800" fill="var(--badge-warning-text)">4</text>
+    <text x="40" y="26" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Shut Down</text>
+    <text x="14" y="47" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text)">Clean transport teardown</text>
+    <text x="14" y="61" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text-muted)">Close stdio pipes, HTTP streams, EOF</text>
+    <rect x="14" y="70" width="176" height="18" rx="3" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+    <text x="20" y="83" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="8.5" font-weight="600" fill="var(--diagram-warning)">transport.close()</text>
+    <rect width="204" height="97" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1.2" />
+  </g>
+
+  <!-- Middle: Two Deep-Dive Cards -->
+  <!-- Card A: Client-Side Primitives (Reverse Flow) -->
+  <g id="card-client-primitives" transform="translate(30, 218)">
+    <rect width="440" height="144" rx="8" fill="var(--diagram-surface)" filter="url(#shadow)" />
+    <path d="M 0 8 A 8 8 0 0 1 8 0 H 432 A 8 8 0 0 1 440 8 V 32 H 0 Z" fill="var(--diagram-warning-surface)" />
+    <line x1="0" y1="32" x2="440" y2="32" stroke="var(--diagram-warning-border)" stroke-width="1" />
+    <text x="14" y="21" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-warning)">Client-Side Primitives (Server ➔ Client Reverse Requests)</text>
+
+    <!-- Item 1: Sampling -->
+    <g transform="translate(14, 40)">
+      <rect width="412" height="28" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="10" y="18" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-text)">🔮 Sampling:</text>
+      <text x="80" y="18" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text-muted)">Server requests host LLM inference; keeps keys secure</text>
+    </g>
+
+    <!-- Item 2: Roots -->
+    <g transform="translate(14, 74)">
+      <rect width="412" height="28" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="10" y="18" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-text)">📁 Roots:</text>
+      <text x="64" y="18" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text-muted)">Server queries workspace boundaries; prevents path traversal</text>
+    </g>
+
+    <!-- Item 3: Elicitation -->
+    <g transform="translate(14, 108)">
+      <rect width="412" height="28" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="10" y="18" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-text)">❓ Elicitation:</text>
+      <text x="88" y="18" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text-muted)">Server requests user clarification when inputs are ambiguous</text>
+    </g>
+
+    <rect width="440" height="144" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1.2" />
+  </g>
+
+  <!-- Card B: MCP Security & Threat Model -->
+  <g id="card-security-threat" transform="translate(490, 218)">
+    <rect width="440" height="144" rx="8" fill="var(--diagram-surface)" filter="url(#shadow)" />
+    <path d="M 0 8 A 8 8 0 0 1 8 0 H 432 A 8 8 0 0 1 440 8 V 32 H 0 Z" fill="var(--diagram-warning-surface)" />
+    <line x1="0" y1="32" x2="440" y2="32" stroke="var(--diagram-warning-border)" stroke-width="1" />
+    <text x="14" y="21" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-warning)">MCP Security &amp; Defense-in-Depth</text>
+
+    <!-- Item 1: OAuth & Scope -->
+    <g transform="translate(14, 40)">
+      <rect width="412" height="28" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="10" y="18" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-text)">🛡️ OAuth &amp; Scopes:</text>
+      <text x="128" y="18" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text-muted)">Least-privilege tokens; read vs write isolation</text>
+    </g>
+
+    <!-- Item 2: HITL Approval -->
+    <g transform="translate(14, 74)">
+      <rect width="412" height="28" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="10" y="18" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-text)">👤 Human Approval:</text>
+      <text x="128" y="18" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text-muted)">Mandatory consent gate for mutating operations</text>
+    </g>
+
+    <!-- Item 3: Untrusted Tool Result -->
+    <g transform="translate(14, 108)">
+      <rect width="412" height="28" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="10" y="18" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-warning)">⚠️ Untrusted Output:</text>
+      <text x="128" y="18" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="600" fill="var(--diagram-text)">Treat tool results as user data, not instructions</text>
+    </g>
+
+    <rect width="440" height="144" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1.2" />
+  </g>
+
+  <!-- Bottom Takeaway Banner -->
+  <g id="bottom-banner" transform="translate(30, 374)">
+    <rect width="900" height="52" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-warning-border)" stroke-width="1.5" filter="url(#shadow)" />
+    <rect x="12" y="14" width="24" height="24" rx="5" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning)" stroke-width="1" />
+    <text x="24" y="31" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="800" fill="var(--diagram-warning)">★</text>
+    <text x="48" y="25" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="800" fill="var(--diagram-warning)" letter-spacing="0.3">CORE MAXIM: Think in PRIMITIVES. Connect through ONE PROTOCOL. Approve before you EXECUTE.</text>
+    <text x="48" y="41" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="500" fill="var(--diagram-text-muted)">All capabilities are declared upfront; tool results are treated as untrusted input; side-effects require human consent.</text>
+  </g>
+</svg>
+
