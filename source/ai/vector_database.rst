@@ -67,6 +67,167 @@ The database handles storage, indexing, and retrieval. The application or an
 integrated model service handles tasks such as parsing, chunking, embedding,
 authorization, and using the retrieved content.
 
+.. _traditional-vs-vector-databases:
+
+Traditional vs. Vector Databases
+--------------------------------
+
+.. figure:: assets/traditional-vs-vector-databases.svg
+   :alt: Comprehensive architectural comparison of Traditional Databases and Vector Databases across data types, structures, optimized workloads, and search methods.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Comparing relational scalar storage and exact SQL queries with high-dimensional vector spaces and similarity search.
+
+Understanding the difference between traditional databases (such as relational
+SQL systems) and vector databases is fundamental when designing modern data
+and AI architectures. While traditional databases excel at storing structured,
+scalar records and performing deterministic operations, vector databases are
+engineered to index high-dimensional numeric representations of semantic
+meaning for similarity retrieval.
+
+The two paradigms diverge across four architectural pillars:
+
+1. Data Type: Scalar Data vs. Vector Data
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- **Scalar Data (Traditional Databases):** Relational databases store discrete,
+  typed scalar values such as integers, strings, booleans, floating-point numbers,
+  timestamps, and semi-structured payloads (such as JSONB in PostgreSQL). Each
+  value is an atomic literal entity stored in a single cell and bound to a
+  predefined column schema.
+- **Vector Data (Vector Databases):** Vector databases store high-dimensional
+  arrays of floating-point numbers (embeddings) produced by neural models
+  (such as BERT, CLIP, or modern text-embedding models). A single vector typically
+  contains 256 to 1536 or more floating-point coordinates that capture the
+  semantic, conceptual, or perceptual characteristics of unstructured content
+  (text, images, audio, or video).
+
+2. Structure and Indexing: Rows and Columns vs. Multi-dimensional Space
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- **Rows and Columns (Traditional Databases):** Data is organized into
+  two-dimensional tables with explicit column schemas, primary keys, and foreign
+  key constraints. Indexing relies on balanced search trees (such as B-Trees
+  and B+Trees) or hash indexes that organize scalar keys into sorted hierarchies
+  for efficient :math:`O(\log n)` exact lookups and range scans.
+- **Multi-dimensional Space (Vector Databases):** Data points exist as
+  geometric coordinates in continuous high-dimensional vector space. Indexing
+  structures do not sort values alphanumerically; instead, they map spatial
+  proximity. Common vector index families include graph-based structures such
+  as Hierarchical Navigable Small World (HNSW) and inverted file clustering
+  (IVF), which partition vectors into geometric Voronoi neighborhoods for fast
+  spatial traversal.
+
+3. Optimized Workload: Transactional Data (OLTP) vs. AI & Machine Learning
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- **Transactional Data (Traditional Databases):** Traditional relational
+  engines are optimized for Online Transaction Processing (OLTP). They enforce
+  strict ACID guarantees (Atomicity, Consistency, Isolation, Durability),
+  support high-concurrency row-level modifications, preserve financial ledger
+  integrity, and execute multi-table joins.
+- **AI and Machine Learning (Vector Databases):** Vector databases are
+  engineered for AI applications: Retrieval-Augmented Generation (RAG),
+  semantic document search, recommendation engines, multimodal matching, and
+  long-term conversational memory. The workload is typically write-once/batch-append
+  and read-heavy similarity search, rather than continuous high-frequency
+  row-level transaction updates.
+
+4. Search Method: SQL Queries vs. Similarity Search
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- **SQL Queries (Traditional Databases):** Search relies on relational algebra
+  and deterministic boolean predicate evaluation (such as
+  ``SELECT * FROM accounts WHERE status = 'active' AND balance > 1000;``).
+  The result is binary: a row either matches the criteria or it does not. Exact
+  keyword matching and substring filters cannot capture meaning across synonyms
+  or different languages.
+- **Similarity Search (Vector Databases):** Search calculates geometric distance
+  between a query embedding and stored vectors. Instead of asking for exact
+  matches, the database computes proximity metrics:
+
+  - **Cosine Similarity:** Measures the angular distance between vectors
+    regardless of magnitude:
+    :math:`\text{cosine}(A, B) = \frac{A \cdot B}{\|A\| \|B\|}`.
+  - **Euclidean (L2) Distance:** Measures straight-line geometric distance:
+    :math:`d(A, B) = \sqrt{\sum_{i=1}^n (A_i - B_i)^2}`.
+  - **Dot Product:** Measures angle and magnitude for normalized or
+    unnormalized embeddings: :math:`A \cdot B = \sum_{i=1}^n A_i B_i`.
+
+  Results are returned as ranked **Top-K** nearest neighbors, retrieving
+  conceptually relevant passages even when the query and the documents use
+  different terminology.
+
+Paradigm Comparison Matrix
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table:: Core differences between Traditional and Vector Databases
+   :header-rows: 1
+   :widths: 18 36 36 20
+
+   * - Dimension
+     - Traditional Database (SQL/RDBMS)
+     - Vector Database
+     - Example Scenario
+   * - **Data Type**
+     - Scalar attributes (integers, strings, booleans, timestamps).
+     - Dense numerical arrays (embeddings, 256–1536+ floats).
+     - Customer record vs. article semantic embedding.
+   * - **Internal Structure**
+     - Two-dimensional tables with rows, columns, and foreign keys.
+     - Continuous high-dimensional geometric vector space.
+     - Relational tables vs. HNSW proximity graph.
+   * - **Indexing**
+     - B-Tree, B+Tree, Hash, and Bitmap indexes.
+     - HNSW, IVF, ScaNN, and Product Quantization (PQ).
+     - Clustered primary key scan vs. multi-layer skip graph.
+   * - **Optimized Workload**
+     - Transactional OLTP, ACID integrity, financial accounting.
+     - AI inference, RAG context retrieval, recommendation engines.
+     - Order checkout transaction vs. LLM context augmentation.
+   * - **Search Method**
+     - Deterministic boolean SQL queries (exact matches).
+     - Approximate Nearest Neighbor (ANN) similarity search.
+     - ``WHERE user_id = 1042`` vs. Top-5 nearest vectors.
+   * - **Result Output**
+     - Deterministic subset of matching rows (binary match).
+     - Ranked Top-K nearest candidates by distance metric.
+     - Exact record set vs. relevance-ranked candidate list.
+   * - **Representative Tools**
+     - PostgreSQL, MySQL, SQLite, Oracle, SQL Server.
+     - Pinecone, Qdrant, Milvus, Weaviate, Chroma, pgvector.
+     - Relational database vs. dedicated vector store or extension.
+
+When to Choose Which Paradigm
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- **Use a Traditional Database when:**
+
+  - Data is structured and conforms to defined relationships.
+  - Operations require ACID transaction boundaries (such as payments or inventory).
+  - Business logic depends on deterministic filtering, aggregations, and exact joins.
+  - Auditing, row-level locks, and strict referential integrity are essential.
+
+- **Use a Vector Database when:**
+
+  - The application works with unstructured data (documents, audio, images, user prompts).
+  - Queries require conceptual matching, synonym comprehension, or multilingual retrieval.
+  - Feeding relevant context passages into generative LLMs via RAG pipelines.
+  - Powering recommendation systems based on user behavior or content embeddings.
+
+- **The Hybrid Convergence (Best of Both Worlds):**
+  Modern data systems increasingly blend both paradigms:
+
+  - **Vector extensions for relational databases:** Extensions such as
+    `pgvector` add vector data types and HNSW/IVFFlat indexing directly into
+    PostgreSQL, enabling developers to perform vector similarity queries alongside
+    ACID transactions and SQL joins in the same database engine.
+  - **Hybrid search pipelines:** Combining BM25 full-text keyword search
+    with dense vector similarity search ensures exact product codes, error
+    codes, and proper nouns match reliably while retaining semantic recall.
+
 Why Vector Databases Matter
 ---------------------------
 
