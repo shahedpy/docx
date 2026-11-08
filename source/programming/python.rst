@@ -1179,6 +1179,77 @@ Python syntax, foundational primitives, collection data types, control flow,
 functions, comprehensions, file I/O, error handling, and object-oriented
 patterns.
 
+.. list-table:: Python Core Syntax Cheat Sheet
+   :header-rows: 1
+   :widths: 22 42 36
+
+   * - Topic
+     - Syntax / Example
+     - Primary Use / Behavior
+   * - **Variables**
+     - ``x = 10``
+     - Dynamic object reference binding; concurrent swap: ``a, b = b, a``.
+   * - **Data Types**
+     - ``int``, ``float``, ``str``, ``bool``, ``list``, ``dict``, ``set``, ``tuple``
+     - Core scalar primitives and built-in collection types.
+   * - **List**
+     - ``nums = [1, 2, 3]``
+     - Ordered, mutable sequence; indexing, slicing, and dynamic resizing.
+   * - **Tuple**
+     - ``t = (1, 2, 3)``
+     - Ordered, immutable sequence; fixed records and sequence unpacking.
+   * - **Set**
+     - ``s = {1, 2, 3}``
+     - Unordered collection of unique items; :math:`O(1)` membership and set algebra.
+   * - **Dictionary**
+     - ``d = {"key": "value"}``
+     - Key-value hash mapping; fast key lookup and insertion-order preservation.
+   * - **If / Elif / Else**
+     - ``if x > 0: ... elif x == 0: ... else: ...``
+     - Conditional execution flow and inline ternary expressions.
+   * - **For Loop**
+     - ``for i in range(5): ...``
+     - Definite iteration over sequences, collections, and generator ranges.
+   * - **While Loop**
+     - ``while condition: ...``
+     - Indefinite iteration guarded by a boolean predicate.
+   * - **Functions**
+     - ``def add(a, b): return a + b``
+     - Reusable logic blocks with explicit parameters and return values.
+   * - **Lambda**
+     - ``square = lambda x: x ** 2``
+     - Small anonymous inline function returning a single expression.
+   * - **List Comprehension**
+     - ``squares = [x ** 2 for x in nums]``
+     - Concise declarative transformation and filtering of collections.
+   * - **Exception Handling**
+     - ``try: ... except Exception as e: ...``
+     - Gracefully traps runtime faults; guarantees cleanup via ``finally``.
+   * - **\*args / \*\*kwargs**
+     - ``def func(*args, **kwargs): ...``
+     - Accepts arbitrary positional tuples and keyword dictionaries.
+   * - **Classes**
+     - ``class Person: def __init__(self, name): self.name = name``
+     - Object-oriented blueprint encapsulating state and methods.
+   * - **Modules**
+     - ``import math``, ``from datetime import datetime``
+     - Partitions code across namespaces and reusable files.
+   * - **map()**
+     - ``list(map(int, ["1", "2", "3"]))``
+     - Applies a callable to every element of an iterable.
+   * - **filter()**
+     - ``list(filter(lambda x: x > 0, nums))``
+     - Extracts elements where a predicate function evaluates to ``True``.
+   * - **zip()**
+     - ``list(zip([1, 2], ["a", "b"]))``
+     - Pairs corresponding elements from multiple iterables in parallel.
+   * - **File Handling**
+     - ``with open("file.txt", "r") as f: data = f.read()``
+     - Safe context-managed file I/O with deterministic stream closure.
+   * - **Virtual Environment**
+     - ``python -m venv venv``
+     - Isolated sandbox for project dependencies and CLI binaries.
+
 Basic Syntax, Variables & I/O
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -1324,67 +1395,6 @@ Python includes four core built-in collection data types:
    my_set = {1, 2, 3}          # Set: unordered, unique elements
    my_dict = {"key": "value"}  # Dictionary: key-value mapping
 
-Conditionals
-~~~~~~~~~~~~
-
-Control program execution flow using ``if``, ``elif``, and ``else`` conditional
-branching:
-
-.. code-block:: python
-
-   x = 10
-
-   if x > 5:
-       print("Greater than 5") # If-condition
-   elif x == 5:
-       print("Equal to 5")     # Else-if condition
-   else:
-       print("Less than 5")    # Else fallback
-
-   # Conditional expression (ternary operator)
-   status = "Admin" if x > 5 else "User"
-
-Loops
-~~~~~
-
-Iterate over collections with counted ``for`` loops, or execute repeating logic
-while a condition remains true with ``while`` loops:
-
-.. code-block:: python
-
-   # For loop over a range
-   for i in range(5):
-       print(i)  # Prints 0 through 4
-
-   # While loop with counter decrement
-   count = 3
-   while count > 0:
-       print(count)
-       count -= 1
-
-   # Loop control: break (terminate), continue (skip iteration), pass (placeholder)
-   for num in range(6):
-       if num == 2:
-           continue  # Skip 2
-       if num == 5:
-           break     # Stop loop
-       print(num)
-
-Defining and Calling Functions
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Functions bundle reusable logic with clear inputs and return values. Define a
-function with ``def`` and return results using ``return``:
-
-.. code-block:: python
-
-   def greet(name: str) -> str:
-       """Return a greeting message for the specified recipient."""
-       return "Hello " + name
-
-   # Call function
-   print(greet("Shahed"))  # Output: "Hello Shahed"
-
 .. _python-lists:
 
 Lists
@@ -1397,11 +1407,12 @@ keeping related items in a consistent shape usually makes code easier to use:
 .. code-block:: python
 
    # Core list operations
-   my_list = [1, 2, 3]
-   my_list.append(4)      # Add element to end -> [1, 2, 3, 4]
-   my_list.remove(2)      # Remove element by value -> [1, 3, 4]
-   print(my_list[0])      # 1 (access by index)
-   print(my_list[::-1])   # [4, 3, 1] (reverse list)
+   nums = [1, 2, 3]
+   nums.append(4)         # Add element to end -> [1, 2, 3, 4]
+   nums.remove(2)         # Remove element by value -> [1, 3, 4]
+   print(nums[0])         # 1 (access by index)
+   print(nums[-1])        # 4 (access last element)
+   print(nums[::-1])      # [4, 3, 1] (reverse list)
 
 .. code-block:: python
 
@@ -1458,6 +1469,377 @@ indexing ranges, see :ref:`sequence slicing <python-sequence-slicing>` below.
 Insertions and removals near the beginning or middle shift later items. For a
 queue with frequent operations at both ends, use
 `collections.deque <https://docs.python.org/3/library/collections.html#collections.deque>`__.
+
+.. _python-tuples:
+
+Tuples
+~~~~~~
+
+A tuple is an ordered, immutable sequence. Create tuples with parentheses ``()``
+or a trailing comma for single-item tuples. Because tuples cannot be modified
+after creation, they guarantee data integrity for fixed records, multi-value
+function returns, and hashable dictionary keys:
+
+.. code-block:: python
+
+   t = (1, 2, 3)
+
+   # Accessing elements and length
+   print(t[0])            # 1 (zero-based index)
+   print(t[-1])           # 3 (last element)
+   print(len(t))          # 3 (length of tuple)
+
+   # Single-element tuple requires a trailing comma
+   single = (42,)         # Without comma, (42) evaluates to an integer
+
+   # Sequence unpacking
+   x, y, z = t
+   print(x, y, z)         # 1 2 3
+
+   # Extended unpacking with wildcard
+   head, *tail = t
+   print(head, tail)      # 1 [2, 3]
+
+.. _python-sets:
+
+Sets
+~~~~
+
+A set is an unordered collection of unique, hashable items defined with curly
+braces ``{}`` (use ``set()`` to initialize an empty set, as ``{}`` creates an
+empty dictionary). Sets provide fast :math:`O(1)` membership testing and
+standard mathematical set algebra:
+
+.. code-block:: python
+
+   s = {1, 2, 3}
+
+   # Adding and removing elements
+   s.add(4)               # Add element -> {1, 2, 3, 4}
+   s.remove(2)            # Remove element -> {1, 3, 4} (raises KeyError if absent)
+   s.discard(99)          # Safe removal without raising KeyError
+
+   # Fast deduplication of sequences
+   raw_nums = [1, 2, 2, 3, 3, 4]
+   unique_nums = set(raw_nums)  # {1, 2, 3, 4}
+
+   # Mathematical set operations
+   a = {1, 2, 3}
+   b = {3, 4, 5}
+   print(a | b)           # Union -> {1, 2, 3, 4, 5} (or a.union(b))
+   print(a & b)           # Intersection -> {3} (or a.intersection(b))
+   print(a - b)           # Difference -> {1, 2} (or a.difference(b))
+   print(a ^ b)           # Symmetric difference -> {1, 2, 4, 5}
+
+.. _python-dictionaries:
+
+Dictionaries
+~~~~~~~~~~~~
+
+A dictionary stores data in key-value pairs where each key must be unique and
+hashable. Dictionaries are mutable, insertion-ordered, and optimized for fast
+:math:`O(1)` key lookup:
+
+.. code-block:: python
+
+   # Creating a dictionary using curly braces {} or dict()
+   d = {"key": "value"}
+   info = {"name": "Shahed", "city": "Dhaka"}
+   info_alt = dict(name="Shahed", city="Dhaka")
+
+   # Accessing and modifying values
+   print(d["key"])        # "value" (raises KeyError if key is missing)
+   print(d.get("missing", "default"))  # "default" (safe lookup)
+
+   # Adding or updating pairs
+   d["new_key"] = 42
+   d.update({"status": "active", "level": 1})
+
+   # Iteration views
+   print(d.keys())        # dict_keys(['key', 'new_key', 'status', 'level'])
+   print(d.values())      # dict_values(['value', 42, 'active', 1])
+   print(d.items())       # dict_items([('key', 'value'), ...])
+
+   # Iterating over key-value pairs
+   for k, v in d.items():
+       print(f"{k} => {v}")
+
+Conditionals
+~~~~~~~~~~~~
+
+Control program execution flow using ``if``, ``elif``, and ``else`` conditional
+branching:
+
+.. code-block:: python
+
+   x = 10
+
+   if x > 0:
+       print("Positive")       # If-condition
+   elif x == 0:
+       print("Zero")           # Else-if condition
+   else:
+       print("Negative")       # Else fallback
+
+   # Conditional expression (ternary operator)
+   status = "Admin" if x > 5 else "User"
+
+Loops
+~~~~~
+
+Iterate over collections with counted ``for`` loops, or execute repeating logic
+while a condition remains true with ``while`` loops:
+
+.. code-block:: python
+
+   # For loop over a range
+   for i in range(5):
+       print(i)  # Prints 0 through 4
+
+   # While loop with counter decrement
+   count = 3
+   while count > 0:
+       print(count)
+       count -= 1
+
+   # Loop control: break (terminate), continue (skip iteration), pass (placeholder)
+   for num in range(6):
+       if num == 2:
+           continue  # Skip 2
+       if num == 5:
+           break     # Stop loop
+       print(num)
+
+Defining and Calling Functions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Functions bundle reusable logic with clear inputs and return values. Define a
+function with ``def`` and return results using ``return``:
+
+.. code-block:: python
+
+   def add(a: int, b: int) -> int:
+       """Return the arithmetic sum of two numbers."""
+       return a + b
+
+   # Call function
+   result = add(3, 7)
+   print(result)          # 10
+
+Function Arguments (``*args`` and ``**kwargs``)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Support flexible, variable-arity function signatures using arbitrary positional
+arguments (``*args``) and arbitrary keyword arguments (``**kwargs``):
+
+.. code-block:: python
+
+   def func(*args, **kwargs):
+       """Accept arbitrary positional and keyword arguments."""
+       print("Positional args tuple:", args)
+       print("Keyword args dict:", kwargs)
+
+   func(1, 2, 3, status="ok", timeout=30)
+   # Positional args tuple: (1, 2, 3)
+   # Keyword args dict: {'status': 'ok', 'timeout': 30}
+
+   # Unpacking arguments at call-site
+   nums = [10, 20]
+   params = {"status": "pending"}
+   func(*nums, **params)
+
+Lambda Functions
+~~~~~~~~~~~~~~~~
+
+A ``lambda`` expression creates a small anonymous function using the form
+``lambda parameters: expression``. It can accept zero or more arguments, but
+its body must evaluate to a single expression that is returned implicitly:
+
+.. code-block:: python
+
+   # Anonymous single-expression function
+   square = lambda x: x ** 2
+   print(square(5))       # 25
+
+   # Common use: inline sorting keys
+   users = [("Alice", 28), ("Bob", 22), ("Charlie", 35)]
+   by_age = sorted(users, key=lambda user: user[1])
+   print(by_age)          # [('Bob', 22), ('Alice', 28), ('Charlie', 35)]
+
+Comprehensions
+~~~~~~~~~~~~~~
+
+Comprehensions provide a concise, declarative syntax for constructing lists,
+sets, and dictionaries from an iterable:
+
+.. code-block:: python
+
+   nums = [1, 2, 3, 4, 5]
+
+   # List comprehension: transform and filter
+   squares = [x ** 2 for x in nums]
+   evens = [x for x in nums if x % 2 == 0]
+   print(squares)         # [1, 4, 9, 16, 25]
+   print(evens)           # [2, 4]
+
+   # Set comprehension (automatically deduplicates)
+   unique_mods = {x % 3 for x in nums}
+   print(unique_mods)     # {0, 1, 2}
+
+   # Dictionary comprehension
+   cube_map = {x: x ** 3 for x in nums}
+   print(cube_map)        # {1: 1, 2: 8, 3: 27, 4: 64, 5: 125}
+
+Functional Built-ins (map, filter, zip)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Python provides built-in functional utilities for sequence transformation,
+predicate filtering, and synchronized iteration:
+
+.. code-block:: python
+
+   nums = [-2, -1, 0, 1, 2]
+
+   # map(): apply a callable to every element in an iterable
+   parsed = list(map(int, ["1", "2", "3"]))
+   print(parsed)          # [1, 2, 3]
+
+   # filter(): select elements where predicate evaluates to True
+   positives = list(filter(lambda x: x > 0, nums))
+   print(positives)       # [1, 2]
+
+   # zip(): iterate over multiple iterables in parallel, pairing elements
+   letters = ["a", "b", "c"]
+   paired = list(zip([1, 2, 3], letters))
+   print(paired)          # [(1, 'a'), (2, 'b'), (3, 'c')]
+
+   # Unzipping paired sequences with the '*' operator
+   numbers, chars = zip(*paired)
+   print(numbers)         # (1, 2, 3)
+   print(chars)           # ('a', 'b', 'c')
+
+Exception Handling
+~~~~~~~~~~~~~~~~~~
+
+Handle runtime errors gracefully using ``try``, ``except``, ``else``, and
+``finally`` blocks:
+
+.. code-block:: python
+
+   try:
+       result = 10 / 2
+   except ZeroDivisionError as err:
+       print("Handled division by zero:", err)
+   except (ValueError, TypeError) as err:
+       print("Invalid input:", err)
+   else:
+       print("Calculation succeeded:", result)  # Executes if no exception occurred
+   finally:
+       print("Cleanup routine executed.")       # Always runs
+
+   # Raising exceptions explicitly
+   def validate_positive(n: int) -> None:
+       if n < 0:
+           raise ValueError(f"Value must be non-negative; got {n}")
+
+Classes and Objects
+~~~~~~~~~~~~~~~~~~~
+
+Classes bundle instance attributes (state) and methods (behavior) into a
+reusable blueprint:
+
+.. code-block:: python
+
+   class Person:
+       def __init__(self, name: str) -> None:
+           self.name = name            # Instance attribute
+
+       def greet(self) -> str:
+           """Return greeting message."""
+           return f"Hello, {self.name}!"
+
+   # Instantiating objects and invoking methods
+   p = Person("Shahed")
+   print(p.name)                       # "Shahed"
+   print(p.greet())                    # "Hello, Shahed!"
+
+Modules and Importing
+~~~~~~~~~~~~~~~~~~~~~
+
+Organize and partition reusable code across files. A Python file is a module,
+and a directory containing modules is a package:
+
+.. code-block:: python
+
+   # Standard library imports
+   import math
+   from datetime import datetime
+
+   print(math.sqrt(16))                # 4.0
+   print(datetime.now().year)
+
+   # Aliased imports
+   import json as json_lib
+
+   # Script execution entrypoint guard
+   if __name__ == "__main__":
+       print("Executed directly as standalone script")
+
+File Handling
+~~~~~~~~~~~~~
+
+Always manage file handles using context managers (the ``with`` statement) to
+ensure the file stream is deterministically closed even when exceptions occur:
+
+.. code-block:: python
+
+   # Writing to a text file
+   with open("file.txt", "w", encoding="utf-8") as f:
+       f.write("Python syntax reference\n")
+
+   # Reading from a text file
+   with open("file.txt", "r", encoding="utf-8") as f:
+       data = f.read()                 # Read complete content
+       print(data)
+
+   # Reading line-by-line (memory-efficient for large files)
+   with open("file.txt", "r", encoding="utf-8") as f:
+       for line in f:
+           print(line.strip())
+
+Virtual Environments
+~~~~~~~~~~~~~~~~~~~~
+
+Virtual environments create isolated Python runtime sandboxes with independent
+site-packages and CLI entrypoints, preventing dependency conflicts between
+projects:
+
+.. code-block:: bash
+
+   # 1. Create a virtual environment named 'venv'
+   python -m venv venv
+
+   # 2. Activate the virtual environment
+   # On macOS/Linux:
+   source venv/bin/activate
+   # On Windows (PowerShell):
+   venv\Scripts\Activate.ps1
+   # On Windows (Command Prompt):
+   venv\Scripts\activate.bat
+
+   # 3. Install project dependencies inside the active environment
+   pip install requests pytest
+
+   # 4. Export exact pinned dependencies
+   pip freeze > requirements.txt
+
+   # 5. Deactivate environment when finished
+   deactivate
+
+.. _python-algorithmic-patterns:
+
+Algorithmic Patterns and Deep Collection References
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Useful List Patterns
 ^^^^^^^^^^^^^^^^^^^^
