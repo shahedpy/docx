@@ -61,6 +61,11 @@ stack:
      - Async Message Bus, gRPC, HTTP REST, JSON/Protobuf
      - Publishing agent manifests, negotiating subtasks, delegating execution, and peer review verification.
 
+.. note::
+   For an in-depth runtime lifecycle trace and architectural comparison between
+   Model Context Protocol (MCP) and direct model tool execution, see
+   :ref:`ai-mcp-vs-function-calling`.
+
 .. _ai-protocol-mcp:
 
 Model Context Protocol (MCP)
@@ -1144,6 +1149,353 @@ Python Implementation Example
            messages=messages,
        )
        print(final_response.choices[0].message.content)
+
+.. _ai-mcp-vs-function-calling:
+
+Architectural Comparison: MCP vs. Function Calling
+--------------------------------------------------
+
+A frequent point of confusion in modern AI systems is the relationship between
+**Model Context Protocol (MCP)** and **Function Calling**. Developers frequently ask:
+*“Should I build using Function Calling or MCP?”* or *“Does MCP replace Function Calling?”*
+
+This is an architectural category error. Function Calling and MCP operate at fundamentally
+different abstraction layers in the autonomous system stack:
+
+- **Function Calling is a model capability**: It is an internal API feature provided by
+  foundation model providers (such as OpenAI, Anthropic, Google Gemini, and Ollama) that
+  standardizes how a neural network parses instructions and emits deterministic, structured
+  parameter objects (JSON) rather than unconstrained natural language.
+- **Model Context Protocol (MCP) is an open client-server protocol standard**: It standardizes
+  how host applications discover, communicate with, and securely govern external tool servers,
+  live resources, and prompt templates across process and network boundaries.
+- **MCP utilizes Function Calling under the hood**: Inside an MCP Host, the embedded LLM
+  still relies on its native function-calling capability to evaluate user requests and decide
+  which tool to trigger. MCP wraps around that model capability—automating tool discovery,
+  enforcing Human-in-the-Loop (HITL) approval gates, sandboxing process execution, and
+  collapsing integration complexity from :math:`\mathcal{O}(M \times N)` to :math:`\mathcal{O}(M + N)`.
+
+.. figure:: assets/mcp-vs-function-calling-architecture.svg
+   :alt: Architectural comparison diagram between Direct Function Calling and Model Context Protocol (MCP). The left panel illustrates Function Calling as a model-level capability coupled to application code, while the right panel illustrates MCP as an open client-server standard with dynamic discovery, process isolation, and universal portability. The bottom banner highlights that MCP does not replace Function Calling, but orchestrates it.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   MCP vs. Function Calling: Architectural paradigm, boundary separation, and core capabilities.
+
+Paradigm Comparison Matrix
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The table below contrasts native model function calling with the standardized Model Context Protocol
+across architectural layers:
+
+.. list-table::
+   :widths: 22 38 40
+   :header-rows: 1
+
+   * - Architectural Dimension
+     - Direct / Native Function Calling
+     - Model Context Protocol (MCP)
+   * - **Primary Abstraction**
+     - **Model-Level Capability**: Foundation model feature for structured output generation.
+     - **System-Level Protocol**: Open client-server standard (JSON-RPC 2.0) for external integrations.
+   * - **Communication Boundary**
+     - Host Application ↔ Foundation Model API.
+     - MCP Host (Client + LLM) ↔ Standalone MCP Servers.
+   * - **Tool Discovery**
+     - **Static**: Tool JSON Schemas are hardcoded into application code and passed in every API payload.
+     - **Dynamic**: MCP Client queries ``tools/list`` at runtime; servers emit ``notifications/tools/list_changed``.
+   * - **Execution & Secrets**
+     - **Tightly Coupled**: Host application code executes the external API call directly and stores credentials.
+     - **Decoupled & Isolated**: MCP Server executes the action in a separate process/container, isolating third-party tokens.
+   * - **Security & Sandboxing**
+     - **Ad-Hoc**: Application developer must manually design and implement authorization and validation checks.
+     - **Protocol-Native**: Built-in Human-in-the-Loop (HITL) approval gates, URI root sandboxing, and strict permission scoping.
+   * - **Supported Context Primitives**
+     - **Functions Only**: Single primitive (executable code actions with parameters).
+     - **Three Primitives**: **Tools** (executable actions), **Resources** (URI-addressed context data), and **Prompts** (reusable user workflows).
+   * - **Ecosystem Scalability**
+     - **Quadratic** :math:`\mathcal{O}(M \times N)`: Integrating :math:`M` applications with :math:`N` tools requires writing :math:`M \times N` bespoke connectors.
+     - **Linear** :math:`\mathcal{O}(M + N)`: Each application writes 1 MCP Client; each service writes 1 MCP Server. Universal plug-and-play across all AI hosts.
+   * - **Client Portability**
+     - **Zero**: Tools authored for a LangChain or custom Python script cannot be reused inside IDEs or desktop agents without rewriting.
+     - **Universal**: A single MCP server immediately works in Claude Desktop, Cursor, Antigravity, Zed, or enterprise agent microservices.
+
+.. _ai-mcp-execution-flow:
+
+Runtime Flow: Model Context Protocol (MCP)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+In an MCP architecture, tool execution is decoupled into a clear client-server lifecycle governed
+by explicit security boundaries:
+
+.. figure:: assets/mcp-execution-flow.svg
+   :alt: Detailed runtime execution flow of the Model Context Protocol (MCP). Shows the 7-step sequence: 1. User submits Query and MCP Client dynamically discovers tools from MCP Server; 2. Client injects Query + Tools into LLM; 3. LLM chooses weather tool; 4. Human-in-the-Loop approval gate prompts User for consent; 5. MCP Client invokes MCP Server via tools/call, which queries Weather API; 6. Weather data is returned to Client and ingested by LLM; 7. LLM synthesizes final grounded response for User.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Model Context Protocol (MCP) decoupled runtime execution flow and Human-in-the-Loop approval gate.
+
+Step-by-Step MCP Lifecycle Walkthrough
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+1. **Query Submission & Dynamic Tool Discovery**:
+   The user submits a natural-language request (e.g., *"What's the weather in San Francisco?"*).
+   Simultaneously, the embedded **MCP Client** initializes a session with connected **MCP Servers**
+   via ``tools/list``. The server returns structured JSON Schemas describing its available tools
+   (e.g., ``weather_lookup``).
+2. **Context Assembly**:
+   The MCP Client injects the user's query alongside the dynamically discovered tool schemas
+   into the model provider's API request payload and dispatches it to the foundation model (**LLM Core**).
+3. **Model Selection**:
+   The LLM analyzes the user prompt against the available tool signatures. Recognizing that it
+   lacks live weather data, it chooses the ``weather_lookup`` tool and formats the parameters
+   (``location="San Francisco"``) into a structured tool call response.
+4. **Human-in-the-Loop (HITL) Security Approval Gate**:
+   Unlike unconstrained scripts, the MCP Client intercepts the model's tool call intent before
+   execution. If the tool modifies state or accesses external networks, the client prompts the
+   user via an approval dialog (*"Allow Weather Server to execute weather_lookup for 'San Francisco'? [Approve | Deny]"*).
+   Execution proceeds only after explicit human consent.
+5. **Decoupled Execution Dispatch**:
+   Upon approval, the MCP Client transmits a standard JSON-RPC 2.0 ``tools/call`` payload across
+   the transport conduit (``stdio`` subprocess or HTTP/SSE) to the standalone **MCP Server**. The
+   server executes the call by querying the external **Weather API** using its own isolated credentials.
+6. **Structured Data Ingestion**:
+   The Weather API returns live JSON data to the MCP Server. The server sanitizes the output and
+   returns it to the MCP Client via JSON-RPC. The client packages this data into the conversation
+   history and resubmits it to the LLM.
+7. **Grounded Answer Synthesis**:
+   Grounded with verified external facts, the LLM generates a natural-language summary
+   (*"The temperature in San Francisco is 18 degrees Celsius, sunny."*) and delivers the final
+   output to the user.
+
+.. _ai-function-calling-native-flow:
+
+Runtime Flow: Direct / Native Function Calling
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+In direct function calling, all orchestration, schema bundling, HTTP client handling, and state
+synchronization remain tightly coupled within the developer's application code:
+
+.. figure:: assets/function-calling-native-flow.svg
+   :alt: Runtime execution flow of direct foundation model function calling. Shows the application embedding hardcoded function declarations into the model prompt, receiving tool call arguments from the LLM, making direct HTTP requests to the third-party Weather API, appending the tool response to chat history, and delivering the final synthesized answer to the user.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Direct / Native Function Calling application orchestration and multi-turn state loop.
+
+Step-by-Step Direct Function Calling Walkthrough
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+1. **User Query Ingestion**:
+   The user submits their prompt (*"What's the weather in San Francisco?"*) to the custom application backend.
+2. **Application Embeds Schemas & Prompt**:
+   The developer's application code must explicitly define the JSON Schema for ``weather_lookup``
+   directly in source code. The application bundles this hardcoded schema into the ``tools: [...]``
+   array of the provider API payload and transmits it to the LLM.
+3. **Model Emits Function Call Intent**:
+   The LLM identifies that external data is required and halts text generation. It returns a
+   ``tool_calls`` response containing the function name and parsed JSON arguments.
+4. **Application Executes External API Request**:
+   The application intercepts the model's response, deserializes the JSON arguments, loads the
+   application's private Weather API key from environment variables, and executes a direct HTTP REST
+   request to ``api.weather.com``.
+5. **Application Preserves Multi-Turn State**:
+   Upon receiving the HTTP response, the application must append two entries to its message array:
+   first, the assistant's initial message requesting the tool call; second, a new message with
+   ``role: "tool"`` containing the raw API result string.
+6. **Final Synthesis & Delivery**:
+   The application submits the updated message array back to the LLM. The model synthesizes the
+   final answer and returns it to the application, which formats and renders the output for the user.
+
+Code Implementation Comparison
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+To demonstrate the structural divergence in implementation, compare how the same weather lookup
+workflow is authored under each paradigm.
+
+Pattern 1: Direct / Native Function Calling (Application Monolith)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+In this pattern, the developer's script is responsible for the schema definition, the model API
+interaction, the third-party HTTP call, and manual multi-turn state bookkeeping:
+
+.. code-block:: python
+
+   import json
+   import os
+   import httpx
+   from openai import OpenAI
+
+   client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
+
+   # 1. Hardcoded tool schema embedded in application source code
+   TOOLS = [
+       {
+           "type": "function",
+           "function": {
+               "name": "get_weather",
+               "description": "Fetch current temperature and condition for a location.",
+               "parameters": {
+                   "type": "object",
+                   "properties": {
+                       "city": {"type": "string", "description": "The city name, e.g. 'San Francisco'"}
+                   },
+                   "required": ["city"],
+               },
+           },
+       }
+   ]
+
+   def execute_weather_api(city: str) -> dict:
+       """App code directly manages external HTTP connection and credentials."""
+       api_key = os.environ.get("WEATHER_API_KEY", "mock-token")
+       # In production: response = httpx.get(f"https://api.weather.com/v1?city={city}&key={api_key}")
+       return {"city": city, "temperature_c": 18, "condition": "Sunny"}
+
+   def run_direct_function_calling_flow(user_query: str) -> str:
+       messages = [{"role": "user", "content": user_query}]
+
+       # Round 1: Model evaluates query against statically passed tools
+       first_response = client.chat.completions.create(
+           model="gpt-4o",
+           messages=messages,
+           tools=TOOLS,
+           tool_choice="auto",
+       )
+       msg = first_response.choices[0].message
+
+       if msg.tool_calls:
+           # Preserve assistant tool intent in message history
+           messages.append(msg)
+
+           for tool_call in msg.tool_calls:
+               if tool_call.function.name == "get_weather":
+                   args = json.loads(tool_call.function.arguments)
+                   # App directly invokes external API
+                   result_data = execute_weather_api(city=args["city"])
+
+                   # Manually append execution result with role 'tool'
+                   messages.append({
+                       "role": "tool",
+                       "tool_call_id": tool_call.id,
+                       "content": json.dumps(result_data),
+                   })
+
+           # Round 2: Model synthesizes final grounded answer
+           final_response = client.chat.completions.create(
+               model="gpt-4o",
+               messages=messages,
+           )
+           return final_response.choices[0].message.content
+
+       return msg.content
+
+Pattern 2: Model Context Protocol (Decoupled Server & Client)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Under MCP, tool implementation and API secrets are completely isolated into a standalone
+**MCP Server**. The tool can now be invoked by any MCP-compatible client (such as Claude Desktop,
+Antigravity, Cursor, or an enterprise agent runner) with dynamic discovery and Human-in-the-Loop
+governance built-in:
+
+**1. Modular Weather MCP Server (weather_server.py)**:
+
+.. code-block:: python
+
+   from mcp.server.fastmcp import FastMCP
+
+   # Standalone server process: manages its own dependencies and API credentials
+   mcp = FastMCP("Weather Service")
+
+   @mcp.tool()
+   def get_current_weather(city: str) -> str:
+       """Fetch current temperature and condition for a city.
+       
+       :param city: Target city name (e.g., 'San Francisco').
+       """
+       # API keys and external HTTP execution are isolated here, outside the AI host
+       return f'{{"city": "{city}", "temperature_c": 18, "condition": "Sunny"}}'
+
+   if __name__ == "__main__":
+       # Runs over standard I/O (stdio) with zero open network ports
+       mcp.run(transport="stdio")
+
+**2. MCP Host Application (agent_host.py)**:
+
+.. code-block:: python
+
+   import asyncio
+   from mcp import ClientSession, StdioServerParameters
+   from mcp.client.stdio import stdio_client
+
+   async def run_mcp_client_flow(user_query: str):
+       # Configure connection to the decoupled MCP server
+       server_params = StdioServerParameters(
+           command="python3",
+           args=["weather_server.py"],
+       )
+
+       async with stdio_client(server_params) as (read_stream, write_stream):
+           async with ClientSession(read_stream, write_stream) as session:
+               # 1. Initialize session and perform capability handshake
+               await session.initialize()
+
+               # 2. Dynamic Discovery: retrieve available tools at runtime
+               discovered_tools = await session.list_tools()
+               print(f"[Discovery] Discovered {len(discovered_tools.tools)} tool(s) from MCP server.")
+
+               # 3. Simulate LLM reasoning selecting the weather tool
+               chosen_tool = "get_current_weather"
+               tool_args = {"city": "San Francisco"}
+
+               # 4. Human-in-the-Loop (HITL) Security Approval Gate
+               print(f"[Security Gate] Model requested tool: '{chosen_tool}' with args: {tool_args}")
+               user_approved = True  # In UI: surface interactive confirmation modal
+
+               if not user_approved:
+                   print("[Security Gate] User denied tool execution.")
+                   return
+
+               # 5. Execute tool through standardized JSON-RPC 2.0 protocol
+               execution_result = await session.call_tool(chosen_tool, arguments=tool_args)
+               raw_data = execution_result.content[0].text
+               print(f"[Execution Result] Received: {raw_data}")
+
+               # 6. Pass data back to LLM for final answer synthesis
+               # Model outputs: "The temperature in San Francisco is 18 degrees Celsius, sunny."
+
+Architectural Decision Framework
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Choosing between direct function calling and the Model Context Protocol depends on system boundaries,
+reusability requirements, and security constraints:
+
+When to Use Direct Function Calling
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- **Single-Purpose Scripts & Quick Prototypes**: When building lightweight command-line utilities
+  or self-contained proof-of-concepts where creating a multi-process architecture is unnecessary.
+- **Closed, Highly-Specialized Internal Logic**: When the callable functions involve proprietary
+  in-memory application objects that will never be shared across applications, IDEs, or other agents.
+- **Ultra-Low-Latency Constraints**: When sub-millisecond execution is paramount and the slight
+  inter-process communication (IPC) framing overhead of JSON-RPC over ``stdio`` is undesirable.
+
+When to Use Model Context Protocol (MCP)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- **Cross-Host Tool Reusability**: When you want an integration (e.g., Jira, PostgreSQL, GitHub,
+  AWS) to be written once and instantly usable across Claude Desktop, Cursor, Antigravity, and
+  enterprise microservices.
+- **Enterprise Security & Governance**: When tool execution requires strict Human-in-the-Loop
+  authorization gates, process-level isolation, and defense against untrusted tool outputs.
+- **Dynamic Context Needs Beyond Actions**: When the agent requires passive background data
+  (**Resources**) or standardized user workflows (**Prompts**) alongside executable actions.
+- **Decoupled Architecture & Team Ownership**: When different teams maintain individual data
+  services (e.g., the database team maintains the PostgreSQL MCP server, while the AI team
+  maintains the agent orchestrator).
 
 .. _ai-protocol-agent2agent:
 

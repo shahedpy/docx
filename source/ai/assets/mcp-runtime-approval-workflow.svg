@@ -1,0 +1,481 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="100%" height="100%" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">MCP Runtime Execution and Server Approval Workflow</title>
+  <desc id="desc">Detailed architectural sequence of the Model Context Protocol runtime execution: from user query and host coordination to server selection, human-in-the-loop server approval gates, external service execution across Slack, Qdrant, and Brave Search, and final response synthesis.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-surface-card: #FFFFFF;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-shadow: rgba(15, 23, 42, 0.08);
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+        --badge-purple-text: #FFFFFF;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-surface-card: #182438;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #60A5FA;
+          --diagram-accent-surface: #172554;
+          --diagram-accent-border: #1E40AF;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #047857;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #B45309;
+          --diagram-danger: #F87171;
+          --diagram-danger-surface: #450A0A;
+          --diagram-danger-border: #991B1B;
+          --diagram-purple: #C084FC;
+          --diagram-purple-surface: #2E1065;
+          --diagram-purple-border: #6B21A8;
+          --diagram-shadow: rgba(0, 0, 0, 0.4);
+          --badge-accent-text: #0F172A;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+          --badge-danger-text: #450A0A;
+          --badge-purple-text: #1E1B4B;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg,
+      html[data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-surface-card: #182438;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #60A5FA;
+        --diagram-accent-surface: #172554;
+        --diagram-accent-border: #1E40AF;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #047857;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #B45309;
+        --diagram-danger: #F87171;
+        --diagram-danger-surface: #450A0A;
+        --diagram-danger-border: #991B1B;
+        --diagram-purple: #C084FC;
+        --diagram-purple-surface: #2E1065;
+        --diagram-purple-border: #6B21A8;
+        --diagram-shadow: rgba(0, 0, 0, 0.4);
+        --badge-accent-text: #0F172A;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+        --badge-danger-text: #450A0A;
+        --badge-purple-text: #1E1B4B;
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg,
+      html[data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-surface-card: #FFFFFF;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-shadow: rgba(15, 23, 42, 0.08);
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+        --badge-purple-text: #FFFFFF;
+      }
+
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+
+      .flow-dash {
+        stroke-dasharray: 5 4;
+        animation: mcpDash 2.5s linear infinite;
+      }
+
+      @keyframes mcpDash {
+        to {
+          stroke-dashoffset: -18;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .flow-dash {
+          animation: none !important;
+        }
+        .flow-packet, circle[class*="dot"] {
+          display: none !important;
+        }
+      }
+    </style>
+
+    <!-- Arrow Markers -->
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--diagram-accent, #2563EB)" />
+    </marker>
+    <marker id="arrow-warning" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--diagram-warning, #D97706)" />
+    </marker>
+    <marker id="arrow-success" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--diagram-success, #059669)" />
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--diagram-purple, #7C3AED)" />
+    </marker>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="960" height="480" fill="var(--diagram-bg, #F8FAFC)" rx="12" />
+
+  <!-- ==================== HEADER (Symmetrical Margins x=30 to 930) ==================== -->
+  <g transform="translate(30, 22)">
+    <!-- Eyebrow Pill -->
+    <rect x="0" y="0" width="180" height="20" rx="4" fill="var(--diagram-accent-surface, #EFF6FF)" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="1" />
+    <text x="90" y="14" fill="var(--diagram-accent, #2563EB)" font-size="9" font-weight="750" letter-spacing="0.06em" text-anchor="middle">MODEL CONTEXT PROTOCOL</text>
+
+    <!-- Title -->
+    <text x="0" y="42" fill="var(--diagram-title, #0F172A)" font-size="18" font-weight="800">MCP Runtime Execution &amp; Server Approval Workflow</text>
+
+    <!-- Status Pill (Right margin: 900 - 240 = 660) -->
+    <rect x="660" y="16" width="240" height="24" rx="12" fill="var(--diagram-warning-surface, #FFFBEB)" stroke="var(--diagram-warning-border, #FDE68A)" stroke-width="1" />
+    <circle cx="674" cy="28" r="4.5" fill="var(--diagram-warning, #D97706)" />
+    <text x="686" y="32" fill="var(--diagram-warning, #D97706)" font-size="10" font-weight="700">HUMAN-IN-THE-LOOP (HITL) GATE</text>
+  </g>
+
+  <!-- ==================== UNDERLYING FLOW PATHS (Layered Behind Nodes) ==================== -->
+  <!-- Step 1: User Query -> MCP Client (x=190, y=145 to x=240, y=145) -->
+  <path id="path-step1" d="M 190 145 L 238 145" fill="none" stroke="var(--diagram-accent, #2563EB)" stroke-width="2" class="flow-dash" marker-end="url(#arrow-accent)" />
+
+  <!-- Step 6 Outbound: Server Approval Request from Client to User (x=240, y=210 -> x=190, y=210) -->
+  <path id="path-step6-out" d="M 240 210 L 192 210" fill="none" stroke="var(--diagram-warning, #D97706)" stroke-width="2" class="flow-dash" marker-end="url(#arrow-warning)" />
+
+  <!-- Step 6 Inbound: User Approval Return to Client (x=190, y=235 -> x=238, y=235) -->
+  <path id="path-step6-in" d="M 190 235 L 238 235" fill="none" stroke="var(--diagram-success, #059669)" stroke-width="2" class="flow-dash" marker-end="url(#arrow-success)" />
+
+  <!-- Step 8: Result Delivery from LLM/Host to User (x=240, y=340 -> x=192, y=340) -->
+  <path id="path-step8" d="M 240 340 L 192 340" fill="none" stroke="var(--diagram-purple, #7C3AED)" stroke-width="2" class="flow-dash" marker-end="url(#arrow-purple)" />
+
+  <!-- Step 2: Client to MCP Servers (Discovery & Listing) (x=630, y=140 -> x=688, y=140) -->
+  <path id="path-step2" d="M 630 140 L 688 140" fill="none" stroke="var(--diagram-accent, #2563EB)" stroke-width="1.8" class="flow-dash" marker-end="url(#arrow-accent)" />
+
+  <!-- Step 4 & 5: LLM to Servers (Server Selection & Tool Invocation) (x=630, y=250 -> x=688, y=250) -->
+  <path id="path-step4-5" d="M 630 250 L 688 250" fill="none" stroke="var(--diagram-warning, #D97706)" stroke-width="1.8" class="flow-dash" marker-end="url(#arrow-warning)" />
+
+  <!-- Step 7: Tool Result Return from Servers to Client/LLM (x=690, y=330 -> x=632, y=330) -->
+  <path id="path-step7" d="M 690 330 L 632 330" fill="none" stroke="var(--diagram-success, #059669)" stroke-width="1.8" class="flow-dash" marker-end="url(#arrow-success)" />
+
+  <!-- Animated Motion Packets (Delayed circles with opacity=0 to prevent 0,0 flash) -->
+  <circle r="4" fill="var(--diagram-accent, #2563EB)" class="flow-packet" opacity="0">
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.1s" path="M 190 145 L 238 145" />
+    <set attributeName="opacity" to="1" begin="0.1s" />
+  </circle>
+
+  <circle r="4" fill="var(--diagram-warning, #D97706)" class="flow-packet" opacity="0">
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.2s" path="M 240 210 L 192 210" />
+    <set attributeName="opacity" to="1" begin="1.2s" />
+  </circle>
+
+  <circle r="4" fill="var(--diagram-success, #059669)" class="flow-packet" opacity="0">
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.6s" path="M 190 235 L 238 235" />
+    <set attributeName="opacity" to="1" begin="1.6s" />
+  </circle>
+
+  <circle r="4" fill="var(--diagram-purple, #7C3AED)" class="flow-packet" opacity="0">
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="2.0s" path="M 240 340 L 192 340" />
+    <set attributeName="opacity" to="1" begin="2.0s" />
+  </circle>
+
+
+  <!-- ==================== LEFT COLUMN: USER & OPERATOR (x=30, width=160) ==================== -->
+  <g transform="translate(30, 80)">
+    <!-- Base Card Fill -->
+    <rect width="160" height="320" rx="10" fill="var(--diagram-surface, #FFFFFF)" />
+
+    <!-- Card Header Fill -->
+    <path d="M 0 10 A 10 10 0 0 1 10 0 L 150 0 A 10 10 0 0 1 160 10 L 160 42 L 0 42 Z" fill="var(--diagram-accent-surface, #EFF6FF)" />
+    <line x1="0" y1="42" x2="160" y2="42" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
+
+    <!-- User Header Icon + Title -->
+    <circle cx="24" cy="21" r="10" fill="var(--diagram-accent, #2563EB)" />
+    <!-- User Silhouette -->
+    <path d="M 24 16 A 3.2 3.2 0 1 0 24 22.4 A 3.2 3.2 0 1 0 24 16 Z M 18.5 27 C 18.5 24.5 21 24 24 24 C 27 24 29.5 24.5 29.5 27 Z" fill="var(--badge-accent-text, #FFFFFF)" />
+    <text x="42" y="25" fill="var(--diagram-title, #0F172A)" font-size="12" font-weight="800">User / Client</text>
+
+    <!-- Query Stage Card (Step 1) -->
+    <g transform="translate(10, 52)">
+      <rect width="140" height="42" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
+      <text x="12" y="18" fill="var(--diagram-title, #0F172A)" font-size="11" font-weight="750">1. Natural Query</text>
+      <text x="12" y="32" fill="var(--diagram-text-muted, #475569)" font-size="9">"Search vector &amp; post..."</text>
+    </g>
+
+    <!-- Server Approval Modal (Step 6) -->
+    <g transform="translate(10, 108)">
+      <rect width="140" height="82" rx="6" fill="var(--diagram-warning-surface, #FFFBEB)" stroke="var(--diagram-warning-border, #FDE68A)" stroke-width="1" />
+      <rect x="8" y="8" width="60" height="15" rx="3" fill="var(--diagram-warning, #D97706)" />
+      <text x="38" y="19" fill="var(--badge-warning-text, #451A03)" font-size="8.5" font-weight="800" text-anchor="middle">STEP 6: HITL</text>
+      <text x="8" y="36" fill="var(--diagram-title, #0F172A)" font-size="10" font-weight="750">Approval Request</text>
+      <text x="8" y="49" fill="var(--diagram-text, #1E293B)" font-size="8.5">Confirm external write</text>
+      <!-- Buttons -->
+      <rect x="8" y="58" width="58" height="16" rx="3" fill="var(--diagram-success, #059669)" />
+      <text x="37" y="70" fill="var(--badge-success-text, #022C22)" font-size="8.5" font-weight="750" text-anchor="middle">Approve</text>
+      <rect x="74" y="58" width="58" height="16" rx="3" fill="var(--diagram-danger-surface, #FEF2F2)" stroke="var(--diagram-danger-border, #FECACA)" stroke-width="1" />
+      <text x="103" y="70" fill="var(--diagram-danger, #DC2626)" font-size="8.5" font-weight="750" text-anchor="middle">Reject</text>
+    </g>
+
+    <!-- Final Result Delivery (Step 8) -->
+    <g transform="translate(10, 240)">
+      <rect width="140" height="66" rx="6" fill="var(--diagram-purple-surface, #F5F3FF)" stroke="var(--diagram-purple-border, #DDD6FE)" stroke-width="1" />
+      <rect x="8" y="8" width="64" height="15" rx="3" fill="var(--diagram-purple, #7C3AED)" />
+      <text x="40" y="19" fill="var(--badge-purple-text, #1E1B4B)" font-size="8.5" font-weight="800" text-anchor="middle">8. RESULT</text>
+      <text x="8" y="38" fill="var(--diagram-title, #0F172A)" font-size="10.5" font-weight="750">Answer Synthesized</text>
+      <text x="8" y="52" fill="var(--diagram-text-muted, #475569)" font-size="8.5">Verified output &amp; logs</text>
+    </g>
+
+    <!-- Outer Border Brought to Front -->
+    <rect width="160" height="320" rx="10" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5" />
+  </g>
+
+
+  <!-- ==================== CENTER COLUMN: MCP HOST (x=240, width=390) ==================== -->
+  <g transform="translate(240, 80)">
+    <!-- Base Card Fill -->
+    <rect width="390" height="320" rx="10" fill="var(--diagram-surface, #FFFFFF)" />
+
+    <!-- Card Header Fill -->
+    <path d="M 0 10 A 10 10 0 0 1 10 0 L 380 0 A 10 10 0 0 1 390 10 L 390 42 L 0 42 Z" fill="var(--diagram-surface-subtle, #F1F5F9)" />
+    <line x1="0" y1="42" x2="390" y2="42" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
+
+    <!-- Host Header -->
+    <text x="14" y="26" fill="var(--diagram-title, #0F172A)" font-size="13" font-weight="800">MCP Host</text>
+    <text x="84" y="26" fill="var(--diagram-text-muted, #475569)" font-size="10.5">(Cursor, Zed, Claude Desktop, Custom Agent IDE)</text>
+
+    <!-- SUB-CARD 1: MCP CLIENT (x=12, y=50, width=366, height=125) -->
+    <g transform="translate(12, 50)">
+      <rect width="366" height="125" rx="8" fill="var(--diagram-accent-surface, #EFF6FF)" />
+      
+      <!-- Sub-card header -->
+      <path d="M 0 8 A 8 8 0 0 1 8 0 L 358 0 A 8 8 0 0 1 366 8 L 366 28 L 0 28 Z" fill="var(--diagram-surface, #FFFFFF)" />
+      <line x1="0" y1="28" x2="366" y2="28" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="1" />
+      <text x="12" y="19" fill="var(--diagram-accent, #2563EB)" font-size="11.5" font-weight="800">MCP Client (Protocol Core)</text>
+
+      <!-- Client Host Badges / Ecosystem Chips -->
+      <g transform="translate(200, 7)">
+        <rect width="36" height="15" rx="3" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="0.8" />
+        <text x="18" y="11" font-size="8" font-weight="700" fill="var(--diagram-text, #1E293B)" text-anchor="middle">Cursor</text>
+        <rect x="40" width="30" height="15" rx="3" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="0.8" />
+        <text x="55" y="11" font-size="8" font-weight="700" fill="var(--diagram-text, #1E293B)" text-anchor="middle">Zed</text>
+        <rect x="74" width="44" height="15" rx="3" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="0.8" />
+        <text x="96" y="11" font-size="8" font-weight="700" fill="var(--diagram-text, #1E293B)" text-anchor="middle">Claude</text>
+        <rect x="122" width="38" height="15" rx="3" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="0.8" />
+        <text x="141" y="11" font-size="8" font-weight="700" fill="var(--diagram-text, #1E293B)" text-anchor="middle">VS Code</text>
+      </g>
+
+      <!-- Internal Responsibilities Inside Client -->
+      <g transform="translate(12, 38)">
+        <!-- Step 2 Tag -->
+        <rect width="165" height="34" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="1" />
+        <text x="8" y="15" fill="var(--diagram-accent, #2563EB)" font-size="9" font-weight="750">2. Tool Listing (tools/list)</text>
+        <text x="8" y="27" fill="var(--diagram-text-muted, #475569)" font-size="8">Discovers tools &amp; resources</text>
+
+        <!-- Step 5 Tag -->
+        <rect x="175" width="165" height="34" rx="4" fill="var(--diagram-warning-surface, #FFFBEB)" stroke="var(--diagram-warning-border, #FDE68A)" stroke-width="1" />
+        <text x="183" y="15" fill="var(--diagram-warning, #D97706)" font-size="9" font-weight="750">5. Choose Right Server</text>
+        <text x="183" y="27" fill="var(--diagram-text-muted, #475569)" font-size="8">Routes call to target server</text>
+      </g>
+
+      <g transform="translate(12, 80)">
+        <!-- Data from tools & Query -> Step 3 -->
+        <rect width="340" height="34" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
+        <text x="10" y="15" fill="var(--diagram-title, #0F172A)" font-size="9.5" font-weight="750">3. Compile Context: Data from Tools + User Query</text>
+        <text x="10" y="27" fill="var(--diagram-text-muted, #475569)" font-size="8.5">Injects active schemas &amp; retrieved context into prompt window</text>
+      </g>
+
+      <!-- Border in front -->
+      <rect width="366" height="125" rx="8" fill="none" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="1.2" />
+    </g>
+
+    <!-- Connective arrow between Client and LLM inside Host -->
+    <line x1="195" y1="175" x2="195" y2="194" stroke="var(--diagram-accent, #2563EB)" stroke-width="2" marker-end="url(#arrow-accent)" />
+
+    <!-- SUB-CARD 2: LLMS & REASONING (x=12, y=198, width=366, height=110) -->
+    <g transform="translate(12, 198)">
+      <rect width="366" height="110" rx="8" fill="var(--diagram-warning-surface, #FFFBEB)" />
+
+      <!-- Sub-card header -->
+      <path d="M 0 8 A 8 8 0 0 1 8 0 L 358 0 A 8 8 0 0 1 366 8 L 366 28 L 0 28 Z" fill="var(--diagram-surface, #FFFFFF)" />
+      <line x1="0" y1="28" x2="366" y2="28" stroke="var(--diagram-warning-border, #FDE68A)" stroke-width="1" />
+      <text x="12" y="19" fill="var(--diagram-warning, #D97706)" font-size="11.5" font-weight="800">Foundation Models (LLMs)</text>
+
+      <!-- LLM Ecosystem Chips -->
+      <g transform="translate(170, 7)">
+        <rect width="44" height="15" rx="3" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="0.8" />
+        <text x="22" y="11" font-size="8" font-weight="700" fill="var(--diagram-text, #1E293B)" text-anchor="middle">Claude</text>
+        <rect x="48" width="46" height="15" rx="3" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="0.8" />
+        <text x="71" y="11" font-size="8" font-weight="700" fill="var(--diagram-text, #1E293B)" text-anchor="middle">Gemini</text>
+        <rect x="98" width="42" height="15" rx="3" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="0.8" />
+        <text x="119" y="11" font-size="8" font-weight="700" fill="var(--diagram-text, #1E293B)" text-anchor="middle">GPT-4o</text>
+        <rect x="144" width="42" height="15" rx="3" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="0.8" />
+        <text x="165" y="11" font-size="8" font-weight="700" fill="var(--diagram-text, #1E293B)" text-anchor="middle">Mistral</text>
+      </g>
+
+      <!-- Reasoning Action details -->
+      <g transform="translate(12, 38)">
+        <rect width="340" height="30" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-warning-border, #FDE68A)" stroke-width="1" />
+        <text x="10" y="14" fill="var(--diagram-title, #0F172A)" font-size="9" font-weight="750">4. Formulates Tool Call Intent &amp; Arguments</text>
+        <text x="10" y="25" fill="var(--diagram-text-muted, #475569)" font-size="8">Emits tools/call with verified JSON Schema arguments</text>
+      </g>
+
+      <g transform="translate(12, 74)">
+        <rect width="340" height="26" rx="4" fill="var(--diagram-purple-surface, #F5F3FF)" stroke="var(--diagram-purple-border, #DDD6FE)" stroke-width="1" />
+        <text x="10" y="17" fill="var(--diagram-purple, #7C3AED)" font-size="9" font-weight="750">8. Generates Final Grounded Response to User</text>
+      </g>
+
+      <!-- Border in front -->
+      <rect width="366" height="110" rx="8" fill="none" stroke="var(--diagram-warning-border, #FDE68A)" stroke-width="1.2" />
+    </g>
+
+    <!-- Outer Border Brought to Front -->
+    <rect width="390" height="320" rx="10" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5" />
+  </g>
+
+
+  <!-- ==================== RIGHT COLUMN: SPECIALIZED MCP SERVERS (x=690, width=240) ==================== -->
+  <g transform="translate(690, 80)">
+    <!-- Base Card Fill -->
+    <rect width="240" height="320" rx="10" fill="var(--diagram-surface, #FFFFFF)" />
+
+    <!-- Card Header Fill -->
+    <path d="M 0 10 A 10 10 0 0 1 10 0 L 230 0 A 10 10 0 0 1 240 10 L 240 42 L 0 42 Z" fill="var(--diagram-surface-subtle, #F1F5F9)" />
+    <line x1="0" y1="42" x2="240" y2="42" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
+
+    <!-- Header Title -->
+    <text x="14" y="26" fill="var(--diagram-title, #0F172A)" font-size="12.5" font-weight="800">Target MCP Servers</text>
+    <text x="156" y="26" fill="var(--diagram-text-muted, #475569)" font-size="9.5">(Step 7 Exec)</text>
+
+    <!-- 1. SLACK MCP SERVER (y=50, h=78) -->
+    <g transform="translate(10, 50)">
+      <rect width="220" height="78" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" />
+      <!-- Header strip -->
+      <path d="M 0 6 A 6 6 0 0 1 6 0 L 214 0 A 6 6 0 0 1 220 6 L 220 22 L 0 22 Z" fill="var(--diagram-accent-surface, #EFF6FF)" />
+      <text x="8" y="15" fill="var(--diagram-accent, #2563EB)" font-size="10" font-weight="800">MCP Server 1: Slack</text>
+      <!-- Subtitle & Content -->
+      <text x="8" y="38" fill="var(--diagram-title, #0F172A)" font-size="9.5" font-weight="750">Team Channels &amp; Alerts</text>
+      <text x="8" y="52" fill="var(--diagram-text-muted, #475569)" font-size="8.5">post_message, reply_in_thread</text>
+      <!-- Target badge -->
+      <rect x="8" y="58" width="62" height="14" rx="3" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="0.8" />
+      <text x="39" y="68" fill="var(--diagram-text, #1E293B)" font-size="8" font-weight="700" text-anchor="middle">&#x2194; Slack API</text>
+      <rect width="220" height="78" rx="6" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
+    </g>
+
+    <!-- 2. QDRANT MCP SERVER (y=138, h=78) -->
+    <g transform="translate(10, 138)">
+      <rect width="220" height="78" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" />
+      <!-- Header strip -->
+      <path d="M 0 6 A 6 6 0 0 1 6 0 L 214 0 A 6 6 0 0 1 220 6 L 220 22 L 0 22 Z" fill="var(--diagram-purple-surface, #F5F3FF)" />
+      <text x="8" y="15" fill="var(--diagram-purple, #7C3AED)" font-size="10" font-weight="800">MCP Server 2: Qdrant</text>
+      <!-- Subtitle & Content -->
+      <text x="8" y="38" fill="var(--diagram-title, #0F172A)" font-size="9.5" font-weight="750">Vector Search Engine</text>
+      <text x="8" y="52" fill="var(--diagram-text-muted, #475569)" font-size="8.5">search_points, query_vectors</text>
+      <!-- Target badge -->
+      <rect x="8" y="58" width="80" height="14" rx="3" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="0.8" />
+      <text x="48" y="68" fill="var(--diagram-text, #1E293B)" font-size="8" font-weight="700" text-anchor="middle">&#x2194; Qdrant Cluster</text>
+      <rect width="220" height="78" rx="6" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
+    </g>
+
+    <!-- 3. BRAVE SEARCH MCP SERVER (y=226, h=78) -->
+    <g transform="translate(10, 226)">
+      <rect width="220" height="78" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" />
+      <!-- Header strip -->
+      <path d="M 0 6 A 6 6 0 0 1 6 0 L 214 0 A 6 6 0 0 1 220 6 L 220 22 L 0 22 Z" fill="var(--diagram-warning-surface, #FFFBEB)" />
+      <text x="8" y="15" fill="var(--diagram-warning, #D97706)" font-size="10" font-weight="800">MCP Server 3: Brave Search</text>
+      <!-- Subtitle & Content -->
+      <text x="8" y="38" fill="var(--diagram-title, #0F172A)" font-size="9.5" font-weight="750">Live Web Search API</text>
+      <text x="8" y="52" fill="var(--diagram-text-muted, #475569)" font-size="8.5">brave_web_search, summarize</text>
+      <!-- Target badge -->
+      <rect x="8" y="58" width="76" height="14" rx="3" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="0.8" />
+      <text x="46" y="68" fill="var(--diagram-text, #1E293B)" font-size="8" font-weight="700" text-anchor="middle">&#x2194; Brave Search</text>
+      <rect width="220" height="78" rx="6" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
+    </g>
+
+    <!-- Outer Border Brought to Front -->
+    <rect width="240" height="320" rx="10" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5" />
+  </g>
+
+
+  <!-- ==================== BOTTOM TAKEAWAY BANNER (x=30 to 930, width=900) ==================== -->
+  <g transform="translate(30, 416)">
+    <rect width="900" height="48" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2" />
+
+    <!-- Left accent pill -->
+    <rect x="12" y="11" width="108" height="26" rx="5" fill="var(--diagram-accent-surface, #EFF6FF)" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="1" />
+    <text x="66" y="28" fill="var(--diagram-accent, #2563EB)" font-size="10" font-weight="800" text-anchor="middle">CORE MAXIM</text>
+
+    <!-- Dual-line formatted text with exact column alignment -->
+    <text x="134" y="21" font-size="10.5">
+      <tspan font-weight="750" fill="var(--diagram-title, #0F172A)">Client-Host Arbitration:</tspan>
+      <tspan x="290" fill="var(--diagram-text, #1E293B)">The MCP Host encapsulates both the Client (protocol routing) and LLMs (reasoning), decoupling tools from models.</tspan>
+    </text>
+    <text x="134" y="38" font-size="10.5">
+      <tspan font-weight="750" fill="var(--diagram-title, #0F172A)">Human-in-the-Loop Security:</tspan>
+      <tspan x="290" fill="var(--diagram-text, #1E293B)">Server Approval Requests (Step 6) pause execution before mutating actions, guaranteeing strict zero-trust execution.</tspan>
+    </text>
+  </g>
+</svg>

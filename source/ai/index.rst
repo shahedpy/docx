@@ -97,7 +97,7 @@ retrieval with autonomous multi-agent federation across MCP servers, web search,
 and cloud engines. The agent protocols guide details four communication
 boundaries (AG-UI, Function Calling, MCP, and Agent2Agent), including the 5-layer
 Model Context Protocol stack, 6-stage runtime message flows, transport options,
-and security governance. Ollama provides a
+an architectural comparison between MCP and Function Calling, and security governance. Ollama provides a
 local model workflow. The resources directory keeps external references
 separate from reusable engineering guidance.
 

@@ -1,0 +1,273 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">MCP vs. Function Calling Architectural Paradigm Comparison</title>
+  <desc id="desc">Side-by-side architectural comparison of native foundation model function calling versus the Model Context Protocol (MCP) standard across coupling, discovery, security, primitives, and ecosystem scalability.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-accent-solid: #1D4ED8;
+        --diagram-warning: #EA580C;
+        --diagram-warning-surface: #FFF7ED;
+        --diagram-warning-border: #FED7AA;
+        --diagram-warning-solid: #C2410C;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+        --badge-accent-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #152238;
+          --diagram-surface-subtle: #0F172A;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #60A5FA;
+          --diagram-accent-surface: #1E3A8A;
+          --diagram-accent-border: #3B82F6;
+          --diagram-accent-solid: #1D4ED8;
+          --diagram-warning: #FB923C;
+          --diagram-warning-surface: #7C2D12;
+          --diagram-warning-border: #EA580C;
+          --diagram-warning-solid: #C2410C;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #059669;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-surface: #4C1D95;
+          --diagram-purple-border: #7C3AED;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .35;
+          --badge-accent-text: #0F172A;
+          --badge-warning-text: #431407;
+          --badge-success-text: #022C22;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #152238;
+        --diagram-surface-subtle: #0F172A;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #60A5FA;
+        --diagram-accent-surface: #1E3A8A;
+        --diagram-accent-border: #3B82F6;
+        --diagram-accent-solid: #1D4ED8;
+        --diagram-warning: #FB923C;
+        --diagram-warning-surface: #7C2D12;
+        --diagram-warning-border: #EA580C;
+        --diagram-warning-solid: #C2410C;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #059669;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-surface: #4C1D95;
+        --diagram-purple-border: #7C3AED;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .35;
+        --badge-accent-text: #0F172A;
+        --badge-warning-text: #431407;
+        --badge-success-text: #022C22;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-accent-solid: #1D4ED8;
+        --diagram-warning: #EA580C;
+        --diagram-warning-surface: #FFF7ED;
+        --diagram-warning-border: #FED7AA;
+        --diagram-warning-solid: #C2410C;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+        --badge-accent-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+      }
+      .pulse-pill {
+        animation: subtlePulse 3s ease-in-out infinite;
+      }
+      @keyframes subtlePulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.85; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .pulse-pill {
+          animation: none !important;
+        }
+      }
+    </style>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="440" rx="14" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1" />
+
+  <!-- Header Section -->
+  <g id="header-group">
+    <rect x="30" y="14" width="220" height="22" rx="5" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)" stroke-width="1" />
+    <text x="140" y="29" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="750" fill="var(--diagram-purple)" text-anchor="middle" letter-spacing="0.5">ARCHITECTURAL COMPARISON</text>
+
+    <text x="30" y="58" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="800" fill="var(--diagram-title)">MCP vs. Function Calling: Paradigm Comparison</text>
+    <text x="30" y="76" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text-muted)">Contrasting foundation model function calling capabilities with open client-server protocol standardization.</text>
+  </g>
+
+  <!-- ==================== LEFT COLUMN: FUNCTION CALLING ==================== -->
+  <g id="left-column" transform="translate(30, 92)" filter="url(#shadow)">
+    <rect width="435" height="248" rx="10" fill="var(--diagram-surface)" />
+    <!-- Header Band -->
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 425 A 10 10 0 0 1 435 10 V 32 H 0 Z" fill="var(--diagram-warning-surface)" />
+    <line x1="0" y1="32" x2="435" y2="32" stroke="var(--diagram-warning-border)" stroke-width="1" />
+    <text x="14" y="21" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="800" fill="var(--diagram-warning)">Direct / Native Function Calling</text>
+    <text x="420" y="21" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-warning)" text-anchor="end">Model Feature</text>
+
+    <!-- Comparison Dimensions -->
+    <g transform="translate(14, 44)">
+      <!-- Dimension 1: Boundary -->
+      <text x="0" y="12" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="750" fill="var(--diagram-title)">Boundary &amp; Scope:</text>
+      <text x="135" y="12" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="500" fill="var(--diagram-text)">Point-to-point app code ↔ Foundation Model API</text>
+
+      <!-- Dimension 2: Tool Discovery -->
+      <text x="0" y="34" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="750" fill="var(--diagram-title)">Tool Discovery:</text>
+      <text x="135" y="34" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="500" fill="var(--diagram-text)">Static: Schemas hardcoded in app &amp; sent in each call</text>
+
+      <!-- Dimension 3: Execution & Secrets -->
+      <text x="0" y="56" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="750" fill="var(--diagram-title)">Execution &amp; Secrets:</text>
+      <text x="135" y="56" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="500" fill="var(--diagram-text)">App runs API calls directly; holds credentials</text>
+
+      <!-- Dimension 4: Security & HITL -->
+      <text x="0" y="78" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="750" fill="var(--diagram-title)">Security &amp; HITL:</text>
+      <text x="135" y="78" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="500" fill="var(--diagram-text)">Ad-hoc: Developer writes custom confirmation logic</text>
+
+      <!-- Dimension 5: Context Primitives -->
+      <text x="0" y="100" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="750" fill="var(--diagram-title)">Context Primitives:</text>
+      <text x="135" y="100" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="500" fill="var(--diagram-text)">Functions (executable actions) only</text>
+
+      <!-- Dimension 6: Scalability -->
+      <text x="0" y="122" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="750" fill="var(--diagram-title)">Integration Scale:</text>
+      <text x="135" y="122" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-warning)">Quadratic M × N maintenance overhead</text>
+
+      <!-- Dimension 7: Portability -->
+      <text x="0" y="144" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="750" fill="var(--diagram-title)">Reusability:</text>
+      <text x="135" y="144" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="500" fill="var(--diagram-text)">Locked to 1 application codebase; hard to share</text>
+    </g>
+
+    <!-- Bottom summary tag inside card -->
+    <g transform="translate(14, 210)">
+      <rect width="407" height="26" rx="4" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1" />
+      <text x="203.5" y="17" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-warning)" text-anchor="middle">Best for: Single-purpose apps, internal closed scripts</text>
+    </g>
+
+    <rect width="435" height="248" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- ==================== RIGHT COLUMN: MODEL CONTEXT PROTOCOL ==================== -->
+  <g id="right-column" transform="translate(495, 92)" filter="url(#shadow)">
+    <rect width="435" height="248" rx="10" fill="var(--diagram-surface)" />
+    <!-- Header Band -->
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 425 A 10 10 0 0 1 435 10 V 32 H 0 Z" fill="var(--diagram-accent-surface)" />
+    <line x1="0" y1="32" x2="435" y2="32" stroke="var(--diagram-accent-border)" stroke-width="1" />
+    <text x="14" y="21" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="800" fill="var(--diagram-accent)">Model Context Protocol (MCP)</text>
+    <text x="420" y="21" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-accent)" text-anchor="end">Open Standard</text>
+
+    <!-- Comparison Dimensions -->
+    <g transform="translate(14, 44)">
+      <!-- Dimension 1: Boundary -->
+      <text x="0" y="12" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="750" fill="var(--diagram-title)">Boundary &amp; Scope:</text>
+      <text x="135" y="12" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="500" fill="var(--diagram-text)">Host Application ↔ Decoupled Tool Server (stdio/HTTP)</text>
+
+      <!-- Dimension 2: Tool Discovery -->
+      <text x="0" y="34" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="750" fill="var(--diagram-title)">Tool Discovery:</text>
+      <text x="135" y="34" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="500" fill="var(--diagram-text)">Dynamic: <tspan font-family="monospace">tools/list</tspan> handshake &amp; live change events</text>
+
+      <!-- Dimension 3: Execution & Secrets -->
+      <text x="0" y="56" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="750" fill="var(--diagram-title)">Execution &amp; Secrets:</text>
+      <text x="135" y="56" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="500" fill="var(--diagram-text)">MCP Server encapsulates execution, secrets &amp; sandboxing</text>
+
+      <!-- Dimension 4: Security & HITL -->
+      <text x="0" y="78" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="750" fill="var(--diagram-title)">Security &amp; HITL:</text>
+      <text x="135" y="78" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="500" fill="var(--diagram-text)">Protocol-native Human-in-the-Loop approval gate</text>
+
+      <!-- Dimension 5: Context Primitives -->
+      <text x="0" y="100" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="750" fill="var(--diagram-title)">Context Primitives:</text>
+      <text x="135" y="100" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="500" fill="var(--diagram-text)">Three: Tools (actions), Resources (data), Prompts (UX)</text>
+
+      <!-- Dimension 6: Scalability -->
+      <text x="0" y="122" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="750" fill="var(--diagram-title)">Integration Scale:</text>
+      <text x="135" y="122" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-success)">Linear M + N universal plug-and-play standard</text>
+
+      <!-- Dimension 7: Portability -->
+      <text x="0" y="144" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="750" fill="var(--diagram-title)">Reusability:</text>
+      <text x="135" y="144" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="500" fill="var(--diagram-text)">Usable by Claude, Cursor, Antigravity, or custom agents</text>
+    </g>
+
+    <!-- Bottom summary tag inside card -->
+    <g transform="translate(14, 210)">
+      <rect width="407" height="26" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+      <text x="203.5" y="17" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">Best for: Enterprise tools, multi-agent systems, shared ecosystems</text>
+    </g>
+
+    <rect width="435" height="248" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- ==================== SYNTHESIS / RELATIONSHIP BANNER ==================== -->
+  <g id="relationship-banner" transform="translate(30, 354)" filter="url(#shadow)">
+    <rect width="900" height="66" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-accent-border)" stroke-width="1.5" />
+    <rect x="14" y="10" width="138" height="18" rx="4" fill="var(--diagram-accent)" />
+    <text x="83" y="22.5" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--badge-accent-text)" text-anchor="middle">CORE RELATIONSHIP</text>
+
+    <text x="165" y="23" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="800" fill="var(--diagram-title)">MCP Does Not Replace Function Calling—It Wraps and Orchestrates It</text>
+    <text x="14" y="43" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text)">
+      The foundation model inside an MCP Host still uses <tspan font-weight="700" fill="var(--diagram-warning)">Function Calling</tspan> to choose which tool to execute.
+    </text>
+    <text x="14" y="56" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text)">
+      Meanwhile, <tspan font-weight="700" fill="var(--diagram-accent)">MCP</tspan> standardizes everything outside the model: dynamic tool discovery, process sandboxing, human approval gates, and multi-client reuse.
+    </text>
+    <rect width="900" height="66" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+</svg>
