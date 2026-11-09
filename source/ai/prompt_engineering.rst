@@ -13,6 +13,14 @@ Prompt frameworks are drafting checklists. Their names do not guarantee
 accuracy, and assigning an expert role does not give a model credentials,
 current information, or access to tools.
 
+.. figure:: assets/prompting-and-fine-tuning.svg
+   :alt: Side-by-side comparison of prompt engineering and fine-tuning: prompt engineering places instructions, examples, and context into each request; fine-tuning uses a dataset of examples in a training step to produce adapted model parameters. Both require evaluation and neither guarantees fresh facts.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Prompt engineering shapes behaviour at request time; fine-tuning adapts model weights offline. Both require evaluation.
+
 ART: Act as, Request, Terms
 ---------------------------
 

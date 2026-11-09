@@ -74,73 +74,24 @@ the corresponding production tools.
 General AI tools
 ----------------
 
-* `AI Anime Picture Generator - Anime AI <https://animeai.app/>`__
-* `AI Chat <https://deepai.org/chat>`__
-* `AI-Powered WhatsApp Marketing Software | Connectly <https://www.connectly.ai/>`__
-* `Anything.ai | Autonomous AI Agents for High-Stakes Decisions <https://www.anything.ai/>`__
-* `App & Web Design Made Easy | Powered By AI | Uizard <https://uizard.io/>`__
-* `AutoDraw <https://www.autodraw.com/>`__
-* `AutoGPT <https://autogpt.net/>`__
-* `Brancher.ai <https://www.brancher.ai/>`__
-* `Builder.io: Design to Shipped. Faster. <https://www.builder.io/>`__
-* `Captions | Your AI-powered creative studio <https://www.captions.ai/>`__
-* `ChatGPT <https://chatgpt.com/>`__
-* `Cody - Business AI Employee Trained on Your Knowledge Base <https://meetcody.ai/>`__
-* `Collov AI | The Future of Interior Design With AI <https://collov.ai/>`__
-* `Cover Letter AI - Leverage AI to help you excel in your career <https://coverletter-ai.com/>`__
-* `Create stunning visuals in seconds with AI. <https://clipdrop.co/>`__
-* `DALL·E 2 <https://openai.com/dall-e-2>`__
-* `DeepL Translator <https://www.deepl.com/en>`__
-* `Durable AI Website Builder and Small Business Software <https://durable.co/>`__
-* `Empower Students to Do Their Best, Original Work | Turnitin <https://www.turnitin.com/>`__
-* `File Converter - FreeConvert.com <https://www.freeconvert.com/>`__
-* `Firefly for Enterprise - Adobe <https://www.adobe.com/sensei/generative-ai/firefly/enterprise.html>`__
-* `FlowGPT | the best ChatGPT prompts&AI prompts community <https://flowgpt.com/>`__
-* `Formula Bot - AI Excel Formula Generator (Excel Formula Bot) <https://formulabot.com/>`__
-* `FREE AI Apps & Tools for Every Need | No Login Required <https://logicballs.com/>`__
-* `Free AI PowerPoint maker | Plus AI <https://plusai.com/>`__
-* `Generative AI for creatives - Adobe Firefly <https://www.adobe.com/sensei/generative-ai/firefly.html>`__
-* `GitGuardian: Git Security Scanning & Secrets Detection <https://www.gitguardian.com/>`__
-* `Google AI <https://ai.google/>`__
-* `gptengineer.app <https://gptengineer.app/>`__
-* `Home Page - Wonder Dynamics <https://wonderdynamics.com/>`__
-* `Home | Pollo AI <https://pollo.ai/app?target=text-to-image>`__
-* `Hotpot.ai - Hotpot.ai <https://hotpot.ai/>`__
-* `Hugging Face – The AI community building the future. <https://huggingface.co/>`__
-* `Humata: ChatGPT for Your Data Files <https://www.humata.ai/>`__
-* `Julius AI | Your AI Data Analyst <https://julius.ai/>`__
-* `Kaiber <https://www.kaiber.ai/>`__
-* `Kickresume | Best Online Resume & Cover Letter Builder <https://www.kickresume.com/en>`__
-* `krea.ai/home <https://www.krea.ai/home>`__
-* `Lexica <https://lexica.art/>`__
-* `Lightfield - A new kind of CRM <https://lightfield.app/>`__
-* `Loomsuite - LoomSuite <https://loomsuite.com/>`__
-* `Luma Dream Machine <https://lumalabs.ai/dream-machine>`__
-* `Midjourney <https://www.midjourney.com/home>`__
-* `Morise.ai — AI Powered Tools for YouTube Creators <https://morise.ai/>`__
-* `Paraphrasing Tool - QuillBot AI <https://quillbot.com/>`__
-* `Playground <https://playground.ai/>`__
-* `Playground AI <https://playgroundai.com/>`__
-* `Pricing - Replit <https://replit.com/pricing>`__
-* `Replit: the collaborative browser based IDE - Replit <https://replit.com/>`__
-* `RoomGPT <https://www.roomgpt.io/>`__
-* `Rows product reference <https://rows.com/product>`__
-* `Sales Software | Best Sales Leads & Tools | Seamless AI <https://seamless.ai/>`__
-* `Scribe | Create Step-by-Step Guides — Fast. <https://scribehow.com/>`__
-* `Smoothex/BabyGPT: A basic AI chat using the OpenAI API and its GPT-3 models <https://github.com/Smoothex/BabyGPT>`__
-* `SQL query builder - SQL query builder AI bot <https://www.ai2sql.io/>`__
-* `Stunning <https://stunning.so/>`__
-* `Stylized | Virtual product staging <https://www.stylized.ai/>`__
-* `Talk to Books <https://books.google.com/talktobooks>`__
-* `Tara AI | The product delivery platform <https://tara.ai/>`__
-* `Teachable Machine <https://teachablemachine.withgoogle.com/>`__
-* `tencentarc/gfpgan – Run with an API on Replicate <https://replicate.com/tencentarc/gfpgan>`__
-* `TencentARC/GFPGAN: GFPGAN aims at developing Practical Algorithms for Real-world Face Restoration. <https://github.com/TencentARC/GFPGAN>`__
-* `What AI Can Do Today <https://whataicandotoday.com/>`__
-* `Wordtune Story <https://www.wordtune.com/wordtune-story-editor>`__
-* `World’s #1 Noise Cancelling App | Krisp <https://krisp.ai/>`__
-* `www.vidwud.com <https://www.vidwud.com/>`__
-* `Zendesk: Customer Service Software & Sales CRM | Best in 2023 <https://www.zendesk.com/>`__
+Developer-relevant tools that do not fit neatly into the specific categories below.
+For image, video, audio, coding, presentation, and meeting tools, use the
+dedicated sections further down this page.
+
+* `AutoGPT <https://autogpt.net/>`__ — open-source autonomous agent framework.
+* `Anything.ai <https://www.anything.ai/>`__ — autonomous AI agents for high-stakes workflows.
+* `ChatGPT <https://chatgpt.com/>`__ — conversational AI from OpenAI.
+* `DeepL Translator <https://www.deepl.com/en>`__ — neural machine translation.
+* `Formula Bot <https://formulabot.com/>`__ — AI-generated spreadsheet formulas.
+* `Hugging Face <https://huggingface.co/>`__ — model hub, datasets, and community for open-weight AI.
+* `Julius AI <https://julius.ai/>`__ — data analysis and visualization through natural language.
+* `Paraphrasing Tool — QuillBot AI <https://quillbot.com/>`__ — rewriting and grammar assistance.
+* `Rows <https://rows.com/product>`__ — spreadsheet with built-in AI data connectors.
+* `Scribe <https://scribehow.com/>`__ — auto-generated step-by-step guides and SOPs.
+* `SQL query builder — ai2sql <https://www.ai2sql.io/>`__ — natural language to SQL.
+* `Talk to Books <https://books.google.com/talktobooks>`__ — semantic search across Google Books.
+* `Teachable Machine <https://teachablemachine.withgoogle.com/>`__ — no-code image/audio/pose classifier training by Google.
+* `Wordtune <https://www.wordtune.com/>`__ — AI writing assistant and rewriter.
 
 Coding
 ------
@@ -156,6 +107,7 @@ Coding
 * `Code Wiki <https://codewiki.google/>`__
 * `codefy.ai <https://www.codefy.ai/>`__
 * `Diffblue Generative AI For Code writes Java unit tests fully autonomously | Diffblue <https://www.diffblue.com/>`__
+* `GitGuardian <https://www.gitguardian.com/>`__ — automated secrets detection and security scanning for code repositories.
 * `Figma Make: Create with AI-Powered Design Tools <https://www.figma.com/make>`__
 * `getdesign.md — DESIGN.md collection for AI coding agents <https://getdesign.md/>`__
 * `Rosebud AI: Make 3D Games & Worlds with Vibe Coding <https://rosebud.ai/>`__

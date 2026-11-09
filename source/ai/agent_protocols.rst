@@ -66,6 +66,14 @@ stack:
    Model Context Protocol (MCP) and direct model tool execution, see
    :ref:`ai-mcp-vs-function-calling`.
 
+.. figure:: assets/mcp-vs-a2a-architectural-comparison.svg
+   :alt: Architectural comparison and coexistence matrix between the Model Context Protocol (MCP) for vertical tool and data integration, and the Agent2Agent (A2A) protocol for horizontal multi-agent federation across heterogeneous frameworks, foundation models, and databases.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   MCP handles vertical tool integration; A2A governs horizontal agent federation — the two protocols are complementary, not competing.
+
 .. _ai-protocol-mcp:
 
 Model Context Protocol (MCP)
@@ -920,6 +928,14 @@ establishes a comprehensive **5-Pillar Security and Governance Framework**:
    financial transactions, code execution) must pause execution and obtain explicit human
    confirmation before proceeding.
 
+.. figure:: assets/mcp-runtime-approval-workflow.svg
+   :alt: Detailed architectural sequence of the MCP runtime execution: from user query and host coordination to server selection, human-in-the-loop server approval gates, external service execution across Slack, Qdrant, and Brave Search, and final response synthesis.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   MCP runtime execution sequence: server selection, HITL approval gates, and multi-service response synthesis.
+
 Defense Against Untrusted Tool Outputs (Indirect Prompt Injection)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -1528,6 +1544,14 @@ Multi-Agent Topologies
 - **Competitive or Consensus Groups**: Multiple agents independently propose
   solutions, followed by an Evaluator or voting agent selecting or synthesizing
   the best outcome.
+
+.. figure:: assets/a2a-protocol-lifecycle-and-discovery.svg
+   :alt: Visual workflow of the Google Agent-to-Agent (A2A) protocol demonstrating how a Client Agent built with Google ADK collaborates with a Server Agent through standardized Agent Discovery Cards, Task Initiation, Streaming and Non-Streaming Processing, and Completion.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   A2A protocol discovery and execution lifecycle: Agent Cards advertise capabilities, task initiation negotiates delegation, and streaming channels deliver verified artifacts.
 
 Core Protocol Capabilities
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
