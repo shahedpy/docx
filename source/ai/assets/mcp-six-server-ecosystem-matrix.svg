@@ -1,0 +1,413 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="100%" height="100%" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">The 6 Canonical MCP Server Domains and Operational Matrix</title>
+  <desc id="desc">Architectural matrix breaking down the six canonical MCP server integration domains: Databases, GitHub, Gmail, Local Filesystem, Slack, and Web APIs across transports, primitives, and security governance.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-surface-card: #FFFFFF;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-shadow: rgba(15, 23, 42, 0.08);
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+        --badge-purple-text: #FFFFFF;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-surface-card: #182438;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #60A5FA;
+          --diagram-accent-surface: #172554;
+          --diagram-accent-border: #1E40AF;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #047857;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #B45309;
+          --diagram-danger: #F87171;
+          --diagram-danger-surface: #450A0A;
+          --diagram-danger-border: #991B1B;
+          --diagram-purple: #C084FC;
+          --diagram-purple-surface: #2E1065;
+          --diagram-purple-border: #6B21A8;
+          --diagram-shadow: rgba(0, 0, 0, 0.4);
+          --badge-accent-text: #0F172A;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+          --badge-danger-text: #450A0A;
+          --badge-purple-text: #1E1B4B;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg,
+      html[data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-surface-card: #182438;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #60A5FA;
+        --diagram-accent-surface: #172554;
+        --diagram-accent-border: #1E40AF;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #047857;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #B45309;
+        --diagram-danger: #F87171;
+        --diagram-danger-surface: #450A0A;
+        --diagram-danger-border: #991B1B;
+        --diagram-purple: #C084FC;
+        --diagram-purple-surface: #2E1065;
+        --diagram-purple-border: #6B21A8;
+        --diagram-shadow: rgba(0, 0, 0, 0.4);
+        --badge-accent-text: #0F172A;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+        --badge-danger-text: #450A0A;
+        --badge-purple-text: #1E1B4B;
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg,
+      html[data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-surface-card: #FFFFFF;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-shadow: rgba(15, 23, 42, 0.08);
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+        --badge-purple-text: #FFFFFF;
+      }
+
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+
+      .code-token {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      }
+    </style>
+
+    <filter id="matrix-shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow)" />
+    </filter>
+  </defs>
+
+  <!-- Background Surface -->
+  <rect width="100%" height="100%" fill="var(--diagram-bg, #F8FAFC)" />
+
+  <!-- ==================== HEADER ==================== -->
+  <g id="header-group" transform="translate(30, 16)">
+    <rect x="0" y="0" width="224" height="22" rx="11" fill="var(--diagram-accent-surface, #EFF6FF)" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="1" />
+    <text x="112" y="15" fill="var(--diagram-accent, #2563EB)" font-size="10" font-weight="750" text-anchor="middle" letter-spacing="0.5">PRODUCTION SERVER ECOSYSTEM</text>
+
+    <text x="0" y="46" fill="var(--diagram-title, #0F172A)" font-size="20" font-weight="800">The 6 Canonical MCP Server Domains &amp; Capability Matrix</text>
+    <text x="0" y="65" fill="var(--diagram-text-muted, #475569)" font-size="12" font-weight="400">Primitives, transports, security models, and Human-in-the-Loop policies across primary enterprise AI integrations.</text>
+  </g>
+
+  <!-- Top-Right Badge -->
+  <g transform="translate(740, 20)">
+    <rect x="0" y="0" width="190" height="28" rx="14" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" filter="url(#matrix-shadow)" />
+    <circle cx="16" cy="14" r="5" fill="var(--diagram-purple, #7C3AED)" />
+    <text x="28" y="18" fill="var(--diagram-text, #1E293B)" font-size="11" font-weight="700">6 Core Server Archetypes</text>
+  </g>
+
+  <!-- ==================== ROW 1: CARDS 1, 2, 3 (y=110, height=158) ==================== -->
+
+  <!-- CARD 1: DATABASE MCP SERVER (x=30, width=286) -->
+  <g id="card-matrix-db" transform="translate(30, 110)">
+    <rect x="0" y="0" width="286" height="158" rx="10" fill="var(--diagram-surface-card, #FFFFFF)" filter="url(#matrix-shadow)" />
+    <!-- Header Band -->
+    <path d="M 0 10 A 10 10 0 0 1 10 0 L 276 0 A 10 10 0 0 1 286 10 L 286 32 L 0 32 Z" fill="var(--diagram-accent-surface, #EFF6FF)" />
+    <rect x="10" y="7" width="18" height="18" rx="4" fill="var(--diagram-accent, #2563EB)" />
+    <text x="19" y="20" fill="var(--badge-accent-text, #FFFFFF)" font-size="10" font-weight="800" text-anchor="middle">1</text>
+    <text x="34" y="20" fill="var(--diagram-title, #0F172A)" font-size="12" font-weight="800">Database Server (Postgres/SQLite)</text>
+
+    <!-- Content Items -->
+    <text x="12" y="50" font-size="10">
+      <tspan font-weight="700" fill="var(--diagram-title, #0F172A)">Transport:</tspan>
+      <tspan fill="var(--diagram-text, #1E293B)"> stdio (local) / SSE (cloud)</tspan>
+    </text>
+    <text x="12" y="67" font-size="10">
+      <tspan font-weight="700" fill="var(--diagram-title, #0F172A)">Tools:</tspan>
+      <tspan fill="var(--diagram-accent, #2563EB)" font-weight="600" class="code-token"> query_db, inspect_schema</tspan>
+    </text>
+    <text x="12" y="84" font-size="10">
+      <tspan font-weight="700" fill="var(--diagram-title, #0F172A)">Resources:</tspan>
+      <tspan fill="var(--diagram-text-muted, #475569)" class="code-token"> db://tables/{name}/schema</tspan>
+    </text>
+    <text x="12" y="101" font-size="10">
+      <tspan font-weight="700" fill="var(--diagram-title, #0F172A)">Governance:</tspan>
+      <tspan fill="var(--diagram-success, #059669)" font-weight="700"> Auto Read </tspan>
+      <tspan fill="var(--diagram-text-muted, #475569)">| </tspan>
+      <tspan fill="var(--diagram-danger, #DC2626)" font-weight="700">Mutations HITL</tspan>
+    </text>
+    <!-- Safeguard Box (Dual Line Cleanly Contained) -->
+    <rect x="10" y="114" width="266" height="34" rx="4" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
+    <text x="16" y="127" fill="var(--diagram-text-muted, #475569)" font-size="8.8" font-weight="600">Guardrail: Read-only transactions</text>
+    <text x="16" y="140" fill="var(--diagram-text-muted, #475569)" font-size="8.8" font-weight="600">Parameter binding &amp; row limits</text>
+
+    <!-- Outer Border in Front -->
+    <rect x="0" y="0" width="286" height="158" rx="10" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2" />
+  </g>
+
+  <!-- CARD 2: GITHUB MCP SERVER (x=336, width=288) -->
+  <g id="card-matrix-github" transform="translate(336, 110)">
+    <rect x="0" y="0" width="288" height="158" rx="10" fill="var(--diagram-surface-card, #FFFFFF)" filter="url(#matrix-shadow)" />
+    <!-- Header Band -->
+    <path d="M 0 10 A 10 10 0 0 1 10 0 L 278 0 A 10 10 0 0 1 288 10 L 288 32 L 0 32 Z" fill="var(--diagram-purple-surface, #F5F3FF)" />
+    <rect x="10" y="7" width="18" height="18" rx="4" fill="var(--diagram-purple, #7C3AED)" />
+    <text x="19" y="20" fill="var(--badge-purple-text, #FFFFFF)" font-size="10" font-weight="800" text-anchor="middle">2</text>
+    <text x="34" y="20" fill="var(--diagram-title, #0F172A)" font-size="12" font-weight="800">GitHub Server (Repos &amp; CI/CD)</text>
+
+    <!-- Content Items -->
+    <text x="12" y="50" font-size="10">
+      <tspan font-weight="700" fill="var(--diagram-title, #0F172A)">Transport:</tspan>
+      <tspan fill="var(--diagram-text, #1E293B)"> Streamable HTTP / stdio (PAT)</tspan>
+    </text>
+    <text x="12" y="67" font-size="10">
+      <tspan font-weight="700" fill="var(--diagram-title, #0F172A)">Tools:</tspan>
+      <tspan fill="var(--diagram-purple, #7C3AED)" font-weight="600" class="code-token"> search_code, create_pr</tspan>
+    </text>
+    <text x="12" y="84" font-size="10">
+      <tspan font-weight="700" fill="var(--diagram-title, #0F172A)">Prompts:</tspan>
+      <tspan fill="var(--diagram-text-muted, #475569)" class="code-token"> /review-pr, /draft-notes</tspan>
+    </text>
+    <text x="12" y="101" font-size="10">
+      <tspan font-weight="700" fill="var(--diagram-title, #0F172A)">Governance:</tspan>
+      <tspan fill="var(--diagram-success, #059669)" font-weight="700"> Auto Search </tspan>
+      <tspan fill="var(--diagram-text-muted, #475569)">| </tspan>
+      <tspan fill="var(--diagram-warning, #D97706)" font-weight="700">PR Merge HITL</tspan>
+    </text>
+    <!-- Safeguard Box (Dual Line Cleanly Contained) -->
+    <rect x="10" y="114" width="268" height="34" rx="4" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
+    <text x="16" y="127" fill="var(--diagram-text-muted, #475569)" font-size="8.8" font-weight="600">Guardrail: Scoped PAT tokens</text>
+    <text x="16" y="140" fill="var(--diagram-text-muted, #475569)" font-size="8.8" font-weight="600">Protected branch enforcement</text>
+
+    <!-- Outer Border in Front -->
+    <rect x="0" y="0" width="288" height="158" rx="10" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2" />
+  </g>
+
+  <!-- CARD 3: GMAIL MCP SERVER (x=644, width=286) -->
+  <g id="card-matrix-gmail" transform="translate(644, 110)">
+    <rect x="0" y="0" width="286" height="158" rx="10" fill="var(--diagram-surface-card, #FFFFFF)" filter="url(#matrix-shadow)" />
+    <!-- Header Band -->
+    <path d="M 0 10 A 10 10 0 0 1 10 0 L 276 0 A 10 10 0 0 1 286 10 L 286 32 L 0 32 Z" fill="var(--diagram-danger-surface, #FEF2F2)" />
+    <rect x="10" y="7" width="18" height="18" rx="4" fill="var(--diagram-danger, #DC2626)" />
+    <text x="19" y="20" fill="var(--badge-danger-text, #FFFFFF)" font-size="10" font-weight="800" text-anchor="middle">3</text>
+    <text x="34" y="20" fill="var(--diagram-title, #0F172A)" font-size="12" font-weight="800">Gmail Server (Inbox &amp; Messaging)</text>
+
+    <!-- Content Items -->
+    <text x="12" y="50" font-size="10">
+      <tspan font-weight="700" fill="var(--diagram-title, #0F172A)">Transport:</tspan>
+      <tspan fill="var(--diagram-text, #1E293B)"> Streamable HTTP (OAuth PKCE)</tspan>
+    </text>
+    <text x="12" y="67" font-size="10">
+      <tspan font-weight="700" fill="var(--diagram-title, #0F172A)">Tools:</tspan>
+      <tspan fill="var(--diagram-danger, #DC2626)" font-weight="600" class="code-token"> search_threads, draft_email</tspan>
+    </text>
+    <text x="12" y="84" font-size="10">
+      <tspan font-weight="700" fill="var(--diagram-title, #0F172A)">Resources:</tspan>
+      <tspan fill="var(--diagram-text-muted, #475569)" class="code-token"> gmail://threads/{id}</tspan>
+    </text>
+    <text x="12" y="101" font-size="10">
+      <tspan font-weight="700" fill="var(--diagram-title, #0F172A)">Governance:</tspan>
+      <tspan fill="var(--diagram-success, #059669)" font-weight="700"> Auto Search </tspan>
+      <tspan fill="var(--diagram-text-muted, #475569)">| </tspan>
+      <tspan fill="var(--diagram-danger, #DC2626)" font-weight="700">Send Email HITL</tspan>
+    </text>
+    <!-- Safeguard Box (Dual Line Cleanly Contained) -->
+    <rect x="10" y="114" width="266" height="34" rx="4" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
+    <text x="16" y="127" fill="var(--diagram-text-muted, #475569)" font-size="8.8" font-weight="600">Guardrail: Draft-first mode</text>
+    <text x="16" y="140" fill="var(--diagram-text-muted, #475569)" font-size="8.8" font-weight="600">PII masking &amp; token expiration</text>
+
+    <!-- Outer Border in Front -->
+    <rect x="0" y="0" width="286" height="158" rx="10" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2" />
+  </g>
+
+  <!-- ==================== ROW 2: CARDS 4, 5, 6 (y=278, height=158) ==================== -->
+
+  <!-- CARD 4: LOCAL FILESYSTEM (x=30, width=286) -->
+  <g id="card-matrix-fs" transform="translate(30, 278)">
+    <rect x="0" y="0" width="286" height="158" rx="10" fill="var(--diagram-surface-card, #FFFFFF)" filter="url(#matrix-shadow)" />
+    <!-- Header Band -->
+    <path d="M 0 10 A 10 10 0 0 1 10 0 L 276 0 A 10 10 0 0 1 286 10 L 286 32 L 0 32 Z" fill="var(--diagram-warning-surface, #FFFBEB)" />
+    <rect x="10" y="7" width="18" height="18" rx="4" fill="var(--diagram-warning, #D97706)" />
+    <text x="19" y="20" fill="var(--badge-warning-text, #451A03)" font-size="10" font-weight="800" text-anchor="middle">4</text>
+    <text x="34" y="20" fill="var(--diagram-title, #0F172A)" font-size="12" font-weight="800">Local Filesystem (Workspace &amp; OS)</text>
+
+    <!-- Content Items -->
+    <text x="12" y="50" font-size="10">
+      <tspan font-weight="700" fill="var(--diagram-title, #0F172A)">Transport:</tspan>
+      <tspan fill="var(--diagram-text, #1E293B)"> stdio (Child Process Subshell)</tspan>
+    </text>
+    <text x="12" y="67" font-size="10">
+      <tspan font-weight="700" fill="var(--diagram-title, #0F172A)">Tools:</tspan>
+      <tspan fill="var(--diagram-warning, #D97706)" font-weight="600" class="code-token"> read_file, write_file</tspan>
+    </text>
+    <text x="12" y="84" font-size="10">
+      <tspan font-weight="700" fill="var(--diagram-title, #0F172A)">Reverse:</tspan>
+      <tspan fill="var(--diagram-text-muted, #475569)" class="code-token"> roots/list (Approved dirs)</tspan>
+    </text>
+    <text x="12" y="101" font-size="10">
+      <tspan font-weight="700" fill="var(--diagram-title, #0F172A)">Governance:</tspan>
+      <tspan fill="var(--diagram-success, #059669)" font-weight="700"> Auto Read </tspan>
+      <tspan fill="var(--diagram-text-muted, #475569)">| </tspan>
+      <tspan fill="var(--diagram-danger, #DC2626)" font-weight="700">Write/Delete HITL</tspan>
+    </text>
+    <!-- Safeguard Box (Dual Line Cleanly Contained) -->
+    <rect x="10" y="114" width="266" height="34" rx="4" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
+    <text x="16" y="127" fill="var(--diagram-text-muted, #475569)" font-size="8.8" font-weight="600">Guardrail: Workspace root sandboxing</text>
+    <text x="16" y="140" fill="var(--diagram-text-muted, #475569)" font-size="8.8" font-weight="600">Strict path traversal protection</text>
+
+    <!-- Outer Border in Front -->
+    <rect x="0" y="0" width="286" height="158" rx="10" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2" />
+  </g>
+
+  <!-- CARD 5: SLACK MCP SERVER (x=336, width=288) -->
+  <g id="card-matrix-slack" transform="translate(336, 278)">
+    <rect x="0" y="0" width="288" height="158" rx="10" fill="var(--diagram-surface-card, #FFFFFF)" filter="url(#matrix-shadow)" />
+    <!-- Header Band -->
+    <path d="M 0 10 A 10 10 0 0 1 10 0 L 278 0 A 10 10 0 0 1 288 10 L 288 32 L 0 32 Z" fill="var(--diagram-success-surface, #ECFDF5)" />
+    <rect x="10" y="7" width="18" height="18" rx="4" fill="var(--diagram-success, #059669)" />
+    <text x="19" y="20" fill="var(--badge-success-text, #022C22)" font-size="10" font-weight="800" text-anchor="middle">5</text>
+    <text x="34" y="20" fill="var(--diagram-title, #0F172A)" font-size="12" font-weight="800">Slack Server (Team Chat &amp; Ops)</text>
+
+    <!-- Content Items -->
+    <text x="12" y="50" font-size="10">
+      <tspan font-weight="700" fill="var(--diagram-title, #0F172A)">Transport:</tspan>
+      <tspan fill="var(--diagram-text, #1E293B)"> Streamable HTTP (Bot Token)</tspan>
+    </text>
+    <text x="12" y="67" font-size="10">
+      <tspan font-weight="700" fill="var(--diagram-title, #0F172A)">Tools:</tspan>
+      <tspan fill="var(--diagram-success, #059669)" font-weight="600" class="code-token"> post_message, reply_thread</tspan>
+    </text>
+    <text x="12" y="84" font-size="10">
+      <tspan font-weight="700" fill="var(--diagram-title, #0F172A)">Resources:</tspan>
+      <tspan fill="var(--diagram-text-muted, #475569)" class="code-token"> slack://channels/{id}/history</tspan>
+    </text>
+    <text x="12" y="101" font-size="10">
+      <tspan font-weight="700" fill="var(--diagram-title, #0F172A)">Governance:</tspan>
+      <tspan fill="var(--diagram-success, #059669)" font-weight="700"> Auto Thread </tspan>
+      <tspan fill="var(--diagram-text-muted, #475569)">| </tspan>
+      <tspan fill="var(--diagram-warning, #D97706)" font-weight="700">Public Channel HITL</tspan>
+    </text>
+    <!-- Safeguard Box (Dual Line Cleanly Contained) -->
+    <rect x="10" y="114" width="268" height="34" rx="4" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
+    <text x="16" y="127" fill="var(--diagram-text-muted, #475569)" font-size="8.8" font-weight="600">Guardrail: Channel allowlisting</text>
+    <text x="16" y="140" fill="var(--diagram-text-muted, #475569)" font-size="8.8" font-weight="600">Outbound rate limiting &amp; roles</text>
+
+    <!-- Outer Border in Front -->
+    <rect x="0" y="0" width="288" height="158" rx="10" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2" />
+  </g>
+
+  <!-- CARD 6: WEB APIS MCP SERVER (x=644, width=286) -->
+  <g id="card-matrix-webapi" transform="translate(644, 278)">
+    <rect x="0" y="0" width="286" height="158" rx="10" fill="var(--diagram-surface-card, #FFFFFF)" filter="url(#matrix-shadow)" />
+    <!-- Header Band -->
+    <path d="M 0 10 A 10 10 0 0 1 10 0 L 276 0 A 10 10 0 0 1 286 10 L 286 32 L 0 32 Z" fill="var(--diagram-accent-surface, #EFF6FF)" />
+    <rect x="10" y="7" width="18" height="18" rx="4" fill="var(--diagram-accent, #2563EB)" />
+    <text x="19" y="20" fill="var(--badge-accent-text, #FFFFFF)" font-size="10" font-weight="800" text-anchor="middle">6</text>
+    <text x="34" y="20" fill="var(--diagram-title, #0F172A)" font-size="12" font-weight="800">Web APIs Server (REST &amp; Fetch)</text>
+
+    <!-- Content Items -->
+    <text x="12" y="50" font-size="10">
+      <tspan font-weight="700" fill="var(--diagram-title, #0F172A)">Transport:</tspan>
+      <tspan fill="var(--diagram-text, #1E293B)"> stdio / Streamable HTTP (OpenAPI)</tspan>
+    </text>
+    <text x="12" y="67" font-size="10">
+      <tspan font-weight="700" fill="var(--diagram-title, #0F172A)">Tools:</tspan>
+      <tspan fill="var(--diagram-accent, #2563EB)" font-weight="600" class="code-token"> fetch_url, call_endpoint</tspan>
+    </text>
+    <text x="12" y="84" font-size="10">
+      <tspan font-weight="700" fill="var(--diagram-title, #0F172A)">Prompts:</tspan>
+      <tspan fill="var(--diagram-text-muted, #475569)" class="code-token"> /summarize-url, /curl-to-api</tspan>
+    </text>
+    <text x="12" y="101" font-size="10">
+      <tspan font-weight="700" fill="var(--diagram-title, #0F172A)">Governance:</tspan>
+      <tspan fill="var(--diagram-success, #059669)" font-weight="700"> Auto GET </tspan>
+      <tspan fill="var(--diagram-text-muted, #475569)">| </tspan>
+      <tspan fill="var(--diagram-warning, #D97706)" font-weight="700">POST/PUT HITL</tspan>
+    </text>
+    <!-- Safeguard Box (Dual Line Cleanly Contained) -->
+    <rect x="10" y="114" width="266" height="34" rx="4" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
+    <text x="16" y="127" fill="var(--diagram-text-muted, #475569)" font-size="8.8" font-weight="600">Guardrail: SSRF IP filtering</text>
+    <text x="16" y="140" fill="var(--diagram-text-muted, #475569)" font-size="8.8" font-weight="600">Domain allowlists &amp; token budgets</text>
+
+    <!-- Outer Border in Front -->
+    <rect x="0" y="0" width="286" height="158" rx="10" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2" />
+  </g>
+
+  <!-- ==================== BOTTOM TAKEAWAY BANNER ==================== -->
+  <g id="bottom-banner" transform="translate(30, 452)">
+    <rect x="0" y="0" width="900" height="28" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" filter="url(#matrix-shadow)" />
+    <circle cx="16" cy="14" r="5" fill="var(--diagram-purple, #7C3AED)" />
+    <text x="30" y="18" font-size="11">
+      <tspan font-weight="700" fill="var(--diagram-title, #0F172A)">Federated Multi-Server Execution:</tspan>
+      <tspan fill="var(--diagram-text, #1E293B)"> An AI application coordinates across all six domains in a single session with strict per-action policies.</tspan>
+    </text>
+  </g>
+</svg>

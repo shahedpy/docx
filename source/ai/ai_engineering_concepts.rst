@@ -1560,29 +1560,41 @@ For designing autonomous multi-step reasoning systems, see :ref:`ai-agents`.
 
 .. _ai-mcp:
 
-MCP
----
+Model Context Protocol (MCP)
+----------------------------
 
-MCP stands for Model Context Protocol. It is a standard way for AI applications
-to connect models with external tools, data sources, and workflows.
+MCP stands for **Model Context Protocol**. It is an open, vendor-agnostic standard
+that connects AI host applications (such as IDE assistants, desktop agents, and
+autonomous pipelines) to external tools, databases, and enterprise services.
+Often described as the *"USB-C of the AI ecosystem"*, MCP replaces fragmented,
+proprietary SDK connectors with a single uniform JSON-RPC 2.0 message framing standard.
 
-MCP separates the model-facing interface from the system that provides data or
-actions, which makes integrations easier to reuse across compatible clients.
+Core Topology and Integration Model
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-At a high level:
+MCP organizes AI systems into a hub-and-spoke star topology where the central
+**AI Application** acts as an MCP Host coordinating embedded clients connected to
+modular, independent **MCP Servers** across six canonical domains:
 
-1. A user asks for something.
-2. The model or host decides which tool or data source is needed.
-3. The MCP client connects to the appropriate MCP server.
-4. The server returns structured context or performs an approved action.
-5. The model uses that result to produce a better response.
+1. **Databases**: PostgreSQL, SQLite, MySQL, vector stores (queries, schema reflection).
+2. **Code & Version Control**: GitHub, GitLab (PRs, diffs, code search, issue triage).
+3. **Communication & Inboxes**: Gmail, Outlook (thread summarization, draft emails).
+4. **Local Host & Filesystem**: Local workspace directories, code edits, configuration.
+5. **Team Collaboration**: Slack, Discord, Microsoft Teams (channel updates, war room alerts).
+6. **Web APIs & SaaS Services**: Live web content fetchers, OpenAPI gateways, cloud endpoints.
 
-MCP is useful for real-time data lookups, enterprise data access, tool use,
-workflow automation, and agent applications that need controlled access to
-external systems.
+Solving the :math:`M \times N` Integration Dilemma
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-For the complete architectural guide on MCP, transports, and message schemas,
-see :doc:`agent_protocols`.
+Without a universal protocol, :math:`M` AI application hosts connecting to :math:`N`
+external services require :math:`M \times N` fragile, bespoke point-to-point connectors.
+MCP collapses this quadratic complexity to linear :math:`\mathcal{O}(M + N)`: each host
+builds 1 MCP client, and each service provides 1 MCP server. Adding a new tool immediately
+makes it accessible to every MCP-compliant host.
+
+For the comprehensive architectural guide—including the 5-layer stack, interactive
+infographics, the 6-stage message lifecycle, client configurations, and cross-domain
+multi-server federation walkthroughs—see :ref:`ai-protocol-mcp` in :doc:`agent_protocols`.
 
 .. _ai-reusable-skills:
 

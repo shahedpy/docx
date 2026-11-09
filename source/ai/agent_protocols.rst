@@ -80,6 +80,77 @@ seamlessly:
    *MCP decouples AI from systems. Change servers, not your agent.*
    *Connect once. Integrate anything. Scale everywhere.*
 
+The Universal AI Connectivity Hub
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The **Model Context Protocol (MCP)** operates as an open, universal connectivity standard
+for artificial intelligence—frequently characterized as the *"USB-C of the AI ecosystem"*.
+Just as the USB standard replaced a fragmented, incompatible maze of legacy serial,
+parallel, PS/2, and proprietary power connectors with a single physical and logical
+interface, MCP replaces bespoke, application-specific SDK integrations with a uniform
+message framing protocol.
+
+In an MCP-enabled architecture, the **AI Application** (such as an IDE assistant, a desktop
+agent, a terminal CLI, or a headless enterprise workflow) sits at the center as an **MCP Host**.
+Surrounding the application in a star topology are modular, independent **MCP Servers**
+representing the primary integration targets of modern computing:
+
+1. **Databases**: Relational, document, and analytical databases (PostgreSQL, SQLite, MySQL,
+   Snowflake, vector search engines).
+2. **Code & Version Control**: Git hosts, repositories, issue trackers, and pull requests (GitHub,
+   GitLab, Bitbucket).
+3. **Communication & Messaging**: Inboxes, email threads, drafting assistants, and calendar systems
+   (Gmail, Microsoft Outlook).
+4. **Local Host & Filesystem**: Workspace directories, local repositories, configuration files,
+   and operating system processes.
+5. **Team Collaboration**: Team chat channels, operational alerts, incident command rooms, and
+   collaborative canvases (Slack, Discord, Microsoft Teams).
+6. **Web APIs & SaaS Services**: Live web content fetchers, REST endpoints, OpenAPI gateways, and
+   third-party microservices.
+
+.. figure:: assets/mcp-universal-connectivity-hub.svg
+   :alt: Architecture diagram illustrating the Model Context Protocol (MCP) as a central hub-and-spoke standard: an AI Application connects via uniform JSON-RPC 2.0 channels to Databases, GitHub, Gmail, Local Filesystem, Slack, and Web APIs.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   What is MCP? The Model Context Protocol universal hub-and-spoke connectivity architecture.
+
+Solving the :math:`M \times N` Integration Problem
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Before MCP, connecting AI applications to external systems suffered from the classic
+:math:`M \times N` integration dilemma:
+
+- If there are :math:`M` AI application hosts (e.g., VS Code Assistant, Claude Desktop, Cursor,
+  terminal agents, custom LangChain runtimes) and :math:`N` external tools or data sources
+  (PostgreSQL, GitHub, Slack, Gmail, Local Filesystem, Web APIs), the engineering ecosystem must
+  author, test, secure, and maintain :math:`M \times N` separate point-to-point connectors.
+- Each connector implements its own proprietary authentication mechanisms, serialization formats,
+  error handling codes, and permission sandboxes.
+- When an external API updates its endpoint contract, all :math:`M` clients break independently.
+- When a developer builds a powerful new tool, only the single host application it was coded for
+  can utilize it; other AI agents remain completely cut off.
+
+MCP eliminates this quadratic complexity by introducing an open standard protocol abstraction:
+
+- Each host application implements **1 MCP Client**.
+- Each tool or service provider implements **1 MCP Server**.
+- Integration complexity collapses from quadratic :math:`\mathcal{O}(M \times N)` to linear
+  :math:`\mathcal{O}(M + N)`.
+- When an organization builds a new database or internal API server, every MCP-compliant host
+  immediately gains access to it without modifying host application source code.
+- Conversely, when a new foundation model or AI assistant launches, it inherits instant access to
+  the entire pre-existing ecosystem of thousands of production MCP servers.
+
+.. figure:: assets/mcp-m-times-n-integration-paradigm.svg
+   :alt: Architectural comparison showing how the Model Context Protocol replaces quadratic M times N point-to-point fragmentation with linear M plus N plug-and-play interoperability.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Solving the :math:`M \times N` integration problem: Proprietary silos versus the open MCP universal standard.
+
 Five Core Architectural Goals
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -445,6 +516,301 @@ Example Sampling Request Initiated by Server:
        "maxTokens": 100
      }
    }
+
+The Six Canonical MCP Server Domains
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+In enterprise production environments, an AI application typically connects to a
+heterogeneous fleet of MCP servers rather than a single tool. These servers fall into
+six canonical integration domains—matching the real-world operational surfaces
+required for autonomous engineering, data analysis, and workflow automation:
+
+.. figure:: assets/mcp-six-server-ecosystem-matrix.svg
+   :alt: Architectural matrix breaking down the six canonical MCP server integration domains: Databases, GitHub, Gmail, Local Filesystem, Slack, and Web APIs across transports, primitives, and security governance.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   The six canonical MCP server domains, capability schemas, transports, and governance models.
+
+1. Database MCP Servers (PostgreSQL, SQLite, MySQL)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Database MCP servers provide structured data access, schema reflection, and analytical
+query capabilities to AI models:
+
+- **Primary Transport**: Local ``stdio`` for local development or containerized sidecars;
+  remote **Streamable HTTP / SSE** with mutual TLS for cloud data warehouses (Snowflake,
+  BigQuery, managed RDS).
+- **Core Primitives**:
+
+  - *Tools*: ``query_database(query)``, ``inspect_schema(table_name)``, ``explain_query(sql)``.
+  - *Resources*: ``db://tables/{name}/schema``, ``db://metrics/active_connections``.
+  - *Prompts*: ``/explain-slow-queries``, ``/generate-migration``.
+
+- **Security & Safety Guardrails**:
+
+  - **Read-Only Transactions**: Enforce ``SET TRANSACTION READ ONLY`` or dedicate read replicas
+    to prevent unintended data alteration during exploratory queries.
+  - **Parameter Binding**: Mandatory parameterized queries to prevent SQL injection.
+  - **Row Limits**: Hard caps on returned rows (e.g., ``LIMIT 100``) to prevent overflowing
+    the model's context window.
+  - **Mutating Action Gate**: Any DDL/DML tool call (``UPDATE``, ``DELETE``, ``DROP``, ``ALTER``)
+    must trigger an explicit **Human-in-the-Loop (HITL)** approval modal.
+
+2. GitHub MCP Server (Version Control & CI/CD)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The GitHub MCP server connects AI coding assistants directly to software repositories, pull
+requests, issue trackers, and GitHub Actions:
+
+- **Primary Transport**: Remote Streamable HTTP or ``stdio`` invoking GitHub REST/GraphQL APIs
+  via fine-grained Personal Access Tokens (PAT) or GitHub App credentials.
+- **Core Primitives**:
+
+  - *Tools*: ``search_code(query)``, ``get_issue(issue_number)``, ``create_pull_request(branch, title, body)``,
+    ``get_commit_diff(sha)``.
+  - *Resources*: ``repo://{owner}/{repo}/tree/{branch}``, ``repo://{owner}/{repo}/issues/{id}``.
+  - *Prompts*: ``/review-pr``, ``/triage-issue``, ``/draft-release-notes``.
+
+- **Security & Safety Guardrails**:
+
+  - **Token Scoping**: Restrict PAT permissions strictly to target repositories with minimal
+    required scopes (e.g., ``contents:read``, ``pull_requests:write``).
+  - **Protected Branch Enforcement**: AI tool calls cannot push directly to protected branches
+    (``main``, ``production``); changes must pass through pull requests.
+  - **PR Merge HITL Gate**: Merging pull requests or publishing releases requires explicit
+    human approval.
+
+3. Gmail & Email MCP Servers (Communication & Inboxes)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Gmail and corporate email MCP servers allow AI applications to summarize long communication
+threads, triage incoming customer inquiries, and draft professional responses:
+
+- **Primary Transport**: Streamable HTTP authenticated via **OAuth 2.0 with PKCE** and
+  expiring bearer tokens.
+- **Core Primitives**:
+
+  - *Tools*: ``search_threads(query)``, ``get_message(id)``, ``draft_email(to, subject, body)``,
+    ``send_email(draft_id)``.
+  - *Resources*: ``gmail://threads/{id}``, ``gmail://labels/{name}``.
+  - *Prompts*: ``/summarize-inbox``, ``/triage-support-tickets``.
+
+- **Security & Safety Guardrails**:
+
+  - **Draft-First Policy**: The AI agent is authorized to create draft messages autonomously,
+    but the actual ``send_email`` action is permanently gated behind mandatory human
+    confirmation.
+  - **PII Redaction**: Email bodies containing Personally Identifiable Information (PII) or
+    payment credentials are automatically sanitized or masked before model context ingestion.
+
+4. Local Filesystem MCP Server (Workspace & Operating System)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The local filesystem MCP server gives agents direct access to the developer's working directory,
+code files, documentation, and configuration files:
+
+- **Primary Transport**: Local ``stdio`` child subprocess communicating over standard input
+  and output.
+- **Core Primitives**:
+
+  - *Tools*: ``read_file(path)``, ``write_file(path, content)``, ``list_directory(path)``,
+    ``search_files(pattern)``.
+  - *Reverse Primitives*: ``roots/list`` to discover user-approved workspace roots.
+
+- **Security & Safety Guardrails**:
+
+  - **Workspace Root Sandboxing**: Strict containment within declared roots; any path traversal
+    attempts (e.g., ``../../etc/passwd``) are rejected immediately.
+  - **Atomic File Writes**: Writes use temporary shadow files followed by atomic replacement
+    to avoid file corruption on interruption.
+  - **Destructive Action HITL Gate**: File deletions and overwriting non-empty existing files
+    require human confirmation.
+
+5. Slack MCP Server (Team Chat & Incident Collaboration)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The Slack MCP server allows agents to participate in team chat, listen to incident channels,
+share debugging reports, and collaborate in real time:
+
+- **Primary Transport**: Streamable HTTP using a dedicated Slack Bot User OAuth Token.
+- **Core Primitives**:
+
+  - *Tools*: ``post_message(channel, text)``, ``reply_in_thread(channel, thread_ts, text)``,
+    ``list_channels()``, ``create_canvas(title, content)``.
+  - *Resources*: ``slack://channels/{id}/history``, ``slack://users/{id}/profile``.
+  - *Prompts*: ``/draft-incident-briefing``, ``/standup-summary``.
+
+- **Security & Safety Guardrails**:
+
+  - **Channel Allowlists**: Agents are restricted to designated internal channels (e.g.,
+    ``#eng-alerts``, ``#agent-sandbox``) and cannot post to company-wide channels (``#announcements``).
+  - **Rate Limiting**: Throttling outbound messages to prevent spam loops during reasoning retries.
+  - **Human-in-the-Loop on Broadcasts**: Public channel announcements require human confirmation.
+
+6. Web APIs & Fetch MCP Server (Live HTTP & OpenAPI)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Web API servers connect AI models to the live internet, scraping documentation, verifying
+external SaaS status pages, or executing requests against OpenAPI-declared microservices:
+
+- **Primary Transport**: Local ``stdio`` or remote Streamable HTTP running an HTTP client or
+  dynamic OpenAPI gateway.
+- **Core Primitives**:
+
+  - *Tools*: ``fetch_url(url, format)``, ``call_endpoint(service, path, method, payload)``,
+    ``web_search(query)``.
+  - *Resources*: ``api://openapi/specification``, ``web://cached/{url}``.
+  - *Prompts*: ``/summarize-webpage``, ``/curl-to-openapi-request``.
+
+- **Security & Safety Guardrails**:
+
+  - **SSRF Defense**: Strict filtering preventing requests to localhost, internal cloud metadata
+    IPs (``169.254.169.254``), or private RFC 1918 subnets (``10.0.0.0/8``, ``192.168.0.0/16``).
+  - **Domain Allowlists**: Restricting web fetches to pre-approved documentation domains.
+  - **Indirect Prompt Injection Sanitization**: External HTML is parsed into clean markdown,
+    stripping hidden executable scripts, CSS injection vectors, and adversarial instructions.
+
+Operational Capability and Governance Matrix
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The table below summarizes the operational profiles, primitives, risk tiers, and governance
+rules across all six server archetypes:
+
+.. list-table::
+   :widths: 16 16 22 22 12 12
+   :header-rows: 1
+
+   * - Domain
+     - Primary Transport
+     - Primary Tools
+     - Primary Resources / Prompts
+     - Risk Tier
+     - Mandatory HITL Gate
+   * - **Database**
+     - ``stdio`` / SSE
+     - ``query_database``, ``inspect_schema``
+     - ``db://tables/{name}/schema``
+     - Low (Read) / High (Write)
+     - DDL/DML Mutating Queries
+   * - **GitHub**
+     - Streamable HTTP
+     - ``create_pull_request``, ``search_code``
+     - ``repo://{owner}/{repo}/tree``, ``/review-pr``
+     - Medium
+     - PR Merging & Tagging
+   * - **Gmail**
+     - HTTP (OAuth2)
+     - ``draft_email``, ``send_email``
+     - ``gmail://threads/{id}``, ``/summarize-inbox``
+     - High
+     - Outbound Email Dispatch
+   * - **Filesystem**
+     - Local ``stdio``
+     - ``read_file``, ``write_file``, ``search_files``
+     - ``roots/list`` (workspace boundaries)
+     - High
+     - Overwrite & Delete Actions
+   * - **Slack**
+     - HTTP (Bot Token)
+     - ``post_message``, ``reply_in_thread``
+     - ``slack://channels/{id}/history``
+     - Medium
+     - Public Channel Broadcasts
+   * - **Web APIs**
+     - ``stdio`` / HTTP
+     - ``fetch_url``, ``call_endpoint``
+     - ``api://openapi/spec``, ``/summarize-url``
+     - Medium
+     - State-Mutating POST/PUT Calls
+
+Multi-Server Configuration in AI Applications
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+An AI host application (such as an IDE assistant, desktop client, or custom agent runtime)
+registers multiple MCP servers simultaneously inside its client configuration file
+(e.g., ``claude_desktop_config.json``, ``cursor_config.json``, or an enterprise agent manifest):
+
+.. code-block:: json
+
+   {
+     "mcpServers": {
+       "postgres": {
+         "command": "npx",
+         "args": ["-y", "@modelcontextprotocol/server-postgres", "postgresql://app_user:secret@localhost:5432/production_db"]
+       },
+       "github": {
+         "command": "npx",
+         "args": ["-y", "@modelcontextprotocol/server-github"],
+         "env": {
+           "GITHUB_PERSONAL_ACCESS_TOKEN": "ghp_xxxxxxxxxxxxxxxxxxxx"
+         }
+       },
+       "filesystem": {
+         "command": "npx",
+         "args": ["-y", "@modelcontextprotocol/server-filesystem", "/Users/developer/projects/webapp"]
+       },
+       "slack": {
+         "command": "npx",
+         "args": ["-y", "@modelcontextprotocol/server-slack"],
+         "env": {
+           "SLACK_BOT_TOKEN": "xoxb-xxxxxxxxxxxx-xxxxxxxxxxxx"
+         }
+       },
+       "gmail": {
+         "command": "python",
+         "args": ["-m", "mcp_server_gmail", "--oauth-credentials", "/etc/secrets/gmail_creds.json"]
+       },
+       "fetch": {
+         "command": "uvx",
+         "args": ["mcp-server-fetch"]
+       }
+     }
+   }
+
+When the AI application starts:
+
+1. The host spawns or establishes persistent transport channels to all six servers.
+2. The embedded MCP Client runs the initialization handshake with each server concurrently.
+3. The host aggregates all declared tool schemas, resource URIs, and prompt templates into a
+   unified capability registry.
+4. When the user submits a goal, the model dynamically chooses which server's tool to invoke
+   based on the task requirements.
+
+Cross-Domain Federation: Production Incident Scenario
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+To witness the power of MCP multi-server federation, consider a production incident workflow
+where an AI application coordinates across multiple servers in a single prompt session:
+
+**User Prompt**:
+  *"Our authentication service is failing with connection timeout alerts. Investigate the cause,
+  prepare a fix, draft an incident briefing for the team, and notify the war room."*
+
+1. **Database Inspection (Database MCP Server)**:
+   The model invokes ``postgres:query_database`` to inspect connection pool health:
+   ``SELECT pool_size, active_connections, waiting_queries FROM pg_stat_activity...``
+   The result reveals connection exhaustion caused by unclosed transactions.
+2. **Configuration Inspection (Local Filesystem MCP Server)**:
+   The model invokes ``filesystem:read_file`` on ``src/db/connection_pool.py`` to verify pool
+   timeout settings. It identifies that ``max_connections`` was set to 5 instead of 50.
+3. **Commit History Audit (GitHub MCP Server)**:
+   The model invokes ``github:search_code`` and ``github:get_commit_diff`` to locate the pull
+   request that changed the parameter: PR #342 inadvertently halved pool limits during a staging test.
+4. **Upstream Health Verification (Web APIs MCP Server)**:
+   The model invokes ``fetch:fetch_url`` to check the external identity provider's status page,
+   confirming the root cause is entirely internal rather than an external outage.
+5. **Code Fix & Pull Request (GitHub & Filesystem MCP Servers)**:
+   The model generates a patch updating the pool capacity. With user confirmation, it calls
+   ``github:create_pull_request`` to open a hotfix branch: ``hotfix/restore-db-pool-size``.
+6. **Executive Briefing Draft (Gmail MCP Server)**:
+   The model calls ``gmail:draft_email`` to prepare a structured incident summary for the
+   engineering VP. Because outbound email can affect organizational communication, execution
+   pauses at the **HITL approval gate** until the developer clicks **Approve**.
+7. **War Room Broadcast (Slack MCP Server)**:
+   Upon receiving approval, the agent posts the root cause analysis, hotfix PR link, and
+   remediation status directly into the ``#incident-auth-service`` channel via ``slack:post_message``.
 
 Reference Implementation: File System MCP Server
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
