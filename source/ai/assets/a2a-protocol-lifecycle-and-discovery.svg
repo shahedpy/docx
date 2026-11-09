@@ -1,0 +1,465 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="100%" height="100%" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Google A2A Protocol: Agent Discovery and Multi-Agent Execution Lifecycle</title>
+  <desc id="desc">Visual workflow of the Google Agent-to-Agent (A2A) protocol demonstrating how a Client Agent built with Google ADK, Gemini 2.5 Pro, and PostgreSQL collaborates with a Server Agent built with LangGraph, DeepSeek-V3, and Supabase through standardized Agent Discovery Cards, Task Initiation, Streaming/Non-Streaming Processing, and Completion.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-surface-card: #FFFFFF;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-shadow: rgba(15, 23, 42, 0.08);
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+        --badge-purple-text: #FFFFFF;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-surface-card: #182438;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #60A5FA;
+          --diagram-accent-surface: #172554;
+          --diagram-accent-border: #1E40AF;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #047857;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #B45309;
+          --diagram-danger: #F87171;
+          --diagram-danger-surface: #450A0A;
+          --diagram-danger-border: #991B1B;
+          --diagram-purple: #C084FC;
+          --diagram-purple-surface: #2E1065;
+          --diagram-purple-border: #6B21A8;
+          --diagram-shadow: rgba(0, 0, 0, 0.4);
+          --badge-accent-text: #0F172A;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+          --badge-danger-text: #450A0A;
+          --badge-purple-text: #1E1B4B;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg,
+      html[data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-surface-card: #182438;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #60A5FA;
+        --diagram-accent-surface: #172554;
+        --diagram-accent-border: #1E40AF;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #047857;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #B45309;
+        --diagram-danger: #F87171;
+        --diagram-danger-surface: #450A0A;
+        --diagram-danger-border: #991B1B;
+        --diagram-purple: #C084FC;
+        --diagram-purple-surface: #2E1065;
+        --diagram-purple-border: #6B21A8;
+        --diagram-shadow: rgba(0, 0, 0, 0.4);
+        --badge-accent-text: #0F172A;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+        --badge-danger-text: #450A0A;
+        --badge-purple-text: #1E1B4B;
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg,
+      html[data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-surface-card: #FFFFFF;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-shadow: rgba(15, 23, 42, 0.08);
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+        --badge-purple-text: #FFFFFF;
+      }
+
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+
+      .flow-dash {
+        stroke-dasharray: 5 4;
+        animation: a2aDash 2.5s linear infinite;
+      }
+
+      @keyframes a2aDash {
+        to {
+          stroke-dashoffset: -18;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .flow-dash {
+          animation: none !important;
+        }
+        .flow-packet, circle[class*="dot"] {
+          display: none !important;
+        }
+      }
+    </style>
+
+    <!-- Arrow Markers -->
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--diagram-accent, #2563EB)" />
+    </marker>
+    <marker id="arrow-warning" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--diagram-warning, #D97706)" />
+    </marker>
+    <marker id="arrow-success" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--diagram-success, #059669)" />
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--diagram-purple, #7C3AED)" />
+    </marker>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="960" height="480" fill="var(--diagram-bg, #F8FAFC)" rx="12" />
+
+  <!-- ==================== HEADER (Symmetrical Margins x=30 to 930) ==================== -->
+  <g transform="translate(30, 22)">
+    <!-- Eyebrow Pill -->
+    <rect x="0" y="0" width="210" height="20" rx="4" fill="var(--diagram-purple-surface, #F5F3FF)" stroke="var(--diagram-purple-border, #DDD6FE)" stroke-width="1" />
+    <text x="105" y="14" fill="var(--diagram-purple, #7C3AED)" font-size="9" font-weight="750" letter-spacing="0.06em" text-anchor="middle">AGENT-TO-AGENT (A2A) STANDARD</text>
+
+    <!-- Title -->
+    <text x="0" y="42" fill="var(--diagram-title, #0F172A)" font-size="18" font-weight="800">Google A2A Protocol: Agent Discovery &amp; Execution Lifecycle</text>
+
+    <!-- Status Pill (Right margin: 900 - 240 = 660) -->
+    <rect x="660" y="16" width="240" height="24" rx="12" fill="var(--diagram-accent-surface, #EFF6FF)" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="1" />
+    <circle cx="674" cy="28" r="4.5" fill="var(--diagram-accent, #2563EB)" />
+    <text x="686" y="32" fill="var(--diagram-accent, #2563EB)" font-size="10" font-weight="700">CROSS-FRAMEWORK INTEROP</text>
+  </g>
+
+  <!-- ==================== UNDERLYING FLOW PATHS (Layered Behind Nodes) ==================== -->
+  <!-- Step 1: User Query -> AI Agent 1 (x=155, y=140 -> x=183, y=140) -->
+  <path id="a2a-path-step1" d="M 155 140 L 183 140" fill="none" stroke="var(--diagram-accent, #2563EB)" stroke-width="2" class="flow-dash" marker-end="url(#arrow-accent)" />
+
+  <!-- Step 6: Final Result -> User (x=185, y=345 -> x=157, y=345) -->
+  <path id="a2a-path-step6" d="M 185 345 L 157 345" fill="none" stroke="var(--diagram-purple, #7C3AED)" stroke-width="2" class="flow-dash" marker-end="url(#arrow-purple)" />
+
+  <!-- Step 2: Agent 1 -> Stage 2 Discovery -> Agent 2 (x=405, y=156 -> x=433, y=156 and x=680, y=156 -> x=708, y=156) -->
+  <path id="a2a-path-step2-a" d="M 405 156 L 433 156" fill="none" stroke="var(--diagram-warning, #D97706)" stroke-width="1.8" class="flow-dash" marker-end="url(#arrow-warning)" />
+  <path id="a2a-path-step2-b" d="M 680 156 L 708 156" fill="none" stroke="var(--diagram-warning, #D97706)" stroke-width="1.8" class="flow-dash" marker-end="url(#arrow-warning)" />
+
+  <!-- Step 3: Agent 1 -> Stage 3 Task Initiation -> Agent 2 (y=222) -->
+  <path id="a2a-path-step3-a" d="M 405 222 L 433 222" fill="none" stroke="var(--diagram-accent, #2563EB)" stroke-width="1.8" class="flow-dash" marker-end="url(#arrow-accent)" />
+  <path id="a2a-path-step3-b" d="M 680 222 L 708 222" fill="none" stroke="var(--diagram-accent, #2563EB)" stroke-width="1.8" class="flow-dash" marker-end="url(#arrow-accent)" />
+
+  <!-- Step 4: Bidirectional Processing (Streaming / Non-streaming) (y=288) -->
+  <path id="a2a-path-step4-a" d="M 405 288 L 433 288" fill="none" stroke="var(--diagram-purple, #7C3AED)" stroke-width="1.8" class="flow-dash" marker-end="url(#arrow-purple)" />
+  <path id="a2a-path-step4-b" d="M 680 288 L 708 288" fill="none" stroke="var(--diagram-purple, #7C3AED)" stroke-width="1.8" class="flow-dash" marker-end="url(#arrow-purple)" />
+
+  <!-- Step 5: Completion Handoff (Agent 2 -> Completion -> Agent 1) (y=354) -->
+  <path id="a2a-path-step5-b" d="M 710 354 L 682 354" fill="none" stroke="var(--diagram-success, #059669)" stroke-width="1.8" class="flow-dash" marker-end="url(#arrow-success)" />
+  <path id="a2a-path-step5-a" d="M 435 354 L 407 354" fill="none" stroke="var(--diagram-success, #059669)" stroke-width="1.8" class="flow-dash" marker-end="url(#arrow-success)" />
+
+  <!-- Animated Motion Packets -->
+  <circle r="4" fill="var(--diagram-accent, #2563EB)" class="flow-packet" opacity="0">
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.1s" path="M 155 140 L 183 140" />
+    <set attributeName="opacity" to="1" begin="0.1s" />
+  </circle>
+
+  <circle r="4" fill="var(--diagram-warning, #D97706)" class="flow-packet" opacity="0">
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.6s" path="M 405 156 L 433 156" />
+    <set attributeName="opacity" to="1" begin="0.6s" />
+  </circle>
+
+  <circle r="4" fill="var(--diagram-accent, #2563EB)" class="flow-packet" opacity="0">
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.2s" path="M 405 222 L 433 222" />
+    <set attributeName="opacity" to="1" begin="1.2s" />
+  </circle>
+
+  <circle r="4" fill="var(--diagram-purple, #7C3AED)" class="flow-packet" opacity="0">
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.7s" path="M 680 288 L 708 288" />
+    <set attributeName="opacity" to="1" begin="1.7s" />
+  </circle>
+
+  <circle r="4" fill="var(--diagram-success, #059669)" class="flow-packet" opacity="0">
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="2.1s" path="M 435 354 L 407 354" />
+    <set attributeName="opacity" to="1" begin="2.1s" />
+  </circle>
+
+  <circle r="4" fill="var(--diagram-purple, #7C3AED)" class="flow-packet" opacity="0">
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="2.5s" path="M 185 345 L 157 345" />
+    <set attributeName="opacity" to="1" begin="2.5s" />
+  </circle>
+
+
+  <!-- ==================== COLUMN 1: USER & OPERATOR (x=30, width=125) ==================== -->
+  <g transform="translate(30, 80)">
+    <!-- Base Card Fill -->
+    <rect width="125" height="320" rx="10" fill="var(--diagram-surface, #FFFFFF)" />
+
+    <!-- Card Header Fill -->
+    <path d="M 0 10 A 10 10 0 0 1 10 0 L 115 0 A 10 10 0 0 1 125 10 L 125 42 L 0 42 Z" fill="var(--diagram-accent-surface, #EFF6FF)" />
+    <line x1="0" y1="42" x2="125" y2="42" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
+
+    <!-- Header Avatar & Title -->
+    <circle cx="20" cy="21" r="9" fill="var(--diagram-accent, #2563EB)" />
+    <path d="M 20 16.5 A 2.8 2.8 0 1 0 20 22.1 A 2.8 2.8 0 1 0 20 16.5 Z M 15 26.5 C 15 24.3 17.3 23.8 20 23.8 C 22.7 23.8 25 24.3 25 26.5 Z" fill="var(--badge-accent-text, #FFFFFF)" />
+    <text x="36" y="25" fill="var(--diagram-title, #0F172A)" font-size="11.5" font-weight="800">User</text>
+
+    <!-- Step 1 Box -->
+    <g transform="translate(8, 52)">
+      <rect width="109" height="58" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
+      <rect x="6" y="6" width="50" height="13" rx="3" fill="var(--diagram-accent, #2563EB)" />
+      <text x="31" y="16" fill="var(--badge-accent-text, #FFFFFF)" font-size="7.5" font-weight="800" text-anchor="middle">1. QUERY</text>
+      <text x="6" y="32" fill="var(--diagram-title, #0F172A)" font-size="9" font-weight="750">High-Level Goal</text>
+      <text x="6" y="46" fill="var(--diagram-text-muted, #475569)" font-size="8">Multi-agent task</text>
+    </g>
+
+    <!-- Step 6 Box -->
+    <g transform="translate(8, 230)">
+      <rect width="109" height="74" rx="6" fill="var(--diagram-purple-surface, #F5F3FF)" stroke="var(--diagram-purple-border, #DDD6FE)" stroke-width="1" />
+      <rect x="6" y="6" width="52" height="13" rx="3" fill="var(--diagram-purple, #7C3AED)" />
+      <text x="32" y="16" fill="var(--badge-purple-text, #1E1B4B)" font-size="7.5" font-weight="800" text-anchor="middle">6. RESULT</text>
+      <text x="6" y="32" fill="var(--diagram-title, #0F172A)" font-size="9" font-weight="750">Unified Output</text>
+      <text x="6" y="47" fill="var(--diagram-text, #1E293B)" font-size="8">Synthesized from</text>
+      <text x="6" y="60" fill="var(--diagram-text-muted, #475569)" font-size="7.5">peer agents</text>
+    </g>
+
+    <!-- Outer Border in front -->
+    <rect width="125" height="320" rx="10" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5" />
+  </g>
+
+
+  <!-- ==================== COLUMN 2: AI AGENT 1 (CLIENT) (x=185, width=220) ==================== -->
+  <g transform="translate(185, 80)">
+    <!-- Base Card Fill -->
+    <rect width="220" height="320" rx="10" fill="var(--diagram-surface, #FFFFFF)" />
+
+    <!-- Card Header Fill -->
+    <path d="M 0 10 A 10 10 0 0 1 10 0 L 210 0 A 10 10 0 0 1 220 10 L 220 42 L 0 42 Z" fill="var(--diagram-surface-subtle, #F1F5F9)" />
+    <line x1="0" y1="42" x2="220" y2="42" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
+
+    <!-- Header Content -->
+    <text x="12" y="26" fill="var(--diagram-title, #0F172A)" font-size="12" font-weight="800">AI Agent 1 (Client)</text>
+    <rect x="144" y="13" width="66" height="16" rx="3" fill="var(--diagram-accent-surface, #EFF6FF)" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="0.8" />
+    <text x="177" y="24" fill="var(--diagram-accent, #2563EB)" font-size="8" font-weight="750" text-anchor="middle">INITIATOR</text>
+
+    <!-- Stack Sub-Card 1: Framework Google ADK -->
+    <g transform="translate(10, 52)">
+      <rect width="200" height="74" rx="6" fill="var(--diagram-accent-surface, #EFF6FF)" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="1" />
+      <text x="10" y="18" fill="var(--diagram-accent, #2563EB)" font-size="9" font-weight="800">AGENT FRAMEWORK</text>
+      <text x="10" y="38" fill="var(--diagram-title, #0F172A)" font-size="12" font-weight="850">Google ADK</text>
+      <text x="10" y="52" fill="var(--diagram-text-muted, #475569)" font-size="8.5">Agent Development Kit</text>
+      <text x="10" y="65" fill="var(--diagram-text, #1E293B)" font-size="8">Task decomposition &amp; routing</text>
+    </g>
+
+    <!-- Stack Sub-Card 2: LLM Gemini 2.5 Pro -->
+    <g transform="translate(10, 136)">
+      <rect width="200" height="78" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
+      <text x="10" y="18" fill="var(--diagram-warning, #D97706)" font-size="9" font-weight="800">FOUNDATION LLM</text>
+      <text x="10" y="38" fill="var(--diagram-title, #0F172A)" font-size="12" font-weight="850">Gemini 2.5 Pro</text>
+      <text x="10" y="53" fill="var(--diagram-text-muted, #475569)" font-size="8.5">Long-context reasoning &amp; planning</text>
+      <text x="10" y="67" fill="var(--diagram-text, #1E293B)" font-size="8">Evaluates peer Agent Cards</text>
+    </g>
+
+    <!-- Stack Sub-Card 3: Database PostgreSQL -->
+    <g transform="translate(10, 224)">
+      <rect width="200" height="82" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
+      <text x="10" y="18" fill="var(--diagram-success, #059669)" font-size="9" font-weight="800">DATABASE &amp; STATE STORE</text>
+      <text x="10" y="38" fill="var(--diagram-title, #0F172A)" font-size="12" font-weight="850">PostgreSQL</text>
+      <text x="10" y="53" fill="var(--diagram-text-muted, #475569)" font-size="8.5">ACID conversational state &amp; history</text>
+      <text x="10" y="67" fill="var(--diagram-text, #1E293B)" font-size="8">Saves task delegation receipts</text>
+    </g>
+
+    <!-- Outer Border in front -->
+    <rect width="220" height="320" rx="10" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5" />
+  </g>
+
+
+  <!-- ==================== COLUMN 3: GOOGLE A2A PROTOCOL (x=435, width=245) ==================== -->
+  <g transform="translate(435, 80)">
+    <!-- Base Card Fill -->
+    <rect width="245" height="320" rx="10" fill="var(--diagram-purple-surface, #F5F3FF)" />
+
+    <!-- Card Header Fill -->
+    <path d="M 0 10 A 10 10 0 0 1 10 0 L 235 0 A 10 10 0 0 1 245 10 L 245 42 L 0 42 Z" fill="var(--diagram-surface, #FFFFFF)" />
+    <line x1="0" y1="42" x2="245" y2="42" stroke="var(--diagram-purple-border, #DDD6FE)" stroke-width="1" />
+
+    <!-- Header Title -->
+    <text x="12" y="26" fill="var(--diagram-purple, #7C3AED)" font-size="13" font-weight="800">Google A2A Protocol</text>
+    <rect x="160" y="13" width="74" height="16" rx="3" fill="var(--diagram-purple-surface, #F5F3FF)" stroke="var(--diagram-purple-border, #DDD6FE)" stroke-width="0.8" />
+    <text x="197" y="24" fill="var(--diagram-purple, #7C3AED)" font-size="8" font-weight="750" text-anchor="middle">A2A STANDARD</text>
+
+    <!-- 1. STAGE 2: AGENT DISCOVERY VIA CARDS (y=50, h=56) -->
+    <g transform="translate(10, 50)">
+      <rect width="225" height="56" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-warning-border, #FDE68A)" stroke-width="1.2" />
+      <circle cx="18" cy="18" r="9" fill="var(--diagram-warning, #D97706)" />
+      <text x="18" y="22" fill="var(--badge-warning-text, #451A03)" font-size="9" font-weight="800" text-anchor="middle">2</text>
+      <text x="34" y="19" fill="var(--diagram-title, #0F172A)" font-size="10" font-weight="800">Agent Discovery Via Cards</text>
+      <text x="34" y="32" fill="var(--diagram-warning, #D97706)" font-size="8.5" font-weight="700">/.well-known/agent.json</text>
+      <text x="34" y="45" fill="var(--diagram-text-muted, #475569)" font-size="8">Manifest: capabilities, schemas, SLA</text>
+    </g>
+
+    <!-- 2. STAGE 3: TASK INITIATION (y=116, h=56) -->
+    <g transform="translate(10, 116)">
+      <rect width="225" height="56" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="1.2" />
+      <circle cx="18" cy="18" r="9" fill="var(--diagram-accent, #2563EB)" />
+      <text x="18" y="22" fill="var(--badge-accent-text, #FFFFFF)" font-size="9" font-weight="800" text-anchor="middle">3</text>
+      <text x="34" y="19" fill="var(--diagram-title, #0F172A)" font-size="10" font-weight="800">Task Initiation</text>
+      <text x="34" y="32" fill="var(--diagram-accent, #2563EB)" font-size="8.5" font-weight="700">Negotiation &amp; Contract Handoff</text>
+      <text x="34" y="45" fill="var(--diagram-text-muted, #475569)" font-size="8">Session ID, arguments, deadline_ms</text>
+    </g>
+
+    <!-- 3. STAGE 4: PROCESSING (STREAMING / NON-STREAMING) (y=182, h=56) -->
+    <g transform="translate(10, 182)">
+      <rect width="225" height="56" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-purple-border, #DDD6FE)" stroke-width="1.2" />
+      <circle cx="18" cy="18" r="9" fill="var(--diagram-purple, #7C3AED)" />
+      <text x="18" y="22" fill="var(--badge-purple-text, #1E1B4B)" font-size="9" font-weight="800" text-anchor="middle">4</text>
+      <text x="34" y="19" fill="var(--diagram-title, #0F172A)" font-size="10" font-weight="800">Processing &amp; Streaming</text>
+      <text x="34" y="32" fill="var(--diagram-purple, #7C3AED)" font-size="8.5" font-weight="700">SSE / WebSockets / REST</text>
+      <text x="34" y="45" fill="var(--diagram-text-muted, #475569)" font-size="8">Bi-directional event &amp; thought stream</text>
+    </g>
+
+    <!-- 4. STAGE 5: COMPLETION (y=248, h=56) -->
+    <g transform="translate(10, 248)">
+      <rect width="225" height="56" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1.2" />
+      <circle cx="18" cy="18" r="9" fill="var(--diagram-success, #059669)" />
+      <text x="18" y="22" fill="var(--badge-success-text, #022C22)" font-size="9" font-weight="800" text-anchor="middle">5</text>
+      <text x="34" y="19" fill="var(--diagram-title, #0F172A)" font-size="10" font-weight="800">Completion &amp; Validation</text>
+      <text x="34" y="32" fill="var(--diagram-success, #059669)" font-size="8.5" font-weight="700">Verified Output Artifact</text>
+      <text x="34" y="45" fill="var(--diagram-text-muted, #475569)" font-size="8">Immutable deliverables &amp; DB sync</text>
+    </g>
+
+    <!-- Outer Border in front -->
+    <rect width="245" height="320" rx="10" fill="none" stroke="var(--diagram-purple-border, #DDD6FE)" stroke-width="1.5" />
+  </g>
+
+
+  <!-- ==================== COLUMN 4: AI AGENT 2 (SERVER) (x=710, width=220) ==================== -->
+  <g transform="translate(710, 80)">
+    <!-- Base Card Fill -->
+    <rect width="220" height="320" rx="10" fill="var(--diagram-surface, #FFFFFF)" />
+
+    <!-- Card Header Fill -->
+    <path d="M 0 10 A 10 10 0 0 1 10 0 L 210 0 A 10 10 0 0 1 220 10 L 220 42 L 0 42 Z" fill="var(--diagram-surface-subtle, #F1F5F9)" />
+    <line x1="0" y1="42" x2="220" y2="42" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
+
+    <!-- Header Title with Safe Margin from Badge -->
+    <text x="12" y="26" fill="var(--diagram-title, #0F172A)" font-size="12" font-weight="800">AI Agent 2 (Server)</text>
+    <rect x="156" y="13" width="52" height="16" rx="3" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="0.8" />
+    <text x="182" y="24" fill="var(--diagram-success, #059669)" font-size="8" font-weight="750" text-anchor="middle">PEER</text>
+
+    <!-- Stack Sub-Card 1: Framework LangGraph -->
+    <g transform="translate(10, 52)">
+      <rect width="200" height="74" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
+      <text x="10" y="18" fill="var(--diagram-accent, #2563EB)" font-size="8.5" font-weight="800">AGENT FRAMEWORK</text>
+      <text x="10" y="38" fill="var(--diagram-title, #0F172A)" font-size="12" font-weight="850">LangGraph</text>
+      <text x="10" y="52" fill="var(--diagram-text-muted, #475569)" font-size="8.5">Graph-based state machine</text>
+      <text x="10" y="65" fill="var(--diagram-text, #1E293B)" font-size="8">Cyclic reasoning execution</text>
+    </g>
+
+    <!-- Stack Sub-Card 2: LLM DeepSeek-V3 -->
+    <g transform="translate(10, 136)">
+      <rect width="200" height="78" rx="6" fill="var(--diagram-purple-surface, #F5F3FF)" stroke="var(--diagram-purple-border, #DDD6FE)" stroke-width="1" />
+      <text x="10" y="18" fill="var(--diagram-purple, #7C3AED)" font-size="8.5" font-weight="800">FOUNDATION LLM</text>
+      <text x="10" y="38" fill="var(--diagram-title, #0F172A)" font-size="12" font-weight="850">DeepSeek-V3</text>
+      <text x="10" y="53" fill="var(--diagram-text-muted, #475569)" font-size="8.5">Specialized domain reasoning</text>
+      <text x="10" y="67" fill="var(--diagram-text, #1E293B)" font-size="8">High-speed code &amp; math engine</text>
+    </g>
+
+    <!-- Stack Sub-Card 3: Database Supabase -->
+    <g transform="translate(10, 224)">
+      <rect width="200" height="82" rx="6" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1" />
+      <text x="10" y="18" fill="var(--diagram-success, #059669)" font-size="8.5" font-weight="800">DATABASE &amp; STORAGE</text>
+      <text x="10" y="38" fill="var(--diagram-title, #0F172A)" font-size="12" font-weight="850">Supabase</text>
+      <text x="10" y="53" fill="var(--diagram-text-muted, #475569)" font-size="8.5">Postgres + pgvector + Edge DB</text>
+      <text x="10" y="67" fill="var(--diagram-text, #1E293B)" font-size="8">Persists subtask deliverables</text>
+    </g>
+
+    <!-- Outer Border in front -->
+    <rect width="220" height="320" rx="10" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5" />
+  </g>
+
+
+  <!-- ==================== BOTTOM TAKEAWAY BANNER (x=30 to 930, width=900) ==================== -->
+  <g transform="translate(30, 416)">
+    <rect width="900" height="48" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2" />
+
+    <!-- Left accent pill -->
+    <rect x="12" y="11" width="112" height="26" rx="5" fill="var(--diagram-purple-surface, #F5F3FF)" stroke="var(--diagram-purple-border, #DDD6FE)" stroke-width="1" />
+    <text x="68" y="28" fill="var(--diagram-purple, #7C3AED)" font-size="10" font-weight="800" text-anchor="middle">A2A STANDARD</text>
+
+    <!-- Dual-line formatted text with exact column alignment -->
+    <text x="138" y="21" font-size="10.5">
+      <tspan font-weight="750" fill="var(--diagram-title, #0F172A)">Agent Cards Discovery:</tspan>
+      <tspan x="290" fill="var(--diagram-text, #1E293B)">Machine-readable Agent Cards (/.well-known/agent.json) publish capabilities, schemas, and SLA contracts.</tspan>
+    </text>
+    <text x="138" y="38" font-size="10.5">
+      <tspan font-weight="750" fill="var(--diagram-title, #0F172A)">Cross-Framework Interop:</tspan>
+      <tspan x="290" fill="var(--diagram-text, #1E293B)">Enables Google ADK + Gemini to federate subtasks to LangGraph + DeepSeek across isolated databases seamlessly.</tspan>
+    </text>
+  </g>
+</svg>

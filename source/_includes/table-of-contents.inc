@@ -177,7 +177,7 @@ Reference and further reading
 - :doc:`Secure Shell (SSH) and Network Device Management <networking/ssh>`:
   protocol essentials, 10 essential client commands, port forwarding, bastion traversal, Cisco IOS configuration, and hardening.
 - :doc:`AI Agent Communication Protocols <ai/agent_protocols>`:
-  architectural standards for AG-UI, Function Calling, Model Context Protocol (MCP), and Agent2Agent (A2A) collaboration.
+  architectural standards for AG-UI, Function Calling, Model Context Protocol (MCP), MCP vs. Function Calling paradigms, and Agent2Agent (A2A) collaboration.
 - :doc:`Practical AI Workflows <ai/practical_ai_workflows>` and
   :doc:`Practical Prompt Engineering <ai/prompt_engineering>`:
   the full PROMPTS framework, ART, CO-STAR, reusable skills, evidence checks,
