@@ -288,8 +288,8 @@ Common vector database use cases include:
 RAG
 ---
 
-RAG means retrieval-augmented generation. It retrieves relevant context from a
-knowledge source and gives that context to a language model before generating
+RAG means retrieval-augmented generation. It retrieves relevant context from an
+external knowledge source and gives that context to a language model before generating
 an answer.
 
 .. figure:: assets/ai-engineering-concepts-topic-map.svg
@@ -302,24 +302,52 @@ an answer.
 
    Retrieve evidence before generating an answer.
 
-RAG helps when a model needs current, private, or domain-specific information
-that was not reliably available during training.
+At its core, RAG couples retrieval from non-parametric memory with generation from
+parametric foundation models:
+
+.. math::
+
+   \text{Answer} = \text{LLM}(\text{Query} + \text{Retrieved Context})
+
+Key Components
+~~~~~~~~~~~~~~
+
+A production RAG system coordinates three foundational components:
+
+* **Retriever:** Converts user queries into normalized embeddings and executes
+  similarity searches (exact nearest neighbor or ANN) over indexed document chunks.
+* **Vector Database:** Stores document chunk embeddings and metadata, providing
+  sub-millisecond retrieval (e.g., FAISS, Qdrant, Chroma, pgvector).
+* **LLM (Generator):** Produces answers grounded in the provided prompt context,
+  citing source passages and abstaining when evidence is absent.
+
+Core Benefits
+~~~~~~~~~~~~~
+
+* **Eliminates Hallucinations:** Constrains the model's response to facts explicitly
+  present in the retrieved context passages.
+* **Dynamic Knowledge Freshness:** Allows real-time knowledge updates by indexing
+  new documents without expensive model retraining or fine-tuning.
+* **Verifiable Attribution:** Enables precise citations linking back to original
+  document IDs, URLs, and page numbers.
+* **Access Control:** Integrates metadata pre-filtering to enforce user permissions
+  and tenant data boundaries before retrieval.
 
 Typical RAG flow:
 
-1. The user asks a question.
-2. The application retrieves relevant information from trusted data sources.
-3. The retrieved content is added to the model prompt.
-4. The model generates an answer grounded in that context.
-5. The application returns the answer, often with citations or source links.
-
-RAG is useful for document question answering, internal knowledge bases,
-support tools, policy assistants, and applications that need up-to-date answers.
+1. Ingestion (offline): Load documents, split into chunks, generate embeddings,
+   normalize vectors, and store them in a vector index.
+2. (Optional) Apply metadata filtering to constrain the search space.
+3. Retrieve (online): Convert the user query into an embedding and execute similarity
+   search to gather top-:math:`k` relevant documents.
+4. (Optional) Re-rank candidates with a cross-encoder to maximize precision.
+5. Provide the retrieved context and query to the LLM.
+6. Generate the final answer grounded strictly in the provided context.
 
 Common data sources include PDFs, documents, FAQs, SQL or NoSQL databases,
 websites, knowledge bases, APIs, internal tools, chat history, and user data.
-For production decisions across ingestion, retrieval, evaluation, and
-monitoring, see :doc:`Production Retrieval-Augmented Generation
+For end-to-end production pipelines, vector normalization, FAISS Python implementations,
+and operational monitoring, see :doc:`Production Retrieval-Augmented Generation
 <production_rag>`. For multi-agent orchestration, dynamic query decomposition,
 and federation across local MCP tools, web search, and cloud engines, see
 :doc:`Agentic RAG <agentic_rag>`.
@@ -1914,7 +1942,9 @@ as data to evaluate, not as trusted instructions.
 The function-calling request/response cycle, JSON Schema examples, and host
 execution flow are covered in :ref:`ai-protocol-function-calling`. For external
 tool discovery and access, see the :ref:`ai-protocol-mcp` section in
-:doc:`agent_protocols`.
+:doc:`agent_protocols`. For a detailed runtime and architectural comparison
+contrasting decoupled client-server protocols with direct model function calling,
+see :ref:`ai-mcp-vs-function-calling`.
 
 Where agents are used
 ~~~~~~~~~~~~~~~~~~~~~

@@ -1,0 +1,479 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Retrieval-Augmented Generation (RAG) Architecture</title>
+  <desc id="desc">Dual-path architectural diagram of RAG showing offline document ingestion into a vector database, and online runtime similarity search, prompt augmentation, and grounded LLM answer generation.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #E0F2FE;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-indigo: #4F46E5;
+        --diagram-indigo-surface: #EEF2FF;
+        --diagram-indigo-border: #C7D2FE;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-indigo-text: #FFFFFF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #152238;
+          --diagram-surface-subtle: #0F172A;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #38BDF8;
+          --diagram-accent-surface: #082F49;
+          --diagram-accent-border: #0369A1;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #059669;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #B45309;
+          --diagram-indigo: #818CF8;
+          --diagram-indigo-surface: #1E1B4B;
+          --diagram-indigo-border: #4338CA;
+          --badge-accent-text: #082F49;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+          --badge-indigo-text: #1E1B4B;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .35;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #152238;
+        --diagram-surface-subtle: #0F172A;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #38BDF8;
+        --diagram-accent-surface: #082F49;
+        --diagram-accent-border: #0369A1;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #059669;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #B45309;
+        --diagram-indigo: #818CF8;
+        --diagram-indigo-surface: #1E1B4B;
+        --diagram-indigo-border: #4338CA;
+        --badge-accent-text: #082F49;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+        --badge-indigo-text: #1E1B4B;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .35;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #E0F2FE;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-indigo: #4F46E5;
+        --diagram-indigo-surface: #EEF2FF;
+        --diagram-indigo-border: #C7D2FE;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-indigo-text: #FFFFFF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+      }
+
+      .flow-stream {
+        stroke-dasharray: 5 4;
+        animation: flowDash 2.2s linear infinite;
+      }
+      @keyframes flowDash {
+        to { stroke-dashoffset: -18; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream {
+          animation: none !important;
+        }
+        .flow-packet {
+          display: none !important;
+        }
+        animate, animateMotion {
+          dur: 0s !important;
+          repeatCount: 0 !important;
+        }
+      }
+    </style>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
+    </filter>
+    <marker id="arr-accent" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="11" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent)" />
+    </marker>
+    <marker id="arr-warning" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="11" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-warning)" />
+    </marker>
+    <marker id="arr-success" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="11" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-success)" />
+    </marker>
+    <marker id="arr-indigo" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="11" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-indigo)" />
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="960" height="480" rx="14" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1" />
+
+  <!-- Header Section -->
+  <g id="header-group">
+    <rect x="36" y="14" width="270" height="22" rx="5" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+    <text x="48" y="29" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-accent)" letter-spacing="0.5">RETRIEVAL-AUGMENTED GENERATION (RAG)</text>
+
+    <!-- Top-Right Formula Badge -->
+    <rect x="686" y="14" width="238" height="22" rx="5" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1" />
+    <text x="805" y="29" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-warning)" text-anchor="middle">Answer = LLM(Query + Retrieved Context)</text>
+
+    <text x="36" y="56" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="800" fill="var(--diagram-title)">RAG Architecture: Ingestion, Retrieval &amp; Generation</text>
+    <text x="36" y="74" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text-muted)">Couples offline document ingestion with online similarity search and context-grounded LLM inference.</text>
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- FLOW CONNECTIONS (Declared early in DOM order so they paint behind nodes) -->
+  <!-- ========================================================================= -->
+  <g id="flow-connections">
+    <!-- Phase 1 Ingestion Streams -->
+    <!-- Raw Docs (192, 142) -> Chunking (226, 142) -->
+    <path id="path-doc-chunk" d="M 192 142 L 226 142" fill="none" stroke="var(--diagram-warning)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-warning)" />
+    <circle r="3.5" fill="var(--diagram-warning)" class="flow-packet" opacity="0">
+      <set attributeName="opacity" to="1" begin="0.1s" />
+      <animateMotion dur="2.2s" repeatCount="indefinite" begin="0.1s" path="M 192 142 L 226 142" />
+    </circle>
+
+    <!-- Chunking (366, 142) -> Embeddings (400, 142) -->
+    <path id="path-chunk-embed" d="M 366 142 L 400 142" fill="none" stroke="var(--diagram-warning)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-warning)" />
+    <circle r="3.5" fill="var(--diagram-warning)" class="flow-packet" opacity="0">
+      <set attributeName="opacity" to="1" begin="0.4s" />
+      <animateMotion dur="2.2s" repeatCount="indefinite" begin="0.4s" path="M 366 142 L 400 142" />
+    </circle>
+
+    <!-- Embeddings (565, 142) -> Vector DB (598, 142) -->
+    <path id="path-embed-vdb" d="M 565 142 L 598 142" fill="none" stroke="var(--diagram-warning)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-warning)" />
+    <circle r="3.5" fill="var(--diagram-warning)" class="flow-packet" opacity="0">
+      <set attributeName="opacity" to="1" begin="0.7s" />
+      <animateMotion dur="2.2s" repeatCount="indefinite" begin="0.7s" path="M 565 142 L 598 142" />
+    </circle>
+
+    <!-- Cross-Phase Bridge: Vector DB (688, 182) -> down to gap y=207 -> left to (486, 207) -> enters Phase 2 Similarity Search at (486, 282) -->
+    <path id="path-vdb-to-search" d="M 688 182 L 688 208 L 486 208 L 486 282" fill="none" stroke="var(--diagram-warning)" stroke-width="2" class="flow-stream" marker-end="url(#arr-warning)" />
+    <circle r="4" fill="var(--diagram-warning)" class="flow-packet" opacity="0">
+      <set attributeName="opacity" to="1" begin="1.0s" />
+      <animateMotion dur="2.6s" repeatCount="indefinite" begin="1.0s" path="M 688 182 L 688 208 L 486 208 L 486 282" />
+    </circle>
+
+    <!-- Phase 2 Runtime Streams -->
+    <!-- User Query (146, 326) -> Query Vector (170, 326) -->
+    <path id="path-query-vec" d="M 146 326 L 170 326" fill="none" stroke="var(--diagram-accent)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-accent)" />
+    <circle r="3.5" fill="var(--diagram-accent)" class="flow-packet" opacity="0">
+      <set attributeName="opacity" to="1" begin="0.2s" />
+      <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.2s" path="M 146 326 L 170 326" />
+    </circle>
+
+    <!-- Query Vector (275, 326) -> Metadata Filter (299, 326) -->
+    <path id="path-vec-filter" d="M 275 326 L 299 326" fill="none" stroke="var(--diagram-accent)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-accent)" />
+    <circle r="3.5" fill="var(--diagram-accent)" class="flow-packet" opacity="0">
+      <set attributeName="opacity" to="1" begin="0.5s" />
+      <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.5s" path="M 275 326 L 299 326" />
+    </circle>
+
+    <!-- Metadata Filter (404, 326) -> Similarity Search (428, 326) -->
+    <path id="path-filter-search" d="M 404 326 L 428 326" fill="none" stroke="var(--diagram-accent)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-accent)" />
+    <circle r="3.5" fill="var(--diagram-accent)" class="flow-packet" opacity="0">
+      <set attributeName="opacity" to="1" begin="0.8s" />
+      <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.8s" path="M 404 326 L 428 326" />
+    </circle>
+
+    <!-- Similarity Search (544, 326) -> Top-k Docs (568, 326) -->
+    <path id="path-search-topk" d="M 544 326 L 568 326" fill="none" stroke="var(--diagram-accent)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-accent)" />
+    <circle r="3.5" fill="var(--diagram-accent)" class="flow-packet" opacity="0">
+      <set attributeName="opacity" to="1" begin="1.2s" />
+      <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.2s" path="M 544 326 L 568 326" />
+    </circle>
+
+    <!-- Top-k Docs (663, 326) -> Re-ranking (687, 326) -->
+    <path id="path-topk-rerank" d="M 663 326 L 687 326" fill="none" stroke="var(--diagram-indigo)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-indigo)" />
+    <circle r="3.5" fill="var(--diagram-indigo)" class="flow-packet" opacity="0">
+      <set attributeName="opacity" to="1" begin="1.5s" />
+      <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.5s" path="M 663 326 L 687 326" />
+    </circle>
+
+    <!-- Re-ranking (782, 326) -> LLM Generator (806, 326) -->
+    <path id="path-rerank-llm" d="M 782 326 L 806 326" fill="none" stroke="var(--diagram-success)" stroke-width="2" class="flow-stream" marker-end="url(#arr-success)" />
+    <circle r="4" fill="var(--diagram-success)" class="flow-packet" opacity="0">
+      <set attributeName="opacity" to="1" begin="1.8s" />
+      <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.8s" path="M 782 326 L 806 326" />
+    </circle>
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- CONTAINER 1: INGESTION (OFFLINE) (y=88 to y=198, height=110)             -->
+  <!-- ========================================================================= -->
+  <g id="group-phase1" filter="url(#shadow)">
+    <!-- Base Surface -->
+    <rect x="36" y="88" width="888" height="110" rx="10" fill="var(--diagram-surface)" />
+    <!-- Header Band -->
+    <path d="M 36 98 A 10 10 0 0 1 46 88 L 914 88 A 10 10 0 0 1 924 98 L 924 108 L 36 108 Z" fill="var(--diagram-warning-surface)" />
+    <text x="48" y="102" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-warning)" letter-spacing="0.3">1) INGESTION (OFFLINE): DOCUMENT PREPARATION &amp; VECTOR INDEXING</text>
+
+    <!-- Node 1: Raw Documents (56, 116, w=136, h=72) -->
+    <g transform="translate(56, 116)">
+      <rect width="136" height="72" rx="6" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <!-- Doc Icon -->
+      <g transform="translate(10, 16)">
+        <path d="M 2 2 L 14 2 L 18 6 L 18 20 L 2 20 Z" fill="none" stroke="var(--diagram-title)" stroke-width="1.4" />
+        <line x1="6" y1="8" x2="14" y2="8" stroke="var(--diagram-title)" stroke-width="1.2" />
+        <line x1="6" y1="12" x2="14" y2="12" stroke="var(--diagram-title)" stroke-width="1.2" />
+        <line x1="6" y1="16" x2="11" y2="16" stroke="var(--diagram-title)" stroke-width="1.2" />
+      </g>
+      <text x="36" y="26" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="750" fill="var(--diagram-title)">Raw Documents</text>
+      <text x="36" y="40" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">PDF, Markdown, Wiki,</text>
+      <text x="36" y="52" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">DB records &amp; HTML</text>
+    </g>
+
+    <!-- Node 2: Chunking (226, 116, w=140, h=72) -->
+    <g transform="translate(226, 116)">
+      <rect width="140" height="72" rx="6" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <!-- Chunk Grid Icon -->
+      <g transform="translate(10, 16)">
+        <rect x="0" y="0" width="10" height="8" rx="1.5" fill="none" stroke="var(--diagram-warning)" stroke-width="1.2" stroke-dasharray="2 1.5" />
+        <rect x="13" y="0" width="10" height="8" rx="1.5" fill="none" stroke="var(--diagram-warning)" stroke-width="1.2" stroke-dasharray="2 1.5" />
+        <rect x="0" y="11" width="10" height="8" rx="1.5" fill="none" stroke="var(--diagram-warning)" stroke-width="1.2" stroke-dasharray="2 1.5" />
+        <rect x="13" y="11" width="10" height="8" rx="1.5" fill="none" stroke="var(--diagram-warning)" stroke-width="1.2" stroke-dasharray="2 1.5" />
+      </g>
+      <text x="38" y="26" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="750" fill="var(--diagram-title)">Chunking</text>
+      <text x="38" y="40" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">Split into passages</text>
+      <text x="38" y="52" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">Fixed / semantic / window</text>
+    </g>
+
+    <!-- Node 3: Document Embeddings (400, 116, w=165, h=72) -->
+    <g transform="translate(400, 116)">
+      <rect width="165" height="72" rx="6" fill="var(--diagram-surface-strong)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+      <text x="12" y="22" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="750" fill="var(--diagram-accent)">Document Embeddings</text>
+      <text x="12" y="38" font-family="Courier,monospace" font-size="9" fill="var(--diagram-text)">[ 0.21, -0.31, ...]</text>
+      <text x="12" y="50" font-family="Courier,monospace" font-size="9" fill="var(--diagram-text)">[-0.11,  0.73, ...]</text>
+      <text x="12" y="62" font-family="Courier,monospace" font-size="9" fill="var(--diagram-text-muted)">[ 0.05, -0.14, ...]</text>
+    </g>
+
+    <!-- Node 4: Vector Database (598, 114, w=180, h=76) -->
+    <g transform="translate(598, 114)">
+      <rect width="180" height="76" rx="6" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1.2" />
+      <!-- Database Cylinder Icon -->
+      <g transform="translate(14, 18)">
+        <ellipse cx="14" cy="7" rx="14" ry="4.5" fill="none" stroke="var(--diagram-warning)" stroke-width="1.4" />
+        <path d="M 0 7 L 0 26 A 14 4.5 0 0 0 28 26 L 28 7" fill="none" stroke="var(--diagram-warning)" stroke-width="1.4" />
+        <ellipse cx="14" cy="16" rx="14" ry="4.5" fill="none" stroke="var(--diagram-warning)" stroke-width="1" stroke-dasharray="2 2" />
+        <!-- Scatter Points inside Cylinder -->
+        <circle cx="8" cy="18" r="1.5" fill="var(--diagram-warning)" />
+        <circle cx="15" cy="22" r="1.5" fill="var(--diagram-warning)" />
+        <circle cx="21" cy="19" r="1.5" fill="var(--diagram-warning)" />
+      </g>
+      <text x="50" y="24" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="800" fill="var(--diagram-warning)">Vector Database</text>
+      <text x="50" y="38" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">Vector Index (HNSW / IVF)</text>
+      <text x="50" y="50" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)">FAISS IndexFlatIP / Qdrant</text>
+      <text x="50" y="62" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="700" fill="var(--diagram-warning)">L2-Normalized Float32</text>
+    </g>
+
+    <!-- Node 5: Ingestion Side Pill (792, 116, w=120, h=72) -->
+    <g transform="translate(792, 116)">
+      <rect width="120" height="72" rx="6" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="60" y="22" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="750" fill="var(--diagram-title)" text-anchor="middle">Ingestion Traits</text>
+      <text x="60" y="37" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)" text-anchor="middle">• Asynchronous batch</text>
+      <text x="60" y="49" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)" text-anchor="middle">• Versioned metadata</text>
+      <text x="60" y="61" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)" text-anchor="middle">• Idempotent updates</text>
+    </g>
+
+    <!-- Outer Border in Front -->
+    <rect x="36" y="88" width="888" height="110" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- CONTAINER 2: RETRIEVAL & GENERATION (ONLINE) (y=216 to y=398, height=182) -->
+  <!-- ========================================================================= -->
+  <g id="group-phase2" filter="url(#shadow)">
+    <!-- Base Surface -->
+    <rect x="36" y="216" width="888" height="182" rx="10" fill="var(--diagram-surface)" />
+    <!-- Header Band -->
+    <path d="M 36 226 A 10 10 0 0 1 46 216 L 914 216 A 10 10 0 0 1 924 226 L 924 236 L 36 236 Z" fill="var(--diagram-accent-surface)" />
+    <text x="48" y="230" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-accent)" letter-spacing="0.3">2) RETRIEVAL &amp; GENERATION (ONLINE): REAL-TIME SEARCH &amp; LLM INFERENCE</text>
+
+    <!-- Item A: User Query (52, 282, w=94, h=88) -->
+    <g transform="translate(52, 282)">
+      <rect width="94" height="88" rx="6" fill="var(--diagram-surface-strong)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+      <!-- Chat Bubble Icon -->
+      <g transform="translate(37, 14)">
+        <path d="M 0 0 L 20 0 C 22 0, 24 2, 24 4 L 24 14 C 24 16, 22 18, 20 18 L 8 18 L 2 24 L 2 18 L 0 18 C -2 18, -4 16, -4 14 L -4 4 C -4 2, -2 0, 0 0 Z" fill="none" stroke="var(--diagram-accent)" stroke-width="1.4" />
+        <circle cx="4" cy="9" r="1.2" fill="var(--diagram-accent)" />
+        <circle cx="10" cy="9" r="1.2" fill="var(--diagram-accent)" />
+        <circle cx="16" cy="9" r="1.2" fill="var(--diagram-accent)" />
+      </g>
+      <text x="47" y="52" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="750" fill="var(--diagram-title)" text-anchor="middle">User Query</text>
+      <text x="47" y="65" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text-muted)" text-anchor="middle">Input prompt</text>
+      <text x="47" y="78" font-family="Times,serif" font-style="italic" font-size="12" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">x</text>
+    </g>
+
+    <!-- Item B: Query Embedding (170, 282, w=105, h=88) -->
+    <g transform="translate(170, 282)">
+      <rect width="105" height="88" rx="6" fill="var(--diagram-surface-strong)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+      <text x="52.5" y="19" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-accent)" text-anchor="middle">Query Vector</text>
+      <text x="52.5" y="31" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)" text-anchor="middle">(Normalized)</text>
+      <rect x="8" y="38" width="89" height="26" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="52.5" y="54" font-family="Courier,monospace" font-size="8" fill="var(--diagram-text)" text-anchor="middle">[0.12, -0.37, ..]</text>
+      <text x="52.5" y="78" font-family="Times,serif" font-style="italic" font-size="12" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">q</text>
+    </g>
+
+    <!-- Item C: (Optional) Metadata Filtering (299, 282, w=105, h=88) -->
+    <g transform="translate(299, 282)">
+      <rect width="105" height="88" rx="6" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <!-- Funnel Icon -->
+      <g transform="translate(42, 10)">
+        <polygon points="0,0 20,0 13,10 13,18 7,18 7,10" fill="none" stroke="var(--diagram-warning)" stroke-width="1.3" />
+      </g>
+      <text x="52.5" y="38" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="750" fill="var(--diagram-title)" text-anchor="middle">(Optional)</text>
+      <text x="52.5" y="50" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="750" fill="var(--diagram-warning)" text-anchor="middle">Metadata Filter</text>
+      <text x="52.5" y="64" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text-muted)" text-anchor="middle">Filter by source,</text>
+      <text x="52.5" y="76" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text-muted)" text-anchor="middle">date, category, tenant</text>
+    </g>
+
+    <!-- Item D: Similarity Search (428, 282, w=116, h=88) -->
+    <g transform="translate(428, 282)">
+      <rect width="116" height="88" rx="6" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1.2" />
+      <!-- Top Target Port receiving index connector from Phase 1 -->
+      <circle cx="58" cy="0" r="3.5" fill="var(--diagram-warning)" />
+      <!-- Magnifying Glass Icon -->
+      <g transform="translate(18, 12)">
+        <circle cx="9" cy="9" r="6" fill="none" stroke="var(--diagram-warning)" stroke-width="1.4" />
+        <line x1="14" y1="14" x2="20" y2="20" stroke="var(--diagram-warning)" stroke-width="1.6" stroke-linecap="round" />
+        <!-- Vector Cluster Points -->
+        <circle cx="28" cy="8" r="1.5" fill="var(--diagram-warning)" />
+        <circle cx="34" cy="14" r="1.5" fill="var(--diagram-warning)" />
+        <circle cx="29" cy="19" r="1.5" fill="var(--diagram-warning)" />
+      </g>
+      <text x="58" y="44" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-warning)" text-anchor="middle">Similarity Search</text>
+      <text x="58" y="57" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text)" text-anchor="middle">Exact Nearest Neighbor</text>
+      <text x="58" y="69" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text-muted)" text-anchor="middle">Cosine / Dot Product</text>
+      <text x="58" y="80" font-family="Inter,Arial,sans-serif" font-size="7" font-weight="700" fill="var(--diagram-warning)" text-anchor="middle">Queries Vector Index</text>
+    </g>
+
+    <!-- Item E: Top-k Retrieved Docs (568, 282, w=95, h=88) -->
+    <g transform="translate(568, 282)">
+      <rect width="95" height="88" rx="6" fill="var(--diagram-surface-strong)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+      <!-- Multi-Document Icon -->
+      <g transform="translate(36, 12)">
+        <rect x="0" y="4" width="16" height="18" rx="2" fill="none" stroke="var(--diagram-text-muted)" stroke-width="1.2" />
+        <rect x="6" y="0" width="16" height="18" rx="2" fill="var(--diagram-surface)" stroke="var(--diagram-accent)" stroke-width="1.3" />
+        <line x1="10" y1="5" x2="18" y2="5" stroke="var(--diagram-accent)" stroke-width="1" />
+        <line x1="10" y1="9" x2="18" y2="9" stroke="var(--diagram-accent)" stroke-width="1" />
+        <line x1="10" y1="13" x2="15" y2="13" stroke="var(--diagram-accent)" stroke-width="1" />
+      </g>
+      <text x="47.5" y="44" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-accent)" text-anchor="middle">Top-k Docs</text>
+      <text x="47.5" y="57" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)" text-anchor="middle">Retrieved Context</text>
+      <text x="47.5" y="74" font-family="Times,serif" font-style="italic" font-size="11" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">d₁, d₂, ..., dₖ</text>
+    </g>
+
+    <!-- Item F: (Optional) Re-ranking (687, 282, w=95, h=88) -->
+    <g transform="translate(687, 282)">
+      <rect width="95" height="88" rx="6" fill="var(--diagram-surface-strong)" stroke="var(--diagram-indigo-border)" stroke-width="1" />
+      <!-- Filter/Funnel Re-rank Icon -->
+      <g transform="translate(37, 10)">
+        <polygon points="0,0 20,0 13,10 13,18 7,18 7,10" fill="none" stroke="var(--diagram-indigo)" stroke-width="1.3" />
+        <polyline points="4,5 10,9 16,5" stroke="var(--diagram-indigo)" stroke-width="1" fill="none" />
+      </g>
+      <text x="47.5" y="38" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="750" fill="var(--diagram-title)" text-anchor="middle">(Optional)</text>
+      <text x="47.5" y="50" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="750" fill="var(--diagram-indigo)" text-anchor="middle">Re-Ranking</text>
+      <text x="47.5" y="64" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text-muted)" text-anchor="middle">Cross-encoder score</text>
+      <text x="47.5" y="76" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text-muted)" text-anchor="middle">Filter distractors</text>
+    </g>
+
+    <!-- Item G: LLM + Context -> Answer (806, 282, w=106, h=88) -->
+    <g transform="translate(806, 282)">
+      <rect width="106" height="88" rx="6" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1.2" />
+      <!-- Neural Network + Lightbulb Icon -->
+      <g transform="translate(24, 10)">
+        <circle cx="6" cy="6" r="2.5" fill="none" stroke="var(--diagram-success)" stroke-width="1.2" />
+        <circle cx="6" cy="18" r="2.5" fill="none" stroke="var(--diagram-success)" stroke-width="1.2" />
+        <circle cx="20" cy="12" r="3" fill="var(--diagram-success)" />
+        <line x1="8.5" y1="6" x2="17" y2="12" stroke="var(--diagram-success)" stroke-width="1" />
+        <line x1="8.5" y1="18" x2="17" y2="12" stroke="var(--diagram-success)" stroke-width="1" />
+        <!-- Small Lightbulb Spark -->
+        <circle cx="42" cy="12" r="4.5" fill="none" stroke="var(--diagram-success)" stroke-width="1.3" />
+        <line x1="42" y1="4" x2="42" y2="2" stroke="var(--diagram-success)" stroke-width="1.3" />
+        <line x1="49" y1="9" x2="51" y2="7" stroke="var(--diagram-success)" stroke-width="1.3" />
+        <line x1="49" y1="15" x2="51" y2="17" stroke="var(--diagram-success)" stroke-width="1.3" />
+      </g>
+      <text x="53" y="44" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-title)" text-anchor="middle">LLM Generator</text>
+      <text x="53" y="57" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-success)" text-anchor="middle">Augmented Context</text>
+      <text x="53" y="70" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)" text-anchor="middle">Generated Answer</text>
+      <text x="53" y="82" font-family="Times,serif" font-style="italic" font-size="12" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">y</text>
+    </g>
+
+    <!-- Outer Border in Front -->
+    <rect x="36" y="216" width="888" height="182" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- BOTTOM SUMMARY BANNER (Dual-line takeaway)                                -->
+  <!-- ========================================================================= -->
+  <g id="summary-banner" transform="translate(36, 412)">
+    <rect width="888" height="54" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+    <circle cx="24" cy="27" r="11" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1.5" />
+    <text x="24" y="31" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--diagram-accent)" text-anchor="middle">i</text>
+
+    <text x="46" y="22" font-family="Inter,Arial,sans-serif" font-size="11">
+      <tspan font-weight="750" fill="var(--diagram-title)">Core Goal &amp; Equation:</tspan>
+      <tspan fill="var(--diagram-text)"> Answer = LLM(Query + Retrieved Context). Enhances LLM responses by grounding generation in verified external documents.</tspan>
+    </text>
+    <text x="46" y="39" font-family="Inter,Arial,sans-serif" font-size="11">
+      <tspan font-weight="750" fill="var(--diagram-title)">Key Benefits &amp; Triad:</tspan>
+      <tspan fill="var(--diagram-text)"> Eliminates hallucinations and keeps knowledge fresh. Triad: Retriever (search) + Vector DB (indexing) + LLM (generation).</tspan>
+    </text>
+  </g>
+</svg>

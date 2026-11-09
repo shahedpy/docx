@@ -16,12 +16,51 @@ and vector-store choices.
 Pipeline at a glance
 --------------------
 
-Treat RAG as two connected paths:
+.. figure:: assets/rag-architecture-pipeline.svg
+   :alt: Architectural diagram of Retrieval-Augmented Generation showing offline document ingestion feeding a vector database and online runtime retrieval, similarity search, prompt augmentation, and grounded LLM generation.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
 
-* **Indexing path:** collect source versions, extract and clean content, split
-  it into retrievable units, embed those units, and publish them to an index.
-* **Question path:** authorize the request, retrieve candidate evidence, rank
-  and assemble context, generate a response, validate its structure and
+   RAG decouples knowledge indexing (offline) from context-grounded response generation (online).
+
+At its architectural core, Retrieval-Augmented Generation couples external non-parametric
+knowledge retrieval with parametric language model generation:
+
+.. math::
+
+   \text{Answer} = \text{LLM}(\text{Query} + \text{Retrieved Context})
+
+The system coordinates three foundational components:
+
+* **Retriever:** Converts incoming user queries into normalized dense vectors and
+  executes similarity searches across indexed document chunks.
+* **Vector Database (Vector Index):** Stores dense continuous embeddings alongside
+  document chunk text and operational metadata, providing sub-millisecond nearest
+  neighbor candidate retrieval.
+* **LLM (Generator):** Synthesizes a coherent, factual response conditioned strictly
+  on the retrieved context passages and the user's prompt.
+
+This decoupled architecture provides four primary operational benefits:
+
+1. **Hallucination reduction:** By conditioning generation on verified passages,
+   the model relies on explicit retrieved facts rather than speculative parametric memory.
+2. **Dynamic knowledge freshness:** New documents, policies, or records are indexed
+   immediately without expensive, time-consuming model fine-tuning or pre-training.
+3. **Verifiable provenance:** Every claim in the generated answer can be mapped
+   directly to stable document IDs, headings, and source URLs.
+4. **Access control and privacy:** Enterprise security policies and multi-tenant
+   metadata filters can be enforced during retrieval, preventing unauthorized data
+   from ever reaching the model's context window.
+
+Treat RAG as two connected operational lifecycles:
+
+* **Offline Ingestion & Indexing path:** Collect source versions, extract and clean content, split
+  it into retrievable units, embed those units, normalize vector magnitudes, and publish
+  them to an index.
+* **Online Retrieval & Generation path:** Accept the runtime user query, embed and normalize
+  the query vector, apply metadata security filters, retrieve candidate evidence,
+  re-rank candidates, assemble context, generate a response, validate its structure and
   citations, and record operational signals.
 
 Each stage can fail independently. Keep document IDs, versions, model and
@@ -102,11 +141,41 @@ count from an example as a production default.
 Embedding and index lifecycle
 -----------------------------
 
-An embedding model maps text to vectors used for similarity search. Use a
+.. figure:: assets/rag-offline-ingestion-pipeline.svg
+   :alt: Detailed four-stage offline ingestion pipeline showing document extraction, chunking with overlap, dense neural encoding, L2 normalization, and vector database index construction.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   The offline ingestion pipeline transforms heterogeneous raw documents into L2-normalized dense embeddings in a vector index.
+
+An embedding model maps text to continuous dense vectors used for similarity search. Use a
 compatible model and configuration for document and query embeddings, as
 described in :doc:`vector_database`. Select a model based on the corpus,
 language coverage, retrieval evaluation, service constraints, and the
-operational requirements of the application.
+operational requirements of the application (e.g., ``all-MiniLM-L6-v2`` for fast
+384-dimensional dense vectors or larger transformer models).
+
+Vector Normalization and Cosine Similarity
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+When using inner product indexes (such as FAISS ``IndexFlatIP``), vectors must
+be L2-normalized before insertion:
+
+.. math::
+
+   \mathbf{v}_{\text{norm}} = \frac{\mathbf{v}}{\|\mathbf{v}\|_2} = \frac{\mathbf{v}}{\sqrt{\sum_{i=1}^d v_i^2}}
+
+Because the Euclidean magnitude of both query :math:`\mathbf{q}` and document :math:`\mathbf{d}`
+equals :math:`1.0`, their dot product mathematically equals cosine similarity:
+
+.. math::
+
+   \cos(\mathbf{q}, \mathbf{d}) = \frac{\mathbf{q} \cdot \mathbf{d}}{\|\mathbf{q}\|_2 \|\mathbf{d}\|_2} = \mathbf{q} \cdot \mathbf{d}
+
+This projection enables hardware vector engines (AVX-512, NEON, CUDA) to evaluate
+cosine similarity via fast matrix multiplication without per-query square root
+calculations.
 
 Record the embedding model and configuration, vector dimensions, text
 preprocessing version, and index version with each published index. Cache
@@ -119,6 +188,14 @@ from incompatible embedding spaces.
 Retrieval and ranking
 ---------------------
 
+.. figure:: assets/rag-online-retrieval-ranking.svg
+   :alt: Online runtime retrieval pipeline illustrating query vectorization, metadata pre-filtering, similarity search, cross-encoder re-ranking, and grounded generation.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   The runtime query funnel combines metadata pruning, bi-encoder retrieval, and cross-encoder re-ranking before context augmentation.
+
 Dense vector search finds passages with related meaning. Keyword search is
 often useful for exact names, error strings, product codes, and citations.
 Hybrid retrieval combines the two candidate sets; rank fusion is one way to
@@ -126,15 +203,53 @@ combine rankings when raw scores use different scales. The value depends on
 the query mix and corpus, so compare it with dense-only and keyword-only
 baselines.
 
-A common retrieval sequence is:
+Two-Stage Retrieval Architecture
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-1. Apply authorization and metadata constraints for the requesting user or
-   tenant.
-2. Retrieve a candidate set with dense search, keyword search, or both.
-3. Merge duplicate or overlapping passages and optionally expand a match to
-   its parent section or neighboring context.
-4. Optionally rerank candidates with a model that scores a query and passage
-   together, then select a small set for context assembly.
+Production systems resolve the tension between query latency and ranking accuracy
+using a two-stage funnel:
+
+1. **Stage 1: Bi-Encoder Candidate Retrieval (High Recall, Low Latency):**
+   The query and indexed documents are embedded independently into vectors. At query
+   time, an inner product or cosine search scans millions of vectors in under 5 milliseconds,
+   retrieving a broad candidate pool (e.g., top-:math:`k = 20` to :math:`50` passages).
+2. **Stage 2: Cross-Encoder Neural Re-Ranking (High Precision):**
+   A cross-encoder model (e.g., ``cross-encoder/ms-marco-MiniLM-L-6-v2`` or BGE-Reranker)
+   receives both the query string and candidate passage simultaneously:
+
+   .. math::
+
+      \text{Score} = \text{CrossEncoder}(\text{Query}, \text{Passage}_i)
+
+   Because the cross-encoder computes full bidirectional self-attention across all
+   token pairs in :math:`(\text{Query}, \text{Passage})`, it identifies subtle negations,
+   syntactic dependencies, and semantic mismatches that vector dot products miss. The
+   top 2 to 5 highest-scoring passages are selected for the augmented prompt.
+
+Metadata Pre-Filtering vs. Post-Filtering
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Metadata constraints (tenant ID, publication date, security clearance, category)
+limit the search space:
+
+* **Pre-filtering:** The vector search engine filters candidate vectors *before*
+  calculating similarity scores. This guarantees strict multi-tenant isolation,
+  prevents cross-tenant information leakage, and reduces search latency by pruning
+  unrelated vector partitions.
+* **Post-filtering:** The engine retrieves top-:math:`k` vectors across the entire
+  index and subsequently discards unauthorized items. If top matches belong to other
+  tenants, the remaining valid set may be smaller than required or empty, degrading recall.
+  Always prefer pre-filtering for security and multi-tenancy.
+
+A common production retrieval sequence is:
+
+1. Normalize the runtime user query string and generate its embedding vector.
+2. Apply authorization and metadata pre-filtering for the requesting user or tenant.
+3. Retrieve a candidate set with dense vector search, keyword search, or both.
+4. Optionally rerank candidates with a cross-encoder model that scores query and passage
+   together, discarding semantic distractors.
+5. Merge duplicate or overlapping passages, expanding top matches to parent sections
+   when needed.
 
 Reranking can improve the ordering of retrieved candidates; it cannot recover
 evidence that the first-stage search failed to retrieve. Measure candidate
@@ -195,6 +310,180 @@ or route the request for review, depending on the product. Do not turn a
 retrieval failure into an invitation for the model to guess. For streamed
 responses, treat partial text as provisional and validate the completed
 response before presenting any fields that require a complete result.
+
+Practical Implementation: Python with FAISS
+-------------------------------------------
+
+This practical walkthrough demonstrates a self-contained, production-grade RAG
+pipeline implemented with `Sentence Transformers <https://sbert.net>`_, `FAISS <https://github.com/facebookresearch/faiss>`_
+(Facebook AI Similarity Search), and Hugging Face text generation. It covers
+offline document chunking, L2-normalized vector indexing with ``IndexFlatIP``,
+runtime query retrieval, prompt augmentation, and grounded answer synthesis.
+
+Complete End-to-End Code
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+   # ==============================================================================
+   # 1. Ingestion: Load documents, chunk, embed, and build vector index
+   # ==============================================================================
+   import numpy as np
+   import faiss
+   from sentence_transformers import SentenceTransformer
+   from transformers import pipeline
+
+   # Sample corpus representing distinct knowledge passages
+   docs = [
+       "RAG combines retrieval and generation.",
+       "It retrieves relevant documents from a vector store.",
+       "The LLM uses the retrieved context to generate answers."
+   ]
+
+   # Initialize dense encoder (produces 384-dimensional continuous embeddings)
+   model = SentenceTransformer('all-MiniLM-L6-v2')
+
+   # Create embeddings for documents
+   doc_embeddings = model.encode(docs, convert_to_numpy=True)
+
+   # Convert to float32 (required by FAISS C++ kernels)
+   doc_embeddings = doc_embeddings.astype('float32')
+
+   # Normalize document embeddings for cosine similarity (required for IndexFlatIP)
+   # Normalizing vectors to unit length means: inner_product(u, v) == cosine_similarity(u, v)
+   faiss.normalize_L2(doc_embeddings)
+
+   # Build FAISS index (cosine similarity via inner product on normalized vectors)
+   dimension = doc_embeddings.shape[1]
+   index = faiss.IndexFlatIP(dimension)  # Use IndexFlatIP for exact cosine similarity
+   index.add(doc_embeddings)
+
+   # Optional local text-generation model pipeline
+   generator = pipeline(
+       "text2text-generation",
+       model="google/flan-t5-base",
+       max_new_tokens=200
+   )
+
+   # ==============================================================================
+   # 2. Define the RAG pipeline
+   # ==============================================================================
+   def rag_answer(query: str, top_k: int = 2) -> str:
+       # Embed and normalize the runtime user query
+       q_emb = model.encode([query], convert_to_numpy=True)
+       q_emb = q_emb.astype('float32')
+       faiss.normalize_L2(q_emb)
+
+       # Similarity search: retrieve top-k nearest neighbors
+       # D contains inner-product similarity scores; I contains document indices
+       D, I = index.search(q_emb, top_k)
+
+       # Optional confidence threshold: abstain if relevance is too low
+       if D[0][0] < 0.35:
+           return "I do not have sufficient trusted documentation to answer this question."
+
+       # Gather retrieved document chunks
+       retrieved_docs = [docs[i] for i in I[0]]
+       context = "\n\n".join(retrieved_docs)
+
+       # Build augmented prompt with strict grounding instructions
+       prompt = f"""Use the following context to answer the question.
+
+   Context:
+   {context}
+
+   Question: {query}
+   """
+
+       # Generate answer using language model
+       outputs = generator(prompt, max_new_tokens=200, do_sample=False)
+
+       # Robust extraction: handle both causal LM and seq2seq output formats
+       generated = outputs[0]['generated_text']
+       if generated.startswith(prompt):
+           answer = generated[len(prompt):].strip()
+       else:
+           answer = generated.strip()
+
+       return answer
+
+   # ==============================================================================
+   # 3. Example Execution
+   # ==============================================================================
+   if __name__ == "__main__":
+       query = "What is RAG?"
+       answer = rag_answer(query)
+       print(f"Question: {query}")
+       print(f"Answer:\n{answer}")
+
+Code Breakdown and Engineering Rationale
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+1. **FAISS Float32 and Memory Layout:**
+   FAISS algorithms are written in heavily optimized C++ and require data matrices
+   to be single-precision 32-bit floating-point arrays (``numpy.float32``) in
+   contiguous row-major layout (``C_CONTIGUOUS``). Calling ``doc_embeddings.astype('float32')``
+   prevents segmentation faults and type mismatches.
+2. **Inner Product for Cosine Similarity:**
+   Standard cosine distance requires calculating the Euclidean norm of both vectors on
+   every query comparison. By calling ``faiss.normalize_L2(doc_embeddings)`` once during
+   offline ingestion and ``faiss.normalize_L2(q_emb)`` once per query, every vector
+   has unit magnitude (:math:`\|\mathbf{v}\|_2 = 1.0`). Under unit norms:
+
+   .. math::
+
+      \text{Cosine}(\mathbf{q}, \mathbf{d}) = \frac{\mathbf{q} \cdot \mathbf{d}}{\|\mathbf{q}\|_2 \|\mathbf{d}\|_2} = \mathbf{q} \cdot \mathbf{d}
+
+   ``faiss.IndexFlatIP`` computes raw dot products using SIMD instructions, achieving
+   exact cosine similarity at the highest possible computation speed.
+3. **Retrieval Output Matrices:**
+   ``index.search(q_emb, top_k)`` returns two 2D numpy arrays:
+
+   * ``D`` of shape ``(1, top_k)``: Contains the inner-product similarity scores
+     (ranging from ``-1.0`` to ``1.0``).
+   * ``I`` of shape ``(1, top_k)``: Contains the integer indices corresponding to
+     the stored documents.
+4. **Prompt Delimiters and Grounding:**
+   The prompt separates background context from the user query using distinct
+   headers (``Context:\n...`` and ``Question:\n...``). This explicit compartmentalization
+   discourages prompt injection and clearly signals to the model where factual evidence
+   begins and ends.
+
+Advanced Production Extensions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+In enterprise production deployments, extend this baseline pipeline with
+two-stage re-ranking and metadata filtering:
+
+1. **Neural Re-Ranking with a Cross-Encoder:**
+   While the bi-encoder (``SentenceTransformer``) retrieves high-recall candidates
+   quickly, a cross-encoder scores mutual token interactions to remove subtle distractors:
+
+   .. code-block:: python
+
+      from sentence_transformers import CrossEncoder
+
+      reranker = CrossEncoder('cross-encoder/ms-marco-MiniLM-L-6-v2')
+
+      def rerank_candidates(query: str, candidate_docs: list[str], top_n: int = 2) -> list[str]:
+          pairs = [[query, doc] for doc in candidate_docs]
+          scores = reranker.predict(pairs)
+          # Sort candidate documents by descending cross-encoder score
+          ranked_indices = np.argsort(scores)[::-1][:top_n]
+          return [candidate_docs[i] for i in ranked_indices]
+
+2. **Metadata Pre-Filtering with FAISS ID Maps:**
+   To partition vectors by tenant or access role, wrap the FAISS index in an ``IndexIDMap2``
+   or store document metadata in an external relational database (e.g., PostgreSQL with
+   ``pgvector``):
+
+   .. code-block:: python
+
+      # Mapping vector IDs to integer document IDs
+      base_index = faiss.IndexFlatIP(dimension)
+      id_index = faiss.IndexIDMap2(base_index)
+      doc_ids = np.array([101, 102, 103], dtype=np.int64)
+      id_index.add_with_ids(doc_embeddings, doc_ids)
 
 Evaluation
 ----------
