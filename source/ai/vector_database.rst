@@ -67,6 +67,605 @@ The database handles storage, indexing, and retrieval. The application or an
 integrated model service handles tasks such as parsing, chunking, embedding,
 authorization, and using the retrieved content.
 
+.. _vector-pipeline-mechanics:
+
+Vector Database Pipeline Mechanics: Ingestion to Retrieval
+----------------------------------------------------------
+
+.. figure:: assets/vector-database-pipeline-architecture.svg
+   :alt: Vector database architecture showing offline ingestion through token embedding, neural encoding, mean pooling, and projection into vector storage alongside online query retrieval via symmetric encoding, metric scoring, and argmax top-k selection.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   The dual-track lifecycle of a vector database: offline index ingestion paired with online query similarity search.
+
+A vector database operates across two distinct operational tracks:
+
+1. **Offline Ingestion (Indexing):** Source documents or knowledge base articles
+   are chunked into passages, mapped into numerical token vectors, processed
+   through a neural encoder, aggregated into fixed-size representations,
+   projected into indexed vector space, and persisted in storage alongside
+   document IDs and metadata.
+2. **Online Retrieval (Search):** An incoming user query undergoes the exact
+   same tokenization, neural transformation, pooling, and projection steps.
+   The resulting query vector is compared against stored document vectors using
+   a distance or similarity metric (such as dot product or cosine similarity),
+   and an :math:`\arg\max` or Top-K selection extracts the closest semantic
+   matches.
+
+Understanding each mathematical stage in this pipeline reveals how raw text
+transforms into geometric coordinates that enable instant conceptual retrieval.
+
+.. _token-embeddings-and-neural-encoding:
+
+Token Embeddings and Neural Contextual Encoding
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. figure:: assets/vector-encoder-activation-mechanics.svg
+   :alt: Neural encoder architecture illustrating vocabulary lookup, linear weight transformation with bias augmentation, and ReLU non-linear activation producing sparse token embeddings.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Neural encoding mechanics: linear affine projection :math:`z = Wx + b` followed by ReLU thresholding :math:`\max(0, z)`.
+
+The pipeline begins by converting discrete text tokens into continuous
+vector representations:
+
+1. **Vocabulary Embedding Lookup:**
+   Every unique word or subword token in the model's vocabulary is mapped to a
+   dense vector in :math:`\mathbb{R}^d`. For a sequence of :math:`L` tokens,
+   retrieving their vectors yields a token embedding matrix
+   :math:`X = [x_1, x_2, \dots, x_L] \in \mathbb{R}^{d \times L}`.
+
+2. **Linear Affine Transformation:**
+   Each token vector :math:`x_i` passes through a linear layer parameterized
+   by weight matrix :math:`W \in \mathbb{R}^{d \times d}` and bias vector
+   :math:`b \in \mathbb{R}^d`:
+
+   .. math::
+
+      z_i = W x_i + b
+
+   In computational implementations, the bias is frequently integrated
+   directly into the weight matrix by augmenting the input vector with a
+   constant homogeneous coordinate :math:`1`:
+
+   .. math::
+
+      \tilde{x}_i = \begin{bmatrix} x_i \\ 1 \end{bmatrix}, \quad
+      \tilde{W} = \begin{bmatrix} W & b \end{bmatrix}, \quad
+      z_i = \tilde{W} \tilde{x}_i
+
+3. **Non-Linear ReLU Activation:**
+   The raw affine projection :math:`z_i` passes through an activation function,
+   commonly the Rectified Linear Unit (ReLU):
+
+   .. math::
+
+      h_i = \text{ReLU}(z_i) = \max(0, z_i)
+
+   Why non-linear activation is essential:
+
+   - **Prevents Layer Collapse:** Without non-linear activations, stacking
+     multiple linear transformations :math:`W_2(W_1 x + b_1) + b_2` collapses
+     into a single affine map :math:`W_{net} x + b_{net}`. Non-linearity enables
+     the neural network to model complex, non-linear semantic boundaries.
+   - **Feature Sparsity:** ReLU sets all negative values to zero. This zeroes out
+     irrelevant features, producing sparse representations where only activated
+     concepts contribute to downstream distance calculations.
+
+.. _sequence-pooling-and-projection:
+
+Sequence Pooling, Dimensionality Reduction, and Index Ingestion
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. figure:: assets/vector-pooling-and-projection.svg
+   :alt: Sequence aggregation diagram showing token vectors combined through mean pooling, projected down to storage coordinates via a projection matrix, and persisted as an index record with payload metadata.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Aggregating variable-length token embeddings via mean pooling and projecting to compressed storage dimensions.
+
+Because documents vary in length, an embedding pipeline must collapse a
+variable-length sequence of :math:`L` token vectors into a single fixed-size
+document vector :math:`\bar{v}`:
+
+1. **Sequence Pooling Strategies:**
+
+   - **Mean Pooling:** Computes the element-wise average across all token
+     representations in the sequence:
+
+     .. math::
+
+        \bar{v} = \frac{1}{L} \sum_{i=1}^L h_i
+
+     Mean pooling evenly distributes semantic attention across the entire
+     passage, making it the standard aggregation method for sentence transformers
+     and dense retrieval models.
+   - **Max Pooling:** Takes the maximum value across each dimension:
+     :math:`\bar{v}_j = \max_{i=1 \dots L} (h_{i,j})`. This captures the most
+     salient features but disregards frequency and context balance.
+   - **[CLS] Token Pooling:** Uses the representation of a special classification
+     token placed at the beginning of the sequence. Popularized by original BERT
+     models, it relies on cross-attention layers to encode passage-level summary
+     information into the first position.
+
+2. **Dimensionality Reduction & Projection:**
+   High-dimensional representations (such as 768 or 1536 floats) require
+   substantial RAM, cache bandwidth, and compute per query. A linear projection
+   matrix :math:`P \in \mathbb{R}^{k \times d}` (where :math:`k < d`) projects
+   the pooled vector into a compact storage vector :math:`s`:
+
+   .. math::
+
+      s = P \bar{v}
+
+   Benefits of dimensionality reduction in vector databases:
+
+   - **Memory Efficiency:** Compressing vectors from 1536 to 384 dimensions
+     reduces index memory requirements by 75%, allowing millions of vectors to
+     reside entirely in fast RAM.
+   - **Lower Query Latency:** Pairwise distance operations scale as
+     :math:`O(k)`. Fewer dimensions translate directly into faster inner product
+     computations and quicker HNSW graph traversals.
+   - **Matryoshka Representation Learning (MRL):** Modern embedding models
+     (such as `text-embedding-3` or `nomic-embed-text`) are trained so that
+     earlier dimensions carry the majority of semantic variance. Users can
+     truncate vectors to 256 or 512 dimensions with minimal degradation in
+     retrieval recall.
+
+3. **Vector Index Ingestion:**
+   The projected vector :math:`s` is stored in the vector database index
+   alongside a record containing:
+
+   - **Vector ID:** Unique stable primary key (e.g. ``doc_001``).
+   - **Coordinate Array:** Dense floating-point array (e.g. ``[1.67, 0.67]``).
+   - **Payload Content:** Original passage text (or a pointer/URI).
+   - **Metadata Index:** Structured fields (tenant ID, category, timestamps)
+     used for pre-filtering or post-filtering during search.
+
+.. _vector-similarity-and-retrieval:
+
+Similarity Metrics, Geometric Dot Products, and Argmax Selection
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. figure:: assets/vector-similarity-retrieval.svg
+   :alt: 2D vector space geometry showing stored document vectors d1, d2, d3 and query vector q, dot product calculations, and argmax top-1 winner selection returning Document 3.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Geometric vector retrieval: calculating dot products in continuous vector space and selecting the nearest neighbor via argmax.
+
+When a user submits a search query:
+
+1. **Symmetric Query Encoding:**
+   The query string passes through the identical tokenizer, vocabulary lookup,
+   affine weights :math:`W`, bias :math:`b`, ReLU activation, mean pooling,
+   and projection matrix :math:`P`. This guarantees that the resulting query
+   vector :math:`q \in \mathbb{R}^k` resides in the exact same geometric vector
+   space as the stored document vectors.
+
+2. **Inner Product (Dot Product) Similarity:**
+   For a query vector :math:`q` and a stored document vector :math:`d_i`, the
+   dot product measures both directional alignment and coordinate magnitude:
+
+   .. math::
+
+      S(q, d_i) = q \cdot d_i = \sum_{j=1}^k q_j d_{i,j} = \|q\| \|d_i\| \cos(\theta)
+
+   When vectors are unit-normalized (:math:`\|q\| = \|d_i\| = 1`), the dot
+   product simplifies to pure cosine similarity:
+
+   .. math::
+
+      \text{CosineSimilarity}(q, d_i) = \cos(\theta) = \frac{q \cdot d_i}{\|q\| \|d_i\|}
+
+3. **Nearest Neighbor Candidate Selection (Argmax):**
+   The vector database evaluates the similarity score across stored candidate
+   vectors and identifies the highest-scoring match via the :math:`\arg\max`
+   operator:
+
+   .. math::
+
+      \text{Winner} = \arg\max_{i \in \{1, \dots, M\}} S(q, d_i)
+
+   For multi-result searches, the top :math:`K` candidates are sorted in
+   descending score order and returned to the application.
+
+.. _hand-calculated-vector-walkthrough:
+
+Hand-Calculated Step-by-Step Derivation
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+To trace the complete linear algebra from raw text to database retrieval,
+consider the following concrete numerical scenario:
+
+- **Database Corpus (3 Documents):**
+
+  - Document 1: ``"how are you"``
+  - Document 2: ``"who are you"``
+  - Document 3: ``"who am I"``
+
+- **Incoming User Query:**
+
+  - Query: ``"am I you"``
+
+Vocabulary Embedding Table
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Each word is mapped to a 4-dimensional vector :math:`x \in \mathbb{R}^4` from
+the vocabulary matrix:
+
+.. list-table:: 4D Word Vectors for Vocabulary Tokens
+   :header-rows: 1
+   :widths: 20 16 16 16 16 16
+
+   * - Word
+     - :math:`x_1`
+     - :math:`x_2`
+     - :math:`x_3`
+     - :math:`x_4`
+     - Homogeneous :math:`x_5`
+   * - ``"how"``
+     - ``1``
+     - ``0``
+     - ``1``
+     - ``0``
+     - ``1``
+   * - ``"who"``
+     - ``1``
+     - ``0``
+     - ``0``
+     - ``0``
+     - ``1``
+   * - ``"are"``
+     - ``0``
+     - ``1``
+     - ``1``
+     - ``0``
+     - ``1``
+   * - ``"you"``
+     - ``0``
+     - ``1``
+     - ``0``
+     - ``0``
+     - ``1``
+   * - ``"am"``
+     - ``1``
+     - ``0``
+     - ``1``
+     - ``0``
+     - ``1``
+   * - ``"I"``
+     - ``1``
+     - ``2``
+     - ``0``
+     - ``0``
+     - ``1``
+
+Encoder Weight Matrix and Bias
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The encoder applies an affine layer with weight matrix :math:`W` and bias
+:math:`b` expressed in augmented form :math:`\tilde{W} = \begin{bmatrix} W & b \end{bmatrix}`:
+
+.. math::
+
+   \tilde{W} = \begin{bmatrix}
+   1 & 1 & 0 & 0 & 0 \\
+   0 & 1 & 0 & 1 & 0 \\
+   1 & 0 & 1 & 0 & -1 \\
+   1 & -1 & 0 & 0 & 0
+   \end{bmatrix}
+
+Followed by the ReLU activation function: :math:`h = \max(0, \tilde{W} \tilde{x})`.
+
+Document 1 Ingestion: "how are you"
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+1. **Word Vector Inputs:**
+
+   .. math::
+
+      x_{\text{how}} = \begin{bmatrix} 1 \\ 0 \\ 1 \\ 0 \\ 1 \end{bmatrix}, \quad
+      x_{\text{are}} = \begin{bmatrix} 0 \\ 1 \\ 1 \\ 0 \\ 1 \end{bmatrix}, \quad
+      x_{\text{you}} = \begin{bmatrix} 0 \\ 1 \\ 0 \\ 0 \\ 1 \end{bmatrix}
+
+2. **Affine Transformation & ReLU:**
+
+   - For ``"how"``: :math:`z = [1(1)+1(0), 0+1(0), 1(1)+1(1)-1, 1(1)-1(0)]^T = [1, 0, 1, 1]^T \rightarrow \text{ReLU} = [1, 0, 1, 1]^T`.
+   - For ``"are"``: :math:`z = [1(0)+1(1), 1(1)+1(0), 1(0)+1(1)-1, 1(0)-1(1)]^T = [1, 1, 0, -1]^T \rightarrow \text{ReLU} = [1, 1, 0, 0]^T` (row 4 clamped to 0).
+   - For ``"you"``: :math:`z = [1(0)+1(1), 1(1)+1(0), 1(0)+1(0)-1, 1(0)-1(1)]^T = [1, 1, -1, -1]^T \rightarrow \text{ReLU} = [1, 1, 0, 0]^T` (rows 3 and 4 clamped to 0).
+
+3. **Mean Pooling Across 3 Tokens:**
+
+   .. math::
+
+      \bar{v}_1 = \frac{1}{3} \left( \begin{bmatrix} 1 \\ 0 \\ 1 \\ 1 \end{bmatrix} + \begin{bmatrix} 1 \\ 1 \\ 0 \\ 0 \end{bmatrix} + \begin{bmatrix} 1 \\ 1 \\ 0 \\ 0 \end{bmatrix} \right) = \begin{bmatrix} 3/3 \\ 2/3 \\ 1/3 \\ 1/3 \end{bmatrix} = \begin{bmatrix} 1.000 \\ 0.667 \\ 0.333 \\ 0.333 \end{bmatrix}
+
+4. **2D Projection into Vector Storage:**
+   Using projection matrix :math:`P = \begin{bmatrix} 1 & 1 & 0 & 0 \\ 0 & 0 & 1 & 1 \end{bmatrix}`:
+
+   .. math::
+
+      s_1 = P \bar{v}_1 = \begin{bmatrix} 3/3 + 2/3 \\ 1/3 + 1/3 \end{bmatrix} = \begin{bmatrix} 5/3 \\ 2/3 \end{bmatrix} \approx \begin{bmatrix} 1.667 \\ 0.667 \end{bmatrix}
+
+Document 2 Ingestion: "who are you"
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+1. **Word Vector Inputs:**
+   Tokens are ``"who"`` (:math:`[1, 0, 0, 0, 1]^T`), ``"are"``, and ``"you"``.
+2. **Affine & ReLU:**
+   - ``"who"``: :math:`z = [1, 0, 0, 1]^T \rightarrow \text{ReLU} = [1, 0, 0, 1]^T`.
+   - ``"are"``: :math:`\text{ReLU} = [1, 1, 0, 0]^T`.
+   - ``"you"``: :math:`\text{ReLU} = [1, 1, 0, 0]^T`.
+3. **Mean Pooling:**
+
+   .. math::
+
+      \bar{v}_2 = \frac{1}{3} \begin{bmatrix} 1+1+1 \\ 0+1+1 \\ 0+0+0 \\ 1+0+0 \end{bmatrix} = \begin{bmatrix} 3/3 \\ 2/3 \\ 0/3 \\ 1/3 \end{bmatrix} = \begin{bmatrix} 1.000 \\ 0.667 \\ 0.000 \\ 0.333 \end{bmatrix}
+
+4. **2D Projection into Vector Storage:**
+
+   .. math::
+
+      s_2 = P \bar{v}_2 = \begin{bmatrix} 3/3 + 2/3 \\ 0/3 + 1/3 \end{bmatrix} = \begin{bmatrix} 5/3 \\ 1/3 \end{bmatrix} \approx \begin{bmatrix} 1.667 \\ 0.333 \end{bmatrix}
+
+Document 3 Ingestion: "who am I"
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+1. **Word Vector Inputs:**
+   Tokens are ``"who"`` (:math:`[1, 0, 0, 0, 1]^T`), ``"am"`` (:math:`[1, 0, 1, 0, 1]^T`), and ``"I"`` (:math:`[1, 2, 0, 0, 1]^T`).
+2. **Affine & ReLU:**
+   - ``"who"``: :math:`\text{ReLU} = [1, 0, 0, 1]^T`.
+   - ``"am"``: :math:`z = [1, 0, 1, 1]^T \rightarrow \text{ReLU} = [1, 0, 1, 1]^T`.
+   - ``"I"``: :math:`z = [1(1)+1(2), 1(2)+1(0), 1(1)+1(0)-1, 1(1)-1(2)]^T = [3, 2, 0, -1]^T \rightarrow \text{ReLU} = [3, 2, 0, 0]^T`.
+3. **Mean Pooling:**
+
+   .. math::
+
+      \bar{v}_3 = \frac{1}{3} \begin{bmatrix} 1+1+3 \\ 0+0+2 \\ 0+1+0 \\ 1+1+0 \end{bmatrix} = \begin{bmatrix} 5/3 \\ 2/3 \\ 1/3 \\ 2/3 \end{bmatrix} \approx \begin{bmatrix} 1.667 \\ 0.667 \\ 0.333 \\ 0.667 \end{bmatrix}
+
+4. **2D Projection into Vector Storage:**
+
+   .. math::
+
+      s_3 = P \bar{v}_3 = \begin{bmatrix} 5/3 + 2/3 \\ 1/3 + 2/3 \end{bmatrix} = \begin{bmatrix} 7/3 \\ 3/3 \end{bmatrix} = \begin{bmatrix} 7/3 \\ 1 \end{bmatrix} \approx \begin{bmatrix} 2.333 \\ 1.000 \end{bmatrix}
+
+Query Encoding: "am I you"
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+1. **Word Vector Inputs:**
+   Tokens are ``"am"``, ``"I"``, and ``"you"``.
+2. **Affine & ReLU:**
+   - ``"am"``: :math:`\text{ReLU} = [1, 0, 1, 1]^T`.
+   - ``"I"``: :math:`\text{ReLU} = [3, 2, 0, 0]^T`.
+   - ``"you"``: :math:`\text{ReLU} = [1, 1, 0, 0]^T`.
+3. **Mean Pooling:**
+
+   .. math::
+
+      \bar{v}_q = \frac{1}{3} \begin{bmatrix} 1+3+1 \\ 0+2+1 \\ 1+0+0 \\ 1+0+0 \end{bmatrix} = \begin{bmatrix} 5/3 \\ 3/3 \\ 1/3 \\ 1/3 \end{bmatrix} = \begin{bmatrix} 1.667 \\ 1.000 \\ 0.333 \\ 0.333 \end{bmatrix}
+
+4. **2D Projection (Query Vector :math:`q`):**
+
+   .. math::
+
+      q = P \bar{v}_q = \begin{bmatrix} 5/3 + 3/3 \\ 1/3 + 1/3 \end{bmatrix} = \begin{bmatrix} 8/3 \\ 2/3 \end{bmatrix} \approx \begin{bmatrix} 2.667 \\ 0.667 \end{bmatrix}
+
+Similarity Computation and Argmax Winner
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The query vector :math:`q = [8/3, 2/3]^T` is compared with each stored vector
+via dot product:
+
+1. **Query vs. Document 1 ("how are you"):**
+
+   .. math::
+
+      S(q, s_1) = \left(\frac{8}{3}\right)\left(\frac{5}{3}\right) + \left(\frac{2}{3}\right)\left(\frac{2}{3}\right) = \frac{40 + 4}{9} = \frac{44}{9} \approx 4.889
+
+2. **Query vs. Document 2 ("who are you"):**
+
+   .. math::
+
+      S(q, s_2) = \left(\frac{8}{3}\right)\left(\frac{5}{3}\right) + \left(\frac{2}{3}\right)\left(\frac{1}{3}\right) = \frac{40 + 2}{9} = \frac{42}{9} \approx 4.667
+
+3. **Query vs. Document 3 ("who am I"):**
+
+   .. math::
+
+      S(q, s_3) = \left(\frac{8}{3}\right)\left(\frac{7}{3}\right) + \left(\frac{2}{3}\right)\left(\frac{3}{3}\right) = \frac{56 + 6}{9} = \frac{62}{9} \approx 6.889
+
+.. list-table:: Final Similarity Ranking and Selection
+   :header-rows: 1
+   :widths: 14 30 26 15 15
+
+   * - Rank
+     - Document Passage
+     - Stored Vector :math:`s`
+     - Exact Score
+     - Decimal Score
+   * - **1 (Winner)**
+     - ``"who am I"``
+     - :math:`[7/3, 1]^T`
+     - :math:`62/9`
+     - **6.889**
+   * - 2
+     - ``"how are you"``
+     - :math:`[5/3, 2/3]^T`
+     - :math:`44/9`
+     - 4.889
+   * - 3
+     - ``"who are you"``
+     - :math:`[5/3, 1/3]^T`
+     - :math:`42/9`
+     - 4.667
+
+.. math::
+
+   \text{Winner} = \arg\max \left(\left[\frac{44}{9}, \frac{42}{9}, \frac{62}{9}\right]\right) = \text{Index 3} \; (\text{"who am I"})
+
+**Semantic Intuition:**
+Why did Document 3 (``"who am I"``) win against the query ``"am I you"``?
+Both the query and Document 3 share two high-weight semantic tokens: the copula
+verb ``"am"`` and the first-person singular pronoun ``"I"``. Document 1 and
+Document 2 only share the token ``"you"``. The neural encoder and mean-pooling
+pipeline concentrated semantic identity coordinates along the primary axis,
+resulting in Document 3 achieving the highest inner product and winning Top-1
+retrieval.
+
+.. _practical-vector-pipeline-code:
+
+Practical Implementation Examples
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Example 1: Pure NumPy Implementation of the Linear Algebra Pipeline
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This standalone script executes the exact matrix operations derived above,
+verifying each step from vocabulary lookup to :math:`\arg\max` retrieval:
+
+.. code-block:: python
+
+   import numpy as np
+
+   # 1. Define Vocabulary Embeddings (4D vectors)
+   vocab = {
+       "how": np.array([1, 0, 1, 0]),
+       "who": np.array([1, 0, 0, 0]),
+       "are": np.array([0, 1, 1, 0]),
+       "you": np.array([0, 1, 0, 0]),
+       "am":  np.array([1, 0, 1, 0]),
+       "I":   np.array([1, 2, 0, 0]),
+   }
+
+   # 2. Encoder: 4x4 Weights W and 4x1 Bias b
+   W = np.array([
+       [1,  1, 0, 0],
+       [0,  1, 0, 1],
+       [1,  0, 1, 0],
+       [1, -1, 0, 0]
+   ])
+   b = np.array([0, 0, -1, 0])
+
+   def encode_tokens(tokens: list[str]) -> np.ndarray:
+       """Transform tokens through affine layer and ReLU activation."""
+       token_vectors = [vocab[t] for t in tokens]
+       # Column stack to matrix of shape (4, L)
+       X = np.column_stack(token_vectors)
+       # Affine transformation z = Wx + b
+       Z = W @ X + b[:, np.newaxis]
+       # Non-linear ReLU activation
+       H = np.maximum(0, Z)
+       return H
+
+   # 3. 2x4 Projection Matrix
+   P = np.array([
+       [1, 1, 0, 0],
+       [0, 0, 1, 1]
+   ])
+
+   def embed_passage(tokens: list[str]) -> np.ndarray:
+       """Full embedding pipeline: Encode -> Mean Pool -> Linear Project."""
+       H = encode_tokens(tokens)
+       # Mean pooling across tokens (axis=1)
+       v_bar = np.mean(H, axis=1)
+       # Dimensionality projection
+       s = P @ v_bar
+       return s
+
+   # 4. Ingest Corpus into Vector Store
+   corpus = [
+       ("doc_1", ["how", "are", "you"], "how are you"),
+       ("doc_2", ["who", "are", "you"], "who are you"),
+       ("doc_3", ["who", "am", "I"],    "who am I"),
+   ]
+
+   vector_database = []
+   for doc_id, tokens, text in corpus:
+       vec = embed_passage(tokens)
+       vector_database.append({"id": doc_id, "text": text, "vector": vec})
+       print(f"Stored {doc_id} ('{text}'): vector = {np.round(vec, 4)}")
+
+   # 5. Query Processing & Nearest Neighbor Search
+   query_tokens = ["am", "I", "you"]
+   query_vec = embed_passage(query_tokens)
+   print(f"\nQuery vector ('{' '.join(query_tokens)}'): {np.round(query_vec, 4)}")
+
+   # Calculate dot products
+   scores = []
+   for item in vector_database:
+       score = np.dot(query_vec, item["vector"])
+       scores.append(score)
+       print(f"Dot product with {item['id']} ('{item['text']}'): {score:.4f}")
+
+   # 6. Argmax Selection
+   winner_idx = int(np.argmax(scores))
+   winner = vector_database[winner_idx]
+   print(f"\n[WINNER] Top-1 Nearest Neighbor: {winner['id']} -> '{winner['text']}' (Score: {scores[winner_idx]:.4f})")
+
+Example 2: Production Document Ingestion and Vector Search
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+In real-world applications, neural transformers (e.g. `BGE`, `MiniLM`, or
+`Nomic`) generate dense embeddings, which are stored and queried using a vector
+database (such as Qdrant, Chroma, or PostgreSQL with pgvector):
+
+.. code-block:: python
+
+   import numpy as np
+   from sentence_transformers import SentenceTransformer
+
+   # 1. Load an embedding model (e.g. all-MiniLM-L6-v2, 384 dimensions)
+   model = SentenceTransformer("all-MiniLM-L6-v2")
+
+   # 2. Knowledge base passages
+   documents = [
+       {
+           "id": "doc_1",
+           "text": "Antigravity agents use the Model Context Protocol to communicate with external tools.",
+           "category": "architecture",
+       },
+       {
+           "id": "doc_2",
+           "text": "PostgreSQL with pgvector provides HNSW indexes for high-throughput similarity search.",
+           "category": "database",
+       },
+       {
+           "id": "doc_3",
+           "text": "Mean pooling collapses variable token sequences into a single dense embedding vector.",
+           "category": "machine_learning",
+       },
+   ]
+
+   # 3. Generate embeddings (Offline Ingestion)
+   texts = [doc["text"] for doc in documents]
+   doc_embeddings = model.encode(texts, normalize_embeddings=True)  # Unit-norm for cosine similarity
+
+   # Attach vectors to storage records
+   for doc, emb in zip(documents, doc_embeddings):
+       doc["vector"] = emb
+
+   # 4. User Query (Online Retrieval)
+   query = "How does vector pooling turn tokens into an embedding?"
+   query_embedding = model.encode(query, normalize_embeddings=True)
+
+   # 5. Compute Cosine Similarity (Dot product on normalized vectors)
+   scores = [np.dot(query_embedding, doc["vector"]) for doc in documents]
+
+   # 6. Top-K Candidate Extraction
+   top_k_indices = np.argsort(scores)[::-1][:2]
+
+   print(f"Query: '{query}'\n")
+   for rank, idx in enumerate(top_k_indices, start=1):
+       print(f"Rank {rank}: Score {scores[idx]:.4f} | ID: {documents[idx]['id']}")
+       print(f"  Content: {documents[idx]['text']}\n")
+
 .. _traditional-vs-vector-databases:
 
 Traditional vs. Vector Databases
