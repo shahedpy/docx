@@ -527,7 +527,7 @@ Comparison with Other CPU Schedulers
      - :math:`O(\log n)` heap
      - Yes (long jobs)
      - Minimizing theoretical average waiting time in batch systems.
-   * - **Shortest Remaining Time First (SRTF)**
+   * - :doc:`Shortest Remaining Time First (SRTF) <srtf_scheduling>`
      - Preemptive
      - :math:`O(\log n)` heap
      - Yes (long jobs)
@@ -561,6 +561,7 @@ Summary
 Related Topics
 --------------
 
+- :doc:`srtf_scheduling`: Preemptive Shortest Remaining Time First mechanics, starvation mitigation via aging, and optimal latency calculations.
 - :doc:`index`: Operating system abstractions, process lifecycles, memory layout, and scheduler hierarchies.
 - :doc:`deadlock`: Mutual exclusion, resource-allocation graphs, Coffman conditions, and deadlock avoidance.
 - :doc:`../computer_architecture`: Central processing unit cores, execution registers, and system buses.

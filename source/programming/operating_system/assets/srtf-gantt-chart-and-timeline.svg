@@ -1,0 +1,369 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" width="100%" height="100%" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">SRTF Chronological Gantt Chart and Performance Matrix</title>
+  <desc id="desc">Gantt chart timeline and comprehensive performance metric matrix for four processes scheduled under Shortest Remaining Time First (SRTF), illustrating preemption at t=1, completion times, turnaround times, and waiting times.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --shadow-color: rgba(15, 23, 42, 0.08);
+
+        --p1-bg: #EFF6FF;
+        --p1-border: #3B82F6;
+        --p1-text: #1D4ED8;
+        --p2-bg: #ECFDF5;
+        --p2-border: #10B981;
+        --p2-text: #047857;
+        --p3-bg: #FEF3C7;
+        --p3-border: #F59E0B;
+        --p3-text: #B45309;
+        --p4-bg: #F3E8FF;
+        --p4-border: #A855F7;
+        --p4-text: #7E22CE;
+
+        --metric-avg-bg: #EFF6FF;
+        --metric-avg-border: #3B82F6;
+        --metric-avg-text: #1D4ED8;
+        --metric-tat-val: #047857;
+        --metric-wt-val: #B45309;
+        --preempt-pin: #E11D48;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --shadow-color: rgba(0, 0, 0, 0.35);
+
+          --p1-bg: #172554;
+          --p1-border: #60A5FA;
+          --p1-text: #BFDBFE;
+          --p2-bg: #064E3B;
+          --p2-border: #34D399;
+          --p2-text: #A7F3D0;
+          --p3-bg: #451A03;
+          --p3-border: #FBBF24;
+          --p3-text: #FDE68A;
+          --p4-bg: #3B0764;
+          --p4-border: #C084FC;
+          --p4-text: #E9D5FF;
+
+          --metric-avg-bg: #172554;
+          --metric-avg-border: #60A5FA;
+          --metric-avg-text: #BFDBFE;
+          --metric-tat-val: #34D399;
+          --metric-wt-val: #FBBF24;
+          --preempt-pin: #FB7185;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --shadow-color: rgba(0, 0, 0, 0.35);
+
+        --p1-bg: #172554;
+        --p1-border: #60A5FA;
+        --p1-text: #BFDBFE;
+        --p2-bg: #064E3B;
+        --p2-border: #34D399;
+        --p2-text: #A7F3D0;
+        --p3-bg: #451A03;
+        --p3-border: #FBBF24;
+        --p3-text: #FDE68A;
+        --p4-bg: #3B0764;
+        --p4-border: #C084FC;
+        --p4-text: #E9D5FF;
+
+        --metric-avg-bg: #172554;
+        --metric-avg-border: #60A5FA;
+        --metric-avg-text: #BFDBFE;
+        --metric-tat-val: #34D399;
+        --metric-wt-val: #FBBF24;
+        --preempt-pin: #FB7185;
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --shadow-color: rgba(15, 23, 42, 0.08);
+
+        --p1-bg: #EFF6FF;
+        --p1-border: #3B82F6;
+        --p1-text: #1D4ED8;
+        --p2-bg: #ECFDF5;
+        --p2-border: #10B981;
+        --p2-text: #047857;
+        --p3-bg: #FEF3C7;
+        --p3-border: #F59E0B;
+        --p3-text: #B45309;
+        --p4-bg: #F3E8FF;
+        --p4-border: #A855F7;
+        --p4-text: #7E22CE;
+
+        --metric-avg-bg: #EFF6FF;
+        --metric-avg-border: #3B82F6;
+        --metric-avg-text: #1D4ED8;
+        --metric-tat-val: #047857;
+        --metric-wt-val: #B45309;
+        --preempt-pin: #E11D48;
+      }
+
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      }
+
+      .mono {
+        font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .scanner-line {
+          display: none;
+        }
+      }
+    </style>
+
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--shadow-color)"/>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="960" height="450" fill="var(--diagram-bg)" rx="12"/>
+  <rect width="960" height="450" fill="none" stroke="var(--diagram-border)" stroke-width="1" rx="12"/>
+
+  <!-- ================= HEADER REGION ================= -->
+  <g transform="translate(30, 20)">
+    <text x="0" y="16" font-size="17" font-weight="700" fill="var(--diagram-title)">SRTF Chronological Gantt Chart &amp; Performance Matrix</text>
+    <text x="0" y="34" font-size="12" fill="var(--diagram-text-muted)">Workload trace: P₁ (0, 8), P₂ (1, 4), P₃ (2, 9), P₄ (3, 5) — Preemption at t = 1 ms</text>
+
+    <!-- Top-Right Badge: width=220, terminates at X=900 (canvas X=930) -->
+    <g transform="translate(680, 0)">
+      <rect width="220" height="26" rx="13" fill="var(--metric-avg-bg)" stroke="var(--metric-avg-border)" stroke-width="1"/>
+      <text x="110" y="17" font-size="11" font-weight="700" fill="var(--metric-avg-text)" text-anchor="middle" letter-spacing="0.5">THEORETICALLY OPTIMAL WT</text>
+    </g>
+  </g>
+
+  <!-- ================= GANTT CHART CARD ================= -->
+  <g transform="translate(30, 68)">
+    <rect width="900" height="136" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 890 0 Q 900 0 900 10 L 900 32 L 0 32 Z" fill="var(--diagram-surface-subtle)"/>
+    <line x1="0" y1="32" x2="900" y2="32" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    
+    <!-- Left Title (Ends at x=280) -->
+    <text x="14" y="21" font-size="11.5" font-weight="700" fill="var(--diagram-title)">CPU Execution Timeline (Gantt Chart)</text>
+
+    <!-- Preemption Callout Badge moved to Right Side of Header Band (x=600 to 885, NO OVERLAP) -->
+    <g transform="translate(605, 6)">
+      <rect width="280" height="20" rx="10" fill="var(--preempt-pin)"/>
+      <text x="140" y="14" font-size="9.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">⚡ t = 1 ms: P₂ (BT:4) preempts P₁ (Rem:7)</text>
+    </g>
+
+    <!-- Gantt Chart Blocks: Total width 840px (from x=30 to x=870). Total time = 26 -->
+    <g transform="translate(0, 46)">
+      <!-- Preemption indicator pointer triangle above t=1 -->
+      <polygon points="62.3, -2 58.3, -8 66.3, -8" fill="var(--preempt-pin)"/>
+
+      <!-- Segment 1: P1 [0 to 1], width = 32.3 -->
+      <g transform="translate(30, 0)">
+        <rect width="32.3" height="46" fill="var(--p1-bg)" stroke="var(--p1-border)" stroke-width="1.5" stroke-dasharray="3,2"/>
+        <text x="16.1" y="28" font-size="11" font-weight="700" fill="var(--p1-text)" text-anchor="middle">P₁</text>
+      </g>
+
+      <!-- Segment 2: P2 [1 to 5], width = 129.2 -->
+      <g transform="translate(62.3, 0)">
+        <rect width="129.2" height="46" fill="var(--p2-bg)" stroke="var(--p2-border)" stroke-width="1.5"/>
+        <text x="64.6" y="24" font-size="12" font-weight="700" fill="var(--p2-text)" text-anchor="middle">P₂ (Runs to Finish)</text>
+        <text x="64.6" y="38" font-size="9.5" fill="var(--diagram-text-muted)" text-anchor="middle">Burst: 4 ms</text>
+      </g>
+
+      <!-- Segment 3: P4 [5 to 10], width = 161.6 -->
+      <g transform="translate(191.5, 0)">
+        <rect width="161.6" height="46" fill="var(--p4-bg)" stroke="var(--p4-border)" stroke-width="1.5"/>
+        <text x="80.8" y="24" font-size="12" font-weight="700" fill="var(--p4-text)" text-anchor="middle">P₄ (Shortest in Queue)</text>
+        <text x="80.8" y="38" font-size="9.5" fill="var(--diagram-text-muted)" text-anchor="middle">Burst: 5 ms</text>
+      </g>
+
+      <!-- Segment 4: P1 [10 to 17], width = 226.1 -->
+      <g transform="translate(353.1, 0)">
+        <rect width="226.1" height="46" fill="var(--p1-bg)" stroke="var(--p1-border)" stroke-width="1.5"/>
+        <text x="113" y="24" font-size="12" font-weight="700" fill="var(--p1-text)" text-anchor="middle">P₁ (Resumed Execution)</text>
+        <text x="113" y="38" font-size="9.5" fill="var(--diagram-text-muted)" text-anchor="middle">Remaining: 7 ms</text>
+      </g>
+
+      <!-- Segment 5: P3 [17 to 26], width = 290.8 -->
+      <g transform="translate(579.2, 0)">
+        <rect width="290.8" height="46" fill="var(--p3-bg)" stroke="var(--p3-border)" stroke-width="1.5"/>
+        <text x="145.4" y="24" font-size="12" font-weight="700" fill="var(--p3-text)" text-anchor="middle">P₃ (Longest Job Serviced Last)</text>
+        <text x="145.4" y="38" font-size="9.5" fill="var(--diagram-text-muted)" text-anchor="middle">Burst: 9 ms</text>
+      </g>
+
+      <!-- Scanning scrubber line -->
+      <line x1="30" y1="0" x2="30" y2="46" stroke="var(--preempt-pin)" stroke-width="2.5" class="scanner-line">
+        <animate attributeName="x1" from="30" to="870" dur="8s" repeatCount="indefinite"/>
+        <animate attributeName="x2" from="30" to="870" dur="8s" repeatCount="indefinite"/>
+      </line>
+
+      <!-- Timeline Axis & Ticks -->
+      <line x1="30" y1="50" x2="870" y2="50" stroke="var(--diagram-border)" stroke-width="1.5"/>
+
+      <!-- Tick Marks -->
+      <line x1="30" y1="46" x2="30" y2="56" stroke="var(--diagram-text)" stroke-width="1.5"/>
+      <text x="30" y="69" font-size="11" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">0</text>
+
+      <line x1="62.3" y1="46" x2="62.3" y2="56" stroke="var(--preempt-pin)" stroke-width="2"/>
+      <text x="62.3" y="69" font-size="11" font-weight="700" fill="var(--preempt-pin)" text-anchor="middle">1</text>
+
+      <line x1="191.5" y1="46" x2="191.5" y2="56" stroke="var(--p2-border)" stroke-width="1.5"/>
+      <text x="191.5" y="69" font-size="11" font-weight="700" fill="var(--p2-text)" text-anchor="middle">5</text>
+
+      <line x1="353.1" y1="46" x2="353.1" y2="56" stroke="var(--p4-border)" stroke-width="1.5"/>
+      <text x="353.1" y="69" font-size="11" font-weight="700" fill="var(--p4-text)" text-anchor="middle">10</text>
+
+      <line x1="579.2" y1="46" x2="579.2" y2="56" stroke="var(--p1-border)" stroke-width="1.5"/>
+      <text x="579.2" y="69" font-size="11" font-weight="700" fill="var(--p1-text)" text-anchor="middle">17</text>
+
+      <line x1="870" y1="46" x2="870" y2="56" stroke="var(--p3-border)" stroke-width="1.5"/>
+      <text x="870" y="69" font-size="11" font-weight="700" fill="var(--p3-text)" text-anchor="middle">26</text>
+    </g>
+
+    <rect width="900" height="136" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- ================= BOTTOM REGION: METRICS TABLE (LEFT) & SUMMARY CARDS (RIGHT) ================= -->
+  <g transform="translate(30, 218)">
+    <rect width="580" height="216" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 570 0 Q 580 0 580 10 L 580 32 L 0 32 Z" fill="var(--diagram-surface-subtle)"/>
+    <line x1="0" y1="32" x2="580" y2="32" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="14" y="21" font-size="11.5" font-weight="700" fill="var(--diagram-title)">SRTF Execution &amp; Latency Calculation Table</text>
+
+    <!-- Table Grid -->
+    <g transform="translate(14, 40)">
+      <rect width="552" height="26" rx="4" fill="var(--diagram-surface-subtle)"/>
+      <text x="32" y="17" font-size="10.5" font-weight="700" fill="var(--diagram-title)">Process</text>
+      <text x="100" y="17" font-size="10.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">AT</text>
+      <text x="160" y="17" font-size="10.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">BT</text>
+      <text x="230" y="17" font-size="10.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">CT</text>
+      <text x="330" y="17" font-size="10.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">TAT (CT - AT)</text>
+      <text x="440" y="17" font-size="10.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">WT (TAT - BT)</text>
+      <text x="520" y="17" font-size="10.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">RT</text>
+
+      <!-- Row 1: P1 -->
+      <g transform="translate(0, 30)">
+        <rect width="552" height="24" rx="3" fill="var(--p1-bg)"/>
+        <text x="32" y="16" font-size="11" font-weight="700" fill="var(--p1-text)">P₁</text>
+        <text x="100" y="16" font-size="11" fill="var(--diagram-text)" text-anchor="middle">0</text>
+        <text x="160" y="16" font-size="11" fill="var(--diagram-text)" text-anchor="middle">8</text>
+        <text x="230" y="16" font-size="11" font-weight="700" fill="var(--p1-text)" text-anchor="middle">17</text>
+        <text x="330" y="16" font-size="11" fill="var(--diagram-text)" text-anchor="middle">17 - 0 = 17</text>
+        <text x="440" y="16" font-size="11" font-weight="700" fill="var(--metric-wt-val)" text-anchor="middle">17 - 8 = 9</text>
+        <text x="520" y="16" font-size="11" fill="var(--diagram-text-muted)" text-anchor="middle">0</text>
+      </g>
+
+      <!-- Row 2: P2 -->
+      <g transform="translate(0, 58)">
+        <rect width="552" height="24" rx="3" fill="var(--p2-bg)"/>
+        <text x="32" y="16" font-size="11" font-weight="700" fill="var(--p2-text)">P₂</text>
+        <text x="100" y="16" font-size="11" fill="var(--diagram-text)" text-anchor="middle">1</text>
+        <text x="160" y="16" font-size="11" fill="var(--diagram-text)" text-anchor="middle">4</text>
+        <text x="230" y="16" font-size="11" font-weight="700" fill="var(--p2-text)" text-anchor="middle">5</text>
+        <text x="330" y="16" font-size="11" fill="var(--diagram-text)" text-anchor="middle">5 - 1 = 4</text>
+        <text x="440" y="16" font-size="11" font-weight="700" fill="var(--p2-text)" text-anchor="middle">4 - 4 = 0</text>
+        <text x="520" y="16" font-size="11" fill="var(--diagram-text-muted)" text-anchor="middle">0</text>
+      </g>
+
+      <!-- Row 3: P3 -->
+      <g transform="translate(0, 86)">
+        <rect width="552" height="24" rx="3" fill="var(--p3-bg)"/>
+        <text x="32" y="16" font-size="11" font-weight="700" fill="var(--p3-text)">P₃</text>
+        <text x="100" y="16" font-size="11" fill="var(--diagram-text)" text-anchor="middle">2</text>
+        <text x="160" y="16" font-size="11" fill="var(--diagram-text)" text-anchor="middle">9</text>
+        <text x="230" y="16" font-size="11" font-weight="700" fill="var(--p3-text)" text-anchor="middle">26</text>
+        <text x="330" y="16" font-size="11" fill="var(--diagram-text)" text-anchor="middle">26 - 2 = 24</text>
+        <text x="440" y="16" font-size="11" font-weight="700" fill="var(--metric-wt-val)" text-anchor="middle">24 - 9 = 15</text>
+        <text x="520" y="16" font-size="11" fill="var(--diagram-text-muted)" text-anchor="middle">15</text>
+      </g>
+
+      <!-- Row 4: P4 -->
+      <g transform="translate(0, 114)">
+        <rect width="552" height="24" rx="3" fill="var(--p4-bg)"/>
+        <text x="32" y="16" font-size="11" font-weight="700" fill="var(--p4-text)">P₄</text>
+        <text x="100" y="16" font-size="11" fill="var(--diagram-text)" text-anchor="middle">3</text>
+        <text x="160" y="16" font-size="11" fill="var(--diagram-text)" text-anchor="middle">5</text>
+        <text x="230" y="16" font-size="11" font-weight="700" fill="var(--p4-text)" text-anchor="middle">10</text>
+        <text x="330" y="16" font-size="11" fill="var(--diagram-text)" text-anchor="middle">10 - 3 = 7</text>
+        <text x="440" y="16" font-size="11" font-weight="700" fill="var(--metric-wt-val)" text-anchor="middle">7 - 5 = 2</text>
+        <text x="520" y="16" font-size="11" fill="var(--diagram-text-muted)" text-anchor="middle">2</text>
+      </g>
+
+      <!-- Sum Row -->
+      <line x1="0" y1="144" x2="552" y2="144" stroke="var(--diagram-border)" stroke-width="1"/>
+      <g transform="translate(0, 147)">
+        <text x="32" y="16" font-size="11" font-weight="700" fill="var(--diagram-title)">Total Sum:</text>
+        <text x="330" y="16" font-size="11" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Σ TAT = 52</text>
+        <text x="440" y="16" font-size="11" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Σ WT = 26</text>
+        <text x="520" y="16" font-size="11" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Σ RT = 17</text>
+      </g>
+    </g>
+
+    <rect width="580" height="216" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- ================= RIGHT COLUMN: SUMMARY KPI CARDS ================= -->
+  <g transform="translate(630, 218)">
+    <!-- Card 1: Average Waiting Time -->
+    <g transform="translate(0, 0)">
+      <rect width="300" height="66" rx="8" fill="var(--diagram-surface)" filter="url(#shadow)"/>
+      <rect width="300" height="66" rx="8" fill="none" stroke="var(--p2-border)" stroke-width="1.5"/>
+      <text x="14" y="20" font-size="10.5" font-weight="600" fill="var(--diagram-text-muted)">AVERAGE WAITING TIME (Avg WT)</text>
+      <text x="14" y="44" font-size="20" font-weight="800" fill="var(--p2-text)">6.50 ms</text>
+      <text x="14" y="58" font-size="9.5" fill="var(--diagram-text-muted)">Formula: 26 / 4 = 6.50 ms (vs FCFS: 8.75 ms)</text>
+    </g>
+
+    <!-- Card 2: Average Turnaround Time -->
+    <g transform="translate(0, 74)">
+      <rect width="300" height="66" rx="8" fill="var(--diagram-surface)" filter="url(#shadow)"/>
+      <rect width="300" height="66" rx="8" fill="none" stroke="var(--p1-border)" stroke-width="1.5"/>
+      <text x="14" y="20" font-size="10.5" font-weight="600" fill="var(--diagram-text-muted)">AVERAGE TURNAROUND TIME (Avg TAT)</text>
+      <text x="14" y="44" font-size="20" font-weight="800" fill="var(--p1-text)">13.00 ms</text>
+      <text x="14" y="58" font-size="9.5" fill="var(--diagram-text-muted)">Formula: 52 / 4 = 13.00 ms (vs FCFS: 15.25 ms)</text>
+    </g>
+
+    <!-- Card 3: Context Switch & Optimality Key -->
+    <g transform="translate(0, 148)">
+      <rect width="300" height="68" rx="8" fill="var(--diagram-surface)" filter="url(#shadow)"/>
+      <rect width="300" height="68" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="14" y="20" font-size="10.5" font-weight="700" fill="var(--diagram-title)">Context Switches &amp; Responsiveness</text>
+      <text x="14" y="38" font-size="9.5" fill="var(--diagram-text)">• Only 1 preemption switch incurred (at t = 1)</text>
+      <text x="14" y="52" font-size="9.5" fill="var(--diagram-text)">• Average Response Time: 17 / 4 = 4.25 ms</text>
+    </g>
+  </g>
+</svg>

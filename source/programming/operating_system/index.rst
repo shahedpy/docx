@@ -20,6 +20,7 @@ processing units (CPUs), physical memory, persistent storage, and input/output
 
    deadlock
    fcfs_scheduling
+   srtf_scheduling
 
 Without an operating system, every application program would require custom code
 to interact directly with specific processor architectures, disk controllers,
@@ -321,6 +322,9 @@ Processes circulate among specialized kernel queues:
 For an in-depth analysis of non-preemptive queue scheduling, Gantt chart
 construction, performance metrics, and the convoy effect, see
 :doc:`First Come First Serve (FCFS) Scheduling <fcfs_scheduling>`.
+For preemptive shortest-job scheduling, dynamic arrival preemption, starvation
+mitigation via aging, and optimal average waiting time calculations, see
+:doc:`Shortest Remaining Time First (SRTF) Scheduling <srtf_scheduling>`.
 
 Multitasking in Mobile Systems
 ------------------------------
