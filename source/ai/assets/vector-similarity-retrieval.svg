@@ -1,0 +1,273 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="100%" height="100%" role="img" aria-labelledby="vsr-title vsr-desc">
+  <title id="vsr-title">Vector Similarity Scoring and Nearest Neighbor Argmax Retrieval</title>
+  <desc id="vsr-desc">A 2D geometric vector space visualization showing stored document vectors d1, d2, and d3 alongside a query vector q, accompanied by exact dot product calculations and the argmax nearest neighbor selection returning the highest-scoring match.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+
+        --c-query: #D97706;
+        --c-query-soft: #FFFBEB;
+        --c-query-border: #FDE68A;
+        --c-query-text: #92400E;
+
+        --c-doc: #2563EB;
+        --c-doc-soft: #EFF6FF;
+        --c-doc-border: #93C5FD;
+        --c-doc-text: #1E40AF;
+
+        --c-winner: #059669;
+        --c-winner-soft: #ECFDF5;
+        --c-winner-border: #A7F3D0;
+        --c-winner-text: #065F46;
+
+        --c-grid: #E2E8F0;
+        --badge-contrast-text: #FFFFFF;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+
+          --c-query: #FBBF24;
+          --c-query-soft: #78350F;
+          --c-query-border: #D97706;
+          --c-query-text: #FDE68A;
+
+          --c-doc: #60A5FA;
+          --c-doc-soft: #1E3A8A;
+          --c-doc-border: #3B82F6;
+          --c-doc-text: #BFDBFE;
+
+          --c-winner: #34D399;
+          --c-winner-soft: #064E3B;
+          --c-winner-border: #059669;
+          --c-winner-text: #A7F3D0;
+
+          --c-grid: #1E293B;
+          --badge-contrast-text: #0F172A;
+        }
+      }
+
+      [data-theme="dark"] {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+
+        --c-query: #FBBF24;
+        --c-query-soft: #78350F;
+        --c-query-border: #D97706;
+        --c-query-text: #FDE68A;
+
+        --c-doc: #60A5FA;
+        --c-doc-soft: #1E3A8A;
+        --c-doc-border: #3B82F6;
+        --c-doc-text: #BFDBFE;
+
+        --c-winner: #34D399;
+        --c-winner-soft: #064E3B;
+        --c-winner-border: #059669;
+        --c-winner-text: #A7F3D0;
+
+        --c-grid: #1E293B;
+        --badge-contrast-text: #0F172A;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet, .pulse-ring { display: none; }
+      }
+    </style>
+
+    <marker id="arrow-axis" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 2 L 7 5 L 0 8 z" fill="var(--diagram-text-muted, #475569)" />
+    </marker>
+    <marker id="arrow-query-head" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--c-query, #D97706)" />
+    </marker>
+    <marker id="arrow-doc-head" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--c-doc, #2563EB)" />
+    </marker>
+    <marker id="arrow-winner-head" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--c-winner, #059669)" />
+    </marker>
+  </defs>
+
+  <!-- CANVAS BACKGROUND -->
+  <rect width="960" height="430" rx="14" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5" />
+
+  <!-- HEADER -->
+  <g transform="translate(30, 24)">
+    <text x="0" y="20" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="750" fill="var(--diagram-title, #0F172A)" letter-spacing="-0.01em">Vector Similarity Retrieval: Dot Product &amp; Nearest Neighbor</text>
+    <text x="0" y="38" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted, #475569)">Projected 2D vector space geometry, inner product calculation, and Top-1 argmax candidate selection</text>
+    
+    <rect x="710" y="4" width="190" height="24" rx="12" fill="var(--c-winner-soft, #ECFDF5)" stroke="var(--c-winner-border, #A7F3D0)" stroke-width="1" />
+    <text x="805" y="20" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--c-winner-text, #065F46)" text-anchor="middle">ARGMAX TOP-1 MATCH</text>
+  </g>
+
+  <!-- ==================== LEFT CARD: 2D VECTOR SPACE GEOMETRY ==================== -->
+  <g transform="translate(30, 80)">
+    <rect width="450" height="280" rx="10" fill="var(--diagram-surface, #FFFFFF)" />
+    <rect width="450" height="30" rx="10" fill="var(--c-doc-soft, #EFF6FF)" />
+    <path d="M 0 20 H 450 V 30 H 0 Z" fill="var(--c-doc-soft, #EFF6FF)" />
+    <text x="14" y="20" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="750" fill="var(--c-doc-text, #1E40AF)">2D Continuous Embedding Space</text>
+
+    <!-- Coordinate Grid and Axes -->
+    <!-- Origin at (60, 230), scale 1 unit = 95px -->
+    <!-- X-axis: 0 to 3.5 -> 60 to 395 -->
+    <!-- Y-axis: 0 to 1.5 -> 230 to 87 -->
+    <g transform="translate(14, 40)">
+      <!-- Grid lines -->
+      <line x1="50" y1="190" x2="400" y2="190" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" stroke-dasharray="3 3" />
+      <line x1="50" y1="142" x2="400" y2="142" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" stroke-dasharray="3 3" />
+      <line x1="50" y1="95" x2="400" y2="95" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" stroke-dasharray="3 3" />
+      <line x1="50" y1="48" x2="400" y2="48" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" stroke-dasharray="3 3" />
+
+      <line x1="145" y1="35" x2="145" y2="200" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" stroke-dasharray="3 3" />
+      <line x1="240" y1="35" x2="240" y2="200" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" stroke-dasharray="3 3" />
+      <line x1="335" y1="35" x2="335" y2="200" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" stroke-dasharray="3 3" />
+
+      <!-- X Axis -->
+      <line x1="50" y1="190" x2="410" y2="190" stroke="var(--diagram-text-muted, #475569)" stroke-width="1.6" marker-end="url(#arrow-axis)" />
+      <text x="415" y="194" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title, #0F172A)">X₁</text>
+      
+      <!-- Y Axis -->
+      <line x1="50" y1="190" x2="50" y2="25" stroke="var(--diagram-text-muted, #475569)" stroke-width="1.6" marker-end="url(#arrow-axis)" />
+      <text x="50" y="18" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle">X₂</text>
+
+      <!-- Tick Labels -->
+      <text x="50" y="206" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">0</text>
+      <text x="145" y="206" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">1.0</text>
+      <text x="240" y="206" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">2.0</text>
+      <text x="335" y="206" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">3.0</text>
+      
+      <text x="36" y="146" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="var(--diagram-text-muted, #475569)" text-anchor="end">0.5</text>
+      <text x="36" y="99" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="var(--diagram-text-muted, #475569)" text-anchor="end">1.0</text>
+      <text x="36" y="52" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10" fill="var(--diagram-text-muted, #475569)" text-anchor="end">1.5</text>
+
+      <!-- Vector d1: (1.67, 0.67) -> px: 50 + 1.667*95 = 208, py: 190 - 0.667*95 = 127 -->
+      <line x1="50" y1="190" x2="208" y2="127" stroke="var(--c-doc, #2563EB)" stroke-width="2.2" marker-end="url(#arrow-doc-head)" />
+      <circle cx="208" cy="127" r="3.5" fill="var(--c-doc, #2563EB)" />
+      <rect x="92" y="98" width="124" height="20" rx="4" fill="var(--c-doc-soft, #EFF6FF)" stroke="var(--c-doc-border, #93C5FD)" stroke-width="0.8" />
+      <text x="154" y="112" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10" font-weight="700" fill="var(--c-doc-text, #1E40AF)" text-anchor="middle">d1: (1.67, 0.67)</text>
+
+      <!-- Vector d2: (1.67, 0.33) -> px: 208, py: 190 - 0.333*95 = 158 -->
+      <line x1="50" y1="190" x2="208" y2="158" stroke="var(--c-doc, #2563EB)" stroke-width="2.2" marker-end="url(#arrow-doc-head)" />
+      <circle cx="208" cy="158" r="3.5" fill="var(--c-doc, #2563EB)" />
+      <rect x="216" y="148" width="124" height="20" rx="4" fill="var(--c-doc-soft, #EFF6FF)" stroke="var(--c-doc-border, #93C5FD)" stroke-width="0.8" />
+      <text x="278" y="162" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10" font-weight="700" fill="var(--c-doc-text, #1E40AF)" text-anchor="middle">d2: (1.67, 0.33)</text>
+
+      <!-- Vector d3 (Winner): (2.33, 1.00) -> px: 50 + 2.333*95 = 272, py: 190 - 1.00*95 = 95 -->
+      <line x1="50" y1="190" x2="272" y2="95" stroke="var(--c-winner, #059669)" stroke-width="3" marker-end="url(#arrow-winner-head)" />
+      <circle cx="272" cy="95" r="4.5" fill="var(--c-winner, #059669)" />
+      
+      <!-- Pulsing ring around Winner d3 -->
+      <circle cx="272" cy="95" r="9" fill="none" stroke="var(--c-winner, #059669)" stroke-width="1.5" opacity="0.8" class="pulse-ring">
+        <animate attributeName="r" values="6;16;6" dur="2.4s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0.8;0;0.8" dur="2.4s" repeatCount="indefinite" />
+      </circle>
+      <rect x="196" y="56" width="156" height="22" rx="4" fill="var(--c-winner-soft, #ECFDF5)" stroke="var(--c-winner, #059669)" stroke-width="1.2" />
+      <text x="274" y="71" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10.5" font-weight="750" fill="var(--c-winner-text, #065F46)" text-anchor="middle">d3: (2.33, 1.00) ★</text>
+
+      <!-- Query Vector q: (2.67, 0.67) -> px: 50 + 2.667*95 = 303, py: 190 - 0.667*95 = 127 -->
+      <line x1="50" y1="190" x2="303" y2="127" stroke="var(--c-query, #D97706)" stroke-width="2.6" marker-end="url(#arrow-query-head)" />
+      <circle cx="303" cy="127" r="4" fill="var(--c-query, #D97706)" />
+      <rect x="308" y="117" width="120" height="20" rx="4" fill="var(--c-query-soft, #FFFBEB)" stroke="var(--c-query-border, #FDE68A)" stroke-width="1" />
+      <text x="368" y="131" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10" font-weight="750" fill="var(--c-query-text, #92400E)" text-anchor="middle">q: (2.67, 0.67)</text>
+
+      <!-- Connection line between Query and Winner -->
+      <line x1="303" y1="127" x2="272" y2="95" stroke="var(--c-winner, #059669)" stroke-width="1.4" stroke-dasharray="3 3" />
+      <text x="304" y="104" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--c-winner-text, #065F46)">Nearest</text>
+    </g>
+
+    <!-- Outer border last -->
+    <rect width="450" height="280" rx="10" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2" />
+  </g>
+
+  <!-- ==================== RIGHT CARD: DOT PRODUCT SCORING & ARGMAX ==================== -->
+  <g transform="translate(500, 80)">
+    <rect width="430" height="280" rx="10" fill="var(--diagram-surface, #FFFFFF)" />
+    <rect width="430" height="30" rx="10" fill="var(--c-winner-soft, #ECFDF5)" />
+    <path d="M 0 20 H 430 V 30 H 0 Z" fill="var(--c-winner-soft, #ECFDF5)" />
+    <text x="14" y="20" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="750" fill="var(--c-winner-text, #065F46)">Similarity Metric &amp; Argmax Selection</text>
+
+    <!-- Query Definition -->
+    <g transform="translate(14, 42)">
+      <rect width="402" height="26" rx="5" fill="var(--c-query-soft, #FFFBEB)" stroke="var(--c-query-border, #FDE68A)" stroke-width="1" />
+      <text x="14" y="17" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="750" fill="var(--c-query-text, #92400E)">Query: "am I you"</text>
+      <text x="388" y="17" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10" font-weight="700" fill="var(--c-query-text, #92400E)" text-anchor="end">q = [8/3, 2/3]ᵀ ≈ [2.67, 0.67]</text>
+    </g>
+
+    <!-- Dot Product Formula -->
+    <text x="14" y="85" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" font-weight="700" fill="var(--diagram-title, #0F172A)">Dot Product Formula: Score = q · d = q₁·d₁ + q₂·d₂</text>
+
+    <!-- Calculations Table -->
+    <g transform="translate(14, 96)">
+      <!-- Row 1: Doc 1 -->
+      <rect width="402" height="34" rx="5" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
+      <text x="12" y="21" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10.5" font-weight="600" fill="var(--diagram-title, #0F172A)">Doc 1 ("how are you")</text>
+      <text x="160" y="21" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.8" fill="var(--diagram-text-muted, #475569)">(8/3)(5/3) + (2/3)(2/3) = 44/9</text>
+      <rect x="344" y="6" width="48" height="22" rx="4" fill="var(--c-doc-soft, #EFF6FF)" />
+      <text x="368" y="21" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" font-weight="700" fill="var(--c-doc-text, #1E40AF)" text-anchor="middle">4.889</text>
+
+      <!-- Row 2: Doc 2 -->
+      <g transform="translate(0, 39)">
+        <rect width="402" height="34" rx="5" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
+        <text x="12" y="21" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10.5" font-weight="600" fill="var(--diagram-title, #0F172A)">Doc 2 ("who are you")</text>
+        <text x="160" y="21" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.8" fill="var(--diagram-text-muted, #475569)">(8/3)(5/3) + (2/3)(1/3) = 42/9</text>
+        <rect x="344" y="6" width="48" height="22" rx="4" fill="var(--c-doc-soft, #EFF6FF)" />
+        <text x="368" y="21" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" font-weight="700" fill="var(--c-doc-text, #1E40AF)" text-anchor="middle">4.667</text>
+      </g>
+
+      <!-- Row 3: Doc 3 (Winner) -->
+      <g transform="translate(0, 78)">
+        <rect width="402" height="38" rx="5" fill="var(--c-winner-soft, #ECFDF5)" stroke="var(--c-winner, #059669)" stroke-width="1.5" />
+        <text x="12" y="23" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" font-weight="750" fill="var(--c-winner-text, #065F46)">Doc 3 ("who am I") ★</text>
+        <text x="160" y="23" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.8" font-weight="600" fill="var(--c-winner-text, #065F46)">(8/3)(7/3) + (2/3)(3/3) = 62/9</text>
+        <rect x="344" y="8" width="48" height="22" rx="4" fill="var(--c-winner, #059669)" />
+        <text x="368" y="23" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11.5" font-weight="800" fill="var(--badge-contrast-text, #FFFFFF)" text-anchor="middle">6.889</text>
+      </g>
+    </g>
+
+    <!-- Argmax Decision Pill -->
+    <g transform="translate(14, 222)">
+      <rect width="402" height="46" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--c-winner-border, #A7F3D0)" stroke-width="1" />
+      <text x="14" y="19" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="750" fill="var(--c-winner-text, #065F46)">Argmax Decision: argmax([4.889, 4.667, 6.889]) = Index 2 (Doc 3)</text>
+      <text x="14" y="35" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="var(--diagram-text, #1E293B)">Retrieves: <tspan font-family="ui-monospace,Menlo,Consolas,monospace" font-weight="700">"who am I"</tspan> chunk for generative LLM context assembly</text>
+    </g>
+
+    <!-- Outer border last -->
+    <rect width="430" height="280" rx="10" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2" />
+  </g>
+
+  <!-- BOTTOM TAKEAWAY BANNER -->
+  <g transform="translate(30, 370)">
+    <rect width="900" height="42" rx="8" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
+    <text x="20" y="20" font-family="Inter,Arial,sans-serif" font-size="11.5">
+      <tspan font-weight="750" fill="var(--diagram-title, #0F172A)">Mathematical Conclusion:</tspan>
+      <tspan x="200" fill="var(--diagram-text, #1E293B)">Doc 3 ("who am I") shares critical semantic features ("am", "I") with query "am I you", yielding</tspan>
+    </text>
+    <text x="20" y="35" font-family="Inter,Arial,sans-serif" font-size="11.5">
+      <tspan font-weight="750" fill="var(--diagram-title, #0F172A)">Highest Inner Product:</tspan>
+      <tspan x="200" fill="var(--diagram-text, #1E293B)">the highest inner product (62/9 ≈ 6.889 vs 4.889 and 4.667), making it the definitive nearest neighbor.</tspan>
+    </text>
+  </g>
+</svg>
