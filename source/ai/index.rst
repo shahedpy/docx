@@ -69,7 +69,7 @@ framework links point to their maintained official documentation.
    <ai_engineering_concepts>`. Use :doc:`Ollama <ollama>` to experiment with a
    local model, or connect a hosted model through its provider API.
 7. **Add retrieval and finish a project.** Study embeddings, chunking,
-   metadata, and retrieval in :doc:`Vector Database <vector_database>` and the
+   metadata, mathematical pipeline mechanics, and retrieval in :doc:`Vector Database <vector_database>` and the
    RAG section of :doc:`AI Engineering Concepts <ai_engineering_concepts>`.
    Then follow :doc:`Production Retrieval-Augmented Generation
    <production_rag>` for ingestion, context assembly, evaluation, and
@@ -92,7 +92,7 @@ evaluation, and agent concepts. The prompting guide turns task requirements into
 reusable instructions; the practical workflows guide connects those
 instructions to reviewed artifacts and products. The production RAG guide
 develops the ingestion-to-monitoring workflow, and the vector database guide
-expands semantic search. The Agentic RAG guide compares traditional pipeline
+expands semantic search, neural encoding, and mathematical retrieval mechanics. The Agentic RAG guide compares traditional pipeline
 retrieval with autonomous multi-agent federation across MCP servers, web search,
 and cloud engines. The agent protocols guide details four communication
 boundaries (AG-UI, Function Calling, MCP, and Agent2Agent), including the 5-layer

@@ -63,7 +63,9 @@ At a high level:
 Static word embeddings assign a single fixed vector to a token regardless of
 surrounding context. Modern transformer models use self-attention to generate
 dynamic, contextualized embeddings where word meanings adapt to sentence
-context. See :ref:`ai-attention-mechanism`.
+context. See :ref:`ai-attention-mechanism`. For a complete mathematical derivation
+of token embedding lookup, neural encoding, mean pooling, dimensionality projection,
+and vector database retrieval, see :ref:`vector-pipeline-mechanics`.
 
 .. _ai-attention-mechanism:
 
