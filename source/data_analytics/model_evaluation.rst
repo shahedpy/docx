@@ -11,6 +11,13 @@ outcomes. Choose metrics that reflect the task and the cost of different
 errors. Compute final metrics on held-out data that was not used to fit or tune
 the model; otherwise, the result can overstate how well it generalizes.
 
+.. figure:: assets/model-evaluation-matrix-and-metrics.svg
+   :alt: Model evaluation metrics, confusion matrix, regression formulas, and ROC AUC curve
+   :width: 100%
+   :align: center
+
+   Core model evaluation diagnostics: the confusion matrix taxonomy, classification metrics, continuous regression penalties (MAE, MSE, RMSE, R²), and discrimination threshold dynamics via ROC AUC.
+
 Regression Metrics
 ------------------
 
