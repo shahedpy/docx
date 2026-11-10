@@ -539,7 +539,7 @@ Related Topics
 - :doc:`Swift <swift>`: Swift language syntax, ARC memory management, and package structure.
 - :doc:`Go for DevOps Tools <go>`: Statically typed, compiled systems language for operational utilities.
 - :doc:`JavaScript Runtime Fundamentals <../frontend/javascript>`: Browser runtime execution model, event loop, and DOM APIs.
-- :doc:`AI Engineering Concepts <../ai/ai_engineering_concepts>`: LLMs, tokens, vector databases, and production RAG architectures.
+- :doc:`AI Engineering Concepts <../ai/ai_engineering_concepts/index>`: LLMs, tokens, vector databases, and production RAG architectures.
 - :doc:`Data Analysis Fundamentals <../data_analytics/data_analysis_fundamentals>`: Tabular data analysis with Python, SQL, and spreadsheets.
 
 References

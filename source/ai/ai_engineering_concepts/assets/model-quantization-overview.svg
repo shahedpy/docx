@@ -1,0 +1,454 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 510" width="960" height="510" role="img" aria-labelledby="quant-title quant-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="quant-title">Model Quantization and Edge Inference</title>
+  <desc id="quant-desc">Quantization stores model weights at lower precision. It can reduce weight memory; runtime memory, speed, and quality depend on the model and hardware.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+
+        /* Card 1: High-Precision Floats (Rose/Red) */
+        --card1-surface: #FFF1F2;
+        --card1-header: #FFE4E6;
+        --card1-border: #FECDD3;
+        --card1-accent: #E11D48;
+        --card1-text: #9F1239;
+        --card1-badge-text: #FFFFFF;
+        --float-box-bg: #FFF5F5;
+        --float-box-border: #FDA4AF;
+        --float-box-text: #9F1239;
+
+        /* Card 2: Bit Rounding (Amber/Green) */
+        --card2-surface: #F0FDF4;
+        --card2-header: #DCFCE7;
+        --card2-border: #BBF7D0;
+        --card2-accent: #16A34A;
+        --card2-text: #166534;
+        --card2-badge-text: #000000;
+        --round-source-bg: #FFF1F2;
+        --round-source-border: #FDA4AF;
+        --round-source-text: #9F1239;
+        --round-target-bg: #DCFCE7;
+        --round-target-border: #4ADE80;
+        --round-target-text: #14532D;
+
+        /* Card 3: Consumer Edge Laptop (Emerald/Slate) */
+        --card3-surface: #ECFDF5;
+        --card3-header: #D1FAE5;
+        --card3-border: #A7F3D0;
+        --card3-accent: #059669;
+        --card3-text: #065F46;
+        --card3-badge-text: #000000;
+        --laptop-bg: #F8FAFC;
+        --laptop-border: #64748B;
+        --laptop-screen: #0F172A;
+        --laptop-text: #38BDF8;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .35;
+
+          /* Card 1: High-Precision Floats */
+          --card1-surface: #380D17;
+          --card1-header: #5C1024;
+          --card1-border: #9F1239;
+          --card1-accent: #FB7185;
+          --card1-text: #FECDD3;
+          --card1-badge-text: #0F172A;
+          --float-box-bg: #4C0519;
+          --float-box-border: #E11D48;
+          --float-box-text: #FECDD3;
+
+          /* Card 2: Bit Rounding */
+          --card2-surface: #064E3B;
+          --card2-header: #065F46;
+          --card2-border: #059669;
+          --card2-accent: #34D399;
+          --card2-text: #A7F3D0;
+          --card2-badge-text: #0F172A;
+          --round-source-bg: #4C0519;
+          --round-source-border: #BE123C;
+          --round-source-text: #FECDD3;
+          --round-target-bg: #064E3B;
+          --round-target-border: #10B981;
+          --round-target-text: #A7F3D0;
+
+          /* Card 3: Consumer Edge Laptop */
+          --card3-surface: #064E3B;
+          --card3-header: #065F46;
+          --card3-border: #059669;
+          --card3-accent: #34D399;
+          --card3-text: #A7F3D0;
+          --card3-badge-text: #0F172A;
+          --laptop-bg: #1E293B;
+          --laptop-border: #94A3B8;
+          --laptop-screen: #020617;
+          --laptop-text: #38BDF8;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .35;
+
+        --card1-surface: #380D17;
+        --card1-header: #5C1024;
+        --card1-border: #9F1239;
+        --card1-accent: #FB7185;
+        --card1-text: #FECDD3;
+          --card1-badge-text: #0F172A;
+        --float-box-bg: #4C0519;
+        --float-box-border: #E11D48;
+        --float-box-text: #FECDD3;
+
+        --card2-surface: #064E3B;
+        --card2-header: #065F46;
+        --card2-border: #059669;
+        --card2-accent: #34D399;
+        --card2-text: #A7F3D0;
+          --card2-badge-text: #0F172A;
+        --round-source-bg: #4C0519;
+        --round-source-border: #BE123C;
+        --round-source-text: #FECDD3;
+        --round-target-bg: #064E3B;
+        --round-target-border: #10B981;
+        --round-target-text: #A7F3D0;
+
+        --card3-surface: #064E3B;
+        --card3-header: #065F46;
+        --card3-border: #059669;
+        --card3-accent: #34D399;
+        --card3-text: #A7F3D0;
+          --card3-badge-text: #0F172A;
+        --laptop-bg: #1E293B;
+        --laptop-border: #94A3B8;
+        --laptop-screen: #020617;
+        --laptop-text: #38BDF8;
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+
+        /* Card 1: High-Precision Floats (Rose/Red) */
+        --card1-surface: #FFF1F2;
+        --card1-header: #FFE4E6;
+        --card1-border: #FECDD3;
+        --card1-accent: #E11D48;
+        --card1-text: #9F1239;
+        --card1-badge-text: #FFFFFF;
+        --float-box-bg: #FFF5F5;
+        --float-box-border: #FDA4AF;
+        --float-box-text: #9F1239;
+
+        /* Card 2: Bit Rounding (Amber/Green) */
+        --card2-surface: #F0FDF4;
+        --card2-header: #DCFCE7;
+        --card2-border: #BBF7D0;
+        --card2-accent: #16A34A;
+        --card2-text: #166534;
+        --card2-badge-text: #000000;
+        --round-source-bg: #FFF1F2;
+        --round-source-border: #FDA4AF;
+        --round-source-text: #9F1239;
+        --round-target-bg: #DCFCE7;
+        --round-target-border: #4ADE80;
+        --round-target-text: #14532D;
+
+        /* Card 3: Consumer Edge Laptop (Emerald/Slate) */
+        --card3-surface: #ECFDF5;
+        --card3-header: #D1FAE5;
+        --card3-border: #A7F3D0;
+        --card3-accent: #059669;
+        --card3-text: #065F46;
+        --card3-badge-text: #000000;
+        --laptop-bg: #F8FAFC;
+        --laptop-border: #64748B;
+        --laptop-screen: #0F172A;
+        --laptop-text: #38BDF8;
+      }
+
+      @keyframes pulseRound {
+        0%, 100% { stroke-dashoffset: 0; }
+        50% { stroke-dashoffset: 8; }
+      }
+
+      @keyframes streamArrow {
+        0% { stroke-dashoffset: 12; }
+        100% { stroke-dashoffset: 0; }
+      }
+
+      .round-flow {
+        stroke-dasharray: 4 3;
+        animation: streamArrow 1.5s linear infinite;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .round-flow {
+          animation: none !important;
+        }
+      }
+    </style>
+    <filter id="shadow" x="-4%" y="-2%" width="108%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="510" fill="var(--diagram-bg)" rx="12" />
+
+  <!-- Header -->
+  <g transform="translate(30, 24)">
+    <text x="0" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="var(--diagram-title)" letter-spacing="-0.01em">Model Quantization and Edge Inference</text>
+    <text x="0" y="44" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="var(--diagram-text-muted)">Lower-precision weights can reduce memory; quality and speed depend on the model and runtime</text>
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- CARD 1: High-Precision Weights (Left)                                     -->
+  <!-- ========================================================================= -->
+  <g transform="translate(24, 84)" filter="url(#shadow)">
+    <rect x="0" y="0" width="292" height="402" rx="10" fill="var(--diagram-surface)" />
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 282 A 10 10 0 0 1 292 10 V 44 H 0 Z" fill="var(--card1-header)" />
+    <circle cx="22" cy="22" r="11" fill="var(--card1-accent)" />
+    <text x="22" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="var(--card1-badge-text, #FFFFFF)" text-anchor="middle">1</text>
+    <text x="40" y="21" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="var(--card1-text)">High-Precision Numbers</text>
+    <text x="40" y="35" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="500" fill="var(--card1-text)" opacity="0.85">A model is billions of very precise numbers</text>
+
+    <!-- Precise Float Numbers (Slide 8 exact representation) -->
+    <g transform="translate(14, 56)">
+      <rect x="0" y="0" width="264" height="136" rx="6" fill="var(--card1-surface)" stroke="var(--card1-border)" stroke-width="1" />
+      <text x="10" y="16" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--card1-accent)">RAW FP32 / FP16 PARAMETER WEIGHTS</text>
+
+      <!-- Float Box 1 -->
+      <g transform="translate(10, 24)">
+        <rect x="0" y="0" width="244" height="24" rx="4" fill="var(--float-box-bg)" stroke="var(--float-box-border)" stroke-width="1" />
+        <text x="12" y="16" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="var(--float-box-text)">0.48213597</text>
+        <text x="232" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="end">32 bits</text>
+      </g>
+
+      <!-- Float Box 2 -->
+      <g transform="translate(10, 52)">
+        <rect x="0" y="0" width="244" height="24" rx="4" fill="var(--float-box-bg)" stroke="var(--float-box-border)" stroke-width="1" />
+        <text x="12" y="16" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="var(--float-box-text)">-1.2975034</text>
+        <text x="232" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="end">32 bits</text>
+      </g>
+
+      <!-- Float Box 3 -->
+      <g transform="translate(10, 80)">
+        <rect x="0" y="0" width="244" height="24" rx="4" fill="var(--float-box-bg)" stroke="var(--float-box-border)" stroke-width="1" />
+        <text x="12" y="16" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="var(--float-box-text)">0.03316842</text>
+        <text x="232" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="end">32 bits</text>
+      </g>
+
+      <text x="10" y="122" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="500" fill="var(--card1-text)">7 Billion parameters × 4 bytes = 28 GB raw data</text>
+    </g>
+
+    <!-- VRAM Math Burden -->
+    <g transform="translate(14, 202)">
+      <rect x="0" y="0" width="264" height="68" rx="6" fill="var(--card1-surface)" stroke="var(--card1-border)" stroke-width="1" />
+      <text x="10" y="16" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--card1-accent)">MEMORY REQUIREMENT FORMULA</text>
+      <text x="10" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--diagram-title)">Weight storage ≈ parameters × bytes/weight</text>
+      <text x="10" y="46" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="400" fill="var(--diagram-text)">• 7B in FP16: about 14 GB for weights</text>
+      <text x="10" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="400" fill="var(--diagram-text)">• 70B in FP16: about 140 GB for weights</text>
+    </g>
+
+    <!-- The Problem Box -->
+    <g transform="translate(14, 280)">
+      <rect x="0" y="0" width="264" height="108" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="12" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)">Hardware requirements:</text>
+      <text x="12" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="400" fill="var(--diagram-text)">Some models need more memory than</text>
+      <text x="12" y="48" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="400" fill="var(--diagram-text)">available on a target device. Model and</text>
+      <text x="12" y="62" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="600" fill="var(--card1-text)">runtime determine the hardware needs.</text>
+
+      <rect x="10" y="74" width="244" height="24" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" />
+      <text x="122" y="90" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="var(--diagram-title)" text-anchor="middle">Check memory use at the target context</text>
+    </g>
+
+    <rect x="0" y="0" width="292" height="402" rx="10" fill="none" stroke="var(--card1-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- CARD 2: Bit Rounding (Center)                                             -->
+  <!-- ========================================================================= -->
+  <g transform="translate(334, 84)" filter="url(#shadow)">
+    <rect x="0" y="0" width="292" height="402" rx="10" fill="var(--diagram-surface)" />
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 282 A 10 10 0 0 1 292 10 V 44 H 0 Z" fill="var(--card2-header)" />
+    <circle cx="22" cy="22" r="11" fill="var(--card2-accent)" />
+    <text x="22" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="var(--card2-badge-text, #000000)" text-anchor="middle">2</text>
+    <text x="40" y="21" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="var(--card2-text)">Bit-Width Reduction</text>
+    <text x="40" y="35" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="500" fill="var(--card2-text)" opacity="0.85">Quantization rounds them to fewer bits</text>
+
+    <!-- Rounding Graphic (Slide 8 exact representation) -->
+    <g transform="translate(14, 56)">
+      <rect x="0" y="0" width="264" height="136" rx="6" fill="var(--card2-surface)" stroke="var(--card2-border)" stroke-width="1" />
+      <text x="10" y="16" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--card2-accent)">MAPPING FLOATS TO DISCRETE BINS</text>
+
+      <!-- Source: 32 bits Float -->
+      <g transform="translate(10, 26)">
+        <rect x="0" y="0" width="100" height="44" rx="5" fill="var(--round-source-bg)" stroke="var(--round-source-border)" stroke-width="1.2" />
+        <text x="50" y="20" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--round-source-text)" text-anchor="middle">0.48213597</text>
+        <text x="50" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="var(--round-source-text)" text-anchor="middle">32 bits</text>
+      </g>
+
+      <!-- Quantize Connector -->
+      <g transform="translate(112, 36)">
+        <line x1="2" y1="12" x2="36" y2="12" stroke="var(--card2-accent)" stroke-width="1.5" class="round-flow" />
+        <text x="19" y="5" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--card2-text)" text-anchor="middle">Quantize</text>
+      </g>
+
+      <!-- Target: 4 bits Integer -->
+      <g transform="translate(150, 26)">
+        <rect x="0" y="0" width="104" height="44" rx="5" fill="var(--round-target-bg)" stroke="var(--round-target-border)" stroke-width="1.5" />
+        <text x="52" y="20" font-family="ui-monospace, monospace" font-size="12" font-weight="800" fill="var(--round-target-text)" text-anchor="middle">0.5</text>
+        <text x="52" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--card2-accent)" text-anchor="middle">4 bits</text>
+      </g>
+
+      <!-- Quantization formula -->
+      <g transform="translate(10, 80)">
+        <rect x="0" y="0" width="244" height="46" rx="4" fill="var(--diagram-surface)" stroke="var(--card2-border)" />
+        <text x="10" y="16" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="var(--card2-accent)">Quantization Formula: q = round(w / s) + z</text>
+        <text x="10" y="29" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="400" fill="var(--diagram-text)">Continuous floating range [-1.0, 1.0] maps to</text>
+        <text x="10" y="40" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="600" fill="var(--card2-text)">16 discrete integer levels in 4-bit space (2⁴ = 16)</text>
+      </g>
+    </g>
+
+    <!-- Memory Scaling Dividend -->
+    <g transform="translate(14, 202)">
+      <rect x="0" y="0" width="264" height="68" rx="6" fill="var(--card2-surface)" stroke="var(--card2-border)" stroke-width="1" />
+      <text x="10" y="16" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--card2-accent)">APPROXIMATE WEIGHT STORAGE</text>
+      <text x="10" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="400" fill="var(--diagram-text)">• FP16: about 14 GB for 7B weights</text>
+      <text x="10" y="46" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="400" fill="var(--diagram-text)">• 8-bit: about 7 GB for 7B weights</text>
+      <text x="10" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--card2-text)">• 4-bit: about 3.5 GB for 7B weights</text>
+    </g>
+
+    <!-- Key Takeaway Box -->
+    <g transform="translate(14, 280)">
+      <rect x="0" y="0" width="264" height="108" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="12" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)">Quality impact varies</text>
+      <text x="12" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="400" fill="var(--diagram-text)">Quantization introduces</text>
+      <text x="12" y="48" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="400" fill="var(--diagram-text)">approximation error. Test</text>
+      <text x="12" y="62" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="600" fill="var(--card2-text)">quality on representative tasks.</text>
+
+      <rect x="10" y="74" width="244" height="24" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" />
+      <text x="122" y="90" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="var(--diagram-title)" text-anchor="middle">Quality impact varies by model and task</text>
+    </g>
+
+    <rect x="0" y="0" width="292" height="402" rx="10" fill="none" stroke="var(--card2-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- CARD 3: Consumer Edge Deployment (Right)                                  -->
+  <!-- ========================================================================= -->
+  <g transform="translate(644, 84)" filter="url(#shadow)">
+    <rect x="0" y="0" width="292" height="402" rx="10" fill="var(--diagram-surface)" />
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 282 A 10 10 0 0 1 292 10 V 44 H 0 Z" fill="var(--card3-header)" />
+    <circle cx="22" cy="22" r="11" fill="var(--card3-accent)" />
+    <text x="22" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="var(--card3-badge-text, #000000)" text-anchor="middle">3</text>
+    <text x="40" y="21" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="var(--card3-text)">Local Inference</text>
+    <text x="40" y="35" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="500" fill="var(--card3-text)" opacity="0.85">Run locally when hardware and runtime support it</text>
+
+    <!-- Server to Laptop Transformation (Slide 8 exact representation) -->
+    <g transform="translate(14, 56)">
+      <rect x="0" y="0" width="264" height="136" rx="6" fill="var(--card3-surface)" stroke="var(--card3-border)" stroke-width="1" />
+      <text x="10" y="16" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--card3-accent)">LOCAL HARDWARE EXECUTION</text>
+
+      <!-- Old Datacenter Server Rack (Crossed Out) -->
+      <g transform="translate(10, 26)">
+        <rect x="0" y="0" width="58" height="42" rx="3" fill="#334155" />
+        <circle cx="8" cy="12" r="2" fill="#EF4444" />
+        <circle cx="14" cy="12" r="2" fill="#94A3B8" />
+        <circle cx="8" cy="28" r="2" fill="#EF4444" />
+        <circle cx="14" cy="28" r="2" fill="#94A3B8" />
+        <!-- Red Cross Out -->
+        <line x1="4" y1="4" x2="54" y2="38" stroke="#EF4444" stroke-width="2" />
+        <line x1="54" y1="4" x2="4" y2="38" stroke="#EF4444" stroke-width="2" />
+      </g>
+
+      <!-- Flow line -->
+      <line x1="74" y1="47" x2="88" y2="47" stroke="var(--card3-accent)" stroke-width="1.5" class="round-flow" />
+
+      <!-- Laptop Box (Slide 8 representation) -->
+      <g transform="translate(94, 26)">
+        <rect x="0" y="0" width="102" height="42" rx="5" fill="var(--round-target-bg)" stroke="var(--card3-accent)" stroke-width="1.5" />
+        <text x="51" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--round-target-text)" text-anchor="middle">Your laptop</text>
+        <text x="51" y="32" font-family="ui-monospace, monospace" font-size="8" font-weight="600" fill="var(--card3-accent)" text-anchor="middle">GGUF / Ollama</text>
+      </g>
+
+      <!-- Ollama / Llama Mascot Representation (Slide 8 icon) -->
+      <g transform="translate(204, 24)">
+        <circle cx="22" cy="22" r="20" fill="var(--diagram-surface)" stroke="var(--card3-border)" />
+        <!-- Cute Llama Ears and Face -->
+        <path d="M 16 8 L 19 16 M 28 8 L 25 16" stroke="var(--card3-accent)" stroke-width="2" stroke-linecap="round" />
+        <ellipse cx="22" cy="22" rx="8" ry="10" fill="none" stroke="var(--card3-accent)" stroke-width="1.5" />
+        <circle cx="19" cy="20" r="1.5" fill="var(--card3-accent)" />
+        <circle cx="25" cy="20" r="1.5" fill="var(--card3-accent)" />
+        <ellipse cx="22" cy="26" rx="4" ry="2.5" fill="var(--card3-accent)" />
+      </g>
+
+      <text x="10" y="86" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--card3-accent)">Hardware support depends on model and runtime:</text>
+      <text x="10" y="100" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="400" fill="var(--diagram-text)">• Weight memory is only part of runtime memory</text>
+      <text x="10" y="112" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="400" fill="var(--diagram-text)">• Hardware needs vary by model and context</text>
+      <text x="10" y="124" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="600" fill="var(--card3-text)">• Measure speed on target hardware</text>
+    </g>
+
+    <!-- Operational Advantages -->
+    <g transform="translate(14, 202)">
+      <rect x="0" y="0" width="264" height="68" rx="6" fill="var(--card3-surface)" stroke="var(--card3-border)" stroke-width="1" />
+      <text x="10" y="16" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--card3-accent)">LOCAL INFERENCE BENEFITS</text>
+      <text x="10" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="400" fill="var(--diagram-text)">• Local inference can avoid hosted API calls</text>
+      <text x="10" y="46" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="400" fill="var(--diagram-text)">• No hosted API token charge for local calls</text>
+      <text x="10" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--card3-text)">• Avoids hosted API network round trips</text>
+    </g>
+
+    <!-- Key Takeaway Box -->
+    <g transform="translate(14, 280)">
+      <rect x="0" y="0" width="264" height="108" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="12" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)">Example format:</text>
+      <text x="12" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="400" fill="var(--diagram-text)">For Ollama or llama.cpp, Q4_K_M is one format</text>
+      <text x="12" y="48" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--card3-accent)">to evaluate on your model and hardware.</text>
+      <text x="12" y="62" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="400" fill="var(--diagram-text)">Compare quality and speed before choosing.</text>
+
+      <rect x="10" y="74" width="244" height="24" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" />
+      <text x="122" y="90" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="var(--diagram-title)" text-anchor="middle">Measure total memory and speed</text>
+    </g>
+
+    <rect x="0" y="0" width="292" height="402" rx="10" fill="none" stroke="var(--card3-border)" stroke-width="1.5" />
+  </g>
+</svg>
+

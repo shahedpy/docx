@@ -24,7 +24,7 @@ machine learning and model evaluation.
 The AI learning path includes :doc:`practical prompting <ai/prompt_engineering>`
 and :doc:`AI workflows from prompt to product <ai/practical_ai_workflows>`,
 alongside language models, embeddings, vector search,
-:doc:`production retrieval-augmented generation <ai/production_rag>`, and
+:doc:`production retrieval-augmented generation <ai/production_rag/index>`, and
 :doc:`agentic RAG <ai/agentic_rag>`.
 Django's Model Design guides cover :doc:`reusable base models
 <backend/django/model_base>`, including version checks and soft deletion.

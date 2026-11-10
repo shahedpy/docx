@@ -814,7 +814,7 @@ Related Topics
 * :doc:`Model Development and Selection <model_development>`
 * :doc:`Evaluate Predictive Models <../model_evaluation>`
 * :doc:`Unsupervised Learning: Clustering, Associations, and Reduction <unsupervised_learning>`
-* :doc:`Artificial Intelligence and Transformer Architectures <../../ai/ai_engineering_concepts>`
+* :doc:`Artificial Intelligence and Transformer Architectures <../../ai/ai_engineering_concepts/index>`
 
 Further Reading
 ---------------

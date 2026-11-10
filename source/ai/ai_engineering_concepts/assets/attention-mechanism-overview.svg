@@ -1,0 +1,502 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 510" width="960" height="510" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">The Attention Mechanism in Large Language Models</title>
+  <desc id="desc">Illustrative overview of context-dependent word representations, self-attention weights, and the transformer architecture.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+
+        /* Stage 1: Context Dependency (Blue) */
+        --card1-surface: #EFF6FF;
+        --card1-header: #DBEAFE;
+        --card1-border: #93C5FD;
+        --card1-accent: #2563EB;
+        --card1-text: #1D4ED8;
+        --card1-tag-bg: #E0F2FE;
+        --card1-tag-text: #0284C7;
+
+        /* Stage 2: Attention Scoring (Amber/Emerald) */
+        --card2-surface: #FFFBEB;
+        --card2-header: #FEF3C7;
+        --card2-border: #FCD34D;
+        --card2-accent: #D97706;
+        --card2-text: #B45309;
+        --token-bg: #FFFFFF;
+        --token-border: #CBD5E1;
+        --token-text: #334155;
+        --token-focus-bg: #FEF3C7;
+        --token-focus-border: #F59E0B;
+        --token-focus-text: #B45309;
+        --token-target-bg: #ECFDF5;
+        --token-target-border: #10B981;
+        --token-target-text: #047857;
+        --arc-stroke: #059669;
+
+        /* Stage 3: Transformer Revolution (Purple) */
+        --card3-surface: #FAF5FF;
+        --card3-header: #F3E8FF;
+        --card3-border: #D8B4FE;
+        --card3-accent: #7C3AED;
+        --card3-text: #6D28D9;
+        --model-bg: #FFFFFF;
+        --model-border: #E2E8F0;
+        --model-chatgpt: #10A37F;
+        --model-claude: #D97706;
+        --model-gemini: #2563EB;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .35;
+
+          /* Stage 1: Context Dependency (Blue) */
+          --card1-surface: #172554;
+          --card1-header: #1E3A8A;
+          --card1-border: #2563EB;
+          --card1-accent: #60A5FA;
+          --card1-text: #BFDBFE;
+          --card1-tag-bg: #0C4A6E;
+          --card1-tag-text: #BAE6FD;
+
+          /* Stage 2: Attention Scoring (Amber/Emerald) */
+          --card2-surface: #451A03;
+          --card2-header: #78350F;
+          --card2-border: #B45309;
+          --card2-accent: #FBBF24;
+          --card2-text: #FDE68A;
+          --token-bg: #0F172A;
+          --token-border: #334155;
+          --token-text: #CBD5E1;
+          --token-focus-bg: #78350F;
+          --token-focus-border: #F59E0B;
+          --token-focus-text: #FDE68A;
+          --token-target-bg: #064E3B;
+          --token-target-border: #10B981;
+          --token-target-text: #A7F3D0;
+          --arc-stroke: #34D399;
+
+          /* Stage 3: Transformer Revolution (Purple) */
+          --card3-surface: #2E1065;
+          --card3-header: #4C1D95;
+          --card3-border: #6D28D9;
+          --card3-accent: #A78BFA;
+          --card3-text: #DDD6FE;
+          --model-bg: #152238;
+          --model-border: #334155;
+          --model-chatgpt: #34D399;
+          --model-claude: #FBBF24;
+          --model-gemini: #60A5FA;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .35;
+
+        --card1-surface: #172554;
+        --card1-header: #1E3A8A;
+        --card1-border: #2563EB;
+        --card1-accent: #60A5FA;
+        --card1-text: #BFDBFE;
+        --card1-tag-bg: #0C4A6E;
+        --card1-tag-text: #BAE6FD;
+
+        --card2-surface: #451A03;
+        --card2-header: #78350F;
+        --card2-border: #B45309;
+        --card2-accent: #FBBF24;
+        --card2-text: #FDE68A;
+        --token-bg: #0F172A;
+        --token-border: #334155;
+        --token-text: #CBD5E1;
+        --token-focus-bg: #78350F;
+        --token-focus-border: #F59E0B;
+        --token-focus-text: #FDE68A;
+        --token-target-bg: #064E3B;
+        --token-target-border: #10B981;
+        --token-target-text: #A7F3D0;
+        --arc-stroke: #34D399;
+
+        --card3-surface: #2E1065;
+        --card3-header: #4C1D95;
+        --card3-border: #6D28D9;
+        --card3-accent: #A78BFA;
+        --card3-text: #DDD6FE;
+        --model-bg: #152238;
+        --model-border: #334155;
+        --model-chatgpt: #34D399;
+        --model-claude: #FBBF24;
+        --model-gemini: #60A5FA;
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+
+        --card1-surface: #EFF6FF;
+        --card1-header: #DBEAFE;
+        --card1-border: #93C5FD;
+        --card1-accent: #2563EB;
+        --card1-text: #1D4ED8;
+        --card1-tag-bg: #E0F2FE;
+        --card1-tag-text: #0284C7;
+
+        --card2-surface: #FFFBEB;
+        --card2-header: #FEF3C7;
+        --card2-border: #FCD34D;
+        --card2-accent: #D97706;
+        --card2-text: #B45309;
+        --token-bg: #FFFFFF;
+        --token-border: #CBD5E1;
+        --token-text: #334155;
+        --token-focus-bg: #FEF3C7;
+        --token-focus-border: #F59E0B;
+        --token-focus-text: #B45309;
+        --token-target-bg: #ECFDF5;
+        --token-target-border: #10B981;
+        --token-target-text: #047857;
+        --arc-stroke: #059669;
+
+        --card3-surface: #FAF5FF;
+        --card3-header: #F3E8FF;
+        --card3-border: #D8B4FE;
+        --card3-accent: #7C3AED;
+        --card3-text: #6D28D9;
+        --model-bg: #FFFFFF;
+        --model-border: #E2E8F0;
+        --model-chatgpt: #10A37F;
+        --model-claude: #D97706;
+        --model-gemini: #2563EB;
+      }
+
+      .flow-stream {
+        stroke-dasharray: 4 4;
+        animation: flowDash 1.8s linear infinite;
+      }
+      @keyframes flowDash {
+        to { stroke-dashoffset: -16; }
+      }
+      .arc-flow {
+        stroke-dasharray: 5 4;
+        animation: arcDash 2s linear infinite;
+      }
+      @keyframes arcDash {
+        to { stroke-dashoffset: -18; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream, .arc-flow {
+          animation: none !important;
+        .flow-packet {
+          display: none !important;
+        }
+      }
+        animate, animateMotion {
+          dur: 0s !important;
+          repeatCount: 0 !important;
+        }
+      }
+    </style>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="114%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
+    </filter>
+    <marker id="arr-accent" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="11" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--card2-accent)" />
+    </marker>
+    <marker id="arr-purple" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="11" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--card3-accent)" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="510" rx="14" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1" />
+
+  <!-- Header -->
+  <g id="header-group">
+    <rect x="36" y="16" width="272" height="22" rx="5" fill="var(--card3-surface)" stroke="var(--card3-border)" stroke-width="1" />
+    <text x="48" y="31" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--card3-accent)" letter-spacing="0.5">TRANSFORMER &amp; ATTENTION FOUNDATIONS</text>
+
+    <text x="36" y="62" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="800" fill="var(--diagram-title)">The Attention Mechanism in Large Language Models</text>
+    <text x="36" y="83" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="400" fill="var(--diagram-text-muted)">Self-attention combines information from tokens to help represent context-dependent language.</text>
+  </g>
+
+  <!-- STAGE 1: Context Dependency -->
+  <g id="stage-1" transform="translate(36, 102)">
+    <!-- 1. Background fill with drop shadow -->
+    <rect width="276" height="358" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)" />
+    <!-- 2. Header background with rounded top and square bottom corners -->
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 266 A 10 10 0 0 1 276 10 V 38 H 0 Z" fill="var(--card1-header)" />
+    <!-- 3. Header separator line -->
+    <line x1="0" y1="38" x2="276" y2="38" stroke="var(--card1-border)" stroke-width="1" />
+    <!-- 4. Inner Content -->
+    <circle cx="20" cy="19" r="10" fill="var(--card1-accent)" />
+    <text x="20" y="23" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+    <text x="38" y="23" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="var(--card1-text)">Context Dependency</text>
+
+    <!-- Eyebrow & Explanatory Copy -->
+    <text x="16" y="55" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--card1-accent)" letter-spacing="0.5">POLYSEMOUS WORDS</text>
+    <text x="16" y="71" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="600" fill="var(--diagram-text)">Word meaning depends on context:</text>
+    <text x="16" y="87" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="400" fill="var(--diagram-text-muted)">The same word has distinct meanings:</text>
+
+    <!-- Sentence A Box: River Context -->
+    <g transform="translate(14, 98)">
+      <rect width="248" height="74" rx="8" fill="var(--card1-surface)" stroke="var(--card1-border)" stroke-width="1" />
+      <text x="12" y="17" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--card1-accent)" letter-spacing="0.3">SENTENCE A: RIVER CONTEXT</text>
+      <!-- Token visualization -->
+      <rect x="12" y="25" width="224" height="23" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="18" y="41" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="var(--diagram-text)">The <tspan font-weight="700" fill="var(--card1-accent)">bank</tspan> of the river</text>
+      <!-- Meaning badge -->
+      <rect x="12" y="52" width="224" height="16" rx="3" fill="var(--card1-tag-bg)" />
+      <text x="18" y="64" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="600" fill="var(--card1-tag-text)">Meaning: Shoreline / River edge</text>
+    </g>
+
+    <!-- Sentence B Box: Financial Context -->
+    <g transform="translate(14, 180)">
+      <rect width="248" height="74" rx="8" fill="var(--token-target-bg)" stroke="var(--token-target-border)" stroke-width="1" />
+      <text x="12" y="17" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--token-target-text)" letter-spacing="0.3">SENTENCE B: FINANCE CONTEXT</text>
+      <!-- Token visualization -->
+      <rect x="12" y="25" width="224" height="23" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="18" y="41" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="var(--diagram-text)">Money in the <tspan font-weight="700" fill="var(--token-target-text)">bank</tspan></text>
+      <!-- Meaning badge -->
+      <rect x="12" y="52" width="224" height="16" rx="3" fill="var(--token-target-bg)" stroke="var(--token-target-border)" stroke-width="0.5" />
+      <text x="18" y="64" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="600" fill="var(--token-target-text)">Meaning: Financial institution</text>
+    </g>
+
+    <!-- Bottom Summary Box -->
+    <g transform="translate(14, 264)">
+      <rect width="248" height="82" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="12" y="18" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)">Static Embeddings Limitation</text>
+      <text x="12" y="34" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text)">Static vectors assign a single fixed</text>
+      <text x="12" y="48" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text)">vector to "bank" regardless of use.</text>
+      <text x="12" y="62" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="600" fill="var(--card1-accent)">Context can help distinguish usage</text>
+      <text x="12" y="75" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="600" fill="var(--card1-accent)">by using information from other tokens.</text>
+    </g>
+
+    <!-- 5. CRITICAL: Outer card border brought to the front as topmost layer -->
+    <rect width="276" height="358" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+  </g>
+
+  <!-- Connector: Stage 1 -> Stage 2 -->
+  <!-- Comment: Connector between Context Dependency and Attention Scoring -->
+  <line x1="312" y1="281" x2="339" y2="281" stroke="var(--card2-accent)" stroke-width="2" marker-end="url(#arr-accent)" class="flow-stream" />
+
+  <!-- STAGE 2: Attention Scoring -->
+  <g id="stage-2" transform="translate(342, 102)">
+    <!-- 1. Background fill with drop shadow -->
+    <rect width="276" height="358" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)" />
+    <!-- 2. Header background with rounded top and square bottom corners -->
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 266 A 10 10 0 0 1 276 10 V 38 H 0 Z" fill="var(--card2-header)" />
+    <!-- 3. Header separator line -->
+    <line x1="0" y1="38" x2="276" y2="38" stroke="var(--card2-border)" stroke-width="1" />
+    <!-- 4. Inner Content -->
+    <circle cx="20" cy="19" r="10" fill="var(--card2-accent)" />
+    <text x="20" y="23" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+    <text x="38" y="23" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="var(--card2-text)">Attention Scoring</text>
+
+    <!-- Eyebrow & Explanatory Copy -->
+    <text x="16" y="55" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--card2-accent)" letter-spacing="0.5">TOKEN-TO-TOKEN RELEVANCE</text>
+    <text x="16" y="71" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="600" fill="var(--diagram-text)">Scores how much words matter:</text>
+    <text x="16" y="87" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="400" fill="var(--diagram-text-muted)">Mutual affinity across token sequence:</text>
+
+    <!-- Token Sequence & Dynamic Attention Arc -->
+    <g transform="translate(14, 98)">
+      <rect width="248" height="156" rx="8" fill="var(--card2-surface)" stroke="var(--card2-border)" stroke-width="1" />
+
+      <!-- Arc Callout Badge (exact center above arc) -->
+      <g transform="translate(44, 12)">
+        <rect width="160" height="22" rx="11" fill="var(--token-target-bg)" stroke="var(--token-target-border)" stroke-width="1" />
+        <text x="80" y="15" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--token-target-text)" text-anchor="middle">Example river weight: 0.88</text>
+      </g>
+
+      <!-- The Attention Arc connecting "bank" (center x=72) to "river" (center x=207) -->
+      <!-- Comment: Curved attention connection from bank to river -->
+      <path id="attention-arc-path" d="M 72 82 C 72 36, 207 36, 207 82" fill="none" stroke="var(--arc-stroke)" stroke-width="2.5" class="arc-flow" />
+
+      <!-- Animated packet dot traveling along the arc (no CSS transforms) -->
+      <circle class="flow-packet" r="4.5" fill="var(--arc-stroke)">
+        <animateMotion dur="2.4s" repeatCount="indefinite" path="M 72 82 C 72 36, 207 36, 207 82" />
+      </circle>
+
+      <!-- Tokens row at y=82 -->
+      <!-- Token 1: the -->
+      <g transform="translate(10, 82)">
+        <rect width="32" height="26" rx="5" fill="var(--token-bg)" stroke="var(--token-border)" stroke-width="1" />
+        <text x="16" y="17" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="var(--diagram-text-muted)" text-anchor="middle">the</text>
+      </g>
+
+      <!-- Token 2: bank (Focus Token) -->
+      <g transform="translate(48, 82)">
+        <rect width="48" height="26" rx="5" fill="var(--token-focus-bg)" stroke="var(--token-focus-border)" stroke-width="2" />
+        <text x="24" y="17" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11.5" font-weight="700" fill="var(--token-focus-text)" text-anchor="middle">bank</text>
+      </g>
+
+      <!-- Token 3: of -->
+      <g transform="translate(102, 82)">
+        <rect width="28" height="26" rx="5" fill="var(--token-bg)" stroke="var(--token-border)" stroke-width="1" />
+        <text x="14" y="17" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="var(--diagram-text-muted)" text-anchor="middle">of</text>
+      </g>
+
+      <!-- Token 4: the -->
+      <g transform="translate(136, 82)">
+        <rect width="32" height="26" rx="5" fill="var(--token-bg)" stroke="var(--token-border)" stroke-width="1" />
+        <text x="16" y="17" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" fill="var(--diagram-text-muted)" text-anchor="middle">the</text>
+      </g>
+
+      <!-- Token 5: river (Target Token) -->
+      <g transform="translate(174, 82)">
+        <rect width="64" height="26" rx="5" fill="var(--token-target-bg)" stroke="var(--token-target-border)" stroke-width="2" />
+        <text x="32" y="17" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11.5" font-weight="700" fill="var(--token-target-text)" text-anchor="middle">river</text>
+      </g>
+
+      <!-- Token attention weights breakdown -->
+      <g transform="translate(10, 118)">
+        <rect width="228" height="26" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+        <text x="8" y="17" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-title)">Weights:</text>
+        <text x="56" y="17" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" fill="var(--token-target-text)" font-weight="700">river: 0.88</text>
+        <text x="136" y="17" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" fill="var(--diagram-text-muted)">the, of: ~0.04</text>
+      </g>
+    </g>
+
+    <!-- Bottom Summary Box -->
+    <g transform="translate(14, 264)">
+      <rect width="248" height="82" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="12" y="18" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)">Contextual Vector Synthesis</text>
+      <text x="12" y="34" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text)">In this illustrative example,</text>
+      <text x="12" y="48" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text)">the representation for "bank" uses</text>
+      <text x="12" y="62" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="600" fill="var(--arc-stroke)">information from nearby tokens; it does not guarantee</text>
+      <text x="12" y="75" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="600" fill="var(--arc-stroke)">that the intended meaning is resolved.</text>
+    </g>
+
+    <!-- 5. CRITICAL: Outer card border brought to the front as topmost layer -->
+    <rect width="276" height="358" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+  </g>
+
+  <!-- Connector: Stage 2 -> Stage 3 -->
+  <!-- Comment: Connector between Attention Scoring and Transformer Revolution -->
+  <line x1="618" y1="281" x2="645" y2="281" stroke="var(--card3-accent)" stroke-width="2" marker-end="url(#arr-purple)" class="flow-stream" />
+
+  <!-- STAGE 3: Transformer Revolution -->
+  <g id="stage-3" transform="translate(648, 102)">
+    <!-- 1. Background fill with drop shadow -->
+    <rect width="276" height="358" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)" />
+    <!-- 2. Header background with rounded top and square bottom corners -->
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 266 A 10 10 0 0 1 276 10 V 38 H 0 Z" fill="var(--card3-header)" />
+    <!-- 3. Header separator line -->
+    <line x1="0" y1="38" x2="276" y2="38" stroke="var(--card3-border)" stroke-width="1" />
+    <!-- 4. Inner Content -->
+    <circle cx="20" cy="19" r="10" fill="var(--card3-accent)" />
+    <text x="20" y="23" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+    <text x="38" y="23" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="var(--card3-text)">Transformer Revolution</text>
+
+    <!-- Eyebrow & Explanatory Copy -->
+    <text x="16" y="55" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--card3-accent)" letter-spacing="0.5">PARALLEL ARCHITECTURE</text>
+    <text x="16" y="71" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="600" fill="var(--diagram-text)">The 2017 paper introduced the Transformer:</text>
+    <text x="16" y="87" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="400" fill="var(--diagram-text-muted)">Vaswani et al. replaced sequential RNNs:</text>
+
+    <!-- Google 2017 Milestone Box -->
+    <g transform="translate(14, 98)">
+      <rect width="248" height="66" rx="8" fill="var(--card3-surface)" stroke="var(--card3-border)" stroke-width="1.5" />
+
+      <!-- Google G Brand Icon -->
+      <g transform="translate(10, 15)">
+        <circle cx="16" cy="16" r="15" fill="#FFFFFF" stroke="var(--diagram-border)" stroke-width="1" />
+        <path d="M 23 16.5 C 23 15.9 22.9 15.4 22.8 14.8 L 16 14.8 L 16 17.8 L 19.9 17.8 C 19.7 18.8 19.1 19.6 18.2 20.2 L 18.2 22.2 L 20.8 22.2 C 22.3 20.8 23 18.8 23 16.5 Z" fill="#4285F4" />
+        <path d="M 16 23.5 C 18.1 23.5 19.8 22.8 20.8 22.2 L 18.2 20.2 C 17.6 20.6 16.9 20.8 16 20.8 C 14.1 20.8 12.5 19.5 11.9 17.8 L 9.2 17.8 L 9.2 19.9 C 10.6 22.2 13.1 23.5 16 23.5 Z" fill="#34A853" />
+        <path d="M 11.9 17.8 C 11.7 17.2 11.6 16.6 11.6 16 C 11.6 15.4 11.7 14.8 11.9 14.2 L 11.9 12.1 L 9.2 12.1 C 8.6 13.3 8.3 14.6 8.3 16 C 8.3 17.4 8.6 18.7 9.2 19.9 L 11.9 17.8 Z" fill="#FBBC05" />
+        <path d="M 16 11.2 C 17.1 11.2 18.1 11.6 18.9 12.3 L 21.1 10.1 C 19.7 8.8 18.0 8.0 16 8.0 C 13.1 8.0 10.6 9.3 9.2 11.6 L 11.9 13.7 C 12.5 12.0 14.1 11.2 16 11.2 Z" fill="#EA4335" />
+      </g>
+
+      <!-- Paper Details -->
+      <text x="48" y="24" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--card3-text)">Attention Is All You Need</text>
+      <text x="48" y="38" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="500" fill="var(--diagram-text-muted)">Google Research · June 2017</text>
+      <text x="48" y="52" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="600" fill="var(--card3-accent)">Replaced sequential RNN loops</text>
+    </g>
+
+    <!-- Branching lines to Modern LLMs -->
+    <path d="M 138 164 V 172" stroke="var(--card3-border)" stroke-width="1.5" />
+    <path d="M 52 172 H 224" stroke="var(--card3-border)" stroke-width="1.5" />
+    <path d="M 52 172 V 180" stroke="var(--card3-border)" stroke-width="1.5" />
+    <path d="M 138 172 V 180" stroke="var(--card3-border)" stroke-width="1.5" />
+    <path d="M 224 172 V 180" stroke="var(--card3-border)" stroke-width="1.5" />
+
+    <!-- Frontier LLM Badges (y=180 to y=254) -->
+    <!-- Model 1: ChatGPT -->
+    <g transform="translate(14, 180)">
+      <rect width="74" height="74" rx="6" fill="var(--model-bg)" stroke="var(--model-border)" stroke-width="1" />
+      <circle cx="37" cy="24" r="13" fill="#10A37F" />
+      <path d="M 33 21 C 33 19 35 18 37 18 C 39 18 41 19 41 21 L 41 27 C 41 29 39 30 37 30 C 35 30 33 29 33 27 Z" fill="#FFFFFF" opacity="0.9" />
+      <circle cx="37" cy="24" r="3" fill="#10A37F" />
+      <text x="37" y="47" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">ChatGPT</text>
+      <text x="37" y="60" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">OpenAI</text>
+    </g>
+
+    <!-- Model 2: Claude -->
+    <g transform="translate(101, 180)">
+      <rect width="74" height="74" rx="6" fill="var(--model-bg)" stroke="var(--model-border)" stroke-width="1" />
+      <circle cx="37" cy="24" r="13" fill="#D97706" />
+      <path d="M 37 15 L 39 21 L 45 22 L 40 26 L 42 32 L 37 28 L 32 32 L 34 26 L 29 22 L 35 21 Z" fill="#FFFFFF" opacity="0.95" />
+      <text x="37" y="47" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Claude</text>
+      <text x="37" y="60" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Anthropic</text>
+    </g>
+
+    <!-- Model 3: Gemini -->
+    <g transform="translate(188, 180)">
+      <rect width="74" height="74" rx="6" fill="var(--model-bg)" stroke="var(--model-border)" stroke-width="1" />
+      <circle cx="37" cy="24" r="13" fill="#2563EB" />
+      <path d="M 37 14 C 37 19.5 32.5 24 27 24 C 32.5 24 37 28.5 37 34 C 37 28.5 41.5 24 47 24 C 41.5 24 37 19.5 37 14 Z" fill="#FFFFFF" opacity="0.95" />
+      <text x="37" y="47" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Gemini</text>
+      <text x="37" y="60" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Google</text>
+    </g>
+
+    <!-- Bottom Summary Box -->
+    <g transform="translate(14, 264)">
+      <rect width="248" height="82" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="12" y="18" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)">Foundation of Modern AI</text>
+      <text x="12" y="34" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text)">Parallel attention computation</text>
+      <text x="12" y="48" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text)">enabled efficient training across sequence positions,</text>
+      <text x="12" y="62" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="600" fill="var(--card3-accent)">supporting larger transformer models</text>
+      <text x="12" y="75" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="600" fill="var(--card3-accent)">at scale.</text>
+    </g>
+
+    <!-- 5. CRITICAL: Outer card border brought to the front as topmost layer -->
+    <rect width="276" height="358" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+  </g>
+
+  <!-- Global Footer Note -->
+  <text x="480" y="490" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Self-attention computes dynamic context across all sequence tokens in parallel, replacing static word representations.</text>
+</svg>

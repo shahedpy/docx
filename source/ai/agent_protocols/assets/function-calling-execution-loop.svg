@@ -1,0 +1,237 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Function Calling Protocol Multi-Turn Execution Loop</title>
+  <desc id="desc">Conceptual function-calling loop: the application provides tool definitions, the model may return a call, the application validates and runs it, then returns the result. Isolation and authorization depend on the application.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-accent: #0284C7;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #152238;
+          --diagram-surface-subtle: #0F172A;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-surface: #4C1D95;
+          --diagram-purple-border: #7C3AED;
+          --diagram-accent: #38BDF8;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .35;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #152238;
+        --diagram-surface-subtle: #0F172A;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-surface: #4C1D95;
+        --diagram-purple-border: #7C3AED;
+        --diagram-accent: #38BDF8;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .35;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-accent: #0284C7;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+      }
+
+      .flow-stream {
+        stroke-dasharray: 4 4;
+        animation: flowDash 1.8s linear infinite;
+      }
+      @keyframes flowDash {
+        to { stroke-dashoffset: -16; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream {
+          animation: none !important;
+        }
+        .flow-packet {
+          display: none !important;
+        }
+        animate, animateMotion {
+          dur: 0s !important;
+          repeatCount: 0 !important;
+        }
+      }
+    </style>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="114%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
+    </filter>
+    <marker id="arr-purple" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-purple)" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="380" rx="14" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1" />
+
+  <!-- Header -->
+  <g id="header-group">
+    <rect x="36" y="18" width="220" height="22" rx="5" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple)" stroke-width="1" />
+    <text x="48" y="33" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-purple)" letter-spacing="0.5">MODEL TOOL INVOCATION</text>
+
+    <text x="36" y="66" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="800" fill="var(--diagram-title)">Function Calling Multi-Turn Execution Loop</text>
+    <text x="36" y="88" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="400" fill="var(--diagram-text-muted)">The model proposes a call; the application validates and executes it.</text>
+  </g>
+
+  <!-- Stage 1: Tool Declaration -->
+  <g id="stage-1" transform="translate(36, 112)">
+    <rect width="200" height="236" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)" />
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 190 A 10 10 0 0 1 200 10 V 38 H 0 Z" fill="var(--diagram-purple-surface)" />
+    <line x1="0" y1="38" x2="200" y2="38" stroke="var(--diagram-purple-border)" stroke-width="1" />
+    <text x="14" y="24" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-purple)">1. Tool Declaration</text>
+
+    <g transform="translate(14, 52)">
+      <text x="0" y="12" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-text)">Host Supplies Schemas</text>
+      <text x="0" y="28" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text-muted)">Declared in tools: [...]</text>
+
+      <rect y="42" width="172" height="72" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="8" y="58" font-family="Courier,monospace,sans-serif" font-size="9" fill="var(--diagram-purple)">"type": "function"</text>
+      <text x="8" y="72" font-family="Courier,monospace,sans-serif" font-size="9" fill="var(--diagram-text)">"name": "get_metrics"</text>
+      <text x="8" y="86" font-family="Courier,monospace,sans-serif" font-size="9" fill="var(--diagram-text-muted)">"parameters": {</text>
+      <text x="16" y="100" font-family="Courier,monospace,sans-serif" font-size="9" fill="var(--diagram-text-muted)">"hostname": "string"}</text>
+
+      <text x="0" y="132" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">Validate arguments in application code</text>
+      <text x="0" y="146" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">before running the function.</text>
+    </g>
+
+    <rect width="200" height="236" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- Flow 1 -> 2 -->
+  <path d="M 236 215 H 266" fill="none" stroke="var(--diagram-border)" stroke-width="2" />
+  <path d="M 236 215 H 266" fill="none" stroke="var(--diagram-purple)" stroke-width="2" class="flow-stream" marker-end="url(#arr-purple)" />
+  <circle class="flow-packet" r="3.5" fill="var(--diagram-purple)">
+    <animateMotion path="M 236 215 H 266" dur="1.5s" repeatCount="indefinite" />
+  </circle>
+
+  <!-- Stage 2: Model Intent & Arguments -->
+  <g id="stage-2" transform="translate(266, 112)">
+    <rect width="200" height="236" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)" />
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 190 A 10 10 0 0 1 200 10 V 38 H 0 Z" fill="var(--diagram-purple-surface)" />
+    <line x1="0" y1="38" x2="200" y2="38" stroke="var(--diagram-purple-border)" stroke-width="1" />
+    <text x="14" y="24" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-purple)">2. Model Selection</text>
+
+    <g transform="translate(14, 52)">
+      <text x="0" y="12" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-text)">LLM Outputs tool_calls</text>
+      <text x="0" y="28" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text-muted)">Intent + parsed parameters</text>
+
+      <rect y="42" width="172" height="72" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="8" y="58" font-family="Courier,monospace,sans-serif" font-size="9" fill="var(--diagram-purple)">"id": "call_982a"</text>
+      <text x="8" y="72" font-family="Courier,monospace,sans-serif" font-size="9" fill="var(--diagram-text)">"function": {</text>
+      <text x="16" y="86" font-family="Courier,monospace,sans-serif" font-size="9" fill="var(--diagram-text)">"name": "get_metrics"</text>
+      <text x="16" y="100" font-family="Courier,monospace,sans-serif" font-size="9" fill="var(--diagram-text-muted)">"args": "{\"host\":\"p1\"}"</text>
+
+      <text x="0" y="132" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">Model halts generation</text>
+      <text x="0" y="146" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">and delegates execution.</text>
+    </g>
+
+    <rect width="200" height="236" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- Flow 2 -> 3 -->
+  <path d="M 466 215 H 496" fill="none" stroke="var(--diagram-border)" stroke-width="2" />
+  <path d="M 466 215 H 496" fill="none" stroke="var(--diagram-purple)" stroke-width="2" class="flow-stream" marker-end="url(#arr-purple)" />
+  <circle class="flow-packet" r="3.5" fill="var(--diagram-purple)" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.4s" />
+    <animateMotion path="M 466 215 H 496" dur="1.5s" begin="0.4s" repeatCount="indefinite" />
+  </circle>
+
+  <!-- Stage 3: Host Execution -->
+  <g id="stage-3" transform="translate(496, 112)">
+    <rect width="200" height="236" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)" />
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 190 A 10 10 0 0 1 200 10 V 38 H 0 Z" fill="var(--diagram-purple-surface)" />
+    <line x1="0" y1="38" x2="200" y2="38" stroke="var(--diagram-purple-border)" stroke-width="1" />
+    <text x="14" y="24" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-purple)">3. Application Execution</text>
+
+    <g transform="translate(14, 52)">
+      <text x="0" y="12" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-text)">Application Dispatch</text>
+      <text x="0" y="28" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text-muted)">Host executes function code</text>
+
+      <rect y="42" width="172" height="72" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="8" y="58" font-family="Courier,monospace,sans-serif" font-size="9" fill="var(--diagram-purple)">output = fetch(host)</text>
+      <text x="8" y="72" font-family="Courier,monospace,sans-serif" font-size="9" fill="var(--diagram-text)">{ "cpu": 42.5%,</text>
+      <text x="10" y="86" font-family="Courier,monospace,sans-serif" font-size="9" fill="var(--diagram-text)">  "mem": "14GB" }</text>
+      <text x="8" y="100" font-family="Courier,monospace,sans-serif" font-size="9" fill="var(--diagram-text-muted)">status: 200 OK</text>
+
+      <text x="0" y="132" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">Application checks permissions</text>
+      <text x="0" y="146" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">and handles errors.</text>
+    </g>
+
+    <rect width="200" height="236" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- Flow 3 -> 4 -->
+  <path d="M 696 215 H 726" fill="none" stroke="var(--diagram-border)" stroke-width="2" />
+  <path d="M 696 215 H 726" fill="none" stroke="var(--diagram-purple)" stroke-width="2" class="flow-stream" marker-end="url(#arr-purple)" />
+  <circle class="flow-packet" r="3.5" fill="var(--diagram-purple)" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.8s" />
+    <animateMotion path="M 696 215 H 726" dur="1.5s" begin="0.8s" repeatCount="indefinite" />
+  </circle>
+
+  <!-- Stage 4: State Synthesis -->
+  <g id="stage-4" transform="translate(726, 112)">
+    <rect width="198" height="236" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)" />
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 188 A 10 10 0 0 1 198 10 V 38 H 0 Z" fill="var(--diagram-purple-surface)" />
+    <line x1="0" y1="38" x2="198" y2="38" stroke="var(--diagram-purple-border)" stroke-width="1" />
+    <text x="14" y="24" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-purple)">4. State Synthesis</text>
+
+    <g transform="translate(14, 52)">
+      <text x="0" y="12" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-text)">Append Result to Turns</text>
+      <text x="0" y="28" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text-muted)">role: "tool", call_id</text>
+
+      <rect y="42" width="170" height="72" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="8" y="58" font-family="Courier,monospace,sans-serif" font-size="9" fill="var(--diagram-purple)">"role": "tool"</text>
+      <text x="8" y="72" font-family="Courier,monospace,sans-serif" font-size="9" fill="var(--diagram-text)">"tool_call_id": "982a"</text>
+      <text x="8" y="86" font-family="Courier,monospace,sans-serif" font-size="9" fill="var(--diagram-text-muted)">"content": "{\"cpu\":42}"</text>
+      <text x="8" y="100" font-family="Courier,monospace,sans-serif" font-size="9" fill="var(--diagram-accent)">Tool result returned</text>
+
+      <text x="0" y="132" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">State preserved across</text>
+      <text x="0" y="146" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">subsequent turns.</text>
+    </g>
+
+    <rect width="198" height="236" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+</svg>

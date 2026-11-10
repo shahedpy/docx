@@ -226,4 +226,4 @@ Related topics
 
 * :doc:`practical_ai_workflows` for tool selection and complete workflows.
 * :ref:`ai-reusable-skills` for packaging repeated procedures.
-* :doc:`production_rag` for retrieval, source grounding, and evaluation.
+* :doc:`production_rag/index` for retrieval, source grounding, and evaluation.

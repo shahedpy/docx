@@ -1,0 +1,275 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Temperature Softmax Scaling and Sampling Controls</title>
+  <desc id="desc">Illustrative probability curves show temperature scaling and Top-P and Top-K sampling controls; settings and API behavior vary by model.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+
+        /* Column 1: Math (Blue) */
+        --c1-color: #2563EB;
+        --c1-bg: #EFF6FF;
+        --c1-border: #93C5FD;
+
+        /* Column 2: Curves (Emerald) */
+        --c2-color: #059669;
+        --c2-bg: #ECFDF5;
+        --c2-border: #A7F3D0;
+
+        /* Column 3: Parameters (Amber) */
+        --c3-color: #D97706;
+        --c3-bg: #FFFBEB;
+        --c3-border: #FCD34D;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .35;
+
+          --c1-color: #60A5FA;
+          --c1-bg: #172554;
+          --c1-border: #2563EB;
+
+          --c2-color: #34D399;
+          --c2-bg: #064E3B;
+          --c2-border: #059669;
+
+          --c3-color: #FBBF24;
+          --c3-bg: #451A03;
+          --c3-border: #B45309;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .35;
+
+        --c1-color: #60A5FA;
+        --c1-bg: #172554;
+        --c1-border: #2563EB;
+
+        --c2-color: #34D399;
+        --c2-bg: #064E3B;
+        --c2-border: #059669;
+
+        --c3-color: #FBBF24;
+        --c3-bg: #451A03;
+        --c3-border: #B45309;
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+
+        --c1-color: #2563EB;
+        --c1-bg: #EFF6FF;
+        --c1-border: #93C5FD;
+
+        --c2-color: #059669;
+        --c2-bg: #ECFDF5;
+        --c2-border: #A7F3D0;
+
+        --c3-color: #D97706;
+        --c3-bg: #FFFBEB;
+        --c3-border: #FCD34D;
+      }
+
+      .calc-flow {
+        stroke-dasharray: 4 4;
+        animation: calcDash 2s linear infinite;
+      }
+      @keyframes calcDash {
+        to { stroke-dashoffset: -16; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .calc-flow {
+          animation: none !important;
+        }
+      }
+    </style>
+    <filter id="dist-shadow" x="-5%" y="-5%" width="110%" height="114%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
+    </filter>
+    <marker id="marker-arr-dist" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-border)" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="430" rx="14" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1" />
+
+  <!-- Header -->
+  <g id="header-group">
+    <rect x="36" y="16" width="232" height="22" rx="5" fill="var(--c1-bg)" stroke="var(--c1-border)" stroke-width="1" />
+    <text x="48" y="31" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--c1-color)" letter-spacing="0.5">SAMPLING MATHEMATICS &amp; TUNING</text>
+
+    <text x="36" y="62" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="800" fill="var(--diagram-title)">Softmax Temperature and Sampling Strategies</text>
+    <text x="36" y="83" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="400" fill="var(--diagram-text-muted)">Mathematical scaling of vocabulary logits alongside Top-P nucleus sampling and Top-K candidate filters.</text>
+  </g>
+
+  <!-- Left Column: Temperature Softmax Formula -->
+  <g id="col-math" transform="translate(36, 102)">
+    <rect width="254" height="280" rx="10" fill="var(--diagram-surface)" filter="url(#dist-shadow)" />
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 244 A 10 10 0 0 1 254 10 V 38 H 0 Z" fill="var(--diagram-surface-subtle)" />
+    <line x1="0" y1="38" x2="254" y2="38" stroke="var(--diagram-border)" stroke-width="1" />
+    <text x="16" y="24" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">1. Logit Temperature Scaling</text>
+
+    <!-- Formula Box -->
+    <g transform="translate(14, 46)">
+      <rect width="226" height="62" rx="8" fill="var(--c1-bg)" stroke="var(--c1-border)" stroke-width="1" />
+      <text x="113" y="17" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--c1-color)" text-anchor="middle">TEMPERATURE-SCALED SOFTMAX</text>
+      <text x="113" y="35" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">P(wᵢ) =</text>
+      <text x="113" y="51" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" font-weight="700" fill="var(--c1-color)" text-anchor="middle">exp(zᵢ / T) / ∑ exp(zⱼ / T)</text>
+    </g>
+
+    <!-- Mechanism Explanation -->
+    <g transform="translate(14, 116)">
+      <rect width="226" height="78" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="10" y="15" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--c1-color)">EFFECT ON LOGIT GAPS (zᵢ / T)</text>
+      <text x="10" y="29" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">• T &lt; 1.0 (e.g. 0.2): Divisor &lt; 1</text>
+      <text x="10" y="41" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">  magnifies differences, peaking top score.</text>
+      <text x="10" y="54" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">• T &gt; 1.0 (e.g. 1.2): Divisor &gt; 1</text>
+      <text x="10" y="66" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">  shrinks differences, flattening weights.</text>
+    </g>
+
+    <!-- Boundary Cases -->
+    <g transform="translate(14, 202)">
+      <rect width="226" height="66" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="10" y="16" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-title)">THEORETICAL BOUNDARIES</text>
+      <text x="10" y="31" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">• T → 0: Argmax (Greedy Decoding)</text>
+      <text x="10" y="44" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">• T = 1.0: Raw unscaled model output</text>
+      <text x="10" y="57" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">• T → ∞: Uniform random noise</text>
+    </g>
+
+    <rect width="254" height="280" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+  </g>
+
+  <!-- Connector: Col 1 -> Col 2 -->
+  <line x1="290" y1="242" x2="318" y2="242" stroke="var(--diagram-border)" stroke-width="2" marker-end="url(#marker-arr-dist)" class="calc-flow" />
+
+  <!-- Center Column: Distribution Curves Comparison -->
+  <g id="col-curves" transform="translate(322, 102)">
+    <rect width="296" height="280" rx="10" fill="var(--diagram-surface)" filter="url(#dist-shadow)" />
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 286 A 10 10 0 0 1 296 10 V 38 H 0 Z" fill="var(--diagram-surface-subtle)" />
+    <line x1="0" y1="38" x2="296" y2="38" stroke="var(--diagram-border)" stroke-width="1" />
+    <text x="16" y="24" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">2. Probability Density Curves</text>
+
+    <!-- Curve 1: T = 0.2 (Sharp Spike) -->
+    <g transform="translate(14, 48)">
+      <rect width="268" height="66" rx="6" fill="var(--c2-bg)" stroke="var(--c2-border)" stroke-width="1" />
+      <text x="10" y="15" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--c2-color)">LOW TEMP (T = 0.2)</text>
+      <text x="258" y="15" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="600" fill="var(--c2-color)" text-anchor="end">Concentrated example</text>
+      <!-- Visual representation of sharp curve -->
+      <path d="M 10 54 H 55 Q 70 54, 75 24 Q 80 54, 95 54 H 255" fill="none" stroke="var(--c2-color)" stroke-width="2.5" />
+      <circle cx="75" cy="24" r="3.5" fill="var(--c2-color)" />
+      <text x="86" y="27" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c2-color)">Top token ~94%</text>
+      <text x="255" y="50" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="end">Low-probability tail</text>
+    </g>
+
+    <!-- Curve 2: T = 0.7 (Balanced Default) -->
+    <g transform="translate(14, 122)">
+      <rect width="268" height="66" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="10" y="15" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--diagram-title)">EXAMPLE (T = 0.7)</text>
+      <text x="258" y="15" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="end">Illustrative setting</text>
+      <!-- Visual representation of balanced curve -->
+      <path d="M 10 54 H 40 Q 62 54, 75 32 Q 88 54, 115 54 H 255" fill="none" stroke="var(--diagram-title)" stroke-width="2" />
+      <circle cx="75" cy="32" r="3" fill="var(--diagram-title)" />
+      <text x="86" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="var(--diagram-title)">Top token ~65%</text>
+      <text x="255" y="50" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="end">Moderate tail (35%)</text>
+    </g>
+
+    <!-- Curve 3: T = 1.2 (High Entropy / Flat) -->
+    <g transform="translate(14, 196)">
+      <rect width="268" height="66" rx="6" fill="var(--c3-bg)" stroke="var(--c3-border)" stroke-width="1" />
+      <text x="10" y="15" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--c3-color)">HIGH TEMP (T = 1.2)</text>
+      <text x="258" y="15" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="600" fill="var(--c3-color)" text-anchor="end">Flattened · High Entropy</text>
+      <!-- Visual representation of flat curve -->
+      <path d="M 10 54 H 20 Q 45 46, 75 36 Q 115 36, 170 52 H 255" fill="none" stroke="var(--c3-color)" stroke-width="2.5" />
+      <circle cx="75" cy="36" r="3.5" fill="var(--c3-color)" />
+      <text x="86" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c3-color)">Top token ~38%</text>
+      <text x="255" y="50" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" font-weight="500" fill="var(--c3-color)" text-anchor="end" opacity="0.9">Diverse sample space</text>
+    </g>
+
+    <rect width="296" height="280" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+  </g>
+
+  <!-- Connector: Col 2 -> Col 3 -->
+  <line x1="618" y1="242" x2="646" y2="242" stroke="var(--diagram-border)" stroke-width="2" marker-end="url(#marker-arr-dist)" class="calc-flow" />
+
+  <!-- Right Column: Sampling Controls (Top-P & Top-K) -->
+  <g id="col-controls" transform="translate(650, 102)">
+    <rect width="274" height="280" rx="10" fill="var(--diagram-surface)" filter="url(#dist-shadow)" />
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 264 A 10 10 0 0 1 274 10 V 38 H 0 Z" fill="var(--diagram-surface-subtle)" />
+    <line x1="0" y1="38" x2="274" y2="38" stroke="var(--diagram-border)" stroke-width="1" />
+    <text x="16" y="24" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">3. Complementary Controls</text>
+
+    <!-- Top-P (Nucleus Sampling) Box -->
+    <g transform="translate(14, 46)">
+      <rect width="246" height="74" rx="6" fill="var(--c1-bg)" stroke="var(--c1-border)" stroke-width="1" />
+      <text x="10" y="15" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" fill="var(--c1-color)">TOP-P (NUCLEUS SAMPLING)</text>
+      <text x="10" y="28" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">Accumulates tokens until cumulative</text>
+      <text x="10" y="39" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">probability reaches threshold P (e.g. 0.90).</text>
+      <text x="10" y="52" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)">Dynamically sizes the candidate pool.</text>
+    </g>
+
+    <!-- Top-K Sampling Box -->
+    <g transform="translate(14, 126)">
+      <rect width="246" height="54" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="10" y="15" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" fill="var(--diagram-title)">TOP-K SAMPLING</text>
+      <text x="10" y="29" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">Strictly keeps top K candidates (e.g. 40).</text>
+      <text x="10" y="42" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">Zeroes out all remaining vocabulary tokens.</text>
+    </g>
+
+    <!-- Evaluation reminder -->
+    <g transform="translate(14, 186)">
+      <rect width="246" height="84" rx="6" fill="var(--c2-bg)" stroke="var(--c2-border)" stroke-width="1" />
+      <text x="10" y="15" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--c2-color)">EVALUATE SETTINGS</text>
+      <text x="10" y="29" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-title)">Compare settings on representative tasks.</text>
+      <text x="10" y="43" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-title)">Check correctness and output format.</text>
+      <text x="10" y="57" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-title)">Verify RAG citations separately.</text>
+      <text x="10" y="75" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)">Change one setting at a time.</text>
+    </g>
+
+    <rect width="274" height="280" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+  </g>
+
+  <!-- Global Footer Note -->
+  <text x="480" y="410" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Temperature reshapes distribution sharpness; Top-P dynamically truncates the low-probability tail.</text>
+</svg>
+
