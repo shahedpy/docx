@@ -867,23 +867,10 @@ Rendered quality is part of correctness.
 
 When creating Git commits, follow the atomic commit guidelines defined in:
 
-[Atomic Commit Guidelines](agent_guidelines/atomic_commit.md)
-
-### Requirements
-
-- Read `agent_guidelines/atomic_commit.md` before staging or committing changes.
-- Treat the guidelines as mandatory for all AI-generated commits.
-- Keep commits atomic, logically grouped, and independently reviewable.
-- Follow the commit message conventions defined in the referenced file.
-- Preserve all existing Git workflow instructions in this `AGENTS.md`.
-- If instructions conflict, follow the more specific rule unless it contradicts a higher-priority instruction.
+[`agent_guidelines/atomic_commit.md`](agent_guidelines/atomic_commit.md)
 
 ### Branch and Pull Request Workflow
 
 Never commit directly to `main`. Follow the branch and PR workflow defined in:
 
-[Branch and PR Workflow](agent_guidelines/git_branch_workflow.md)
-
-- Read `agent_guidelines/git_branch_workflow.md` before pushing any changes.
-- Always create a new branch from `main`, push it, and open a pull request.
-- Do not merge the pull request unless the user explicitly instructs you to.
+[`agent_guidelines/git_branch_workflow.md`](agent_guidelines/git_branch_workflow.md)
