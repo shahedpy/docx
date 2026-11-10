@@ -10,9 +10,10 @@ Recommended learning path
 
 1. **Programming Fundamentals**: Learn computer system architecture, syntax,
    structured control flow, object-oriented modeling, and verifiable implementation
-   in :doc:`Programming Fundamentals <programming/index>` (covering computer
-   organization, operating systems, developer vocabulary, Python, Go, Swift,
-   and programming language domains).
+   in :doc:`Programming Fundamentals <programming/index>` and explore core computer
+   systems in :doc:`Operating System <operating_system/index>` (covering processes,
+   memory layouts, CPU scheduling, and deadlocks), along with developer vocabulary,
+   Python, Go, Swift, and programming language domains.
 2. **Version Control and Collaboration**: Track repository snapshots, manage
    branches, and resolve merges with :doc:`Git <git/index>`, then collaborate
    through SSH authentication, pull requests, issue linking, GitHub CLI workflows, and Codespaces with :doc:`GitHub
@@ -103,6 +104,8 @@ Browse by goal
 
    * :doc:`Write code and master algorithms <programming/index>`
      Programming paradigms, developer vocabulary, Python, Go, Swift, language domains, code quality, and data structures.
+   * :doc:`Understand operating systems and processes <operating_system/index>`
+     System software, process lifecycle, virtual memory layout, CPU scheduling (FCFS, SRTF), and deadlock prevention.
    * :doc:`Track revisions and collaborate <git/index>`
      Git branches, commit workflows, merge resolution, and GitHub pull requests.
    * :doc:`Ensure software quality and delivery <software_testing/index>`
@@ -161,6 +164,8 @@ Reference and further reading
   scoped security assessment, Django test coverage, reporting, and retesting.
 - :doc:`Linux Interview Notes <devops/linux/interview_questions>`:
   30 core interview questions and answers covering kernel architecture, processes, storage, networking, services, and security.
+- :doc:`Operating System <operating_system/index>`:
+  process states, virtual memory layout, non-preemptive FCFS, preemptive SRTF CPU scheduling, and deadlock Coffman conditions.
 - :doc:`Network Types by Geographic Scope <networking/network_types>`:
   compare PAN, LAN, CAN, MAN, and WAN by their approximate reach.
 - :doc:`OSI Model and Network Communication <networking/osi_model>`:

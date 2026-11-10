@@ -779,6 +779,6 @@ Related Topics
 - :doc:`index`: Operating system architecture, process control blocks (PCBs), scheduler hierarchies, and memory layouts.
 - :doc:`fcfs_scheduling`: Non-preemptive First Come First Serve mechanics, convoy effect analysis, and baseline Gantt charts.
 - :doc:`deadlock`: Mutual exclusion, Coffman conditions, resource-allocation graphs, and banker's algorithm.
-- :doc:`../computer_architecture`: Processor execution pipelines, registers, arithmetic logic units, and system buses.
-- :doc:`../../devops/linux/commands`: Linux process monitoring and scheduling tools (``ps aux``, ``top``, ``htop``, ``chrt``, ``nice``, ``renice``).
+- :doc:`../programming/computer_architecture`: Processor execution pipelines, registers, arithmetic logic units, and system buses.
+- :doc:`../devops/linux/commands`: Linux process monitoring and scheduling tools (``ps aux``, ``top``, ``htop``, ``chrt``, ``nice``, ``renice``).
 

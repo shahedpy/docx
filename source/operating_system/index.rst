@@ -514,7 +514,7 @@ Related Topics
 
 - :doc:`First Come First Serve (FCFS) Scheduling <fcfs_scheduling>`: Non-preemptive queue scheduling, turnaround/waiting formulas, and the convoy effect.
 - :doc:`Deadlock <deadlock>`: Detailed analysis of Coffman conditions and prevention mechanisms.
-- :doc:`../computer_architecture`: Central processing unit, memory hierarchy, and hardware buses.
-- :doc:`../fundamentals`: Programming language compilation, interpreters, and runtime execution.
-- :doc:`../../networking/ports`: Network sockets, port allocation, and transport-layer communication.
-- :doc:`../../devops/linux/commands`: Linux process management commands (``ps``, ``top``, ``kill``).
+- :doc:`../programming/computer_architecture`: Central processing unit, memory hierarchy, and hardware buses.
+- :doc:`../programming/fundamentals`: Programming language compilation, interpreters, and runtime execution.
+- :doc:`../networking/ports`: Network sockets, port allocation, and transport-layer communication.
+- :doc:`../devops/linux/commands`: Linux process management commands (``ps``, ``top``, ``kill``).

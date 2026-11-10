@@ -72,7 +72,7 @@ explanations and examples.
      - :doc:`Computer Architecture <computer_architecture>`
    * - What is an operating system?
      - System software that manages computer resources and provides common services to applications.
-     - :doc:`Operating System <operating_system/index>`
+     - :doc:`Operating System <../operating_system/index>`
    * - What does URL stand for?
      - Uniform Resource Locator, an address that identifies a resource and how to access it.
      - :doc:`URLs <../networking/url>`

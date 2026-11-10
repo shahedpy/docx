@@ -564,5 +564,5 @@ Related Topics
 - :doc:`srtf_scheduling`: Preemptive Shortest Remaining Time First mechanics, starvation mitigation via aging, and optimal latency calculations.
 - :doc:`index`: Operating system abstractions, process lifecycles, memory layout, and scheduler hierarchies.
 - :doc:`deadlock`: Mutual exclusion, resource-allocation graphs, Coffman conditions, and deadlock avoidance.
-- :doc:`../computer_architecture`: Central processing unit cores, execution registers, and system buses.
-- :doc:`../../devops/linux/commands`: Linux process inspection commands (``ps aux``, ``top``, ``htop``, ``chrt``, ``nice``).
+- :doc:`../programming/computer_architecture`: Central processing unit cores, execution registers, and system buses.
+- :doc:`../devops/linux/commands`: Linux process inspection commands (``ps aux``, ``top``, ``htop``, ``chrt``, ``nice``).

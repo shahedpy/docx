@@ -38,7 +38,9 @@ For additional SQL exercises, see :ref:`Real-World SQL Query Patterns
 Software Testing and Quality Assurance progresses from quality and test
 design through integration and API checks to system and release evidence, then
 :doc:`user and acceptance testing <software_testing/user_acceptance_testing>`
-and automation.
+and automation. Programming Fundamentals covers core system architecture,
+clean coding, and :doc:`Operating System <operating_system/index>` concepts
+such as process lifecycles, memory layout, CPU scheduling, and deadlocks.
 
 .. include:: _includes/table-of-contents.inc
 
@@ -48,6 +50,7 @@ and automation.
    :hidden:
 
    programming/index
+   operating_system/index
    git/index
    dsa/index
 
