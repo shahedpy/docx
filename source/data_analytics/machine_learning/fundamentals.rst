@@ -246,3 +246,6 @@ Related Topics
   splits, overfitting diagnostics, and regularized loss objectives.
 * :doc:`Evaluate Predictive Models <../model_evaluation>` for loss metrics and
   confusion matrices.
+* :doc:`AI Paradigms and Architecture Layers <../../ai/ai_paradigms>` for how
+  classical machine learning connects to deep learning, foundation models, and
+  autonomous agents.

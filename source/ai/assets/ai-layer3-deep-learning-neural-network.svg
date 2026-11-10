@@ -1,0 +1,350 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="dl-net-title dl-net-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="dl-net-title">Layer 3: Deep Learning Architecture</title>
+  <desc id="dl-net-desc">Architecture diagram of a deep neural network processing raw image pixels through successive hidden layers from low-level edges to mid-level shapes to high-level object features, producing a cat prediction.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #E0F2FE;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F3E8FF;
+        --diagram-purple-border: #DDD6FE;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-purple-text: #FFFFFF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #152238;
+          --diagram-surface-subtle: #0F172A;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #38BDF8;
+          --diagram-accent-surface: #082F49;
+          --diagram-accent-border: #0369A1;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #059669;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #B45309;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-surface: #2E1065;
+          --diagram-purple-border: #6D28D9;
+          --badge-accent-text: #082F49;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+          --badge-purple-text: #2E1065;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .35;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #152238;
+        --diagram-surface-subtle: #0F172A;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #38BDF8;
+        --diagram-accent-surface: #082F49;
+        --diagram-accent-border: #0369A1;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #059669;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #B45309;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-surface: #2E1065;
+        --diagram-purple-border: #6D28D9;
+        --badge-accent-text: #082F49;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+        --badge-purple-text: #2E1065;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .35;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #E0F2FE;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F3E8FF;
+        --diagram-purple-border: #DDD6FE;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-purple-text: #FFFFFF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+      }
+
+      .flow-stream {
+        stroke-dasharray: 5 4;
+        animation: flowDash 2.4s linear infinite;
+      }
+      @keyframes flowDash {
+        to { stroke-dashoffset: -18; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream {
+          animation: none !important;
+        }
+        .flow-packet {
+          display: none !important;
+        }
+      }
+    </style>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
+    </filter>
+    <marker id="arr-purple" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="11" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-purple)" />
+    </marker>
+    <marker id="arr-accent" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="11" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent)" />
+    </marker>
+    <marker id="arr-success" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="11" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-success)" />
+    </marker>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="960" height="420" rx="14" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1" />
+
+  <!-- Header Section -->
+  <g id="header-group">
+    <rect x="36" y="16" width="310" height="22" rx="5" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)" stroke-width="1" />
+    <text x="48" y="31" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="750" fill="var(--diagram-purple)" letter-spacing="0.5">LAYER 3: HIERARCHICAL REPRESENTATION</text>
+
+    <text x="36" y="58" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="800" fill="var(--diagram-title)">Deep Learning: Automated Feature Extraction in Neural Networks</text>
+    <text x="36" y="77" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted)">Many-layer neural networks learn their own feature hierarchies directly from raw sensory tensors (pixels, audio, and text).</text>
+  </g>
+
+  <!-- FLOW PATHS (Declared before nodes so they glide underneath cleanly) -->
+  <!-- Connector 1: Raw Input (216, 214) -> Neural Net Shell (276, 214) -->
+  <path id="path-raw-to-net" d="M 216 214 L 276 214" fill="none" stroke="var(--diagram-accent)" stroke-width="2" class="flow-stream" marker-end="url(#arr-accent)" />
+  <circle r="4" fill="var(--diagram-accent)" class="flow-packet" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.1s" />
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.1s" path="M 216 214 L 276 214" />
+  </circle>
+
+  <!-- Internal Layer Connections -->
+  <!-- Layer 1 (412, 214) -> Layer 2 (436, 214) -->
+  <path id="path-l1-to-l2" d="M 412 214 L 436 214" fill="none" stroke="var(--diagram-purple)" stroke-width="2" class="flow-stream" marker-end="url(#arr-purple)" />
+  <circle r="4" fill="var(--diagram-purple)" class="flow-packet" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.7s" />
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.7s" path="M 412 214 L 436 214" />
+  </circle>
+
+  <!-- Layer 2 (556, 214) -> Layer N (580, 214) -->
+  <path id="path-l2-to-ln" d="M 556 214 L 580 214" fill="none" stroke="var(--diagram-purple)" stroke-width="2" class="flow-stream" marker-end="url(#arr-purple)" />
+  <circle r="4" fill="var(--diagram-purple)" class="flow-packet" opacity="0">
+    <set attributeName="opacity" to="1" begin="1.3s" />
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.3s" path="M 556 214 L 580 214" />
+  </circle>
+
+  <!-- Connector 2: Neural Net Shell (716, 214) -> Semantic Output (766, 214) -->
+  <path id="path-net-to-out" d="M 716 214 L 766 214" fill="none" stroke="var(--diagram-success)" stroke-width="2" class="flow-stream" marker-end="url(#arr-success)" />
+  <circle r="4" fill="var(--diagram-success)" class="flow-packet" opacity="0">
+    <set attributeName="opacity" to="1" begin="1.9s" />
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.9s" path="M 716 214 L 766 214" />
+  </circle>
+
+  <!-- ==================== COLUMN 1: RAW INPUT ==================== -->
+  <g id="card-raw-input" filter="url(#shadow)">
+    <rect x="36" y="104" width="180" height="220" rx="10" fill="var(--diagram-surface)" />
+    <path d="M 36 114 A 10 10 0 0 1 46 104 L 206 104 A 10 10 0 0 1 216 114 L 216 132 L 36 132 Z" fill="var(--diagram-surface-strong)" />
+    <text x="48" y="123" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="750" fill="var(--diagram-title)">RAW SENSORY TENSOR</text>
+
+    <!-- Image / Sensor Icon -->
+    <g transform="translate(50, 146)">
+      <rect width="20" height="20" rx="3" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1.2" />
+      <circle cx="6" cy="6" r="2" fill="var(--diagram-accent)" />
+      <polygon points="3,17 9,10 13,14 17,8 17,17" fill="var(--diagram-accent)" opacity="0.6" />
+      <text x="28" y="14" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="750" fill="var(--diagram-title)">Raw Input</text>
+    </g>
+
+    <!-- Pixel Grid representation -->
+    <g transform="translate(50, 178)">
+      <rect width="152" height="48" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="10" y="18" font-family="monospace" font-size="9" fill="var(--diagram-title)">[256, 256, 3] RGB</text>
+      <text x="10" y="36" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)">Pixels, audio waveforms, or text</text>
+    </g>
+
+    <text x="126" y="254" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="600" fill="var(--diagram-accent)" text-anchor="middle">Zero Hand-Crafting</text>
+    <text x="126" y="272" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)" text-anchor="middle">
+      <tspan x="126" dy="0">No manual edge detectors</tspan>
+      <tspan x="126" dy="12">or hand-engineered features</tspan>
+    </text>
+
+    <rect x="36" y="104" width="180" height="220" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- ==================== COLUMN 2: DEEP NEURAL NETWORK ==================== -->
+  <g id="card-neural-net" filter="url(#shadow)">
+    <!-- Container Shell -->
+    <rect x="276" y="104" width="440" height="220" rx="10" fill="var(--diagram-surface)" />
+    <path d="M 276 114 A 10 10 0 0 1 286 104 L 706 104 A 10 10 0 0 1 716 114 L 716 132 L 276 132 Z" fill="var(--diagram-purple-surface)" />
+    <text x="290" y="123" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="750" fill="var(--diagram-purple)">DEEP NEURAL NETWORK: END-TO-END REPRESENTATIONS</text>
+
+    <!-- Sub-Stage 1: Layer 1 (Low-level Edges) -->
+    <g transform="translate(292, 144)">
+      <rect width="120" height="166" rx="6" fill="var(--diagram-surface-strong)" stroke="var(--diagram-purple-border)" stroke-width="1" />
+      <rect x="8" y="8" width="56" height="18" rx="3" fill="var(--diagram-purple-surface)" />
+      <text x="36" y="20" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="750" fill="var(--diagram-purple)" text-anchor="middle">LAYER 1</text>
+
+      <text x="10" y="44" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="750" fill="var(--diagram-title)">Edges</text>
+
+      <!-- Visual Edges Diagram -->
+      <g transform="translate(10, 54)">
+        <rect width="100" height="48" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="0.8" />
+        <line x1="15" y1="12" x2="35" y2="12" stroke="var(--diagram-purple)" stroke-width="2" />
+        <line x1="50" y1="8" x2="50" y2="28" stroke="var(--diagram-purple)" stroke-width="2" />
+        <line x1="68" y1="10" x2="88" y2="30" stroke="var(--diagram-purple)" stroke-width="2" />
+        <line x1="20" y1="36" x2="40" y2="24" stroke="var(--diagram-purple)" stroke-width="2" />
+      </g>
+
+      <text x="10" y="118" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)">
+        <tspan x="10" dy="0">Gradient contrasts,</tspan>
+        <tspan x="10" dy="11">directional edges,</tspan>
+        <tspan x="10" dy="11">color transitions</tspan>
+      </text>
+    </g>
+
+    <!-- Sub-Stage 2: Layer 2 (Mid-level Shapes) -->
+    <g transform="translate(436, 144)">
+      <rect width="120" height="166" rx="6" fill="var(--diagram-surface-strong)" stroke="var(--diagram-purple-border)" stroke-width="1" />
+      <rect x="8" y="8" width="56" height="18" rx="3" fill="var(--diagram-purple-surface)" />
+      <text x="36" y="20" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="750" fill="var(--diagram-purple)" text-anchor="middle">LAYER 2</text>
+
+      <text x="10" y="44" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="750" fill="var(--diagram-title)">Shapes</text>
+
+      <!-- Visual Shapes Diagram -->
+      <g transform="translate(10, 54)">
+        <rect width="100" height="48" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="0.8" />
+        <circle cx="28" cy="24" r="12" fill="none" stroke="var(--diagram-purple)" stroke-width="2" />
+        <polygon points="56,36 70,12 84,36" fill="none" stroke="var(--diagram-purple)" stroke-width="2" />
+      </g>
+
+      <text x="10" y="118" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)">
+        <tspan x="10" dy="0">Geometric contours,</tspan>
+        <tspan x="10" dy="11">textures, corners,</tspan>
+        <tspan x="10" dy="11">part junctions</tspan>
+      </text>
+    </g>
+
+    <!-- Sub-Stage 3: Layer N (High-level Objects) -->
+    <g transform="translate(580, 144)">
+      <rect width="120" height="166" rx="6" fill="var(--diagram-surface-strong)" stroke="var(--diagram-purple-border)" stroke-width="1" />
+      <rect x="8" y="8" width="56" height="18" rx="3" fill="var(--diagram-purple-surface)" />
+      <text x="36" y="20" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="750" fill="var(--diagram-purple)" text-anchor="middle">LAYER N</text>
+
+      <text x="10" y="44" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="750" fill="var(--diagram-title)">Objects</text>
+
+      <!-- Visual Objects Diagram -->
+      <g transform="translate(10, 54)">
+        <rect width="100" height="48" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="0.8" />
+        <!-- Cat Face Silhouette (Ears, Eyes, Whiskers) -->
+        <polygon points="28,26 36,12 44,26" fill="none" stroke="var(--diagram-purple)" stroke-width="1.5" />
+        <polygon points="56,26 64,12 72,26" fill="none" stroke="var(--diagram-purple)" stroke-width="1.5" />
+        <ellipse cx="50" cy="30" rx="20" ry="12" fill="none" stroke="var(--diagram-purple)" stroke-width="1.5" />
+      </g>
+
+      <text x="10" y="118" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)">
+        <tspan x="10" dy="0">Semantic assemblies,</tspan>
+        <tspan x="10" dy="11">eyes, ears, snouts,</tspan>
+        <tspan x="10" dy="11">whole objects</tspan>
+      </text>
+    </g>
+
+    <!-- Outer Card Border in Front -->
+    <rect x="276" y="104" width="440" height="220" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- ==================== COLUMN 3: SEMANTIC OUTPUT ==================== -->
+  <g id="card-output" filter="url(#shadow)">
+    <rect x="766" y="104" width="158" height="220" rx="10" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1.2" />
+
+    <!-- Checkmark Circle -->
+    <circle cx="845" cy="144" r="16" fill="var(--diagram-success)" />
+    <path d="M 838 144 L 843 149 L 853 138" fill="none" stroke="var(--badge-success-text)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+
+    <text x="845" y="180" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="850" fill="var(--diagram-title)" text-anchor="middle">"Cat"</text>
+    <text x="845" y="196" font-family="monospace" font-size="10.5" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">p = 99.4%</text>
+
+    <!-- Badge -->
+    <g transform="translate(778, 214)">
+      <rect width="134" height="22" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-success-border)" stroke-width="1" />
+      <text x="67" y="15" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">LEARNED FEATURES</text>
+    </g>
+
+    <text x="845" y="256" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)" text-anchor="middle">
+      <tspan x="845" dy="0">Abstract features</tspan>
+      <tspan x="845" dy="11">discovered end-to-end</tspan>
+      <tspan x="845" dy="11">without hand-crafted logic</tspan>
+    </text>
+
+    <rect x="766" y="104" width="158" height="220" rx="10" fill="none" stroke="var(--diagram-success-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- ==================== BOTTOM PRINCIPLES BANNER ==================== -->
+  <g id="bottom-banner" transform="translate(36, 340)">
+    <rect width="888" height="60" rx="8" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="1" />
+
+    <text x="24" y="23" font-family="Inter,Arial,sans-serif" font-size="10.5">
+      <tspan font-weight="750" fill="var(--diagram-title)">Architectural Breakthrough:</tspan>
+      <tspan x="200" fill="var(--diagram-text)">Replaces manual feature engineering with hierarchical representation learning directly on high-dimensional raw tensors.</tspan>
+    </text>
+    <text x="24" y="43" font-family="Inter,Arial,sans-serif" font-size="10.5">
+      <tspan font-weight="750" fill="var(--diagram-purple)">Operational Trade-off:</tspan>
+      <tspan x="200" fill="var(--diagram-text)">Requires massive GPU clusters, millions of parameters, and extensive training data; functions as a statistical black box.</tspan>
+    </text>
+  </g>
+</svg>
+

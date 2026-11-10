@@ -21,9 +21,10 @@ For AWS target health and multi-AZ EC2 capacity, see
 <devops/aws/elastic_load_balancing_and_auto_scaling>`.
 The Databases and Data Analysis learning path builds from data preparation to
 machine learning and model evaluation.
-The AI learning path includes :doc:`practical prompting <ai/prompt_engineering>`
-and :doc:`AI workflows from prompt to product <ai/practical_ai_workflows>`,
-alongside language models, embeddings, vector search,
+The AI learning path introduces :doc:`AI paradigms from rule-based systems to autonomous agents <ai/ai_paradigms>`,
+alongside :doc:`practical prompting <ai/prompt_engineering>`,
+:doc:`AI workflows from prompt to product <ai/practical_ai_workflows>`,
+language models, embeddings, vector search,
 :doc:`production retrieval-augmented generation <ai/production_rag/index>`, and
 :doc:`agentic RAG <ai/agentic_rag>`.
 Django's Model Design guides cover :doc:`reusable base models

@@ -17,6 +17,9 @@ need to do; you do not need to read every page in order.
 Choose a guide
 --------------
 
+* **Explore AI paradigms:** Read :doc:`AI Paradigms and Architecture Layers
+  <ai_paradigms>` to understand the progression from rule-based systems to machine
+  learning, deep learning, generative AI, and autonomous agents.
 * **Understand model behavior:** Read :doc:`AI Engineering Concepts
   <ai_engineering_concepts/index>` for language models, context, sampling, and
   reliability.
@@ -36,14 +39,16 @@ Choose a guide
 Suggested learning path
 -----------------------
 
-1. Learn the basics in :doc:`AI Engineering Concepts <ai_engineering_concepts/index>`
+1. Start with :doc:`AI Paradigms and Architecture Layers <ai_paradigms>` to
+   understand the continuum from rule engines to autonomous agents.
+2. Learn the basics in :doc:`AI Engineering Concepts <ai_engineering_concepts/index>`
    and practice writing clear requests with :doc:`Prompt Engineering
    <prompt_engineering>`.
-2. Choose a small task and work through :doc:`Practical AI Workflows
+3. Choose a small task and work through :doc:`Practical AI Workflows
    <practical_ai_workflows>`. Check the output before relying on it.
-3. If the task needs your documents, learn :doc:`Vector Databases
+4. If the task needs your documents, learn :doc:`Vector Databases
    <vector_database/index>` and then :doc:`Production RAG <production_rag/index>`.
-4. Add tools or automation only when needed. Use :doc:`AI Agents <agents>` and
+5. Add tools or automation only when needed. Use :doc:`AI Agents <agents>` and
    :doc:`Agent Protocols <agent_protocols/index>` to understand their responsibilities
    and boundaries.
 
@@ -54,6 +59,7 @@ your project.
    :maxdepth: 2
    :caption: AI Topics
 
+   ai_paradigms
    ai_engineering_concepts/index
    prompt_engineering
    practical_ai_workflows

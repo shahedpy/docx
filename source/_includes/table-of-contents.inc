@@ -86,8 +86,8 @@ Recommended learning path
     observability, and :doc:`VAPT <devops/vapt>` in
     :doc:`DevOps <devops/index>`.
 12. **Advanced Topics and Real-World Practice**: Follow the Python-to-AI
-    backend roadmap, then extend applications with local models, embeddings,
-    and vector databases in :doc:`Artificial Intelligence <ai/index>`. For
+    backend roadmap, then explore foundational :doc:`AI Paradigms <ai/ai_paradigms>`,
+    local models, embeddings, and vector databases in :doc:`Artificial Intelligence <ai/index>`. For
     production ingestion, retrieval, evaluation, and monitoring, see
     :doc:`Production RAG <ai/production_rag/index>` and
     :doc:`Agentic RAG <ai/agentic_rag>`. For tool selection, ART and

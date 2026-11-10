@@ -9,7 +9,8 @@ agent loop, tool use, autonomy levels, reusable skills, and design trade-offs.
 
 For retrieval-augmented agents and multi-agent federation, see :doc:`agentic_rag`.
 For agent communication protocols (AG-UI, Function Calling, MCP, A2A), see
-:doc:`agent_protocols/index`.
+:doc:`agent_protocols/index`. For how autonomous agents fit into the broader
+continuum of artificial intelligence, see :doc:`ai_paradigms`.
 
 .. figure:: assets/ai-agent-core-anatomy.svg
    :alt: An agent combines a model with task state, planning, tool execution, and feedback from the environment.
