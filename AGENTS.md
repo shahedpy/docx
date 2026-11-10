@@ -366,6 +366,21 @@ When connecting nodes, cards, or boxes via top, bottom, left, or right faces:
    - Re-calculate and update this center whenever connector anchor coordinates change
      so labels never appear lopsided.
 
+### Vertical Timeline and Step Sequence Spine Termination (Zero Retaining Lines Below Final Step)
+
+In numbered vertical or horizontal step sequences (e.g. Steps 1 to 5, or Steps 1 to 7):
+
+1. **Exact termination at final step center:**
+   The connector spine line (`<line>`) and animated packet motion path (`<animateMotion>`) MUST terminate
+   at the exact geometric center (`cx`, `cy`) of the final step indicator circle:
+   `y2 = final_step_cy` (or `x2 = final_step_cx` for horizontal sequences).
+2. **Zero retaining line or overshoot:**
+   The spine line must NEVER extend, overshoot, dangle, or retain into whitespace below or past the final step.
+   Terminate the line cleanly at the final circle's anchor so no orphan line segments hang into the bottom card padding.
+3. **Synchronize line and animation endpoints:**
+   Ensure the `path` attribute of `<animateMotion>` (`M start_x start_y L dest_x dest_y`) uses the identical
+   termination coordinate as the visible `<line>` element.
+
 ### Explicit Connection Guarantee (Zero Disconnected Notes or Floating Badges)
 
 Every note, callout, level badge, bracket, or explanatory pill must be explicitly connected:
@@ -408,6 +423,13 @@ In all cards, mini-cards, and containers featuring colored header bands or title
    border. This guarantees that the top edge and rounded top corners of the card
    have clean, crisp, visible borders that are not clipped, dimmed, or buried
    behind header fills.
+3. **Card header bottom corners must have radius 0 (Square bottom corners):**
+   A card header band or title strip must NEVER round its bottom-left and bottom-right corners.
+   An SVG `<rect rx="r">` rounds all four corners, which leaves awkward gaps and notches
+   between the header and the card side borders.
+   Always use a `<path>` with top corner radius matching the parent card (`r`) and square bottom corners (`radius = 0`):
+   `<path d="M 0 r Q 0 0 r 0 L (w-r) 0 Q w 0 w r L w h L 0 h Z" fill="var(--diagram-*-surface)" />`
+   Pair it with a crisp horizontal divider line `<line x1="0" y1="h" x2="w" y2="h" stroke="var(--diagram-*-border)" stroke-width="1" />`.
 
 ### Layer Stacking Order and Packet Routing (DOM Z-Index)
 
@@ -449,6 +471,19 @@ When using delayed `<animateMotion>` animations in SVG:
 4. **Reduced motion fallback:** Under `@media (prefers-reduced-motion: reduce)`,
    include `.flow-packet { display: none; }` so that static motionless dots do
    not linger on the canvas.
+
+### Guided Animation Guarantee (Zero Stray or Unbound Packet Dots)
+
+Every animated packet dot MUST track an existing, visible connector path:
+
+1. **Explicit visual path required:**
+   Every `<animateMotion>` element must correspond to a visible stroke line (`<line>` or `<path>`) with
+   matching start and end coordinates.
+2. **Zero unguided or floating dots:**
+   Never add moving packet dots across chevrons, tabs, header bars, or decorative containers where no visible
+   flow connector exists. Users must never see dots moving without following a visible guide line.
+3. **Verified start and end boundaries:**
+   Verify that the packet starts at the edge of the source node and terminates at the outer boundary or center of the destination node.
 
 ### Component Proportions and Visual Balance (Storage & Database Shapes)
 
@@ -506,6 +541,24 @@ When using delayed `<animateMotion>` animations in SVG:
    `<tspan>` tags with explicit `y` baselines (e.g., `y="22"` and `y="40"` in a 52px–56px
    tall box), keeping each line under ~115–125 characters so text never spills out of the
    bounding box.
+
+6. **Multi-Digit and Range Badges (Capsules vs. Single-Digit Circles)**:
+   - Standard circles ($r=9\text{px}-10\text{px}$) are reserved strictly for single characters or single digits (`0`–`9`, `1`, `2`, `P`).
+   - Any multi-digit string, milestone range, or multi-character token (e.g., `4-5`, `10-11`, `16-17`, `P1`, `DLQ`)
+     MUST use a dynamic rounded capsule/pill (`<rect rx="9">` with width $\ge 26\text{px}-34\text{px}$, height $18\text{px}$) with at least
+     $6\text{px}-8\text{px}$ of horizontal inner clearance beyond the text length.
+   - Multi-digit text must never touch or overflow circle boundaries.
+
+### Multi-Tier Cloud and Subnet Container Architecture (Zero Voids)
+
+When organizing multi-tier cloud architectures, VPC subnets, or stacked system tiers:
+
+1. **Full-width architectural header bands:**
+   Each tier container must feature a full-width header band (`width=parent_width`, `height=24px`) with top corner radii
+   and square bottom corners, displaying the tier title on the left and metadata/specifications right-aligned.
+2. **Symmetrical component distribution:**
+   Evenly space component cards (ALBs, worker pools, cache clusters, databases) across the tier's width to eliminate
+   unbalanced whitespace or large empty voids on the left or right sides.
 
 ### Badge, Pill, and Step Indicator Text Contrast (Zero Washed-Out White Text in Dark Mode)
 
@@ -1182,6 +1235,13 @@ A documentation task is complete only when:
 8. Arrows and connectors remain clearly visible and understandable.
 9. Related infographics have been checked when a reusable visual defect was discovered.
 10. Relevant validation commands pass or unrelated pre-existing failures are clearly identified.
+11. Mandatory Sphinx build and artifact synchronization passed:
+    Every modification to `source/` documentation (`.rst`) or visual assets (`.svg`) has been compiled with
+    `venv/bin/sphinx-build -b html -W source build/html` and validated with `python3 scripts/validate_docs.py build/html`
+    before declaring completion.
+    The documentation site is served and tested from `build/html/`. Modifying files in `source/` without rebuilding
+    leaves `build/html/` stale, causing the user to review outdated assets and re-report already fixed defects.
+    Verify that built assets in `build/html/_images/` have fresh modification timestamps and match `source/`.
 
 Source correctness alone is not sufficient.
 
