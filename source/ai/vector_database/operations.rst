@@ -1,12 +1,12 @@
 Vector Index Operations
-======================
+=======================
 
 A vector index stores embeddings with record IDs and, often, metadata or a
 reference to the source text. The database's record format and write behavior
 vary by product, so test the operations your application needs.
 
 Records and updates
-------------------
+-------------------
 
 Store enough information to identify and refresh each indexed item:
 

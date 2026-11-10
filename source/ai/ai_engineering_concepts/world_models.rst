@@ -41,7 +41,7 @@ evaluation. Before using them to guide real actions:
 * Measure failure rates for rare events and long rollouts.
 * Keep safety checks and authorization outside the generated simulation.
 * Treat sim-to-real transfer as an evaluation problem; success in simulation
-does not establish real-world safety.
+  does not establish real-world safety.
 
 For connecting models with external data tools and application protocols, see
 :ref:`ai-mcp`. For multi-step reasoning systems, see :ref:`ai-agents`.

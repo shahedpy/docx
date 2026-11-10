@@ -1,5 +1,5 @@
 Production RAG
-=============
+==============
 
 .. _production-rag:
 

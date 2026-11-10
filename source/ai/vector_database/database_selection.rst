@@ -22,7 +22,7 @@ queries. Vector search ranks items whose embeddings are close under a chosen
 metric. Similarity is a retrieval signal, not proof that a result is relevant.
 
 Common starting points
----------------------
+----------------------
 
 * **Existing relational database:** Add vector search when it fits the current
   data model and operational setup.

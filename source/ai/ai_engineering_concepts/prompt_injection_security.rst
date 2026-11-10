@@ -25,7 +25,7 @@ Common attack paths
 * A user asks the model to ignore its instructions or reveal protected data.
 * A page or file includes instructions that target an AI reader.
 * Tool output or user content tries to trigger an action outside the original
-task, such as sending data or changing a record.
+  task, such as sending data or changing a record.
 
 The exact wording and delivery method vary. Hidden HTML, comments, encoded text,
 and ordinary visible prose can all carry untrusted instructions.
