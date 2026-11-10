@@ -1,5 +1,5 @@
-Programming Fundamentals
-========================
+Languages and Core Concepts
+===========================
 
 .. figure:: assets/programming-fundamentals-topic-map.svg
    :alt: An input list is processed by a named function using iteration. The function returns a

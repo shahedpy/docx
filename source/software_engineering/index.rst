@@ -56,6 +56,6 @@ Related Topics
   <../backend/django/index>` → Model Design:
   :doc:`Designing a Reusable Django Base Model <../backend/django/model_base>`
 - :doc:`Software Testing and Quality Assurance <../software_testing/index>`
-- :doc:`Programming Fundamentals <../programming/index>`
+- :doc:`Languages and Core Concepts <../programming/index>`
 - :doc:`System Analysis and Design <../system_analysis_and_design/index>`
 - :doc:`DevOps <../devops/index>`

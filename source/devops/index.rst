@@ -129,7 +129,7 @@ Use this sequence to build the skills in dependency order. Security applies
 through every stage; it is not a final pipeline gate.
 
 1. Learn programming, Python, and shell fundamentals in
-   :doc:`Programming Fundamentals <../programming/index>` and
+   :doc:`Languages and Core Concepts <../programming/index>` and
    :doc:`Bash Scripting <linux/bash_scripting>`.
 2. Learn Linux users, filesystems, processes, services, and storage, then
    study :doc:`networking <../networking/index>` before managing remote
