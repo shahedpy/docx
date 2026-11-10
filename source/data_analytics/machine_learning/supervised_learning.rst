@@ -7,9 +7,48 @@ Overview
 --------
 
 Supervised learning fits a model to examples containing both input features
-(``X``) and a known target (``y``). The fitted model then predicts targets for
-new inputs. The target type determines the task: categories call for
-classification, while numeric quantities call for regression.
+(``X``) and a known target (``y``). The fitted model learns a functional mapping
+:math:`f(X) \approx y` and then predicts targets for new, previously unseen
+inputs. The target type determines the task: continuous numeric quantities call
+for **regression**, while discrete categories call for **classification**.
+
+.. figure:: ../assets/supervised-learning-foundations.svg
+   :alt: Supervised learning foundations infographic showing the end-to-end pipeline from labeled data (X, y) to model training and unseen prediction, comparing continuous regression with discrete classification.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Supervised learning uses labeled input-output pairs to train models that map features to continuous quantities (regression) or categorical classes (classification).
+
+The Supervised Learning Pipeline
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A supervised learning workflow follows three coordinated stages:
+
+1. **Labeled Data Preparation**: Collect feature matrices :math:`X` alongside
+   verified ground-truth targets :math:`y`.
+2. **Model Training**: The learning algorithm optimizes its internal weights or
+   splits (via gradient descent or information gain) to minimize the error
+   between predicted :math:`\hat{y}` and actual :math:`y`.
+3. **Inference on Unseen Inputs**: The frozen model applies the learned mapping
+   to new observations :math:`X_{\text{new}}` without access to target labels.
+
+.. code-block:: python
+
+   from sklearn.linear_model import LogisticRegression
+   from sklearn.model_selection import train_test_split
+
+   # Partition labeled observations into train and held-out test sets
+   X_train, X_test, y_train, y_test = train_test_split(
+       X, y, test_size=0.2, random_state=42
+   )
+
+   # Train the estimator on labeled input-output pairs
+   model = LogisticRegression()
+   model.fit(X_train, y_train)
+
+   # Predict discrete categories on new unseen data
+   y_pred = model.predict(X_test)
 
 Classification and Regression
 ------------------------------
