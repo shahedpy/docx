@@ -17,7 +17,7 @@
     --code-bg: #f1f5f9;
     --code-text: #8e2448;
     --sidebar-bg: #071028;
-    --sidebar-text: #b9d2ee;
+    --sidebar-text: #cfe6ff;
     --sidebar-muted: #7a99bd;
     --sidebar-hover: rgba(255, 255, 255, 0.07);
     --sidebar-hover-text: #ffffff;
@@ -26,7 +26,7 @@
     --sidebar-active-hover-bg: rgba(56, 189, 248, 0.22);
     --sidebar-active-text: #38bdf8;
     --sidebar-active-indicator: #38bdf8;
-    --sidebar-parent-text: #f1f5f9;
+    --sidebar-parent-text: #ffffff;
     --sidebar-child: transparent;
     --sidebar-child-active: rgba(255, 255, 255, 0.05);
     --sidebar-guide-line: rgba(255, 255, 255, 0.1);
@@ -80,7 +80,7 @@
     --code-bg: #28384d;
     --code-text: #ffb0c4;
     --sidebar-bg: #0d1827;
-    --sidebar-text: #bcd3ed;
+    --sidebar-text: #d0e4fb;
     --sidebar-muted: #7897bb;
     --sidebar-hover: rgba(255, 255, 255, 0.07);
     --sidebar-hover-text: #ffffff;
@@ -89,7 +89,7 @@
     --sidebar-active-hover-bg: rgba(56, 189, 248, 0.24);
     --sidebar-active-text: #38bdf8;
     --sidebar-active-indicator: #38bdf8;
-    --sidebar-parent-text: #f1f5f9;
+    --sidebar-parent-text: #ffffff;
     --sidebar-child: transparent;
     --sidebar-child-active: rgba(255, 255, 255, 0.05);
     --sidebar-guide-line: rgba(255, 255, 255, 0.1);
@@ -415,16 +415,38 @@ footer {
     color: var(--sidebar-hover-text);
 }
 
+/* Reset all links inside open/current branches so they don't inherit theme.css's grey text or light backgrounds */
+.wy-menu-vertical li.current a,
+.wy-menu-vertical li.current li a,
+.wy-menu-vertical li.on a,
+.wy-menu-vertical li.toctree-l1.current li a,
+.wy-menu-vertical li.toctree-l2.current li a,
+.wy-menu-vertical li.toctree-l3.current li a,
+.wy-menu-vertical li.toctree-l2.current > a,
+.wy-menu-vertical li.toctree-l2.current li.toctree-l3 > a,
+.wy-menu-vertical li.toctree-l3.current > a,
+.wy-menu-vertical li.toctree-l3.current li.toctree-l4 > a {
+    background: transparent !important;
+    color: var(--sidebar-text) !important;
+}
+
 /* Parent / ancestor items in open branches (not the active page itself) */
 .wy-menu-vertical li.current > a,
-.wy-menu-vertical li.on > a {
-    color: var(--sidebar-parent-text, #f1f5f9);
-    font-weight: 600;
+.wy-menu-vertical li.on > a,
+.wy-menu-vertical li.toctree-l1.current > a,
+.wy-menu-vertical li.toctree-l2.current > a,
+.wy-menu-vertical li.toctree-l3.current > a {
+    background: transparent !important;
+    color: var(--sidebar-parent-text, #ffffff) !important;
+    font-weight: 600 !important;
 }
 
 .wy-menu-vertical li.current > a button.toctree-expand,
-.wy-menu-vertical li.on > a button.toctree-expand {
-    color: var(--sidebar-parent-text, #f1f5f9);
+.wy-menu-vertical li.on > a button.toctree-expand,
+.wy-menu-vertical li.toctree-l1.current > a button.toctree-expand,
+.wy-menu-vertical li.toctree-l2.current > a button.toctree-expand,
+.wy-menu-vertical li.toctree-l3.current > a button.toctree-expand {
+    color: var(--sidebar-parent-text, #ffffff) !important;
 }
 
 /* Remove any rogue pseudo-element markers from ancestor headers */
@@ -480,7 +502,11 @@ footer {
 .wy-nav .wy-menu-vertical a.current,
 .wy-menu-vertical a.current,
 .wy-menu-vertical a[aria-current="page"],
-.wy-menu-vertical li.current > a.current {
+.wy-menu-vertical li.current > a.current,
+.wy-menu-vertical li.current > a[aria-current="page"],
+.wy-menu-vertical li.toctree-l1.current > a.current,
+.wy-menu-vertical li.toctree-l2.current > a.current,
+.wy-menu-vertical li.toctree-l3.current > a.current {
     position: relative;
     background: var(--sidebar-active-bg) !important;
     color: var(--sidebar-active-text) !important;
@@ -494,7 +520,11 @@ footer {
 .wy-nav .wy-menu-vertical a.current::before,
 .wy-menu-vertical a.current::before,
 .wy-menu-vertical a[aria-current="page"]::before,
-.wy-menu-vertical li.current > a.current::before {
+.wy-menu-vertical li.current > a.current::before,
+.wy-menu-vertical li.current > a[aria-current="page"]::before,
+.wy-menu-vertical li.toctree-l1.current > a.current::before,
+.wy-menu-vertical li.toctree-l2.current > a.current::before,
+.wy-menu-vertical li.toctree-l3.current > a.current::before {
     content: "" !important;
     position: absolute;
     left: 0;
@@ -507,7 +537,9 @@ footer {
 
 .wy-nav .wy-menu-vertical a.current:hover,
 .wy-menu-vertical a.current:hover,
-.wy-menu-vertical a[aria-current="page"]:hover {
+.wy-menu-vertical a[aria-current="page"]:hover,
+.wy-menu-vertical li.current > a.current:hover,
+.wy-menu-vertical li.current > a[aria-current="page"]:hover {
     background: var(--sidebar-active-hover-bg) !important;
     color: var(--sidebar-active-text) !important;
 }
