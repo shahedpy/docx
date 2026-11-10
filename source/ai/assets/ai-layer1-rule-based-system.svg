@@ -183,43 +183,40 @@
   </g>
 
   <!-- FLOW PATHS (Declared before nodes so they glide underneath cleanly) -->
-  <!-- Connector 1: Input (x=256, y=210) -> Rule Engine (x=336, y=210) -->
-  <path id="path-input-to-rules" d="M 256 210 L 336 210" fill="none" stroke="var(--diagram-accent)" stroke-width="2" class="flow-stream" marker-end="url(#arr-accent)" />
+  <!-- Connector 1: Input (x=242, y=210) -> Rule Engine (x=296, y=210) -->
+  <path id="path-input-to-rules" d="M 242 210 L 296 210" fill="none" stroke="var(--diagram-accent)" stroke-width="2" class="flow-stream" marker-end="url(#arr-accent)" />
   <circle r="4" fill="var(--diagram-accent)" class="flow-packet" opacity="0">
-    <animateMotion dur="1.6s" repeatCount="indefinite" begin="0.0s" path="M 256 210 L 336 210" keyTimes="0; 0.45; 1" keyPoints="0; 1; 1" />
-    <animate attributeName="opacity" values="1; 1; 0; 0" keyTimes="0; 0.44; 0.45; 1" dur="1.6s" begin="0.0s" repeatCount="indefinite" />
+    <set attributeName="opacity" to="1" begin="0.1s" />
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.1s" path="M 242 210 L 296 210" />
   </circle>
 
-  <!-- Branch 1: Rule Engine (x=624, y=210) -> (664, 210) -> Q(668,210, 668,206) -> L(668, 152) -> Q(668,148, 672,148) -> Spam (704, 148) -->
-  <path id="path-matched-branch" d="M 624 210 L 664 210 Q 668 210 668 206 L 668 152 Q 668 148 672 148 L 704 148" fill="none" stroke="var(--diagram-danger)" stroke-width="2" class="flow-stream" marker-end="url(#arr-danger)" />
+  <!-- Branch 1: Rule Engine (x=566, y=210) -> (614, 210) -> Q(618,210, 618,206) -> L(618, 152) -> Q(618,148, 622,148) -> Spam (714, 148) -->
+  <path id="path-matched-branch" d="M 566 210 L 614 210 Q 618 210 618 206 L 618 152 Q 618 148 622 148 L 714 148" fill="none" stroke="var(--diagram-danger)" stroke-width="2" class="flow-stream" marker-end="url(#arr-danger)" />
   <circle r="4" fill="var(--diagram-danger)" class="flow-packet" opacity="0">
-    <animateMotion dur="3.2s" repeatCount="indefinite" begin="0.0s" path="M 624 210 L 664 210 Q 668 210 668 206 L 668 152 Q 668 148 672 148 L 704 148" keyTimes="0; 0.25; 0.48; 1" keyPoints="0; 0; 1; 1" />
-    <animate attributeName="opacity" values="0; 0; 1; 1; 0; 0" keyTimes="0; 0.24; 0.25; 0.47; 0.48; 1" dur="3.2s" begin="0.0s" repeatCount="indefinite" />
+    <set attributeName="opacity" to="1" begin="0.9s" />
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.9s" path="M 566 210 L 614 210 Q 618 210 618 206 L 618 152 Q 618 148 622 148 L 714 148" />
   </circle>
 
-  <!-- Branch 2: Rule Engine (x=624, y=210) -> (664, 210) -> Q(668,210, 668,214) -> L(668, 258) -> Q(668,262, 672,262) -> Inbox (704, 262) -->
-  <path id="path-unmatched-branch" d="M 624 210 L 664 210 Q 668 210 668 214 L 668 258 Q 668 262 672 262 L 704 262" fill="none" stroke="var(--diagram-success)" stroke-width="2" class="flow-stream" marker-end="url(#arr-success)" />
-  <circle r="4" fill="var(--diagram-success)" class="flow-packet" opacity="0">
-    <animateMotion dur="3.2s" repeatCount="indefinite" begin="0.0s" path="M 624 210 L 664 210 Q 668 210 668 214 L 668 258 Q 668 262 672 262 L 704 262" keyTimes="0; 0.75; 0.98; 1" keyPoints="0; 0; 1; 1" />
-    <animate attributeName="opacity" values="0; 0; 1; 1; 0; 0" keyTimes="0; 0.74; 0.75; 0.97; 0.98; 1" dur="3.2s" begin="0.0s" repeatCount="indefinite" />
-  </circle>
+  <!-- Branch 2: Rule Engine (x=566, y=210) -> (614, 210) -> Q(618,210, 618,214) -> L(618, 258) -> Q(618,262, 622,262) -> Inbox (714, 262) -->
+  <!-- Untaken branch for this input payload (no active packet flow) -->
+  <path id="path-unmatched-branch" d="M 566 210 L 614 210 Q 618 210 618 214 L 618 258 Q 618 262 622 262 L 714 262" fill="none" stroke="var(--diagram-success)" stroke-width="2" marker-end="url(#arr-success)" stroke-dasharray="4 3" />
 
-  <!-- Embedded Branch Labels -->
-  <rect x="630" y="166" width="76" height="18" rx="4" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
-  <text x="668" y="179" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-danger)" text-anchor="middle">MATCHED</text>
+  <!-- Embedded Branch Labels (Spacious 56px clearance from destination cards) -->
+  <rect x="581" y="166" width="74" height="20" rx="4" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
+  <text x="618" y="180" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-danger)" text-anchor="middle">MATCHED</text>
 
-  <rect x="630" y="226" width="76" height="18" rx="4" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1" />
-  <text x="668" y="239" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">NO MATCH</text>
+  <rect x="581" y="224" width="74" height="20" rx="4" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1" />
+  <text x="618" y="238" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">NO MATCH</text>
 
   <!-- ==================== COLUMN 1: INCOMING INPUT ==================== -->
   <g id="card-input" filter="url(#shadow)">
-    <rect x="36" y="104" width="220" height="212" rx="10" fill="var(--diagram-surface)" />
+    <rect x="36" y="104" width="206" height="212" rx="10" fill="var(--diagram-surface)" />
     <!-- Header with square bottom corners -->
-    <path d="M 36 114 A 10 10 0 0 1 46 104 L 246 104 A 10 10 0 0 1 256 114 L 256 132 L 36 132 Z" fill="var(--diagram-surface-strong)" />
-    <text x="48" y="123" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="750" fill="var(--diagram-title)">UNPROCESSED INPUT</text>
+    <path d="M 36 114 A 10 10 0 0 1 46 104 L 232 104 A 10 10 0 0 1 242 114 L 242 132 L 36 132 Z" fill="var(--diagram-surface-strong)" />
+    <text x="48" y="123" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="750" fill="var(--diagram-title)">UNPROCESSED INPUT</text>
 
     <!-- Email Icon & Content -->
-    <g transform="translate(52, 146)">
+    <g transform="translate(50, 146)">
       <!-- Mail Icon -->
       <rect width="24" height="18" rx="3" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1.2" />
       <path d="M 2 3 L 12 11 L 22 3" fill="none" stroke="var(--diagram-accent)" stroke-width="1.2" />
@@ -227,34 +224,34 @@
     </g>
 
     <!-- Payload Box -->
-    <g transform="translate(52, 178)">
-      <rect width="188" height="42" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
-      <text x="10" y="16" font-family="monospace" font-size="9.5" fill="var(--diagram-text)">"Claim your free money!"</text>
-      <text x="10" y="32" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)">Subject &amp; Body Payload</text>
+    <g transform="translate(50, 178)">
+      <rect width="178" height="42" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="8" y="16" font-family="monospace" font-size="9" fill="var(--diagram-text)">"Claim your free money!"</text>
+      <text x="8" y="32" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)">Subject &amp; Body Payload</text>
     </g>
 
     <!-- Author Badge -->
-    <g transform="translate(52, 234)">
-      <rect width="188" height="34" rx="5" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
-      <text x="12" y="15" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-accent)">Human Engineering:</text>
-      <text x="12" y="27" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)">Every rule manually written by a person</text>
+    <g transform="translate(50, 234)">
+      <rect width="178" height="34" rx="5" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+      <text x="10" y="15" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-accent)">Human Engineering:</text>
+      <text x="10" y="27" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text-muted)">Every rule manually written by a person</text>
     </g>
 
-    <text x="146" y="298" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)" text-anchor="middle">Passes into evaluation pipeline</text>
+    <text x="139" y="298" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)" text-anchor="middle">Passes into evaluation pipeline</text>
 
     <!-- Outer Card Border in Front -->
-    <rect x="36" y="104" width="220" height="212" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+    <rect x="36" y="104" width="206" height="212" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
   </g>
 
   <!-- ==================== COLUMN 2: RULE ENGINE ==================== -->
   <g id="card-engine" filter="url(#shadow)">
-    <rect x="336" y="104" width="288" height="212" rx="10" fill="var(--diagram-surface)" />
+    <rect x="296" y="104" width="270" height="212" rx="10" fill="var(--diagram-surface)" />
     <!-- Header with square bottom corners -->
-    <path d="M 336 114 A 10 10 0 0 1 346 104 L 614 104 A 10 10 0 0 1 624 114 L 624 132 L 336 132 Z" fill="var(--diagram-indigo-surface)" />
-    <text x="348" y="123" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="750" fill="var(--diagram-indigo)">RULE-BASED INFERENCE ENGINE</text>
+    <path d="M 296 114 A 10 10 0 0 1 306 104 L 556 104 A 10 10 0 0 1 566 114 L 566 132 L 296 132 Z" fill="var(--diagram-indigo-surface)" />
+    <text x="308" y="123" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="750" fill="var(--diagram-indigo)">RULE-BASED INFERENCE ENGINE</text>
 
     <!-- Engine Title & Icon -->
-    <g transform="translate(352, 146)">
+    <g transform="translate(310, 146)">
       <!-- Logic Icon -->
       <rect width="20" height="20" rx="4" fill="var(--diagram-indigo-surface)" stroke="var(--diagram-indigo)" stroke-width="1.2" />
       <line x1="5" y1="7" x2="15" y2="7" stroke="var(--diagram-indigo)" stroke-width="1.5" stroke-linecap="round" />
@@ -264,70 +261,70 @@
     </g>
 
     <!-- Code Block / Ruleset Box -->
-    <g transform="translate(352, 174)">
-      <rect width="256" height="74" rx="6" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="1" />
-      <text x="12" y="20" font-family="monospace" font-size="9" fill="var(--diagram-title)">
+    <g transform="translate(310, 174)">
+      <rect width="242" height="74" rx="6" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="10" y="20" font-family="monospace" font-size="8.5" fill="var(--diagram-title)">
         <tspan fill="var(--diagram-indigo)" font-weight="700">IF </tspan>text.contains(<tspan fill="var(--diagram-danger)">"free money"</tspan>):
       </text>
-      <text x="24" y="38" font-family="monospace" font-size="9" fill="var(--diagram-title)">
+      <text x="22" y="38" font-family="monospace" font-size="8.5" fill="var(--diagram-title)">
         <tspan fill="var(--diagram-warning)" font-weight="700">THEN </tspan>classify = <tspan fill="var(--diagram-danger)">"SPAM"</tspan>
       </text>
-      <text x="12" y="56" font-family="monospace" font-size="9" fill="var(--diagram-title)">
+      <text x="10" y="56" font-family="monospace" font-size="8.5" fill="var(--diagram-title)">
         <tspan fill="var(--diagram-indigo)" font-weight="700">ELSE </tspan>classify = <tspan fill="var(--diagram-success)">"INBOX"</tspan>
       </text>
     </g>
 
     <!-- Description -->
-    <text x="480" y="272" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text)" text-anchor="middle">
-      <tspan x="480" dy="0">Explicit pattern matching over predefined strings.</tspan>
-      <tspan x="480" dy="14" fill="var(--diagram-text-muted)">Zero probability • Zero weights • Binary routing</tspan>
+    <text x="431" y="272" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)" text-anchor="middle">
+      <tspan x="431" dy="0">Explicit pattern matching over predefined strings.</tspan>
+      <tspan x="431" dy="14" fill="var(--diagram-text-muted)">Zero probability • Zero weights • Binary routing</tspan>
     </text>
 
     <!-- Outer Card Border in Front -->
-    <rect x="336" y="104" width="288" height="212" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+    <rect x="296" y="104" width="270" height="212" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
   </g>
 
   <!-- ==================== COLUMN 3: DECISION DESTINATIONS ==================== -->
   <!-- Top Destination: Spam (Rule Matched) -->
   <g id="dest-spam" filter="url(#shadow)">
-    <rect x="704" y="104" width="220" height="98" rx="8" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1.2" />
+    <rect x="714" y="104" width="210" height="98" rx="8" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1.2" />
 
     <!-- Cross Icon in Circle -->
-    <circle cx="732" cy="136" r="14" fill="var(--diagram-danger)" />
-    <path d="M 727 131 L 737 141 M 737 131 L 727 141" fill="none" stroke="var(--badge-danger-text)" stroke-width="2.2" stroke-linecap="round" />
+    <circle cx="738" cy="136" r="14" fill="var(--diagram-danger)" />
+    <path d="M 733 131 L 743 141 M 743 131 L 733 141" fill="none" stroke="var(--badge-danger-text)" stroke-width="2.2" stroke-linecap="round" />
 
-    <text x="756" y="134" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="800" fill="var(--diagram-title)">Spam Folder</text>
-    <text x="756" y="148" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-danger)">RULE MATCHED</text>
+    <text x="760" y="134" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="800" fill="var(--diagram-title)">Spam Folder</text>
+    <text x="760" y="148" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-danger)">RULE MATCHED</text>
 
     <!-- Explanation -->
-    <text x="720" y="174" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">
-      <tspan x="720" dy="0">Payload matched keyword "free money".</tspan>
-      <tspan x="720" dy="12" fill="var(--diagram-text-muted)">Deterministic quarantine executed.</tspan>
+    <text x="726" y="174" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">
+      <tspan x="726" dy="0">Payload matched keyword "free money".</tspan>
+      <tspan x="726" dy="12" fill="var(--diagram-text-muted)">Deterministic quarantine executed.</tspan>
     </text>
 
     <!-- Outer Card Border in Front -->
-    <rect x="704" y="104" width="220" height="98" rx="8" fill="none" stroke="var(--diagram-danger-border)" stroke-width="1.5" />
+    <rect x="714" y="104" width="210" height="98" rx="8" fill="none" stroke="var(--diagram-danger-border)" stroke-width="1.5" />
   </g>
 
   <!-- Bottom Destination: Inbox (No Rule Matched) -->
   <g id="dest-inbox" filter="url(#shadow)">
-    <rect x="704" y="218" width="220" height="98" rx="8" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1.2" />
+    <rect x="714" y="218" width="210" height="98" rx="8" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1.2" />
 
     <!-- Checkmark Icon in Circle -->
-    <circle cx="732" cy="250" r="14" fill="var(--diagram-success)" />
-    <path d="M 726 250 L 730 254 L 738 245" fill="none" stroke="var(--badge-success-text)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="738" cy="250" r="14" fill="var(--diagram-success)" />
+    <path d="M 732 250 L 736 254 L 744 245" fill="none" stroke="var(--badge-success-text)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
 
-    <text x="756" y="248" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="800" fill="var(--diagram-title)">Primary Inbox</text>
-    <text x="756" y="262" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-success)">NO RULE MATCHED</text>
+    <text x="760" y="248" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="800" fill="var(--diagram-title)">Primary Inbox</text>
+    <text x="760" y="262" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-success)">NO RULE MATCHED</text>
 
     <!-- Explanation -->
-    <text x="720" y="288" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">
-      <tspan x="720" dy="0">Default fallback policy applied.</tspan>
-      <tspan x="720" dy="12" fill="var(--diagram-text-muted)">New variants pass undetected.</tspan>
+    <text x="726" y="288" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">
+      <tspan x="726" dy="0">Default fallback policy applied.</tspan>
+      <tspan x="726" dy="12" fill="var(--diagram-text-muted)">New variants pass undetected.</tspan>
     </text>
 
     <!-- Outer Card Border in Front -->
-    <rect x="704" y="218" width="220" height="98" rx="8" fill="none" stroke="var(--diagram-success-border)" stroke-width="1.5" />
+    <rect x="714" y="218" width="210" height="98" rx="8" fill="none" stroke="var(--diagram-success-border)" stroke-width="1.5" />
   </g>
 
   <!-- ==================== BOTTOM PRINCIPLES BANNER ==================== -->
