@@ -1,0 +1,292 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 710" role="img" aria-labelledby="mem-req-title mem-req-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="mem-req-title">Computer Fundamentals: Memory Hierarchy and Request Lifecycle</title>
+  <desc id="mem-req-desc">A side-by-side comparison illustrating computer memory hierarchy latency tiers from CPU L1 cache to RAM, NVMe, and network storage, juxtaposed with the complete browser-to-server request journey across DNS, TLS, reverse proxies, and socket worker threads.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-card: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-shadow-color: #0F172A;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-card: #152238;
+          --diagram-surface-subtle: #111B2E;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #60A5FA;
+          --diagram-accent-surface: #1E3A8A;
+          --diagram-accent-border: #2563EB;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #059669;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #B45309;
+          --diagram-danger: #F87171;
+          --diagram-danger-surface: #450A0A;
+          --diagram-danger-border: #DC2626;
+          --diagram-shadow-color: #000000;
+          --badge-accent-text: #0F172A;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+          --badge-danger-text: #450A0A;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-card: #152238;
+        --diagram-surface-subtle: #111B2E;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #60A5FA;
+        --diagram-accent-surface: #1E3A8A;
+        --diagram-accent-border: #2563EB;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #059669;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #B45309;
+        --diagram-danger: #F87171;
+        --diagram-danger-surface: #450A0A;
+        --diagram-danger-border: #DC2626;
+        --diagram-shadow-color: #000000;
+        --badge-accent-text: #0F172A;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+        --badge-danger-text: #450A0A;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-card: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-shadow-color: #0F172A;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+      }
+      text {
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      }
+      .code-font {
+        font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet {
+          display: none !important;
+        }
+      }
+    </style>
+    <filter id="box-shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="var(--diagram-shadow-color)" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="710" rx="16" fill="var(--diagram-bg)"/>
+
+  <!-- Header -->
+  <g transform="translate(50, 24)">
+    <rect x="0" y="0" width="180" height="22" rx="11" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+    <text x="90" y="15" font-size="10" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle" letter-spacing="0.6">PHASE 1 DEEP-DIVE</text>
+    <text x="0" y="44" font-size="20" font-weight="800" fill="var(--diagram-title)">Hardware Latency Hierarchy &amp; The Request Lifecycle</text>
+    <text x="0" y="64" font-size="12.5" fill="var(--diagram-text-muted)">Understanding why caching and protocols dominate system performance from the CPU register to the global network.</text>
+  </g>
+
+  <!-- LEFT CARD: Memory Hierarchy & Latency (x=50, y=114, w=530, h=494) -->
+  <g id="memory-hierarchy-card" transform="translate(50, 114)">
+    <rect width="530" height="494" rx="12" fill="var(--diagram-surface-card)" filter="url(#box-shadow)"/>
+    <path d="M 0 12 Q 0 0 12 0 L 518 0 Q 530 0 530 12 L 530 40 L 0 40 Z" fill="var(--diagram-accent-surface)"/>
+    <line x1="0" y1="40" x2="530" y2="40" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+    <text x="20" y="25" font-size="13" font-weight="700" fill="var(--diagram-title)">1. Memory Hierarchy &amp; Latency Tiers (Orders of Magnitude)</text>
+
+    <!-- Tier 1: L1/L2 CPU Cache -->
+    <g transform="translate(20, 50)">
+      <rect width="490" height="72" rx="8" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1"/>
+      <rect x="14" y="11" width="84" height="24" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-success)" stroke-width="1.5"/>
+      <text x="56" y="27" font-size="11" font-weight="800" fill="var(--diagram-success)" text-anchor="middle">~0.5 - 1 ns</text>
+      <text x="108" y="27" font-size="13" font-weight="700" fill="var(--diagram-title)">L1 / L2 CPU Cache (SRAM)</text>
+      <text x="14" y="47" font-size="11" fill="var(--diagram-text-muted)">Capacity: ~64 KB - 1 MB per core • Bound by speed of light across chip silicon</text>
+      <text x="14" y="63" font-size="10.5" font-weight="600" fill="var(--diagram-success)">Analogy: Picking up a sheet of paper already sitting on your desk (1 second)</text>
+    </g>
+
+    <!-- Tier 2: L3 Shared Cache -->
+    <g transform="translate(20, 130)">
+      <rect width="490" height="72" rx="8" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+      <rect x="14" y="11" width="84" height="24" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-accent)" stroke-width="1.5"/>
+      <text x="56" y="27" font-size="11" font-weight="800" fill="var(--diagram-accent)" text-anchor="middle">~3 - 10 ns</text>
+      <text x="108" y="27" font-size="13" font-weight="700" fill="var(--diagram-title)">L3 Shared Processor Cache (SRAM)</text>
+      <text x="14" y="47" font-size="11" fill="var(--diagram-text-muted)">Capacity: ~16 MB - 64 MB shared across CPU cores • Multi-core synchronization</text>
+      <text x="14" y="63" font-size="10.5" font-weight="600" fill="var(--diagram-accent)">Analogy: Walking to the bookshelf behind you (10 seconds)</text>
+    </g>
+
+    <!-- Tier 3: RAM Main Memory -->
+    <g transform="translate(20, 210)">
+      <rect width="490" height="72" rx="8" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1"/>
+      <rect x="14" y="11" width="94" height="24" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-warning)" stroke-width="1.5"/>
+      <text x="61" y="27" font-size="11" font-weight="800" fill="var(--diagram-warning)" text-anchor="middle">~50 - 100 ns</text>
+      <text x="118" y="27" font-size="13" font-weight="700" fill="var(--diagram-title)">Main Memory: DDR4 / DDR5 RAM</text>
+      <text x="14" y="47" font-size="11" fill="var(--diagram-text-muted)">Capacity: ~16 GB - 512 GB • Volatile, fast random access for Redis &amp; caches</text>
+      <text x="14" y="63" font-size="10.5" font-weight="600" fill="var(--diagram-warning)">Analogy: Walking down the hall to the supply closet (2 minutes)</text>
+    </g>
+
+    <!-- Tier 4: NVMe Flash SSD -->
+    <g transform="translate(20, 290)">
+      <rect width="490" height="72" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <rect x="14" y="11" width="84" height="24" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5"/>
+      <text x="56" y="27" font-size="11" font-weight="800" fill="var(--diagram-text)" text-anchor="middle">~10 - 50 µs</text>
+      <text x="108" y="27" font-size="13" font-weight="700" fill="var(--diagram-title)">Solid State Disk (NVMe / PCIe SSD)</text>
+      <text x="14" y="47" font-size="11" fill="var(--diagram-text-muted)">Capacity: ~1 TB - 16 TB • Flash memory block I/O • ~1,000x slower than RAM</text>
+      <text x="14" y="63" font-size="10.5" font-weight="600" fill="var(--diagram-text)">Analogy: Taking a train across the state to retrieve a file (1.5 days)</text>
+    </g>
+
+    <!-- Tier 5: Network & Remote Storage -->
+    <g transform="translate(20, 370)">
+      <rect width="490" height="104" rx="8" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1"/>
+      <rect x="14" y="11" width="94" height="24" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-danger)" stroke-width="1.5"/>
+      <text x="61" y="27" font-size="11" font-weight="800" fill="var(--diagram-danger)" text-anchor="middle">~10 - 150 ms</text>
+      <text x="118" y="27" font-size="13" font-weight="700" fill="var(--diagram-title)">Network Round-Trip &amp; Cloud Disk</text>
+      <text x="14" y="47" font-size="11" fill="var(--diagram-text-muted)">Cross-country packet transit (~40-80 ms) • Inter-region DB replication</text>
+      <text x="14" y="63" font-size="11" fill="var(--diagram-text-muted)">EBS / Cloud Network Block storage latency jitter (~1-5 ms)</text>
+      <text x="14" y="87" font-size="10.5" font-weight="700" fill="var(--diagram-danger)">Analogy: Flying around the globe multiple times to read a page (months)</text>
+    </g>
+
+    <!-- Card Outer Border on Top -->
+    <rect width="530" height="494" rx="12" fill="none" stroke="var(--diagram-accent-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- RIGHT CARD: Request Lifecycle Journey (x=620, y=114, w=530, h=494) -->
+  <g id="request-journey-card" transform="translate(620, 114)">
+    <rect width="530" height="494" rx="12" fill="var(--diagram-surface-card)" filter="url(#box-shadow)"/>
+    <path d="M 0 12 Q 0 0 12 0 L 518 0 Q 530 0 530 12 L 530 40 L 0 40 Z" fill="var(--diagram-success-surface)"/>
+    <line x1="0" y1="40" x2="530" y2="40" stroke="var(--diagram-success-border)" stroke-width="1"/>
+    <text x="20" y="25" font-size="13" font-weight="700" fill="var(--diagram-title)">2. The Request Journey: From Browser to Backend Core</text>
+
+    <!-- Connector Spine (Terminates cleanly at Step 5) -->
+    <line x1="44" y1="74" x2="44" y2="370" stroke="var(--diagram-border)" stroke-width="2" stroke-dasharray="4 4"/>
+
+    <!-- Animated Packet Traveling Down the Spine (Stops at Step 5) -->
+    <circle class="flow-packet" r="4.5" fill="var(--diagram-accent)" opacity="0">
+      <animateMotion path="M 44 74 L 44 370" dur="4s" repeatCount="indefinite" begin="0.3s"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="4s" repeatCount="indefinite" begin="0.3s"/>
+    </circle>
+
+    <!-- Step 1: Client & DNS -->
+    <g transform="translate(20, 50)">
+      <circle cx="24" cy="24" r="14" fill="var(--diagram-accent)"/>
+      <text x="24" y="28" font-size="11" font-weight="800" fill="var(--badge-accent-text)" text-anchor="middle">1</text>
+      <rect x="52" y="0" width="438" height="66" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="64" y="19" font-size="12" font-weight="700" fill="var(--diagram-title)">Client Input &amp; DNS Resolution</text>
+      <text x="64" y="37" font-size="10.5" fill="var(--diagram-text-muted)">User requests <tspan class="code-font" fill="var(--diagram-accent)">api.example.com</tspan>. Browser checks local cache,</text>
+      <text x="64" y="53" font-size="10.5" fill="var(--diagram-text-muted)">then queries OS resolver, ISP, and Authoritative DNS for IPv4/IPv6.</text>
+    </g>
+
+    <!-- Step 2: TCP Handshake & TLS 1.3 -->
+    <g transform="translate(20, 124)">
+      <circle cx="24" cy="24" r="14" fill="var(--diagram-accent)"/>
+      <text x="24" y="28" font-size="11" font-weight="800" fill="var(--badge-accent-text)" text-anchor="middle">2</text>
+      <rect x="52" y="0" width="438" height="66" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="64" y="19" font-size="12" font-weight="700" fill="var(--diagram-title)">TCP 3-Way Handshake &amp; TLS 1.3</text>
+      <text x="64" y="37" font-size="10.5" fill="var(--diagram-text-muted)">TCP establishes stream (<tspan class="code-font">SYN → SYN-ACK → ACK</tspan>).</text>
+      <text x="64" y="53" font-size="10.5" fill="var(--diagram-text-muted)">TLS 1.3 completes 1-RTT key exchange, verifies cert, and encrypts traffic.</text>
+    </g>
+
+    <!-- Step 3: CDN Edge & Reverse Proxy -->
+    <g transform="translate(20, 198)">
+      <circle cx="24" cy="24" r="14" fill="var(--diagram-accent)"/>
+      <text x="24" y="28" font-size="11" font-weight="800" fill="var(--badge-accent-text)" text-anchor="middle">3</text>
+      <rect x="52" y="0" width="438" height="66" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="64" y="19" font-size="12" font-weight="700" fill="var(--diagram-title)">CDN Edge &amp; API Gateway / Reverse Proxy</text>
+      <text x="64" y="37" font-size="10.5" fill="var(--diagram-text-muted)">Edge PoP serves cached assets or proxies to origin via Anycast.</text>
+      <text x="64" y="53" font-size="10.5" fill="var(--diagram-text-muted)">Reverse proxy terminates TLS, inspects rate limits, and routes by path.</text>
+    </g>
+
+    <!-- Step 4: Load Balancer & OS Socket -->
+    <g transform="translate(20, 272)">
+      <circle cx="24" cy="24" r="14" fill="var(--diagram-accent)"/>
+      <text x="24" y="28" font-size="11" font-weight="800" fill="var(--badge-accent-text)" text-anchor="middle">4</text>
+      <rect x="52" y="0" width="438" height="66" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="64" y="19" font-size="12" font-weight="700" fill="var(--diagram-title)">Load Balancer to App Host Socket</text>
+      <text x="64" y="37" font-size="10.5" fill="var(--diagram-text-muted)">L7 proxy dispatches connection to healthy stateless instance.</text>
+      <text x="64" y="53" font-size="10.5" fill="var(--diagram-text-muted)">OS kernel accepts socket via epoll/kqueue and notifies worker runtime.</text>
+    </g>
+
+    <!-- Step 5: Application Worker & Data Access -->
+    <g transform="translate(20, 346)">
+      <circle cx="24" cy="24" r="14" fill="var(--diagram-success)"/>
+      <text x="24" y="28" font-size="11" font-weight="800" fill="var(--badge-success-text)" text-anchor="middle">5</text>
+      <rect x="52" y="0" width="438" height="114" rx="8" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1"/>
+      <text x="64" y="20" font-size="12" font-weight="700" fill="var(--diagram-title)">App Thread, In-Memory Cache &amp; Database</text>
+      <text x="64" y="38" font-size="10.5" fill="var(--diagram-text-muted)">Worker deserializes JSON, validates JWT token &amp; route parameters.</text>
+      <text x="64" y="54" font-size="10.5" fill="var(--diagram-text-muted)">Checks Redis cache (<tspan font-weight="700" fill="var(--diagram-success)">&lt; 1 ms</tspan>); on miss, queries Postgres primary (<tspan font-weight="700" fill="var(--diagram-warning)">~5-15 ms</tspan>).</text>
+      <text x="64" y="70" font-size="10.5" fill="var(--diagram-text-muted)">Serializes response payload and streams HTTP response back to client.</text>
+      <text x="64" y="94" font-size="10" font-weight="700" fill="var(--diagram-success)">Total round-trip budget: &lt; 100 ms target for modern APIs</text>
+    </g>
+
+    <!-- Card Outer Border on Top -->
+    <rect width="530" height="494" rx="12" fill="none" stroke="var(--diagram-success-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Bottom Takeaway Banner (x=50, y=624, w=1100, h=56) -->
+  <g id="bottom-banner" transform="translate(50, 624)">
+    <rect width="1100" height="56" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" filter="url(#box-shadow)"/>
+    <rect x="14" y="12" width="130" height="32" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+    <text x="79" y="32" font-size="10.5" font-weight="800" fill="var(--diagram-accent)" text-anchor="middle">KEY TAKEAWAY</text>
+    <text x="160" y="24" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Memory access is nanoseconds; network round-trips are milliseconds.</text>
+    <text x="160" y="44" font-size="10.5" fill="var(--diagram-text-muted)">System design is the art of keeping hot paths in RAM and minimizing cross-network hops through edge caching and connection pooling.</text>
+  </g>
+</svg>

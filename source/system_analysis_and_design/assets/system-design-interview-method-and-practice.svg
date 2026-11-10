@@ -1,0 +1,305 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 710" role="img" aria-labelledby="method-practice-title method-practice-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="method-practice-title">The 7-Step System Design Interview Framework and Graded Architecture Practice</title>
+  <desc id="method-practice-desc">A structured visual guide presenting the 7-step system design interview methodology from requirements and capacity estimation to API design and trade-offs, alongside concrete graded practice system architectures from URL shorteners to real-time chat and distributed payment ledgers.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-card: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-shadow-color: #0F172A;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-purple-text: #FFFFFF;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-card: #152238;
+          --diagram-surface-subtle: #111B2E;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #60A5FA;
+          --diagram-accent-surface: #1E3A8A;
+          --diagram-accent-border: #2563EB;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #059669;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #B45309;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-surface: #3B0764;
+          --diagram-purple-border: #7C3AED;
+          --diagram-shadow-color: #000000;
+          --badge-accent-text: #0F172A;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+          --badge-purple-text: #2E1065;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-card: #152238;
+        --diagram-surface-subtle: #111B2E;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #60A5FA;
+        --diagram-accent-surface: #1E3A8A;
+        --diagram-accent-border: #2563EB;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #059669;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #B45309;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-surface: #3B0764;
+        --diagram-purple-border: #7C3AED;
+        --diagram-shadow-color: #000000;
+        --badge-accent-text: #0F172A;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+        --badge-purple-text: #2E1065;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-card: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-shadow-color: #0F172A;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-purple-text: #FFFFFF;
+      }
+      text {
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      }
+      .code-font {
+        font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet {
+          display: none !important;
+        }
+      }
+    </style>
+    <filter id="box-shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="var(--diagram-shadow-color)" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="710" rx="16" fill="var(--diagram-bg)"/>
+
+  <!-- Header -->
+  <g transform="translate(50, 24)">
+    <rect x="0" y="0" width="180" height="22" rx="11" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)" stroke-width="1"/>
+    <text x="90" y="15" font-size="10" font-weight="700" fill="var(--diagram-purple)" text-anchor="middle" letter-spacing="0.6">PHASE 4 DEEP-DIVE</text>
+    <text x="0" y="44" font-size="20" font-weight="800" fill="var(--diagram-title)">The 7-Step Interview Framework &amp; Graded Practice Designs</text>
+    <text x="0" y="64" font-size="12.5" fill="var(--diagram-text-muted)">A structured architectural approach to ace system design interviews and build production-grade platforms.</text>
+  </g>
+
+  <!-- LEFT CARD: 7-Step Method (x=50, y=114, w=530, h=494) -->
+  <g id="interview-method-card" transform="translate(50, 114)">
+    <rect width="530" height="494" rx="12" fill="var(--diagram-surface-card)" filter="url(#box-shadow)"/>
+    <path d="M 0 12 Q 0 0 12 0 L 518 0 Q 530 0 530 12 L 530 40 L 0 40 Z" fill="var(--diagram-purple-surface)"/>
+    <line x1="0" y1="40" x2="530" y2="40" stroke="var(--diagram-purple-border)" stroke-width="1"/>
+    <text x="20" y="25" font-size="13" font-weight="700" fill="var(--diagram-title)">1. The 7-Step System Design Interview Framework</text>
+
+    <!-- Vertical Spine (Terminates exactly at Step 7) -->
+    <line x1="38" y1="68" x2="38" y2="404" stroke="var(--diagram-border)" stroke-width="2" stroke-dasharray="3 3"/>
+
+    <!-- Animated Progression Packet (Stops at Step 7) -->
+    <circle class="flow-packet" r="4.5" fill="var(--diagram-purple)" opacity="0">
+      <animateMotion path="M 38 68 L 38 404" dur="5s" repeatCount="indefinite" begin="0.3s"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="5s" repeatCount="indefinite" begin="0.3s"/>
+    </circle>
+
+    <!-- Step 1: Requirements -->
+    <g transform="translate(20, 50)">
+      <circle cx="18" cy="18" r="12" fill="var(--diagram-purple)"/>
+      <text x="18" y="22" font-size="10.5" font-weight="800" fill="var(--badge-purple-text)" text-anchor="middle">1</text>
+      <rect x="42" y="0" width="448" height="50" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="54" y="17" font-size="11.5" font-weight="700" fill="var(--diagram-title)">1. Clarify Requirements &amp; Scope (First 5 mins)</text>
+      <text x="54" y="32" font-size="10" fill="var(--diagram-text-muted)">• Functional: Core user journeys (e.g. shorten URL, redirect, analytics).</text>
+      <text x="54" y="44" font-size="10" fill="var(--diagram-text-muted)">• Non-functional: Availability target (99.99%), latency (&lt; 20ms), retention.</text>
+    </g>
+
+    <!-- Step 2: Scale Estimation -->
+    <g transform="translate(20, 106)">
+      <circle cx="18" cy="18" r="12" fill="var(--diagram-purple)"/>
+      <text x="18" y="22" font-size="10.5" font-weight="800" fill="var(--badge-purple-text)" text-anchor="middle">2</text>
+      <rect x="42" y="0" width="448" height="50" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="54" y="17" font-size="11.5" font-weight="700" fill="var(--diagram-title)">2. Estimate Scale &amp; Resource Footprint</text>
+      <text x="54" y="32" font-size="10" fill="var(--diagram-text-muted)">• Traffic: DAU × actions / 86,400 = QPS. Peak factor: 3x-5x average.</text>
+      <text x="54" y="44" font-size="10" fill="var(--diagram-text-muted)">• Storage &amp; Bandwidth: Records/day × payload size × 5-year retention.</text>
+    </g>
+
+    <!-- Step 3: API & Data Model -->
+    <g transform="translate(20, 162)">
+      <circle cx="18" cy="18" r="12" fill="var(--diagram-purple)"/>
+      <text x="18" y="22" font-size="10.5" font-weight="800" fill="var(--badge-purple-text)" text-anchor="middle">3</text>
+      <rect x="42" y="0" width="448" height="50" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="54" y="17" font-size="11.5" font-weight="700" fill="var(--diagram-title)">3. Define API Contracts &amp; Data Model</text>
+      <text x="54" y="32" font-size="10" fill="var(--diagram-text-muted)">• REST/gRPC endpoints, headers, status codes, idempotency tokens.</text>
+      <text x="54" y="44" font-size="10" fill="var(--diagram-text-muted)">• Database schema: Entities, relationships, primary keys, index strategies.</text>
+    </g>
+
+    <!-- Step 4: High-Level Architecture -->
+    <g transform="translate(20, 218)">
+      <circle cx="18" cy="18" r="12" fill="var(--diagram-purple)"/>
+      <text x="18" y="22" font-size="10.5" font-weight="800" fill="var(--badge-purple-text)" text-anchor="middle">4</text>
+      <rect x="42" y="0" width="448" height="50" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="54" y="17" font-size="11.5" font-weight="700" fill="var(--diagram-title)">4. Draw High-Level Architecture (HLD)</text>
+      <text x="54" y="32" font-size="10" fill="var(--diagram-text-muted)">• Connect end-to-end request: Client → DNS → CDN/LB → API Servers.</text>
+      <text x="54" y="44" font-size="10" fill="var(--diagram-text-muted)">• Attach Primary Database, In-Memory Cache (Redis), and Object Storage.</text>
+    </g>
+
+    <!-- Step 5: Identify Bottlenecks & Scale -->
+    <g transform="translate(20, 274)">
+      <circle cx="18" cy="18" r="12" fill="var(--diagram-purple)"/>
+      <text x="18" y="22" font-size="10.5" font-weight="800" fill="var(--badge-purple-text)" text-anchor="middle">5</text>
+      <rect x="42" y="0" width="448" height="50" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="54" y="17" font-size="11.5" font-weight="700" fill="var(--diagram-title)">5. Deep-Dive &amp; Scale Bottlenecks</text>
+      <text x="54" y="32" font-size="10" fill="var(--diagram-text-muted)">• Database scaling: Read-replicas, partitioning &amp; consistent hash sharding.</text>
+      <text x="54" y="44" font-size="10" fill="var(--diagram-text-muted)">• Decouple heavy async processing with Kafka/RabbitMQ message queues.</text>
+    </g>
+
+    <!-- Step 6: Failures & Security -->
+    <g transform="translate(20, 330)">
+      <circle cx="18" cy="18" r="12" fill="var(--diagram-purple)"/>
+      <text x="18" y="22" font-size="10.5" font-weight="800" fill="var(--badge-purple-text)" text-anchor="middle">6</text>
+      <rect x="42" y="0" width="448" height="50" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="54" y="17" font-size="11.5" font-weight="700" fill="var(--diagram-title)">6. Handle Failure Modes, Resilience &amp; Security</text>
+      <text x="54" y="32" font-size="10" fill="var(--diagram-text-muted)">• Single points of failure (SPOF), circuit breakers, exponential backoff.</text>
+      <text x="54" y="44" font-size="10" fill="var(--diagram-text-muted)">• OAuth2/JWT auth, token bucket rate limits, DDoS, encryption at rest.</text>
+    </g>
+
+    <!-- Step 7: Trade-offs & Verifications -->
+    <g transform="translate(20, 386)">
+      <circle cx="18" cy="18" r="12" fill="var(--diagram-success)"/>
+      <text x="18" y="22" font-size="10.5" font-weight="800" fill="var(--badge-success-text)" text-anchor="middle">7</text>
+      <rect x="42" y="0" width="448" height="50" rx="6" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1"/>
+      <text x="54" y="17" font-size="11.5" font-weight="700" fill="var(--diagram-success)">7. Discuss Trade-offs &amp; Verification Metrics</text>
+      <text x="54" y="32" font-size="10" fill="var(--diagram-text-muted)">• Defend decisions: SQL vs NoSQL, CP vs AP, Cache-Aside vs Write-Through.</text>
+      <text x="54" y="44" font-size="10" fill="var(--diagram-text-muted)">• Validate with Chaos tests, load tests, SLI/SLO alerts &amp; runbooks.</text>
+    </g>
+
+    <!-- Card Outer Border on Top -->
+    <rect width="530" height="494" rx="12" fill="none" stroke="var(--diagram-purple-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- RIGHT CARD: Graded Practice Architectures (x=620, y=114, w=530, h=494) -->
+  <g id="practice-designs-card" transform="translate(620, 114)">
+    <rect width="530" height="494" rx="12" fill="var(--diagram-surface-card)" filter="url(#box-shadow)"/>
+    <path d="M 0 12 Q 0 0 12 0 L 518 0 Q 530 0 530 12 L 530 40 L 0 40 Z" fill="var(--diagram-success-surface)"/>
+    <line x1="0" y1="40" x2="530" y2="40" stroke="var(--diagram-success-border)" stroke-width="1"/>
+    <text x="20" y="25" font-size="13" font-weight="700" fill="var(--diagram-title)">2. Graded System Design Practice Archetypes</text>
+
+    <!-- TIER 1: BEGINNER (x=20, y=48, w=490, h=126) -->
+    <g transform="translate(20, 48)">
+      <rect width="490" height="126" rx="8" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1.2"/>
+      <rect x="14" y="10" width="140" height="24" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-success)" stroke-width="1.5"/>
+      <text x="84" y="26" font-size="10.5" font-weight="800" fill="var(--diagram-success)" text-anchor="middle">TIER 1: BEGINNER</text>
+      <text x="166" y="26" font-size="11.5" font-weight="700" fill="var(--diagram-title)">URL Shortener, File Storage &amp; To-do App</text>
+
+      <text x="14" y="50" font-size="10" font-weight="700" fill="var(--diagram-text)">• Core Architectural Mental Model:</text>
+      <text x="14" y="64" font-size="10" fill="var(--diagram-text-muted)">- Highly Read-Heavy workload (100:1 read-to-write ratio).</text>
+      <text x="14" y="78" font-size="10" fill="var(--diagram-text-muted)">- Base62 encoding (<tspan class="code-font">[a-zA-Z0-9]</tspan>, 7 chars = 62⁷ ≈ 3.5T unique shortcodes).</text>
+      <text x="14" y="92" font-size="10" fill="var(--diagram-text-muted)">- Redis cache-aside absorbs 99% of hot redirects (<tspan class="code-font">302</tspan> vs <tspan class="code-font">301</tspan>).</text>
+      <text x="14" y="106" font-size="10" fill="var(--diagram-text-muted)">- Pre-signed S3 URLs for large file uploads, offloading API servers.</text>
+      <text x="14" y="120" font-size="9" font-weight="600" fill="var(--diagram-success)">Primary Focus: CRUD, High-Level Design, Caching, DB Schema selection</text>
+    </g>
+
+    <!-- TIER 2: INTERMEDIATE (x=20, y=184, w=490, h=136) -->
+    <g transform="translate(20, 184)">
+      <rect width="490" height="136" rx="8" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1.2"/>
+      <rect x="14" y="10" width="160" height="24" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-accent)" stroke-width="1.5"/>
+      <text x="94" y="26" font-size="10.5" font-weight="800" fill="var(--diagram-accent)" text-anchor="middle">TIER 2: INTERMEDIATE</text>
+      <text x="186" y="26" font-size="11.5" font-weight="700" fill="var(--diagram-title)">WhatsApp Chat, Instagram Feed &amp; Netflix</text>
+
+      <text x="14" y="50" font-size="10" font-weight="700" fill="var(--diagram-text)">• Core Architectural Mental Model:</text>
+      <text x="14" y="64" font-size="10" fill="var(--diagram-text-muted)">- Real-time bi-directional streaming: Persistent WebSockets via API Gateway.</text>
+      <text x="14" y="78" font-size="10" fill="var(--diagram-text-muted)">- Redis Pub/Sub cluster tracks user session-to-gateway server mappings.</text>
+      <text x="14" y="92" font-size="10" fill="var(--diagram-text-muted)">- Social Feed: Push (fan-out-on-write) for regular users; Pull for celebrities.</text>
+      <text x="14" y="106" font-size="10" fill="var(--diagram-text-muted)">- Netflix: Async video transcoding (DASH/HLS chunking) with Edge CDN origin.</text>
+      <text x="14" y="122" font-size="9" font-weight="600" fill="var(--diagram-accent)">Primary Focus: WebSockets, Event Streaming, Fan-out trade-offs, Media chunking</text>
+    </g>
+
+    <!-- TIER 3: ADVANCED (x=20, y=330, w=490, h=148) -->
+    <g transform="translate(20, 330)">
+      <rect width="490" height="148" rx="8" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1.2"/>
+      <rect x="14" y="10" width="140" height="24" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-warning)" stroke-width="1.5"/>
+      <text x="84" y="26" font-size="10.5" font-weight="800" fill="var(--diagram-warning)" text-anchor="middle">TIER 3: ADVANCED</text>
+      <text x="166" y="26" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Search Engine, Distributed Queue &amp; Payment Ledger</text>
+
+      <text x="14" y="50" font-size="10" font-weight="700" fill="var(--diagram-text)">• Core Architectural Mental Model:</text>
+      <text x="14" y="64" font-size="10" fill="var(--diagram-text-muted)">- Payment Systems: Strict ACID consistency; zero money creation or loss.</text>
+      <text x="14" y="78" font-size="10" fill="var(--diagram-text-muted)">- Double-Entry Ledger: Every transaction records balanced debit &amp; credit legs.</text>
+      <text x="14" y="92" font-size="10" fill="var(--diagram-text-muted)">- Idempotency Keys: Client UUID with database unique index guards duplicates.</text>
+      <text x="14" y="106" font-size="10" fill="var(--diagram-text-muted)">- Distributed consensus: Raft/Paxos leader election for message partition logs.</text>
+      <text x="14" y="120" font-size="10" fill="var(--diagram-text-muted)">- Saga Pattern: Compensating transactions reverse failed distributed payment steps.</text>
+      <text x="14" y="136" font-size="9" font-weight="600" fill="var(--diagram-warning)">Primary Focus: Distributed Transactions, Idempotency, Consensus, Audit Ledgers</text>
+    </g>
+
+    <!-- Card Outer Border on Top -->
+    <rect width="530" height="494" rx="12" fill="none" stroke="var(--diagram-success-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Bottom Takeaway Banner (x=50, y=624, w=1100, h=56) -->
+  <g id="bottom-banner" transform="translate(50, 624)">
+    <rect width="1100" height="56" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" filter="url(#box-shadow)"/>
+    <rect x="14" y="12" width="130" height="32" rx="6" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)" stroke-width="1"/>
+    <text x="79" y="32" font-size="10.5" font-weight="800" fill="var(--diagram-purple)" text-anchor="middle">KEY TAKEAWAY</text>
+    <text x="160" y="24" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Never jump immediately to drawing boxes. Ground every component in requirements.</text>
+    <text x="160" y="44" font-size="10.5" fill="var(--diagram-text-muted)">A senior engineer is evaluated not on memorizing tools, but on articulating trade-offs, calculating capacity constraints, and designing for failure.</text>
+  </g>
+</svg>

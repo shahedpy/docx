@@ -1,0 +1,456 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-labelledby="roadmap-title roadmap-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="roadmap-title">System Design Roadmap: From Fundamentals to Scalable Distributed Systems</title>
+  <desc id="roadmap-desc">A comprehensive 4-phase, 20-stage engineering roadmap outlining prerequisites, computer and network fundamentals, core distributed concepts, scaling, storage, reliability, security, observability, the 7-step interview methodology, and graded real-world system designs.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-card: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-shadow-color: #0F172A;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-purple-text: #FFFFFF;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-card: #152238;
+          --diagram-surface-subtle: #111B2E;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #60A5FA;
+          --diagram-accent-surface: #1E3A8A;
+          --diagram-accent-border: #2563EB;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #059669;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #B45309;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-surface: #3B0764;
+          --diagram-purple-border: #7C3AED;
+          --diagram-shadow-color: #000000;
+          --badge-accent-text: #0F172A;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+          --badge-purple-text: #2E1065;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-card: #152238;
+        --diagram-surface-subtle: #111B2E;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #60A5FA;
+        --diagram-accent-surface: #1E3A8A;
+        --diagram-accent-border: #2563EB;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #059669;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #B45309;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-surface: #3B0764;
+        --diagram-purple-border: #7C3AED;
+        --diagram-shadow-color: #000000;
+        --badge-accent-text: #0F172A;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+        --badge-purple-text: #2E1065;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-card: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-shadow-color: #0F172A;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-purple-text: #FFFFFF;
+      }
+      text {
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      }
+      .code-font {
+        font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet {
+          display: none !important;
+        }
+      }
+    </style>
+    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="var(--diagram-shadow-color)" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1200" height="750" rx="16" fill="var(--diagram-bg)"/>
+
+  <!-- Canvas Header -->
+  <g transform="translate(50, 24)">
+    <rect x="0" y="0" width="220" height="22" rx="11" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+    <text x="110" y="15" font-size="10" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle" letter-spacing="0.6">SYSTEM DESIGN ROADMAP</text>
+    <text x="0" y="44" font-size="20" font-weight="800" fill="var(--diagram-title)">From Fundamentals to Scalable Real-World Systems</text>
+    <text x="0" y="64" font-size="12.5" fill="var(--diagram-text-muted)">Master core building blocks, evaluate architectural trade-offs, and design fault-tolerant distributed platforms.</text>
+    
+    <!-- Top-Right Milestone Pill -->
+    <rect x="880" y="6" width="220" height="26" rx="13" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="990" y="23" font-size="11" font-weight="700" fill="var(--diagram-text)" text-anchor="middle">4 Phases • 20 Milestones</text>
+  </g>
+
+  <!-- Horizontal Chevron Progress Bar (Ample Space Below Subtitle: y=108) -->
+  <g id="progress-chevron-track" transform="translate(50, 108)">
+    <!-- Phase 1 Tab -->
+    <path d="M 0 0 L 260 0 L 272 15 L 260 30 L 0 30 Z" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1.5"/>
+    <circle cx="20" cy="15" r="9" fill="var(--diagram-accent)"/>
+    <text x="20" y="19" font-size="10.5" font-weight="800" fill="var(--badge-accent-text)" text-anchor="middle">1</text>
+    <text x="36" y="19" font-size="11" font-weight="700" fill="var(--diagram-accent)">Learn Fundamentals</text>
+
+    <!-- Phase 2 Tab -->
+    <path d="M 276 0 L 546 0 L 558 15 L 546 30 L 276 30 L 288 15 Z" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1.5"/>
+    <circle cx="304" cy="15" r="9" fill="var(--diagram-success)"/>
+    <text x="304" y="19" font-size="10.5" font-weight="800" fill="var(--badge-success-text)" text-anchor="middle">2</text>
+    <text x="320" y="19" font-size="11" font-weight="700" fill="var(--diagram-success)">Core Concepts</text>
+
+    <!-- Phase 3 Tab -->
+    <path d="M 562 0 L 832 0 L 844 15 L 832 30 L 562 30 L 574 15 Z" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1.5"/>
+    <circle cx="590" cy="15" r="9" fill="var(--diagram-warning)"/>
+    <text x="590" y="19" font-size="10.5" font-weight="800" fill="var(--badge-warning-text)" text-anchor="middle">3</text>
+    <text x="606" y="19" font-size="11" font-weight="700" fill="var(--diagram-warning)">Apply &amp; Design</text>
+
+    <!-- Phase 4 Tab -->
+    <path d="M 848 0 L 1100 0 L 1100 30 L 848 30 L 860 15 Z" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)" stroke-width="1.5"/>
+    <circle cx="876" cy="15" r="9" fill="var(--diagram-purple)"/>
+    <text x="876" y="19" font-size="10.5" font-weight="800" fill="var(--badge-purple-text)" text-anchor="middle">4</text>
+    <text x="892" y="19" font-size="11" font-weight="700" fill="var(--diagram-purple)">Practice &amp; Master</text>
+  </g>
+
+  <!-- 4 Main Milestone Columns (translate y=154) -->
+
+  <!-- COLUMN 1: Phase 1 - Learn Fundamentals -->
+  <g id="col-phase-1" transform="translate(50, 154)">
+    <rect width="260" height="494" rx="12" fill="var(--diagram-surface-card)" filter="url(#card-shadow)"/>
+    <!-- Card Header Banner -->
+    <path d="M 0 12 Q 0 0 12 0 L 248 0 Q 260 0 260 12 L 260 42 L 0 42 Z" fill="var(--diagram-accent-surface)"/>
+    <line x1="0" y1="42" x2="260" y2="42" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+    <circle cx="20" cy="21" r="10" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+    <text x="20" y="25" font-size="10" font-weight="800" fill="var(--diagram-accent)" text-anchor="middle">P1</text>
+    <text x="38" y="25" font-size="13" font-weight="700" fill="var(--diagram-title)">Learn Fundamentals</text>
+
+    <!-- Stage 0: Prerequisites -->
+    <g transform="translate(14, 52)">
+      <rect width="232" height="96" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <circle cx="16" cy="18" r="9" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+      <text x="16" y="22" font-size="10" font-weight="800" fill="var(--diagram-accent)" text-anchor="middle">0</text>
+      <text x="32" y="22" font-size="12" font-weight="700" fill="var(--diagram-title)">Prerequisites</text>
+      <text x="14" y="42" font-size="10.5" fill="var(--diagram-text-muted)">• Language: Python, Go, Java, JS</text>
+      <text x="14" y="58" font-size="10.5" fill="var(--diagram-text-muted)">• OOP, error handling, concurrency</text>
+      <text x="14" y="74" font-size="10.5" fill="var(--diagram-text-muted)">• DSA: Arrays, trees, graphs, maps</text>
+      <text x="14" y="90" font-size="10.5" fill="var(--diagram-text-muted)">• Big-O time &amp; space complexity</text>
+    </g>
+
+    <!-- Stage 1: Computer Fundamentals -->
+    <g transform="translate(14, 156)">
+      <rect width="232" height="96" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <circle cx="16" cy="18" r="9" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+      <text x="16" y="22" font-size="10" font-weight="800" fill="var(--diagram-accent)" text-anchor="middle">1</text>
+      <text x="32" y="22" font-size="12" font-weight="700" fill="var(--diagram-title)">Computer Fundamentals</text>
+      <text x="14" y="42" font-size="10.5" fill="var(--diagram-text-muted)">• CPU cores, ALU, clock cycles</text>
+      <text x="14" y="58" font-size="10.5" fill="var(--diagram-text-muted)">• Processes, threads, context switch</text>
+      <text x="14" y="74" font-size="10.5" fill="var(--diagram-text-muted)">• Memory: L1-L3, RAM, Flash NVMe</text>
+      <text x="14" y="90" font-size="10.5" fill="var(--diagram-text-muted)">• CPU compute vs GPU parallelism</text>
+    </g>
+
+    <!-- Stage 2: Networking -->
+    <g transform="translate(14, 260)">
+      <rect width="232" height="110" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <circle cx="16" cy="18" r="9" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+      <text x="16" y="22" font-size="10" font-weight="800" fill="var(--diagram-accent)" text-anchor="middle">2</text>
+      <text x="32" y="22" font-size="12" font-weight="700" fill="var(--diagram-title)">Networking Protocols</text>
+      <text x="14" y="42" font-size="10.5" fill="var(--diagram-text-muted)">• IP, IPv4/IPv6 CIDR, DNS lookup</text>
+      <text x="14" y="58" font-size="10.5" fill="var(--diagram-text-muted)">• TCP 3-way handshake vs UDP</text>
+      <text x="14" y="74" font-size="10.5" fill="var(--diagram-text-muted)">• TLS 1.3 handshake, certificates</text>
+      <text x="14" y="90" font-size="10.5" fill="var(--diagram-text-muted)">• OSI model, sockets, NAT, proxy</text>
+      <text x="14" y="104" font-size="10" font-weight="600" fill="var(--diagram-accent)">• Browser-to-server request journey</text>
+    </g>
+
+    <!-- Stage 3: Web & API Fundamentals -->
+    <g transform="translate(14, 378)">
+      <rect width="232" height="102" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <circle cx="16" cy="18" r="9" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+      <text x="16" y="22" font-size="10" font-weight="800" fill="var(--diagram-accent)" text-anchor="middle">3</text>
+      <text x="32" y="22" font-size="12" font-weight="700" fill="var(--diagram-title)">Web &amp; API Architecture</text>
+      <text x="14" y="42" font-size="10.5" fill="var(--diagram-text-muted)">• HTTP verbs, headers, status codes</text>
+      <text x="14" y="58" font-size="10.5" fill="var(--diagram-text-muted)">• REST APIs, JSON serialization</text>
+      <text x="14" y="74" font-size="10.5" fill="var(--diagram-text-muted)">• API versioning, idempotency keys</text>
+      <text x="14" y="90" font-size="10.5" fill="var(--diagram-text-muted)">• WebSockets, gRPC, GraphQL</text>
+    </g>
+
+    <!-- Card Outer Border on Top -->
+    <rect width="260" height="494" rx="12" fill="none" stroke="var(--diagram-accent-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- COLUMN 2: Phase 2 - Core Architecture Concepts -->
+  <g id="col-phase-2" transform="translate(330, 154)">
+    <rect width="260" height="494" rx="12" fill="var(--diagram-surface-card)" filter="url(#card-shadow)"/>
+    <!-- Card Header Banner -->
+    <path d="M 0 12 Q 0 0 12 0 L 248 0 Q 260 0 260 12 L 260 42 L 0 42 Z" fill="var(--diagram-success-surface)"/>
+    <line x1="0" y1="42" x2="260" y2="42" stroke="var(--diagram-success-border)" stroke-width="1"/>
+    <circle cx="20" cy="21" r="10" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1"/>
+    <text x="20" y="25" font-size="10" font-weight="800" fill="var(--diagram-success)" text-anchor="middle">P2</text>
+    <text x="38" y="25" font-size="13" font-weight="700" fill="var(--diagram-title)">Core Concepts</text>
+
+    <!-- Item 4 & 5: Databases & Scaling -->
+    <g transform="translate(14, 52)">
+      <rect width="232" height="100" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <rect x="6" y="7" width="26" height="18" rx="9" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1"/>
+      <text x="19" y="20" font-size="9" font-weight="800" fill="var(--diagram-success)" text-anchor="middle">4-5</text>
+      <text x="36" y="20" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Databases &amp; Scaling</text>
+      <text x="14" y="38" font-size="10.5" fill="var(--diagram-text-muted)">• SQL: ACID, joins, B-Tree indexes</text>
+      <text x="14" y="54" font-size="10.5" fill="var(--diagram-text-muted)">• NoSQL: Document, KV, Wide-column</text>
+      <text x="14" y="70" font-size="10.5" fill="var(--diagram-text-muted)">• Vertical scale-up vs Horizontal</text>
+      <text x="14" y="86" font-size="10.5" fill="var(--diagram-text-muted)">• Stateless servers, L4/L7 balancer</text>
+    </g>
+
+    <!-- Item 6 & 7: Caching & Storage -->
+    <g transform="translate(14, 160)">
+      <rect width="232" height="100" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <rect x="6" y="7" width="26" height="18" rx="9" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1"/>
+      <text x="19" y="20" font-size="9" font-weight="800" fill="var(--diagram-success)" text-anchor="middle">6-7</text>
+      <text x="36" y="20" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Caching &amp; Object Storage</text>
+      <text x="14" y="38" font-size="10.5" fill="var(--diagram-text-muted)">• Cache-Aside, Write-Through</text>
+      <text x="14" y="54" font-size="10.5" fill="var(--diagram-text-muted)">• TTL, LRU/LFU eviction, Redis</text>
+      <text x="14" y="70" font-size="10.5" fill="var(--diagram-text-muted)">• Object storage: S3, metadata</text>
+      <text x="14" y="86" font-size="10.5" fill="var(--diagram-text-muted)">• Pre-signed URLs, multipart</text>
+    </g>
+
+    <!-- Item 8 & 9: CDNs & Async Queues -->
+    <g transform="translate(14, 268)">
+      <rect width="232" height="100" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <rect x="6" y="7" width="26" height="18" rx="9" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1"/>
+      <text x="19" y="20" font-size="9" font-weight="800" fill="var(--diagram-success)" text-anchor="middle">8-9</text>
+      <text x="36" y="20" font-size="11.5" font-weight="700" fill="var(--diagram-title)">CDNs &amp; Async Processing</text>
+      <text x="14" y="38" font-size="10.5" fill="var(--diagram-text-muted)">• CDN Edge PoPs, origin shield</text>
+      <text x="14" y="54" font-size="10.5" fill="var(--diagram-text-muted)">• Message queues: Kafka, RabbitMQ</text>
+      <text x="14" y="70" font-size="10.5" fill="var(--diagram-text-muted)">• Producer-consumer, ACK, ordering</text>
+      <text x="14" y="86" font-size="10.5" fill="var(--diagram-text-muted)">• Retries, dead-letter queues (DLQ)</text>
+    </g>
+
+    <!-- Item 10 & 11: Distributed Systems -->
+    <g transform="translate(14, 376)">
+      <rect width="232" height="104" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <rect x="6" y="7" width="32" height="18" rx="9" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1"/>
+      <text x="22" y="20" font-size="8.5" font-weight="800" fill="var(--diagram-success)" text-anchor="middle">10-11</text>
+      <text x="42" y="20" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Distributed Systems &amp; CAP</text>
+      <text x="14" y="38" font-size="10.5" fill="var(--diagram-text-muted)">• Sync vs async replication, lag</text>
+      <text x="14" y="54" font-size="10.5" fill="var(--diagram-text-muted)">• Sharding, consistent hashing ring</text>
+      <text x="14" y="70" font-size="10.5" fill="var(--diagram-text-muted)">• CAP theorem &amp; PACELC trade-offs</text>
+      <text x="14" y="86" font-size="10.5" fill="var(--diagram-text-muted)">• Strong vs eventual consistency</text>
+    </g>
+
+    <!-- Card Outer Border on Top -->
+    <rect width="260" height="494" rx="12" fill="none" stroke="var(--diagram-success-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- COLUMN 3: Phase 3 - Apply & Design for Scale -->
+  <g id="col-phase-3" transform="translate(610, 154)">
+    <rect width="260" height="494" rx="12" fill="var(--diagram-surface-card)" filter="url(#card-shadow)"/>
+    <!-- Card Header Banner -->
+    <path d="M 0 12 Q 0 0 12 0 L 248 0 Q 260 0 260 12 L 260 42 L 0 42 Z" fill="var(--diagram-warning-surface)"/>
+    <line x1="0" y1="42" x2="260" y2="42" stroke="var(--diagram-warning-border)" stroke-width="1"/>
+    <circle cx="20" cy="21" r="10" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1"/>
+    <text x="20" y="25" font-size="10" font-weight="800" fill="var(--diagram-warning)" text-anchor="middle">P3</text>
+    <text x="38" y="25" font-size="13" font-weight="700" fill="var(--diagram-title)">Apply &amp; Design</text>
+
+    <!-- Item 12: Reliability & Fault Tolerance -->
+    <g transform="translate(14, 52)">
+      <rect width="232" height="74" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <circle cx="16" cy="16" r="9" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1"/>
+      <text x="16" y="20" font-size="9.5" font-weight="800" fill="var(--diagram-warning)" text-anchor="middle">12</text>
+      <text x="32" y="20" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Reliability &amp; Resilience</text>
+      <text x="14" y="38" font-size="10.5" fill="var(--diagram-text-muted)">• Redundancy, active-active failover</text>
+      <text x="14" y="52" font-size="10.5" fill="var(--diagram-text-muted)">• Circuit breakers, backoff retries</text>
+      <text x="14" y="66" font-size="10.5" fill="var(--diagram-text-muted)">• Tested backup recovery, RPO &amp; RTO</text>
+    </g>
+
+    <!-- Item 13: Security Architecture -->
+    <g transform="translate(14, 134)">
+      <rect width="232" height="74" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <circle cx="16" cy="16" r="9" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1"/>
+      <text x="16" y="20" font-size="9.5" font-weight="800" fill="var(--diagram-warning)" text-anchor="middle">13</text>
+      <text x="32" y="20" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Security Architecture</text>
+      <text x="14" y="38" font-size="10.5" fill="var(--diagram-text-muted)">• OAuth2, OIDC, JWT access/refresh</text>
+      <text x="14" y="52" font-size="10.5" fill="var(--diagram-text-muted)">• RBAC/ABAC authorization rules</text>
+      <text x="14" y="66" font-size="10.5" fill="var(--diagram-text-muted)">• TLS in transit, AES at rest, WAF</text>
+    </g>
+
+    <!-- Item 14: Observability -->
+    <g transform="translate(14, 216)">
+      <rect width="232" height="74" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <circle cx="16" cy="16" r="9" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1"/>
+      <text x="16" y="20" font-size="9.5" font-weight="800" fill="var(--diagram-warning)" text-anchor="middle">14</text>
+      <text x="32" y="20" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Observability &amp; Metrics</text>
+      <text x="14" y="38" font-size="10.5" fill="var(--diagram-text-muted)">• 3 Pillars: Logs, metrics, traces</text>
+      <text x="14" y="52" font-size="10.5" fill="var(--diagram-text-muted)">• SLI, SLO, SLA &amp; error budgets</text>
+      <text x="14" y="66" font-size="10.5" fill="var(--diagram-text-muted)">• Distributed tracing (trace/span ID)</text>
+    </g>
+
+    <!-- Item 15: Microservices Architecture -->
+    <g transform="translate(14, 298)">
+      <rect width="232" height="82" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <circle cx="16" cy="16" r="9" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1"/>
+      <text x="16" y="20" font-size="9.5" font-weight="800" fill="var(--diagram-warning)" text-anchor="middle">15</text>
+      <text x="32" y="20" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Microservices &amp; Gateways</text>
+      <text x="14" y="38" font-size="10.5" fill="var(--diagram-text-muted)">• Bounded contexts, DB-per-service</text>
+      <text x="14" y="52" font-size="10.5" fill="var(--diagram-text-muted)">• API Gateway routing &amp; service mesh</text>
+      <text x="14" y="66" font-size="10.5" fill="var(--diagram-text-muted)">• Sagas &amp; outbox transactions</text>
+      <text x="14" y="78" font-size="10" font-weight="600" fill="var(--diagram-warning)">• When NOT to use microservices</text>
+    </g>
+
+    <!-- Item 16-17: Cloud & Advanced Topics -->
+    <g transform="translate(14, 388)">
+      <rect width="232" height="92" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <rect x="6" y="7" width="32" height="18" rx="9" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1"/>
+      <text x="22" y="20" font-size="8.5" font-weight="800" fill="var(--diagram-warning)" text-anchor="middle">16-17</text>
+      <text x="44" y="20" font-size="11" font-weight="700" fill="var(--diagram-title)">Cloud &amp; Advanced Topics</text>
+      <text x="14" y="38" font-size="10.5" fill="var(--diagram-text-muted)">• Cloud: VMs, containers, serverless</text>
+      <text x="14" y="52" font-size="10.5" fill="var(--diagram-text-muted)">• Managed DBs, VPC, IAM, K8s</text>
+      <text x="14" y="66" font-size="10.5" fill="var(--diagram-text-muted)">• Consensus: Raft &amp; Paxos protocols</text>
+      <text x="14" y="80" font-size="10.5" fill="var(--diagram-text-muted)">• Stream processing, multi-region</text>
+    </g>
+
+    <!-- Card Outer Border on Top -->
+    <rect width="260" height="494" rx="12" fill="none" stroke="var(--diagram-warning-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- COLUMN 4: Phase 4 - Practice & Master -->
+  <g id="col-phase-4" transform="translate(890, 154)">
+    <rect width="260" height="494" rx="12" fill="var(--diagram-surface-card)" filter="url(#card-shadow)"/>
+    <!-- Card Header Banner -->
+    <path d="M 0 12 Q 0 0 12 0 L 248 0 Q 260 0 260 12 L 260 42 L 0 42 Z" fill="var(--diagram-purple-surface)"/>
+    <line x1="0" y1="42" x2="260" y2="42" stroke="var(--diagram-purple-border)" stroke-width="1"/>
+    <circle cx="20" cy="21" r="10" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)" stroke-width="1"/>
+    <text x="20" y="25" font-size="10" font-weight="800" fill="var(--diagram-purple)" text-anchor="middle">P4</text>
+    <text x="38" y="25" font-size="13" font-weight="700" fill="var(--diagram-title)">Practice &amp; Master</text>
+
+    <!-- Item 18: System Design Interview Method -->
+    <g transform="translate(14, 50)">
+      <rect width="232" height="206" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <circle cx="16" cy="18" r="9" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)" stroke-width="1"/>
+      <text x="16" y="22" font-size="9.5" font-weight="800" fill="var(--diagram-purple)" text-anchor="middle">18</text>
+      <text x="32" y="22" font-size="11.5" font-weight="700" fill="var(--diagram-title)">7-Step Interview Method</text>
+      
+      <text x="14" y="44" font-size="10.5" font-weight="700" fill="var(--diagram-purple)">1. Understand Requirements</text>
+      <text x="14" y="58" font-size="10" fill="var(--diagram-text-muted)">   Scope, functional, non-functional</text>
+      <text x="14" y="72" font-size="10.5" font-weight="700" fill="var(--diagram-purple)">2. Estimate Scale</text>
+      <text x="14" y="86" font-size="10" fill="var(--diagram-text-muted)">   DAU, QPS, storage, bandwidth</text>
+      <text x="14" y="100" font-size="10.5" font-weight="700" fill="var(--diagram-purple)">3. Design API &amp; Data Model</text>
+      <text x="14" y="114" font-size="10" fill="var(--diagram-text-muted)">   REST endpoints, schemas, indexes</text>
+      <text x="14" y="128" font-size="10.5" font-weight="700" fill="var(--diagram-purple)">4. High-Level Architecture</text>
+      <text x="14" y="142" font-size="10" fill="var(--diagram-text-muted)">   Clients, LB, APIs, DB, cache</text>
+      <text x="14" y="156" font-size="10.5" font-weight="700" fill="var(--diagram-purple)">5. Bottlenecks &amp; Scale</text>
+      <text x="14" y="170" font-size="10" fill="var(--diagram-text-muted)">   Sharding, replication, queues</text>
+      <text x="14" y="184" font-size="10.5" font-weight="700" fill="var(--diagram-purple)">6. Failures &amp; Security</text>
+      <text x="14" y="198" font-size="10.5" font-weight="700" fill="var(--diagram-purple)">7. Trade-offs &amp; Metrics</text>
+    </g>
+
+    <!-- Item 19: Graded Practice Designs (Zero Overflow With Full Horizontal Clearance) -->
+    <g transform="translate(14, 264)">
+      <rect width="232" height="216" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <circle cx="16" cy="18" r="9" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)" stroke-width="1"/>
+      <text x="16" y="22" font-size="9.5" font-weight="800" fill="var(--diagram-purple)" text-anchor="middle">19</text>
+      <text x="32" y="22" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Graded Practice Designs</text>
+
+      <!-- Beginner Box: width 216 -->
+      <g transform="translate(8, 34)">
+        <rect width="216" height="52" rx="6" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1"/>
+        <text x="12" y="16" font-size="10.5" font-weight="700" fill="var(--diagram-success)">• Beginner Tier</text>
+        <text x="12" y="32" font-size="10" fill="var(--diagram-text-muted)">URL Shortener, File Storage, To-do</text>
+        <text x="12" y="44" font-size="9" fill="var(--diagram-text-muted)">Focus: HLD, CRUD, Caching, DB</text>
+      </g>
+
+      <!-- Intermediate Box: width 216 -->
+      <g transform="translate(8, 92)">
+        <rect width="216" height="54" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+        <text x="12" y="16" font-size="10.5" font-weight="700" fill="var(--diagram-accent)">• Intermediate Tier</text>
+        <text x="12" y="32" font-size="10" fill="var(--diagram-text-muted)">WhatsApp Chat, Instagram, Netflix</text>
+        <text x="12" y="46" font-size="9" fill="var(--diagram-text-muted)">Focus: WebSockets, Fan-out, Video</text>
+      </g>
+
+      <!-- Advanced Box: width 216 -->
+      <g transform="translate(8, 152)">
+        <rect width="216" height="54" rx="6" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1"/>
+        <text x="12" y="16" font-size="10.5" font-weight="700" fill="var(--diagram-warning)">• Advanced Tier</text>
+        <text x="12" y="32" font-size="10" fill="var(--diagram-text-muted)">Search Engine, Distributed Queue, Pay</text>
+        <text x="12" y="46" font-size="9" fill="var(--diagram-text-muted)">Focus: Consensus, Raft, ACID Ledger</text>
+      </g>
+    </g>
+
+    <!-- Card Outer Border on Top -->
+    <rect width="260" height="494" rx="12" fill="none" stroke="var(--diagram-purple-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Bottom Takeaway Banner (y=662, height 68) -->
+  <g id="bottom-banner" transform="translate(50, 662)">
+    <rect width="1100" height="68" rx="12" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" filter="url(#card-shadow)"/>
+    <rect x="16" y="13" width="140" height="42" rx="8" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+    <text x="86" y="31" font-size="10" font-weight="800" fill="var(--diagram-accent)" text-anchor="middle" letter-spacing="0.4">KEY PRINCIPLES</text>
+    <text x="86" y="45" font-size="10" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">&amp; END GOAL</text>
+
+    <text x="176" y="30" font-size="11.5" font-weight="700" fill="var(--diagram-title)">1. Focus on principles over vendor tools • 2. Always evaluate trade-offs • 3. Design for failure &amp; observability • 4. Start small, verify scale</text>
+    <text x="176" y="48" font-size="11" fill="var(--diagram-text-muted)">End Goal: Build confidence to design, estimate, and defend scalable distributed systems in technical interviews and production environments.</text>
+  </g>
+</svg>
