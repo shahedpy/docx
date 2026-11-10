@@ -57,10 +57,11 @@
       });
     });
 
-    var current = Array.from(document.querySelectorAll(".wy-menu-vertical a[href]")).find(function (link) {
-      var url = new URL(link.href, window.location.href);
-      return url.pathname === window.location.pathname && !url.hash;
-    });
+    var current = document.querySelector(".wy-menu-vertical a.current") ||
+      Array.from(document.querySelectorAll(".wy-menu-vertical a[href]")).find(function (link) {
+        var url = new URL(link.href, window.location.href);
+        return url.pathname === window.location.pathname && !url.hash;
+      });
     if (current) {
       current.setAttribute("aria-current", "page");
     }

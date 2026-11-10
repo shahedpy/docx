@@ -17,13 +17,19 @@
     --code-bg: #f1f5f9;
     --code-text: #8e2448;
     --sidebar-bg: #071028;
-    --sidebar-text: #cfe6ff;
-    --sidebar-muted: #a8c5e5;
-    --sidebar-hover: rgba(255, 255, 255, 0.08);
-    --sidebar-active: #fcfcfc;
-    --sidebar-active-text: #273449;
-    --sidebar-child: #e2e8f0;
-    --sidebar-child-active: #cbd5e1;
+    --sidebar-text: #b9d2ee;
+    --sidebar-muted: #7a99bd;
+    --sidebar-hover: rgba(255, 255, 255, 0.07);
+    --sidebar-hover-text: #ffffff;
+    --sidebar-active: rgba(56, 189, 248, 0.14);
+    --sidebar-active-bg: rgba(56, 189, 248, 0.14);
+    --sidebar-active-hover-bg: rgba(56, 189, 248, 0.22);
+    --sidebar-active-text: #38bdf8;
+    --sidebar-active-indicator: #38bdf8;
+    --sidebar-parent-text: #f1f5f9;
+    --sidebar-child: transparent;
+    --sidebar-child-active: rgba(255, 255, 255, 0.05);
+    --sidebar-guide-line: rgba(255, 255, 255, 0.1);
     --nav-header: #2980b9;
     --quote-bg: #f3f7fc;
     --info-bg: #eaf5fc;
@@ -74,13 +80,19 @@
     --code-bg: #28384d;
     --code-text: #ffb0c4;
     --sidebar-bg: #0d1827;
-    --sidebar-text: #d0e4fb;
-    --sidebar-muted: #a4bdd9;
-    --sidebar-hover: #21344a;
-    --sidebar-active: #2d4560;
-    --sidebar-active-text: #f3f8ff;
-    --sidebar-child: #1c3046;
-    --sidebar-child-active: #385371;
+    --sidebar-text: #bcd3ed;
+    --sidebar-muted: #7897bb;
+    --sidebar-hover: rgba(255, 255, 255, 0.07);
+    --sidebar-hover-text: #ffffff;
+    --sidebar-active: rgba(56, 189, 248, 0.16);
+    --sidebar-active-bg: rgba(56, 189, 248, 0.16);
+    --sidebar-active-hover-bg: rgba(56, 189, 248, 0.24);
+    --sidebar-active-text: #38bdf8;
+    --sidebar-active-indicator: #38bdf8;
+    --sidebar-parent-text: #f1f5f9;
+    --sidebar-child: transparent;
+    --sidebar-child-active: rgba(255, 255, 255, 0.05);
+    --sidebar-guide-line: rgba(255, 255, 255, 0.1);
     --nav-header: #145583;
     --quote-bg: #24364b;
     --info-bg: #203950;
@@ -321,28 +333,42 @@ footer {
     padding-bottom: 2.5rem;
 }
 
+/* Ensure no default theme backgrounds turn expanded branches into opaque boxes */
+.wy-menu-vertical ul,
+.wy-menu-vertical li,
+.wy-menu-vertical li.current,
+.wy-menu-vertical li.on,
+.wy-menu-vertical li.toctree-l1.current,
+.wy-menu-vertical li.toctree-l2.current,
+.wy-menu-vertical li.toctree-l3.current,
+.wy-menu-vertical li.toctree-l4.current {
+    background: transparent !important;
+}
+
+/* Base link styles across all navigation levels */
 .wy-menu-vertical a {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    position: relative;
+    padding: 7px 12px;
+    margin: 2px 8px;
+    border-radius: 6px;
+    color: var(--sidebar-text);
+    font-size: 0.875rem;
+    line-height: 1.4;
+    text-decoration: none;
+    box-sizing: border-box;
     white-space: normal;
     overflow-wrap: break-word;
     word-break: normal;
-    line-height: 1.4;
-    padding-right: 12px;
-    box-sizing: border-box;
+    border: none !important;
+    box-shadow: none !important;
+    transition: background 140ms ease, color 140ms ease;
 }
 
 .wy-menu-vertical li.toctree-l1 {
     margin-bottom: 2px;
-}
-
-.wy-menu-vertical li.toctree-l1 > a {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-    padding: 8px 12px;
-    border-radius: 8px;
-    color: #cfe6ff;
-    min-width: 0;
-    transition: background 160ms ease, color 160ms ease;
 }
 
 .wy-menu-vertical li.toctree-l1 > a .toctree-text,
@@ -356,116 +382,134 @@ footer {
     white-space: normal;
 }
 
-.wy-menu-vertical li.toctree-l1 > a:hover {
-    background: rgba(255, 255, 255, 0.05);
-}
-
-.wy-menu-vertical li.toctree-l1.current > a {
-    background: #fcfcfc;
-    color: #334155;
-}
-
-.wy-menu-vertical li.toctree-l1.current > a:hover {
-    background: #f1f5f9;
-}
-
-/* Active indicator marker */
-.wy-menu-vertical li.toctree-l1.current > a::before {
-    content: "";
-    flex: 0 0 4px;
-    width: 4px;
-    height: 1.3em;
-    min-height: 18px;
-    align-self: flex-start;
-    margin-top: 2px;
-    background: linear-gradient(180deg, #4f46e5, #06b6d4);
-    border-radius: 4px;
-    margin-right: 0;
+/* Hover state for all navigation links */
+.wy-nav .wy-menu-vertical a:hover,
+.wy-menu-vertical a:hover,
+.wy-menu-vertical li.current a:hover,
+.wy-menu-vertical li.current > a:hover {
+    background: var(--sidebar-hover) !important;
+    color: var(--sidebar-hover-text) !important;
 }
 
 /* Submenu expand/collapse buttons */
 .wy-menu-vertical button.toctree-expand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     flex-shrink: 0;
-    margin-left: 0;
-    margin-right: 2px;
-    margin-top: 2px;
-    float: none;
-    align-self: flex-start;
+    width: 18px;
+    height: 18px;
+    margin: 1px 0 0 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--sidebar-muted);
     line-height: 1;
+    cursor: pointer;
+    align-self: flex-start;
+    float: none;
+    transition: color 140ms ease;
 }
 
-/* Nested navigation levels with progressive indentation and consistent right padding */
-.wy-menu-vertical .toctree-l2 a {
-    padding-left: 26px;
-    padding-right: 12px;
-    padding-top: 6px;
-    padding-bottom: 6px;
-    color: #cfe6ff;
-    font-size: 0.88rem;
-    line-height: 1.4;
-    border-radius: 6px;
-    transition: background 160ms ease;
+.wy-menu-vertical a:hover button.toctree-expand {
+    color: var(--sidebar-hover-text);
 }
 
-.wy-menu-vertical .toctree-l2 a:hover {
-    background: rgba(255, 255, 255, 0.04);
+/* Parent / ancestor items in open branches (not the active page itself) */
+.wy-menu-vertical li.current > a,
+.wy-menu-vertical li.on > a {
+    color: var(--sidebar-parent-text, #f1f5f9);
+    font-weight: 600;
 }
 
-.wy-menu-vertical .toctree-l3 a {
-    padding-left: 38px;
-    padding-right: 12px;
-    padding-top: 5px;
-    padding-bottom: 5px;
-    color: #b0d0f5;
-    font-size: 0.84rem;
-    line-height: 1.4;
-    border-radius: 6px;
-    transition: background 160ms ease;
+.wy-menu-vertical li.current > a button.toctree-expand,
+.wy-menu-vertical li.on > a button.toctree-expand {
+    color: var(--sidebar-parent-text, #f1f5f9);
 }
 
-.wy-menu-vertical .toctree-l3 a:hover {
-    background: rgba(255, 255, 255, 0.04);
+/* Remove any rogue pseudo-element markers from ancestor headers */
+.wy-menu-vertical li.toctree-l1.current > a::before,
+.wy-menu-vertical li.toctree-l2.current > a::before,
+.wy-menu-vertical li.toctree-l3.current > a::before {
+    content: none !important;
+}
+
+/* Nested navigation tree guides */
+.wy-menu-vertical li.toctree-l1 > ul {
+    margin: 2px 0 6px 16px !important;
+    padding-left: 2px !important;
+    border-left: 1px solid var(--sidebar-guide-line) !important;
+}
+
+.wy-menu-vertical li.toctree-l2 > ul {
+    margin: 2px 0 6px 12px !important;
+    padding-left: 2px !important;
+    border-left: 1px solid var(--sidebar-guide-line) !important;
+}
+
+.wy-menu-vertical li.toctree-l3 > ul {
+    margin: 2px 0 6px 12px !important;
+    padding-left: 2px !important;
+    border-left: 1px solid var(--sidebar-guide-line) !important;
+}
+
+/* Progressive sizing and padding for nested levels */
+.wy-menu-vertical .toctree-l2 a,
+.wy-menu-vertical li.toctree-l2.current > a,
+.wy-menu-vertical li.toctree-l2.current li.toctree-l3 > a {
+    padding: 6px 10px !important;
+    margin: 2px 6px 2px 4px !important;
+    font-size: 0.85rem;
+}
+
+.wy-menu-vertical .toctree-l3 a,
+.wy-menu-vertical li.toctree-l3.current > a,
+.wy-menu-vertical li.toctree-l3.current li.toctree-l4 > a {
+    padding: 5px 8px !important;
+    margin: 2px 6px 2px 4px !important;
+    font-size: 0.82rem;
 }
 
 .wy-menu-vertical .toctree-l4 a {
-    padding-left: 50px;
-    padding-right: 12px;
-    padding-top: 5px;
-    padding-bottom: 5px;
-    color: #9cbddc;
-    font-size: 0.82rem;
-    line-height: 1.4;
-    border-radius: 6px;
-    transition: background 160ms ease;
+    padding: 5px 8px !important;
+    margin: 2px 6px 2px 4px !important;
+    font-size: 0.8rem;
 }
 
-/* Expanded RTD branches have light backgrounds; use dark text there */
-.wy-menu-vertical li.current a,
-.wy-menu-vertical li.current > a {
-    color: #334155;
-    border-right: none;
+/* Primary Active / Selected Page Indicator */
+.wy-nav .wy-menu-vertical a.current,
+.wy-menu-vertical a.current,
+.wy-menu-vertical a[aria-current="page"],
+.wy-menu-vertical li.current > a.current {
+    position: relative;
+    background: var(--sidebar-active-bg) !important;
+    color: var(--sidebar-active-text) !important;
+    font-weight: 600 !important;
+    border-radius: 6px !important;
+    border: none !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25) !important;
 }
 
-.wy-menu-vertical li.toctree-l2.current > a,
-.wy-menu-vertical li.toctree-l2.current li.toctree-l3 > a {
-    background: #e2e8f0;
-    color: #1e293b;
-    padding-right: 12px;
+/* Crisp vertical accent capsule marker on the active link */
+.wy-nav .wy-menu-vertical a.current::before,
+.wy-menu-vertical a.current::before,
+.wy-menu-vertical a[aria-current="page"]::before,
+.wy-menu-vertical li.current > a.current::before {
+    content: "" !important;
+    position: absolute;
+    left: 0;
+    top: 5px;
+    bottom: 5px;
+    width: 3px;
+    background: var(--sidebar-active-indicator, #38bdf8);
+    border-radius: 3px;
 }
 
-.wy-menu-vertical li.toctree-l3.current > a {
-    background: #cbd5e1;
-    color: #0f172a;
-    padding-right: 12px;
-}
-
-/* Maintain consistent right padding across all item states */
-.wy-menu-vertical li.current a,
-.wy-menu-vertical li.current > a,
-.wy-menu-vertical li.toctree-l1.current > a,
-.wy-menu-vertical li.toctree-l2.current > a,
-.wy-menu-vertical li.toctree-l3.current > a {
-    padding-right: 12px;
+.wy-nav .wy-menu-vertical a.current:hover,
+.wy-menu-vertical a.current:hover,
+.wy-menu-vertical a[aria-current="page"]:hover {
+    background: var(--sidebar-active-hover-bg) !important;
+    color: var(--sidebar-active-text) !important;
 }
 
 /* Sticky sidebar header and scroll container */
@@ -997,43 +1041,7 @@ html, body, .wy-body-for-nav, .wy-nav-content-wrap {
 .wy-nav-side { background: var(--sidebar-bg); }
 .wy-side-nav-search { background: var(--nav-header); }
 .wy-menu-vertical header, .wy-menu-vertical p.caption { color: var(--sidebar-muted); }
-.wy-menu-vertical li.toctree-l1 > a,
-.wy-menu-vertical .toctree-l2 a,
-.wy-menu-vertical .toctree-l3 a,
-.wy-menu-vertical .toctree-l4 a { color: var(--sidebar-text); }
-.wy-menu-vertical li.toctree-l1 > a:hover,
-.wy-menu-vertical .toctree-l2 a:hover,
-.wy-menu-vertical .toctree-l3 a:hover,
-.wy-menu-vertical .toctree-l4 a:hover { background: var(--sidebar-hover); }
-.wy-menu-vertical li.current { background: var(--sidebar-child); }
-.wy-menu-vertical li.current a,
-.wy-menu-vertical li.current > a { color: var(--sidebar-active-text); border-right: 0; }
-.wy-menu-vertical li.toctree-l1.current > a,
-.wy-menu-vertical li.on > a {
-    background: var(--sidebar-active);
-    color: var(--sidebar-active-text);
-    border-color: var(--border);
-}
-.wy-menu-vertical li.toctree-l1.current > a:hover,
-.wy-menu-vertical li.on > a:hover { background: var(--sidebar-active); }
-.wy-menu-vertical li.toctree-l2.current > a,
-.wy-menu-vertical li.toctree-l2.current li.toctree-l3 > a {
-    background: var(--sidebar-child);
-    color: var(--sidebar-active-text);
-}
-.wy-menu-vertical li.toctree-l3.current > a,
-.wy-menu-vertical li.toctree-l3.current li.toctree-l4 > a {
-    background: var(--sidebar-child-active);
-    color: var(--sidebar-active-text);
-}
-.wy-menu-vertical li.current a:hover { background: var(--sidebar-child-active); }
-.wy-menu-vertical li.current > a button.toctree-expand,
-.wy-menu-vertical li.on a button.toctree-expand { color: var(--sidebar-active-text); }
 .wy-menu-vertical li button.toctree-expand { color: var(--sidebar-muted); }
-.wy-menu-vertical a[aria-current="page"] {
-    box-shadow: inset 3px 0 #38bdf8;
-    font-weight: 700;
-}
 .wy-side-nav-search input[type="text"] {
     background: var(--surface);
     color: var(--text);
