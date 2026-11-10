@@ -1,0 +1,442 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="1000" height="640" role="img" aria-labelledby="me-title me-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="me-title">Model Evaluation: Confusion Matrix, Classification &amp; Regression Metrics, and ROC/AUC</title>
+  <desc id="me-desc">An interactive educational infographic illustrating Model Evaluation: Confusion Matrix (TN, FP, FN, TP), Classification Metrics (Accuracy, Precision, Recall, F1), Regression Metrics (MAE, MSE, RMSE, R²), and the ROC/AUC Curve.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+
+        --c-blue: #2563EB;
+        --c-blue-soft: #EFF6FF;
+        --c-blue-border: #93C5FD;
+        --c-blue-text: #1E40AF;
+
+        --c-purple: #7C3AED;
+        --c-purple-soft: #F5F3FF;
+        --c-purple-border: #DDD6FE;
+        --c-purple-text: #5B21B6;
+
+        --c-rose: #E11D48;
+        --c-rose-soft: #FFF1F2;
+        --c-rose-border: #FECDD3;
+        --c-rose-text: #9F1239;
+
+        --c-emerald: #059669;
+        --c-emerald-soft: #ECFDF5;
+        --c-emerald-border: #A7F3D0;
+        --c-emerald-text: #065F46;
+
+        --c-amber: #D97706;
+        --c-amber-soft: #FFFBEB;
+        --c-amber-border: #FDE68A;
+        --c-amber-text: #92400E;
+
+        --c-cyan: #0891B2;
+        --c-cyan-soft: #ECFEFF;
+        --c-cyan-border: #A5F3FC;
+        --c-cyan-text: #155E75;
+
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: 0.35;
+
+          --c-blue: #60A5FA;
+          --c-blue-soft: #1E3A8A;
+          --c-blue-border: #3B82F6;
+          --c-blue-text: #BFDBFE;
+
+          --c-purple: #A78BFA;
+          --c-purple-soft: #3B0764;
+          --c-purple-border: #7C3AED;
+          --c-purple-text: #DDD6FE;
+
+          --c-rose: #FB7185;
+          --c-rose-soft: #4C0519;
+          --c-rose-border: #E11D48;
+          --c-rose-text: #FECDD3;
+
+          --c-emerald: #34D399;
+          --c-emerald-soft: #064E3B;
+          --c-emerald-border: #059669;
+          --c-emerald-text: #A7F3D0;
+
+          --c-amber: #FBBF24;
+          --c-amber-soft: #451A03;
+          --c-amber-border: #D97706;
+          --c-amber-text: #FDE68A;
+
+          --c-cyan: #22D3EE;
+          --c-cyan-soft: #164E63;
+          --c-cyan-border: #0891B2;
+          --c-cyan-text: #A5F3FC;
+
+          --badge-accent-text: #0F172A;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: 0.35;
+
+        --c-blue: #60A5FA;
+        --c-blue-soft: #1E3A8A;
+        --c-blue-border: #3B82F6;
+        --c-blue-text: #BFDBFE;
+
+        --c-purple: #A78BFA;
+        --c-purple-soft: #3B0764;
+        --c-purple-border: #7C3AED;
+        --c-purple-text: #DDD6FE;
+
+        --c-rose: #FB7185;
+        --c-rose-soft: #4C0519;
+        --c-rose-border: #E11D48;
+        --c-rose-text: #FECDD3;
+
+        --c-emerald: #34D399;
+        --c-emerald-soft: #064E3B;
+        --c-emerald-border: #059669;
+        --c-emerald-text: #A7F3D0;
+
+        --c-amber: #FBBF24;
+        --c-amber-soft: #451A03;
+        --c-amber-border: #D97706;
+        --c-amber-text: #FDE68A;
+
+        --c-cyan: #22D3EE;
+        --c-cyan-soft: #164E63;
+        --c-cyan-border: #0891B2;
+        --c-cyan-text: #A5F3FC;
+
+        --badge-accent-text: #0F172A;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+
+        --c-blue: #2563EB;
+        --c-blue-soft: #EFF6FF;
+        --c-blue-border: #93C5FD;
+        --c-blue-text: #1E40AF;
+
+        --c-purple: #7C3AED;
+        --c-purple-soft: #F5F3FF;
+        --c-purple-border: #DDD6FE;
+        --c-purple-text: #5B21B6;
+
+        --c-rose: #E11D48;
+        --c-rose-soft: #FFF1F2;
+        --c-rose-border: #FECDD3;
+        --c-rose-text: #9F1239;
+
+        --c-emerald: #059669;
+        --c-emerald-soft: #ECFDF5;
+        --c-emerald-border: #A7F3D0;
+        --c-emerald-text: #065F46;
+
+        --c-amber: #D97706;
+        --c-amber-soft: #FFFBEB;
+        --c-amber-border: #FDE68A;
+        --c-amber-text: #92400E;
+
+        --c-cyan: #0891B2;
+        --c-cyan-soft: #ECFEFF;
+        --c-cyan-border: #A5F3FC;
+        --c-cyan-text: #155E75;
+
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+      }
+
+      .card-transition {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .card-transition:hover {
+        transform: translateY(-2px);
+      }
+    </style>
+
+    <filter id="me-shadow" x="-6%" y="-6%" width="112%" height="114%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1000" height="640" rx="12" fill="var(--diagram-bg)"/>
+
+  <!-- ==================== HEADER ==================== -->
+  <g transform="translate(32, 22)">
+    <rect x="0" y="0" width="186" height="22" rx="4" fill="var(--c-cyan-soft)" stroke="var(--c-cyan-border)" stroke-width="1"/>
+    <text x="93" y="15" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--c-cyan-text)" letter-spacing="0.06em">MODEL EVALUATION</text>
+    
+    <text x="0" y="46" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="800" fill="var(--diagram-title)">Model Evaluation: Confusion Matrix, Metrics &amp; ROC/AUC</text>
+    <text x="0" y="66" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="450" fill="var(--diagram-text-muted)">Rigorous quantification of predictive models on unseen evaluation partitions</text>
+  </g>
+
+  <!-- ==================== TOP ROW: CONFUSION MATRIX & CLASSIFICATION METRICS ==================== -->
+  <!-- Top-Left: Confusion Matrix (x=32, y=98, w=456, h=220) -->
+  <g transform="translate(32, 98)" class="card-transition">
+    <rect width="456" height="220" rx="8" fill="var(--diagram-surface)" filter="url(#me-shadow)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 448 0 Q 456 0 456 8 L 456 32 L 0 32 Z" fill="var(--c-cyan-soft)"/>
+    <line x1="0" y1="32" x2="456" y2="32" stroke="var(--c-cyan-border)" stroke-width="1"/>
+    <circle cx="16" cy="16" r="4.5" fill="var(--c-cyan)"/>
+    <text x="28" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="750" fill="var(--c-cyan-text)">1. The Binary Confusion Matrix</text>
+
+    <!-- Matrix Layout -->
+    <g transform="translate(24, 46)">
+      <!-- Header Columns -->
+      <text x="130" y="14" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--diagram-title)">Predicted 0 (Negative)</text>
+      <text x="280" y="14" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--diagram-title)">Predicted 1 (Positive)</text>
+
+      <!-- Row 1: Actual 0 -->
+      <text x="46" y="52" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--diagram-title)">Actual 0</text>
+      
+      <!-- Cell TN -->
+      <g transform="translate(56, 24)">
+        <rect width="146" height="54" rx="5" fill="var(--c-emerald-soft)" stroke="var(--c-emerald-border)" stroke-width="1.2"/>
+        <text x="73" y="24" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="800" fill="var(--c-emerald-text)">TN: True Neg (95)</text>
+        <text x="73" y="42" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Correctly predicted 0</text>
+      </g>
+
+      <!-- Cell FP -->
+      <g transform="translate(208, 24)">
+        <rect width="146" height="54" rx="5" fill="var(--c-rose-soft)" stroke="var(--c-rose-border)" stroke-width="1.2"/>
+        <text x="73" y="24" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="800" fill="var(--c-rose-text)">FP: False Pos (5)</text>
+        <text x="73" y="42" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--c-rose-text)">Type I error (False Alarm)</text>
+      </g>
+
+      <!-- Row 2: Actual 1 -->
+      <text x="46" y="116" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--diagram-title)">Actual 1</text>
+      
+      <!-- Cell FN -->
+      <g transform="translate(56, 86)">
+        <rect width="146" height="54" rx="5" fill="var(--c-rose-soft)" stroke="var(--c-rose-border)" stroke-width="1.2"/>
+        <text x="73" y="24" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="800" fill="var(--c-rose-text)">FN: False Neg (10)</text>
+        <text x="73" y="42" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--c-rose-text)">Type II error (Missed!)</text>
+      </g>
+
+      <!-- Cell TP -->
+      <g transform="translate(208, 86)">
+        <rect width="146" height="54" rx="5" fill="var(--c-emerald-soft)" stroke="var(--c-emerald-border)" stroke-width="1.2"/>
+        <text x="73" y="24" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="800" fill="var(--c-emerald-text)">TP: True Pos (90)</text>
+        <text x="73" y="42" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Correctly predicted 1</text>
+      </g>
+    </g>
+
+    <text x="24" y="206" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="var(--diagram-text-muted)">Rows indicate Ground Truth; Columns indicate Model Predictions.</text>
+
+    <rect width="456" height="220" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Top-Right: Classification Metrics (x=512, y=98, w=456, h=220) -->
+  <g transform="translate(512, 98)" class="card-transition">
+    <rect width="456" height="220" rx="8" fill="var(--diagram-surface)" filter="url(#me-shadow)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 448 0 Q 456 0 456 8 L 456 32 L 0 32 Z" fill="var(--c-blue-soft)"/>
+    <line x1="0" y1="32" x2="456" y2="32" stroke="var(--c-blue-border)" stroke-width="1"/>
+    <circle cx="16" cy="16" r="4.5" fill="var(--c-blue)"/>
+    <text x="28" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="750" fill="var(--c-blue-text)">2. Key Classification Metrics</text>
+
+    <!-- 4 Metric Rows with ample margin -->
+    <g transform="translate(16, 44)">
+      <!-- Accuracy -->
+      <g transform="translate(0, 0)">
+        <rect width="70" height="26" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="35" y="17" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--diagram-title)">Accuracy</text>
+        
+        <rect x="78" y="0" width="102" height="26" rx="4" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1"/>
+        <text x="129" y="17" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--c-blue-text)">(TP+TN) / Total</text>
+        
+        <text x="190" y="17" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">Overall % of correct predictions</text>
+      </g>
+
+      <!-- Precision -->
+      <g transform="translate(0, 36)">
+        <rect width="70" height="26" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="35" y="17" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--diagram-title)">Precision</text>
+        
+        <rect x="78" y="0" width="102" height="26" rx="4" fill="var(--c-emerald-soft)" stroke="var(--c-emerald-border)" stroke-width="1"/>
+        <text x="129" y="17" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--c-emerald-text)">TP / (TP + FP)</text>
+        
+        <text x="190" y="17" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">Of predicted 1s, how many are real</text>
+      </g>
+
+      <!-- Recall -->
+      <g transform="translate(0, 72)">
+        <rect width="70" height="26" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="35" y="17" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--diagram-title)">Recall</text>
+        
+        <rect x="78" y="0" width="102" height="26" rx="4" fill="var(--c-rose-soft)" stroke="var(--c-rose-border)" stroke-width="1"/>
+        <text x="129" y="17" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--c-rose-text)">TP / (TP + FN)</text>
+        
+        <text x="190" y="17" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">Of actual 1s, how many were found</text>
+      </g>
+
+      <!-- F1 Score -->
+      <g transform="translate(0, 108)">
+        <rect width="70" height="26" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="35" y="17" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--diagram-title)">F1 Score</text>
+        
+        <rect x="78" y="0" width="102" height="26" rx="4" fill="var(--c-purple-soft)" stroke="var(--c-purple-border)" stroke-width="1"/>
+        <text x="129" y="17" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--c-purple-text)">2·(P·R)/(P+R)</text>
+        
+        <text x="190" y="17" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">Harmonic balance of Precision &amp; Recall</text>
+      </g>
+    </g>
+
+    <text x="24" y="206" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="var(--diagram-text-muted)">Use Balanced Accuracy or F1 when target classes are heavily imbalanced.</text>
+
+    <rect width="456" height="220" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- ==================== BOTTOM ROW: REGRESSION METRICS & ROC CURVE ==================== -->
+  <!-- Bottom-Left: Regression Metrics (x=32, y=332, w=456, h=200) -->
+  <g transform="translate(32, 332)" class="card-transition">
+    <rect width="456" height="200" rx="8" fill="var(--diagram-surface)" filter="url(#me-shadow)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 448 0 Q 456 0 456 8 L 456 32 L 0 32 Z" fill="var(--c-emerald-soft)"/>
+    <line x1="0" y1="32" x2="456" y2="32" stroke="var(--c-emerald-border)" stroke-width="1"/>
+    <circle cx="16" cy="16" r="4.5" fill="var(--c-emerald)"/>
+    <text x="28" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="750" fill="var(--c-emerald-text)">3. Continuous Regression Metrics</text>
+
+    <!-- Regression metrics table with generous padding -->
+    <g transform="translate(16, 44)">
+      <!-- MAE -->
+      <g transform="translate(0, 0)">
+        <rect width="52" height="24" rx="4" fill="var(--c-emerald-soft)" stroke="var(--c-emerald-border)" stroke-width="1"/>
+        <text x="26" y="16" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--c-emerald-text)">MAE</text>
+        <text x="62" y="16" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="var(--diagram-title)">(1/n) Σ |y - ŷ|</text>
+        <text x="175" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Mean Absolute Error (linear penalty)</text>
+      </g>
+
+      <!-- MSE -->
+      <g transform="translate(0, 34)">
+        <rect width="52" height="24" rx="4" fill="var(--c-rose-soft)" stroke="var(--c-rose-border)" stroke-width="1"/>
+        <text x="26" y="16" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--c-rose-text)">MSE</text>
+        <text x="62" y="16" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="var(--diagram-title)">(1/n) Σ (y - ŷ)²</text>
+        <text x="175" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Mean Squared Error (penalizes outliers)</text>
+      </g>
+
+      <!-- RMSE -->
+      <g transform="translate(0, 68)">
+        <rect width="52" height="24" rx="4" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1"/>
+        <text x="26" y="16" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--c-blue-text)">RMSE</text>
+        <text x="62" y="16" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="var(--diagram-title)">√(MSE)</text>
+        <text x="175" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Root MSE (target variable units)</text>
+      </g>
+
+      <!-- R² -->
+      <g transform="translate(0, 102)">
+        <rect width="52" height="24" rx="4" fill="var(--c-purple-soft)" stroke="var(--c-purple-border)" stroke-width="1"/>
+        <text x="26" y="16" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--c-purple-text)">R²</text>
+        <text x="62" y="16" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="var(--diagram-title)">1 - SS_res/SS_tot</text>
+        <text x="175" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">R² Score (% variance explained)</text>
+      </g>
+    </g>
+
+    <rect width="456" height="200" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Bottom-Right: ROC Curve & AUC (x=512, y=332, w=456, h=200) -->
+  <g transform="translate(512, 332)" class="card-transition">
+    <rect width="456" height="200" rx="8" fill="var(--diagram-surface)" filter="url(#me-shadow)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 448 0 Q 456 0 456 8 L 456 32 L 0 32 Z" fill="var(--c-purple-soft)"/>
+    <line x1="0" y1="32" x2="456" y2="32" stroke="var(--c-purple-border)" stroke-width="1"/>
+    <circle cx="16" cy="16" r="4.5" fill="var(--c-purple)"/>
+    <text x="28" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="750" fill="var(--c-purple-text)">4. ROC Curve &amp; AUC</text>
+
+    <!-- Mini ROC Plot -->
+    <g transform="translate(20, 44)">
+      <!-- Axes -->
+      <line x1="20" y1="106" x2="140" y2="106" stroke="var(--diagram-border)" stroke-width="1.5"/>
+      <line x1="20" y1="106" x2="20" y2="14" stroke="var(--diagram-border)" stroke-width="1.5"/>
+      <text x="10" y="10" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="750" fill="var(--c-purple-text)">TPR</text>
+      <text x="114" y="120" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="750" fill="var(--diagram-text-muted)">FPR</text>
+
+      <!-- Diagonal Random Line (0.5 AUC) -->
+      <line x1="20" y1="106" x2="132" y2="18" stroke="var(--diagram-border)" stroke-width="1.5" stroke-dasharray="3,3"/>
+      
+      <!-- Shaded Area Under Curve -->
+      <path d="M 20 106 Q 24 22 132 18 L 132 106 Z" fill="var(--c-emerald-soft)" opacity="0.4"/>
+
+      <!-- Smooth ROC Curve -->
+      <path d="M 20 106 Q 24 22 132 18" fill="none" stroke="var(--c-emerald)" stroke-width="2.5" stroke-linecap="round"/>
+
+      <!-- AUC Badge -->
+      <rect x="62" y="60" width="62" height="22" rx="4" fill="var(--diagram-surface)" stroke="var(--c-emerald)" stroke-width="1.2"/>
+      <text x="93" y="75" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--c-emerald-text)">AUC = 0.92</text>
+
+      <!-- Legend & Details with safe margins -->
+      <g transform="translate(158, 8)">
+        <text x="0" y="14" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="750" fill="var(--diagram-title)">ROC Properties:</text>
+        <text x="0" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">• Trade-off: TPR (Recall) vs FPR</text>
+        <text x="0" y="48" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">• AUC = 0.5: Random chance guess</text>
+        <text x="0" y="64" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">• AUC = 1.0: Perfect class separation</text>
+        
+        <rect x="0" y="76" width="244" height="24" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="122" y="92" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--c-purple)">roc_auc_score(y_test, y_prob)</text>
+      </g>
+    </g>
+
+    <rect width="456" height="200" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- ==================== BOTTOM ARCHITECTURAL BANNER ==================== -->
+  <g transform="translate(32, 544)">
+    <rect width="936" height="52" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+    
+    <text x="20" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="11">
+      <tspan font-weight="750" fill="var(--c-cyan-text)">Metric Alignment:</tspan>
+      <tspan fill="var(--diagram-text)" dx="6">Align evaluation metrics with business costs (e.g., recall for medical diagnosis, precision for fraud alerts).</tspan>
+    </text>
+    <text x="20" y="40" font-family="system-ui, -apple-system, sans-serif" font-size="11">
+      <tspan font-weight="750" fill="var(--c-emerald-text)">Gold Standard:</tspan>
+      <tspan fill="var(--diagram-text)" dx="6">Compute final metrics strictly on held-out test data or isolated cross-validation folds to prevent leakage.</tspan>
+    </text>
+  </g>
+</svg>

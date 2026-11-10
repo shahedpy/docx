@@ -1,0 +1,434 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" width="1000" height="600" role="img" aria-labelledby="sl-title sl-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="sl-title">Supervised Learning: Input-Output Mapping, Regression and Classification</title>
+  <desc id="sl-desc">An interactive educational infographic illustrating Supervised Learning: mapping labeled inputs to outputs, distinguishing regression from classification, and demonstrating the training and inference pipeline.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+
+        --c-blue: #2563EB;
+        --c-blue-soft: #EFF6FF;
+        --c-blue-border: #93C5FD;
+        --c-blue-text: #1E40AF;
+
+        --c-purple: #7C3AED;
+        --c-purple-soft: #F5F3FF;
+        --c-purple-border: #DDD6FE;
+        --c-purple-text: #5B21B6;
+
+        --c-rose: #E11D48;
+        --c-rose-soft: #FFF1F2;
+        --c-rose-border: #FECDD3;
+        --c-rose-text: #9F1239;
+
+        --c-emerald: #059669;
+        --c-emerald-soft: #ECFDF5;
+        --c-emerald-border: #A7F3D0;
+        --c-emerald-text: #065F46;
+
+        --c-amber: #D97706;
+        --c-amber-soft: #FFFBEB;
+        --c-amber-border: #FDE68A;
+        --c-amber-text: #92400E;
+
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: 0.35;
+
+          --c-blue: #60A5FA;
+          --c-blue-soft: #1E3A8A;
+          --c-blue-border: #3B82F6;
+          --c-blue-text: #BFDBFE;
+
+          --c-purple: #A78BFA;
+          --c-purple-soft: #3B0764;
+          --c-purple-border: #7C3AED;
+          --c-purple-text: #DDD6FE;
+
+          --c-rose: #FB7185;
+          --c-rose-soft: #4C0519;
+          --c-rose-border: #E11D48;
+          --c-rose-text: #FECDD3;
+
+          --c-emerald: #34D399;
+          --c-emerald-soft: #064E3B;
+          --c-emerald-border: #059669;
+          --c-emerald-text: #A7F3D0;
+
+          --c-amber: #FBBF24;
+          --c-amber-soft: #451A03;
+          --c-amber-border: #D97706;
+          --c-amber-text: #FDE68A;
+
+          --badge-accent-text: #0F172A;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: 0.35;
+
+        --c-blue: #60A5FA;
+        --c-blue-soft: #1E3A8A;
+        --c-blue-border: #3B82F6;
+        --c-blue-text: #BFDBFE;
+
+        --c-purple: #A78BFA;
+        --c-purple-soft: #3B0764;
+        --c-purple-border: #7C3AED;
+        --c-purple-text: #DDD6FE;
+
+        --c-rose: #FB7185;
+        --c-rose-soft: #4C0519;
+        --c-rose-border: #E11D48;
+        --c-rose-text: #FECDD3;
+
+        --c-emerald: #34D399;
+        --c-emerald-soft: #064E3B;
+        --c-emerald-border: #059669;
+        --c-emerald-text: #A7F3D0;
+
+        --c-amber: #FBBF24;
+        --c-amber-soft: #451A03;
+        --c-amber-border: #D97706;
+        --c-amber-text: #FDE68A;
+
+        --badge-accent-text: #0F172A;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+
+        --c-blue: #2563EB;
+        --c-blue-soft: #EFF6FF;
+        --c-blue-border: #93C5FD;
+        --c-blue-text: #1E40AF;
+
+        --c-purple: #7C3AED;
+        --c-purple-soft: #F5F3FF;
+        --c-purple-border: #DDD6FE;
+        --c-purple-text: #5B21B6;
+
+        --c-rose: #E11D48;
+        --c-rose-soft: #FFF1F2;
+        --c-rose-border: #FECDD3;
+        --c-rose-text: #9F1239;
+
+        --c-emerald: #059669;
+        --c-emerald-soft: #ECFDF5;
+        --c-emerald-border: #A7F3D0;
+        --c-emerald-text: #065F46;
+
+        --c-amber: #D97706;
+        --c-amber-soft: #FFFBEB;
+        --c-amber-border: #FDE68A;
+        --c-amber-text: #92400E;
+
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+      }
+
+      .card-transition {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .card-transition:hover {
+        transform: translateY(-2px);
+      }
+
+      @keyframes flow-packet {
+        0% { offset-distance: 0%; opacity: 0; }
+        15% { opacity: 1; }
+        85% { opacity: 1; }
+        100% { offset-distance: 100%; opacity: 0; }
+      }
+      .packet-flow {
+        animation: flow-packet 2.8s infinite linear;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .packet-flow {
+          animation: none !important;
+          display: none !important;
+        }
+      }
+    </style>
+
+    <filter id="sl-shadow" x="-6%" y="-6%" width="112%" height="114%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+
+    <marker id="sl-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 Z" fill="var(--c-blue)"/>
+    </marker>
+    <marker id="sl-arrow-purple" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 Z" fill="var(--c-purple)"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1000" height="600" rx="12" fill="var(--diagram-bg)"/>
+
+  <!-- ==================== HEADER ==================== -->
+  <g transform="translate(32, 22)">
+    <rect x="0" y="0" width="186" height="22" rx="4" fill="var(--c-rose-soft)" stroke="var(--c-rose-border)" stroke-width="1"/>
+    <text x="93" y="15" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--c-rose-text)" letter-spacing="0.06em">SUPERVISED LEARNING</text>
+    
+    <text x="0" y="46" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="800" fill="var(--diagram-title)">Supervised Learning: Input-Output Mapping &amp; Target Types</text>
+    <text x="0" y="66" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="450" fill="var(--diagram-text-muted)">Learning functional representations from labeled data (X, y) to make predictions on unseen inputs</text>
+  </g>
+
+  <!-- ==================== TOP FLOW: THE 3-STAGE PIPELINE ==================== -->
+  <g transform="translate(32, 98)">
+    <rect width="936" height="126" rx="8" fill="var(--diagram-surface)" filter="url(#sl-shadow)"/>
+
+    <!-- Stage 1: Labeled Data (X, y) -->
+    <g transform="translate(18, 18)">
+      <path d="M 18 18 A 26 10 0 0 1 70 18 L 70 46 A 26 10 0 0 1 18 46 Z" fill="var(--c-rose-soft)" stroke="var(--c-rose)" stroke-width="1.5"/>
+      <ellipse cx="44" cy="18" rx="26" ry="10" fill="var(--c-rose-soft)" stroke="var(--c-rose)" stroke-width="1.5"/>
+      <line x1="18" y1="32" x2="70" y2="32" stroke="var(--c-rose-border)" stroke-width="1.2"/>
+      <text x="44" y="70" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="750" fill="var(--diagram-title)">Labeled Data</text>
+      <text x="44" y="85" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="650" fill="var(--c-rose-text)">(X, y) Pairs</text>
+    </g>
+
+    <!-- Mini Table Preview (Generously spaced) -->
+    <g transform="translate(130, 18)">
+      <rect width="160" height="90" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <rect x="0" y="0" width="160" height="22" rx="5" fill="var(--c-blue-soft)"/>
+      <text x="52" y="15" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="750" fill="var(--c-blue-text)">X (Features)</text>
+      <text x="132" y="15" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="750" fill="var(--c-rose-text)">y (Target)</text>
+      <line x1="0" y1="22" x2="160" y2="22" stroke="var(--diagram-border)" stroke-width="1"/>
+      <line x1="105" y1="0" x2="105" y2="90" stroke="var(--diagram-border)" stroke-width="1"/>
+      
+      <text x="12" y="38" font-family="ui-monospace, monospace" font-size="9" fill="var(--diagram-text)">[1200, 2, 1]</text>
+      <text x="132" y="38" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--c-rose)">1</text>
+      
+      <text x="12" y="58" font-family="ui-monospace, monospace" font-size="9" fill="var(--diagram-text)">[ 850, 1, 0]</text>
+      <text x="132" y="58" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--c-rose)">0</text>
+      
+      <text x="12" y="78" font-family="ui-monospace, monospace" font-size="9" fill="var(--diagram-text)">[2000, 3, 1]</text>
+      <text x="132" y="78" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--c-rose)">1</text>
+    </g>
+
+    <!-- Flow Connector 1 -->
+    <path id="pipe1" d="M 305 63 L 365 63" fill="none" stroke="var(--c-blue)" stroke-width="2" marker-end="url(#sl-arrow)"/>
+    <circle r="4" fill="var(--c-blue)" class="packet-flow" style="offset-path: path('M 305 63 L 365 63');"/>
+
+    <!-- Stage 2: Train Model -->
+    <g transform="translate(375, 16)">
+      <rect width="226" height="94" rx="6" fill="var(--c-purple-soft)" stroke="var(--c-purple-border)" stroke-width="1.2"/>
+      <circle cx="28" cy="28" r="14" fill="var(--diagram-surface)" stroke="var(--c-purple)" stroke-width="1.5"/>
+      <circle cx="24" cy="24" r="2.5" fill="var(--c-purple)"/>
+      <circle cx="32" cy="24" r="2.5" fill="var(--c-purple)"/>
+      <circle cx="28" cy="33" r="2.5" fill="var(--c-purple)"/>
+      <line x1="24" y1="24" x2="28" y2="33" stroke="var(--c-purple)" stroke-width="1"/>
+      <line x1="32" y1="24" x2="28" y2="33" stroke="var(--c-purple)" stroke-width="1"/>
+      
+      <text x="52" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="750" fill="var(--c-purple-text)">Train Model</text>
+      <text x="52" y="40" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Learns mapping: f(X) ≈ y</text>
+
+      <rect x="14" y="56" width="198" height="26" rx="4" fill="var(--diagram-surface)" stroke="var(--c-purple-border)" stroke-width="1"/>
+      <text x="113" y="73" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="var(--c-purple-text)">model.fit(X_train, y_train)</text>
+    </g>
+
+    <!-- Flow Connector 2 -->
+    <path id="pipe2" d="M 612 63 L 678 63" fill="none" stroke="var(--c-purple)" stroke-width="2" marker-end="url(#sl-arrow-purple)"/>
+    <circle r="4" fill="var(--c-purple)" class="packet-flow" style="offset-path: path('M 612 63 L 678 63');"/>
+
+    <!-- Stage 3: Make Predictions on New Data -->
+    <g transform="translate(688, 16)">
+      <rect width="226" height="94" rx="6" fill="var(--c-emerald-soft)" stroke="var(--c-emerald-border)" stroke-width="1.2"/>
+      <circle cx="28" cy="28" r="14" fill="var(--diagram-surface)" stroke="var(--c-emerald)" stroke-width="1.5"/>
+      <line x1="20" y1="34" x2="20" y2="28" stroke="var(--c-emerald)" stroke-width="2"/>
+      <line x1="26" y1="34" x2="26" y2="22" stroke="var(--c-emerald)" stroke-width="2"/>
+      <line x1="32" y1="34" x2="32" y2="25" stroke="var(--c-emerald)" stroke-width="2"/>
+
+      <text x="52" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="750" fill="var(--c-emerald-text)">Inference / Prediction</text>
+      <text x="52" y="40" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Predicts on unseen X_test</text>
+
+      <rect x="14" y="56" width="198" height="26" rx="4" fill="var(--diagram-surface)" stroke="var(--c-emerald-border)" stroke-width="1"/>
+      <text x="113" y="73" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="var(--c-emerald-text)">y_pred = model.predict(X_new)</text>
+    </g>
+
+    <!-- Front Border -->
+    <rect width="936" height="126" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- ==================== MIDDLE SECTION: DUAL SUBTYPES ==================== -->
+  <!-- Left Card: REGRESSION (x=32, y=236, w=458, h=280) -->
+  <g transform="translate(32, 236)" class="card-transition">
+    <rect width="458" height="280" rx="8" fill="var(--diagram-surface)" filter="url(#sl-shadow)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 450 0 Q 458 0 458 8 L 458 34 L 0 34 Z" fill="var(--c-blue-soft)"/>
+    <line x1="0" y1="34" x2="458" y2="34" stroke="var(--c-blue-border)" stroke-width="1"/>
+    <circle cx="18" cy="17" r="4.5" fill="var(--c-blue)"/>
+    <text x="32" y="21" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="750" fill="var(--c-blue-text)">Task Type A: Regression (Continuous Target)</text>
+
+    <!-- Content Split -->
+    <g transform="translate(16, 44)">
+      <!-- Left: Mini Scatter Plot (width 124) -->
+      <g>
+        <line x1="18" y1="124" x2="130" y2="124" stroke="var(--diagram-border)" stroke-width="1.5"/>
+        <line x1="18" y1="124" x2="18" y2="16" stroke="var(--diagram-border)" stroke-width="1.5"/>
+        <text x="8" y="14" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--c-blue-text)">y</text>
+        <text x="122" y="136" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-text-muted)">X</text>
+
+        <!-- Points -->
+        <circle cx="34" cy="112" r="3" fill="var(--c-blue)"/>
+        <circle cx="48" cy="98" r="3" fill="var(--c-blue)"/>
+        <circle cx="62" cy="82" r="3" fill="var(--c-blue)"/>
+        <circle cx="76" cy="90" r="3" fill="var(--c-blue)"/>
+        <circle cx="90" cy="64" r="3" fill="var(--c-blue)"/>
+        <circle cx="104" cy="52" r="3" fill="var(--c-blue)"/>
+        <circle cx="118" cy="40" r="3" fill="var(--c-blue)"/>
+
+        <!-- Fitted Line -->
+        <line x1="24" y1="120" x2="124" y2="30" stroke="var(--c-rose)" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+
+      <!-- Right: Text & Details (starts at x=148, width 270) -->
+      <g transform="translate(148, 4)">
+        <rect width="270" height="26" rx="4" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1"/>
+        <text x="12" y="17" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--c-blue-text)">Target: Continuous Float (y ∈ ℝ)</text>
+
+        <text x="0" y="46" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)">Real-World Tasks:</text>
+        <text x="0" y="62" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">• Real estate price appraisal</text>
+        <text x="0" y="76" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">• Sales &amp; demand forecasting</text>
+        <text x="0" y="90" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">• Estimated travel time (ETA)</text>
+
+        <text x="0" y="112" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)">Flagship Algorithms:</text>
+        <text x="0" y="126" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--c-blue-text)">Linear Regression, Ridge, Lasso</text>
+        <text x="0" y="140" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--c-blue-text)">Random Forest, Gradient Boosting</text>
+      </g>
+    </g>
+
+    <!-- Code box at bottom -->
+    <g transform="translate(18, 218)">
+      <rect width="422" height="46" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="14" y="20" font-family="ui-monospace, monospace" font-size="9.5" fill="var(--diagram-text)">model = <tspan fill="var(--c-blue)">LinearRegression()</tspan></text>
+      <text x="14" y="36" font-family="ui-monospace, monospace" font-size="9.5" fill="var(--diagram-text)">model.fit(X_train, y_train)</text>
+    </g>
+
+    <!-- Front Border -->
+    <rect width="458" height="280" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Right Card: CLASSIFICATION (x=510, y=236, w=458, h=280) -->
+  <g transform="translate(510, 236)" class="card-transition">
+    <rect width="458" height="280" rx="8" fill="var(--diagram-surface)" filter="url(#sl-shadow)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 450 0 Q 458 0 458 8 L 458 34 L 0 34 Z" fill="var(--c-emerald-soft)"/>
+    <line x1="0" y1="34" x2="458" y2="34" stroke="var(--c-emerald-border)" stroke-width="1"/>
+    <circle cx="18" cy="17" r="4.5" fill="var(--c-emerald)"/>
+    <text x="32" y="21" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="750" fill="var(--c-emerald-text)">Task Type B: Classification (Discrete Category)</text>
+
+    <!-- Content Split -->
+    <g transform="translate(16, 44)">
+      <!-- Left: Mini Scatter Plot (width 124) -->
+      <g>
+        <line x1="18" y1="124" x2="130" y2="124" stroke="var(--diagram-border)" stroke-width="1.5"/>
+        <line x1="18" y1="124" x2="18" y2="16" stroke="var(--diagram-border)" stroke-width="1.5"/>
+        <text x="8" y="14" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--c-emerald-text)">x2</text>
+        <text x="122" y="136" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-text-muted)">x1</text>
+
+        <!-- Class 0 points (Rose) -->
+        <circle cx="38" cy="40" r="3" fill="var(--c-rose)"/>
+        <circle cx="54" cy="50" r="3" fill="var(--c-rose)"/>
+        <circle cx="44" cy="68" r="3" fill="var(--c-rose)"/>
+        <circle cx="68" cy="44" r="3" fill="var(--c-rose)"/>
+
+        <!-- Class 1 points (Emerald) -->
+        <circle cx="94" cy="80" r="3" fill="var(--c-emerald)"/>
+        <circle cx="110" cy="70" r="3" fill="var(--c-emerald)"/>
+        <circle cx="118" cy="90" r="3" fill="var(--c-emerald)"/>
+        <circle cx="100" cy="102" r="3" fill="var(--c-emerald)"/>
+
+        <!-- Decision Boundary -->
+        <path d="M 82 20 Q 74 70 70 120" fill="none" stroke="var(--c-purple)" stroke-width="2" stroke-dasharray="3,3"/>
+      </g>
+
+      <!-- Right: Text & Details (starts at x=148, width 270) -->
+      <g transform="translate(148, 4)">
+        <rect width="270" height="26" rx="4" fill="var(--c-emerald-soft)" stroke="var(--c-emerald-border)" stroke-width="1"/>
+        <text x="12" y="17" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--c-emerald-text)">Target: Discrete Class (y ∈ {0, 1})</text>
+
+        <text x="0" y="46" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)">Real-World Tasks:</text>
+        <text x="0" y="62" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">• Spam detection (spam vs. ham)</text>
+        <text x="0" y="76" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">• Credit card fraud alerts</text>
+        <text x="0" y="90" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">• Clinical triage diagnosis</text>
+
+        <text x="0" y="112" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)">Flagship Algorithms:</text>
+        <text x="0" y="126" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--c-emerald-text)">Logistic Regression, SVM, KNN</text>
+        <text x="0" y="140" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--c-emerald-text)">Random Forest, Naive Bayes, XGBoost</text>
+      </g>
+    </g>
+
+    <!-- Code box at bottom -->
+    <g transform="translate(18, 218)">
+      <rect width="422" height="46" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="14" y="20" font-family="ui-monospace, monospace" font-size="9.5" fill="var(--diagram-text)">model = <tspan fill="var(--c-emerald)">LogisticRegression()</tspan></text>
+      <text x="14" y="36" font-family="ui-monospace, monospace" font-size="9.5" fill="var(--diagram-text)">model.fit(X_train, y_train)</text>
+    </g>
+
+    <!-- Front Border -->
+    <rect width="458" height="280" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- ==================== BOTTOM ARCHITECTURAL BANNER ==================== -->
+  <g transform="translate(32, 532)">
+    <rect width="936" height="50" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+    
+    <text x="20" y="21" font-family="system-ui, -apple-system, sans-serif" font-size="11">
+      <tspan font-weight="750" fill="var(--c-blue-text)">Core Principle:</tspan>
+      <tspan fill="var(--diagram-text)" dx="6">Supervised learning maps input features (X) to verified ground-truth targets (y).</tspan>
+    </text>
+    <text x="20" y="39" font-family="system-ui, -apple-system, sans-serif" font-size="11">
+      <tspan font-weight="750" fill="var(--c-emerald-text)">Generalization Goal:</tspan>
+      <tspan fill="var(--diagram-text)" dx="6">Models minimize empirical training error to predict accurately on new, unseen observations.</tspan>
+    </text>
+  </g>
+</svg>

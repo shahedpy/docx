@@ -6,10 +6,47 @@ Unsupervised Learning: Clustering, Associations, and Reduction
 Overview
 --------
 
-Unsupervised learning looks for structure in input data without a target label
-supplied for the task. It can help explore a dataset or produce a compact
-representation, but discovered groups and relationships need validation. They
-do not prove that a category is real or that one event causes another.
+Unsupervised learning looks for latent structure, natural groupings, and
+geometric manifolds in input data without target labels (:math:`y`) supplied for
+the task. It is primarily used to explore datasets, uncover customer cohorts,
+and produce compact low-dimensional representations. Because no ground-truth
+"correct answers" exist, discovered patterns require domain validation and
+stability checks before informing decisions.
+
+.. figure:: ../assets/unsupervised-learning-foundations.svg
+   :alt: Unsupervised learning foundations infographic showing discovery workflow from unlabeled data (X) to latent insights, comparing clustering into cohort groups with dimensionality reduction for compression and visualization.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Unsupervised learning discovers hidden patterns in unlabeled data, primarily through clustering (grouping by similarity) and dimensionality reduction (compressing features while preserving variance).
+
+The Unsupervised Learning Paradigm
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Unlike supervised algorithms that minimize prediction errors against known
+labels, unsupervised methods discover geometric or probabilistic topology:
+
+* **Clustering**: Partitions unlabeled observations into distinct subsets or
+  density clusters so that items in the same group are more similar to each
+  other than to those in other groups (e.g., customer segmentation).
+* **Dimensionality Reduction**: Projects high-dimensional feature spaces onto a
+  smaller set of informative orthogonal or manifold dimensions while preserving
+  as much variance or neighborhood structure as possible (e.g., PCA, t-SNE,
+  UMAP).
+
+.. code-block:: python
+
+   from sklearn.cluster import KMeans
+   from sklearn.decomposition import PCA
+
+   # 1. Clustering: Partition unlabeled data into K=3 customer cohorts
+   kmeans = KMeans(n_clusters=3, random_state=42)
+   cluster_labels = kmeans.fit_predict(X)
+
+   # 2. Dimensionality reduction: Compress features to 2D for visualization
+   pca = PCA(n_components=2)
+   X_2d = pca.fit_transform(X)
 
 Clustering
 ----------

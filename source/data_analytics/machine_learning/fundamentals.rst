@@ -104,9 +104,145 @@ training signal is not simply a correct label for every input, and actions may
 change the state later examples depend on. This guide notes the distinction
 without covering reinforcement-learning algorithms.
 
+.. _gradient-descent:
+
+Gradient Descent Optimization
+-----------------------------
+
+Most machine-learning models do not arrive at their parameters in a single step.
+Instead, they use **gradient descent**, an iterative optimization algorithm that
+finds parameter values minimizing an objective loss function :math:`L(\theta)`.
+
+Conceptual Intuition
+~~~~~~~~~~~~~~~~~~~~
+
+Imagine standing on a hillside in heavy fog seeking the lowest point in the
+valley. Because the landscape cannot be viewed all at once, the slope beneath
+your feet indicates the direction of steepest ascent. Stepping in the exact
+opposite direction—the direction of the negative gradient—leads downhill toward
+the minimum.
+
+.. figure:: ../assets/gradient-descent-optimization.svg
+   :alt: Gradient descent optimization infographic showing the convex loss curve L(theta), the parameter update rule, learning rate dynamics comparing too large, optimal, and too small step sizes, and vectorized Python implementation.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Gradient descent iteratively updates parameters in the direction of the negative loss gradient to reach the minimum cost.
+
+The Update Rule
+~~~~~~~~~~~~~~~
+
+At each iteration :math:`t`, gradient descent updates the parameter vector
+:math:`\theta` using the gradient of the loss function :math:`\nabla L(\theta)`
+and a positive step-size hyperparameter :math:`\alpha` known as the **learning
+rate**:
+
+.. math::
+
+   \theta_{t+1} = \theta_t - \alpha \cdot \nabla L(\theta_t)
+
+where:
+
+* :math:`\theta_t` represents the model parameter values at step :math:`t`.
+* :math:`\nabla L(\theta_t) = \left[ \frac{\partial L}{\partial \theta_1}, \frac{\partial L}{\partial \theta_2}, \dots, \frac{\partial L}{\partial \theta_d} \right]^T`
+  is the gradient vector containing partial derivatives of the loss with respect
+  to each parameter.
+* :math:`\alpha` is the learning rate controlling the step magnitude.
+
+Learning Rate Dynamics
+~~~~~~~~~~~~~~~~~~~~~~
+
+The learning rate :math:`\alpha` is one of the most critical hyperparameters in
+model training:
+
+* **Too large (:math:`\alpha \gg \text{optimal}`)**: Each step overshoots the
+  valley floor. The parameters oscillate wildly across the canyon walls and may
+  diverge entirely, causing loss values to grow to infinity (``NaN``).
+* **Just right (:math:`\alpha \approx \text{optimal}`)**: The parameter values
+  make steady progress down the slope, taking larger steps when the gradient is
+  steep and naturally decelerating as the surface flattens near the minimum.
+* **Too small (:math:`\alpha \ll \text{optimal}`)**: Steps are minuscule. The
+  model requires thousands of unnecessary iterations, consumes excessive
+  compute, and risks stalling on gentle plateaus before reaching the target.
+
+Gradient Descent Variants
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table:: Gradient descent computation strategies
+   :header-rows: 1
+   :widths: 22 28 26 24
+
+   * - Variant
+     - Sample size per step
+     - Advantages
+     - Trade-offs
+   * - **Batch Gradient Descent**
+     - All :math:`N` samples
+     - Deterministic, smooth gradient path; stable convergence
+     - Memory-intensive on large datasets; slow per-step compute
+   * - **Stochastic Gradient Descent (SGD)**
+     - Single random sample (:math:`n=1`)
+     - Fast updates; can escape shallow local minima; supports streaming data
+     - Noisy, fluctuating trajectories; does not settle cleanly without a decaying learning rate schedule
+   * - **Mini-Batch Gradient Descent**
+     - Small batches (e.g., 32, 64, 128 samples)
+     - Combines vectorization efficiency with stochastic regularization; GPU-friendly
+     - Batch size becomes an additional hyperparameter to validate
+
+Vectorized Implementation Example
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The following script implements batch gradient descent from scratch using NumPy
+for a single-parameter linear regression model minimizing Mean Squared Error
+(MSE):
+
+.. code-block:: python
+
+   import numpy as np
+
+   # Generate synthetic data: y = 2.5 * X + noise
+   np.random.seed(42)
+   X = 2 * np.random.rand(100, 1)
+   y = 2.5 * X + 1.2 + 0.1 * np.random.randn(100, 1)
+
+   # Add bias column (intercept)
+   X_b = np.c_[np.ones((100, 1)), X]
+
+   # Hyperparameters
+   alpha = 0.1          # learning rate
+   n_iterations = 1000  # number of epochs
+   n_samples = len(X_b)
+
+   # Initialize parameters randomly
+   theta = np.random.randn(2, 1)
+
+   # Optimization loop
+   for iteration in range(n_iterations):
+       # 1. Compute predictions and residual errors
+       predictions = X_b.dot(theta)
+       errors = predictions - y
+
+       # 2. Compute analytical gradient of MSE: (2/m) * X^T * errors
+       gradients = (2 / n_samples) * X_b.T.dot(errors)
+
+       # 3. Update parameter vector along the negative gradient
+       theta = theta - alpha * gradients
+
+   print(f"Optimal parameters (intercept, slope):\n{theta.ravel()}")
+
+In modern machine-learning frameworks, adaptive optimizers such as **Adam** and
+**RMSProp** dynamically adjust the learning rate :math:`\alpha` for each
+parameter individually based on exponential moving averages of past gradients.
+
 Related Topics
 --------------
 
-* :doc:`Data Analysis Fundamentals <../data_analysis_fundamentals>`
-* :doc:`Analyze Data with Python and pandas <../python_for_data_analysis>`
-* :doc:`Evaluate Predictive Models <../model_evaluation>`
+* :doc:`Supervised Learning <supervised_learning>` for regression and
+  classification algorithms.
+* :doc:`Unsupervised Learning <unsupervised_learning>` for clustering and
+  dimensionality reduction.
+* :doc:`Model Development and Selection <model_development>` for train-test
+  splits, overfitting diagnostics, and regularized loss objectives.
+* :doc:`Evaluate Predictive Models <../model_evaluation>` for loss metrics and
+  confusion matrices.

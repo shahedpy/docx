@@ -1,0 +1,419 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" width="1000" height="620" role="img" aria-labelledby="gd-title gd-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="gd-title">Gradient Descent: Optimization Mechanics and Learning Rate Dynamics</title>
+  <desc id="gd-desc">An interactive animated infographic explaining Gradient Descent optimization: the convex loss curve, parameter update rule, learning rate dynamics (too large, just right, too small), and the iterative convergence loop.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+
+        --c-blue: #2563EB;
+        --c-blue-soft: #EFF6FF;
+        --c-blue-border: #93C5FD;
+        --c-blue-text: #1E40AF;
+
+        --c-purple: #7C3AED;
+        --c-purple-soft: #F5F3FF;
+        --c-purple-border: #DDD6FE;
+        --c-purple-text: #5B21B6;
+
+        --c-rose: #E11D48;
+        --c-rose-soft: #FFF1F2;
+        --c-rose-border: #FECDD3;
+        --c-rose-text: #9F1239;
+
+        --c-emerald: #059669;
+        --c-emerald-soft: #ECFDF5;
+        --c-emerald-border: #A7F3D0;
+        --c-emerald-text: #065F46;
+
+        --c-amber: #D97706;
+        --c-amber-soft: #FFFBEB;
+        --c-amber-border: #FDE68A;
+        --c-amber-text: #92400E;
+
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: 0.35;
+
+          --c-blue: #60A5FA;
+          --c-blue-soft: #1E3A8A;
+          --c-blue-border: #3B82F6;
+          --c-blue-text: #BFDBFE;
+
+          --c-purple: #A78BFA;
+          --c-purple-soft: #3B0764;
+          --c-purple-border: #7C3AED;
+          --c-purple-text: #DDD6FE;
+
+          --c-rose: #FB7185;
+          --c-rose-soft: #4C0519;
+          --c-rose-border: #E11D48;
+          --c-rose-text: #FECDD3;
+
+          --c-emerald: #34D399;
+          --c-emerald-soft: #064E3B;
+          --c-emerald-border: #059669;
+          --c-emerald-text: #A7F3D0;
+
+          --c-amber: #FBBF24;
+          --c-amber-soft: #451A03;
+          --c-amber-border: #D97706;
+          --c-amber-text: #FDE68A;
+
+          --badge-accent-text: #0F172A;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: 0.35;
+
+        --c-blue: #60A5FA;
+        --c-blue-soft: #1E3A8A;
+        --c-blue-border: #3B82F6;
+        --c-blue-text: #BFDBFE;
+
+        --c-purple: #A78BFA;
+        --c-purple-soft: #3B0764;
+        --c-purple-border: #7C3AED;
+        --c-purple-text: #DDD6FE;
+
+        --c-rose: #FB7185;
+        --c-rose-soft: #4C0519;
+        --c-rose-border: #E11D48;
+        --c-rose-text: #FECDD3;
+
+        --c-emerald: #34D399;
+        --c-emerald-soft: #064E3B;
+        --c-emerald-border: #059669;
+        --c-emerald-text: #A7F3D0;
+
+        --c-amber: #FBBF24;
+        --c-amber-soft: #451A03;
+        --c-amber-border: #D97706;
+        --c-amber-text: #FDE68A;
+
+        --badge-accent-text: #0F172A;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+
+        --c-blue: #2563EB;
+        --c-blue-soft: #EFF6FF;
+        --c-blue-border: #93C5FD;
+        --c-blue-text: #1E40AF;
+
+        --c-purple: #7C3AED;
+        --c-purple-soft: #F5F3FF;
+        --c-purple-border: #DDD6FE;
+        --c-purple-text: #5B21B6;
+
+        --c-rose: #E11D48;
+        --c-rose-soft: #FFF1F2;
+        --c-rose-border: #FECDD3;
+        --c-rose-text: #9F1239;
+
+        --c-emerald: #059669;
+        --c-emerald-soft: #ECFDF5;
+        --c-emerald-border: #A7F3D0;
+        --c-emerald-text: #065F46;
+
+        --c-amber: #D97706;
+        --c-amber-soft: #FFFBEB;
+        --c-amber-border: #FDE68A;
+        --c-amber-text: #92400E;
+
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+      }
+
+      .card-transition {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .card-transition:hover {
+        transform: translateY(-2px);
+      }
+
+      @keyframes descend-path {
+        0% { transform: translate(0, 0); opacity: 1; }
+        25% { transform: translate(30px, 38px); opacity: 1; }
+        50% { transform: translate(68px, 66px); opacity: 1; }
+        75% { transform: translate(114px, 78px); opacity: 1; }
+        90% { transform: translate(114px, 78px); opacity: 0; }
+        100% { transform: translate(0, 0); opacity: 0; }
+      }
+      .descent-ball {
+        animation: descend-path 3.5s infinite ease-in-out;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .descent-ball {
+          animation: none !important;
+        }
+      }
+    </style>
+
+    <filter id="gd-shadow" x="-6%" y="-6%" width="112%" height="114%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+
+    <marker id="gd-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 Z" fill="var(--c-rose)"/>
+    </marker>
+    <marker id="gd-arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 Z" fill="var(--c-blue)"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1000" height="620" rx="12" fill="var(--diagram-bg)"/>
+
+  <!-- ==================== HEADER ==================== -->
+  <g transform="translate(32, 22)">
+    <rect x="0" y="0" width="186" height="22" rx="4" fill="var(--c-rose-soft)" stroke="var(--c-rose-border)" stroke-width="1"/>
+    <text x="93" y="15" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--c-rose-text)" letter-spacing="0.06em">OPTIMIZATION ALGORITHM</text>
+    
+    <text x="0" y="46" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="800" fill="var(--diagram-title)">Gradient Descent: Loss Function Optimization</text>
+    <text x="0" y="66" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="450" fill="var(--diagram-text-muted)">Finding optimal model parameters by iteratively stepping in the direction of steepest descent</text>
+  </g>
+
+  <!-- ==================== LEFT CARD: CONVEX LOSS SURFACE & UPDATE RULE ==================== -->
+  <g transform="translate(32, 102)" class="card-transition">
+    <rect width="460" height="434" rx="8" fill="var(--diagram-surface)" filter="url(#gd-shadow)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 452 0 Q 460 0 460 8 L 460 34 L 0 34 Z" fill="var(--c-rose-soft)"/>
+    <line x1="0" y1="34" x2="460" y2="34" stroke="var(--c-rose-border)" stroke-width="1"/>
+    <circle cx="18" cy="17" r="4.5" fill="var(--c-rose)"/>
+    <text x="32" y="21" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="750" fill="var(--c-rose-text)">1. The Loss Surface &amp; Negative Gradient Direction</text>
+
+    <!-- Main Plot -->
+    <g transform="translate(30, 48)">
+      <!-- Axes -->
+      <line x1="30" y1="184" x2="380" y2="184" stroke="var(--diagram-border)" stroke-width="1.8" marker-end="url(#gd-arrow-blue)"/>
+      <line x1="30" y1="184" x2="30" y2="20" stroke="var(--diagram-border)" stroke-width="1.8" marker-end="url(#gd-arrow)"/>
+      <text x="14" y="14" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="750" fill="var(--c-rose-text)">Loss L(θ)</text>
+      <text x="350" y="202" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="750" fill="var(--diagram-text-muted)">θ (parameter)</text>
+
+      <!-- Parabolic Loss Curve -->
+      <path d="M 44 42 Q 186 216 354 42" fill="none" stroke="var(--c-rose)" stroke-width="3" stroke-linecap="round"/>
+
+      <!-- Step positions -->
+      <circle cx="56" cy="62" r="5" fill="var(--c-rose)" opacity="0.8"/>
+      <circle cx="86" cy="100" r="5" fill="var(--c-rose)" opacity="0.8"/>
+      <circle cx="124" cy="128" r="5" fill="var(--c-rose)" opacity="0.8"/>
+      <circle cx="170" cy="140" r="7" fill="var(--c-emerald)"/>
+
+      <!-- Tangent & Step arrows -->
+      <path d="M 64 68 Q 78 86 82 94" fill="none" stroke="var(--diagram-text-muted)" stroke-width="1.5" stroke-dasharray="3,3" marker-end="url(#gd-arrow)"/>
+      <path d="M 94 104 Q 110 118 120 124" fill="none" stroke="var(--diagram-text-muted)" stroke-width="1.5" stroke-dasharray="3,3" marker-end="url(#gd-arrow)"/>
+
+      <!-- Animated descent ball -->
+      <circle cx="56" cy="62" r="6" fill="var(--c-blue)" stroke="#FFFFFF" stroke-width="2" class="descent-ball"/>
+
+      <!-- Callout: Step in direction of negative gradient -->
+      <g transform="translate(86, 26)">
+        <rect width="168" height="34" rx="5" fill="var(--c-rose-soft)" stroke="var(--c-rose-border)" stroke-width="1"/>
+        <text x="84" y="16" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--c-rose-text)">Step in direction of</text>
+        <text x="84" y="28" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--c-rose-text)">negative gradient: -∇L(θ)</text>
+      </g>
+
+      <!-- Callout: Minimum -->
+      <g transform="translate(196, 128)">
+        <line x1="0" y1="12" x2="-18" y2="12" stroke="var(--c-emerald)" stroke-width="1.5" marker-end="url(#gd-arrow)"/>
+        <rect x="0" y="0" width="112" height="26" rx="4" fill="var(--c-emerald-soft)" stroke="var(--c-emerald-border)" stroke-width="1"/>
+        <text x="56" y="16" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--c-emerald-text)">Global Minimum θ*</text>
+      </g>
+    </g>
+
+    <!-- Mathematical Update Rule Box -->
+    <g transform="translate(24, 262)">
+      <rect width="412" height="150" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="20" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="750" fill="var(--diagram-title)">Mathematical Update Rule</text>
+      
+      <!-- Formula Display Capsule -->
+      <g transform="translate(20, 36)">
+        <rect width="372" height="42" rx="5" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1"/>
+        <text x="186" y="26" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14.5" font-weight="750" fill="var(--c-blue-text)">θ_(t+1) = θ_t - α · ∇L(θ_t)</text>
+      </g>
+
+      <!-- Variable Legend -->
+      <text x="24" y="102" font-family="system-ui, -apple-system, sans-serif" font-size="10.5">
+        <tspan font-weight="750" fill="var(--c-blue-text)">θ :</tspan>
+        <tspan fill="var(--diagram-text)" dx="6">Model parameters (weights &amp; bias)</tspan>
+      </text>
+      <text x="24" y="120" font-family="system-ui, -apple-system, sans-serif" font-size="10.5">
+        <tspan font-weight="750" fill="var(--c-rose-text)">∇L(θ) :</tspan>
+        <tspan fill="var(--diagram-text)" dx="6">Gradient (vector of partial derivatives ∂L/∂θ)</tspan>
+      </text>
+      <text x="24" y="138" font-family="system-ui, -apple-system, sans-serif" font-size="10.5">
+        <tspan font-weight="750" fill="var(--c-amber-text)">α :</tspan>
+        <tspan fill="var(--diagram-text)" dx="6">Learning rate (hyperparameter controlling step size)</tspan>
+      </text>
+    </g>
+
+    <!-- Front Border -->
+    <rect width="460" height="434" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- ==================== RIGHT TOP CARD: LEARNING RATE BEHAVIOR ==================== -->
+  <g transform="translate(508, 102)" class="card-transition">
+    <rect width="460" height="210" rx="8" fill="var(--diagram-surface)" filter="url(#gd-shadow)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 452 0 Q 460 0 460 8 L 460 34 L 0 34 Z" fill="var(--c-amber-soft)"/>
+    <line x1="0" y1="34" x2="460" y2="34" stroke="var(--c-amber-border)" stroke-width="1"/>
+    <circle cx="18" cy="17" r="4.5" fill="var(--c-amber)"/>
+    <text x="32" y="21" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="750" fill="var(--c-amber-text)">2. Learning Rate Dynamics (Step Size α)</text>
+
+    <!-- 3 Side-by-Side Plots -->
+    <!-- Mini Plot 1: Too Large -->
+    <g transform="translate(18, 48)">
+      <rect width="134" height="144" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="67" y="18" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--c-rose-text)">Too Large (Overshoots)</text>
+      
+      <!-- Mini Parabola -->
+      <path d="M 16 38 Q 67 114 118 38" fill="none" stroke="var(--diagram-border)" stroke-width="1.8"/>
+      <!-- Oscillating path -->
+      <polyline points="20,44 114,48 28,80 102,84 46,104" fill="none" stroke="var(--c-rose)" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <circle cx="20" cy="44" r="3" fill="var(--c-rose)"/>
+      <circle cx="114" cy="48" r="3" fill="var(--c-rose)"/>
+      <circle cx="28" cy="80" r="3" fill="var(--c-rose)"/>
+      <circle cx="102" cy="84" r="3" fill="var(--c-rose)"/>
+
+      <text x="67" y="126" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">Oscillates or diverges;</text>
+      <text x="67" y="137" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">fails to settle in minimum</text>
+    </g>
+
+    <!-- Mini Plot 2: Just Right -->
+    <g transform="translate(163, 48)">
+      <rect width="134" height="144" rx="6" fill="var(--c-emerald-soft)" stroke="var(--c-emerald-border)" stroke-width="1.2"/>
+      <text x="67" y="18" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--c-emerald-text)">Just Right (Optimal)</text>
+      
+      <!-- Mini Parabola -->
+      <path d="M 16 38 Q 67 114 118 38" fill="none" stroke="var(--diagram-border)" stroke-width="1.8"/>
+      <!-- Smooth convergent steps -->
+      <circle cx="24" cy="48" r="3" fill="var(--c-emerald)"/>
+      <circle cx="38" cy="74" r="3" fill="var(--c-emerald)"/>
+      <circle cx="52" cy="94" r="3" fill="var(--c-emerald)"/>
+      <circle cx="67" cy="100" r="4.5" fill="var(--c-emerald)"/>
+      <path d="M 24 48 Q 32 64 38 74 Q 46 88 52 94 Q 60 98 67 100" fill="none" stroke="var(--c-emerald)" stroke-width="1.5"/>
+
+      <text x="67" y="126" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="var(--c-emerald-text)">Smooth convergence;</text>
+      <text x="67" y="137" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="var(--c-emerald-text)">stable &amp; fast solution</text>
+    </g>
+
+    <!-- Mini Plot 3: Too Small -->
+    <g transform="translate(308, 48)">
+      <rect width="134" height="144" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="67" y="18" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--c-amber-text)">Too Small (Slow)</text>
+      
+      <!-- Mini Parabola -->
+      <path d="M 16 38 Q 67 114 118 38" fill="none" stroke="var(--diagram-border)" stroke-width="1.8"/>
+      <!-- Tiny clustered steps -->
+      <circle cx="22" cy="46" r="2.5" fill="var(--c-amber)"/>
+      <circle cx="26" cy="52" r="2.5" fill="var(--c-amber)"/>
+      <circle cx="30" cy="58" r="2.5" fill="var(--c-amber)"/>
+      <circle cx="34" cy="64" r="2.5" fill="var(--c-amber)"/>
+      <circle cx="38" cy="70" r="2.5" fill="var(--c-amber)"/>
+      <circle cx="42" cy="76" r="2.5" fill="var(--c-amber)"/>
+
+      <text x="67" y="126" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">Microscopic progress;</text>
+      <text x="67" y="137" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">takes thousands of epochs</text>
+    </g>
+
+    <!-- Front Border -->
+    <rect width="460" height="210" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- ==================== RIGHT BOTTOM CARD: NUMPY ALGORITHMIC IMPLEMENTATION ==================== -->
+  <g transform="translate(508, 326)" class="card-transition">
+    <rect width="460" height="210" rx="8" fill="var(--diagram-surface)" filter="url(#gd-shadow)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 452 0 Q 460 0 460 8 L 460 34 L 0 34 Z" fill="var(--c-blue-soft)"/>
+    <line x1="0" y1="34" x2="460" y2="34" stroke="var(--c-blue-border)" stroke-width="1"/>
+    <circle cx="18" cy="17" r="4.5" fill="var(--c-blue)"/>
+    <text x="32" y="21" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="750" fill="var(--c-blue-text)">3. Algorithmic Loop (Vectorized OLS Gradient)</text>
+
+    <!-- Terminal Code Box -->
+    <g transform="translate(18, 46)">
+      <rect width="424" height="148" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+      
+      <!-- Code window dots -->
+      <circle cx="16" cy="14" r="3.5" fill="#EF4444"/>
+      <circle cx="28" cy="14" r="3.5" fill="#F59E0B"/>
+      <circle cx="40" cy="14" r="3.5" fill="#10B981"/>
+
+      <!-- Code lines -->
+      <text x="16" y="38" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="var(--c-purple)">import <tspan fill="var(--diagram-text)">numpy</tspan> as <tspan fill="var(--diagram-text)">np</tspan></text>
+      
+      <text x="16" y="56" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="var(--diagram-text-muted)"># Initialize parameter and learning rate</text>
+      <text x="16" y="72" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="var(--diagram-text)">theta = 0.0; alpha = 0.01; n_iter = 1000</text>
+      
+      <text x="16" y="94" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="var(--c-purple)">for <tspan fill="var(--diagram-text)">_</tspan> in <tspan fill="var(--diagram-text)">range(n_iter):</tspan></text>
+      <text x="32" y="112" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="var(--diagram-text)"><tspan fill="var(--c-rose)">grad</tspan> = (2/len(X)) * np.sum(X * (X * theta - y))</text>
+      <text x="32" y="130" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="var(--diagram-text)"><tspan fill="var(--c-blue)">theta</tspan> = theta - alpha * grad</text>
+    </g>
+
+    <!-- Front Border -->
+    <rect width="460" height="210" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- ==================== BOTTOM TAKEAWAY BANNER ==================== -->
+  <g transform="translate(32, 548)">
+    <rect width="936" height="52" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+    
+    <text x="20" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="11">
+      <tspan font-weight="750" fill="var(--c-rose-text)">Variants:</tspan>
+      <tspan fill="var(--diagram-text)" dx="6">Batch GD computes over all N samples; Stochastic GD (SGD) updates per sample; Mini-Batch balances vectorization and stability.</tspan>
+    </text>
+    <text x="20" y="40" font-family="system-ui, -apple-system, sans-serif" font-size="11">
+      <tspan font-weight="750" fill="var(--c-emerald-text)">Adaptive Solvers:</tspan>
+      <tspan fill="var(--diagram-text)" dx="6">Modern optimizers (Adam, RMSProp) dynamically scale α per parameter using moving averages of past gradients.</tspan>
+    </text>
+  </g>
+</svg>
+
