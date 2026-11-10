@@ -1,0 +1,388 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 480" width="100%" height="100%" role="img" aria-labelledby="vih-title vih-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="vih-title">Vector Indexing Algorithms: HNSW vs. IVF-PQ Architecture</title>
+  <desc id="vih-desc">An interactive technical comparison of the two foundational vector indexing architectures: Hierarchical Navigable Small World (HNSW) multi-layer graph skip-lists versus Inverted File with Product Quantization (IVF-PQ) centroid partitioning and sub-vector codebook compression.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-surface-code: #0F172A;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+
+        --c-orange: #EA580C;
+        --c-orange-soft: #FFF7ED;
+        --c-orange-border: #FDBA74;
+        --c-orange-text: #9A3412;
+        --c-orange-badge-bg: #FFEDD5;
+        --c-orange-badge-text: #7C2D12;
+
+        --c-blue: #2563EB;
+        --c-blue-soft: #EFF6FF;
+        --c-blue-border: #93C5FD;
+        --c-blue-text: #1E40AF;
+        --c-blue-badge-bg: #DBEAFE;
+        --c-blue-badge-text: #1E3A8A;
+
+        --c-purple: #7C3AED;
+        --c-purple-soft: #F5F3FF;
+        --c-purple-border: #DDD6FE;
+        --c-purple-text: #5B21B6;
+        --c-purple-badge-bg: #EDE9FE;
+        --c-purple-badge-text: #4C1D95;
+
+        --c-emerald: #059669;
+        --c-emerald-soft: #ECFDF5;
+        --c-emerald-border: #A7F3D0;
+        --c-emerald-text: #065F46;
+
+        --badge-contrast-text: #FFFFFF;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-surface-code: #070D18;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: 0.35;
+
+          --c-orange: #FB923C;
+          --c-orange-soft: #431407;
+          --c-orange-border: #EA580C;
+          --c-orange-text: #FED7AA;
+          --c-orange-badge-bg: #291005;
+          --c-orange-badge-text: #FDBA74;
+
+          --c-blue: #60A5FA;
+          --c-blue-soft: #172554;
+          --c-blue-border: #2563EB;
+          --c-blue-text: #BFDBFE;
+          --c-blue-badge-bg: #111D40;
+          --c-blue-badge-text: #93C5FD;
+
+          --c-purple: #A78BFA;
+          --c-purple-soft: #2E1065;
+          --c-purple-border: #7C3AED;
+          --c-purple-text: #DDD6FE;
+          --c-purple-badge-bg: #1F0D42;
+          --c-purple-badge-text: #C4B5FD;
+
+          --c-emerald: #34D399;
+          --c-emerald-soft: #064E3B;
+          --c-emerald-border: #059669;
+          --c-emerald-text: #A7F3D0;
+
+          --badge-contrast-text: #0F172A;
+        }
+      }
+
+      [data-theme="dark"] {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-surface-code: #070D18;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: 0.35;
+
+        --c-orange: #FB923C;
+        --c-orange-soft: #431407;
+        --c-orange-border: #EA580C;
+        --c-orange-text: #FED7AA;
+        --c-orange-badge-bg: #291005;
+        --c-orange-badge-text: #FDBA74;
+
+        --c-blue: #60A5FA;
+        --c-blue-soft: #172554;
+        --c-blue-border: #2563EB;
+        --c-blue-text: #BFDBFE;
+        --c-blue-badge-bg: #111D40;
+        --c-blue-badge-text: #93C5FD;
+
+        --c-purple: #A78BFA;
+        --c-purple-soft: #2E1065;
+        --c-purple-border: #7C3AED;
+        --c-purple-text: #DDD6FE;
+        --c-purple-badge-bg: #1F0D42;
+        --c-purple-badge-text: #C4B5FD;
+
+        --c-emerald: #34D399;
+        --c-emerald-soft: #064E3B;
+        --c-emerald-border: #059669;
+        --c-emerald-text: #A7F3D0;
+
+        --badge-contrast-text: #0F172A;
+      }
+
+      [data-theme="light"] {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-surface-code: #0F172A;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+
+        --c-orange: #EA580C;
+        --c-orange-soft: #FFF7ED;
+        --c-orange-border: #FDBA74;
+        --c-orange-text: #9A3412;
+        --c-orange-badge-bg: #FFEDD5;
+        --c-orange-badge-text: #7C2D12;
+
+        --c-blue: #2563EB;
+        --c-blue-soft: #EFF6FF;
+        --c-blue-border: #93C5FD;
+        --c-blue-text: #1E40AF;
+        --c-blue-badge-bg: #DBEAFE;
+        --c-blue-badge-text: #1E3A8A;
+
+        --c-purple: #7C3AED;
+        --c-purple-soft: #F5F3FF;
+        --c-purple-border: #DDD6FE;
+        --c-purple-text: #5B21B6;
+        --c-purple-badge-bg: #EDE9FE;
+        --c-purple-badge-text: #4C1D95;
+
+        --c-emerald: #059669;
+        --c-emerald-soft: #ECFDF5;
+        --c-emerald-border: #A7F3D0;
+        --c-emerald-text: #065F46;
+
+        --badge-contrast-text: #FFFFFF;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet { display: none; }
+      }
+    </style>
+
+    <filter id="vih-shadow" x="-5%" y="-5%" width="110%" height="115%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+  </defs>
+
+  <rect width="1040" height="480" rx="12" fill="var(--diagram-bg)"/>
+
+  <!-- ==================== HEADER ==================== -->
+  <g id="vih-header" transform="translate(30, 20)">
+    <text x="490" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="19" font-weight="800" text-anchor="middle" fill="var(--diagram-title)" letter-spacing="-0.02em">
+      ADVANCED VECTOR INDEXING: HNSW VS. IVF-PQ
+    </text>
+    <text x="490" y="38" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" text-anchor="middle" fill="var(--diagram-text-muted)">
+      How Vector Databases Index High-Dimensional Spaces to Deliver Sub-Millisecond Nearest Neighbor Search
+    </text>
+  </g>
+
+  <!-- ==================== CARD 1: HNSW GRAPH ARCHITECTURE ==================== -->
+  <!-- x=30, y=70, w=475, h=320 -->
+  <g id="vih-card-hnsw" transform="translate(30, 70)">
+    <rect width="475" height="320" rx="10" fill="var(--diagram-surface)" filter="url(#vih-shadow)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 465 0 Q 475 0 475 10 L 475 36 L 0 36 Z" fill="var(--c-blue-soft)"/>
+    <line x1="0" y1="36" x2="475" y2="36" stroke="var(--c-blue-border)" stroke-width="1"/>
+
+    <circle cx="20" cy="18" r="10" fill="var(--c-blue)"/>
+    <text x="20" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="800" text-anchor="middle" fill="var(--badge-contrast-text)">A</text>
+    <text x="36" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="750" fill="var(--c-blue-text)">HNSW: HIERARCHICAL NAVIGABLE SMALL WORLD</text>
+    <rect x="360" y="9" width="102" height="18" rx="3" fill="var(--c-blue-badge-bg)"/>
+    <text x="411" y="21" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--c-blue-badge-text)">Graph Skip-List</text>
+
+    <!-- Multi-Layer Visual Canvas -->
+    <g transform="translate(14, 46)">
+      <!-- LAYER 2: EXPRESS LANE -->
+      <g transform="translate(0, 0)">
+        <rect width="447" height="48" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+        <text x="10" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="750" fill="var(--c-blue-text)">Layer 2 (Express Highway):</text>
+        <text x="140" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">Sparse long-range links (low probability p = 1/M&#xb2;)</text>
+        <!-- Nodes & Edges -->
+        <line x1="60" y1="32" x2="220" y2="32" stroke="var(--c-blue)" stroke-width="1.8"/>
+        <line x1="220" y1="32" x2="380" y2="32" stroke="var(--c-blue)" stroke-width="1.8"/>
+        <circle cx="60" cy="32" r="5" fill="var(--c-orange)"/>
+        <text x="60" y="44" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" font-weight="800" text-anchor="middle" fill="var(--c-orange-text)">E&#x2080;</text>
+        <circle cx="220" cy="32" r="4.5" fill="var(--c-blue)"/>
+        <circle cx="380" cy="32" r="4.5" fill="var(--c-blue)"/>
+      </g>
+
+      <!-- Drop Path from Layer 2 to Layer 1 -->
+      <path d="M 220 48 L 220 62" fill="none" stroke="var(--c-orange)" stroke-width="1.8" stroke-dasharray="3 3"/>
+      <polygon points="220,66 217,60 223,60" fill="var(--c-orange)"/>
+
+      <!-- LAYER 1: REGIONAL LANE -->
+      <g transform="translate(0, 68)">
+        <rect width="447" height="54" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+        <text x="10" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="750" fill="var(--c-blue-text)">Layer 1 (Regional Lane):</text>
+        <text x="140" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">Medium node density, narrows search beam</text>
+        <!-- Nodes & Links -->
+        <line x1="60" y1="34" x2="140" y2="34" stroke="var(--c-blue)" stroke-width="1.5"/>
+        <line x1="140" y1="34" x2="220" y2="34" stroke="var(--c-blue)" stroke-width="1.5"/>
+        <line x1="220" y1="34" x2="300" y2="34" stroke="var(--c-blue)" stroke-width="1.5"/>
+        <line x1="300" y1="34" x2="380" y2="34" stroke="var(--c-blue)" stroke-width="1.5"/>
+        <circle cx="60" cy="34" r="4" fill="var(--c-blue)"/>
+        <circle cx="140" cy="34" r="4" fill="var(--c-blue)"/>
+        <circle cx="220" cy="34" r="5" fill="var(--c-orange)"/>
+        <circle cx="300" cy="34" r="5" fill="var(--c-orange)"/>
+        <circle cx="380" cy="34" r="4" fill="var(--c-blue)"/>
+      </g>
+
+      <!-- Drop Path from Layer 1 to Layer 0 -->
+      <path d="M 300 122 L 300 136" fill="none" stroke="var(--c-orange)" stroke-width="1.8" stroke-dasharray="3 3"/>
+      <polygon points="300,140 297,134 303,134" fill="var(--c-orange)"/>
+
+      <!-- LAYER 0: GROUND TRUTH DENSE GRAPH -->
+      <g transform="translate(0, 142)">
+        <rect width="447" height="66" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+        <text x="10" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="750" fill="var(--c-blue-text)">Layer 0 (Ground Base Graph):</text>
+        <text x="155" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">Contains all N vectors, greedy local walk to top-k</text>
+        <!-- Dense Mesh -->
+        <line x1="40" y1="42" x2="90" y2="36" stroke="var(--diagram-border)" stroke-width="1"/>
+        <line x1="90" y1="36" x2="140" y2="44" stroke="var(--diagram-border)" stroke-width="1"/>
+        <line x1="140" y1="44" x2="200" y2="38" stroke="var(--diagram-border)" stroke-width="1"/>
+        <line x1="200" y1="38" x2="250" y2="44" stroke="var(--diagram-border)" stroke-width="1"/>
+        <line x1="250" y1="44" x2="300" y2="38" stroke="var(--c-orange)" stroke-width="1.8"/>
+        <line x1="300" y1="38" x2="340" y2="46" stroke="var(--c-orange)" stroke-width="2"/>
+        <line x1="340" y1="46" x2="390" y2="40" stroke="var(--c-orange)" stroke-width="1.8"/>
+        <!-- Nodes -->
+        <circle cx="40" cy="42" r="3.5" fill="#94A3B8"/>
+        <circle cx="90" cy="36" r="3.5" fill="#94A3B8"/>
+        <circle cx="140" cy="44" r="3.5" fill="#94A3B8"/>
+        <circle cx="200" cy="38" r="3.5" fill="#94A3B8"/>
+        <circle cx="250" cy="44" r="4" fill="var(--c-blue)"/>
+        <circle cx="300" cy="38" r="5" fill="var(--c-blue)"/>
+        <!-- Nearest Neighbors Highlighted -->
+        <circle cx="340" cy="46" r="6" fill="var(--c-orange)"/>
+        <circle cx="390" cy="40" r="5" fill="var(--c-orange)"/>
+        <text x="340" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="7" font-weight="800" text-anchor="middle" fill="var(--c-orange-text)">TOP-1</text>
+        <text x="390" y="54" font-family="system-ui, -apple-system, sans-serif" font-size="7" font-weight="800" text-anchor="middle" fill="var(--c-orange-text)">TOP-2</text>
+      </g>
+
+      <!-- Hyperparameters Summary Banner -->
+      <g transform="translate(0, 218)">
+        <rect width="447" height="44" rx="4" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1"/>
+        <text x="12" y="17" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c-blue-text)">Key Parameters &amp; Characteristics:</text>
+        <text x="12" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text)">
+          <tspan font-weight="700">M = 16-64</tspan> (links/node) &#x2022; <tspan font-weight="700">efSearch = 64-256</tspan> (beam size) &#x2022; <tspan font-weight="700">Sub-ms Latency (99%+ Recall)</tspan>
+        </text>
+      </g>
+    </g>
+
+    <rect width="475" height="320" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- ==================== CARD 2: IVF-PQ ARCHITECTURE ==================== -->
+  <!-- x=535, y=70, w=475, h=320 -->
+  <g id="vih-card-ivf" transform="translate(535, 70)">
+    <rect width="475" height="320" rx="10" fill="var(--diagram-surface)" filter="url(#vih-shadow)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 465 0 Q 475 0 475 10 L 475 36 L 0 36 Z" fill="var(--c-purple-soft)"/>
+    <line x1="0" y1="36" x2="475" y2="36" stroke="var(--c-purple-border)" stroke-width="1"/>
+
+    <circle cx="20" cy="18" r="10" fill="var(--c-purple)"/>
+    <text x="20" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="800" text-anchor="middle" fill="var(--badge-contrast-text)">B</text>
+    <text x="36" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="750" fill="var(--c-purple-text)">IVF-PQ: INVERTED FILE + PRODUCT QUANTIZATION</text>
+    <rect x="360" y="9" width="102" height="18" rx="3" fill="var(--c-purple-badge-bg)"/>
+    <text x="411" y="21" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--c-purple-badge-text)">Cluster &amp; Compress</text>
+
+    <!-- Inner Architecture -->
+    <g transform="translate(14, 46)">
+      <!-- STEP 1: VORONOI CENTROID PARTITIONING (IVF) -->
+      <g transform="translate(0, 0)">
+        <rect width="447" height="98" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+        <text x="10" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="750" fill="var(--c-purple-text)">1. IVF Inverted File (Voronoi Space Partitioning):</text>
+        <text x="10" y="30" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">Divides vectors into k clusters. Query probes only top nprobe nearest centroids:</text>
+
+        <!-- 3 Voronoi Cells Illustrated -->
+        <g transform="translate(10, 36)">
+          <!-- Cell 1 (Skipped) -->
+          <g transform="translate(0, 0)">
+            <rect width="130" height="48" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+            <circle cx="20" cy="24" r="5" fill="#94A3B8"/>
+            <text x="32" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-title)">Centroid C&#x2081;</text>
+            <text x="32" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" fill="var(--diagram-text-muted)">Skipped (Distant)</text>
+          </g>
+
+          <!-- Cell 2 (Probed - Match!) -->
+          <g transform="translate(145, 0)">
+            <rect width="136" height="48" rx="4" fill="var(--c-orange-soft)" stroke="var(--c-orange)" stroke-width="1.5"/>
+            <circle cx="20" cy="24" r="5" fill="var(--c-orange)"/>
+            <text x="32" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="750" fill="var(--c-orange-text)">Centroid C&#x2082; [PROBED]</text>
+            <text x="32" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" fill="var(--c-orange-text)">List: [V&#x2081;&#x2082;, V&#x2084;&#x2085;, V&#x2088;&#x2089;]</text>
+          </g>
+
+          <!-- Cell 3 (Skipped) -->
+          <g transform="translate(295, 0)">
+            <rect width="130" height="48" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+            <circle cx="20" cy="24" r="5" fill="#94A3B8"/>
+            <text x="32" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-title)">Centroid C&#x2083;</text>
+            <text x="32" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" fill="var(--diagram-text-muted)">Skipped (Distant)</text>
+          </g>
+        </g>
+      </g>
+
+      <!-- STEP 2: PRODUCT QUANTIZATION (PQ) COMPRESSION -->
+      <g transform="translate(0, 108)">
+        <rect width="447" height="100" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+        <text x="10" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="750" fill="var(--c-purple-text)">2. Product Quantization (Vector Codebook Compression):</text>
+        <text x="10" y="30" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">Slices 1024-dim vector into 8 sub-vectors (128 dims each), mapped to 8-bit byte codes:</text>
+
+        <!-- Slicing Bar -->
+        <g transform="translate(10, 36)">
+          <rect width="427" height="24" rx="3" fill="var(--diagram-surface-code)"/>
+          <text x="12" y="16" font-family="ui-monospace, monospace" font-size="8" fill="#38BDF8">Raw FP32: [ 1024 floats &#xd7; 4 bytes = 4,096 bytes per vector ]</text>
+        </g>
+
+        <!-- Compressed PQ Byte Code -->
+        <g transform="translate(10, 66)">
+          <rect width="260" height="24" rx="3" fill="var(--c-purple-badge-bg)" stroke="var(--c-purple-border)" stroke-width="1"/>
+          <text x="10" y="16" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="var(--c-purple-badge-text)">PQ8: [ 12, 189, 44, 9, 211, 73, 5, 160 ]</text>
+          <rect x="280" y="2" width="157" height="22" rx="3" fill="var(--c-emerald-soft)" stroke="var(--c-emerald-border)" stroke-width="1"/>
+          <text x="358" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="750" text-anchor="middle" fill="var(--c-emerald-text)">8 Bytes (99.8% RAM Save!)</text>
+        </g>
+      </g>
+
+      <!-- Characteristics Summary Banner -->
+      <g transform="translate(0, 218)">
+        <rect width="447" height="44" rx="4" fill="var(--c-purple-soft)" stroke="var(--c-purple-border)" stroke-width="1"/>
+        <text x="12" y="17" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c-purple-text)">Key Parameters &amp; Characteristics:</text>
+        <text x="12" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text)">
+          <tspan font-weight="700">nlist = 1024-4096</tspan> &#x2022; <tspan font-weight="700">nprobe = 16-64</tspan> &#x2022; <tspan font-weight="700">Scalable to Billions on Single Server</tspan>
+        </text>
+      </g>
+    </g>
+
+    <rect width="475" height="320" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- ==================== BOTTOM COMPARISON SUMMARY (Multi-line wrapped) ==================== -->
+  <!-- x=30, y=402, w=980, h=62 -->
+  <g id="vih-bottom" transform="translate(30, 402)">
+    <rect width="980" height="62" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" filter="url(#vih-shadow)"/>
+
+    <g transform="translate(20, 14)">
+      <text x="0" y="14" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="800" fill="var(--diagram-title)">Architectural Trade-Off Guide:</text>
+      <text x="0" y="28" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" fill="var(--diagram-text)">
+        <tspan x="0" dy="0">Choose <tspan font-weight="700" fill="var(--c-blue-text)">HNSW</tspan> for strict sub-millisecond latency &amp; 99%+ recall when memory accommodates graph edges (100k to 50M vectors).</tspan>
+        <tspan x="0" dy="13">Choose <tspan font-weight="700" fill="var(--c-purple-text)">IVF-PQ / DiskANN</tspan> to compress memory by up to 98% and scale to billions of vectors within finite hardware budgets.</tspan>
+      </text>
+    </g>
+  </g>
+</svg>

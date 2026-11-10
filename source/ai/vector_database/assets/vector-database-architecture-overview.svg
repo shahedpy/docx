@@ -1,0 +1,578 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 450" width="100%" height="100%" role="img" aria-labelledby="vdao-title vdao-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="vdao-title">How Vector Databases Work: From Raw Data to Intelligent Answers</title>
+  <desc id="vdao-desc">An interactive animated architectural overview showing the 5-stage vector database lifecycle: Raw Data Input (multimodal text, images, audio, video), Embedding Generation (neural encoders projecting into high-dimensional vectors), Vector Storage and Indexing (vector engine with HNSW and IVF-PQ graph indexing), Similarity Search (query vector projection and nearest neighbor search), and AI Applications (RAG, semantic search, AI chatbots, recommendations, anomaly detection, and document intelligence), backed by core capabilities: meaning over keywords, high accuracy, ultra-fast search, billion-scale scalability, and security.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-surface-code: #0F172A;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+
+        /* Orange Brand Tokens */
+        --c-orange: #EA580C;
+        --c-orange-soft: #FFF7ED;
+        --c-orange-border: #FDBA74;
+        --c-orange-text: #9A3412;
+        --c-orange-badge-bg: #FFEDD5;
+        --c-orange-badge-text: #7C2D12;
+
+        /* Purple / AI Tokens */
+        --c-purple: #7C3AED;
+        --c-purple-soft: #F5F3FF;
+        --c-purple-border: #DDD6FE;
+        --c-purple-text: #5B21B6;
+        --c-purple-badge-bg: #EDE9FE;
+        --c-purple-badge-text: #4C1D95;
+
+        /* Blue / DB Tokens */
+        --c-blue: #2563EB;
+        --c-blue-soft: #EFF6FF;
+        --c-blue-border: #93C5FD;
+        --c-blue-text: #1E40AF;
+        --c-blue-badge-bg: #DBEAFE;
+        --c-blue-badge-text: #1E3A8A;
+
+        /* Emerald / Search Tokens */
+        --c-emerald: #059669;
+        --c-emerald-soft: #ECFDF5;
+        --c-emerald-border: #A7F3D0;
+        --c-emerald-text: #065F46;
+        --c-emerald-badge-bg: #D1FAE5;
+        --c-emerald-badge-text: #064E3B;
+
+        /* Contrast Tokens */
+        --badge-contrast-text: #FFFFFF;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-surface-code: #070D18;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: 0.35;
+
+          --c-orange: #FB923C;
+          --c-orange-soft: #431407;
+          --c-orange-border: #EA580C;
+          --c-orange-text: #FED7AA;
+          --c-orange-badge-bg: #291005;
+          --c-orange-badge-text: #FDBA74;
+
+          --c-purple: #A78BFA;
+          --c-purple-soft: #2E1065;
+          --c-purple-border: #7C3AED;
+          --c-purple-text: #DDD6FE;
+          --c-purple-badge-bg: #1F0D42;
+          --c-purple-badge-text: #C4B5FD;
+
+          --c-blue: #60A5FA;
+          --c-blue-soft: #172554;
+          --c-blue-border: #2563EB;
+          --c-blue-text: #BFDBFE;
+          --c-blue-badge-bg: #111D40;
+          --c-blue-badge-text: #93C5FD;
+
+          --c-emerald: #34D399;
+          --c-emerald-soft: #064E3B;
+          --c-emerald-border: #059669;
+          --c-emerald-text: #A7F3D0;
+          --c-emerald-badge-bg: #043628;
+          --c-emerald-badge-text: #6EE7B7;
+
+          --badge-contrast-text: #0F172A;
+        }
+      }
+
+      [data-theme="dark"] {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-surface-code: #070D18;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: 0.35;
+
+        --c-orange: #FB923C;
+        --c-orange-soft: #431407;
+        --c-orange-border: #EA580C;
+        --c-orange-text: #FED7AA;
+        --c-orange-badge-bg: #291005;
+        --c-orange-badge-text: #FDBA74;
+
+        --c-purple: #A78BFA;
+        --c-purple-soft: #2E1065;
+        --c-purple-border: #7C3AED;
+        --c-purple-text: #DDD6FE;
+        --c-purple-badge-bg: #1F0D42;
+        --c-purple-badge-text: #C4B5FD;
+
+        --c-blue: #60A5FA;
+        --c-blue-soft: #172554;
+        --c-blue-border: #2563EB;
+        --c-blue-text: #BFDBFE;
+        --c-blue-badge-bg: #111D40;
+        --c-blue-badge-text: #93C5FD;
+
+        --c-emerald: #34D399;
+        --c-emerald-soft: #064E3B;
+        --c-emerald-border: #059669;
+        --c-emerald-text: #A7F3D0;
+        --c-emerald-badge-bg: #043628;
+        --c-emerald-badge-text: #6EE7B7;
+
+        --badge-contrast-text: #0F172A;
+      }
+
+      [data-theme="light"] {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-surface-code: #0F172A;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+
+        --c-orange: #EA580C;
+        --c-orange-soft: #FFF7ED;
+        --c-orange-border: #FDBA74;
+        --c-orange-text: #9A3412;
+        --c-orange-badge-bg: #FFEDD5;
+        --c-orange-badge-text: #7C2D12;
+
+        --c-purple: #7C3AED;
+        --c-purple-soft: #F5F3FF;
+        --c-purple-border: #DDD6FE;
+        --c-purple-text: #5B21B6;
+        --c-purple-badge-bg: #EDE9FE;
+        --c-purple-badge-text: #4C1D95;
+
+        --c-blue: #2563EB;
+        --c-blue-soft: #EFF6FF;
+        --c-blue-border: #93C5FD;
+        --c-blue-text: #1E40AF;
+        --c-blue-badge-bg: #DBEAFE;
+        --c-blue-badge-text: #1E3A8A;
+
+        --c-emerald: #059669;
+        --c-emerald-soft: #ECFDF5;
+        --c-emerald-border: #A7F3D0;
+        --c-emerald-text: #065F46;
+        --c-emerald-badge-bg: #D1FAE5;
+        --c-emerald-badge-text: #064E3B;
+
+        --badge-contrast-text: #FFFFFF;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet { display: none; }
+      }
+    </style>
+
+    <!-- Drop Shadows -->
+    <filter id="vdao-shadow" x="-5%" y="-5%" width="110%" height="115%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+
+    <!-- Arrow Markers -->
+    <marker id="vdao-arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--c-orange)" />
+    </marker>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="1040" height="450" rx="12" fill="var(--diagram-bg)"/>
+
+  <!-- ==================== HEADER ==================== -->
+  <g id="vdao-header" transform="translate(30, 24)">
+    <text x="490" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="800" text-anchor="middle" fill="var(--diagram-title)" letter-spacing="-0.02em">
+      HOW <tspan fill="var(--c-orange)">VECTOR DATABASES</tspan> WORK
+    </text>
+    <text x="490" y="38" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" text-anchor="middle" fill="var(--diagram-text-muted)">
+      From Raw Data to Intelligent Answers — The End-to-End Multimodal Embedding &amp; Retrieval Pipeline
+    </text>
+    <line x1="320" y1="46" x2="660" y2="46" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+  </g>
+
+  <!-- ==================== FLOW CONNECTOR LINES ==================== -->
+  <g id="vdao-flow-connectors">
+    <!-- Connector 1 -> 2: (198, 212.5) to (233, 212.5) -->
+    <line x1="198" y1="212.5" x2="231" y2="212.5" stroke="var(--c-orange)" stroke-width="2" stroke-linecap="round" marker-end="url(#vdao-arrow-orange)"/>
+    <!-- Connector 2 -> 3: (401, 212.5) to (436, 212.5) -->
+    <line x1="401" y1="212.5" x2="434" y2="212.5" stroke="var(--c-orange)" stroke-width="2" stroke-linecap="round" marker-end="url(#vdao-arrow-orange)"/>
+    <!-- Connector 3 -> 4: (604, 212.5) to (639, 212.5) -->
+    <line x1="604" y1="212.5" x2="637" y2="212.5" stroke="var(--c-orange)" stroke-width="2" stroke-linecap="round" marker-end="url(#vdao-arrow-orange)"/>
+    <!-- Connector 4 -> 5: (807, 212.5) to (842, 212.5) -->
+    <line x1="807" y1="212.5" x2="840" y2="212.5" stroke="var(--c-orange)" stroke-width="2" stroke-linecap="round" marker-end="url(#vdao-arrow-orange)"/>
+
+    <!-- Animated Data Packets -->
+    <circle class="flow-packet" r="3.5" fill="var(--c-orange)" opacity="0">
+      <animateMotion path="M 198 212.5 L 229 212.5" dur="1.4s" begin="0.1s;vdao-pulse.end+0.2s" repeatCount="indefinite"/>
+      <set attributeName="opacity" to="1" begin="0.1s;vdao-pulse.end+0.2s"/>
+    </circle>
+    <circle class="flow-packet" r="3.5" fill="var(--c-orange)" opacity="0">
+      <animateMotion path="M 401 212.5 L 432 212.5" dur="1.4s" begin="0.45s;vdao-pulse.end+0.55s" repeatCount="indefinite"/>
+      <set attributeName="opacity" to="1" begin="0.45s;vdao-pulse.end+0.55s"/>
+    </circle>
+    <circle class="flow-packet" r="3.5" fill="var(--c-orange)" opacity="0">
+      <animateMotion path="M 604 212.5 L 635 212.5" dur="1.4s" begin="0.8s;vdao-pulse.end+0.9s" repeatCount="indefinite"/>
+      <set attributeName="opacity" to="1" begin="0.8s;vdao-pulse.end+0.9s"/>
+    </circle>
+    <circle id="vdao-pulse" class="flow-packet" r="3.5" fill="var(--c-orange)" opacity="0">
+      <animateMotion path="M 807 212.5 L 838 212.5" dur="1.4s" begin="1.15s;vdao-pulse.end+1.25s" repeatCount="indefinite"/>
+      <set attributeName="opacity" to="1" begin="1.15s;vdao-pulse.end+1.25s"/>
+    </circle>
+  </g>
+
+  <!-- ==================== STAGE 01 CARD ==================== -->
+  <!-- x=30, y=80, w=168, h=265 -->
+  <g id="vdao-card-1" transform="translate(30, 80)">
+    <rect width="168" height="265" rx="10" fill="var(--diagram-surface)" filter="url(#vdao-shadow)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 158 0 Q 168 0 168 10 L 168 36 L 0 36 Z" fill="var(--c-orange-soft)"/>
+    <line x1="0" y1="36" x2="168" y2="36" stroke="var(--c-orange-border)" stroke-width="1"/>
+
+    <circle cx="18" cy="18" r="9" fill="var(--c-orange)"/>
+    <text x="18" y="21.5" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="800" text-anchor="middle" fill="var(--badge-contrast-text)">01</text>
+    <text x="33" y="21.5" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--c-orange-text)">RAW DATA INPUT</text>
+
+    <!-- Modality Rows -->
+    <g transform="translate(14, 48)">
+      <!-- Text Item -->
+      <g transform="translate(0, 0)">
+        <rect width="140" height="36" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+        <rect x="10" y="8" width="14" height="20" rx="2" fill="none" stroke="var(--c-orange)" stroke-width="1.6"/>
+        <line x1="13" y1="13" x2="21" y2="13" stroke="var(--c-orange)" stroke-width="1.4"/>
+        <line x1="13" y1="18" x2="21" y2="18" stroke="var(--c-orange)" stroke-width="1.4"/>
+        <line x1="13" y1="23" x2="18" y2="23" stroke="var(--c-orange)" stroke-width="1.4"/>
+        <text x="32" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">Text</text>
+        <text x="32" y="29" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">Docs, Articles, Code</text>
+      </g>
+
+      <!-- Images Item -->
+      <g transform="translate(0, 42)">
+        <rect width="140" height="36" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+        <rect x="10" y="9" width="16" height="18" rx="2" fill="none" stroke="var(--c-orange)" stroke-width="1.6"/>
+        <circle cx="14" cy="14" r="1.5" fill="var(--c-orange)"/>
+        <path d="M 11 23 L 15 18 L 19 22 L 21 20 L 25 24" fill="none" stroke="var(--c-orange)" stroke-width="1.4"/>
+        <text x="32" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">Images</text>
+        <text x="32" y="29" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">Photos, Diagrams</text>
+      </g>
+
+      <!-- Audio Item -->
+      <g transform="translate(0, 84)">
+        <rect width="140" height="36" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+        <line x1="11" y1="18" x2="11" y2="18" stroke="var(--c-orange)" stroke-width="2" stroke-linecap="round"/>
+        <line x1="15" y1="13" x2="15" y2="23" stroke="var(--c-orange)" stroke-width="2" stroke-linecap="round"/>
+        <line x1="19" y1="9" x2="19" y2="27" stroke="var(--c-orange)" stroke-width="2" stroke-linecap="round"/>
+        <line x1="23" y1="14" x2="23" y2="22" stroke="var(--c-orange)" stroke-width="2" stroke-linecap="round"/>
+        <text x="32" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">Audio</text>
+        <text x="32" y="29" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">Speech, Podcasts</text>
+      </g>
+
+      <!-- Video Item -->
+      <g transform="translate(0, 126)">
+        <rect width="140" height="36" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+        <rect x="10" y="10" width="16" height="16" rx="2" fill="none" stroke="var(--c-orange)" stroke-width="1.6"/>
+        <polygon points="16,14 21,18 16,22" fill="var(--c-orange)"/>
+        <text x="32" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">Video</text>
+        <text x="32" y="29" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">Clips, Stream Frames</text>
+      </g>
+    </g>
+
+    <!-- Bottom Pill -->
+    <rect x="14" y="224" width="140" height="24" rx="4" fill="var(--c-orange-badge-bg)" stroke="var(--c-orange-border)" stroke-width="1"/>
+    <text x="84" y="240" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--c-orange-badge-text)">Multimodal Raw Streams</text>
+
+    <!-- Top Border Overlay -->
+    <rect width="168" height="265" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- ==================== STAGE 02 CARD ==================== -->
+  <!-- x=233, y=80, w=168, h=265 -->
+  <g id="vdao-card-2" transform="translate(233, 80)">
+    <rect width="168" height="265" rx="10" fill="var(--diagram-surface)" filter="url(#vdao-shadow)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 158 0 Q 168 0 168 10 L 168 36 L 0 36 Z" fill="var(--c-purple-soft)"/>
+    <line x1="0" y1="36" x2="168" y2="36" stroke="var(--c-purple-border)" stroke-width="1"/>
+
+    <circle cx="18" cy="18" r="9" fill="var(--c-purple)"/>
+    <text x="18" y="21.5" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="800" text-anchor="middle" fill="var(--badge-contrast-text)">02</text>
+    <text x="33" y="21.5" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--c-purple-text)">EMBEDDING GENERATION</text>
+
+    <!-- AI Model Graphic -->
+    <g transform="translate(14, 48)">
+      <rect x="30" y="8" width="80" height="52" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--c-purple-border)" stroke-width="1.5"/>
+      <line x1="18" y1="20" x2="30" y2="20" stroke="var(--c-purple)" stroke-width="2"/>
+      <line x1="18" y1="34" x2="30" y2="34" stroke="var(--c-purple)" stroke-width="2"/>
+      <line x1="18" y1="48" x2="30" y2="48" stroke="var(--c-purple)" stroke-width="2"/>
+      <line x1="110" y1="20" x2="122" y2="20" stroke="var(--c-purple)" stroke-width="2"/>
+      <line x1="110" y1="34" x2="122" y2="34" stroke="var(--c-purple)" stroke-width="2"/>
+      <line x1="110" y1="48" x2="122" y2="48" stroke="var(--c-purple)" stroke-width="2"/>
+      <rect x="44" y="16" width="52" height="36" rx="4" fill="var(--c-purple)" />
+      <text x="70" y="39" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="800" text-anchor="middle" fill="var(--badge-contrast-text)">AI</text>
+
+      <path d="M 70 60 L 70 82" fill="none" stroke="var(--c-purple)" stroke-width="2" stroke-dasharray="3 3"/>
+      <polygon points="70,88 66,80 74,80" fill="var(--c-purple)"/>
+
+      <g transform="translate(0, 92)">
+        <rect width="140" height="68" rx="6" fill="var(--diagram-surface-code)" stroke="var(--c-purple-border)" stroke-width="1"/>
+        <text x="12" y="20" font-family="ui-monospace, Menlo, monospace" font-size="8.5" fill="#93C5FD">vector = np.array([</text>
+        <text x="16" y="36" font-family="ui-monospace, Menlo, monospace" font-size="9" font-weight="700" fill="#38BDF8">0.21, -0.71, 0.42,</text>
+        <text x="16" y="52" font-family="ui-monospace, Menlo, monospace" font-size="9" font-weight="700" fill="#38BDF8">...,  0.93</text>
+        <text x="12" y="62" font-family="ui-monospace, Menlo, monospace" font-size="8.5" fill="#93C5FD">])</text>
+      </g>
+    </g>
+
+    <!-- Bottom Pill -->
+    <rect x="14" y="224" width="140" height="24" rx="4" fill="var(--c-purple-badge-bg)" stroke="var(--c-purple-border)" stroke-width="1"/>
+    <text x="84" y="240" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--c-purple-badge-text)">Dense Vectors (d=768/1536)</text>
+
+    <!-- Top Border Overlay -->
+    <rect width="168" height="265" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- ==================== STAGE 03 CARD ==================== -->
+  <!-- x=436, y=80, w=168, h=265 -->
+  <g id="vdao-card-3" transform="translate(436, 80)">
+    <rect width="168" height="265" rx="10" fill="var(--diagram-surface)" filter="url(#vdao-shadow)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 158 0 Q 168 0 168 10 L 168 36 L 0 36 Z" fill="var(--c-blue-soft)"/>
+    <line x1="0" y1="36" x2="168" y2="36" stroke="var(--c-blue-border)" stroke-width="1"/>
+
+    <circle cx="18" cy="18" r="9" fill="var(--c-blue)"/>
+    <text x="18" y="21.5" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="800" text-anchor="middle" fill="var(--badge-contrast-text)">03</text>
+    <text x="33" y="21.5" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--c-blue-text)">STORAGE &amp; INDEXING</text>
+
+    <!-- Database Cylinder + Index Graph -->
+    <g transform="translate(14, 48)">
+      <g transform="translate(6, 12)">
+        <path d="M 0 12 L 0 84 A 28 9 0 0 0 56 84 L 56 12 Z" fill="var(--diagram-surface-subtle)" stroke="var(--c-blue)" stroke-width="1.5"/>
+        <ellipse cx="28" cy="84" rx="28" ry="9" fill="none" stroke="var(--c-blue)" stroke-width="1.5"/>
+        <path d="M 0 36 A 28 9 0 0 0 56 36" fill="none" stroke="var(--c-orange)" stroke-width="2"/>
+        <path d="M 0 60 A 28 9 0 0 0 56 60" fill="none" stroke="var(--c-orange)" stroke-width="2"/>
+        <ellipse cx="28" cy="12" rx="28" ry="9" fill="var(--diagram-surface)" stroke="var(--c-blue)" stroke-width="1.5"/>
+        <ellipse cx="28" cy="12" rx="16" ry="5" fill="var(--c-blue-soft)"/>
+      </g>
+
+      <g transform="translate(74, 10)">
+        <rect width="60" height="96" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+        <line x1="16" y1="20" x2="44" y2="28" stroke="var(--c-orange)" stroke-width="1.5"/>
+        <line x1="16" y1="20" x2="22" y2="52" stroke="var(--c-orange)" stroke-width="1.5"/>
+        <line x1="44" y1="28" x2="38" y2="76" stroke="var(--c-orange)" stroke-width="1.5"/>
+        <line x1="22" y1="52" x2="44" y2="28" stroke="var(--c-orange)" stroke-width="1.5"/>
+        <line x1="22" y1="52" x2="38" y2="76" stroke="var(--c-orange)" stroke-width="1.5"/>
+        <line x1="22" y1="52" x2="14" y2="80" stroke="var(--c-orange)" stroke-width="1.5"/>
+        <line x1="38" y1="76" x2="14" y2="80" stroke="var(--c-orange)" stroke-width="1.5"/>
+        <circle cx="16" cy="20" r="3.5" fill="var(--c-blue)"/>
+        <circle cx="44" cy="28" r="4.5" fill="var(--c-orange)"/>
+        <circle cx="22" cy="52" r="4" fill="var(--c-blue)"/>
+        <circle cx="38" cy="76" r="4.5" fill="var(--c-orange)"/>
+        <circle cx="14" cy="80" r="3" fill="var(--c-blue)"/>
+        <text x="30" y="90" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" font-weight="700" text-anchor="middle" fill="var(--c-orange-text)">HNSW Graph</text>
+      </g>
+
+      <rect x="0" y="118" width="140" height="42" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="8" y="133" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-title)">Indexing Engines:</text>
+      <text x="8" y="146" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">• HNSW (Multi-layer Graph)</text>
+      <text x="8" y="156" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">• IVF-PQ (Quantized Clusters)</text>
+    </g>
+
+    <!-- Bottom Pill -->
+    <rect x="14" y="224" width="140" height="24" rx="4" fill="var(--c-blue-badge-bg)" stroke="var(--c-blue-border)" stroke-width="1"/>
+    <text x="84" y="240" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--c-blue-badge-text)">Indexed with HNSW / IVF</text>
+
+    <!-- Top Border Overlay -->
+    <rect width="168" height="265" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- ==================== STAGE 04 CARD ==================== -->
+  <!-- x=639, y=80, w=168, h=265 -->
+  <g id="vdao-card-4" transform="translate(639, 80)">
+    <rect width="168" height="265" rx="10" fill="var(--diagram-surface)" filter="url(#vdao-shadow)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 158 0 Q 168 0 168 10 L 168 36 L 0 36 Z" fill="var(--c-emerald-soft)"/>
+    <line x1="0" y1="36" x2="168" y2="36" stroke="var(--c-emerald-border)" stroke-width="1"/>
+
+    <circle cx="18" cy="18" r="9" fill="var(--c-emerald)"/>
+    <text x="18" y="21.5" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="800" text-anchor="middle" fill="var(--badge-contrast-text)">04</text>
+    <text x="33" y="21.5" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--c-emerald-text)">SIMILARITY SEARCH</text>
+
+    <!-- Query Vector & Nearest Neighbors Scatter -->
+    <g transform="translate(14, 48)">
+      <rect x="12" y="6" width="116" height="24" rx="4" fill="var(--c-orange-soft)" stroke="var(--c-orange-border)" stroke-width="1"/>
+      <circle cx="24" cy="18" r="3.5" fill="var(--c-orange)"/>
+      <text x="34" y="21" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="750" fill="var(--c-orange-text)">Query Vector Q</text>
+
+      <line x1="70" y1="30" x2="70" y2="58" stroke="var(--c-orange)" stroke-width="1.5" stroke-dasharray="2 2"/>
+      <polygon points="70,62 67,56 73,56" fill="var(--c-orange)"/>
+
+      <g transform="translate(0, 64)">
+        <rect width="140" height="96" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+
+        <!-- Distant Vectors -->
+        <circle cx="20" cy="24" r="3" fill="#94A3B8" opacity="0.6"/>
+        <circle cx="34" cy="18" r="3" fill="#94A3B8" opacity="0.6"/>
+        <circle cx="16" cy="62" r="3" fill="#94A3B8" opacity="0.6"/>
+        <circle cx="30" cy="80" r="3" fill="#94A3B8" opacity="0.6"/>
+        <circle cx="120" cy="20" r="3" fill="#94A3B8" opacity="0.6"/>
+        <circle cx="126" cy="56" r="3" fill="#94A3B8" opacity="0.6"/>
+        <circle cx="114" cy="82" r="3" fill="#94A3B8" opacity="0.6"/>
+        <circle cx="95" cy="88" r="3" fill="#94A3B8" opacity="0.6"/>
+
+        <!-- k-NN Radius -->
+        <circle cx="70" cy="46" r="26" fill="var(--c-orange-soft)" stroke="var(--c-orange)" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <circle cx="70" cy="46" r="5" fill="none" stroke="var(--c-orange)" stroke-width="1.5"/>
+        <circle cx="70" cy="46" r="2" fill="var(--c-orange)"/>
+
+        <!-- Top-k Vectors -->
+        <circle cx="64" cy="38" r="4" fill="var(--c-orange)"/>
+        <circle cx="78" cy="40" r="4.5" fill="var(--c-orange)"/>
+        <circle cx="72" cy="56" r="4" fill="var(--c-orange)"/>
+        <circle cx="58" cy="50" r="3.5" fill="var(--c-orange)"/>
+
+        <text x="70" y="86" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" text-anchor="middle" fill="var(--c-orange-text)">Semantic Neighborhood</text>
+      </g>
+    </g>
+
+    <!-- Bottom Pill -->
+    <rect x="14" y="224" width="140" height="24" rx="4" fill="var(--c-emerald-badge-bg)" stroke="var(--c-emerald-border)" stroke-width="1"/>
+    <text x="84" y="240" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--c-emerald-badge-text)">Find Nearest Neighbors</text>
+
+    <!-- Top Border Overlay -->
+    <rect width="168" height="265" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- ==================== STAGE 05 CARD ==================== -->
+  <!-- x=842, y=80, w=168, h=265 -->
+  <g id="vdao-card-5" transform="translate(842, 80)">
+    <rect width="168" height="265" rx="10" fill="var(--diagram-surface)" filter="url(#vdao-shadow)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 158 0 Q 168 0 168 10 L 168 36 L 0 36 Z" fill="var(--c-orange-soft)"/>
+    <line x1="0" y1="36" x2="168" y2="36" stroke="var(--c-orange-border)" stroke-width="1"/>
+
+    <circle cx="18" cy="18" r="9" fill="var(--c-orange)"/>
+    <text x="18" y="21.5" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="800" text-anchor="middle" fill="var(--badge-contrast-text)">05</text>
+    <text x="33" y="21.5" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--c-orange-text)">AI APPLICATIONS</text>
+
+    <!-- 6 Downstream Workloads -->
+    <g transform="translate(14, 46)">
+      <g transform="translate(0, 0)">
+        <rect width="140" height="25" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+        <circle cx="12" cy="12.5" r="3.5" fill="var(--c-orange)"/>
+        <text x="22" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-title)">RAG Pipelines</text>
+      </g>
+
+      <g transform="translate(0, 28)">
+        <rect width="140" height="25" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+        <circle cx="12" cy="12.5" r="3.5" fill="var(--c-orange)"/>
+        <text x="22" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-title)">Semantic Search</text>
+      </g>
+
+      <g transform="translate(0, 56)">
+        <rect width="140" height="25" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+        <circle cx="12" cy="12.5" r="3.5" fill="var(--c-orange)"/>
+        <text x="22" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-title)">AI Chatbots &amp; Memory</text>
+      </g>
+
+      <g transform="translate(0, 84)">
+        <rect width="140" height="25" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+        <circle cx="12" cy="12.5" r="3.5" fill="var(--c-orange)"/>
+        <text x="22" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-title)">Recommender Engines</text>
+      </g>
+
+      <g transform="translate(0, 112)">
+        <rect width="140" height="25" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+        <circle cx="12" cy="12.5" r="3.5" fill="var(--c-orange)"/>
+        <text x="22" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-title)">Anomaly &amp; Fraud</text>
+      </g>
+
+      <g transform="translate(0, 140)">
+        <rect width="140" height="25" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+        <circle cx="12" cy="12.5" r="3.5" fill="var(--c-orange)"/>
+        <text x="22" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-title)">Document Intelligence</text>
+      </g>
+    </g>
+
+    <!-- Bottom Pill -->
+    <rect x="14" y="224" width="140" height="24" rx="4" fill="var(--c-orange-badge-bg)" stroke="var(--c-orange-border)" stroke-width="1"/>
+    <text x="84" y="240" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--c-orange-badge-text)">Intelligent Answers</text>
+
+    <!-- Top Border Overlay -->
+    <rect width="168" height="265" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- ==================== BOTTOM CAPABILITIES RAIL ==================== -->
+  <!-- x=30, y=362, w=980, h=66 -->
+  <g id="vdao-bottom-rail" transform="translate(30, 362)">
+    <rect width="980" height="66" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" filter="url(#vdao-shadow)"/>
+
+    <!-- Pillar 1: Meaning Over Keywords -->
+    <g transform="translate(16, 14)">
+      <path d="M 6 26 A 14 14 0 1 1 24 26" fill="none" stroke="var(--c-orange)" stroke-width="2"/>
+      <line x1="15" y1="20" x2="22" y2="13" stroke="var(--c-orange)" stroke-width="2" stroke-linecap="round"/>
+      <text x="32" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="750" fill="var(--diagram-title)">Meaning Over Keywords</text>
+      <text x="32" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">Semantic intent &amp; concepts</text>
+    </g>
+
+    <line x1="198" y1="12" x2="198" y2="54" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+
+    <!-- Pillar 2: High-Accuracy -->
+    <g transform="translate(210, 14)">
+      <circle cx="15" cy="19" r="11" fill="none" stroke="var(--c-orange)" stroke-width="2"/>
+      <circle cx="15" cy="19" r="6" fill="none" stroke="var(--c-orange)" stroke-width="1.5"/>
+      <circle cx="15" cy="19" r="2" fill="var(--c-orange)"/>
+      <text x="32" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="750" fill="var(--diagram-title)">High-Accuracy</text>
+      <text x="32" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">Calibrated dense rerank</text>
+    </g>
+
+    <line x1="392" y1="12" x2="392" y2="54" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+
+    <!-- Pillar 3: Ultra-Fast Search -->
+    <g transform="translate(404, 14)">
+      <polygon points="16,6 8,20 15,20 12,32 22,17 16,17" fill="var(--c-orange)"/>
+      <text x="30" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="750" fill="var(--diagram-title)">Ultra-Fast Search</text>
+      <text x="30" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">Sub-millisecond graph ANN</text>
+    </g>
+
+    <line x1="586" y1="12" x2="586" y2="54" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+
+    <!-- Pillar 4: Scalable to Billions -->
+    <g transform="translate(598, 14)">
+      <rect x="5" y="24" width="4" height="8" rx="1" fill="var(--c-orange)"/>
+      <rect x="12" y="18" width="4" height="14" rx="1" fill="var(--c-orange)"/>
+      <rect x="19" y="12" width="4" height="20" rx="1" fill="var(--c-orange)"/>
+      <path d="M 5 18 L 12 12 L 23 8" fill="none" stroke="var(--c-orange)" stroke-width="1.5"/>
+      <polygon points="25,8 20,6 22,11" fill="var(--c-orange)"/>
+      <text x="32" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="750" fill="var(--diagram-title)">Scalable to Billions</text>
+      <text x="32" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">Distributed sharding &amp; PQ</text>
+    </g>
+
+    <line x1="780" y1="12" x2="780" y2="54" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+
+    <!-- Pillar 5: Secure & Reliable -->
+    <g transform="translate(792, 14)">
+      <path d="M 15 8 L 24 12 L 24 20 C 24 26 15 31 15 31 C 15 31 6 26 6 20 L 6 12 Z" fill="none" stroke="var(--c-orange)" stroke-width="2"/>
+      <polyline points="10,19 14,23 20,16" fill="none" stroke="var(--c-orange)" stroke-width="1.8" stroke-linecap="round"/>
+      <text x="32" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="750" fill="var(--diagram-title)">Secure &amp; Reliable</text>
+      <text x="32" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">ACID WAL &amp; Multi-Tenant</text>
+    </g>
+  </g>
+</svg>

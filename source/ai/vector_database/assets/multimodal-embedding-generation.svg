@@ -1,0 +1,425 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 440" width="100%" height="100%" role="img" aria-labelledby="meg-title meg-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="meg-title">Multimodal Raw Data to High-Dimensional Embedding Generation</title>
+  <desc id="meg-desc">An interactive technical infographic detailing how multimodal raw data (text, images, audio, video) is preprocessed, tokenized, and encoded through deep neural networks (Transformer, ViT, Audio encoders) into a unified high-dimensional dense vector space where semantic proximity represents conceptual similarity.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-surface-code: #0F172A;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+
+        --c-orange: #EA580C;
+        --c-orange-soft: #FFF7ED;
+        --c-orange-border: #FDBA74;
+        --c-orange-text: #9A3412;
+        --c-orange-badge-bg: #FFEDD5;
+        --c-orange-badge-text: #7C2D12;
+
+        --c-purple: #7C3AED;
+        --c-purple-soft: #F5F3FF;
+        --c-purple-border: #DDD6FE;
+        --c-purple-text: #5B21B6;
+        --c-purple-badge-bg: #EDE9FE;
+        --c-purple-badge-text: #4C1D95;
+
+        --c-blue: #2563EB;
+        --c-blue-soft: #EFF6FF;
+        --c-blue-border: #93C5FD;
+        --c-blue-text: #1E40AF;
+
+        --c-emerald: #059669;
+        --c-emerald-soft: #ECFDF5;
+        --c-emerald-border: #A7F3D0;
+        --c-emerald-text: #065F46;
+
+        --badge-contrast-text: #FFFFFF;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-surface-code: #070D18;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: 0.35;
+
+          --c-orange: #FB923C;
+          --c-orange-soft: #431407;
+          --c-orange-border: #EA580C;
+          --c-orange-text: #FED7AA;
+          --c-orange-badge-bg: #291005;
+          --c-orange-badge-text: #FDBA74;
+
+          --c-purple: #A78BFA;
+          --c-purple-soft: #2E1065;
+          --c-purple-border: #7C3AED;
+          --c-purple-text: #DDD6FE;
+          --c-purple-badge-bg: #1F0D42;
+          --c-purple-badge-text: #C4B5FD;
+
+          --c-blue: #60A5FA;
+          --c-blue-soft: #172554;
+          --c-blue-border: #2563EB;
+          --c-blue-text: #BFDBFE;
+
+          --c-emerald: #34D399;
+          --c-emerald-soft: #064E3B;
+          --c-emerald-border: #059669;
+          --c-emerald-text: #A7F3D0;
+
+          --badge-contrast-text: #0F172A;
+        }
+      }
+
+      [data-theme="dark"] {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-surface-code: #070D18;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: 0.35;
+
+        --c-orange: #FB923C;
+        --c-orange-soft: #431407;
+        --c-orange-border: #EA580C;
+        --c-orange-text: #FED7AA;
+        --c-orange-badge-bg: #291005;
+        --c-orange-badge-text: #FDBA74;
+
+        --c-purple: #A78BFA;
+        --c-purple-soft: #2E1065;
+        --c-purple-border: #7C3AED;
+        --c-purple-text: #DDD6FE;
+        --c-purple-badge-bg: #1F0D42;
+        --c-purple-badge-text: #C4B5FD;
+
+        --c-blue: #60A5FA;
+        --c-blue-soft: #172554;
+        --c-blue-border: #2563EB;
+        --c-blue-text: #BFDBFE;
+
+        --c-emerald: #34D399;
+        --c-emerald-soft: #064E3B;
+        --c-emerald-border: #059669;
+        --c-emerald-text: #A7F3D0;
+
+        --badge-contrast-text: #0F172A;
+      }
+
+      [data-theme="light"] {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-surface-code: #0F172A;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+
+        --c-orange: #EA580C;
+        --c-orange-soft: #FFF7ED;
+        --c-orange-border: #FDBA74;
+        --c-orange-text: #9A3412;
+        --c-orange-badge-bg: #FFEDD5;
+        --c-orange-badge-text: #7C2D12;
+
+        --c-purple: #7C3AED;
+        --c-purple-soft: #F5F3FF;
+        --c-purple-border: #DDD6FE;
+        --c-purple-text: #5B21B6;
+        --c-purple-badge-bg: #EDE9FE;
+        --c-purple-badge-text: #4C1D95;
+
+        --c-blue: #2563EB;
+        --c-blue-soft: #EFF6FF;
+        --c-blue-border: #93C5FD;
+        --c-blue-text: #1E40AF;
+
+        --c-emerald: #059669;
+        --c-emerald-soft: #ECFDF5;
+        --c-emerald-border: #A7F3D0;
+        --c-emerald-text: #065F46;
+
+        --badge-contrast-text: #FFFFFF;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet { display: none; }
+      }
+    </style>
+
+    <filter id="meg-shadow" x="-5%" y="-5%" width="110%" height="115%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+
+    <marker id="meg-arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--c-purple)" />
+    </marker>
+    <marker id="meg-arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--c-orange)" />
+    </marker>
+  </defs>
+
+  <rect width="1040" height="440" rx="12" fill="var(--diagram-bg)"/>
+
+  <!-- ==================== HEADER ==================== -->
+  <g id="meg-header" transform="translate(30, 22)">
+    <text x="490" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="19" font-weight="800" text-anchor="middle" fill="var(--diagram-title)" letter-spacing="-0.02em">
+      MULTIMODAL EMBEDDING GENERATION PIPELINE
+    </text>
+    <text x="490" y="38" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" text-anchor="middle" fill="var(--diagram-text-muted)">
+      Unstructured Multimodal Input &#x2192; Deep Neural Encoders &#x2192; Unified High-Dimensional Coordinate Space
+    </text>
+  </g>
+
+
+  <!-- ==================== COLUMN 1: RAW DATA INGESTION ==================== -->
+  <!-- x=30, y=70, w=280, h=345 -->
+  <g id="meg-col-1" transform="translate(30, 70)">
+    <rect width="280" height="345" rx="10" fill="var(--diagram-surface)" filter="url(#meg-shadow)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 270 0 Q 280 0 280 10 L 280 36 L 0 36 Z" fill="var(--c-orange-soft)"/>
+    <line x1="0" y1="36" x2="280" y2="36" stroke="var(--c-orange-border)" stroke-width="1"/>
+
+    <circle cx="18" cy="18" r="9" fill="var(--c-orange)"/>
+    <text x="18" y="21.5" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="800" text-anchor="middle" fill="var(--badge-contrast-text)">1</text>
+    <text x="33" y="21.5" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--c-orange-text)">RAW MULTIMODAL INGESTION</text>
+
+    <!-- 4 Sub-blocks -->
+    <g transform="translate(14, 46)">
+      <!-- 1. Text Ingestion -->
+      <g transform="translate(0, 0)">
+        <rect width="252" height="52" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+        <rect x="8" y="10" width="16" height="22" rx="2" fill="none" stroke="var(--c-orange)" stroke-width="1.6"/>
+        <line x1="12" y1="15" x2="20" y2="15" stroke="var(--c-orange)" stroke-width="1.3"/>
+        <line x1="12" y1="20" x2="20" y2="20" stroke="var(--c-orange)" stroke-width="1.3"/>
+        <line x1="12" y1="25" x2="17" y2="25" stroke="var(--c-orange)" stroke-width="1.3"/>
+        <text x="30" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)">Text Documents &amp; Articles</text>
+        <text x="30" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">Recursive character / semantic chunking</text>
+        <rect x="182" y="10" width="62" height="18" rx="3" fill="var(--c-orange-badge-bg)"/>
+        <text x="213" y="22" font-family="ui-monospace, monospace" font-size="8" font-weight="700" text-anchor="middle" fill="var(--c-orange-badge-text)">512 tokens</text>
+      </g>
+
+      <!-- 2. Image Ingestion -->
+      <g transform="translate(0, 60)">
+        <rect width="252" height="52" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+        <rect x="8" y="10" width="18" height="20" rx="2" fill="none" stroke="var(--c-orange)" stroke-width="1.6"/>
+        <circle cx="13" cy="16" r="1.5" fill="var(--c-orange)"/>
+        <path d="M 9 26 L 14 20 L 18 25 L 21 22 L 25 27" fill="none" stroke="var(--c-orange)" stroke-width="1.3"/>
+        <text x="30" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)">Images &amp; Visual Media</text>
+        <text x="30" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">Patch division (16&#xd7;16 pixel grids), resize</text>
+        <rect x="182" y="10" width="62" height="18" rx="3" fill="var(--c-orange-badge-bg)"/>
+        <text x="213" y="22" font-family="ui-monospace, monospace" font-size="8" font-weight="700" text-anchor="middle" fill="var(--c-orange-badge-text)">224&#xd7;224 px</text>
+      </g>
+
+      <!-- 3. Audio Ingestion -->
+      <g transform="translate(0, 120)">
+        <rect width="252" height="52" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+        <line x1="10" y1="21" x2="10" y2="21" stroke="var(--c-orange)" stroke-width="2" stroke-linecap="round"/>
+        <line x1="14" y1="15" x2="14" y2="27" stroke="var(--c-orange)" stroke-width="2" stroke-linecap="round"/>
+        <line x1="18" y1="11" x2="18" y2="31" stroke="var(--c-orange)" stroke-width="2" stroke-linecap="round"/>
+        <line x1="22" y1="16" x2="22" y2="26" stroke="var(--c-orange)" stroke-width="2" stroke-linecap="round"/>
+        <text x="30" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)">Audio Streams &amp; Speech</text>
+        <text x="30" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">Log-Mel spectrogram STFT windowing</text>
+        <rect x="182" y="10" width="62" height="18" rx="3" fill="var(--c-orange-badge-bg)"/>
+        <text x="213" y="22" font-family="ui-monospace, monospace" font-size="8" font-weight="700" text-anchor="middle" fill="var(--c-orange-badge-text)">80 channels</text>
+      </g>
+
+      <!-- 4. Video Ingestion -->
+      <g transform="translate(0, 180)">
+        <rect width="252" height="52" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+        <rect x="8" y="12" width="18" height="18" rx="2" fill="none" stroke="var(--c-orange)" stroke-width="1.6"/>
+        <polygon points="14,17 20,21 14,25" fill="var(--c-orange)"/>
+        <text x="30" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)">Video Streams &amp; Clips</text>
+        <text x="30" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">Scene change detection, temporal keyframes</text>
+        <rect x="182" y="10" width="62" height="18" rx="3" fill="var(--c-orange-badge-bg)"/>
+        <text x="213" y="22" font-family="ui-monospace, monospace" font-size="8" font-weight="700" text-anchor="middle" fill="var(--c-orange-badge-text)">1 fps key</text>
+      </g>
+
+      <!-- Processing Note -->
+      <rect x="0" y="242" width="252" height="28" rx="4" fill="var(--c-orange-soft)" stroke="var(--c-orange-border)" stroke-width="1"/>
+      <text x="126" y="260" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" text-anchor="middle" fill="var(--c-orange-text)">Extract &#x2022; Chunk &#x2022; Clean &#x2022; Normalize Formats</text>
+    </g>
+
+    <rect width="280" height="345" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- ==================== COLUMN 2: NEURAL ENCODERS ==================== -->
+  <!-- x=360, y=70, w=325, h=345 -->
+  <g id="meg-col-2" transform="translate(360, 70)">
+    <rect width="325" height="345" rx="10" fill="var(--diagram-surface)" filter="url(#meg-shadow)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 315 0 Q 325 0 325 10 L 325 36 L 0 36 Z" fill="var(--c-purple-soft)"/>
+    <line x1="0" y1="36" x2="325" y2="36" stroke="var(--c-purple-border)" stroke-width="1"/>
+
+    <circle cx="18" cy="18" r="9" fill="var(--c-purple)"/>
+    <text x="18" y="21.5" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="800" text-anchor="middle" fill="var(--badge-contrast-text)">2</text>
+    <text x="33" y="21.5" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--c-purple-text)">DEEP NEURAL ENCODER MODELS</text>
+
+    <!-- Inner Architecture -->
+    <g transform="translate(14, 46)">
+      <!-- Encoder 1: Text Transformer -->
+      <g transform="translate(0, 0)">
+        <rect width="297" height="48" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--c-purple-border)" stroke-width="1"/>
+        <text x="12" y="19" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">Text Encoder (BERT / text-embedding-3)</text>
+        <text x="12" y="33" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">Self-Attention layers &#x2192; [CLS] / Mean Pooling</text>
+        <rect x="220" y="12" width="68" height="18" rx="3" fill="var(--c-purple-badge-bg)"/>
+        <text x="254" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" font-weight="700" text-anchor="middle" fill="var(--c-purple-badge-text)">Attention Pool</text>
+      </g>
+
+      <!-- Encoder 2: Vision Transformer -->
+      <g transform="translate(0, 56)">
+        <rect width="297" height="48" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--c-purple-border)" stroke-width="1"/>
+        <text x="12" y="19" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">Vision Transformer (ViT / CLIP Vision)</text>
+        <text x="12" y="33" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">Linear patch projections &#x2192; Transformer blocks</text>
+        <rect x="220" y="12" width="68" height="18" rx="3" fill="var(--c-purple-badge-bg)"/>
+        <text x="254" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" font-weight="700" text-anchor="middle" fill="var(--c-purple-badge-text)">Spatial Embed</text>
+      </g>
+
+      <!-- Encoder 3: Audio Spectrogram Transformer -->
+      <g transform="translate(0, 112)">
+        <rect width="297" height="48" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--c-purple-border)" stroke-width="1"/>
+        <text x="12" y="19" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">Audio Encoder (Whisper / AudioCLIP)</text>
+        <text x="12" y="33" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">1D Convolutions &#x2192; Transformer audio features</text>
+        <rect x="220" y="12" width="68" height="18" rx="3" fill="var(--c-purple-badge-bg)"/>
+        <text x="254" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" font-weight="700" text-anchor="middle" fill="var(--c-purple-badge-text)">Audio Convs</text>
+      </g>
+
+      <!-- Contrastive Multimodal Alignment Layer -->
+      <g transform="translate(0, 168)">
+        <rect width="297" height="66" rx="6" fill="var(--c-purple-soft)" stroke="var(--c-purple)" stroke-width="1.5"/>
+        <text x="12" y="19" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="800" fill="var(--c-purple-text)">Shared Semantic Projection Layer</text>
+        <text x="12" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text)">Projects disparate modalities to identical vector space:</text>
+        <text x="12" y="50" font-family="ui-monospace, monospace" font-size="8" font-weight="700" fill="var(--c-purple)">W_text &#x22c5; h_text &#x2248; W_image &#x22c5; h_image (CLIP)</text>
+      </g>
+
+      <!-- Normalization Box -->
+      <rect x="0" y="242" width="297" height="28" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="148" y="260" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" text-anchor="middle" fill="var(--diagram-text)">Unit L2 Normalization: &#x2016;v&#x2016;&#x2082; = 1.0 (Unit Hypersphere)</text>
+    </g>
+
+    <rect width="325" height="345" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- ==================== COLUMN 3: HIGH-DIMENSIONAL VECTOR ==================== -->
+  <!-- x=720, y=70, w=290, h=345 -->
+  <g id="meg-col-3" transform="translate(720, 70)">
+    <rect width="290" height="345" rx="10" fill="var(--diagram-surface)" filter="url(#meg-shadow)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 280 0 Q 290 0 290 10 L 290 36 L 0 36 Z" fill="var(--c-blue-soft)"/>
+    <line x1="0" y1="36" x2="290" y2="36" stroke="var(--c-blue-border)" stroke-width="1"/>
+
+    <circle cx="18" cy="18" r="9" fill="var(--c-blue)"/>
+    <text x="18" y="21.5" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="800" text-anchor="middle" fill="var(--badge-contrast-text)">3</text>
+    <text x="33" y="21.5" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--c-blue-text)">DENSE VECTOR COORDINATE SPACE</text>
+
+    <!-- Code Block with Raw Vector Array -->
+    <g transform="translate(14, 46)">
+      <rect width="262" height="92" rx="6" fill="var(--diagram-surface-code)" stroke="var(--c-blue-border)" stroke-width="1"/>
+      <text x="12" y="20" font-family="ui-monospace, Menlo, monospace" font-size="8.5" fill="#93C5FD"># Dense Feature Vector (d=768)</text>
+      <text x="12" y="38" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="700" fill="#38BDF8">v = [</text>
+      <text x="24" y="54" font-family="ui-monospace, Menlo, monospace" font-size="9" fill="#F1F5F9">+0.214, -0.708, +0.419,</text>
+      <text x="24" y="70" font-family="ui-monospace, Menlo, monospace" font-size="9" fill="#F1F5F9">-0.112, +0.084, ..., +0.932</text>
+      <text x="12" y="84" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="700" fill="#38BDF8">]</text>
+    </g>
+
+    <!-- Semantic Neighborhood Geometric Insight -->
+    <g transform="translate(14, 148)">
+      <rect width="262" height="120" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="12" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-title)">Semantic Proximity Property:</text>
+
+      <!-- Row 1: High Proximity (Cross-modal dog) -->
+      <g transform="translate(10, 26)">
+        <rect width="242" height="26" rx="4" fill="var(--c-emerald-soft)" stroke="var(--c-emerald-border)" stroke-width="1"/>
+        <circle cx="10" cy="13" r="3.5" fill="var(--c-emerald)"/>
+        <text x="20" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--c-emerald-text)">"Golden Retriever" &#x2194; Puppy Photo</text>
+        <text x="232" y="16" font-family="ui-monospace, monospace" font-size="8" font-weight="800" text-anchor="end" fill="var(--c-emerald-text)">cos &#x3b8; = 0.94</text>
+      </g>
+
+      <!-- Row 2: Medium Proximity (Domestic cat) -->
+      <g transform="translate(10, 56)">
+        <rect width="242" height="26" rx="4" fill="var(--c-orange-soft)" stroke="var(--c-orange-border)" stroke-width="1"/>
+        <circle cx="10" cy="13" r="3.5" fill="var(--c-orange)"/>
+        <text x="20" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--c-orange-text)">"Golden Retriever" &#x2194; "Tabby Cat"</text>
+        <text x="232" y="16" font-family="ui-monospace, monospace" font-size="8" font-weight="800" text-anchor="end" fill="var(--c-orange-text)">cos &#x3b8; = 0.62</text>
+      </g>
+
+      <!-- Row 3: Distant Concept (Jet engine) -->
+      <g transform="translate(10, 86)">
+        <rect width="242" height="26" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+        <circle cx="10" cy="13" r="3.5" fill="#94A3B8"/>
+        <text x="20" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--diagram-text-muted)">"Golden Retriever" &#x2194; "Jet Engine"</text>
+        <text x="232" y="16" font-family="ui-monospace, monospace" font-size="8" font-weight="800" text-anchor="end" fill="var(--diagram-text-muted)">cos &#x3b8; = 0.05</text>
+      </g>
+    </g>
+
+    <!-- Bottom Status Pill -->
+    <rect x="14" y="288" width="262" height="28" rx="4" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1"/>
+    <text x="145" y="306" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--c-blue-text)">Ready for HNSW / IVF Indexing &amp; Storage</text>
+
+    <rect width="290" height="345" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- ==================== FLOW CONNECTORS DIRECTLY LINKING INNER CARDS ==================== -->
+  <!-- Col 1 inner cards right edge = 296, Col 2 inner cards left edge = 374.
+       Connectors originate directly from inner cards, cross container boundaries,
+       execute 90°/180° orthogonal routing with smooth rounded fillets,
+       and terminate directly at target inner cards with 0° horizontal arrowheads. -->
+  <g id="meg-connectors">
+    <!-- Connector 1: Text Ingestion (296, 142) -> Text Encoder (374, 142) [180° pure horizontal] -->
+    <path d="M 296 142 L 372 142" fill="none" stroke="var(--c-orange)" stroke-width="1.8" marker-end="url(#meg-arrow-orange)"/>
+
+    <!-- Connector 2: Image Ingestion (296, 202) -> Vision Transformer (374, 196) [180°/90° rounded orthogonal] -->
+    <path d="M 296 202 L 331 202 Q 334 202 334 199 Q 334 196 337 196 L 372 196" fill="none" stroke="var(--c-orange)" stroke-width="1.8" marker-end="url(#meg-arrow-orange)"/>
+
+    <!-- Connector 3: Audio Ingestion (296, 262) -> Audio Encoder (374, 252) [180°/90° rounded orthogonal] -->
+    <path d="M 296 262 L 330 262 Q 334 262 334 258 L 334 256 Q 334 252 338 252 L 372 252" fill="none" stroke="var(--c-orange)" stroke-width="1.8" marker-end="url(#meg-arrow-orange)"/>
+
+    <!-- Connector 4: Video Ingestion (296, 322) -> Semantic Projection (374, 308) [180°/90° rounded orthogonal] -->
+    <path d="M 296 322 L 329 322 Q 334 322 334 317 L 334 313 Q 334 308 339 308 L 372 308" fill="none" stroke="var(--c-orange)" stroke-width="1.8" marker-end="url(#meg-arrow-orange)"/>
+
+    <!-- Connector Col 2 -> Col 3: Encoders Stage 2 (685, 235) -> Dense Vector Space Stage 3 (720, 235) -->
+    <line x1="685" y1="235" x2="718" y2="235" stroke="var(--c-purple)" stroke-width="2" marker-end="url(#meg-arrow-purple)"/>
+
+    <!-- Animated Data Packets (Smooth direct streaming between inner cards) -->
+    <circle class="flow-packet" r="3.5" fill="var(--c-orange)" opacity="0">
+      <animateMotion path="M 296 142 L 370 142" dur="1.3s" begin="0.1s;meg-loop.end+0.2s" repeatCount="indefinite"/>
+      <set attributeName="opacity" to="1" begin="0.1s;meg-loop.end+0.2s"/>
+    </circle>
+    <circle class="flow-packet" r="3.5" fill="var(--c-orange)" opacity="0">
+      <animateMotion path="M 296 202 L 331 202 Q 334 202 334 199 Q 334 196 337 196 L 370 196" dur="1.3s" begin="0.3s;meg-loop.end+0.4s" repeatCount="indefinite"/>
+      <set attributeName="opacity" to="1" begin="0.3s;meg-loop.end+0.4s"/>
+    </circle>
+    <circle class="flow-packet" r="3.5" fill="var(--c-orange)" opacity="0">
+      <animateMotion path="M 296 262 L 330 262 Q 334 262 334 258 L 334 256 Q 334 252 338 252 L 370 252" dur="1.3s" begin="0.5s;meg-loop.end+0.6s" repeatCount="indefinite"/>
+      <set attributeName="opacity" to="1" begin="0.5s;meg-loop.end+0.6s"/>
+    </circle>
+    <circle class="flow-packet" r="3.5" fill="var(--c-orange)" opacity="0">
+      <animateMotion path="M 296 322 L 329 322 Q 334 322 334 317 L 334 313 Q 334 308 339 308 L 370 308" dur="1.3s" begin="0.7s;meg-loop.end+0.8s" repeatCount="indefinite"/>
+      <set attributeName="opacity" to="1" begin="0.7s;meg-loop.end+0.8s"/>
+    </circle>
+    <circle id="meg-loop" class="flow-packet" r="3.5" fill="var(--c-purple)" opacity="0">
+      <animateMotion path="M 685 235 L 716 235" dur="1.3s" begin="0.9s;meg-loop.end+1.0s" repeatCount="indefinite"/>
+      <set attributeName="opacity" to="1" begin="0.9s;meg-loop.end+1.0s"/>
+    </circle>
+  </g>
+</svg>
