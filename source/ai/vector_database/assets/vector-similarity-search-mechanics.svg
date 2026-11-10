@@ -1,0 +1,397 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 470" width="100%" height="100%" role="img" aria-labelledby="vsm-title vsm-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="vsm-title">Vector Similarity Search: Geometric Nearest Neighbors and Distance Metrics</title>
+  <desc id="vsm-desc">An interactive technical visualization showing high-dimensional semantic search: query vector projection, k-nearest neighbor candidate identification with iterative metadata filtering, and the mathematical formulations of Cosine Similarity, Dot Product, and Euclidean L2 distance.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-surface-code: #0F172A;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+
+        --c-orange: #EA580C;
+        --c-orange-soft: #FFF7ED;
+        --c-orange-border: #FDBA74;
+        --c-orange-text: #9A3412;
+        --c-orange-badge-bg: #FFEDD5;
+        --c-orange-badge-text: #7C2D12;
+
+        --c-emerald: #059669;
+        --c-emerald-soft: #ECFDF5;
+        --c-emerald-border: #A7F3D0;
+        --c-emerald-text: #065F46;
+        --c-emerald-badge-bg: #D1FAE5;
+        --c-emerald-badge-text: #064E3B;
+
+        --c-blue: #2563EB;
+        --c-blue-soft: #EFF6FF;
+        --c-blue-border: #93C5FD;
+        --c-blue-text: #1E40AF;
+        --c-blue-badge-bg: #DBEAFE;
+        --c-blue-badge-text: #1E3A8A;
+
+        --c-purple: #7C3AED;
+        --c-purple-soft: #F5F3FF;
+        --c-purple-border: #DDD6FE;
+        --c-purple-text: #5B21B6;
+        --c-purple-badge-bg: #EDE9FE;
+        --c-purple-badge-text: #4C1D95;
+
+        --c-red: #DC2626;
+        --c-red-soft: #FEF2F2;
+        --c-red-border: #FCA5A5;
+        --c-red-text: #991B1B;
+
+        --badge-contrast-text: #FFFFFF;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-surface-code: #070D18;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: 0.35;
+
+          --c-orange: #FB923C;
+          --c-orange-soft: #431407;
+          --c-orange-border: #EA580C;
+          --c-orange-text: #FED7AA;
+          --c-orange-badge-bg: #291005;
+          --c-orange-badge-text: #FDBA74;
+
+          --c-emerald: #34D399;
+          --c-emerald-soft: #064E3B;
+          --c-emerald-border: #059669;
+          --c-emerald-text: #A7F3D0;
+          --c-emerald-badge-bg: #043628;
+          --c-emerald-badge-text: #6EE7B7;
+
+          --c-blue: #60A5FA;
+          --c-blue-soft: #172554;
+          --c-blue-border: #2563EB;
+          --c-blue-text: #BFDBFE;
+          --c-blue-badge-bg: #111D40;
+          --c-blue-badge-text: #93C5FD;
+
+          --c-purple: #A78BFA;
+          --c-purple-soft: #2E1065;
+          --c-purple-border: #7C3AED;
+          --c-purple-text: #DDD6FE;
+          --c-purple-badge-bg: #1F0D42;
+          --c-purple-badge-text: #C4B5FD;
+
+          --c-red: #F87171;
+          --c-red-soft: #450A0A;
+          --c-red-border: #DC2626;
+          --c-red-text: #FECACA;
+
+          --badge-contrast-text: #0F172A;
+        }
+      }
+
+      [data-theme="dark"] {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-surface-code: #070D18;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: 0.35;
+
+        --c-orange: #FB923C;
+        --c-orange-soft: #431407;
+        --c-orange-border: #EA580C;
+        --c-orange-text: #FED7AA;
+        --c-orange-badge-bg: #291005;
+        --c-orange-badge-text: #FDBA74;
+
+        --c-emerald: #34D399;
+        --c-emerald-soft: #064E3B;
+        --c-emerald-border: #059669;
+        --c-emerald-text: #A7F3D0;
+        --c-emerald-badge-bg: #043628;
+        --c-emerald-badge-text: #6EE7B7;
+
+        --c-blue: #60A5FA;
+        --c-blue-soft: #172554;
+        --c-blue-border: #2563EB;
+        --c-blue-text: #BFDBFE;
+        --c-blue-badge-bg: #111D40;
+        --c-blue-badge-text: #93C5FD;
+
+        --c-purple: #A78BFA;
+        --c-purple-soft: #2E1065;
+        --c-purple-border: #7C3AED;
+        --c-purple-text: #DDD6FE;
+        --c-purple-badge-bg: #1F0D42;
+        --c-purple-badge-text: #C4B5FD;
+
+        --c-red: #F87171;
+        --c-red-soft: #450A0A;
+        --c-red-border: #DC2626;
+        --c-red-text: #FECACA;
+
+        --badge-contrast-text: #0F172A;
+      }
+
+      [data-theme="light"] {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-surface-code: #0F172A;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+
+        --c-orange: #EA580C;
+        --c-orange-soft: #FFF7ED;
+        --c-orange-border: #FDBA74;
+        --c-orange-text: #9A3412;
+        --c-orange-badge-bg: #FFEDD5;
+        --c-orange-badge-text: #7C2D12;
+
+        --c-emerald: #059669;
+        --c-emerald-soft: #ECFDF5;
+        --c-emerald-border: #A7F3D0;
+        --c-emerald-text: #065F46;
+        --c-emerald-badge-bg: #D1FAE5;
+        --c-emerald-badge-text: #064E3B;
+
+        --c-blue: #2563EB;
+        --c-blue-soft: #EFF6FF;
+        --c-blue-border: #93C5FD;
+        --c-blue-text: #1E40AF;
+        --c-blue-badge-bg: #DBEAFE;
+        --c-blue-badge-text: #1E3A8A;
+
+        --c-purple: #7C3AED;
+        --c-purple-soft: #F5F3FF;
+        --c-purple-border: #DDD6FE;
+        --c-purple-text: #5B21B6;
+        --c-purple-badge-bg: #EDE9FE;
+        --c-purple-badge-text: #4C1D95;
+
+        --c-red: #DC2626;
+        --c-red-soft: #FEF2F2;
+        --c-red-border: #FCA5A5;
+        --c-red-text: #991B1B;
+
+        --badge-contrast-text: #FFFFFF;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .flow-pulse { animation: none !important; }
+      }
+
+      @keyframes pulse-ring {
+        0% { r: 18px; opacity: 0.8; }
+        50% { r: 38px; opacity: 0.3; }
+        100% { r: 18px; opacity: 0.8; }
+      }
+
+      .pulse-ring-anim {
+        animation: pulse-ring 3s ease-in-out infinite;
+      }
+    </style>
+
+    <filter id="vsm-shadow" x="-5%" y="-5%" width="110%" height="115%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+  </defs>
+
+  <rect width="1040" height="470" rx="12" fill="var(--diagram-bg)"/>
+
+  <!-- ==================== HEADER ==================== -->
+  <g id="vsm-header" transform="translate(30, 20)">
+    <text x="490" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="19" font-weight="800" text-anchor="middle" fill="var(--diagram-title)" letter-spacing="-0.02em">
+      SIMILARITY SEARCH &amp; DISTANCE METRICS
+    </text>
+    <text x="490" y="38" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500" text-anchor="middle" fill="var(--diagram-text-muted)">
+      Evaluating Query Proximity in Vector Space: k-NN Retrieval, Metadata Filtering, and Distance Formulations
+    </text>
+  </g>
+
+  <!-- ==================== CARD 1: GEOMETRIC NEAREST NEIGHBORS ==================== -->
+  <!-- x=30, y=70, w=475, h=320 -->
+  <g id="vsm-card-1" transform="translate(30, 70)">
+    <rect width="475" height="320" rx="10" fill="var(--diagram-surface)" filter="url(#vsm-shadow)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 465 0 Q 475 0 475 10 L 475 36 L 0 36 Z" fill="var(--c-emerald-soft)"/>
+    <line x1="0" y1="36" x2="475" y2="36" stroke="var(--c-emerald-border)" stroke-width="1"/>
+
+    <circle cx="20" cy="18" r="10" fill="var(--c-emerald)"/>
+    <text x="20" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="800" text-anchor="middle" fill="var(--badge-contrast-text)">1</text>
+    <text x="36" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="750" fill="var(--c-emerald-text)">NEAREST NEIGHBOR VECTOR SCATTER</text>
+    <rect x="366" y="9" width="96" height="18" rx="3" fill="var(--c-emerald-badge-bg)"/>
+    <text x="414" y="21" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--c-emerald-badge-text)">k-NN Space</text>
+
+    <!-- Vector Scatter Canvas -->
+    <g transform="translate(14, 46)">
+      <!-- Scatter Boundary Box -->
+      <rect width="447" height="196" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+
+      <!-- Distant Inactive Vectors -->
+      <circle cx="45" cy="40" r="3.5" fill="#94A3B8" opacity="0.6"/>
+      <circle cx="70" cy="28" r="3.5" fill="#94A3B8" opacity="0.6"/>
+      <circle cx="35" cy="120" r="3.5" fill="#94A3B8" opacity="0.6"/>
+      <circle cx="60" cy="165" r="3.5" fill="#94A3B8" opacity="0.6"/>
+      <circle cx="390" cy="40" r="3.5" fill="#94A3B8" opacity="0.6"/>
+      <circle cx="420" cy="90" r="3.5" fill="#94A3B8" opacity="0.6"/>
+      <circle cx="400" cy="160" r="3.5" fill="#94A3B8" opacity="0.6"/>
+      <circle cx="360" cy="175" r="3.5" fill="#94A3B8" opacity="0.6"/>
+
+      <!-- Radial Distance Search Rings around Query Vector Q (cx=210, cy=95) -->
+      <circle cx="210" cy="95" r="70" fill="none" stroke="var(--c-emerald-border)" stroke-width="1" stroke-dasharray="4 4" opacity="0.6"/>
+      <circle cx="210" cy="95" r="48" fill="var(--c-orange-soft)" stroke="var(--c-orange-border)" stroke-width="1.2" stroke-dasharray="3 3"/>
+      <!-- Animated breathing search ring -->
+      <circle class="pulse-ring-anim" cx="210" cy="95" r="26" fill="none" stroke="var(--c-orange)" stroke-width="1.5" opacity="0.8"/>
+
+      <!-- Query Vector Q (Center) -->
+      <circle cx="210" cy="95" r="6" fill="var(--c-orange)"/>
+      <text x="210" y="82" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="800" text-anchor="middle" fill="var(--c-orange-text)">Query Q</text>
+
+      <!-- Match 1 (Top-1) -->
+      <line x1="210" y1="95" x2="236" y2="76" stroke="var(--c-orange)" stroke-width="1.5"/>
+      <circle cx="236" cy="76" r="5" fill="var(--c-orange)"/>
+      <rect x="246" y="66" width="94" height="20" rx="3" fill="var(--diagram-surface)" stroke="var(--c-orange)" stroke-width="1"/>
+      <text x="252" y="80" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="750" fill="var(--c-orange-text)">Doc A (cos = 0.94)</text>
+
+      <!-- Match 2 (Top-2) -->
+      <line x1="210" y1="95" x2="182" y2="124" stroke="var(--c-orange)" stroke-width="1.5"/>
+      <circle cx="182" cy="124" r="4.5" fill="var(--c-orange)"/>
+      <rect x="88" y="118" width="86" height="20" rx="3" fill="var(--diagram-surface)" stroke="var(--c-orange)" stroke-width="1"/>
+      <text x="94" y="132" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="750" fill="var(--c-orange-text)">Doc B (cos = 0.89)</text>
+
+      <!-- Match 3 (Top-3) -->
+      <line x1="210" y1="95" x2="242" y2="128" stroke="var(--c-orange)" stroke-width="1.5"/>
+      <circle cx="242" cy="128" r="4.5" fill="var(--c-orange)"/>
+      <rect x="252" y="122" width="86" height="20" rx="3" fill="var(--diagram-surface)" stroke="var(--c-orange)" stroke-width="1"/>
+      <text x="258" y="136" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="750" fill="var(--c-orange-text)">Doc C (cos = 0.83)</text>
+
+      <!-- Filtered Out Vector (Doc D - Close proximity but excluded by ACL) -->
+      <line x1="210" y1="95" x2="175" y2="70" stroke="var(--c-red)" stroke-width="1.2" stroke-dasharray="2 2"/>
+      <circle cx="175" cy="70" r="4.5" fill="var(--c-red)"/>
+      <!-- X mark -->
+      <line x1="172" y1="67" x2="178" y2="73" stroke="#FFFFFF" stroke-width="1.4"/>
+      <line x1="178" y1="67" x2="172" y2="73" stroke="#FFFFFF" stroke-width="1.4"/>
+      <rect x="76" y="58" width="100" height="22" rx="3" fill="var(--c-red-soft)" stroke="var(--c-red-border)" stroke-width="1"/>
+      <text x="80" y="72" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" font-weight="750" fill="var(--c-red-text)">Filtered: Wrong Tenant</text>
+    </g>
+
+    <!-- Bottom Filter Note (Multi-line wrapped) -->
+    <g transform="translate(14, 252)">
+      <rect width="447" height="54" rx="4" fill="var(--c-emerald-soft)" stroke="var(--c-emerald-border)" stroke-width="1"/>
+      <text x="12" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="750" fill="var(--c-emerald-text)">Native Single-Stage Iterative Filtering:</text>
+      <text x="12" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text)">
+        <tspan x="12" dy="0">Applies metadata criteria (e.g. <tspan font-family="ui-monospace, monospace" font-weight="700">tenant_id == 'finance'</tspan>) during graph traversal,</tspan>
+        <tspan x="12" dy="12">preventing disconnected subgraph traps while preserving top-k recall.</tspan>
+      </text>
+    </g>
+
+    <rect width="475" height="320" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- ==================== CARD 2: DISTANCE METRICS ==================== -->
+  <!-- x=535, y=70, w=475, h=320 -->
+  <g id="vsm-card-2" transform="translate(535, 70)">
+    <rect width="475" height="320" rx="10" fill="var(--diagram-surface)" filter="url(#vsm-shadow)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 465 0 Q 475 0 475 10 L 475 36 L 0 36 Z" fill="var(--c-blue-soft)"/>
+    <line x1="0" y1="36" x2="475" y2="36" stroke="var(--c-blue-border)" stroke-width="1"/>
+
+    <circle cx="20" cy="18" r="10" fill="var(--c-blue)"/>
+    <text x="20" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="800" text-anchor="middle" fill="var(--badge-contrast-text)">2</text>
+    <text x="36" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="750" fill="var(--c-blue-text)">MATHEMATICAL SIMILARITY METRICS</text>
+    <rect x="372" y="9" width="90" height="18" rx="3" fill="var(--c-blue-badge-bg)"/>
+    <text x="417" y="21" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--c-blue-badge-text)">Formulas</text>
+
+    <!-- 3 Metrics Rows -->
+    <g transform="translate(14, 46)">
+      <!-- METRIC 1: COSINE SIMILARITY -->
+      <g transform="translate(0, 0)">
+        <rect width="447" height="78" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+        <text x="12" y="17" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--c-blue-text)">Cosine Similarity (Angular Alignment):</text>
+        <rect x="335" y="6" width="100" height="18" rx="3" fill="var(--c-blue-soft)"/>
+        <text x="385" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" text-anchor="middle" fill="var(--c-blue-text)">Range: [-1.0, +1.0]</text>
+
+        <!-- Formula -->
+        <rect x="12" y="24" width="230" height="22" rx="4" fill="var(--diagram-surface-code)"/>
+        <text x="20" y="39" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="#38BDF8">cos(&#x3b8;) = (u &#x22c5; v) / (&#x2016;u&#x2016;&#x2082; &#xd7; &#x2016;v&#x2016;&#x2082;)</text>
+
+        <text x="12" y="58" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">
+          <tspan x="12" dy="0">Ignores vector length; focuses purely on directional angle.</tspan>
+          <tspan x="12" dy="12">Standard metric for natural language text embeddings.</tspan>
+        </text>
+      </g>
+
+      <!-- METRIC 2: DOT PRODUCT -->
+      <g transform="translate(0, 84)">
+        <rect width="447" height="78" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+        <text x="12" y="17" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--c-purple-text)">Dot Product / Inner Product (IP):</text>
+        <rect x="335" y="6" width="100" height="18" rx="3" fill="var(--c-purple-soft)"/>
+        <text x="385" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" text-anchor="middle" fill="var(--c-purple-text)">Range: (-&#x221e;, +&#x221e;)</text>
+
+        <!-- Formula -->
+        <rect x="12" y="24" width="230" height="22" rx="4" fill="var(--diagram-surface-code)"/>
+        <text x="20" y="39" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="#A78BFA">u &#x22c5; v = &#x2211; (u&#x1d62; &#xd7; v&#x1d62;) = cos(&#x3b8;)</text>
+
+        <text x="12" y="58" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">
+          <tspan x="12" dy="0">Identical to Cosine when embeddings are unit-normalized (&#x2016;v&#x2016;&#x2082; = 1.0).</tspan>
+          <tspan x="12" dy="12">Enables ultra-fast SIMD AVX-512 hardware-accelerated search.</tspan>
+        </text>
+      </g>
+
+      <!-- METRIC 3: EUCLIDEAN L2 DISTANCE -->
+      <g transform="translate(0, 168)">
+        <rect width="447" height="88" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+        <text x="12" y="17" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--c-orange-text)">Euclidean (L2) Distance:</text>
+        <rect x="335" y="6" width="100" height="18" rx="3" fill="var(--c-orange-soft)"/>
+        <text x="385" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" text-anchor="middle" fill="var(--c-orange-text)">Range: [0, +&#x221e;)</text>
+
+        <!-- Formula -->
+        <rect x="12" y="24" width="230" height="22" rx="4" fill="var(--diagram-surface-code)"/>
+        <text x="20" y="39" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="#FB923C">d(u, v) = &#x221a; [ &#x2211; (u&#x1d62; - v&#x1d62;)&#xb2; ]</text>
+
+        <text x="12" y="58" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">
+          <tspan x="12" dy="0">Measures geometric distance. Lower distance means closer vectors.</tspan>
+          <tspan x="12" dy="12">Used in vision/audio models where magnitude conveys feature energy.</tspan>
+        </text>
+      </g>
+    </g>
+
+    <rect width="475" height="320" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- ==================== BOTTOM PRACTICAL RECOMMENDATION ==================== -->
+  <!-- x=30, y=398, w=980, h=60 -->
+  <g id="vsm-bottom" transform="translate(30, 398)">
+    <rect width="980" height="60" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" filter="url(#vsm-shadow)"/>
+    <g transform="translate(20, 12)">
+      <text x="0" y="14" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="800" fill="var(--diagram-title)">Production Optimization Tip:</text>
+      <text x="0" y="28" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" fill="var(--diagram-text)">
+        <tspan x="0" dy="0">Normalize all vectors to unit length (<tspan font-family="ui-monospace, monospace" font-weight="700">&#x2016;v&#x2016;&#x2082; = 1.0</tspan>) during ingestion. Under unit normalization, <tspan font-weight="700">Dot Product mathematically mirrors Cosine Similarity</tspan></tspan>
+        <tspan x="0" dy="13">while executing up to 10&#xd7; faster via SIMD hardware instructions by eliminating expensive square-root and normalization divisions during online queries.</tspan>
+      </text>
+    </g>
+  </g>
+</svg>
