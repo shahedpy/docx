@@ -10,7 +10,7 @@ Recommended learning path
 
 1. **Programming Fundamentals**: Learn computer system architecture, syntax,
    structured control flow, object-oriented modeling, and verifiable implementation
-   in :doc:`Programming Fundamentals <programming/index>` and explore core computer
+   in :doc:`Languages and Core Concepts <programming/index>` and explore core computer
    systems in :doc:`Operating System <operating_system/index>` (covering processes,
    memory layouts, CPU scheduling, and deadlocks), along with developer vocabulary,
    Python, Go, Swift, and programming language domains.
