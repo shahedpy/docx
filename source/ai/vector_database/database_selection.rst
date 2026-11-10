@@ -1,3 +1,5 @@
+.. _vector-database-selection:
+
 Choose a Vector Search System
 =============================
 

@@ -1,3 +1,5 @@
+.. _vector-database-operations:
+
 Vector Index Operations
 =======================
 
