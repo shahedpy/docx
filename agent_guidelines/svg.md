@@ -339,6 +339,20 @@ Every text block must have a defined safe zone.
      $6\text{px}-8\text{px}$ of horizontal inner clearance beyond the text length.
    - Text must never touch or overflow circle boundaries.
 
+5. **Mandatory Multi-Line `<tspan>` Wrapping for Card Descriptions**:
+   - In SVG, text does NOT auto-wrap. In multi-column grids or process cards (typically 280px–320px wide), never place a descriptive sentence on a single `<text>` line.
+   - Always break body descriptions into structured `<tspan x="..." dy="...">` lines (e.g., `dy="0"`, `dy="11"`, `dy="11"` for 8px–9px text).
+   - Enforce a strict line budget of **34 to 42 characters per line** for 8px–9.5px font inside 280px–310px containers.
+   - Never let any tspan line approach closer than 14px to the right card border.
+
+6. **Metric Range and Formula Pill Sizing**:
+   - Status pills containing mathematical intervals, metrics, or formulas (e.g., `Range: [-1.0, +1.0]`, `Range: [0, +∞)`, `d(u, v) <= τ`) must calculate container width: `pill_width >= (character_count × glyph_width) + 24px`.
+   - Never squeeze long descriptive parentheticals (such as `(Lower = Closer)`) into a fixed 100px pill. Either allocate a wider container ($\ge 140\text{px}$) or shorten the pill label to the mathematical range and move the explanation to the subtitle.
+
+7. **Symmetrical Horizontal Rail Distribution**:
+   - When placing 5 or 6 capability pillars across a bottom summary rail (e.g., 980px wide on a 1040px canvas), space items evenly: `spacing = (available_width - 2 × padding) / count`.
+   - Ensure the rightmost item (e.g., Pillar 5 or 6) maintains at least **20px to 30px of clearance from the right container border** (`x + width <= container_width - padding`), preventing text from colliding with the container stroke.
+
 ### Final Text-Fit Gate
 
 SVG <text> does not wrap automatically. Before accepting a new or edited
@@ -663,6 +677,52 @@ When connecting nodes, cards, or boxes via top, bottom, left, or right faces:
      `label_x = (source_x + dest_x) / 2`
    - Re-calculate and update this center whenever connector anchor coordinates change
      so labels never appear lopsided.
+
+### Strict Orthogonal (90° and 180°) Routing and Rounded Fillet Rule (Zero Diagonal Slants or Wavy Splines)
+
+When connecting columns, stages, or cards across visual gutters or containers:
+
+1. **Strict 90° and 180° geometric orientation:**
+   Every connector path MUST consist solely of orthogonal segments:
+   - Strictly horizontal segments ($0^\circ$ or $180^\circ$, along constant Y).
+   - Strictly vertical segments ($90^\circ$ or $270^\circ$, along constant X).
+   - **Zero diagonal slants:** Never draw direct diagonal lines that strike target card boundaries at arbitrary non-perpendicular angles.
+   - **Zero wavy splines or S-curves:** Never use arbitrary continuous cubic Bezier curves (`C x1 y1, x2 y2, ...`) that create undulating, snake-like paths between cards.
+
+2. **Rounded corner fillets (Zero sharp 90° miters, zero sharp corners to edges):**
+   - Transitions between horizontal and vertical segments MUST use smooth rounded corner fillets (using quadratic Bezier `Q` or elliptical arc `A` commands with corner radius $r = 3\text{px}$–$6\text{px}$).
+   - Never leave sharp $90^\circ$ miter corners.
+   - **Perpendicular border entry:** Connectors must always exit the source boundary horizontally at $180^\circ$/$0^\circ$ and enter the target boundary horizontally at $0^\circ$/$180^\circ$. This guarantees that the arrowhead lands perfectly perpendicular against the card edge without any tilt or sharp collision angle against the container stroke.
+
+3. **Standard quadratic fillet path construction:**
+   For a horizontal-to-vertical-to-horizontal step from $(x_1, y_1)$ to $(x_2, y_2)$ with midpoint $x_{\text{mid}} = (x_1 + x_2) / 2$ and corner radius $r$:
+   ```text
+   M x1 y1
+   L (x_mid - r) y1
+   Q x_mid y1 x_mid (y1 + sign * r)
+   L x_mid (y2 - sign * r)
+   Q x_mid y2 (x_mid + r) y2
+   L x2 y2
+   ```
+
+### Direct Component-Level vs. Stage-Level Connector Scope (Inner Card vs. Outer Container Anchoring)
+
+When building multi-column architectural diagrams where high-level stage containers group child sub-cards:
+
+1. **Granular 1-to-1 component connectors (Direct inner card linking):**
+   When individual sub-components or pipeline items map 1-to-1 to corresponding sub-components in the next column (e.g. Raw Text Ingestion $\rightarrow$ Text Transformer, Images $\rightarrow$ Vision Transformer, Audio $\rightarrow$ Audio Encoder):
+   - The connector line MUST originate directly from the outer boundary of the specific **inner source card** (`node_x + width`) and terminate directly at the outer boundary of the specific **inner destination card** (`target_x`).
+   - **Never terminate at the outer container shell:** Do not anchor the line to the outer column boundary, leaving it floating in the gutter without reaching the actual data processor.
+   - **Full visual continuity:** The line and animated data packets must cross through the source container's right padding, across the column boundary stroke, across the inter-column gutter, across the target container's boundary stroke, and across the target container's left padding, landing cleanly on the target inner card.
+
+2. **Stage-level / aggregation connectors (Outer container boundary linking):**
+   When an entire container, pipeline phase, or multi-component stage feeds into the next stage as a unified whole (e.g. Stage 2 Deep Encoders $\rightarrow$ Stage 3 Dense Vector Space):
+   - The connector line MUST bridge cleanly between the **outer container card boundaries** (`outer_source_x + width` $\rightarrow$ `outer_target_x`).
+   - **Never penetrate into unrelated inner cards:** Do not let a stage-level arrow puncture through container padding into an arbitrary child component (such as an audio convolution block or code block). It must span the inter-stage gutter between outer card strokes.
+
+3. **DOM layering for boundary-crossing connectors:**
+   - When connectors bridge between inner cards across outer container boundaries, the connector group in the SVG DOM must be declared **after** the parent container background fills so that lines and moving packet streams remain 100% visible across internal container padding.
+   - The connector path must terminate exactly at the outer boundary of the target inner card (`target_x`), never penetrating into the inner card fill or crossing over child text and badges.
 
 ### Directed SVG Connectors
 
