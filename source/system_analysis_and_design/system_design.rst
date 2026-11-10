@@ -8,7 +8,10 @@ grows.
 Start with :doc:`system analysis <system_analysis>`, the :doc:`Software
 Requirements Specification <software_requirements_specification>`, and
 :doc:`modeling <modeling>` to define the
-problem and boundaries. Then follow the :doc:`backend application path
+problem and boundaries. Follow the step-by-step :doc:`System Design Roadmap <roadmap>`
+for the complete 4-phase, 20-milestone engineering curriculum progressing from
+computer and networking fundamentals to distributed consensus, microservices, and
+graded system design interviews. Then follow the :doc:`backend application path
 <../backend/index>` and learn :doc:`SQL <../sql/index>`,
 :doc:`networking <../networking/index>`, and basic :doc:`operations
 <../devops/index>`. These guides use those concepts to reason about scale and
@@ -770,6 +773,7 @@ and practice system design trade-offs:
 Related Guides
 --------------
 
+- :doc:`System Design Roadmap <roadmap>`
 - :doc:`Architecture Patterns <architecture_patterns>`
 - :doc:`Microservices Architecture <microservices>`
 - :doc:`Load balancing and reverse proxies <../networking/load_balancing>`

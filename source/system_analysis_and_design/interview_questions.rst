@@ -16,7 +16,9 @@ Backend and System Design Topics
 This backend and system design learning and reference guide organizes core
 engineering topics from API and networking fundamentals to data storage,
 scalability, and operations. Follow the categories in order to build a foundation,
-or use individual topics to review concepts and design trade-offs.
+review concepts and design trade-offs, or follow the complete 4-phase, 20-milestone
+:doc:`System Design Roadmap <roadmap>` for a structured curriculum from computer
+fundamentals to graded interview archetypes.
 
 API and Backend Fundamentals
 ----------------------------

@@ -14,15 +14,18 @@ when new constraints or evidence appear.
 3. :doc:`Model the system <modeling>`. Choose diagrams that answer specific
    questions about users, data movement, data relationships, or component
    interactions.
-4. :doc:`Design the system <system_design>`. Set architecture and
+4. :doc:`Follow the engineering roadmap <roadmap>`. Master the 4-phase, 20-milestone
+   curriculum from hardware and networking to distributed consensus and cloud tiers.
+5. :doc:`Design the system <system_design>`. Set architecture and
    data boundaries, design APIs and asynchronous work, and account for
    scale, reliability, and security.
-5. :doc:`Practice with design questions <interview_questions>`.
+6. :doc:`Practice with design questions <interview_questions>`.
    Explain assumptions, trade-offs, and how the design would be verified.
 
 .. toctree::
    :maxdepth: 1
 
+   roadmap
    system_analysis
    software_requirements_specification
    modeling
@@ -41,6 +44,8 @@ copies of the same guidance.
 
    * - Topic
      - Canonical guide
+   * - System design curriculum and learning roadmap
+     - :doc:`System Design Roadmap <roadmap>`
    * - Advanced load balancing and traffic management
      - :doc:`Load Balancing and Reverse Proxies <../networking/load_balancing>`
    * - Modular monoliths and microservices

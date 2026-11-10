@@ -52,7 +52,8 @@ Recommended learning path
    :doc:`Data Analytics <data_analytics/index>`.
 9. **System Analysis and Design**: Deconstruct business requirements, create
    a :doc:`Software Requirements Specification
-   <system_analysis_and_design/software_requirements_specification>`, create
+   <system_analysis_and_design/software_requirements_specification>`, follow the
+   :doc:`System Design Roadmap <system_analysis_and_design/roadmap>`, create
    structural models, and design service boundaries, data consistency,
    messaging, resilience, and capacity in :doc:`System Analysis and Design
    <system_analysis_and_design/index>`. Its :doc:`system design guide
@@ -117,7 +118,7 @@ Browse by goal
    * :doc:`Analyze data and build analytics pipelines <data_analytics/index>`
      Analysis fundamentals, Excel, Python and pandas, visualization, machine learning, model evaluation, data pipelines, BI, and orchestration.
    * :doc:`Architect distributed systems <system_analysis_and_design/index>`
-     Requirements analysis, system modeling, service architecture, data scaling, event systems, reliability, and capacity planning.
+     Requirements analysis, the :doc:`System Design Roadmap <system_analysis_and_design/roadmap>`, system modeling, service architecture, data scaling, event systems, reliability, and capacity planning.
    * :doc:`Develop secure backend services <backend/index>`
      API design, authentication, token vaults, Django, FastAPI, and release checklists.
      For Django layout choices, see :doc:`application organization <backend/django/application_directory>`.
@@ -137,8 +138,8 @@ Browse by goal
 Reference and further reading
 -----------------------------
 
-- :doc:`Architecture patterns <system_analysis_and_design/architecture_patterns>` and :doc:`system design <system_analysis_and_design/system_design>`:
-  modular monoliths, gateways, CQRS, sagas, durable execution, and scaling trade-offs.
+- :doc:`System design roadmap <system_analysis_and_design/roadmap>`, :doc:`architecture patterns <system_analysis_and_design/architecture_patterns>`, and :doc:`system design <system_analysis_and_design/system_design>`:
+  end-to-end curriculum, modular monoliths, gateways, CQRS, sagas, durable execution, and scaling trade-offs.
 - :doc:`Microservices architecture <system_analysis_and_design/microservices>`:
   autonomous domain services, API gateways, database-per-service, sagas, Docker, Kubernetes, and observability.
 - :doc:`System design practice <system_analysis_and_design/interview_questions>`:
