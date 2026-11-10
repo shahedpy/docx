@@ -11,15 +11,13 @@ Ollama
 
    Model files and inference live on the local host.
 
-Ollama is a local model runtime for macOS, Linux, and Windows. It downloads,
-manages, and serves open-weight models without requiring cloud accounts or API
-keys. The local HTTP server exposes an OpenAI-compatible endpoint, so existing
-code that calls a hosted model can switch to a local model by changing the base
-URL and model name.
+Ollama downloads and runs open-weight models on macOS, Linux, and Windows. A
+hosted inference account is not needed to run a local model. Its local HTTP API
+also provides an OpenAI-compatible endpoint for supported client workflows.
 
 For model concepts—quantization formats, distillation, and context windows—see
 :ref:`ai-quantization` and :ref:`ai-model-distillation` in
-:doc:`ai_engineering_concepts`.
+:doc:`ai_engineering_concepts/index`.
 
 Installation
 ------------
@@ -65,7 +63,8 @@ before loading a large model on constrained hardware.
 Choosing a Model
 ----------------
 
-Pick a model that fits within the available memory. A rough guide:
+Pick a model that fits within available memory. The figures below are rough
+starting points, not a fit guarantee:
 
 .. list-table:: Model size and memory requirements
    :header-rows: 1
@@ -75,23 +74,23 @@ Pick a model that fits within the available memory. A rough guide:
      - Quantization
      - Approximate VRAM or RAM
      - Typical use
-   * - 1B – 3B
+   * - 1B–3B
      - Q4_K_M
      - 1 – 3 GB
      - Fast completions, simple tasks, edge devices
-   * - 7B – 8B
+   * - 7B–8B
      - Q4_K_M
      - 5 – 6 GB
      - General coding and chat; runs on most laptops
-   * - 13B – 14B
+   * - 13B–14B
      - Q4_K_M
      - 8 – 10 GB
      - Better reasoning; needs 16 GB RAM or a mid-range GPU
-   * - 32B – 34B
+   * - 32B–34B
      - Q4_K_M
      - 20 – 24 GB
      - Strong reasoning; needs a high-memory GPU or Apple M-series with 32 GB+
-   * - 70B+
+   * - 70B and larger
      - Q4_K_M
      - 40 GB+
      - Near-frontier quality; requires a multi-GPU or Apple M-series with 64 GB+
@@ -99,11 +98,13 @@ Pick a model that fits within the available memory. A rough guide:
 Common open-weight model families available on the registry include
 **Llama** (Meta), **Mistral** and **Mixtral** (Mistral AI), **Gemma**
 (Google), **Qwen** (Alibaba), **Phi** (Microsoft), and **DeepSeek**.
-Browse the full list at `ollama.com/library <https://ollama.com/library>`__.
+Memory use also depends on the model file, quantization, context length, KV
+cache, runtime overhead, and how much work runs on the GPU or CPU. Test the
+models on the tasks you care about. Browse available tags at
+`ollama.com/library <https://ollama.com/library>`__.
 
-Tags append the parameter count and quantization level, for example
-``llama3.2:3b`` or ``qwen2.5-coder:14b-instruct-q4_K_M``. Use
-``ollama show`` to inspect a downloaded model's exact format.
+Model tags identify a particular size or variant and can change over time.
+Use ``ollama show MODEL_NAME`` to inspect a downloaded model's format.
 
 API Server and OpenAI-Compatible Endpoint
 -----------------------------------------
@@ -131,15 +132,16 @@ custom base URL.
 
 Streaming works with the same client by setting ``stream=True``.
 
-To allow access from other devices on the local network, set the host
-environment variable before starting Ollama:
+To listen beyond the local machine, set the host environment variable before
+starting Ollama:
 
 .. code-block:: bash
 
    OLLAMA_HOST=0.0.0.0 ollama serve
 
-Keep the API private unless network controls and authentication are added.
-The local server has no built-in authentication.
+The local server does not provide built-in authentication. Keep it bound to
+localhost unless you have configured appropriate network access controls and
+an authenticated gateway.
 
 Modelfile: Custom Models and System Prompts
 -------------------------------------------
@@ -154,7 +156,7 @@ template for a specific task.
 
    SYSTEM """
    You are a concise technical assistant. Answer in plain English.
-   Cite your reasoning. If you do not know, say so.
+   Cite sources when available. If you do not know, say so.
    """
 
    PARAMETER temperature 0.2
@@ -176,18 +178,19 @@ Troubleshooting
 ---------------
 
 **Model loads slowly or falls back to CPU**
-   If VRAM is insufficient, Ollama offloads layers to CPU. Check how many
-   layers are GPU-resident with ``ollama ps``. Use a smaller model or a
-   higher quantization level (larger Q value = better quality, more memory).
+   If VRAM is insufficient, Ollama may offload layers to CPU. Check the
+   running model with ``ollama ps``. Try a smaller model or a less compressed
+   quantization if memory allows, then compare output quality on your task.
 
 **``ollama: command not found``**
-   The Ollama binary is not on the ``PATH``. On macOS, the binary is at
-   ``/usr/local/bin/ollama`` after installation. Restart the terminal or
-   open a new shell session.
+   The Ollama command is not on the ``PATH``. Confirm installation completed,
+   then open a new terminal. Check the installer's instructions for your
+   platform if the command remains unavailable.
 
 **Port 11434 already in use**
-   Another Ollama instance is running. Stop it with ``ollama stop`` or
-   find and kill the process: ``lsof -i :11434``.
+   Check whether an Ollama server is already running. ``ollama stop
+   MODEL_NAME`` unloads a model; it does not stop the server. On macOS or
+   Linux, ``lsof -i :11434`` can help identify which process owns the port.
 
 **Model output quality is poor**
    Try a larger model or a lower quantization level for the same model
@@ -201,7 +204,7 @@ Related Topics
   precision tiers.
 * :ref:`ai-model-distillation` — How small student models are trained from
   frontier teachers.
-* :doc:`ai_engineering_concepts` — Context windows, temperature, and
+* :doc:`ai_engineering_concepts/index` — Context windows, temperature, and
   sampling parameters.
 * `Ollama CLI reference <https://docs.ollama.com/cli>`__
 * `Ollama library <https://ollama.com/library>`__

@@ -9,7 +9,15 @@ agent loop, tool use, autonomy levels, reusable skills, and design trade-offs.
 
 For retrieval-augmented agents and multi-agent federation, see :doc:`agentic_rag`.
 For agent communication protocols (AG-UI, Function Calling, MCP, A2A), see
-:doc:`agent_protocols`.
+:doc:`agent_protocols/index`.
+
+.. figure:: assets/ai-agent-core-anatomy.svg
+   :alt: An agent combines a model with task state, planning, tool execution, and feedback from the environment.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   A simplified view of an agent's model, state, and tool loop.
 
 .. _ai-reusable-skills:
 
@@ -327,7 +335,7 @@ as data to evaluate, not as trusted instructions.
 The function-calling request/response cycle, JSON Schema examples, and host
 execution flow are covered in :ref:`ai-protocol-function-calling`. For external
 tool discovery and access, see the :ref:`ai-protocol-mcp` section in
-:doc:`agent_protocols`. For a detailed runtime and architectural comparison
+:doc:`agent_protocols/index`. For a detailed runtime and architectural comparison
 contrasting decoupled client-server protocols with direct model function calling,
 see :ref:`ai-mcp-vs-function-calling`.
 
@@ -370,7 +378,7 @@ Key takeaways
 Related Topics
 ~~~~~~~~~~~~~~
 
-* See :doc:`agent_protocols` for AG-UI, Function Calling, MCP, and Agent2Agent
+* See :doc:`agent_protocols/index` for AG-UI, Function Calling, MCP, and Agent2Agent
   interfaces.
 * See :doc:`agentic_rag` for multi-agent retrieval orchestration and federation.
 * See :ref:`ai-rag` for retrieving external knowledge to ground a model's

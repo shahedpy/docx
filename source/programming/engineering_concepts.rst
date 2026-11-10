@@ -22,7 +22,7 @@ integrated directly into their canonical documentation sections:
   Asynchronous queues, publish-subscribe, events, background workers, and cron jobs.
 - :doc:`Architecture Patterns <../system_analysis_and_design/architecture_patterns>`:
   Microservices, monoliths, feature flags, circuit breakers, and idempotency.
-- :doc:`AI Engineering Concepts <../ai/ai_engineering_concepts>`:
+- :doc:`AI Engineering Concepts <../ai/ai_engineering_concepts/index>`:
   LLMs, tokens, embeddings, vector databases, RAG, fine-tuning, context windows, hallucinations, MCP, and AI agents.
 - :doc:`Development Workflow <../devops/development_workflow>`:
   CI/CD pipelines, containerization with Docker and Kubernetes, and versioning.

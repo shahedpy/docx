@@ -1,0 +1,215 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Agent-User Event Flow with AG-UI</title>
+  <desc id="desc">Conceptual event flow between a user-facing application and an agent runtime. The runtime sends message and status events; the application can send feedback or follow-up input. Permission and approval controls remain application responsibilities.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #F0F9FF;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #152238;
+          --diagram-surface-subtle: #0F172A;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #38BDF8;
+          --diagram-accent-surface: #0C4A6E;
+          --diagram-accent-border: #0284C7;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #B45309;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .35;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #152238;
+        --diagram-surface-subtle: #0F172A;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #38BDF8;
+        --diagram-accent-surface: #0C4A6E;
+        --diagram-accent-border: #0284C7;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #B45309;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .35;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #F0F9FF;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+      }
+
+      .flow-stream {
+        stroke-dasharray: 5 5;
+        animation: flowDash 2s linear infinite;
+      }
+      @keyframes flowDash {
+        to { stroke-dashoffset: -20; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream {
+          animation: none !important;
+        }
+        .flow-packet {
+          display: none !important;
+        }
+        animate, animateMotion {
+          dur: 0s !important;
+          repeatCount: 0 !important;
+        }
+      }
+    </style>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="114%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
+    </filter>
+    <marker id="arr-accent" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="13" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent)" />
+    </marker>
+    <marker id="arr-warning" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="13" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-warning)" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="380" rx="14" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1" />
+
+  <!-- Header -->
+  <g id="header-group">
+    <rect x="36" y="18" width="230" height="22" rx="5" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1" />
+    <text x="48" y="33" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-accent)" letter-spacing="0.5">AGENT-USER EVENTS</text>
+
+    <text x="36" y="66" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="800" fill="var(--diagram-title)">Agent-User Interaction with AG-UI</text>
+    <text x="36" y="88" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="400" fill="var(--diagram-text-muted)">An event stream can carry messages and task progress between a runtime and a product interface.</text>
+  </g>
+
+  <!-- Left: User Client Application -->
+  <g id="client-app" transform="translate(36, 112)">
+    <rect width="250" height="236" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)" />
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 240 A 10 10 0 0 1 250 10 V 38 H 0 Z" fill="var(--diagram-accent-surface)" />
+    <line x1="0" y1="38" x2="250" y2="38" stroke="var(--diagram-accent-border)" stroke-width="1" />
+    <text x="14" y="24" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="700" fill="var(--diagram-accent)">User-Facing Application</text>
+
+    <g transform="translate(14, 52)">
+      <rect width="222" height="46" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="10" y="20" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-text)">Streaming Client UI</text>
+      <text x="10" y="34" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text-muted)">Displays messages and task progress</text>
+
+      <rect y="54" width="222" height="58" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="10" y="74" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-warning)">User Input Controls</text>
+      <text x="10" y="88" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text-muted)">Collects feedback or follow-up input</text>
+      <text x="10" y="102" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="600" fill="var(--diagram-accent)">[Send feedback]</text>
+
+      <rect y="120" width="222" height="48" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="10" y="138" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-text)">Follow-up Input</text>
+      <text x="10" y="152" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text-muted)">Send feedback or a new request</text>
+    </g>
+
+    <rect width="250" height="236" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- Center: Bidirectional Streams -->
+  <!-- Stream 1: Agent -> User (message and status events) at y=190 -->
+  <path d="M 640 190 H 286" fill="none" stroke="var(--diagram-border)" stroke-width="2" />
+  <path d="M 640 190 H 286" fill="none" stroke="var(--diagram-accent)" stroke-width="2" class="flow-stream" marker-end="url(#arr-accent)" />
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent)">
+    <animateMotion path="M 640 190 H 286" dur="2s" repeatCount="indefinite" />
+  </circle>
+
+  <!-- Callout 1 (Vertically centered: y=190 - 13 = 177) -->
+  <g transform="translate(355, 177)">
+    <rect width="210" height="26" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-accent-border)" stroke-width="1.5" filter="url(#shadow)" />
+    <circle cx="14" cy="13" r="3.5" fill="var(--diagram-accent)" />
+    <text x="24" y="17" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-accent)">Event stream: messages &amp; status</text>
+  </g>
+
+  <!-- Stream 2: User -> Agent (feedback or follow-up input) at y=260 -->
+  <path d="M 286 260 H 640" fill="none" stroke="var(--diagram-border)" stroke-width="2" />
+  <path d="M 286 260 H 640" fill="none" stroke="var(--diagram-warning)" stroke-width="2" class="flow-stream" marker-end="url(#arr-warning)" />
+  <circle class="flow-packet" r="4" fill="var(--diagram-warning)" opacity="0">
+    <set attributeName="opacity" to="1" begin="1s" />
+    <animateMotion path="M 286 260 H 640" dur="2s" begin="1s" repeatCount="indefinite" />
+  </circle>
+
+  <!-- Callout 2 (Vertically centered: y=260 - 13 = 247) -->
+  <g transform="translate(355, 247)">
+    <rect width="210" height="26" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-warning-border)" stroke-width="1.5" filter="url(#shadow)" />
+    <circle cx="14" cy="13" r="3.5" fill="var(--diagram-warning)" />
+    <text x="24" y="17" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-warning)">User input: feedback or request</text>
+  </g>
+
+  <!-- Transport Indicator Pill in Middle -->
+  <g transform="translate(344, 310)">
+    <rect width="238" height="22" rx="4" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="1" />
+    <text x="119" y="15" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-text-muted)">Event transport varies by implementation</text>
+  </g>
+
+  <!-- Right: Autonomous Agent Host Runtime -->
+  <g id="agent-host" transform="translate(640, 112)">
+    <rect width="284" height="236" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)" />
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 274 A 10 10 0 0 1 284 10 V 38 H 0 Z" fill="var(--diagram-accent-surface)" />
+    <line x1="0" y1="38" x2="284" y2="38" stroke="var(--diagram-accent-border)" stroke-width="1" />
+    <text x="14" y="24" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="700" fill="var(--diagram-accent)">Agent Runtime</text>
+
+    <g transform="translate(14, 48)">
+      <rect y="4" width="256" height="42" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="10" y="20" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-text)">Event Stream</text>
+      <text x="10" y="34" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text-muted)">Sends messages and task progress</text>
+
+      <rect y="52" width="256" height="54" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="10" y="70" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-text)">Application Controls</text>
+      <text x="10" y="84" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text-muted)">• Checks permissions before actions</text>
+      <text x="10" y="98" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text-muted)">• Requests review when policy requires it</text>
+
+      <rect y="112" width="256" height="46" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="10" y="130" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-text)">Optional UI State Updates</text>
+      <text x="10" y="146" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text-muted)">Shares product state when needed</text>
+    </g>
+
+    <rect width="284" height="236" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+</svg>

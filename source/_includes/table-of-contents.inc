@@ -87,7 +87,7 @@ Recommended learning path
     backend roadmap, then extend applications with local models, embeddings,
     and vector databases in :doc:`Artificial Intelligence <ai/index>`. For
     production ingestion, retrieval, evaluation, and monitoring, see
-    :doc:`Production RAG <ai/production_rag>` and
+    :doc:`Production RAG <ai/production_rag/index>` and
     :doc:`Agentic RAG <ai/agentic_rag>`. For tool selection, ART and
     CO-STAR prompting, repeatable workflows, creative production, and product
     validation, follow :doc:`Practical Prompt Engineering <ai/prompt_engineering>`
@@ -176,7 +176,7 @@ Reference and further reading
   the analysis workflow, structured and unstructured data, and the roles of spreadsheets, SQL, Python, R, and BI tools.
 - :doc:`Secure Shell (SSH) and Network Device Management <networking/ssh>`:
   protocol essentials, 10 essential client commands, port forwarding, bastion traversal, Cisco IOS configuration, and hardening.
-- :doc:`AI Agent Communication Protocols <ai/agent_protocols>`:
+- :doc:`AI Agent Communication Protocols <ai/agent_protocols/index>`:
   architectural standards for AG-UI, Function Calling, Model Context Protocol (MCP), MCP vs. Function Calling paradigms, and Agent2Agent (A2A) collaboration.
 - :doc:`Practical AI Workflows <ai/practical_ai_workflows>` and
   :doc:`Practical Prompt Engineering <ai/prompt_engineering>`:

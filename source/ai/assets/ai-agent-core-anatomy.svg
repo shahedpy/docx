@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 435" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
-  <title id="title">AI Agent: Core Architecture and Reasoning Loop</title>
-  <desc id="desc">Architectural diagram of an autonomous AI Agent: a foundation model reasoning core coordinates Working and Long-Term Memory with ReAct and Chain-of-Thought Planning, driving dynamic tool execution against external data sources.</desc>
+  <title id="title">AI Agent: Core Components and Tool Loop</title>
+  <desc id="desc">Conceptual agent loop: an application gives a model a goal and selected tools, handles requested actions, and returns observations. Memory and isolation depend on implementation.</desc>
   <defs>
     <style>
       :root {
@@ -167,10 +167,10 @@
   <!-- Header Section -->
   <g id="header-group">
     <rect x="36" y="18" width="250" height="22" rx="5" fill="var(--diagram-indigo-surface)" stroke="var(--diagram-indigo-border)" stroke-width="1" />
-    <text x="48" y="33" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="750" fill="var(--diagram-indigo)" letter-spacing="0.5">AUTONOMOUS REASONING CORE</text>
+    <text x="48" y="33" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="750" fill="var(--diagram-indigo)" letter-spacing="0.5">MODEL AND APPLICATION</text>
 
-    <text x="36" y="62" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="800" fill="var(--diagram-title)">AI Agent Architecture: Reasoning Core, Memory, and Tools</text>
-    <text x="36" y="82" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="400" fill="var(--diagram-text-muted)">Autonomous perception-action loop: goal formulation, memory recall, iterative planning (ReAct/CoT), and dynamic tool invocation.</text>
+    <text x="36" y="62" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="800" fill="var(--diagram-title)">AI Agent Components and Tool Loop</text>
+    <text x="36" y="82" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="400" fill="var(--diagram-text-muted)">An application can provide context, expose tools, execute permitted actions, and return results for another model step.</text>
   </g>
 
   <!-- FLOW PATHS (Declared before nodes so they glide underneath cleanly) -->
@@ -271,15 +271,15 @@
       <rect width="198" height="74" rx="6" fill="var(--diagram-indigo-surface)" stroke="var(--diagram-indigo-border)" stroke-width="1" />
       <text x="99" y="19" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="750" fill="var(--diagram-indigo)" text-anchor="middle">Planning &amp; Reasoning</text>
 
-      <!-- ReAct & CoT Tags -->
+      <!-- Planning and evaluation labels -->
       <g transform="translate(8, 28)">
         <rect width="86" height="36" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-indigo-border)" stroke-width="1" />
-        <text x="43" y="16" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">ReAct Framework</text>
-        <text x="43" y="28" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text-muted)" text-anchor="middle">Reason + Act Loop</text>
+        <text x="43" y="16" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Observe and act</text>
+        <text x="43" y="28" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text-muted)" text-anchor="middle">Model and tool loop</text>
       </g>
       <g transform="translate(104, 28)">
         <rect width="86" height="36" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-indigo-border)" stroke-width="1" />
-        <text x="43" y="16" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">CoT &amp; Reflection</text>
+        <text x="43" y="16" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Plan &amp; Check</text>
         <text x="43" y="28" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text-muted)" text-anchor="middle">Decompose &amp; Verify</text>
       </g>
     </g>
@@ -299,8 +299,8 @@
       </g>
 
       <text x="72" y="32" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--diagram-title)">Agent Orchestrator / Brain</text>
-      <text x="72" y="48" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="var(--diagram-text)">Foundation LLM with Autonomous Logic</text>
-      <text x="72" y="64" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">Evaluates State, Decides Actions, Halts on Goal</text>
+      <text x="72" y="48" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="var(--diagram-text)">Model proposes the next step</text>
+      <text x="72" y="64" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">Uses available context and tools; the application sets stop limits</text>
     </g>
 
     <!-- Card Border in Front -->
@@ -324,8 +324,8 @@
       </g>
 
       <text x="62" y="24" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="750" fill="var(--diagram-warning)">Tools Gateway</text>
-      <text x="62" y="40" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">Function Calling &amp; Schema Validation</text>
-      <text x="62" y="54" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)">Sandboxed execution &amp; auth verification</text>
+      <text x="62" y="40" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">Tool requests &amp; input validation</text>
+      <text x="62" y="54" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)">Optional isolation &amp; authorization checks</text>
     </g>
 
     <!-- Bottom: Data Sources & System Environment [Spacious 24px gap above at y=230] -->
@@ -368,8 +368,8 @@
       <tspan fill="var(--diagram-text)"> The agent evaluates task progress, consults working memory, invokes tools, and self-corrects based on observation feedback.</tspan>
     </text>
     <text x="46" y="36" font-family="Inter,Arial,sans-serif" font-size="11">
-      <tspan font-weight="750" fill="var(--diagram-title)">Operational Safety:</tspan>
-      <tspan fill="var(--diagram-text)"> Must implement hard stop conditions: maximum loop steps, budget quotas, permission boundaries, and escalation triggers.</tspan>
+      <tspan font-weight="750" fill="var(--diagram-title)">Application Limits:</tspan>
+      <tspan fill="var(--diagram-text)"> Set step and cost limits, permission boundaries, and review paths for the application.</tspan>
     </text>
   </g>
 </svg>

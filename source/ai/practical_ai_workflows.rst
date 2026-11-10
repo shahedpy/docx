@@ -10,21 +10,18 @@ increasing autonomy.
 
 Read :doc:`prompt_engineering` for ART, CO-STAR, and context preparation.
 For model behavior, evaluation, and agent fundamentals, start with
-:doc:`ai_engineering_concepts`. Product discovery and technical design remain
+:doc:`ai_engineering_concepts/index`. Product discovery and technical design remain
 grounded in :doc:`system analysis
 <../system_analysis_and_design/system_analysis>`.
 
 .. _ai-prompts-framework:
 
-PROMPTS full form
------------------
+PROMPTS
+-------
 
-In this guide, **PROMPTS** expands to **Pick, Refine, Operate, Make,
-Productize, Trigger, and Synthesize**. This is the workshop variant recorded
-in a `Claude 101 session recap
-<https://www.linkedin.com/posts/karthick-kannan1997_artificialintelligence-claudeai-aiagents-activity-7486280260821377024-yjD5>`__;
-it is a learning mnemonic rather than an industry standard. Other presentations
-may use different wording.
+Here, **PROMPTS** means **Pick, Refine, Operate, Make, Productize, Trigger,
+and Synthesize**. It is a learning mnemonic, not an industry standard; other
+versions may use different wording.
 
 .. figure:: assets/prompts-framework-full-form.svg
    :alt: PROMPTS full form: P is Pick, R is Refine, O is Operate, M is Make,
@@ -239,9 +236,8 @@ pronunciation, captions, timing, and the rights to supplied media or voices.
 Productize a problem you understand
 ------------------------------------
 
-Use **Operate → Make → Productize (OMP)** to carry one idea from evidence to
-a reviewed design and a working first version. Return to earlier stages
-when feedback invalidates an assumption.
+Carry one idea from evidence to a reviewed design and a working first version.
+Return to earlier stages when feedback invalidates an assumption.
 
 .. figure:: assets/ai-workflow-evidence-to-product.svg
    :alt: Operate produces evidence, Make turns it into a design, and Productize
@@ -256,18 +252,11 @@ when feedback invalidates an assumption.
 Validate before building
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
-**VIBE** is a planning mnemonic here: **Validate → Identify → Build → Execute**.
-Validate that the problem matters; identify the audience, root cause, and
-smallest useful outcome; build that outcome; then execute a controlled pilot
-and learn from real use. Use :doc:`system analysis
-<../system_analysis_and_design/system_analysis>` for the underlying
-requirements and feasibility work.
-
-Use **SAGE** as a screening checklist: **Solves** a real problem, **Assists**
-the intended user, offers **Repeat value**, and is **Easy** enough to adopt.
-These are teaching mnemonics, not validated scoring systems. Describe a
-"WOW feature" as one demonstrably valuable user outcome, rather than an
-extra feature added for novelty.
+Before building, check that the problem matters, identify the intended user,
+and define the smallest useful outcome. Plan requirements and feasibility
+with :doc:`system analysis
+<../system_analysis_and_design/system_analysis>`. Add features when user
+evidence supports them, not just for novelty.
 
 .. list-table:: Choose the experiment for the question
    :header-rows: 1
@@ -347,7 +336,7 @@ complete user task, including missing input, permission failures, operating
 cost, and recovery, rather than only checking each generated answer.
 
 See :ref:`ai-agents` for agent-system components and
-:doc:`agent_protocols` for communication boundaries. Keep a human responsible
+:doc:`agent_protocols/index` for communication boundaries. Keep a human responsible
 for product decisions, permission changes, and corrections.
 
 Worked example: AI learning-readiness assessment
@@ -406,6 +395,6 @@ Related topics
 
 * :doc:`resources` for external tool references.
 * :ref:`ai-reusable-skills` for repeatable procedures.
-* :doc:`agent_protocols` for model/tool and agent communication boundaries.
+* :doc:`agent_protocols/index` for model/tool and agent communication boundaries.
 * :doc:`../software_testing/index` for test design and acceptance evidence.
 * :doc:`../devops/delivery/cicd` for release, rollout, and recovery practices.
