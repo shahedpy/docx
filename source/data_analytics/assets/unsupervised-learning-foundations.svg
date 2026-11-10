@@ -1,0 +1,433 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" width="1000" height="600" role="img" aria-labelledby="usl-title usl-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="usl-title">Unsupervised Learning: Structure Discovery, Clustering and Dimensionality Reduction</title>
+  <desc id="usl-desc">An interactive educational infographic illustrating Unsupervised Learning: discovering hidden patterns and manifold structure in unlabeled data (X), highlighting clustering and dimensionality reduction.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+
+        --c-blue: #2563EB;
+        --c-blue-soft: #EFF6FF;
+        --c-blue-border: #93C5FD;
+        --c-blue-text: #1E40AF;
+
+        --c-purple: #7C3AED;
+        --c-purple-soft: #F5F3FF;
+        --c-purple-border: #DDD6FE;
+        --c-purple-text: #5B21B6;
+
+        --c-rose: #E11D48;
+        --c-rose-soft: #FFF1F2;
+        --c-rose-border: #FECDD3;
+        --c-rose-text: #9F1239;
+
+        --c-emerald: #059669;
+        --c-emerald-soft: #ECFDF5;
+        --c-emerald-border: #A7F3D0;
+        --c-emerald-text: #065F46;
+
+        --c-amber: #D97706;
+        --c-amber-soft: #FFFBEB;
+        --c-amber-border: #FDE68A;
+        --c-amber-text: #92400E;
+
+        --c-cyan: #0891B2;
+        --c-cyan-soft: #ECFEFF;
+        --c-cyan-border: #A5F3FC;
+        --c-cyan-text: #155E75;
+
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: 0.35;
+
+          --c-blue: #60A5FA;
+          --c-blue-soft: #1E3A8A;
+          --c-blue-border: #3B82F6;
+          --c-blue-text: #BFDBFE;
+
+          --c-purple: #A78BFA;
+          --c-purple-soft: #3B0764;
+          --c-purple-border: #7C3AED;
+          --c-purple-text: #DDD6FE;
+
+          --c-rose: #FB7185;
+          --c-rose-soft: #4C0519;
+          --c-rose-border: #E11D48;
+          --c-rose-text: #FECDD3;
+
+          --c-emerald: #34D399;
+          --c-emerald-soft: #064E3B;
+          --c-emerald-border: #059669;
+          --c-emerald-text: #A7F3D0;
+
+          --c-amber: #FBBF24;
+          --c-amber-soft: #451A03;
+          --c-amber-border: #D97706;
+          --c-amber-text: #FDE68A;
+
+          --c-cyan: #22D3EE;
+          --c-cyan-soft: #164E63;
+          --c-cyan-border: #0891B2;
+          --c-cyan-text: #A5F3FC;
+
+          --badge-accent-text: #0F172A;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: 0.35;
+
+        --c-blue: #60A5FA;
+        --c-blue-soft: #1E3A8A;
+        --c-blue-border: #3B82F6;
+        --c-blue-text: #BFDBFE;
+
+        --c-purple: #A78BFA;
+        --c-purple-soft: #3B0764;
+        --c-purple-border: #7C3AED;
+        --c-purple-text: #DDD6FE;
+
+        --c-rose: #FB7185;
+        --c-rose-soft: #4C0519;
+        --c-rose-border: #E11D48;
+        --c-rose-text: #FECDD3;
+
+        --c-emerald: #34D399;
+        --c-emerald-soft: #064E3B;
+        --c-emerald-border: #059669;
+        --c-emerald-text: #A7F3D0;
+
+        --c-amber: #FBBF24;
+        --c-amber-soft: #451A03;
+        --c-amber-border: #D97706;
+        --c-amber-text: #FDE68A;
+
+        --c-cyan: #22D3EE;
+        --c-cyan-soft: #164E63;
+        --c-cyan-border: #0891B2;
+        --c-cyan-text: #A5F3FC;
+
+        --badge-accent-text: #0F172A;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+
+        --c-blue: #2563EB;
+        --c-blue-soft: #EFF6FF;
+        --c-blue-border: #93C5FD;
+        --c-blue-text: #1E40AF;
+
+        --c-purple: #7C3AED;
+        --c-purple-soft: #F5F3FF;
+        --c-purple-border: #DDD6FE;
+        --c-purple-text: #5B21B6;
+
+        --c-rose: #E11D48;
+        --c-rose-soft: #FFF1F2;
+        --c-rose-border: #FECDD3;
+        --c-rose-text: #9F1239;
+
+        --c-emerald: #059669;
+        --c-emerald-soft: #ECFDF5;
+        --c-emerald-border: #A7F3D0;
+        --c-emerald-text: #065F46;
+
+        --c-amber: #D97706;
+        --c-amber-soft: #FFFBEB;
+        --c-amber-border: #FDE68A;
+        --c-amber-text: #92400E;
+
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+      }
+
+      .card-transition {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .card-transition:hover {
+        transform: translateY(-2px);
+      }
+
+      @keyframes packet-usl {
+        0% { offset-distance: 0%; opacity: 0; }
+        15% { opacity: 1; }
+        85% { opacity: 1; }
+        100% { offset-distance: 100%; opacity: 0; }
+      }
+      .packet-dot {
+        animation: packet-usl 2.8s infinite linear;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .packet-dot {
+          animation: none !important;
+          display: none !important;
+        }
+      }
+    </style>
+
+    <filter id="usl-shadow" x="-6%" y="-6%" width="112%" height="114%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+
+    <marker id="usl-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 Z" fill="var(--c-amber)"/>
+    </marker>
+    <marker id="usl-arrow-cyan" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 Z" fill="var(--c-cyan)"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1000" height="600" rx="12" fill="var(--diagram-bg)"/>
+
+  <!-- ==================== HEADER ==================== -->
+  <g transform="translate(32, 22)">
+    <rect x="0" y="0" width="206" height="22" rx="4" fill="var(--c-amber-soft)" stroke="var(--c-amber-border)" stroke-width="1"/>
+    <text x="103" y="15" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--c-amber-text)" letter-spacing="0.06em">UNSUPERVISED LEARNING</text>
+    
+    <text x="0" y="46" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="800" fill="var(--diagram-title)">Unsupervised Learning: Pattern Discovery in Unlabeled Data</text>
+    <text x="0" y="66" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="450" fill="var(--diagram-text-muted)">Extracting latent structure, natural groupings, and compact representations without predefined outcome targets</text>
+  </g>
+
+  <!-- ==================== TOP FLOW: 3-STAGE PIPELINE ==================== -->
+  <g transform="translate(32, 98)">
+    <rect width="936" height="120" rx="8" fill="var(--diagram-surface)" filter="url(#usl-shadow)"/>
+
+    <!-- Stage 1: Unlabeled Data (X) -->
+    <g transform="translate(34, 18)">
+      <path d="M 12 18 A 26 10 0 0 1 64 18 L 64 46 A 26 10 0 0 1 12 46 Z" fill="var(--c-amber-soft)" stroke="var(--c-amber)" stroke-width="1.5"/>
+      <ellipse cx="38" cy="18" rx="26" ry="10" fill="var(--c-amber-soft)" stroke="var(--c-amber)" stroke-width="1.5"/>
+      <line x1="12" y1="32" x2="64" y2="32" stroke="var(--c-amber-border)" stroke-width="1.2"/>
+      
+      <text x="38" y="70" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="750" fill="var(--diagram-title)">Unlabeled Data (X)</text>
+      <text x="38" y="84" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Feature matrix only (no y)</text>
+    </g>
+
+    <!-- Connector 1 -->
+    <path d="M 190 60 L 276 60" fill="none" stroke="var(--c-amber)" stroke-width="2" marker-end="url(#usl-arrow)"/>
+    <circle r="4" fill="var(--c-amber)" class="packet-dot" style="offset-path: path('M 190 60 L 276 60');"/>
+
+    <!-- Stage 2: Pattern Discovery Engine -->
+    <g transform="translate(290, 14)">
+      <rect width="320" height="92" rx="6" fill="var(--c-purple-soft)" stroke="var(--c-purple-border)" stroke-width="1.2"/>
+      <circle cx="28" cy="28" r="14" fill="var(--diagram-surface)" stroke="var(--c-purple)" stroke-width="1.5"/>
+      <circle cx="24" cy="24" r="2.2" fill="var(--c-purple)"/>
+      <circle cx="32" cy="24" r="2.2" fill="var(--c-purple)"/>
+      <circle cx="28" cy="32" r="2.2" fill="var(--c-purple)"/>
+
+      <text x="52" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="750" fill="var(--c-purple-text)">Discover Patterns &amp; Topology</text>
+      <text x="52" y="40" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Geometric distance, density, or variance manifolds</text>
+
+      <rect x="14" y="54" width="292" height="26" rx="4" fill="var(--diagram-surface)" stroke="var(--c-purple-border)" stroke-width="1"/>
+      <text x="160" y="71" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="var(--c-purple-text)">kmeans.fit_predict(X) | pca.fit_transform(X)</text>
+    </g>
+
+    <!-- Connector 2 -->
+    <path d="M 624 60 L 710 60" fill="none" stroke="var(--c-cyan)" stroke-width="2" marker-end="url(#usl-arrow-cyan)"/>
+    <circle r="4" fill="var(--c-cyan)" class="packet-dot" style="offset-path: path('M 624 60 L 710 60');"/>
+
+    <!-- Stage 3: Uncovered Insights -->
+    <g transform="translate(724, 14)">
+      <rect width="190" height="92" rx="6" fill="var(--c-cyan-soft)" stroke="var(--c-cyan-border)" stroke-width="1.2"/>
+      <circle cx="28" cy="28" r="14" fill="var(--diagram-surface)" stroke="var(--c-cyan)" stroke-width="1.5"/>
+      <circle cx="24" cy="26" r="3" fill="var(--c-cyan)"/>
+      <circle cx="32" cy="26" r="3" fill="var(--c-amber)"/>
+
+      <text x="50" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="750" fill="var(--c-cyan-text)">Actionable Insights</text>
+      <text x="50" y="40" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Cohorts &amp; low-D coordinates</text>
+
+      <text x="14" y="66" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">• Customer segmentation</text>
+      <text x="14" y="80" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">• Anomaly &amp; fraud detection</text>
+    </g>
+
+    <!-- Front Border -->
+    <rect width="936" height="120" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- ==================== MIDDLE SECTION: CLUSTERING VS REDUCTION ==================== -->
+  <!-- Left Card: CLUSTERING (x=32, y=236, w=458, h=280) -->
+  <g transform="translate(32, 236)" class="card-transition">
+    <rect width="458" height="280" rx="8" fill="var(--diagram-surface)" filter="url(#usl-shadow)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 450 0 Q 458 0 458 8 L 458 34 L 0 34 Z" fill="var(--c-amber-soft)"/>
+    <line x1="0" y1="34" x2="458" y2="34" stroke="var(--c-amber-border)" stroke-width="1"/>
+    <circle cx="18" cy="17" r="4.5" fill="var(--c-amber)"/>
+    <text x="32" y="21" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="750" fill="var(--c-amber-text)">Pillar A: Clustering (Partitioning &amp; Density)</text>
+
+    <!-- Content Split -->
+    <g transform="translate(16, 44)">
+      <!-- Left: Mini Cluster Scatter (width 124) -->
+      <g>
+        <line x1="18" y1="124" x2="130" y2="124" stroke="var(--diagram-border)" stroke-width="1.5"/>
+        <line x1="18" y1="124" x2="18" y2="16" stroke="var(--diagram-border)" stroke-width="1.5"/>
+        <text x="8" y="14" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--c-amber-text)">x2</text>
+        <text x="122" y="136" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-text-muted)">x1</text>
+
+        <!-- Cluster 1 Envelope (Rose) -->
+        <ellipse cx="50" cy="50" rx="28" ry="20" fill="var(--c-rose-soft)" stroke="var(--c-rose)" stroke-width="1.2" stroke-dasharray="3,3" opacity="0.8"/>
+        <circle cx="42" cy="46" r="2.8" fill="var(--c-rose)"/>
+        <circle cx="56" cy="40" r="2.8" fill="var(--c-rose)"/>
+        <circle cx="62" cy="52" r="2.8" fill="var(--c-rose)"/>
+        <circle cx="48" cy="58" r="2.8" fill="var(--c-rose)"/>
+
+        <!-- Cluster 2 Envelope (Amber) -->
+        <ellipse cx="102" cy="88" rx="26" ry="18" fill="var(--c-amber-soft)" stroke="var(--c-amber)" stroke-width="1.2" stroke-dasharray="3,3" opacity="0.8"/>
+        <circle cx="94" cy="84" r="2.8" fill="var(--c-amber)"/>
+        <circle cx="106" cy="80" r="2.8" fill="var(--c-amber)"/>
+        <circle cx="112" cy="90" r="2.8" fill="var(--c-amber)"/>
+        <circle cx="100" cy="96" r="2.8" fill="var(--c-amber)"/>
+      </g>
+
+      <!-- Right: Explanation & Algorithms (starts at x=148, width 270) -->
+      <g transform="translate(148, 4)">
+        <rect width="270" height="26" rx="4" fill="var(--c-amber-soft)" stroke="var(--c-amber-border)" stroke-width="1"/>
+        <text x="12" y="17" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--c-amber-text)">Objective: Grouping by Proximity</text>
+
+        <text x="0" y="46" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)">Typical Real-World Tasks:</text>
+        <text x="0" y="62" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">• Customer behavioral segmentation</text>
+        <text x="0" y="76" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">• Image color quantization</text>
+        <text x="0" y="90" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">• Anomaly &amp; fraud pattern discovery</text>
+
+        <text x="0" y="112" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)">Flagship Algorithms:</text>
+        <text x="0" y="126" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--c-amber-text)">K-Means (spherical/centroid)</text>
+        <text x="0" y="140" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--c-amber-text)">DBSCAN (density), Hierarchical</text>
+      </g>
+    </g>
+
+    <!-- Code box at bottom -->
+    <g transform="translate(18, 218)">
+      <rect width="422" height="46" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="14" y="20" font-family="ui-monospace, monospace" font-size="9.5" fill="var(--diagram-text)">kmeans = <tspan fill="var(--c-amber)">KMeans(n_clusters=3)</tspan></text>
+      <text x="14" y="36" font-family="ui-monospace, monospace" font-size="9.5" fill="var(--diagram-text)">clusters = kmeans.fit_predict(X)</text>
+    </g>
+
+    <!-- Front Border -->
+    <rect width="458" height="280" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Right Card: DIMENSIONALITY REDUCTION (x=510, y=236, w=458, h=280) -->
+  <g transform="translate(510, 236)" class="card-transition">
+    <rect width="458" height="280" rx="8" fill="var(--diagram-surface)" filter="url(#usl-shadow)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 450 0 Q 458 0 458 8 L 458 34 L 0 34 Z" fill="var(--c-cyan-soft)"/>
+    <line x1="0" y1="34" x2="458" y2="34" stroke="var(--c-cyan-border)" stroke-width="1"/>
+    <circle cx="18" cy="17" r="4.5" fill="var(--c-cyan)"/>
+    <text x="32" y="21" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="750" fill="var(--c-cyan-text)">Pillar B: Dimensionality Reduction (Projection)</text>
+
+    <!-- Content Split -->
+    <g transform="translate(16, 44)">
+      <!-- Left: 3D to 2D projection diagram (width 124) -->
+      <g>
+        <!-- 3D coordinate preview -->
+        <line x1="16" y1="110" x2="68" y2="110" stroke="var(--diagram-border)" stroke-width="1.2"/>
+        <line x1="16" y1="110" x2="16" y2="52" stroke="var(--diagram-border)" stroke-width="1.2"/>
+        <text x="8" y="50" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">x3</text>
+        <text x="70" y="114" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">x1</text>
+
+        <circle cx="34" cy="74" r="2.5" fill="var(--c-rose)"/>
+        <circle cx="44" cy="64" r="2.5" fill="var(--c-rose)"/>
+        <circle cx="54" cy="80" r="2.5" fill="var(--c-rose)"/>
+
+        <!-- Arrow -->
+        <path d="M 68 76 L 82 76" fill="none" stroke="var(--c-cyan)" stroke-width="1.8" marker-end="url(#usl-arrow-cyan)"/>
+
+        <!-- 2D Projected plane -->
+        <line x1="88" y1="110" x2="132" y2="110" stroke="var(--diagram-border)" stroke-width="1.2"/>
+        <line x1="88" y1="110" x2="88" y2="52" stroke="var(--diagram-border)" stroke-width="1.2"/>
+        <text x="84" y="48" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--c-cyan-text)">PC2</text>
+        <text x="128" y="122" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--c-cyan-text)">PC1</text>
+
+        <circle cx="102" cy="94" r="2.5" fill="var(--c-cyan)"/>
+        <circle cx="112" cy="82" r="2.5" fill="var(--c-cyan)"/>
+        <circle cx="122" cy="70" r="2.5" fill="var(--c-cyan)"/>
+      </g>
+
+      <!-- Right: Explanation & Algorithms (starts at x=148, width 270) -->
+      <g transform="translate(148, 4)">
+        <rect width="270" height="26" rx="4" fill="var(--c-cyan-soft)" stroke="var(--c-cyan-border)" stroke-width="1"/>
+        <text x="12" y="17" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--c-cyan-text)">Objective: Variance &amp; Compression</text>
+
+        <text x="0" y="46" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)">Typical Real-World Tasks:</text>
+        <text x="0" y="62" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">• High-D exploratory visualization</text>
+        <text x="0" y="76" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">• Mitigating curse of dimensionality</text>
+        <text x="0" y="90" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">• Feature compression &amp; speedup</text>
+
+        <text x="0" y="112" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)">Flagship Techniques:</text>
+        <text x="0" y="126" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--c-cyan-text)">PCA (orthogonal maximum variance)</text>
+        <text x="0" y="140" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--c-cyan-text)">t-SNE &amp; UMAP (non-linear 2D maps)</text>
+      </g>
+    </g>
+
+    <!-- Code box at bottom -->
+    <g transform="translate(18, 218)">
+      <rect width="422" height="46" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="14" y="20" font-family="ui-monospace, monospace" font-size="9.5" fill="var(--diagram-text)">pca = <tspan fill="var(--c-cyan)">PCA(n_components=2)</tspan></text>
+      <text x="14" y="36" font-family="ui-monospace, monospace" font-size="9.5" fill="var(--diagram-text)">X_2d = pca.fit_transform(X)</text>
+    </g>
+
+    <!-- Front Border -->
+    <rect width="458" height="280" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- ==================== BOTTOM ARCHITECTURAL BANNER ==================== -->
+  <g transform="translate(32, 532)">
+    <rect width="936" height="50" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+    
+    <text x="20" y="21" font-family="system-ui, -apple-system, sans-serif" font-size="11">
+      <tspan font-weight="750" fill="var(--c-amber-text)">Unlabeled Signal:</tspan>
+      <tspan fill="var(--diagram-text)" dx="6">Unsupervised methods extract structure from input features (X) without target labels (y).</tspan>
+    </text>
+    <text x="20" y="39" font-family="system-ui, -apple-system, sans-serif" font-size="11">
+      <tspan font-weight="750" fill="var(--c-cyan-text)">Validation Metric:</tspan>
+      <tspan fill="var(--diagram-text)" dx="6">Validation relies on geometric separation (Silhouette, Davies-Bouldin) and subject domain utility.</tspan>
+    </text>
+  </g>
+</svg>
