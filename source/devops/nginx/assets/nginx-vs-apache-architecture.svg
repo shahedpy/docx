@@ -1,0 +1,278 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Nginx vs Apache Architectural Comparison</title>
+  <desc id="desc">Visual comparison contrasting Nginx's asynchronous event-driven worker model where a single worker multiplexes thousands of concurrent connections via non-blocking event loops against Apache's process and thread-based multi-processing modules where each connection consumes a dedicated thread or process. Both serve static content and proxy dynamic applications, often working in tandem.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #ECFEFF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #ECFEFF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #007C83;
+        --diagram-accent-surface: #ECFEFF;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-success: #0D9488;
+        --diagram-success-surface: #F0FDFA;
+        --badge-accent-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-bg-start: #152232;
+          --diagram-bg-end: #132e31;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #174145;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-accent: #2DD4BF;
+          --diagram-accent-surface: #174145;
+          --diagram-code-bg: #0B131E;
+          --diagram-code-border: #2D3F56;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .25;
+          --diagram-arrow-muted: #94A3B8;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --badge-accent-text: #042F2E;
+          --badge-warning-text: #451A03;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-bg-start: #152232;
+        --diagram-bg-end: #132e31;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #174145;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-accent: #2DD4BF;
+        --diagram-accent-surface: #174145;
+        --diagram-code-bg: #0B131E;
+        --diagram-code-border: #2D3F56;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .25;
+        --diagram-arrow-muted: #94A3B8;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --badge-accent-text: #042F2E;
+        --badge-warning-text: #451A03;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #ECFEFF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #ECFEFF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #007C83;
+        --diagram-accent-surface: #ECFEFF;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-success: #0D9488;
+        --diagram-success-surface: #F0FDFA;
+        --badge-accent-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+      }
+      .flow-stream {
+        stroke-dasharray: 6 6;
+        animation: flowDash 2.4s linear infinite;
+      }
+      .loop-rotate {
+        animation: spinLoop 8s linear infinite;
+        transform-origin: 270px 289px;
+      }
+      @keyframes flowDash {
+        to {
+          stroke-dashoffset: -24;
+        }
+      }
+      @keyframes spinLoop {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream, .loop-rotate {
+          animation: none !important;
+        }
+        .flow-packet {
+          display: none !important;
+        }
+        animate,
+        animateMotion {
+          dur: 0s !important;
+          repeatCount: 0 !important;
+        }
+      }
+    </style>
+    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/>
+    </filter>
+    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #007C83)"/>
+    </marker>
+    <marker id="arrow-warn" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-warning, #D97706)"/>
+    </marker>
+  </defs>
+
+  <!-- Background Base Canvas -->
+  <rect width="1200" height="680" rx="20" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+
+  <!-- Top Title Header -->
+  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent, #007C83)" text-anchor="start" data-safe-width="1080" data-safe-height="20"><tspan x="60" dy="0">DEVOPS / ARCHITECTURAL COMPARISON</tspan></text>
+  <text x="60" y="78" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="30" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="1080" data-safe-height="38"><tspan x="60" dy="0">Nginx vs. Apache Architectural Concurrency Model</tspan></text>
+  <text x="60" y="112" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="16" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="24"><tspan x="60" dy="0">Event-driven non-blocking multiplexing versus process and thread-based execution models under concurrent load.</tspan></text>
+
+  <!-- ==================== LEFT COLUMN: NGINX (x=60, w=525) ==================== -->
+  <g id="card-nginx-arch">
+    <rect x="60" y="150" width="525" height="430" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="none" filter="url(#shadow)"/>
+    <path d="M 76 150 H 569 A 16 16 0 0 1 585 166 V 195 H 60 V 166 A 16 16 0 0 1 76 150 Z" fill="var(--diagram-surface-strong, #ECFEFF)" stroke="none"/>
+    <circle cx="82" cy="172" r="4" fill="var(--diagram-accent, #007C83)"/>
+    <circle cx="96" cy="172" r="4" fill="var(--diagram-accent, #007C83)"/>
+    <circle cx="110" cy="172" r="4" fill="var(--diagram-accent, #007C83)"/>
+    <text x="126" y="177" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="320" data-safe-height="18"><tspan x="126" dy="0">NGINX: ASYNCHRONOUS EVENT-DRIVEN</tspan></text>
+    <rect x="465" y="163" width="105" height="20" rx="4" fill="var(--diagram-accent, #007C83)"/>
+    <text x="517" y="177" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10.5" font-weight="800" fill="var(--badge-accent-text, #FFFFFF)" text-anchor="middle" data-safe-width="95" data-safe-height="14"><tspan x="517" dy="0">SINGLE THREAD</tspan></text>
+
+    <!-- Architecture Visual Schema: Event Loop Container -->
+    <rect x="80" y="206" width="485" height="166" rx="8" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+
+    <!-- Client Ingress Lines -->
+    <text x="96" y="228" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="130" data-safe-height="16"><tspan x="96" dy="0">10,000+ Clients</tspan></text>
+    <path d="M100 250 H180" fill="none" stroke="var(--diagram-accent, #007C83)" stroke-width="2" class="flow-stream" marker-end="url(#arrow)"/>
+    <path d="M100 276 H180" fill="none" stroke="var(--diagram-accent, #007C83)" stroke-width="2" class="flow-stream" marker-end="url(#arrow)"/>
+    <path d="M100 304 H180" fill="none" stroke="var(--diagram-accent, #007C83)" stroke-width="2" class="flow-stream" marker-end="url(#arrow)"/>
+    <path d="M100 330 H180" fill="none" stroke="var(--diagram-accent, #007C83)" stroke-width="2" class="flow-stream" marker-end="url(#arrow)"/>
+
+    <!-- Central Event Loop Mechanism (Centered at cy=289) -->
+    <circle cx="270" cy="289" r="46" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent, #007C83)" stroke-width="2.5"/>
+    <!-- Event Loop Wheel Indicator -->
+    <g class="loop-rotate">
+      <circle cx="270" cy="289" r="3" fill="var(--diagram-accent, #007C83)"/>
+      <line x1="270" y1="265" x2="270" y2="313" stroke="var(--diagram-accent, #007C83)" stroke-width="1.5" stroke-dasharray="2 2"/>
+      <line x1="246" y1="289" x2="294" y2="289" stroke="var(--diagram-accent, #007C83)" stroke-width="1.5" stroke-dasharray="2 2"/>
+    </g>
+    <text x="270" y="284" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="800" fill="var(--diagram-title, #0F172A)" text-anchor="middle" data-safe-width="80" data-safe-height="16"><tspan x="270" dy="0">EVENT LOOP</tspan></text>
+    <text x="270" y="300" font-family="ui-monospace,Menlo,monospace" font-size="10" font-weight="600" fill="var(--diagram-accent, #007C83)" text-anchor="middle" data-safe-width="80" data-safe-height="14"><tspan x="270" dy="0">epoll / kqueue</tspan></text>
+
+    <!-- Single Worker Output -->
+    <path d="M316 289 H370" fill="none" stroke="var(--diagram-accent, #007C83)" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <rect x="375" y="244" width="175" height="90" rx="6" fill="var(--diagram-surface-strong, #ECFEFF)" stroke="var(--diagram-accent, #007C83)" stroke-width="1.5"/>
+    <text x="462" y="268" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle" data-safe-width="160" data-safe-height="16"><tspan x="462" dy="0">1 Worker Process</tspan></text>
+    <text x="462" y="289" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10.5" font-weight="500" fill="var(--diagram-text, #172033)" text-anchor="middle" data-safe-width="160" data-safe-height="14"><tspan x="462" dy="0">Non-blocking State Machine</tspan></text>
+    <text x="462" y="310" font-family="ui-monospace,Menlo,monospace" font-size="10" font-weight="700" fill="var(--diagram-accent, #007C83)" text-anchor="middle" data-safe-width="160" data-safe-height="14"><tspan x="462" dy="0">~2-5 MB Fixed Memory</tspan></text>
+
+    <!-- Nginx Trait Points -->
+    <rect x="80" y="384" width="485" height="180" rx="8" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <text x="96" y="408" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12.5" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="450" data-safe-height="16"><tspan x="96" dy="0">Key Architectural Characteristics:</tspan></text>
+    <text x="96" y="430" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="450" data-safe-height="120">
+      <tspan x="96" dy="0">• Concurrency: 1 worker multiplexes thousands of active connections without threads.</tspan>
+      <tspan x="96" dy="21">• Memory Footprint: Flat, predictable O(1) memory per core regardless of concurrency.</tspan>
+      <tspan x="96" dy="21">• Context Switching: Minimal; CPU stays executing request states instead of thread swaps.</tspan>
+      <tspan x="96" dy="21">• Static Performance: Industry standard for zero-copy file transfer and SSL/TLS offload.</tspan>
+      <tspan x="96" dy="21">• Configuration: Centralized in compiled memory; fast lookups, no directory file reads.</tspan>
+    </text>
+
+    <!-- Topmost Card Border Overlay -->
+    <rect x="60" y="150" width="525" height="430" rx="16" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1.5"/>
+  </g>
+
+  <!-- ==================== RIGHT COLUMN: APACHE (x=615, w=525) ==================== -->
+  <g id="card-apache-arch">
+    <rect x="615" y="150" width="525" height="430" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="none" filter="url(#shadow)"/>
+    <path d="M 631 150 H 1124 A 16 16 0 0 1 1140 166 V 195 H 615 V 166 A 16 16 0 0 1 631 150 Z" fill="var(--diagram-warning-surface, #FFFBEB)" stroke="none"/>
+    <circle cx="637" cy="172" r="4" fill="var(--diagram-warning, #D97706)"/>
+    <circle cx="651" cy="172" r="4" fill="var(--diagram-warning, #D97706)"/>
+    <circle cx="665" cy="172" r="4" fill="var(--diagram-warning, #D97706)"/>
+    <text x="681" y="177" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="320" data-safe-height="18"><tspan x="681" dy="0">APACHE: PROCESS / THREAD PER REQUEST</tspan></text>
+    <rect x="1015" y="163" width="110" height="20" rx="4" fill="var(--diagram-warning, #D97706)"/>
+    <text x="1070" y="177" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10.5" font-weight="800" fill="var(--badge-warning-text, #FFFFFF)" text-anchor="middle" data-safe-width="100" data-safe-height="14"><tspan x="1070" dy="0">MULTI-PROCESS</tspan></text>
+
+    <!-- Architecture Visual Schema: Process / Thread Pool Container (Extended to 166px height) -->
+    <rect x="635" y="206" width="485" height="166" rx="8" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+
+    <!-- Client Ingress Lines -->
+    <text x="651" y="228" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="130" data-safe-height="16"><tspan x="651" dy="0">Concurrent Clients</tspan></text>
+    <path d="M655 250 H735" fill="none" stroke="var(--diagram-warning, #D97706)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-warn)"/>
+    <path d="M655 278 H735" fill="none" stroke="var(--diagram-warning, #D97706)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-warn)"/>
+    <path d="M655 306 H735" fill="none" stroke="var(--diagram-warning, #D97706)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-warn)"/>
+    <path d="M655 334 H735" fill="none" stroke="var(--diagram-warning, #D97706)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-warn)"/>
+
+    <!-- Process / Thread Slots (Generous 26px clearance below Process N to container bottom at 372) -->
+    <g transform="translate(745 238)">
+      <!-- Thread 1 -->
+      <rect x="0" y="0" width="165" height="24" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-warning, #D97706)" stroke-width="1"/>
+      <text x="82" y="16" font-family="ui-monospace,Menlo,monospace" font-size="10.5" font-weight="600" fill="var(--diagram-text, #172033)" text-anchor="middle"><tspan x="82" dy="0">Process 1 / Thread A</tspan></text>
+      <!-- Thread 2 -->
+      <rect x="0" y="28" width="165" height="24" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-warning, #D97706)" stroke-width="1"/>
+      <text x="82" y="44" font-family="ui-monospace,Menlo,monospace" font-size="10.5" font-weight="600" fill="var(--diagram-text, #172033)" text-anchor="middle"><tspan x="82" dy="0">Process 2 / Thread B</tspan></text>
+      <!-- Thread 3 -->
+      <rect x="0" y="56" width="165" height="24" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-warning, #D97706)" stroke-width="1"/>
+      <text x="82" y="72" font-family="ui-monospace,Menlo,monospace" font-size="10.5" font-weight="600" fill="var(--diagram-text, #172033)" text-anchor="middle"><tspan x="82" dy="0">Process 3 / Thread C</tspan></text>
+      <!-- Thread 4: Process N (Context Swap) - bottom edge at y=346, box ends at 372 -->
+      <rect x="0" y="84" width="165" height="24" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-warning, #D97706)" stroke-width="1"/>
+      <text x="82" y="100" font-family="ui-monospace,Menlo,monospace" font-size="10.5" font-weight="600" fill="var(--diagram-text, #172033)" text-anchor="middle"><tspan x="82" dy="0">Process N (Context Swap)</tspan></text>
+    </g>
+
+    <!-- Memory Scaling Callout -->
+    <rect x="930" y="244" width="175" height="96" rx="6" fill="var(--diagram-warning-surface, #FFFBEB)" stroke="var(--diagram-warning, #D97706)" stroke-width="1.5"/>
+    <text x="1017" y="270" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle" data-safe-width="160" data-safe-height="16"><tspan x="1017" dy="0">MPM Concurrency</tspan></text>
+    <text x="1017" y="292" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10.5" font-weight="500" fill="var(--diagram-text, #172033)" text-anchor="middle" data-safe-width="160" data-safe-height="14"><tspan x="1017" dy="0">Prefork / Worker / Event</tspan></text>
+    <text x="1017" y="314" font-family="ui-monospace,Menlo,monospace" font-size="10" font-weight="700" fill="var(--diagram-warning, #D97706)" text-anchor="middle" data-safe-width="160" data-safe-height="14"><tspan x="1017" dy="0">Linear O(N) RAM Growth</tspan></text>
+
+    <!-- Apache Trait Points -->
+    <rect x="635" y="384" width="485" height="180" rx="8" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <text x="651" y="408" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12.5" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="450" data-safe-height="16"><tspan x="651" dy="0">Key Architectural Characteristics:</tspan></text>
+    <text x="651" y="430" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="450" data-safe-height="120">
+      <tspan x="651" dy="0">• Concurrency: Dedicates an OS thread/process per connection; capped by system limits.</tspan>
+      <tspan x="651" dy="21">• Memory Footprint: Higher overhead per connection (each thread requires stack memory).</tspan>
+      <tspan x="651" dy="21">• Dynamic Processing: Direct embedded module support (e.g. mod_php, mod_python).</tspan>
+      <tspan x="651" dy="21">• Configuration: Decentralized .htaccess allows runtime directory overrides without reload.</tspan>
+      <tspan x="651" dy="21">• Best Practice: Often deployed behind Nginx (Nginx for edge SSL/static, Apache for PHP).</tspan>
+    </text>
+
+    <!-- Topmost Card Border Overlay -->
+    <rect x="615" y="150" width="525" height="430" rx="16" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1.5"/>
+  </g>
+
+  <!-- ==================== FOOTER SUMMARY BANNER ==================== -->
+  <rect x="60" y="612" width="1080" height="46" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="80" y="640" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" data-safe-width="1040" data-safe-height="20">
+    <tspan font-weight="700" fill="var(--diagram-title, #0F172A)">Production Paradigm:</tspan>
+    <tspan x="225" font-weight="400" fill="var(--diagram-text, #172033)">Nginx excels at high-concurrency edge routing, SSL offload, and static caching;</tspan>
+    <tspan x="725" font-weight="400" fill="var(--diagram-text-muted, #526176)">both can serve static files and proxy dynamic applications.</tspan>
+  </text>
+
+  <!-- Outer Canvas Border Overlay -->
+  <rect width="1200" height="680" rx="20" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+</svg>

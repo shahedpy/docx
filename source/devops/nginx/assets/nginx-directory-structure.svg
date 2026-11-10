@@ -1,0 +1,255 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Nginx Filesystem Directory Structure and File Layout</title>
+  <desc id="desc">Visual taxonomy of Nginx's Linux filesystem directory structure. Explains the main configuration file /etc/nginx/nginx.conf, modular includes in conf.d and Debian sites-available and sites-enabled symlinks, default web root /var/www/html, access and error logs in /var/log/nginx, and runtime configuration inspection with nginx -T.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #ECFEFF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #ECFEFF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #007C83;
+        --diagram-accent-surface: #ECFEFF;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+        --diagram-success: #0D9488;
+        --diagram-success-surface: #F0FDFA;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-bg-start: #152232;
+          --diagram-bg-end: #132e31;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #174145;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-accent: #2DD4BF;
+          --diagram-accent-surface: #174145;
+          --diagram-code-bg: #0B131E;
+          --diagram-code-border: #2D3F56;
+          --diagram-code-header: #152232;
+          --diagram-code-header-text: #94A3B8;
+          --diagram-code-text: #A7F3D0;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .25;
+          --diagram-arrow-muted: #94A3B8;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --badge-accent-text: #042F2E;
+          --badge-success-text: #022C22;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-bg-start: #152232;
+        --diagram-bg-end: #132e31;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #174145;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-accent: #2DD4BF;
+        --diagram-accent-surface: #174145;
+        --diagram-code-bg: #0B131E;
+        --diagram-code-border: #2D3F56;
+        --diagram-code-header: #152232;
+        --diagram-code-header-text: #94A3B8;
+        --diagram-code-text: #A7F3D0;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .25;
+        --diagram-arrow-muted: #94A3B8;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --badge-accent-text: #042F2E;
+        --badge-success-text: #022C22;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #ECFEFF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #ECFEFF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #007C83;
+        --diagram-accent-surface: #ECFEFF;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+        --diagram-success: #0D9488;
+        --diagram-success-surface: #F0FDFA;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+      }
+    </style>
+    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/>
+    </filter>
+  </defs>
+
+  <!-- Background Base Canvas -->
+  <rect width="1200" height="680" rx="20" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+
+  <!-- Top Title Header -->
+  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent, #007C83)" text-anchor="start" data-safe-width="1080" data-safe-height="20"><tspan x="60" dy="0">DEVOPS / NGINX DIRECTORY TAXONOMY</tspan></text>
+  <text x="60" y="78" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="30" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="1080" data-safe-height="38"><tspan x="60" dy="0">Nginx Filesystem Directory Structure and File Layout</tspan></text>
+  <text x="60" y="112" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="16" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="24"><tspan x="60" dy="0">Standard Linux filesystem paths for main configuration, modular includes, web assets, and diagnostic logs.</tspan></text>
+
+  <!-- ==================== QUADRANT 1: MAIN CONFIG (Top Left: x=60, y=145, w=525, h=220) ==================== -->
+  <g id="card-main-config">
+    <rect x="60" y="145" width="525" height="220" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="none" filter="url(#shadow)"/>
+    <path d="M 76 145 H 569 A 16 16 0 0 1 585 161 V 185 H 60 V 161 A 16 16 0 0 1 76 145 Z" fill="var(--diagram-surface-strong, #ECFEFF)" stroke="none"/>
+    <circle cx="82" cy="165" r="4" fill="var(--diagram-accent, #007C83)"/>
+    <circle cx="96" cy="165" r="4" fill="var(--diagram-accent, #007C83)"/>
+    <circle cx="110" cy="165" r="4" fill="var(--diagram-accent, #007C83)"/>
+    <text x="126" y="170" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="320" data-safe-height="18"><tspan x="126" dy="0">1. MAIN CONFIGURATION FILE</tspan></text>
+    <rect x="470" y="153" width="100" height="22" rx="4" fill="var(--diagram-accent, #007C83)"/>
+    <text x="520" y="168" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10.5" font-weight="800" fill="var(--badge-accent-text, #FFFFFF)" text-anchor="middle" data-safe-width="90" data-safe-height="14"><tspan x="520" dy="0">ROOT CONFIG</tspan></text>
+
+    <!-- Path Pill -->
+    <rect x="80" y="196" width="220" height="28" rx="6" fill="var(--diagram-code-bg, #101C2A)" stroke="var(--diagram-code-border, #25364A)" stroke-width="1"/>
+    <text x="94" y="215" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700" fill="var(--diagram-code-text, #D9FBEF)" text-anchor="start"><tspan x="94" dy="0">/etc/nginx/nginx.conf</tspan></text>
+
+    <!-- Description & Context Breakdown -->
+    <rect x="80" y="234" width="485" height="116" rx="8" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <text x="96" y="256" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="450" data-safe-height="16"><tspan x="96" dy="0">Central Entry Point &amp; Primary Contexts:</tspan></text>
+    <text x="96" y="277" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="450" data-safe-height="65">
+      <tspan x="96" dy="0">• main context: worker_processes, user www-data, pid file</tspan>
+      <tspan x="96" dy="18">• events { worker_connections 1024; } connection pool</tspan>
+      <tspan x="96" dy="18">• http context: MIME types, sendfile, keepalive, and modular includes</tspan>
+    </text>
+
+    <!-- Topmost Card Border Overlay -->
+    <rect x="60" y="145" width="525" height="220" rx="16" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1.5"/>
+  </g>
+
+  <!-- ==================== QUADRANT 2: INCLUDED CONFIGS (Top Right: x=615, y=145, w=525, h=220) ==================== -->
+  <g id="card-included-configs">
+    <rect x="615" y="145" width="525" height="220" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="none" filter="url(#shadow)"/>
+    <path d="M 631 145 H 1124 A 16 16 0 0 1 1140 161 V 185 H 615 V 161 A 16 16 0 0 1 631 145 Z" fill="var(--diagram-surface-strong, #ECFEFF)" stroke="none"/>
+    <circle cx="637" cy="165" r="4" fill="var(--diagram-accent, #007C83)"/>
+    <circle cx="651" cy="165" r="4" fill="var(--diagram-accent, #007C83)"/>
+    <circle cx="665" cy="165" r="4" fill="var(--diagram-accent, #007C83)"/>
+    <text x="681" y="170" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="320" data-safe-height="18"><tspan x="681" dy="0">2. INCLUDED MODULAR CONFIGURATIONS</tspan></text>
+    <rect x="1015" y="153" width="110" height="22" rx="4" fill="var(--diagram-accent, #007C83)"/>
+    <text x="1070" y="168" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10.5" font-weight="800" fill="var(--badge-accent-text, #FFFFFF)" text-anchor="middle" data-safe-width="100" data-safe-height="14"><tspan x="1070" dy="0">INCLUDE DIRS</tspan></text>
+
+    <!-- Path Pill 1: conf.d -->
+    <rect x="635" y="196" width="220" height="28" rx="6" fill="var(--diagram-code-bg, #101C2A)" stroke="var(--diagram-code-border, #25364A)" stroke-width="1"/>
+    <text x="649" y="215" font-family="ui-monospace,Menlo,monospace" font-size="11.5" font-weight="700" fill="var(--diagram-code-text, #D9FBEF)" text-anchor="start"><tspan x="649" dy="0">/etc/nginx/conf.d/*.conf</tspan></text>
+
+    <!-- Path Pill 2: sites-* -->
+    <rect x="870" y="196" width="250" height="28" rx="6" fill="var(--diagram-code-bg, #101C2A)" stroke="var(--diagram-code-border, #25364A)" stroke-width="1"/>
+    <text x="884" y="215" font-family="ui-monospace,Menlo,monospace" font-size="11.5" font-weight="700" fill="var(--diagram-code-text, #D9FBEF)" text-anchor="start"><tspan x="884" dy="0">sites-available / sites-enabled</tspan></text>
+
+    <!-- Breakdown Box -->
+    <rect x="635" y="234" width="485" height="116" rx="8" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <text x="651" y="256" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="450" data-safe-height="16"><tspan x="651" dy="0">Cross-Distro vs. Debian Conventions:</tspan></text>
+    <text x="651" y="277" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="450" data-safe-height="65">
+      <tspan x="651" dy="0">• conf.d/*.conf: Universal package pattern (RHEL, Alpine, modern Debian)</tspan>
+      <tspan x="651" dy="18">• sites-available/: Store configurations without active loading</tspan>
+      <tspan x="651" dy="18">• sites-enabled/: Debian symlink pattern (ln -s ../sites-available/app.conf)</tspan>
+    </text>
+
+    <!-- Topmost Card Border Overlay -->
+    <rect x="615" y="145" width="525" height="220" rx="16" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1.5"/>
+  </g>
+
+  <!-- ==================== QUADRANT 3: WEB DOCUMENT ROOT (Bottom Left: x=60, y=380, w=525, h=215) ==================== -->
+  <g id="card-web-content">
+    <rect x="60" y="380" width="525" height="215" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="none" filter="url(#shadow)"/>
+    <path d="M 76 380 H 569 A 16 16 0 0 1 585 396 V 420 H 60 V 396 A 16 16 0 0 1 76 380 Z" fill="var(--diagram-surface-strong, #ECFEFF)" stroke="none"/>
+    <circle cx="82" cy="400" r="4" fill="var(--diagram-accent, #007C83)"/>
+    <circle cx="96" cy="400" r="4" fill="var(--diagram-accent, #007C83)"/>
+    <circle cx="110" cy="400" r="4" fill="var(--diagram-accent, #007C83)"/>
+    <text x="126" y="405" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="320" data-safe-height="18"><tspan x="126" dy="0">3. WEB CONTENT ROOT (STATIC FILES)</tspan></text>
+    <rect x="465" y="388" width="105" height="22" rx="4" fill="var(--diagram-accent, #007C83)"/>
+    <text x="517" y="403" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10.5" font-weight="800" fill="var(--badge-accent-text, #FFFFFF)" text-anchor="middle" data-safe-width="95" data-safe-height="14"><tspan x="517" dy="0">DOCUMENT ROOT</tspan></text>
+
+    <!-- Path Pill -->
+    <rect x="80" y="430" width="200" height="28" rx="6" fill="var(--diagram-code-bg, #101C2A)" stroke="var(--diagram-code-border, #25364A)" stroke-width="1"/>
+    <text x="94" y="449" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700" fill="var(--diagram-code-text, #D9FBEF)" text-anchor="start"><tspan x="94" dy="0">/var/www/html/</tspan></text>
+
+    <!-- Breakdown Box -->
+    <rect x="80" y="468" width="485" height="112" rx="8" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <text x="96" y="490" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="450" data-safe-height="16"><tspan x="96" dy="0">Serving Assets &amp; Security Permissions:</tspan></text>
+    <text x="96" y="511" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="450" data-safe-height="60">
+      <tspan x="96" dy="0">• Default package location for index.html, CSS, JS, images</tspan>
+      <tspan x="96" dy="18">• Defined via root /var/www/html; or location alias</tspan>
+      <tspan x="96" dy="18">• Permissions: Read-only for www-data; never grant web worker write access</tspan>
+    </text>
+
+    <!-- Topmost Card Border Overlay -->
+    <rect x="60" y="380" width="525" height="215" rx="16" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1.5"/>
+  </g>
+
+  <!-- ==================== QUADRANT 4: LOGS & DISCOVERY (Bottom Right: x=615, y=380, w=525, h=215) ==================== -->
+  <g id="card-logs-discovery">
+    <rect x="615" y="380" width="525" height="215" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="none" filter="url(#shadow)"/>
+    <path d="M 631 380 H 1124 A 16 16 0 0 1 1140 396 V 420 H 615 V 396 A 16 16 0 0 1 631 380 Z" fill="var(--diagram-surface-strong, #ECFEFF)" stroke="none"/>
+    <circle cx="637" cy="400" r="4" fill="var(--diagram-accent, #007C83)"/>
+    <circle cx="651" cy="400" r="4" fill="var(--diagram-accent, #007C83)"/>
+    <circle cx="665" cy="400" r="4" fill="var(--diagram-accent, #007C83)"/>
+    <text x="681" y="405" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="320" data-safe-height="18"><tspan x="681" dy="0">4. LOGS &amp; CONFIGURATION DISCOVERY</tspan></text>
+    <rect x="1010" y="388" width="115" height="22" rx="4" fill="var(--diagram-accent, #007C83)"/>
+    <text x="1067" y="403" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10.5" font-weight="800" fill="var(--badge-accent-text, #FFFFFF)" text-anchor="middle" data-safe-width="105" data-safe-height="14"><tspan x="1067" dy="0">OBSERVABILITY</tspan></text>
+
+    <!-- Path Pill 1: Logs -->
+    <rect x="635" y="430" width="220" height="28" rx="6" fill="var(--diagram-code-bg, #101C2A)" stroke="var(--diagram-code-border, #25364A)" stroke-width="1"/>
+    <text x="649" y="449" font-family="ui-monospace,Menlo,monospace" font-size="11.5" font-weight="700" fill="var(--diagram-code-text, #D9FBEF)" text-anchor="start"><tspan x="649" dy="0">/var/log/nginx/*.log</tspan></text>
+
+    <!-- Path Pill 2: nginx -T -->
+    <rect x="870" y="430" width="250" height="28" rx="6" fill="var(--diagram-surface-strong, #ECFEFF)" stroke="var(--diagram-accent, #007C83)" stroke-width="1.2"/>
+    <text x="995" y="449" font-family="ui-monospace,Menlo,monospace" font-size="11.5" font-weight="700" fill="var(--diagram-accent, #007C83)" text-anchor="middle"><tspan x="995" dy="0">sudo nginx -T</tspan></text>
+
+    <!-- Breakdown Box -->
+    <rect x="635" y="468" width="485" height="112" rx="8" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <text x="651" y="490" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="450" data-safe-height="16"><tspan x="651" dy="0">Observability &amp; Active Diagnostics:</tspan></text>
+    <text x="651" y="511" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="450" data-safe-height="60">
+      <tspan x="651" dy="0">• access.log: HTTP requests, response statuses, upstream processing time</tspan>
+      <tspan x="651" dy="18">• error.log: Syntax issues, connection timeouts, worker crashes, debug traces</tspan>
+      <tspan x="651" dy="18">• nginx -T: Dumps complete in-memory config with all nested includes expanded</tspan>
+    </text>
+
+    <!-- Topmost Card Border Overlay -->
+    <rect x="615" y="380" width="525" height="215" rx="16" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1.5"/>
+  </g>
+
+  <!-- ==================== FOOTER SUMMARY BANNER ==================== -->
+  <rect x="60" y="612" width="1080" height="46" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="80" y="640" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" data-safe-width="1040" data-safe-height="20">
+    <tspan font-weight="700" fill="var(--diagram-title, #0F172A)">Best Practice:</tspan>
+    <tspan x="180" font-weight="400" fill="var(--diagram-text, #172033)">Keep custom sites in conf.d/*.conf, isolate static files in /var/www/,</tspan>
+    <tspan x="670" font-weight="400" fill="var(--diagram-text-muted, #526176)">and run nginx -t before reloading service configurations.</tspan>
+  </text>
+
+  <!-- Outer Canvas Border Overlay -->
+  <rect width="1200" height="680" rx="20" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+</svg>
+

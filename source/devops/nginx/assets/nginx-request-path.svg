@@ -1,0 +1,376 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Nginx Request Routing and Gateway Architecture</title>
+  <desc id="desc">Web and mobile browser clients send HTTP and HTTPS requests to an Nginx gateway. Nginx inspects the request URI and rules: static content requests are served directly from the local document root on disk using high-throughput sendfile, while dynamic API and application requests are reverse-proxied to upstream application servers with connection reuse, returning responses back to the browser.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #ECFEFF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #ECFEFF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #007C83;
+        --diagram-accent-surface: #ECFEFF;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+        --diagram-success: #0D9488;
+        --diagram-success-surface: #F0FDFA;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-bg-start: #152232;
+          --diagram-bg-end: #132e31;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #174145;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-accent: #2DD4BF;
+          --diagram-accent-surface: #174145;
+          --diagram-code-bg: #0B131E;
+          --diagram-code-border: #2D3F56;
+          --diagram-code-header: #152232;
+          --diagram-code-header-text: #94A3B8;
+          --diagram-code-text: #A7F3D0;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .25;
+          --diagram-arrow-muted: #94A3B8;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --badge-accent-text: #042F2E;
+          --badge-success-text: #022C22;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-bg-start: #152232;
+        --diagram-bg-end: #132e31;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #174145;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-accent: #2DD4BF;
+        --diagram-accent-surface: #174145;
+        --diagram-code-bg: #0B131E;
+        --diagram-code-border: #2D3F56;
+        --diagram-code-header: #152232;
+        --diagram-code-header-text: #94A3B8;
+        --diagram-code-text: #A7F3D0;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .25;
+        --diagram-arrow-muted: #94A3B8;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --badge-accent-text: #042F2E;
+        --badge-success-text: #022C22;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #ECFEFF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #ECFEFF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #007C83;
+        --diagram-accent-surface: #ECFEFF;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+        --diagram-success: #0D9488;
+        --diagram-success-surface: #F0FDFA;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+      }
+      .flow-stream {
+        stroke-dasharray: 6 6;
+        animation: flowDash 2.4s linear infinite;
+      }
+      @keyframes flowDash {
+        to {
+          stroke-dashoffset: -24;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream {
+          animation: none !important;
+        }
+        .flow-packet {
+          display: none !important;
+        }
+        animate,
+        animateMotion {
+          dur: 0s !important;
+          repeatCount: 0 !important;
+        }
+      }
+    </style>
+    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/>
+    </filter>
+    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #007C83)"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-arrow-muted, #64748B)"/>
+    </marker>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="1200" height="680" rx="20" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+
+  <!-- Top Title Header -->
+  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent, #007C83)" text-anchor="start" data-safe-width="1080" data-safe-height="20"><tspan x="60" dy="0">DEVOPS / NGINX GATEWAY &amp; ROUTING</tspan></text>
+  <text x="60" y="78" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="30" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="1080" data-safe-height="38"><tspan x="60" dy="0">Nginx Request Routing and Gateway Architecture</tspan></text>
+  <text x="60" y="112" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="16" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="24"><tspan x="60" dy="0">Nginx unifies edge ingress, serving static assets directly from disk while reverse-proxying dynamic traffic to upstreams.</tspan></text>
+
+  <!-- ==================== COLUMN 1: CLIENTS (Left: x=60, w=250) ==================== -->
+  <g id="card-clients">
+    <rect x="60" y="160" width="250" height="430" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="none" filter="url(#shadow)"/>
+    <path d="M 76 160 H 294 A 16 16 0 0 1 310 176 V 205 H 60 V 176 A 16 16 0 0 1 76 160 Z" fill="var(--diagram-surface-strong, #ECFEFF)" stroke="none"/>
+    <circle cx="82" cy="182" r="4" fill="var(--diagram-accent, #007C83)"/>
+    <circle cx="96" cy="182" r="4" fill="var(--diagram-accent, #007C83)"/>
+    <circle cx="110" cy="182" r="4" fill="var(--diagram-accent, #007C83)"/>
+    <text x="126" y="187" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="170" data-safe-height="18"><tspan x="126" dy="0">BROWSER CLIENTS</tspan></text>
+
+    <!-- Desktop Browser Subcard -->
+    <rect x="78" y="222" width="214" height="96" rx="8" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <g transform="translate(94 238)" fill="none" stroke="var(--diagram-accent, #007C83)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="0" y="0" width="26" height="20" rx="3" fill="var(--diagram-accent-surface, #ECFEFF)"/>
+      <line x1="0" y1="6" x2="26" y2="6"/>
+      <circle cx="5" cy="3" r="1" fill="var(--diagram-accent, #007C83)"/>
+      <circle cx="9" cy="3" r="1" fill="var(--diagram-accent, #007C83)"/>
+    </g>
+    <text x="130" y="247" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13.5" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="150" data-safe-height="18"><tspan x="130" dy="0">Desktop Browser</tspan></text>
+    <text x="94" y="278" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="600" fill="var(--diagram-accent, #007C83)" text-anchor="start" data-safe-width="186" data-safe-height="16"><tspan x="94" dy="0">GET /static/app.js</tspan></text>
+    <text x="94" y="298" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="186" data-safe-height="16"><tspan x="94" dy="0">HTTP/2 TLS Connection</tspan></text>
+
+    <!-- Mobile Device Subcard -->
+    <rect x="78" y="332" width="214" height="96" rx="8" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <g transform="translate(98 348)" fill="none" stroke="var(--diagram-accent, #007C83)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="0" y="0" width="16" height="24" rx="2" fill="var(--diagram-accent-surface, #ECFEFF)"/>
+      <line x1="4" y1="20" x2="12" y2="20"/>
+    </g>
+    <text x="130" y="357" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13.5" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="150" data-safe-height="18"><tspan x="130" dy="0">Mobile Client</tspan></text>
+    <text x="94" y="388" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="600" fill="var(--diagram-accent, #007C83)" text-anchor="start" data-safe-width="186" data-safe-height="16"><tspan x="94" dy="0">POST /api/v1/orders</tspan></text>
+    <text x="94" y="408" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="186" data-safe-height="16"><tspan x="94" dy="0">TLS 1.3 / Port 443</tspan></text>
+
+    <!-- Client Role Note -->
+    <rect x="78" y="442" width="214" height="130" rx="8" fill="var(--diagram-surface-strong, #ECFEFF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <text x="92" y="466" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="190" data-safe-height="16"><tspan x="92" dy="0">Client Request Model:</tspan></text>
+    <text x="92" y="488" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="190" data-safe-height="75">
+      <tspan x="92" dy="0">• DNS resolves to Nginx IP</tspan>
+      <tspan x="92" dy="18">• Single entry port (80/443)</tspan>
+      <tspan x="92" dy="18">• Browser connects only to gateway</tspan>
+      <tspan x="92" dy="18">• Upstream topology hidden</tspan>
+    </text>
+
+    <!-- Topmost Card Border Overlay -->
+    <rect x="60" y="160" width="250" height="430" rx="16" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1.5"/>
+  </g>
+
+  <!-- ==================== COLUMN 2: NGINX GATEWAY (Center: x=390, w=350) ==================== -->
+  <g id="card-nginx">
+    <rect x="390" y="160" width="350" height="430" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="none" filter="url(#shadow)"/>
+    <path d="M 406 160 H 724 A 16 16 0 0 1 740 176 V 205 H 390 V 176 A 16 16 0 0 1 406 160 Z" fill="var(--diagram-surface-strong, #ECFEFF)" stroke="none"/>
+    <circle cx="412" cy="182" r="4" fill="var(--diagram-accent, #007C83)"/>
+    <circle cx="426" cy="182" r="4" fill="var(--diagram-accent, #007C83)"/>
+    <circle cx="440" cy="182" r="4" fill="var(--diagram-accent, #007C83)"/>
+    <text x="456" y="187" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="260" data-safe-height="18"><tspan x="456" dy="0">NGINX GATEWAY (ENGINE-X)</tspan></text>
+
+    <!-- Gateway Core Capabilities -->
+    <rect x="408" y="218" width="314" height="74" rx="8" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <text x="422" y="238" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12.5" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="290" data-safe-height="18"><tspan x="422" dy="0">Shared Edge Functions</tspan></text>
+    <text x="422" y="258" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="290" data-safe-height="28">
+      <tspan x="422" dy="0">• TLS Termination &amp; HTTP/2 multiplexing</tspan>
+      <tspan x="422" dy="17">• Request rate-limiting &amp; buffer safety</tspan>
+    </text>
+
+    <!-- Decision Router / Location Blocks -->
+    <rect x="408" y="302" width="314" height="268" rx="8" fill="var(--diagram-code-bg, #101C2A)" stroke="var(--diagram-code-border, #25364A)" stroke-width="1"/>
+    <!-- Router Header -->
+    <rect x="408" y="302" width="314" height="28" rx="8" fill="var(--diagram-code-header, #1E293B)"/>
+    <rect x="408" y="322" width="314" height="8" fill="var(--diagram-code-header, #1E293B)"/>
+    <text x="422" y="321" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-code-header-text, #CBD5E1)" text-anchor="start" data-safe-width="290" data-safe-height="16"><tspan x="422" dy="0">URI ROUTING &amp; LOCATION DISPATCH</tspan></text>
+
+    <!-- Static Routing Block -->
+    <rect x="420" y="338" width="290" height="98" rx="6" fill="#0B131E" stroke="#1E293B" stroke-width="1"/>
+    <rect x="430" y="348" width="80" height="18" rx="3" fill="var(--diagram-accent, #007C83)"/>
+    <text x="470" y="361" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10" font-weight="800" fill="var(--badge-accent-text, #FFFFFF)" text-anchor="middle" data-safe-width="74" data-safe-height="14"><tspan x="470" dy="0">STATIC RULE</tspan></text>
+    <text x="518" y="361" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700" fill="#94A3B8" text-anchor="start" data-safe-width="180" data-safe-height="16"><tspan x="518" dy="0">location /static/ {</tspan></text>
+    <text x="436" y="383" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="500" fill="var(--diagram-code-text, #D9FBEF)" text-anchor="start" data-safe-width="265" data-safe-height="45">
+      <tspan x="436" dy="0">  root /var/www/html;</tspan>
+      <tspan x="436" dy="16">  sendfile on; expires 30d;</tspan>
+      <tspan x="436" dy="16">}</tspan>
+    </text>
+
+    <!-- Upstream Proxy Routing Block -->
+    <rect x="420" y="446" width="290" height="112" rx="6" fill="#0B131E" stroke="#1E293B" stroke-width="1"/>
+    <rect x="430" y="456" width="90" height="18" rx="3" fill="var(--diagram-success, #0D9488)"/>
+    <text x="475" y="469" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10" font-weight="800" fill="var(--badge-success-text, #FFFFFF)" text-anchor="middle" data-safe-width="84" data-safe-height="14"><tspan x="475" dy="0">DYNAMIC PROXY</tspan></text>
+    <text x="528" y="469" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700" fill="#94A3B8" text-anchor="start" data-safe-width="170" data-safe-height="16"><tspan x="528" dy="0">location /api/ {</tspan></text>
+    <text x="436" y="491" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="500" fill="var(--diagram-code-text, #D9FBEF)" text-anchor="start" data-safe-width="265" data-safe-height="60">
+      <tspan x="436" dy="0">  proxy_pass http://apps;</tspan>
+      <tspan x="436" dy="16">  proxy_set_header Host $host;</tspan>
+      <tspan x="436" dy="16">  proxy_connect_timeout 5s;</tspan>
+      <tspan x="436" dy="16">}</tspan>
+    </text>
+
+    <!-- Topmost Card Border Overlay -->
+    <rect x="390" y="160" width="350" height="430" rx="16" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1.5"/>
+  </g>
+
+  <!-- ==================== COLUMN 3: DESTINATIONS (Right: x=820, w=320) ==================== -->
+
+  <!-- Top Right Card: Static Web Content -->
+  <g id="card-static-content">
+    <rect x="820" y="160" width="320" height="195" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="none" filter="url(#shadow)"/>
+    <path d="M 836 160 H 1124 A 16 16 0 0 1 1140 176 V 205 H 820 V 176 A 16 16 0 0 1 836 160 Z" fill="var(--diagram-surface-strong, #ECFEFF)" stroke="none"/>
+    <circle cx="842" cy="182" r="4" fill="var(--diagram-accent, #007C83)"/>
+    <circle cx="856" cy="182" r="4" fill="var(--diagram-accent, #007C83)"/>
+    <circle cx="870" cy="182" r="4" fill="var(--diagram-accent, #007C83)"/>
+    <text x="886" y="187" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="240" data-safe-height="18"><tspan x="886" dy="0">STATIC WEBSITE (DISK STORAGE)</tspan></text>
+
+    <!-- Storage Icon and Details -->
+    <g transform="translate(840 220)" fill="none" stroke="var(--diagram-accent, #007C83)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 2H18L24 8V24H4V2Z" fill="var(--diagram-accent-surface, #ECFEFF)"/>
+      <polyline points="18 2 18 8 24 8"/>
+      <line x1="8" y1="13" x2="20" y2="13"/>
+      <line x1="8" y1="17" x2="16" y2="17"/>
+    </g>
+    <text x="880" y="235" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="240" data-safe-height="18"><tspan x="880" dy="0">Local Document Root</tspan></text>
+    <text x="880" y="254" font-family="ui-monospace,Menlo,monospace" font-size="11.5" font-weight="600" fill="var(--diagram-accent, #007C83)" text-anchor="start" data-safe-width="240" data-safe-height="16"><tspan x="880" dy="0">/var/www/html/</tspan></text>
+
+    <!-- Characteristics Box -->
+    <rect x="838" y="272" width="284" height="68" rx="6" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <text x="852" y="292" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="260" data-safe-height="42">
+      <tspan x="852" dy="0">• HTML, CSS, JS bundles, images, fonts</tspan>
+      <tspan x="852" dy="17">• Zero-copy kernel sendfile (no user-space buffer)</tspan>
+      <tspan x="852" dy="17">• Microsecond response; bypasses app runtimes</tspan>
+    </text>
+
+    <!-- Topmost Card Border Overlay -->
+    <rect x="820" y="160" width="320" height="195" rx="16" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Bottom Right Card: Upstream Application Servers -->
+  <g id="card-upstream-apps">
+    <rect x="820" y="380" width="320" height="210" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="none" filter="url(#shadow)"/>
+    <path d="M 836 380 H 1124 A 16 16 0 0 1 1140 396 V 425 H 820 V 396 A 16 16 0 0 1 836 380 Z" fill="var(--diagram-surface-strong, #ECFEFF)" stroke="none"/>
+    <circle cx="842" cy="402" r="4" fill="var(--diagram-accent, #007C83)"/>
+    <circle cx="856" cy="402" r="4" fill="var(--diagram-accent, #007C83)"/>
+    <circle cx="870" cy="402" r="4" fill="var(--diagram-accent, #007C83)"/>
+    <text x="886" y="407" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="240" data-safe-height="18"><tspan x="886" dy="0">APPLICATION SERVERS (UPSTREAMS)</tspan></text>
+
+    <!-- App Server 1 Subcard -->
+    <rect x="838" y="438" width="284" height="66" rx="6" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <!-- Server Icon -->
+    <g transform="translate(850 449)" fill="none" stroke="var(--diagram-success, #0D9488)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="0" y="0" width="24" height="16" rx="2" fill="var(--diagram-success-surface, #F0FDFA)"/>
+      <circle cx="19" cy="8" r="1.5" fill="var(--diagram-success, #0D9488)"/>
+      <line x1="5" y1="8" x2="13" y2="8"/>
+    </g>
+    <text x="886" y="457" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12.5" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="220" data-safe-height="16"><tspan x="886" dy="0">Application Server 1 (Worker A)</tspan></text>
+    <text x="886" y="474" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="600" fill="var(--diagram-success, #0D9488)" text-anchor="start" data-safe-width="220" data-safe-height="15"><tspan x="886" dy="0">127.0.0.1:8000</tspan></text>
+    <text x="886" y="492" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10.5" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="220" data-safe-height="15"><tspan x="886" dy="0">Django / FastAPI / Express / Go</tspan></text>
+
+    <!-- App Server 2 Subcard -->
+    <rect x="838" y="512" width="284" height="66" rx="6" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <!-- Server Icon -->
+    <g transform="translate(850 523)" fill="none" stroke="var(--diagram-success, #0D9488)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="0" y="0" width="24" height="16" rx="2" fill="var(--diagram-success-surface, #F0FDFA)"/>
+      <circle cx="19" cy="8" r="1.5" fill="var(--diagram-success, #0D9488)"/>
+      <line x1="5" y1="8" x2="13" y2="8"/>
+    </g>
+    <text x="886" y="531" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12.5" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="220" data-safe-height="16"><tspan x="886" dy="0">Application Server 2 (Worker B)</tspan></text>
+    <text x="886" y="548" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="600" fill="var(--diagram-success, #0D9488)" text-anchor="start" data-safe-width="220" data-safe-height="15"><tspan x="886" dy="0">127.0.0.1:8001</tspan></text>
+    <text x="886" y="566" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10.5" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="220" data-safe-height="15"><tspan x="886" dy="0">Stateful/Stateless API Processing</tspan></text>
+
+    <!-- Topmost Card Border Overlay -->
+    <rect x="820" y="380" width="320" height="210" rx="16" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1.5"/>
+  </g>
+
+  <!-- ==================== CONNECTORS & FLOW ANIMATIONS ==================== -->
+
+  <!-- Flow 1: Clients -> Nginx Gateway (Request Ingress, y=280) -->
+  <path d="M310 280H390" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="3" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M310 280H390" fill="none" stroke="var(--diagram-accent, #007C83)" stroke-width="3" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #007C83)" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.0s"/>
+    <animateMotion path="M310 280H390" dur="2.4s" begin="0.0s" repeatCount="indefinite"/>
+  </circle>
+  <!-- Embedded Ingress Callout Pill: line at y=280, height=24, box_y=280-12=268 -->
+  <rect x="318" y="268" width="64" height="24" rx="12" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent, #007C83)" stroke-width="1.5"/>
+  <text x="350" y="284" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent, #007C83)" text-anchor="middle" data-safe-width="56" data-safe-height="14"><tspan x="350" dy="0">REQUEST</tspan></text>
+
+  <!-- Flow 2: Nginx Gateway -> Static Storage (y=255) -->
+  <path d="M740 255H820" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="3" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M740 255H820" fill="none" stroke="var(--diagram-accent, #007C83)" stroke-width="3" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #007C83)" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.6s"/>
+    <animateMotion path="M740 255H820" dur="2.4s" begin="0.6s" repeatCount="indefinite"/>
+  </circle>
+  <!-- Embedded Static Callout Pill: line at y=255, height=24, box_y=255-12=243 -->
+  <rect x="748" y="243" width="64" height="24" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent, #007C83)" stroke-width="1.5"/>
+  <text x="780" y="259" font-family="ui-monospace,Menlo,monospace" font-size="10.5" font-weight="700" fill="var(--diagram-accent, #007C83)" text-anchor="middle" data-safe-width="56" data-safe-height="14"><tspan x="780" dy="0">SENDFILE</tspan></text>
+
+  <!-- Flow 3: Nginx Gateway -> Upstream Apps (Dynamic Proxy, y=475) -->
+  <path d="M740 475H820" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="3" stroke-linecap="butt" stroke-linejoin="round"/>
+  <path d="M740 475H820" fill="none" stroke="var(--diagram-success, #0D9488)" stroke-width="3" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
+  <circle class="flow-packet" r="4" fill="var(--diagram-success, #0D9488)" opacity="0">
+    <set attributeName="opacity" to="1" begin="1.2s"/>
+    <animateMotion path="M740 475H820" dur="2.4s" begin="1.2s" repeatCount="indefinite"/>
+  </circle>
+  <!-- Embedded Proxy Callout Pill: line at y=475, height=24, box_y=475-12=463 -->
+  <rect x="746" y="463" width="68" height="24" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-success, #0D9488)" stroke-width="1.5"/>
+  <text x="780" y="479" font-family="ui-monospace,Menlo,monospace" font-size="10.5" font-weight="700" fill="var(--diagram-success, #0D9488)" text-anchor="middle" data-safe-width="60" data-safe-height="14"><tspan x="780" dy="0">PROXY</tspan></text>
+
+  <!-- Flow 4: Return from Static to Nginx (y=305) -->
+  <path d="M820 305H740" fill="none" stroke="var(--diagram-arrow-muted, #64748B)" stroke-width="2.5" stroke-dasharray="4 4" marker-end="url(#arrow-muted)"/>
+
+  <!-- Flow 5: Return from Upstream to Nginx (y=535) -->
+  <path d="M820 535H740" fill="none" stroke="var(--diagram-arrow-muted, #64748B)" stroke-width="2.5" stroke-dasharray="4 4" marker-end="url(#arrow-muted)"/>
+
+  <!-- Flow 6: Return Response from Nginx -> Clients (y=470) -->
+  <path d="M390 470H310" fill="none" stroke="var(--diagram-arrow-muted, #64748B)" stroke-width="2.5" stroke-dasharray="4 4" marker-end="url(#arrow-muted)"/>
+  <!-- Embedded Response Callout Pill: line at y=470, height=24, box_y=470-12=458 -->
+  <rect x="316" y="458" width="68" height="24" rx="12" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-arrow-muted, #64748B)" stroke-width="1.5"/>
+  <text x="350" y="474" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-arrow-muted, #64748B)" text-anchor="middle" data-safe-width="60" data-safe-height="14"><tspan x="350" dy="0">RESPONSE</tspan></text>
+
+  <!-- ==================== FOOTER SUMMARY BANNER ==================== -->
+  <rect x="60" y="612" width="1080" height="46" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  <text x="80" y="640" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" data-safe-width="1040" data-safe-height="20">
+    <tspan font-weight="700" fill="var(--diagram-title, #0F172A)">Architectural Takeaway:</tspan>
+    <tspan x="235" font-weight="400" fill="var(--diagram-text, #172033)">Nginx separates static delivery from application logic: static assets stream directly from disk with kernel zero-copy,</tspan>
+    <tspan x="915" font-weight="400" fill="var(--diagram-text-muted, #526176)">while dynamic routes proxy to upstreams.</tspan>
+  </text>
+
+  <!-- Outer Canvas Border Overlay -->
+  <rect width="1200" height="680" rx="20" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+</svg>
+
