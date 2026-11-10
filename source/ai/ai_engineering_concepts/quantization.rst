@@ -47,7 +47,7 @@ Formats and methods
   formats such as GGUF.
 
 Choose by measurement
---------------------
+---------------------
 
 1. Confirm that the model and runtime support the format and target hardware.
 2. Measure memory use and generation speed with the expected context length and

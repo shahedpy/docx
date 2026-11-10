@@ -15,7 +15,7 @@ need to do; you do not need to read every page in order.
    A simple view of an AI application: input, model, output, and evaluation.
 
 Choose a guide
--------------
+--------------
 
 * **Understand model behavior:** Read :doc:`AI Engineering Concepts
   <ai_engineering_concepts/index>` for language models, context, sampling, and

@@ -1,7 +1,7 @@
 .. _ai-context-window:
 
 Conversation State and Context
-=============================
+==============================
 
 The **context window** is the amount of input and generated output a model can
 process in one request. It may include instructions, the user's question,

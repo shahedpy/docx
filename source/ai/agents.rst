@@ -306,7 +306,7 @@ Example for a data analyst agent:
 for each model step. Include the current goal, relevant conversation state,
 trusted retrieved material, and concise tool results. Remove or summarize stale
 history and irrelevant output, and leave enough context capacity for the
-response. See :ref:`ai-context-window` and :ref:`ai-rag`.
+response. See :ref:`ai-context-window` and :doc:`Production RAG <production_rag/index>`.
 
 Tool use and function calling
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -381,8 +381,8 @@ Related Topics
 * See :doc:`agent_protocols/index` for AG-UI, Function Calling, MCP, and Agent2Agent
   interfaces.
 * See :doc:`agentic_rag` for multi-agent retrieval orchestration and federation.
-* See :ref:`ai-rag` for retrieving external knowledge to ground a model's
-  response.
+* See :doc:`Production RAG <production_rag/index>` for retrieving external
+  knowledge to ground a model's response.
 * See :ref:`ai-hallucinations` for common causes of unsupported model output.
 
 Further Reading

@@ -19,7 +19,7 @@ Ways to improve reliability
 ---------------------------
 
 * Retrieve relevant, permitted source material when answers depend on current
-  or private facts. See :ref:`ai-rag`.
+  or private facts. See :doc:`Production RAG <../production_rag/index>`.
 * Tell the model what sources to use and how to respond when evidence is missing.
 * Return source identifiers and check that citations exist and support the
   associated claims.

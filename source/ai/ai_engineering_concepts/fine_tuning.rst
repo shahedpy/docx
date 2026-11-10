@@ -26,7 +26,7 @@ and effect on quality depend on the model, data, and training setup.
 
 Fine-tuning is usually a poor fit for information that changes often. Use a
 maintained data source and retrieval when an application needs current or private
-facts. See :ref:`ai-rag`.
+facts. See :doc:`Production RAG <../production_rag/index>`.
 
 .. figure:: assets/fine-tuning-vs-prompting-tradeoffs.svg
    :alt: Comparison of prompting and fine-tuning across iteration speed, example data needs, runtime input, and suitable tasks.
@@ -52,7 +52,7 @@ results to decide whether the extra training and operations work is worthwhile.
 .. _ai-fine-tuning-vs-rag:
 
 Fine-Tuning vs. RAG
-------------------
+-------------------
 
 Fine-tuning adapts behavior using examples. Retrieval-augmented generation (RAG)
 searches an external source and supplies relevant material at request time.
@@ -81,4 +81,4 @@ The approaches can be combined, but each adds maintenance. Evaluate the baseline
 retrieval, fine-tuning, and combined system on the same representative cases.
 
 For prompt patterns, see :doc:`../prompt_engineering`. For retrieval design, see
-:ref:`ai-rag`.
+:doc:`Production RAG <../production_rag/index>`.
