@@ -1,0 +1,374 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 710" role="img" aria-labelledby="dist-data-title dist-data-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="dist-data-title">Distributed Data Architecture and Asynchronous Queue Processing</title>
+  <desc id="dist-data-desc">A side-by-side architecture diagram contrasting database primary-replica replication and consistent hashing sharding on the left, with an asynchronous producer-consumer message queue pipeline featuring worker acknowledgements, retries, and dead-letter queue routing on the right.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-card: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-shadow-color: #0F172A;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-card: #152238;
+          --diagram-surface-subtle: #111B2E;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #60A5FA;
+          --diagram-accent-surface: #1E3A8A;
+          --diagram-accent-border: #2563EB;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #059669;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #B45309;
+          --diagram-danger: #F87171;
+          --diagram-danger-surface: #450A0A;
+          --diagram-danger-border: #DC2626;
+          --diagram-shadow-color: #000000;
+          --badge-accent-text: #0F172A;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+          --badge-danger-text: #450A0A;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-card: #152238;
+        --diagram-surface-subtle: #111B2E;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #60A5FA;
+        --diagram-accent-surface: #1E3A8A;
+        --diagram-accent-border: #2563EB;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #059669;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #B45309;
+        --diagram-danger: #F87171;
+        --diagram-danger-surface: #450A0A;
+        --diagram-danger-border: #DC2626;
+        --diagram-shadow-color: #000000;
+        --badge-accent-text: #0F172A;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+        --badge-danger-text: #450A0A;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-card: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-shadow-color: #0F172A;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+      }
+      text {
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      }
+      .code-font {
+        font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet {
+          display: none !important;
+        }
+      }
+    </style>
+    <filter id="box-shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="var(--diagram-shadow-color)" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="710" rx="16" fill="var(--diagram-bg)"/>
+
+  <!-- Header (26px vertical breathing room above cards) -->
+  <g transform="translate(50, 24)">
+    <rect x="0" y="0" width="180" height="22" rx="11" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1"/>
+    <text x="90" y="15" font-size="10" font-weight="700" fill="var(--diagram-success)" text-anchor="middle" letter-spacing="0.6">PHASE 2 DEEP-DIVE</text>
+    <text x="0" y="44" font-size="20" font-weight="800" fill="var(--diagram-title)">Distributed Data Scaling &amp; Asynchronous Messaging</text>
+    <text x="0" y="64" font-size="12.5" fill="var(--diagram-text-muted)">Mastering database replication, consistent hashing sharding, and fault-tolerant message queue pipelines.</text>
+  </g>
+
+  <!-- LEFT CARD: Data Replication & Sharding (x=50, y=114, w=530, h=494) -->
+  <g id="distributed-data-card" transform="translate(50, 114)">
+    <rect width="530" height="494" rx="12" fill="var(--diagram-surface-card)" filter="url(#box-shadow)"/>
+    <path d="M 0 12 Q 0 0 12 0 L 518 0 Q 530 0 530 12 L 530 40 L 0 40 Z" fill="var(--diagram-accent-surface)"/>
+    <line x1="0" y1="40" x2="530" y2="40" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+    <text x="20" y="25" font-size="13" font-weight="700" fill="var(--diagram-title)">1. Database Scaling: Replication &amp; Sharding</text>
+
+    <!-- Sub-Section A: Primary-Replica Replication (Generous Vertical Clearance) -->
+    <g transform="translate(20, 48)">
+      <rect width="490" height="206" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="16" y="20" font-size="12" font-weight="700" fill="var(--diagram-title)">Primary-Replica Topology (Read vs Write Separation)</text>
+
+      <!-- Primary DB Cylinder (Zero Text Overflow, Proportionate 3D Cylinder) -->
+      <g transform="translate(18, 44)">
+        <path d="M 0 15 L 0 65 A 73 15 0 0 0 146 65 L 146 15 Z" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1.5"/>
+        <ellipse cx="73" cy="15" rx="73" ry="15" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1.5"/>
+        <text x="73" y="20" font-size="11" font-weight="800" fill="var(--diagram-accent)" text-anchor="middle">PRIMARY DB</text>
+        <text x="73" y="42" font-size="10" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">All Writes (WAL)</text>
+        <text x="73" y="55" font-size="9" fill="var(--diagram-text-muted)" text-anchor="middle">INSERT / UPDATE</text>
+        <text x="73" y="67" font-size="8.5" font-weight="600" fill="var(--diagram-accent)" text-anchor="middle">Source of Truth</text>
+      </g>
+
+      <!-- Replication Connectors -->
+      <!-- Top Replica Arrow -->
+      <path d="M 164 61 L 240 61" fill="none" stroke="var(--diagram-accent)" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <polygon points="246,61 238,57 238,65" fill="var(--diagram-accent)"/>
+      <text x="205" y="53" font-size="9" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">Async Log</text>
+
+      <!-- Bottom Replica Arrow -->
+      <path d="M 164 105 L 206 105 L 206 137 L 240 137" fill="none" stroke="var(--diagram-accent)" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <polygon points="246,137 238,133 238,141" fill="var(--diagram-accent)"/>
+      <text x="214" y="124" font-size="9" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">Replication</text>
+
+      <!-- Replica 1 Cylinder (Spacious 28px Ellipse, High-Contrast Typography) -->
+      <g transform="translate(246, 28)">
+        <path d="M 0 14 L 0 52 A 112 14 0 0 0 224 52 L 224 14 Z" fill="var(--diagram-surface)" stroke="var(--diagram-success)" stroke-width="1.5"/>
+        <ellipse cx="112" cy="14" rx="112" ry="14" fill="var(--diagram-success-surface)" stroke="var(--diagram-success)" stroke-width="1.5"/>
+        <text x="112" y="19" font-size="11" font-weight="800" fill="var(--diagram-success)" text-anchor="middle">READ REPLICA A</text>
+        <text x="112" y="38" font-size="9.5" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">Read Scale: Queries &amp; Analytics</text>
+        <text x="112" y="51" font-size="8.5" fill="var(--diagram-text-muted)" text-anchor="middle">Eventual consistency (Lag &lt; 50ms)</text>
+      </g>
+
+      <!-- Replica 2 Cylinder (Spacious 28px Ellipse, High-Contrast Typography) -->
+      <g transform="translate(246, 104)">
+        <path d="M 0 14 L 0 52 A 112 14 0 0 0 224 52 L 224 14 Z" fill="var(--diagram-surface)" stroke="var(--diagram-success)" stroke-width="1.5"/>
+        <ellipse cx="112" cy="14" rx="112" ry="14" fill="var(--diagram-success-surface)" stroke="var(--diagram-success)" stroke-width="1.5"/>
+        <text x="112" y="19" font-size="11" font-weight="800" fill="var(--diagram-success)" text-anchor="middle">READ REPLICA B</text>
+        <text x="112" y="38" font-size="9.5" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">Failover Standby: High Availability</text>
+        <text x="112" y="51" font-size="8.5" fill="var(--diagram-text-muted)" text-anchor="middle">Auto-promoted if Primary crashes</text>
+      </g>
+
+      <text x="16" y="190" font-size="9.5" fill="var(--diagram-text-muted)">Trade-off: Scales read capacity; writes still bottleneck on single Primary.</text>
+    </g>
+
+    <!-- Sub-Section B: Sharding & Consistent Hashing -->
+    <g transform="translate(20, 264)">
+      <rect width="490" height="216" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="16" y="20" font-size="12" font-weight="700" fill="var(--diagram-title)">Horizontal Sharding &amp; Consistent Hashing</text>
+
+      <!-- Shard Key Input -->
+      <rect x="16" y="32" width="130" height="40" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+      <text x="81" y="49" font-size="10.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">Shard Key: user_id</text>
+      <text x="81" y="63" font-size="9" class="code-font" fill="var(--diagram-text-muted)" text-anchor="middle">hash(user_id) % N</text>
+
+      <!-- Hash Router Arrow -->
+      <line x1="146" y1="52" x2="180" y2="52" stroke="var(--diagram-accent)" stroke-width="1.5"/>
+      <polygon points="186,52 178,48 178,56" fill="var(--diagram-accent)"/>
+
+      <!-- 3 Disjoint Shards -->
+      <g transform="translate(192, 30)">
+        <!-- Shard 1 -->
+        <rect x="0" y="0" width="86" height="44" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.2"/>
+        <text x="43" y="16" font-size="10" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">SHARD 1</text>
+        <text x="43" y="29" font-size="8.5" fill="var(--diagram-text-muted)" text-anchor="middle">Keys: 000 - 333</text>
+        <text x="43" y="39" font-size="8" fill="var(--diagram-accent)" text-anchor="middle">Users: A - G</text>
+
+        <!-- Shard 2 -->
+        <rect x="96" y="0" width="86" height="44" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.2"/>
+        <text x="139" y="16" font-size="10" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">SHARD 2</text>
+        <text x="139" y="29" font-size="8.5" fill="var(--diagram-text-muted)" text-anchor="middle">Keys: 334 - 666</text>
+        <text x="139" y="39" font-size="8" fill="var(--diagram-accent)" text-anchor="middle">Users: H - N</text>
+
+        <!-- Shard 3 -->
+        <rect x="192" y="0" width="86" height="44" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.2"/>
+        <text x="235" y="16" font-size="10" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">SHARD 3</text>
+        <text x="235" y="29" font-size="8.5" fill="var(--diagram-text-muted)" text-anchor="middle">Keys: 667 - 999</text>
+        <text x="235" y="39" font-size="8" fill="var(--diagram-accent)" text-anchor="middle">Users: O - Z</text>
+      </g>
+
+      <!-- Consistent Hashing Ring Explanation (Safe Text Containment) -->
+      <g transform="translate(16, 84)">
+        <rect width="458" height="120" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+        <text x="14" y="19" font-size="11" font-weight="700" fill="var(--diagram-title)">Consistent Hashing Ring Benefits:</text>
+        <text x="14" y="36" font-size="10" fill="var(--diagram-text-muted)">• Maps nodes and data keys to a 360° circular hash ring.</text>
+        <text x="14" y="52" font-size="10" fill="var(--diagram-text-muted)">• Adding or removing nodes re-maps only <tspan font-weight="700" fill="var(--diagram-accent)">k/N keys</tspan>.</text>
+        <text x="14" y="68" font-size="10" fill="var(--diagram-text-muted)">• <tspan font-weight="700" fill="var(--diagram-accent)">Virtual nodes (vnodes)</tspan> balance load and eliminate hot spots.</text>
+        <text x="14" y="88" font-size="10" font-weight="600" fill="var(--diagram-warning)">CAP: On network split, choose Consistency (CP) or Availability (AP).</text>
+        <text x="14" y="104" font-size="9" fill="var(--diagram-text-muted)">PACELC: If Partition: (A or C); Else: Latency (L) vs Consistency (C).</text>
+      </g>
+    </g>
+
+    <!-- Card Outer Border on Top -->
+    <rect width="530" height="494" rx="12" fill="none" stroke="var(--diagram-accent-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- RIGHT CARD: Asynchronous Messaging & Queues (x=620, y=114, w=530, h=494) -->
+  <g id="async-queue-card" transform="translate(620, 114)">
+    <rect width="530" height="494" rx="12" fill="var(--diagram-surface-card)" filter="url(#box-shadow)"/>
+    <path d="M 0 12 Q 0 0 12 0 L 518 0 Q 530 0 530 12 L 530 40 L 0 40 Z" fill="var(--diagram-success-surface)"/>
+    <line x1="0" y1="40" x2="530" y2="40" stroke="var(--diagram-success-border)" stroke-width="1"/>
+    <text x="20" y="25" font-size="13" font-weight="700" fill="var(--diagram-title)">2. Asynchronous Decoupling: Queues, ACK &amp; DLQ</text>
+
+    <!-- Producer Node -->
+    <g transform="translate(20, 50)">
+      <rect width="124" height="76" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-accent)" stroke-width="1.5"/>
+      <text x="62" y="24" font-size="11.5" font-weight="800" fill="var(--diagram-accent)" text-anchor="middle">API PRODUCER</text>
+      <text x="62" y="42" font-size="9.5" fill="var(--diagram-text)" text-anchor="middle">Order Service</text>
+      <text x="62" y="58" font-size="9" fill="var(--diagram-text-muted)" text-anchor="middle">Fast 202 Accepted</text>
+    </g>
+
+    <!-- Arrow Producer to Queue -->
+    <path id="producer-to-queue-path" d="M 144 88 L 198 88" fill="none" stroke="var(--diagram-accent)" stroke-width="2"/>
+    <polygon points="204,88 196,84 196,92" fill="var(--diagram-accent)"/>
+    <text x="174" y="80" font-size="9" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">Publish</text>
+
+    <!-- Animated Packet Producer to Queue -->
+    <circle class="flow-packet" r="4.5" fill="var(--diagram-accent)" opacity="0">
+      <animateMotion path="M 144 88 L 198 88" dur="2s" repeatCount="indefinite" begin="0.2s"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="2s" repeatCount="indefinite" begin="0.2s"/>
+    </circle>
+
+    <!-- Message Queue Buffer (160px wide, 26px header, high contrast) -->
+    <g transform="translate(204, 48)">
+      <rect width="160" height="80" rx="8" fill="var(--diagram-surface)"/>
+      <!-- Header with top rx=8, bottom-left & bottom-right rx=0 -->
+      <path d="M 0 8 Q 0 0 8 0 L 152 0 Q 160 0 160 8 L 160 26 L 0 26 Z" fill="var(--diagram-success-surface)"/>
+      <line x1="0" y1="26" x2="160" y2="26" stroke="var(--diagram-success-border)" stroke-width="1"/>
+      <text x="80" y="17" font-size="10" font-weight="800" fill="var(--diagram-success)" text-anchor="middle">MESSAGE QUEUE / TOPIC</text>
+      
+      <!-- Queue Slots -->
+      <g transform="translate(12, 34)">
+        <rect x="0" y="0" width="28" height="38" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1"/>
+        <text x="14" y="23" font-size="9.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">M1</text>
+        <rect x="34" y="0" width="28" height="38" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1"/>
+        <text x="48" y="23" font-size="9.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">M2</text>
+        <rect x="68" y="0" width="28" height="38" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1"/>
+        <text x="82" y="23" font-size="9.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">M3</text>
+        <rect x="102" y="0" width="28" height="38" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" stroke-dasharray="2 2"/>
+        <text x="116" y="23" font-size="9" fill="var(--diagram-text-muted)" text-anchor="middle">...</text>
+      </g>
+      <!-- Outer Border on Top for Crisp Corners -->
+      <rect width="160" height="80" rx="8" fill="none" stroke="var(--diagram-success)" stroke-width="1.5"/>
+    </g>
+
+    <!-- Arrow Queue to Consumer -->
+    <path id="queue-to-consumer-path" d="M 364 88 L 404 88" fill="none" stroke="var(--diagram-success)" stroke-width="2"/>
+    <polygon points="410,88 402,84 402,92" fill="var(--diagram-success)"/>
+    <text x="387" y="80" font-size="9" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">Poll/Pull</text>
+
+    <!-- Animated Packet Queue to Consumer -->
+    <circle class="flow-packet" r="4.5" fill="var(--diagram-success)" opacity="0">
+      <animateMotion path="M 364 88 L 404 88" dur="2s" repeatCount="indefinite" begin="0.5s"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="2s" repeatCount="indefinite" begin="0.5s"/>
+    </circle>
+
+    <!-- Worker Consumer -->
+    <g transform="translate(410, 50)">
+      <rect width="104" height="76" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-success)" stroke-width="1.5"/>
+      <text x="52" y="24" font-size="11" font-weight="800" fill="var(--diagram-success)" text-anchor="middle">WORKER POOL</text>
+      <text x="52" y="42" font-size="9.5" fill="var(--diagram-text)" text-anchor="middle">Email / Video</text>
+      <text x="52" y="58" font-size="9" fill="var(--diagram-text-muted)" text-anchor="middle">Async Processing</text>
+    </g>
+
+    <!-- Processing Outcomes Container (x=24, y=146, w=482, h=332) -->
+    <g transform="translate(24, 146)">
+      <rect width="482" height="332" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="16" y="20" font-size="12" font-weight="700" fill="var(--diagram-title)">3 Guaranteed Delivery &amp; Failure Modes</text>
+
+      <!-- Outcome 1: Success & Acknowledgement (Zero Overflow) -->
+      <g transform="translate(16, 30)">
+        <rect width="450" height="66" rx="6" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1"/>
+        <circle cx="20" cy="20" r="10" fill="var(--diagram-success)"/>
+        <text x="20" y="24" font-size="10" font-weight="800" fill="var(--badge-success-text)" text-anchor="middle">✓</text>
+        <text x="38" y="22" font-size="11" font-weight="700" fill="var(--diagram-success)">1. Success Path: Worker Sends ACK (Acknowledged)</text>
+        <text x="38" y="38" font-size="10" fill="var(--diagram-text-muted)">• Message processed successfully without exceptions.</text>
+        <text x="38" y="52" font-size="10" fill="var(--diagram-text-muted)">• Offset committed; message cleared from queue buffer.</text>
+      </g>
+
+      <!-- Outcome 2: Transient Error & Exponential Backoff (Zero Overflow) -->
+      <g transform="translate(16, 104)">
+        <rect width="450" height="82" rx="6" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1"/>
+        <circle cx="20" cy="20" r="10" fill="var(--diagram-warning)"/>
+        <text x="20" y="24" font-size="10" font-weight="800" fill="var(--badge-warning-text)" text-anchor="middle">⟳</text>
+        <text x="38" y="22" font-size="11" font-weight="700" fill="var(--diagram-warning)">2. Transient Failure: NACK + Retry with Jitter</text>
+        <text x="38" y="38" font-size="10" fill="var(--diagram-text-muted)">• Downstream third-party timeout (e.g. Stripe, Twilio).</text>
+        <text x="38" y="52" font-size="10" fill="var(--diagram-text-muted)">• Exponential backoff: <tspan class="code-font" fill="var(--diagram-warning)">base × 2^attempt + jitter</tspan></text>
+        <text x="38" y="68" font-size="10" fill="var(--diagram-text-muted)">• Retries spaced at 1s, 2s, 4s, 8s until success.</text>
+      </g>
+
+      <!-- Outcome 3: Poison Pill & Dead-Letter Queue (Zero Overflow) -->
+      <g transform="translate(16, 194)">
+        <rect width="450" height="122" rx="6" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1"/>
+        <circle cx="20" cy="20" r="10" fill="var(--diagram-danger)"/>
+        <text x="20" y="24" font-size="10" font-weight="800" fill="var(--badge-danger-text)" text-anchor="middle">✕</text>
+        <text x="38" y="22" font-size="11" font-weight="700" fill="var(--diagram-danger)">3. Poison Pill: Exceeded Retries → DLQ</text>
+        <text x="38" y="38" font-size="10" fill="var(--diagram-text-muted)">• Malformed JSON or unrecoverable error prevents processing.</text>
+        <text x="38" y="54" font-size="10" fill="var(--diagram-text-muted)">• After <tspan font-weight="700" fill="var(--diagram-danger)">max_retries = 3</tspan>, message routed to isolated DLQ.</text>
+        <text x="38" y="70" font-size="10" fill="var(--diagram-text-muted)">• Prevents head-of-line blocking; triggers automated alert.</text>
+        <text x="38" y="88" font-size="9.5" font-weight="600" fill="var(--diagram-danger)">Requirement: Make workers IDEMPOTENT (dedupe by event ID).</text>
+      </g>
+    </g>
+
+    <!-- Card Outer Border on Top -->
+    <rect width="530" height="494" rx="12" fill="none" stroke="var(--diagram-success-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Bottom Takeaway Banner (x=50, y=624, w=1100, h=56) -->
+  <g id="bottom-banner" transform="translate(50, 624)">
+    <rect width="1100" height="56" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" filter="url(#box-shadow)"/>
+    <rect x="14" y="12" width="130" height="32" rx="6" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1"/>
+    <text x="79" y="32" font-size="10.5" font-weight="800" fill="var(--diagram-success)" text-anchor="middle">KEY TAKEAWAY</text>
+    <text x="160" y="24" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Synchronous calls couple availability; asynchronous queues absorb shock.</text>
+    <text x="160" y="44" font-size="10.5" fill="var(--diagram-text-muted)">Combine read-replicas for query throughput, consistent hashing for data sharding, and idempotent queue workers for failure isolation.</text>
+  </g>
+</svg>

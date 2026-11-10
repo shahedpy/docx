@@ -332,6 +332,13 @@ Every text block must have a defined safe zone.
      on the flow line.
    - Never allow any line of text to extend beyond its capsule border.
 
+4. **Multi-Digit and Range Badges (Capsules vs. Single-Digit Circles)**:
+   - Standard circles ($r=9\text{px}-10\text{px}$) are reserved strictly for single characters or single digits (`0`–`9`, `1`, `2`, `P`).
+   - Any multi-digit string, milestone range, or multi-character token (e.g., `4-5`, `10-11`, `16-17`, `P1`, `DLQ`)
+     MUST use a dynamic rounded capsule/pill (`<rect rx="9">` with width $\ge 26\text{px}-34\text{px}$, height $18\text{px}$) with at least
+     $6\text{px}-8\text{px}$ of horizontal inner clearance beyond the text length.
+   - Text must never touch or overflow circle boundaries.
+
 ### Final Text-Fit Gate
 
 SVG <text> does not wrap automatically. Before accepting a new or edited
@@ -457,9 +464,16 @@ When a colored header sits directly above a card body:
 - Align the header with the card's inner edges so it meets the body
   without a gap, overlap, or doubled border.
 
-An SVG rect rx rounds all four corners. Never use rect rx for a card
-header that needs square bottom corners. Instead, always use a path
-with top arcs and square bottom corners.
+An SVG `<rect rx="...">` rounds all four corners. Never use `<rect rx="...">` for a card
+header that needs square bottom corners. That rounds the bottom-left and bottom-right corners
+and leaves awkward notches and gaps against the card's sidewalls.
+Instead, always use a `<path>` with top arcs and square bottom corners (`radius = 0`):
+
+```xml
+<!-- Example: Card width w=160, header height h=26, top corner radius r=8, bottom radius 0 -->
+<path d="M 0 8 Q 0 0 8 0 L 152 0 Q 160 0 160 8 L 160 26 L 0 26 Z" fill="var(--diagram-success-surface)"/>
+<line x1="0" y1="26" x2="160" y2="26" stroke="var(--diagram-success-border)" stroke-width="1"/>
+```
 
 Never draw a card's border on the underlying background shape when child
 fills exist. Instead, every card with a colored header or inner fill must
@@ -599,6 +613,21 @@ embedded callout pill, badge, or description box:
 4. Clean layering: Ensure the callout box has a solid or surface fill and
    is ordered after the path in the SVG DOM so the line neatly enters the
    box's left side and exits its right side.
+
+### Vertical Timeline and Step Sequence Spine Termination (Zero Retaining Lines Below Final Step)
+
+In numbered vertical or horizontal step sequences (e.g. Steps 1 to 5, or Steps 1 to 7):
+
+1. **Exact termination at final step center:**
+   The connector spine line (`<line>`) and animated packet motion path (`<animateMotion>`) MUST terminate
+   at the exact geometric center (`cx`, `cy`) of the final step indicator circle:
+   `y2 = final_step_cy` (or `x2 = final_step_cx` for horizontal sequences).
+2. **Zero retaining line or overshoot:**
+   The spine line must NEVER extend, overshoot, dangle, or retain into whitespace below or past the final step.
+   Terminate the line cleanly at the final circle's anchor so no orphan line segments hang into the bottom card padding.
+3. **Synchronize line and animation endpoints:**
+   Ensure the `path` attribute of `<animateMotion>` (`M start_x start_y L dest_x dest_y`) uses the identical
+   termination coordinate as the visible `<line>` element.
 
 ### Mandatory Node Face Midpoint Rule (Zero Corner or Arbitrary Edge Anchoring)
 
@@ -1007,6 +1036,12 @@ Every animated SVG must follow these technical requirements:
    (with solid fills) and labels must paint on top so that moving packets
    glide underneath nodes without crossing over or obscuring text.
 
+9. Guided animation guarantee: packets must follow visible connectors only (zero stray packets):
+   Every `<animateMotion>` element must correspond to an actual, visible stroke line (`<line>` or `<path>`)
+   with matching start and end coordinates. Never add moving packet dots across chevrons, tabs, header bars,
+   or decorative containers where no visible flow connector exists. Users must never see dots moving freely
+   without following an underlying visible connector rail.
+
 ---
 
 ## Component Proportions and Storage Icon Geometry
@@ -1138,6 +1173,24 @@ Common failures include:
 - Long explanation or summary banner lines (140–200+ characters) rendered in a
   single SVG <text> tag without explicit dual-line splitting, spilling out of
   the box boundaries.
+- Failing to run Sphinx build (`venv/bin/sphinx-build -b html -W source build/html`)
+  after modifying SVG source files, leaving `build/html/` stale while the user
+  inspects outdated assets in their browser.
+- Rounding card header bottom corners with `<rect rx="...">`, creating unsightly
+  notches and gaps against the card body instead of using `<path>` with square bottom
+  corners (`radius = 0`).
+- Allowing vertical sequence spine lines or animated packet tracks to extend,
+  overshoot, or retain into whitespace past the final step indicator circle.
+- Hardcoding `#FFFFFF` text on bright pastel or luminous fills (`var(--diagram-accent)`,
+  `var(--diagram-success)`, `var(--diagram-warning)`), washing out text in dark mode.
+- Adding animated packet dots (`<animateMotion>`) across chevrons or tabs without an
+  underlying visible connector line.
+- Placing multi-digit strings (`16-17`, `10-11`) into 9px radius single-character
+  circles, causing text to overflow circle rims.
+- Squishing database cylinders into 2D flat pancakes with tiny radii, colliding text
+  into top rim ellipses.
+- Leaving large empty voids in multi-tier container cards instead of using full-width
+  header bands and balanced component cards.
 
 Every new SVG and every update to an existing SVG must explicitly avoid
 these problems.
@@ -1214,14 +1267,22 @@ Before considering an SVG complete:
     text that extends beyond a drawn card. The rendered text-fit gate above
     remains mandatory even when validation succeeds.
 
-16. If browser tooling is available, inspect at:
+16. Run Sphinx build and synchronize artifacts:
+    Compile the documentation with:
+    venv/bin/sphinx-build -b html -W source build/html
+    and validate with:
+    python3 scripts/validate_docs.py build/html
+    Confirm that built assets in `build/html/_images/` have fresh modification timestamps
+    matching `source/`. Never report completion without rebuilding `build/html/`.
+
+17. If browser tooling is available, inspect at:
     - 80% zoom
     - 100% zoom
     - 125% zoom
     - 150% zoom
     - high device-pixel-ratio rendering where practical
 
-17. If browser tooling is unavailable, render equivalent SVG scales and
+18. If browser tooling is unavailable, render equivalent SVG scales and
     inspect them manually.
 
 Do not claim browser coverage if browser testing was not performed.
@@ -1304,12 +1365,17 @@ Before finalizing any SVG change, confirm:
 - [ ] Confirmed explanation banners use dual-line formatting with explicit <tspan x="..."> column alignment rather than multiple whitespace characters, with zero text overflow beyond the box boundary
 - [ ] Confirmed card and container borders are kept in front (topmost
       stroke overlay)
+- [ ] Confirmed card headers have square bottom corners (radius 0) using `<path>` rather than `<rect rx="...">`
+- [ ] Confirmed vertical sequence spine lines and animated packet tracks terminate exactly at the final step indicator center with zero retaining line lingering into bottom whitespace
 - [ ] Confirmed no connector is hidden behind a card
 - [ ] Confirmed every arrowhead is clearly visible
 - [ ] Confirmed arrows communicate direction immediately
 - [ ] Confirmed connector shafts and arrowheads remain joined
 - [ ] Confirmed secondary connectors remain understandable
 - [ ] Confirmed numbered badges are centered when used
+- [ ] Confirmed multi-digit numbers and ranges (e.g. `16-17`, `10-11`, `P1`) use dynamic capsules/pills rather than single-digit 9px circles
+- [ ] Confirmed database 3D cylinders maintain >= 2.5:1 aspect ratio with >= 12px vertical clearance below the top ellipse rim
+- [ ] Confirmed multi-tier containers use full-width architectural header bands with balanced, void-free card layouts
 - [ ] Confirmed alt text matches the final visual
 - [ ] Confirmed caption matches the final visual
 - [ ] Confirmed SVG title and description match the final visual
@@ -1317,6 +1383,7 @@ Before finalizing any SVG change, confirm:
       packet movement improves clarity
 - [ ] Confirmed moving packet dots strictly follow their motion path
       without detachment or scale displacement
+- [ ] Confirmed animated packet dots follow visible stroke lines only (zero stray dots moving freely over chevrons or tabs)
 - [ ] Confirmed flow lines bisect embedded callout pills and badges through
       their exact vertical center
 - [ ] Confirmed animation stops cleanly under
@@ -1328,4 +1395,6 @@ Before finalizing any SVG change, confirm:
       found
 - [ ] Ran git diff --check
 - [ ] Ran ./dev.sh validate
+- [ ] Compiled with `venv/bin/sphinx-build -b html -W source build/html` and validated with `python3 scripts/validate_docs.py build/html`
+- [ ] Confirmed built assets in `build/html/_images/` have fresh timestamps matching `source/`
 - [ ] Did not declare success based only on syntactically valid source
