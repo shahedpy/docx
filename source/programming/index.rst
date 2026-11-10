@@ -16,7 +16,6 @@ Programming Fundamentals
    :caption: Programming Topics
 
    computer_architecture
-   operating_system/index
    fundamentals
    developer_vocabulary
    structured_programming
@@ -63,4 +62,6 @@ Automation <../devops/linux/bash_scripting>`, while this section introduces
 :doc:`Go <go>` and :doc:`Swift <swift>` as compiled options for operational
 tools and high-performance systems. For architectural trade-offs across AI, web,
 mobile, embedded IoT, and automation, see :doc:`Programming Language Domains and
-Ecosystems <programming_language_domains>`.
+Ecosystems <programming_language_domains>`. For core system software, process
+management, virtual memory, and CPU scheduling, see :doc:`Operating System
+<../operating_system/index>`.
