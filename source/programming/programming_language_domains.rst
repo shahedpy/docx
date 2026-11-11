@@ -4,7 +4,7 @@ Programming Language Domains and Ecosystems
 ===========================================
 
 .. figure:: assets/programming-language-domains-matrix.svg
-   :alt: Comparative domain map showing the runtime models and primary application domains for Python, JavaScript, and Swift across Artificial Intelligence, Data Science, Web, Mobile, Server-side, Embedded Systems, IoT, and Automation.
+   :alt: Comparative runtime and application matrix for Python, JavaScript, and Swift showing execution models, memory management, typing guarantees, and seven primary workloads per language across AI and machine learning, data science, visualization, web and backend APIs, mobile apps, IoT, embedded systems, automation, and game development.
    :align: center
    :width: 100%
    :class: topic-infographic
