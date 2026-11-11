@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Direct Upload to Object Storage</title>
+  <desc id="desc">A client requests upload authorization from an application API. The API returns a short-lived URL scoped to one object and records its key and status in a metadata database. The client sends file bytes directly to object storage, then reports completion so the API can verify the stored object and finalize metadata.</desc>
+  <defs>
+    <style>
+      :root { --diagram-bg:#F8FAFC; --diagram-surface:#FFFFFF; --diagram-surface-strong:#EFF8FF; --diagram-title:#0F172A; --diagram-text:#172033; --diagram-text-muted:#526176; --diagram-border:#CBD5E1; --diagram-accent:#0F6CBD; --diagram-success:#087A55; --diagram-warning:#B45309; }
+      @media (prefers-color-scheme: dark) { :root { --diagram-bg:#0F172A; --diagram-surface:#1E293B; --diagram-surface-strong:#1E3752; --diagram-title:#F0F6FC; --diagram-text:#E2E8F0; --diagram-text-muted:#94A3B8; --diagram-border:#334458; --diagram-accent:#60A5FA; --diagram-success:#34D399; --diagram-warning:#FBBF24; } }
+      :root[data-theme="dark"] svg, [data-theme="dark"] svg { --diagram-bg:#0F172A; --diagram-surface:#1E293B; --diagram-surface-strong:#1E3752; --diagram-title:#F0F6FC; --diagram-text:#E2E8F0; --diagram-text-muted:#94A3B8; --diagram-border:#334458; --diagram-accent:#60A5FA; --diagram-success:#34D399; --diagram-warning:#FBBF24; }
+      :root[data-theme="light"] svg, [data-theme="light"] svg { --diagram-bg:#F8FAFC; --diagram-surface:#FFFFFF; --diagram-surface-strong:#EFF8FF; --diagram-title:#0F172A; --diagram-text:#172033; --diagram-text-muted:#526176; --diagram-border:#CBD5E1; --diagram-accent:#0F6CBD; --diagram-success:#087A55; --diagram-warning:#B45309; }
+      @keyframes dataProgress { to { stroke-dashoffset: -30; } }
+      .data-flow { stroke-dasharray: 8 7; animation: dataProgress 2s linear infinite; }
+      @media (prefers-reduced-motion: reduce) { .data-flow { animation: none !important; } }
+    </style>
+    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="16" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent,#0F6CBD)"/></marker>
+    <marker id="arrow-data" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="16" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-success,#087A55)"/></marker>
+  </defs>
+  <rect width="1200" height="600" rx="22" fill="var(--diagram-bg,#F8FAFC)" stroke="var(--diagram-border,#CBD5E1)"/>
+  <text x="60" y="44" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="1" fill="var(--diagram-accent,#0F6CBD)">STORAGE / DIRECT UPLOAD ARCHITECTURE</text>
+  <text x="60" y="88" font-family="Inter,Arial,sans-serif" font-size="32" font-weight="700" fill="var(--diagram-title,#0F172A)">Keep large file bytes out of the application server</text>
+  <text x="60" y="120" font-family="Inter,Arial,sans-serif" font-size="18" fill="var(--diagram-text-muted,#526176)">The API controls access and metadata; object storage handles the file transfer.</text>
+
+  <!-- Primary control and metadata paths. -->
+  <path d="M280 278H420" fill="none" stroke="var(--diagram-accent,#0F6CBD)" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <path d="M420 314H280" fill="none" stroke="var(--diagram-accent,#0F6CBD)" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <path d="M680 296H820" fill="none" stroke="var(--diagram-accent,#0F6CBD)" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <!-- The file payload bypasses the API and follows a visible direct path to storage. -->
+  <path d="M175 360V512Q175 524 187 524H785Q797 524 797 512V422Q797 410 809 410H820" fill="none" stroke="var(--diagram-success,#087A55)" stroke-width="3.5" class="data-flow" marker-end="url(#arrow-data)"/>
+
+  <g font-family="Inter,Arial,sans-serif" text-anchor="middle">
+    <rect x="70" y="230" width="210" height="130" rx="16" fill="var(--diagram-surface,#FFFFFF)" stroke="var(--diagram-border,#CBD5E1)" stroke-width="1.5"/>
+    <rect x="420" y="230" width="260" height="130" rx="16" fill="var(--diagram-surface-strong,#EFF8FF)" stroke="var(--diagram-accent,#0F6CBD)" stroke-width="1.8"/>
+    <rect x="820" y="245" width="280" height="102" rx="16" fill="var(--diagram-surface,#FFFFFF)" stroke="var(--diagram-accent,#0F6CBD)" stroke-width="1.8"/>
+    <rect x="820" y="365" width="280" height="130" rx="16" fill="var(--diagram-surface,#FFFFFF)" stroke="var(--diagram-success,#087A55)" stroke-width="1.8"/>
+    <text x="175" y="278" font-size="21" font-weight="700" fill="var(--diagram-title,#0F172A)">Client</text>
+    <text x="175" y="310" font-size="17" fill="var(--diagram-text-muted,#526176)"><tspan x="175" dy="0">Selects file and</tspan><tspan x="175" dy="22">sends completion</tspan></text>
+    <text x="550" y="278" font-size="21" font-weight="700" fill="var(--diagram-title,#0F172A)">Application API</text>
+    <text x="550" y="310" font-size="17" fill="var(--diagram-text-muted,#526176)"><tspan x="550" dy="0">Authorizes; issues a URL</tspan><tspan x="550" dy="22">verifies; finalizes status</tspan></text>
+    <text x="960" y="285" font-size="21" font-weight="700" fill="var(--diagram-title,#0F172A)">Metadata database</text>
+    <text x="960" y="316" font-size="17" fill="var(--diagram-text-muted,#526176)">object key · owner · status</text>
+    <text x="960" y="408" font-size="21" font-weight="700" fill="var(--diagram-title,#0F172A)">Object storage</text>
+    <text x="960" y="440" font-size="17" fill="var(--diagram-text-muted,#526176)"><tspan x="960" dy="0">File bytes live here;</tspan><tspan x="960" dy="22">the bucket stays private.</tspan></text>
+  </g>
+  <g font-family="Inter,Arial,sans-serif" text-anchor="middle" font-size="14" font-weight="700" fill="var(--diagram-text-muted,#526176)">
+    <text x="350" y="267">1 · upload intent</text>
+    <text x="350" y="340">2 · signed URL</text>
+    <text x="750" y="283" font-size="16">key + status</text>
+    <text x="475" y="510" font-size="16" fill="var(--diagram-success,#087A55)">3 · file bytes go directly to storage</text>
+  </g>
+  <rect x="420" y="380" width="260" height="82" rx="12" fill="var(--diagram-surface,#FFFFFF)" stroke="var(--diagram-border,#CBD5E1)" stroke-width="1.2"/>
+  <text x="550" y="408" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="var(--diagram-title,#0F172A)">4 · client reports completion</text>
+  <text x="550" y="431" font-family="Inter,Arial,sans-serif" font-size="16" text-anchor="middle" fill="var(--diagram-text-muted,#526176)"><tspan x="550" dy="0">API checks size or checksum</tspan><tspan x="550" dy="19">before saving metadata.</tspan></text>
+  <text x="70" y="565" font-family="Inter,Arial,sans-serif" font-size="16" fill="var(--diagram-text-muted,#526176)">Use a short expiration and one-object scope for the URL; do not trust a client filename or content type.</text>
+</svg>

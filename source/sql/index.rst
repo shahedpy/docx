@@ -596,6 +596,14 @@ optimizer may still choose a table scan when that is cheaper, such as for a
 small table or a query that matches many rows. An index does not guarantee that
 every query will run faster.
 
+.. figure:: ../dsa/assets/database-btree-index-traversal.svg
+   :alt: Diagram of a B-Tree database index lookup for WHERE id = 342. The root node compares boundaries, skips non-matching ranges, follows the matching range, and locates the row in a leaf page.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   A B-Tree index narrows a lookup to the branches that can contain the target key.
+
 .. code:: sql
 
    -- Create an index for lookups by customer name
