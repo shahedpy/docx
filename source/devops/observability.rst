@@ -6,6 +6,12 @@ attention. Observability uses a system's outputs to investigate behavior that
 was not fully anticipated. Both help teams answer whether a service is
 available, why it is failing, and what changed.
 
+.. figure:: assets/observability-telemetry-pipeline.svg
+   :alt: Observability and telemetry pipeline where microservices emit metrics to Prometheus, structured logs to ELK Stack or Loki, and distributed traces to OpenTelemetry and Jaeger, all correlated in Grafana for Slack, Email, and PagerDuty alerting.
+   :width: 100%
+
+   Microservices emit metrics, logs, and traces along separate collection pipelines that converge in Grafana for correlation and alerting.
+
 Choose Signals for Questions
 ----------------------------
 
