@@ -1,0 +1,234 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" role="img" aria-labelledby="title desc">
+  <title id="title">End-to-End E-Commerce Order Placement Request Lifecycle</title>
+  <desc id="desc">A client posts an order with a JWT to the API Gateway, which validates authentication and routes to the Order Service. Order Service checks inventory with Product Service, processes payment with Payment Service, publishes an order.placed event to Kafka, and returns 201 Order Confirmed while Notification Service asynchronously sends confirmation alerts. If payment declines, Saga compensation releases reserved stock.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-band: #F1F5F9;
+        --diagram-text: #0F172A;
+        --diagram-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-line: #64748B;
+        --diagram-accent: #0369A1;
+        --diagram-accent-tint: #E0F2FE;
+        --diagram-success: #047857;
+        --diagram-success-tint: #ECFDF5;
+        --diagram-warning: #B45309;
+        --diagram-warning-tint: #FFFBEB;
+        --diagram-danger: #B91C1C;
+        --diagram-danger-tint: #FEF2F2;
+        --diagram-purple: #6D28D9;
+        --diagram-purple-tint: #F5F3FF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-surface: #1E293B;
+          --diagram-band: #162032;
+          --diagram-text: #F8FAFC;
+          --diagram-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-line: #94A3B8;
+          --diagram-accent: #38BDF8;
+          --diagram-accent-tint: #0C4A6E;
+          --diagram-success: #34D399;
+          --diagram-success-tint: #064E3B;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-tint: #451A03;
+          --diagram-danger: #F87171;
+          --diagram-danger-tint: #450A0A;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-tint: #2E1065;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: 0.3;
+        }
+      }
+      [data-theme="dark"] {
+        --diagram-bg: #0F172A;
+        --diagram-surface: #1E293B;
+        --diagram-band: #162032;
+        --diagram-text: #F8FAFC;
+        --diagram-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-line: #94A3B8;
+        --diagram-accent: #38BDF8;
+        --diagram-accent-tint: #0C4A6E;
+        --diagram-success: #34D399;
+        --diagram-success-tint: #064E3B;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-tint: #451A03;
+        --diagram-danger: #F87171;
+        --diagram-danger-tint: #450A0A;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-tint: #2E1065;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: 0.3;
+      }
+      [data-theme="light"] {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-band: #F1F5F9;
+        --diagram-text: #0F172A;
+        --diagram-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-line: #64748B;
+        --diagram-accent: #0369A1;
+        --diagram-accent-tint: #E0F2FE;
+        --diagram-success: #047857;
+        --diagram-success-tint: #ECFDF5;
+        --diagram-warning: #B45309;
+        --diagram-warning-tint: #FFFBEB;
+        --diagram-danger: #B91C1C;
+        --diagram-danger-tint: #FEF2F2;
+        --diagram-purple: #6D28D9;
+        --diagram-purple-tint: #F5F3FF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+      }
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        fill: var(--diagram-text);
+      }
+      .muted { fill: var(--diagram-muted); }
+      .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+      .lifeline { stroke: var(--diagram-border); stroke-width: 1.5; stroke-dasharray: 4 4; }
+      .flow-rail { fill: none; stroke-width: 2; opacity: 0.25; }
+      .flow-stream { fill: none; stroke-width: 2.2; stroke-dasharray: 7 9; animation: eo-flow 1.8s linear infinite; }
+      @keyframes eo-flow { to { stroke-dashoffset: -32; } }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream { animation: none !important; stroke-dasharray: none !important; }
+        .flow-packet { display: none !important; }
+        animate, animateMotion { dur: 0s !important; repeatCount: 0 !important; }
+      }
+    </style>
+    <filter id="eo-shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+    <marker id="eo-arrow-accent" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="10" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0.5 L11 5 L0 9.5 L2.5 5 Z" fill="var(--diagram-accent)"/>
+    </marker>
+    <marker id="eo-arrow-purple" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="10" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0.5 L11 5 L0 9.5 L2.5 5 Z" fill="var(--diagram-purple)"/>
+    </marker>
+    <marker id="eo-arrow-success" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="10" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0.5 L11 5 L0 9.5 L2.5 5 Z" fill="var(--diagram-success)"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="958" height="448" rx="16" fill="var(--diagram-bg)"/>
+
+  <!-- Header -->
+  <text x="28" y="38" font-size="22" font-weight="700">E-Commerce Order Placement Request Lifecycle</text>
+  <text x="28" y="64" font-size="14" class="muted">Synchronous edge &amp; checkout validation followed by asynchronous Kafka event delivery and Saga fallback.</text>
+
+  <!-- 7 Participant Actors across top (width 110, spacing ~21) -->
+  <!-- 1. Client (cx=82) -->
+  <g filter="url(#eo-shadow)">
+    <rect x="28" y="88" width="108" height="48" rx="9" fill="var(--diagram-surface)"/>
+    <text x="82" y="110" text-anchor="middle" font-size="12.5" font-weight="700">Client</text>
+    <text x="82" y="126" text-anchor="middle" font-size="10.5" class="muted">Web / Mobile</text>
+    <rect x="28" y="88" width="108" height="48" rx="9" fill="none" stroke="var(--diagram-purple)" stroke-width="1.5"/>
+  </g>
+  <line x1="82" y1="136" x2="82" y2="372" class="lifeline"/>
+
+  <!-- 2. API Gateway (cx=214) -->
+  <g filter="url(#eo-shadow)">
+    <rect x="160" y="88" width="108" height="48" rx="9" fill="var(--diagram-surface)"/>
+    <text x="214" y="110" text-anchor="middle" font-size="12.5" font-weight="700" style="fill:var(--diagram-warning)">API Gateway</text>
+    <text x="214" y="126" text-anchor="middle" font-size="10.5" class="muted">Edge JWT check</text>
+    <rect x="160" y="88" width="108" height="48" rx="9" fill="none" stroke="var(--diagram-warning)" stroke-width="1.5"/>
+  </g>
+  <line x1="214" y1="136" x2="214" y2="372" class="lifeline"/>
+
+  <!-- 3. Order Service (cx=346) -->
+  <g filter="url(#eo-shadow)">
+    <rect x="292" y="88" width="108" height="48" rx="9" fill="var(--diagram-surface)"/>
+    <text x="346" y="110" text-anchor="middle" font-size="12.5" font-weight="700" style="fill:var(--diagram-accent)">Order Service</text>
+    <text x="346" y="126" text-anchor="middle" font-size="10.5" class="mono muted">:8083 · DB</text>
+    <rect x="292" y="88" width="108" height="48" rx="9" fill="none" stroke="var(--diagram-accent)" stroke-width="1.5"/>
+  </g>
+  <line x1="346" y1="136" x2="346" y2="372" class="lifeline"/>
+
+  <!-- 4. Product Service (cx=478) -->
+  <g filter="url(#eo-shadow)">
+    <rect x="424" y="88" width="108" height="48" rx="9" fill="var(--diagram-surface)"/>
+    <text x="478" y="110" text-anchor="middle" font-size="12.5" font-weight="700" style="fill:var(--diagram-success)">Product Svc</text>
+    <text x="478" y="126" text-anchor="middle" font-size="10.5" class="mono muted">:8082 · Stock</text>
+    <rect x="424" y="88" width="108" height="48" rx="9" fill="none" stroke="var(--diagram-success)" stroke-width="1.5"/>
+  </g>
+  <line x1="478" y1="136" x2="478" y2="372" class="lifeline"/>
+
+  <!-- 5. Payment Service (cx=610) -->
+  <g filter="url(#eo-shadow)">
+    <rect x="556" y="88" width="108" height="48" rx="9" fill="var(--diagram-surface)"/>
+    <text x="610" y="110" text-anchor="middle" font-size="12.5" font-weight="700" style="fill:var(--diagram-warning)">Payment Svc</text>
+    <text x="610" y="126" text-anchor="middle" font-size="10.5" class="mono muted">:8084 · Charge</text>
+    <rect x="556" y="88" width="108" height="48" rx="9" fill="none" stroke="var(--diagram-warning)" stroke-width="1.5"/>
+  </g>
+  <line x1="610" y1="136" x2="610" y2="372" class="lifeline"/>
+
+  <!-- 6. Kafka Bus (cx=742) -->
+  <g filter="url(#eo-shadow)">
+    <rect x="688" y="88" width="108" height="48" rx="9" fill="var(--diagram-surface)"/>
+    <text x="742" y="110" text-anchor="middle" font-size="12.5" font-weight="700" style="fill:var(--diagram-purple)">Kafka Bus</text>
+    <text x="742" y="126" text-anchor="middle" font-size="10.5" class="muted">Async Topic</text>
+    <rect x="688" y="88" width="108" height="48" rx="9" fill="none" stroke="var(--diagram-purple)" stroke-width="1.5"/>
+  </g>
+  <line x1="742" y1="136" x2="742" y2="372" class="lifeline"/>
+
+  <!-- 7. Notification Service (cx=874) -->
+  <g filter="url(#eo-shadow)">
+    <rect x="820" y="88" width="112" height="48" rx="9" fill="var(--diagram-surface)"/>
+    <text x="876" y="110" text-anchor="middle" font-size="12.5" font-weight="700" style="fill:var(--diagram-purple)">Notify Svc</text>
+    <text x="876" y="126" text-anchor="middle" font-size="10.5" class="mono muted">:8085 · Email</text>
+    <rect x="820" y="88" width="112" height="48" rx="9" fill="none" stroke="var(--diagram-purple)" stroke-width="1.5"/>
+  </g>
+  <line x1="876" y1="136" x2="876" y2="372" class="lifeline"/>
+
+  <!-- Step 1: Client -> API Gateway -->
+  <path d="M82 164 H210" fill="none" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#eo-arrow-accent)"/>
+  <text x="148" y="156" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--diagram-accent)">1. POST /orders (JWT)</text>
+
+  <!-- Step 2: API Gateway -> Order Service -->
+  <path d="M214 196 H342" fill="none" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#eo-arrow-accent)"/>
+  <text x="280" y="188" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--diagram-accent)">2. Route order</text>
+
+  <!-- Step 3: Order Service -> Product Service -->
+  <path d="M346 228 H474" fill="none" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#eo-arrow-accent)"/>
+  <text x="412" y="220" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--diagram-accent)">3. Check &amp; reserve</text>
+
+  <!-- Step 4: Order Service -> Payment Service -->
+  <path d="M346 260 H606" fill="none" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#eo-arrow-accent)"/>
+  <rect x="498" y="242" width="102" height="16" rx="4" fill="var(--diagram-bg)"/>
+  <text x="549" y="253" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--diagram-accent)">4. Charge card</text>
+
+  <!-- Step 5: Order Service -> Kafka Bus (Async Event) -->
+  <path d="M346 292 H738" class="flow-rail" stroke="var(--diagram-purple)"/>
+  <path d="M346 292 H738" class="flow-stream" stroke="var(--diagram-purple)" marker-end="url(#eo-arrow-purple)"/>
+  <rect x="616" y="274" width="118" height="16" rx="4" fill="var(--diagram-bg)"/>
+  <text x="675" y="285" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--diagram-purple)">5. order.placed</text>
+
+  <!-- Step 6: Response Order Confirmed back to Client -->
+  <path d="M346 326 H86" fill="none" stroke="var(--diagram-success)" stroke-width="2.2" marker-end="url(#eo-arrow-success)"/>
+  <rect x="118" y="308" width="184" height="16" rx="4" fill="var(--diagram-bg)"/>
+  <text x="210" y="319" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--diagram-success)">6. 201 Created (Order Confirmed)</text>
+
+  <!-- Step 7: Async Consume Kafka -> Notification Service -->
+  <path d="M742 356 H872" class="flow-rail" stroke="var(--diagram-purple)"/>
+  <path d="M742 356 H872" class="flow-stream" stroke="var(--diagram-purple)" marker-end="url(#eo-arrow-purple)"/>
+  <text x="809" y="346" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--diagram-purple)">7. Send Email / SMS</text>
+
+  <!-- Saga Compensation Note Banner -->
+  <rect x="28" y="380" width="904" height="32" rx="8" fill="var(--diagram-danger-tint)" stroke="var(--diagram-danger)" stroke-width="1.2"/>
+  <text x="44" y="400" font-size="12" font-weight="600" style="fill:var(--diagram-danger)">Saga Fallback: <tspan style="fill:var(--diagram-text)" font-weight="500">If Payment declines, <tspan class="mono">payment.failed</tspan> triggers stock release in Product Service &amp; cancels the pending Order.</tspan></text>
+
+  <!-- Footer -->
+  <text x="28" y="434" font-size="12.5" class="muted">Separating synchronous checkout validation from asynchronous notifications keeps response latency fast under load.</text>
+
+  <rect x="1" y="1" width="958" height="448" rx="16" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+</svg>
+
