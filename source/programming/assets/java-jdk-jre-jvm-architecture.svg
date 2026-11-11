@@ -1,0 +1,253 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 460" role="img" aria-labelledby="title desc">
+  <title id="title">Java Platform Architecture: JDK, JRE, JVM, and Compilation Flow</title>
+  <desc id="desc">Two-part architectural diagram of the Java platform. Top pipeline traces how OrderService.java source code is compiled by javac into platform-independent .class bytecode and executed by the JVM via ClassLoader, Bytecode Verifier, and JIT Compiler. Bottom left shows nested containment where the JDK encloses development tools and the JRE runtime, and the JRE encloses standard class libraries and the JVM runtime subsystems. Bottom right summarizes core JDK CLI utilities including javac, java, jar, jdb, javadoc, and jconsole.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #f8fafc;
+        --diagram-surface: #ffffff;
+        --diagram-surface-subtle: #f1f5f9;
+        --diagram-text: #0f172a;
+        --diagram-muted: #475569;
+        --diagram-border: #cbd5e1;
+        --diagram-line: #64748b;
+        --diagram-accent: #0f6cbd;
+        --diagram-accent-bg: #eff6ff;
+        --diagram-accent-border: #93c5fd;
+        --badge-accent-text: #ffffff;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ecfdf5;
+        --diagram-success-border: #6ee7b7;
+        --badge-success-text: #ffffff;
+        --diagram-amber: #b45309;
+        --diagram-amber-bg: #fffbeb;
+        --diagram-amber-border: #fcd34d;
+        --badge-amber-text: #ffffff;
+        --diagram-purple: #6d28d9;
+        --diagram-purple-bg: #f5f3ff;
+        --diagram-purple-border: #c4b5fd;
+        --badge-purple-text: #ffffff;
+        --diagram-code-bg: #0f172a;
+        --diagram-code-text: #7dd3fc;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0f172a;
+          --diagram-surface: #1e293b;
+          --diagram-surface-subtle: #162235;
+          --diagram-text: #f1f5f9;
+          --diagram-muted: #94a3b8;
+          --diagram-border: #334155;
+          --diagram-line: #94a3b8;
+          --diagram-accent: #60a5fa;
+          --diagram-accent-bg: #172d4d;
+          --diagram-accent-border: #1d4ed8;
+          --badge-accent-text: #082f49;
+          --diagram-success: #34d399;
+          --diagram-success-bg: #12382b;
+          --diagram-success-border: #059669;
+          --badge-success-text: #022c22;
+          --diagram-amber: #fbbf24;
+          --diagram-amber-bg: #3b2208;
+          --diagram-amber-border: #b45309;
+          --badge-amber-text: #451a03;
+          --diagram-purple: #a78bfa;
+          --diagram-purple-bg: #26174a;
+          --diagram-purple-border: #6d28d9;
+          --badge-purple-text: #1e1b4b;
+          --diagram-code-bg: #020617;
+          --diagram-code-text: #7dd3fc;
+        }
+      }
+      :root[data-theme="dark"], [data-theme="dark"] {
+        --diagram-bg: #0f172a;
+        --diagram-surface: #1e293b;
+        --diagram-surface-subtle: #162235;
+        --diagram-text: #f1f5f9;
+        --diagram-muted: #94a3b8;
+        --diagram-border: #334155;
+        --diagram-line: #94a3b8;
+        --diagram-accent: #60a5fa;
+        --diagram-accent-bg: #172d4d;
+        --diagram-accent-border: #1d4ed8;
+        --badge-accent-text: #082f49;
+        --diagram-success: #34d399;
+        --diagram-success-bg: #12382b;
+        --diagram-success-border: #059669;
+        --badge-success-text: #022c22;
+        --diagram-amber: #fbbf24;
+        --diagram-amber-bg: #3b2208;
+        --diagram-amber-border: #b45309;
+        --badge-amber-text: #451a03;
+        --diagram-purple: #a78bfa;
+        --diagram-purple-bg: #26174a;
+        --diagram-purple-border: #6d28d9;
+        --badge-purple-text: #1e1b4b;
+        --diagram-code-bg: #020617;
+        --diagram-code-text: #7dd3fc;
+      }
+      :root[data-theme="light"], [data-theme="light"] {
+        --diagram-bg: #f8fafc;
+        --diagram-surface: #ffffff;
+        --diagram-surface-subtle: #f1f5f9;
+        --diagram-text: #0f172a;
+        --diagram-muted: #475569;
+        --diagram-border: #cbd5e1;
+        --diagram-line: #64748b;
+        --diagram-accent: #0f6cbd;
+        --diagram-accent-bg: #eff6ff;
+        --diagram-accent-border: #93c5fd;
+        --badge-accent-text: #ffffff;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ecfdf5;
+        --diagram-success-border: #6ee7b7;
+        --badge-success-text: #ffffff;
+        --diagram-amber: #b45309;
+        --diagram-amber-bg: #fffbeb;
+        --diagram-amber-border: #fcd34d;
+        --badge-amber-text: #ffffff;
+        --diagram-purple: #6d28d9;
+        --diagram-purple-bg: #f5f3ff;
+        --diagram-purple-border: #c4b5fd;
+        --badge-purple-text: #ffffff;
+        --diagram-code-bg: #0f172a;
+        --diagram-code-text: #7dd3fc;
+      }
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: var(--diagram-text, #0f172a); }
+      .muted { fill: var(--diagram-muted, #475569); }
+      .bold { font-weight: 700; }
+      .semi { font-weight: 600; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .flow-line { fill: none; stroke-linecap: round; stroke-dasharray: 6 7; animation: dash-flow 2.8s linear infinite; }
+      @keyframes dash-flow { to { stroke-dashoffset: -26; } }
+      .flow-packet { pointer-events: none; }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-line { animation: none !important; stroke-dasharray: none; }
+        .flow-packet { display: none !important; }
+        animate, animateMotion { dur: 0s !important; repeatCount: 0 !important; }
+      }
+    </style>
+    <marker id="arrow-accent" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 L11 5 L1 9 L3.5 5 Z" fill="var(--diagram-accent, #0f6cbd)"/>
+    </marker>
+    <marker id="arrow-success" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 L11 5 L1 9 L3.5 5 Z" fill="var(--diagram-success, #059669)"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect x="1" y="1" width="978" height="458" rx="16" fill="var(--diagram-bg, #f8fafc)" stroke="var(--diagram-border, #cbd5e1)" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="32" y="38" font-size="20" class="bold">Java Platform: Compilation &amp; Runtime Architecture</text>
+  <text x="32" y="58" font-size="13" class="muted">How Java achieves Write Once, Run Anywhere across JDK, JRE, and JVM boundaries</text>
+
+  <!-- Top Band Container -->
+  <rect x="32" y="76" width="916" height="96" rx="12" fill="var(--diagram-surface, #ffffff)" stroke="var(--diagram-border, #cbd5e1)" stroke-width="1.2"/>
+
+  <!-- Animated Pipeline Connectors (Flush with Stage 1=268, Stage 2=380..598, Stage 3=702) -->
+  <path d="M 268 124 H 380" stroke="var(--diagram-accent, #0f6cbd)" stroke-width="2.4" marker-end="url(#arrow-accent)" class="flow-line"/>
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #0f6cbd)" opacity="0">
+    <set attributeName="opacity" to="0.95" begin="0.05s"/>
+    <animateMotion dur="2.8s" begin="0s" repeatCount="indefinite" path="M 268 124 H 380"/>
+  </circle>
+  <rect x="287" y="96" width="74" height="20" rx="10" fill="var(--diagram-accent, #0f6cbd)"/>
+  <text x="324" y="110" font-size="11" text-anchor="middle" class="bold mono" style="fill: var(--badge-accent-text, #ffffff)">javac</text>
+  <text x="324" y="144" font-size="10.5" text-anchor="middle" class="muted">Compile step</text>
+
+  <path d="M 598 124 H 702" stroke="var(--diagram-success, #059669)" stroke-width="2.4" marker-end="url(#arrow-success)" class="flow-line"/>
+  <circle class="flow-packet" r="4" fill="var(--diagram-success, #059669)" opacity="0">
+    <set attributeName="opacity" to="1" begin="1.4s"/>
+    <animateMotion dur="2.8s" begin="1.4s" repeatCount="indefinite" path="M 598 124 H 702"/>
+  </circle>
+  <rect x="613" y="96" width="74" height="20" rx="10" fill="var(--diagram-success, #059669)"/>
+  <text x="650" y="110" font-size="11" text-anchor="middle" class="bold mono" style="fill: var(--badge-success-text, #ffffff)">java</text>
+  <text x="650" y="144" font-size="10.5" text-anchor="middle" class="muted">Load + JIT</text>
+
+  <!-- Stage 1: Java Source -->
+  <rect x="48" y="92" width="220" height="64" rx="10" fill="var(--diagram-accent-bg, #eff6ff)"/>
+  <rect x="48" y="92" width="220" height="64" rx="10" fill="none" stroke="var(--diagram-accent-border, #93c5fd)" stroke-width="1.5"/>
+  <text x="64" y="116" font-size="13.5" class="bold">1. Source Code</text>
+  <text x="64" y="137" font-size="12" class="mono muted">OrderService.java</text>
+
+  <!-- Stage 2: Bytecode -->
+  <rect x="380" y="92" width="218" height="64" rx="10" fill="var(--diagram-purple-bg, #f5f3ff)"/>
+  <rect x="380" y="92" width="218" height="64" rx="10" fill="none" stroke="var(--diagram-purple-border, #c4b5fd)" stroke-width="1.5"/>
+  <text x="396" y="116" font-size="13.5" class="bold">2. Portable Bytecode</text>
+  <text x="396" y="137" font-size="12" class="mono muted">OrderService.class</text>
+
+  <!-- Stage 3: Native Execution -->
+  <rect x="702" y="92" width="230" height="64" rx="10" fill="var(--diagram-success-bg, #ecfdf5)"/>
+  <rect x="702" y="92" width="230" height="64" rx="10" fill="none" stroke="var(--diagram-success-border, #6ee7b7)" stroke-width="1.5"/>
+  <text x="718" y="116" font-size="13.5" class="bold">3. Native Machine Code</text>
+  <text x="718" y="137" font-size="11.5" class="muted">Linux / macOS / Windows CPU</text>
+
+  <!-- Bottom Left: Nested Architecture Layers -->
+  <!-- Layer 1: JDK Outer Card -->
+  <rect x="32" y="188" width="564" height="248" rx="12" fill="var(--diagram-surface, #ffffff)"/>
+  <path d="M 32 200 A 12 12 0 0 1 44 188 H 584 A 12 12 0 0 1 596 200 V 222 H 32 Z" fill="var(--diagram-accent-bg, #eff6ff)"/>
+  <rect x="32" y="188" width="564" height="248" rx="12" fill="none" stroke="var(--diagram-accent-border, #93c5fd)" stroke-width="1.6"/>
+  <text x="48" y="210" font-size="13.5" class="bold">JDK (Java Development Kit)</text>
+  <text x="580" y="210" font-size="11.5" text-anchor="end" class="muted">Build, compile, package &amp; debug</text>
+
+  <!-- Layer 2: JRE Middle Container -->
+  <rect x="48" y="234" width="532" height="186" rx="10" fill="var(--diagram-surface-subtle, #f1f5f9)"/>
+  <path d="M 48 244 A 10 10 0 0 1 58 234 H 570 A 10 10 0 0 1 580 244 V 266 H 48 Z" fill="var(--diagram-purple-bg, #f5f3ff)"/>
+  <rect x="48" y="234" width="532" height="186" rx="10" fill="none" stroke="var(--diagram-purple-border, #c4b5fd)" stroke-width="1.4"/>
+  <text x="64" y="255" font-size="13" class="bold">JRE (Java Runtime Environment)</text>
+  <text x="564" y="255" font-size="11" text-anchor="end" class="muted">Core libraries (java.lang, util, net) + JVM</text>
+
+  <!-- Layer 3: JVM Inner Container -->
+  <rect x="64" y="278" width="500" height="126" rx="10" fill="var(--diagram-surface, #ffffff)"/>
+  <path d="M 64 288 A 10 10 0 0 1 74 278 H 554 A 10 10 0 0 1 564 288 V 310 H 64 Z" fill="var(--diagram-success-bg, #ecfdf5)"/>
+  <rect x="64" y="278" width="500" height="126" rx="10" fill="none" stroke="var(--diagram-success-border, #6ee7b7)" stroke-width="1.4"/>
+  <text x="80" y="299" font-size="13" class="bold">JVM (Java Virtual Machine)</text>
+  <text x="548" y="299" font-size="11" text-anchor="end" class="muted">Platform-specific bytecode engine</text>
+
+  <!-- Three JVM Subsystem Cards -->
+  <rect x="78" y="322" width="148" height="68" rx="8" fill="var(--diagram-surface-subtle, #f1f5f9)" stroke="var(--diagram-border, #cbd5e1)" stroke-width="1"/>
+  <text x="152" y="344" font-size="12" text-anchor="middle" class="bold">ClassLoader</text>
+  <text x="152" y="362" font-size="10.5" text-anchor="middle" class="muted">Loads &amp; verifies</text>
+  <text x="152" y="377" font-size="10.5" text-anchor="middle" class="muted">.class bytecode</text>
+
+  <rect x="240" y="322" width="148" height="68" rx="8" fill="var(--diagram-surface-subtle, #f1f5f9)" stroke="var(--diagram-border, #cbd5e1)" stroke-width="1"/>
+  <text x="314" y="344" font-size="12" text-anchor="middle" class="bold">Memory Areas</text>
+  <text x="314" y="362" font-size="10.5" text-anchor="middle" class="muted">Heap, Thread Stacks,</text>
+  <text x="314" y="377" font-size="10.5" text-anchor="middle" class="muted">Metaspace, PC Reg</text>
+
+  <rect x="402" y="322" width="148" height="68" rx="8" fill="var(--diagram-surface-subtle, #f1f5f9)" stroke="var(--diagram-border, #cbd5e1)" stroke-width="1"/>
+  <text x="476" y="344" font-size="12" text-anchor="middle" class="bold">Execution Engine</text>
+  <text x="476" y="362" font-size="10.5" text-anchor="middle" class="muted">Interpreter, JIT,</text>
+  <text x="476" y="377" font-size="10.5" text-anchor="middle" class="muted">Garbage Collector</text>
+
+  <!-- Bottom Right: Core JDK Tools Panel -->
+  <rect x="612" y="188" width="336" height="248" rx="12" fill="var(--diagram-surface, #ffffff)"/>
+  <path d="M 612 200 A 12 12 0 0 1 624 188 H 936 A 12 12 0 0 1 948 200 V 222 H 612 Z" fill="var(--diagram-amber-bg, #fffbeb)"/>
+  <rect x="612" y="188" width="336" height="248" rx="12" fill="none" stroke="var(--diagram-amber-border, #fcd34d)" stroke-width="1.6"/>
+  <text x="628" y="210" font-size="13.5" class="bold">Essential JDK CLI Tools</text>
+
+  <!-- Tool Rows -->
+  <rect x="628" y="236" width="84" height="24" rx="6" fill="var(--diagram-code-bg, #0f172a)"/>
+  <text x="670" y="252" font-size="11.5" text-anchor="middle" class="mono semi" style="fill: var(--diagram-code-text, #7dd3fc)">javac</text>
+  <text x="724" y="252" font-size="12">Compiles .java to .class bytecode</text>
+
+  <rect x="628" y="268" width="84" height="24" rx="6" fill="var(--diagram-code-bg, #0f172a)"/>
+  <text x="670" y="284" font-size="11.5" text-anchor="middle" class="mono semi" style="fill: var(--diagram-code-text, #7dd3fc)">java</text>
+  <text x="724" y="284" font-size="12">Launches application inside JVM</text>
+
+  <rect x="628" y="300" width="84" height="24" rx="6" fill="var(--diagram-code-bg, #0f172a)"/>
+  <text x="670" y="316" font-size="11.5" text-anchor="middle" class="mono semi" style="fill: var(--diagram-code-text, #7dd3fc)">jar</text>
+  <text x="724" y="316" font-size="12">Packages classes into .jar archive</text>
+
+  <rect x="628" y="332" width="84" height="24" rx="6" fill="var(--diagram-code-bg, #0f172a)"/>
+  <text x="670" y="348" font-size="11.5" text-anchor="middle" class="mono semi" style="fill: var(--diagram-code-text, #7dd3fc)">jdb</text>
+  <text x="724" y="348" font-size="12">Command-line Java debugger</text>
+
+  <rect x="628" y="364" width="84" height="24" rx="6" fill="var(--diagram-code-bg, #0f172a)"/>
+  <text x="670" y="380" font-size="11.5" text-anchor="middle" class="mono semi" style="fill: var(--diagram-code-text, #7dd3fc)">javadoc</text>
+  <text x="724" y="380" font-size="12">Generates HTML API documentation</text>
+
+  <rect x="628" y="396" width="84" height="24" rx="6" fill="var(--diagram-code-bg, #0f172a)"/>
+  <text x="670" y="412" font-size="11.5" text-anchor="middle" class="mono semi" style="fill: var(--diagram-code-text, #7dd3fc)">jconsole</text>
+  <text x="724" y="412" font-size="12">Monitors heap, threads, and MBeans</text>
+</svg>

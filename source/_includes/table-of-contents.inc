@@ -13,7 +13,7 @@ Recommended learning path
    in :doc:`Languages and Core Concepts <programming/index>` and explore core computer
    systems in :doc:`Operating System <operating_system/index>` (covering processes,
    memory layouts, CPU scheduling, and deadlocks), along with developer vocabulary,
-   Python, Go, Swift, and programming language domains.
+   Python, Go, :doc:`Java <programming/java>`, Swift, and programming language domains.
 2. **Version Control and Collaboration**: Track repository snapshots, manage
    branches, and resolve merges with :doc:`Git <git/index>`, then collaborate
    through SSH authentication, pull requests, issue linking, GitHub CLI workflows, and Codespaces with :doc:`GitHub

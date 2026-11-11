@@ -21,6 +21,7 @@ Languages and Core Concepts
    structured_programming
    object_oriented_programming
    python
+   java
    go
    swift
    programming_language_domains
@@ -58,9 +59,10 @@ one language for every kind of automation.
 
 Python has a broad language reference in :doc:`Python <python>`. The
 Linux-specific shell workflow belongs in :doc:`Bash Scripting and Task
-Automation <../devops/linux/bash_scripting>`, while this section introduces
-:doc:`Go <go>` and :doc:`Swift <swift>` as compiled options for operational
-tools and high-performance systems. For architectural trade-offs across AI, web,
+Automation <../devops/linux/bash_scripting>`, while this section covers
+:doc:`Java <java>`, :doc:`Go <go>`, and :doc:`Swift <swift>` as compiled and
+managed runtime options for backend services, operational tools, and
+high-performance applications. For architectural trade-offs across AI, web,
 mobile, embedded IoT, and automation, see :doc:`Programming Language Domains and
 Ecosystems <programming_language_domains>`. For core system software, process
 management, virtual memory, and CPU scheduling, see :doc:`Operating System
