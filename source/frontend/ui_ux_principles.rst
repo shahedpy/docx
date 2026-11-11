@@ -24,8 +24,8 @@ cognitive psychology.
 When engineers build interfaces, user interactions are governed by both
 empirical physical mechanics (how quickly fingers or cursors reach interactive
 hitboxes) and subconscious cognitive heuristics (how the brain processes choices,
-recognizes familiar layouts, groups spatial clusters, and spots contrasting
-focal points).
+chunks information in working memory, recognizes familiar layouts, groups spatial
+clusters, and spots contrasting focal points).
 
 Apply these foundational principles and psychological laws across web and mobile
 interfaces during architecture, layout implementation, and design review.
@@ -125,8 +125,8 @@ Psychological UX Laws and Human Factors
 
 User behavior follows established cognitive and perceptual laws. Designing
 without accounting for these laws produces interfaces that feel clunky,
-confusing, or mentally exhausting. Five foundational laws govern human-computer
-interaction:
+confusing, or mentally exhausting. Foundational cognitive and perceptual laws
+govern human-computer interaction:
 
 .. _fitts-law:
 
@@ -353,6 +353,56 @@ guiding visual hierarchy and driving user conversion:
 
    Spatial proximity conveys semantic affinity; visual distinctiveness directs focus to primary actions.
 
+.. _millers-law:
+
+6. Miller's Law: Working Memory and Information Chunking
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Core Principle:** *Group similar items into meaningful chunks to respect working memory limits.*
+
+Formulated by cognitive psychologist George A. Miller in his 1956 paper
+*"The Magical Number Seven, Plus or Minus Two: Some Limits on Our Capacity for
+Processing Information"*, Miller's Law observes that the average person can keep
+only about :math:`7 \pm 2` (roughly 5 to 9) **chunks** of information in working
+(short-term) memory at one time.
+
+**Chunking vs. Arbitrary Item Caps:** Miller's Law is frequently misread as a
+rigid rule limiting every navigation bar or menu to at most seven options. In
+reality, the capacity limit applies to *meaningful cognitive chunks*, not isolated
+raw items. Organizing related controls under clear category headings collapses
+a dense list into a few higher-level conceptual buckets that users can scan and
+recall quickly without losing items from working memory.
+
+Key frontend applications of Miller's Law and information chunking:
+
+- **Semantic Menu and Settings Grouping**: A flat, ungrouped settings list
+  (*Profile*, *Security*, *Billing*, *Notifications*, *Appearance*, *Privacy*,
+  *Help*) forces linear scanning because every item competes on the same visual
+  level. Grouping those same seven items into three labeled categories—**Account**
+  (*Profile*, *Security*, *Privacy*), **Preferences** (*Notifications*,
+  *Appearance*), and **Support** (*Billing*, *Help*)—turns an exhaustive scan into
+  a fast two-step lookup across three coherent chunks.
+- **Sectioned Forms and Fieldsets**: Break long registration, profile, or
+  checkout pages into distinct semantic blocks (such as *Personal Details*,
+  *Shipping Address*, and *Payment Method*) using native ``<fieldset>`` and
+  ``<legend>`` elements instead of presenting an unbroken wall of inputs.
+- **Formatted Numbers and Identifiers**: Separate long digit strings and
+  verification tokens into small visual chunks—such as phone numbers
+  (``+1 (555) 019-2834``), payment card numbers (``4532 8109 2241 9012``), or
+  hyphenated recovery codes—so users can read and verify them accurately.
+- **Combining Perceptual and Cognitive Grouping**: Pair Miller's Law with the
+  :ref:`law-of-proximity` (spatial gaps and containers establish visual
+  boundaries) and :ref:`hicks-law` (progressive disclosure trims irrelevant
+  options from the active step).
+
+.. figure:: assets/millers-law-chunking.svg
+   :alt: Before-and-after comparison illustrating Miller's Law. A flat settings menu with seven competing rows forces linear sequential scanning, whereas organizing the same seven options into three labeled semantic chunks (Account, Preferences, and Support) fits comfortably within human working memory limits.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Chunking flat lists into labeled semantic categories keeps navigation within working memory limits.
+
 Practical Frontend Code Standards
 ---------------------------------
 
@@ -496,6 +546,73 @@ while subduing secondary alternatives:
      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.25);
    }
 
+5. Semantic Grouping and Chunked Navigation (Miller's Law)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Organize navigation lists and settings panels into labeled semantic regions
+rather than flat lists, using consistent spacing tokens between chunks:
+
+.. code-block:: html
+
+   <nav class="settings-nav" aria-label="Account settings">
+     <section class="settings-group" aria-labelledby="group-account">
+       <h3 id="group-account" class="settings-group-title">Account</h3>
+       <ul class="settings-list">
+         <li><a href="#profile">Profile</a></li>
+         <li><a href="#security">Security</a></li>
+         <li><a href="#privacy">Privacy</a></li>
+       </ul>
+     </section>
+
+     <section class="settings-group" aria-labelledby="group-preferences">
+       <h3 id="group-preferences" class="settings-group-title">Preferences</h3>
+       <ul class="settings-list">
+         <li><a href="#notifications">Notifications</a></li>
+         <li><a href="#appearance">Appearance</a></li>
+       </ul>
+     </section>
+
+     <section class="settings-group" aria-labelledby="group-support">
+       <h3 id="group-support" class="settings-group-title">Support</h3>
+       <ul class="settings-list">
+         <li><a href="#billing">Billing</a></li>
+         <li><a href="#help">Help</a></li>
+       </ul>
+     </section>
+   </nav>
+
+.. code-block:: css
+
+   .settings-nav {
+     display: flex;
+     flex-direction: column;
+     gap: var(--space-sm);           /* 16px separation between semantic chunks */
+   }
+
+   .settings-group {
+     padding: var(--space-sm);
+     border: 1px solid var(--diagram-border, #CBD5E1);
+     border-radius: 10px;
+   }
+
+   .settings-group-title {
+     margin: 0 0 var(--space-xs);
+     font-size: 0.75rem;
+     font-weight: 700;
+     letter-spacing: 0.06em;
+     text-transform: uppercase;
+     color: var(--diagram-text-muted, #526176);
+   }
+
+   .settings-list {
+     list-style: none;
+     margin: 0;
+     padding: 0;
+     display: flex;
+     flex-direction: column;
+     gap: var(--space-2xs);          /* 4px tight rhythm inside a single chunk */
+   }
+
 Interface Review Checklist
 --------------------------
 
@@ -513,6 +630,9 @@ and cognitive laws:
   than to adjacent rows? Does whitespace communicate grouping before divider lines are introduced?
 - [ ] **Von Restorff Effect**: Is there exactly one visually dominant primary action per
   screen? Does the primary CTA stand out immediately over secondary options?
+- [ ] **Miller's Law**: Are menus, settings panels, long forms, and formatted
+  identifiers organized into labeled semantic chunks (typically 3–5 items per
+  group) rather than flat, undifferentiated lists?
 - [ ] **Visual Hierarchy**: Does the reading and tab order match visual importance?
 - [ ] **Consistency**: Are button labels, colors, and states identical for the same action
   across the entire product?
