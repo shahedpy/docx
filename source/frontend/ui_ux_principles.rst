@@ -175,6 +175,14 @@ Key frontend implications of Fitts's Law include:
   (:math:`D`), whereas placing primary controls at the top-left corner maximizes
   strain and reach latency.
 
+.. figure:: assets/fitts-law-target-size.svg
+   :alt: Infographic illustrating Fitts's Law (T = a + b log2(1 + D/W)). Compares slow, error-prone pointing at a distant narrow 76px button against rapid acquisition of a larger 44px-tall button at shorter travel distance, paired with mobile thumb arc reach, infinite-width screen edges, and WCAG 2.2 SC 2.5.8 target size guidance.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Wider targets and shorter travel distances lower acquisition time and prevent overshoots.
+
 .. _hicks-law:
 
 2. Hick's Law: Choice Architecture and Decision Latency
@@ -217,13 +225,13 @@ Key architectural strategies to satisfy Hick's Law:
   menus (mega-menus), group links into distinct, thematic categories with clear
   headings rather than a flat, alphabetical laundry list.
 
-.. figure:: assets/fitts-and-hicks-laws.svg
-   :alt: Side-by-side interactive comparison of Fitts's Law and Hick's Law. Fitts's Law illustrates how target size and movement distance dictate physical acquisition time. Hick's Law illustrates how choice volume logarithmically increases cognitive decision time.
+.. figure:: assets/hicks-law-decision-latency.svg
+   :alt: Infographic illustrating Hick's Law (T = b log2(n + 1)). Compares fast ~200 ms selection across 3 options against > 1,400 ms analysis paralysis across 15 choices, paired with the logarithmic reaction curve highlighting the 3 to 5 option sweet spot and progressive disclosure best practices.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Fitts's Law governs motor acquisition speed; Hick's Law governs cognitive decision latency.
+   Hick's Law models logarithmic decision latency as option counts grow; pruning choices accelerates selection.
 
 .. _jakobs-law:
 
