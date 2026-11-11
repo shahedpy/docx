@@ -117,9 +117,9 @@ Add protection before the service is exposed to real users.
 - Rate limiting for public endpoints
 - CORS configuration for browser clients
 - Security headers, commonly with Helmet in Node.js apps
-- CSRF protection for cookie-based browser sessions
-- XSS protection through output escaping and content security policy
-- SQL injection protection through parameterized queries and ORM query APIs
+- :doc:`CSRF protection for cookie-based browser sessions <web_security_threats>`
+- :doc:`XSS protection through output escaping and content security policy <web_security_threats>`
+- :doc:`SQL injection protection through parameterized queries and ORM query APIs <web_security_threats>`
 - Request size limits for JSON, files, and form submissions
 
 Security Documentation and Audit Artifacts

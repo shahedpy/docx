@@ -51,8 +51,9 @@ problem, jump directly to the relevant guide.
 3. Trace the :doc:`backend request path <overview>`, learn
    :doc:`API fundamentals <api>`, and refine contracts with
    :doc:`REST design patterns <rest_api_design_patterns>`.
-4. Understand :doc:`authentication and authorization <../authentication/index>`.
-   Build a working API with :doc:`Django <django/index>` or
+4. Understand :doc:`authentication and authorization <../authentication/index>`
+   and common :doc:`web security threats <web_security_threats>`. Build working
+   APIs with :doc:`Django <django/index>` or
    :doc:`FastAPI <fastapi/index>`.
 5. Add :doc:`third-party integrations <third_party_api_examples>` only when
    the application needs them. Use the :doc:`shipping checklist <shipping_checklist>`
@@ -72,6 +73,7 @@ Browse backend guides
    api
    rest_api_design_patterns
    ../authentication/index
+   web_security_threats
    django/index
    fastapi/index
    third_party_api_examples
@@ -87,6 +89,7 @@ Related Guides
 - :doc:`SQL <../sql/index>`
 - :doc:`PostgreSQL <../postgres/index>`
 - :doc:`Authentication <../authentication/index>`
+- :doc:`Web Security Threats <web_security_threats>`
 - :doc:`Django <django/index>`
 - :doc:`FastAPI <fastapi/index>`
 - :doc:`Django Query Filters <django/query_filters>`

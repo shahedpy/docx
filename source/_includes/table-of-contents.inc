@@ -61,10 +61,11 @@ Recommended learning path
    <system_analysis_and_design/system_design>` links to load balancing,
    gateways, caching, storage, security, and observability guidance.
 10. **Backend Development and Security**: Structure server-side applications,
-    apply :doc:`REST API design patterns <backend/rest_api_design_patterns>`, secure workflows with :doc:`Authentication
-    <authentication/index>`, and build production services using :doc:`Django
-    <backend/django/index>` or :doc:`FastAPI <backend/fastapi/index>` in
-    :doc:`Backend Development <backend/index>`.
+    apply :doc:`REST API design patterns <backend/rest_api_design_patterns>`, guard
+    endpoints against :doc:`Web Security Threats <backend/web_security_threats>`, secure
+    workflows with :doc:`Authentication <authentication/index>`, and build production
+    services using :doc:`Django <backend/django/index>`
+    or :doc:`FastAPI <backend/fastapi/index>` in :doc:`Backend Development <backend/index>`.
     After Quick Start, use Django → Project Structure and Best Practices →
     :doc:`Organizing Django Applications Using an apps/ Directory
     <backend/django/application_directory>` to choose a layout and move apps safely.

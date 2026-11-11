@@ -333,8 +333,8 @@ Security Considerations
 ~~~~~~~~~~~~~~~~~~~~~~~
 
 - Input validation and sanitization
-- SQL injection prevention
-- Cross-site scripting (XSS) protection
+- :doc:`SQL injection prevention <web_security_threats>`
+- :doc:`Cross-site scripting (XSS) protection <web_security_threats>`
 - Authentication and authorization
 
 Framework Choice
