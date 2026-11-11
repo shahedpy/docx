@@ -35,7 +35,7 @@ Navigation Components
 - Pagination
 - Tabs
 - Link
-- Menu
+- Menu (see :ref:`navigation-menu-icons` for drawer, overflow, filter, and grid triggers)
 
 UI Components
 -------------
@@ -64,5 +64,6 @@ Feedback Components
 Related Patterns
 ----------------
 
+- :ref:`navigation-menu-icons`: Spatial roles, recognition levels, and accessible HTML/CSS for menu and navigation icons.
 - :doc:`../backend/django/inline_editing`: Field-level inline editing on detail pages with dynamic inputs, contextual error feedback, and partial REST APIs.
 - :doc:`ui_ux_principles`: Fundamental interaction laws, target sizing (Fitts's Law), and error visibility.

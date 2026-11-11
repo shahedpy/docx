@@ -36,6 +36,7 @@ principles.
    web_api
    ui_ux_principles
    components
+   navigation_menu_icons
    react
    angular
    flutter

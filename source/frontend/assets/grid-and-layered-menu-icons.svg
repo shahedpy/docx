@@ -1,0 +1,330 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 444" role="img" aria-labelledby="grid-title grid-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="grid-title">Grid Switchers, Layered Icons, and Recognition Spectrum</title>
+  <desc id="grid-desc">Comparison of 3x3 grid switcher icons (Bento dots and Chocolate or Waffle squares opening an app launcher popover) and stylized hierarchical or layered icons (Stairs, Cake, and Oreos), paired with a Jakob's Law recognition spectrum showing which icons work standalone versus which require visible text labels.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-indigo: #4F46E5;
+        --diagram-indigo-surface: #EEF2FF;
+        --diagram-indigo-border: #C7D2FE;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #16A34A;
+        --diagram-success-surface: #F0FDF4;
+        --diagram-success-border: #BBF7D0;
+        --diagram-warning: #B45309;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+        --badge-indigo-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #152238;
+          --diagram-surface-subtle: #0F172A;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-indigo: #818CF8;
+          --diagram-indigo-surface: #1E1B4B;
+          --diagram-indigo-border: #4F46E5;
+          --diagram-accent: #60A5FA;
+          --diagram-accent-surface: #172554;
+          --diagram-accent-border: #3B82F6;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #047857;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #3B1A06;
+          --diagram-warning-border: #B45309;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .35;
+          --badge-indigo-text: #1E1B4B;
+          --badge-warning-text: #451A03;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #152238;
+        --diagram-surface-subtle: #0F172A;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-indigo: #818CF8;
+        --diagram-indigo-surface: #1E1B4B;
+        --diagram-indigo-border: #4F46E5;
+        --diagram-accent: #60A5FA;
+        --diagram-accent-surface: #172554;
+        --diagram-accent-border: #3B82F6;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #047857;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #3B1A06;
+        --diagram-warning-border: #B45309;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .35;
+        --badge-indigo-text: #1E1B4B;
+        --badge-warning-text: #451A03;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-indigo: #4F46E5;
+        --diagram-indigo-surface: #EEF2FF;
+        --diagram-indigo-border: #C7D2FE;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #16A34A;
+        --diagram-success-surface: #F0FDF4;
+        --diagram-success-border: #BBF7D0;
+        --diagram-warning: #B45309;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+        --badge-indigo-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+      }
+
+      @keyframes streamFlow {
+        to { stroke-dashoffset: -20; }
+      }
+      .flow-path {
+        stroke-dasharray: 5 4;
+        animation: streamFlow 1.8s linear infinite;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-path {
+          animation: none !important;
+        }
+        .flow-packet {
+          display: none !important;
+        }
+      }
+    </style>
+    <filter id="shadow-grid" x="-5%" y="-5%" width="110%" height="114%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .05)"/>
+    </filter>
+    <marker id="arrow-indigo-grid" viewBox="-2 -2 14 14" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L10 5L1 9L3.2 5Z" fill="var(--diagram-indigo, #4F46E5)"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="960" height="444" rx="14" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+
+  <!-- ================= HEADER REGION ================= -->
+  <g transform="translate(30, 18)">
+    <rect x="0" y="0" width="278" height="20" rx="4" fill="var(--diagram-indigo-surface, #EEF2FF)" stroke="var(--diagram-indigo-border, #C7D2FE)" stroke-width="1"/>
+    <text x="139" y="13.5" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-indigo, #4F46E5)" letter-spacing="0.06em" text-anchor="middle">GRID LAUNCHERS, LAYERS &amp; RECOGNITION</text>
+    <text x="0" y="41" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="750" fill="var(--diagram-title, #0F172A)">Grid Switchers, Layered Icons, and Recognition Spectrum</text>
+    <text x="0" y="59" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text-muted, #526176)">3×3 grids launch app suites or tile views; stylized stacked shapes require explicit text labels for clarity.</text>
+  </g>
+
+  <!-- ================= TOP-LEFT CARD: 3x3 GRID SWITCHERS (BENTO & CHOCOLATE) ================= -->
+  <g id="card-grids">
+    <rect x="30" y="88" width="442" height="216" rx="12" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow-grid)"/>
+    <path d="M 30 100 A 12 12 0 0 1 42 88 H 460 A 12 12 0 0 1 472 100 V 122 H 30 Z" fill="var(--diagram-surface-strong, #F1F5F9)"/>
+    <line x1="30" y1="122" x2="472" y2="122" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+
+    <rect x="44" y="96" width="76" height="18" rx="4" fill="var(--diagram-indigo, #4F46E5)"/>
+    <text x="82" y="108.5" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--badge-indigo-text, #FFFFFF)" text-anchor="middle">3×3 GRIDS</text>
+    <text x="130" y="109" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="750" fill="var(--diagram-title, #0F172A)">App Launchers &amp; View Switchers</text>
+
+    <!-- Connector from Triggers (x=242, y=211) to Launcher Popover (x=286, y=211) -->
+    <path class="flow-path" d="M 242 211 H 282" fill="none" stroke="var(--diagram-indigo, #4F46E5)" stroke-width="2" marker-end="url(#arrow-indigo-grid)"/>
+    <g transform="translate(248, 211)">
+      <circle class="flow-packet" cx="0" cy="0" r="3.5" fill="var(--diagram-indigo, #4F46E5)">
+        <animateMotion dur="2.0s" repeatCount="indefinite" path="M 0 0 H 26"/>
+      </circle>
+    </g>
+
+    <!-- Trigger 1: Bento -->
+    <g transform="translate(44, 132)">
+      <rect width="198" height="74" rx="8" fill="var(--diagram-surface-subtle, #F8FAFC)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+      <rect x="10" y="17" width="40" height="40" rx="7" fill="var(--diagram-indigo-surface, #EEF2FF)" stroke="var(--diagram-indigo-border, #C7D2FE)" stroke-width="1"/>
+      <!-- Bento Icon (3x3 circles) -->
+      <g transform="translate(30, 37)" fill="var(--diagram-indigo, #4F46E5)">
+        <circle cx="-6.5" cy="-6.5" r="2.1"/><circle cx="0" cy="-6.5" r="2.1"/><circle cx="6.5" cy="-6.5" r="2.1"/>
+        <circle cx="-6.5" cy="0" r="2.1"/><circle cx="0" cy="0" r="2.1"/><circle cx="6.5" cy="0" r="2.1"/>
+        <circle cx="-6.5" cy="6.5" r="2.1"/><circle cx="0" cy="6.5" r="2.1"/><circle cx="6.5" cy="6.5" r="2.1"/>
+      </g>
+      <text x="60" y="29" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="750" fill="var(--diagram-title, #0F172A)">Bento</text>
+      <text x="60" y="45" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text-muted, #526176)">App grid or dashboard</text>
+      <text x="60" y="59" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="600" fill="var(--diagram-indigo, #4F46E5)">9 circles • Google style</text>
+    </g>
+
+    <!-- Trigger 2: Chocolate (Waffle) -->
+    <g transform="translate(44, 216)">
+      <rect width="198" height="74" rx="8" fill="var(--diagram-surface-subtle, #F8FAFC)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+      <rect x="10" y="17" width="40" height="40" rx="7" fill="var(--diagram-indigo-surface, #EEF2FF)" stroke="var(--diagram-indigo-border, #C7D2FE)" stroke-width="1"/>
+      <!-- Chocolate / Waffle Icon (3x3 squares) -->
+      <g transform="translate(30, 37)" fill="var(--diagram-indigo, #4F46E5)">
+        <rect x="-8.5" y="-8.5" width="4.2" height="4.2" rx="0.6"/><rect x="-2.1" y="-8.5" width="4.2" height="4.2" rx="0.6"/><rect x="4.3" y="-8.5" width="4.2" height="4.2" rx="0.6"/>
+        <rect x="-8.5" y="-2.1" width="4.2" height="4.2" rx="0.6"/><rect x="-2.1" y="-2.1" width="4.2" height="4.2" rx="0.6"/><rect x="4.3" y="-2.1" width="4.2" height="4.2" rx="0.6"/>
+        <rect x="-8.5" y="4.3" width="4.2" height="4.2" rx="0.6"/><rect x="-2.1" y="4.3" width="4.2" height="4.2" rx="0.6"/><rect x="4.3" y="4.3" width="4.2" height="4.2" rx="0.6"/>
+      </g>
+      <text x="60" y="29" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="750" fill="var(--diagram-title, #0F172A)">Chocolate (Waffle)</text>
+      <text x="60" y="45" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text-muted, #526176)">Product suite &amp; blocks</text>
+      <text x="60" y="59" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="600" fill="var(--diagram-indigo, #4F46E5)">9 squares • M365 style</text>
+    </g>
+
+    <!-- Right Launcher Popover Card (x=286, y=132, w=172, h=158) -->
+    <g transform="translate(286, 132)">
+      <rect width="172" height="158" rx="8" fill="var(--diagram-surface-subtle, #F8FAFC)" stroke="var(--diagram-indigo-border, #C7D2FE)" stroke-width="1.2"/>
+      <text x="86" y="20" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" letter-spacing="0.06em" fill="var(--diagram-indigo, #4F46E5)" text-anchor="middle">SWITCHER POPOVER</text>
+
+      <!-- 2x2 App / View Tiles -->
+      <g transform="translate(12, 30)">
+        <rect width="70" height="54" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+        <rect x="25" y="10" width="20" height="16" rx="3" fill="var(--diagram-indigo-surface, #EEF2FF)"/>
+        <text x="35" y="42" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="650" fill="var(--diagram-title, #0F172A)" text-anchor="middle">Mail</text>
+      </g>
+      <g transform="translate(90, 30)">
+        <rect width="70" height="54" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+        <rect x="25" y="10" width="20" height="16" rx="3" fill="var(--diagram-accent-surface, #EFF6FF)"/>
+        <text x="35" y="42" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="650" fill="var(--diagram-title, #0F172A)" text-anchor="middle">Docs</text>
+      </g>
+      <g transform="translate(12, 92)">
+        <rect width="70" height="54" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+        <rect x="25" y="10" width="20" height="16" rx="3" fill="var(--diagram-success-surface, #F0FDF4)"/>
+        <text x="35" y="42" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="650" fill="var(--diagram-title, #0F172A)" text-anchor="middle">Boards</text>
+      </g>
+      <g transform="translate(90, 92)">
+        <rect width="70" height="54" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+        <rect x="25" y="10" width="20" height="16" rx="3" fill="var(--diagram-warning-surface, #FFFBEB)"/>
+        <text x="35" y="42" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="650" fill="var(--diagram-title, #0F172A)" text-anchor="middle">Grid View</text>
+      </g>
+    </g>
+
+    <!-- Topmost Outer Card Border -->
+    <rect x="30" y="88" width="442" height="216" rx="12" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+  </g>
+
+  <!-- ================= TOP-RIGHT CARD: HIERARCHICAL & LAYERED VARIANTS ================= -->
+  <g id="card-layered">
+    <rect x="488" y="88" width="442" height="216" rx="12" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow-grid)"/>
+    <path d="M 488 100 A 12 12 0 0 1 500 88 H 918 A 12 12 0 0 1 930 100 V 122 H 488 Z" fill="var(--diagram-surface-strong, #F1F5F9)"/>
+    <line x1="488" y1="122" x2="930" y2="122" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+
+    <rect x="502" y="96" width="76" height="18" rx="4" fill="var(--diagram-warning, #B45309)"/>
+    <text x="540" y="108.5" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--badge-warning-text, #FFFFFF)" text-anchor="middle">STYLIZED</text>
+    <text x="588" y="109" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="750" fill="var(--diagram-title, #0F172A)">Hierarchical &amp; Multi-Layer Icons</text>
+
+    <!-- Row 1: Stairs -->
+    <g transform="translate(502, 132)">
+      <rect width="414" height="48" rx="8" fill="var(--diagram-surface-subtle, #F8FAFC)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+      <rect x="8" y="6" width="36" height="36" rx="6" fill="var(--diagram-indigo-surface, #EEF2FF)" stroke="var(--diagram-indigo-border, #C7D2FE)" stroke-width="1"/>
+      <g transform="translate(26, 24)" stroke="var(--diagram-indigo, #4F46E5)" stroke-width="2.2" stroke-linecap="round">
+        <line x1="-2" y1="-5.5" x2="8" y2="-5.5"/>
+        <line x1="-5.5" y1="0" x2="4.5" y2="0"/>
+        <line x1="-9" y1="5.5" x2="1" y2="5.5"/>
+      </g>
+      <text x="54" y="21" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="750" fill="var(--diagram-title, #0F172A)">Stairs</text>
+      <text x="54" y="36" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text-muted, #526176)">Nested levels or step progression</text>
+      <rect x="318" y="15" width="84" height="18" rx="4" fill="var(--diagram-warning-surface, #FFFBEB)" stroke="var(--diagram-warning-border, #FDE68A)" stroke-width="1"/>
+      <text x="360" y="27" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="800" fill="var(--diagram-warning, #B45309)" text-anchor="middle">NEEDS LABEL</text>
+    </g>
+
+    <!-- Row 2: Cake -->
+    <g transform="translate(502, 186)">
+      <rect width="414" height="48" rx="8" fill="var(--diagram-surface-subtle, #F8FAFC)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+      <rect x="8" y="6" width="36" height="36" rx="6" fill="var(--diagram-indigo-surface, #EEF2FF)" stroke="var(--diagram-indigo-border, #C7D2FE)" stroke-width="1"/>
+      <g transform="translate(26, 24)">
+        <circle cx="0" cy="-6.8" r="1.7" fill="var(--diagram-indigo, #4F46E5)"/>
+        <g stroke="var(--diagram-indigo, #4F46E5)" stroke-width="2.1" stroke-linecap="round">
+          <line x1="-8" y1="-1.5" x2="8" y2="-1.5"/>
+          <line x1="-8" y1="2.8" x2="8" y2="2.8"/>
+          <line x1="-8" y1="7.1" x2="8" y2="7.1"/>
+        </g>
+      </g>
+      <text x="54" y="21" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="750" fill="var(--diagram-title, #0F172A)">Cake</text>
+      <text x="54" y="36" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text-muted, #526176)">Tiered or categorized navigation groups</text>
+      <rect x="318" y="15" width="84" height="18" rx="4" fill="var(--diagram-warning-surface, #FFFBEB)" stroke="var(--diagram-warning-border, #FDE68A)" stroke-width="1"/>
+      <text x="360" y="27" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="800" fill="var(--diagram-warning, #B45309)" text-anchor="middle">NEEDS LABEL</text>
+    </g>
+
+    <!-- Row 3: Oreos -->
+    <g transform="translate(502, 240)">
+      <rect width="414" height="48" rx="8" fill="var(--diagram-surface-subtle, #F8FAFC)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+      <rect x="8" y="6" width="36" height="36" rx="6" fill="var(--diagram-indigo-surface, #EEF2FF)" stroke="var(--diagram-indigo-border, #C7D2FE)" stroke-width="1"/>
+      <g transform="translate(26, 24)" fill="var(--diagram-indigo, #4F46E5)">
+        <path d="M -7.5 -5.8 A 2.4 2.4 0 0 1 -5.1 -8.2 H 5.1 A 2.4 2.4 0 0 1 7.5 -5.8 V -4.9 H -7.5 Z"/>
+        <path d="M -7.5 -3.4 H 7.5 V -2.5 A 2.4 2.4 0 0 1 5.1 -0.1 H -5.1 A 2.4 2.4 0 0 1 -7.5 -2.5 Z"/>
+        <path d="M -7.5 3.3 A 2.4 2.4 0 0 1 -5.1 0.9 H 5.1 A 2.4 2.4 0 0 1 7.5 3.3 V 4.2 H -7.5 Z"/>
+        <path d="M -7.5 5.7 H 7.5 V 6.6 A 2.4 2.4 0 0 1 5.1 9 H -5.1 A 2.4 2.4 0 0 1 -7.5 6.6 Z"/>
+      </g>
+      <text x="54" y="21" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="750" fill="var(--diagram-title, #0F172A)">Oreos</text>
+      <text x="54" y="36" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text-muted, #526176)">Multi-layer item or detail stack</text>
+      <rect x="318" y="15" width="84" height="18" rx="4" fill="var(--diagram-warning-surface, #FFFBEB)" stroke="var(--diagram-warning-border, #FDE68A)" stroke-width="1"/>
+      <text x="360" y="27" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="800" fill="var(--diagram-warning, #B45309)" text-anchor="middle">NEEDS LABEL</text>
+    </g>
+
+    <!-- Topmost Outer Card Border -->
+    <rect x="488" y="88" width="442" height="216" rx="12" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+  </g>
+
+  <!-- ================= BOTTOM SPECTRUM: RECOGNITION & LABEL DEPENDENCY ================= -->
+  <g id="card-spectrum">
+    <rect x="30" y="318" width="900" height="112" rx="12" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow-grid)"/>
+    <text x="46" y="340" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="800" letter-spacing="0.06em" fill="var(--diagram-title, #0F172A)">RECOGNITION &amp; LABEL DEPENDENCY SPECTRUM (JAKOB'S LAW)</text>
+    <text x="914" y="340" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-text-muted, #526176)" text-anchor="end">Less familiar shapes require visible text labels</text>
+
+    <!-- Tier 1: Standalone Safe -->
+    <g transform="translate(46, 354)">
+      <rect width="286" height="62" rx="8" fill="var(--diagram-success-surface, #F0FDF4)" stroke="var(--diagram-success-border, #BBF7D0)" stroke-width="1"/>
+      <text x="14" y="20" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" letter-spacing="0.05em" fill="var(--diagram-success, #16A34A)">HIGH RECOGNITION (STANDALONE)</text>
+      <text x="14" y="37" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="650" fill="var(--diagram-title, #0F172A)">Hamburger (≡)  •  Kebab (⋮)</text>
+      <text x="14" y="52" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="650" fill="var(--diagram-title, #0F172A)">Meatballs (⋯)  •  Bento / Chocolate</text>
+    </g>
+
+    <!-- Tier 2: Context Dependent -->
+    <g transform="translate(344, 354)">
+      <rect width="272" height="62" rx="8" fill="var(--diagram-accent-surface, #EFF6FF)" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="1"/>
+      <text x="14" y="20" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" letter-spacing="0.05em" fill="var(--diagram-accent, #2563EB)">CONTEXT-DEPENDENT</text>
+      <text x="14" y="37" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="650" fill="var(--diagram-title, #0F172A)">Doner (list filter)  •  Veggie (=)</text>
+      <text x="14" y="52" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="650" fill="var(--diagram-title, #0F172A)">Fries (asymmetric sidebar)</text>
+    </g>
+
+    <!-- Tier 3: Label Required -->
+    <g transform="translate(628, 354)">
+      <rect width="286" height="62" rx="8" fill="var(--diagram-warning-surface, #FFFBEB)" stroke="var(--diagram-warning-border, #FDE68A)" stroke-width="1"/>
+      <text x="14" y="20" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" letter-spacing="0.05em" fill="var(--diagram-warning, #B45309)">LOW RECOGNITION (LABEL REQUIRED)</text>
+      <text x="14" y="37" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="650" fill="var(--diagram-title, #0F172A)">Hotdog (filters)  •  Stairs (levels)</text>
+      <text x="14" y="52" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="650" fill="var(--diagram-title, #0F172A)">Cake (tiers)  •  Oreos (layers)</text>
+    </g>
+
+    <!-- Topmost Outer Card Border -->
+    <rect x="30" y="318" width="900" height="112" rx="12" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+  </g>
+</svg>
