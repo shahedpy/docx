@@ -171,6 +171,28 @@ Use double quotes around JSON strings and object member names. The literals
 or trailing commas. A JSON parser checks syntax; the application must still
 validate required fields, ranges, permissions, and other business rules.
 
+**JSON vs. XML:**
+
+.. list-table::
+   :header-rows: 1
+   :widths: 22 39 39
+
+   * - Characteristic
+     - JSON
+     - XML
+   * - Format & Payload Size
+     - Lightweight key-value and array notation; smaller wire payloads
+     - More verbose due to opening and closing tags
+   * - Schema & Data Types
+     - Native strings, numbers, booleans, arrays, objects, and ``null``
+     - Text nodes by default unless validated with XSD schemas; supports attributes and namespaces
+   * - Readability & Tooling
+     - Directly maps to objects/dicts in JavaScript, Python, Java, and Go
+     - Strict tree syntax useful when document markup or schemas require namespaces
+   * - Typical Usage
+     - Modern REST APIs, mobile backends, microservices
+     - Legacy enterprise systems, SOAP envelopes, configuration manifests
+
 For an HTTP request, ``Content-Type: application/json`` describes a JSON body.
 The ``Accept`` request header can state which response formats the client can
 handle. In JavaScript, ``JSON.parse`` converts JSON text to a value and

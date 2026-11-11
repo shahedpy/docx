@@ -20,6 +20,59 @@ Request-response model
 2. Server processes request and generates response.
 3. Client receives status, headers, and body.
 
+Common HTTP methods
+-------------------
+
+Standard HTTP methods define request semantics, whether the server state can change
+(**safe**), and whether repeating an identical request leaves the server in the same
+state (**idempotent**):
+
+.. list-table::
+   :header-rows: 1
+   :widths: 12 30 14 14 30
+
+   * - Method
+     - Purpose
+     - Idempotent
+     - Safe
+     - Example
+   * - ``GET``
+     - Retrieve a resource without modifying state
+     - Yes
+     - Yes
+     - ``GET /api/users``
+   * - ``POST``
+     - Create a new resource or trigger a non-idempotent action
+     - No
+     - No
+     - ``POST /api/users``
+   * - ``PUT``
+     - Replace an entire target resource
+     - Yes
+     - No
+     - ``PUT /api/users/1``
+   * - ``PATCH``
+     - Apply a partial update to an existing resource
+     - Conditionally (depends on patch payload)
+     - No
+     - ``PATCH /api/users/1``
+   * - ``DELETE``
+     - Remove the target resource
+     - Yes
+     - No
+     - ``DELETE /api/users/1``
+
+Status code classes
+-------------------
+
+HTTP status codes are grouped by their leading digit:
+
+- ``1xx`` (**Informational**): Request received; processing continues (e.g., ``100 Continue``).
+- ``2xx`` (**Success**): Action succeeded (e.g., ``200 OK``, ``201 Created``, ``204 No Content``).
+- ``3xx`` (**Redirection**): Further client action or URL location needed (e.g., ``301``, ``302``).
+- ``4xx`` (**Client Error**): Invalid request syntax, authentication failure, or missing resource (e.g., ``400``, ``401``, ``403``, ``404``).
+- ``5xx`` (**Server Error**): Server failed while handling an otherwise valid request (e.g., ``500``, ``502``, ``503``).
+
 Common status codes
 -------------------
 
@@ -120,6 +173,15 @@ examples include:
    * - ``Set-Cookie``
      - Response
      - Asks a user agent to store a cookie with the supplied attributes.
+   * - ``User-Agent``
+     - Request
+     - Identifies the calling client application, runtime, or browser.
+   * - ``Content-Length``
+     - Both
+     - Declares the size of the message body in bytes for framing.
+   * - ``Cookie``
+     - Request
+     - Sends previously stored cookie name-value pairs back to the server.
 
 An HTTP client can request JSON with ``Accept: application/json``; a server
 that sends a JSON body should identify it with ``Content-Type:

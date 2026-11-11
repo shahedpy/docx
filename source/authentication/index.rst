@@ -83,10 +83,32 @@ Common Authentication Methods
 Password Authentication
 ~~~~~~~~~~~~~~~~~~~~~~~
 
-Password authentication verifies a secret known by the user. Store passwords
-with a password-hashing algorithm designed for credential storage, enforce
-reasonable rate limits, and offer password reset and multi-factor
-authentication for sensitive systems.
+Password authentication verifies a secret known by the user. Never store
+passwords in plaintext or with fast general-purpose hashes such as SHA-256. Use
+a slow, memory-hard key derivation function with a unique cryptographic random
+salt per user (``Argon2id`` recommended by OWASP, or ``bcrypt`` with an explicit
+work factor), enforce reasonable rate limits, and offer password reset and
+multi-factor authentication for sensitive systems.
+
+.. figure:: assets/password-hashing-and-salting-flow.svg
+   :alt: Credential storage flow combining password and unique CSPRNG salt into Argon2id or bcrypt, paired with login re-hashing and constant-time digest comparison.
+   :align: center
+
+   Per-user salting, adaptive password hashing, and constant-time login verification.
+
+In Spring Security, declare a ``PasswordEncoder`` bean so registration hashes
+passwords automatically and ``matches(...)`` verifies logins in constant time:
+
+.. code-block:: java
+
+   @Bean
+   public PasswordEncoder passwordEncoder() {
+       return new BCryptPasswordEncoder(12);
+   }
+
+For credential transport hardening, CSRF protection, and SQL injection
+defenses across login forms and APIs, see
+:doc:`Web Security Threats <../backend/web_security_threats>`.
 
 HTTP Basic Authentication
 ~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -144,6 +166,29 @@ OAuth 2.0
 OAuth 2.0 lets a user or system grant limited access without sharing the
 user's password with the client application. It is commonly used for "sign in
 with" flows, third-party integrations, and scoped API access.
+
+OAuth 2.0 defines four distinct actors:
+
+.. list-table:: OAuth 2.0 Architectural Roles
+   :header-rows: 1
+   :widths: 26 74
+
+   * - Role
+     - Responsibility
+   * - **Resource Owner**
+     - End user or account holder who owns protected resources and grants scoped consent.
+   * - **Client Application**
+     - Application requesting delegated access on behalf of the resource owner.
+   * - **Authorization Server**
+     - Verifies the user's identity, displays consent scopes, and mints access and refresh tokens.
+   * - **Resource Server**
+     - Backend API hosting protected data that validates Bearer access tokens and enforces scopes.
+
+.. figure:: assets/oauth2-roles-and-authorization-flow.svg
+   :alt: Sequence diagram of OAuth 2.0 Authorization Code with PKCE flow across Resource Owner, Client Application, Authorization Server, and Resource Server.
+   :align: center
+
+   OAuth 2.0 roles and the Authorization Code with PKCE delegation exchange.
 
 OpenID Connect
 ~~~~~~~~~~~~~~

@@ -657,6 +657,43 @@ and clustering.
 - **Atomic Operations:** Single-threaded event loop processes commands atomically, eliminating
   race conditions on operations like ``INCR``, ``LPUSH``, and Lua script execution.
 
+.. figure:: assets/redis-data-structures-and-commands.svg
+   :alt: Visual cheat sheet of the five core Redis data structures—String, Hash, List, Set, and Sorted Set—plus key TTL expiration and single-threaded atomic command execution.
+   :align: center
+
+   Core Redis (*Remote Dictionary Server*) data structures, TTL lifecycle, and atomic commands.
+
+**Common Redis Commands and Use Cases:**
+
+.. list-table::
+   :header-rows: 1
+   :widths: 28 18 54
+
+   * - Command
+     - Structure
+     - Purpose & Example Usage
+   * - ``SET key val EX sec`` / ``GET key``
+     - String
+     - Cache HTML/JSON payloads or tokens with automatic expiration (``SET rate:u1 "42" EX 60``)
+   * - ``INCR key``
+     - String counter
+     - Atomically increment API request counters for rate limiters without race conditions
+   * - ``EXPIRE key sec`` / ``TTL key`` / ``DEL key``
+     - Any key
+     - Attach a time-to-live, inspect remaining seconds, or invalidate stale entries immediately
+   * - ``HSET`` / ``HGET`` / ``HGETALL``
+     - Hash
+     - Read or update individual fields in structured objects like session profiles (``HSET user:1 role "admin"``)
+   * - ``LPUSH`` / ``RPOP`` / ``LRANGE``
+     - List
+     - Append background jobs or recent activity items and consume them in order
+   * - ``SADD`` / ``SMEMBERS`` / ``SINTER``
+     - Set
+     - Deduplicate tags, unique daily visitors, or compute set intersections
+   * - ``ZADD`` / ``ZREVRANGE``
+     - Sorted Set
+     - Maintain real-time leaderboards or sliding-window rate-limit timestamps ranked by numeric score
+
 Memcached
 ~~~~~~~~~
 

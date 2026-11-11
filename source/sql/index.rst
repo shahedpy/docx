@@ -70,7 +70,14 @@ Primary Key
 
 A primary key uniquely identifies each row in a table. It implicitly enforces
 both ``UNIQUE`` and ``NOT NULL`` constraints. A table can have only one primary key,
-though it may consist of multiple columns (a composite primary key).
+though it may consist of multiple columns (a **composite primary key**).
+
+- **Candidate Key:** Any single column or minimal column combination that
+  uniquely identifies rows and qualifies to serve as the primary key. Candidate
+  keys not selected as the primary key are often constrained with ``UNIQUE``.
+- **Composite Key:** A key composed of two or more columns when no single column
+  is unique on its own (common in many-to-many join tables such as
+  ``(student_id, course_id)``).
 
 .. code:: sql
 
@@ -258,6 +265,38 @@ operation affects every row.
 Joins and Aggregation
 ---------------------
 
+SQL joins combine rows across related tables using matching keys or join
+conditions:
+
+.. figure:: assets/sql-joins-set-operations.svg
+   :alt: Venn diagrams and concrete row outputs for INNER JOIN, LEFT JOIN, RIGHT JOIN, FULL OUTER JOIN, and CROSS JOIN across sample Students and Departments tables.
+   :align: center
+
+   Comparison of relational SQL join operations and resulting row sets.
+
+.. list-table:: Relational Join Types and Use Cases
+   :header-rows: 1
+   :widths: 22 44 34
+
+   * - Join Type
+     - Matching Semantics
+     - Example Use Case
+   * - ``INNER JOIN``
+     - Keeps only rows where the join predicate matches in both tables.
+     - Active customers who have at least one saved phone number.
+   * - ``LEFT JOIN`` (``LEFT OUTER JOIN``)
+     - Keeps all rows from the left table, filling ``NULL`` for missing right-table columns.
+     - All students paired with their department, including unassigned students.
+   * - ``RIGHT JOIN`` (``RIGHT OUTER JOIN``)
+     - Keeps all rows from the right table, filling ``NULL`` for missing left-table columns.
+     - Every department paired with students, including empty departments.
+   * - ``FULL OUTER JOIN``
+     - Union of ``LEFT JOIN`` and ``RIGHT JOIN``; includes unmatched rows from both sides.
+     - Reconciling invoices against payments to spot mismatches on either side.
+   * - ``CROSS JOIN``
+     - Cartesian product combining every left row with every right row.
+     - Generating all size-and-color SKU matrix combinations.
+
 Join related tables through their keys:
 
 .. code:: sql
@@ -266,6 +305,28 @@ Join related tables through their keys:
    FROM Customers AS c
    INNER JOIN PhoneNumbers AS p
      ON p.customer_id = c.id;
+
+Subqueries
+~~~~~~~~~~
+
+A **subquery** (nested query) places a ``SELECT`` statement inside another
+``SELECT``, ``INSERT``, ``UPDATE``, or ``DELETE`` statement—commonly inside
+``WHERE ... IN (...)``, ``EXISTS (...)``, or a ``FROM`` derived table:
+
+.. code:: sql
+
+   -- Return students belonging to the CSE department using a subquery
+   SELECT name
+   FROM Students
+   WHERE dept_id IN (
+     SELECT id
+     FROM Departments
+     WHERE dept_name = 'CSE'
+   );
+
+For complex analytical pipelines that chain multiple intermediate sets, prefer
+**Common Table Expressions (CTEs)** with ``WITH ... AS (...)`` or indexed joins
+for readability and query planner clarity.
 
 Aggregate rows by group:
 
@@ -974,6 +1035,10 @@ The Progressive Normal Forms (1NF through 3NF)
      - Must be in **2NF**, and no non-key column may depend on another non-key column (eliminates *transitive dependencies*).
      - **Violation**: In an ``employees`` table with key ``emp_id``, storing ``department_id`` and ``department_head_name`` (the head depends on department, not employee).
        **Resolution**: Move department metadata into a dedicated ``departments`` table.
+   * - **BCNF (Boyce-Codd Normal Form)**
+     - Stronger form of **3NF**: for every non-trivial functional dependency ``X -> Y``, the determinant ``X`` must be a *superkey* (covers overlapping candidate keys).
+     - **Violation**: A scheduling table ``(student, subject, instructor)`` where each ``instructor`` teaches only one ``subject``, so non-superkey ``instructor`` determines ``subject``.
+       **Resolution**: Split into ``(instructor, subject)`` and ``(student, instructor)`` tables.
 
 When to Denormalize
 ^^^^^^^^^^^^^^^^^^^

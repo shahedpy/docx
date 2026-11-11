@@ -1,0 +1,267 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 490" role="img" aria-labelledby="title desc">
+  <title id="title">Java Collections Framework Hierarchy and Data Shapes</title>
+  <desc id="desc">Structural map of the Java Collections Framework comparing the Iterable and Collection hierarchy against the standalone Map interface. Collection branches into List (ordered indexed sequences allowing duplicates via ArrayList and LinkedList), Set (unique elements via HashSet, LinkedHashSet, and sorted TreeSet), and Queue (FIFO and heap-ordered processing via ArrayDeque and PriorityQueue). Separately, Map stores unique key-value entries through HashMap, LinkedHashMap, TreeMap, and ConcurrentHashMap.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #f8fafc;
+        --diagram-surface: #ffffff;
+        --diagram-surface-subtle: #f1f5f9;
+        --diagram-text: #0f172a;
+        --diagram-muted: #475569;
+        --diagram-border: #cbd5e1;
+        --diagram-line: #64748b;
+        --diagram-accent: #0f6cbd;
+        --diagram-accent-bg: #eff6ff;
+        --diagram-accent-border: #93c5fd;
+        --badge-accent-text: #ffffff;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ecfdf5;
+        --diagram-success-border: #6ee7b7;
+        --badge-success-text: #ffffff;
+        --diagram-amber: #b45309;
+        --diagram-amber-bg: #fffbeb;
+        --diagram-amber-border: #fcd34d;
+        --badge-amber-text: #ffffff;
+        --diagram-purple: #6d28d9;
+        --diagram-purple-bg: #f5f3ff;
+        --diagram-purple-border: #c4b5fd;
+        --badge-purple-text: #ffffff;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0f172a;
+          --diagram-surface: #1e293b;
+          --diagram-surface-subtle: #162235;
+          --diagram-text: #f1f5f9;
+          --diagram-muted: #94a3b8;
+          --diagram-border: #334155;
+          --diagram-line: #94a3b8;
+          --diagram-accent: #60a5fa;
+          --diagram-accent-bg: #172d4d;
+          --diagram-accent-border: #1d4ed8;
+          --badge-accent-text: #082f49;
+          --diagram-success: #34d399;
+          --diagram-success-bg: #12382b;
+          --diagram-success-border: #059669;
+          --badge-success-text: #022c22;
+          --diagram-amber: #fbbf24;
+          --diagram-amber-bg: #3b2208;
+          --diagram-amber-border: #b45309;
+          --badge-amber-text: #451a03;
+          --diagram-purple: #a78bfa;
+          --diagram-purple-bg: #26174a;
+          --diagram-purple-border: #6d28d9;
+          --badge-purple-text: #1e1b4b;
+        }
+      }
+      :root[data-theme="dark"], [data-theme="dark"] {
+        --diagram-bg: #0f172a;
+        --diagram-surface: #1e293b;
+        --diagram-surface-subtle: #162235;
+        --diagram-text: #f1f5f9;
+        --diagram-muted: #94a3b8;
+        --diagram-border: #334155;
+        --diagram-line: #94a3b8;
+        --diagram-accent: #60a5fa;
+        --diagram-accent-bg: #172d4d;
+        --diagram-accent-border: #1d4ed8;
+        --badge-accent-text: #082f49;
+        --diagram-success: #34d399;
+        --diagram-success-bg: #12382b;
+        --diagram-success-border: #059669;
+        --badge-success-text: #022c22;
+        --diagram-amber: #fbbf24;
+        --diagram-amber-bg: #3b2208;
+        --diagram-amber-border: #b45309;
+        --badge-amber-text: #451a03;
+        --diagram-purple: #a78bfa;
+        --diagram-purple-bg: #26174a;
+        --diagram-purple-border: #6d28d9;
+        --badge-purple-text: #1e1b4b;
+      }
+      :root[data-theme="light"], [data-theme="light"] {
+        --diagram-bg: #f8fafc;
+        --diagram-surface: #ffffff;
+        --diagram-surface-subtle: #f1f5f9;
+        --diagram-text: #0f172a;
+        --diagram-muted: #475569;
+        --diagram-border: #cbd5e1;
+        --diagram-line: #64748b;
+        --diagram-accent: #0f6cbd;
+        --diagram-accent-bg: #eff6ff;
+        --diagram-accent-border: #93c5fd;
+        --badge-accent-text: #ffffff;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ecfdf5;
+        --diagram-success-border: #6ee7b7;
+        --badge-success-text: #ffffff;
+        --diagram-amber: #b45309;
+        --diagram-amber-bg: #fffbeb;
+        --diagram-amber-border: #fcd34d;
+        --badge-amber-text: #ffffff;
+        --diagram-purple: #6d28d9;
+        --diagram-purple-bg: #f5f3ff;
+        --diagram-purple-border: #c4b5fd;
+        --badge-purple-text: #ffffff;
+      }
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: var(--diagram-text, #0f172a); }
+      .muted { fill: var(--diagram-muted, #475569); }
+      .bold { font-weight: 700; }
+      .semi { font-weight: 600; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+    <marker id="arrow-muted" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="11" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 L11 5 L1 9 L3.5 5 Z" fill="var(--diagram-line, #64748b)"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="1" y="1" width="978" height="488" rx="16" fill="var(--diagram-bg, #f8fafc)" stroke="var(--diagram-border, #cbd5e1)" stroke-width="1.5"/>
+
+  <!-- Title Block -->
+  <text x="32" y="38" font-size="20" class="bold">Java Collections Framework Hierarchy &amp; Data Shapes</text>
+  <text x="32" y="58" font-size="13" class="muted">Core Collection sub-interfaces (List, Set, Queue) compared with the standalone Map hierarchy</text>
+
+  <!-- Taxonomy Connectors (Flush on box borders) -->
+  <line x1="329" y1="122" x2="329" y2="150" stroke="var(--diagram-line, #64748b)" stroke-width="1.8" marker-end="url(#arrow-muted)"/>
+  <path d="M 329 192 V 206 Q 329 214 321 214 H 133 Q 125 214 125 222 V 238" fill="none" stroke="var(--diagram-line, #64748b)" stroke-width="1.8" marker-end="url(#arrow-muted)"/>
+  <line x1="329" y1="192" x2="329" y2="238" stroke="var(--diagram-line, #64748b)" stroke-width="1.8" marker-end="url(#arrow-muted)"/>
+  <path d="M 329 192 V 206 Q 329 214 337 214 H 525 Q 533 214 533 222 V 238" fill="none" stroke="var(--diagram-line, #64748b)" stroke-width="1.8" marker-end="url(#arrow-muted)"/>
+
+  <!-- Hierarchy Top Root: Iterable -->
+  <rect x="244" y="82" width="170" height="40" rx="10" fill="var(--diagram-surface, #ffffff)" stroke="var(--diagram-border, #cbd5e1)" stroke-width="1.5"/>
+  <text x="329" y="100" font-size="10.5" text-anchor="middle" class="muted">&lt;&lt;interface&gt;&gt;</text>
+  <text x="329" y="115" font-size="13" text-anchor="middle" class="bold mono">Iterable&lt;E&gt;</text>
+
+  <!-- Hierarchy Second Root: Collection -->
+  <rect x="224" y="150" width="210" height="42" rx="10" fill="var(--diagram-surface, #ffffff)" stroke="var(--diagram-accent-border, #93c5fd)" stroke-width="1.6"/>
+  <text x="329" y="168" font-size="10.5" text-anchor="middle" class="muted">&lt;&lt;interface&gt;&gt;</text>
+  <text x="329" y="184" font-size="13.5" text-anchor="middle" class="bold mono">Collection&lt;E&gt;</text>
+
+  <!-- Column 1: List<E> -->
+  <rect x="32" y="238" width="186" height="228" rx="12" fill="var(--diagram-surface, #ffffff)"/>
+  <path d="M 32 250 A 12 12 0 0 1 44 238 H 206 A 12 12 0 0 1 218 250 V 272 H 32 Z" fill="var(--diagram-accent-bg, #eff6ff)"/>
+  <rect x="32" y="238" width="186" height="228" rx="12" fill="none" stroke="var(--diagram-accent-border, #93c5fd)" stroke-width="1.5"/>
+  <text x="125" y="260" font-size="14" text-anchor="middle" class="bold mono">List&lt;E&gt;</text>
+  <text x="125" y="290" font-size="11.5" text-anchor="middle" class="muted">Ordered • Duplicates OK</text>
+
+  <!-- Visual indexed strip for List -->
+  <rect x="48" y="302" width="48" height="32" rx="5" fill="var(--diagram-accent-bg, #eff6ff)" stroke="var(--diagram-accent-border, #93c5fd)" stroke-width="1"/>
+  <text x="72" y="315" font-size="9.5" text-anchor="middle" class="muted">[0]</text>
+  <text x="72" y="328" font-size="11.5" text-anchor="middle" class="bold mono">"A"</text>
+  <rect x="101" y="302" width="48" height="32" rx="5" fill="var(--diagram-accent-bg, #eff6ff)" stroke="var(--diagram-accent-border, #93c5fd)" stroke-width="1"/>
+  <text x="125" y="315" font-size="9.5" text-anchor="middle" class="muted">[1]</text>
+  <text x="125" y="328" font-size="11.5" text-anchor="middle" class="bold mono">"B"</text>
+  <rect x="154" y="302" width="48" height="32" rx="5" fill="var(--diagram-accent-bg, #eff6ff)" stroke="var(--diagram-accent-border, #93c5fd)" stroke-width="1"/>
+  <text x="178" y="315" font-size="9.5" text-anchor="middle" class="muted">[2]</text>
+  <text x="178" y="328" font-size="11.5" text-anchor="middle" class="bold mono">"A"</text>
+
+  <rect x="44" y="348" width="162" height="48" rx="8" fill="var(--diagram-surface-subtle, #f1f5f9)" stroke="var(--diagram-border, #cbd5e1)" stroke-width="1"/>
+  <text x="54" y="368" font-size="12" class="bold mono">ArrayList</text>
+  <text x="54" y="385" font-size="10.5" class="muted">Dynamic array, O(1) get</text>
+
+  <rect x="44" y="404" width="162" height="48" rx="8" fill="var(--diagram-surface-subtle, #f1f5f9)" stroke="var(--diagram-border, #cbd5e1)" stroke-width="1"/>
+  <text x="54" y="424" font-size="12" class="bold mono">LinkedList</text>
+  <text x="54" y="441" font-size="10.5" class="muted">Doubly-linked nodes</text>
+
+  <!-- Column 2: Set<E> -->
+  <rect x="236" y="238" width="186" height="228" rx="12" fill="var(--diagram-surface, #ffffff)"/>
+  <path d="M 236 250 A 12 12 0 0 1 248 238 H 410 A 12 12 0 0 1 422 250 V 272 H 236 Z" fill="var(--diagram-success-bg, #ecfdf5)"/>
+  <rect x="236" y="238" width="186" height="228" rx="12" fill="none" stroke="var(--diagram-success-border, #6ee7b7)" stroke-width="1.5"/>
+  <text x="329" y="260" font-size="14" text-anchor="middle" class="bold mono">Set&lt;E&gt;</text>
+  <text x="329" y="290" font-size="11.5" text-anchor="middle" class="muted">Unique • No Duplicates</text>
+
+  <!-- Visual distinct bag for Set -->
+  <rect x="248" y="302" width="162" height="32" rx="16" fill="var(--diagram-success-bg, #ecfdf5)" stroke="var(--diagram-success-border, #6ee7b7)" stroke-width="1" stroke-dasharray="4 3"/>
+  <rect x="260" y="308" width="38" height="20" rx="10" fill="var(--diagram-surface, #ffffff)" stroke="var(--diagram-success-border, #6ee7b7)" stroke-width="1"/>
+  <text x="279" y="322" font-size="11" text-anchor="middle" class="bold mono">"A"</text>
+  <rect x="310" y="308" width="38" height="20" rx="10" fill="var(--diagram-surface, #ffffff)" stroke="var(--diagram-success-border, #6ee7b7)" stroke-width="1"/>
+  <text x="329" y="322" font-size="11" text-anchor="middle" class="bold mono">"B"</text>
+  <rect x="360" y="308" width="38" height="20" rx="10" fill="var(--diagram-surface, #ffffff)" stroke="var(--diagram-success-border, #6ee7b7)" stroke-width="1"/>
+  <text x="379" y="322" font-size="11" text-anchor="middle" class="bold mono">"C"</text>
+
+  <rect x="248" y="348" width="162" height="34" rx="8" fill="var(--diagram-surface-subtle, #f1f5f9)" stroke="var(--diagram-border, #cbd5e1)" stroke-width="1"/>
+  <text x="258" y="369" font-size="11.5" class="bold mono">HashSet</text>
+  <text x="400" y="369" font-size="10.5" text-anchor="end" class="muted">O(1) hash</text>
+
+  <rect x="248" y="388" width="162" height="34" rx="8" fill="var(--diagram-surface-subtle, #f1f5f9)" stroke="var(--diagram-border, #cbd5e1)" stroke-width="1"/>
+  <text x="258" y="409" font-size="11.5" class="bold mono">LinkedHashSet</text>
+  <text x="400" y="409" font-size="10.5" text-anchor="end" class="muted">Ordered</text>
+
+  <rect x="248" y="428" width="162" height="30" rx="8" fill="var(--diagram-surface-subtle, #f1f5f9)" stroke="var(--diagram-border, #cbd5e1)" stroke-width="1"/>
+  <text x="258" y="447" font-size="11.5" class="bold mono">TreeSet</text>
+  <text x="400" y="447" font-size="10.5" text-anchor="end" class="muted">Sorted tree</text>
+
+  <!-- Column 3: Queue<E> -->
+  <rect x="440" y="238" width="186" height="228" rx="12" fill="var(--diagram-surface, #ffffff)"/>
+  <path d="M 440 250 A 12 12 0 0 1 452 238 H 614 A 12 12 0 0 1 626 250 V 272 H 440 Z" fill="var(--diagram-amber-bg, #fffbeb)"/>
+  <rect x="440" y="238" width="186" height="228" rx="12" fill="none" stroke="var(--diagram-amber-border, #fcd34d)" stroke-width="1.5"/>
+  <text x="533" y="260" font-size="14" text-anchor="middle" class="bold mono">Queue&lt;E&gt;</text>
+  <text x="533" y="290" font-size="11.5" text-anchor="middle" class="muted">FIFO / Priority Order</text>
+
+  <!-- Visual FIFO channel for Queue -->
+  <line x1="454" y1="305" x2="612" y2="305" stroke="var(--diagram-amber-border, #fcd34d)" stroke-width="1.5"/>
+  <line x1="454" y1="331" x2="612" y2="331" stroke="var(--diagram-amber-border, #fcd34d)" stroke-width="1.5"/>
+  <text x="462" y="322" font-size="10.5" class="muted">tail →</text>
+  <rect x="504" y="309" width="24" height="18" rx="4" fill="var(--diagram-amber-bg, #fffbeb)" stroke="var(--diagram-amber-border, #fcd34d)" stroke-width="1"/>
+  <text x="516" y="322" font-size="10.5" text-anchor="middle" class="bold mono">3</text>
+  <rect x="532" y="309" width="24" height="18" rx="4" fill="var(--diagram-amber-bg, #fffbeb)" stroke="var(--diagram-amber-border, #fcd34d)" stroke-width="1"/>
+  <text x="544" y="322" font-size="10.5" text-anchor="middle" class="bold mono">2</text>
+  <rect x="560" y="309" width="24" height="18" rx="4" fill="var(--diagram-amber-bg, #fffbeb)" stroke="var(--diagram-amber-border, #fcd34d)" stroke-width="1"/>
+  <text x="572" y="322" font-size="10.5" text-anchor="middle" class="bold mono">1</text>
+  <text x="588" y="322" font-size="10.5" class="muted">→</text>
+
+  <rect x="452" y="348" width="162" height="48" rx="8" fill="var(--diagram-surface-subtle, #f1f5f9)" stroke="var(--diagram-border, #cbd5e1)" stroke-width="1"/>
+  <text x="462" y="368" font-size="12" class="bold mono">ArrayDeque</text>
+  <text x="462" y="385" font-size="10.5" class="muted">Fast FIFO &amp; Stack deque</text>
+
+  <rect x="452" y="404" width="162" height="48" rx="8" fill="var(--diagram-surface-subtle, #f1f5f9)" stroke="var(--diagram-border, #cbd5e1)" stroke-width="1"/>
+  <text x="462" y="424" font-size="12" class="bold mono">PriorityQueue</text>
+  <text x="462" y="441" font-size="10.5" class="muted">Binary heap by priority</text>
+
+  <!-- Vertical Boundary Divider -->
+  <line x1="644" y1="82" x2="644" y2="466" stroke="var(--diagram-border, #cbd5e1)" stroke-width="1.5" stroke-dasharray="6 5"/>
+
+  <!-- Standalone Map Section -->
+  <rect x="662" y="82" width="286" height="32" rx="8" fill="var(--diagram-purple-bg, #f5f3ff)" stroke="var(--diagram-purple-border, #c4b5fd)" stroke-width="1.2"/>
+  <text x="805" y="102" font-size="11.5" text-anchor="middle" class="semi">Separate Hierarchy (Not a Collection)</text>
+
+  <!-- Map Card -->
+  <rect x="662" y="128" width="286" height="338" rx="12" fill="var(--diagram-surface, #ffffff)"/>
+  <path d="M 662 140 A 12 12 0 0 1 674 128 H 936 A 12 12 0 0 1 948 140 V 164 H 662 Z" fill="var(--diagram-purple-bg, #f5f3ff)"/>
+  <rect x="662" y="128" width="286" height="338" rx="12" fill="none" stroke="var(--diagram-purple-border, #c4b5fd)" stroke-width="1.6"/>
+  <text x="805" y="151" font-size="14" text-anchor="middle" class="bold mono">Map&lt;K, V&gt;</text>
+
+  <text x="805" y="182" font-size="11.5" text-anchor="middle" class="muted">Unique Keys → Values (Entry pairs)</text>
+
+  <!-- Visual Key-Value mapping rows -->
+  <rect x="678" y="196" width="76" height="24" rx="6" fill="var(--diagram-purple-bg, #f5f3ff)" stroke="var(--diagram-purple-border, #c4b5fd)" stroke-width="1"/>
+  <text x="716" y="212" font-size="11" text-anchor="middle" class="bold mono">"BD"</text>
+  <line x1="754" y1="208" x2="804" y2="208" stroke="var(--diagram-line, #64748b)" stroke-width="1.6" marker-end="url(#arrow-muted)"/>
+  <rect x="804" y="196" width="128" height="24" rx="6" fill="var(--diagram-surface-subtle, #f1f5f9)" stroke="var(--diagram-border, #cbd5e1)" stroke-width="1"/>
+  <text x="868" y="212" font-size="11" text-anchor="middle" class="mono">"Dhaka"</text>
+
+  <rect x="678" y="226" width="76" height="24" rx="6" fill="var(--diagram-purple-bg, #f5f3ff)" stroke="var(--diagram-purple-border, #c4b5fd)" stroke-width="1"/>
+  <text x="716" y="242" font-size="11" text-anchor="middle" class="bold mono">"JP"</text>
+  <line x1="754" y1="238" x2="804" y2="238" stroke="var(--diagram-line, #64748b)" stroke-width="1.6" marker-end="url(#arrow-muted)"/>
+  <rect x="804" y="226" width="128" height="24" rx="6" fill="var(--diagram-surface-subtle, #f1f5f9)" stroke="var(--diagram-border, #cbd5e1)" stroke-width="1"/>
+  <text x="868" y="242" font-size="11" text-anchor="middle" class="mono">"Tokyo"</text>
+
+  <!-- Concrete Map Implementations -->
+  <rect x="678" y="264" width="254" height="42" rx="8" fill="var(--diagram-surface-subtle, #f1f5f9)" stroke="var(--diagram-border, #cbd5e1)" stroke-width="1"/>
+  <text x="690" y="282" font-size="12" class="bold mono">HashMap</text>
+  <text x="690" y="298" font-size="10.5" class="muted">O(1) avg lookup, unordered, 1 null key</text>
+
+  <rect x="678" y="312" width="254" height="42" rx="8" fill="var(--diagram-surface-subtle, #f1f5f9)" stroke="var(--diagram-border, #cbd5e1)" stroke-width="1"/>
+  <text x="690" y="330" font-size="12" class="bold mono">LinkedHashMap</text>
+  <text x="690" y="346" font-size="10.5" class="muted">Preserves insertion order (LRU cache base)</text>
+
+  <rect x="678" y="360" width="254" height="42" rx="8" fill="var(--diagram-surface-subtle, #f1f5f9)" stroke="var(--diagram-border, #cbd5e1)" stroke-width="1"/>
+  <text x="690" y="378" font-size="12" class="bold mono">TreeMap</text>
+  <text x="690" y="394" font-size="10.5" class="muted">Sorted keys (Red-Black tree), O(log n)</text>
+
+  <rect x="678" y="408" width="254" height="44" rx="8" fill="var(--diagram-surface-subtle, #f1f5f9)" stroke="var(--diagram-border, #cbd5e1)" stroke-width="1"/>
+  <text x="690" y="426" font-size="12" class="bold mono">ConcurrentHashMap</text>
+  <text x="690" y="443" font-size="10.5" class="muted">Thread-safe lock-striped buckets (no null)</text>
+</svg>

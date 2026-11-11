@@ -13,7 +13,7 @@ Recommended learning path
    in :doc:`Languages and Core Concepts <programming/index>` and explore core computer
    systems in :doc:`Operating System <operating_system/index>` (covering processes,
    memory layouts, CPU scheduling, and deadlocks), along with developer vocabulary,
-   Python, Go, Swift, and programming language domains.
+   Python, Go, :doc:`Java <programming/java>`, Swift, and programming language domains.
 2. **Version Control and Collaboration**: Track repository snapshots, manage
    branches, and resolve merges with :doc:`Git <git/index>`, then collaborate
    through SSH authentication, pull requests, issue linking, GitHub CLI workflows, and Codespaces with :doc:`GitHub
@@ -61,10 +61,11 @@ Recommended learning path
    <system_analysis_and_design/system_design>` links to load balancing,
    gateways, caching, storage, security, and observability guidance.
 10. **Backend Development and Security**: Structure server-side applications,
-    apply :doc:`REST API design patterns <backend/rest_api_design_patterns>`, secure workflows with :doc:`Authentication
-    <authentication/index>`, and build production services using :doc:`Django
-    <backend/django/index>` or :doc:`FastAPI <backend/fastapi/index>` in
-    :doc:`Backend Development <backend/index>`.
+    apply :doc:`REST API design patterns <backend/rest_api_design_patterns>`, guard
+    endpoints against :doc:`Web Security Threats <backend/web_security_threats>`, secure
+    workflows with :doc:`Authentication <authentication/index>`, and build production
+    services using :doc:`Spring Boot <backend/spring_boot/index>`, :doc:`Django <backend/django/index>`,
+    or :doc:`FastAPI <backend/fastapi/index>` in :doc:`Backend Development <backend/index>`.
     After Quick Start, use Django → Project Structure and Best Practices →
     :doc:`Organizing Django Applications Using an apps/ Directory
     <backend/django/application_directory>` to choose a layout and move apps safely.
@@ -147,8 +148,8 @@ Reference and further reading
   autonomous domain services, API gateways, database-per-service, sagas, Docker, Kubernetes, and observability.
 - :doc:`System design practice <system_analysis_and_design/interview_questions>`:
   realistic architecture interview scenarios and trade-off analyses.
-- :doc:`Django <backend/django/index>` and :doc:`FastAPI <backend/fastapi/index>`:
-  framework-specific implementation guides.
+- :doc:`Spring Boot <backend/spring_boot/index>`, :doc:`Django <backend/django/index>`,
+  and :doc:`FastAPI <backend/fastapi/index>`: framework-specific implementation guides.
 - :doc:`Organizing Django Applications Using an apps/ Directory <backend/django/application_directory>`:
   Django project layouts, import paths, and safe relocation of existing apps.
 - :doc:`OpenAPI 3 with drf-spectacular <backend/django/rest_framework/drf_spectacular>`:

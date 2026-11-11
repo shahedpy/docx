@@ -1,0 +1,240 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 440" role="img" aria-labelledby="title desc">
+  <title id="title">Spring Boot REST Request, Validation, and Global Error Pipeline</title>
+  <desc id="desc">Animated horizontal flow of an HTTP POST JSON request in Spring Boot. A client payload arrives at DispatcherServlet and binds to a CreateUserDTO via @RequestBody while @Valid checks bean validation rules (@NotBlank, @Email, @Min). Valid payloads pass to @Service business logic, avoid leaking JPA @Entity classes, and return HTTP 201 Created inside ResponseEntity. Validation failures branch directly to @RestControllerAdvice and @ExceptionHandler to emit a standardized HTTP 400 Bad Request error response.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #f8fafc;
+        --diagram-surface: #ffffff;
+        --diagram-surface-subtle: #f1f5f9;
+        --diagram-text: #0f172a;
+        --diagram-muted: #475569;
+        --diagram-border: #cbd5e1;
+        --diagram-line: #64748b;
+        --diagram-accent: #0f6cbd;
+        --diagram-accent-bg: #eff6ff;
+        --diagram-accent-border: #93c5fd;
+        --badge-accent-text: #ffffff;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ecfdf5;
+        --diagram-success-border: #6ee7b7;
+        --badge-success-text: #ffffff;
+        --diagram-danger: #dc2626;
+        --diagram-danger-bg: #fef2f2;
+        --diagram-danger-border: #fca5a5;
+        --badge-danger-text: #ffffff;
+        --diagram-purple: #6d28d9;
+        --diagram-purple-bg: #f5f3ff;
+        --diagram-purple-border: #c4b5fd;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0f172a;
+          --diagram-surface: #1e293b;
+          --diagram-surface-subtle: #162235;
+          --diagram-text: #f1f5f9;
+          --diagram-muted: #94a3b8;
+          --diagram-border: #334155;
+          --diagram-line: #94a3b8;
+          --diagram-accent: #60a5fa;
+          --diagram-accent-bg: #172d4d;
+          --diagram-accent-border: #1d4ed8;
+          --badge-accent-text: #082f49;
+          --diagram-success: #34d399;
+          --diagram-success-bg: #12382b;
+          --diagram-success-border: #059669;
+          --badge-success-text: #022c22;
+          --diagram-danger: #f87171;
+          --diagram-danger-bg: #371717;
+          --diagram-danger-border: #7f1d1d;
+          --badge-danger-text: #450a0a;
+          --diagram-purple: #a78bfa;
+          --diagram-purple-bg: #26174a;
+          --diagram-purple-border: #6d28d9;
+        }
+      }
+      :root[data-theme="dark"], [data-theme="dark"] {
+        --diagram-bg: #0f172a;
+        --diagram-surface: #1e293b;
+        --diagram-surface-subtle: #162235;
+        --diagram-text: #f1f5f9;
+        --diagram-muted: #94a3b8;
+        --diagram-border: #334155;
+        --diagram-line: #94a3b8;
+        --diagram-accent: #60a5fa;
+        --diagram-accent-bg: #172d4d;
+        --diagram-accent-border: #1d4ed8;
+        --badge-accent-text: #082f49;
+        --diagram-success: #34d399;
+        --diagram-success-bg: #12382b;
+        --diagram-success-border: #059669;
+        --badge-success-text: #022c22;
+        --diagram-danger: #f87171;
+        --diagram-danger-bg: #371717;
+        --diagram-danger-border: #7f1d1d;
+        --badge-danger-text: #450a0a;
+        --diagram-purple: #a78bfa;
+        --diagram-purple-bg: #26174a;
+        --diagram-purple-border: #6d28d9;
+      }
+      :root[data-theme="light"], [data-theme="light"] {
+        --diagram-bg: #f8fafc;
+        --diagram-surface: #ffffff;
+        --diagram-surface-subtle: #f1f5f9;
+        --diagram-text: #0f172a;
+        --diagram-muted: #475569;
+        --diagram-border: #cbd5e1;
+        --diagram-line: #64748b;
+        --diagram-accent: #0f6cbd;
+        --diagram-accent-bg: #eff6ff;
+        --diagram-accent-border: #93c5fd;
+        --badge-accent-text: #ffffff;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ecfdf5;
+        --diagram-success-border: #6ee7b7;
+        --badge-success-text: #ffffff;
+        --diagram-danger: #dc2626;
+        --diagram-danger-bg: #fef2f2;
+        --diagram-danger-border: #fca5a5;
+        --badge-danger-text: #ffffff;
+        --diagram-purple: #6d28d9;
+        --diagram-purple-bg: #f5f3ff;
+        --diagram-purple-border: #c4b5fd;
+      }
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: var(--diagram-text, #0f172a); }
+      .muted { fill: var(--diagram-muted, #475569); }
+      .bold { font-weight: 700; }
+      .semi { font-weight: 600; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .flow-path { fill: none; stroke-linecap: round; stroke-dasharray: 6 7; animation: dash-flow 2.8s linear infinite; }
+      @keyframes dash-flow { to { stroke-dashoffset: -26; } }
+      .flow-packet { pointer-events: none; }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-path { animation: none !important; stroke-dasharray: none; }
+        .flow-packet { display: none !important; }
+        animate, animateMotion { dur: 0s !important; repeatCount: 0 !important; }
+      }
+    </style>
+    <marker id="arrow-accent" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="11" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 L11 5 L1 9 L3.5 5 Z" fill="var(--diagram-accent, #0f6cbd)"/>
+    </marker>
+    <marker id="arrow-success" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="11" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 L11 5 L1 9 L3.5 5 Z" fill="var(--diagram-success, #059669)"/>
+    </marker>
+    <marker id="arrow-danger" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="11" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 L11 5 L1 9 L3.5 5 Z" fill="var(--diagram-danger, #dc2626)"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="1" y="1" width="978" height="438" rx="16" fill="var(--diagram-bg, #f8fafc)" stroke="var(--diagram-border, #cbd5e1)" stroke-width="1.5"/>
+
+  <!-- Title -->
+  <text x="32" y="38" font-size="20" class="bold">Spring Boot REST Request, Validation &amp; Exception Pipeline</text>
+  <text x="32" y="58" font-size="13" class="muted">How DispatcherServlet binds DTOs, validates constraints cleanly, and routes failures via @RestControllerAdvice</text>
+
+  <!-- Connectors (Flush on card borders) -->
+  <!-- Client (206) -> Controller/DTO Binding (268) -->
+  <path d="M 206 164 H 268" stroke="var(--diagram-accent, #0f6cbd)" stroke-width="2.4" marker-end="url(#arrow-accent)" class="flow-path"/>
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #0f6cbd)" opacity="0">
+    <set attributeName="opacity" to="0.95" begin="0.05s"/>
+    <animateMotion dur="2.8s" begin="0s" repeatCount="indefinite" path="M 206 164 H 268"/>
+  </circle>
+
+  <!-- Valid Path: DTO (514) -> Service (568) -> ResponseEntity (786) -->
+  <path d="M 514 144 H 568" stroke="var(--diagram-success, #059669)" stroke-width="2.4" marker-end="url(#arrow-success)" class="flow-path"/>
+  <circle class="flow-packet" r="4" fill="var(--diagram-success, #059669)" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.8s"/>
+    <animateMotion dur="2.8s" begin="0.8s" repeatCount="indefinite" path="M 514 144 H 568"/>
+  </circle>
+
+  <path d="M 742 144 H 786" stroke="var(--diagram-success, #059669)" stroke-width="2.4" marker-end="url(#arrow-success)" class="flow-path"/>
+  <circle class="flow-packet" r="4" fill="var(--diagram-success, #059669)" opacity="0">
+    <set attributeName="opacity" to="1" begin="1.6s"/>
+    <animateMotion dur="2.8s" begin="1.6s" repeatCount="indefinite" path="M 742 144 H 786"/>
+  </circle>
+
+  <!-- Error Branch: Validation Gate (y=232) -> @RestControllerAdvice (568) -->
+  <path d="M 432 232 V 326 Q 432 338 444 338 H 568" stroke="var(--diagram-danger, #dc2626)" stroke-width="2.4" marker-end="url(#arrow-danger)" class="flow-path"/>
+  <circle class="flow-packet" r="4" fill="var(--diagram-danger, #dc2626)" opacity="0">
+    <set attributeName="opacity" to="1" begin="1.1s"/>
+    <animateMotion dur="2.8s" begin="1.1s" repeatCount="indefinite" path="M 432 232 V 326 Q 432 338 444 338 H 568"/>
+  </circle>
+
+  <!-- @RestControllerAdvice (742) -> Error Response (786) -->
+  <path d="M 742 338 H 786" stroke="var(--diagram-danger, #dc2626)" stroke-width="2.4" marker-end="url(#arrow-danger)" class="flow-path"/>
+
+  <!-- Connector Pills -->
+  <rect x="215" y="132" width="44" height="18" rx="9" fill="var(--diagram-accent, #0f6cbd)"/>
+  <text x="237" y="145" font-size="9.5" text-anchor="middle" class="bold" style="fill: var(--badge-accent-text, #ffffff)">JSON</text>
+
+  <rect x="519" y="114" width="44" height="18" rx="9" fill="var(--diagram-success, #059669)"/>
+  <text x="541" y="127" font-size="9.5" text-anchor="middle" class="bold" style="fill: var(--badge-success-text, #ffffff)">Valid</text>
+
+  <rect x="444" y="294" width="112" height="20" rx="10" fill="var(--diagram-danger, #dc2626)"/>
+  <text x="500" y="308" font-size="10" text-anchor="middle" class="bold" style="fill: var(--badge-danger-text, #ffffff)">Invalid Input</text>
+
+  <!-- Stage 1: Client Request -->
+  <rect x="32" y="100" width="174" height="132" rx="12" fill="var(--diagram-surface, #ffffff)"/>
+  <path d="M 32 112 A 12 12 0 0 1 44 100 H 194 A 12 12 0 0 1 206 112 V 134 H 32 Z" fill="var(--diagram-accent-bg, #eff6ff)"/>
+  <rect x="32" y="100" width="174" height="132" rx="12" fill="none" stroke="var(--diagram-accent-border, #93c5fd)" stroke-width="1.5"/>
+  <text x="119" y="122" font-size="13" text-anchor="middle" class="bold">HTTP Request</text>
+  <text x="44" y="154" font-size="10.5" class="bold mono">POST /api/v1/users</text>
+  <text x="44" y="176" font-size="10.5" class="mono muted">{</text>
+  <text x="52" y="192" font-size="10.5" class="mono muted">"name": "Ada",</text>
+  <text x="52" y="207" font-size="10.5" class="mono muted">"email": "a@ex.com"</text>
+  <text x="44" y="222" font-size="10.5" class="mono muted">}</text>
+
+  <!-- Stage 2: @RestController + DTO Validation Gate (x=268..514, w=246) -->
+  <rect x="268" y="92" width="246" height="140" rx="12" fill="var(--diagram-surface, #ffffff)"/>
+  <path d="M 268 104 A 12 12 0 0 1 280 92 H 502 A 12 12 0 0 1 514 104 V 128 H 268 Z" fill="var(--diagram-purple-bg, #f5f3ff)"/>
+  <rect x="268" y="92" width="246" height="140" rx="12" fill="none" stroke="var(--diagram-purple-border, #c4b5fd)" stroke-width="1.6"/>
+  <text x="391" y="115" font-size="13" text-anchor="middle" class="bold mono">@RestController</text>
+  <text x="282" y="147" font-size="10.5" class="semi">1. Bind @PathVariable / @RequestParam</text>
+  <text x="282" y="166" font-size="10.5" class="semi">2. Deserialize @RequestBody → DTO</text>
+  <rect x="282" y="178" width="218" height="42" rx="8" fill="var(--diagram-surface-subtle, #f1f5f9)" stroke="var(--diagram-border, #cbd5e1)" stroke-width="1"/>
+  <text x="292" y="196" font-size="11" class="bold mono">@Valid UserRequestDTO</text>
+  <text x="292" y="212" font-size="10" class="mono muted">@NotBlank  @Email  @Min(18)</text>
+
+  <!-- Stage 3 Top: @Service + Entity Boundary (x=568..742, w=174) -->
+  <rect x="568" y="92" width="174" height="104" rx="12" fill="var(--diagram-surface, #ffffff)"/>
+  <path d="M 568 104 A 12 12 0 0 1 580 92 H 730 A 12 12 0 0 1 742 104 V 126 H 568 Z" fill="var(--diagram-success-bg, #ecfdf5)"/>
+  <rect x="568" y="92" width="174" height="104" rx="12" fill="none" stroke="var(--diagram-success-border, #6ee7b7)" stroke-width="1.5"/>
+  <text x="655" y="114" font-size="12.5" text-anchor="middle" class="bold mono">@Service</text>
+  <text x="655" y="144" font-size="11" text-anchor="middle" class="semi">Business Logic</text>
+  <text x="655" y="162" font-size="10.5" text-anchor="middle" class="muted">Maps DTO ↔ @Entity</text>
+  <text x="655" y="178" font-size="10.5" text-anchor="middle" class="muted">Saves via Repository</text>
+
+  <!-- Stage 4 Top: ResponseEntity 201 (x=786..948) -->
+  <rect x="786" y="92" width="162" height="104" rx="12" fill="var(--diagram-success-bg, #ecfdf5)" stroke="var(--diagram-success-border, #6ee7b7)" stroke-width="1.6"/>
+  <rect x="802" y="106" width="130" height="22" rx="11" fill="var(--diagram-success, #059669)"/>
+  <text x="867" y="121" font-size="10.5" text-anchor="middle" class="bold mono" style="fill: var(--badge-success-text, #ffffff)">201 CREATED</text>
+  <text x="867" y="148" font-size="11.5" text-anchor="middle" class="bold mono">ResponseEntity&lt;T&gt;</text>
+  <text x="867" y="167" font-size="10.5" text-anchor="middle" class="muted">Returns UserResponseDTO</text>
+  <text x="867" y="182" font-size="10.5" text-anchor="middle" class="muted">(Entity fields hidden)</text>
+
+  <!-- Stage 3 Bottom: @RestControllerAdvice (x=568..742, w=174) -->
+  <rect x="568" y="282" width="174" height="114" rx="12" fill="var(--diagram-surface, #ffffff)"/>
+  <path d="M 568 294 A 12 12 0 0 1 580 282 H 730 A 12 12 0 0 1 742 294 V 316 H 568 Z" fill="var(--diagram-danger-bg, #fef2f2)"/>
+  <rect x="568" y="282" width="174" height="114" rx="12" fill="none" stroke="var(--diagram-danger-border, #fca5a5)" stroke-width="1.5"/>
+  <text x="655" y="304" font-size="10.5" text-anchor="middle" class="bold mono">@RestControllerAdvice</text>
+  <text x="655" y="334" font-size="11" text-anchor="middle" class="bold mono">@ExceptionHandler</text>
+  <text x="655" y="354" font-size="10.5" text-anchor="middle" class="muted">Extracts field errors</text>
+  <text x="655" y="370" font-size="10.5" text-anchor="middle" class="muted">across all controllers</text>
+
+  <!-- Stage 4 Bottom: Standardized Error Response -->
+  <rect x="786" y="282" width="162" height="114" rx="12" fill="var(--diagram-danger-bg, #fef2f2)" stroke="var(--diagram-danger-border, #fca5a5)" stroke-width="1.6"/>
+  <rect x="798" y="296" width="138" height="22" rx="11" fill="var(--diagram-danger, #dc2626)"/>
+  <text x="867" y="311" font-size="10.5" text-anchor="middle" class="bold mono" style="fill: var(--badge-danger-text, #ffffff)">400 BAD REQUEST</text>
+  <text x="867" y="338" font-size="11" text-anchor="middle" class="bold mono">ProblemDetail</text>
+  <text x="867" y="357" font-size="10" text-anchor="middle" class="mono muted">"email": "invalid email"</text>
+  <text x="867" y="375" font-size="10.5" text-anchor="middle" class="muted">Consistent error JSON</text>
+
+  <!-- Architectural Note Strip Bottom-Left -->
+  <rect x="32" y="282" width="358" height="114" rx="12" fill="var(--diagram-surface, #ffffff)" stroke="var(--diagram-border, #cbd5e1)" stroke-width="1.2"/>
+  <text x="48" y="307" font-size="12.5" class="bold">Why Separate DTOs from @Entity?</text>
+  <text x="48" y="328" font-size="11" class="muted">• Prevents exposing password hashes or internal IDs</text>
+  <text x="48" y="347" font-size="11" class="muted">• Stops mass-assignment on protected columns (role)</text>
+  <text x="48" y="366" font-size="11" class="muted">• Keeps API JSON stable when DB tables change</text>
+  <text x="48" y="385" font-size="11" class="muted">• Avoids Jackson lazy-loading serialization failures</text>
+</svg>
