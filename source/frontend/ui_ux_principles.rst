@@ -644,6 +644,7 @@ and cognitive laws:
 Related Topics
 --------------
 
+- :ref:`navigation-menu-icons`: Spatial roles, recognition trade-offs, and accessible markup for navigation and menu icon patterns.
 - :ref:`must-have-components-list`: Standard UI component library patterns and state design.
 - :doc:`Frontend Roadmap <roadmap>`: Progressive curriculum covering design systems, CSS architecture, and React.
 - :doc:`Modern CSS Fundamentals <css>`: CSS Grid, Flexbox, custom properties, and fluid responsive layouts.
