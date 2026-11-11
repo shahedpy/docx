@@ -113,8 +113,12 @@
       }
 
       @keyframes burstPulse {
-        0%, 100% { opacity: 0.6; stroke-width: 1.8px; transform: scale(1); }
-        50% { opacity: 1; stroke-width: 2.8px; transform: scale(1.15); filter: drop-shadow(0 0 6px var(--diagram-accent, #EA580C)); }
+        0%, 100% { opacity: 0.5; stroke-width: 1.9px; transform: scale(0.94); }
+        50% { opacity: 1; stroke-width: 2.6px; transform: scale(1.12); filter: drop-shadow(0 0 5px var(--diagram-accent, #EA580C)); }
+      }
+      @keyframes corePulse {
+        0%, 100% { transform: scale(1); filter: none; }
+        50% { transform: scale(1.06); filter: drop-shadow(0 0 6px var(--diagram-accent, #EA580C)); }
       }
       @keyframes clusterShimmer {
         0%, 100% { stroke-opacity: 0.3; }
@@ -123,14 +127,18 @@
 
       .burst-ray {
         animation: burstPulse 2s ease-in-out infinite;
-        transform-origin: 155px 24px;
+        transform-origin: 0 0;
+      }
+      .burst-core {
+        animation: corePulse 2s ease-in-out infinite;
+        transform-origin: 0 0;
       }
       .cluster-bracket {
         animation: clusterShimmer 2.4s ease-in-out infinite;
       }
 
       @media (prefers-reduced-motion: reduce) {
-        .burst-ray, .cluster-bracket {
+        .burst-ray, .burst-core, .cluster-bracket {
           animation: none !important;
         }
       }
@@ -251,7 +259,7 @@
     <text x="670" y="122" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="600" fill="var(--badge-accent-text, #FFFFFF)">• The Isolation Effect</text>
 
     <!-- Subheading Banner -->
-    <rect x="509" y="146" width="300" height="22" rx="4" fill="var(--diagram-surface-strong, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    <rect x="509" y="146" width="407" height="22" rx="4" fill="var(--diagram-surface-strong, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
     <text x="517" y="161" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-text, #1E293B)">Rule: <tspan font-weight="750" fill="var(--diagram-accent, #EA580C)">The different element gets noticed and remembered first.</tspan></text>
 
     <!-- Visual 1: Row of Circles with Pulsing Isolate -->
@@ -264,16 +272,18 @@
         <circle cx="105" cy="24" r="14" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="2.2"/>
 
         <!-- The Distinct Accent Isolate with Attention Burst Rays -->
-        <g class="burst-ray" transform="translate(155, 24)">
+        <g transform="translate(155, 24)">
           <!-- Attention Rays -->
-          <line x1="0" y1="-20" x2="0" y2="-28" stroke="var(--diagram-accent, #EA580C)" stroke-width="2.4" stroke-linecap="round"/>
-          <line x1="-12" y1="-16" x2="-18" y2="-23" stroke="var(--diagram-accent, #EA580C)" stroke-width="2.4" stroke-linecap="round"/>
-          <line x1="12" y1="-16" x2="18" y2="-23" stroke="var(--diagram-accent, #EA580C)" stroke-width="2.4" stroke-linecap="round"/>
-          <line x1="0" y1="20" x2="0" y2="28" stroke="var(--diagram-accent, #EA580C)" stroke-width="2.4" stroke-linecap="round"/>
-          <line x1="-12" y1="16" x2="-18" y2="23" stroke="var(--diagram-accent, #EA580C)" stroke-width="2.4" stroke-linecap="round"/>
-          <line x1="12" y1="16" x2="18" y2="23" stroke="var(--diagram-accent, #EA580C)" stroke-width="2.4" stroke-linecap="round"/>
+          <g class="burst-ray" stroke="var(--diagram-accent, #EA580C)" stroke-width="2.2" stroke-linecap="round">
+            <line x1="0" y1="-19" x2="0" y2="-24.5"/>
+            <line x1="-11.4" y1="-15.2" x2="-14.7" y2="-19.6"/>
+            <line x1="11.4" y1="-15.2" x2="14.7" y2="-19.6"/>
+            <line x1="0" y1="19" x2="0" y2="24.5"/>
+            <line x1="-11.4" y1="15.2" x2="-14.7" y2="19.6"/>
+            <line x1="11.4" y1="15.2" x2="14.7" y2="19.6"/>
+          </g>
           <!-- The Vibrant Filled Circle -->
-          <circle cx="0" cy="0" r="15" fill="var(--diagram-accent, #EA580C)"/>
+          <circle class="burst-core" cx="0" cy="0" r="15" fill="var(--diagram-accent, #EA580C)"/>
         </g>
 
         <!-- 2 neutral hollow circles -->
