@@ -47,6 +47,11 @@ Pods are the smallest deployable units and may contain one or more closely
 related containers. Deployments manage stateless replicas and rollout state;
 Services provide stable access to matching Pods. StatefulSets pair stable
 identities with persistent claims when an application requires them.
+**Namespaces** isolate resources, names, resource quotas, and RBAC policies
+across teams or environments (such as ``dev`` and ``prod``) inside a single
+cluster. **Helm** acts as the Kubernetes package manager, packaging versioned
+manifests into repeatable Charts for consistent multi-environment installs and
+rollbacks.
 
 Choose a Kubernetes Platform
 ----------------------------
