@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Replication and Sharding Change Data Placement</title>
+  <desc id="desc">A comparison shows replication placing the same complete dataset on a primary and two replicas, while sharding assigns disjoint user ID ranges to three shards. Replication can support read scaling and availability; sharding distributes data ownership and capacity. The techniques can be combined.</desc>
+  <defs>
+    <style>
+      :root { --diagram-bg:#F8FAFC; --diagram-surface:#FFFFFF; --diagram-surface-strong:#EFF8FF; --diagram-title:#0F172A; --diagram-text:#172033; --diagram-text-muted:#526176; --diagram-border:#CBD5E1; --diagram-accent:#0F6CBD; --diagram-success:#087A55; --diagram-warning:#B45309; }
+      @media (prefers-color-scheme: dark) { :root { --diagram-bg:#0F172A; --diagram-surface:#1E293B; --diagram-surface-strong:#1E3752; --diagram-title:#F0F6FC; --diagram-text:#E2E8F0; --diagram-text-muted:#94A3B8; --diagram-border:#334458; --diagram-accent:#60A5FA; --diagram-success:#34D399; --diagram-warning:#FBBF24; } }
+      :root[data-theme="dark"] svg, [data-theme="dark"] svg { --diagram-bg:#0F172A; --diagram-surface:#1E293B; --diagram-surface-strong:#1E3752; --diagram-title:#F0F6FC; --diagram-text:#E2E8F0; --diagram-text-muted:#94A3B8; --diagram-border:#334458; --diagram-accent:#60A5FA; --diagram-success:#34D399; --diagram-warning:#FBBF24; }
+      :root[data-theme="light"] svg, [data-theme="light"] svg { --diagram-bg:#F8FAFC; --diagram-surface:#FFFFFF; --diagram-surface-strong:#EFF8FF; --diagram-title:#0F172A; --diagram-text:#172033; --diagram-text-muted:#526176; --diagram-border:#CBD5E1; --diagram-accent:#0F6CBD; --diagram-success:#087A55; --diagram-warning:#B45309; }
+      @keyframes replicationFlow { from { stroke-dashoffset: 18; } to { stroke-dashoffset: 0; } }
+      .replication-flow { stroke: var(--diagram-success,#087A55); stroke-width: 4; stroke-dasharray: .1 18; stroke-linecap: round; animation: replicationFlow 2.4s linear infinite; }
+      @media (prefers-reduced-motion: reduce) { .replication-flow { animation: none !important; } }
+    </style>
+    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="16" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent,#0F6CBD)"/></marker>
+    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="16" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-arrow-muted,#64748B)"/></marker>
+  </defs>
+  <rect width="1200" height="560" rx="22" fill="var(--diagram-bg,#F8FAFC)" stroke="var(--diagram-border,#CBD5E1)"/>
+  <text x="60" y="44" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="1" fill="var(--diagram-accent,#0F6CBD)">DISTRIBUTED DATA / PLACEMENT STRATEGIES</text>
+  <text x="60" y="88" font-family="Inter,Arial,sans-serif" font-size="32" font-weight="700" fill="var(--diagram-title,#0F172A)">Copy the data or divide its ownership?</text>
+  <rect x="60" y="120" width="520" height="370" rx="18" fill="var(--diagram-surface,#FFFFFF)" stroke="var(--diagram-border,#CBD5E1)" stroke-width="1.5"/>
+  <rect x="620" y="120" width="520" height="370" rx="18" fill="var(--diagram-surface,#FFFFFF)" stroke="var(--diagram-border,#CBD5E1)" stroke-width="1.5"/>
+  <text x="90" y="160" font-family="Inter,Arial,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-title,#0F172A)">Replication</text>
+  <text x="90" y="187" font-family="Inter,Arial,sans-serif" font-size="17" fill="var(--diagram-text-muted,#526176)">Each replica holds the same logical rows.</text>
+  <text x="650" y="160" font-family="Inter,Arial,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-title,#0F172A)">Sharding</text>
+  <text x="650" y="187" font-family="Inter,Arial,sans-serif" font-size="17" fill="var(--diagram-text-muted,#526176)">Each shard owns a different key range.</text>
+
+  <!-- A primary and two replicas are arranged vertically to leave clear space for replication arrows. -->
+  <path d="M277 318V332Q277 340 269 340H173Q165 340 165 348V360" fill="none" stroke="var(--diagram-accent,#0F6CBD)" stroke-width="2.8" marker-end="url(#arrow)"/>
+  <path d="M363 318V332Q363 340 371 340H467Q475 340 475 348V360" fill="none" stroke="var(--diagram-accent,#0F6CBD)" stroke-width="2.8" marker-end="url(#arrow)"/>
+  <path d="M277 318V332Q277 340 269 340H173Q165 340 165 348V360" fill="none" class="replication-flow"/>
+  <path d="M363 318V332Q363 340 371 340H467Q475 340 475 348V360" fill="none" class="replication-flow"/>
+  <!-- The same three records appear in each replica. -->
+  <g font-family="Inter,Arial,sans-serif" text-anchor="middle">
+    <g fill="var(--diagram-surface-strong,#EFF8FF)" stroke="var(--diagram-accent,#0F6CBD)" stroke-width="1.5">
+      <rect x="90" y="360" width="150" height="82" rx="12"/><rect x="235" y="218" width="170" height="100" rx="12"/><rect x="400" y="360" width="150" height="82" rx="12"/>
+    </g>
+    <text x="165" y="391" font-size="17" font-weight="700" fill="var(--diagram-title,#0F172A)">Replica 1</text>
+    <text x="320" y="251" font-size="17" font-weight="700" fill="var(--diagram-title,#0F172A)">Primary</text>
+    <text x="475" y="391" font-size="17" font-weight="700" fill="var(--diagram-title,#0F172A)">Replica 2</text>
+    <g font-family="ui-monospace,Menlo,monospace" font-size="16" font-weight="700" fill="var(--diagram-text,#172033)">
+      <text x="165" y="417">A · B · C</text><text x="320" y="281">A · B · C</text><text x="475" y="417">A · B · C</text>
+    </g>
+    <text x="165" y="436" font-size="15" fill="var(--diagram-text-muted,#526176)">full dataset</text>
+    <text x="320" y="302" font-size="16" fill="var(--diagram-text-muted,#526176)">writes land here</text>
+    <text x="475" y="436" font-size="15" fill="var(--diagram-text-muted,#526176)">full dataset</text>
+  </g>
+  <text x="90" y="468" font-family="Inter,Arial,sans-serif" font-size="16" fill="var(--diagram-text,#172033)">Read replicas can lag behind the primary.</text>
+
+  <!-- Distinct ranges flow from one logical table to separate shard owners. -->
+  <g font-family="Inter,Arial,sans-serif" text-anchor="middle">
+    <rect x="650" y="230" width="450" height="86" rx="10" fill="var(--diagram-surface-strong,#EFF8FF)" stroke="var(--diagram-border,#CBD5E1)" stroke-width="1.5"/>
+    <path d="M800 230V316M950 230V316" stroke="var(--diagram-border,#CBD5E1)" stroke-width="1.5"/>
+    <text x="725" y="260" font-size="16" font-weight="700" fill="var(--diagram-title,#0F172A)">user_id</text>
+    <text x="725" y="289" font-size="16" fill="var(--diagram-text,#172033)">1–999</text>
+    <text x="875" y="260" font-size="16" font-weight="700" fill="var(--diagram-title,#0F172A)">user_id</text>
+    <text x="875" y="289" font-size="16" fill="var(--diagram-text,#172033)">1,000–1,999</text>
+    <text x="1025" y="260" font-size="16" font-weight="700" fill="var(--diagram-title,#0F172A)">user_id</text>
+    <text x="1025" y="289" font-size="16" fill="var(--diagram-text,#172033)">2,000+</text>
+    <g fill="var(--diagram-surface,#FFFFFF)" stroke="var(--diagram-accent,#0F6CBD)" stroke-width="1.5">
+      <rect x="650" y="370" width="150" height="68" rx="12"/><rect x="800" y="370" width="150" height="68" rx="12"/><rect x="950" y="370" width="150" height="68" rx="12"/>
+    </g>
+    <text x="725" y="398" font-size="17" font-weight="700" fill="var(--diagram-title,#0F172A)">Shard 1</text><text x="725" y="422" font-size="16" fill="var(--diagram-text-muted,#526176)">rows 1–999</text>
+    <text x="875" y="398" font-size="17" font-weight="700" fill="var(--diagram-title,#0F172A)">Shard 2</text><text x="875" y="422" font-size="16" fill="var(--diagram-text-muted,#526176)">rows 1,000–1,999</text>
+    <text x="1025" y="398" font-size="17" font-weight="700" fill="var(--diagram-title,#0F172A)">Shard 3</text><text x="1025" y="422" font-size="16" fill="var(--diagram-text-muted,#526176)">rows 2,000+</text>
+  </g>
+  <path d="M725 316V370M875 316V370M1025 316V370" fill="none" stroke="var(--diagram-accent,#0F6CBD)" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="650" y="466" font-family="Inter,Arial,sans-serif" font-size="16" fill="var(--diagram-text,#172033)">A key routes to one owner; cross-shard queries may fan out.</text>
+  <text x="60" y="530" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="700" fill="var(--diagram-success,#087A55)">Replication copies records. Sharding partitions ownership. A system can use both.</text>
+</svg>

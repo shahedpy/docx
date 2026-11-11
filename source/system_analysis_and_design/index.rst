@@ -46,6 +46,14 @@ copies of the same guidance.
      - Canonical guide
    * - System design curriculum and learning roadmap
      - :doc:`System Design Roadmap <roadmap>`
+   * - Requirements and scope
+     - :doc:`System Analysis <system_analysis>` and the
+       :doc:`Software Requirements Specification <software_requirements_specification>`
+   * - Capacity estimation and performance planning
+     - :ref:`Capacity Planning and Performance Optimization <system-design-capacity-planning>`
+   * - API and interface design
+     - :doc:`REST API Design Patterns <../backend/rest_api_design_patterns>` and
+       :doc:`HTTP <../networking/http>`
    * - Advanced load balancing and traffic management
      - :doc:`Load Balancing and Reverse Proxies <../networking/load_balancing>`
    * - Modular monoliths and microservices
@@ -57,12 +65,18 @@ copies of the same guidance.
      - :ref:`API Gateways and Service Meshes <architecture-api-gateway-and-service-mesh>`
    * - Caching strategies
      - :doc:`Caching <caching>`
+   * - CDN and edge caching
+     - :doc:`CDNs <../networking/cdn>` and :doc:`Caching <caching>`
+   * - Database models and indexing
+     - :doc:`Database <database>` and :ref:`SQL indexes <sql-indexes>`
    * - Database scaling and sharding
      - :ref:`Sharding <system-design-sharding>`
    * - Consistency models and the CAP theorem
      - :ref:`Consistency Models and CAP <system-design-consistency-models>`
    * - Data replication and disaster recovery
      - :ref:`Replication <system-design-replication>` and :doc:`backup and disaster recovery <../devops/backup_recovery>`
+   * - Distributed ID generation
+     - :ref:`Distributed ID Generation <system-design-distributed-id-generation>`
    * - Event-driven architecture and streaming
      - :doc:`Event-Driven Systems <event_driven_systems>`
    * - Background jobs and reliable messaging

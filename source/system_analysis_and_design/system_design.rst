@@ -164,6 +164,14 @@ second. A 5× peak would be about 5,800 requests per second. Measure daily,
 weekly, and seasonal peaks where they apply, and state the margin used for
 unexpected bursts.
 
+.. figure:: assets/capacity-estimation-traffic-steps.svg
+   :alt: Worked traffic estimate from 10 million total users to 2 million daily active users, 20 million requests per day, about 231.5 average requests per second, and an estimated peak near 1,157 requests per second at a five-times peak factor. A trace shows that peak traffic exceeds the daily average.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Make each traffic assumption visible, then test the estimated peak under a representative workload.
+
 Estimate other resources from the workload:
 
 * **Storage:** records per retention period × average stored size. Include
@@ -351,6 +359,14 @@ Data Scaling and Partitioning
 
    Compute scaling, replication, and partitioning solve different problems.
 
+.. figure:: assets/replication-vs-sharding.svg
+   :alt: Comparison of database replication, where a primary and two replicas hold the same complete rows, with sharding, where three shards own distinct user ID ranges. Replication copies data; sharding divides data ownership.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Replication copies data to other nodes; sharding routes disjoint keys to different owners.
+
 .. _system-design-replication:
 
 Replication
@@ -473,6 +489,64 @@ Also consider whether common queries include the key. Queries that span shards
 need fan-out, aggregation, or a separate read model, and moving data later
 requires a planned rebalancing procedure.
 
+.. _system-design-distributed-id-generation:
+
+Distributed ID Generation
+-------------------------
+
+An identifier must remain unique across the writers and shards that create
+records. Choose a generation strategy from the required ordering, collision
+risk, coordination cost, storage format, and client compatibility. A
+sequential identifier is not automatically required, and an ID must never be
+treated as proof that a caller is authorized to access a record.
+
+.. figure:: assets/distributed-id-generation-strategies.svg
+   :alt: Qualitative map of database sequences, UUIDv4, UUIDv7, and Snowflake-style IDs by coordination needs and time sortability. Notes call out UUID collision probability, UUIDv7 clock behavior, and worker-ID and clock requirements for Snowflake-style generators.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Compare coordination and ordering before choosing how distributed writers create IDs.
+
+.. list-table:: Common identifier generation strategies
+   :header-rows: 1
+   :widths: 22 29 49
+
+   * - Strategy
+     - Coordination and ordering
+     - Design considerations
+   * - Database sequence
+     - A database or ticket service coordinates allocations and returns an
+       ordered sequence.
+     - Straightforward for one authority. A shared allocator may limit
+       availability or throughput as independent writers and shards grow.
+   * - UUIDv4
+     - Each writer can generate a random UUID without a central allocator;
+       values are not time-sortable.
+     - Uniqueness is probabilistic, so retain a database uniqueness constraint
+       and handle the rare conflict.
+   * - UUIDv7
+     - A Unix timestamp in milliseconds occupies the most significant 48 bits;
+       random bits or optional counter and sub-millisecond fields fill the
+       remaining space.
+     - Values sort roughly by timestamp, not by causality or a strict global
+       sequence. Clock behavior and implementation policy affect ordering.
+   * - Snowflake-style ID
+     - A writer combines time, an assigned worker identifier, and a per-time
+       sequence to generate IDs locally.
+     - Prevent worker-ID reuse and define how the generator handles clock
+       rollback, sequence exhaustion, and worker restarts.
+
+RFC 9562 specifies UUIDv7 and its timestamp and random or monotonicity fields.
+Twitter's original Snowflake design illustrates the time, worker, and sequence
+approach. Treat Snowflake-style IDs as a family of designs, not a universal bit
+layout. See `RFC 9562, section 5.7 <https://www.rfc-editor.org/rfc/rfc9562.html#section-5.7>`__
+and the original `Announcing Snowflake <https://blog.x.com/en/engineering/announcing-snowflake>`__.
+
+For every strategy, enforce uniqueness at the data boundary and verify that
+serialized IDs fit all client runtimes. Use object-level authorization even
+when identifiers are difficult to guess.
+
 .. _system-design-object-storage:
 
 Object Storage
@@ -499,6 +573,14 @@ application server as a bandwidth relay. Before treating the file as trusted
 application data, verify the completed object and its expected size or
 checksum. Validate the content independently of a client-supplied filename
 or content type.
+
+.. figure:: assets/object-storage-direct-upload.svg
+   :alt: A client asks an application API for upload authorization and receives a short-lived URL. The API stores the object key and status in a metadata database. The client uploads file bytes directly to private object storage and reports completion so the API can verify and finalize the record.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Keep authorization and searchable metadata in the application while the client transfers large file bytes directly to object storage.
 
 Multipart upload divides a large object into parts that can be transferred and
 retried independently. It helps with large files and unreliable connections;
@@ -620,6 +702,18 @@ with potentially stale or conflicting data. “CP” and “AP” are useful sho
 for particular behaviors, not permanent labels that settle every operation or
 failure mode. When nodes can communicate normally, the CAP trade-off does not
 force a system to give up either goal.
+
+The formal asynchronous read/write model is described in Gilbert and Lynch's
+paper, `Brewer's Conjecture and the Feasibility of Consistent, Available,
+Partition-Tolerant Web Services <https://www.cs.princeton.edu/courses/archive/spr22/cos418/papers/cap.pdf>`__.
+
+.. figure:: assets/cap-partition-choice.svg
+   :alt: Two data replicas lose communication during a network partition. A consistency-priority response waits or rejects an operation that cannot confirm the latest value; an availability-priority response continues locally but may return stale data or need to reconcile concurrent writes.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   The CAP trade-off concerns affected operations while replicas cannot communicate.
 
 For each important operation, specify the required consistency, the behavior
 during a partition, and how conflicts or retries are handled. CAP is not a

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">CAP Trade-offs During a Network Partition</title>
+  <desc id="desc">Two replicas lose communication across a network partition. The consistency-priority response waits or rejects an operation that cannot confirm the latest state. The availability-priority response continues locally but may return stale data or need to reconcile concurrent writes. The choice applies during a partition, not as a permanent system label.</desc>
+  <defs>
+    <style>
+      :root { --diagram-bg:#F8FAFC; --diagram-surface:#FFFFFF; --diagram-surface-strong:#EFF8FF; --diagram-title:#0F172A; --diagram-text:#172033; --diagram-text-muted:#526176; --diagram-border:#CBD5E1; --diagram-accent:#0F6CBD; --diagram-success:#087A55; --diagram-warning:#B45309; }
+      @media (prefers-color-scheme: dark) { :root { --diagram-bg:#0F172A; --diagram-surface:#1E293B; --diagram-surface-strong:#1E3752; --diagram-title:#F0F6FC; --diagram-text:#E2E8F0; --diagram-text-muted:#94A3B8; --diagram-border:#334458; --diagram-accent:#60A5FA; --diagram-success:#34D399; --diagram-warning:#FBBF24; } }
+      :root[data-theme="dark"] svg, [data-theme="dark"] svg { --diagram-bg:#0F172A; --diagram-surface:#1E293B; --diagram-surface-strong:#1E3752; --diagram-title:#F0F6FC; --diagram-text:#E2E8F0; --diagram-text-muted:#94A3B8; --diagram-border:#334458; --diagram-accent:#60A5FA; --diagram-success:#34D399; --diagram-warning:#FBBF24; }
+      :root[data-theme="light"] svg, [data-theme="light"] svg { --diagram-bg:#F8FAFC; --diagram-surface:#FFFFFF; --diagram-surface-strong:#EFF8FF; --diagram-title:#0F172A; --diagram-text:#172033; --diagram-text-muted:#526176; --diagram-border:#CBD5E1; --diagram-accent:#0F6CBD; --diagram-success:#087A55; --diagram-warning:#B45309; }
+    </style>
+    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="16" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent,#0F6CBD)"/></marker>
+  </defs>
+  <rect width="1200" height="560" rx="22" fill="var(--diagram-bg,#F8FAFC)" stroke="var(--diagram-border,#CBD5E1)"/>
+  <text x="60" y="44" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="1" fill="var(--diagram-accent,#0F6CBD)">DISTRIBUTED DATA / CAP THEOREM</text>
+  <text x="60" y="88" font-family="Inter,Arial,sans-serif" font-size="32" font-weight="700" fill="var(--diagram-title,#0F172A)">When replicas cannot communicate, choose the response</text>
+  <rect x="70" y="120" width="1060" height="132" rx="16" fill="var(--diagram-surface,#FFFFFF)" stroke="var(--diagram-border,#CBD5E1)" stroke-width="1.5"/>
+  <g font-family="Inter,Arial,sans-serif" text-anchor="middle">
+    <rect x="150" y="155" width="210" height="64" rx="12" fill="var(--diagram-surface-strong,#EFF8FF)" stroke="var(--diagram-accent,#0F6CBD)" stroke-width="2"/>
+    <rect x="840" y="155" width="210" height="64" rx="12" fill="var(--diagram-surface-strong,#EFF8FF)" stroke="var(--diagram-accent,#0F6CBD)" stroke-width="2"/>
+    <text x="255" y="184" font-size="19" font-weight="700" fill="var(--diagram-title,#0F172A)">Replica A</text><text x="255" y="207" font-size="17" fill="var(--diagram-text-muted,#526176)">value = 42</text>
+    <text x="945" y="184" font-size="19" font-weight="700" fill="var(--diagram-title,#0F172A)">Replica B</text><text x="945" y="207" font-size="17" fill="var(--diagram-text-muted,#526176)">value may lag</text>
+  </g>
+  <path d="M360 187H547M653 187H840" fill="none" stroke="var(--diagram-border,#CBD5E1)" stroke-width="3" stroke-dasharray="8 7"/>
+  <path d="M581 162L619 212M619 162L581 212" stroke="var(--diagram-warning,#B45309)" stroke-width="5" stroke-linecap="round"/>
+  <text x="600" y="143" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="var(--diagram-warning,#B45309)">NETWORK PARTITION</text>
+
+  <text x="60" y="302" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-text,#172033)">For an affected read or write, a system can prioritize:</text>
+  <rect x="70" y="328" width="510" height="157" rx="16" fill="var(--diagram-surface,#FFFFFF)" stroke="var(--diagram-accent,#0F6CBD)" stroke-width="2"/>
+  <rect x="620" y="328" width="510" height="157" rx="16" fill="var(--diagram-surface,#FFFFFF)" stroke="var(--diagram-success,#087A55)" stroke-width="2"/>
+  <text x="96" y="367" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="700" fill="var(--diagram-accent,#0F6CBD)">Consistency (C)</text>
+  <text x="96" y="400" font-family="Inter,Arial,sans-serif" font-size="17" fill="var(--diagram-text,#172033)"><tspan x="96" dy="0">Wait or reject if the latest value cannot be</tspan><tspan x="96" dy="24">confirmed. The operation may be unavailable.</tspan></text>
+  <text x="646" y="367" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="700" fill="var(--diagram-success,#087A55)">Availability (A)</text>
+  <text x="646" y="400" font-family="Inter,Arial,sans-serif" font-size="17" fill="var(--diagram-text,#172033)"><tspan x="646" dy="0">Respond with local state. A read may be stale;</tspan><tspan x="646" dy="24">concurrent writes may need reconciliation.</tspan></text>
+  <text x="70" y="520" font-family="Inter,Arial,sans-serif" font-size="16" fill="var(--diagram-text-muted,#526176)">CAP describes this trade-off during a partition. It does not mean sacrificing one goal at all times; real systems can choose per operation.</text>
+</svg>
