@@ -28,6 +28,10 @@
         --diagram-warning-border: #FDE68A;
         --diagram-shadow-color: #0F172A;
         --diagram-shadow-opacity: .05;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
       }
       @media (prefers-color-scheme: dark) {
         :root {
@@ -55,6 +59,10 @@
           --diagram-warning-border: #B45309;
           --diagram-shadow-color: #000000;
           --diagram-shadow-opacity: .35;
+          --badge-accent-text: #0F172A;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+          --badge-danger-text: #450A0A;
         }
       }
       :root[data-theme="dark"] svg,
@@ -83,6 +91,10 @@
         --diagram-warning-border: #B45309;
         --diagram-shadow-color: #000000;
         --diagram-shadow-opacity: .35;
+        --badge-accent-text: #0F172A;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+        --badge-danger-text: #450A0A;
       }
       :root[data-theme="light"] svg,
       [data-theme="light"] svg {
@@ -110,6 +122,10 @@
         --diagram-warning-border: #FDE68A;
         --diagram-shadow-color: #0F172A;
         --diagram-shadow-opacity: .05;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
       }
 
       /* Flow Stream Animations */
@@ -138,10 +154,10 @@
       @media (prefers-reduced-motion: reduce) {
         .flow-stream, .pulse-alert, .pulse-green {
           animation: none !important;
+        }
         .flow-packet {
           display: none !important;
         }
-      }
         animate, animateMotion {
           dur: 0s !important;
           repeatCount: 0 !important;
@@ -188,7 +204,7 @@
 
     <!-- Step 1 badge and title -->
     <circle cx="74" cy="142" r="11" fill="var(--diagram-warning)" />
-    <text x="74" y="146" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">1</text>
+    <text x="74" y="146" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--badge-warning-text, #FFFFFF)" text-anchor="middle">1</text>
     <text x="96" y="147" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-title)">One server runs out of CPU and memory</text>
     <rect x="880" y="131" width="255" height="22" rx="5" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1" />
     <text x="1007" y="146" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-warning)" text-anchor="middle">Single-Host Capacity Bottleneck</text>
@@ -232,30 +248,30 @@
 
     <!-- Center: Traffic Flow Paths with Animated Packet Dots -->
     <!-- Path 1 (Client A) -->
-    <path d="M 290 235 H 616" fill="none" stroke="var(--diagram-border)" stroke-width="2" />
-    <path d="M 290 235 H 616" fill="none" stroke="var(--diagram-warning)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-warning)" />
+    <path d="M 290 235 H 628" fill="none" stroke="var(--diagram-border)" stroke-width="2" />
+    <path d="M 290 235 H 628" fill="none" stroke="var(--diagram-warning)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-warning)" />
     <circle class="flow-packet" r="4" fill="var(--diagram-warning)">
-      <animateMotion path="M 290 235 H 616" dur="2s" repeatCount="indefinite" />
+      <animateMotion path="M 290 235 H 628" dur="2s" repeatCount="indefinite" />
     </circle>
 
     <!-- Path 2 (Client B - Center) -->
-    <path d="M 290 281 H 616" fill="none" stroke="var(--diagram-border)" stroke-width="2" />
-    <path d="M 290 281 H 616" fill="none" stroke="var(--diagram-warning)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-warning)" />
+    <path d="M 290 281 H 628" fill="none" stroke="var(--diagram-border)" stroke-width="2" />
+    <path d="M 290 281 H 628" fill="none" stroke="var(--diagram-warning)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-warning)" />
     <circle class="flow-packet" r="4" fill="var(--diagram-warning)" opacity="0">
       <set attributeName="opacity" to="1" begin="0.4s" />
-      <animateMotion path="M 290 281 H 616" dur="2s" begin="0.4s" repeatCount="indefinite" />
+      <animateMotion path="M 290 281 H 628" dur="2s" begin="0.4s" repeatCount="indefinite" />
     </circle>
 
     <!-- Path 3 (Client C) -->
-    <path d="M 290 327 H 616" fill="none" stroke="var(--diagram-border)" stroke-width="2" />
-    <path d="M 290 327 H 616" fill="none" stroke="var(--diagram-warning)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-warning)" />
+    <path d="M 290 327 H 628" fill="none" stroke="var(--diagram-border)" stroke-width="2" />
+    <path d="M 290 327 H 628" fill="none" stroke="var(--diagram-warning)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-warning)" />
     <circle class="flow-packet" r="4" fill="var(--diagram-warning)" opacity="0">
       <set attributeName="opacity" to="1" begin="0.8s" />
-      <animateMotion path="M 290 327 H 616" dur="2s" begin="0.8s" repeatCount="indefinite" />
+      <animateMotion path="M 290 327 H 628" dur="2s" begin="0.8s" repeatCount="indefinite" />
     </circle>
 
     <!-- Traffic Callout Pill (Vertically centered on Path 2 at y=281 -> y=268) -->
-    <g transform="translate(370, 268)">
+    <g transform="translate(374, 268)">
       <rect width="170" height="26" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-warning-border)" stroke-width="1.5" filter="url(#shadow)" />
       <circle cx="16" cy="13" r="4.5" fill="var(--diagram-warning)" />
       <text x="28" y="17.5" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-warning)">Surge: 10,500 req/s</text>
@@ -343,7 +359,7 @@
 
     <!-- Step 2 badge and title -->
     <circle cx="74" cy="424" r="11" fill="var(--diagram-accent)" />
-    <text x="74" y="428" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">2</text>
+    <text x="74" y="428" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--badge-accent-text, #FFFFFF)" text-anchor="middle">2</text>
     <text x="96" y="429" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-title)">Vertical: buy a bigger machine (it has a limit)</text>
     <rect x="895" y="413" width="240" height="22" rx="5" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
     <text x="1015" y="428" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-accent)" text-anchor="middle">Scale-Up (Hardware Expansion)</text>
@@ -371,17 +387,17 @@
       </g>
     </g>
 
-    <!-- Center Connector: Hardware Upgrade Transition -->
-    <path d="M 260 555 H 392" fill="none" stroke="var(--diagram-border)" stroke-width="2" />
-    <path d="M 260 555 H 392" fill="none" stroke="var(--diagram-accent)" stroke-width="2.5" class="flow-stream" marker-end="url(#arrow-accent)" />
+    <!-- Center Connector: Baseline Machine -> Giant Server (Unbroken 144px arrow; Scale-Up pill sits cleanly above) -->
+    <path d="M 260 560 H 404" fill="none" stroke="var(--diagram-border)" stroke-width="2" />
+    <path d="M 260 560 H 404" fill="none" stroke="var(--diagram-accent)" stroke-width="2.5" class="flow-stream" marker-end="url(#arrow-accent)" />
     <circle class="flow-packet" r="4" fill="var(--diagram-accent)">
-      <animateMotion path="M 260 555 H 392" dur="1.8s" repeatCount="indefinite" />
+      <animateMotion path="M 260 560 H 404" dur="1.8s" repeatCount="indefinite" />
     </circle>
 
-    <!-- Callout Pill: Centered vertically on y=555 (height 26 -> y=542) -->
-    <g transform="translate(268, 542)">
-      <rect width="116" height="26" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-accent-border)" stroke-width="1.5" filter="url(#shadow)" />
-      <text x="58" y="17.5" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">Scale-Up Upgrade</text>
+    <!-- Callout Pill (Positioned cleanly above the unbroken arrow shaft) -->
+    <g transform="translate(267, 518)">
+      <rect width="132" height="26" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-accent-border)" stroke-width="1.5" filter="url(#shadow)" />
+      <text x="66" y="17.5" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">Scale-Up Upgrade</text>
     </g>
 
     <!-- Center: The Giant Server Rack (Taller 4-Blade Enterprise Machine) -->
@@ -427,22 +443,22 @@
       <rect width="418" height="194" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
 
       <!-- Advantage Card (More CPU / Memory) -->
-      <g transform="translate(16, 14)">
-        <rect width="386" height="74" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-accent-border)" stroke-width="1.5" />
+      <g transform="translate(16, 12)">
+        <rect width="386" height="72" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-accent-border)" stroke-width="1.5" />
         <rect x="12" y="10" width="154" height="20" rx="4" fill="var(--diagram-accent-surface)" />
         <text x="89" y="24" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">IMMEDIATE ADVANTAGE</text>
-        <text x="12" y="47" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">More CPU, more memory</text>
-        <text x="12" y="63" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text-muted)">• No application code or database architecture refactoring required.</text>
+        <text x="12" y="46" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">More CPU, more memory</text>
+        <text x="12" y="61" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text-muted)">• No application code or database architecture refactoring required.</text>
       </g>
 
       <!-- Disadvantage Card (Single Point of Failure / Hardware Ceiling) -->
-      <g transform="translate(16, 98)">
-        <rect width="386" height="82" rx="6" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1.5" />
-        <rect x="12" y="10" width="170" height="20" rx="4" fill="var(--diagram-danger)" />
-        <text x="97" y="24" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">CRITICAL ARCHITECTURAL SPoF</text>
+      <g transform="translate(16, 94)">
+        <rect width="386" height="88" rx="6" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1.5" />
+        <rect x="12" y="10" width="206" height="20" rx="4" fill="var(--diagram-danger)" />
+        <text x="115" y="24" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="800" fill="var(--badge-danger-text, #FFFFFF)" text-anchor="middle">CRITICAL ARCHITECTURAL SPoF</text>
         <text x="12" y="47" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-danger)">Still one machine that can die</text>
         <text x="12" y="63" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text-muted)">• Hardware ceiling: cannot expand beyond physical socket and bus limits.</text>
-        <text x="12" y="76" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text-muted)">• Routine maintenance or component crash brings entire service down.</text>
+        <text x="12" y="78" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text-muted)">• Routine maintenance or component crash brings entire service down.</text>
       </g>
     </g>
 
@@ -461,7 +477,7 @@
 
     <!-- Step 3 badge and title -->
     <circle cx="74" cy="710" r="11" fill="var(--diagram-success)" />
-    <text x="74" y="714" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">3</text>
+    <text x="74" y="714" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--badge-success-text, #FFFFFF)" text-anchor="middle">3</text>
     <text x="96" y="715" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-title)">Horizontal: add machines as traffic grows</text>
     <rect x="880" y="699" width="255" height="22" rx="5" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1" />
     <text x="1007" y="714" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-success)" text-anchor="middle">Horizontal Scaling &amp; Auto-Scaling</text>
@@ -492,39 +508,39 @@
     </g>
 
     <!-- Load Balancer Distribution Paths & Animated Packets -->
-    <!-- Distribution Bus Bar -->
-    <path d="M 235 777 H 255 V 746 H 860" fill="none" stroke="var(--diagram-border)" stroke-width="2" />
-    <path d="M 235 777 H 255 V 746 H 860" fill="none" stroke="var(--diagram-accent)" stroke-width="2" class="flow-stream" />
+    <!-- Distribution Bus Bar: Load Balancer -> Fleet Overhead Rail -->
+    <path d="M 235 777 H 250 Q 255 777 255 772 V 745 Q 255 740 260 740 H 860" fill="none" stroke="var(--diagram-border)" stroke-width="2" />
+    <path d="M 235 777 H 250 Q 255 777 255 772 V 745 Q 255 740 260 740 H 860" fill="none" stroke="var(--diagram-accent)" stroke-width="2" class="flow-stream" />
 
-    <!-- Branch to Instance 1 -->
-    <path d="M 334 746 V 762" fill="none" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#arrow-accent)" />
+    <!-- Branch to Instance 1 (32px drop for clear shaft + arrowhead) -->
+    <path d="M 334 740 V 772" fill="none" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#arrow-accent)" />
     <circle class="flow-packet" r="4" fill="var(--diagram-accent)">
-      <animateMotion path="M 235 777 H 255 V 746 H 334 V 762" dur="2.4s" repeatCount="indefinite" />
+      <animateMotion path="M 235 777 H 250 Q 255 777 255 772 V 745 Q 255 740 260 740 H 334 V 772" dur="2.4s" repeatCount="indefinite" />
     </circle>
 
     <!-- Branch to Instance 2 -->
-    <path d="M 509 746 V 762" fill="none" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#arrow-accent)" />
+    <path d="M 509 740 V 772" fill="none" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#arrow-accent)" />
     <circle class="flow-packet" r="4" fill="var(--diagram-accent)" opacity="0">
       <set attributeName="opacity" to="1" begin="0.6s" />
-      <animateMotion path="M 235 777 H 255 V 746 H 509 V 762" dur="2.4s" begin="0.6s" repeatCount="indefinite" />
+      <animateMotion path="M 235 777 H 250 Q 255 777 255 772 V 745 Q 255 740 260 740 H 509 V 772" dur="2.4s" begin="0.6s" repeatCount="indefinite" />
     </circle>
 
     <!-- Branch to Instance 3 -->
-    <path d="M 684 746 V 762" fill="none" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#arrow-accent)" />
+    <path d="M 684 740 V 772" fill="none" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#arrow-accent)" />
     <circle class="flow-packet" r="4" fill="var(--diagram-accent)" opacity="0">
       <set attributeName="opacity" to="1" begin="1.2s" />
-      <animateMotion path="M 235 777 H 255 V 746 H 684 V 762" dur="2.4s" begin="1.2s" repeatCount="indefinite" />
+      <animateMotion path="M 235 777 H 250 Q 255 777 255 772 V 745 Q 255 740 260 740 H 684 V 772" dur="2.4s" begin="1.2s" repeatCount="indefinite" />
     </circle>
 
     <!-- Branch to Instance 4 (Auto-scaled node) -->
-    <path d="M 860 746 V 762" fill="none" stroke="var(--diagram-success)" stroke-width="2" marker-end="url(#arrow-success)" />
+    <path d="M 860 740 V 772" fill="none" stroke="var(--diagram-success)" stroke-width="2" marker-end="url(#arrow-success)" />
     <circle class="flow-packet" r="4" fill="var(--diagram-success)" opacity="0">
       <set attributeName="opacity" to="1" begin="1.8s" />
-      <animateMotion path="M 235 777 H 255 V 746 H 860 V 762" dur="2.4s" begin="1.8s" repeatCount="indefinite" />
+      <animateMotion path="M 235 777 H 250 Q 255 777 255 772 V 745 Q 255 740 260 740 H 860 V 772" dur="2.4s" begin="1.8s" repeatCount="indefinite" />
     </circle>
 
     <!-- Right Area: The 5 Elastic Fleet Instances -->
-    <g id="fleet-cluster" transform="translate(255, 758)">
+    <g id="fleet-cluster" transform="translate(255, 768)">
       <!-- Instance 1 (Baseline Active) -->
       <g id="instance-1" transform="translate(10, 6)">
         <rect width="156" height="106" rx="7" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" />
@@ -583,7 +599,7 @@
 
         <!-- Highlight Badge -->
         <rect x="10" y="70" width="136" height="26" rx="4" fill="var(--diagram-success)" />
-        <text x="78" y="86.5" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">+ Added when busy</text>
+        <text x="78" y="86.5" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="800" fill="var(--badge-success-text, #FFFFFF)" text-anchor="middle">+ Added when busy</text>
       </g>
 
       <!-- Instance 5 ("Removed when quiet" - Auto-scale DOWN) -->

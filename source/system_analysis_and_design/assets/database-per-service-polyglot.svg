@@ -1,0 +1,247 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 474" role="img" aria-labelledby="title desc">
+  <title id="title">Shared Database Anti-Pattern vs Database-per-Service Polyglot Persistence</title>
+  <desc id="desc">A shared database creates tight schema coupling, contention, and blocking deployments across services. In the Database-per-Service pattern, each microservice encapsulates its own optimal persistence engine—relational, document, wide-column, or search index—and exchanges data solely through APIs and domain events.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-band: #F1F5F9;
+        --diagram-text: #0F172A;
+        --diagram-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-line: #64748B;
+        --diagram-accent: #0369A1;
+        --diagram-accent-tint: #E0F2FE;
+        --diagram-success: #047857;
+        --diagram-success-tint: #ECFDF5;
+        --diagram-warning: #B45309;
+        --diagram-warning-tint: #FFFBEB;
+        --diagram-danger: #B91C1C;
+        --diagram-danger-tint: #FEF2F2;
+        --diagram-purple: #6D28D9;
+        --diagram-purple-tint: #F5F3FF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-surface: #1E293B;
+          --diagram-band: #162032;
+          --diagram-text: #F8FAFC;
+          --diagram-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-line: #94A3B8;
+          --diagram-accent: #38BDF8;
+          --diagram-accent-tint: #0C4A6E;
+          --diagram-success: #34D399;
+          --diagram-success-tint: #064E3B;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-tint: #451A03;
+          --diagram-danger: #F87171;
+          --diagram-danger-tint: #450A0A;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-tint: #2E1065;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: 0.3;
+        }
+      }
+      [data-theme="dark"] {
+        --diagram-bg: #0F172A;
+        --diagram-surface: #1E293B;
+        --diagram-band: #162032;
+        --diagram-text: #F8FAFC;
+        --diagram-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-line: #94A3B8;
+        --diagram-accent: #38BDF8;
+        --diagram-accent-tint: #0C4A6E;
+        --diagram-success: #34D399;
+        --diagram-success-tint: #064E3B;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-tint: #451A03;
+        --diagram-danger: #F87171;
+        --diagram-danger-tint: #450A0A;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-tint: #2E1065;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: 0.3;
+      }
+      [data-theme="light"] {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-band: #F1F5F9;
+        --diagram-text: #0F172A;
+        --diagram-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-line: #64748B;
+        --diagram-accent: #0369A1;
+        --diagram-accent-tint: #E0F2FE;
+        --diagram-success: #047857;
+        --diagram-success-tint: #ECFDF5;
+        --diagram-warning: #B45309;
+        --diagram-warning-tint: #FFFBEB;
+        --diagram-danger: #B91C1C;
+        --diagram-danger-tint: #FEF2F2;
+        --diagram-purple: #6D28D9;
+        --diagram-purple-tint: #F5F3FF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+      }
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        fill: var(--diagram-text);
+      }
+      .muted { fill: var(--diagram-muted); }
+      .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+      .wire { fill: none; stroke: var(--diagram-line); stroke-width: 2.2; }
+      .flow-rail { fill: none; stroke: var(--diagram-accent); stroke-width: 2.5; opacity: 0.25; }
+      .flow-stream { fill: none; stroke: var(--diagram-accent); stroke-width: 2.5; stroke-dasharray: 8 10; animation: db-flow 1.8s linear infinite; }
+      @keyframes db-flow { to { stroke-dashoffset: -36; } }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream { animation: none !important; stroke-dasharray: none !important; }
+        .flow-packet { display: none !important; }
+        animate, animateMotion { dur: 0s !important; repeatCount: 0 !important; }
+      }
+    </style>
+    <filter id="db-shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+    <marker id="db-arrow-accent" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0.5 L11 5 L0 9.5 L2.5 5 Z" fill="var(--diagram-accent)"/>
+    </marker>
+    <marker id="db-arrow-success" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0.5 L11 5 L0 9.5 L2.5 5 Z" fill="var(--diagram-success)"/>
+    </marker>
+    <marker id="db-arrow-warning" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0.5 L11 5 L0 9.5 L2.5 5 Z" fill="var(--diagram-warning)"/>
+    </marker>
+    <marker id="db-arrow-purple" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0.5 L11 5 L0 9.5 L2.5 5 Z" fill="var(--diagram-purple)"/>
+    </marker>
+    <marker id="db-arrow-danger" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0.5 L11 5 L0 9.5 L2.5 5 Z" fill="var(--diagram-danger)"/>
+    </marker>
+    <marker id="db-arrow-muted" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0.5 L11 5 L0 9.5 L2.5 5 Z" fill="var(--diagram-line)"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="958" height="472" rx="16" fill="var(--diagram-bg)"/>
+
+  <!-- Header -->
+  <text x="28" y="38" font-size="22" font-weight="700">Database-per-Service &amp; Polyglot Persistence</text>
+  <text x="28" y="64" font-size="14" class="muted">Avoid shared database bottlenecks: each service owns its schema and shares data exclusively via APIs or events.</text>
+
+  <!-- Top Anti-Pattern Strip -->
+  <g filter="url(#db-shadow)">
+    <rect x="28" y="84" width="904" height="86" rx="12" fill="var(--diagram-danger-tint)"/>
+    <text x="46" y="108" font-size="13" font-weight="700" style="fill:var(--diagram-danger)">Anti-Pattern: Shared Monolithic Database</text>
+    <text x="46" y="128" font-size="12" class="muted">Cross-service SQL joins cause tight schema coupling,</text>
+    <text x="46" y="146" font-size="12" class="muted">lock contention, and blocking release trains.</text>
+
+    <rect x="404" y="94" width="94" height="28" rx="7" fill="var(--diagram-surface)"/>
+    <text x="451" y="112" text-anchor="middle" font-size="12" font-weight="600">User Svc</text>
+    <rect x="404" y="94" width="94" height="28" rx="7" fill="none" stroke="var(--diagram-danger)" stroke-width="1.2"/>
+
+    <rect x="514" y="94" width="94" height="28" rx="7" fill="var(--diagram-surface)"/>
+    <text x="561" y="112" text-anchor="middle" font-size="12" font-weight="600">Order Svc</text>
+    <rect x="514" y="94" width="94" height="28" rx="7" fill="none" stroke="var(--diagram-danger)" stroke-width="1.2"/>
+
+    <rect x="624" y="94" width="104" height="28" rx="7" fill="var(--diagram-surface)"/>
+    <text x="676" y="112" text-anchor="middle" font-size="12" font-weight="600">Payment Svc</text>
+    <rect x="624" y="94" width="104" height="28" rx="7" fill="none" stroke="var(--diagram-danger)" stroke-width="1.2"/>
+
+    <!-- Convergent wires below service pills into shared DB -->
+    <path d="M451 122 V136 Q451 146 461 146 H769" fill="none" stroke="var(--diagram-danger)" stroke-width="1.8" marker-end="url(#db-arrow-danger)"/>
+    <path d="M561 122 V146" fill="none" stroke="var(--diagram-danger)" stroke-width="1.8"/>
+    <path d="M676 122 V146" fill="none" stroke="var(--diagram-danger)" stroke-width="1.8"/>
+    <circle cx="561" cy="146" r="3" fill="var(--diagram-danger)"/>
+    <circle cx="676" cy="146" r="3" fill="var(--diagram-danger)"/>
+
+    <rect x="770" y="96" width="144" height="62" rx="10" fill="var(--diagram-surface)"/>
+    <text x="842" y="122" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--diagram-danger)">1 Shared DB</text>
+    <text x="842" y="142" text-anchor="middle" font-size="11" class="muted">Single point of failure</text>
+    <rect x="770" y="96" width="144" height="62" rx="10" fill="none" stroke="var(--diagram-danger)" stroke-width="1.5"/>
+
+    <rect x="28" y="84" width="904" height="86" rx="12" fill="none" stroke="var(--diagram-danger)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Main Lower Architecture: Database-per-Service Polyglot Persistence -->
+  <g filter="url(#db-shadow)">
+    <rect x="28" y="186" width="904" height="246" rx="14" fill="var(--diagram-band)"/>
+    <path d="M28 200 Q28 186 42 186 H918 Q932 186 932 200 V218 H28 Z" fill="var(--diagram-success-tint)"/>
+    <text x="46" y="207" font-size="13.5" font-weight="700" style="fill:var(--diagram-success)">Recommended: Database-per-Service + Polyglot Persistence (Encapsulated Data)</text>
+
+    <!-- Cross-service API / Event Bus Line (clear breathing room below header bar) -->
+    <path id="db-bus-path" d="M148 246 H812" class="flow-rail"/>
+    <path d="M148 246 H812" class="flow-stream"/>
+    <rect x="336" y="235" width="288" height="22" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-accent)" stroke-width="1.2"/>
+    <text x="480" y="250" text-anchor="middle" font-size="11.5" font-weight="700" style="fill:var(--diagram-accent)">REST / gRPC APIs &amp; Kafka Events ONLY</text>
+
+    <!-- Vertical taps down into the 4 microservices -->
+    <path d="M148 246 V282" fill="none" stroke="var(--diagram-accent)" stroke-width="2.2" marker-end="url(#db-arrow-accent)"/>
+    <path d="M369 257 V282" fill="none" stroke="var(--diagram-accent)" stroke-width="2.2" marker-end="url(#db-arrow-accent)"/>
+    <path d="M591 257 V282" fill="none" stroke="var(--diagram-accent)" stroke-width="2.2" marker-end="url(#db-arrow-accent)"/>
+    <path d="M812 246 V282" fill="none" stroke="var(--diagram-accent)" stroke-width="2.2" marker-end="url(#db-arrow-accent)"/>
+
+    <!-- Vertical isolation dividers between DB columns -->
+    <line x1="258" y1="286" x2="258" y2="420" stroke="var(--diagram-border)" stroke-width="1.5" stroke-dasharray="5 5"/>
+    <line x1="480" y1="286" x2="480" y2="420" stroke="var(--diagram-border)" stroke-width="1.5" stroke-dasharray="5 5"/>
+    <line x1="702" y1="286" x2="702" y2="420" stroke="var(--diagram-border)" stroke-width="1.5" stroke-dasharray="5 5"/>
+
+    <!-- Column 1: User Service -> PostgreSQL -->
+    <rect x="54" y="284" width="188" height="44" rx="9" fill="var(--diagram-surface)"/>
+    <text x="148" y="303" text-anchor="middle" font-size="13" font-weight="700">User Service</text>
+    <text x="148" y="319" text-anchor="middle" font-size="11" class="muted">Accounts · ACID transactions</text>
+    <rect x="54" y="284" width="188" height="44" rx="9" fill="none" stroke="var(--diagram-accent)" stroke-width="1.5"/>
+    <path d="M148 328 V355" fill="none" stroke="var(--diagram-accent)" stroke-width="2.2" marker-end="url(#db-arrow-accent)"/>
+    <!-- Cylinder rx=44, ry=15 = 2.93:1, top rim at y=357 -->
+    <path d="M104 372 V406 A44 15 0 0 0 192 406 V372 Z" fill="var(--diagram-surface)" stroke="var(--diagram-accent)" stroke-width="1.5"/>
+    <ellipse cx="148" cy="372" rx="44" ry="15" fill="var(--diagram-accent-tint)" stroke="var(--diagram-accent)" stroke-width="1.5"/>
+    <text x="148" y="399" text-anchor="middle" font-size="11.5" font-weight="700">PostgreSQL</text>
+    <text x="148" y="413" text-anchor="middle" font-size="10.5" class="muted">Relational</text>
+
+    <!-- Column 2: Product Service -> MongoDB -->
+    <rect x="275" y="284" width="188" height="44" rx="9" fill="var(--diagram-surface)"/>
+    <text x="369" y="303" text-anchor="middle" font-size="13" font-weight="700">Product Service</text>
+    <text x="369" y="319" text-anchor="middle" font-size="11" class="muted">Flexible nested catalog docs</text>
+    <rect x="275" y="284" width="188" height="44" rx="9" fill="none" stroke="var(--diagram-success)" stroke-width="1.5"/>
+    <path d="M369 328 V355" fill="none" stroke="var(--diagram-success)" stroke-width="2.2" marker-end="url(#db-arrow-success)"/>
+    <path d="M325 372 V406 A44 15 0 0 0 413 406 V372 Z" fill="var(--diagram-surface)" stroke="var(--diagram-success)" stroke-width="1.5"/>
+    <ellipse cx="369" cy="372" rx="44" ry="15" fill="var(--diagram-success-tint)" stroke="var(--diagram-success)" stroke-width="1.5"/>
+    <text x="369" y="399" text-anchor="middle" font-size="11.5" font-weight="700">MongoDB</text>
+    <text x="369" y="413" text-anchor="middle" font-size="10.5" class="muted">Document</text>
+
+    <!-- Column 3: Analytics Service -> Cassandra -->
+    <rect x="497" y="284" width="188" height="44" rx="9" fill="var(--diagram-surface)"/>
+    <text x="591" y="303" text-anchor="middle" font-size="13" font-weight="700">Analytics Service</text>
+    <text x="591" y="319" text-anchor="middle" font-size="11" class="muted">High-write time-series streams</text>
+    <rect x="497" y="284" width="188" height="44" rx="9" fill="none" stroke="var(--diagram-warning)" stroke-width="1.5"/>
+    <path d="M591 328 V355" fill="none" stroke="var(--diagram-warning)" stroke-width="2.2" marker-end="url(#db-arrow-warning)"/>
+    <path d="M547 372 V406 A44 15 0 0 0 635 406 V372 Z" fill="var(--diagram-surface)" stroke="var(--diagram-warning)" stroke-width="1.5"/>
+    <ellipse cx="591" cy="372" rx="44" ry="15" fill="var(--diagram-warning-tint)" stroke="var(--diagram-warning)" stroke-width="1.5"/>
+    <text x="591" y="399" text-anchor="middle" font-size="11.5" font-weight="700">Cassandra</text>
+    <text x="591" y="413" text-anchor="middle" font-size="10.5" class="muted">Wide-Column</text>
+
+    <!-- Column 4: Search Service -> Elasticsearch -->
+    <rect x="718" y="284" width="188" height="44" rx="9" fill="var(--diagram-surface)"/>
+    <text x="812" y="303" text-anchor="middle" font-size="13" font-weight="700">Search Service</text>
+    <text x="812" y="319" text-anchor="middle" font-size="11" class="muted">Full-text facets &amp; ranking</text>
+    <rect x="718" y="284" width="188" height="44" rx="9" fill="none" stroke="var(--diagram-purple)" stroke-width="1.5"/>
+    <path d="M812 328 V355" fill="none" stroke="var(--diagram-purple)" stroke-width="2.2" marker-end="url(#db-arrow-purple)"/>
+    <path d="M768 372 V406 A44 15 0 0 0 856 406 V372 Z" fill="var(--diagram-surface)" stroke="var(--diagram-purple)" stroke-width="1.5"/>
+    <ellipse cx="812" cy="372" rx="44" ry="15" fill="var(--diagram-purple-tint)" stroke="var(--diagram-purple)" stroke-width="1.5"/>
+    <text x="812" y="399" text-anchor="middle" font-size="11.5" font-weight="700">Elasticsearch</text>
+    <text x="812" y="413" text-anchor="middle" font-size="10.5" class="muted">Search Index</text>
+
+    <rect x="28" y="186" width="904" height="246" rx="14" fill="none" stroke="var(--diagram-line)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Footer -->
+  <line x1="28" y1="444" x2="932" y2="444" stroke="var(--diagram-border)" stroke-width="1"/>
+  <text x="28" y="461" font-size="12.5" class="muted">Encapsulation lets each team pick the right storage engine and migrate schemas without coordinating downstream downtime.</text>
+
+  <rect x="1" y="1" width="958" height="472" rx="16" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+</svg>

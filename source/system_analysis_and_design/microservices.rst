@@ -48,6 +48,19 @@ strict operational and architectural boundaries around individual capabilities.
    * - Network-Centric Contracts
      - Inter-service integration occurs exclusively over documented, versioned network protocols.
 
+Real-World Industry Examples
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+High-scale distributed platforms adopt microservices to let independent product teams
+ship features concurrently and scale traffic-heavy subsystems separately:
+
+- **E-commerce platforms (Amazon, Flipkart):** Separate services handle user accounts,
+  product catalogs, inventory reservations, checkout orders, payments, and delivery tracking.
+- **Ride-sharing platforms (Uber, Ola):** Independent services coordinate driver matching,
+  real-time geospatial routing, surge pricing, trip telemetry, and billing.
+- **Media streaming platforms (Netflix, Spotify):** Distinct services power personalized
+  recommendations, entitlement checks, metadata catalogs, billing, and video encoding pipelines.
+
 
 Monolithic vs. Microservices Architecture
 -----------------------------------------
@@ -104,6 +117,16 @@ and microservices architectures:
      - Low; simple build pipelines, single runtime to monitor and log.
      - High; requires container orchestration, service discovery, distributed tracing, and CI/CD.
 
+Advantages and Limitations Summary
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- **Primary Advantages:** Faster independent releases, fine-grained horizontal scaling,
+  isolated fault domains, freedom to choose optimal tech stacks per workload, and smaller,
+  easier-to-navigate service codebases.
+- **Key Operational Trade-offs:** Higher infrastructure complexity, network latency across
+  process hops, eventual consistency complexity, harder cross-service debugging, and stricter
+  automated testing and observability requirements.
+
 Trade-offs and Decision Matrix
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -136,6 +159,14 @@ organizational scale, product maturity, and operational capability:
 
 Core Architectural Principles
 -----------------------------
+
+.. figure:: assets/microservices-core-principles.svg
+   :alt: Infographic illustrating independent service release pipelines and polyglot stacks alongside loose API/event contract coupling and circuit-breaker fault isolation.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Independent deployments and polyglot persistence work together with explicit network contracts and fault-isolation guardrails.
 
 Successful microservice implementations adhere to seven foundational principles:
 
@@ -208,6 +239,16 @@ standardized platform infrastructure components:
      - Prometheus, Grafana, OpenTelemetry, Jaeger
      - Ingests metrics, distributed traces, and aggregated logs for unified observability.
 
+Two infrastructure patterns frequently bridge services with platform components:
+
+- **Externalized Environment Configuration:** A centralized configuration server stores
+  environment-specific settings (``dev``, ``staging``, ``prod``) separately from artifacts,
+  allowing configuration updates without rebuilding or redeploying service images.
+- **Traffic Distribution Layers:** Load balancing operates either **client-side** (the
+  caller fetches instance lists from the registry and distributes calls via libraries such as
+  Spring Cloud LoadBalancer) or **server-side** (an edge reverse proxy such as Nginx or
+  Kubernetes Service routes requests transparently across healthy pods).
+
 
 Inter-Service Communication Patterns
 ------------------------------------
@@ -240,6 +281,35 @@ and pauses execution until it receives a response or encounters a timeout:
   and significantly lower latency. Ideal for high-throughput, low-latency internal
   service-to-service calls.
 
+.. code-block:: java
+   :caption: Calling another service over HTTP/REST with Spring RestClient
+
+   // Modern Spring Framework 6.1+ / Spring Boot 3.2+ synchronous HTTP client
+   // (Prefer RestClient or OpenFeign over legacy RestTemplate)
+   ProductDto product = restClient.get()
+           .uri("http://product-service/products/{id}", 1)
+           .retrieve()
+           .body(ProductDto.class);
+
+.. code-block:: json
+   :caption: Sample REST response from GET /products/1
+
+   {
+     "id": 1,
+     "name": "Laptop",
+     "price": 50000
+   }
+
+.. code-block:: protobuf
+   :caption: Strongly typed internal contract (product.proto)
+
+   syntax = "proto3";
+   service ProductService {
+     rpc GetProduct (ProductRequest) returns (ProductReply);
+   }
+   message ProductRequest { int64 id = 1; }
+   message ProductReply { int64 id = 1; string name = 2; int64 price = 3; }
+
 .. note::
 
    Synchronous calls couple services in availability and latency. If Service A synchronously
@@ -267,6 +337,9 @@ resumes its own processing without waiting for the recipient:
   (e.g., Inventory, Payment, and Notification) each consume their own copy of the event
   independently (e.g., Apache Kafka, Google Cloud Pub/Sub).
 
+For deeper coverage of delivery guarantees, topic partitions, and the transactional outbox
+pattern, see :doc:`event_driven_systems`.
+
 .. list-table:: Synchronous vs. Asynchronous communication comparison
    :header-rows: 1
    :widths: 20 40 40
@@ -290,6 +363,18 @@ resumes its own processing without waiting for the recipient:
      - Real-time queries, search lookups, user authentication.
      - State transitions, order processing, email notifications, audit trails.
 
+Choosing the Right Communication Pattern
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- **Use Synchronous Request-Response (REST or gRPC)** when the caller needs an immediate
+  result to proceed, such as user authentication, search queries, or fetching product details.
+- **Use Publish-Subscribe / Event-Driven Messaging** when one business fact must trigger
+  multiple independent downstream reactions (for example, an ``order.created`` event consumed
+  by Inventory, Payment, and Notification services).
+- **Use Point-to-Point Message Queues** for background jobs, traffic smoothing, and reliable
+  asynchronous work items processed sequentially by workers (such as email delivery or PDF
+  invoice generation).
+
 
 Data Management in Microservices
 --------------------------------
@@ -307,6 +392,14 @@ Each microservice must strictly own and encapsulate its persistence store:
 - Database tables, schemas, and stored procedures are internal private implementation details.
 - Foreign keys cannot cross service boundaries; reference records using domain IDs (UUIDs).
 - Database migrations can run at any time without coordinating downtime with other teams.
+
+.. figure:: assets/database-per-service-polyglot.svg
+   :alt: Diagram contrasting the shared database anti-pattern, where multiple services share one central database, against the database-per-service pattern where User, Product, Order, and Payment services each own an encapsulated database chosen for their workload.
+   :align: center
+   :width: 90%
+   :class: topic-infographic
+
+   Each microservice encapsulates a private database suited to its data model and communicates across boundaries exclusively through APIs and domain events.
 
 .. list-table:: Shared Database vs. Database-per-Service
    :header-rows: 1
@@ -327,6 +420,9 @@ Each microservice must strictly own and encapsulate its persistence store:
    * - Technology Freedom
      - Single database engine for all data types.
      - Polyglot persistence tailored to specific data structures.
+   * - Fault Isolation
+     - Low; heavy queries or table locks degrade unrelated modules.
+     - High; database contention stays isolated to one service.
    * - Transaction Model
      - Local ACID transactions spanning multiple entities.
      - Distributed transactions managed via the Saga pattern.
@@ -397,6 +493,14 @@ restart, and obtain ephemeral IP addresses. Static routing is impossible.
 Service Discovery
 ~~~~~~~~~~~~~~~~~
 
+.. figure:: assets/service-discovery-patterns.svg
+   :alt: Service discovery diagram showing service registration and heartbeats with a registry, plus client-side discovery versus server-side load balancer routing.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Dynamic registration replaces hardcoded hostnames; teams choose client-side lookup or server-side routing based on platform orchestration.
+
 Service discovery automates instance location tracking:
 
 1. **Registration:** When a service instance boots up, it registers its network
@@ -412,6 +516,26 @@ Discovery operates in two modes:
   Spring Cloud LoadBalancer).
 - **Server-Side Discovery:** The client sends requests to an edge router or load balancer.
   The router queries the registry and forwards traffic (e.g., Kubernetes CoreDNS and ``kube-proxy``).
+
+.. list-table:: Common service registry platforms
+   :header-rows: 1
+   :widths: 22 20 58
+
+   * - Platform
+     - Maintainer
+     - Primary Capabilities
+   * - **Netflix Eureka**
+     - Netflix / Spring Cloud
+     - Client-side registry with heartbeat renewal and zone-aware health monitoring.
+   * - **HashiCorp Consul**
+     - HashiCorp
+     - Service discovery, distributed KV configuration, health checks, and multi-datacenter mesh.
+   * - **Apache ZooKeeper**
+     - Apache
+     - Distributed coordination, consensus ephemeral znodes, and legacy service discovery.
+   * - **Kubernetes DNS**
+     - CNCF
+     - Built-in cluster CoreDNS and virtual Service IPs requiring zero application discovery code.
 
 API Gateway Responsibilities
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -462,6 +586,14 @@ Distributed architectures increase the potential attack surface. Security must s
 from perimeter-only firewalls to a **Zero Trust** architecture where every network
 request is authenticated and authorized.
 
+.. figure:: assets/microservices-security-architecture.svg
+   :alt: Zero-trust microservices security diagram showing OAuth2 IdP issuing JWTs verified at the API Gateway, mTLS between internal services, JWT anatomy, and HashiCorp Vault secrets management.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Perimeter OAuth2/JWT validation pairs with internal mTLS service identity and centralized runtime secret rotation.
+
 Authentication and Authorization with OAuth2 and JWT
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -496,6 +628,29 @@ Inter-Service Security
   source code or Docker images. Use specialized secrets managers like HashiCorp Vault,
   Kubernetes Secrets, or AWS Secrets Manager with automated rotation.
 
+Microservices Security Tooling
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table:: Security Components and Common Tools
+   :header-rows: 1
+   :widths: 24 32 44
+
+   * - Security Layer
+     - Common Tools
+     - Primary Responsibility
+   * - Identity & Token Issuance
+     - Keycloak, Auth0, Okta
+     - Issues OAuth 2.0 / OIDC JWT access tokens and manages centralized user identities and scopes.
+   * - Perimeter Verification
+     - Spring Cloud Gateway, Kong, NGINX
+     - Terminates TLS/HTTPS, validates JWT signatures and expiration, enforces rate limits, and applies CORS policies.
+   * - Service-to-Service Encryption
+     - Istio, Linkerd
+     - Automates mutual TLS (mTLS) certificates and enforces zero-trust authorization between internal pods.
+   * - Secrets & Credentials
+     - HashiCorp Vault, Kubernetes Secrets, AWS Secrets Manager
+     - Stores database passwords, signing keys, and API tokens outside source code with automated rotation.
+
 
 Practical Implementation: Spring Boot Microservice
 --------------------------------------------------
@@ -503,6 +658,16 @@ Practical Implementation: Spring Boot Microservice
 Spring Boot is an industry-standard framework for building Java microservices due to
 its opinionated auto-configuration, embedded runtime (Tomcat/Jetty), and native integration
 with Spring Cloud.
+
+Bootstrapping with Spring Initializr
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Generate a new service skeleton using `Spring Initializr <https://start.spring.io>`__
+with Maven (or Gradle), Java 21, and the foundational dependencies:
+
+- **Spring Web** (``spring-boot-starter-web``) for embedded Tomcat and REST controllers.
+- **Spring Data JPA** (``spring-boot-starter-data-jpa``) and **PostgreSQL Driver** for persistence.
+- **Spring Boot Actuator** (``spring-boot-starter-actuator``) for ``/actuator/health`` and Prometheus metrics.
 
 Project Structure
 ~~~~~~~~~~~~~~~~~
@@ -586,7 +751,7 @@ Service Configuration (application.yml)
      datasource:
        url: jdbc:postgresql://localhost:5432/user_db
        username: app_user
-       password: ${DB_PASSWORD:secret_local_dev}
+       password: ${DB_PASSWORD:YOUR_DATABASE_PASSWORD}
      jpa:
        hibernate:
          ddl-auto: validate
@@ -649,6 +814,82 @@ Layered Code Implementation
    }
 
 .. code-block:: java
+   :caption: Business Service Contract (UserService.java)
+
+   package com.example.userservice.service;
+
+   import com.example.userservice.model.User;
+   import java.util.List;
+   import java.util.Optional;
+
+   public interface UserService {
+       List<User> findAll();
+       Optional<User> findById(Long id);
+       User save(User user);
+       Optional<User> update(Long id, User updatedUser);
+       boolean deleteById(Long id);
+   }
+
+.. code-block:: java
+   :caption: Business Service Implementation (UserServiceImpl.java)
+
+   package com.example.userservice.service.impl;
+
+   import com.example.userservice.model.User;
+   import com.example.userservice.repository.UserRepository;
+   import com.example.userservice.service.UserService;
+   import org.springframework.stereotype.Service;
+   import org.springframework.transaction.annotation.Transactional;
+
+   import java.util.List;
+   import java.util.Optional;
+
+   @Service
+   @Transactional
+   public class UserServiceImpl implements UserService {
+       private final UserRepository userRepository;
+
+       public UserServiceImpl(UserRepository userRepository) {
+           this.userRepository = userRepository;
+       }
+
+       @Override
+       @Transactional(readOnly = true)
+       public List<User> findAll() {
+           return userRepository.findAll();
+       }
+
+       @Override
+       @Transactional(readOnly = true)
+       public Optional<User> findById(Long id) {
+           return userRepository.findById(id);
+       }
+
+       @Override
+       public User save(User user) {
+           return userRepository.save(user);
+       }
+
+       @Override
+       public Optional<User> update(Long id, User updatedUser) {
+           return userRepository.findById(id).map(existing -> {
+               existing.setEmail(updatedUser.getEmail());
+               existing.setFullName(updatedUser.getFullName());
+               return userRepository.save(existing);
+           });
+       }
+
+       @Override
+       public boolean deleteById(Long id) {
+           if (!userRepository.existsById(id)) {
+               return false;
+           }
+           userRepository.deleteById(id);
+           return true;
+       }
+   }
+
+.. code-block:: java
    :caption: REST API Controller (UserController.java)
 
    package com.example.userservice.controller;
@@ -670,6 +911,11 @@ Layered Code Implementation
            this.userService = userService;
        }
 
+       @GetMapping
+       public List<User> getAllUsers() {
+           return userService.findAll();
+       }
+
        @GetMapping("/{id}")
        public ResponseEntity<User> getUserById(@PathVariable Long id) {
            return userService.findById(id)
@@ -682,7 +928,35 @@ Layered Code Implementation
            User created = userService.save(user);
            return ResponseEntity.status(HttpStatus.CREATED).body(created);
        }
+
+       @PutMapping("/{id}")
+       public ResponseEntity<User> updateUser(@PathVariable Long id, @RequestBody User user) {
+           return userService.update(id, user)
+                   .map(ResponseEntity::ok)
+                   .orElseGet(() -> ResponseEntity.status(HttpStatus.NOT_FOUND).build());
+       }
+
+       @DeleteMapping("/{id}")
+       public ResponseEntity<Void> deleteUser(@PathVariable Long id) {
+           return userService.deleteById(id)
+                   ? ResponseEntity.noContent().build()
+                   : ResponseEntity.notFound().build();
+       }
    }
+
+Verifying CRUD Endpoints
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+After running ``mvn spring-boot:run``, verify user creation and retrieval on port ``8081``:
+
+.. code-block:: bash
+
+   curl -X POST http://localhost:8081/users \
+     -H "Content-Type: application/json" \
+     -d '{"email": "alice@example.com", "fullName": "Alice Rahman"}'
+
+   curl http://localhost:8081/users
+   curl http://localhost:8081/users/1
 
 
 Containerization, Orchestration, and CI/CD
@@ -698,7 +972,8 @@ Traditional Virtual Machines (VMs) virtualize physical hardware; each VM require
 full guest operating system, kernel, and hypervisor. Containers virtualize the
 operating system; they share the host kernel while maintaining strict process, filesystem,
 and network isolation through Linux namespaces and cgroups. Containers start in
-seconds and consume a fraction of the memory.
+seconds and consume a fraction of the memory. For a deeper comparison, see
+:doc:`../devops/virtualization/vms_and_containers` and :doc:`../devops/docker`.
 
 .. list-table:: Virtual Machines vs. Containers
    :header-rows: 1
@@ -747,6 +1022,15 @@ compiled JAR into a minimal, secure runtime image:
    EXPOSE 8081
    ENTRYPOINT ["java", "-jar", "app.jar"]
 
+Build, run, inspect, and stop the container image locally:
+
+.. code-block:: bash
+
+   docker build -t user-service:1.0.0 ./user-service
+   docker run -d --name user-service -p 8081:8081 user-service:1.0.0
+   docker ps
+   docker stop user-service
+
 Multi-Service Orchestration with Docker Compose
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -763,7 +1047,7 @@ isolated databases with a single command:
        environment:
          POSTGRES_DB: user_db
          POSTGRES_USER: app_user
-         POSTGRES_PASSWORD: secret_local_dev
+         POSTGRES_PASSWORD: YOUR_DATABASE_PASSWORD
        ports:
          - "5432:5432"
 
@@ -773,6 +1057,8 @@ isolated databases with a single command:
          - "8081:8081"
        environment:
          SPRING_DATASOURCE_URL: jdbc:postgresql://user-db:5432/user_db
+         SPRING_DATASOURCE_USERNAME: app_user
+         SPRING_DATASOURCE_PASSWORD: YOUR_DATABASE_PASSWORD
        depends_on:
          - user-db
 
@@ -781,6 +1067,37 @@ isolated databases with a single command:
        ports:
          - "5672:5672"
          - "15672:15672"
+
+CI/CD Pipeline and Kubernetes Orchestration
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Because teams deploy microservices independently, automated CI/CD pipelines verify every
+commit before updating cluster workloads (see :doc:`../devops/delivery/cicd`):
+
+.. figure:: assets/microservices-cicd-kubernetes-pipeline.svg
+   :alt: CI/CD delivery flow from developer Git commit through automated Maven build, tests, Docker image build, container registry push, and rolling Kubernetes deployment.
+   :align: center
+   :width: 90%
+   :class: topic-infographic
+
+   Continuous delivery automates build, test, container packaging, and rollout stages so individual services ship safely on demand.
+
+In production, Kubernetes orchestrates container scheduling, auto-healing, TLS ingress,
+and horizontal pod autoscaling across worker nodes (see :doc:`../devops/kubernetes/index`):
+
+- **Pod:** Smallest deployable compute unit wrapping one or more containers with shared networking.
+- **Deployment & ReplicaSet:** Declares the target container image, desired replica count, and rolling update strategy.
+- **Service & Ingress:** Provides stable virtual cluster DNS routing and external HTTP/HTTPS path termination.
+- **ConfigMap & Secret:** Separates non-sensitive settings and encrypted credentials from immutable container images.
+- **StatefulSet:** Manages stateful databases or brokers that require deterministic pod identities and persistent volumes.
+
+.. figure:: ../devops/kubernetes/assets/kubernetes-cluster-architecture.svg
+   :alt: Kubernetes cluster architecture showing Ingress routing external HTTPS traffic to internal Services, Pod replicas across worker nodes, ConfigMaps/Secrets, and Control Plane scheduling via etcd.
+   :align: center
+   :width: 90%
+   :class: topic-infographic
+
+   Kubernetes decouples service exposure, replica scaling, external configuration, and control-plane scheduling across nodes.
 
 Zero-Downtime Deployment Strategies
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -809,6 +1126,14 @@ observability and automated testing pyramids.
 The Three Pillars of Observability
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+.. figure:: ../devops/assets/observability-telemetry-pipeline.svg
+   :alt: Observability telemetry pipeline showing microservices exporting metrics to Prometheus, structured JSON logs to ELK/Loki, and W3C distributed traces via OpenTelemetry to Jaeger, unified in Grafana dashboards and Alertmanager notifications.
+   :align: center
+   :width: 90%
+   :class: topic-infographic
+
+   Metrics, structured logs, and distributed traces converge into unified dashboards and alerting workflows (see :doc:`../devops/observability`).
+
 1. **Metrics (Prometheus & Grafana):** Aggregated numerical measurements tracked over time.
    Tracks RED metrics (Rate, Errors, Duration) and USE metrics (Utilization, Saturation, Errors).
    Spring Boot Actuator exports JVM, HTTP request duration, and connection pool metrics
@@ -823,8 +1148,48 @@ The Three Pillars of Observability
    queues, the W3C ``traceparent`` header is forwarded. Tracing visualizes the complete call
    tree, highlighting the exact microservice causing latency spikes.
 
+Verify service liveness and readiness locally using Spring Boot Actuator:
+
+.. code-block:: bash
+
+   curl http://localhost:8081/actuator/health
+
+Expected response when dependencies are reachable:
+
+.. code-block:: json
+
+   {"status": "UP"}
+
+.. list-table:: Microservices Monitoring and Observability Stack
+   :header-rows: 1
+   :widths: 22 33 45
+
+   * - Pillar
+     - Common Tools
+     - What It Captures
+   * - Metrics
+     - Prometheus, Grafana, Micrometer
+     - Request throughput, error rates, p95/p99 latency, CPU, and JVM heap gauges.
+   * - Centralized Logging
+     - ELK Stack, OpenSearch, Grafana Loki, Fluent Bit
+     - Aggregated JSON logs correlated by ``trace_id`` across containers.
+   * - Distributed Tracing
+     - OpenTelemetry, Jaeger, Zipkin
+     - End-to-end waterfall spans tracking latency across HTTP hops and brokers.
+   * - Health & Alerting
+     - Spring Boot Actuator, Alertmanager, PagerDuty
+     - Liveness/readiness probes and threshold-triggered incident notifications.
+
 The Microservices Testing Pyramid
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. figure:: assets/microservices-testing-pyramid.svg
+   :alt: Microservices testing pyramid progressing from fast unit tests (JUnit 5, Mockito) at the base through Testcontainers integration tests and Pact contract tests to targeted E2E journeys, paired with load testing (JMeter, k6, Gatling) and Chaos resilience verification.
+   :align: center
+   :width: 82%
+   :class: topic-infographic
+
+   Fast unit, integration, and contract tests catch regressions early in CI without spinning up the full cluster for every commit.
 
 - **Unit Testing (JUnit 5, Mockito):** Fast tests targeting individual classes and business
   rules in complete isolation with mock dependencies.
@@ -837,39 +1202,85 @@ The Microservices Testing Pyramid
   that contract during its CI pipeline.
 - **End-to-End (E2E) & Smoke Testing:** Verifies critical business journeys (such as
   checkout and payment) in staging environments before release.
+- **Load & Performance Testing (Apache JMeter, k6, Gatling):** Simulates sustained and spike
+  traffic to benchmark requests per second (RPS), tail latency, and Kubernetes autoscaling thresholds.
 - **Chaos Engineering (Chaos Mesh, Gremlin):** Deliberately introduces network latency,
   packet drops, and killed pods into pre-production to verify circuit breaker failover.
+
+.. list-table:: Microservices Testing Tools Reference
+   :header-rows: 1
+   :widths: 24 30 46
+
+   * - Test Layer
+     - Recommended Tools
+     - Verification Scope
+   * - Unit Testing
+     - JUnit 5, Mockito
+     - Isolated domain entities, validation rules, and service logic.
+   * - Integration Testing
+     - Testcontainers, Spring Boot Test
+     - Repository queries, REST serialization, and real database/broker containers.
+   * - Contract Testing
+     - Pact, Spring Cloud Contract
+     - Request/response schemas and event payloads shared between producers and consumers.
+   * - API & E2E Testing
+     - Postman / Newman, RestAssured, Playwright
+     - Multi-service user flows such as authentication and order checkout.
+   * - Load & Chaos Testing
+     - Apache JMeter, k6, Gatling, Chaos Mesh
+     - Throughput limits, autoscaling behavior, and circuit-breaker fallbacks.
 
 
 End-to-End Production Request Lifecycle
 ---------------------------------------
 
-To understand how all microservice components harmonize, trace an e-commerce order
-placement workflow:
+To see how independent microservices cooperate during checkout, trace an e-commerce order
+placement workflow across edge security, synchronous validation, and asynchronous event delivery:
 
-.. code-block:: text
+.. figure:: assets/ecommerce-order-request-flow.svg
+   :alt: End-to-end e-commerce order sequence showing Client posting to API Gateway, JWT verification, Order Service calling Product and Payment Services synchronously, emitting order.placed to Kafka for Notification Service, returning 201 Created, and running Saga fallback on payment failure.
+   :align: center
+   :width: 90%
+   :class: topic-infographic
 
-   [Client Device]
-         │ (1. POST /api/v1/orders with JWT)
-         ▼
-   [API Gateway] ──(Validates JWT & Checks Rate Limits)
-         │ (2. Routes request)
-         ▼
-   [Order Service] ──(Persists order status: PENDING in Order DB)
-         │ (3. Emits 'order.created' event)
-         ▼
-   [Message Broker (Kafka)]
-         ├──► [Payment Service] ──(Processes credit card charge against Payment DB)
-         │          │ (Emits 'payment.completed' or 'payment.failed')
-         │          ▼
-         ├──► [Inventory Service] ──(Deducts stock allocation in Inventory DB)
-         │
-         └──► [Notification Service] ──(Consumes event & sends order confirmation email)
+   Order checkout executes synchronous stock and payment steps on the critical path while decoupling email and SMS alerts onto Kafka.
 
-If the ``Payment Service`` encounters a declined card, it publishes a ``payment.failed``
-event. The ``Order Service`` consumes this event and executes a compensating transaction,
-updating the order state to ``CANCELLED``, while the ``Inventory Service`` releases the
-reserved items.
+1. **Client Request (Step 1):** A web or mobile client submits ``POST /orders`` with a signed JWT bearer token.
+2. **Perimeter Check & Routing (Step 2):** The ``API Gateway`` verifies JWT authenticity, applies rate limits, and routes to ``Order Service`` (``:8083``), having authenticated user identity via ``User Service`` (``:8081``).
+3. **Inventory Validation (Step 3):** ``Order Service`` calls ``Product Service`` (``:8082``) synchronously to verify stock availability and reserve quantities.
+4. **Payment Processing (Step 4):** ``Order Service`` invokes ``Payment Service`` (``:8084``) to authorize the charge against the payment provider.
+5. **Event Publication (Step 5):** After persisting the order locally, ``Order Service`` publishes an ``order.placed`` event to the ``Kafka`` broker.
+6. **Client Response (Step 6):** ``Order Service`` immediately returns ``201 Created (Order Confirmed)`` to the client without waiting on email delivery.
+7. **Asynchronous Fulfillment & Saga Compensation (Step 7):** ``Notification Service`` (``:8085``) consumes ``order.placed`` to dispatch email or SMS confirmations. If payment fails instead, ``Payment Service`` emits ``payment.failed``, triggering Saga compensating transactions to release reserved inventory in ``Product Service`` and mark the order ``CANCELLED``.
+
+.. list-table:: Reference E-Commerce Microservices Technology Stack
+   :header-rows: 1
+   :widths: 26 32 42
+
+   * - Architecture Layer
+     - Recommended Technologies
+     - Role in the Reference System
+   * - Backend Frameworks
+     - Spring Boot 3, Spring Cloud
+     - Builds domain services (``User :8081``, ``Product :8082``, ``Order :8083``, ``Payment :8084``, ``Notification :8085``).
+   * - API Gateway & Discovery
+     - Spring Cloud Gateway, Kong, Netflix Eureka, Kubernetes DNS
+     - Single ingress point, JWT inspection, dynamic instance lookup, and load distribution.
+   * - Databases & Caching
+     - PostgreSQL, MongoDB, Redis
+     - Transactional isolation per service, document product catalogs, and hot session/token caches.
+   * - Event Streaming & Queues
+     - Apache Kafka, RabbitMQ
+     - Decouples notifications, inventory projections, and Saga state choreography.
+   * - Security & Secrets
+     - OAuth 2.0 / JWT, Keycloak, Istio (mTLS), HashiCorp Vault
+     - Zero-trust edge authentication, encrypted east-west calls, and secret rotation.
+   * - CI/CD & Orchestration
+     - GitHub Actions, Docker, Kubernetes, ArgoCD
+     - Automated builds, immutable OCI images, self-healing replicas, and GitOps rollouts.
+   * - Observability
+     - Prometheus, Grafana, ELK / Loki, OpenTelemetry, Jaeger
+     - Consolidated metrics, structured JSON logs, and cross-service distributed tracing.
 
 
 Production Challenges and Solutions Checklist
@@ -885,18 +1296,35 @@ Production Challenges and Solutions Checklist
    * - **Data Consistency**
      - Lack of distributed ACID transactions causes partial data updates.
      - Implement the Saga pattern (Choreography/Orchestration) with idempotent compensation.
+   * - **Network Latency & Retries**
+     - Multi-hop remote calls inflate tail latency; blind retries create retry storms.
+     - Pool connections, use gRPC for internal hot paths, set strict timeouts, and apply bounded exponential backoff with jitter.
    * - **Cascading Failures**
      - A slow downstream service blocks threads in upstream callers until crashes occur.
      - Enforce short client timeouts, bulkhead thread pools, and Resilience4j circuit breakers.
+   * - **Security & Secret Exposure**
+     - Unauthenticated east-west traffic or committed credentials widen breach blast radius.
+     - Verify JWTs at the gateway, require mTLS across pods, and inject credentials dynamically from Vault or Kubernetes Secrets.
    * - **Distributed Debugging**
      - Hard to determine which microservice failed during a multi-hop workflow.
      - Propagate W3C Trace IDs across all HTTP headers and Kafka records using OpenTelemetry.
+   * - **Environment Config Drift**
+     - Hardcoded hostnames, ports, or feature flags diverge across dev, staging, and prod.
+     - Externalize runtime settings via Spring Cloud Config, Kubernetes ConfigMaps, and Twelve-Factor environment variables.
    * - **API Breaking Changes**
      - Deploying a new service version breaks uncoordinated consumer clients.
      - Enforce backward compatibility, semantic versioning, and Pact contract testing in CI.
    * - **Operational Complexity**
      - Managing multiple services manually creates configuration drift.
      - Use container orchestration (Kubernetes), GitOps (ArgoCD), and declarative IaC (Terraform).
+
+Best Practices Summary
+~~~~~~~~~~~~~~~~~~~~~~
+
+- Keep each service aligned around one bounded business capability with an encapsulated database.
+- Default to a modular monolith when domains are small or team size is limited; split services where scaling or release independence demands it.
+- Design every API and event consumer for idempotency, explicit timeouts, and graceful degradation.
+- Standardize observability, contract tests, and automated CI/CD pipelines before proliferating services.
 
 
 Related Topics

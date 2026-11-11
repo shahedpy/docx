@@ -1,0 +1,261 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-labelledby="title desc">
+  <title id="title">Zero-Trust Microservices Security Architecture</title>
+  <desc id="desc">A client authenticates with an OAuth2 Identity Provider backed by a user store and receives a signed JWT access token. The client sends Bearer tokens over HTTPS to an API Gateway that validates signatures against JWKS, enforces rate limits, and forwards verified identity over mutual TLS between internal services, while HashiCorp Vault or Kubernetes Secrets injects rotating runtime credentials.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-band: #F1F5F9;
+        --diagram-text: #0F172A;
+        --diagram-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-line: #64748B;
+        --diagram-accent: #0369A1;
+        --diagram-accent-tint: #E0F2FE;
+        --diagram-success: #047857;
+        --diagram-success-tint: #ECFDF5;
+        --diagram-warning: #B45309;
+        --diagram-warning-tint: #FFFBEB;
+        --diagram-purple: #6D28D9;
+        --diagram-purple-tint: #F5F3FF;
+        --diagram-danger: #B91C1C;
+        --diagram-danger-tint: #FEF2F2;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-surface: #1E293B;
+          --diagram-band: #162032;
+          --diagram-text: #F8FAFC;
+          --diagram-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-line: #94A3B8;
+          --diagram-accent: #38BDF8;
+          --diagram-accent-tint: #0C4A6E;
+          --diagram-success: #34D399;
+          --diagram-success-tint: #064E3B;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-tint: #451A03;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-tint: #2E1065;
+          --diagram-danger: #F87171;
+          --diagram-danger-tint: #450A0A;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: 0.3;
+        }
+      }
+      [data-theme="dark"] {
+        --diagram-bg: #0F172A;
+        --diagram-surface: #1E293B;
+        --diagram-band: #162032;
+        --diagram-text: #F8FAFC;
+        --diagram-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-line: #94A3B8;
+        --diagram-accent: #38BDF8;
+        --diagram-accent-tint: #0C4A6E;
+        --diagram-success: #34D399;
+        --diagram-success-tint: #064E3B;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-tint: #451A03;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-tint: #2E1065;
+        --diagram-danger: #F87171;
+        --diagram-danger-tint: #450A0A;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: 0.3;
+      }
+      [data-theme="light"] {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-band: #F1F5F9;
+        --diagram-text: #0F172A;
+        --diagram-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-line: #64748B;
+        --diagram-accent: #0369A1;
+        --diagram-accent-tint: #E0F2FE;
+        --diagram-success: #047857;
+        --diagram-success-tint: #ECFDF5;
+        --diagram-warning: #B45309;
+        --diagram-warning-tint: #FFFBEB;
+        --diagram-purple: #6D28D9;
+        --diagram-purple-tint: #F5F3FF;
+        --diagram-danger: #B91C1C;
+        --diagram-danger-tint: #FEF2F2;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+      }
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        fill: var(--diagram-text);
+      }
+      .muted { fill: var(--diagram-muted); }
+      .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+      .wire { fill: none; stroke: var(--diagram-line); stroke-width: 2; }
+      .flow-rail { fill: none; stroke-width: 2.5; opacity: 0.25; }
+      .flow-stream { fill: none; stroke-width: 2.5; stroke-dasharray: 8 10; animation: sec-flow 1.8s linear infinite; }
+      @keyframes sec-flow { to { stroke-dashoffset: -36; } }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream { animation: none !important; stroke-dasharray: none !important; }
+        .flow-packet { display: none !important; }
+        animate, animateMotion { dur: 0s !important; repeatCount: 0 !important; }
+      }
+    </style>
+    <filter id="sec-shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+    <marker id="sec-arrow-accent" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="10" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0.5 L11 5 L0 9.5 L2.5 5 Z" fill="var(--diagram-accent)"/>
+    </marker>
+    <marker id="sec-arrow-success" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="10" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0.5 L11 5 L0 9.5 L2.5 5 Z" fill="var(--diagram-success)"/>
+    </marker>
+    <marker id="sec-arrow-purple" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="10" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0.5 L11 5 L0 9.5 L2.5 5 Z" fill="var(--diagram-purple)"/>
+    </marker>
+    <marker id="sec-arrow-muted" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="10" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0.5 L11 5 L0 9.5 L2.5 5 Z" fill="var(--diagram-line)"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="958" height="438" rx="16" fill="var(--diagram-bg)"/>
+
+  <!-- Header -->
+  <text x="28" y="38" font-size="22" font-weight="700">Zero-Trust Microservices Security Architecture</text>
+  <text x="28" y="64" font-size="14" class="muted">Edge OAuth2/JWT enforcement combined with internal mTLS service identity and centralized secret rotation.</text>
+
+  <!-- Step 1 & 2: Top Auth Server + User DB -->
+  <g filter="url(#sec-shadow)">
+    <rect x="224" y="88" width="212" height="72" rx="11" fill="var(--diagram-surface)"/>
+    <path d="M224 99 Q224 88 235 88 H425 Q436 88 436 99 V116 H224 Z" fill="var(--diagram-accent-tint)"/>
+    <text x="330" y="107" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--diagram-accent)">Identity Provider (OAuth2)</text>
+    <text x="330" y="133" text-anchor="middle" font-size="12" font-weight="600">Keycloak / Auth0 / Cognito</text>
+    <text x="330" y="150" text-anchor="middle" font-size="11" class="muted">Issues signed JWT &amp; publishes JWKS</text>
+    <rect x="224" y="88" width="212" height="72" rx="11" fill="none" stroke="var(--diagram-accent)" stroke-width="1.5"/>
+  </g>
+
+  <!-- User Directory Cylinder beside IdP -->
+  <g filter="url(#sec-shadow)">
+    <path d="M466 105 V142 A38 15 0 0 0 542 142 V105 Z" fill="var(--diagram-surface)" stroke="var(--diagram-line)" stroke-width="1.5"/>
+    <ellipse cx="504" cy="105" rx="38" ry="15" fill="var(--diagram-band)" stroke="var(--diagram-line)" stroke-width="1.5"/>
+    <text x="504" y="135" text-anchor="middle" font-size="11" font-weight="700">User DB</text>
+    <text x="504" y="150" text-anchor="middle" font-size="10" class="muted">Roles</text>
+  </g>
+  <path d="M436 124 H464" class="wire" marker-end="url(#sec-arrow-muted)"/>
+
+  <!-- Client Box -->
+  <g filter="url(#sec-shadow)">
+    <rect x="28" y="142" width="122" height="104" rx="12" fill="var(--diagram-surface)"/>
+    <path d="M28 154 Q28 142 40 142 H138 Q150 142 150 154 V172 H28 Z" fill="var(--diagram-purple-tint)"/>
+    <text x="89" y="162" text-anchor="middle" font-size="13.5" font-weight="700" style="fill:var(--diagram-purple)">Client App</text>
+    <text x="89" y="194" text-anchor="middle" font-size="12" font-weight="600">Web / Mobile</text>
+    <text x="89" y="214" text-anchor="middle" font-size="11" class="mono muted">Bearer JWT</text>
+    <text x="89" y="232" text-anchor="middle" font-size="10.5" class="muted">TLS 1.3</text>
+    <rect x="28" y="142" width="122" height="104" rx="12" fill="none" stroke="var(--diagram-purple)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Client <-> Auth Server arrows -->
+  <path d="M89 142 V120 Q89 110 99 110 H220" fill="none" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#sec-arrow-accent)"/>
+  <text x="155" y="102" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--diagram-accent)">1. Login</text>
+
+  <path d="M224 140 H176 Q166 140 166 150 V162 Q166 172 156 172 H152" fill="none" stroke="var(--diagram-success)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#sec-arrow-success)"/>
+  <text x="192" y="158" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--diagram-success)">2. JWT</text>
+
+  <!-- Step 3: Client -> API Gateway -->
+  <path id="sec-edge-path" d="M150 226 H220" class="flow-rail" stroke="var(--diagram-purple)"/>
+  <path d="M150 226 H220" class="flow-stream" stroke="var(--diagram-purple)" marker-end="url(#sec-arrow-purple)"/>
+  <circle class="flow-packet" r="3.5" fill="var(--diagram-purple)" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.05s"/>
+    <animateMotion dur="1.8s" begin="0.05s" repeatCount="indefinite" rotate="auto"><mpath href="#sec-edge-path"/></animateMotion>
+  </circle>
+  <text x="185" y="215" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--diagram-purple)">3. HTTPS</text>
+
+  <!-- Edge Enforcement: API Gateway -->
+  <g filter="url(#sec-shadow)">
+    <rect x="224" y="182" width="198" height="104" rx="12" fill="var(--diagram-surface)"/>
+    <path d="M224 194 Q224 182 236 182 H410 Q422 182 422 194 V212 H224 Z" fill="var(--diagram-warning-tint)"/>
+    <text x="323" y="202" text-anchor="middle" font-size="13.5" font-weight="700" style="fill:var(--diagram-warning)">API Gateway (Edge)</text>
+    <text x="323" y="232" text-anchor="middle" font-size="12" font-weight="600">Validates JWT &amp; Scopes</text>
+    <text x="323" y="252" text-anchor="middle" font-size="11" class="muted">TLS · Rate Limit · CORS</text>
+    <text x="323" y="270" text-anchor="middle" font-size="10.5" class="mono muted">Kong / Spring Gateway</text>
+    <rect x="224" y="182" width="198" height="104" rx="12" fill="none" stroke="var(--diagram-warning)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Internal Service Mesh (East-West Zero-Trust mTLS) -->
+  <g filter="url(#sec-shadow)">
+    <rect x="478" y="176" width="454" height="114" rx="12" fill="var(--diagram-band)" stroke="var(--diagram-success)" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="494" y="196" font-size="12.5" font-weight="700" style="fill:var(--diagram-success)">Zero-Trust Internal Mesh (Istio / Linkerd mTLS)</text>
+
+    <rect x="492" y="208" width="148" height="68" rx="9" fill="var(--diagram-surface)"/>
+    <text x="566" y="232" text-anchor="middle" font-size="12.5" font-weight="700">Order Service</text>
+    <text x="566" y="250" text-anchor="middle" font-size="11" class="muted">Checks claims &amp; RBAC</text>
+    <text x="566" y="266" text-anchor="middle" font-size="10.5" class="mono muted">Service Cert A</text>
+    <rect x="492" y="208" width="148" height="68" rx="9" fill="none" stroke="var(--diagram-success)" stroke-width="1.5"/>
+
+    <rect x="766" y="208" width="148" height="68" rx="9" fill="var(--diagram-surface)"/>
+    <text x="840" y="232" text-anchor="middle" font-size="12.5" font-weight="700">Payment Service</text>
+    <text x="840" y="250" text-anchor="middle" font-size="11" class="muted">No public internet IP</text>
+    <text x="840" y="266" text-anchor="middle" font-size="10.5" class="mono muted">Service Cert B</text>
+    <rect x="766" y="208" width="148" height="68" rx="9" fill="none" stroke="var(--diagram-success)" stroke-width="1.5"/>
+
+    <path id="sec-mtls-path" d="M640 242 H762" class="flow-rail" stroke="var(--diagram-success)"/>
+    <path d="M640 242 H762" class="flow-stream" stroke="var(--diagram-success)" marker-end="url(#sec-arrow-success)"/>
+    <text x="701" y="230" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--diagram-success)">5. mTLS</text>
+  </g>
+
+  <!-- Connector: API Gateway -> Order Service -->
+  <path id="sec-mesh-path" d="M422 242 H488" class="flow-rail" stroke="var(--diagram-success)"/>
+  <path d="M422 242 H488" class="flow-stream" stroke="var(--diagram-success)" marker-end="url(#sec-arrow-success)"/>
+  <text x="450" y="230" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--diagram-success)">4. Route</text>
+
+  <!-- Bottom Strip Left: JWT Token Anatomy -->
+  <g filter="url(#sec-shadow)">
+    <rect x="28" y="306" width="528" height="90" rx="12" fill="var(--diagram-band)"/>
+    <text x="44" y="328" font-size="13" font-weight="700">JWT Token Structure (<tspan class="mono" font-size="12">header.payload.signature</tspan>)</text>
+
+    <rect x="44" y="340" width="154" height="44" rx="8" fill="var(--diagram-danger-tint)"/>
+    <text x="121" y="358" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--diagram-danger)">Header</text>
+    <text x="121" y="374" text-anchor="middle" font-size="10.5" class="mono muted">alg: RS256 · typ: JWT</text>
+    <rect x="44" y="340" width="154" height="44" rx="8" fill="none" stroke="var(--diagram-danger)" stroke-width="1.2"/>
+
+    <rect x="208" y="340" width="166" height="44" rx="8" fill="var(--diagram-success-tint)"/>
+    <text x="291" y="358" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--diagram-success)">Payload (Claims)</text>
+    <text x="291" y="374" text-anchor="middle" font-size="10.5" class="mono muted">sub · roles · exp</text>
+    <rect x="208" y="340" width="166" height="44" rx="8" fill="none" stroke="var(--diagram-success)" stroke-width="1.2"/>
+
+    <rect x="384" y="340" width="156" height="44" rx="8" fill="var(--diagram-purple-tint)"/>
+    <text x="462" y="358" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--diagram-purple)">Signature</text>
+    <text x="462" y="374" text-anchor="middle" font-size="10.5" class="mono muted">JWKS public-key verify</text>
+    <rect x="384" y="340" width="156" height="44" rx="8" fill="none" stroke="var(--diagram-purple)" stroke-width="1.2"/>
+
+    <rect x="28" y="306" width="528" height="90" rx="12" fill="none" stroke="var(--diagram-line)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Bottom Strip Right: Secrets Management -->
+  <g filter="url(#sec-shadow)">
+    <rect x="574" y="306" width="358" height="90" rx="12" fill="var(--diagram-band)"/>
+    <text x="590" y="328" font-size="13" font-weight="700">Runtime Secrets Management</text>
+
+    <rect x="590" y="340" width="162" height="44" rx="8" fill="var(--diagram-surface)"/>
+    <text x="671" y="359" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--diagram-accent)">HashiCorp Vault</text>
+    <text x="671" y="375" text-anchor="middle" font-size="10.5" class="muted">K8s Secrets / KMS</text>
+    <rect x="590" y="340" width="162" height="44" rx="8" fill="none" stroke="var(--diagram-accent)" stroke-width="1.2"/>
+
+    <rect x="764" y="340" width="152" height="44" rx="8" fill="var(--diagram-surface)"/>
+    <text x="840" y="359" text-anchor="middle" font-size="12" font-weight="600">Lease &amp; Rotation</text>
+    <text x="840" y="375" text-anchor="middle" font-size="10.5" class="muted">Zero hardcoded keys</text>
+    <rect x="764" y="340" width="152" height="44" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1.2"/>
+
+    <rect x="574" y="306" width="358" height="90" rx="12" fill="none" stroke="var(--diagram-line)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Footer -->
+  <line x1="28" y1="408" x2="932" y2="408" stroke="var(--diagram-border)" stroke-width="1"/>
+  <text x="28" y="427" font-size="12.5" class="muted">Never expose internal services directly or embed secrets in Git: verify JWTs at the edge and enforce mTLS everywhere inside.</text>
+
+  <rect x="1" y="1" width="958" height="438" rx="16" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+</svg>

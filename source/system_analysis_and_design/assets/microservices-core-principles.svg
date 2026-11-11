@@ -1,0 +1,258 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 426" role="img" aria-labelledby="title desc">
+  <title id="title">Core Principles of Microservices Architecture</title>
+  <desc id="desc">Microservices combine independent service release pipelines and polyglot technology stacks with loose coupling across APIs and events, decentralized data ownership, and circuit-breaker fault isolation so a failure in one service does not cascade across the platform.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-band: #F1F5F9;
+        --diagram-text: #0F172A;
+        --diagram-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-line: #64748B;
+        --diagram-accent: #0369A1;
+        --diagram-accent-tint: #E0F2FE;
+        --diagram-success: #047857;
+        --diagram-success-tint: #ECFDF5;
+        --diagram-warning: #B45309;
+        --diagram-warning-tint: #FFFBEB;
+        --diagram-danger: #B91C1C;
+        --diagram-danger-tint: #FEF2F2;
+        --diagram-purple: #6D28D9;
+        --diagram-purple-tint: #F5F3FF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-surface: #1E293B;
+          --diagram-band: #162032;
+          --diagram-text: #F8FAFC;
+          --diagram-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-line: #94A3B8;
+          --diagram-accent: #38BDF8;
+          --diagram-accent-tint: #0C4A6E;
+          --diagram-success: #34D399;
+          --diagram-success-tint: #064E3B;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-tint: #451A03;
+          --diagram-danger: #F87171;
+          --diagram-danger-tint: #450A0A;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-tint: #2E1065;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: 0.3;
+        }
+      }
+      [data-theme="dark"] {
+        --diagram-bg: #0F172A;
+        --diagram-surface: #1E293B;
+        --diagram-band: #162032;
+        --diagram-text: #F8FAFC;
+        --diagram-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-line: #94A3B8;
+        --diagram-accent: #38BDF8;
+        --diagram-accent-tint: #0C4A6E;
+        --diagram-success: #34D399;
+        --diagram-success-tint: #064E3B;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-tint: #451A03;
+        --diagram-danger: #F87171;
+        --diagram-danger-tint: #450A0A;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-tint: #2E1065;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: 0.3;
+      }
+      [data-theme="light"] {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-band: #F1F5F9;
+        --diagram-text: #0F172A;
+        --diagram-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-line: #64748B;
+        --diagram-accent: #0369A1;
+        --diagram-accent-tint: #E0F2FE;
+        --diagram-success: #047857;
+        --diagram-success-tint: #ECFDF5;
+        --diagram-warning: #B45309;
+        --diagram-warning-tint: #FFFBEB;
+        --diagram-danger: #B91C1C;
+        --diagram-danger-tint: #FEF2F2;
+        --diagram-purple: #6D28D9;
+        --diagram-purple-tint: #F5F3FF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+      }
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        fill: var(--diagram-text);
+      }
+      .muted { fill: var(--diagram-muted); }
+      .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+      .wire { fill: none; stroke: var(--diagram-line); stroke-width: 2.2; }
+      .flow-rail { fill: none; stroke: var(--diagram-accent); stroke-width: 2.5; opacity: 0.25; }
+      .flow-stream { fill: none; stroke: var(--diagram-accent); stroke-width: 2.5; stroke-dasharray: 8 10; animation: cp-flow 1.8s linear infinite; }
+      @keyframes cp-flow { to { stroke-dashoffset: -36; } }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream { animation: none !important; stroke-dasharray: none !important; }
+        .flow-packet { display: none !important; }
+        animate, animateMotion { dur: 0s !important; repeatCount: 0 !important; }
+      }
+    </style>
+    <filter id="cp-shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+    <marker id="cp-arrow-accent" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0.5 L11 5 L0 9.5 L2.5 5 Z" fill="var(--diagram-accent)"/>
+    </marker>
+    <marker id="cp-arrow-success" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0.5 L11 5 L0 9.5 L2.5 5 Z" fill="var(--diagram-success)"/>
+    </marker>
+    <marker id="cp-arrow-warning" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0.5 L11 5 L0 9.5 L2.5 5 Z" fill="var(--diagram-warning)"/>
+    </marker>
+    <marker id="cp-arrow-start" viewBox="-2 -2 16 14" refX="1" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M12 0.5 L1 5 L12 9.5 L9.5 5 Z" fill="var(--diagram-accent)"/>
+    </marker>
+    <marker id="cp-arrow-muted" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0.5 L11 5 L0 9.5 L2.5 5 Z" fill="var(--diagram-line)"/>
+    </marker>
+    <marker id="cp-arrow-danger" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0.5 L11 5 L0 9.5 L2.5 5 Z" fill="var(--diagram-danger)"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="958" height="424" rx="16" fill="var(--diagram-bg)"/>
+
+  <!-- Header -->
+  <text x="28" y="38" font-size="22" font-weight="700">Foundational Principles of Microservices</text>
+  <text x="28" y="64" font-size="14" class="muted">Autonomy in technology, data, and deployment combined with loose API boundaries and fault isolation.</text>
+
+  <!-- Left Zone: Independent Releases & Polyglot Stacks -->
+  <g filter="url(#cp-shadow)">
+    <rect x="28" y="88" width="444" height="292" rx="14" fill="var(--diagram-band)"/>
+    <path d="M28 102 Q28 88 42 88 H458 Q472 88 472 102 V122 H28 Z" fill="var(--diagram-accent-tint)"/>
+    <text x="44" y="110" font-size="14" font-weight="700" style="fill:var(--diagram-accent)">1. Independent Deployments, Polyglot Stacks &amp; Owned Data</text>
+
+    <!-- Swimlane 1: User Service -->
+    <g>
+      <rect x="44" y="134" width="132" height="234" rx="10" fill="var(--diagram-surface)"/>
+      <rect x="54" y="144" width="112" height="26" rx="6" fill="var(--diagram-accent-tint)"/>
+      <text x="110" y="161" text-anchor="middle" font-size="11.5" font-weight="700" class="mono" style="fill:var(--diagram-accent)">Deploy v1.0</text>
+      <path d="M110 170 V193" fill="none" stroke="var(--diagram-accent)" stroke-width="2.2" marker-end="url(#cp-arrow-accent)"/>
+      <rect x="54" y="194" width="112" height="54" rx="8" fill="var(--diagram-band)"/>
+      <text x="110" y="216" text-anchor="middle" font-size="13" font-weight="700">User Service</text>
+      <text x="110" y="235" text-anchor="middle" font-size="11.5" class="muted">Java · SRP</text>
+      <path d="M110 248 V278" fill="none" stroke="var(--diagram-accent)" stroke-width="2.2" marker-end="url(#cp-arrow-accent)"/>
+      <!-- Owned DB cylinder (rx=38, ry=15 -> 76/30 = 2.53:1, top rim at y=279) -->
+      <path d="M72 294 V334 A38 15 0 0 0 148 334 V294 Z" fill="var(--diagram-surface)" stroke="var(--diagram-accent)" stroke-width="1.5"/>
+      <ellipse cx="110" cy="294" rx="38" ry="15" fill="var(--diagram-accent-tint)" stroke="var(--diagram-accent)" stroke-width="1.5"/>
+      <text x="110" y="329" text-anchor="middle" font-size="11" font-weight="700">User DB</text>
+      <rect x="44" y="134" width="132" height="234" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.2"/>
+    </g>
+
+    <!-- Swimlane 2: Product Service -->
+    <g>
+      <rect x="184" y="134" width="132" height="234" rx="10" fill="var(--diagram-surface)"/>
+      <rect x="194" y="144" width="112" height="26" rx="6" fill="var(--diagram-success-tint)"/>
+      <text x="250" y="161" text-anchor="middle" font-size="11.5" font-weight="700" class="mono" style="fill:var(--diagram-success)">Deploy v3.2</text>
+      <path d="M250 170 V193" fill="none" stroke="var(--diagram-success)" stroke-width="2.2" marker-end="url(#cp-arrow-success)"/>
+      <rect x="194" y="194" width="112" height="54" rx="8" fill="var(--diagram-band)"/>
+      <text x="250" y="216" text-anchor="middle" font-size="13" font-weight="700">Product Service</text>
+      <text x="250" y="235" text-anchor="middle" font-size="11.5" class="muted">Node.js · Scale</text>
+      <path d="M250 248 V278" fill="none" stroke="var(--diagram-success)" stroke-width="2.2" marker-end="url(#cp-arrow-success)"/>
+      <path d="M212 294 V334 A38 15 0 0 0 288 334 V294 Z" fill="var(--diagram-surface)" stroke="var(--diagram-success)" stroke-width="1.5"/>
+      <ellipse cx="250" cy="294" rx="38" ry="15" fill="var(--diagram-success-tint)" stroke="var(--diagram-success)" stroke-width="1.5"/>
+      <text x="250" y="329" text-anchor="middle" font-size="11" font-weight="700">Product DB</text>
+      <rect x="184" y="134" width="132" height="234" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.2"/>
+    </g>
+
+    <!-- Swimlane 3: Order Service -->
+    <g>
+      <rect x="324" y="134" width="132" height="234" rx="10" fill="var(--diagram-surface)"/>
+      <rect x="334" y="144" width="112" height="26" rx="6" fill="var(--diagram-warning-tint)"/>
+      <text x="390" y="161" text-anchor="middle" font-size="11.5" font-weight="700" class="mono" style="fill:var(--diagram-warning)">Deploy v2.1</text>
+      <path d="M390 170 V193" fill="none" stroke="var(--diagram-warning)" stroke-width="2.2" marker-end="url(#cp-arrow-warning)"/>
+      <rect x="334" y="194" width="112" height="54" rx="8" fill="var(--diagram-band)"/>
+      <text x="390" y="216" text-anchor="middle" font-size="13" font-weight="700">Order Service</text>
+      <text x="390" y="235" text-anchor="middle" font-size="11.5" class="muted">Python · Go</text>
+      <path d="M390 248 V278" fill="none" stroke="var(--diagram-warning)" stroke-width="2.2" marker-end="url(#cp-arrow-warning)"/>
+      <path d="M352 294 V334 A38 15 0 0 0 428 334 V294 Z" fill="var(--diagram-surface)" stroke="var(--diagram-warning)" stroke-width="1.5"/>
+      <ellipse cx="390" cy="294" rx="38" ry="15" fill="var(--diagram-warning-tint)" stroke="var(--diagram-warning)" stroke-width="1.5"/>
+      <text x="390" y="329" text-anchor="middle" font-size="11" font-weight="700">Order DB</text>
+      <rect x="324" y="134" width="132" height="234" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.2"/>
+    </g>
+
+    <rect x="28" y="88" width="444" height="292" rx="14" fill="none" stroke="var(--diagram-line)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Right Top Panel: Loose Coupling & Contract Boundaries -->
+  <g filter="url(#cp-shadow)">
+    <rect x="492" y="88" width="440" height="136" rx="14" fill="var(--diagram-band)"/>
+    <path d="M492 102 Q492 88 506 88 H918 Q932 88 932 102 V122 H492 Z" fill="var(--diagram-purple-tint)"/>
+    <text x="508" y="110" font-size="14" font-weight="700" style="fill:var(--diagram-purple)">2. Loose Coupling &amp; High Cohesion</text>
+
+    <rect x="506" y="144" width="106" height="60" rx="10" fill="var(--diagram-surface)"/>
+    <text x="559" y="170" text-anchor="middle" font-size="13" font-weight="700">Service A</text>
+    <text x="559" y="188" text-anchor="middle" font-size="11" class="muted">Single focus</text>
+    <rect x="506" y="144" width="106" height="60" rx="10" fill="none" stroke="var(--diagram-accent)" stroke-width="1.5"/>
+
+    <rect x="812" y="144" width="106" height="60" rx="10" fill="var(--diagram-surface)"/>
+    <text x="865" y="170" text-anchor="middle" font-size="13" font-weight="700">Service B</text>
+    <text x="865" y="188" text-anchor="middle" font-size="11" class="muted">DB hidden</text>
+    <rect x="812" y="144" width="106" height="60" rx="10" fill="none" stroke="var(--diagram-success)" stroke-width="1.5"/>
+
+    <path id="cp-loose-path" d="M613 174 H811" class="flow-rail"/>
+    <path d="M613 174 H811" class="flow-stream" marker-start="url(#cp-arrow-start)" marker-end="url(#cp-arrow-accent)"/>
+    <circle r="3.5" fill="var(--diagram-accent)" class="flow-packet" opacity="0">
+      <set attributeName="opacity" to="1" begin="0.05s"/>
+      <animateMotion dur="2.6s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear">
+        <mpath href="#cp-loose-path"/>
+      </animateMotion>
+    </circle>
+    <text x="712" y="157" text-anchor="middle" font-size="11.5" font-weight="700" style="fill:var(--diagram-accent)">API / Messaging Contract</text>
+    <text x="712" y="196" text-anchor="middle" font-size="10.5" class="muted">No shared memory or DB joins</text>
+
+    <rect x="492" y="88" width="440" height="136" rx="14" fill="none" stroke="var(--diagram-line)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Right Bottom Panel: Fault Isolation & Resilience -->
+  <g filter="url(#cp-shadow)">
+    <rect x="492" y="244" width="440" height="136" rx="14" fill="var(--diagram-band)"/>
+    <path d="M492 258 Q492 244 506 244 H918 Q932 244 932 258 V278 H492 Z" fill="var(--diagram-danger-tint)"/>
+    <text x="508" y="266" font-size="14" font-weight="700" style="fill:var(--diagram-danger)">3. Fault Isolation &amp; Resilience</text>
+
+    <rect x="506" y="298" width="112" height="60" rx="10" fill="var(--diagram-surface)"/>
+    <text x="562" y="323" text-anchor="middle" font-size="13" font-weight="700">Order Service</text>
+    <text x="562" y="341" text-anchor="middle" font-size="11" font-weight="600" style="fill:var(--diagram-success)">Stays healthy</text>
+    <rect x="506" y="298" width="112" height="60" rx="10" fill="none" stroke="var(--diagram-success)" stroke-width="1.5"/>
+
+    <!-- Circuit Breaker Stop -->
+    <rect x="656" y="298" width="112" height="60" rx="10" fill="var(--diagram-warning-tint)"/>
+    <text x="712" y="322" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--diagram-warning)">Circuit Breaker</text>
+    <text x="712" y="340" text-anchor="middle" font-size="11" class="muted">Timeout + Fallback</text>
+    <rect x="656" y="298" width="112" height="60" rx="10" fill="none" stroke="var(--diagram-warning)" stroke-width="1.5"/>
+
+    <rect x="806" y="298" width="112" height="60" rx="10" fill="var(--diagram-danger-tint)"/>
+    <text x="862" y="322" text-anchor="middle" font-size="12.5" font-weight="700" style="fill:var(--diagram-danger)">Payment Svc</text>
+    <text x="862" y="340" text-anchor="middle" font-size="11" font-weight="600" style="fill:var(--diagram-danger)">Fault Contained</text>
+    <rect x="806" y="298" width="112" height="60" rx="10" fill="none" stroke="var(--diagram-danger)" stroke-width="1.5"/>
+
+    <path d="M618 328 H655" class="wire" marker-end="url(#cp-arrow-muted)"/>
+    <path d="M768 328 H805" fill="none" stroke="var(--diagram-danger)" stroke-width="2.2" stroke-dasharray="4 4" marker-end="url(#cp-arrow-danger)"/>
+
+    <rect x="492" y="244" width="440" height="136" rx="14" fill="none" stroke="var(--diagram-line)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Footer -->
+  <line x1="28" y1="396" x2="932" y2="396" stroke="var(--diagram-border)" stroke-width="1"/>
+  <text x="28" y="414" font-size="12.5" class="muted">Autonomy scales engineering velocity; explicit contracts, retries, and circuit breakers prevent cascading failures.</text>
+
+  <rect x="1" y="1" width="958" height="424" rx="16" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+</svg>

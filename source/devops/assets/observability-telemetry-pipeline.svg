@@ -1,0 +1,293 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-labelledby="title desc">
+  <title id="title">Observability and Telemetry Pipeline</title>
+  <desc id="desc">Microservices emit metrics, structured logs, and distributed traces into specialized backends: Prometheus scrapes metrics, ELK Stack or Loki aggregates logs, and OpenTelemetry with Jaeger captures distributed traces. Grafana unifies dashboards across all three signals and dispatches Email, Slack, or PagerDuty alerts when SLO thresholds fail.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-band: #F1F5F9;
+        --diagram-text: #0F172A;
+        --diagram-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-line: #64748B;
+        --diagram-accent: #0369A1;
+        --diagram-accent-tint: #E0F2FE;
+        --diagram-success: #047857;
+        --diagram-success-tint: #ECFDF5;
+        --diagram-warning: #B45309;
+        --diagram-warning-tint: #FFFBEB;
+        --diagram-danger: #B91C1C;
+        --diagram-danger-tint: #FEF2F2;
+        --diagram-purple: #6D28D9;
+        --diagram-purple-tint: #F5F3FF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-surface: #1E293B;
+          --diagram-band: #162032;
+          --diagram-text: #F8FAFC;
+          --diagram-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-line: #94A3B8;
+          --diagram-accent: #38BDF8;
+          --diagram-accent-tint: #0C4A6E;
+          --diagram-success: #34D399;
+          --diagram-success-tint: #064E3B;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-tint: #451A03;
+          --diagram-danger: #F87171;
+          --diagram-danger-tint: #450A0A;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-tint: #2E1065;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: 0.3;
+        }
+      }
+      [data-theme="dark"] {
+        --diagram-bg: #0F172A;
+        --diagram-surface: #1E293B;
+        --diagram-band: #162032;
+        --diagram-text: #F8FAFC;
+        --diagram-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-line: #94A3B8;
+        --diagram-accent: #38BDF8;
+        --diagram-accent-tint: #0C4A6E;
+        --diagram-success: #34D399;
+        --diagram-success-tint: #064E3B;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-tint: #451A03;
+        --diagram-danger: #F87171;
+        --diagram-danger-tint: #450A0A;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-tint: #2E1065;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: 0.3;
+      }
+      [data-theme="light"] {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-band: #F1F5F9;
+        --diagram-text: #0F172A;
+        --diagram-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-line: #64748B;
+        --diagram-accent: #0369A1;
+        --diagram-accent-tint: #E0F2FE;
+        --diagram-success: #047857;
+        --diagram-success-tint: #ECFDF5;
+        --diagram-warning: #B45309;
+        --diagram-warning-tint: #FFFBEB;
+        --diagram-danger: #B91C1C;
+        --diagram-danger-tint: #FEF2F2;
+        --diagram-purple: #6D28D9;
+        --diagram-purple-tint: #F5F3FF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+      }
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        fill: var(--diagram-text);
+      }
+      .muted { fill: var(--diagram-muted); }
+      .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+      .wire { fill: none; stroke: var(--diagram-line); stroke-width: 2; }
+      .flow-rail { fill: none; stroke-width: 2.5; opacity: 0.25; }
+      .flow-stream { fill: none; stroke-width: 2.5; stroke-dasharray: 8 10; animation: obs-flow 1.8s linear infinite; }
+      @keyframes obs-flow { to { stroke-dashoffset: -36; } }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream {
+          animation: none !important;
+          stroke-dasharray: none !important;
+        }
+        .flow-packet {
+          display: none !important;
+        }
+        animate,
+        animateMotion {
+          dur: 0s !important;
+          repeatCount: 0 !important;
+        }
+      }
+    </style>
+    <filter id="obs-shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+    <marker id="obs-arrow-warn" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="10" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0.5 L11 5 L0 9.5 L2.5 5 Z" fill="var(--diagram-warning)"/>
+    </marker>
+    <marker id="obs-arrow-purple" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="10" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0.5 L11 5 L0 9.5 L2.5 5 Z" fill="var(--diagram-purple)"/>
+    </marker>
+    <marker id="obs-arrow-accent" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="10" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0.5 L11 5 L0 9.5 L2.5 5 Z" fill="var(--diagram-accent)"/>
+    </marker>
+    <marker id="obs-arrow-danger" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="10" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0.5 L11 5 L0 9.5 L2.5 5 Z" fill="var(--diagram-danger)"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="958" height="438" rx="16" fill="var(--diagram-bg)"/>
+
+  <!-- Header -->
+  <text x="28" y="38" font-size="22" font-weight="700">Observability &amp; Telemetry Pipeline</text>
+  <text x="28" y="64" font-size="14" class="muted">Services expose health checks, metrics, structured logs, and trace IDs into centralized dashboards and alerts.</text>
+
+  <!-- Left Column: Microservices Emitting Telemetry -->
+  <g filter="url(#obs-shadow)">
+    <rect x="28" y="92" width="184" height="84" rx="12" fill="var(--diagram-surface)"/>
+    <path d="M28 104 Q28 92 40 92 H200 Q212 92 212 104 V120 H28 Z" fill="var(--diagram-accent-tint)"/>
+    <text x="42" y="111" font-size="13" font-weight="700" style="fill:var(--diagram-accent)">User Service</text>
+    <text x="198" y="111" text-anchor="end" font-size="11.5" font-weight="600" class="mono muted">:8081</text>
+    <text x="42" y="142" font-size="11.5" class="mono">/actuator/prometheus</text>
+    <text x="42" y="161" font-size="11.5" class="muted">Logs + traceparent ID</text>
+    <rect x="28" y="92" width="184" height="84" rx="12" fill="none" stroke="var(--diagram-accent)" stroke-width="1.5"/>
+  </g>
+
+  <g filter="url(#obs-shadow)">
+    <rect x="28" y="194" width="184" height="84" rx="12" fill="var(--diagram-surface)"/>
+    <path d="M28 206 Q28 194 40 194 H200 Q212 194 212 206 V222 H28 Z" fill="var(--diagram-success-tint)"/>
+    <text x="42" y="213" font-size="13" font-weight="700" style="fill:var(--diagram-success)">Order Service</text>
+    <text x="198" y="213" text-anchor="end" font-size="11.5" font-weight="600" class="mono muted">:8083</text>
+    <text x="42" y="244" font-size="11.5" class="mono">/actuator/prometheus</text>
+    <text x="42" y="263" font-size="11.5" class="muted">Logs + traceparent ID</text>
+    <rect x="28" y="194" width="184" height="84" rx="12" fill="none" stroke="var(--diagram-success)" stroke-width="1.5"/>
+  </g>
+
+  <g filter="url(#obs-shadow)">
+    <rect x="28" y="296" width="184" height="84" rx="12" fill="var(--diagram-surface)"/>
+    <path d="M28 308 Q28 296 40 296 H200 Q212 296 212 308 V324 H28 Z" fill="var(--diagram-warning-tint)"/>
+    <text x="42" y="315" font-size="13" font-weight="700" style="fill:var(--diagram-warning)">Payment Service</text>
+    <text x="198" y="315" text-anchor="end" font-size="11.5" font-weight="600" class="mono muted">:8084</text>
+    <text x="42" y="346" font-size="11.5" class="mono">/actuator/prometheus</text>
+    <text x="42" y="365" font-size="11.5" class="muted">Logs + traceparent ID</text>
+    <rect x="28" y="296" width="184" height="84" rx="12" fill="none" stroke="var(--diagram-warning)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Telemetry Bus Spine connecting Services to Specialized Collectors -->
+  <path d="M212 134 H244" class="wire"/>
+  <path d="M212 236 H244" class="wire"/>
+  <path d="M212 338 H244" class="wire"/>
+  <line x1="244" y1="134" x2="244" y2="338" stroke="var(--diagram-line)" stroke-width="2.5"/>
+  <circle cx="244" cy="134" r="3.5" fill="var(--diagram-line)"/>
+  <circle cx="244" cy="236" r="3.5" fill="var(--diagram-line)"/>
+  <circle cx="244" cy="338" r="3.5" fill="var(--diagram-line)"/>
+
+  <!-- Three Signal Branches: Metrics, Logs, Traces -->
+  <path id="obs-metrics-path" d="M244 134 H322" class="flow-rail" stroke="var(--diagram-warning)"/>
+  <path d="M244 134 H322" class="flow-stream" stroke="var(--diagram-warning)" marker-end="url(#obs-arrow-warn)"/>
+  <circle class="flow-packet" r="3.5" fill="var(--diagram-warning)" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.05s"/>
+    <animateMotion dur="2s" begin="0.05s" repeatCount="indefinite" rotate="auto"><mpath href="#obs-metrics-path"/></animateMotion>
+  </circle>
+  <text x="283" y="122" text-anchor="middle" font-size="11.5" font-weight="700" style="fill:var(--diagram-warning)">Metrics</text>
+
+  <path id="obs-logs-path" d="M244 236 H322" class="flow-rail" stroke="var(--diagram-purple)"/>
+  <path d="M244 236 H322" class="flow-stream" stroke="var(--diagram-purple)" marker-end="url(#obs-arrow-purple)"/>
+  <circle class="flow-packet" r="3.5" fill="var(--diagram-purple)" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.5s"/>
+    <animateMotion dur="2s" begin="0.5s" repeatCount="indefinite" rotate="auto"><mpath href="#obs-logs-path"/></animateMotion>
+  </circle>
+  <text x="283" y="224" text-anchor="middle" font-size="11.5" font-weight="700" style="fill:var(--diagram-purple)">Logs</text>
+
+  <path id="obs-traces-path" d="M244 338 H322" class="flow-rail" stroke="var(--diagram-accent)"/>
+  <path d="M244 338 H322" class="flow-stream" stroke="var(--diagram-accent)" marker-end="url(#obs-arrow-accent)"/>
+  <circle class="flow-packet" r="3.5" fill="var(--diagram-accent)" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.9s"/>
+    <animateMotion dur="2s" begin="0.9s" repeatCount="indefinite" rotate="auto"><mpath href="#obs-traces-path"/></animateMotion>
+  </circle>
+  <text x="283" y="326" text-anchor="middle" font-size="11.5" font-weight="700" style="fill:var(--diagram-accent)">Traces</text>
+
+  <!-- Middle Column: Telemetry Collectors -->
+  <g filter="url(#obs-shadow)">
+    <rect x="326" y="92" width="236" height="84" rx="12" fill="var(--diagram-surface)"/>
+    <path d="M326 104 Q326 92 338 92 H550 Q562 92 562 104 V120 H326 Z" fill="var(--diagram-warning-tint)"/>
+    <text x="444" y="111" text-anchor="middle" font-size="13.5" font-weight="700" style="fill:var(--diagram-warning)">Prometheus</text>
+    <text x="444" y="142" text-anchor="middle" font-size="12.5" font-weight="600">Time-Series Metrics</text>
+    <text x="444" y="161" text-anchor="middle" font-size="11.5" class="muted">Scrapes CPU · latency · HTTP rates</text>
+    <rect x="326" y="92" width="236" height="84" rx="12" fill="none" stroke="var(--diagram-warning)" stroke-width="1.5"/>
+  </g>
+
+  <g filter="url(#obs-shadow)">
+    <rect x="326" y="194" width="236" height="84" rx="12" fill="var(--diagram-surface)"/>
+    <path d="M326 206 Q326 194 338 194 H550 Q562 194 562 206 V222 H326 Z" fill="var(--diagram-purple-tint)"/>
+    <text x="444" y="213" text-anchor="middle" font-size="13.5" font-weight="700" style="fill:var(--diagram-purple)">ELK Stack / Loki</text>
+    <text x="444" y="244" text-anchor="middle" font-size="12.5" font-weight="600">Centralized Logs</text>
+    <text x="444" y="263" text-anchor="middle" font-size="11.5" class="muted">Indexes JSON logs &amp; stack traces</text>
+    <rect x="326" y="194" width="236" height="84" rx="12" fill="none" stroke="var(--diagram-purple)" stroke-width="1.5"/>
+  </g>
+
+  <g filter="url(#obs-shadow)">
+    <rect x="326" y="296" width="236" height="84" rx="12" fill="var(--diagram-surface)"/>
+    <path d="M326 308 Q326 296 338 296 H550 Q562 296 562 308 V324 H326 Z" fill="var(--diagram-accent-tint)"/>
+    <text x="444" y="315" text-anchor="middle" font-size="13.5" font-weight="700" style="fill:var(--diagram-accent)">OpenTelemetry / Jaeger</text>
+    <text x="444" y="346" text-anchor="middle" font-size="12.5" font-weight="600">Distributed Tracing</text>
+    <text x="444" y="365" text-anchor="middle" font-size="11.5" class="muted">Correlates multi-hop request spans</text>
+    <rect x="326" y="296" width="236" height="84" rx="12" fill="none" stroke="var(--diagram-accent)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Connectors: Collectors -> Grafana Unified Visualization -->
+  <path d="M562 134 H582 Q592 134 592 144 V175 Q592 185 602 185 H614" class="flow-rail" stroke="var(--diagram-warning)"/>
+  <path d="M562 134 H582 Q592 134 592 144 V175 Q592 185 602 185 H614" class="flow-stream" stroke="var(--diagram-warning)" marker-end="url(#obs-arrow-warn)"/>
+
+  <path d="M562 236 H614" class="flow-rail" stroke="var(--diagram-purple)"/>
+  <path d="M562 236 H614" class="flow-stream" stroke="var(--diagram-purple)" marker-end="url(#obs-arrow-purple)"/>
+
+  <path d="M562 338 H582 Q592 338 592 328 V311 Q592 301 602 301 H614" class="flow-rail" stroke="var(--diagram-accent)"/>
+  <path d="M562 338 H582 Q592 338 592 328 V311 Q592 301 602 301 H614" class="flow-stream" stroke="var(--diagram-accent)" marker-end="url(#obs-arrow-accent)"/>
+
+  <!-- Right-Middle: Grafana Dashboards -->
+  <g filter="url(#obs-shadow)">
+    <rect x="618" y="114" width="158" height="244" rx="14" fill="var(--diagram-band)"/>
+    <path d="M618 128 Q618 114 632 114 H762 Q776 114 776 128 V148 H618 Z" fill="var(--diagram-surface)"/>
+    <text x="697" y="136" text-anchor="middle" font-size="14" font-weight="700">Grafana</text>
+
+    <rect x="630" y="160" width="134" height="50" rx="8" fill="var(--diagram-surface)"/>
+    <text x="697" y="182" text-anchor="middle" font-size="12.5" font-weight="600">Dashboards</text>
+    <text x="697" y="199" text-anchor="middle" font-size="11" class="muted">p99 latency · error rate</text>
+    <rect x="630" y="160" width="134" height="50" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1.2"/>
+
+    <rect x="630" y="218" width="134" height="50" rx="8" fill="var(--diagram-surface)"/>
+    <text x="697" y="240" text-anchor="middle" font-size="12.5" font-weight="600">Log Query</text>
+    <text x="697" y="257" text-anchor="middle" font-size="11" class="muted">Filter by trace_id</text>
+    <rect x="630" y="218" width="134" height="50" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1.2"/>
+
+    <rect x="630" y="276" width="134" height="50" rx="8" fill="var(--diagram-surface)"/>
+    <text x="697" y="298" text-anchor="middle" font-size="12.5" font-weight="600">Trace View</text>
+    <text x="697" y="315" text-anchor="middle" font-size="11" class="muted">Pinpoint bottleneck</text>
+    <rect x="630" y="276" width="134" height="50" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1.2"/>
+
+    <text x="697" y="346" text-anchor="middle" font-size="11.5" font-weight="600" style="fill:var(--diagram-accent)">Unified Correlation</text>
+    <rect x="618" y="114" width="158" height="244" rx="14" fill="none" stroke="var(--diagram-line)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Connector: Grafana -> Alerts -->
+  <path id="obs-alert-path" d="M776 236 H818" class="flow-rail" stroke="var(--diagram-danger)"/>
+  <path d="M776 236 H818" class="flow-stream" stroke="var(--diagram-danger)" marker-end="url(#obs-arrow-danger)"/>
+  <circle class="flow-packet" r="3.5" fill="var(--diagram-danger)" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.3s"/>
+    <animateMotion dur="1.8s" begin="0.3s" repeatCount="indefinite" rotate="auto"><mpath href="#obs-alert-path"/></animateMotion>
+  </circle>
+
+  <!-- Far Right: Alerts -->
+  <g filter="url(#obs-shadow)">
+    <rect x="822" y="168" width="112" height="136" rx="12" fill="var(--diagram-surface)"/>
+    <path d="M822 180 Q822 168 834 168 H922 Q934 168 934 180 V198 H822 Z" fill="var(--diagram-danger-tint)"/>
+    <text x="878" y="188" text-anchor="middle" font-size="13.5" font-weight="700" style="fill:var(--diagram-danger)">Alerts</text>
+    <text x="878" y="222" text-anchor="middle" font-size="12" font-weight="600">Slack / Email</text>
+    <text x="878" y="246" text-anchor="middle" font-size="12" font-weight="600">PagerDuty</text>
+    <text x="878" y="274" text-anchor="middle" font-size="11" class="muted">SLO threshold rules</text>
+    <text x="878" y="290" text-anchor="middle" font-size="11" class="muted">Health &amp; crash alerts</text>
+    <rect x="822" y="168" width="112" height="136" rx="12" fill="none" stroke="var(--diagram-danger)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Footer -->
+  <line x1="28" y1="404" x2="932" y2="404" stroke="var(--diagram-border)" stroke-width="1"/>
+  <text x="28" y="424" font-size="12.5" class="muted">Spring Boot Actuator exposes readiness/health probes; shared trace IDs link metrics spikes directly to failing logs and traces.</text>
+
+  <rect x="1" y="1" width="958" height="438" rx="16" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+</svg>

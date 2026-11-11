@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" role="img" aria-labelledby="title desc">
+  <title id="title">Microservices Testing Pyramid and Non-Functional Verification</title>
+  <desc id="desc">A microservices testing strategy combines a broad base of fast unit tests, Testcontainers integration suites, and consumer-driven contract tests with targeted end-to-end tests, paired alongside load testing and chaos engineering probes.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-band: #F1F5F9;
+        --diagram-text: #0F172A;
+        --diagram-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-line: #64748B;
+        --diagram-accent: #0369A1;
+        --diagram-accent-tint: #E0F2FE;
+        --diagram-success: #047857;
+        --diagram-success-tint: #ECFDF5;
+        --diagram-warning: #B45309;
+        --diagram-warning-tint: #FFFBEB;
+        --diagram-danger: #B91C1C;
+        --diagram-danger-tint: #FEF2F2;
+        --diagram-purple: #6D28D9;
+        --diagram-purple-tint: #F5F3FF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-surface: #1E293B;
+          --diagram-band: #162032;
+          --diagram-text: #F8FAFC;
+          --diagram-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-line: #94A3B8;
+          --diagram-accent: #38BDF8;
+          --diagram-accent-tint: #0C4A6E;
+          --diagram-success: #34D399;
+          --diagram-success-tint: #064E3B;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-tint: #451A03;
+          --diagram-danger: #F87171;
+          --diagram-danger-tint: #450A0A;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-tint: #2E1065;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: 0.3;
+        }
+      }
+      [data-theme="dark"] {
+        --diagram-bg: #0F172A;
+        --diagram-surface: #1E293B;
+        --diagram-band: #162032;
+        --diagram-text: #F8FAFC;
+        --diagram-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-line: #94A3B8;
+        --diagram-accent: #38BDF8;
+        --diagram-accent-tint: #0C4A6E;
+        --diagram-success: #34D399;
+        --diagram-success-tint: #064E3B;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-tint: #451A03;
+        --diagram-danger: #F87171;
+        --diagram-danger-tint: #450A0A;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-tint: #2E1065;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: 0.3;
+      }
+      [data-theme="light"] {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-band: #F1F5F9;
+        --diagram-text: #0F172A;
+        --diagram-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-line: #64748B;
+        --diagram-accent: #0369A1;
+        --diagram-accent-tint: #E0F2FE;
+        --diagram-success: #047857;
+        --diagram-success-tint: #ECFDF5;
+        --diagram-warning: #B45309;
+        --diagram-warning-tint: #FFFBEB;
+        --diagram-danger: #B91C1C;
+        --diagram-danger-tint: #FEF2F2;
+        --diagram-purple: #6D28D9;
+        --diagram-purple-tint: #F5F3FF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+      }
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        fill: var(--diagram-text);
+      }
+      .muted { fill: var(--diagram-muted); }
+      .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream { animation: none !important; stroke-dasharray: none !important; }
+        .flow-packet { display: none !important; }
+      }
+    </style>
+    <filter id="tp-shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+    <marker id="tp-up" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="10" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0.5 L11 5 L0 9.5 L2.5 5 Z" fill="var(--diagram-line)"/>
+    </marker>
+    <marker id="tp-down" viewBox="-2 -2 16 14" refX="1" refY="5" markerWidth="10" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M12 0.5 L1 5 L12 9.5 L9.5 5 Z" fill="var(--diagram-line)"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="958" height="428" rx="16" fill="var(--diagram-bg)"/>
+
+  <!-- Header -->
+  <text x="28" y="38" font-size="22" font-weight="700">Microservices Testing Strategy &amp; Quality Gates</text>
+  <text x="28" y="64" font-size="14" class="muted">Validate services fast at the unit and contract layers before committing to expensive multi-service E2E suites.</text>
+
+  <!-- Left Axis: Scope vs Speed -->
+  <text x="26" y="110" font-size="11" font-weight="700" style="fill:var(--diagram-danger)">Slower</text>
+  <text x="26" y="125" font-size="10.5" class="muted">Full stack</text>
+  <line x1="52" y1="142" x2="52" y2="330" stroke="var(--diagram-line)" stroke-width="1.8" marker-start="url(#tp-down)" marker-end="url(#tp-up)"/>
+  <text x="26" y="354" font-size="11" font-weight="700" style="fill:var(--diagram-success)">Faster</text>
+  <text x="26" y="369" font-size="10.5" class="muted">High volume</text>
+
+  <!-- Stepped Microservices Testing Pyramid (Centered around x=328) -->
+  <!-- Peak: End-to-End -->
+  <g filter="url(#tp-shadow)">
+    <rect x="228" y="92" width="200" height="58" rx="10" fill="var(--diagram-danger-tint)"/>
+    <text x="328" y="116" text-anchor="middle" font-size="13.5" font-weight="700" style="fill:var(--diagram-danger)">End-to-End (E2E)</text>
+    <text x="328" y="136" text-anchor="middle" font-size="11.5" class="muted">Critical journeys · Compose / K8s</text>
+    <rect x="228" y="92" width="200" height="58" rx="10" fill="none" stroke="var(--diagram-danger)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Tier 3: Contract Testing -->
+  <g filter="url(#tp-shadow)">
+    <rect x="188" y="162" width="280" height="60" rx="10" fill="var(--diagram-purple-tint)"/>
+    <text x="328" y="187" text-anchor="middle" font-size="13.5" font-weight="700" style="fill:var(--diagram-purple)">Contract Testing (Pact)</text>
+    <text x="328" y="207" text-anchor="middle" font-size="11.5" class="muted">Consumer-provider JSON/event contracts</text>
+    <rect x="188" y="162" width="280" height="60" rx="10" fill="none" stroke="var(--diagram-purple)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Tier 2: Integration Testing -->
+  <g filter="url(#tp-shadow)">
+    <rect x="148" y="234" width="360" height="62" rx="10" fill="var(--diagram-accent-tint)"/>
+    <text x="328" y="259" text-anchor="middle" font-size="13.5" font-weight="700" style="fill:var(--diagram-accent)">Integration Tests (Testcontainers)</text>
+    <text x="328" y="280" text-anchor="middle" font-size="11.5" class="muted">REST controllers · real DB &amp; Kafka containers</text>
+    <rect x="148" y="234" width="360" height="62" rx="10" fill="none" stroke="var(--diagram-accent)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Base: Unit Testing -->
+  <g filter="url(#tp-shadow)">
+    <rect x="108" y="308" width="440" height="66" rx="10" fill="var(--diagram-success-tint)"/>
+    <text x="328" y="334" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--diagram-success)">Unit Tests (JUnit 5 · Mockito)</text>
+    <text x="328" y="356" text-anchor="middle" font-size="12" class="muted">Isolated domain &amp; service rules in milliseconds per commit</text>
+    <rect x="108" y="308" width="440" height="66" rx="10" fill="none" stroke="var(--diagram-success)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Right Side: Non-Functional & Resilience Gates -->
+  <g filter="url(#tp-shadow)">
+    <rect x="576" y="92" width="356" height="134" rx="14" fill="var(--diagram-band)"/>
+    <path d="M576 106 Q576 92 590 92 H918 Q932 92 932 106 V126 H576 Z" fill="var(--diagram-warning-tint)"/>
+    <text x="594" y="114" font-size="13.5" font-weight="700" style="fill:var(--diagram-warning)">Load &amp; Performance Testing</text>
+
+    <rect x="592" y="138" width="324" height="74" rx="9" fill="var(--diagram-surface)"/>
+    <text x="608" y="160" font-size="12.5" font-weight="700">Tools: Apache JMeter · k6 · Gatling</text>
+    <text x="608" y="180" font-size="11.5" class="muted">• Verifies throughput (RPS) &amp; p95/p99 latency</text>
+    <text x="608" y="198" font-size="11.5" class="muted">• Validates K8s HPA autoscaling under bursts</text>
+    <rect x="592" y="138" width="324" height="74" rx="9" fill="none" stroke="var(--diagram-border)" stroke-width="1.2"/>
+
+    <rect x="576" y="92" width="356" height="134" rx="14" fill="none" stroke="var(--diagram-warning)" stroke-width="1.5"/>
+  </g>
+
+  <g filter="url(#tp-shadow)">
+    <rect x="576" y="240" width="356" height="134" rx="14" fill="var(--diagram-band)"/>
+    <path d="M576 254 Q576 240 590 240 H918 Q932 240 932 254 V274 H576 Z" fill="var(--diagram-accent-tint)"/>
+    <text x="594" y="262" font-size="13.5" font-weight="700" style="fill:var(--diagram-accent)">Resilience &amp; Readiness Checks</text>
+
+    <rect x="592" y="286" width="324" height="74" rx="9" fill="var(--diagram-surface)"/>
+    <text x="608" y="308" font-size="12.5" font-weight="700">Probes &amp; Chaos Verification</text>
+    <text x="608" y="328" font-size="11.5" class="muted">• Injects timeouts &amp; validates circuit breakers</text>
+    <text x="608" y="346" font-size="11.5" class="muted">• Confirms /actuator/health readiness gates</text>
+    <rect x="592" y="286" width="324" height="74" rx="9" fill="none" stroke="var(--diagram-border)" stroke-width="1.2"/>
+
+    <rect x="576" y="240" width="356" height="134" rx="14" fill="none" stroke="var(--diagram-accent)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Footer -->
+  <line x1="28" y1="394" x2="932" y2="394" stroke="var(--diagram-border)" stroke-width="1"/>
+  <text x="28" y="413" font-size="12.5" class="muted">Contract tests catch breaking schema changes without deploying the entire cluster; reserve slow E2E runs for critical paths.</text>
+
+  <rect x="1" y="1" width="958" height="428" rx="16" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+</svg>

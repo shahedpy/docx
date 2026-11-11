@@ -14,6 +14,12 @@ A cluster has a control plane and worker nodes. Managed Kubernetes services
 operate much of the control plane; self-managed installations require the
 operator to run and protect those components.
 
+.. figure:: assets/kubernetes-cluster-architecture.svg
+   :alt: Kubernetes cluster architecture showing kubectl communicating over HTTPS with the control plane kube-apiserver, etcd, scheduler, and controller manager, plus worker nodes running kubelet, kube-proxy, and microservice pods.
+   :width: 100%
+
+   Kubernetes control plane components coordinate desired cluster state via the API server and etcd while worker node agents run microservice pods.
+
 .. list-table:: Core Kubernetes components
    :header-rows: 1
    :widths: 28 72
