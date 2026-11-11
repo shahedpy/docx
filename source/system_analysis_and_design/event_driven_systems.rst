@@ -91,6 +91,40 @@ independent consumers.
 
    Competing workers divide work; independent subscribers each receive an event.
 
+.. _event-driven-messaging-systems-comparison:
+
+Messaging Systems Comparison
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Choosing a broker depends on whether a workload needs flexible per-message routing,
+managed operational simplicity, JMS enterprise compatibility, or high-throughput
+partitioned log replay:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 18 24 30 28
+
+   * - System
+     - Architecture Model
+     - Delivery & Routing Strengths
+     - Best Fit
+   * - **RabbitMQ**
+     - AMQP smart broker / push consumers
+     - Flexible exchange routing (``Direct``, ``Fanout``, ``Topic``, ``Headers``); deletes ACKed messages; built-in dead-letter queues (DLQs)
+     - Background task queues, complex routing rules, RPC/workflow orchestration
+   * - **Apache Kafka**
+     - Distributed append-only commit log
+     - Pull-based consumer groups with independent offsets; disk retention enables replay across independent pipelines
+     - High-volume telemetry, event streaming, CDC, microservices event backbone
+   * - **ActiveMQ**
+     - Classic JMS broker (queues & topics)
+     - Native JMS API compatibility with OpenWire, AMQP, and STOMP protocol support
+     - Existing Java EE / enterprise integrations standardized on JMS
+   * - **Amazon SQS**
+     - Fully managed cloud queue
+     - Zero broker ops; Standard queues (at-least-once, massive scale) and FIFO queues (strict ordering + deduplication)
+     - AWS serverless and cloud-native worker decoupling without managing servers
+
 .. _event-driven-topics-partitions-consumer-groups:
 
 Topics, Partitions, and Consumer Groups
@@ -106,8 +140,44 @@ in the same partition and retain their relative order. A consumer group lets
 multiple workers share a topic's partitions; within one group, a partition is
 normally assigned to one active consumer at a time. Adding more consumers
 than partitions does not increase parallelism for that topic. Consumer offsets
-record progress and can be replayed according to the broker's retention and
+record progress and can be replayed according to the broker's retention
 configuration.
+
+In Apache Kafka, cluster metadata, partition leadership, and broker membership
+are managed internally by **KRaft** (Kafka Raft metadata mode), which replaces
+legacy external Apache ZooKeeper coordination.
+
+.. figure:: assets/kafka-topics-partitions-consumers.svg
+   :alt: Apache Kafka architecture showing producers hashing orderId keys into append-only topic partitions P0, P1, and P2 coordinated by KRaft quorum, consumed in parallel within the Billing consumer group and broadcast independently to the Analytics consumer group.
+   :align: center
+
+   Apache Kafka partition key ordering, KRaft coordination, and independent consumer group offsets.
+
+.. _event-driven-rabbitmq-exchanges:
+
+RabbitMQ AMQP Exchanges
+~~~~~~~~~~~~~~~~~~~~~~~
+
+In AMQP 0-9-1 brokers such as RabbitMQ, producers publish messages to an
+**Exchange** rather than directly to a queue. The exchange evaluates message
+attributes against **Bindings** to route copies into zero or more target queues,
+where workers consume and acknowledge each item independently:
+
+- **Direct Exchange:** Delivers to queues whose binding key matches the
+  message's ``routingKey`` exactly (for example, ``order.paid``).
+- **Fanout Exchange:** Ignores routing keys and broadcasts a copy to every
+  bound queue (useful for parallel notifications or audit pipelines).
+- **Topic Exchange:** Routes using dot-delimited wildcard patterns where
+  ``*`` matches one word and ``#`` matches zero or more words (for example,
+  ``order.*`` or ``eu.payments.#``).
+- **Headers Exchange:** Matches message header key-value maps instead of
+  routing keys using ``x-match: all`` or ``x-match: any`` rules.
+
+.. figure:: assets/rabbitmq-exchange-routing.svg
+   :alt: RabbitMQ AMQP message flow from Producer into Direct, Fanout, Topic, and Headers exchanges evaluating bindings to email_queue, analytics_queue, and audit_pdf_queue consumed with acknowledgments by workers.
+   :align: center
+
+   RabbitMQ exchange types and queue binding behavior.
 
 .. _event-driven-event:
 
