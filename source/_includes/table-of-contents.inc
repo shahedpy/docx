@@ -64,7 +64,7 @@ Recommended learning path
     apply :doc:`REST API design patterns <backend/rest_api_design_patterns>`, guard
     endpoints against :doc:`Web Security Threats <backend/web_security_threats>`, secure
     workflows with :doc:`Authentication <authentication/index>`, and build production
-    services using :doc:`Django <backend/django/index>`
+    services using :doc:`Spring Boot <backend/spring_boot/index>`, :doc:`Django <backend/django/index>`,
     or :doc:`FastAPI <backend/fastapi/index>` in :doc:`Backend Development <backend/index>`.
     After Quick Start, use Django → Project Structure and Best Practices →
     :doc:`Organizing Django Applications Using an apps/ Directory
@@ -148,8 +148,8 @@ Reference and further reading
   autonomous domain services, API gateways, database-per-service, sagas, Docker, Kubernetes, and observability.
 - :doc:`System design practice <system_analysis_and_design/interview_questions>`:
   realistic architecture interview scenarios and trade-off analyses.
-- :doc:`Django <backend/django/index>` and :doc:`FastAPI <backend/fastapi/index>`:
-  framework-specific implementation guides.
+- :doc:`Spring Boot <backend/spring_boot/index>`, :doc:`Django <backend/django/index>`,
+  and :doc:`FastAPI <backend/fastapi/index>`: framework-specific implementation guides.
 - :doc:`Organizing Django Applications Using an apps/ Directory <backend/django/application_directory>`:
   Django project layouts, import paths, and safe relocation of existing apps.
 - :doc:`OpenAPI 3 with drf-spectacular <backend/django/rest_framework/drf_spectacular>`:
