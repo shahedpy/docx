@@ -1,0 +1,285 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" role="img" aria-labelledby="fitts-title fitts-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="fitts-title">Fitts's Law: Target Size, Movement Distance, and Ergonomic Reach</title>
+  <desc id="fitts-desc">Infographic illustrating Fitts's Law (T = a + b log2(1 + D/W)). Compares slow, error-prone pointing at a distant narrow 76px button against rapid acquisition of a larger 44px-tall button at shorter travel distance, paired with mobile thumb arc reach, infinite-width screen edges, and WCAG 2.2 SC 2.5.8 target size guidance.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #EA580C;
+        --diagram-accent-surface: #FFF7ED;
+        --diagram-accent-border: #FDBA74;
+        --diagram-header-bg: #EA580C;
+        --diagram-success: #16A34A;
+        --diagram-success-surface: #F0FDF4;
+        --diagram-success-border: #BBF7D0;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+        --badge-accent-text: #FFFFFF;
+        --diagram-header-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #152238;
+          --diagram-surface-subtle: #0F172A;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #FB923C;
+          --diagram-accent-surface: #431407;
+          --diagram-accent-border: #9A3412;
+          --diagram-header-bg: #7C2D12;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #047857;
+          --diagram-danger: #F87171;
+          --diagram-danger-surface: #450A0A;
+          --diagram-danger-border: #991B1B;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .35;
+          --badge-accent-text: #0F172A;
+          --diagram-header-text: #FFFFFF;
+          --badge-success-text: #022C22;
+          --badge-danger-text: #450A0A;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #152238;
+        --diagram-surface-subtle: #0F172A;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #FB923C;
+        --diagram-accent-surface: #431407;
+        --diagram-accent-border: #9A3412;
+        --diagram-header-bg: #7C2D12;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #047857;
+        --diagram-danger: #F87171;
+        --diagram-danger-surface: #450A0A;
+        --diagram-danger-border: #991B1B;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .35;
+        --badge-accent-text: #0F172A;
+        --diagram-header-text: #FFFFFF;
+        --badge-success-text: #022C22;
+        --badge-danger-text: #450A0A;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #EA580C;
+        --diagram-accent-surface: #FFF7ED;
+        --diagram-accent-border: #FDBA74;
+        --diagram-header-bg: #EA580C;
+        --diagram-success: #16A34A;
+        --diagram-success-surface: #F0FDF4;
+        --diagram-success-border: #BBF7D0;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+        --badge-accent-text: #FFFFFF;
+        --diagram-header-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+      }
+
+      @keyframes glideCursor {
+        0% { transform: translate(-42px, 0px); }
+        45% { transform: translate(0px, 0px); }
+        55% { transform: translate(0px, 0px) scale(0.92); }
+        65% { transform: translate(0px, 0px) scale(1); }
+        100% { transform: translate(-42px, 0px); }
+      }
+      @keyframes rippleRing {
+        0%, 45% { r: 6px; opacity: 0; }
+        52% { r: 12px; opacity: 0.85; }
+        70% { r: 21px; opacity: 0; }
+        100% { r: 6px; opacity: 0; }
+      }
+
+      .cursor-motion {
+        animation: glideCursor 3.2s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+        transform-origin: 444px 55px;
+      }
+      .click-ripple {
+        animation: rippleRing 3.2s ease-out infinite;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .cursor-motion, .click-ripple {
+          animation: none !important;
+        }
+      }
+    </style>
+    <filter id="shadow-fitts" x="-5%" y="-5%" width="110%" height="114%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .05)" />
+    </filter>
+    <marker id="arrow-fitts-danger" viewBox="-2 -2 14 14" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L10 5L1 9L3.2 5Z" fill="var(--diagram-danger, #DC2626)"/>
+    </marker>
+    <marker id="arrow-fitts-accent" viewBox="-2 -2 14 14" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L10 5L1 9L3.2 5Z" fill="var(--diagram-accent, #EA580C)"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="960" height="390" rx="14" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+
+  <!-- ================= HEADER REGION ================= -->
+  <g transform="translate(30, 20)">
+    <rect x="0" y="0" width="234" height="20" rx="4" fill="var(--diagram-accent-surface, #FFF7ED)" stroke="var(--diagram-accent-border, #FDBA74)" stroke-width="1"/>
+    <text x="117" y="13.5" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-accent, #EA580C)" letter-spacing="0.06em" text-anchor="middle">HUMAN FACTORS / MOTOR SPEED</text>
+    <text x="0" y="42" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="750" fill="var(--diagram-title, #0F172A)">1. Fitts's Law: Target Size &amp; Movement Distance</text>
+    <text x="0" y="60" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted, #526176)">Wider interactive targets (W) and shorter travel distances (D) reduce movement time and prevent overshoots.</text>
+  </g>
+
+  <!-- ================= LEFT PANEL: DISTANCE & WIDTH ACQUISITION LANES ================= -->
+  <g id="card-fitts-comparison">
+    <rect x="30" y="92" width="560" height="278" rx="12" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow-fitts)"/>
+    <path d="M 30 104 A 12 12 0 0 1 42 92 H 578 A 12 12 0 0 1 590 104 V 130 H 30 Z" fill="var(--diagram-header-bg, #EA580C)"/>
+
+    <text x="46" y="115" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--diagram-header-text, #FFFFFF)">1. FITTS'S LAW</text>
+    <text x="148" y="115" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="600" fill="var(--diagram-header-text, #FFFFFF)">• Easy Reach &amp; Target Hitboxes</text>
+
+    <!-- Formula Pill -->
+    <rect x="368" y="100" width="208" height="22" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent-border, #FDBA74)" stroke-width="1"/>
+    <text x="472" y="114.5" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="750" fill="var(--diagram-title, #0F172A)" text-anchor="middle">T = a + b · log₂(1 + D / W)</text>
+
+    <!-- Lane 1: Small, Distant Target -->
+    <g transform="translate(46, 142)">
+      <rect width="528" height="100" rx="8" fill="var(--diagram-surface-subtle, #F8FAFC)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      <rect x="12" y="10" width="106" height="18" rx="4" fill="var(--diagram-danger-surface, #FEF2F2)" stroke="var(--diagram-danger-border, #FECACA)" stroke-width="1"/>
+      <text x="65" y="22.5" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="750" fill="var(--diagram-danger, #DC2626)" text-anchor="middle">HARDER TO CLICK</text>
+      <text x="514" y="22.5" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-danger, #DC2626)" text-anchor="end">⚠ High overshoot &amp; miss rate</text>
+
+      <!-- Cursor origin + long travel path -->
+      <circle cx="34" cy="54" r="5" fill="var(--diagram-text-muted, #526176)"/>
+      <text x="34" y="72" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="600" fill="var(--diagram-text-muted, #526176)" text-anchor="middle">Start</text>
+      <line x1="44" y1="54" x2="366" y2="54" stroke="var(--diagram-danger, #DC2626)" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrow-fitts-danger)"/>
+      <text x="205" y="45" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="650" fill="var(--diagram-danger, #DC2626)" text-anchor="middle">Long travel distance (D)</text>
+
+      <!-- Small Button (W = 76px) -->
+      <rect x="374" y="40" width="76" height="28" rx="6" fill="var(--diagram-surface-strong, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      <text x="412" y="58" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="600" fill="var(--diagram-text, #1E293B)" text-anchor="middle">Save</text>
+      <text x="458" y="58" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-text-muted, #526176)">W = 76px</text>
+
+      <!-- Static pointer near edge -->
+      <path d="M 442 52 L 442 66 L 447 62 L 451 70 L 454 68.5 L 450 60.5 L 456 60.5 Z" fill="var(--diagram-title, #0F172A)" stroke="var(--diagram-surface, #FFFFFF)" stroke-width="1"/>
+
+      <text x="14" y="90" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="500" fill="var(--diagram-text-muted, #526176)">Narrow click hitbox along high travel amplitude forces fine cursor deceleration.</text>
+    </g>
+
+    <!-- Lane 2: Large, Closer Target -->
+    <g transform="translate(46, 254)">
+      <rect width="528" height="102" rx="8" fill="var(--diagram-accent-surface, #FFF7ED)" stroke="var(--diagram-accent-border, #FDBA74)" stroke-width="1"/>
+      <rect x="12" y="10" width="102" height="18" rx="4" fill="var(--diagram-success-surface, #F0FDF4)" stroke="var(--diagram-success-border, #BBF7D0)" stroke-width="1"/>
+      <text x="63" y="22.5" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="750" fill="var(--diagram-success, #16A34A)" text-anchor="middle">EASIER TO CLICK</text>
+      <text x="514" y="22.5" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-success, #16A34A)" text-anchor="end">✓ Immediate acquisition</text>
+
+      <!-- Closer origin + short travel path -->
+      <circle cx="170" cy="54" r="5" fill="var(--diagram-accent, #EA580C)"/>
+      <text x="170" y="72" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="600" fill="var(--diagram-text-muted, #526176)" text-anchor="middle">Closer start</text>
+      <line x1="180" y1="54" x2="314" y2="54" stroke="var(--diagram-accent, #EA580C)" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrow-fitts-accent)"/>
+      <text x="247" y="45" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-accent, #EA580C)" text-anchor="middle">Shorter D</text>
+
+      <!-- Large Hitbox Ring + Primary Action Button -->
+      <rect x="320" y="31" width="152" height="46" rx="11" fill="none" stroke="var(--diagram-success, #16A34A)" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <rect x="323" y="34" width="146" height="40" rx="9" fill="var(--diagram-accent, #EA580C)"/>
+      <text x="396" y="60" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="800" fill="var(--badge-accent-text, #FFFFFF)" text-anchor="middle">Save</text>
+
+      <!-- Animated Click Ripple & Gliding Cursor (kept horizontally in-lane above caption) -->
+      <circle class="click-ripple" cx="444" cy="55" r="10" fill="none" stroke="var(--badge-accent-text, #FFFFFF)" stroke-width="2"/>
+      <g class="cursor-motion">
+        <path d="M 442 48 L 442 63 L 447 59 L 452 68 L 455 66 L 450 57 L 456 57 Z" fill="var(--diagram-title, #0F172A)" stroke="var(--diagram-surface, #FFFFFF)" stroke-width="1.2"/>
+      </g>
+
+      <text x="14" y="92" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-text, #1E293B)">Wide primary control (≥ 44 × 44 px) catches fast pointer or thumb movement reliably.</text>
+    </g>
+
+    <!-- Outer Card Border Brought to Front -->
+    <rect x="30" y="92" width="560" height="278" rx="12" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+  </g>
+
+  <!-- ================= RIGHT PANEL: ERGONOMIC RULES & STANDARDS ================= -->
+  <g id="card-fitts-ergonomics">
+    <rect x="608" y="92" width="322" height="278" rx="12" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow-fitts)"/>
+    <path d="M 608 104 A 12 12 0 0 1 620 92 H 918 A 12 12 0 0 1 930 104 V 130 H 608 Z" fill="var(--diagram-surface-strong, #F1F5F9)"/>
+    <line x1="608" y1="130" x2="930" y2="130" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    <text x="622" y="115" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="750" fill="var(--diagram-title, #0F172A)">ERGONOMIC PLACEMENT &amp; STANDARDS</text>
+
+    <!-- Rule Card 1: Mobile Thumb Zone -->
+    <g transform="translate(622, 142)">
+      <rect width="294" height="86" rx="8" fill="var(--diagram-surface-subtle, #F8FAFC)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+      <!-- Mini phone thumb zone visual -->
+      <g transform="translate(12, 10)">
+        <rect width="42" height="66" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2"/>
+        <!-- Hard top-left corner indicator -->
+        <circle cx="10" cy="11" r="3" fill="var(--diagram-danger, #DC2626)"/>
+        <!-- Natural bottom thumb arc -->
+        <path d="M 4 60 Q 22 28 38 44 L 38 60 Q 38 62 36 62 H 6 Q 4 62 4 60 Z" fill="var(--diagram-success-surface, #F0FDF4)" stroke="var(--diagram-success, #16A34A)" stroke-width="1"/>
+        <circle cx="23" cy="54" r="3" fill="var(--diagram-success, #16A34A)"/>
+      </g>
+      <text x="68" y="25" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="750" fill="var(--diagram-title, #0F172A)">Mobile Thumb Sweep</text>
+      <text x="68" y="41" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="450" fill="var(--diagram-text-muted, #526176)">Place bottom nav &amp; CTAs in the</text>
+      <text x="68" y="54" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="450" fill="var(--diagram-text-muted, #526176)">natural bottom thumb arc.</text>
+      <text x="68" y="72" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-success, #16A34A)">iOS 44×44 pt • Material 48×48 dp</text>
+    </g>
+
+    <!-- Rule Card 2: Screen Edge Infinite Width -->
+    <g transform="translate(622, 238)">
+      <rect width="294" height="64" rx="8" fill="var(--diagram-surface-subtle, #F8FAFC)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+      <!-- Mini screen edge stop visual -->
+      <g transform="translate(12, 10)">
+        <rect width="42" height="44" rx="5" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2"/>
+        <path d="M 0 5 A 5 5 0 0 1 5 0 H 37 A 5 5 0 0 1 42 5 V 11 H 0 Z" fill="var(--diagram-accent, #EA580C)"/>
+        <line x1="21" y1="34" x2="21" y2="15" stroke="var(--diagram-accent, #EA580C)" stroke-width="1.8" marker-end="url(#arrow-fitts-accent)"/>
+      </g>
+      <text x="68" y="24" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="750" fill="var(--diagram-title, #0F172A)">Screen Edges (W = ∞)</text>
+      <text x="68" y="40" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="450" fill="var(--diagram-text-muted, #526176)">Viewport edges halt cursor travel,</text>
+      <text x="68" y="53" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="450" fill="var(--diagram-text-muted, #526176)">giving edge bars effective infinite W.</text>
+    </g>
+
+    <!-- Rule Card 3: WCAG Standard Callout -->
+    <g transform="translate(622, 312)">
+      <rect width="294" height="44" rx="8" fill="var(--diagram-accent-surface, #FFF7ED)" stroke="var(--diagram-accent-border, #FDBA74)" stroke-width="1"/>
+      <text x="12" y="18" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" letter-spacing="0.04em" fill="var(--diagram-accent, #EA580C)">WCAG 2.2 SC 2.5.8 (TARGET SIZE)</text>
+      <text x="12" y="34" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="650" fill="var(--diagram-title, #0F172A)">Minimum ≥ 24 px; 44 × 44 px recommended</text>
+    </g>
+
+    <!-- Outer Card Border Brought to Front -->
+    <rect x="608" y="92" width="322" height="278" rx="12" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+  </g>
+</svg>

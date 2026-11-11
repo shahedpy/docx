@@ -1,0 +1,272 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" role="img" aria-labelledby="hicks-title hicks-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="hicks-title">Hick's Law: Choice Volume and Logarithmic Decision Latency</title>
+  <desc id="hicks-desc">Infographic illustrating Hick's Law (T = b log2(n + 1)). Compares fast ~200 ms selection across 3 options against > 1,400 ms analysis paralysis across 15 choices, paired with the logarithmic reaction curve highlighting the 3 to 5 option sweet spot and progressive disclosure best practices.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #EA580C;
+        --diagram-accent-surface: #FFF7ED;
+        --diagram-accent-border: #FDBA74;
+        --diagram-header-bg: #EA580C;
+        --diagram-success: #16A34A;
+        --diagram-success-surface: #F0FDF4;
+        --diagram-success-border: #BBF7D0;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #152238;
+          --diagram-surface-subtle: #0F172A;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #FB923C;
+          --diagram-accent-surface: #431407;
+          --diagram-accent-border: #9A3412;
+          --diagram-header-bg: #7C2D12;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #047857;
+          --diagram-danger: #F87171;
+          --diagram-danger-surface: #450A0A;
+          --diagram-danger-border: #991B1B;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .35;
+          --badge-accent-text: #FFFFFF;
+          --badge-success-text: #022C22;
+          --badge-danger-text: #450A0A;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #152238;
+        --diagram-surface-subtle: #0F172A;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #FB923C;
+        --diagram-accent-surface: #431407;
+        --diagram-accent-border: #9A3412;
+        --diagram-header-bg: #7C2D12;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #047857;
+        --diagram-danger: #F87171;
+        --diagram-danger-surface: #450A0A;
+        --diagram-danger-border: #991B1B;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .35;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #022C22;
+        --badge-danger-text: #450A0A;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #EA580C;
+        --diagram-accent-surface: #FFF7ED;
+        --diagram-accent-border: #FDBA74;
+        --diagram-header-bg: #EA580C;
+        --diagram-success: #16A34A;
+        --diagram-success-surface: #F0FDF4;
+        --diagram-success-border: #BBF7D0;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+      }
+
+      @keyframes choicePulse {
+        0%, 100% { opacity: 0.88; stroke-width: 2px; }
+        50% { opacity: 1; stroke-width: 3.5px; }
+      }
+      @keyframes scanBeam {
+        0% { transform: translateY(0px); opacity: 0.35; }
+        50% { transform: translateY(40px); opacity: 0.95; }
+        100% { transform: translateY(0px); opacity: 0.35; }
+      }
+
+      .fast-choice-pulse {
+        animation: choicePulse 2s ease-in-out infinite;
+      }
+      .scan-line {
+        animation: scanBeam 2.4s ease-in-out infinite;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .fast-choice-pulse, .scan-line {
+          animation: none !important;
+        }
+      }
+    </style>
+    <filter id="shadow-hicks" x="-5%" y="-5%" width="110%" height="114%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .05)" />
+    </filter>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="960" height="390" rx="14" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+
+  <!-- ================= HEADER REGION ================= -->
+  <g transform="translate(30, 20)">
+    <rect x="0" y="0" width="244" height="20" rx="4" fill="var(--diagram-accent-surface, #FFF7ED)" stroke="var(--diagram-accent-border, #FDBA74)" stroke-width="1"/>
+    <text x="122" y="13.5" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-accent, #EA580C)" letter-spacing="0.06em" text-anchor="middle">HUMAN FACTORS / COGNITIVE LOAD</text>
+    <text x="0" y="42" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="750" fill="var(--diagram-title, #0F172A)">2. Hick's Law: Choice Architecture &amp; Decision Latency</text>
+    <text x="0" y="60" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted, #526176)">Reaction time grows logarithmically with option count; curating choices speeds selection and prevents overload.</text>
+  </g>
+
+  <!-- ================= LEFT PANEL: 3 CHOICES VS 15 CHOICES ================= -->
+  <g id="card-hicks-comparison">
+    <rect x="30" y="92" width="528" height="222" rx="12" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow-hicks)"/>
+    <path d="M 30 104 A 12 12 0 0 1 42 92 H 546 A 12 12 0 0 1 558 104 V 126 H 30 Z" fill="var(--diagram-header-bg, #EA580C)"/>
+    <text x="46" y="113" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--badge-accent-text, #FFFFFF)">2. HICK'S LAW</text>
+    <text x="148" y="113" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="600" fill="var(--badge-accent-text, #FFFFFF)">• More Choices = Slower Decisions</text>
+
+    <!-- Sub-card A: 3 Choices (Fast) -->
+    <g transform="translate(44, 138)">
+      <rect width="242" height="162" rx="8" fill="var(--diagram-success-surface, #F0FDF4)" stroke="var(--diagram-success-border, #BBF7D0)" stroke-width="1"/>
+      <g transform="translate(12, 10)">
+        <circle cx="8" cy="8" r="8" fill="var(--diagram-success, #16A34A)"/>
+        <path d="M 5 8 L 7.5 10.5 L 11.5 5.5" fill="none" stroke="var(--badge-success-text, #FFFFFF)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="22" y="12" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="750" fill="var(--diagram-success, #16A34A)">3 CHOICES • FAST</text>
+      </g>
+
+      <!-- Curated Choice Nodes Tray -->
+      <rect x="14" y="38" width="214" height="58" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-success-border, #BBF7D0)" stroke-width="1"/>
+      <circle cx="58" cy="67" r="14" fill="var(--diagram-title, #0F172A)"/>
+      <circle class="fast-choice-pulse" cx="121" cy="67" r="14" fill="var(--diagram-accent, #EA580C)" stroke="var(--diagram-success, #16A34A)" stroke-width="2.5"/>
+      <circle cx="184" cy="67" r="14" fill="var(--diagram-title, #0F172A)"/>
+
+      <!-- Annotations -->
+      <text x="14" y="115" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title, #0F172A)">Decision latency: ~200 ms</text>
+      <text x="14" y="132" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted, #526176)">Low cognitive scan load</text>
+      <text x="14" y="149" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-success, #16A34A)">✓ Rapid selection &amp; conversion</text>
+    </g>
+
+    <!-- Sub-card B: 15 Choices (Slow) -->
+    <g transform="translate(300, 138)">
+      <rect width="244" height="162" rx="8" fill="var(--diagram-danger-surface, #FEF2F2)" stroke="var(--diagram-danger-border, #FECACA)" stroke-width="1"/>
+      <g transform="translate(12, 10)">
+        <circle cx="8" cy="8" r="8" fill="var(--diagram-danger, #DC2626)"/>
+        <path d="M 5.5 5.5 L 10.5 10.5 M 10.5 5.5 L 5.5 10.5" fill="none" stroke="var(--badge-danger-text, #FFFFFF)" stroke-width="1.8" stroke-linecap="round"/>
+        <text x="22" y="12" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="750" fill="var(--diagram-danger, #DC2626)">15 CHOICES • SLOW</text>
+      </g>
+
+      <!-- Dense 15 Dots Choice Tray (scan-line stays cleanly inside y=42..86) -->
+      <rect x="14" y="38" width="216" height="58" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-danger-border, #FECACA)" stroke-width="1"/>
+      <g fill="var(--diagram-text-muted, #526176)" opacity="0.65">
+        <!-- Row 1: 8 dots -->
+        <circle cx="34" cy="56" r="6.5"/><circle cx="59" cy="56" r="6.5"/><circle cx="84" cy="56" r="6.5"/><circle cx="109" cy="56" r="6.5"/>
+        <circle cx="134" cy="56" r="6.5"/><circle cx="159" cy="56" r="6.5"/><circle cx="184" cy="56" r="6.5"/><circle cx="209" cy="56" r="6.5"/>
+        <!-- Row 2: 7 dots -->
+        <circle cx="34" cy="78" r="6.5"/><circle cx="59" cy="78" r="6.5"/><circle cx="84" cy="78" r="6.5"/><circle cx="109" cy="78" r="6.5"/>
+        <circle cx="134" cy="78" r="6.5"/><circle cx="159" cy="78" r="6.5"/><circle cx="184" cy="78" r="6.5"/>
+      </g>
+      <line class="scan-line" x1="22" y1="45" x2="222" y2="45" stroke="var(--diagram-danger, #DC2626)" stroke-width="1.8" stroke-dasharray="4 3"/>
+
+      <!-- Annotations -->
+      <text x="14" y="115" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title, #0F172A)">Decision latency: &gt; 1,400 ms</text>
+      <text x="14" y="132" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted, #526176)">Analysis paralysis &amp; fatigue</text>
+      <text x="14" y="149" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-danger, #DC2626)">⚠ High checkout bounce rate</text>
+    </g>
+
+    <!-- Outer Card Border Brought to Front -->
+    <rect x="30" y="92" width="528" height="222" rx="12" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+  </g>
+
+  <!-- ================= RIGHT PANEL: LOGARITHMIC REACTION CURVE ================= -->
+  <g id="card-hicks-curve">
+    <rect x="576" y="92" width="354" height="222" rx="12" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow-hicks)"/>
+    <path d="M 576 104 A 12 12 0 0 1 588 92 H 918 A 12 12 0 0 1 930 104 V 126 H 576 Z" fill="var(--diagram-surface-strong, #F1F5F9)"/>
+    <line x1="576" y1="126" x2="930" y2="126" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    <text x="590" y="113" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="750" fill="var(--diagram-title, #0F172A)">LOGARITHMIC LATENCY</text>
+
+    <!-- Formula pill -->
+    <rect x="760" y="99" width="156" height="20" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    <text x="838" y="112.5" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="750" fill="var(--diagram-title, #0F172A)" text-anchor="middle">T = b · log₂(n + 1)</text>
+
+    <!-- Coordinate Plot -->
+    <g transform="translate(596, 136)">
+      <!-- Sweet Spot Highlight Zone (3-5 choices) -->
+      <rect x="68" y="12" width="54" height="122" rx="4" fill="var(--diagram-success-surface, #F0FDF4)" stroke="var(--diagram-success-border, #BBF7D0)" stroke-width="1"/>
+      <text x="95" y="25" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="var(--diagram-success, #16A34A)" text-anchor="middle">3–5 IDEAL</text>
+
+      <!-- Axes -->
+      <line x1="42" y1="12" x2="42" y2="134" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5"/>
+      <line x1="42" y1="134" x2="310" y2="134" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5"/>
+
+      <!-- Y-axis label -->
+      <text x="14" y="75" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-text-muted, #526176)" text-anchor="middle" transform="rotate(-90 14 75)">Decision Time (T)</text>
+
+      <!-- Logarithmic Curve -->
+      <path d="M 42 134 C 66 96 104 72 178 52 C 228 40 268 35 298 32" fill="none" stroke="var(--diagram-accent, #EA580C)" stroke-width="2.5" stroke-linecap="round"/>
+
+      <!-- Plotted Point 1: 3 choices -->
+      <circle cx="92" cy="83" r="5" fill="var(--diagram-success, #16A34A)" stroke="var(--diagram-surface, #FFFFFF)" stroke-width="1.5"/>
+      <text x="128" y="86" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-success, #16A34A)">n = 3 (~200 ms)</text>
+
+      <!-- Plotted Point 2: 15 choices -->
+      <circle cx="284" cy="34" r="5" fill="var(--diagram-danger, #DC2626)" stroke="var(--diagram-surface, #FFFFFF)" stroke-width="1.5"/>
+      <text x="292" y="21" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-danger, #DC2626)" text-anchor="end">n = 15 (&gt; 1,400 ms)</text>
+
+      <!-- X-axis ticks & label -->
+      <text x="42" y="148" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="600" fill="var(--diagram-text-muted, #526176)" text-anchor="middle">0</text>
+      <text x="95" y="148" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-success, #16A34A)" text-anchor="middle">3–5</text>
+      <text x="192" y="148" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="600" fill="var(--diagram-text-muted, #526176)" text-anchor="middle">10</text>
+      <text x="284" y="148" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-danger, #DC2626)" text-anchor="middle">15</text>
+      <text x="176" y="164" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-text-muted, #526176)" text-anchor="middle">Number of Available Choices (n)</text>
+    </g>
+
+    <!-- Outer Card Border Brought to Front -->
+    <rect x="576" y="92" width="354" height="222" rx="12" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+  </g>
+
+  <!-- ================= BOTTOM PRINCIPLE SUMMARY BANNER ================= -->
+  <g transform="translate(30, 326)">
+    <rect width="900" height="48" rx="8" fill="var(--diagram-surface-strong, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    <text x="16" y="20" font-family="Inter,Arial,sans-serif" font-size="10.5">
+      <tspan font-weight="750" fill="var(--diagram-title, #0F172A)">Key UI Principle:</tspan>
+      <tspan x="122" font-weight="500" fill="var(--diagram-text, #1E293B)">Break multi-step flows into wizards, use progressive disclosure for rare controls, and group mega-menus.</tspan>
+    </text>
+    <text x="16" y="37" font-family="Inter,Arial,sans-serif" font-size="10.5">
+      <tspan font-weight="750" fill="var(--diagram-accent, #EA580C)">Best Practice:</tspan>
+      <tspan x="122" font-weight="600" fill="var(--diagram-accent, #EA580C)">Limit top-level navigation items and pricing tiers to 3–5 curated choices with one recommended default.</tspan>
+    </text>
+  </g>
+</svg>
