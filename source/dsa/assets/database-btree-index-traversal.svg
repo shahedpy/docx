@@ -16,6 +16,7 @@
         --diagram-accent: #991B1B;
         --diagram-accent-surface: #FEF2F2;
         --diagram-accent-border: #FECACA;
+        --badge-accent-text: #FFFFFF;
         --diagram-skipped-border: #CBD5E1;
         --diagram-node-dark: #1E293B;
         --diagram-shadow-color: #0F172A;
@@ -35,6 +36,7 @@
           --diagram-accent: #F87171;
           --diagram-accent-surface: #450A0A;
           --diagram-accent-border: #991B1B;
+          --badge-accent-text: #0B1120;
           --diagram-skipped-border: #334155;
           --diagram-node-dark: #334155;
           --diagram-shadow-color: #000000;
@@ -55,6 +57,7 @@
         --diagram-accent: #F87171;
         --diagram-accent-surface: #450A0A;
         --diagram-accent-border: #991B1B;
+        --badge-accent-text: #0B1120;
         --diagram-skipped-border: #334155;
         --diagram-node-dark: #334155;
         --diagram-shadow-color: #000000;
@@ -74,6 +77,7 @@
         --diagram-accent: #991B1B;
         --diagram-accent-surface: #FEF2F2;
         --diagram-accent-border: #FECACA;
+        --badge-accent-text: #FFFFFF;
         --diagram-skipped-border: #CBD5E1;
         --diagram-node-dark: #1E293B;
         --diagram-shadow-color: #0F172A;
@@ -96,10 +100,10 @@
       @media (prefers-reduced-motion: reduce) {
         .flow-stream, .match-pulse {
           animation: none !important;
+        }
         .flow-packet {
           display: none !important;
         }
-      }
         animate, animateMotion {
           dur: 0s !important;
           repeatCount: 0 !important;
@@ -107,42 +111,42 @@
       }
     </style>
     <filter id="shadow-btree" x="-5%" y="-5%" width="110%" height="115%">
-      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.07" />
     </filter>
     <marker id="arrow-btree" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--diagram-accent)" />
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--diagram-accent, #991B1B)" />
     </marker>
     <marker id="arrow-muted" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--diagram-border)" />
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--diagram-border, #CBD5E1)" />
     </marker>
   </defs>
 
   <!-- Background Canvas -->
-  <rect width="100%" height="100%" fill="var(--diagram-bg)" rx="14" />
-  <rect x="1.5" y="1.5" width="957" height="437" rx="12.5" fill="none" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+  <rect width="100%" height="100%" fill="var(--diagram-bg, #F8FAFC)" rx="14" />
+  <rect x="1.5" y="1.5" width="957" height="437" rx="12.5" fill="none" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
 
   <!-- ==================== HEADER ==================== -->
   <g id="header" transform="translate(36, 22)">
     <!-- Top Row: Eyebrow badge on left, Hidden Structure on right -->
-    <rect width="180" height="26" rx="13" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
-    <text x="90" y="17" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle" letter-spacing="0.08em">04 / 09 • DATABASES</text>
+    <rect width="180" height="26" rx="13" fill="var(--diagram-accent-surface, #FEF2F2)" stroke="var(--diagram-accent-border, #FECACA)" stroke-width="1" />
+    <text x="90" y="17" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-accent, #991B1B)" text-anchor="middle" letter-spacing="0.08em">04 / 09 &#x2022; DATABASES</text>
 
     <g transform="translate(678, 0)">
-      <rect width="210" height="26" rx="13" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="1" />
-      <text x="105" y="17" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-text-muted)" text-anchor="middle">
-        HIDDEN STRUCTURE: <tspan fill="var(--diagram-accent)" font-weight="800">B-TREE INDEX</tspan>
+      <rect width="210" height="26" rx="13" fill="var(--diagram-surface-strong, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
+      <text x="105" y="17" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">
+        HIDDEN STRUCTURE: <tspan fill="var(--diagram-accent, #991B1B)" font-weight="800">B-TREE INDEX</tspan>
       </text>
     </g>
 
     <!-- Bottom Row: Title with zero horizontal obstruction -->
-    <text x="0" y="58" font-family="Georgia,serif" font-size="24" font-weight="700" fill="var(--diagram-title)">
-      Finding a Row in a <tspan fill="var(--diagram-accent)" font-style="italic">Huge Database</tspan>
+    <text x="0" y="58" font-family="Georgia,serif" font-size="24" font-weight="700" fill="var(--diagram-title, #0F172A)">
+      Finding a Row in a <tspan fill="var(--diagram-accent, #991B1B)" font-style="italic">Huge Database</tspan>
     </text>
   </g>
 
   <!-- Query Pill (Top Left) -->
   <g id="query-pill" transform="translate(36, 92)">
-    <rect width="184" height="34" rx="6" fill="var(--diagram-node-dark)" />
+    <rect width="184" height="34" rx="6" fill="var(--diagram-node-dark, #1E293B)" />
     <text x="92" y="22" font-family="Courier,monospace,sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">
       WHERE id = <tspan fill="#F59E0B">342</tspan>
     </text>
@@ -151,71 +155,75 @@
   <!-- ==================== B-TREE STRUCTURE ==================== -->
   <!-- Level 0: INDEX ROOT -->
   <g id="level-root" transform="translate(380, 86)">
-    <text x="110" y="14" font-family="Courier,monospace,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-text-muted)" text-anchor="middle">INDEX ROOT</text>
-    <!-- Root node cell box -->
-    <rect y="22" width="220" height="42" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-title)" stroke-width="2" filter="url(#shadow-btree)" />
+    <text x="110" y="14" font-family="Courier,monospace,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">INDEX ROOT</text>
+    <!-- Root node base fill & shadow -->
+    <rect y="22" width="220" height="42" rx="6" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow-btree)" />
+    <!-- Child pointer 2 highlight (center - active) placed behind border -->
+    <rect x="108" y="22" width="34" height="42" fill="var(--diagram-accent-surface, #FEF2F2)" />
     <!-- Child pointer 1 (left) -->
-    <circle cx="20" cy="43" r="4.5" fill="var(--diagram-border)" />
+    <circle cx="21" cy="43" r="4.5" fill="var(--diagram-border, #CBD5E1)" />
     <!-- Key 1: 100 -->
-    <line x1="42" y1="22" x2="42" y2="64" stroke="var(--diagram-title)" stroke-width="1.5" />
-    <text x="75" y="48" font-family="Courier,monospace,sans-serif" font-size="14" font-weight="800" fill="var(--diagram-title)" text-anchor="middle">100</text>
-    <line x1="108" y1="22" x2="108" y2="64" stroke="var(--diagram-title)" stroke-width="1.5" />
-    <!-- Child pointer 2 (center - active) -->
-    <rect x="108" y="22" width="34" height="42" fill="var(--diagram-accent-surface)" />
-    <circle cx="125" cy="43" r="5" fill="var(--diagram-accent)" />
-    <line x1="142" y1="22" x2="142" y2="64" stroke="var(--diagram-title)" stroke-width="1.5" />
-    <!-- Key 2: 500 -->
-    <text x="175" y="48" font-family="Courier,monospace,sans-serif" font-size="14" font-weight="800" fill="var(--diagram-title)" text-anchor="middle">500</text>
-    <line x1="198" y1="22" x2="198" y2="64" stroke="var(--diagram-title)" stroke-width="1.5" />
+    <line x1="42" y1="22" x2="42" y2="64" stroke="var(--diagram-title, #0F172A)" stroke-width="1.5" />
+    <text x="75" y="48" font-family="Courier,monospace,sans-serif" font-size="14" font-weight="800" fill="var(--diagram-title, #0F172A)" text-anchor="middle">100</text>
+    <line x1="108" y1="22" x2="108" y2="64" stroke="var(--diagram-title, #0F172A)" stroke-width="1.5" />
+    <!-- Child pointer 2 (center - active dot) -->
+    <circle cx="125" cy="43" r="5" fill="var(--diagram-accent, #991B1B)" />
+    <line x1="142" y1="22" x2="142" y2="64" stroke="var(--diagram-title, #0F172A)" stroke-width="1.5" />
+    <!-- Key 2: 500 (centered in 142..198 -> x=170) -->
+    <text x="170" y="48" font-family="Courier,monospace,sans-serif" font-size="14" font-weight="800" fill="var(--diagram-title, #0F172A)" text-anchor="middle">500</text>
+    <line x1="198" y1="22" x2="198" y2="64" stroke="var(--diagram-title, #0F172A)" stroke-width="1.5" />
     <!-- Child pointer 3 (right) -->
-    <circle cx="209" cy="43" r="4.5" fill="var(--diagram-border)" />
+    <circle cx="209" cy="43" r="4.5" fill="var(--diagram-border, #CBD5E1)" />
+    <!-- Root node crisp outer border overlay -->
+    <rect y="22" width="220" height="42" rx="6" fill="none" stroke="var(--diagram-title, #0F172A)" stroke-width="2" />
   </g>
 
   <!-- Connectors from Root to Level 1 -->
   <!-- Left branch (skipped) -->
-  <path d="M 400 150 L 250 200" stroke="var(--diagram-border)" stroke-width="1.5" marker-end="url(#arrow-muted)" stroke-dasharray="3 3" />
+  <path d="M 401 150 L 240 200" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5" marker-end="url(#arrow-muted)" stroke-dasharray="3 3" />
   <!-- Center branch (active) - continuous unobstructed path -->
-  <path d="M 505 150 V 200" stroke="var(--diagram-accent)" stroke-width="2.5" class="flow-stream" marker-end="url(#arrow-btree)" />
+  <path d="M 505 150 V 200" stroke="var(--diagram-accent, #991B1B)" stroke-width="2.5" class="flow-stream" marker-end="url(#arrow-btree)" />
   <!-- Right branch (skipped) -->
-  <path d="M 589 150 L 730 200" stroke="var(--diagram-border)" stroke-width="1.5" marker-end="url(#arrow-muted)" stroke-dasharray="3 3" />
+  <path d="M 589 150 L 730 200" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5" marker-end="url(#arrow-muted)" stroke-dasharray="3 3" />
 
   <!-- Animated traversal beam down active center branch -->
-  <circle class="flow-packet" r="4" fill="var(--diagram-accent)">
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #991B1B)" opacity="0">
+    <set attributeName="opacity" to="1" begin="0s" />
     <animateMotion path="M 505 150 V 196" dur="1.8s" repeatCount="indefinite" />
   </circle>
 
-  <!-- Callout pill positioned beside the line (x=518) with 13px clearance so it never overlaps the line or dot -->
+  <!-- Callout pill positioned to the left of the center branch (x=373..493), clear of both diagonal branches -->
   <g id="range-callout">
-    <rect x="518" y="164" width="130" height="22" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
-    <text x="583" y="179" font-family="Courier,monospace,sans-serif" font-size="10" font-weight="800" fill="var(--diagram-accent)" text-anchor="middle">100 ≤ 342 &lt; 500</text>
+    <rect x="373" y="166" width="120" height="22" rx="4" fill="var(--diagram-accent-surface, #FEF2F2)" stroke="var(--diagram-accent-border, #FECACA)" stroke-width="1" />
+    <text x="433" y="181" font-family="Courier,monospace,sans-serif" font-size="10" font-weight="800" fill="var(--diagram-accent, #991B1B)" text-anchor="middle">100 &#x2264; 342 &lt; 500</text>
   </g>
 
   <!-- ==================== LEVEL 1 INTERNAL NODES ==================== -->
   <!-- Node 1: 10-99 (Skipped) -->
   <g id="node-left" transform="translate(150, 204)">
-    <rect width="180" height="42" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-skipped-border)" stroke-width="1.2" stroke-dasharray="4 3" />
-    <text x="90" y="26" font-family="Courier,monospace,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-text-muted)" text-anchor="middle">10–99</text>
-    <rect x="55" y="48" width="70" height="20" rx="3" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
-    <text x="90" y="62" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="middle">skipped</text>
+    <rect width="180" height="42" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-skipped-border, #CBD5E1)" stroke-width="1.2" stroke-dasharray="4 3" />
+    <text x="90" y="26" font-family="Courier,monospace,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">10&#x2013;99</text>
+    <rect x="55" y="48" width="70" height="20" rx="3" fill="var(--diagram-surface-subtle, #F8FAFC)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
+    <text x="90" y="62" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">skipped</text>
   </g>
 
   <!-- Node 2: 100-499 (Active target subtree) -->
   <g id="node-center" transform="translate(415, 204)">
-    <rect width="180" height="42" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="2" filter="url(#shadow-btree)" />
-    <text x="90" y="27" font-family="Courier,monospace,sans-serif" font-size="14" font-weight="800" fill="var(--diagram-accent)" text-anchor="middle">100–499</text>
+    <rect width="180" height="42" rx="6" fill="var(--diagram-accent-surface, #FEF2F2)" stroke="var(--diagram-accent, #991B1B)" stroke-width="2" filter="url(#shadow-btree)" />
+    <text x="90" y="27" font-family="Courier,monospace,sans-serif" font-size="14" font-weight="800" fill="var(--diagram-accent, #991B1B)" text-anchor="middle">100&#x2013;499</text>
   </g>
 
   <!-- Node 3: 500+ (Skipped) -->
   <g id="node-right" transform="translate(640, 204)">
-    <rect width="180" height="42" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-skipped-border)" stroke-width="1.2" stroke-dasharray="4 3" />
-    <text x="90" y="26" font-family="Courier,monospace,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-text-muted)" text-anchor="middle">500+</text>
-    <rect x="55" y="48" width="70" height="20" rx="3" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
-    <text x="90" y="62" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="middle">skipped</text>
+    <rect width="180" height="42" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-skipped-border, #CBD5E1)" stroke-width="1.2" stroke-dasharray="4 3" />
+    <text x="90" y="26" font-family="Courier,monospace,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">500+</text>
+    <rect x="55" y="48" width="70" height="20" rx="3" fill="var(--diagram-surface-subtle, #F8FAFC)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
+    <text x="90" y="62" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">skipped</text>
   </g>
 
   <!-- Connector from 100-499 to Leaf Level (continuous unobstructed path) -->
-  <path d="M 505 246 V 292" stroke="var(--diagram-accent)" stroke-width="2.5" class="flow-stream" marker-end="url(#arrow-btree)" />
-  <circle class="flow-packet" r="4" fill="var(--diagram-accent)" opacity="0">
+  <path d="M 505 246 V 292" stroke="var(--diagram-accent, #991B1B)" stroke-width="2.5" class="flow-stream" marker-end="url(#arrow-btree)" />
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #991B1B)" opacity="0">
     <set attributeName="opacity" to="1" begin="0.9s" />
     <animateMotion path="M 505 246 V 288" dur="1.8s" begin="0.9s" repeatCount="indefinite" />
   </circle>
@@ -223,33 +231,32 @@
   <!-- ==================== LEVEL 2 LEAF LEVEL ==================== -->
   <g id="leaf-level" transform="translate(405, 296)">
     <!-- Label positioned to the left of the leaf records (x=-16) with text-anchor="end", completely clear of the vertical connector at x=505 -->
-    <text x="-16" y="23" font-family="Courier,monospace,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-text-muted)" text-anchor="end">LEAF PAGE →</text>
+    <text x="-16" y="23" font-family="Courier,monospace,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-text-muted, #475569)" text-anchor="end">LEAF PAGE &#x2192;</text>
     <!-- Leaf Record 1: 341 -->
-    <rect x="0" y="0" width="60" height="36" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
-    <text x="30" y="23" font-family="Courier,monospace,sans-serif" font-size="12" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="middle">341</text>
+    <rect x="0" y="0" width="60" height="36" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
+    <text x="30" y="23" font-family="Courier,monospace,sans-serif" font-size="12" font-weight="600" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">341</text>
 
     <!-- Leaf Record 2: 342 (MATCH!) -->
-    <rect x="68" y="0" width="64" height="36" rx="4" fill="var(--diagram-accent)" stroke="var(--diagram-title)" stroke-width="1.5" class="match-pulse" filter="url(#shadow-btree)" />
-    <rect x="65" y="-3" width="70" height="42" rx="6" fill="none" stroke="var(--diagram-accent)" stroke-width="1.5" opacity="0.6">
+    <rect x="68" y="0" width="64" height="36" rx="4" fill="var(--diagram-accent, #991B1B)" stroke="var(--diagram-title, #0F172A)" stroke-width="1.5" class="match-pulse" filter="url(#shadow-btree)" />
+    <rect x="65" y="-3" width="70" height="42" rx="6" fill="none" stroke="var(--diagram-accent, #991B1B)" stroke-width="1.5" opacity="0.6">
       <animate attributeName="opacity" values="0;0.9;0" dur="1.8s" begin="0.9s" repeatCount="indefinite" />
       <animate attributeName="stroke-width" values="1;3;1" dur="1.8s" begin="0.9s" repeatCount="indefinite" />
     </rect>
-    <text x="100" y="23" font-family="Courier,monospace,sans-serif" font-size="13" font-weight="900" fill="#FFFFFF" text-anchor="middle">342</text>
-    <text x="100" y="48" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--diagram-accent)" text-anchor="middle">✓ MATCH</text>
+    <text x="100" y="23" font-family="Courier,monospace,sans-serif" font-size="13" font-weight="900" fill="var(--badge-accent-text, #FFFFFF)" text-anchor="middle">342</text>
+    <text x="100" y="51" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" fill="var(--diagram-accent, #991B1B)" text-anchor="middle">&#x2713; MATCH</text>
 
     <!-- Leaf Record 3: 343 -->
-    <rect x="140" y="0" width="60" height="36" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
-    <text x="170" y="23" font-family="Courier,monospace,sans-serif" font-size="12" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="middle">343</text>
+    <rect x="140" y="0" width="60" height="36" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
+    <text x="170" y="23" font-family="Courier,monospace,sans-serif" font-size="12" font-weight="600" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">343</text>
   </g>
 
   <!-- ==================== FOOTER ==================== -->
   <g id="footer" transform="translate(36, 374)">
-    <rect width="888" height="42" rx="6" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
-    <rect x="12" y="10" width="108" height="22" rx="4" fill="var(--diagram-accent)" />
-    <text x="66" y="24" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="#FFFFFF" text-anchor="middle">WHY IT MATTERS</text>
-    <text x="132" y="26" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-title)">
+    <rect width="888" height="42" rx="6" fill="var(--diagram-surface-strong, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
+    <rect x="12" y="10" width="108" height="22" rx="4" fill="var(--diagram-accent, #991B1B)" />
+    <text x="66" y="24" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--badge-accent-text, #FFFFFF)" text-anchor="middle">WHY IT MATTERS</text>
+    <text x="132" y="26" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-title, #0F172A)">
       Faster point lookups and range queries in O(log_B N) disk I/O, replacing full table scans across millions of rows.
     </text>
   </g>
 </svg>
-
