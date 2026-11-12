@@ -111,8 +111,9 @@ Generation and failure behavior
 Set an output contract for the application. It may be ordinary text with
 citations or a structured object with fields such as ``answer``, ``citations``,
 and ``abstained``. If using structured output, validate both the format and
-the values after parsing. Model settings and structured-output support vary;
-no sampling setting guarantees factual or grounded answers.
+the values after parsing (see :ref:`ai-structured-outputs`). Model settings and
+structured-output support vary; no sampling setting guarantees factual or
+grounded answers.
 
 The application should define what happens when:
 
