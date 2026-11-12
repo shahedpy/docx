@@ -60,6 +60,31 @@ explicitly instructs you to merge it.
 
 ---
 
+### Step 6 — Clean up the branch after merging
+
+If you created a new branch and the user instructs you to merge its pull
+request in the same session, delete both the local and remote branch once the
+merge succeeds and leave the working tree on an up-to-date `main`:
+
+```bash
+gh pr merge <pr-number> --merge --delete-branch
+```
+
+If merging without `--delete-branch` (or via another method), clean up manually
+after the merge:
+
+```bash
+git checkout main
+git pull origin main
+git branch -d <descriptive-branch-name>
+git push origin --delete <descriptive-branch-name>
+```
+
+Only delete the branch created for the merged pull request; do not delete
+unrelated existing branches unless explicitly instructed.
+
+---
+
 ### Prohibitions
 
 - Do not commit directly to `main` for any reason, including small or trivial
