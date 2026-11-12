@@ -1,184 +1,227 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 446" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
   <title id="title">Session IDs and Bearer Tokens</title>
-  <desc id="desc">A server-backed session sends a cookie identifier that the application resolves in a session store. A JWT bearer example sends a signed token in an Authorization header and validates signature and claims. Sessions can instead use signed cookies, and bearer tokens can be opaque; every design needs secure storage, expiry, and revocation strategy.</desc>
+  <desc id="desc">Comparison between server-backed sessions and JWT bearer tokens. On the left, a browser sends an opaque session_id cookie that the application looks up in a server-side session store such as Redis or SQL, supporting instant revocation while requiring CSRF protection. On the right, a client sends a JWT in the Authorization Bearer header that the application verifies cryptographically by checking signature, expiry, issuer, and audience without a session-store query. Signed-cookie sessions and stateful opaque bearer tokens are also valid combinations; always plan storage, expiry, CSRF defense, and revocation.</desc>
   <defs>
     <style>
       :root {
         --diagram-bg: #F8FAFC;
-        --diagram-bg-start: #FFFFFF;
-        --diagram-bg-end: #EFF6FF;
         --diagram-surface: #FFFFFF;
-        --diagram-surface-strong: #EFF6FF;
+        --diagram-surface-blue: #EFF6FF;
+        --diagram-surface-green: #ECFDF5;
+        --diagram-surface-muted: #F1F5F9;
         --diagram-title: #0F172A;
-        --diagram-text: #172033;
-        --diagram-text-muted: #526176;
-        --diagram-border: #E2E8F0;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
         --diagram-accent: #2563EB;
-        --diagram-accent-surface: #EFF6FF;
-        --diagram-code-bg: #101C2A;
-        --diagram-code-border: #25364A;
-        --diagram-code-header: #1E293B;
-        --diagram-code-header-text: #CBD5E1;
-        --diagram-code-text: #D9FBEF;
-        --diagram-shadow-color: #0F172A;
-        --diagram-shadow-opacity: .04;
-        --diagram-arrow-muted: #64748B;
+        --diagram-accent-border: #93C5FD;
+        --diagram-safe: #059669;
+        --diagram-safe-border: #6EE7B7;
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --diagram-bg: #0F172A;
-          --diagram-bg-start: #152232;
-          --diagram-bg-end: #172b42;
-          --diagram-surface: #1E293B;
-          --diagram-surface-strong: #1e3752;
+          --diagram-bg: #0D1117;
+          --diagram-surface: #161B22;
+          --diagram-surface-blue: #172554;
+          --diagram-surface-green: #0D2E1A;
+          --diagram-surface-muted: #21262D;
           --diagram-title: #F0F6FC;
-          --diagram-text: #E2E8F0;
-          --diagram-text-muted: #94A3B8;
-          --diagram-border: #334458;
-          --diagram-accent: #70B1FF;
-          --diagram-accent-surface: #1e3752;
-          --diagram-code-bg: #0B131E;
-          --diagram-code-border: #2D3F56;
-          --diagram-code-header: #152232;
-          --diagram-code-header-text: #94A3B8;
-          --diagram-code-text: #A7F3D0;
-          --diagram-shadow-color: #000000;
-          --diagram-shadow-opacity: .25;
-          --diagram-arrow-muted: #94A3B8;
+          --diagram-text: #C9D1D9;
+          --diagram-text-muted: #8B949E;
+          --diagram-border: #30363D;
+          --diagram-border-subtle: #21262D;
+          --diagram-accent: #58A6FF;
+          --diagram-accent-border: #3B82F6;
+          --diagram-safe: #3FB950;
+          --diagram-safe-border: #238636;
         }
       }
       :root[data-theme="dark"] svg,
       [data-theme="dark"] svg {
-        --diagram-bg: #0F172A;
-        --diagram-bg-start: #152232;
-        --diagram-bg-end: #172b42;
-        --diagram-surface: #1E293B;
-        --diagram-surface-strong: #1e3752;
+        --diagram-bg: #0D1117;
+        --diagram-surface: #161B22;
+        --diagram-surface-blue: #172554;
+        --diagram-surface-green: #0D2E1A;
+        --diagram-surface-muted: #21262D;
         --diagram-title: #F0F6FC;
-        --diagram-text: #E2E8F0;
-        --diagram-text-muted: #94A3B8;
-        --diagram-border: #334458;
-        --diagram-accent: #70B1FF;
-        --diagram-accent-surface: #1e3752;
-        --diagram-code-bg: #0B131E;
-        --diagram-code-border: #2D3F56;
-        --diagram-code-header: #152232;
-        --diagram-code-header-text: #94A3B8;
-        --diagram-code-text: #A7F3D0;
-        --diagram-shadow-color: #000000;
-        --diagram-shadow-opacity: .25;
-        --diagram-arrow-muted: #94A3B8;
+        --diagram-text: #C9D1D9;
+        --diagram-text-muted: #8B949E;
+        --diagram-border: #30363D;
+        --diagram-border-subtle: #21262D;
+        --diagram-accent: #58A6FF;
+        --diagram-accent-border: #3B82F6;
+        --diagram-safe: #3FB950;
+        --diagram-safe-border: #238636;
       }
       :root[data-theme="light"] svg,
       [data-theme="light"] svg {
         --diagram-bg: #F8FAFC;
-        --diagram-bg-start: #FFFFFF;
-        --diagram-bg-end: #EFF6FF;
         --diagram-surface: #FFFFFF;
-        --diagram-surface-strong: #EFF6FF;
+        --diagram-surface-blue: #EFF6FF;
+        --diagram-surface-green: #ECFDF5;
+        --diagram-surface-muted: #F1F5F9;
         --diagram-title: #0F172A;
-        --diagram-text: #172033;
-        --diagram-text-muted: #526176;
-        --diagram-border: #E2E8F0;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
         --diagram-accent: #2563EB;
-        --diagram-accent-surface: #EFF6FF;
-        --diagram-code-bg: #101C2A;
-        --diagram-code-border: #25364A;
-        --diagram-code-header: #1E293B;
-        --diagram-code-header-text: #CBD5E1;
-        --diagram-code-text: #D9FBEF;
-        --diagram-shadow-color: #0F172A;
-        --diagram-shadow-opacity: .04;
-        --diagram-arrow-muted: #64748B;
+        --diagram-accent-border: #93C5FD;
+        --diagram-safe: #059669;
+        --diagram-safe-border: #6EE7B7;
       }
-      .flow-stream {
-        stroke-dasharray: 6 6;
-        animation: flowDash 2.2s linear infinite;
-      }
-      @keyframes flowDash {
-        to {
-          stroke-dashoffset: -24;
-        }
-      }
+      .t-sans { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      .t-mono { font-family: "JetBrains Mono", Menlo, Monaco, Consolas, monospace; }
+      .flow-packet { pointer-events: none; }
       @media (prefers-reduced-motion: reduce) {
-        .flow-stream {
-          animation: none !important;
-        .flow-packet {
-          display: none !important;
-        }
-      }
-        animate,
-        animateMotion {
-          dur: 0s !important;
-          repeatCount: 0 !important;
-        }
+        .flow-packet { display: none !important; }
+        animate, animateMotion { dur: 0s !important; repeatCount: 0 !important; }
       }
     </style>
-    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/></filter>
-    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #2563EB)"/></marker>
-    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-arrow-muted, #64748B)"/></marker>
+    <filter id="card-shadow" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="var(--diagram-accent, #2563EB)"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="var(--diagram-safe, #059669)"/>
+    </marker>
   </defs>
-  <rect width="1200" height="720" rx="24" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
-  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent, #2563EB)" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">AUTHENTICATION / SESSION IDS AND BEARER TOKENS</tspan></text>
-  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">Session IDs and Bearer Tokens</tspan></text>
-  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">Credential format and storage location are separate design choices.</tspan></text>
-  <text x="60" y="213" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="25" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="490" data-safe-height="32"><tspan x="60" dy="0">Server-backed session example</tspan></text>
-  <rect x="60" y="250" width="490" height="130" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
-  <path d="M 76 251 H 534 A 15 15 0 0 1 549 266 V 289 H 61 V 266 A 15 15 0 0 1 76 251 Z" fill="var(--diagram-surface-strong, #EFF6FF)" stroke="none" stroke-width="1.5"/>
-  <circle cx="78" cy="269" r="4" fill="var(--diagram-accent, #2563EB)" stroke="none" stroke-width="2"/>
-  <circle cx="93" cy="269" r="4" fill="var(--diagram-accent, #2563EB)" stroke="none" stroke-width="2"/>
-  <circle cx="108" cy="269" r="4" fill="var(--diagram-accent, #2563EB)" stroke="none" stroke-width="2"/>
-  <text x="132" y="276" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="400" data-safe-height="28"><tspan x="132" dy="0">BROWSER</tspan></text>
-  <text x="82" y="329" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="446" data-safe-height="63"><tspan x="82" dy="0">Cookie: session_id=...</tspan></text>
-  <rect x="60" y="440" width="230" height="175" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
-  <rect x="82" y="460" width="186" height="24" rx="5" fill="var(--diagram-surface-strong, #EFF6FF)" stroke="var(--diagram-accent, #2563EB)" stroke-width="1.5"/>
-  <circle cx="252" cy="472" r="3" fill="var(--diagram-accent, #2563EB)" stroke="none" stroke-width="2"/>
-  <path d="M92 472h132" fill="none" stroke="var(--diagram-accent, #2563EB)" stroke-width="2" stroke-linejoin="round"/>
-  <rect x="82" y="490" width="186" height="24" rx="5" fill="var(--diagram-surface-strong, #EFF6FF)" stroke="var(--diagram-accent, #2563EB)" stroke-width="1.5"/>
-  <circle cx="252" cy="502" r="3" fill="var(--diagram-accent, #2563EB)" stroke="none" stroke-width="2"/>
-  <path d="M92 502h132" fill="none" stroke="var(--diagram-accent, #2563EB)" stroke-width="2" stroke-linejoin="round"/>
-  <text x="82" y="539" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="186" data-safe-height="30"><tspan x="82" dy="0">App</tspan></text>
-  <text x="82" y="577" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="186" data-safe-height="48"><tspan x="82" dy="0">Resolve ID</tspan></text>
-  <path d="M375 466v123c0 35 175 35 175 0V466Z" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent, #2563EB)" stroke-width="2" filter="url(#shadow)"/>
-  <ellipse cx="462.5" cy="466" rx="87.5" ry="26" fill="var(--diagram-surface-strong, #EFF6FF)" stroke="var(--diagram-accent, #2563EB)" stroke-width="2"/>
-  <text x="462.5" y="548" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="middle" data-safe-width="135" data-safe-height="30"><tspan x="462.5" dy="0">Sessions</tspan></text>
-  <!-- Browser session identifier is resolved by application -->
-  <path d="M185 380V440" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
-  <path d="M185 380V440" fill="none" stroke="var(--diagram-accent, #2563EB)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
-  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #2563EB)">
-    <animateMotion path="M185 380V440" dur="1.8s" repeatCount="indefinite"/>
-  </circle>
 
-  <!-- Application reads server-side session state -->
-  <path d="M290 535H375" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
-  <path d="M290 535H375" fill="none" stroke="var(--diagram-accent, #2563EB)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
-  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #2563EB)" opacity="0">
-    <set attributeName="opacity" to="1" begin="0.5s" />
-    <animateMotion path="M290 535H375" dur="1.8s" begin="0.5s" repeatCount="indefinite"/>
-  </circle>
-  <text x="650" y="213" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="25" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="490" data-safe-height="32"><tspan x="650" dy="0">JWT bearer example</tspan></text>
-  <rect x="650" y="250" width="490" height="130" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
-  <path d="M 666 251 H 1124 A 15 15 0 0 1 1139 266 V 289 H 651 V 266 A 15 15 0 0 1 666 251 Z" fill="var(--diagram-surface-strong, #EFF6FF)" stroke="none" stroke-width="1.5"/>
-  <circle cx="668" cy="269" r="4" fill="var(--diagram-accent, #2563EB)" stroke="none" stroke-width="2"/>
-  <circle cx="683" cy="269" r="4" fill="var(--diagram-accent, #2563EB)" stroke="none" stroke-width="2"/>
-  <circle cx="698" cy="269" r="4" fill="var(--diagram-accent, #2563EB)" stroke="none" stroke-width="2"/>
-  <text x="722" y="276" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="400" data-safe-height="28"><tspan x="722" dy="0">CLIENT</tspan></text>
-  <text x="672" y="329" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="446" data-safe-height="63"><tspan x="672" dy="0">Authorization: Bearer JWT</tspan></text>
-  <rect x="650" y="440" width="490" height="175" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
-  <rect x="672" y="460" width="446" height="24" rx="5" fill="var(--diagram-surface-strong, #EFF6FF)" stroke="var(--diagram-accent, #2563EB)" stroke-width="1.5"/>
-  <circle cx="1102" cy="472" r="3" fill="var(--diagram-accent, #2563EB)" stroke="none" stroke-width="2"/>
-  <path d="M682 472h392" fill="none" stroke="var(--diagram-accent, #2563EB)" stroke-width="2" stroke-linejoin="round"/>
-  <rect x="672" y="490" width="446" height="24" rx="5" fill="var(--diagram-surface-strong, #EFF6FF)" stroke="var(--diagram-accent, #2563EB)" stroke-width="1.5"/>
-  <circle cx="1102" cy="502" r="3" fill="var(--diagram-accent, #2563EB)" stroke="none" stroke-width="2"/>
-  <path d="M682 502h392" fill="none" stroke="var(--diagram-accent, #2563EB)" stroke-width="2" stroke-linejoin="round"/>
-  <text x="672" y="539" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="446" data-safe-height="30"><tspan x="672" dy="0">App verification</tspan></text>
-  <text x="672" y="577" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="446" data-safe-height="48"><tspan x="672" dy="0">Signature + expiry + issuer + audience</tspan></text>
-  <!-- Application verifies bearer JWT and its claims -->
-  <path d="M895 380V440" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"/>
-  <path d="M895 380V440" fill="none" stroke="var(--diagram-accent, #2563EB)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" class="flow-stream" marker-end="url(#arrow)"/>
-  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #2563EB)">
-    <animateMotion path="M895 380V440" dur="1.8s" repeatCount="indefinite"/>
-  </circle>
-  <path d="M60 630H1140" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1" stroke-linejoin="round"/>
-  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Signed-cookie sessions and opaque tokens also exist; plan secure storage, expiry, CSRF, and revocation.</tspan></text>
+  <!-- Canvas -->
+  <rect width="960" height="446" rx="16" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="28" y="34" class="t-sans" font-size="11" font-weight="700" letter-spacing="0.09em" fill="var(--diagram-accent, #2563EB)">AUTHENTICATION / SESSION IDS VS. BEARER TOKENS</text>
+  <text x="28" y="62" class="t-sans" font-size="24" font-weight="800" fill="var(--diagram-title, #0F172A)">Session IDs and Bearer Tokens</text>
+  <text x="28" y="84" class="t-sans" font-size="13.5" fill="var(--diagram-text-muted, #64748B)">Credential format and server state storage are separate architectural choices</text>
+
+  <g transform="translate(744, 24)">
+    <rect width="188" height="28" rx="14" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    <circle cx="16" cy="14" r="4" fill="var(--diagram-accent, #2563EB)"/>
+    <text x="28" y="18" class="t-sans" font-size="11.5" font-weight="600" fill="var(--diagram-text, #1E293B)">Stateful vs. Self-Contained</text>
+  </g>
+
+  <!-- ══ LEFT COLUMN CONTAINER: SERVER-BACKED SESSION ══ -->
+  <g transform="translate(28, 108)">
+    <rect width="438" height="288" rx="14" fill="var(--diagram-surface, #FFFFFF)" filter="url(#card-shadow)"/>
+    <path d="M0 14 Q0 0 14 0 L424 0 Q438 0 438 14 L438 38 L0 38 Z" fill="var(--diagram-surface-blue, #EFF6FF)"/>
+    <line x1="0" y1="38" x2="438" y2="38" stroke="var(--diagram-accent-border, #93C5FD)" stroke-width="1"/>
+    <text x="16" y="23" class="t-sans" font-size="11" font-weight="800" letter-spacing="0.06em" fill="var(--diagram-accent, #2563EB)">SERVER-BACKED SESSION</text>
+    <rect x="308" y="9" width="114" height="20" rx="10" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent-border, #93C5FD)" stroke-width="1"/>
+    <text x="365" y="22" class="t-sans" font-size="10" font-weight="700" fill="var(--diagram-accent, #2563EB)" text-anchor="middle">STATEFUL STORE</text>
+
+    <!-- Connector Lines & Packets behind inner nodes -->
+    <path d="M 118 122 L 118 156" fill="none" stroke="var(--diagram-accent, #2563EB)" stroke-width="2" marker-end="url(#arrow-blue)"/>
+    <text x="128" y="143" class="t-sans" font-size="10" font-weight="700" fill="var(--diagram-accent, #2563EB)">Cookie</text>
+    <circle class="flow-packet" r="3.5" fill="var(--diagram-accent, #2563EB)" opacity="0" aria-hidden="true">
+      <set attributeName="opacity" to="1" begin="0.01s"/>
+      <animateMotion dur="2.2s" begin="0.01s" repeatCount="indefinite" path="M 118 122 L 118 156"/>
+    </circle>
+
+    <path d="M 218 214 L 258 214" fill="none" stroke="var(--diagram-accent, #2563EB)" stroke-width="2" marker-end="url(#arrow-blue)"/>
+    <text x="238" y="204" class="t-sans" font-size="10" font-weight="700" fill="var(--diagram-accent, #2563EB)" text-anchor="middle">Lookup</text>
+    <circle class="flow-packet" r="3.5" fill="var(--diagram-accent, #2563EB)" opacity="0" aria-hidden="true">
+      <set attributeName="opacity" to="1" begin="0.45s"/>
+      <animateMotion dur="2.2s" begin="0.45s" repeatCount="indefinite" path="M 218 214 L 258 214"/>
+    </circle>
+
+    <!-- Browser Card -->
+    <g transform="translate(18, 52)">
+      <rect width="402" height="70" rx="10" fill="var(--diagram-surface-muted, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.25"/>
+      <text x="14" y="22" class="t-sans" font-size="11.5" font-weight="800" fill="var(--diagram-title, #0F172A)">BROWSER</text>
+      <text x="14" y="42" class="t-mono" font-size="11.5" font-weight="600" fill="var(--diagram-accent, #2563EB)">Cookie: session_id=opaque_9f8a...</text>
+      <rect x="250" y="10" width="66" height="18" rx="9" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      <text x="283" y="22" class="t-sans" font-size="9.5" font-weight="600" fill="var(--diagram-text-muted, #64748B)" text-anchor="middle">HttpOnly</text>
+      <rect x="322" y="10" width="68" height="18" rx="9" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      <text x="356" y="22" class="t-sans" font-size="9.5" font-weight="600" fill="var(--diagram-text-muted, #64748B)" text-anchor="middle">SameSite</text>
+      <text x="14" y="59" class="t-sans" font-size="10.5" fill="var(--diagram-text-muted, #64748B)">Sent automatically on matching domain requests (needs CSRF defense)</text>
+    </g>
+
+    <!-- App Box -->
+    <g transform="translate(18, 160)">
+      <rect width="200" height="110" rx="10" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent-border, #93C5FD)" stroke-width="1.25"/>
+      <rect x="12" y="12" width="176" height="16" rx="4" fill="var(--diagram-surface-blue, #EFF6FF)"/>
+      <line x1="20" y1="20" x2="120" y2="20" stroke="var(--diagram-accent, #2563EB)" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="176" cy="20" r="2.5" fill="var(--diagram-accent, #2563EB)"/>
+      <text x="14" y="48" class="t-sans" font-size="13.5" font-weight="800" fill="var(--diagram-title, #0F172A)">App Server</text>
+      <text x="14" y="66" class="t-sans" font-size="11" fill="var(--diagram-text-muted, #64748B)">Resolves session ID and</text>
+      <text x="14" y="81" class="t-sans" font-size="11" fill="var(--diagram-text-muted, #64748B)">checks server expiry.</text>
+      <text x="14" y="99" class="t-sans" font-size="10.5" font-weight="700" fill="var(--diagram-accent, #2563EB)">Instant logout / revoke</text>
+    </g>
+
+    <!-- Session Store Cylinder -->
+    <g transform="translate(262, 162)">
+      <path d="M 0 14 V 94 C 0 108 158 108 158 94 V 14 Z" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent, #2563EB)" stroke-width="1.5"/>
+      <ellipse cx="79" cy="14" rx="79" ry="13" fill="var(--diagram-surface-blue, #EFF6FF)" stroke="var(--diagram-accent, #2563EB)" stroke-width="1.5"/>
+      <text x="79" y="50" class="t-sans" font-size="13.5" font-weight="800" fill="var(--diagram-title, #0F172A)" text-anchor="middle">Session Store</text>
+      <text x="79" y="68" class="t-sans" font-size="11" fill="var(--diagram-text-muted, #64748B)" text-anchor="middle">Redis / Database</text>
+      <text x="79" y="86" class="t-mono" font-size="10" fill="var(--diagram-accent, #2563EB)" text-anchor="middle">id → user, exp</text>
+    </g>
+
+    <rect width="438" height="288" rx="14" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5"/>
+  </g>
+
+  <!-- ══ RIGHT COLUMN CONTAINER: JWT BEARER TOKEN ══ -->
+  <g transform="translate(494, 108)">
+    <rect width="438" height="288" rx="14" fill="var(--diagram-surface, #FFFFFF)" filter="url(#card-shadow)"/>
+    <path d="M0 14 Q0 0 14 0 L424 0 Q438 0 438 14 L438 38 L0 38 Z" fill="var(--diagram-surface-green, #ECFDF5)"/>
+    <line x1="0" y1="38" x2="438" y2="38" stroke="var(--diagram-safe-border, #6EE7B7)" stroke-width="1"/>
+    <text x="16" y="23" class="t-sans" font-size="11" font-weight="800" letter-spacing="0.06em" fill="var(--diagram-safe, #059669)">JWT BEARER TOKEN</text>
+    <rect x="288" y="9" width="134" height="20" rx="10" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-safe-border, #6EE7B7)" stroke-width="1"/>
+    <text x="355" y="22" class="t-sans" font-size="10" font-weight="700" fill="var(--diagram-safe, #059669)" text-anchor="middle">SELF-CONTAINED</text>
+
+    <!-- Vertical arrow behind nodes -->
+    <path d="M 219 122 L 219 156" fill="none" stroke="var(--diagram-safe, #059669)" stroke-width="2" marker-end="url(#arrow-green)"/>
+    <text x="230" y="143" class="t-sans" font-size="10" font-weight="700" fill="var(--diagram-safe, #059669)">Bearer Header</text>
+    <circle class="flow-packet" r="3.5" fill="var(--diagram-safe, #059669)" opacity="0" aria-hidden="true">
+      <set attributeName="opacity" to="1" begin="0.25s"/>
+      <animateMotion dur="2.2s" begin="0.25s" repeatCount="indefinite" path="M 219 122 L 219 156"/>
+    </circle>
+
+    <!-- Client Card -->
+    <g transform="translate(18, 52)">
+      <rect width="402" height="70" rx="10" fill="var(--diagram-surface-muted, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.25"/>
+      <text x="14" y="22" class="t-sans" font-size="11.5" font-weight="800" fill="var(--diagram-title, #0F172A)">API / MOBILE CLIENT</text>
+      <text x="14" y="42" class="t-mono" font-size="11.5" font-weight="600" fill="var(--diagram-safe, #059669)">Authorization: Bearer eyJhbGci...</text>
+      <rect x="266" y="10" width="60" height="18" rx="9" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      <text x="296" y="22" class="t-sans" font-size="9.5" font-weight="600" fill="var(--diagram-text-muted, #64748B)" text-anchor="middle">Header</text>
+      <rect x="332" y="10" width="58" height="18" rx="9" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      <text x="361" y="22" class="t-sans" font-size="9.5" font-weight="600" fill="var(--diagram-text-muted, #64748B)" text-anchor="middle">Signed</text>
+      <text x="14" y="59" class="t-sans" font-size="10.5" fill="var(--diagram-text-muted, #64748B)">Attached explicitly per API call; avoids automatic cookie CSRF</text>
+    </g>
+
+    <!-- App Verification Box -->
+    <g transform="translate(18, 160)">
+      <rect width="402" height="110" rx="10" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-safe-border, #6EE7B7)" stroke-width="1.25"/>
+      <rect x="12" y="12" width="378" height="16" rx="4" fill="var(--diagram-surface-green, #ECFDF5)"/>
+      <line x1="20" y1="20" x2="290" y2="20" stroke="var(--diagram-safe, #059669)" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="376" cy="20" r="2.5" fill="var(--diagram-safe, #059669)"/>
+
+      <text x="14" y="48" class="t-sans" font-size="13.5" font-weight="800" fill="var(--diagram-title, #0F172A)">App Cryptographic Verification</text>
+
+      <!-- 4 Verification Check Chips -->
+      <rect x="14" y="58" width="90" height="22" rx="6" fill="var(--diagram-surface-green, #ECFDF5)" stroke="var(--diagram-safe-border, #6EE7B7)" stroke-width="1"/>
+      <text x="59" y="73" class="t-sans" font-size="10.5" font-weight="700" fill="var(--diagram-safe, #059669)" text-anchor="middle">1. Signature</text>
+
+      <rect x="110" y="58" width="84" height="22" rx="6" fill="var(--diagram-surface-green, #ECFDF5)" stroke="var(--diagram-safe-border, #6EE7B7)" stroke-width="1"/>
+      <text x="152" y="73" class="t-sans" font-size="10.5" font-weight="700" fill="var(--diagram-safe, #059669)" text-anchor="middle">2. Expiry</text>
+
+      <rect x="200" y="58" width="88" height="22" rx="6" fill="var(--diagram-surface-green, #ECFDF5)" stroke="var(--diagram-safe-border, #6EE7B7)" stroke-width="1"/>
+      <text x="244" y="73" class="t-sans" font-size="10.5" font-weight="700" fill="var(--diagram-safe, #059669)" text-anchor="middle">3. Issuer</text>
+
+      <rect x="294" y="58" width="94" height="22" rx="6" fill="var(--diagram-surface-green, #ECFDF5)" stroke="var(--diagram-safe-border, #6EE7B7)" stroke-width="1"/>
+      <text x="341" y="73" class="t-sans" font-size="10.5" font-weight="700" fill="var(--diagram-safe, #059669)" text-anchor="middle">4. Audience</text>
+
+      <text x="14" y="98" class="t-sans" font-size="10.5" fill="var(--diagram-text-muted, #64748B)">No session-DB lookup per request; rely on short TTL or deny-list</text>
+    </g>
+
+    <rect width="438" height="288" rx="14" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Footer -->
+  <line x1="28" y1="408" x2="932" y2="408" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+  <text x="480" y="429" class="t-sans" font-size="11.5" font-weight="500" fill="var(--diagram-text-muted, #64748B)" text-anchor="middle">Signed cookies and stateful opaque bearer tokens also exist; always design storage, expiry, CSRF protection, and revocation.</text>
 </svg>
