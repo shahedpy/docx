@@ -90,7 +90,7 @@ Recommended learning path
     backend roadmap, explore foundational :doc:`AI Paradigms <ai/ai_paradigms>`,
     follow the 30-day :doc:`AI Engineer Roadmap <ai/roadmap>`,
     and learn local models, embeddings, and vector databases in :doc:`Artificial Intelligence <ai/index>`. For
-    production ingestion, retrieval, evaluation, and monitoring, see
+    production ingestion, multi-source request lifecycles, LLM gateway caching, and monitoring, see
     :doc:`Production RAG <ai/production_rag/index>` and
     :doc:`Agentic RAG <ai/agentic_rag>`. For tool selection, ART and
     CO-STAR prompting, repeatable workflows, creative production, and product

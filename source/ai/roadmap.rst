@@ -772,6 +772,7 @@ Related Topics
 * :doc:`practical_ai_workflows` — From prompt to product with verification gates.
 * :doc:`vector_database/index` — Vector indexing algorithms, distance metrics, and storage trade-offs.
 * :doc:`production_rag/index` — Production ingestion pipelines, hybrid retrieval, and monitoring.
+* :doc:`production_rag/llm_gateway` — Centralized LLM gateway telemetry, exact and semantic caching, model routing, and token optimization.
 * :doc:`agentic_rag` — Multi-step retrieval and reflection loops for complex reasoning.
 * :doc:`agents` — Autonomous agent architectures, tool execution loops, and human-in-the-loop patterns.
 * :doc:`../backend/fastapi/index` — Production REST API engineering with FastAPI.

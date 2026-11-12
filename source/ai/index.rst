@@ -30,8 +30,9 @@ Choose a guide
   <prompt_engineering>`; use :doc:`Practical AI Workflows
   <practical_ai_workflows>` to carry a task through review and delivery.
 * **Search your own data:** Learn :doc:`Vector Databases <vector_database/index>`,
-  then follow :doc:`Production RAG <production_rag/index>` for a complete retrieval
-  workflow.
+  then follow :doc:`Production RAG <production_rag/index>` for an end-to-end retrieval
+  workflow, multi-source request lifecycle, and :doc:`LLM Gateway architecture
+  <production_rag/llm_gateway>` for telemetry and token economics.
 * **Build an agent:** Read :doc:`AI Agents <agents>` for agent loops, planning,
   memory, human-in-the-loop controls, and multi-agent patterns, and
   :doc:`Agent Protocols <agent_protocols/index>` for communication boundaries.
