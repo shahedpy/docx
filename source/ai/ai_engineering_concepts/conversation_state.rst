@@ -63,5 +63,6 @@ Related topics
 --------------
 
 * :doc:`model_fundamentals` explains tokens and embeddings.
-* :doc:`output_reliability` covers answer quality and sampling.
+* :doc:`output_reliability` covers answer quality, structured outputs, and sampling.
 * :doc:`../production_rag/index` covers retrieved context and source handling.
+* :ref:`ai-agent-memory` covers short-term session state and long-term memory for agents.

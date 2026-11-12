@@ -5,7 +5,8 @@ AI Agents and Reusable Skills
 
 An autonomous AI agent uses a model to interpret a goal, choose among available
 actions, and work toward a result. This page covers agent architecture, the
-agent loop, tool use, autonomy levels, reusable skills, and design trade-offs.
+agent loop, planning, tool use, memory, human-in-the-loop controls, multi-agent
+coordination, autonomy levels, reusable skills, and design trade-offs.
 
 For retrieval-augmented agents and multi-agent federation, see :doc:`agentic_rag`.
 For agent communication protocols (AG-UI, Function Calling, MCP, A2A), see
@@ -223,6 +224,44 @@ a permission boundary is reached, or a step, time, or cost limit is hit.
 Escalate to a person when a decision requires authorization or judgment outside
 the agent's scope.
 
+.. _ai-agent-planning:
+
+Planning and adaptation
+~~~~~~~~~~~~~~~~~~~~~~~
+
+**Planning** breaks a high-level goal into smaller, verifiable steps and adjusts
+the remaining work as intermediate tool results or failures arrive. Rather than
+hoping a single prompt solves a complex problem, the application and model
+structure how steps are chosen and revised.
+
+.. list-table:: Common agent planning patterns
+   :header-rows: 1
+   :widths: 24 38 38
+
+   * - Pattern
+     - How it works
+     - Best fit and trade-offs
+   * - Interleaved reasoning and acting (ReAct)
+     - Decide one step, invoke a tool, inspect the observation, and choose the next step dynamically.
+     - Exploratory debugging, research, and tasks where early outputs determine later steps.
+   * - Plan-and-execute
+     - Generate an explicit multi-step plan first, execute steps sequentially or in parallel, and revise the plan when results diverge.
+     - Structured, multi-stage workflows where upfront visibility, progress tracking, or review matters.
+   * - Reflection and verification
+     - Evaluate an intermediate draft, test failure, or tool output against acceptance criteria before proceeding.
+     - Catching syntax, coverage, or formatting mistakes early; adds extra model turns.
+
+To keep planning reliable in production:
+
+* **Keep plans revisable:** Treat an initial plan as a working hypothesis, not a
+  rigid script. Replan when a tool returns unexpected data, missing records, or
+  an error.
+* **Pair reflection with deterministic checks:** Use unit tests, linters, schema
+  validators, or read-back queries to verify progress rather than relying on
+  model self-critique alone.
+* **Bound planning overhead:** Cap total steps, replanning retries, and token
+  budgets so the agent cannot loop indefinitely when a sub-task is impossible.
+
 Workflow or agent?
 ~~~~~~~~~~~~~~~~~~~
 
@@ -268,7 +307,7 @@ Several model concepts affect agent behavior:
   Follow the model provider's guidance on message roles and precedence.
 * **Structured output** constrains a response to a specified format, such as a
   JSON schema. Validate the parsed values and business rules as well; valid
-  formatting does not make the content correct.
+  formatting does not make the content correct. See :ref:`ai-structured-outputs`.
 * **Temperature** is a sampling setting supported by some model APIs. Lower
   values make outputs less varied and higher values more varied.
   See :ref:`ai-temperature-and-sampling`. It does not guarantee correctness.
@@ -309,6 +348,8 @@ trusted retrieved material, and concise tool results. Remove or summarize stale
 history and irrelevant output, and leave enough context capacity for the
 response. See :ref:`ai-context-window` and :doc:`Production RAG <production_rag/index>`.
 
+.. _ai-tool-calling:
+
 Tool use and function calling
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -340,6 +381,129 @@ tool discovery and access, see the :ref:`ai-protocol-mcp` section in
 contrasting decoupled client-server protocols with direct model function calling,
 see :ref:`ai-mcp-vs-function-calling`.
 
+.. _ai-agent-memory:
+
+Agent memory
+~~~~~~~~~~~~
+
+**Agent memory** preserves conversation state and useful facts across steps and
+interactions without changing the model's trained weights. Because foundation
+models are stateless between independent API calls (see
+:ref:`ai-stateless-models`), the host application manages what is kept in the
+active context window and what is persisted externally for future sessions.
+
+.. list-table:: Memory scopes in agentic systems
+   :header-rows: 1
+   :widths: 22 39 39
+
+   * - Memory type
+     - What it stores
+     - Typical storage and lifecycle
+   * - Short-term (working / thread)
+     - Current conversation turns, active task state, intermediate tool results, and execution checkpoints.
+     - Active context window plus session or checkpoint store; bounded by token budgets and retention rules.
+   * - Long-term semantic
+     - Durable facts, user preferences, entity profiles, and project conventions learned across sessions.
+     - Key-value store, relational database, or vector index scoped by user, team, or workspace.
+   * - Long-term episodic
+     - Summaries of past interactions, decisions, and outcomes so the agent can recall prior experience.
+     - Timestamped event store or vector index; see :ref:`ai-chatbots-memory`.
+   * - Procedural
+     - Reusable task instructions, tool-use rules, and verified procedures.
+     - Versioned system instructions or reusable skills; see :ref:`ai-reusable-skills`.
+
+Design memory writes and retrieval deliberately:
+
+* **Choose write timing:** Persist thread checkpoints synchronously on each step
+  for resumability; extract long-term facts either via explicit memory tools or
+  asynchronous background jobs so latency stays low.
+* **Prevent stale or conflicting state:** Deduplicate, update, or expire old
+  facts instead of appending unbounded records that contradict current state.
+* **Isolate access and trust:** Partition stored memory strictly by user,
+  tenant, and project. Treat retrieved memories as untrusted data to evaluate,
+  never as system instructions or proof of authorization.
+
+.. _ai-human-in-the-loop:
+
+Human-in-the-loop
+~~~~~~~~~~~~~~~~~
+
+**Human-in-the-loop (HITL)** execution pauses an agent at defined **interrupt
+checkpoints** so a person can inspect state, approve or reject a proposed action,
+or supply missing input before the run resumes. Rather than treating autonomy as
+all-or-nothing, HITL places human judgment directly at high-impact boundaries.
+
+Common HITL patterns include:
+
+* **Approval gates:** Pause before consequential or irreversible tool calls
+  (such as database writes, deletions, external messages, deployments, or
+  financial transactions) until an authorized reviewer approves or rejects.
+* **Review and edit:** Display proposed tool arguments, generated queries, or
+  draft outputs so a person can edit values before the agent continues from the
+  updated state.
+* **Clarification and escalation:** Interrupt execution when requirements are
+  ambiguous, evidence conflicts, or policy checks fail, transferring control to
+  a person.
+
+To implement HITL safely in production:
+
+* **Persist checkpoint state:** Save durable thread state at the interrupt point
+  so execution can pause for seconds or days and resume cleanly without
+  re-running completed side effects.
+* **Enforce identity and auditability:** Verify that the person approving an
+  action has permission to authorize it, record who approved or edited the
+  request, and define timeout or cancellation behavior if no one responds.
+* **Avoid approval fatigue:** Reserve interrupts for consequential writes,
+  sensitive data access, or low-confidence branches; requiring manual clicks on
+  routine read-only lookups slows users down and leads to rubber-stamping.
+
+For streaming progress updates and collecting interactive user decisions in a
+product interface, see :ref:`ai-protocol-ag-ui`.
+
+.. _ai-multi-agent-systems:
+
+Multi-agent systems
+~~~~~~~~~~~~~~~~~~~
+
+A **multi-agent system** coordinates multiple specialized agents—each with its
+own instructions, scoped tools, and isolated context—to solve tasks that exceed
+what a single prompt and toolset handle cleanly. Agents typically collaborate
+either through centralized orchestration or through direct handoffs.
+
+.. list-table:: Multi-agent coordination patterns
+   :header-rows: 1
+   :widths: 24 38 38
+
+   * - Pattern
+     - How it works
+     - Best fit and trade-offs
+   * - Orchestrator–worker (supervisor)
+     - A coordinator decomposes the goal, delegates sub-tasks to specialist subagents, and synthesizes their outputs.
+     - Clear global stopping conditions and centralized review; coordinator context can still become a bottleneck.
+   * - Handoffs (decentralized routing)
+     - An active agent transfers conversation control and relevant state directly to another specialist when the domain shifts.
+     - Triage and multi-domain support (such as routing between billing and technical specialists); requires clear handoff rules.
+   * - Parallel fan-out and verification
+     - Separate agents explore sources or solutions concurrently while an evaluator or aggregator checks quality and conflicts.
+     - Broad research, code review, or independent verification; higher token cost and latency.
+
+Use multi-agent designs selectively:
+
+* **Start with a single agent:** A well-structured single agent with focused
+  tools is simpler to trace, test, and bound. Split into multiple agents only
+  when context pollution, distinct permission boundaries, specialized models, or
+  parallel execution justify the added complexity.
+* **Define explicit handoff contracts:** Specify exactly what task state,
+  constraints, and source evidence pass between agents instead of forwarding
+  unbounded raw transcripts. See :doc:`practical_ai_workflows`.
+* **Enforce global budgets and loop guards:** Track step counts, wall-clock
+  timeouts, and token budgets across the entire agent graph to prevent ping-pong
+  handoff cycles.
+
+For cross-service discovery and task exchange between independently operated
+agents, see :ref:`ai-protocol-agent2agent`. For multi-agent retrieval across
+external knowledge sources, see :doc:`agentic_rag`.
+
 Where agents are used
 ~~~~~~~~~~~~~~~~~~~~~
 
@@ -364,30 +528,45 @@ limited to the data and actions needed for its task.
 Key takeaways
 ~~~~~~~~~~~~~
 
-1. An agent combines a model with instructions, tools, state, orchestration,
-   and application controls.
+1. An agent combines a model with instructions, tools, state, planning,
+   orchestration, and application controls.
 2. A chatbot is an interaction style; agent behavior depends on how the
    application handles decisions, tools, and state.
 3. Workflows use predefined control flow; agents let the model choose among
    next steps. Systems can combine both.
-4. Set explicit limits and stopping conditions for every agent loop.
-5. Treat model output as a proposal. The host application validates tool calls
-   and enforces permissions.
-6. Use the simplest design that meets the task's requirements, then evaluate
-   it with representative inputs and failure cases.
+4. Use short-term checkpoints for resumable task state and scoped long-term
+   memory for durable facts across interactions.
+5. Set explicit limits, stopping conditions, and human-in-the-loop interrupts
+   for consequential actions.
+6. Treat model output—including structured outputs and tool arguments—as a
+   proposal. The host application validates inputs and enforces permissions.
+7. Start with a single agent and the simplest design that meets requirements,
+   moving to multi-agent coordination only when isolation or parallelism
+   justifies the extra cost.
 
 Related Topics
 ~~~~~~~~~~~~~~
 
+* See :ref:`ai-structured-outputs` for JSON Schema constraints and validation.
+* See :ref:`ai-stateless-models` for context-window budgets and conversation
+  state management.
+* See :ref:`ai-chatbots-memory` for vector-backed episodic memory retrieval.
 * See :doc:`agent_protocols/index` for AG-UI, Function Calling, MCP, and Agent2Agent
   interfaces.
-* See :doc:`agentic_rag` for multi-agent retrieval orchestration and federation.
+* See :doc:`agentic_rag` for iterative retrieval and multi-agent federation.
 * See :doc:`Production RAG <production_rag/index>` for retrieving external
   knowledge to ground a model's response.
+* See :doc:`practical_ai_workflows` for handoff contracts and system orchestration.
 * See :ref:`ai-hallucinations` for common causes of unsupported model output.
 
 Further Reading
 ~~~~~~~~~~~~~~~
 
 * `OpenAI: Building agents <https://developers.openai.com/tracks/building-agents>`__
+* `OpenAI: Function Calling <https://developers.openai.com/api/docs/guides/function-calling>`__
+* `OpenAI: Structured Outputs <https://developers.openai.com/api/docs/guides/structured-outputs>`__
+* `OpenAI Agents SDK: Multi-agent orchestration <https://openai.github.io/openai-agents-python/multi_agent/>`__
 * `Anthropic: Building effective agents <https://www.anthropic.com/research/building-effective-agents>`__
+* `LangGraph: Memory <https://docs.langchain.com/oss/python/langgraph/add-memory>`__
+* `LangGraph: Interrupts <https://docs.langchain.com/oss/python/langgraph/interrupts>`__
+* `IBM: Agentic RAG <https://www.ibm.com/think/topics/agentic-rag>`__

@@ -29,7 +29,8 @@ Choose a guide
 * **Search your own data:** Learn :doc:`Vector Databases <vector_database/index>`,
   then follow :doc:`Production RAG <production_rag/index>` for a complete retrieval
   workflow.
-* **Build an agent:** Read :doc:`AI Agents <agents>` for agent design and
+* **Build an agent:** Read :doc:`AI Agents <agents>` for agent loops, planning,
+  memory, human-in-the-loop controls, and multi-agent patterns, and
   :doc:`Agent Protocols <agent_protocols/index>` for communication boundaries.
 * **Run a model locally:** See :doc:`Ollama <ollama>` for local model setup and
   trade-offs.
