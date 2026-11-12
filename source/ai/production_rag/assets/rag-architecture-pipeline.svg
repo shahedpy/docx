@@ -177,82 +177,7 @@
     <text x="36" y="74" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text-muted)">Combines offline indexing with online retrieval and generation; retrieved context does not guarantee a correct answer.</text>
   </g>
 
-  <!-- ========================================================================= -->
-  <!-- FLOW CONNECTIONS (Declared early in DOM order so they paint behind nodes) -->
-  <!-- ========================================================================= -->
-  <g id="flow-connections">
-    <!-- Phase 1 Ingestion Streams -->
-    <!-- Raw Docs (192, 142) -> Chunking (226, 142) -->
-    <path id="path-doc-chunk" d="M 192 142 L 226 142" fill="none" stroke="var(--diagram-warning)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-warning)" />
-    <circle r="3.5" fill="var(--diagram-warning)" class="flow-packet" opacity="0">
-      <set attributeName="opacity" to="1" begin="0.1s" />
-      <animateMotion dur="2.2s" repeatCount="indefinite" begin="0.1s" path="M 192 142 L 226 142" />
-    </circle>
 
-    <!-- Chunking (366, 142) -> Embeddings (400, 142) -->
-    <path id="path-chunk-embed" d="M 366 142 L 400 142" fill="none" stroke="var(--diagram-warning)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-warning)" />
-    <circle r="3.5" fill="var(--diagram-warning)" class="flow-packet" opacity="0">
-      <set attributeName="opacity" to="1" begin="0.4s" />
-      <animateMotion dur="2.2s" repeatCount="indefinite" begin="0.4s" path="M 366 142 L 400 142" />
-    </circle>
-
-    <!-- Embeddings (565, 142) -> Vector DB (598, 142) -->
-    <path id="path-embed-vdb" d="M 565 142 L 598 142" fill="none" stroke="var(--diagram-warning)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-warning)" />
-    <circle r="3.5" fill="var(--diagram-warning)" class="flow-packet" opacity="0">
-      <set attributeName="opacity" to="1" begin="0.7s" />
-      <animateMotion dur="2.2s" repeatCount="indefinite" begin="0.7s" path="M 565 142 L 598 142" />
-    </circle>
-
-    <!-- Cross-Phase Bridge: Vector DB (688, 182) -> down to gap y=207 -> left to (486, 207) -> enters Phase 2 Similarity Search at (486, 282) -->
-    <path id="path-vdb-to-search" d="M 688 182 L 688 208 L 486 208 L 486 282" fill="none" stroke="var(--diagram-warning)" stroke-width="2" class="flow-stream" marker-end="url(#arr-warning)" />
-    <circle r="4" fill="var(--diagram-warning)" class="flow-packet" opacity="0">
-      <set attributeName="opacity" to="1" begin="1.0s" />
-      <animateMotion dur="2.6s" repeatCount="indefinite" begin="1.0s" path="M 688 182 L 688 208 L 486 208 L 486 282" />
-    </circle>
-
-    <!-- Phase 2 Runtime Streams -->
-    <!-- User Query (146, 326) -> Query Vector (170, 326) -->
-    <path id="path-query-vec" d="M 146 326 L 170 326" fill="none" stroke="var(--diagram-accent)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-accent)" />
-    <circle r="3.5" fill="var(--diagram-accent)" class="flow-packet" opacity="0">
-      <set attributeName="opacity" to="1" begin="0.2s" />
-      <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.2s" path="M 146 326 L 170 326" />
-    </circle>
-
-    <!-- Query Vector (275, 326) -> Metadata Filter (299, 326) -->
-    <path id="path-vec-filter" d="M 275 326 L 299 326" fill="none" stroke="var(--diagram-accent)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-accent)" />
-    <circle r="3.5" fill="var(--diagram-accent)" class="flow-packet" opacity="0">
-      <set attributeName="opacity" to="1" begin="0.5s" />
-      <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.5s" path="M 275 326 L 299 326" />
-    </circle>
-
-    <!-- Metadata Filter (404, 326) -> Similarity Search (428, 326) -->
-    <path id="path-filter-search" d="M 404 326 L 428 326" fill="none" stroke="var(--diagram-accent)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-accent)" />
-    <circle r="3.5" fill="var(--diagram-accent)" class="flow-packet" opacity="0">
-      <set attributeName="opacity" to="1" begin="0.8s" />
-      <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.8s" path="M 404 326 L 428 326" />
-    </circle>
-
-    <!-- Similarity Search (544, 326) -> Top-k Docs (568, 326) -->
-    <path id="path-search-topk" d="M 544 326 L 568 326" fill="none" stroke="var(--diagram-accent)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-accent)" />
-    <circle r="3.5" fill="var(--diagram-accent)" class="flow-packet" opacity="0">
-      <set attributeName="opacity" to="1" begin="1.2s" />
-      <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.2s" path="M 544 326 L 568 326" />
-    </circle>
-
-    <!-- Top-k Docs (663, 326) -> Re-ranking (687, 326) -->
-    <path id="path-topk-rerank" d="M 663 326 L 687 326" fill="none" stroke="var(--diagram-indigo)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-indigo)" />
-    <circle r="3.5" fill="var(--diagram-indigo)" class="flow-packet" opacity="0">
-      <set attributeName="opacity" to="1" begin="1.5s" />
-      <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.5s" path="M 663 326 L 687 326" />
-    </circle>
-
-    <!-- Re-ranking (782, 326) -> LLM Generator (806, 326) -->
-    <path id="path-rerank-llm" d="M 782 326 L 806 326" fill="none" stroke="var(--diagram-success)" stroke-width="2" class="flow-stream" marker-end="url(#arr-success)" />
-    <circle r="4" fill="var(--diagram-success)" class="flow-packet" opacity="0">
-      <set attributeName="opacity" to="1" begin="1.8s" />
-      <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.8s" path="M 782 326 L 806 326" />
-    </circle>
-  </g>
 
   <!-- ========================================================================= -->
   <!-- CONTAINER 1: INGESTION (OFFLINE) (y=88 to y=198, height=110)             -->
@@ -320,6 +245,8 @@
       <text x="50" y="38" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">Vector Index (HNSW / IVF)</text>
       <text x="50" y="50" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)">FAISS IndexFlatIP / Qdrant</text>
       <text x="50" y="62" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="700" fill="var(--diagram-warning)">L2-Normalized Float32</text>
+      <!-- Bottom Source Port for cross-phase index connection -->
+      <circle cx="90" cy="76" r="3" fill="var(--diagram-warning, #D97706)" />
     </g>
 
     <!-- Node 5: Ingestion Side Pill (792, 116, w=120, h=72) -->
@@ -386,8 +313,6 @@
     <!-- Item D: Similarity Search (428, 282, w=116, h=88) -->
     <g transform="translate(428, 282)">
       <rect width="116" height="88" rx="6" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1.2" />
-      <!-- Top Target Port receiving index connector from Phase 1 -->
-      <circle cx="58" cy="0" r="3.5" fill="var(--diagram-warning)" />
       <!-- Magnifying Glass Icon -->
       <g transform="translate(18, 12)">
         <circle cx="9" cy="9" r="6" fill="none" stroke="var(--diagram-warning)" stroke-width="1.4" />
@@ -457,6 +382,85 @@
 
     <!-- Outer Border in Front -->
     <rect x="36" y="216" width="888" height="182" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- FLOW CONNECTIONS (Layered over container backgrounds for full visibility) -->
+  <!-- ========================================================================= -->
+  <g id="flow-connections">
+    <!-- Phase 1 Ingestion Streams -->
+    <!-- Raw Docs (192, 142) -> Chunking (226, 142) -->
+    <path id="path-doc-chunk" d="M 192 142 L 226 142" fill="none" stroke="var(--diagram-warning, #D97706)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-warning)" />
+    <circle r="3.5" fill="var(--diagram-warning, #D97706)" class="flow-packet" opacity="0">
+      <set attributeName="opacity" to="1" begin="0.1s" />
+      <animateMotion dur="2.2s" repeatCount="indefinite" begin="0.1s" path="M 192 142 L 226 142" />
+    </circle>
+
+    <!-- Chunking (366, 142) -> Embeddings (400, 142) -->
+    <path id="path-chunk-embed" d="M 366 142 L 400 142" fill="none" stroke="var(--diagram-warning, #D97706)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-warning)" />
+    <circle r="3.5" fill="var(--diagram-warning, #D97706)" class="flow-packet" opacity="0">
+      <set attributeName="opacity" to="1" begin="0.4s" />
+      <animateMotion dur="2.2s" repeatCount="indefinite" begin="0.4s" path="M 366 142 L 400 142" />
+    </circle>
+
+    <!-- Embeddings (565, 142) -> Vector DB (598, 142) -->
+    <path id="path-embed-vdb" d="M 565 142 L 598 142" fill="none" stroke="var(--diagram-warning, #D97706)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-warning)" />
+    <circle r="3.5" fill="var(--diagram-warning, #D97706)" class="flow-packet" opacity="0">
+      <set attributeName="opacity" to="1" begin="0.7s" />
+      <animateMotion dur="2.2s" repeatCount="indefinite" begin="0.7s" path="M 565 142 L 598 142" />
+    </circle>
+
+    <!-- Cross-Phase Bridge: Vector DB (688, 190) -> down to gap y=208 -> left to (486, 208) -> enters Phase 2 Similarity Search at (486, 282) -->
+    <path id="path-vdb-to-search" d="M 688 190 L 688 202 Q 688 208 682 208 L 492 208 Q 486 208 486 214 L 486 282" fill="none" stroke="var(--diagram-warning, #D97706)" stroke-width="2" class="flow-stream" marker-end="url(#arr-warning)" />
+    <circle r="4" fill="var(--diagram-warning, #D97706)" class="flow-packet" opacity="0">
+      <set attributeName="opacity" to="1" begin="1.0s" />
+      <animateMotion dur="2.6s" repeatCount="indefinite" begin="1.0s">
+        <mpath href="#path-vdb-to-search"/>
+      </animateMotion>
+    </circle>
+
+    <!-- Phase 2 Runtime Streams -->
+    <!-- User Query (146, 326) -> Query Vector (170, 326) -->
+    <path id="path-query-vec" d="M 146 326 L 170 326" fill="none" stroke="var(--diagram-accent, #0284C7)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-accent)" />
+    <circle r="3.5" fill="var(--diagram-accent, #0284C7)" class="flow-packet" opacity="0">
+      <set attributeName="opacity" to="1" begin="0.2s" />
+      <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.2s" path="M 146 326 L 170 326" />
+    </circle>
+
+    <!-- Query Vector (275, 326) -> Metadata Filter (299, 326) -->
+    <path id="path-vec-filter" d="M 275 326 L 299 326" fill="none" stroke="var(--diagram-accent, #0284C7)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-accent)" />
+    <circle r="3.5" fill="var(--diagram-accent, #0284C7)" class="flow-packet" opacity="0">
+      <set attributeName="opacity" to="1" begin="0.5s" />
+      <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.5s" path="M 275 326 L 299 326" />
+    </circle>
+
+    <!-- Metadata Filter (404, 326) -> Similarity Search (428, 326) -->
+    <path id="path-filter-search" d="M 404 326 L 428 326" fill="none" stroke="var(--diagram-accent, #0284C7)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-accent)" />
+    <circle r="3.5" fill="var(--diagram-accent, #0284C7)" class="flow-packet" opacity="0">
+      <set attributeName="opacity" to="1" begin="0.8s" />
+      <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.8s" path="M 404 326 L 428 326" />
+    </circle>
+
+    <!-- Similarity Search (544, 326) -> Top-k Docs (568, 326) -->
+    <path id="path-search-topk" d="M 544 326 L 568 326" fill="none" stroke="var(--diagram-accent, #0284C7)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-accent)" />
+    <circle r="3.5" fill="var(--diagram-accent, #0284C7)" class="flow-packet" opacity="0">
+      <set attributeName="opacity" to="1" begin="1.2s" />
+      <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.2s" path="M 544 326 L 568 326" />
+    </circle>
+
+    <!-- Top-k Docs (663, 326) -> Re-ranking (687, 326) -->
+    <path id="path-topk-rerank" d="M 663 326 L 687 326" fill="none" stroke="var(--diagram-indigo, #4F46E5)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-indigo)" />
+    <circle r="3.5" fill="var(--diagram-indigo, #4F46E5)" class="flow-packet" opacity="0">
+      <set attributeName="opacity" to="1" begin="1.5s" />
+      <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.5s" path="M 663 326 L 687 326" />
+    </circle>
+
+    <!-- Re-ranking (782, 326) -> LLM Generator (806, 326) -->
+    <path id="path-rerank-llm" d="M 782 326 L 806 326" fill="none" stroke="var(--diagram-success, #059669)" stroke-width="2" class="flow-stream" marker-end="url(#arr-success)" />
+    <circle r="4" fill="var(--diagram-success, #059669)" class="flow-packet" opacity="0">
+      <set attributeName="opacity" to="1" begin="1.8s" />
+      <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.8s" path="M 782 326 L 806 326" />
+    </circle>
   </g>
 
   <!-- ========================================================================= -->
