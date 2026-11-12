@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 410" width="100%" height="100%" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 410" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
   <title id="title">SRTF Starvation Vulnerability and Aging Solution</title>
   <desc id="desc">Architectural diagram contrasting process starvation caused by a continuous influx of short jobs under SRTF against the operating system Aging technique that dynamically reduces effective burst time to guarantee execution.</desc>
 
@@ -13,7 +13,6 @@
         --diagram-text-muted: #475569;
         --diagram-border: #CBD5E1;
         --diagram-border-subtle: #E2E8F0;
-        --shadow-color: rgba(15, 23, 42, 0.08);
 
         --hazard-bg: #FFF1F2;
         --hazard-border: #F43F5E;
@@ -23,15 +22,13 @@
         --sol-text: #047857;
 
         --p-long-bg: #FEF3C7;
-        --p-long-border: #F59E0B;
+        --p-long-border: #D97706;
         --p-long-text: #B45309;
+        --p-long-pill-text: #FFFFFF;
         --p-short-bg: #E0F2FE;
         --p-short-border: #0284C7;
         --p-short-text: #0369A1;
-
-        --cpu-bg: #0F172A;
-        --cpu-border: #334155;
-        --cpu-accent: #38BDF8;
+        --p-short-pill-text: #FFFFFF;
 
         --badge-rose-bg: #E11D48;
         --badge-rose-text: #FFFFFF;
@@ -49,7 +46,6 @@
           --diagram-text-muted: #94A3B8;
           --diagram-border: #334155;
           --diagram-border-subtle: #243247;
-          --shadow-color: rgba(0, 0, 0, 0.35);
 
           --hazard-bg: #4C0519;
           --hazard-border: #FB7185;
@@ -61,13 +57,11 @@
           --p-long-bg: #451A03;
           --p-long-border: #FBBF24;
           --p-long-text: #FDE68A;
+          --p-long-pill-text: #451A03;
           --p-short-bg: #082F49;
           --p-short-border: #38BDF8;
           --p-short-text: #BAE6FD;
-
-          --cpu-bg: #020617;
-          --cpu-border: #475569;
-          --cpu-accent: #38BDF8;
+          --p-short-pill-text: #082F49;
 
           --badge-rose-bg: #FB7185;
           --badge-rose-text: #4C0519;
@@ -86,7 +80,6 @@
         --diagram-text-muted: #94A3B8;
         --diagram-border: #334155;
         --diagram-border-subtle: #243247;
-        --shadow-color: rgba(0, 0, 0, 0.35);
 
         --hazard-bg: #4C0519;
         --hazard-border: #FB7185;
@@ -98,13 +91,11 @@
         --p-long-bg: #451A03;
         --p-long-border: #FBBF24;
         --p-long-text: #FDE68A;
+        --p-long-pill-text: #451A03;
         --p-short-bg: #082F49;
         --p-short-border: #38BDF8;
         --p-short-text: #BAE6FD;
-
-        --cpu-bg: #020617;
-        --cpu-border: #475569;
-        --cpu-accent: #38BDF8;
+        --p-short-pill-text: #082F49;
 
         --badge-rose-bg: #FB7185;
         --badge-rose-text: #4C0519;
@@ -122,7 +113,6 @@
         --diagram-text-muted: #475569;
         --diagram-border: #CBD5E1;
         --diagram-border-subtle: #E2E8F0;
-        --shadow-color: rgba(15, 23, 42, 0.08);
 
         --hazard-bg: #FFF1F2;
         --hazard-border: #F43F5E;
@@ -132,15 +122,13 @@
         --sol-text: #047857;
 
         --p-long-bg: #FEF3C7;
-        --p-long-border: #F59E0B;
+        --p-long-border: #D97706;
         --p-long-text: #B45309;
+        --p-long-pill-text: #FFFFFF;
         --p-short-bg: #E0F2FE;
         --p-short-border: #0284C7;
         --p-short-text: #0369A1;
-
-        --cpu-bg: #0F172A;
-        --cpu-border: #334155;
-        --cpu-accent: #38BDF8;
+        --p-short-pill-text: #FFFFFF;
 
         --badge-rose-bg: #E11D48;
         --badge-rose-text: #FFFFFF;
@@ -149,7 +137,7 @@
       }
 
       text {
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       }
 
       .mono {
@@ -157,155 +145,155 @@
       }
     </style>
 
-    <filter id="shadow" x="-4%" y="-4%" width="108%" height="108%">
-      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--shadow-color)"/>
+    <filter id="shadow" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.07"/>
     </filter>
   </defs>
 
   <!-- Canvas Background -->
-  <rect width="960" height="410" fill="var(--diagram-bg)" rx="12"/>
-  <rect width="960" height="410" fill="none" stroke="var(--diagram-border)" stroke-width="1" rx="12"/>
+  <rect width="960" height="410" fill="var(--diagram-bg, #F8FAFC)" rx="14"/>
+  <rect x="1" y="1" width="958" height="408" fill="none" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" rx="13"/>
 
   <!-- ================= HEADER REGION ================= -->
   <g transform="translate(30, 20)">
-    <text x="0" y="16" font-size="17" font-weight="700" fill="var(--diagram-title)">SRTF Starvation Vulnerability &amp; The Aging Solution</text>
-    <text x="0" y="34" font-size="12" fill="var(--diagram-text-muted)">Why pure SRTF starves long compute tasks, and how production kernels restore fairness</text>
+    <text x="0" y="16" font-size="17" font-weight="700" fill="var(--diagram-title, #0F172A)">SRTF Starvation Vulnerability &amp; The Aging Solution</text>
+    <text x="0" y="34" font-size="12" fill="var(--diagram-text-muted, #475569)">Why pure SRTF starves long compute tasks, and how production kernels restore fairness</text>
 
     <!-- Top-Right Badge -->
     <g transform="translate(680, 0)">
-      <rect width="220" height="26" rx="13" fill="var(--badge-rose-bg)"/>
-      <text x="110" y="17" font-size="11" font-weight="700" fill="var(--badge-rose-text)" text-anchor="middle" letter-spacing="0.5">STARVATION VS AGING</text>
+      <rect width="220" height="26" rx="13" fill="var(--badge-rose-bg, #E11D48)"/>
+      <text x="110" y="17" font-size="11" font-weight="700" fill="var(--badge-rose-text, #FFFFFF)" text-anchor="middle" letter-spacing="0.5">STARVATION VS AGING</text>
     </g>
   </g>
 
   <!-- ================= LEFT PANEL: THE STARVATION HAZARD ================= -->
   <g transform="translate(30, 68)">
-    <rect width="435" height="272" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)"/>
-    <path d="M 0 10 Q 0 0 10 0 L 425 0 Q 435 0 435 10 L 435 36 L 0 36 Z" fill="var(--diagram-surface-subtle)"/>
-    <line x1="0" y1="36" x2="435" y2="36" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
-    <text x="14" y="23" font-size="12" font-weight="700" fill="var(--diagram-title)">Problem: Starvation (Indefinite Postponement)</text>
-    <rect x="340" y="8" width="82" height="20" rx="10" fill="var(--badge-rose-bg)"/>
-    <text x="381" y="22" font-size="10" font-weight="600" fill="var(--badge-rose-text)" text-anchor="middle">PURE SRTF</text>
+    <rect width="435" height="272" rx="10" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 425 0 Q 435 0 435 10 L 435 36 L 0 36 Z" fill="var(--diagram-surface-subtle, #F1F5F9)"/>
+    <line x1="0" y1="36" x2="435" y2="36" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+    <text x="14" y="23" font-size="12" font-weight="700" fill="var(--diagram-title, #0F172A)">Problem: Starvation (Indefinite Postponement)</text>
+    <rect x="340" y="8" width="82" height="20" rx="10" fill="var(--badge-rose-bg, #E11D48)"/>
+    <text x="381" y="22" font-size="10" font-weight="600" fill="var(--badge-rose-text, #FFFFFF)" text-anchor="middle">PURE SRTF</text>
 
     <!-- Long Process Block -->
     <g transform="translate(14, 48)">
-      <rect width="407" height="48" rx="6" fill="var(--p-long-bg)" stroke="var(--p-long-border)" stroke-width="1.5"/>
-      <text x="12" y="20" font-size="11.5" font-weight="700" fill="var(--p-long-text)">Long CPU-Bound Process: P_heavy</text>
-      <text x="12" y="37" font-size="10" fill="var(--diagram-text-muted)">Remaining Burst: 30 ms (Waits indefinitely in Ready Queue)</text>
-      <rect x="310" y="12" width="85" height="24" rx="4" fill="var(--p-long-border)"/>
-      <text x="352.5" y="28" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">Rem: 30 ms</text>
+      <rect width="407" height="48" rx="6" fill="var(--p-long-bg, #FEF3C7)" stroke="var(--p-long-border, #D97706)" stroke-width="1.5"/>
+      <text x="12" y="20" font-size="11.5" font-weight="700" fill="var(--p-long-text, #B45309)">Long CPU-Bound Process: P_heavy</text>
+      <text x="12" y="37" font-size="10" fill="var(--diagram-text-muted, #475569)">Remaining Burst: 30 ms (Waits indefinitely in Ready Queue)</text>
+      <rect x="310" y="12" width="85" height="24" rx="4" fill="var(--p-long-border, #D97706)"/>
+      <text x="352.5" y="28" font-size="10" font-weight="700" fill="var(--p-long-pill-text, #FFFFFF)" text-anchor="middle">Rem: 30 ms</text>
     </g>
 
     <!-- Continuous Influx of Short Jobs -->
     <g transform="translate(14, 106)">
-      <text x="0" y="14" font-size="11" font-weight="700" fill="var(--hazard-text)">Continuous Influx of Short I/O &amp; Interactive Jobs:</text>
+      <text x="0" y="14" font-size="11" font-weight="700" fill="var(--hazard-text, #BE123C)">Continuous Influx of Short I/O &amp; Interactive Jobs:</text>
       
       <!-- Short Task Row 1 -->
       <g transform="translate(0, 22)">
-        <rect width="130" height="32" rx="5" fill="var(--p-short-bg)" stroke="var(--p-short-border)" stroke-width="1"/>
-        <text x="10" y="20" font-size="10.5" font-weight="700" fill="var(--p-short-text)">P_s1 (2 ms)</text>
-        <rect x="75" y="6" width="48" height="20" rx="3" fill="var(--p-short-border)"/>
-        <text x="99" y="20" font-size="9.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">RUNS</text>
+        <rect width="130" height="32" rx="5" fill="var(--p-short-bg, #E0F2FE)" stroke="var(--p-short-border, #0284C7)" stroke-width="1"/>
+        <text x="10" y="20" font-size="10.5" font-weight="700" fill="var(--p-short-text, #0369A1)">P_s1 (2 ms)</text>
+        <rect x="75" y="6" width="48" height="20" rx="3" fill="var(--p-short-border, #0284C7)"/>
+        <text x="99" y="20" font-size="9.5" font-weight="700" fill="var(--p-short-pill-text, #FFFFFF)" text-anchor="middle">RUNS</text>
       </g>
 
       <!-- Short Task Row 2 -->
       <g transform="translate(138, 22)">
-        <rect width="130" height="32" rx="5" fill="var(--p-short-bg)" stroke="var(--p-short-border)" stroke-width="1"/>
-        <text x="10" y="20" font-size="10.5" font-weight="700" fill="var(--p-short-text)">P_s2 (3 ms)</text>
-        <rect x="75" y="6" width="48" height="20" rx="3" fill="var(--p-short-border)"/>
-        <text x="99" y="20" font-size="9.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">RUNS</text>
+        <rect width="130" height="32" rx="5" fill="var(--p-short-bg, #E0F2FE)" stroke="var(--p-short-border, #0284C7)" stroke-width="1"/>
+        <text x="10" y="20" font-size="10.5" font-weight="700" fill="var(--p-short-text, #0369A1)">P_s2 (3 ms)</text>
+        <rect x="75" y="6" width="48" height="20" rx="3" fill="var(--p-short-border, #0284C7)"/>
+        <text x="99" y="20" font-size="9.5" font-weight="700" fill="var(--p-short-pill-text, #FFFFFF)" text-anchor="middle">RUNS</text>
       </g>
 
       <!-- Short Task Row 3 -->
       <g transform="translate(276, 22)">
-        <rect width="131" height="32" rx="5" fill="var(--p-short-bg)" stroke="var(--p-short-border)" stroke-width="1"/>
-        <text x="10" y="20" font-size="10.5" font-weight="700" fill="var(--p-short-text)">P_s3 (1 ms)</text>
-        <rect x="76" y="6" width="48" height="20" rx="3" fill="var(--p-short-border)"/>
-        <text x="100" y="20" font-size="9.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">RUNS</text>
+        <rect width="131" height="32" rx="5" fill="var(--p-short-bg, #E0F2FE)" stroke="var(--p-short-border, #0284C7)" stroke-width="1"/>
+        <text x="10" y="20" font-size="10.5" font-weight="700" fill="var(--p-short-text, #0369A1)">P_s3 (1 ms)</text>
+        <rect x="76" y="6" width="48" height="20" rx="3" fill="var(--p-short-border, #0284C7)"/>
+        <text x="100" y="20" font-size="9.5" font-weight="700" fill="var(--p-short-pill-text, #FFFFFF)" text-anchor="middle">RUNS</text>
       </g>
     </g>
 
     <!-- Starvation Impact Callout -->
     <g transform="translate(14, 180)">
-      <rect width="407" height="74" rx="6" fill="var(--hazard-bg)" stroke="var(--hazard-border)" stroke-width="1.2"/>
-      <circle cx="22" cy="22" r="9" fill="var(--hazard-border)"/>
-      <text x="22" y="26" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">✕</text>
-      <text x="38" y="22" font-size="11" font-weight="700" fill="var(--hazard-text)">Severe Latency Inequity</text>
-      <text x="14" y="44" font-size="10" fill="var(--diagram-text)">• Because Rem(Short) &lt; 30 ms, P_heavy is perpetually bypassed.</text>
-      <text x="14" y="60" font-size="10" fill="var(--diagram-text)">• Waiting time WT grows without bound → unbounded latency.</text>
+      <rect width="407" height="74" rx="6" fill="var(--hazard-bg, #FFF1F2)" stroke="var(--hazard-border, #F43F5E)" stroke-width="1.2"/>
+      <circle cx="22" cy="22" r="9" fill="var(--hazard-border, #F43F5E)"/>
+      <text x="22" y="26" font-size="12" font-weight="800" fill="var(--badge-rose-text, #FFFFFF)" text-anchor="middle">✕</text>
+      <text x="38" y="22" font-size="11" font-weight="700" fill="var(--hazard-text, #BE123C)">Severe Latency Inequity</text>
+      <text x="14" y="44" font-size="10" fill="var(--diagram-text, #1E293B)">• Because Rem(Short) &lt; 30 ms, P_heavy is perpetually bypassed.</text>
+      <text x="14" y="60" font-size="10" fill="var(--diagram-text, #1E293B)">• Waiting time WT grows without bound → unbounded latency.</text>
     </g>
 
-    <rect width="435" height="272" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    <rect width="435" height="272" rx="10" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
   </g>
 
   <!-- ================= RIGHT PANEL: THE AGING SOLUTION ================= -->
   <g transform="translate(495, 68)">
-    <rect width="435" height="272" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)"/>
-    <path d="M 0 10 Q 0 0 10 0 L 425 0 Q 435 0 435 10 L 435 36 L 0 36 Z" fill="var(--diagram-surface-subtle)"/>
-    <line x1="0" y1="36" x2="435" y2="36" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
-    <text x="14" y="23" font-size="12" font-weight="700" fill="var(--diagram-title)">Solution: Priority Aging Mechanism</text>
-    <rect x="330" y="8" width="92" height="20" rx="10" fill="var(--badge-green-bg)"/>
-    <text x="376" y="22" font-size="10" font-weight="600" fill="var(--badge-green-text)" text-anchor="middle">SRTF + AGING</text>
+    <rect width="435" height="272" rx="10" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 425 0 Q 435 0 435 10 L 435 36 L 0 36 Z" fill="var(--diagram-surface-subtle, #F1F5F9)"/>
+    <line x1="0" y1="36" x2="435" y2="36" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+    <text x="14" y="23" font-size="12" font-weight="700" fill="var(--diagram-title, #0F172A)">Solution: Priority Aging Mechanism</text>
+    <rect x="330" y="8" width="92" height="20" rx="10" fill="var(--badge-green-bg, #059669)"/>
+    <text x="376" y="22" font-size="10" font-weight="600" fill="var(--badge-green-text, #FFFFFF)" text-anchor="middle">SRTF + AGING</text>
 
     <!-- Aging Formula Box -->
     <g transform="translate(14, 48)">
-      <rect width="407" height="50" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
-      <text x="12" y="19" font-size="10.5" font-weight="600" fill="var(--diagram-text-muted)">Dynamic Effective Burst Time Formula:</text>
-      <text x="12" y="38" font-size="11.5" font-weight="700" fill="var(--diagram-title)" class="mono">Effective_BT(t) = Remaining_BT - (α × Wait_Time)</text>
+      <rect width="407" height="50" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+      <text x="12" y="19" font-size="10.5" font-weight="600" fill="var(--diagram-text-muted, #475569)">Dynamic Effective Burst Time Formula:</text>
+      <text x="12" y="38" font-size="11.5" font-weight="700" fill="var(--diagram-title, #0F172A)" class="mono">Effective_BT(t) = Remaining_BT - (α × Wait_Time)</text>
     </g>
 
-    <!-- Step Progression of Aging: width=407, safe padding on right edge -->
+    <!-- Step Progression of Aging -->
     <g transform="translate(14, 108)">
-      <text x="0" y="14" font-size="11" font-weight="700" fill="var(--sol-text)">Progression of P_heavy Over Time in Ready Queue:</text>
+      <text x="0" y="14" font-size="11" font-weight="700" fill="var(--sol-text, #047857)">Progression of P_heavy Over Time in Ready Queue:</text>
 
       <!-- Row 1: t = 0 ms -->
       <g transform="translate(0, 22)">
-        <rect width="407" height="24" rx="4" fill="var(--diagram-surface-subtle)"/>
-        <text x="12" y="16" font-size="10" font-weight="600" fill="var(--diagram-text)">At t = 0 ms:</text>
-        <text x="88" y="16" font-size="10" fill="var(--diagram-text)">Wait: 0 ms</text>
-        <text x="175" y="16" font-size="10" fill="var(--diagram-text-muted)">Score: 30 - 0 = 30</text>
-        <rect x="298" y="3" width="98" height="18" rx="4" fill="var(--hazard-bg)" stroke="var(--hazard-border)" stroke-width="1"/>
-        <text x="347" y="15" font-size="9" font-weight="700" fill="var(--hazard-text)" text-anchor="middle">Rank #8 (Wait)</text>
+        <rect width="407" height="24" rx="4" fill="var(--diagram-surface-subtle, #F1F5F9)"/>
+        <text x="12" y="16" font-size="10" font-weight="600" fill="var(--diagram-text, #1E293B)">At t = 0 ms:</text>
+        <text x="88" y="16" font-size="10" fill="var(--diagram-text, #1E293B)">Wait: 0 ms</text>
+        <text x="175" y="16" font-size="10" fill="var(--diagram-text-muted, #475569)">Score: 30 - 0 = 30</text>
+        <rect x="298" y="3" width="98" height="18" rx="4" fill="var(--hazard-bg, #FFF1F2)" stroke="var(--hazard-border, #F43F5E)" stroke-width="1"/>
+        <text x="347" y="15" font-size="9" font-weight="700" fill="var(--hazard-text, #BE123C)" text-anchor="middle">Rank #8 (Wait)</text>
       </g>
 
       <!-- Row 2: t = 20 ms -->
       <g transform="translate(0, 48)">
-        <rect width="407" height="24" rx="4" fill="var(--diagram-surface-subtle)"/>
-        <text x="12" y="16" font-size="10" font-weight="600" fill="var(--diagram-text)">At t = 20 ms:</text>
-        <text x="88" y="16" font-size="10" fill="var(--diagram-text)">Wait: 20 ms</text>
-        <text x="175" y="16" font-size="10" fill="var(--diagram-text-muted)">Score: 30 - 20 = 10</text>
-        <rect x="298" y="3" width="98" height="18" rx="4" fill="var(--p-long-bg)" stroke="var(--p-long-border)" stroke-width="1"/>
-        <text x="347" y="15" font-size="9" font-weight="700" fill="var(--p-long-text)" text-anchor="middle">Rank #3 (Aged)</text>
+        <rect width="407" height="24" rx="4" fill="var(--diagram-surface-subtle, #F1F5F9)"/>
+        <text x="12" y="16" font-size="10" font-weight="600" fill="var(--diagram-text, #1E293B)">At t = 20 ms:</text>
+        <text x="88" y="16" font-size="10" fill="var(--diagram-text, #1E293B)">Wait: 20 ms</text>
+        <text x="175" y="16" font-size="10" fill="var(--diagram-text-muted, #475569)">Score: 30 - 20 = 10</text>
+        <rect x="298" y="3" width="98" height="18" rx="4" fill="var(--p-long-bg, #FEF3C7)" stroke="var(--p-long-border, #D97706)" stroke-width="1"/>
+        <text x="347" y="15" font-size="9" font-weight="700" fill="var(--p-long-text, #B45309)" text-anchor="middle">Rank #3 (Aged)</text>
       </g>
 
-      <!-- Row 3: t = 29 ms (DISPATCHED inside 407px container with 11px margin) -->
+      <!-- Row 3: t = 29 ms -->
       <g transform="translate(0, 74)">
-        <rect width="407" height="24" rx="4" fill="var(--sol-bg)" stroke="var(--sol-border)" stroke-width="1"/>
-        <text x="12" y="16" font-size="10" font-weight="700" fill="var(--sol-text)">At t = 29 ms:</text>
-        <text x="88" y="16" font-size="10" font-weight="600" fill="var(--sol-text)">Wait: 29 ms</text>
-        <text x="175" y="16" font-size="10" font-weight="700" fill="var(--sol-text)">Score: 30 - 29 = 1</text>
-        <rect x="298" y="3" width="98" height="18" rx="4" fill="var(--sol-border)"/>
-        <text x="347" y="15" font-size="9" font-weight="800" fill="#FFFFFF" text-anchor="middle">DISPATCHED!</text>
+        <rect width="407" height="24" rx="4" fill="var(--sol-bg, #ECFDF5)" stroke="var(--sol-border, #10B981)" stroke-width="1"/>
+        <text x="12" y="16" font-size="10" font-weight="700" fill="var(--sol-text, #047857)">At t = 29 ms:</text>
+        <text x="88" y="16" font-size="10" font-weight="600" fill="var(--sol-text, #047857)">Wait: 29 ms</text>
+        <text x="175" y="16" font-size="10" font-weight="700" fill="var(--sol-text, #047857)">Score: 30 - 29 = 1</text>
+        <rect x="298" y="3" width="98" height="18" rx="4" fill="var(--sol-border, #10B981)"/>
+        <text x="347" y="15" font-size="9" font-weight="800" fill="var(--badge-green-text, #FFFFFF)" text-anchor="middle">DISPATCHED!</text>
       </g>
     </g>
 
-    <!-- Starvation Solved Callout (Cleanly within 407px) -->
+    <!-- Starvation Solved Callout -->
     <g transform="translate(14, 214)">
-      <rect width="407" height="44" rx="6" fill="var(--sol-bg)" stroke="var(--sol-border)" stroke-width="1"/>
-      <circle cx="20" cy="22" r="8" fill="var(--sol-border)"/>
-      <text x="20" y="26" font-size="10" font-weight="800" fill="#FFFFFF" text-anchor="middle">✓</text>
-      <text x="36" y="18" font-size="10.5" font-weight="700" fill="var(--sol-text)">Bounded Wait Guarantee</text>
-      <text x="36" y="32" font-size="9.5" fill="var(--diagram-text)">Aging guarantees that every process eventually executes.</text>
+      <rect width="407" height="44" rx="6" fill="var(--sol-bg, #ECFDF5)" stroke="var(--sol-border, #10B981)" stroke-width="1"/>
+      <circle cx="20" cy="22" r="8" fill="var(--sol-border, #10B981)"/>
+      <text x="20" y="26" font-size="10" font-weight="800" fill="var(--badge-green-text, #FFFFFF)" text-anchor="middle">✓</text>
+      <text x="36" y="18" font-size="10.5" font-weight="700" fill="var(--sol-text, #047857)">Bounded Wait Guarantee</text>
+      <text x="36" y="32" font-size="9.5" fill="var(--diagram-text, #1E293B)">Aging guarantees that every process eventually executes.</text>
     </g>
 
-    <rect width="435" height="272" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    <rect width="435" height="272" rx="10" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
   </g>
 
   <!-- ================= BOTTOM SUMMARY BANNER ================= -->
   <g transform="translate(30, 354)">
-    <rect width="900" height="42" rx="7" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" filter="url(#shadow)"/>
-    <text x="20" y="17" font-size="11" font-weight="700" fill="var(--diagram-title)">Burst Prediction (Exponential Smoothing):</text>
-    <text x="270" y="17" font-size="11" fill="var(--diagram-text)" class="mono">τ_(n+1) = α · t_n + (1 - α) · τ_n</text>
-    <text x="20" y="33" font-size="11" fill="var(--diagram-text-muted)">General-purpose OS kernels predict CPU burst duration based on historical execution, balancing recent activity with long-term trends.</text>
+    <rect width="900" height="42" rx="7" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" filter="url(#shadow)"/>
+    <text x="20" y="17" font-size="11" font-weight="700" fill="var(--diagram-title, #0F172A)">Burst Prediction (Exponential Smoothing):</text>
+    <text x="270" y="17" font-size="11" fill="var(--diagram-text, #1E293B)" class="mono">τ_(n+1) = α · t_n + (1 - α) · τ_n</text>
+    <text x="20" y="33" font-size="11" fill="var(--diagram-text-muted, #475569)">General-purpose OS kernels predict CPU burst duration based on historical execution, balancing recent activity with long-term trends.</text>
   </g>
 </svg>
