@@ -16,6 +16,8 @@
         --diagram-accent: #991B1B;
         --diagram-accent-surface: #FEF2F2;
         --diagram-accent-border: #FECACA;
+        --badge-accent-text: #FFFFFF;
+        --badge-accent-subtext: #FEE2E2;
         --diagram-node-dark: #1E293B;
         --diagram-shadow-color: #0F172A;
         --diagram-shadow-opacity: .06;
@@ -34,6 +36,8 @@
           --diagram-accent: #F87171;
           --diagram-accent-surface: #450A0A;
           --diagram-accent-border: #991B1B;
+          --badge-accent-text: #0B1120;
+          --badge-accent-subtext: #1E293B;
           --diagram-node-dark: #334155;
           --diagram-shadow-color: #000000;
           --diagram-shadow-opacity: .35;
@@ -53,6 +57,8 @@
         --diagram-accent: #F87171;
         --diagram-accent-surface: #450A0A;
         --diagram-accent-border: #991B1B;
+        --badge-accent-text: #0B1120;
+        --badge-accent-subtext: #1E293B;
         --diagram-node-dark: #334155;
         --diagram-shadow-color: #000000;
         --diagram-shadow-opacity: .35;
@@ -71,6 +77,8 @@
         --diagram-accent: #991B1B;
         --diagram-accent-surface: #FEF2F2;
         --diagram-accent-border: #FECACA;
+        --badge-accent-text: #FFFFFF;
+        --badge-accent-subtext: #FEE2E2;
         --diagram-node-dark: #1E293B;
         --diagram-shadow-color: #0F172A;
         --diagram-shadow-opacity: .06;
@@ -92,10 +100,10 @@
       @media (prefers-reduced-motion: reduce) {
         .flow-stream, .cycle-blocked {
           animation: none !important;
+        }
         .flow-packet {
           display: none !important;
         }
-      }
         animate, animateMotion {
           dur: 0s !important;
           repeatCount: 0 !important;
@@ -103,124 +111,123 @@
       }
     </style>
     <filter id="shadow-dag" x="-5%" y="-5%" width="110%" height="115%">
-      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.07" />
     </filter>
     <marker id="arrow-dag" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--diagram-accent)" />
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--diagram-accent, #991B1B)" />
     </marker>
     <marker id="arrow-cycle" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--diagram-accent)" />
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--diagram-accent, #991B1B)" />
     </marker>
   </defs>
 
   <!-- Background -->
-  <rect width="100%" height="100%" fill="var(--diagram-bg)" rx="14" />
-  <rect x="1.5" y="1.5" width="957" height="417" rx="12.5" fill="none" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+  <rect width="100%" height="100%" fill="var(--diagram-bg, #F8FAFC)" rx="14" />
+  <rect x="1.5" y="1.5" width="957" height="417" rx="12.5" fill="none" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
 
   <!-- ==================== HEADER ==================== -->
   <g id="header" transform="translate(36, 24)">
-    <!-- Top Row: Eyebrow badge on left, Hidden Structure on right (generous padding) -->
-    <rect width="210" height="26" rx="13" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
-    <text x="105" y="17" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle" letter-spacing="0.08em">08 / 09 • DEPENDENCIES</text>
+    <!-- Top Row: Eyebrow badge on left, Hidden Structure on right -->
+    <rect width="210" height="26" rx="13" fill="var(--diagram-accent-surface, #FEF2F2)" stroke="var(--diagram-accent-border, #FECACA)" stroke-width="1" />
+    <text x="105" y="17" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-accent, #991B1B)" text-anchor="middle" letter-spacing="0.08em">08 / 09 &#x2022; DEPENDENCIES</text>
 
-    <!-- Pill width expanded to 310px to provide generous >20px horizontal breathing room -->
     <g transform="translate(578, 0)">
-      <rect width="310" height="26" rx="13" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="1" />
-      <text x="155" y="17" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-text-muted)" text-anchor="middle">
-        HIDDEN STRUCTURE: <tspan fill="var(--diagram-accent)" font-weight="800">DIRECTED ACYCLIC GRAPH (DAG)</tspan>
+      <rect width="310" height="26" rx="13" fill="var(--diagram-surface-strong, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
+      <text x="155" y="17" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">
+        HIDDEN STRUCTURE: <tspan fill="var(--diagram-accent, #991B1B)" font-weight="800">DIRECTED ACYCLIC GRAPH (DAG)</tspan>
       </text>
     </g>
 
     <!-- Bottom Row: Title with zero horizontal obstruction -->
-    <text x="0" y="62" font-family="Georgia,serif" font-size="24" font-weight="700" fill="var(--diagram-title)">
-      What Must Run Before <tspan fill="var(--diagram-accent)" font-style="italic">Something Else?</tspan>
+    <text x="0" y="62" font-family="Georgia,serif" font-size="24" font-weight="700" fill="var(--diagram-title, #0F172A)">
+      What Must Run Before <tspan fill="var(--diagram-accent, #991B1B)" font-style="italic">Something Else?</tspan>
     </text>
   </g>
 
   <!-- Subtitle rule -->
   <g transform="translate(36, 96)">
-    <text x="0" y="16" font-family="Courier,monospace,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-text-muted)" letter-spacing="0.06em">A VALID ORDER (TOPOLOGICAL SORT)</text>
+    <text x="0" y="16" font-family="Courier,monospace,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-text-muted, #475569)" letter-spacing="0.06em">A VALID ORDER (TOPOLOGICAL SORT)</text>
   </g>
 
-  <!-- ==================== 4 PIPELINE STAGE CARDS ==================== -->
+  <!-- ==================== 4 PIPELINE STAGE CARDS (CENTERED ON 480) ==================== -->
   <!-- Forward connector lines between stages -->
-  <path d="M 235 174 H 265" stroke="var(--diagram-border)" stroke-width="2" />
-  <path d="M 235 174 H 265" stroke="var(--diagram-accent)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-dag)" />
-  <circle r="4" fill="var(--diagram-accent)">
-    <animateMotion path="M 235 174 H 263" dur="2.4s" begin="0.0s" repeatCount="indefinite" />
+  <path d="M 245 174 H 275" stroke="var(--diagram-border, #CBD5E1)" stroke-width="2" />
+  <path d="M 245 174 H 275" stroke="var(--diagram-accent, #991B1B)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-dag)" />
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #991B1B)" opacity="0">
+    <set attributeName="opacity" to="1" begin="0s" />
+    <animateMotion path="M 245 174 H 273" dur="2.4s" begin="0.0s" repeatCount="indefinite" />
   </circle>
 
-  <path d="M 450 174 H 480" stroke="var(--diagram-border)" stroke-width="2" />
-  <path d="M 450 174 H 480" stroke="var(--diagram-accent)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-dag)" />
-  <circle class="flow-packet" r="4" fill="var(--diagram-accent)" opacity="0">
+  <path d="M 460 174 H 490" stroke="var(--diagram-border, #CBD5E1)" stroke-width="2" />
+  <path d="M 460 174 H 490" stroke="var(--diagram-accent, #991B1B)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-dag)" />
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #991B1B)" opacity="0">
     <set attributeName="opacity" to="1" begin="0.8s" />
-    <animateMotion path="M 450 174 H 478" dur="2.4s" begin="0.8s" repeatCount="indefinite" />
+    <animateMotion path="M 460 174 H 488" dur="2.4s" begin="0.8s" repeatCount="indefinite" />
   </circle>
 
-  <path d="M 665 174 H 695" stroke="var(--diagram-border)" stroke-width="2" />
-  <path d="M 665 174 H 695" stroke="var(--diagram-accent)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-dag)" />
-  <circle class="flow-packet" r="4" fill="var(--diagram-accent)" opacity="0">
+  <path d="M 675 174 H 705" stroke="var(--diagram-border, #CBD5E1)" stroke-width="2" />
+  <path d="M 675 174 H 705" stroke="var(--diagram-accent, #991B1B)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-dag)" />
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #991B1B)" opacity="0">
     <set attributeName="opacity" to="1" begin="1.6s" />
-    <animateMotion path="M 665 174 H 693" dur="2.4s" begin="1.6s" repeatCount="indefinite" />
+    <animateMotion path="M 675 174 H 703" dur="2.4s" begin="1.6s" repeatCount="indefinite" />
   </circle>
 
   <!-- Card 1: Install dependencies -->
-  <g id="stage-1" transform="translate(60, 130)">
-    <rect width="175" height="88" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-title)" stroke-width="1.8" filter="url(#shadow-dag)" />
-    <text x="16" y="24" font-family="Courier,monospace,sans-serif" font-size="11" font-weight="800" fill="var(--diagram-accent)">01</text>
-    <text x="16" y="48" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title)">Install</text>
-    <text x="16" y="66" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">dependencies</text>
+  <g id="stage-1" transform="translate(70, 130)">
+    <rect width="175" height="88" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-title, #0F172A)" stroke-width="1.8" filter="url(#shadow-dag)" />
+    <text x="16" y="24" font-family="Courier,monospace,sans-serif" font-size="11" font-weight="800" fill="var(--diagram-accent, #991B1B)">01</text>
+    <text x="16" y="48" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title, #0F172A)">Install</text>
+    <text x="16" y="66" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title, #0F172A)">dependencies</text>
   </g>
 
   <!-- Card 2: Compile code -->
-  <g id="stage-2" transform="translate(275, 130)">
-    <rect width="175" height="88" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-title)" stroke-width="1.8" filter="url(#shadow-dag)" />
-    <text x="16" y="24" font-family="Courier,monospace,sans-serif" font-size="11" font-weight="800" fill="var(--diagram-accent)">02</text>
-    <text x="16" y="48" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title)">Compile</text>
-    <text x="16" y="66" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">code</text>
+  <g id="stage-2" transform="translate(285, 130)">
+    <rect width="175" height="88" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-title, #0F172A)" stroke-width="1.8" filter="url(#shadow-dag)" />
+    <text x="16" y="24" font-family="Courier,monospace,sans-serif" font-size="11" font-weight="800" fill="var(--diagram-accent, #991B1B)">02</text>
+    <text x="16" y="48" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title, #0F172A)">Compile</text>
+    <text x="16" y="66" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title, #0F172A)">code</text>
   </g>
 
   <!-- Card 3: Run tests -->
-  <g id="stage-3" transform="translate(490, 130)">
-    <rect width="175" height="88" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-title)" stroke-width="1.8" filter="url(#shadow-dag)" />
-    <text x="16" y="24" font-family="Courier,monospace,sans-serif" font-size="11" font-weight="800" fill="var(--diagram-accent)">03</text>
-    <text x="16" y="48" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title)">Run</text>
-    <text x="16" y="66" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">tests</text>
+  <g id="stage-3" transform="translate(500, 130)">
+    <rect width="175" height="88" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-title, #0F172A)" stroke-width="1.8" filter="url(#shadow-dag)" />
+    <text x="16" y="24" font-family="Courier,monospace,sans-serif" font-size="11" font-weight="800" fill="var(--diagram-accent, #991B1B)">03</text>
+    <text x="16" y="48" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title, #0F172A)">Run</text>
+    <text x="16" y="66" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title, #0F172A)">tests</text>
   </g>
 
   <!-- Card 4: Deploy (Active Accent Stage) -->
-  <g id="stage-4" transform="translate(705, 130)">
-    <rect width="175" height="88" rx="8" fill="var(--diagram-accent)" stroke="var(--diagram-accent)" stroke-width="1.8" filter="url(#shadow-dag)" />
-    <text x="16" y="24" font-family="Courier,monospace,sans-serif" font-size="11" font-weight="800" fill="#FFFFFF">04</text>
-    <text x="16" y="55" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="900" fill="#FFFFFF">Deploy</text>
-    <text x="16" y="72" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="600" fill="#FECACA">Production</text>
+  <g id="stage-4" transform="translate(715, 130)">
+    <rect width="175" height="88" rx="8" fill="var(--diagram-accent, #991B1B)" stroke="var(--diagram-accent, #991B1B)" stroke-width="1.8" filter="url(#shadow-dag)" />
+    <text x="16" y="24" font-family="Courier,monospace,sans-serif" font-size="11" font-weight="800" fill="var(--badge-accent-text, #FFFFFF)">04</text>
+    <text x="16" y="55" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="900" fill="var(--badge-accent-text, #FFFFFF)">Deploy</text>
+    <text x="16" y="72" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="600" fill="var(--badge-accent-subtext, #FEE2E2)">Production</text>
   </g>
 
   <!-- ==================== CYCLE DETECTION BLOCK (BOTTOM) ==================== -->
   <!-- Curved dashed loop attempting to point from Deploy back to Install (rejected cycle) -->
-  <path d="M 792 218 V 265 H 147 V 224" fill="none" stroke="var(--diagram-accent)" stroke-width="1.8" class="cycle-blocked" marker-end="url(#arrow-cycle)" />
+  <path d="M 802 218 V 265 H 157 V 224" fill="none" stroke="var(--diagram-accent, #991B1B)" stroke-width="1.8" class="cycle-blocked" marker-end="url(#arrow-cycle)" />
 
   <!-- Centered "No cycles allowed" pill badge -->
   <g transform="translate(385, 253)">
-    <rect width="190" height="24" rx="12" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1.2" />
-    <text x="95" y="16" font-family="Courier,monospace,sans-serif" font-size="10.5" font-weight="800" fill="var(--diagram-accent)" text-anchor="middle">✕ NO CYCLES ALLOWED</text>
+    <rect width="190" height="24" rx="12" fill="var(--diagram-accent-surface, #FEF2F2)" stroke="var(--diagram-accent, #991B1B)" stroke-width="1.2" />
+    <text x="95" y="16" font-family="Courier,monospace,sans-serif" font-size="10.5" font-weight="800" fill="var(--diagram-accent, #991B1B)" text-anchor="middle">&#x2715; NO CYCLES ALLOWED</text>
   </g>
 
   <!-- Explanatory note -->
   <g transform="translate(480, 298)">
-    <text x="0" y="0" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">
+    <text x="0" y="0" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">
       Arrows only point forward. In a DAG, a task can never end up waiting on itself.
     </text>
   </g>
 
   <!-- ==================== FOOTER ==================== -->
   <g id="footer" transform="translate(36, 354)">
-    <rect width="888" height="42" rx="6" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
-    <rect x="12" y="10" width="108" height="22" rx="4" fill="var(--diagram-accent)" />
-    <text x="66" y="24" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="#FFFFFF" text-anchor="middle">WHY IT MATTERS</text>
-    <text x="132" y="26" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-title)">
+    <rect width="888" height="42" rx="6" fill="var(--diagram-surface-strong, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
+    <rect x="12" y="10" width="108" height="22" rx="4" fill="var(--diagram-accent, #991B1B)" />
+    <text x="66" y="24" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--badge-accent-text, #FFFFFF)" text-anchor="middle">WHY IT MATTERS</text>
+    <text x="132" y="26" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-title, #0F172A)">
       Build systems and workflow engines schedule independent tasks in parallel while respecting strict dependencies in O(V + E) time.
     </text>
   </g>
 </svg>
-
