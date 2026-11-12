@@ -16,6 +16,7 @@
         --diagram-accent: #991B1B;
         --diagram-accent-surface: #FEF2F2;
         --diagram-accent-border: #FECACA;
+        --badge-accent-text: #FFFFFF;
         --diagram-node-dark: #1E293B;
         --diagram-shadow-color: #0F172A;
         --diagram-shadow-opacity: .06;
@@ -34,6 +35,7 @@
           --diagram-accent: #F87171;
           --diagram-accent-surface: #450A0A;
           --diagram-accent-border: #991B1B;
+          --badge-accent-text: #0B1120;
           --diagram-node-dark: #334155;
           --diagram-shadow-color: #000000;
           --diagram-shadow-opacity: .35;
@@ -53,6 +55,7 @@
         --diagram-accent: #F87171;
         --diagram-accent-surface: #450A0A;
         --diagram-accent-border: #991B1B;
+        --badge-accent-text: #0B1120;
         --diagram-node-dark: #334155;
         --diagram-shadow-color: #000000;
         --diagram-shadow-opacity: .35;
@@ -71,6 +74,7 @@
         --diagram-accent: #991B1B;
         --diagram-accent-surface: #FEF2F2;
         --diagram-accent-border: #FECACA;
+        --badge-accent-text: #FFFFFF;
         --diagram-node-dark: #1E293B;
         --diagram-shadow-color: #0F172A;
         --diagram-shadow-opacity: .06;
@@ -99,10 +103,10 @@
       @media (prefers-reduced-motion: reduce) {
         .flow-stream, .flow-stream-reverse, .btn-pulse {
           animation: none !important;
+        }
         .flow-packet {
           display: none !important;
         }
-      }
         animate, animateMotion {
           dur: 0s !important;
           repeatCount: 0 !important;
@@ -110,168 +114,170 @@
       }
     </style>
     <filter id="shadow-stack" x="-5%" y="-5%" width="110%" height="115%">
-      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.07" />
     </filter>
     <marker id="arrow-stack" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--diagram-accent)" />
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--diagram-accent, #991B1B)" />
     </marker>
   </defs>
 
   <!-- Background -->
-  <rect width="100%" height="100%" fill="var(--diagram-bg)" rx="14" />
-  <rect x="1.5" y="1.5" width="957" height="417" rx="12.5" fill="none" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+  <rect width="100%" height="100%" fill="var(--diagram-bg, #F8FAFC)" rx="14" />
+  <rect x="1.5" y="1.5" width="957" height="417" rx="12.5" fill="none" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
 
   <!-- ==================== HEADER ==================== -->
-  <g id="header" transform="translate(36, 28)">
-    <rect width="210" height="22" rx="11" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
-    <text x="105" y="15" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle" letter-spacing="0.08em">03 / 09 • BROWSER HISTORY</text>
+  <g id="header" transform="translate(36, 22)">
+    <rect width="210" height="24" rx="12" fill="var(--diagram-accent-surface, #FEF2F2)" stroke="var(--diagram-accent-border, #FECACA)" stroke-width="1" />
+    <text x="105" y="16" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-accent, #991B1B)" text-anchor="middle" letter-spacing="0.08em">03 / 09 &#x2022; BROWSER HISTORY</text>
 
-    <text x="0" y="52" font-family="Georgia,serif" font-size="24" font-weight="700" fill="var(--diagram-title)">
-      Browser <tspan fill="var(--diagram-accent)" font-style="italic">Back and Forward</tspan>
-    </text>
-    <g transform="translate(370, 34)">
-      <rect width="180" height="22" rx="11" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="1" />
-      <text x="90" y="15" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-text-muted)" text-anchor="middle">
-        HIDDEN STRUCTURE: <tspan fill="var(--diagram-accent)" font-weight="800">STACKS</tspan>
+    <g transform="translate(708, 0)">
+      <rect width="180" height="24" rx="12" fill="var(--diagram-surface-strong, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
+      <text x="90" y="16" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">
+        HIDDEN STRUCTURE: <tspan fill="var(--diagram-accent, #991B1B)" font-weight="800">STACKS</tspan>
       </text>
     </g>
+
+    <text x="0" y="56" font-family="Georgia,serif" font-size="24" font-weight="700" fill="var(--diagram-title, #0F172A)">
+      Browser <tspan fill="var(--diagram-accent, #991B1B)" font-style="italic">Back and Forward</tspan>
+    </text>
   </g>
 
   <!-- ==================== VISIT HISTORY TIMELINE BAR ==================== -->
   <g id="visit-bar" transform="translate(36, 92)">
-    <rect width="888" height="34" rx="6" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
-    <text x="16" y="22" font-family="Courier,monospace,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-text-muted)">VISIT HISTORY:</text>
+    <rect width="888" height="34" rx="6" fill="var(--diagram-surface-strong, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
+    <text x="16" y="22" font-family="Courier,monospace,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-text-muted, #475569)">VISIT HISTORY:</text>
 
-    <rect x="120" y="7" width="60" height="20" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
-    <text x="150" y="21" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-title)" text-anchor="middle">Home</text>
-    <text x="190" y="21" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-text-muted)">→</text>
+    <rect x="120" y="7" width="60" height="20" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
+    <text x="150" y="21" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-title, #0F172A)" text-anchor="middle">Home</text>
+    <text x="190" y="21" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-text-muted, #475569)">&#x2192;</text>
 
-    <rect x="208" y="7" width="60" height="20" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
-    <text x="238" y="21" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-title)" text-anchor="middle">Docs</text>
-    <text x="278" y="21" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-text-muted)">→</text>
+    <rect x="208" y="7" width="60" height="20" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
+    <text x="238" y="21" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-title, #0F172A)" text-anchor="middle">Docs</text>
+    <text x="278" y="21" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-text-muted, #475569)">&#x2192;</text>
 
-    <rect x="296" y="7" width="55" height="20" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
-    <text x="323" y="21" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-title)" text-anchor="middle">API</text>
-    <text x="360" y="21" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-text-muted)">→</text>
+    <rect x="296" y="7" width="55" height="20" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
+    <text x="323" y="21" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-title, #0F172A)" text-anchor="middle">API</text>
+    <text x="360" y="21" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-text-muted, #475569)">&#x2192;</text>
 
-    <rect x="378" y="7" width="75" height="20" rx="4" fill="var(--diagram-node-dark)" />
+    <rect x="378" y="7" width="75" height="20" rx="4" fill="var(--diagram-node-dark, #1E293B)" />
     <text x="415" y="21" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Settings</text>
-    <text x="470" y="21" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="600" fill="var(--diagram-accent)">(CURRENT VIEW)</text>
+    <text x="470" y="21" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="600" fill="var(--diagram-accent, #991B1B)">(CURRENT VIEW)</text>
   </g>
 
   <!-- ==================== THREE-COLUMN DUAL-STACK VISUALIZATION ==================== -->
   <!-- 1. BACK STACK (Left) -->
   <g id="back-stack-group" transform="translate(36, 138)">
-    <text x="105" y="16" font-family="Courier,monospace,sans-serif" font-size="11" font-weight="800" fill="var(--diagram-title)" text-anchor="middle" letter-spacing="0.05em">BACK STACK</text>
-    <text x="105" y="30" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Stores previous URLs (LIFO)</text>
+    <text x="105" y="16" font-family="Courier,monospace,sans-serif" font-size="11" font-weight="800" fill="var(--diagram-title, #0F172A)" text-anchor="middle" letter-spacing="0.05em">BACK STACK</text>
+    <text x="105" y="30" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="500" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">Stores previous URLs (LIFO)</text>
 
     <!-- U-shaped stack bucket container -->
-    <path d="M 15 44 V 195 H 195 V 44" fill="none" stroke="var(--diagram-title)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 15 44 V 195 H 195 V 44" fill="none" stroke="var(--diagram-title, #0F172A)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
 
     <!-- Stack Item 1: API (Top of stack - next to pop on Back) -->
     <g transform="translate(25, 52)">
-      <rect width="160" height="40" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1.5" />
-      <text x="14" y="25" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-accent)">API</text>
-      <rect x="110" y="12" width="40" height="16" rx="3" fill="var(--diagram-accent)" class="btn-pulse" />
-      <text x="130" y="24" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="#FFFFFF" text-anchor="middle">TOP</text>
+      <rect width="160" height="40" rx="6" fill="var(--diagram-accent-surface, #FEF2F2)" stroke="var(--diagram-accent, #991B1B)" stroke-width="1.5" />
+      <text x="14" y="25" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-accent, #991B1B)">API</text>
+      <rect x="110" y="12" width="40" height="16" rx="3" fill="var(--diagram-accent, #991B1B)" class="btn-pulse" />
+      <text x="130" y="24" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--badge-accent-text, #FFFFFF)" text-anchor="middle">TOP</text>
     </g>
 
     <!-- Stack Item 2: Docs -->
     <g transform="translate(25, 98)">
-      <rect width="160" height="40" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
-      <text x="14" y="25" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="600" fill="var(--diagram-title)">Docs</text>
+      <rect width="160" height="40" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
+      <text x="14" y="25" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="600" fill="var(--diagram-title, #0F172A)">Docs</text>
     </g>
 
     <!-- Stack Item 3: Home -->
     <g transform="translate(25, 144)">
-      <rect width="160" height="40" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
-      <text x="14" y="25" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="600" fill="var(--diagram-title)">Home</text>
+      <rect width="160" height="40" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
+      <text x="14" y="25" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="600" fill="var(--diagram-title, #0F172A)">Home</text>
     </g>
   </g>
 
-  <!-- Connectors: Back Navigation (Right to Left: Settings -> Back Stack) -->
+  <!-- Connectors: Back Navigation (Left to Right: Back Stack pops API -> Current Tab) -->
   <g id="pop-transition">
-    <!-- Continuous connector path from Current Page (x=330) leftward to Back Stack (x=231) -->
-    <path d="M 330 206 H 231" fill="none" stroke="var(--diagram-accent)" stroke-width="2.2" class="flow-stream-reverse" marker-end="url(#arrow-stack)" />
-    <!-- Moving packet dot along connector traveling right-to-left (placed before label so it is behind) -->
-    <circle class="flow-packet" r="4" fill="var(--diagram-accent)">
-      <animateMotion path="M 330 206 H 239" dur="1.8s" repeatCount="indefinite" />
+    <!-- Continuous connector path from Back Stack (x=231) rightward to Current Page (x=329) -->
+    <path d="M 231 206 H 329" fill="none" stroke="var(--diagram-accent, #991B1B)" stroke-width="2.2" class="flow-stream" marker-end="url(#arrow-stack)" />
+    <!-- Moving packet dot along connector traveling left-to-right (placed before label so it is behind) -->
+    <circle class="flow-packet" r="4" fill="var(--diagram-accent, #991B1B)" opacity="0">
+      <set attributeName="opacity" to="1" begin="0s" />
+      <animateMotion path="M 236 206 H 324" dur="1.8s" repeatCount="indefinite" />
     </circle>
     <!-- Label badge positioned below connecting line -->
     <g id="pop-label" transform="translate(257, 218)">
-      <rect width="46" height="20" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1.2" />
-      <text x="23" y="14" font-family="Courier,monospace,sans-serif" font-size="11" font-weight="800" fill="var(--diagram-accent)" text-anchor="middle">pop</text>
+      <rect width="46" height="20" rx="4" fill="var(--diagram-accent-surface, #FEF2F2)" stroke="var(--diagram-accent-border, #FECACA)" stroke-width="1.2" />
+      <text x="23" y="14" font-family="Courier,monospace,sans-serif" font-size="11" font-weight="800" fill="var(--diagram-accent, #991B1B)" text-anchor="middle">pop</text>
     </g>
   </g>
 
   <!-- 2. CURRENT PAGE (Center) -->
   <g id="current-page-window" transform="translate(330, 148)">
-    <rect width="300" height="182" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" filter="url(#shadow-stack)" />
-    <path d="M 0 10 A 10 10 0 0 1 10 0 H 290 A 10 10 0 0 1 300 10 V 26 H 0 Z" fill="var(--diagram-surface-strong)" />
+    <rect width="300" height="182" rx="10" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" filter="url(#shadow-stack)" />
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 290 A 10 10 0 0 1 300 10 V 26 H 0 Z" fill="var(--diagram-surface-strong, #F1F5F9)" />
+    <line x1="0" y1="26" x2="300" y2="26" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
     <circle cx="14" cy="13" r="3.5" fill="#EF4444" />
     <circle cx="26" cy="13" r="3.5" fill="#F59E0B" />
     <circle cx="38" cy="13" r="3.5" fill="#10B981" />
-    <text x="150" y="17" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="middle">CURRENT ACTIVE TAB</text>
+    <text x="150" y="17" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="600" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">CURRENT ACTIVE TAB</text>
 
     <!-- Page Body -->
-    <text x="24" y="70" font-family="Georgia,serif" font-size="22" font-weight="700" fill="var(--diagram-title)">Settings</text>
-    <text x="24" y="90" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="400" fill="var(--diagram-text-muted)">User preferences &amp; configurations</text>
+    <text x="24" y="70" font-family="Georgia,serif" font-size="22" font-weight="700" fill="var(--diagram-title, #0F172A)">Settings</text>
+    <text x="24" y="90" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="400" fill="var(--diagram-text-muted, #475569)">User preferences &amp; configurations</text>
 
     <!-- Action Buttons -->
     <g transform="translate(24, 118)">
       <!-- Back button (active, highlighted) -->
-      <rect width="76" height="30" rx="5" fill="var(--diagram-accent)" class="btn-pulse" />
-      <text x="38" y="19" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">‹ Back</text>
+      <rect width="76" height="30" rx="5" fill="var(--diagram-accent, #991B1B)" class="btn-pulse" />
+      <text x="38" y="19" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--badge-accent-text, #FFFFFF)" text-anchor="middle">&#x2039; Back</text>
 
       <!-- Forward button (currently inactive) -->
-      <rect x="88" width="84" height="30" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
-      <text x="130" y="19" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="middle">Forward ›</text>
+      <rect x="88" width="84" height="30" rx="5" fill="var(--diagram-surface-subtle, #F8FAFC)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
+      <text x="130" y="19" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">Forward &#x203A;</text>
     </g>
 
     <!-- Bottom border overlay -->
-    <rect width="300" height="182" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+    <rect width="300" height="182" rx="10" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
   </g>
 
   <!-- Connectors: Current Page to Forward Stack (Push on Back) -->
   <g id="push-transition">
     <!-- Connector path from Current Page (x=630) to Forward Stack (x=729) -->
-    <path d="M 630 206 H 729" fill="none" stroke="var(--diagram-accent)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-stack)" />
+    <path d="M 630 206 H 729" fill="none" stroke="var(--diagram-accent, #991B1B)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-stack)" />
     <!-- Moving packet dot along connector (placed before label so it is behind) -->
-    <circle class="flow-packet" r="4" fill="var(--diagram-accent)" opacity="0">
+    <circle class="flow-packet" r="4" fill="var(--diagram-accent, #991B1B)" opacity="0">
       <set attributeName="opacity" to="1" begin="0.9s" />
       <animateMotion path="M 630 206 H 721" dur="1.8s" begin="0.9s" repeatCount="indefinite" />
     </circle>
     <!-- Label badge positioned below connecting line -->
     <g id="push-label" transform="translate(656, 218)">
-      <rect width="48" height="20" rx="4" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="1.2" />
-      <text x="24" y="14" font-family="Courier,monospace,sans-serif" font-size="11" font-weight="800" fill="var(--diagram-title)" text-anchor="middle">push</text>
+      <rect width="48" height="20" rx="4" fill="var(--diagram-surface-strong, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2" />
+      <text x="24" y="14" font-family="Courier,monospace,sans-serif" font-size="11" font-weight="800" fill="var(--diagram-title, #0F172A)" text-anchor="middle">push</text>
     </g>
   </g>
 
   <!-- 3. FORWARD STACK (Right) -->
   <g id="forward-stack-group" transform="translate(714, 138)">
-    <text x="105" y="16" font-family="Courier,monospace,sans-serif" font-size="11" font-weight="800" fill="var(--diagram-title)" text-anchor="middle" letter-spacing="0.05em">FORWARD STACK</text>
-    <text x="105" y="30" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Stores backed-out pages</text>
+    <text x="105" y="16" font-family="Courier,monospace,sans-serif" font-size="11" font-weight="800" fill="var(--diagram-title, #0F172A)" text-anchor="middle" letter-spacing="0.05em">FORWARD STACK</text>
+    <text x="105" y="30" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="500" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">Stores backed-out pages</text>
 
     <!-- U-shaped stack bucket container -->
-    <path d="M 15 44 V 195 H 195 V 44" fill="none" stroke="var(--diagram-title)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 15 44 V 195 H 195 V 44" fill="none" stroke="var(--diagram-title, #0F172A)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
 
     <!-- Dashed placeholder slot waiting for popped current page -->
     <g transform="translate(25, 144)">
-      <rect width="160" height="40" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-accent)" stroke-width="1.2" stroke-dasharray="4 3" />
-      <text x="80" y="25" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">Settings (on Back)</text>
+      <rect width="160" height="40" rx="6" fill="var(--diagram-surface-subtle, #F8FAFC)" stroke="var(--diagram-accent, #991B1B)" stroke-width="1.2" stroke-dasharray="4 3" />
+      <text x="80" y="25" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-accent, #991B1B)" text-anchor="middle">Settings (on Back)</text>
     </g>
-    <text x="105" y="105" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Empty until user backs out</text>
+    <text x="105" y="105" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">Empty until user backs out</text>
   </g>
 
   <!-- ==================== FOOTER ==================== -->
   <g id="footer" transform="translate(36, 354)">
-    <rect width="888" height="42" rx="6" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
-    <rect x="12" y="10" width="108" height="22" rx="4" fill="var(--diagram-accent)" />
-    <text x="66" y="24" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="#FFFFFF" text-anchor="middle">WHY IT MATTERS</text>
-    <text x="132" y="26" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-title)">
+    <rect width="888" height="42" rx="6" fill="var(--diagram-surface-strong, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
+    <rect x="12" y="10" width="108" height="22" rx="4" fill="var(--diagram-accent, #991B1B)" />
+    <text x="66" y="24" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--badge-accent-text, #FFFFFF)" text-anchor="middle">WHY IT MATTERS</text>
+    <text x="132" y="26" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-title, #0F172A)">
       Dual stacks follow strict LIFO order: O(1) time push and pop operations enable instant back/forward navigation.
     </text>
   </g>
 </svg>
-
