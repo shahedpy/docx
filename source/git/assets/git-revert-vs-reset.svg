@@ -1,0 +1,232 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" role="img" aria-labelledby="revert-reset-title revert-reset-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="revert-reset-title">Undo Safely: git revert vs. git reset</title>
+  <desc id="revert-reset-desc">Dual-track comparison of undoing a bad commit 4ab271e. Top track shows git revert adding a new inverse commit ff1d91f ahead of 4ab271e while preserving shared history. Bottom track shows git reset rewinding HEAD and main backward to e291a17 and leaving 4ab271e unreachable, which is safe only for unpushed local commits.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-primary: #2563EB;
+        --diagram-primary-surface: #EFF6FF;
+        --diagram-primary-border: #BFDBFE;
+        --diagram-accent: #D9482B;
+        --diagram-success: #087A55;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #B45309;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --badge-primary-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152232;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-border-subtle: #263548;
+          --diagram-primary: #60A5FA;
+          --diagram-primary-surface: #1E3A5F;
+          --diagram-primary-border: #3B82F6;
+          --diagram-accent: #FB7185;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #047857;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #92400E;
+          --diagram-danger: #F87171;
+          --diagram-danger-surface: #450A0A;
+          --diagram-danger-border: #991B1B;
+          --badge-primary-text: #0F172A;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .30;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152232;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-border-subtle: #263548;
+        --diagram-primary: #60A5FA;
+        --diagram-primary-surface: #1E3A5F;
+        --diagram-primary-border: #3B82F6;
+        --diagram-accent: #FB7185;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #047857;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #92400E;
+        --diagram-danger: #F87171;
+        --diagram-danger-surface: #450A0A;
+        --diagram-danger-border: #991B1B;
+        --badge-primary-text: #0F172A;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .30;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-primary: #2563EB;
+        --diagram-primary-surface: #EFF6FF;
+        --diagram-primary-border: #BFDBFE;
+        --diagram-accent: #D9482B;
+        --diagram-success: #087A55;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #B45309;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --badge-primary-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+      }
+      .flow-packet { pointer-events: none; }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet, animateMotion { display: none !important; }
+      }
+    </style>
+    <filter id="shadow-rr" x="-5%" y="-5%" width="110%" height="114%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .05)"/>
+    </filter>
+    <marker id="arrow-rr-success" viewBox="-2 -2 14 14" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L10 5L1 9L3.2 5Z" fill="var(--diagram-success, #087A55)"/>
+    </marker>
+    <marker id="arrow-rr-warning" viewBox="-2 -2 14 14" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L10 5L1 9L3.2 5Z" fill="var(--diagram-warning, #B45309)"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="960" height="430" rx="16" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="28" y="32" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="var(--diagram-accent, #D9482B)">GIT / UNDOING CHANGES SAFELY</text>
+  <text x="28" y="60" font-family="Inter,Arial,sans-serif" font-size="24" font-weight="700" fill="var(--diagram-title, #0F172A)">Undo Published Mistakes with git revert, Not git reset</text>
+  <text x="28" y="83" font-family="Inter,Arial,sans-serif" font-size="13.5" fill="var(--diagram-text-muted, #526176)">git revert adds a new commit that reverses a change; git reset moves the branch pointer and rewrites history.</text>
+
+  <!-- TOP TRACK: git revert (Safe for shared branches) -->
+  <g id="revert-track">
+    <rect x="28" y="100" width="904" height="148" rx="12" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow-rr)"/>
+    <path d="M 28 112 Q 28 100 40 100 L 920 100 Q 932 100 932 112 L 932 134 L 28 134 Z" fill="var(--diagram-success-surface, #ECFDF5)"/>
+    <line x1="28" y1="134" x2="932" y2="134" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1"/>
+    <text x="44" y="121" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="700" fill="var(--diagram-success, #087A55)">1. git revert --no-edit HEAD  (Appends reversing commit)</text>
+    <rect x="780" y="107" width="136" height="20" rx="5" fill="var(--diagram-success, #087A55)"/>
+    <text x="848" y="121" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" text-anchor="middle" fill="var(--badge-success-text, #FFFFFF)">SAFE FOR SHARED</text>
+
+    <!-- Timeline rail & forward revert arc (declared BEFORE circles) -->
+    <path d="M 88 194 L 548 194" fill="none" stroke="var(--diagram-primary, #2563EB)" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 388 184 C 418 144 518 144 548 182" fill="none" stroke="var(--diagram-success, #087A55)" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrow-rr-success)"/>
+    <circle class="flow-packet" r="4" fill="var(--diagram-success, #087A55)" opacity="0" aria-hidden="true">
+      <set attributeName="opacity" to="1" begin="0.01s"/>
+      <animateMotion dur="2.4s" begin="0.01s" repeatCount="indefinite" path="M 388 184 C 418 144 518 144 548 182"/>
+    </circle>
+    <text x="468" y="150" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" text-anchor="middle" fill="var(--diagram-success, #087A55)">Reverses 4ab271e forward</text>
+
+    <!-- Commits -->
+    <circle cx="88" cy="194" r="8.5" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-primary, #2563EB)" stroke-width="2.5"/>
+    <text x="88" y="218" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700" text-anchor="middle" fill="var(--diagram-title, #0F172A)">233b99b</text>
+    <text x="88" y="233" font-family="Inter,Arial,sans-serif" font-size="10" text-anchor="middle" fill="var(--diagram-text-muted, #526176)">merge commit</text>
+
+    <circle cx="238" cy="194" r="8.5" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-primary, #2563EB)" stroke-width="2.5"/>
+    <text x="238" y="218" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700" text-anchor="middle" fill="var(--diagram-title, #0F172A)">e291a17</text>
+    <text x="238" y="233" font-family="Inter,Arial,sans-serif" font-size="10" text-anchor="middle" fill="var(--diagram-text-muted, #526176)">pull note</text>
+
+    <circle cx="388" cy="194" r="8.5" fill="var(--diagram-danger-surface, #FEF2F2)" stroke="var(--diagram-danger, #DC2626)" stroke-width="2.8"/>
+    <text x="388" y="218" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700" text-anchor="middle" fill="var(--diagram-danger, #DC2626)">4ab271e</text>
+    <text x="388" y="233" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="600" text-anchor="middle" fill="var(--diagram-danger, #DC2626)">bad commit (kept)</text>
+
+    <circle cx="548" cy="194" r="9.5" fill="var(--diagram-success, #087A55)"/>
+    <text x="548" y="218" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700" text-anchor="middle" fill="var(--diagram-success, #087A55)">ff1d91f</text>
+    <text x="548" y="233" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="600" text-anchor="middle" fill="var(--diagram-success, #087A55)">undo commit (HEAD)</text>
+
+    <!-- Right-side takeaway card -->
+    <rect x="642" y="150" width="274" height="82" rx="8" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+    <text x="656" y="171" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-title, #0F172A)">Why use git revert?</text>
+    <text x="656" y="189" font-family="Inter,Arial,sans-serif" font-size="11" fill="var(--diagram-text-muted, #526176)">
+      <tspan x="656" dy="0">History moves forward cleanly.</tspan>
+      <tspan x="656" dy="16">Teammates can pull ff1d91f normally</tspan>
+      <tspan x="656" dy="16">with no rewritten commit hashes.</tspan>
+    </text>
+
+    <rect x="28" y="100" width="904" height="148" rx="12" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5"/>
+  </g>
+
+  <!-- BOTTOM TRACK: git reset (Rewrites local branch history) -->
+  <g id="reset-track">
+    <rect x="28" y="264" width="904" height="148" rx="12" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow-rr)"/>
+    <path d="M 28 276 Q 28 264 40 264 L 920 264 Q 932 264 932 276 L 932 298 L 28 298 Z" fill="var(--diagram-warning-surface, #FFFBEB)"/>
+    <line x1="28" y1="298" x2="932" y2="298" stroke="var(--diagram-warning-border, #FDE68A)" stroke-width="1"/>
+    <text x="44" y="285" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="700" fill="var(--diagram-warning, #B45309)">2. git reset --hard HEAD~1  (Rewinds branch pointer)</text>
+    <rect x="780" y="271" width="136" height="20" rx="5" fill="var(--diagram-warning, #B45309)"/>
+    <text x="848" y="285" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" text-anchor="middle" fill="var(--badge-warning-text, #FFFFFF)">LOCAL ONLY</text>
+
+    <!-- Timeline rail & backward rewind arc -->
+    <path d="M 88 358 L 238 358" fill="none" stroke="var(--diagram-primary, #2563EB)" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 238 358 L 388 358" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="2.5" stroke-dasharray="5 4"/>
+    <path d="M 388 346 C 358 308 268 308 242 346" fill="none" stroke="var(--diagram-warning, #B45309)" stroke-width="2" marker-end="url(#arrow-rr-warning)"/>
+    <text x="313" y="314" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" text-anchor="middle" fill="var(--diagram-warning, #B45309)">Moves HEAD back to e291a17</text>
+
+    <!-- Commits -->
+    <circle cx="88" cy="358" r="8.5" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-primary, #2563EB)" stroke-width="2.5"/>
+    <text x="88" y="382" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700" text-anchor="middle" fill="var(--diagram-title, #0F172A)">233b99b</text>
+    <text x="88" y="397" font-family="Inter,Arial,sans-serif" font-size="10" text-anchor="middle" fill="var(--diagram-text-muted, #526176)">merge commit</text>
+
+    <circle cx="238" cy="358" r="9.5" fill="var(--diagram-primary, #2563EB)"/>
+    <text x="238" y="382" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700" text-anchor="middle" fill="var(--diagram-primary, #2563EB)">e291a17</text>
+    <text x="238" y="397" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="600" text-anchor="middle" fill="var(--diagram-primary, #2563EB)">new HEAD / main</text>
+
+    <circle cx="388" cy="358" r="8.5" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="2" stroke-dasharray="3 2"/>
+    <text x="388" y="382" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700" text-anchor="middle" fill="var(--diagram-text-muted, #526176)">4ab271e</text>
+    <text x="388" y="397" font-family="Inter,Arial,sans-serif" font-size="10" text-anchor="middle" fill="var(--diagram-text-muted, #526176)">detached from main</text>
+
+    <!-- Right-side warning card -->
+    <rect x="642" y="314" width="274" height="82" rx="8" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+    <text x="656" y="335" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-warning, #B45309)">When to avoid git reset:</text>
+    <text x="656" y="353" font-family="Inter,Arial,sans-serif" font-size="11" fill="var(--diagram-text-muted, #526176)">
+      <tspan x="656" dy="0">Do not reset commits already pushed</tspan>
+      <tspan x="656" dy="16">to a shared branch—it diverges from</tspan>
+      <tspan x="656" dy="16">teammates' local histories.</tspan>
+    </text>
+
+    <rect x="28" y="264" width="904" height="148" rx="12" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5"/>
+  </g>
+</svg>

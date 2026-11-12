@@ -137,9 +137,33 @@ Typical workflow:
    directly from your terminal with ``gh pr create`` (see :ref:`github-cli-pr`).
 3. Describe the change, why it is needed, and how you checked it. Link the
    related issue with a closing keyword as described below.
-4. Review the **Files changed** tab and the required checks. Address review
-   feedback by pushing further commits to the pull request branch.
+4. Inspect the pull request tabs—**Conversation** for feedback, **Commits** for
+   the branch's commit sequence, **Checks** for automated CI results, and
+   **Files changed** for line-by-line diffs. Address review comments by pushing
+   further commits to the pull request branch.
 5. Merge the pull request after the required reviews and checks pass.
+
+.. figure:: assets/github-pull-request-merge-strategies.svg
+   :alt: Pull request review gate showing Conversation, Commits, Checks, and Files changed tabs leading to three GitHub merge strategies: Create a merge commit (preserves branch commits plus merge commit M), Squash and merge (combines PR commits into one commit S), and Rebase and merge (replays branch commits linearly onto main).
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Review pull request tabs before selecting a merge strategy on GitHub.
+
+Merge Strategies
+~~~~~~~~~~~~~~~~
+
+GitHub offers three ways to integrate a pull request into the base branch
+(``main``):
+
+- **Create a merge commit**: Preserves every commit from the pull request branch
+  and adds a two-parent merge commit on the base branch.
+- **Squash and merge**: Combines all commits from the pull request branch into
+  one commit on the base branch, keeping main history concise when a branch has
+  many small work-in-progress commits.
+- **Rebase and merge**: Replays each commit from the pull request branch
+  linearly onto the base branch with new commit IDs and no merge commit.
 
 Close an Issue from a Pull Request
 ----------------------------------

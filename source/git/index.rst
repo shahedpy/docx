@@ -128,6 +128,11 @@ Inspect, stage, verify, and commit a focused change:
 the next commit will contain. Use ``git add -p`` when a file contains unrelated
 changes that should become separate commits.
 
+When ``git commit`` succeeds, Git prints the active branch, a short commit ID
+(for example, ``dea9368``), the commit message, and a file-change summary. That
+abbreviated SHA hash permanently identifies the saved snapshot so you can inspect
+diff output or return to it later.
+
 Ignoring Files (.gitignore)
 ---------------------------
 
@@ -161,8 +166,10 @@ use `gitignore.io <https://www.toptal.com/developers/gitignore>`__.
 Branches and Integration
 ------------------------
 
-Use ``git switch`` for branches and ``git restore`` for file content. This
-separates two jobs that older workflows handled with ``git checkout``.
+A branch creates a separate line of work so you can build or test an idea
+without disturbing ``main``. Use ``git switch`` for branches and ``git restore``
+for file content; this separates two jobs that older workflows handled with
+``git checkout``.
 
 .. code-block:: bash
 
@@ -172,8 +179,21 @@ separates two jobs that older workflows handled with ``git checkout``.
    git merge feature/search
    git branch -d feature/search
 
+``git branch`` marks the currently checked-out branch (``HEAD``) with ``*``.
 Git normally refuses to switch when doing so would overwrite local changes; a
 plain branch switch does not silently discard them.
+
+Once a branch is ready, ``git merge`` joins its history back into the target
+branch (creating a merge commit with two parent commits when both branches have
+diverged).
+
+.. figure:: assets/git-branch-and-merge.svg
+   :alt: Commit graph showing main advancing through three commits before branching to add-quiz for two isolated commits, then rejoining main at merge commit 233b99b via git merge, paired with git branch and git log --oneline --graph --all terminal output.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Branching isolates experimental commits while ``git merge`` rejoins both lines of work.
 
 Abort a merge with unresolved conflicts and return to the pre-merge state:
 
@@ -280,6 +300,14 @@ edit the patch:
 Inspect History and Changes
 ---------------------------
 
+.. figure:: assets/git-commit-history-diff.svg
+   :alt: Left panel shows git log --oneline listing commit snapshots newest first with 7-character snapshot IDs (3e5d0bb, e4bafb9, dea9368). Right panel shows unified git diff output with hunk header @@ -1,3 +1,4 @@, removed line prefixed with minus, and added line prefixed with plus.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   ``git log --oneline`` lists commit snapshots newest first; ``git diff`` and ``git show`` display line-by-line changes.
+
 .. code-block:: bash
 
    git log --oneline --graph --decorate --all
@@ -290,6 +318,11 @@ Inspect History and Changes
    git rev-parse HEAD
    git reflog
 
+``git log --oneline`` lists commits newest first, pairing each short snapshot
+ID with its subject line; adding ``--graph --all`` renders branch and merge
+forks directly in the terminal. In unified diff output (``git diff``,
+``git log --patch``, or ``git show``), hunk headers such as ``@@ -1,3 +1,4 @@``
+show line ranges, ``-`` marks removed lines, and ``+`` marks added lines.
 Use ``git log --patch -n 1`` to review the latest commit and its code changes.
 ``git blame FILE_PATH`` annotates each line with the commit that last changed
 it; follow that commit in the log to understand the surrounding history.
@@ -309,11 +342,27 @@ Unstage a file while keeping its working-tree changes:
 
    git restore --staged FILE_PATH
 
-Create a new commit that reverses a published commit:
+Create a new commit that reverses a published commit while keeping the
+existing commit history intact:
 
 .. code-block:: bash
 
    git revert COMMIT_ID
+   git revert --no-edit HEAD
+
+``git revert`` adds a new commit (for example, ``Revert "Change greeting"``)
+whose changes cancel the target commit. Because it moves branch history forward
+instead of rewriting commit IDs, ``git revert`` is safe for commits already
+pushed to a shared branch. Pass ``--no-edit`` to accept Git's default revert
+message without opening an editor.
+
+.. figure:: assets/git-revert-vs-reset.svg
+   :alt: Dual-track comparison showing git revert appending a new inverse commit ff1d91f ahead of bad commit 4ab271e while keeping shared history intact, contrasted with git reset rewinding the branch pointer backward and detaching 4ab271e for local-only use.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   ``git revert`` preserves shared history by adding an inverse commit; ``git reset`` rewinds the branch pointer locally.
 
 Amend the most recent local commit after staging the correction:
 
@@ -395,9 +444,23 @@ Remotes and Collaboration
    verify your public key authentication before pushing or fetching: see
    :ref:`github-ssh-authentication`.
 
-``fetch`` downloads remote commits without modifying the current branch.
-``pull`` fetches and then integrates; whether it merges or rebases depends on
-the command and configuration.
+``git push`` uploads your local branch commits to the remote repository so
+collaborators can view or pull them. ``git fetch`` downloads remote commits and
+updates remote-tracking branches (such as ``origin/main``) without modifying
+your current branch. ``git pull`` runs ``fetch`` and then integrates those
+changes into your checked-out branch; when local ``main`` has no diverged
+commits, ``git pull`` performs a **fast-forward** update (advancing the branch
+pointer cleanly without creating a merge commit). Whether ``git pull`` merges or
+rebases when branches have diverged depends on the flags and repository
+configuration.
+
+.. figure:: assets/git-push-pull-sync.svg
+   :alt: Bidirectional sync diagram between Local Repository and Remote on GitHub showing git push uploading commits, git fetch updating origin/main without changing local branches, and git pull fast-forwarding local main from 233b99b to teammate commit e291a17.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   ``git push`` publishes local commits; ``git fetch`` updates tracking refs; ``git pull`` integrates remote commits locally.
 
 By default, ``git fetch`` retains remote-tracking branches (such as
 ``origin/feature/search``) even after they have been deleted on the remote
