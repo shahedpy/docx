@@ -9,6 +9,7 @@ them clearly, connect their outputs, and verify the result. This guide uses
 increasing autonomy.
 
 Read :doc:`prompt_engineering` for ART, CO-STAR, and context preparation.
+Follow the 30-day :doc:`roadmap` for a structured engineering curriculum.
 For model behavior, evaluation, and agent fundamentals, start with
 :doc:`ai_engineering_concepts/index`. Product discovery and technical design remain
 grounded in :doc:`system analysis

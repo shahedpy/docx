@@ -22,7 +22,8 @@ For AWS target health and multi-AZ EC2 capacity, see
 The Databases and Data Analysis learning path builds from data preparation to
 machine learning and model evaluation.
 The AI learning path introduces :doc:`AI paradigms from rule-based systems to autonomous agents <ai/ai_paradigms>`,
-alongside :doc:`practical prompting <ai/prompt_engineering>`,
+alongside the 30-day :doc:`AI Engineer Roadmap <ai/roadmap>`,
+:doc:`practical prompting <ai/prompt_engineering>`,
 :doc:`AI workflows from prompt to product <ai/practical_ai_workflows>`,
 language models, embeddings, vector search,
 :doc:`production retrieval-augmented generation <ai/production_rag/index>`, and

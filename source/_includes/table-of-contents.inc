@@ -87,8 +87,9 @@ Recommended learning path
     observability, and :doc:`VAPT <devops/vapt>` in
     :doc:`DevOps <devops/index>`.
 12. **Advanced Topics and Real-World Practice**: Follow the Python-to-AI
-    backend roadmap, then explore foundational :doc:`AI Paradigms <ai/ai_paradigms>`,
-    local models, embeddings, and vector databases in :doc:`Artificial Intelligence <ai/index>`. For
+    backend roadmap, explore foundational :doc:`AI Paradigms <ai/ai_paradigms>`,
+    follow the 30-day :doc:`AI Engineer Roadmap <ai/roadmap>`,
+    and learn local models, embeddings, and vector databases in :doc:`Artificial Intelligence <ai/index>`. For
     production ingestion, retrieval, evaluation, and monitoring, see
     :doc:`Production RAG <ai/production_rag/index>` and
     :doc:`Agentic RAG <ai/agentic_rag>`. For tool selection, ART and
@@ -132,7 +133,7 @@ Browse by goal
      :doc:`CI/CD <devops/delivery/cicd>`, VAPT, and observability. Nginx guides
      cover production routing, upstream resilience, TLS, caching, and deployment.
    * :doc:`Build AI and retrieval workflows <ai/index>`
-     A Python-to-AI backend roadmap, language models, agent communication protocols,
+     The :doc:`AI Engineer Roadmap <ai/roadmap>`, language models, agent communication protocols,
      :doc:`practical prompting <ai/prompt_engineering>`,
      :doc:`tool selection and prompt-to-product workflows <ai/practical_ai_workflows>`,
      Ollama, vector databases, production RAG, and evaluation.
@@ -142,6 +143,8 @@ Browse by goal
 Reference and further reading
 -----------------------------
 
+- :doc:`AI Engineer Roadmap <ai/roadmap>`:
+  a 30-day curriculum progressing from Python API runtimes to token unit economics, grounded RAG with evaluation, and cloud deployment.
 - :doc:`System design roadmap <system_analysis_and_design/roadmap>`, :doc:`architecture patterns <system_analysis_and_design/architecture_patterns>`, and :doc:`system design <system_analysis_and_design/system_design>`:
   end-to-end curriculum, modular monoliths, gateways, CQRS, sagas, durable execution, and scaling trade-offs.
 - :doc:`Microservices architecture <system_analysis_and_design/microservices>`:

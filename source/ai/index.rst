@@ -17,6 +17,9 @@ need to do; you do not need to read every page in order.
 Choose a guide
 --------------
 
+* **Follow the practical engineering roadmap:** Follow the :doc:`AI Engineer Roadmap
+  <roadmap>` for a structured 30-day curriculum covering Python API clients, unit
+  economics, grounded RAG, evaluation benchmarks, and cloud deployment.
 * **Explore AI paradigms:** Read :doc:`AI Paradigms and Architecture Layers
   <ai_paradigms>` to understand the progression from rule-based systems to machine
   learning, deep learning, generative AI, and autonomous agents.
@@ -42,14 +45,16 @@ Suggested learning path
 
 1. Start with :doc:`AI Paradigms and Architecture Layers <ai_paradigms>` to
    understand the continuum from rule engines to autonomous agents.
-2. Learn the basics in :doc:`AI Engineering Concepts <ai_engineering_concepts/index>`
-   and practice writing clear requests with :doc:`Prompt Engineering
-   <prompt_engineering>`.
-3. Choose a small task and work through :doc:`Practical AI Workflows
+2. Follow the 30-day :doc:`AI Engineer Roadmap <roadmap>` for a hands-on
+   implementation path from API clients to cloud-deployed RAG applications.
+3. Learn the foundational mechanics in :doc:`AI Engineering Concepts
+   <ai_engineering_concepts/index>` and practice writing clear requests with
+   :doc:`Prompt Engineering <prompt_engineering>`.
+4. Choose a small task and work through :doc:`Practical AI Workflows
    <practical_ai_workflows>`. Check the output before relying on it.
-4. If the task needs your documents, learn :doc:`Vector Databases
+5. If the task needs your documents, learn :doc:`Vector Databases
    <vector_database/index>` and then :doc:`Production RAG <production_rag/index>`.
-5. Add tools or automation only when needed. Use :doc:`AI Agents <agents>` and
+6. Add tools or automation only when needed. Use :doc:`AI Agents <agents>` and
    :doc:`Agent Protocols <agent_protocols/index>` to understand their responsibilities
    and boundaries.
 
@@ -61,6 +66,7 @@ your project.
    :caption: AI Topics
 
    ai_paradigms
+   roadmap
    ai_engineering_concepts/index
    prompt_engineering
    practical_ai_workflows

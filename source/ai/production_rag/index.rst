@@ -31,7 +31,9 @@ and a language model. The application owns the surrounding work: source
 provenance, authorization, answer validation, and operational monitoring.
 
 Start with :doc:`../vector_database/index` for vector search fundamentals. For
-agent-led retrieval workflows, see :doc:`../agentic_rag`.
+agent-led retrieval workflows, see :doc:`../agentic_rag`. For a structured 30-day
+curriculum from API clients to deployed RAG applications, see the
+:doc:`AI Engineer Roadmap <../roadmap>`.
 
 .. toctree::
    :maxdepth: 1

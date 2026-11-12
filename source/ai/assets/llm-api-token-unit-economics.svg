@@ -1,0 +1,229 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="economics-title economics-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="economics-title">LLM API Token Mechanics and Unit Economics</title>
+  <desc id="economics-desc">Illustrates the anatomy of an LLM API request from secure environment token injection to Byte-Pair Encoding tokenization, input and output token division, and real-time per-call financial cost computation in USD and local currency.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #F4F1FF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F4F1FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #6D4AFF;
+        --diagram-accent-surface: #F4F1FF;
+        --diagram-accent-badge: #5B21B6;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-text: #D9FBEF;
+        --diagram-arrow-muted: #64748B;
+        --diagram-badge-text: #FFFFFF;
+        --diagram-pill-bg: #F1F5F9;
+        --diagram-pill-text: #334155;
+        --diagram-highlight: #D97706;
+        --diagram-highlight-bg: #FEF3C7;
+        --diagram-success: #059669;
+        --diagram-success-bg: #D1FAE5;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-bg-start: #152232;
+          --diagram-bg-end: #221D42;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #30285C;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-accent: #A78BFA;
+          --diagram-accent-surface: #30285C;
+          --diagram-accent-badge: #7C3AED;
+          --diagram-code-bg: #0B131E;
+          --diagram-code-border: #2D3F56;
+          --diagram-code-text: #A7F3D0;
+          --diagram-arrow-muted: #94A3B8;
+          --diagram-badge-text: #FFFFFF;
+          --diagram-pill-bg: #1A2536;
+          --diagram-pill-text: #CBD5E1;
+          --diagram-highlight: #FBBF24;
+          --diagram-highlight-bg: #3B2A10;
+          --diagram-success: #34D399;
+          --diagram-success-bg: #064E3B;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-bg-start: #152232;
+        --diagram-bg-end: #221D42;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #30285C;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-accent: #A78BFA;
+        --diagram-accent-surface: #30285C;
+        --diagram-accent-badge: #7C3AED;
+        --diagram-code-bg: #0B131E;
+        --diagram-code-border: #2D3F56;
+        --diagram-code-text: #A7F3D0;
+        --diagram-arrow-muted: #94A3B8;
+        --diagram-badge-text: #FFFFFF;
+        --diagram-pill-bg: #1A2536;
+        --diagram-pill-text: #CBD5E1;
+        --diagram-highlight: #FBBF24;
+        --diagram-highlight-bg: #3B2A10;
+        --diagram-success: #34D399;
+        --diagram-success-bg: #064E3B;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #F4F1FF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F4F1FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #6D4AFF;
+        --diagram-accent-surface: #F4F1FF;
+        --diagram-accent-badge: #5B21B6;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-text: #D9FBEF;
+        --diagram-arrow-muted: #64748B;
+        --diagram-badge-text: #FFFFFF;
+        --diagram-pill-bg: #F1F5F9;
+        --diagram-pill-text: #334155;
+        --diagram-highlight: #D97706;
+        --diagram-highlight-bg: #FEF3C7;
+        --diagram-success: #059669;
+        --diagram-success-bg: #D1FAE5;
+      }
+      .flow-pulse {
+        stroke-dasharray: 5 5;
+        animation: flowDash 2.4s linear infinite;
+      }
+      @keyframes flowDash {
+        to {
+          stroke-dashoffset: -20;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-pulse {
+          animation: none !important;
+        }
+      }
+    </style>
+    <linearGradient id="econ-bg-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="var(--diagram-bg-start)" />
+      <stop offset="100%" stop-color="var(--diagram-bg-end)" />
+    </linearGradient>
+    <marker id="econ-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M1,1 L7,4 L1,7 Z" fill="var(--diagram-accent)" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="420" rx="14" fill="url(#econ-bg-gradient)" stroke="var(--diagram-border)" stroke-width="1.5" />
+
+  <!-- Title & Subtitle -->
+  <g id="econ-header">
+    <rect x="30" y="22" width="220" height="22" rx="11" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1" />
+    <text x="140" y="37" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle" letter-spacing="0.6">WEEK 1–2 / UNIT ECONOMICS</text>
+    <text x="30" y="66" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="800" fill="var(--diagram-title)">LLM API Integration, Tokenization, and Cost Telemetry</text>
+    <text x="30" y="86" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted)">Secure environment variables, request timeouts, token usage accounting, and financial unit economics per query.</text>
+  </g>
+
+  <!-- Column 1: Secure Client & Secrets -->
+  <g id="col-client">
+    <rect x="30" y="105" width="275" height="285" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" />
+    <rect x="30" y="105" width="275" height="34" rx="10" fill="var(--diagram-accent-surface)" />
+    <text x="45" y="127" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent)">1. Client &amp; Secret Isolation</text>
+
+    <!-- Secrets Vault Card -->
+    <rect x="45" y="152" width="245" height="84" rx="6" fill="var(--diagram-code-bg)" stroke="var(--diagram-code-border)" stroke-width="1" />
+    <text x="57" y="172" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#38BDF8">.env (Local Vault - Never in Git)</text>
+    <text x="57" y="192" font-family="ui-monospace, monospace" font-size="10.5" font-weight="400" fill="var(--diagram-code-text)">API_KEY=sk-proj-9a8x...4k2m</text>
+    <text x="57" y="208" font-family="ui-monospace, monospace" font-size="10.5" font-weight="400" fill="var(--diagram-code-text)">MODEL=gemini-2.5-flash</text>
+    <text x="57" y="224" font-family="ui-monospace, monospace" font-size="10.5" font-weight="400" fill="var(--diagram-code-text)">BASE_URL=https://api.provider.com</text>
+
+    <!-- Request Hygiene -->
+    <text x="45" y="256" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Resilient HTTP Request:</text>
+    <text x="45" y="274" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">• Explicit timeout: <tspan font-weight="600" fill="var(--diagram-text)">timeout=10.0s</tspan></text>
+    <text x="45" y="292" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">• Exponential backoff on <tspan font-weight="600" fill="var(--diagram-text)">HTTP 429</tspan></text>
+    <text x="45" y="310" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">• Bearer authorization headers</text>
+    <text x="45" y="328" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">• Strict Pydantic JSON response parsing</text>
+
+    <!-- Security Pill -->
+    <rect x="45" y="348" width="245" height="28" rx="6" fill="var(--diagram-pill-bg)" stroke="var(--diagram-border)" stroke-width="1" />
+    <text x="167" y="366" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-success)" text-anchor="middle">✓ Zero API Keys Leaked to GitHub</text>
+  </g>
+
+  <!-- Flow Connector 1 to 2 -->
+  <line class="flow-pulse" x1="305" y1="245" x2="335" y2="245" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#econ-arrow)" />
+
+  <!-- Column 2: Context Window & Tokenization -->
+  <g id="col-tokens">
+    <rect x="345" y="105" width="280" height="285" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" />
+    <rect x="345" y="105" width="280" height="34" rx="10" fill="var(--diagram-accent-surface)" />
+    <text x="360" y="127" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent)">2. Token Mechanics (BPE)</text>
+
+    <!-- Input Tokens Card -->
+    <rect x="360" y="152" width="250" height="72" rx="6" fill="var(--diagram-pill-bg)" stroke="var(--diagram-border)" stroke-width="1" />
+    <text x="372" y="172" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Prompt / Input Tokens</text>
+    <text x="598" y="172" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="var(--diagram-accent)" text-anchor="end">1,240 tokens</text>
+    <text x="372" y="192" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="400" fill="var(--diagram-text-muted)">System prompt + Context + User query</text>
+    <text x="372" y="208" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-highlight)">Rate: $0.150 per 1M tokens</text>
+
+    <!-- Inference Engine Pill -->
+    <rect x="410" y="234" width="150" height="22" rx="11" fill="var(--diagram-accent)" />
+    <text x="485" y="249" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-badge-text)" text-anchor="middle">TRANSFORMER FORWARD</text>
+
+    <!-- Output Tokens Card -->
+    <rect x="360" y="266" width="250" height="72" rx="6" fill="var(--diagram-pill-bg)" stroke="var(--diagram-border)" stroke-width="1" />
+    <text x="372" y="286" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Completion / Output Tokens</text>
+    <text x="598" y="286" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="var(--diagram-accent)" text-anchor="end">310 tokens</text>
+    <text x="372" y="306" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="400" fill="var(--diagram-text-muted)">Generated response tokens (autoregressive)</text>
+    <text x="372" y="322" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-highlight)">Rate: $0.600 per 1M tokens</text>
+
+    <!-- Total Tokens Pill -->
+    <rect x="360" y="348" width="250" height="28" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1" />
+    <text x="485" y="366" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">Total Request Load: 1,550 Tokens</text>
+  </g>
+
+  <!-- Flow Connector 2 to 3 -->
+  <line class="flow-pulse" x1="625" y1="245" x2="650" y2="245" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#econ-arrow)" />
+
+  <!-- Column 3: Unit Economics Calculator -->
+  <g id="col-calc">
+    <rect x="660" y="105" width="270" height="285" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" />
+    <rect x="660" y="105" width="270" height="34" rx="10" fill="var(--diagram-accent-surface)" />
+    <text x="675" y="127" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent)">3. Unit Cost &amp; Telemetry</text>
+
+    <!-- Cost Formula Box -->
+    <rect x="675" y="152" width="240" height="88" rx="6" fill="var(--diagram-pill-bg)" stroke="var(--diagram-border)" stroke-width="1" />
+    <text x="687" y="170" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)">Cost Calculation Formula:</text>
+    <text x="687" y="188" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600" fill="var(--diagram-text-muted)">Input:  1,240 × $0.15/1M = $0.000186</text>
+    <text x="687" y="204" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600" fill="var(--diagram-text-muted)">Output:   310 × $0.60/1M = $0.000186</text>
+    <line x1="687" y1="212" x2="903" y2="212" stroke="var(--diagram-border)" stroke-width="1" />
+    <text x="687" y="228" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="var(--diagram-title)">Call Total: $0.000372 USD</text>
+
+    <!-- Converted Currency Gauge -->
+    <rect x="675" y="250" width="240" height="80" rx="6" fill="var(--diagram-highlight-bg)" stroke="var(--diagram-highlight)" stroke-width="1" />
+    <text x="687" y="270" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-highlight)">Operational Cost (1 USD ≈ ₹86.50):</text>
+    <text x="795" y="302" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" fill="var(--diagram-title)" text-anchor="middle">₹ 0.0322</text>
+    <text x="795" y="320" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="middle">(~3.2 paise per single question)</text>
+
+    <!-- Telemetry Log Pill -->
+    <rect x="675" y="348" width="240" height="28" rx="6" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="1" />
+    <text x="795" y="366" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-accent)" text-anchor="middle">Instrumented in APM &amp; Stdout Logs</text>
+  </g>
+</svg>
