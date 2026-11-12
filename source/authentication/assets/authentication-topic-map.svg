@@ -1,137 +1,281 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 436" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
   <title id="title">Authentication and Authorization</title>
-  <desc id="desc">A client presents a credential. The application verifies identity locally or with an identity provider, then evaluates a resource policy. An allowed request reaches the resource; denied requests return an authentication or authorization error.</desc>
+  <desc id="desc">A client presents a credential such as a password, passkey, session, or token. First, authentication verifies identity locally or with an identity provider, returning 401 Unauthorized on failure. Next, authorization evaluates resource policy and scopes, returning 403 Forbidden if denied. Allowed requests reach the protected resource. Below are protocol roles for sessions or tokens, OAuth 2.0 delegated access, and OIDC identity claims.</desc>
   <defs>
     <style>
       :root {
         --diagram-bg: #F8FAFC;
-        --diagram-bg-start: #FFFFFF;
-        --diagram-bg-end: #EFF6FF;
         --diagram-surface: #FFFFFF;
-        --diagram-surface-strong: #EFF6FF;
+        --diagram-surface-blue: #EFF6FF;
+        --diagram-surface-green: #ECFDF5;
+        --diagram-surface-red: #FEF2F2;
+        --diagram-surface-amber: #FFFBEB;
+        --diagram-surface-muted: #F1F5F9;
         --diagram-title: #0F172A;
-        --diagram-text: #172033;
-        --diagram-text-muted: #526176;
-        --diagram-border: #E2E8F0;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
         --diagram-accent: #2563EB;
-        --diagram-accent-surface: #EFF6FF;
-        --diagram-code-bg: #101C2A;
-        --diagram-code-border: #25364A;
-        --diagram-code-header: #1E293B;
-        --diagram-code-header-text: #CBD5E1;
-        --diagram-code-text: #D9FBEF;
-        --diagram-shadow-color: #0F172A;
-        --diagram-shadow-opacity: .04;
-        --diagram-arrow-muted: #64748B;
+        --diagram-accent-border: #93C5FD;
+        --diagram-safe: #059669;
+        --diagram-safe-border: #6EE7B7;
+        --diagram-deny: #DC2626;
+        --diagram-deny-border: #FCA5A5;
+        --diagram-warn: #D97706;
+        --diagram-warn-border: #FCD34D;
+        --badge-text: #FFFFFF;
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --diagram-bg: #0F172A;
-          --diagram-bg-start: #152232;
-          --diagram-bg-end: #172b42;
-          --diagram-surface: #1E293B;
-          --diagram-surface-strong: #1e3752;
+          --diagram-bg: #0D1117;
+          --diagram-surface: #161B22;
+          --diagram-surface-blue: #172554;
+          --diagram-surface-green: #0D2E1A;
+          --diagram-surface-red: #3B1219;
+          --diagram-surface-amber: #2F2008;
+          --diagram-surface-muted: #21262D;
           --diagram-title: #F0F6FC;
-          --diagram-text: #E2E8F0;
-          --diagram-text-muted: #94A3B8;
-          --diagram-border: #334458;
-          --diagram-accent: #70B1FF;
-          --diagram-accent-surface: #1e3752;
-          --diagram-code-bg: #0B131E;
-          --diagram-code-border: #2D3F56;
-          --diagram-code-header: #152232;
-          --diagram-code-header-text: #94A3B8;
-          --diagram-code-text: #A7F3D0;
-          --diagram-shadow-color: #000000;
-          --diagram-shadow-opacity: .25;
-          --diagram-arrow-muted: #94A3B8;
+          --diagram-text: #C9D1D9;
+          --diagram-text-muted: #8B949E;
+          --diagram-border: #30363D;
+          --diagram-border-subtle: #21262D;
+          --diagram-accent: #58A6FF;
+          --diagram-accent-border: #3B82F6;
+          --diagram-safe: #3FB950;
+          --diagram-safe-border: #238636;
+          --diagram-deny: #F87171;
+          --diagram-deny-border: #B91C1C;
+          --diagram-warn: #FBBF24;
+          --diagram-warn-border: #B45309;
+          --badge-text: #0D1117;
         }
       }
       :root[data-theme="dark"] svg,
       [data-theme="dark"] svg {
-        --diagram-bg: #0F172A;
-        --diagram-bg-start: #152232;
-        --diagram-bg-end: #172b42;
-        --diagram-surface: #1E293B;
-        --diagram-surface-strong: #1e3752;
+        --diagram-bg: #0D1117;
+        --diagram-surface: #161B22;
+        --diagram-surface-blue: #172554;
+        --diagram-surface-green: #0D2E1A;
+        --diagram-surface-red: #3B1219;
+        --diagram-surface-amber: #2F2008;
+        --diagram-surface-muted: #21262D;
         --diagram-title: #F0F6FC;
-        --diagram-text: #E2E8F0;
-        --diagram-text-muted: #94A3B8;
-        --diagram-border: #334458;
-        --diagram-accent: #70B1FF;
-        --diagram-accent-surface: #1e3752;
-        --diagram-code-bg: #0B131E;
-        --diagram-code-border: #2D3F56;
-        --diagram-code-header: #152232;
-        --diagram-code-header-text: #94A3B8;
-        --diagram-code-text: #A7F3D0;
-        --diagram-shadow-color: #000000;
-        --diagram-shadow-opacity: .25;
-        --diagram-arrow-muted: #94A3B8;
+        --diagram-text: #C9D1D9;
+        --diagram-text-muted: #8B949E;
+        --diagram-border: #30363D;
+        --diagram-border-subtle: #21262D;
+        --diagram-accent: #58A6FF;
+        --diagram-accent-border: #3B82F6;
+        --diagram-safe: #3FB950;
+        --diagram-safe-border: #238636;
+        --diagram-deny: #F87171;
+        --diagram-deny-border: #B91C1C;
+        --diagram-warn: #FBBF24;
+        --diagram-warn-border: #B45309;
+        --badge-text: #0D1117;
       }
       :root[data-theme="light"] svg,
       [data-theme="light"] svg {
         --diagram-bg: #F8FAFC;
-        --diagram-bg-start: #FFFFFF;
-        --diagram-bg-end: #EFF6FF;
         --diagram-surface: #FFFFFF;
-        --diagram-surface-strong: #EFF6FF;
+        --diagram-surface-blue: #EFF6FF;
+        --diagram-surface-green: #ECFDF5;
+        --diagram-surface-red: #FEF2F2;
+        --diagram-surface-amber: #FFFBEB;
+        --diagram-surface-muted: #F1F5F9;
         --diagram-title: #0F172A;
-        --diagram-text: #172033;
-        --diagram-text-muted: #526176;
-        --diagram-border: #E2E8F0;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
         --diagram-accent: #2563EB;
-        --diagram-accent-surface: #EFF6FF;
-        --diagram-code-bg: #101C2A;
-        --diagram-code-border: #25364A;
-        --diagram-code-header: #1E293B;
-        --diagram-code-header-text: #CBD5E1;
-        --diagram-code-text: #D9FBEF;
-        --diagram-shadow-color: #0F172A;
-        --diagram-shadow-opacity: .04;
-        --diagram-arrow-muted: #64748B;
+        --diagram-accent-border: #93C5FD;
+        --diagram-safe: #059669;
+        --diagram-safe-border: #6EE7B7;
+        --diagram-deny: #DC2626;
+        --diagram-deny-border: #FCA5A5;
+        --diagram-warn: #D97706;
+        --diagram-warn-border: #FCD34D;
+        --badge-text: #FFFFFF;
+      }
+      .t-sans { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      .t-mono { font-family: "JetBrains Mono", Menlo, Monaco, Consolas, monospace; }
+      .flow-packet { pointer-events: none; }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet { display: none !important; }
+        animate, animateMotion { dur: 0s !important; repeatCount: 0 !important; }
       }
     </style>
-    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/></filter>
-    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #2563EB)"/></marker>
-    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-arrow-muted, #64748B)"/></marker>
+    <filter id="card-shadow" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="var(--diagram-accent, #2563EB)"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="var(--diagram-safe, #059669)"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="var(--diagram-deny, #DC2626)"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="var(--diagram-warn, #D97706)"/>
+    </marker>
   </defs>
-  <rect width="1200" height="720" rx="24" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
-  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent, #2563EB)" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">AUTHENTICATION / AUTHENTICATION AND AUTHORIZATION</tspan></text>
-  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">Authentication and Authorization</tspan></text>
-  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">Identity verification and permission checks are separate decisions.</tspan></text>
-  <rect x="60" y="245" width="220" height="235" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
-  <path d="M 76 246 H 264 A 15 15 0 0 1 279 261 V 284 H 61 V 261 A 15 15 0 0 1 76 246 Z" fill="var(--diagram-surface-strong, #EFF6FF)" stroke="none" stroke-width="1.5"/>
-  <circle cx="78" cy="264" r="4" fill="var(--diagram-accent, #2563EB)" stroke="none" stroke-width="2"/>
-  <circle cx="93" cy="264" r="4" fill="var(--diagram-accent, #2563EB)" stroke="none" stroke-width="2"/>
-  <circle cx="108" cy="264" r="4" fill="var(--diagram-accent, #2563EB)" stroke="none" stroke-width="2"/>
-  <text x="132" y="271" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="130" data-safe-height="28"><tspan x="132" dy="0">Client</tspan></text>
-  <text x="82" y="324" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="176" data-safe-height="168"><tspan x="82" dy="0">Password,</tspan><tspan x="82" dy="27">session, or token</tspan></text>
-  <rect x="345" y="245" width="280" height="235" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
-  <circle cx="389" cy="289" r="22" fill="var(--diagram-accent, #2563EB)" stroke="none" stroke-width="2"/>
-  <g transform="translate(389 289)" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M0-15l13 5v10c0 8-13 15-13 15S-13 8-13 0v-10zM-6 0l4 4 8-9"/></g>
-  <text x="423" y="288" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="178" data-safe-height="205"><tspan x="423" dy="0">Authenticate</tspan></text>
-  <text x="369" y="339" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="232" data-safe-height="148"><tspan x="369" dy="0">Who is making the</tspan><tspan x="369" dy="27">request?</tspan></text>
-  <rect x="700" y="245" width="250" height="235" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
-  <circle cx="744" cy="289" r="22" fill="var(--diagram-accent, #2563EB)" stroke="none" stroke-width="2"/>
-  <g transform="translate(744 289)" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M-5-8a8 8 0 1 0 .1 0M1 1l13 13M8 8l5-5"/></g>
-  <text x="778" y="288" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="148" data-safe-height="205"><tspan x="778" dy="0">Authorize</tspan></text>
-  <text x="724" y="339" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="202" data-safe-height="148"><tspan x="724" dy="0">May this identity</tspan><tspan x="724" dy="27">access it?</tspan></text>
-  <rect x="1020" y="245" width="120" height="235" rx="16" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1.5" filter="url(#shadow)"/>
-  <rect x="1042" y="265" width="76" height="24" rx="5" fill="var(--diagram-surface-strong, #EFF6FF)" stroke="var(--diagram-accent, #2563EB)" stroke-width="1.5"/>
-  <circle cx="1102" cy="277" r="3" fill="var(--diagram-accent, #2563EB)" stroke="none" stroke-width="2"/>
-  <path d="M1052 277h22" fill="none" stroke="var(--diagram-accent, #2563EB)" stroke-width="2" stroke-linejoin="round"/>
-  <rect x="1042" y="295" width="76" height="24" rx="5" fill="var(--diagram-surface-strong, #EFF6FF)" stroke="var(--diagram-accent, #2563EB)" stroke-width="1.5"/>
-  <circle cx="1102" cy="307" r="3" fill="var(--diagram-accent, #2563EB)" stroke="none" stroke-width="2"/>
-  <path d="M1052 307h22" fill="none" stroke="var(--diagram-accent, #2563EB)" stroke-width="2" stroke-linejoin="round"/>
-  <text x="1042" y="344" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="76" data-safe-height="30"><tspan x="1042" dy="0">Data</tspan></text>
-  <!-- Client credential is verified -->
-  <path d="M280 350H345" fill="none" stroke="var(--diagram-accent, #2563EB)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <!-- Verified identity is evaluated against resource policy -->
-  <path d="M625 350H700" fill="none" stroke="var(--diagram-accent, #2563EB)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <!-- Allowed request reaches the resource -->
-  <path d="M950 350H1020" fill="none" stroke="var(--diagram-accent, #2563EB)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <text x="360" y="538" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="580" data-safe-height="81"><tspan x="360" dy="0">Session / token: carry identity</tspan><tspan x="360" dy="27">OAuth: delegated access</tspan><tspan x="360" dy="27">OIDC: identity claims</tspan></text>
-  <path d="M60 630H1140" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1" stroke-linejoin="round"/>
-  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Validate credentials and claims; enforce permissions on each protected operation.</tspan></text>
+
+  <!-- Canvas -->
+  <rect width="960" height="436" rx="16" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="28" y="34" class="t-sans" font-size="11" font-weight="700" letter-spacing="0.09em" fill="var(--diagram-accent, #2563EB)">AUTHENTICATION / ACCESS CONTROL GATES</text>
+  <text x="28" y="62" class="t-sans" font-size="24" font-weight="800" fill="var(--diagram-title, #0F172A)">Authentication and Authorization</text>
+  <text x="28" y="84" class="t-sans" font-size="13.5" fill="var(--diagram-text-muted, #64748B)">Identity verification and permission checks are separate sequential decisions</text>
+
+  <g transform="translate(744, 24)">
+    <rect width="188" height="28" rx="14" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    <circle cx="16" cy="14" r="4" fill="var(--diagram-accent, #2563EB)"/>
+    <text x="28" y="18" class="t-sans" font-size="11.5" font-weight="600" fill="var(--diagram-text, #1E293B)">AuthN (401) → AuthZ (403)</text>
+  </g>
+
+  <!-- Main Request Rails + Animated Packets (declared behind cards) -->
+  <path d="M 218 193 L 244 193" fill="none" stroke="var(--diagram-accent, #2563EB)" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <circle class="flow-packet" r="3.5" fill="var(--diagram-accent, #2563EB)" opacity="0" aria-hidden="true">
+    <set attributeName="opacity" to="1" begin="0.01s"/>
+    <animateMotion dur="2.6s" begin="0.01s" repeatCount="indefinite" path="M 218 193 L 244 193"/>
+  </circle>
+
+  <path d="M 470 193 L 496 193" fill="none" stroke="var(--diagram-accent, #2563EB)" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <circle class="flow-packet" r="3.5" fill="var(--diagram-accent, #2563EB)" opacity="0" aria-hidden="true">
+    <set attributeName="opacity" to="1" begin="0.50s"/>
+    <animateMotion dur="2.6s" begin="0.50s" repeatCount="indefinite" path="M 470 193 L 496 193"/>
+  </circle>
+
+  <path d="M 722 193 L 748 193" fill="none" stroke="var(--diagram-safe, #059669)" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <circle class="flow-packet" r="3.5" fill="var(--diagram-safe, #059669)" opacity="0" aria-hidden="true">
+    <set attributeName="opacity" to="1" begin="1.00s"/>
+    <animateMotion dur="2.6s" begin="1.00s" repeatCount="indefinite" path="M 722 193 L 748 193"/>
+  </circle>
+
+  <!-- Downward Deny Connectors -->
+  <path d="M 359 276 L 359 298" fill="none" stroke="var(--diagram-deny, #DC2626)" stroke-width="1.75" stroke-dasharray="4 3" marker-end="url(#arrow-red)"/>
+  <path d="M 611 276 L 611 298" fill="none" stroke="var(--diagram-warn, #D97706)" stroke-width="1.75" stroke-dasharray="4 3" marker-end="url(#arrow-amber)"/>
+
+  <!-- Card 1: Client (x=28, w=190, y=110, h=166) -->
+  <g transform="translate(28, 110)">
+    <rect width="190" height="166" rx="12" fill="var(--diagram-surface, #FFFFFF)" filter="url(#card-shadow)"/>
+    <path d="M0 12 Q0 0 12 0 L178 0 Q190 0 190 12 L190 34 L0 34 Z" fill="var(--diagram-surface-blue, #EFF6FF)"/>
+    <line x1="0" y1="34" x2="190" y2="34" stroke="var(--diagram-accent-border, #93C5FD)" stroke-width="1"/>
+    <circle cx="16" cy="17" r="3.5" fill="var(--diagram-accent, #2563EB)"/>
+    <circle cx="27" cy="17" r="3.5" fill="var(--diagram-accent, #2563EB)" opacity="0.6"/>
+    <text x="39" y="21" class="t-sans" font-size="10.5" font-weight="700" letter-spacing="0.06em" fill="var(--diagram-accent, #2563EB)">CLIENT REQUEST</text>
+
+    <text x="14" y="58" class="t-sans" font-size="14" font-weight="800" fill="var(--diagram-title, #0F172A)">Presents Credential</text>
+    <text x="14" y="79" class="t-sans" font-size="11.5" fill="var(--diagram-text-muted, #64748B)">Password, passkey,</text>
+    <text x="14" y="96" class="t-sans" font-size="11.5" fill="var(--diagram-text-muted, #64748B)">session cookie, or token</text>
+
+    <rect x="12" y="116" width="166" height="32" rx="7" fill="var(--diagram-surface-muted, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    <text x="95" y="136" class="t-mono" font-size="9.8" font-weight="600" fill="var(--diagram-text, #1E293B)" text-anchor="middle">Authorization: Bearer</text>
+
+    <rect width="190" height="166" rx="12" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Card 2: Authenticate (x=248, w=222, y=110, h=166) -->
+  <g transform="translate(248, 110)">
+    <rect width="222" height="166" rx="12" fill="var(--diagram-surface, #FFFFFF)" filter="url(#card-shadow)"/>
+    <path d="M0 12 Q0 0 12 0 L210 0 Q222 0 222 12 L222 34 L0 34 Z" fill="var(--diagram-surface-blue, #EFF6FF)"/>
+    <line x1="0" y1="34" x2="222" y2="34" stroke="var(--diagram-accent-border, #93C5FD)" stroke-width="1"/>
+    <text x="14" y="21" class="t-sans" font-size="10.5" font-weight="700" letter-spacing="0.06em" fill="var(--diagram-accent, #2563EB)">1 · AUTHENTICATE (AuthN)</text>
+
+    <circle cx="32" cy="64" r="16" fill="var(--diagram-accent, #2563EB)"/>
+    <g transform="translate(32, 64)" fill="none" stroke="var(--badge-text, #FFFFFF)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 -9 L8 -5 V1 C8 6 0 10 0 10 C0 10 -8 6 -8 1 V-5 Z"/>
+      <path d="M-3.5 0.5 L-1 3 L4 -2.5"/>
+    </g>
+    <text x="58" y="61" class="t-sans" font-size="14" font-weight="800" fill="var(--diagram-title, #0F172A)">Verify Identity</text>
+    <text x="58" y="77" class="t-sans" font-size="11.5" font-weight="600" fill="var(--diagram-accent, #2563EB)">“Who is calling?”</text>
+
+    <text x="14" y="106" class="t-sans" font-size="11.5" fill="var(--diagram-text-muted, #64748B)">Checks credential locally or via</text>
+    <text x="14" y="122" class="t-sans" font-size="11.5" fill="var(--diagram-text-muted, #64748B)">identity provider signature/claims.</text>
+
+    <rect x="14" y="134" width="194" height="20" rx="10" fill="var(--diagram-surface-blue, #EFF6FF)" stroke="var(--diagram-accent-border, #93C5FD)" stroke-width="1"/>
+    <text x="111" y="147" class="t-sans" font-size="10" font-weight="700" fill="var(--diagram-accent, #2563EB)" text-anchor="middle">PASS → IDENTITY ESTABLISHED</text>
+
+    <rect width="222" height="166" rx="12" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Card 3: Authorize (x=500, w=222, y=110, h=166) -->
+  <g transform="translate(500, 110)">
+    <rect width="222" height="166" rx="12" fill="var(--diagram-surface, #FFFFFF)" filter="url(#card-shadow)"/>
+    <path d="M0 12 Q0 0 12 0 L210 0 Q222 0 222 12 L222 34 L0 34 Z" fill="var(--diagram-surface-green, #ECFDF5)"/>
+    <line x1="0" y1="34" x2="222" y2="34" stroke="var(--diagram-safe-border, #6EE7B7)" stroke-width="1"/>
+    <text x="14" y="21" class="t-sans" font-size="10.5" font-weight="700" letter-spacing="0.06em" fill="var(--diagram-safe, #059669)">2 · AUTHORIZE (AuthZ)</text>
+
+    <circle cx="32" cy="64" r="16" fill="var(--diagram-safe, #059669)"/>
+    <g transform="translate(32, 64)" fill="none" stroke="var(--badge-text, #FFFFFF)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="-3" cy="-3" r="4.5"/>
+      <path d="M0.5 0.5 L7 7 M4 4 L6.5 1.5"/>
+    </g>
+    <text x="58" y="61" class="t-sans" font-size="14" font-weight="800" fill="var(--diagram-title, #0F172A)">Check Policy</text>
+    <text x="58" y="77" class="t-sans" font-size="11.5" font-weight="600" fill="var(--diagram-safe, #059669)">“May user access it?”</text>
+
+    <text x="14" y="106" class="t-sans" font-size="11.5" fill="var(--diagram-text-muted, #64748B)">Evaluates roles, scopes, tenancy,</text>
+    <text x="14" y="122" class="t-sans" font-size="11.5" fill="var(--diagram-text-muted, #64748B)">and action permissions on target.</text>
+
+    <rect x="14" y="134" width="194" height="20" rx="10" fill="var(--diagram-surface-green, #ECFDF5)" stroke="var(--diagram-safe-border, #6EE7B7)" stroke-width="1"/>
+    <text x="111" y="147" class="t-sans" font-size="10" font-weight="700" fill="var(--diagram-safe, #059669)" text-anchor="middle">ALLOW → PROCEED TO RESOURCE</text>
+
+    <rect width="222" height="166" rx="12" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Card 4: Resource (x=752, w=180, y=110, h=166) -->
+  <g transform="translate(752, 110)">
+    <rect width="180" height="166" rx="12" fill="var(--diagram-surface, #FFFFFF)" filter="url(#card-shadow)"/>
+    <path d="M0 12 Q0 0 12 0 L168 0 Q180 0 180 12 L180 34 L0 34 Z" fill="var(--diagram-surface-green, #ECFDF5)"/>
+    <line x1="0" y1="34" x2="180" y2="34" stroke="var(--diagram-safe-border, #6EE7B7)" stroke-width="1"/>
+    <text x="14" y="21" class="t-sans" font-size="10.5" font-weight="700" letter-spacing="0.06em" fill="var(--diagram-safe, #059669)">RESOURCE / API</text>
+
+    <rect x="16" y="48" width="148" height="20" rx="5" fill="var(--diagram-surface-muted, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    <line x1="26" y1="58" x2="112" y2="58" stroke="var(--diagram-safe, #059669)" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="150" cy="58" r="3" fill="var(--diagram-safe, #059669)"/>
+
+    <rect x="16" y="74" width="148" height="20" rx="5" fill="var(--diagram-surface-muted, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    <line x1="26" y1="84" x2="96" y2="84" stroke="var(--diagram-safe, #059669)" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="150" cy="84" r="3" fill="var(--diagram-safe, #059669)"/>
+
+    <text x="90" y="121" class="t-sans" font-size="13.5" font-weight="800" fill="var(--diagram-title, #0F172A)" text-anchor="middle">Protected Endpoint</text>
+    <rect x="44" y="132" width="92" height="22" rx="11" fill="var(--diagram-surface-green, #ECFDF5)" stroke="var(--diagram-safe-border, #6EE7B7)" stroke-width="1"/>
+    <text x="90" y="146" class="t-mono" font-size="10.5" font-weight="700" fill="var(--diagram-safe, #059669)" text-anchor="middle">200 OK</text>
+
+    <rect width="180" height="166" rx="12" fill="none" stroke="var(--diagram-safe-border, #6EE7B7)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Failure Response Chips under Gate 1 and Gate 2 -->
+  <g transform="translate(248, 302)">
+    <rect width="222" height="32" rx="8" fill="var(--diagram-surface-red, #FEF2F2)" stroke="var(--diagram-deny-border, #FCA5A5)" stroke-width="1.25"/>
+    <text x="111" y="20" class="t-sans" font-size="11" font-weight="700" fill="var(--diagram-deny, #DC2626)" text-anchor="middle">Denied → 401 Unauthorized</text>
+  </g>
+
+  <g transform="translate(500, 302)">
+    <rect width="222" height="32" rx="8" fill="var(--diagram-surface-amber, #FFFBEB)" stroke="var(--diagram-warn-border, #FCD34D)" stroke-width="1.25"/>
+    <text x="111" y="20" class="t-sans" font-size="11" font-weight="700" fill="var(--diagram-warn, #D97706)" text-anchor="middle">Denied → 403 Forbidden</text>
+  </g>
+
+  <!-- Bottom Protocol Roles Strip (3 balanced pills across x=28..932) -->
+  <g transform="translate(28, 350)">
+    <rect width="290" height="34" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    <text x="145" y="21" class="t-sans" font-size="11.5" fill="var(--diagram-text, #1E293B)" text-anchor="middle"><tspan font-weight="700" fill="var(--diagram-accent, #2563EB)">Session / Token:</tspan> carry verified identity</text>
+  </g>
+  <g transform="translate(335, 350)">
+    <rect width="290" height="34" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    <text x="145" y="21" class="t-sans" font-size="11.5" fill="var(--diagram-text, #1E293B)" text-anchor="middle"><tspan font-weight="700" fill="var(--diagram-safe, #059669)">OAuth 2.0:</tspan> delegated scoped access</text>
+  </g>
+  <g transform="translate(642, 350)">
+    <rect width="290" height="34" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    <text x="145" y="21" class="t-sans" font-size="11.5" fill="var(--diagram-text, #1E293B)" text-anchor="middle"><tspan font-weight="700" fill="var(--diagram-title, #0F172A)">OIDC:</tspan> signed identity claims (ID token)</text>
+  </g>
+
+  <!-- Footer -->
+  <line x1="28" y1="398" x2="932" y2="398" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+  <text x="480" y="420" class="t-sans" font-size="11.5" font-weight="500" fill="var(--diagram-text-muted, #64748B)" text-anchor="middle">Validate credentials and token claims first, then enforce authorization policies on every protected operation.</text>
 </svg>
