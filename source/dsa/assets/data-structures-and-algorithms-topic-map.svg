@@ -1,139 +1,260 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
   <title id="title">Data Structures for Problem Solving</title>
-  <desc id="desc">Concrete array cells, a FIFO queue, and a tree illustrate access patterns. A problem specification selects the relevant structure and algorithm. Complexity and edge-case testing determine whether the choice fits; these alternatives are not stages in one algorithm.</desc>
+  <desc id="desc">A problem specification evaluates input size, dominant operations, time and memory limits, and edge cases to choose the appropriate data structure: contiguous arrays for O(1) indexed access, FIFO queues for ordered enqueue and dequeue processing, or trees and graphs for traversal, searching, and recursion. These options are alternatives chosen per operation profile rather than stages of one pipeline.</desc>
   <defs>
     <style>
       :root {
         --diagram-bg: #F8FAFC;
-        --diagram-bg-start: #FFFFFF;
-        --diagram-bg-end: #FFFBEB;
         --diagram-surface: #FFFFFF;
-        --diagram-surface-strong: #FFFBEB;
+        --diagram-surface-amber: #FFFBEB;
+        --diagram-surface-blue: #EFF6FF;
+        --diagram-surface-green: #ECFDF5;
+        --diagram-surface-purple: #F5F3FF;
+        --diagram-surface-muted: #F1F5F9;
         --diagram-title: #0F172A;
-        --diagram-text: #172033;
-        --diagram-text-muted: #526176;
-        --diagram-border: #E2E8F0;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
         --diagram-accent: #B45309;
-        --diagram-accent-surface: #FFFBEB;
-        --diagram-code-bg: #101C2A;
-        --diagram-code-border: #25364A;
-        --diagram-code-header: #1E293B;
-        --diagram-code-header-text: #CBD5E1;
-        --diagram-code-text: #D9FBEF;
-        --diagram-shadow-color: #0F172A;
-        --diagram-shadow-opacity: .04;
-        --diagram-arrow-muted: #64748B;
+        --diagram-accent-border: #FCD34D;
+        --diagram-blue: #2563EB;
+        --diagram-blue-border: #93C5FD;
+        --diagram-green: #059669;
+        --diagram-green-border: #6EE7B7;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-border: #C4B5FD;
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --diagram-bg: #0F172A;
-          --diagram-bg-start: #152232;
-          --diagram-bg-end: #241f17;
-          --diagram-surface: #1E293B;
-          --diagram-surface-strong: #362c1e;
+          --diagram-bg: #0D1117;
+          --diagram-surface: #161B22;
+          --diagram-surface-amber: #2F2008;
+          --diagram-surface-blue: #172554;
+          --diagram-surface-green: #0D2E1A;
+          --diagram-surface-purple: #261848;
+          --diagram-surface-muted: #21262D;
           --diagram-title: #F0F6FC;
-          --diagram-text: #E2E8F0;
-          --diagram-text-muted: #94A3B8;
-          --diagram-border: #334458;
+          --diagram-text: #C9D1D9;
+          --diagram-text-muted: #8B949E;
+          --diagram-border: #30363D;
+          --diagram-border-subtle: #21262D;
           --diagram-accent: #FBBF24;
-          --diagram-accent-surface: #362c1e;
-          --diagram-code-bg: #0B131E;
-          --diagram-code-border: #2D3F56;
-          --diagram-code-header: #152232;
-          --diagram-code-header-text: #94A3B8;
-          --diagram-code-text: #A7F3D0;
-          --diagram-shadow-color: #000000;
-          --diagram-shadow-opacity: .25;
-          --diagram-arrow-muted: #94A3B8;
+          --diagram-accent-border: #B45309;
+          --diagram-blue: #58A6FF;
+          --diagram-blue-border: #3B82F6;
+          --diagram-green: #3FB950;
+          --diagram-green-border: #238636;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-border: #7C3AED;
         }
       }
       :root[data-theme="dark"] svg,
       [data-theme="dark"] svg {
-        --diagram-bg: #0F172A;
-        --diagram-bg-start: #152232;
-        --diagram-bg-end: #241f17;
-        --diagram-surface: #1E293B;
-        --diagram-surface-strong: #362c1e;
+        --diagram-bg: #0D1117;
+        --diagram-surface: #161B22;
+        --diagram-surface-amber: #2F2008;
+        --diagram-surface-blue: #172554;
+        --diagram-surface-green: #0D2E1A;
+        --diagram-surface-purple: #261848;
+        --diagram-surface-muted: #21262D;
         --diagram-title: #F0F6FC;
-        --diagram-text: #E2E8F0;
-        --diagram-text-muted: #94A3B8;
-        --diagram-border: #334458;
+        --diagram-text: #C9D1D9;
+        --diagram-text-muted: #8B949E;
+        --diagram-border: #30363D;
+        --diagram-border-subtle: #21262D;
         --diagram-accent: #FBBF24;
-        --diagram-accent-surface: #362c1e;
-        --diagram-code-bg: #0B131E;
-        --diagram-code-border: #2D3F56;
-        --diagram-code-header: #152232;
-        --diagram-code-header-text: #94A3B8;
-        --diagram-code-text: #A7F3D0;
-        --diagram-shadow-color: #000000;
-        --diagram-shadow-opacity: .25;
-        --diagram-arrow-muted: #94A3B8;
+        --diagram-accent-border: #B45309;
+        --diagram-blue: #58A6FF;
+        --diagram-blue-border: #3B82F6;
+        --diagram-green: #3FB950;
+        --diagram-green-border: #238636;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-border: #7C3AED;
       }
       :root[data-theme="light"] svg,
       [data-theme="light"] svg {
         --diagram-bg: #F8FAFC;
-        --diagram-bg-start: #FFFFFF;
-        --diagram-bg-end: #FFFBEB;
         --diagram-surface: #FFFFFF;
-        --diagram-surface-strong: #FFFBEB;
+        --diagram-surface-amber: #FFFBEB;
+        --diagram-surface-blue: #EFF6FF;
+        --diagram-surface-green: #ECFDF5;
+        --diagram-surface-purple: #F5F3FF;
+        --diagram-surface-muted: #F1F5F9;
         --diagram-title: #0F172A;
-        --diagram-text: #172033;
-        --diagram-text-muted: #526176;
-        --diagram-border: #E2E8F0;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
         --diagram-accent: #B45309;
-        --diagram-accent-surface: #FFFBEB;
-        --diagram-code-bg: #101C2A;
-        --diagram-code-border: #25364A;
-        --diagram-code-header: #1E293B;
-        --diagram-code-header-text: #CBD5E1;
-        --diagram-code-text: #D9FBEF;
-        --diagram-shadow-color: #0F172A;
-        --diagram-shadow-opacity: .04;
-        --diagram-arrow-muted: #64748B;
+        --diagram-accent-border: #FCD34D;
+        --diagram-blue: #2563EB;
+        --diagram-blue-border: #93C5FD;
+        --diagram-green: #059669;
+        --diagram-green-border: #6EE7B7;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-border: #C4B5FD;
+      }
+      .t-sans { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      .t-mono { font-family: "JetBrains Mono", Menlo, Monaco, Consolas, monospace; }
+      .flow-packet { pointer-events: none; }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet { display: none !important; }
+        animate, animateMotion { dur: 0s !important; repeatCount: 0 !important; }
       }
     </style>
-    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/></filter>
-    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #B45309)"/></marker>
-    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-arrow-muted, #64748B)"/></marker>
+    <filter id="card-shadow" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="var(--diagram-green, #059669)"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="var(--diagram-accent, #B45309)"/>
+    </marker>
   </defs>
-  <rect width="1200" height="720" rx="24" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
-  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent, #B45309)" text-anchor="start" data-safe-width="1080" data-safe-height="22"><tspan x="60" dy="0">DSA / DATA STRUCTURES FOR PROBLEM SOLVING</tspan></text>
-  <text x="60" y="88" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="34" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="1080" data-safe-height="45"><tspan x="60" dy="0">Data Structures for Problem Solving</tspan></text>
-  <text x="60" y="131" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="21" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="32"><tspan x="60" dy="0">Choose a structure for the operations your problem actually needs.</tspan></text>
-  <path d="M72 205H289L325 241V575H60V217Q60 205 72 205Z" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent, #B45309)" stroke-width="2" filter="url(#shadow)"/>
-  <path d="M289 205v36h36" fill="var(--diagram-surface-strong, #FFFBEB)" stroke="var(--diagram-accent, #B45309)" stroke-width="2" stroke-linejoin="round"/>
-  <text x="80" y="265" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="225" data-safe-height="30"><tspan x="80" dy="0">Problem</tspan></text>
-  <text x="80" y="307" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="225" data-safe-height="272"><tspan x="80" dy="0">Input size</tspan><tspan x="80" dy="26">Operations</tspan><tspan x="80" dy="26">Time + memory limits</tspan><tspan x="80" dy="26">Edge cases</tspan></text>
-  <text x="425" y="225" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="25" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="670" data-safe-height="32"><tspan x="425" dy="0">Array: indexed access</tspan></text>
-  <rect x="425" y="255" width="105" height="64" rx="7" fill="var(--diagram-surface-strong, #FFFBEB)" stroke="var(--diagram-accent, #B45309)" stroke-width="1.5"/>
-  <text x="477" y="298" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="24" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="middle" data-safe-width="80" data-safe-height="31"><tspan x="477" dy="0">0</tspan></text>
-  <rect x="543" y="255" width="105" height="64" rx="7" fill="var(--diagram-surface-strong, #FFFBEB)" stroke="var(--diagram-accent, #B45309)" stroke-width="1.5"/>
-  <text x="595" y="298" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="24" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="middle" data-safe-width="80" data-safe-height="31"><tspan x="595" dy="0">1</tspan></text>
-  <rect x="661" y="255" width="105" height="64" rx="7" fill="var(--diagram-surface-strong, #FFFBEB)" stroke="var(--diagram-accent, #B45309)" stroke-width="1.5"/>
-  <text x="713" y="298" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="24" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="middle" data-safe-width="80" data-safe-height="31"><tspan x="713" dy="0">2</tspan></text>
-  <rect x="779" y="255" width="105" height="64" rx="7" fill="var(--diagram-surface-strong, #FFFBEB)" stroke="var(--diagram-accent, #B45309)" stroke-width="1.5"/>
-  <text x="831" y="298" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="24" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="middle" data-safe-width="80" data-safe-height="31"><tspan x="831" dy="0">3</tspan></text>
-  <rect x="897" y="255" width="105" height="64" rx="7" fill="var(--diagram-surface-strong, #FFFBEB)" stroke="var(--diagram-accent, #B45309)" stroke-width="1.5"/>
-  <text x="949" y="298" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="24" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="middle" data-safe-width="80" data-safe-height="31"><tspan x="949" dy="0">4</tspan></text>
-  <text x="425" y="382" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="25" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="670" data-safe-height="32"><tspan x="425" dy="0">Queue: first in, first out</tspan></text>
-  <rect x="525" y="410" width="105" height="60" rx="7" fill="var(--diagram-surface-strong, #FFFBEB)" stroke="var(--diagram-accent, #B45309)" stroke-width="1.5"/>
-  <text x="577" y="450" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="24" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="middle" data-safe-width="80" data-safe-height="31"><tspan x="577" dy="0">D</tspan></text>
-  <rect x="643" y="410" width="105" height="60" rx="7" fill="var(--diagram-surface-strong, #FFFBEB)" stroke="var(--diagram-accent, #B45309)" stroke-width="1.5"/>
-  <text x="695" y="450" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="24" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="middle" data-safe-width="80" data-safe-height="31"><tspan x="695" dy="0">C</tspan></text>
-  <rect x="761" y="410" width="105" height="60" rx="7" fill="var(--diagram-surface-strong, #FFFBEB)" stroke="var(--diagram-accent, #B45309)" stroke-width="1.5"/>
-  <text x="813" y="450" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="24" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="middle" data-safe-width="80" data-safe-height="31"><tspan x="813" dy="0">B</tspan></text>
-  <rect x="879" y="410" width="105" height="60" rx="7" fill="var(--diagram-surface-strong, #FFFBEB)" stroke="var(--diagram-accent, #B45309)" stroke-width="1.5"/>
-  <text x="931" y="450" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="24" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="middle" data-safe-width="80" data-safe-height="31"><tspan x="931" dy="0">A</tspan></text>
-  <!-- Enqueue at one end -->
-  <path d="M425 440H515" fill="none" stroke="var(--diagram-accent, #B45309)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <!-- Dequeue from opposite end -->
-  <path d="M985 440H1100" fill="none" stroke="var(--diagram-accent, #B45309)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <text x="425" y="538" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="25" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="700" data-safe-height="32"><tspan x="425" dy="0">Tree / graph: traverse relationships</tspan></text>
-  <path d="M600 568L545 604M600 568L655 604" fill="none" stroke="var(--diagram-accent, #B45309)" stroke-width="3" stroke-linejoin="round"/>
-  <circle cx="600" cy="568" r="10" fill="var(--diagram-accent, #B45309)" stroke="none" stroke-width="2"/>
-  <circle cx="545" cy="604" r="10" fill="var(--diagram-accent, #B45309)" stroke="none" stroke-width="2"/>
-  <circle cx="655" cy="604" r="10" fill="var(--diagram-accent, #B45309)" stroke="none" stroke-width="2"/>
-  <text x="770" y="585" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="22" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="370" data-safe-height="29"><tspan x="770" dy="0">Traversal · search · recursion</tspan></text>
-  <path d="M60 630H1140" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1" stroke-linejoin="round"/>
-  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Analyze time and space; practice traversal, search, sorting, recursion, and dynamic programming as needed.</tspan></text>
+
+  <!-- Canvas -->
+  <rect width="960" height="440" rx="16" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="28" y="34" class="t-sans" font-size="11" font-weight="700" letter-spacing="0.09em" fill="var(--diagram-accent, #B45309)">DSA / STRUCTURE SELECTION</text>
+  <text x="28" y="62" class="t-sans" font-size="24" font-weight="800" fill="var(--diagram-title, #0F172A)">Data Structures for Problem Solving</text>
+  <text x="28" y="84" class="t-sans" font-size="13.5" fill="var(--diagram-text-muted, #64748B)">Choose the data structure that minimizes the operations your problem runs most often</text>
+
+  <g transform="translate(744, 24)">
+    <rect width="188" height="28" rx="14" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    <circle cx="16" cy="14" r="4" fill="var(--diagram-accent, #B45309)"/>
+    <text x="28" y="18" class="t-sans" font-size="11.5" font-weight="600" fill="var(--diagram-text, #1E293B)">Operations Drive Choice</text>
+  </g>
+
+  <!-- Decision Branch Lines behind cards -->
+  <path d="M 264 250 L 284 250 L 284 151 L 296 151" fill="none" stroke="var(--diagram-accent-border, #FCD34D)" stroke-width="1.75" stroke-dasharray="4 3" marker-end="url(#arrow-muted)"/>
+  <path d="M 264 250 L 296 250" fill="none" stroke="var(--diagram-accent-border, #FCD34D)" stroke-width="1.75" stroke-dasharray="4 3" marker-end="url(#arrow-muted)"/>
+  <path d="M 264 250 L 284 250 L 284 349 L 296 349" fill="none" stroke="var(--diagram-accent-border, #FCD34D)" stroke-width="1.75" stroke-dasharray="4 3" marker-end="url(#arrow-muted)"/>
+
+  <!-- LEFT SPEC CARD: Problem Requirements (Folded Document, x=28, y=108, w=236, h=284) -->
+  <g transform="translate(28, 108)">
+    <path d="M 12 0 H 204 L 236 32 V 272 Q 236 284 224 284 H 12 Q 0 284 0 272 V 12 Q 0 0 12 0 Z"
+      fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent, #B45309)" stroke-width="1.75" filter="url(#card-shadow)"/>
+    <path d="M 204 0 V 24 Q 204 32 212 32 H 236 Z"
+      fill="var(--diagram-surface-amber, #FFFBEB)" stroke="var(--diagram-accent, #B45309)" stroke-width="1.5" stroke-linejoin="round"/>
+
+    <text x="16" y="30" class="t-sans" font-size="10.5" font-weight="700" letter-spacing="0.06em" fill="var(--diagram-accent, #B45309)">PROBLEM SPEC</text>
+    <text x="16" y="56" class="t-sans" font-size="16" font-weight="800" fill="var(--diagram-title, #0F172A)">Analyze Needs</text>
+    <text x="16" y="74" class="t-sans" font-size="11.5" fill="var(--diagram-text-muted, #64748B)">Evaluate before picking types:</text>
+
+    <rect x="16" y="90" width="204" height="36" rx="8" fill="var(--diagram-surface-amber, #FFFBEB)" stroke="var(--diagram-accent-border, #FCD34D)" stroke-width="1"/>
+    <text x="26" y="106" class="t-sans" font-size="11.5" font-weight="700" fill="var(--diagram-title, #0F172A)">1. Input Size (N)</text>
+    <text x="26" y="120" class="t-sans" font-size="10" fill="var(--diagram-text-muted, #64748B)">Growth bounds O(1), O(log N), O(N)</text>
+
+    <rect x="16" y="134" width="204" height="36" rx="8" fill="var(--diagram-surface-muted, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    <text x="26" y="150" class="t-sans" font-size="11.5" font-weight="700" fill="var(--diagram-title, #0F172A)">2. Key Operations</text>
+    <text x="26" y="164" class="t-sans" font-size="10" fill="var(--diagram-text-muted, #64748B)">Lookup, push/pop, range query</text>
+
+    <rect x="16" y="178" width="204" height="36" rx="8" fill="var(--diagram-surface-muted, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    <text x="26" y="194" class="t-sans" font-size="11.5" font-weight="700" fill="var(--diagram-title, #0F172A)">3. Time + Memory Limits</text>
+    <text x="26" y="208" class="t-sans" font-size="10" fill="var(--diagram-text-muted, #64748B)">Cache locality vs. pointer cost</text>
+
+    <rect x="16" y="222" width="204" height="36" rx="8" fill="var(--diagram-surface-muted, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    <text x="26" y="238" class="t-sans" font-size="11.5" font-weight="700" fill="var(--diagram-title, #0F172A)">4. Edge Cases</text>
+    <text x="26" y="252" class="t-sans" font-size="10" fill="var(--diagram-text-muted, #64748B)">Empty inputs, cycles, duplicates</text>
+  </g>
+
+  <!-- RIGHT CARD 1: ARRAY (x=300, y=108, w=632, h=86) -->
+  <g transform="translate(300, 108)">
+    <rect width="632" height="86" rx="12" fill="var(--diagram-surface, #FFFFFF)" filter="url(#card-shadow)"/>
+    <path d="M0 12 Q0 0 12 0 L620 0 Q632 0 632 12 L632 28 L0 28 Z" fill="var(--diagram-surface-blue, #EFF6FF)"/>
+    <line x1="0" y1="28" x2="632" y2="28" stroke="var(--diagram-blue-border, #93C5FD)" stroke-width="1"/>
+    <text x="14" y="18" class="t-sans" font-size="10.5" font-weight="800" letter-spacing="0.05em" fill="var(--diagram-blue, #2563EB)">ARRAY · INDEXED ACCESS</text>
+    <rect x="498" y="4" width="122" height="20" rx="10" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-blue-border, #93C5FD)" stroke-width="1"/>
+    <text x="559" y="17" class="t-mono" font-size="10" font-weight="700" fill="var(--diagram-blue, #2563EB)" text-anchor="middle">O(1) by index</text>
+
+    <!-- 5 Array Cells -->
+    <g transform="translate(16, 36)">
+      <rect x="0" y="0" width="54" height="34" rx="6" fill="var(--diagram-surface-blue, #EFF6FF)" stroke="var(--diagram-blue-border, #93C5FD)" stroke-width="1.25"/>
+      <text x="27" y="22" class="t-mono" font-size="13.5" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle">0</text>
+      <rect x="62" y="0" width="54" height="34" rx="6" fill="var(--diagram-surface-blue, #EFF6FF)" stroke="var(--diagram-blue-border, #93C5FD)" stroke-width="1.25"/>
+      <text x="89" y="22" class="t-mono" font-size="13.5" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle">1</text>
+      <rect x="124" y="0" width="54" height="34" rx="6" fill="var(--diagram-surface-blue, #EFF6FF)" stroke="var(--diagram-blue-border, #93C5FD)" stroke-width="1.25"/>
+      <text x="151" y="22" class="t-mono" font-size="13.5" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle">2</text>
+      <rect x="186" y="0" width="54" height="34" rx="6" fill="var(--diagram-surface-blue, #EFF6FF)" stroke="var(--diagram-blue-border, #93C5FD)" stroke-width="1.25"/>
+      <text x="213" y="22" class="t-mono" font-size="13.5" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle">3</text>
+      <rect x="248" y="0" width="54" height="34" rx="6" fill="var(--diagram-surface-blue, #EFF6FF)" stroke="var(--diagram-blue-border, #93C5FD)" stroke-width="1.25"/>
+      <text x="275" y="22" class="t-mono" font-size="13.5" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle">4</text>
+    </g>
+
+    <text x="342" y="53" class="t-sans" font-size="12" font-weight="700" fill="var(--diagram-title, #0F172A)">Contiguous Memory Slots</text>
+    <text x="342" y="70" class="t-sans" font-size="11" fill="var(--diagram-text-muted, #64748B)">Fast random reads &amp; sliding window; O(N) mid-inserts</text>
+
+    <rect width="632" height="86" rx="12" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5"/>
+  </g>
+
+  <!-- RIGHT CARD 2: QUEUE (x=300, y=207, w=632, h=86) -->
+  <g transform="translate(300, 207)">
+    <rect width="632" height="86" rx="12" fill="var(--diagram-surface, #FFFFFF)" filter="url(#card-shadow)"/>
+    <path d="M0 12 Q0 0 12 0 L620 0 Q632 0 632 12 L632 28 L0 28 Z" fill="var(--diagram-surface-green, #ECFDF5)"/>
+    <line x1="0" y1="28" x2="632" y2="28" stroke="var(--diagram-green-border, #6EE7B7)" stroke-width="1"/>
+    <text x="14" y="18" class="t-sans" font-size="10.5" font-weight="800" letter-spacing="0.05em" fill="var(--diagram-green, #059669)">QUEUE · FIRST IN, FIRST OUT</text>
+    <rect x="498" y="4" width="122" height="20" rx="10" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-green-border, #6EE7B7)" stroke-width="1"/>
+    <text x="559" y="17" class="t-mono" font-size="10" font-weight="700" fill="var(--diagram-green, #059669)" text-anchor="middle">O(1) push / pop</text>
+
+    <!-- Animated Queue Flow -->
+    <path d="M 16 53 H 56" fill="none" stroke="var(--diagram-green, #059669)" stroke-width="2" marker-end="url(#arrow-green)"/>
+    <path d="M 274 53 H 316" fill="none" stroke="var(--diagram-green, #059669)" stroke-width="2" marker-end="url(#arrow-green)"/>
+    <circle class="flow-packet" r="3" fill="var(--diagram-green, #059669)" opacity="0" aria-hidden="true">
+      <set attributeName="opacity" to="1" begin="0.01s"/>
+      <animateMotion dur="2.2s" begin="0.01s" repeatCount="indefinite" path="M 16 53 H 56"/>
+    </circle>
+    <circle class="flow-packet" r="3" fill="var(--diagram-green, #059669)" opacity="0" aria-hidden="true">
+      <set attributeName="opacity" to="1" begin="0.60s"/>
+      <animateMotion dur="2.2s" begin="0.60s" repeatCount="indefinite" path="M 274 53 H 316"/>
+    </circle>
+
+    <!-- 4 Queue Nodes -->
+    <g transform="translate(64, 36)">
+      <rect x="0" y="0" width="46" height="34" rx="6" fill="var(--diagram-surface-green, #ECFDF5)" stroke="var(--diagram-green-border, #6EE7B7)" stroke-width="1.25"/>
+      <text x="23" y="22" class="t-mono" font-size="13.5" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle">D</text>
+      <rect x="52" y="0" width="46" height="34" rx="6" fill="var(--diagram-surface-green, #ECFDF5)" stroke="var(--diagram-green-border, #6EE7B7)" stroke-width="1.25"/>
+      <text x="75" y="22" class="t-mono" font-size="13.5" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle">C</text>
+      <rect x="104" y="0" width="46" height="34" rx="6" fill="var(--diagram-surface-green, #ECFDF5)" stroke="var(--diagram-green-border, #6EE7B7)" stroke-width="1.25"/>
+      <text x="127" y="22" class="t-mono" font-size="13.5" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle">B</text>
+      <rect x="156" y="0" width="46" height="34" rx="6" fill="var(--diagram-surface-green, #ECFDF5)" stroke="var(--diagram-green-border, #6EE7B7)" stroke-width="1.25"/>
+      <text x="179" y="22" class="t-mono" font-size="13.5" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle">A</text>
+    </g>
+
+    <text x="342" y="53" class="t-sans" font-size="12" font-weight="700" fill="var(--diagram-title, #0F172A)">Ordered Buffering (Enqueue / Dequeue)</text>
+    <text x="342" y="70" class="t-sans" font-size="11" fill="var(--diagram-text-muted, #64748B)">Preserves arrival order for BFS, schedulers, &amp; pipelines</text>
+
+    <rect width="632" height="86" rx="12" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5"/>
+  </g>
+
+  <!-- RIGHT CARD 3: TREE / GRAPH (x=300, y=306, w=632, h=86) -->
+  <g transform="translate(300, 306)">
+    <rect width="632" height="86" rx="12" fill="var(--diagram-surface, #FFFFFF)" filter="url(#card-shadow)"/>
+    <path d="M0 12 Q0 0 12 0 L620 0 Q632 0 632 12 L632 28 L0 28 Z" fill="var(--diagram-surface-purple, #F5F3FF)"/>
+    <line x1="0" y1="28" x2="632" y2="28" stroke="var(--diagram-purple-border, #C4B5FD)" stroke-width="1"/>
+    <text x="14" y="18" class="t-sans" font-size="10.5" font-weight="800" letter-spacing="0.05em" fill="var(--diagram-purple, #7C3AED)">TREE &amp; GRAPH · RELATIONSHIPS</text>
+    <rect x="498" y="4" width="122" height="20" rx="10" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-purple-border, #C4B5FD)" stroke-width="1"/>
+    <text x="559" y="17" class="t-mono" font-size="10" font-weight="700" fill="var(--diagram-purple, #7C3AED)" text-anchor="middle">O(V + E) / log N</text>
+
+    <!-- Crisp 5-Node Tree Graphic -->
+    <g transform="translate(88, 36)">
+      <path d="M 76 6 L 28 24 M 76 6 L 124 24 M 28 24 L 0 42 M 28 24 L 54 42" stroke="var(--diagram-purple, #7C3AED)" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="76" cy="6" r="6" fill="var(--diagram-purple, #7C3AED)"/>
+      <circle cx="28" cy="24" r="5.5" fill="var(--diagram-purple, #7C3AED)"/>
+      <circle cx="124" cy="24" r="5.5" fill="var(--diagram-surface-purple, #F5F3FF)" stroke="var(--diagram-purple, #7C3AED)" stroke-width="2"/>
+      <circle cx="0" cy="42" r="5" fill="var(--diagram-surface-purple, #F5F3FF)" stroke="var(--diagram-purple, #7C3AED)" stroke-width="2"/>
+      <circle cx="54" cy="42" r="5" fill="var(--diagram-surface-purple, #F5F3FF)" stroke="var(--diagram-purple, #7C3AED)" stroke-width="2"/>
+    </g>
+
+    <text x="342" y="53" class="t-sans" font-size="12" font-weight="700" fill="var(--diagram-title, #0F172A)">Hierarchical &amp; Network Paths</text>
+    <text x="342" y="70" class="t-sans" font-size="11" fill="var(--diagram-text-muted, #64748B)">Traversal, search, recursion, &amp; shortest-path routing</text>
+
+    <rect width="632" height="86" rx="12" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Footer -->
+  <line x1="28" y1="406" x2="932" y2="406" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+  <text x="480" y="426" class="t-sans" font-size="11.5" font-weight="500" fill="var(--diagram-text-muted, #64748B)" text-anchor="middle">Analyze time and space; pair each access pattern with searching, sorting, recursion, or dynamic programming as needed.</text>
 </svg>
