@@ -122,6 +122,7 @@ An entry class annotated with ``@SpringBootApplication`` combines
 .. figure:: assets/spring-boot-ioc-and-startup-lifecycle.svg
    :alt: Spring Boot startup sequence from main() through ApplicationContext creation, component scanning, auto-configuration, and embedded Tomcat startup, paired with the IoC bean graph and constructor injection comparison.
    :align: center
+   :class: topic-infographic
 
    Spring Boot startup sequence and IoC constructor injection across application layers.
 

@@ -15,6 +15,7 @@ the model; otherwise, the result can overstate how well it generalizes.
    :alt: Model evaluation metrics, confusion matrix, regression formulas, and ROC AUC curve
    :width: 100%
    :align: center
+   :class: topic-infographic
 
    Core model evaluation diagnostics: the confusion matrix taxonomy, classification metrics, continuous regression penalties (MAE, MSE, RMSE, R²), and discrimination threshold dynamics via ROC AUC.
 

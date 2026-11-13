@@ -129,6 +129,7 @@ JPA models relational cardinalities across object references:
 .. figure:: assets/jpa-hibernate-relationships-and-n-plus-one.svg
    :alt: JPA entity relationship mappings (1:1, 1:N/N:1, and N:M join table) and comparison between N+1 LAZY query round trips and single-query JOIN FETCH or @EntityGraph loading.
    :align: center
+   :class: topic-infographic
 
    Entity relationship mappings and fixing the N+1 query problem with JOIN FETCH.
 

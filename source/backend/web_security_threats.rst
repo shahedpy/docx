@@ -20,6 +20,7 @@ and Role-Based Access Control, see :doc:`Authentication and Authorization
 .. figure:: assets/web-security-threats-sql-xss-csrf.svg
    :alt: Three-row threat and defense diagram contrasting SQL Injection vs parameterized queries, XSS vs context-aware escaping and HttpOnly CSP controls, and CSRF vs SameSite cookies and synchronizer tokens.
    :align: center
+   :class: topic-infographic
 
    Attack vectors and structural backend defenses for SQL Injection, XSS, and CSRF.
 

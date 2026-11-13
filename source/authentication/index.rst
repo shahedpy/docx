@@ -93,6 +93,7 @@ multi-factor authentication for sensitive systems.
 .. figure:: assets/password-hashing-and-salting-flow.svg
    :alt: Credential storage flow combining password and unique CSPRNG salt into Argon2id or bcrypt, paired with login re-hashing and constant-time digest comparison.
    :align: center
+   :class: topic-infographic
 
    Per-user salting, adaptive password hashing, and constant-time login verification.
 
@@ -187,6 +188,7 @@ OAuth 2.0 defines four distinct actors:
 .. figure:: assets/oauth2-roles-and-authorization-flow.svg
    :alt: Sequence diagram of OAuth 2.0 Authorization Code with PKCE flow across Resource Owner, Client Application, Authorization Server, and Resource Server.
    :align: center
+   :class: topic-infographic
 
    OAuth 2.0 roles and the Authorization Code with PKCE delegation exchange.
 

@@ -85,6 +85,7 @@ to Java method parameters:
 .. figure:: assets/spring-boot-rest-request-pipeline.svg
    :alt: Request flow showing DispatcherServlet binding JSON to CreateUserDTO via @RequestBody and @Valid, routing valid payloads through @Service to HTTP 201 ResponseEntity, and routing invalid inputs to @RestControllerAdvice for HTTP 400 ProblemDetail JSON.
    :align: center
+   :class: topic-infographic
 
    Spring Boot request binding, DTO validation, and centralized exception routing.
 

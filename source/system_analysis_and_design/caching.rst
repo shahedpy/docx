@@ -660,6 +660,7 @@ and clustering.
 .. figure:: assets/redis-data-structures-and-commands.svg
    :alt: Visual cheat sheet of the five core Redis data structures—String, Hash, List, Set, and Sorted Set—plus key TTL expiration and single-threaded atomic command execution.
    :align: center
+   :class: topic-infographic
 
    Core Redis (*Remote Dictionary Server*) data structures, TTL lifecycle, and atomic commands.
 

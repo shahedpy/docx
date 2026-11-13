@@ -271,6 +271,7 @@ conditions:
 .. figure:: assets/sql-joins-set-operations.svg
    :alt: Venn diagrams and concrete row outputs for INNER JOIN, LEFT JOIN, RIGHT JOIN, FULL OUTER JOIN, and CROSS JOIN across sample Students and Departments tables.
    :align: center
+   :class: topic-infographic
 
    Comparison of relational SQL join operations and resulting row sets.
 

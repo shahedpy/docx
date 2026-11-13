@@ -21,6 +21,7 @@ an intermediate binary format called bytecode (``.class`` files).
 .. figure:: assets/java-jdk-jre-jvm-architecture.svg
    :alt: Java platform architecture showing .java compilation via javac to .class bytecode executed on the JVM, nested containment of JVM inside JRE inside JDK, and core JDK CLI utilities.
    :align: center
+   :class: topic-infographic
 
    Java compilation pipeline, runtime containment layers, and essential JDK CLI tools.
 
@@ -164,6 +165,7 @@ offer dynamic resizing, traversal contracts, and standard algorithms.
 .. figure:: assets/java-collections-hierarchy-matrix.svg
    :alt: Java Collections Framework hierarchy separating Iterable and Collection (List, Set, Queue) from the standalone Map key-value hierarchy, along with common concrete implementations.
    :align: center
+   :class: topic-infographic
 
    Java Collections Framework interface hierarchy and representative memory models.
 

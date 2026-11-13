@@ -18,6 +18,7 @@ Split Data for the Question
    :alt: Train-test split workflow isolating parameter learning from held-out validation
    :width: 100%
    :align: center
+   :class: topic-infographic
 
    Dataset partitioning workflow: isolating 80% training data from 20% held-out test data to eliminate data leakage and ensure objective generalization performance.
 
@@ -109,6 +110,7 @@ Overfitting, Underfitting, and the Bias-Variance Balance
    :alt: Model complexity curve comparing underfitting, balanced fit, and overfitting
    :width: 100%
    :align: center
+   :class: topic-infographic
 
    Model complexity diagnostics: underfitting (high bias), balanced sweet spot, and overfitting (high variance) showing typical training vs test error patterns.
 

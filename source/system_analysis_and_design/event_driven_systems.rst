@@ -150,6 +150,7 @@ legacy external Apache ZooKeeper coordination.
 .. figure:: assets/kafka-topics-partitions-consumers.svg
    :alt: Apache Kafka architecture showing producers hashing orderId keys into append-only topic partitions P0, P1, and P2 coordinated by KRaft quorum, consumed in parallel within the Billing consumer group and broadcast independently to the Analytics consumer group.
    :align: center
+   :class: topic-infographic
 
    Apache Kafka partition key ordering, KRaft coordination, and independent consumer group offsets.
 
@@ -176,6 +177,7 @@ where workers consume and acknowledge each item independently:
 .. figure:: assets/rabbitmq-exchange-routing.svg
    :alt: RabbitMQ AMQP message flow from Producer into Direct, Fanout, Topic, and Headers exchanges evaluating bindings to email_queue, analytics_queue, and audit_pdf_queue consumed with acknowledgments by workers.
    :align: center
+   :class: topic-infographic
 
    RabbitMQ exchange types and queue binding behavior.
 

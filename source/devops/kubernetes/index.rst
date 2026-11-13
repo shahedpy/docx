@@ -17,6 +17,8 @@ operator to run and protect those components.
 .. figure:: assets/kubernetes-cluster-architecture.svg
    :alt: Kubernetes cluster architecture showing kubectl communicating over HTTPS with the control plane kube-apiserver, etcd, scheduler, and controller manager, plus worker nodes running kubelet, kube-proxy, and microservice pods.
    :width: 100%
+   :align: center
+   :class: topic-infographic
 
    Kubernetes control plane components coordinate desired cluster state via the API server and etcd while worker node agents run microservice pods.
 

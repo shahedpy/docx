@@ -252,7 +252,7 @@
 
   function inlineInfographics() {
     var images = document.querySelectorAll(
-      "a.topic-infographic > img, .document figure > a.topic-infographic > img, .document img.topic-infographic"
+      "a.topic-infographic > img, .document figure > a.topic-infographic > img, .document img.topic-infographic, .document figure img[src*='.svg']"
     );
     images.forEach(function (img, index) {
       var src = img.getAttribute("src");
@@ -325,10 +325,31 @@
               css = css.replace(re, keyframeMap[name]);
             });
             var scopeSelector = "svg#" + scopeId;
-            css = css.replace(/:root\[data-theme=["']([^"']+)["']\]\s*svg,\s*\[data-theme=["']\1["']\]\s*svg/g,
-              '[data-theme="$1"] ' + scopeSelector + ', ' + scopeSelector + '[data-theme="$1"]');
-            css = css.replace(/\[data-theme=["']([^"']+)["']\]\s*svg/g,
-              '[data-theme="$1"] ' + scopeSelector + ', ' + scopeSelector + '[data-theme="$1"]');
+
+            // 1. Normalize existing selectors targeting [data-theme="..."]
+            css = css.replace(/([^{};]*\[data-theme=["']([^"']+)["']\][^{};]*)\{/g, function (_, fullSelector, theme) {
+              return '[data-theme="' + theme + '"] ' + scopeSelector + ', ' + scopeSelector + '[data-theme="' + theme + '"] {';
+            });
+
+            // 2. Ensure data-theme="dark" rule exists
+            if (!/\[data-theme=["']dark["']\]/.test(css)) {
+              var pcsMatch = css.match(/@media\s*\(\s*prefers-color-scheme\s*:\s*dark\s*\)[^{]*\{[^{}]*:root\s*\{([^}]+)\}/);
+              if (pcsMatch) {
+                var darkTokens = pcsMatch[1].trim();
+                css += '\n[data-theme="dark"] ' + scopeSelector + ', ' + scopeSelector + '[data-theme="dark"] {\n' + darkTokens + '\n}\n';
+              }
+            }
+
+            // 3. Ensure data-theme="light" rule exists
+            if (!/\[data-theme=["']light["']\]/.test(css)) {
+              var rootMatch = css.match(/(?:^|})\s*:root\s*\{([^}]+)\}/);
+              if (rootMatch) {
+                var lightTokens = rootMatch[1].trim();
+                css += '\n[data-theme="light"] ' + scopeSelector + ', ' + scopeSelector + '[data-theme="light"] {\n' + lightTokens + '\n}\n';
+              }
+            }
+
+            // 4. Scope base :root
             css = css.replace(/:root\s*\{/g, scopeSelector + " {");
             styleEl.textContent = css;
           });
