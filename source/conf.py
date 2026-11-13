@@ -67,8 +67,17 @@ def _set_page_metadata(app, pagename, templatename, context, doctree):
     context['canonical_url'] = html_baseurl.rstrip('/') + '/' + target
 
 
+def _ensure_page_visits_snapshot(app, exception):
+    """Keep offline builds self-contained; deployment fills the saved counts."""
+    if exception is None and app.builder.format == 'html':
+        snapshot = Path(app.outdir) / '_static' / 'page-visits.json'
+        if not snapshot.exists():
+            snapshot.write_text('{"counts": {}}\n', encoding='utf-8')
+
+
 def setup(app):
     app.connect('html-page-context', _set_page_metadata)
+    app.connect('build-finished', _ensure_page_visits_snapshot)
     return {'version': release}
 
 
