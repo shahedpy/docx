@@ -386,54 +386,69 @@
 
     var value = counter.querySelector("[data-page-visits-count]");
     counter.hidden = false;
-    var timeout = window.setTimeout(function () {
-      value.textContent = "Unavailable";
-    }, 10000);
 
-    function finish(message) {
-      window.clearTimeout(timeout);
-      value.textContent = message;
+    function validCount(count) {
+      return typeof count === "string" && /^\d+(?:[,\s]\d{3})*$/.test(count);
     }
 
-    function requestCount() {
-      var path;
-      if (window.goatcounter && typeof window.goatcounter.get_data === "function") {
-        var data = window.goatcounter.get_data();
-        if (data && typeof data.p === "string") {
-          path = data.p;
-        }
-      }
-
-      // Match GoatCounter's default path even when its asynchronous tracker is
-      // blocked or has not loaded yet.
-      if (typeof path !== "string") {
-        var canonical = document.querySelector('link[rel="canonical"]');
-        var pageUrl = new URL(canonical ? canonical.href : window.location.href,
-                              window.location.href);
-        path = pageUrl.pathname + pageUrl.search;
-      }
-      var url = new URL("counter/" + encodeURIComponent(path) + ".json",
-                        tracker.getAttribute("data-goatcounter"));
-      fetch(url.href, { credentials: "omit" })
+    function fetchJSON(url, allowNotFound) {
+      var timeout;
+      var deadline = new Promise(function (resolve, reject) {
+        timeout = window.setTimeout(function () {
+          reject(new Error("Page visit count timed out"));
+        }, 5000);
+      });
+      var request = Promise.resolve().then(function () {
+        return fetch(url, { credentials: "omit" });
+      })
         .then(function (response) {
           // GoatCounter also returns a zero-count JSON body for unseen paths.
-          if (!response.ok && response.status !== 404) {
+          if (!response.ok && !(allowNotFound && response.status === 404)) {
             throw new Error("Page visit count unavailable");
           }
           return response.json();
-        })
-        .then(function (data) {
-          if (!data || typeof data.count !== "string" || !data.count.trim()) {
-            throw new Error("Invalid page visit count");
-          }
-          finish(data.count);
-        })
-        .catch(function () {
-          finish("Unavailable");
         });
+      return Promise.race([request, deadline]).then(function (data) {
+        window.clearTimeout(timeout);
+        return data;
+      }, function (error) {
+        window.clearTimeout(timeout);
+        throw error;
+      });
     }
 
-    requestCount();
+    // Use the canonical URL for both sources, including directory index pages.
+    // This also works when the asynchronous tracker has been blocked.
+    var canonical = document.querySelector('link[rel="canonical"]');
+    var pageUrl = new URL(canonical ? canonical.href : window.location.href,
+                          window.location.href);
+    var path = pageUrl.pathname + pageUrl.search;
+    var url = new URL("counter/" + encodeURIComponent(path) + ".json",
+                      tracker.getAttribute("data-goatcounter"));
+
+    fetchJSON(url.href, true)
+      .then(function (data) {
+        if (!data || !validCount(data.count)) {
+          throw new Error("Invalid page visit count");
+        }
+        value.textContent = data.count;
+      })
+      .catch(function () {
+        // Read-only counts are published with the site. This does not proxy
+        // tracking requests or bypass the visitor's tracking preferences.
+        return fetchJSON(counter.getAttribute("data-page-visits-snapshot"), false)
+          .then(function (snapshot) {
+            var entry = snapshot && snapshot.counts && snapshot.counts[path];
+            if (!entry || !validCount(entry.count)) {
+              throw new Error("No saved page visit count");
+            }
+            value.textContent = entry.count + " (saved)";
+            counter.title = "Last available count, updated " + entry.updated_at;
+          });
+      })
+      .catch(function () {
+        value.textContent = "Unavailable";
+      });
   }
 
   function initialize() {
