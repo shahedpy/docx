@@ -391,7 +391,7 @@
       return typeof count === "string" && /^\d+(?:[,\s]\d{3})*$/.test(count);
     }
 
-    function fetchJSON(url, allowNotFound) {
+    function fetchJSON(url) {
       var timeout;
       var deadline = new Promise(function (resolve, reject) {
         timeout = window.setTimeout(function () {
@@ -403,7 +403,7 @@
       })
         .then(function (response) {
           // GoatCounter also returns a zero-count JSON body for unseen paths.
-          if (!response.ok && !(allowNotFound && response.status === 404)) {
+          if (!response.ok && response.status !== 404) {
             throw new Error("Page visit count unavailable");
           }
           return response.json();
@@ -417,7 +417,7 @@
       });
     }
 
-    // Use the canonical URL for both sources, including directory index pages.
+    // Match the tracker's canonical path, including directory index pages.
     // This also works when the asynchronous tracker has been blocked.
     var canonical = document.querySelector('link[rel="canonical"]');
     var pageUrl = new URL(canonical ? canonical.href : window.location.href,
@@ -426,7 +426,7 @@
     var url = new URL("counter/" + encodeURIComponent(path) + ".json",
                       tracker.getAttribute("data-goatcounter"));
 
-    fetchJSON(url.href, true)
+    fetchJSON(url.href)
       .then(function (data) {
         if (!data || !validCount(data.count)) {
           throw new Error("Invalid page visit count");
@@ -434,20 +434,10 @@
         value.textContent = data.count;
       })
       .catch(function () {
-        // Read-only counts are published with the site. This does not proxy
-        // tracking requests or bypass the visitor's tracking preferences.
-        return fetchJSON(counter.getAttribute("data-page-visits-snapshot"), false)
-          .then(function (snapshot) {
-            var entry = snapshot && snapshot.counts && snapshot.counts[path];
-            if (!entry || !validCount(entry.count)) {
-              throw new Error("No saved page visit count");
-            }
-            value.textContent = entry.count + " (saved)";
-            counter.title = "Last available count, updated " + entry.updated_at;
-          });
-      })
-      .catch(function () {
-        value.textContent = "Unavailable";
+        value.textContent = "Unavailable.";
+        // Request failures can also come from privacy settings or connectivity;
+        // avoid claiming that an ad blocker has definitely been detected.
+        counter.querySelector("[data-page-visits-help]").hidden = false;
       });
   }
 
