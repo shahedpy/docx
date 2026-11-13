@@ -68,23 +68,12 @@ validation output.
 
 ### Page visit counts
 
-The footer reads live counts from GoatCounter. When a browser or extension blocks
-that request, it displays a read-only count from `_static/page-visits.json` on
-this site, marked **(saved)** with its update time in the tooltip. Tracking stays
-subject to the visitor's browser settings.
+The footer reads live counts from GoatCounter. If the request fails or times out,
+it displays: "Page visits: Unavailable. An ad blocker or privacy setting may be
+blocking the count." This explains a possible cause without claiming to detect
+an ad blocker. Tracking stays subject to the visitor's browser settings.
 
-The Pages deployment refreshes this snapshot after building, on pushes to `main`,
-daily, and through the workflow's manual trigger. It reads the public counter
-JSON endpoints without credentials. If a provider request fails, the last
-published count and its timestamp are retained. Deployment fails if any page
-has neither a verified response nor a saved count, avoiding invented zeroes.
-
-Ordinary Sphinx builds stay offline and create an empty snapshot when none exists.
-To populate counts for a local preview, run this after building with network access:
-
-```bash
-venv/bin/python scripts/update_page_visits.py build/html
-```
+Builds remain offline; there are no saved-count files or scheduled count refreshes.
 
 SVG figures fit their content column at every screen width. A collapsible "Read diagram text" view exposes descriptions and labels
 at normal reading size on all devices. The `infographics` Sphinx extension generates this view
