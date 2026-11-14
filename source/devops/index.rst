@@ -156,6 +156,10 @@ through every stage; it is not a final pipeline gate.
    :doc:`server health checks <server_health_checks>`, and
    :doc:`backup and recovery <backup_recovery>` plans. Practice incident
    response and follow-up work as part of normal operations.
+9. Support production machine learning and generative AI workloads with
+   :doc:`Machine Learning and MLOps Fundamentals <machine_learning_for_devops>`,
+   covering GPU cluster batch training, checkpointing, VRAM sizing, and 24/7
+   autoscaled inference services.
 
 Small workloads may need only Linux, Git, a CI pipeline, a container, and
 basic monitoring. Add platforms and automation when they solve a real
@@ -221,4 +225,5 @@ operational problem.
    observability
    backup_recovery
    server_health_checks
+   machine_learning_for_devops
    tools

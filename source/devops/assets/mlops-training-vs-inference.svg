@@ -1,0 +1,262 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 410" role="img" aria-labelledby="tvi-title tvi-desc">
+  <title id="tvi-title">Model Training vs. Model Inference in Production</title>
+  <desc id="tvi-desc">Direct architectural comparison between machine learning training and inference: Training is an offline batch job taking hours to weeks on GPU clusters where weights continuously update and checkpointing is essential; Inference is a 24/7 online service where model weights remain frozen, requiring autoscaling and p95 latency monitoring.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-band: #F1F5F9;
+        --diagram-text: #0F172A;
+        --diagram-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-line: #64748B;
+        --diagram-accent: #0369A1;
+        --diagram-accent-tint: #E0F2FE;
+        --diagram-success: #047857;
+        --diagram-success-tint: #ECFDF5;
+        --diagram-warning: #B45309;
+        --diagram-warning-tint: #FFFBEB;
+        --diagram-purple: #6D28D9;
+        --diagram-purple-tint: #F5F3FF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+        --badge-purple-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-surface: #1E293B;
+          --diagram-band: #162032;
+          --diagram-text: #F8FAFC;
+          --diagram-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-line: #94A3B8;
+          --diagram-accent: #38BDF8;
+          --diagram-accent-tint: #0C4A6E;
+          --diagram-success: #34D399;
+          --diagram-success-tint: #064E3B;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-tint: #451A03;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-tint: #2E1065;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: 0.3;
+          --badge-purple-text: #1E1035;
+          --badge-success-text: #022C22;
+        }
+      }
+      [data-theme="dark"] {
+        --diagram-bg: #0F172A;
+        --diagram-surface: #1E293B;
+        --diagram-band: #162032;
+        --diagram-text: #F8FAFC;
+        --diagram-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-line: #94A3B8;
+        --diagram-accent: #38BDF8;
+        --diagram-accent-tint: #0C4A6E;
+        --diagram-success: #34D399;
+        --diagram-success-tint: #064E3B;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-tint: #451A03;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-tint: #2E1065;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: 0.3;
+        --badge-purple-text: #1E1035;
+        --badge-success-text: #022C22;
+      }
+      [data-theme="light"] {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-band: #F1F5F9;
+        --diagram-text: #0F172A;
+        --diagram-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-line: #64748B;
+        --diagram-accent: #0369A1;
+        --diagram-accent-tint: #E0F2FE;
+        --diagram-success: #047857;
+        --diagram-success-tint: #ECFDF5;
+        --diagram-warning: #B45309;
+        --diagram-warning-tint: #FFFBEB;
+        --diagram-purple: #6D28D9;
+        --diagram-purple-tint: #F5F3FF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+        --badge-purple-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+      }
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        fill: var(--diagram-text);
+      }
+      .muted { fill: var(--diagram-muted); }
+      .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+      .flow-stream { fill: none; stroke-width: 2; stroke-dasharray: 6 6; animation: tvi-flow 1.8s linear infinite; }
+      @keyframes tvi-flow { to { stroke-dashoffset: -24; } }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream {
+          animation: none !important;
+          stroke-dasharray: none !important;
+        }
+      }
+    </style>
+    <filter id="tvi-shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+    <marker id="tvi-arrow-purple" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="9" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0.5 L11 5 L0 9.5 L2.5 5 Z" fill="var(--diagram-purple)"/>
+    </marker>
+    <marker id="tvi-arrow-success" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="9" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0.5 L11 5 L0 9.5 L2.5 5 Z" fill="var(--diagram-success)"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="958" height="408" rx="16" fill="var(--diagram-bg)"/>
+
+  <!-- Top Title -->
+  <text x="28" y="36" font-size="20" font-weight="700">Model Training vs. Model Inference</text>
+  <text x="28" y="58" font-size="13.5" class="muted">Contrasting offline weight optimization batch jobs against 24/7 low-latency query serving services.</text>
+
+  <!-- Left Column: Training -->
+  <g filter="url(#tvi-shadow)">
+    <rect x="28" y="80" width="444" height="304" rx="14" fill="var(--diagram-surface)"/>
+    <!-- Card header -->
+    <path d="M28 94 Q28 80 42 80 H458 Q472 80 472 94 V116 H28 Z" fill="var(--diagram-purple-tint)"/>
+    <line x1="28" y1="116" x2="472" y2="116" stroke="var(--diagram-purple)" stroke-width="1" opacity="0.3"/>
+    <text x="44" y="103" font-size="13.5" font-weight="750" style="fill:var(--diagram-purple)">TRAINING: Learn from Data</text>
+    <!-- Right Header Pill -->
+    <rect x="372" y="89" width="86" height="20" rx="4" fill="var(--diagram-purple)"/>
+    <text x="415" y="103" text-anchor="middle" font-size="10.5" font-weight="750" fill="var(--badge-purple-text)">BATCH JOB</text>
+
+    <!-- Visual Process Mini-Pipeline -->
+    <rect x="42" y="126" width="108" height="32" rx="6" fill="var(--diagram-band)"/>
+    <text x="96" y="146" text-anchor="middle" font-size="11" font-weight="700">Data (Examples)</text>
+    <rect x="42" y="126" width="108" height="32" rx="6" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+
+    <path d="M150 142 H182" class="flow-stream" stroke="var(--diagram-purple)" marker-end="url(#tvi-arrow-purple)"/>
+
+    <rect x="186" y="126" width="128" height="32" rx="6" fill="var(--diagram-purple-tint)"/>
+    <text x="250" y="146" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--diagram-purple)">Train (GPUs, Weeks)</text>
+    <rect x="186" y="126" width="128" height="32" rx="6" fill="none" stroke="var(--diagram-purple)" stroke-width="1"/>
+
+    <path d="M314 142 H346" class="flow-stream" stroke="var(--diagram-purple)" marker-end="url(#tvi-arrow-purple)"/>
+
+    <rect x="350" y="126" width="110" height="32" rx="6" fill="var(--diagram-band)"/>
+    <text x="405" y="146" text-anchor="middle" font-size="11" font-weight="700">Learned Weights</text>
+    <rect x="350" y="126" width="110" height="32" rx="6" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+
+    <!-- 3 Core Points with number badges and multi-line tspans -->
+    <!-- Point 1 -->
+    <rect x="42" y="172" width="22" height="22" rx="5" fill="var(--diagram-purple-tint)"/>
+    <text x="53" y="187" text-anchor="middle" font-size="10.5" font-weight="750" style="fill:var(--diagram-purple)">01</text>
+    <text x="72" y="182" font-size="11.5">
+      <tspan font-weight="700">What it is:</tspan>
+      <tspan class="muted"> Model learns patterns from data</tspan>
+      <tspan x="72" dy="16" class="muted">by adjusting internal mathematical weights.</tspan>
+    </text>
+
+    <!-- Point 2 -->
+    <rect x="42" y="210" width="22" height="22" rx="5" fill="var(--diagram-purple-tint)"/>
+    <text x="53" y="225" text-anchor="middle" font-size="10.5" font-weight="750" style="fill:var(--diagram-purple)">02</text>
+    <text x="72" y="220" font-size="11.5">
+      <tspan font-weight="700">What it needs:</tspan>
+      <tspan class="muted"> Heavy GPU cluster batch jobs</tspan>
+      <tspan x="72" dy="16" class="muted">running continuously for hours, days, or weeks.</tspan>
+    </text>
+
+    <!-- Point 3 -->
+    <rect x="42" y="248" width="22" height="22" rx="5" fill="var(--diagram-purple-tint)"/>
+    <text x="53" y="263" text-anchor="middle" font-size="10.5" font-weight="750" style="fill:var(--diagram-purple)">03</text>
+    <text x="72" y="258" font-size="11.5">
+      <tspan font-weight="700">Where it breaks:</tspan>
+      <tspan class="muted"> Hardware faults, CUDA OOM</tspan>
+      <tspan x="72" dy="16" class="muted">crashes, lost runs, and runaway cloud bills.</tspan>
+    </text>
+
+    <!-- DevOps Tip Callout -->
+    <rect x="42" y="292" width="416" height="74" rx="8" fill="var(--diagram-warning-tint)"/>
+    <line x1="42" y1="292" x2="42" y2="366" stroke="var(--diagram-warning)" stroke-width="4"/>
+    <text x="56" y="310" font-size="10" font-weight="800" letter-spacing="0.05em" style="fill:var(--diagram-warning)">DEVOPS TIP • FAULT-TOLERANT CHECKPOINTING</text>
+    <text x="56" y="328" font-size="11.5" font-weight="600">Checkpoint training states to S3/GCS frequently.</text>
+    <text x="56" y="346" font-size="11" class="muted">If a node is preempted, resume from the last epoch without zero restarts.</text>
+    <rect x="42" y="292" width="416" height="74" rx="8" fill="none" stroke="var(--diagram-warning)" stroke-width="1"/>
+
+    <!-- Outer card border overlay (kept in front) -->
+    <rect x="28" y="80" width="444" height="304" rx="14" fill="none" stroke="var(--diagram-purple)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Right Column: Inference -->
+  <g filter="url(#tvi-shadow)">
+    <rect x="488" y="80" width="444" height="304" rx="14" fill="var(--diagram-surface)"/>
+    <!-- Card header -->
+    <path d="M488 94 Q488 80 502 80 H918 Q932 80 932 94 V116 H488 Z" fill="var(--diagram-success-tint)"/>
+    <line x1="488" y1="116" x2="932" y2="116" stroke="var(--diagram-success)" stroke-width="1" opacity="0.3"/>
+    <text x="504" y="103" font-size="13.5" font-weight="750" style="fill:var(--diagram-success)">INFERENCE: Serve Live Requests</text>
+    <!-- Right Header Pill -->
+    <rect x="818" y="89" width="98" height="20" rx="4" fill="var(--diagram-success)"/>
+    <text x="867" y="103" text-anchor="middle" font-size="10.5" font-weight="750" fill="var(--badge-success-text)">ONLINE SERVICE</text>
+
+    <!-- Visual Process Mini-Pipeline -->
+    <rect x="502" y="126" width="112" height="32" rx="6" fill="var(--diagram-band)"/>
+    <text x="558" y="146" text-anchor="middle" font-size="11" font-weight="700">New Input (Prompt)</text>
+    <rect x="502" y="126" width="112" height="32" rx="6" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+
+    <path d="M614 142 H646" class="flow-stream" stroke="var(--diagram-success)" marker-end="url(#tvi-arrow-success)"/>
+
+    <rect x="650" y="126" width="124" height="32" rx="6" fill="var(--diagram-success-tint)"/>
+    <text x="712" y="146" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--diagram-success)">Model (Weights Fixed)</text>
+    <rect x="650" y="126" width="124" height="32" rx="6" fill="none" stroke="var(--diagram-success)" stroke-width="1"/>
+
+    <path d="M774 142 H806" class="flow-stream" stroke="var(--diagram-success)" marker-end="url(#tvi-arrow-success)"/>
+
+    <rect x="810" y="126" width="110" height="32" rx="6" fill="var(--diagram-band)"/>
+    <text x="865" y="146" text-anchor="middle" font-size="11" font-weight="700">Answer (Fast SLA)</text>
+    <rect x="810" y="126" width="110" height="32" rx="6" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+
+    <!-- 3 Core Points with number badges and multi-line tspans -->
+    <!-- Point 1 -->
+    <rect x="502" y="172" width="22" height="22" rx="5" fill="var(--diagram-success-tint)"/>
+    <text x="513" y="187" text-anchor="middle" font-size="10.5" font-weight="750" style="fill:var(--diagram-success)">01</text>
+    <text x="532" y="182" font-size="11.5">
+      <tspan font-weight="700">What it is:</tspan>
+      <tspan class="muted"> Trained model answers live queries;</tspan>
+      <tspan x="532" dy="16" class="muted">internal weights remain completely frozen.</tspan>
+    </text>
+
+    <!-- Point 2 -->
+    <rect x="502" y="210" width="22" height="22" rx="5" fill="var(--diagram-success-tint)"/>
+    <text x="513" y="225" text-anchor="middle" font-size="10.5" font-weight="750" style="fill:var(--diagram-success)">02</text>
+    <text x="532" y="220" font-size="11.5">
+      <tspan font-weight="700">How it runs:</tspan>
+      <tspan class="muted"> 24/7 online microservice behind a</tspan>
+      <tspan x="532" dy="16" class="muted">reverse proxy, gateway, or load balancer.</tspan>
+    </text>
+
+    <!-- Point 3 -->
+    <rect x="502" y="248" width="22" height="22" rx="5" fill="var(--diagram-success-tint)"/>
+    <text x="513" y="263" text-anchor="middle" font-size="10.5" font-weight="750" style="fill:var(--diagram-success)">03</text>
+    <text x="532" y="258" font-size="11.5">
+      <tspan font-weight="700">Where it breaks:</tspan>
+      <tspan class="muted"> Traffic spikes, cold-start model</tspan>
+      <tspan x="532" dy="16" class="muted">download delays, and degraded p95 latency.</tspan>
+    </text>
+
+    <!-- DevOps Tip Callout -->
+    <rect x="502" y="292" width="418" height="74" rx="8" fill="var(--diagram-warning-tint)"/>
+    <line x1="502" y1="292" x2="502" y2="366" stroke="var(--diagram-warning)" stroke-width="4"/>
+    <text x="516" y="310" font-size="10" font-weight="800" letter-spacing="0.05em" style="fill:var(--diagram-warning)">DEVOPS TIP • AUTOSCALING &amp; LATENCY WATCH</text>
+    <text x="516" y="328" font-size="11.5" font-weight="600">Autoscale pods based on active queue length.</text>
+    <text x="516" y="346" font-size="11" class="muted">Track p95/p99 latency and pre-cache model weights on local nodes.</text>
+    <rect x="502" y="292" width="418" height="74" rx="8" fill="none" stroke="var(--diagram-warning)" stroke-width="1"/>
+
+    <!-- Outer card border overlay (kept in front) -->
+    <rect x="488" y="80" width="444" height="304" rx="14" fill="none" stroke="var(--diagram-success)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Outer canvas border -->
+  <rect x="1" y="1" width="958" height="408" rx="16" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+</svg>

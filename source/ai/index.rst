@@ -38,6 +38,9 @@ Choose a guide
   :doc:`Agent Protocols <agent_protocols/index>` for communication boundaries.
 * **Run a model locally:** See :doc:`Ollama <ollama>` for local model setup and
   trade-offs.
+* **Operate ML & LLM infrastructure:** See :doc:`Machine Learning and MLOps Fundamentals for DevOps
+  <../devops/machine_learning_for_devops>` for batch GPU training, fault-tolerant checkpointing,
+  VRAM sizing, and 24/7 autoscaled inference serving.
 * **Find external tools and references:** Browse the :doc:`AI Resources
   directory <resources>`.
 

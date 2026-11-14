@@ -5,6 +5,8 @@ Follow the learning path below or open a subject from the sidebar. Security
 assessment and retesting are covered under DevOps and Infrastructure.
 For build automation, rollout strategies, and recovery, see
 :doc:`CI/CD Fundamentals and Release Engineering <devops/delivery/cicd>`.
+For machine learning infrastructure, GPU memory sizing, and 24/7 inference serving, see
+:doc:`Machine Learning and MLOps Fundamentals for DevOps <devops/machine_learning_for_devops>`.
 System Analysis and Design progresses from requirements analysis to the SRS,
 modeling, and a system design guide for service boundaries, scaling,
 consistency, resilience, and performance. The :doc:`architecture patterns guide

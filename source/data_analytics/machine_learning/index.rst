@@ -72,6 +72,8 @@ Related Topics
   definitions and interpretation.
 * :doc:`The Modern Data Analytics Stack <../index>` for data pipelines and
   analytics architecture.
+* :doc:`Machine Learning and MLOps Fundamentals for DevOps <../../devops/machine_learning_for_devops>`
+  for GPU memory sizing, batch training checkpointing, and production inference services.
 
 Further Reading
 ---------------

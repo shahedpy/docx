@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 408" role="img" aria-labelledby="vram-title vram-desc">
+  <title id="vram-title">Model Parameters and GPU VRAM Sizing Calculation</title>
+  <desc id="vram-desc">DevOps guide to calculating GPU memory for machine learning inference: Model weights require Parameters multiplied by precision bytes (FP16 uses 2 bytes, INT8 uses 1 byte, INT4 uses 0.5 bytes). SREs must provision 25% to 30% additional VRAM headroom for concurrent KV cache and CUDA runtime buffers to avoid out-of-memory crashes.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-band: #F1F5F9;
+        --diagram-text: #0F172A;
+        --diagram-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-line: #64748B;
+        --diagram-accent: #0369A1;
+        --diagram-accent-tint: #E0F2FE;
+        --diagram-success: #047857;
+        --diagram-success-tint: #ECFDF5;
+        --diagram-warning: #B45309;
+        --diagram-warning-tint: #FFFBEB;
+        --diagram-purple: #6D28D9;
+        --diagram-purple-tint: #F5F3FF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-surface: #1E293B;
+          --diagram-band: #162032;
+          --diagram-text: #F8FAFC;
+          --diagram-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-line: #94A3B8;
+          --diagram-accent: #38BDF8;
+          --diagram-accent-tint: #0C4A6E;
+          --diagram-success: #34D399;
+          --diagram-success-tint: #064E3B;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-tint: #451A03;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-tint: #2E1065;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: 0.3;
+        }
+      }
+      [data-theme="dark"] {
+        --diagram-bg: #0F172A;
+        --diagram-surface: #1E293B;
+        --diagram-band: #162032;
+        --diagram-text: #F8FAFC;
+        --diagram-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-line: #94A3B8;
+        --diagram-accent: #38BDF8;
+        --diagram-accent-tint: #0C4A6E;
+        --diagram-success: #34D399;
+        --diagram-success-tint: #064E3B;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-tint: #451A03;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-tint: #2E1065;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: 0.3;
+      }
+      [data-theme="light"] {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-band: #F1F5F9;
+        --diagram-text: #0F172A;
+        --diagram-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-line: #64748B;
+        --diagram-accent: #0369A1;
+        --diagram-accent-tint: #E0F2FE;
+        --diagram-success: #047857;
+        --diagram-success-tint: #ECFDF5;
+        --diagram-warning: #B45309;
+        --diagram-warning-tint: #FFFBEB;
+        --diagram-purple: #6D28D9;
+        --diagram-purple-tint: #F5F3FF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+      }
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        fill: var(--diagram-text);
+      }
+      .muted { fill: var(--diagram-muted); }
+      .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+    </style>
+    <filter id="vram-shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+  </defs>
+
+  <rect x="1" y="1" width="958" height="406" rx="16" fill="var(--diagram-bg)"/>
+
+  <!-- Top Title & Subtitle -->
+  <text x="28" y="36" font-size="20" font-weight="700">Model Parameters &amp; GPU VRAM Sizing Calculation</text>
+  <text x="28" y="58" font-size="13.5" class="muted">Estimating GPU memory requirements: Parameters dictate weight memory; KV cache and headroom prevent OOM errors.</text>
+
+  <!-- Top Formula Banner (Dual-line layout to prevent text collision) -->
+  <g filter="url(#vram-shadow)">
+    <rect x="28" y="76" width="904" height="62" rx="10" fill="var(--diagram-surface)"/>
+    <!-- Line 1: Main Formula -->
+    <text x="44" y="99" font-size="12.5" font-weight="800" style="fill:var(--diagram-accent)">VRAM SIZING FORMULA:</text>
+    <text x="210" y="99" font-size="12.5" font-weight="700" class="mono">Total VRAM = (Parameters × Bytes/Param) + KV Cache + Headroom</text>
+
+    <!-- Line 2: Precision Multipliers -->
+    <text x="44" y="123" font-size="11" font-weight="600" class="muted">Precision Multipliers:</text>
+    <text x="180" y="123" font-size="11" font-weight="700" class="mono">FP16 / BF16 = 2 Bytes/param  |  INT8 = 1 Byte/param  |  INT4 / AWQ = 0.5 Bytes/param</text>
+
+    <rect x="28" y="76" width="904" height="62" rx="10" fill="none" stroke="var(--diagram-accent)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Column 1: Parameters & Precisions -->
+  <g filter="url(#vram-shadow)">
+    <rect x="28" y="152" width="284" height="236" rx="12" fill="var(--diagram-surface)"/>
+    <!-- Card header -->
+    <path d="M28 164 Q28 152 40 152 H300 Q312 152 312 164 V184 H28 Z" fill="var(--diagram-accent-tint)"/>
+    <line x1="28" y1="184" x2="312" y2="184" stroke="var(--diagram-accent)" stroke-width="1" opacity="0.3"/>
+    <text x="42" y="171" font-size="13" font-weight="750" style="fill:var(--diagram-accent)">1. The Numbers the Model Learns</text>
+
+    <text x="42" y="206" font-size="11.5" font-weight="700">What parameters are:</text>
+    <text x="42" y="222" font-size="11" class="muted">Internal mathematical weights &amp; biases</text>
+    <text x="42" y="236" font-size="11" class="muted">learned during training and saved to disk.</text>
+
+    <!-- Precision table -->
+    <rect x="38" y="248" width="264" height="82" rx="6" fill="var(--diagram-band)"/>
+    <text x="48" y="266" font-size="11" font-weight="700">Precision Formats:</text>
+    <text x="48" y="284" font-size="10.5" class="mono">• FP16 / BF16 : <tspan font-weight="700">2 bytes</tspan> per parameter</text>
+    <text x="48" y="300" font-size="10.5" class="mono">• INT8 Quantized : <tspan font-weight="700">1 byte</tspan> per parameter</text>
+    <text x="48" y="316" font-size="10.5" class="mono">• INT4 / AWQ : <tspan font-weight="700">0.5 bytes</tspan> per parameter</text>
+    <rect x="38" y="248" width="264" height="82" rx="6" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+
+    <text x="42" y="352" font-size="10.5" font-weight="600" style="fill:var(--diagram-accent)">Directly dictates minimum pod VRAM!</text>
+
+    <!-- Outer card border -->
+    <rect x="28" y="152" width="284" height="236" rx="12" fill="none" stroke="var(--diagram-accent)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Column 2: Sizing Examples -->
+  <g filter="url(#vram-shadow)">
+    <rect x="338" y="152" width="284" height="236" rx="12" fill="var(--diagram-surface)"/>
+    <!-- Card header -->
+    <path d="M338 164 Q338 152 350 152 H610 Q622 152 622 164 V184 H338 Z" fill="var(--diagram-purple-tint)"/>
+    <line x1="338" y1="184" x2="622" y2="184" stroke="var(--diagram-purple)" stroke-width="1" opacity="0.3"/>
+    <text x="352" y="171" font-size="13" font-weight="750" style="fill:var(--diagram-purple)">2. Real-World Sizing Math</text>
+
+    <!-- 7B Model Card -->
+    <rect x="348" y="194" width="264" height="74" rx="6" fill="var(--diagram-band)"/>
+    <text x="358" y="211" font-size="11" font-weight="750">7 Billion Parameter Model (7B)</text>
+    <text x="358" y="228" font-size="10.5" class="mono">• FP16 : 7B × 2B = <tspan font-weight="700">14 GB VRAM</tspan></text>
+    <text x="358" y="244" font-size="9.5" class="muted">Target: 1x 24GB GPU (RTX 4090 / A10G)</text>
+    <text x="358" y="260" font-size="10.5" class="mono">• INT4 : 7B × 0.5B = <tspan font-weight="700">3.5 GB</tspan> (Edge / CPU)</text>
+    <rect x="348" y="194" width="264" height="74" rx="6" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+
+    <!-- 70B Model Card -->
+    <rect x="348" y="276" width="264" height="76" rx="6" fill="var(--diagram-band)"/>
+    <text x="358" y="293" font-size="11" font-weight="750">70 Billion Parameter Model (70B)</text>
+    <text x="358" y="310" font-size="10.5" class="mono">• FP16 : 70B × 2B = <tspan font-weight="700">140 GB VRAM</tspan></text>
+    <text x="358" y="326" font-size="9.5" class="muted">Target: 2x 80GB A100 or 4x 40GB A100</text>
+    <text x="358" y="342" font-size="10.5" class="mono">• INT4 : 70B × 0.5B = <tspan font-weight="700">35 GB</tspan> (1x 48GB GPU)</text>
+    <rect x="348" y="276" width="264" height="76" rx="6" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+
+    <text x="352" y="372" font-size="10" class="muted">Quantization slashes GPU host costs by 50–75%.</text>
+
+    <!-- Outer card border -->
+    <rect x="338" y="152" width="284" height="236" rx="12" fill="none" stroke="var(--diagram-purple)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Column 3: The 25-30% Headroom Stack -->
+  <g filter="url(#vram-shadow)">
+    <rect x="648" y="152" width="284" height="236" rx="12" fill="var(--diagram-surface)"/>
+    <!-- Card header -->
+    <path d="M648 164 Q648 152 660 152 H920 Q932 152 932 164 V184 H648 Z" fill="var(--diagram-warning-tint)"/>
+    <line x1="648" y1="184" x2="932" y2="184" stroke="var(--diagram-warning)" stroke-width="1" opacity="0.3"/>
+    <text x="662" y="171" font-size="13" font-weight="750" style="fill:var(--diagram-warning)">3. The Headroom Stack Rule</text>
+
+    <!-- Visual Stack of VRAM allocation -->
+    <!-- Headroom layer -->
+    <rect x="660" y="194" width="260" height="34" rx="4" fill="var(--diagram-warning-tint)"/>
+    <text x="670" y="210" font-size="10.5" font-weight="700" style="fill:var(--diagram-warning)">Headroom: CUDA + Context KV Cache</text>
+    <text x="670" y="222" font-size="9.5" class="muted">+25% to 30% dynamic buffer for active streams</text>
+    <rect x="660" y="194" width="260" height="34" rx="4" fill="none" stroke="var(--diagram-warning)" stroke-width="1.2"/>
+
+    <!-- Base Weights layer -->
+    <rect x="660" y="234" width="260" height="52" rx="4" fill="var(--diagram-band)"/>
+    <text x="670" y="252" font-size="11" font-weight="700">Static Base Weights (Raw Model)</text>
+    <text x="670" y="268" font-size="10.5" class="muted">e.g. 14 GB for 7B FP16 model</text>
+    <text x="670" y="280" font-size="9.5" class="muted">Fixed allocation loaded into GPU memory</text>
+    <rect x="660" y="234" width="260" height="52" rx="4" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+
+    <!-- DevOps Rule Callout -->
+    <rect x="660" y="294" width="260" height="74" rx="6" fill="var(--diagram-success-tint)"/>
+    <text x="670" y="312" font-size="10.5" font-weight="800" style="fill:var(--diagram-success)">DEVOPS SIZING RULE:</text>
+    <text x="670" y="330" font-size="11" font-weight="600">Never size GPU VRAM equal to weights!</text>
+    <text x="670" y="348" font-size="10" class="muted">A 14GB model will crash on a 16GB GPU under load.</text>
+    <rect x="660" y="294" width="260" height="74" rx="6" fill="none" stroke="var(--diagram-success)" stroke-width="1"/>
+
+    <!-- Outer card border -->
+    <rect x="648" y="152" width="284" height="236" rx="12" fill="none" stroke="var(--diagram-warning)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Outer Canvas Border -->
+  <rect x="1" y="1" width="958" height="406" rx="16" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+</svg>

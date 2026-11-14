@@ -1,0 +1,289 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-labelledby="mlops-title mlops-desc">
+  <title id="mlops-title">Machine Learning Operations (MLOps) Lifecycle for DevOps</title>
+  <desc id="mlops-desc">Architectural diagram illustrating the end-to-end MLOps lifecycle from the DevOps perspective: offline batch training on GPU clusters with automated checkpointing, centralized model registry artifact storage, 24/7 autoscaled inference serving with frozen weights, and observability feedback loops tracking p95 latency and data drift.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-band: #F1F5F9;
+        --diagram-text: #0F172A;
+        --diagram-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-line: #64748B;
+        --diagram-accent: #0369A1;
+        --diagram-accent-tint: #E0F2FE;
+        --diagram-success: #047857;
+        --diagram-success-tint: #ECFDF5;
+        --diagram-warning: #B45309;
+        --diagram-warning-tint: #FFFBEB;
+        --diagram-purple: #6D28D9;
+        --diagram-purple-tint: #F5F3FF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-purple-text: #FFFFFF;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-surface: #1E293B;
+          --diagram-band: #162032;
+          --diagram-text: #F8FAFC;
+          --diagram-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-line: #94A3B8;
+          --diagram-accent: #38BDF8;
+          --diagram-accent-tint: #0C4A6E;
+          --diagram-success: #34D399;
+          --diagram-success-tint: #064E3B;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-tint: #451A03;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-tint: #2E1065;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: 0.3;
+          --badge-accent-text: #0F172A;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+          --badge-purple-text: #1E1035;
+        }
+      }
+      [data-theme="dark"] {
+        --diagram-bg: #0F172A;
+        --diagram-surface: #1E293B;
+        --diagram-band: #162032;
+        --diagram-text: #F8FAFC;
+        --diagram-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-line: #94A3B8;
+        --diagram-accent: #38BDF8;
+        --diagram-accent-tint: #0C4A6E;
+        --diagram-success: #34D399;
+        --diagram-success-tint: #064E3B;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-tint: #451A03;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-tint: #2E1065;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: 0.3;
+        --badge-accent-text: #0F172A;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+        --badge-purple-text: #1E1035;
+      }
+      [data-theme="light"] {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-band: #F1F5F9;
+        --diagram-text: #0F172A;
+        --diagram-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-line: #64748B;
+        --diagram-accent: #0369A1;
+        --diagram-accent-tint: #E0F2FE;
+        --diagram-success: #047857;
+        --diagram-success-tint: #ECFDF5;
+        --diagram-warning: #B45309;
+        --diagram-warning-tint: #FFFBEB;
+        --diagram-purple: #6D28D9;
+        --diagram-purple-tint: #F5F3FF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-purple-text: #FFFFFF;
+      }
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        fill: var(--diagram-text);
+      }
+      .muted { fill: var(--diagram-muted); }
+      .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+      .wire { fill: none; stroke: var(--diagram-line); stroke-width: 2; }
+      .flow-rail { fill: none; stroke-width: 2.5; opacity: 0.25; }
+      .flow-stream { fill: none; stroke-width: 2.5; stroke-dasharray: 8 10; animation: mlops-flow 2s linear infinite; }
+      @keyframes mlops-flow { to { stroke-dashoffset: -36; } }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream {
+          animation: none !important;
+          stroke-dasharray: none !important;
+        }
+        .flow-packet {
+          display: none !important;
+        }
+        animate,
+        animateMotion {
+          dur: 0s !important;
+          repeatCount: 0 !important;
+        }
+      }
+    </style>
+    <filter id="mlops-shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+    <marker id="mlops-arrow-purple" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="10" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0.5 L11 5 L0 9.5 L2.5 5 Z" fill="var(--diagram-purple)"/>
+    </marker>
+    <marker id="mlops-arrow-accent" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="10" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0.5 L11 5 L0 9.5 L2.5 5 Z" fill="var(--diagram-accent)"/>
+    </marker>
+    <marker id="mlops-arrow-success" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="10" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0.5 L11 5 L0 9.5 L2.5 5 Z" fill="var(--diagram-success)"/>
+    </marker>
+  </defs>
+
+  <!-- Background canvas -->
+  <rect x="1" y="1" width="958" height="438" rx="16" fill="var(--diagram-bg)"/>
+
+  <!-- Top Title & Subtitle -->
+  <text x="28" y="38" font-size="22" font-weight="700">Machine Learning Operations (MLOps) Lifecycle</text>
+  <text x="28" y="64" font-size="14" class="muted">DevOps architecture connecting offline batch GPU training, model registries, and 24/7 low-latency inference services.</text>
+
+  <!-- Stage 1 Container: Offline Batch Training -->
+  <g filter="url(#mlops-shadow)">
+    <rect x="28" y="92" width="272" height="250" rx="14" fill="var(--diagram-surface)"/>
+    <!-- Card header -->
+    <path d="M28 106 Q28 92 42 92 H286 Q300 92 300 106 V128 H28 Z" fill="var(--diagram-purple-tint)"/>
+    <line x1="28" y1="128" x2="300" y2="128" stroke="var(--diagram-purple)" stroke-width="1" opacity="0.3"/>
+    <text x="42" y="116" font-size="13" font-weight="750" style="fill:var(--diagram-purple)">1. Batch Training</text>
+    <!-- Right Header Pill -->
+    <rect x="204" y="102" width="84" height="20" rx="4" fill="var(--diagram-purple)"/>
+    <text x="246" y="116" text-anchor="middle" font-size="9.5" font-weight="750" fill="var(--badge-purple-text)">GPU CLUSTER</text>
+
+    <!-- Sub-block: Input & Hyperparameters -->
+    <rect x="42" y="138" width="244" height="44" rx="8" fill="var(--diagram-band)"/>
+    <text x="54" y="156" font-size="11.5" font-weight="700">Data &amp; Hyperparameters</text>
+    <text x="54" y="172" font-size="10" class="muted">Config in Git · Dataset in S3 / NFS</text>
+    <rect x="42" y="138" width="244" height="44" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+
+    <!-- Sub-block: Model Learns Weights -->
+    <rect x="42" y="190" width="244" height="58" rx="8" fill="var(--diagram-band)"/>
+    <text x="54" y="209" font-size="11.5" font-weight="700">Model Learns Parameters</text>
+    <text x="54" y="226" font-size="10" class="muted">Adjusts weights &amp; biases across epochs</text>
+    <text x="54" y="240" font-size="10" style="fill:var(--diagram-purple)" font-weight="600">Heavy batch jobs · Hours to weeks</text>
+    <rect x="42" y="190" width="244" height="58" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+
+    <!-- Sub-block: Checkpoint Engine (Multi-line to prevent text overflow) -->
+    <rect x="42" y="256" width="244" height="74" rx="8" fill="var(--diagram-warning-tint)"/>
+    <text x="54" y="275" font-size="11" font-weight="750" style="fill:var(--diagram-warning)">DevOps Checkpoint Engine</text>
+    <text x="54" y="293" font-size="10" class="muted">Weight snapshots saved to S3 / GCS</text>
+    <text x="54" y="310" font-size="9.5" font-weight="600" style="fill:var(--diagram-warning)">Spot preemption auto-recovery</text>
+    <text x="54" y="323" font-size="9" class="muted">Resumes from epoch without zero restart</text>
+    <rect x="42" y="256" width="244" height="74" rx="8" fill="none" stroke="var(--diagram-warning)" stroke-width="1.2"/>
+
+    <!-- Outer card border overlay (kept in front) -->
+    <rect x="28" y="92" width="272" height="250" rx="14" fill="none" stroke="var(--diagram-purple)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Connector: Training Pipeline -> Model Registry -->
+  <path id="mlops-train-to-reg" d="M300 217 H340" class="flow-rail" stroke="var(--diagram-purple)"/>
+  <path d="M300 217 H340" class="flow-stream" stroke="var(--diagram-purple)" marker-end="url(#mlops-arrow-purple)"/>
+  <circle class="flow-packet" r="3.5" fill="var(--diagram-purple)" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.1s"/>
+    <animateMotion dur="1.8s" begin="0.1s" repeatCount="indefinite" rotate="auto"><mpath href="#mlops-train-to-reg"/></animateMotion>
+  </circle>
+
+  <!-- Stage 2 Container: Model Registry & Artifact Store -->
+  <g filter="url(#mlops-shadow)">
+    <rect x="344" y="112" width="272" height="210" rx="14" fill="var(--diagram-surface)"/>
+    <path d="M344 126 Q344 112 358 112 H602 Q616 112 616 126 V148 H344 Z" fill="var(--diagram-accent-tint)"/>
+    <line x1="344" y1="148" x2="616" y2="148" stroke="var(--diagram-accent)" stroke-width="1" opacity="0.3"/>
+    <text x="358" y="136" font-size="13" font-weight="750" style="fill:var(--diagram-accent)">2. Model Registry</text>
+    <!-- Right Header Pill -->
+    <rect x="496" y="122" width="108" height="20" rx="4" fill="var(--diagram-accent)"/>
+    <text x="550" y="136" text-anchor="middle" font-size="9.5" font-weight="750" fill="var(--badge-accent-text)">OCI / S3 / MLFLOW</text>
+
+    <!-- Artifact details -->
+    <rect x="358" y="158" width="244" height="48" rx="8" fill="var(--diagram-band)"/>
+    <text x="370" y="177" font-size="11.5" font-weight="700">Learned Parameters (.safetensors)</text>
+    <text x="370" y="194" font-size="10" class="mono muted">SHA256 checksum · Versioned artifact</text>
+    <rect x="358" y="158" width="244" height="48" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+
+    <!-- Sizing & Memory Pill -->
+    <rect x="358" y="214" width="244" height="52" rx="8" fill="var(--diagram-band)"/>
+    <text x="370" y="232" font-size="11" font-weight="700">VRAM Sizing Rule</text>
+    <text x="370" y="248" font-size="10" class="muted">Parameters × Precision Bytes</text>
+    <text x="370" y="260" font-size="9.5" class="mono muted">e.g. 7B × 2B = 14 GB baseline floor</text>
+    <rect x="358" y="214" width="244" height="52" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+
+    <text x="480" y="296" text-anchor="middle" font-size="11" font-weight="600" style="fill:var(--diagram-accent)">Verified, Immutable Release Candidate</text>
+
+    <!-- Outer card border overlay -->
+    <rect x="344" y="112" width="272" height="210" rx="14" fill="none" stroke="var(--diagram-accent)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Connector: Model Registry -> Online Inference -->
+  <path id="mlops-reg-to-inf" d="M616 217 H656" class="flow-rail" stroke="var(--diagram-success)"/>
+  <path d="M616 217 H656" class="flow-stream" stroke="var(--diagram-success)" marker-end="url(#mlops-arrow-success)"/>
+  <circle class="flow-packet" r="3.5" fill="var(--diagram-success)" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.4s"/>
+    <animateMotion dur="1.8s" begin="0.4s" repeatCount="indefinite" rotate="auto"><mpath href="#mlops-reg-to-inf"/></animateMotion>
+  </circle>
+
+  <!-- Stage 3 Container: Online Inference Serving -->
+  <g filter="url(#mlops-shadow)">
+    <rect x="660" y="92" width="272" height="250" rx="14" fill="var(--diagram-surface)"/>
+    <path d="M660 106 Q660 92 674 92 H918 Q932 92 932 106 V128 H660 Z" fill="var(--diagram-success-tint)"/>
+    <line x1="660" y1="128" x2="932" y2="128" stroke="var(--diagram-success)" stroke-width="1" opacity="0.3"/>
+    <text x="674" y="116" font-size="13" font-weight="750" style="fill:var(--diagram-success)">3. Online Inference</text>
+    <!-- Right Header Pill -->
+    <rect x="826" y="102" width="92" height="20" rx="4" fill="var(--diagram-success)"/>
+    <text x="872" y="116" text-anchor="middle" font-size="9.5" font-weight="750" fill="var(--badge-success-text)">24/7 SERVICE</text>
+
+    <!-- Sub-block: Frozen Weights Execution -->
+    <rect x="674" y="138" width="244" height="44" rx="8" fill="var(--diagram-band)"/>
+    <text x="686" y="156" font-size="11.5" font-weight="700">Frozen Model Serving</text>
+    <text x="686" y="172" font-size="10" class="muted">Weights fixed · vLLM / Triton / ONNX</text>
+    <rect x="674" y="138" width="244" height="44" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+
+    <!-- Sub-block: Runtime Traffic & Scaling -->
+    <rect x="674" y="190" width="244" height="58" rx="8" fill="var(--diagram-band)"/>
+    <text x="686" y="209" font-size="11.5" font-weight="700">Autoscaling &amp; Latency SLAs</text>
+    <text x="686" y="226" font-size="10" class="muted">Autoscale on queue depth &amp; concurrency</text>
+    <text x="686" y="240" font-size="10" style="fill:var(--diagram-success)" font-weight="600">p95 latency watch · Token streaming (SSE)</text>
+    <rect x="674" y="190" width="244" height="58" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+
+    <!-- Sub-block: DevOps Protection -->
+    <rect x="674" y="256" width="244" height="74" rx="8" fill="var(--diagram-accent-tint)"/>
+    <text x="686" y="275" font-size="11" font-weight="750" style="fill:var(--diagram-accent)">DevOps Serving Guardrails</text>
+    <text x="686" y="293" font-size="10" class="muted">Token budget limits &amp; socket timeouts</text>
+    <text x="686" y="310" font-size="9.5" font-weight="600" style="fill:var(--diagram-accent)">Semantic prompt caching layer</text>
+    <text x="686" y="323" font-size="9" class="muted">Protects GPUs from request floods</text>
+    <rect x="674" y="256" width="244" height="74" rx="8" fill="none" stroke="var(--diagram-accent)" stroke-width="1.2"/>
+
+    <!-- Outer card border overlay -->
+    <rect x="660" y="92" width="272" height="250" rx="14" fill="none" stroke="var(--diagram-success)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Bottom Rail: SRE & MLOps Feedback Loops -->
+  <g filter="url(#mlops-shadow)">
+    <rect x="28" y="360" width="904" height="58" rx="12" fill="var(--diagram-surface)"/>
+    <rect x="36" y="368" width="128" height="42" rx="8" fill="var(--diagram-band)"/>
+    <text x="100" y="386" text-anchor="middle" font-size="10.5" font-weight="750" style="fill:var(--diagram-purple)">DRIFT MONITORS</text>
+    <text x="100" y="401" text-anchor="middle" font-size="9.5" class="muted">Data &amp; concept drift</text>
+
+    <!-- Feedback arrow from Drift to Training -->
+    <path d="M164 389 H194" class="wire" stroke="var(--diagram-purple)" marker-end="url(#mlops-arrow-purple)"/>
+
+    <rect x="204" y="368" width="220" height="42" rx="8" fill="var(--diagram-band)"/>
+    <text x="314" y="386" text-anchor="middle" font-size="10.5" font-weight="750">AUTOMATED RETRAINING</text>
+    <text x="314" y="401" text-anchor="middle" font-size="9.5" class="muted">Triggered on accuracy or schema shifts</text>
+
+    <rect x="434" y="368" width="230" height="42" rx="8" fill="var(--diagram-band)"/>
+    <text x="549" y="386" text-anchor="middle" font-size="10.5" font-weight="750" style="fill:var(--diagram-accent)">GPU TELEMETRY (DCGM)</text>
+    <text x="549" y="401" text-anchor="middle" font-size="9.5" class="muted">VRAM allocation · CUDA duty cycle</text>
+
+    <rect x="674" y="368" width="250" height="42" rx="8" fill="var(--diagram-band)"/>
+    <text x="799" y="386" text-anchor="middle" font-size="10.5" font-weight="750" style="fill:var(--diagram-success)">SERVICE SLIS &amp; HEADROOM</text>
+    <text x="799" y="401" text-anchor="middle" font-size="9.5" class="muted">p95 latency · KV cache headroom (25%)</text>
+
+    <rect x="28" y="360" width="904" height="58" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Outer Canvas Border Overlay -->
+  <rect x="1" y="1" width="958" height="438" rx="16" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+</svg>

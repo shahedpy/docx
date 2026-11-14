@@ -164,6 +164,8 @@ Reference and further reading
 - :doc:`CI/CD Fundamentals and Release Engineering <devops/delivery/cicd>`:
   Jenkins, GitHub Actions, GitLab CI/CD, build artifacts, progressive delivery,
   database migrations, and recovery.
+- :doc:`Machine Learning and MLOps Fundamentals for DevOps <devops/machine_learning_for_devops>`:
+  batch GPU training, fault-tolerant checkpointing, VRAM sizing, and 24/7 autoscaled inference services.
 - :doc:`Vulnerability Assessment and Penetration Testing <devops/vapt>`:
   scoped security assessment, Django test coverage, reporting, and retesting.
 - :doc:`Linux Interview Notes <devops/linux/interview_questions>`:
