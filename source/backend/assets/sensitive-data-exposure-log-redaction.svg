@@ -1,0 +1,246 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" role="img" aria-labelledby="title desc">
+  <title id="title">Sensitive Data Exposure: Credential Logging Leak vs Structured Redaction</title>
+  <desc id="desc">Architectural diagram illustrating sensitive data exposure prevention across transit, logging, and storage. In the vulnerable logging path, bearer tokens and passwords are recorded in application logs, creating a data breach. In the secure path, TLS protects data in transit, AES-256 protects database storage, and a logging interceptor redacts credentials while preserving request IDs and operational metrics.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #f8fafc;
+        --diagram-surface: #ffffff;
+        --diagram-surface-subtle: #f1f5f9;
+        --diagram-text: #0f172a;
+        --diagram-muted: #526176;
+        --diagram-border: #cbd5e1;
+        --diagram-line: #64748b;
+        --diagram-danger: #dc2626;
+        --diagram-danger-bg: #fef2f2;
+        --diagram-danger-border: #fca5a5;
+        --badge-danger-text: #ffffff;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ecfdf5;
+        --diagram-success-border: #6ee7b7;
+        --badge-success-text: #ffffff;
+        --diagram-accent: #0f6cbd;
+        --diagram-accent-bg: #eff6ff;
+        --diagram-accent-border: #bfdbfe;
+        --diagram-code-bg: #0f172a;
+        --diagram-code-text: #38bdf8;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0f172a;
+          --diagram-surface: #1e293b;
+          --diagram-surface-subtle: #172437;
+          --diagram-text: #f1f5f9;
+          --diagram-muted: #94a3b8;
+          --diagram-border: #334155;
+          --diagram-line: #94a3b8;
+          --diagram-danger: #f87171;
+          --diagram-danger-bg: #371717;
+          --diagram-danger-border: #7f1d1d;
+          --badge-danger-text: #450a0a;
+          --diagram-success: #34d399;
+          --diagram-success-bg: #13392f;
+          --diagram-success-border: #065f46;
+          --badge-success-text: #022c22;
+          --diagram-accent: #60a5fa;
+          --diagram-accent-bg: #1e3a5f;
+          --diagram-accent-border: #1d4ed8;
+          --diagram-code-bg: #030712;
+          --diagram-code-text: #7dd3fc;
+        }
+      }
+      [data-theme="dark"] {
+        --diagram-bg: #0f172a;
+        --diagram-surface: #1e293b;
+        --diagram-surface-subtle: #172437;
+        --diagram-text: #f1f5f9;
+        --diagram-muted: #94a3b8;
+        --diagram-border: #334155;
+        --diagram-line: #94a3b8;
+        --diagram-danger: #f87171;
+        --diagram-danger-bg: #371717;
+        --diagram-danger-border: #7f1d1d;
+        --badge-danger-text: #450a0a;
+        --diagram-success: #34d399;
+        --diagram-success-bg: #13392f;
+        --diagram-success-border: #065f46;
+        --badge-success-text: #022c22;
+        --diagram-accent: #60a5fa;
+        --diagram-accent-bg: #1e3a5f;
+        --diagram-accent-border: #1d4ed8;
+        --diagram-code-bg: #030712;
+        --diagram-code-text: #7dd3fc;
+      }
+      [data-theme="light"] {
+        --diagram-bg: #f8fafc;
+        --diagram-surface: #ffffff;
+        --diagram-surface-subtle: #f1f5f9;
+        --diagram-text: #0f172a;
+        --diagram-muted: #526176;
+        --diagram-border: #cbd5e1;
+        --diagram-line: #64748b;
+        --diagram-danger: #dc2626;
+        --diagram-danger-bg: #fef2f2;
+        --diagram-danger-border: #fca5a5;
+        --badge-danger-text: #ffffff;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ecfdf5;
+        --diagram-success-border: #6ee7b7;
+        --badge-success-text: #ffffff;
+        --diagram-accent: #0f6cbd;
+        --diagram-accent-bg: #eff6ff;
+        --diagram-accent-border: #bfdbfe;
+        --diagram-code-bg: #0f172a;
+        --diagram-code-text: #38bdf8;
+      }
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: var(--diagram-text); }
+      .muted { fill: var(--diagram-muted); }
+      .bold { font-weight: 700; }
+      .semi { font-weight: 600; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .badge-danger-text { fill: var(--badge-danger-text, #ffffff) !important; }
+      .badge-success-text { fill: var(--badge-success-text, #ffffff) !important; }
+      .danger-text { fill: var(--diagram-danger); }
+      .success-text { fill: var(--diagram-success); }
+      .flow-path { fill: none; stroke-linecap: round; }
+      .stream-secure { stroke-dasharray: 4 6; animation: flow-secure 2.6s linear infinite; }
+      .stream-danger { stroke-dasharray: 4 6; animation: flow-danger 2.6s linear infinite; }
+      @keyframes flow-secure { to { stroke-dashoffset: -20; } }
+      @keyframes flow-danger { to { stroke-dashoffset: -20; } }
+      .flow-packet { pointer-events: none; }
+      @media (prefers-reduced-motion: reduce) {
+        .stream-secure, .stream-danger { animation: none !important; stroke-dasharray: none; }
+        .flow-packet { display: none !important; }
+      }
+    </style>
+    <marker id="log-arr-accent" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="11" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 L11 5 L1 9 L3.5 5 Z" fill="var(--diagram-accent)"/>
+    </marker>
+    <marker id="log-arr-success" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="11" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 L11 5 L1 9 L3.5 5 Z" fill="var(--diagram-success)"/>
+    </marker>
+    <marker id="log-arr-danger" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="11" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 L11 5 L1 9 L3.5 5 Z" fill="var(--diagram-danger)"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Canvas Surface -->
+  <rect x="1" y="1" width="958" height="378" rx="16" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1.5"/>
+
+  <!-- Document Header -->
+  <text x="32" y="36" font-size="20" class="bold">Sensitive Data Exposure: Credential Leaks vs. Log Redaction</text>
+  <text x="32" y="56" font-size="13" class="muted">Your logs must never become a data breach: end-to-end encryption in transit, storage protection, and secret masking</text>
+
+  <!-- Connectors (DOM Order 1: behind nodes) -->
+  <!-- Client to API Server (TLS) -->
+  <path d="M 162 142 H 248" stroke="var(--diagram-success)" stroke-width="2.2" marker-end="url(#log-arr-success)" class="flow-path stream-secure"/>
+  <circle class="flow-packet" r="4" fill="var(--diagram-success)" opacity="0.9">
+    <animateMotion dur="2.4s" repeatCount="indefinite" path="M 162 142 H 248"/>
+  </circle>
+
+  <!-- API Server to Database (At-Rest Encryption) -->
+  <path d="M 432 142 H 518" stroke="var(--diagram-success)" stroke-width="2.2" marker-end="url(#log-arr-success)" class="flow-path stream-secure"/>
+  <circle class="flow-packet" r="4" fill="var(--diagram-success)" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.8s"/>
+    <animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite" path="M 432 142 H 518"/>
+  </circle>
+
+  <!-- API Server to Unsafe Logs (Red Danger Branch) -->
+  <path d="M 340 188 V 215 Q 340 225 350 225 H 600" stroke="var(--diagram-danger)" stroke-width="2" marker-end="url(#log-arr-danger)" class="flow-path stream-danger"/>
+  <circle class="flow-packet" r="4" fill="var(--diagram-danger)" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.8s"/>
+    <animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite" path="M 340 188 V 215 Q 340 225 350 225 H 600"/>
+  </circle>
+
+  <!-- API Server to Secure Logs (Green Safe Branch) -->
+  <path d="M 340 188 V 295 Q 340 305 350 305 H 600" stroke="var(--diagram-success)" stroke-width="2" marker-end="url(#log-arr-success)" class="flow-path stream-secure"/>
+  <circle class="flow-packet" r="4" fill="var(--diagram-success)" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.8s"/>
+    <animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite" path="M 340 188 V 295 Q 340 305 350 305 H 600"/>
+  </circle>
+
+  <!-- TLS Pill Indicator -->
+  <rect x="174" y="128" width="62" height="18" rx="4" fill="var(--diagram-success-bg)" stroke="var(--diagram-success-border)" stroke-width="1"/>
+  <text x="205" y="141" font-size="8.5" class="bold" fill="var(--diagram-success)" text-anchor="middle">TLS 1.3</text>
+
+  <!-- AES-256 Pill Indicator -->
+  <rect x="444" y="128" width="62" height="18" rx="4" fill="var(--diagram-success-bg)" stroke="var(--diagram-success-border)" stroke-width="1"/>
+  <text x="475" y="141" font-size="8.5" class="bold" fill="var(--diagram-success)" text-anchor="middle">AES-256</text>
+
+  <!-- NODES & CARDS (DOM Order 2) -->
+
+  <!-- Node 1: Client Application -->
+  <g id="log-node-client">
+    <rect x="32" y="96" width="130" height="92" rx="10" fill="var(--diagram-surface)"/>
+    <path d="M 32 106 A 10 10 0 0 1 42 96 H 152 A 10 10 0 0 1 162 106 V 118 H 32 Z" fill="var(--diagram-surface-subtle)"/>
+    <line x1="32" y1="118" x2="162" y2="118" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="97" y="110" font-size="10" class="bold" text-anchor="middle">CLIENT ORIGIN</text>
+
+    <!-- User / App Icon -->
+    <circle cx="97" cy="138" r="10" fill="var(--diagram-accent-bg)" stroke="var(--diagram-accent)" stroke-width="1"/>
+    <path d="M 97 134 A 3 3 0 1 0 97 140 A 3 3 0 1 0 97 134 Z M 92 146 C 92 143 102 143 102 146" fill="none" stroke="var(--diagram-accent)" stroke-width="1.2"/>
+    <text x="97" y="162" font-size="9" class="bold" text-anchor="middle">Authenticated User</text>
+    <text x="97" y="174" font-size="8" class="mono" fill="var(--diagram-accent)" text-anchor="middle">Bearer eyJhbG...</text>
+    <rect x="32" y="96" width="130" height="92" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Node 2: Backend API Runtime -->
+  <g id="log-node-api">
+    <rect x="250" y="96" width="180" height="92" rx="10" fill="var(--diagram-surface)"/>
+    <path d="M 250 106 A 10 10 0 0 1 260 96 H 420 A 10 10 0 0 1 430 106 V 118 H 250 Z" fill="var(--diagram-accent-bg)"/>
+    <line x1="250" y1="118" x2="430" y2="118" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+    <text x="340" y="110" font-size="10" class="bold" fill="var(--diagram-accent)" text-anchor="middle">BACKEND APPLICATION</text>
+
+    <!-- Gear Icon -->
+    <circle cx="340" cy="138" r="10" fill="var(--diagram-accent-bg)" stroke="var(--diagram-accent)" stroke-width="1"/>
+    <path d="M 336 138 H 344 M 340 134 V 142" stroke="var(--diagram-accent)" stroke-width="1.5"/>
+    <text x="340" y="162" font-size="9.5" class="bold" text-anchor="middle">Request Interceptor</text>
+    <text x="340" y="174" font-size="8" class="muted" text-anchor="middle">Audit &amp; Log Filter</text>
+    <rect x="250" y="96" width="180" height="92" rx="10" fill="none" stroke="var(--diagram-accent)" stroke-width="1.8"/>
+  </g>
+
+  <!-- Node 3: Encrypted Database -->
+  <g id="log-node-db">
+    <rect x="520" y="96" width="150" height="92" rx="10" fill="var(--diagram-surface)"/>
+    <path d="M 520 106 A 10 10 0 0 1 530 96 H 660 A 10 10 0 0 1 670 106 V 118 H 520 Z" fill="var(--diagram-success-bg)"/>
+    <line x1="520" y1="118" x2="670" y2="118" stroke="var(--diagram-success-border)" stroke-width="1"/>
+    <text x="595" y="110" font-size="10" class="bold" fill="var(--diagram-success)" text-anchor="middle">SECURE STORAGE</text>
+
+    <!-- Database Cylinder -->
+    <g transform="translate(581, 126)">
+      <ellipse cx="14" cy="5" rx="14" ry="4" fill="var(--diagram-success-bg)" stroke="var(--diagram-success)" stroke-width="1"/>
+      <path d="M 0 5 V 18 A 14 4 0 0 0 28 18 V 5" fill="none" stroke="var(--diagram-success)" stroke-width="1"/>
+      <ellipse cx="14" cy="11" rx="14" ry="3.5" fill="none" stroke="var(--diagram-success)" stroke-width="1"/>
+    </g>
+    <text x="595" y="160" font-size="9" class="bold" text-anchor="middle">Database at Rest</text>
+    <text x="595" y="173" font-size="8" class="muted" text-anchor="middle">KMS Encrypted Keys</text>
+    <rect x="520" y="96" width="150" height="92" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- LOG PATHWAY 1: Unsafe Logging (Top-Right) -->
+  <g id="panel-log-unsafe">
+    <rect x="602" y="196" width="326" height="66" rx="8" fill="var(--diagram-danger-bg)" stroke="var(--diagram-danger-border)" stroke-width="1.2"/>
+    <rect x="612" y="204" width="76" height="16" rx="3" fill="var(--diagram-danger)"/>
+    <text x="650" y="215.5" font-size="8" class="bold badge-danger-text" text-anchor="middle">EXPOSED LOG</text>
+    <text x="696" y="216" font-size="9" class="bold" fill="var(--diagram-danger)">&#9888; Raw Headers &amp; Secrets</text>
+    <text x="612" y="235" font-size="8.5" class="mono" fill="var(--diagram-danger)">Authorization: Bearer eyJhbGciOi...</text>
+    <text x="612" y="249" font-size="8" class="muted">Exposes credentials to SIEM, aggregators &amp; read-access staff</text>
+  </g>
+
+  <!-- LOG PATHWAY 2: Secure Redacted Logging (Bottom-Right) -->
+  <g id="panel-log-secure">
+    <rect x="602" y="272" width="326" height="66" rx="8" fill="var(--diagram-success-bg)" stroke="var(--diagram-success-border)" stroke-width="1.2"/>
+    <rect x="612" y="280" width="84" height="16" rx="3" fill="var(--diagram-success)"/>
+    <text x="654" y="291.5" font-size="8" class="bold badge-success-text" text-anchor="middle">REDACTED LOG</text>
+    <text x="704" y="292" font-size="9" class="bold" fill="var(--diagram-success)">&#10003; Essential Diagnostics</text>
+    <text x="612" y="311" font-size="8.5" class="mono" fill="var(--diagram-code-text)">Authorization: [REDACTED] req_id=42 status=200</text>
+    <text x="612" y="325" font-size="8" class="muted">Troubleshooting data retained without leaking sensitive secrets</text>
+  </g>
+
+  <!-- Bottom Takeaway Rail -->
+  <rect x="32" y="344" width="896" height="26" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+  <text x="44" y="361" font-size="10.5">
+    <tspan class="bold" fill="var(--diagram-accent)">Key Rule:</tspan>
+    <tspan class="muted" dx="6">Configure log interceptors to mask Authorization, Cookie, and password tokens. Always enforce TLS 1.3 in transit and KMS encryption at rest.</tspan>
+  </text>
+</svg>

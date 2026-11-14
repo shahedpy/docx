@@ -1,0 +1,354 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" role="img" aria-labelledby="title desc">
+  <title id="title">Secure Backend API: Seven Vulnerability Defense Perimeters</title>
+  <desc id="desc">Architectural defense map showing seven core backend security perimeters surrounding an API runtime: parameterized queries against SQL injection, MFA and session rotation against broken authentication, object ownership checks against IDOR and BOLA, egress restrictions against SSRF, DTO allowlists against mass assignment, safe schema parsers against insecure deserialization, and encryption with log redaction against sensitive data exposure.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #f8fafc;
+        --diagram-surface: #ffffff;
+        --diagram-surface-subtle: #f1f5f9;
+        --diagram-text: #0f172a;
+        --diagram-muted: #526176;
+        --diagram-border: #cbd5e1;
+        --diagram-line: #64748b;
+        --diagram-danger: #dc2626;
+        --diagram-danger-bg: #fef2f2;
+        --diagram-danger-border: #fca5a5;
+        --badge-danger-text: #ffffff;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ecfdf5;
+        --diagram-success-border: #6ee7b7;
+        --badge-success-text: #ffffff;
+        --diagram-accent: #0f6cbd;
+        --diagram-accent-bg: #eff6ff;
+        --diagram-accent-border: #bfdbfe;
+        --badge-accent-text: #ffffff;
+        --diagram-purple: #7c3aed;
+        --diagram-purple-bg: #f5f3ff;
+        --diagram-purple-border: #ddd6fe;
+        --badge-purple-text: #ffffff;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0f172a;
+          --diagram-surface: #1e293b;
+          --diagram-surface-subtle: #172437;
+          --diagram-text: #f1f5f9;
+          --diagram-muted: #94a3b8;
+          --diagram-border: #334155;
+          --diagram-line: #94a3b8;
+          --diagram-danger: #f87171;
+          --diagram-danger-bg: #371717;
+          --diagram-danger-border: #7f1d1d;
+          --badge-danger-text: #450a0a;
+          --diagram-success: #34d399;
+          --diagram-success-bg: #13392f;
+          --diagram-success-border: #065f46;
+          --badge-success-text: #022c22;
+          --diagram-accent: #60a5fa;
+          --diagram-accent-bg: #1e3a5f;
+          --diagram-accent-border: #1d4ed8;
+          --badge-accent-text: #0f172a;
+          --diagram-purple: #a78bfa;
+          --diagram-purple-bg: #2e1065;
+          --diagram-purple-border: #6d28d9;
+          --badge-purple-text: #2e1065;
+        }
+      }
+      [data-theme="dark"] {
+        --diagram-bg: #0f172a;
+        --diagram-surface: #1e293b;
+        --diagram-surface-subtle: #172437;
+        --diagram-text: #f1f5f9;
+        --diagram-muted: #94a3b8;
+        --diagram-border: #334155;
+        --diagram-line: #94a3b8;
+        --diagram-danger: #f87171;
+        --diagram-danger-bg: #371717;
+        --diagram-danger-border: #7f1d1d;
+        --badge-danger-text: #450a0a;
+        --diagram-success: #34d399;
+        --diagram-success-bg: #13392f;
+        --diagram-success-border: #065f46;
+        --badge-success-text: #022c22;
+        --diagram-accent: #60a5fa;
+        --diagram-accent-bg: #1e3a5f;
+        --diagram-accent-border: #1d4ed8;
+        --badge-accent-text: #0f172a;
+        --diagram-purple: #a78bfa;
+        --diagram-purple-bg: #2e1065;
+        --diagram-purple-border: #6d28d9;
+        --badge-purple-text: #2e1065;
+      }
+      [data-theme="light"] {
+        --diagram-bg: #f8fafc;
+        --diagram-surface: #ffffff;
+        --diagram-surface-subtle: #f1f5f9;
+        --diagram-text: #0f172a;
+        --diagram-muted: #526176;
+        --diagram-border: #cbd5e1;
+        --diagram-line: #64748b;
+        --diagram-danger: #dc2626;
+        --diagram-danger-bg: #fef2f2;
+        --diagram-danger-border: #fca5a5;
+        --badge-danger-text: #ffffff;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ecfdf5;
+        --diagram-success-border: #6ee7b7;
+        --badge-success-text: #ffffff;
+        --diagram-accent: #0f6cbd;
+        --diagram-accent-bg: #eff6ff;
+        --diagram-accent-border: #bfdbfe;
+        --badge-accent-text: #ffffff;
+        --diagram-purple: #7c3aed;
+        --diagram-purple-bg: #f5f3ff;
+        --diagram-purple-border: #ddd6fe;
+        --badge-purple-text: #ffffff;
+      }
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: var(--diagram-text); }
+      .muted { fill: var(--diagram-muted); }
+      .bold { font-weight: 700; }
+      .semi { font-weight: 600; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .badge-danger-text { fill: var(--badge-danger-text, #ffffff) !important; }
+      .badge-success-text { fill: var(--badge-success-text, #ffffff) !important; }
+      .danger-text { fill: var(--diagram-danger); }
+      .success-text { fill: var(--diagram-success); }
+      .flow-path { fill: none; stroke-linecap: round; }
+      .stream-secure { stroke-dasharray: 4 6; animation: flow-secure 2.6s linear infinite; }
+      .stream-danger { stroke-dasharray: 5 6; animation: flow-danger 2.6s linear infinite; }
+      @keyframes flow-secure { to { stroke-dashoffset: -20; } }
+      @keyframes flow-danger { to { stroke-dashoffset: -22; } }
+      .flow-packet { pointer-events: none; }
+      @media (prefers-reduced-motion: reduce) {
+        .stream-secure, .stream-danger { animation: none !important; stroke-dasharray: none; }
+        .flow-packet { display: none !important; }
+      }
+    </style>
+    <marker id="arr-accent" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="11" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 L11 5 L1 9 L3.5 5 Z" fill="var(--diagram-accent)"/>
+    </marker>
+    <marker id="arr-success" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="11" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 L11 5 L1 9 L3.5 5 Z" fill="var(--diagram-success)"/>
+    </marker>
+    <marker id="arr-danger" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="11" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 L11 5 L1 9 L3.5 5 Z" fill="var(--diagram-danger)"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Surface -->
+  <rect x="1" y="1" width="958" height="448" rx="16" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1.5"/>
+
+  <!-- Canvas Header -->
+  <text x="32" y="38" font-size="20" class="bold">Backend Security Architecture &amp; Vulnerability Defenses</text>
+  <text x="32" y="58" font-size="13" class="muted">A working API must be a secure API: seven defense perimeters protecting identity, data, and infrastructure</text>
+
+  <!-- Connectors (DOM Order 1: behind nodes) -->
+  <!-- Connector: Attacker to Gateway (Blocked) -->
+  <path d="M 172 230 H 348" stroke="var(--diagram-danger)" stroke-width="2.2" stroke-dasharray="5 5" class="flow-path stream-danger"/>
+  <circle class="flow-packet" r="4" fill="var(--diagram-danger)" opacity="0.9">
+    <animateMotion dur="2.4s" repeatCount="indefinite" path="M 172 230 H 262"/>
+  </circle>
+
+  <!-- Connectors from Perimeter Cards to Central Hub -->
+  <!-- Card 1: SQLi to Central Hub -->
+  <path d="M 257 163 V 195 Q 257 205 267 205 H 348" stroke="var(--diagram-accent)" stroke-width="1.8" marker-end="url(#arr-accent)" class="flow-path"/>
+  <!-- Card 4: SSRF to Central Hub -->
+  <path d="M 479 163 V 178" stroke="var(--diagram-accent)" stroke-width="1.8" marker-end="url(#arr-accent)" class="flow-path"/>
+  <!-- Card 2: Broken Auth to Central Hub -->
+  <path d="M 702 163 V 195 Q 702 205 692 205 H 610" stroke="var(--diagram-accent)" stroke-width="1.8" marker-end="url(#arr-accent)" class="flow-path"/>
+
+  <!-- Card 3: IDOR/BOLA to Central Hub -->
+  <path d="M 257 303 V 265 Q 257 255 267 255 H 348" stroke="var(--diagram-accent)" stroke-width="1.8" marker-end="url(#arr-accent)" class="flow-path"/>
+  <!-- Card 5: Mass Assignment to Central Hub -->
+  <path d="M 479 303 V 282" stroke="var(--diagram-accent)" stroke-width="1.8" marker-end="url(#arr-accent)" class="flow-path"/>
+  <!-- Card 6: Deserialization to Central Hub -->
+  <path d="M 702 303 V 265 Q 702 255 692 255 H 610" stroke="var(--diagram-accent)" stroke-width="1.8" marker-end="url(#arr-accent)" class="flow-path"/>
+
+  <!-- Card 7: Data Protection from Central Hub -->
+  <path d="M 610 230 H 810" stroke="var(--diagram-success)" stroke-width="2" marker-end="url(#arr-success)" class="flow-path stream-secure"/>
+  <circle class="flow-packet" r="4" fill="var(--diagram-success)" opacity="0.9">
+    <animateMotion dur="2.4s" repeatCount="indefinite" path="M 610 230 H 810"/>
+  </circle>
+
+  <!-- Attacker Block Pill -->
+  <g id="blocked-indicator">
+    <rect x="238" y="218" width="82" height="24" rx="12" fill="var(--diagram-danger-bg)" stroke="var(--diagram-danger-border)" stroke-width="1.2"/>
+    <text x="279" y="234" font-size="10.5" class="bold" fill="var(--diagram-danger)" text-anchor="middle">&#10005; BLOCKED</text>
+  </g>
+
+  <!-- NODES & CARDS (DOM Order 2) -->
+
+  <!-- Node: Threat Actor / Public Network -->
+  <g id="node-threat-actor">
+    <rect x="32" y="180" width="140" height="100" rx="10" fill="var(--diagram-surface)"/>
+    <path d="M 32 190 A 10 10 0 0 1 42 180 H 162 A 10 10 0 0 1 172 190 V 204 H 32 Z" fill="var(--diagram-danger-bg)"/>
+    <line x1="32" y1="204" x2="172" y2="204" stroke="var(--diagram-danger-border)" stroke-width="1"/>
+    <text x="102" y="196" font-size="10.5" class="bold" fill="var(--diagram-danger)" text-anchor="middle">UNTRUSTED CLIENT</text>
+    <!-- Hacker / Request Icon -->
+    <circle cx="102" cy="226" r="14" fill="var(--diagram-danger-bg)" stroke="var(--diagram-danger-border)" stroke-width="1"/>
+    <path d="M 96 226 C 96 220 108 220 108 226 Z M 93 236 C 93 230 111 230 111 236 Z" fill="var(--diagram-danger)"/>
+    <text x="102" y="256" font-size="9.5" class="bold" text-anchor="middle">Adversarial Input</text>
+    <text x="102" y="269" font-size="8.5" class="muted" text-anchor="middle">Payloads · Tampering · SSRF</text>
+    <!-- Card Border Topmost -->
+    <rect x="32" y="180" width="140" height="100" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Central Hub: Secure Backend API -->
+  <g id="node-backend-hub">
+    <rect x="348" y="178" width="262" height="104" rx="14" fill="var(--diagram-surface)"/>
+    <path d="M 348 190 A 12 12 0 0 1 360 178 H 598 A 12 12 0 0 1 610 190 V 206 H 348 Z" fill="var(--diagram-accent-bg)"/>
+    <line x1="348" y1="206" x2="610" y2="206" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+    <text x="479" y="197" font-size="11" class="bold" fill="var(--diagram-accent)" text-anchor="middle">SECURE BACKEND RUNTIME</text>
+
+    <!-- Shield & Gear Icon -->
+    <g transform="translate(370, 222)">
+      <circle cx="18" cy="18" r="16" fill="var(--diagram-success-bg)" stroke="var(--diagram-success-border)" stroke-width="1.2"/>
+      <path d="M 18 8 L 26 12 V 18 C 26 23 18 27 18 27 C 18 27 10 23 10 18 V 12 Z" fill="var(--diagram-success)"/>
+      <path d="M 15 17 L 17 19 L 22 14" stroke="#ffffff" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    </g>
+
+    <text x="414" y="233" font-size="14" class="bold">Backend API Gateway</text>
+    <text x="414" y="249" font-size="10" class="muted">Strict Zero-Trust Perimeter</text>
+    <text x="414" y="264" font-size="9" class="mono" fill="var(--diagram-accent)">Enforce Authentication &amp; Scope</text>
+
+    <!-- Card Border Topmost -->
+    <rect x="348" y="178" width="262" height="104" rx="14" fill="none" stroke="var(--diagram-accent)" stroke-width="2"/>
+  </g>
+
+  <!-- TOP ROW PERIMETER CARDS -->
+
+  <!-- Card 1: SQL Injection Defense -->
+  <g id="card-sqli">
+    <rect x="160" y="85" width="195" height="78" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 160 93 A 8 8 0 0 1 168 85 H 347 A 8 8 0 0 1 355 93 V 106 H 160 Z" fill="var(--diagram-surface-subtle)"/>
+    <line x1="160" y1="106" x2="355" y2="106" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="172" y="99" font-size="10" class="bold" fill="var(--diagram-accent)">1. DATABASE SECURITY</text>
+    <!-- DB Icon -->
+    <g transform="translate(172, 115)">
+      <ellipse cx="10" cy="6" rx="8" ry="3.5" fill="var(--diagram-accent-bg)" stroke="var(--diagram-accent)" stroke-width="1"/>
+      <path d="M 2 6 V 16 A 8 3.5 0 0 0 18 16 V 6" fill="none" stroke="var(--diagram-accent)" stroke-width="1"/>
+      <ellipse cx="10" cy="11" rx="8" ry="3" fill="none" stroke="var(--diagram-accent)" stroke-width="1"/>
+    </g>
+    <text x="198" y="125" font-size="10.5" class="bold">SQL Injection Defense</text>
+    <text x="198" y="139" font-size="9" class="muted">Parameterized binding</text>
+    <text x="198" y="152" font-size="8.5" class="mono" fill="var(--diagram-success)">WHERE email = ?</text>
+    <rect x="160" y="85" width="195" height="78" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Card 4: SSRF Defense -->
+  <g id="card-ssrf">
+    <rect x="382" y="85" width="195" height="78" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 382 93 A 8 8 0 0 1 390 85 H 569 A 8 8 0 0 1 577 93 V 106 H 382 Z" fill="var(--diagram-surface-subtle)"/>
+    <line x1="382" y1="106" x2="577" y2="106" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="394" y="99" font-size="10" class="bold" fill="var(--diagram-accent)">4. EXTERNAL REQUESTS</text>
+    <!-- Globe Icon -->
+    <g transform="translate(394, 115)">
+      <circle cx="10" cy="10" r="8" fill="var(--diagram-accent-bg)" stroke="var(--diagram-accent)" stroke-width="1"/>
+      <ellipse cx="10" cy="10" rx="4" ry="8" fill="none" stroke="var(--diagram-accent)" stroke-width="1"/>
+      <line x1="2" y1="10" x2="18" y2="10" stroke="var(--diagram-accent)" stroke-width="1"/>
+    </g>
+    <text x="420" y="125" font-size="10.5" class="bold">SSRF Protection</text>
+    <text x="420" y="139" font-size="9" class="muted">Destination URL allowlists</text>
+    <text x="420" y="152" font-size="8" class="mono" fill="var(--diagram-success)">Block RFC1918 &amp; Metadata</text>
+    <rect x="382" y="85" width="195" height="78" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Card 2: Broken Authentication Defense -->
+  <g id="card-auth">
+    <rect x="605" y="85" width="195" height="78" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 605 93 A 8 8 0 0 1 613 85 H 792 A 8 8 0 0 1 800 93 V 106 H 605 Z" fill="var(--diagram-surface-subtle)"/>
+    <line x1="605" y1="106" x2="800" y2="106" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="617" y="99" font-size="10" class="bold" fill="var(--diagram-accent)">2. USER AUTHENTICATION</text>
+    <!-- Padlock Icon -->
+    <g transform="translate(617, 115)">
+      <rect x="3" y="8" width="14" height="11" rx="2" fill="var(--diagram-accent-bg)" stroke="var(--diagram-accent)" stroke-width="1"/>
+      <path d="M 6 8 V 5 A 4 4 0 0 1 14 5 V 8" fill="none" stroke="var(--diagram-accent)" stroke-width="1.2"/>
+    </g>
+    <text x="643" y="125" font-size="10.5" class="bold">Broken Auth Defense</text>
+    <text x="643" y="139" font-size="9" class="muted">MFA, rotation &amp; limits</text>
+    <text x="643" y="152" font-size="8" class="mono" fill="var(--diagram-success)">HttpOnly; Secure; SameSite</text>
+    <rect x="605" y="85" width="195" height="78" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1.2"/>
+  </g>
+
+  <!-- BOTTOM ROW PERIMETER CARDS -->
+
+  <!-- Card 3: IDOR / BOLA Defense -->
+  <g id="card-idor">
+    <rect x="160" y="305" width="195" height="78" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 160 313 A 8 8 0 0 1 168 305 H 347 A 8 8 0 0 1 355 313 V 326 H 160 Z" fill="var(--diagram-surface-subtle)"/>
+    <line x1="160" y1="326" x2="355" y2="326" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="172" y="319" font-size="10" class="bold" fill="var(--diagram-accent)">3. RESOURCE ACCESS</text>
+    <!-- User/Badge Icon -->
+    <g transform="translate(172, 335)">
+      <rect x="2" y="2" width="16" height="16" rx="3" fill="var(--diagram-accent-bg)" stroke="var(--diagram-accent)" stroke-width="1"/>
+      <circle cx="10" cy="8" r="3" fill="var(--diagram-accent)"/>
+      <path d="M 5 15 C 5 12 15 12 15 15" fill="none" stroke="var(--diagram-accent)" stroke-width="1.2"/>
+    </g>
+    <text x="198" y="345" font-size="10.5" class="bold">IDOR / BOLA Defense</text>
+    <text x="198" y="359" font-size="9" class="muted">Verify object ownership</text>
+    <text x="198" y="372" font-size="8" class="mono" fill="var(--diagram-success)">user_id = session.user_id</text>
+    <rect x="160" y="305" width="195" height="78" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Card 5: Mass Assignment Defense -->
+  <g id="card-mass-assignment">
+    <rect x="382" y="305" width="195" height="78" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 382 313 A 8 8 0 0 1 390 305 H 569 A 8 8 0 0 1 577 313 V 326 H 382 Z" fill="var(--diagram-surface-subtle)"/>
+    <line x1="382" y1="326" x2="577" y2="326" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="394" y="319" font-size="10" class="bold" fill="var(--diagram-accent)">5. REQUEST BINDING</text>
+    <!-- Doc/List Icon -->
+    <g transform="translate(394, 335)">
+      <rect x="3" y="2" width="14" height="16" rx="2" fill="var(--diagram-accent-bg)" stroke="var(--diagram-accent)" stroke-width="1"/>
+      <line x1="6" y1="6" x2="14" y2="6" stroke="var(--diagram-accent)" stroke-width="1"/>
+      <line x1="6" y1="10" x2="14" y2="10" stroke="var(--diagram-accent)" stroke-width="1"/>
+      <line x1="6" y1="14" x2="11" y2="14" stroke="var(--diagram-accent)" stroke-width="1"/>
+    </g>
+    <text x="420" y="345" font-size="10.5" class="bold">Mass Assignment Guard</text>
+    <text x="420" y="359" font-size="9" class="muted">Strict DTO allowlists</text>
+    <text x="420" y="372" font-size="8" class="mono" fill="var(--diagram-success)">Drop undeclared 'role'</text>
+    <rect x="382" y="305" width="195" height="78" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Card 6: Insecure Deserialization Defense -->
+  <g id="card-deserialization">
+    <rect x="605" y="305" width="195" height="78" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 605 313 A 8 8 0 0 1 613 305 H 792 A 8 8 0 0 1 800 313 V 326 H 605 Z" fill="var(--diagram-surface-subtle)"/>
+    <line x1="605" y1="326" x2="800" y2="326" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="617" y="319" font-size="10" class="bold" fill="var(--diagram-accent)">6. PAYLOAD PARSER</text>
+    <!-- Code Bracket Icon -->
+    <g transform="translate(617, 335)">
+      <rect x="2" y="2" width="16" height="16" rx="3" fill="var(--diagram-accent-bg)" stroke="var(--diagram-accent)" stroke-width="1"/>
+      <path d="M 7 6 L 4 10 L 7 14 M 13 6 L 16 10 L 13 14" fill="none" stroke="var(--diagram-accent)" stroke-width="1.2"/>
+    </g>
+    <text x="643" y="345" font-size="10.5" class="bold">Safe Deserialization</text>
+    <text x="643" y="359" font-size="9" class="muted">Strict typed DTO schemas</text>
+    <text x="643" y="372" font-size="8" class="mono" fill="var(--diagram-success)">readValue(UserDTO.class)</text>
+    <rect x="605" y="305" width="195" height="78" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1.2"/>
+  </g>
+
+  <!-- RIGHT COLUMN: Card 7: Data Protection (Logs & Storage) -->
+  <g id="card-data-protection">
+    <rect x="810" y="180" width="124" height="100" rx="10" fill="var(--diagram-surface)"/>
+    <path d="M 810 190 A 10 10 0 0 1 820 180 H 924 A 10 10 0 0 1 934 190 V 204 H 810 Z" fill="var(--diagram-success-bg)"/>
+    <line x1="810" y1="204" x2="934" y2="204" stroke="var(--diagram-success-border)" stroke-width="1"/>
+    <text x="872" y="196" font-size="10" class="bold" fill="var(--diagram-success)" text-anchor="middle">7. DATA PROTECTION</text>
+
+    <!-- Lock/Key Icon -->
+    <g transform="translate(862, 212)">
+      <circle cx="10" cy="10" r="9" fill="var(--diagram-success-bg)" stroke="var(--diagram-success)" stroke-width="1"/>
+      <path d="M 10 6 V 11 M 10 13 V 14" stroke="var(--diagram-success)" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <text x="872" y="243" font-size="10" class="bold" text-anchor="middle">Logs &amp; Storage</text>
+    <text x="872" y="256" font-size="8.5" class="muted" text-anchor="middle">Redact Secrets</text>
+    <text x="872" y="269" font-size="8" class="mono" fill="var(--diagram-success)" text-anchor="middle">AES-256 / TLS 1.3</text>
+    <rect x="810" y="180" width="124" height="100" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Bottom Takeaway Rail -->
+  <rect x="32" y="400" width="896" height="34" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+  <text x="46" y="421" font-size="9.5">
+    <tspan class="bold" fill="var(--diagram-accent)">Golden Rule:</tspan>
+    <tspan class="muted" dx="8">Input in SQL? Parameterize · Object access? Authorize · Fetching URLs? Restrict egress · Updates? Allowlist fields · Logs? Redact secrets</tspan>
+  </text>
+</svg>

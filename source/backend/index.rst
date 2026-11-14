@@ -52,7 +52,7 @@ problem, jump directly to the relevant guide.
    :doc:`API fundamentals <api>`, and refine contracts with
    :doc:`REST design patterns <rest_api_design_patterns>`.
 4. Understand :doc:`authentication and authorization <../authentication/index>`
-   and common :doc:`web security threats <web_security_threats>`. Build working
+   and common :doc:`backend security vulnerabilities <web_security_threats>`. Build working
    APIs with :doc:`Django <django/index>`, :doc:`FastAPI <fastapi/index>`, or
    :doc:`Spring Boot <spring_boot/index>`.
 5. Add :doc:`third-party integrations <third_party_api_examples>` only when
@@ -90,7 +90,7 @@ Related Guides
 - :doc:`SQL <../sql/index>`
 - :doc:`PostgreSQL <../postgres/index>`
 - :doc:`Authentication <../authentication/index>`
-- :doc:`Web Security Threats <web_security_threats>`
+- :doc:`Backend Security Vulnerabilities <web_security_threats>`
 - :doc:`Django <django/index>`
 - :doc:`FastAPI <fastapi/index>`
 - :doc:`Spring Boot <spring_boot/index>`

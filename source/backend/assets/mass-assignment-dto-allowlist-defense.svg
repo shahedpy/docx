@@ -1,0 +1,250 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" role="img" aria-labelledby="title desc">
+  <title id="title">Mass Assignment: Blind Entity Binding vs DTO Field Allowlists</title>
+  <desc id="desc">Diagram showing how mass assignment vulnerabilities occur and how dedicated Data Transfer Objects protect backend models. In the vulnerable flow, an API binds all JSON keys directly to the database entity, letting an attacker escalate privileges by supplying role: admin. In the secure flow, an explicit DTO allowlist accepts the profile name while dropping unauthorized fields.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #f8fafc;
+        --diagram-surface: #ffffff;
+        --diagram-surface-subtle: #f1f5f9;
+        --diagram-text: #0f172a;
+        --diagram-muted: #526176;
+        --diagram-border: #cbd5e1;
+        --diagram-line: #64748b;
+        --diagram-danger: #dc2626;
+        --diagram-danger-bg: #fef2f2;
+        --diagram-danger-border: #fca5a5;
+        --badge-danger-text: #ffffff;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ecfdf5;
+        --diagram-success-border: #6ee7b7;
+        --badge-success-text: #ffffff;
+        --diagram-accent: #0f6cbd;
+        --diagram-accent-bg: #eff6ff;
+        --diagram-accent-border: #bfdbfe;
+        --diagram-code-bg: #0f172a;
+        --diagram-code-text: #38bdf8;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0f172a;
+          --diagram-surface: #1e293b;
+          --diagram-surface-subtle: #172437;
+          --diagram-text: #f1f5f9;
+          --diagram-muted: #94a3b8;
+          --diagram-border: #334155;
+          --diagram-line: #94a3b8;
+          --diagram-danger: #f87171;
+          --diagram-danger-bg: #371717;
+          --diagram-danger-border: #7f1d1d;
+          --badge-danger-text: #450a0a;
+          --diagram-success: #34d399;
+          --diagram-success-bg: #13392f;
+          --diagram-success-border: #065f46;
+          --badge-success-text: #022c22;
+          --diagram-accent: #60a5fa;
+          --diagram-accent-bg: #1e3a5f;
+          --diagram-accent-border: #1d4ed8;
+          --diagram-code-bg: #030712;
+          --diagram-code-text: #7dd3fc;
+        }
+      }
+      [data-theme="dark"] {
+        --diagram-bg: #0f172a;
+        --diagram-surface: #1e293b;
+        --diagram-surface-subtle: #172437;
+        --diagram-text: #f1f5f9;
+        --diagram-muted: #94a3b8;
+        --diagram-border: #334155;
+        --diagram-line: #94a3b8;
+        --diagram-danger: #f87171;
+        --diagram-danger-bg: #371717;
+        --diagram-danger-border: #7f1d1d;
+        --badge-danger-text: #450a0a;
+        --diagram-success: #34d399;
+        --diagram-success-bg: #13392f;
+        --diagram-success-border: #065f46;
+        --badge-success-text: #022c22;
+        --diagram-accent: #60a5fa;
+        --diagram-accent-bg: #1e3a5f;
+        --diagram-accent-border: #1d4ed8;
+        --diagram-code-bg: #030712;
+        --diagram-code-text: #7dd3fc;
+      }
+      [data-theme="light"] {
+        --diagram-bg: #f8fafc;
+        --diagram-surface: #ffffff;
+        --diagram-surface-subtle: #f1f5f9;
+        --diagram-text: #0f172a;
+        --diagram-muted: #526176;
+        --diagram-border: #cbd5e1;
+        --diagram-line: #64748b;
+        --diagram-danger: #dc2626;
+        --diagram-danger-bg: #fef2f2;
+        --diagram-danger-border: #fca5a5;
+        --badge-danger-text: #ffffff;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ecfdf5;
+        --diagram-success-border: #6ee7b7;
+        --badge-success-text: #ffffff;
+        --diagram-accent: #0f6cbd;
+        --diagram-accent-bg: #eff6ff;
+        --diagram-accent-border: #bfdbfe;
+        --diagram-code-bg: #0f172a;
+        --diagram-code-text: #38bdf8;
+      }
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: var(--diagram-text); }
+      .muted { fill: var(--diagram-muted); }
+      .bold { font-weight: 700; }
+      .semi { font-weight: 600; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .badge-danger-text { fill: var(--badge-danger-text, #ffffff) !important; }
+      .badge-success-text { fill: var(--badge-success-text, #ffffff) !important; }
+      .danger-text { fill: var(--diagram-danger); }
+      .success-text { fill: var(--diagram-success); }
+      .flow-path { fill: none; stroke-linecap: round; }
+      .stream-danger { stroke-dasharray: 4 6; animation: flow-danger 2.5s linear infinite; }
+      .stream-secure { stroke-dasharray: 4 6; animation: flow-secure 2.5s linear infinite; }
+      @keyframes flow-danger { to { stroke-dashoffset: -20; } }
+      @keyframes flow-secure { to { stroke-dashoffset: -20; } }
+      .flow-packet { pointer-events: none; }
+      @media (prefers-reduced-motion: reduce) {
+        .stream-danger, .stream-secure { animation: none !important; stroke-dasharray: none; }
+        .flow-packet { display: none !important; }
+      }
+    </style>
+    <marker id="mass-arr-danger" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="11" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 L11 5 L1 9 L3.5 5 Z" fill="var(--diagram-danger)"/>
+    </marker>
+    <marker id="mass-arr-success" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="11" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 L11 5 L1 9 L3.5 5 Z" fill="var(--diagram-success)"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Surface -->
+  <rect x="1" y="1" width="958" height="378" rx="16" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1.5"/>
+
+  <!-- Document Header -->
+  <text x="32" y="36" font-size="20" class="bold">Mass Assignment: Entity Auto-Binding vs. DTO Field Allowlists</text>
+  <text x="32" y="56" font-size="13" class="muted">Never allow clients to update fields they do not own: decouple network models from database persistence entities</text>
+
+  <!-- Connectors (DOM Order 1: behind nodes) -->
+  <!-- Left Side: Insecure Flow Connectors -->
+  <path d="M 148 258 H 188" stroke="var(--diagram-danger)" stroke-width="2" marker-end="url(#mass-arr-danger)" class="flow-path stream-danger"/>
+  <circle class="flow-packet" r="4" fill="var(--diagram-danger)" opacity="0.9">
+    <animateMotion dur="2.4s" repeatCount="indefinite" path="M 148 258 H 188"/>
+  </circle>
+
+  <path d="M 298 258 H 338" stroke="var(--diagram-danger)" stroke-width="2" marker-end="url(#mass-arr-danger)" class="flow-path stream-danger"/>
+  <circle class="flow-packet" r="4" fill="var(--diagram-danger)" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.8s"/>
+    <animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite" path="M 298 258 H 338"/>
+  </circle>
+
+  <!-- Right Side: Secure Flow Connectors -->
+  <path d="M 608 258 H 648" stroke="var(--diagram-success)" stroke-width="2" marker-end="url(#mass-arr-success)" class="flow-path stream-secure"/>
+  <circle class="flow-packet" r="4" fill="var(--diagram-success)" opacity="0.9">
+    <animateMotion dur="2.4s" repeatCount="indefinite" path="M 608 258 H 648"/>
+  </circle>
+
+  <path d="M 758 258 H 798" stroke="var(--diagram-success)" stroke-width="2" marker-end="url(#mass-arr-success)" class="flow-path stream-secure"/>
+  <circle class="flow-packet" r="4" fill="var(--diagram-success)" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.8s"/>
+    <animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite" path="M 758 258 H 798"/>
+  </circle>
+
+  <!-- NODES & CARDS (DOM Order 2) -->
+
+  <!-- LEFT PANEL: Vulnerable Flow -->
+  <g id="mass-panel-vulnerable">
+    <rect x="32" y="74" width="436" height="258" rx="10" fill="var(--diagram-surface)"/>
+    <path d="M 32 84 A 10 10 0 0 1 42 74 H 458 A 10 10 0 0 1 468 84 V 104 H 32 Z" fill="var(--diagram-danger-bg)"/>
+    <line x1="32" y1="104" x2="468" y2="104" stroke="var(--diagram-danger-border)" stroke-width="1"/>
+    <text x="46" y="94" font-size="11" class="bold" fill="var(--diagram-danger)">VULNERABLE: BLIND ENTITY BINDING</text>
+    <rect x="374" y="80" width="84" height="18" rx="4" fill="var(--diagram-danger)"/>
+    <text x="416" y="93" font-size="8.5" class="bold badge-danger-text" text-anchor="middle">OVERBINDING</text>
+
+    <!-- Code Block -->
+    <rect x="44" y="112" width="412" height="58" rx="6" fill="var(--diagram-code-bg)"/>
+    <text x="54" y="128" font-size="9" class="mono" fill="var(--diagram-code-text)">// Unsafe: maps all request JSON keys directly to DB entity</text>
+    <text x="54" y="144" font-size="9" class="mono" fill="var(--diagram-code-text)">User user = userRepository.findById(id);</text>
+    <text x="54" y="160" font-size="9" class="mono" fill="#f87171;">mapper.map(requestJson, user); // 'role: admin' bound!</text>
+
+    <text x="44" y="186" font-size="9.5" class="muted">When endpoints automatically bind JSON to internal entities, unexpected properties</text>
+    <text x="44" y="200" font-size="9.5" class="muted">like role, is_admin, or balance are written directly to database columns.</text>
+
+    <!-- Step 1: Client Request JSON -->
+    <rect x="44" y="222" width="104" height="68" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="96" y="237" font-size="9" class="bold" text-anchor="middle">1. Request JSON</text>
+    <text x="54" y="252" font-size="8" class="mono">name: "Asha"</text>
+    <text x="54" y="266" font-size="8" class="mono" fill="var(--diagram-danger)">role: "admin"</text>
+    <text x="96" y="282" font-size="7.5" fill="var(--diagram-danger)" text-anchor="middle">&#9888; Untrusted field</text>
+
+    <!-- Step 2: Auto-Binding -->
+    <rect x="190" y="222" width="108" height="68" rx="6" fill="var(--diagram-danger-bg)" stroke="var(--diagram-danger-border)" stroke-width="1"/>
+    <text x="244" y="237" font-size="9" class="bold" text-anchor="middle">2. Auto-Bind</text>
+    <text x="244" y="253" font-size="8" class="muted" text-anchor="middle">Direct Entity Sync</text>
+    <text x="244" y="268" font-size="8" class="mono" fill="var(--diagram-danger)" text-anchor="middle">user.setRole("admin")</text>
+    <text x="244" y="282" font-size="7.5" class="bold" fill="var(--diagram-danger)" text-anchor="middle">No field filter</text>
+
+    <!-- Step 3: Database Mutation -->
+    <rect x="340" y="222" width="116" height="68" rx="6" fill="var(--diagram-danger-bg)" stroke="var(--diagram-danger-border)" stroke-width="1"/>
+    <text x="398" y="237" font-size="9" class="bold" text-anchor="middle">3. Database</text>
+    <text x="350" y="253" font-size="8" class="mono">name: "Asha"</text>
+    <text x="350" y="267" font-size="8" class="mono" fill="var(--diagram-danger)">role: "admin" &#9888;</text>
+    <text x="398" y="282" font-size="7.5" class="bold" fill="var(--diagram-danger)" text-anchor="middle">Privilege Escalation</text>
+
+    <text x="44" y="316" font-size="9.5" class="bold" fill="var(--diagram-danger)">&#9888; Breach: Normal user converted to platform administrator</text>
+    <rect x="32" y="74" width="436" height="258" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- RIGHT PANEL: Secure DTO Flow -->
+  <g id="mass-panel-secure">
+    <rect x="492" y="74" width="436" height="258" rx="10" fill="var(--diagram-surface)"/>
+    <path d="M 492 84 A 10 10 0 0 1 502 74 H 918 A 10 10 0 0 1 928 84 V 104 H 492 Z" fill="var(--diagram-success-bg)"/>
+    <line x1="492" y1="104" x2="928" y2="104" stroke="var(--diagram-success-border)" stroke-width="1"/>
+    <text x="506" y="94" font-size="11" class="bold" fill="var(--diagram-success)">SECURE: DTO FIELD ALLOWLISTING</text>
+    <rect x="850" y="80" width="68" height="18" rx="4" fill="var(--diagram-success)"/>
+    <text x="884" y="93" font-size="8.5" class="bold badge-success-text" text-anchor="middle">ALLOWLISTED</text>
+
+    <!-- Code Block -->
+    <rect x="504" y="112" width="412" height="58" rx="6" fill="var(--diagram-code-bg)"/>
+    <text x="514" y="128" font-size="9" class="mono" fill="var(--diagram-code-text)">public record UpdateProfileDTO(@NotBlank String name) {}</text>
+    <text x="514" y="144" font-size="9" class="mono" fill="var(--diagram-code-text)">User user = userRepository.findById(id);</text>
+    <text x="514" y="160" font-size="9" class="mono" fill="#4ade80;">user.setName(dto.name()); // 'role' ignored by schema</text>
+
+    <text x="504" y="186" font-size="9.5" class="muted">Dedicated Data Transfer Objects strictly declare permitted payload fields.</text>
+    <text x="504" y="200" font-size="9.5" class="muted">Undeclared client properties are dropped during deserialization or validation.</text>
+
+    <!-- Step 1: Client Request JSON -->
+    <rect x="504" y="222" width="104" height="68" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="556" y="237" font-size="9" class="bold" text-anchor="middle">1. Request JSON</text>
+    <text x="514" y="252" font-size="8" class="mono">name: "Asha"</text>
+    <text x="514" y="266" font-size="8" class="mono" fill="var(--diagram-muted)">role: "admin"</text>
+    <text x="556" y="282" font-size="7.5" class="muted" text-anchor="middle">Injected field sent</text>
+
+    <!-- Step 2: DTO Allowlist Extraction -->
+    <rect x="650" y="222" width="108" height="68" rx="6" fill="var(--diagram-success-bg)" stroke="var(--diagram-success-border)" stroke-width="1"/>
+    <text x="704" y="237" font-size="9" class="bold" text-anchor="middle">2. UpdateProfileDTO</text>
+    <text x="660" y="252" font-size="8" class="mono" fill="var(--diagram-success)">name: ALLOWED</text>
+    <text x="660" y="266" font-size="8" class="mono" fill="var(--diagram-danger)">role: DROPPED</text>
+    <text x="704" y="282" font-size="7.5" class="bold" fill="var(--diagram-success)" text-anchor="middle">&#10003; Schema Guarded</text>
+
+    <!-- Step 3: Safe DB Persistence -->
+    <rect x="800" y="222" width="116" height="68" rx="6" fill="var(--diagram-success-bg)" stroke="var(--diagram-success-border)" stroke-width="1"/>
+    <text x="858" y="237" font-size="9" class="bold" text-anchor="middle">3. Database</text>
+    <text x="810" y="253" font-size="8" class="mono">name: "Asha"</text>
+    <text x="810" y="267" font-size="8" class="mono" fill="var(--diagram-success)">role: "user" &#10003;</text>
+    <text x="858" y="282" font-size="7.5" class="bold" fill="var(--diagram-success)" text-anchor="middle">Zero Privilege Drift</text>
+
+    <text x="504" y="316" font-size="9.5" class="bold" fill="var(--diagram-success)">&#10003; Defense: Model properties modified strictly through verified setters</text>
+    <rect x="492" y="74" width="436" height="258" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Bottom Takeaway Rail -->
+  <rect x="32" y="342" width="896" height="26" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+  <text x="44" y="359" font-size="10.5">
+    <tspan class="bold" fill="var(--diagram-accent)">Key Rule:</tspan>
+    <tspan class="muted" dx="6">Never expose ORM models directly to controller inputs. Always bind requests to explicit DTOs with verified field allowlists.</tspan>
+  </text>
+</svg>

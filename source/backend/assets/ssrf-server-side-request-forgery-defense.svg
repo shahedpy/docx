@@ -1,0 +1,279 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 410" role="img" aria-labelledby="title desc">
+  <title id="title">Server-Side Request Forgery (SSRF): Attack Vector &amp; Egress Defense</title>
+  <desc id="desc">Architectural diagram contrasting Server-Side Request Forgery vulnerability and mitigation. An attacker provides URLs targeting private internal subnets or cloud metadata services. The backend egress guard parses destination URLs, resolves DNS, and blocks requests targeting RFC 1918, loopback, and metadata IPs, while allowing approved public endpoints.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #f8fafc;
+        --diagram-surface: #ffffff;
+        --diagram-surface-subtle: #f1f5f9;
+        --diagram-text: #0f172a;
+        --diagram-muted: #526176;
+        --diagram-border: #cbd5e1;
+        --diagram-line: #64748b;
+        --diagram-danger: #dc2626;
+        --diagram-danger-bg: #fef2f2;
+        --diagram-danger-border: #fca5a5;
+        --badge-danger-text: #ffffff;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ecfdf5;
+        --diagram-success-border: #6ee7b7;
+        --badge-success-text: #ffffff;
+        --diagram-accent: #0f6cbd;
+        --diagram-accent-bg: #eff6ff;
+        --diagram-accent-border: #bfdbfe;
+        --diagram-code-bg: #0f172a;
+        --diagram-code-text: #38bdf8;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0f172a;
+          --diagram-surface: #1e293b;
+          --diagram-surface-subtle: #172437;
+          --diagram-text: #f1f5f9;
+          --diagram-muted: #94a3b8;
+          --diagram-border: #334155;
+          --diagram-line: #94a3b8;
+          --diagram-danger: #f87171;
+          --diagram-danger-bg: #371717;
+          --diagram-danger-border: #7f1d1d;
+          --badge-danger-text: #450a0a;
+          --diagram-success: #34d399;
+          --diagram-success-bg: #13392f;
+          --diagram-success-border: #065f46;
+          --badge-success-text: #022c22;
+          --diagram-accent: #60a5fa;
+          --diagram-accent-bg: #1e3a5f;
+          --diagram-accent-border: #1d4ed8;
+          --diagram-code-bg: #030712;
+          --diagram-code-text: #7dd3fc;
+        }
+      }
+      [data-theme="dark"] {
+        --diagram-bg: #0f172a;
+        --diagram-surface: #1e293b;
+        --diagram-surface-subtle: #172437;
+        --diagram-text: #f1f5f9;
+        --diagram-muted: #94a3b8;
+        --diagram-border: #334155;
+        --diagram-line: #94a3b8;
+        --diagram-danger: #f87171;
+        --diagram-danger-bg: #371717;
+        --diagram-danger-border: #7f1d1d;
+        --badge-danger-text: #450a0a;
+        --diagram-success: #34d399;
+        --diagram-success-bg: #13392f;
+        --diagram-success-border: #065f46;
+        --badge-success-text: #022c22;
+        --diagram-accent: #60a5fa;
+        --diagram-accent-bg: #1e3a5f;
+        --diagram-accent-border: #1d4ed8;
+        --diagram-code-bg: #030712;
+        --diagram-code-text: #7dd3fc;
+      }
+      [data-theme="light"] {
+        --diagram-bg: #f8fafc;
+        --diagram-surface: #ffffff;
+        --diagram-surface-subtle: #f1f5f9;
+        --diagram-text: #0f172a;
+        --diagram-muted: #526176;
+        --diagram-border: #cbd5e1;
+        --diagram-line: #64748b;
+        --diagram-danger: #dc2626;
+        --diagram-danger-bg: #fef2f2;
+        --diagram-danger-border: #fca5a5;
+        --badge-danger-text: #ffffff;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ecfdf5;
+        --diagram-success-border: #6ee7b7;
+        --badge-success-text: #ffffff;
+        --diagram-accent: #0f6cbd;
+        --diagram-accent-bg: #eff6ff;
+        --diagram-accent-border: #bfdbfe;
+        --diagram-code-bg: #0f172a;
+        --diagram-code-text: #38bdf8;
+      }
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: var(--diagram-text); }
+      .muted { fill: var(--diagram-muted); }
+      .bold { font-weight: 700; }
+      .semi { font-weight: 600; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .badge-danger-text { fill: var(--badge-danger-text, #ffffff) !important; }
+      .badge-success-text { fill: var(--badge-success-text, #ffffff) !important; }
+      .danger-text { fill: var(--diagram-danger); }
+      .success-text { fill: var(--diagram-success); }
+      .flow-path { fill: none; stroke-linecap: round; }
+      .stream-secure { stroke-dasharray: 4 6; animation: flow-secure 2.6s linear infinite; }
+      .stream-danger { stroke-dasharray: 5 6; animation: flow-danger 2.6s linear infinite; }
+      @keyframes flow-secure { to { stroke-dashoffset: -20; } }
+      @keyframes flow-danger { to { stroke-dashoffset: -22; } }
+      .flow-packet { pointer-events: none; }
+      @media (prefers-reduced-motion: reduce) {
+        .stream-secure, .stream-danger { animation: none !important; stroke-dasharray: none; }
+        .flow-packet { display: none !important; }
+      }
+    </style>
+    <marker id="ssrf-arr-accent" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="11" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 L11 5 L1 9 L3.5 5 Z" fill="var(--diagram-accent)"/>
+    </marker>
+    <marker id="ssrf-arr-success" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="11" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 L11 5 L1 9 L3.5 5 Z" fill="var(--diagram-success)"/>
+    </marker>
+    <marker id="ssrf-arr-danger" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="11" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 L11 5 L1 9 L3.5 5 Z" fill="var(--diagram-danger)"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Canvas Surface -->
+  <rect x="1" y="1" width="958" height="408" rx="16" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1.5"/>
+
+  <!-- Canvas Header -->
+  <text x="32" y="36" font-size="20" class="bold">Server-Side Request Forgery (SSRF): Perimeter Egress Defense</text>
+  <text x="32" y="56" font-size="13" class="muted">Never let servers fetch unvalidated destinations: DNS filtering and RFC 1918 blocking prevent private network pivots</text>
+
+  <!-- Connectors (DOM Order 1: behind nodes) -->
+  <!-- User Request to API Server -->
+  <path d="M 182 220 H 238" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#ssrf-arr-accent)" class="flow-path stream-secure"/>
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent)" opacity="0.9">
+    <animateMotion dur="2.4s" repeatCount="indefinite" path="M 182 220 H 238"/>
+  </circle>
+
+  <!-- Top Path: API Server to Approved Public Destination -->
+  <path d="M 532 142 H 598" stroke="var(--diagram-success)" stroke-width="2" marker-end="url(#ssrf-arr-success)" class="flow-path stream-secure"/>
+  <circle class="flow-packet" r="4" fill="var(--diagram-success)" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.8s"/>
+    <animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite" path="M 532 142 H 598"/>
+  </circle>
+
+  <!-- Bottom Path: API Server to Private Network (Blocked) -->
+  <path d="M 532 285 H 598" stroke="var(--diagram-danger)" stroke-width="2.2" stroke-dasharray="5 5" class="flow-path stream-danger"/>
+  <circle class="flow-packet" r="4" fill="var(--diagram-danger)" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.8s"/>
+    <animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite" path="M 532 285 H 565"/>
+  </circle>
+
+  <!-- Block Indicator -->
+  <circle cx="568" cy="285" r="10" fill="var(--diagram-surface)" stroke="var(--diagram-danger)" stroke-width="1.5"/>
+  <text x="568" y="289" font-size="11" class="bold" fill="var(--diagram-danger)" text-anchor="middle">&#10005;</text>
+
+  <!-- NODES & CARDS (DOM Order 2) -->
+
+  <!-- Left: Client / Attacker Input -->
+  <g id="ssrf-node-client">
+    <rect x="32" y="80" width="150" height="280" rx="10" fill="var(--diagram-surface)"/>
+    <path d="M 32 90 A 10 10 0 0 1 42 80 H 172 A 10 10 0 0 1 182 90 V 104 H 32 Z" fill="var(--diagram-surface-subtle)"/>
+    <line x1="32" y1="104" x2="182" y2="104" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="107" y="96" font-size="10.5" class="bold" text-anchor="middle">CLIENT PAYLOAD</text>
+
+    <!-- Normal Request Pill -->
+    <rect x="42" y="116" width="130" height="52" rx="6" fill="var(--diagram-success-bg)" stroke="var(--diagram-success-border)" stroke-width="1"/>
+    <text x="50" y="132" font-size="9" class="bold" fill="var(--diagram-success)">Valid Request:</text>
+    <text x="50" y="146" font-size="8" class="mono" fill="var(--diagram-code-text)">url: "https://</text>
+    <text x="50" y="158" font-size="8" class="mono" fill="var(--diagram-code-text)">example.com/pic"</text>
+
+    <!-- Malicious SSRF Request Pill -->
+    <rect x="42" y="184" width="130" height="82" rx="6" fill="var(--diagram-danger-bg)" stroke="var(--diagram-danger-border)" stroke-width="1"/>
+    <text x="50" y="200" font-size="9" class="bold" fill="var(--diagram-danger)">SSRF Exploit Payloads:</text>
+    <text x="50" y="216" font-size="7.5" class="mono" fill="#f87171">1. http://10.0.0.5:5432</text>
+    <text x="50" y="230" font-size="7.5" class="mono" fill="#f87171">2. http://169.254.169.254</text>
+    <text x="50" y="244" font-size="7.5" class="mono" fill="#f87171">   /latest/meta-data/</text>
+    <text x="50" y="258" font-size="7.5" class="mono" fill="#f87171">3. http://localhost:8080</text>
+
+    <text x="107" y="296" font-size="8.5" class="muted" text-anchor="middle">Endpoints: URL preview,</text>
+    <text x="107" y="309" font-size="8.5" class="muted" text-anchor="middle">webhooks, file import</text>
+    <rect x="32" y="80" width="150" height="280" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Center: Backend Application Server & Egress Filter -->
+  <g id="ssrf-node-server">
+    <rect x="240" y="80" width="292" height="280" rx="12" fill="var(--diagram-surface)"/>
+    <path d="M 240 92 A 12 12 0 0 1 252 80 H 520 A 12 12 0 0 1 532 92 V 108 H 240 Z" fill="var(--diagram-accent-bg)"/>
+    <line x1="240" y1="108" x2="532" y2="108" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+    <text x="386" y="98" font-size="11.5" class="bold" fill="var(--diagram-accent)" text-anchor="middle">BACKEND APPLICATION &amp; EGRESS GUARD</text>
+
+    <!-- Inspection Layer 1: Protocol & Scheme -->
+    <rect x="254" y="118" width="264" height="42" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="264" y="134" font-size="9.5" class="bold">1. Protocol &amp; Scheme Allowlist</text>
+    <text x="264" y="148" font-size="8.5" class="muted">Strictly allow http:// and https://. Disallow file://, gopher://, dict://</text>
+
+    <!-- Inspection Layer 2: DNS Resolution -->
+    <rect x="254" y="170" width="264" height="48" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="264" y="186" font-size="9.5" class="bold">2. Pre-Flight DNS Resolution</text>
+    <text x="264" y="200" font-size="8.5" class="muted">Resolve domain name to IP addresses before initiating socket.</text>
+    <text x="264" y="211" font-size="8" class="mono" fill="var(--diagram-accent)">getaddrinfo(hostname) → [IP1, IP2]</text>
+
+    <!-- Inspection Layer 3: IP Range Blocklist -->
+    <rect x="254" y="228" width="264" height="66" rx="6" fill="var(--diagram-danger-bg)" stroke="var(--diagram-danger-border)" stroke-width="1"/>
+    <text x="264" y="244" font-size="9.5" class="bold" fill="var(--diagram-danger)">3. Private CIDR &amp; Metadata Filter</text>
+    <text x="264" y="258" font-size="8.5" class="muted">Drop packets targeting non-routable / internal addresses:</text>
+    <text x="264" y="271" font-size="8" class="mono" fill="var(--diagram-danger)">• 127.0.0.1 (Loopback) • 169.254.169.254 (Meta)</text>
+    <text x="264" y="284" font-size="8" class="mono" fill="var(--diagram-danger)">• 10.0.0.0/8 • 172.16.0.0/12 • 192.168.0.0/16</text>
+
+    <!-- Inspection Layer 4: Redirect Policy -->
+    <rect x="254" y="304" width="264" height="42" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="264" y="320" font-size="9.5" class="bold">4. Zero Blind Redirect Follows</text>
+    <text x="264" y="334" font-size="8.5" class="muted">Re-validate destination on every 301/302 HTTP response.</text>
+
+    <rect x="240" y="80" width="292" height="280" rx="12" fill="none" stroke="var(--diagram-accent)" stroke-width="1.8"/>
+  </g>
+
+  <!-- Top Right: Public Web Target (Allowed) -->
+  <g id="ssrf-node-public">
+    <rect x="600" y="80" width="328" height="120" rx="10" fill="var(--diagram-surface)"/>
+    <path d="M 600 90 A 10 10 0 0 1 610 80 H 918 A 10 10 0 0 1 928 90 V 104 H 600 Z" fill="var(--diagram-success-bg)"/>
+    <line x1="600" y1="104" x2="928" y2="104" stroke="var(--diagram-success-border)" stroke-width="1"/>
+    <text x="614" y="96" font-size="10.5" class="bold" fill="var(--diagram-success)">PUBLIC NETWORK (ALLOWED)</text>
+    <rect x="852" y="86" width="66" height="15" rx="3" fill="var(--diagram-success)"/>
+    <text x="885" y="97.5" font-size="8" class="bold badge-success-text" text-anchor="middle">ROUTABLE</text>
+
+    <g transform="translate(614, 116)">
+      <!-- Globe Icon -->
+      <circle cx="16" cy="16" r="14" fill="var(--diagram-success-bg)" stroke="var(--diagram-success)" stroke-width="1.2"/>
+      <ellipse cx="16" cy="16" rx="6" ry="14" fill="none" stroke="var(--diagram-success)" stroke-width="1"/>
+      <line x1="2" y1="16" x2="30" y2="16" stroke="var(--diagram-success)" stroke-width="1"/>
+    </g>
+    <text x="656" y="132" font-size="11" class="bold">Approved External Website</text>
+    <text x="656" y="146" font-size="9" class="mono" fill="var(--diagram-code-text)">https://example.com/image.png</text>
+    <text x="656" y="162" font-size="9" class="muted">Public routable IPv4/IPv6 verified.</text>
+    <text x="656" y="176" font-size="9" class="bold" fill="var(--diagram-success)">&#10003; 200 OK — Fetch payload sanitized and returned</text>
+    <rect x="600" y="80" width="328" height="120" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Bottom Right: Private Network (Blocked) -->
+  <g id="ssrf-node-private">
+    <rect x="600" y="214" width="328" height="146" rx="10" fill="var(--diagram-surface)"/>
+    <path d="M 600 224 A 10 10 0 0 1 610 214 H 918 A 10 10 0 0 1 928 224 V 238 H 600 Z" fill="var(--diagram-danger-bg)"/>
+    <line x1="600" y1="238" x2="928" y2="238" stroke="var(--diagram-danger-border)" stroke-width="1"/>
+    <text x="614" y="230" font-size="10.5" class="bold" fill="var(--diagram-danger)">INTERNAL NETWORK (BLOCKED)</text>
+    <rect x="852" y="220" width="66" height="15" rx="3" fill="var(--diagram-danger)"/>
+    <text x="885" y="231.5" font-size="8" class="bold badge-danger-text" text-anchor="middle">ISOLATED</text>
+
+    <!-- Subnet Items -->
+    <!-- Item 1: Internal DB -->
+    <rect x="612" y="248" width="94" height="42" rx="4" fill="var(--diagram-danger-bg)" stroke="var(--diagram-danger-border)" stroke-width="1"/>
+    <text x="659" y="263" font-size="8.5" class="bold" text-anchor="middle">Internal DB</text>
+    <text x="659" y="277" font-size="7.5" class="mono" fill="var(--diagram-danger)" text-anchor="middle">10.0.0.5:5432</text>
+
+    <!-- Item 2: Admin Service -->
+    <rect x="716" y="248" width="94" height="42" rx="4" fill="var(--diagram-danger-bg)" stroke="var(--diagram-danger-border)" stroke-width="1"/>
+    <text x="763" y="263" font-size="8.5" class="bold" text-anchor="middle">Admin Service</text>
+    <text x="763" y="277" font-size="7.5" class="mono" fill="var(--diagram-danger)" text-anchor="middle">10.0.0.10:8080</text>
+
+    <!-- Item 3: Cloud Metadata -->
+    <rect x="820" y="248" width="98" height="42" rx="4" fill="var(--diagram-danger-bg)" stroke="var(--diagram-danger-border)" stroke-width="1"/>
+    <text x="869" y="263" font-size="8.5" class="bold" text-anchor="middle">Cloud Metadata</text>
+    <text x="869" y="277" font-size="7.5" class="mono" fill="var(--diagram-danger)" text-anchor="middle">169.254.169.254</text>
+
+    <text x="614" y="310" font-size="9" class="bold" fill="var(--diagram-danger)">&#9888; SSRF Risk: Credentials, VPC topology, &amp; IAM tokens leaked</text>
+    <text x="614" y="325" font-size="8.5" class="muted">Egress guard aborts request before connection is established.</text>
+    <text x="614" y="340" font-size="8.5" class="bold" fill="var(--diagram-success)">&#10003; Result: Internal services remain invisible and unreachable</text>
+    <rect x="600" y="214" width="328" height="146" rx="10" fill="none" stroke="var(--diagram-danger-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Bottom Takeaway Rail -->
+  <rect x="32" y="372" width="896" height="26" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+  <text x="44" y="389" font-size="10.5">
+    <tspan class="bold" fill="var(--diagram-accent)">Key Rule:</tspan>
+    <tspan class="muted" dx="6">Resolve DNS and validate the destination IP before opening connections. Route outbound fetches through a dedicated isolated proxy.</tspan>
+  </text>
+</svg>

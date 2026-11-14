@@ -62,7 +62,7 @@ Recommended learning path
    gateways, caching, storage, security, and observability guidance.
 10. **Backend Development and Security**: Structure server-side applications,
     apply :doc:`REST API design patterns <backend/rest_api_design_patterns>`, guard
-    endpoints against :doc:`Web Security Threats <backend/web_security_threats>`, secure
+    endpoints against :doc:`Backend Security Vulnerabilities <backend/web_security_threats>`, secure
     workflows with :doc:`Authentication <authentication/index>`, and build production
     services using :doc:`Spring Boot <backend/spring_boot/index>`, :doc:`Django <backend/django/index>`,
     or :doc:`FastAPI <backend/fastapi/index>` in :doc:`Backend Development <backend/index>`.

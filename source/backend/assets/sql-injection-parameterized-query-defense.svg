@@ -1,0 +1,260 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" role="img" aria-labelledby="title desc">
+  <title id="title">SQL Injection: String Concatenation vs Parameterized Queries</title>
+  <desc id="desc">Comparison of SQL Injection vulnerability and defense. In the vulnerable flow, untrusted user input is concatenated directly into SQL syntax, altering the query parse tree and exposing the entire database. In the secure flow, prepared statements compile SQL structure beforehand, binding input strictly as literal data parameters that cannot execute commands.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #f8fafc;
+        --diagram-surface: #ffffff;
+        --diagram-surface-subtle: #f1f5f9;
+        --diagram-text: #0f172a;
+        --diagram-muted: #526176;
+        --diagram-border: #cbd5e1;
+        --diagram-line: #64748b;
+        --diagram-danger: #dc2626;
+        --diagram-danger-bg: #fef2f2;
+        --diagram-danger-border: #fca5a5;
+        --badge-danger-text: #ffffff;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ecfdf5;
+        --diagram-success-border: #6ee7b7;
+        --badge-success-text: #ffffff;
+        --diagram-accent: #0f6cbd;
+        --diagram-accent-bg: #eff6ff;
+        --diagram-accent-border: #bfdbfe;
+        --diagram-code-bg: #0f172a;
+        --diagram-code-text: #38bdf8;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0f172a;
+          --diagram-surface: #1e293b;
+          --diagram-surface-subtle: #172437;
+          --diagram-text: #f1f5f9;
+          --diagram-muted: #94a3b8;
+          --diagram-border: #334155;
+          --diagram-line: #94a3b8;
+          --diagram-danger: #f87171;
+          --diagram-danger-bg: #371717;
+          --diagram-danger-border: #7f1d1d;
+          --badge-danger-text: #450a0a;
+          --diagram-success: #34d399;
+          --diagram-success-bg: #13392f;
+          --diagram-success-border: #065f46;
+          --badge-success-text: #022c22;
+          --diagram-accent: #60a5fa;
+          --diagram-accent-bg: #1e3a5f;
+          --diagram-accent-border: #1d4ed8;
+          --diagram-code-bg: #030712;
+          --diagram-code-text: #7dd3fc;
+        }
+      }
+      [data-theme="dark"] {
+        --diagram-bg: #0f172a;
+        --diagram-surface: #1e293b;
+        --diagram-surface-subtle: #172437;
+        --diagram-text: #f1f5f9;
+        --diagram-muted: #94a3b8;
+        --diagram-border: #334155;
+        --diagram-line: #94a3b8;
+        --diagram-danger: #f87171;
+        --diagram-danger-bg: #371717;
+        --diagram-danger-border: #7f1d1d;
+        --badge-danger-text: #450a0a;
+        --diagram-success: #34d399;
+        --diagram-success-bg: #13392f;
+        --diagram-success-border: #065f46;
+        --badge-success-text: #022c22;
+        --diagram-accent: #60a5fa;
+        --diagram-accent-bg: #1e3a5f;
+        --diagram-accent-border: #1d4ed8;
+        --diagram-code-bg: #030712;
+        --diagram-code-text: #7dd3fc;
+      }
+      [data-theme="light"] {
+        --diagram-bg: #f8fafc;
+        --diagram-surface: #ffffff;
+        --diagram-surface-subtle: #f1f5f9;
+        --diagram-text: #0f172a;
+        --diagram-muted: #526176;
+        --diagram-border: #cbd5e1;
+        --diagram-line: #64748b;
+        --diagram-danger: #dc2626;
+        --diagram-danger-bg: #fef2f2;
+        --diagram-danger-border: #fca5a5;
+        --badge-danger-text: #ffffff;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ecfdf5;
+        --diagram-success-border: #6ee7b7;
+        --badge-success-text: #ffffff;
+        --diagram-accent: #0f6cbd;
+        --diagram-accent-bg: #eff6ff;
+        --diagram-accent-border: #bfdbfe;
+        --diagram-code-bg: #0f172a;
+        --diagram-code-text: #38bdf8;
+      }
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: var(--diagram-text); }
+      .muted { fill: var(--diagram-muted); }
+      .bold { font-weight: 700; }
+      .semi { font-weight: 600; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .badge-danger-text { fill: var(--badge-danger-text, #ffffff) !important; }
+      .badge-success-text { fill: var(--badge-success-text, #ffffff) !important; }
+      .danger-text { fill: var(--diagram-danger); }
+      .success-text { fill: var(--diagram-success); }
+      .flow-path { fill: none; stroke-linecap: round; }
+      .stream-danger { stroke-dasharray: 4 6; animation: flow-danger 2.5s linear infinite; }
+      .stream-secure { stroke-dasharray: 4 6; animation: flow-secure 2.5s linear infinite; }
+      @keyframes flow-danger { to { stroke-dashoffset: -20; } }
+      @keyframes flow-secure { to { stroke-dashoffset: -20; } }
+      .flow-packet { pointer-events: none; }
+      @media (prefers-reduced-motion: reduce) {
+        .stream-danger, .stream-secure { animation: none !important; stroke-dasharray: none; }
+        .flow-packet { display: none !important; }
+      }
+    </style>
+    <marker id="sqli-arr-danger" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="11" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 L11 5 L1 9 L3.5 5 Z" fill="var(--diagram-danger)"/>
+    </marker>
+    <marker id="sqli-arr-success" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="11" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 L11 5 L1 9 L3.5 5 Z" fill="var(--diagram-success)"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Surface -->
+  <rect x="1" y="1" width="958" height="378" rx="16" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1.5"/>
+
+  <!-- Title & Subtitle -->
+  <text x="32" y="36" font-size="20" class="bold">SQL Injection: String Concatenation vs. Parameterized Queries</text>
+  <text x="32" y="56" font-size="13" class="muted">How malicious input manipulates SQL syntax trees vs strict parameter binding separating code from literal data</text>
+
+  <!-- Connectors (DOM Order 1: behind nodes) -->
+  <!-- Left Side: Vulnerable Flow Connectors -->
+  <path d="M 139 256 H 171" stroke="var(--diagram-danger)" stroke-width="2" marker-end="url(#sqli-arr-danger)" class="flow-path stream-danger"/>
+  <circle class="flow-packet" r="4" fill="var(--diagram-danger)" opacity="0.9">
+    <animateMotion dur="2.4s" repeatCount="indefinite" path="M 139 256 H 171"/>
+  </circle>
+
+  <path d="M 286 256 H 318" stroke="var(--diagram-danger)" stroke-width="2" marker-end="url(#sqli-arr-danger)" class="flow-path stream-danger"/>
+  <circle class="flow-packet" r="4" fill="var(--diagram-danger)" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.8s"/>
+    <animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite" path="M 286 256 H 318"/>
+  </circle>
+
+  <!-- Right Side: Secure Flow Connectors -->
+  <path d="M 599 256 H 631" stroke="var(--diagram-success)" stroke-width="2" marker-end="url(#sqli-arr-success)" class="flow-path stream-secure"/>
+  <circle class="flow-packet" r="4" fill="var(--diagram-success)" opacity="0.9">
+    <animateMotion dur="2.4s" repeatCount="indefinite" path="M 599 256 H 631"/>
+  </circle>
+
+  <path d="M 746 256 H 778" stroke="var(--diagram-success)" stroke-width="2" marker-end="url(#sqli-arr-success)" class="flow-path stream-secure"/>
+  <circle class="flow-packet" r="4" fill="var(--diagram-success)" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.8s"/>
+    <animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite" path="M 746 256 H 778"/>
+  </circle>
+
+  <!-- NODES & CARDS (DOM Order 2) -->
+
+  <!-- LEFT PANEL: Vulnerable Dynamic Query -->
+  <g id="panel-vulnerable">
+    <rect x="32" y="74" width="436" height="258" rx="10" fill="var(--diagram-surface)"/>
+    <path d="M 32 84 A 10 10 0 0 1 42 74 H 458 A 10 10 0 0 1 468 84 V 104 H 32 Z" fill="var(--diagram-danger-bg)"/>
+    <line x1="32" y1="104" x2="468" y2="104" stroke="var(--diagram-danger-border)" stroke-width="1"/>
+    <text x="46" y="94" font-size="11" class="bold" fill="var(--diagram-danger)">VULNERABLE: STRING CONCATENATION</text>
+    <rect x="376" y="80" width="82" height="18" rx="4" fill="var(--diagram-danger)"/>
+    <text x="417" y="93" font-size="8.5" class="bold badge-danger-text" text-anchor="middle">EXPLOITABLE</text>
+
+    <!-- Code Block -->
+    <rect x="44" y="112" width="412" height="58" rx="6" fill="var(--diagram-code-bg)"/>
+    <text x="54" y="128" font-size="9" class="mono" fill="var(--diagram-code-text)">String sql = "SELECT id FROM users WHERE email = '"</text>
+    <text x="54" y="144" font-size="9" class="mono" fill="#f87171;">           + email + "';"; // Injects into AST</text>
+    <text x="54" y="160" font-size="9" class="mono" fill="var(--diagram-code-text)">Statement stmt = connection.createStatement();</text>
+
+    <text x="44" y="186" font-size="9.5" class="muted">User input becomes executable SQL syntax. The query parser cannot distinguish</text>
+    <text x="44" y="200" font-size="9.5" class="muted">developer intentions from injected boolean operators or comments.</text>
+
+    <!-- Flow Steps inside Panel -->
+    <!-- Step 1: Input -->
+    <rect x="44" y="222" width="95" height="68" rx="6" fill="var(--diagram-danger-bg)" stroke="var(--diagram-danger-border)" stroke-width="1"/>
+    <text x="91" y="238" font-size="9" class="bold" text-anchor="middle">1. User Input</text>
+    <text x="91" y="254" font-size="8.5" class="mono" fill="var(--diagram-danger)" text-anchor="middle">' OR 1=1 --</text>
+    <text x="91" y="270" font-size="7.5" class="muted" text-anchor="middle">Malicious quote</text>
+    <text x="91" y="282" font-size="7" fill="var(--diagram-danger)" text-anchor="middle">Syntax Alteration</text>
+
+    <!-- Step 2: Concat -->
+    <rect x="171" y="222" width="115" height="68" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="228" y="238" font-size="9" class="bold" text-anchor="middle">2. Concat Syntax</text>
+    <text x="228" y="254" font-size="8" class="mono" fill="var(--diagram-danger)" text-anchor="middle">WHERE email=''</text>
+    <text x="228" y="268" font-size="8" class="mono" fill="var(--diagram-danger)" text-anchor="middle">OR 1=1 --'</text>
+    <text x="228" y="282" font-size="7" fill="var(--diagram-danger)" text-anchor="middle">Predicate Bypassed</text>
+
+    <!-- Step 3: Database Exfiltration -->
+    <rect x="318" y="222" width="135" height="68" rx="6" fill="var(--diagram-danger-bg)" stroke="var(--diagram-danger-border)" stroke-width="1"/>
+    <text x="385" y="236" font-size="8.5" class="bold" text-anchor="middle">3. Database Result</text>
+    <g transform="translate(371, 240)">
+      <ellipse cx="14" cy="4" rx="14" ry="3.5" fill="var(--diagram-danger-bg)" stroke="var(--diagram-danger)" stroke-width="1"/>
+      <path d="M 0 4 V 14 A 14 3.5 0 0 0 28 14 V 4" fill="none" stroke="var(--diagram-danger)" stroke-width="1"/>
+      <ellipse cx="14" cy="9" rx="14" ry="3" fill="none" stroke="var(--diagram-danger)" stroke-width="1"/>
+    </g>
+    <text x="385" y="268" font-size="8" class="bold" fill="var(--diagram-danger)" text-anchor="middle">DATA EXFILTRATED</text>
+    <text x="385" y="281" font-size="7.5" class="muted" text-anchor="middle">Dumps Entire Table</text>
+
+    <text x="44" y="316" font-size="9.5" class="bold" fill="var(--diagram-danger)">&#9888; Impact: Entire user table dumped without authentication</text>
+    <rect x="32" y="74" width="436" height="258" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- RIGHT PANEL: Secure Parameterized Query -->
+  <g id="panel-secure">
+    <rect x="492" y="74" width="436" height="258" rx="10" fill="var(--diagram-surface)"/>
+    <path d="M 492 84 A 10 10 0 0 1 502 74 H 918 A 10 10 0 0 1 928 84 V 104 H 492 Z" fill="var(--diagram-success-bg)"/>
+    <line x1="492" y1="104" x2="928" y2="104" stroke="var(--diagram-success-border)" stroke-width="1"/>
+    <text x="506" y="94" font-size="11" class="bold" fill="var(--diagram-success)">SECURE: PARAMETERIZED STATEMENTS</text>
+    <rect x="850" y="80" width="68" height="18" rx="4" fill="var(--diagram-success)"/>
+    <text x="884" y="93" font-size="8.5" class="bold badge-success-text" text-anchor="middle">PROTECTED</text>
+
+    <!-- Code Block -->
+    <rect x="504" y="112" width="412" height="58" rx="6" fill="var(--diagram-code-bg)"/>
+    <text x="514" y="128" font-size="9" class="mono" fill="var(--diagram-code-text)">String sql = "SELECT id FROM users WHERE email = ?";</text>
+    <text x="514" y="144" font-size="9" class="mono" fill="var(--diagram-code-text)">PreparedStatement stmt = conn.prepareStatement(sql);</text>
+    <text x="514" y="160" font-size="9" class="mono" fill="#4ade80;">stmt.setString(1, email); // Literal parameter binding</text>
+
+    <text x="504" y="186" font-size="9.5" class="muted">SQL grammar is pre-compiled into an immutable query execution tree. Bound</text>
+    <text x="504" y="200" font-size="9.5" class="muted">parameters are transmitted out-of-band and treated strictly as literal data.</text>
+
+    <!-- Flow Steps inside Panel -->
+    <!-- Step 1: Input -->
+    <rect x="504" y="222" width="95" height="68" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="551" y="238" font-size="9" class="bold" text-anchor="middle">1. User Input</text>
+    <text x="551" y="254" font-size="8.5" class="mono" fill="var(--diagram-muted)" text-anchor="middle">' OR 1=1 --</text>
+    <text x="551" y="270" font-size="7.5" class="muted" text-anchor="middle">Raw string value</text>
+    <text x="551" y="282" font-size="7" fill="var(--diagram-success)" text-anchor="middle">Zero Code Drift</text>
+
+    <!-- Step 2: Bound Parameter -->
+    <rect x="631" y="222" width="115" height="68" rx="6" fill="var(--diagram-success-bg)" stroke="var(--diagram-success-border)" stroke-width="1"/>
+    <text x="688" y="238" font-size="9" class="bold" text-anchor="middle">2. Parameter Binder</text>
+    <text x="688" y="254" font-size="8" class="mono" fill="var(--diagram-success)" text-anchor="middle">WHERE email = ?</text>
+    <text x="688" y="268" font-size="8" class="muted" text-anchor="middle">Strict data type</text>
+    <text x="688" y="282" font-size="7" fill="var(--diagram-success)" text-anchor="middle">&#10003; Bound as Literal</text>
+
+    <!-- Step 3: Database Protected Result -->
+    <rect x="778" y="222" width="135" height="68" rx="6" fill="var(--diagram-success-bg)" stroke="var(--diagram-success-border)" stroke-width="1"/>
+    <text x="845" y="236" font-size="8.5" class="bold" text-anchor="middle">3. Database Result</text>
+    <g transform="translate(831, 240)">
+      <ellipse cx="14" cy="4" rx="14" ry="3.5" fill="var(--diagram-success-bg)" stroke="var(--diagram-success)" stroke-width="1"/>
+      <path d="M 0 4 V 14 A 14 3.5 0 0 0 28 14 V 4" fill="none" stroke="var(--diagram-success)" stroke-width="1"/>
+      <ellipse cx="14" cy="9" rx="14" ry="3" fill="none" stroke="var(--diagram-success)" stroke-width="1"/>
+    </g>
+    <text x="845" y="268" font-size="8" class="bold" fill="var(--diagram-success)" text-anchor="middle">SAFE (0 ROWS MATCH)</text>
+    <text x="845" y="281" font-size="7.5" class="muted" text-anchor="middle">Zero Syntax Tampering</text>
+
+    <text x="504" y="316" font-size="9.5" class="bold" fill="var(--diagram-success)">&#10003; Defense: SQL syntax is completely immune to quotes and logic injections</text>
+    <rect x="492" y="74" width="436" height="258" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Bottom Takeaway Rail -->
+  <rect x="32" y="342" width="896" height="26" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+  <text x="44" y="359" font-size="10.5">
+    <tspan class="bold" fill="var(--diagram-accent)">Key Rule:</tspan>
+    <tspan class="muted" dx="6">Never concatenate user strings into SQL. Always use PreparedStatement (JDBC), parameterized ORM queries, or bind variables.</tspan>
+  </text>
+</svg>

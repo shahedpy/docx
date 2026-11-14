@@ -1,0 +1,276 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" role="img" aria-labelledby="title desc">
+  <title id="title">Broken Authentication: Insecure Tokens vs Hardened Session Lifecycle</title>
+  <desc id="desc">Comparison of authentication and session management security. In the vulnerable path, un-throttled logins, non-expiring tokens, and scripts reading cookies from local storage allow attackers to hijack accounts. In the secure path, MFA, login rate limiting, HttpOnly Secure SameSite cookies, session rotation, and server-side revocation protect user identity.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #f8fafc;
+        --diagram-surface: #ffffff;
+        --diagram-surface-subtle: #f1f5f9;
+        --diagram-text: #0f172a;
+        --diagram-muted: #526176;
+        --diagram-border: #cbd5e1;
+        --diagram-line: #64748b;
+        --diagram-danger: #dc2626;
+        --diagram-danger-bg: #fef2f2;
+        --diagram-danger-border: #fca5a5;
+        --badge-danger-text: #ffffff;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ecfdf5;
+        --diagram-success-border: #6ee7b7;
+        --badge-success-text: #ffffff;
+        --diagram-accent: #0f6cbd;
+        --diagram-accent-bg: #eff6ff;
+        --diagram-accent-border: #bfdbfe;
+        --diagram-code-bg: #0f172a;
+        --diagram-code-text: #38bdf8;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0f172a;
+          --diagram-surface: #1e293b;
+          --diagram-surface-subtle: #172437;
+          --diagram-text: #f1f5f9;
+          --diagram-muted: #94a3b8;
+          --diagram-border: #334155;
+          --diagram-line: #94a3b8;
+          --diagram-danger: #f87171;
+          --diagram-danger-bg: #371717;
+          --diagram-danger-border: #7f1d1d;
+          --badge-danger-text: #450a0a;
+          --diagram-success: #34d399;
+          --diagram-success-bg: #13392f;
+          --diagram-success-border: #065f46;
+          --badge-success-text: #022c22;
+          --diagram-accent: #60a5fa;
+          --diagram-accent-bg: #1e3a5f;
+          --diagram-accent-border: #1d4ed8;
+          --diagram-code-bg: #030712;
+          --diagram-code-text: #7dd3fc;
+        }
+      }
+      [data-theme="dark"] {
+        --diagram-bg: #0f172a;
+        --diagram-surface: #1e293b;
+        --diagram-surface-subtle: #172437;
+        --diagram-text: #f1f5f9;
+        --diagram-muted: #94a3b8;
+        --diagram-border: #334155;
+        --diagram-line: #94a3b8;
+        --diagram-danger: #f87171;
+        --diagram-danger-bg: #371717;
+        --diagram-danger-border: #7f1d1d;
+        --badge-danger-text: #450a0a;
+        --diagram-success: #34d399;
+        --diagram-success-bg: #13392f;
+        --diagram-success-border: #065f46;
+        --badge-success-text: #022c22;
+        --diagram-accent: #60a5fa;
+        --diagram-accent-bg: #1e3a5f;
+        --diagram-accent-border: #1d4ed8;
+        --diagram-code-bg: #030712;
+        --diagram-code-text: #7dd3fc;
+      }
+      [data-theme="light"] {
+        --diagram-bg: #f8fafc;
+        --diagram-surface: #ffffff;
+        --diagram-surface-subtle: #f1f5f9;
+        --diagram-text: #0f172a;
+        --diagram-muted: #526176;
+        --diagram-border: #cbd5e1;
+        --diagram-line: #64748b;
+        --diagram-danger: #dc2626;
+        --diagram-danger-bg: #fef2f2;
+        --diagram-danger-border: #fca5a5;
+        --badge-danger-text: #ffffff;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ecfdf5;
+        --diagram-success-border: #6ee7b7;
+        --badge-success-text: #ffffff;
+        --diagram-accent: #0f6cbd;
+        --diagram-accent-bg: #eff6ff;
+        --diagram-accent-border: #bfdbfe;
+        --diagram-code-bg: #0f172a;
+        --diagram-code-text: #38bdf8;
+      }
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: var(--diagram-text); }
+      .muted { fill: var(--diagram-muted); }
+      .bold { font-weight: 700; }
+      .semi { font-weight: 600; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .badge-danger-text { fill: var(--badge-danger-text, #ffffff) !important; }
+      .badge-success-text { fill: var(--badge-success-text, #ffffff) !important; }
+      .danger-text { fill: var(--diagram-danger); }
+      .success-text { fill: var(--diagram-success); }
+      .flow-path { fill: none; stroke-linecap: round; }
+      .stream-danger { stroke-dasharray: 4 6; animation: flow-danger 2.5s linear infinite; }
+      .stream-secure { stroke-dasharray: 4 6; animation: flow-secure 2.5s linear infinite; }
+      @keyframes flow-danger { to { stroke-dashoffset: -20; } }
+      @keyframes flow-secure { to { stroke-dashoffset: -20; } }
+      .flow-packet { pointer-events: none; }
+      @media (prefers-reduced-motion: reduce) {
+        .stream-danger, .stream-secure { animation: none !important; stroke-dasharray: none; }
+        .flow-packet { display: none !important; }
+      }
+    </style>
+    <marker id="auth-arr-danger" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="11" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 L11 5 L1 9 L3.5 5 Z" fill="var(--diagram-danger)"/>
+    </marker>
+    <marker id="auth-arr-success" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="11" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 L11 5 L1 9 L3.5 5 Z" fill="var(--diagram-success)"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Surface -->
+  <rect x="1" y="1" width="958" height="378" rx="16" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1.5"/>
+
+  <!-- Document Header -->
+  <text x="32" y="36" font-size="20" class="bold">Broken Authentication: Session Hijacking vs. Hardened Lifecycle</text>
+  <text x="32" y="56" font-size="13" class="muted">Logging in is only half the battle: why credential defense requires MFA, rate limiting, token rotation, and cookie flags</text>
+
+  <!-- Connectors (DOM Order 1: behind nodes) -->
+  <!-- Left Side: Insecure Flow Connectors -->
+  <path d="M 132 256 H 150" stroke="var(--diagram-danger)" stroke-width="2" marker-end="url(#auth-arr-danger)" class="flow-path stream-danger"/>
+  <circle class="flow-packet" r="4" fill="var(--diagram-danger)" opacity="0.9">
+    <animateMotion dur="2.4s" repeatCount="indefinite" path="M 132 256 H 150"/>
+  </circle>
+
+  <path d="M 244 256 H 263" stroke="var(--diagram-danger)" stroke-width="2" marker-end="url(#auth-arr-danger)" class="flow-path stream-danger"/>
+  <circle class="flow-packet" r="4" fill="var(--diagram-danger)" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.8s"/>
+    <animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite" path="M 244 256 H 263"/>
+  </circle>
+
+  <path d="M 349 256 H 368" stroke="var(--diagram-danger)" stroke-width="2" marker-end="url(#auth-arr-danger)" class="flow-path stream-danger"/>
+  <circle class="flow-packet" r="4" fill="var(--diagram-danger)" opacity="0">
+    <set attributeName="opacity" to="1" begin="1.6s"/>
+    <animateMotion dur="2.4s" begin="1.6s" repeatCount="indefinite" path="M 349 256 H 368"/>
+  </circle>
+
+  <!-- Right Side: Secure Flow Connectors -->
+  <path d="M 592 256 H 610" stroke="var(--diagram-success)" stroke-width="2" marker-end="url(#auth-arr-success)" class="flow-path stream-secure"/>
+  <circle class="flow-packet" r="4" fill="var(--diagram-success)" opacity="0.9">
+    <animateMotion dur="2.4s" repeatCount="indefinite" path="M 592 256 H 610"/>
+  </circle>
+
+  <path d="M 704 256 H 723" stroke="var(--diagram-success)" stroke-width="2" marker-end="url(#auth-arr-success)" class="flow-path stream-secure"/>
+  <circle class="flow-packet" r="4" fill="var(--diagram-success)" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.8s"/>
+    <animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite" path="M 704 256 H 723"/>
+  </circle>
+
+  <path d="M 809 256 H 828" stroke="var(--diagram-success)" stroke-width="2" marker-end="url(#auth-arr-success)" class="flow-path stream-secure"/>
+  <circle class="flow-packet" r="4" fill="var(--diagram-success)" opacity="0">
+    <set attributeName="opacity" to="1" begin="1.6s"/>
+    <animateMotion dur="2.4s" begin="1.6s" repeatCount="indefinite" path="M 809 256 H 828"/>
+  </circle>
+
+  <!-- NODES & CARDS (DOM Order 2) -->
+
+  <!-- LEFT PANEL: Vulnerable Flow -->
+  <g id="auth-panel-vulnerable">
+    <rect x="32" y="74" width="436" height="258" rx="10" fill="var(--diagram-surface)"/>
+    <path d="M 32 84 A 10 10 0 0 1 42 74 H 458 A 10 10 0 0 1 468 84 V 104 H 32 Z" fill="var(--diagram-danger-bg)"/>
+    <line x1="32" y1="104" x2="468" y2="104" stroke="var(--diagram-danger-border)" stroke-width="1"/>
+    <text x="46" y="94" font-size="11" class="bold" fill="var(--diagram-danger)">VULNERABLE: INSECURE SESSION STORAGE</text>
+    <rect x="376" y="80" width="82" height="18" rx="4" fill="var(--diagram-danger)"/>
+    <text x="417" y="93" font-size="8.5" class="bold badge-danger-text" text-anchor="middle">HIJACKABLE</text>
+
+    <!-- Code Block -->
+    <rect x="44" y="112" width="412" height="58" rx="6" fill="var(--diagram-code-bg)"/>
+    <text x="54" y="128" font-size="9" class="mono" fill="var(--diagram-code-text)">// Unsafe: missing transport flags; accessible to JS</text>
+    <text x="54" y="144" font-size="9" class="mono" fill="#f87171;">Set-Cookie: session=12345; Path=/;</text>
+    <text x="54" y="160" font-size="9" class="mono" fill="var(--diagram-code-text)">// Stored in localStorage; token easily exfiltrated</text>
+
+    <text x="44" y="186" font-size="9.5" class="muted">Missing rate limiting enables brute force and credential stuffing. Tokens stored in</text>
+    <text x="44" y="200" font-size="9.5" class="muted">browser storage can be exfiltrated via XSS, and never expire or rotate.</text>
+
+    <!-- Step 1: User Login -->
+    <rect x="44" y="222" width="88" height="68" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="88" y="238" font-size="9" class="bold" text-anchor="middle">1. User Login</text>
+    <text x="88" y="254" font-size="8" class="muted" text-anchor="middle">Single-factor</text>
+    <text x="88" y="268" font-size="7.5" class="danger-text" text-anchor="middle">No Rate Limit</text>
+    <text x="88" y="280" font-size="7" class="muted" text-anchor="middle">Brute Forceable</text>
+
+    <!-- Step 2: Weak Token -->
+    <rect x="150" y="222" width="94" height="68" rx="6" fill="var(--diagram-danger-bg)" stroke="var(--diagram-danger-border)" stroke-width="1"/>
+    <text x="197" y="238" font-size="9" class="bold" text-anchor="middle">2. Weak Token</text>
+    <text x="197" y="254" font-size="8" class="mono danger-text" text-anchor="middle">sid=12345</text>
+    <text x="197" y="268" font-size="7.5" class="muted" text-anchor="middle">JS-Accessible</text>
+    <text x="197" y="280" font-size="7" class="danger-text" text-anchor="middle">No Rotation</text>
+
+    <!-- Step 3: Stolen Token -->
+    <rect x="263" y="222" width="86" height="68" rx="6" fill="var(--diagram-danger-bg)" stroke="var(--diagram-danger-border)" stroke-width="1"/>
+    <text x="306" y="238" font-size="9" class="bold" text-anchor="middle">3. Leak</text>
+    <text x="306" y="254" font-size="8" class="bold danger-text" text-anchor="middle">XSS / Sniff</text>
+    <text x="306" y="268" font-size="7.5" class="muted" text-anchor="middle">Stolen key</text>
+    <text x="306" y="280" font-size="7" class="danger-text" text-anchor="middle">Token Exfil</text>
+
+    <!-- Step 4: Account Access -->
+    <rect x="368" y="222" width="88" height="68" rx="6" fill="var(--diagram-danger-bg)" stroke="var(--diagram-danger-border)" stroke-width="1"/>
+    <text x="412" y="238" font-size="8.5" class="bold danger-text" text-anchor="middle">HIJACK</text>
+    <text x="412" y="254" font-size="7.5" class="muted" text-anchor="middle">Replayed Token</text>
+    <text x="412" y="268" font-size="7.5" class="bold danger-text" text-anchor="middle">Takeover</text>
+    <text x="412" y="280" font-size="7" class="muted" text-anchor="middle">Full Access</text>
+
+    <text x="44" y="316" font-size="9.5" class="bold" fill="var(--diagram-danger)">&#9888; Risk: Credential stuffing &amp; permanent session replay without revocation</text>
+    <rect x="32" y="74" width="436" height="258" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- RIGHT PANEL: Secure Flow -->
+  <g id="auth-panel-secure">
+    <rect x="492" y="74" width="436" height="258" rx="10" fill="var(--diagram-surface)"/>
+    <path d="M 492 84 A 10 10 0 0 1 502 74 H 918 A 10 10 0 0 1 928 84 V 104 H 492 Z" fill="var(--diagram-success-bg)"/>
+    <line x1="492" y1="104" x2="928" y2="104" stroke="var(--diagram-success-border)" stroke-width="1"/>
+    <text x="506" y="94" font-size="11" class="bold" fill="var(--diagram-success)">SECURE: MFA &amp; HARDENED COOKIES</text>
+    <rect x="850" y="80" width="68" height="18" rx="4" fill="var(--diagram-success)"/>
+    <text x="884" y="93" font-size="8.5" class="bold badge-success-text" text-anchor="middle">PROTECTED</text>
+
+    <!-- Code Block -->
+    <rect x="504" y="112" width="412" height="58" rx="6" fill="var(--diagram-code-bg)"/>
+    <text x="514" y="128" font-size="9" class="mono" fill="var(--diagram-code-text)">// Secure: HTTP-only transport; cross-site leaks blocked</text>
+    <text x="514" y="144" font-size="9" class="mono" fill="#4ade80;">Set-Cookie: session=&lt;token&gt;; Path=/; Max-Age=1800;</text>
+    <text x="514" y="160" font-size="9" class="mono" fill="#4ade80;">            HttpOnly; Secure; SameSite=Lax;</text>
+
+    <text x="504" y="186" font-size="9.5" class="muted">HttpOnly blocks JavaScript theft; Secure enforces HTTPS; SameSite mitigates CSRF.</text>
+    <text x="504" y="200" font-size="9.5" class="muted">Session IDs rotate upon authentication, and server-side stores enable instant revocation.</text>
+
+    <!-- Step 1: Login + MFA -->
+    <rect x="504" y="222" width="88" height="68" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="548" y="238" font-size="9" class="bold" text-anchor="middle">1. MFA + Rate</text>
+    <text x="548" y="254" font-size="8" class="bold success-text" text-anchor="middle">TOTP / FIDO2</text>
+    <text x="548" y="268" font-size="7.5" class="muted" text-anchor="middle">5 req/min limit</text>
+    <text x="548" y="280" font-size="7" class="success-text" text-anchor="middle">Anti-Brute Force</text>
+
+    <!-- Step 2: Protected Cookie -->
+    <rect x="610" y="222" width="94" height="68" rx="6" fill="var(--diagram-success-bg)" stroke="var(--diagram-success-border)" stroke-width="1"/>
+    <text x="657" y="238" font-size="9" class="bold" text-anchor="middle">2. Secure Cookie</text>
+    <text x="657" y="254" font-size="7.5" class="mono success-text" text-anchor="middle">HttpOnly; Secure</text>
+    <text x="657" y="268" font-size="7.5" class="muted" text-anchor="middle">SameSite=Lax</text>
+    <text x="657" y="280" font-size="7" class="success-text" text-anchor="middle">&#10003; Hidden from JS</text>
+
+    <!-- Step 3: Rotation & Revocation -->
+    <rect x="723" y="222" width="86" height="68" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="766" y="238" font-size="9" class="bold" text-anchor="middle">3. Rotation</text>
+    <text x="766" y="254" font-size="8" class="bold success-text" text-anchor="middle">Re-issue ID</text>
+    <text x="766" y="268" font-size="7.5" class="muted" text-anchor="middle">Redis blocklist</text>
+    <text x="766" y="280" font-size="7" class="success-text" text-anchor="middle">Instant Revoke</text>
+
+    <!-- Step 4: Guarded Access -->
+    <rect x="828" y="222" width="88" height="68" rx="6" fill="var(--diagram-success-bg)" stroke="var(--diagram-success-border)" stroke-width="1"/>
+    <text x="872" y="238" font-size="8.5" class="bold success-text" text-anchor="middle">SAFE API</text>
+    <text x="872" y="254" font-size="7.5" class="muted" text-anchor="middle">Validated</text>
+    <text x="872" y="268" font-size="7.5" class="bold success-text" text-anchor="middle">Active TTL</text>
+    <text x="872" y="280" font-size="7" class="success-text" text-anchor="middle">&#10003; Authenticated</text>
+
+    <text x="504" y="316" font-size="9.5" class="bold" fill="var(--diagram-success)">&#10003; Defense: Token theft blocked at transport, credentials protected by MFA</text>
+    <rect x="492" y="74" width="436" height="258" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Bottom Takeaway Rail -->
+  <rect x="32" y="342" width="896" height="26" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+  <text x="44" y="359" font-size="10.5">
+    <tspan class="bold" fill="var(--diagram-accent)">Key Rule:</tspan>
+    <tspan class="muted" dx="6">Always deliver session tokens via HttpOnly, Secure, SameSite cookies. Rotate sessions on login and maintain server-side revocation.</tspan>
+  </text>
+</svg>
