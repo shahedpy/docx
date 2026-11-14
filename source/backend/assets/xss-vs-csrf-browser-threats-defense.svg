@@ -1,0 +1,409 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 530" width="100%" height="100%" role="img" aria-labelledby="title desc">
+  <title id="title">XSS vs CSRF: Attack Vectors, Trust Boundaries, and Structural Defenses</title>
+  <desc id="desc">Architectural comparison between Cross-Site Scripting (XSS) and Cross-Site Request Forgery (CSRF). XSS injects malicious JavaScript into a trusted origin to trick the browser into executing code, defended by output encoding, safe DOM APIs, and CSP. CSRF exploits ambient session cookies to trick the browser into sending unauthorized requests from an external origin, defended by CSRF tokens, SameSite cookies, and Origin validation. HttpOnly cookies block JavaScript cookie reads but do not prevent in-session XSS actions or cross-origin CSRF.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #f8fafc;
+        --diagram-surface: #ffffff;
+        --diagram-surface-subtle: #f1f5f9;
+        --diagram-text: #0f172a;
+        --diagram-muted: #475569;
+        --diagram-border: #cbd5e1;
+        --diagram-line: #64748b;
+        --diagram-danger: #dc2626;
+        --diagram-danger-bg: #fef2f2;
+        --diagram-danger-border: #fca5a5;
+        --badge-danger-text: #ffffff;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ecfdf5;
+        --diagram-success-border: #6ee7b7;
+        --badge-success-text: #ffffff;
+        --diagram-accent: #0f6cbd;
+        --diagram-accent-bg: #eff6ff;
+        --diagram-accent-border: #93c5fd;
+        --badge-accent-text: #ffffff;
+
+        /* Amber / XSS tokens */
+        --diagram-amber: #b45309;
+        --diagram-amber-bg: #fffbeb;
+        --diagram-amber-border: #fcd34d;
+        --diagram-amber-solid: #b45309;
+        --badge-amber-text: #ffffff;
+        --badge-amber-pill-bg: #fef3c7;
+        --badge-amber-pill-border: #f59e0b;
+        --badge-amber-pill-text: #92400e;
+
+        /* Purple / CSRF tokens */
+        --diagram-purple: #6d28d9;
+        --diagram-purple-bg: #f5f3ff;
+        --diagram-purple-border: #c4b5fd;
+        --diagram-purple-solid: #6d28d9;
+        --badge-purple-text: #ffffff;
+        --badge-purple-pill-bg: #f3e8ff;
+        --badge-purple-pill-border: #a855f7;
+        --badge-purple-pill-text: #581c87;
+
+        --flow-node-bg: #ffffff;
+        --flow-node-border: #cbd5e1;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0f172a;
+          --diagram-surface: #1e293b;
+          --diagram-surface-subtle: #162235;
+          --diagram-text: #f1f5f9;
+          --diagram-muted: #94a3b8;
+          --diagram-border: #334155;
+          --diagram-line: #94a3b8;
+          --diagram-danger: #f87171;
+          --diagram-danger-bg: #371717;
+          --diagram-danger-border: #7f1d1d;
+          --badge-danger-text: #450a0a;
+          --diagram-success: #34d399;
+          --diagram-success-bg: #12382b;
+          --diagram-success-border: #059669;
+          --badge-success-text: #022c22;
+          --diagram-accent: #60a5fa;
+          --diagram-accent-bg: #172d4d;
+          --diagram-accent-border: #1d4ed8;
+          --badge-accent-text: #0f172a;
+
+          /* Amber / XSS tokens - dark mode high contrast */
+          --diagram-amber: #fbbf24;
+          --diagram-amber-bg: #291807;
+          --diagram-amber-border: #b45309;
+          --diagram-amber-solid: #fbbf24;
+          --badge-amber-text: #451a03;
+          --badge-amber-pill-bg: #2d1808;
+          --badge-amber-pill-border: #f59e0b;
+          --badge-amber-pill-text: #fef08a;
+
+          /* Purple / CSRF tokens - dark mode high contrast */
+          --diagram-purple: #c084fc;
+          --diagram-purple-bg: #1e1236;
+          --diagram-purple-border: #7e22ce;
+          --diagram-purple-solid: #c084fc;
+          --badge-purple-text: #2e1065;
+          --badge-purple-pill-bg: #24113f;
+          --badge-purple-pill-border: #a855f7;
+          --badge-purple-pill-text: #f3e8ff;
+
+          --flow-node-bg: #111d2e;
+          --flow-node-border: #334155;
+        }
+      }
+      [data-theme="dark"] {
+        --diagram-bg: #0f172a;
+        --diagram-surface: #1e293b;
+        --diagram-surface-subtle: #162235;
+        --diagram-text: #f1f5f9;
+        --diagram-muted: #94a3b8;
+        --diagram-border: #334155;
+        --diagram-line: #94a3b8;
+        --diagram-danger: #f87171;
+        --diagram-danger-bg: #371717;
+        --diagram-danger-border: #7f1d1d;
+        --badge-danger-text: #450a0a;
+        --diagram-success: #34d399;
+        --diagram-success-bg: #12382b;
+        --diagram-success-border: #059669;
+        --badge-success-text: #022c22;
+        --diagram-accent: #60a5fa;
+        --diagram-accent-bg: #172d4d;
+        --diagram-accent-border: #1d4ed8;
+        --badge-accent-text: #0f172a;
+
+        /* Amber / XSS tokens - dark mode high contrast */
+        --diagram-amber: #fbbf24;
+        --diagram-amber-bg: #291807;
+        --diagram-amber-border: #b45309;
+        --diagram-amber-solid: #fbbf24;
+        --badge-amber-text: #451a03;
+        --badge-amber-pill-bg: #2d1808;
+        --badge-amber-pill-border: #f59e0b;
+        --badge-amber-pill-text: #fef08a;
+
+        /* Purple / CSRF tokens - dark mode high contrast */
+        --diagram-purple: #c084fc;
+        --diagram-purple-bg: #1e1236;
+        --diagram-purple-border: #7e22ce;
+        --diagram-purple-solid: #c084fc;
+        --badge-purple-text: #2e1065;
+        --badge-purple-pill-bg: #24113f;
+        --badge-purple-pill-border: #a855f7;
+        --badge-purple-pill-text: #f3e8ff;
+
+        --flow-node-bg: #111d2e;
+        --flow-node-border: #334155;
+      }
+      [data-theme="light"] {
+        --diagram-bg: #f8fafc;
+        --diagram-surface: #ffffff;
+        --diagram-surface-subtle: #f1f5f9;
+        --diagram-text: #0f172a;
+        --diagram-muted: #475569;
+        --diagram-border: #cbd5e1;
+        --diagram-line: #64748b;
+        --diagram-danger: #dc2626;
+        --diagram-danger-bg: #fef2f2;
+        --diagram-danger-border: #fca5a5;
+        --badge-danger-text: #ffffff;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ecfdf5;
+        --diagram-success-border: #6ee7b7;
+        --badge-success-text: #ffffff;
+        --diagram-accent: #0f6cbd;
+        --diagram-accent-bg: #eff6ff;
+        --diagram-accent-border: #93c5fd;
+        --badge-accent-text: #ffffff;
+
+        /* Amber / XSS tokens */
+        --diagram-amber: #b45309;
+        --diagram-amber-bg: #fffbeb;
+        --diagram-amber-border: #fcd34d;
+        --diagram-amber-solid: #b45309;
+        --badge-amber-text: #ffffff;
+        --badge-amber-pill-bg: #fef3c7;
+        --badge-amber-pill-border: #f59e0b;
+        --badge-amber-pill-text: #92400e;
+
+        /* Purple / CSRF tokens */
+        --diagram-purple: #6d28d9;
+        --diagram-purple-bg: #f5f3ff;
+        --diagram-purple-border: #c4b5fd;
+        --diagram-purple-solid: #6d28d9;
+        --badge-purple-text: #ffffff;
+        --badge-purple-pill-bg: #f3e8ff;
+        --badge-purple-pill-border: #a855f7;
+        --badge-purple-pill-text: #581c87;
+
+        --flow-node-bg: #ffffff;
+        --flow-node-border: #cbd5e1;
+      }
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; fill: var(--diagram-text, #0f172a); }
+      .muted { fill: var(--diagram-muted, #475569); }
+      .bold { font-weight: 700; }
+      .semi { font-weight: 600; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+      /* Explicit theme-safe classes with high-specificity !important */
+      .badge-num-amber-text { fill: var(--badge-amber-text, #ffffff) !important; }
+      .badge-amber-pill-text { fill: var(--badge-amber-pill-text, #92400e) !important; }
+      .badge-num-purple-text { fill: var(--badge-purple-text, #ffffff) !important; }
+      .badge-purple-pill-text { fill: var(--badge-purple-pill-text, #581c87) !important; }
+      .amber-text { fill: var(--diagram-amber, #b45309) !important; }
+      .purple-text { fill: var(--diagram-purple, #6d28d9) !important; }
+      .success-text { fill: var(--diagram-success, #059669) !important; }
+      .danger-text { fill: var(--diagram-danger, #dc2626) !important; }
+      .accent-text { fill: var(--diagram-accent, #0f6cbd) !important; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 L 2.5 5 Z" fill="var(--diagram-line, #64748b)"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect x="1" y="1" width="978" height="528" rx="16" fill="var(--diagram-bg, #f8fafc)" stroke="var(--diagram-border, #cbd5e1)" stroke-width="1.5"/>
+
+  <!-- Canvas Header -->
+  <text x="32" y="34" font-size="19" class="bold">XSS vs CSRF: How Are They Different?</text>
+  <text x="32" y="53" font-size="12" class="muted">Comparing browser security threats: code execution in trusted origins vs forged requests across origins</text>
+
+  <!-- ========================================================================= -->
+  <!-- LEFT COLUMN: 01 XSS -->
+  <!-- ========================================================================= -->
+  <g id="xss-column">
+    <!-- Card Background Fill -->
+    <rect x="32" y="66" width="446" height="356" rx="12" fill="var(--diagram-surface, #ffffff)"/>
+
+    <!-- Header Badges with Generous Padding -->
+    <rect x="58" y="80" width="34" height="24" rx="6" fill="var(--diagram-amber-solid, #b45309)"/>
+    <text x="75" y="96.5" font-size="11.5" class="bold badge-num-amber-text" text-anchor="middle">01</text>
+
+    <rect x="98" y="80" width="62" height="24" rx="6" fill="var(--badge-amber-pill-bg, #fef3c7)" stroke="var(--badge-amber-pill-border, #f59e0b)" stroke-width="1.2"/>
+    <text x="129" y="96.5" font-size="12" class="bold badge-amber-pill-text" text-anchor="middle">XSS</text>
+
+    <text x="170" y="97" font-size="13.5" class="bold">Cross-Site Scripting</text>
+
+    <!-- Section: What happens -->
+    <text x="58" y="122" font-size="11" class="bold amber-text">What happens</text>
+    <text x="58" y="137" font-size="10.5" class="semi">Malicious JavaScript runs inside a trusted website origin.</text>
+
+    <!-- Mini Process Flow: 3 Nodes (Arrows connect cleanly edge-to-edge) -->
+    <!-- Node 1: Attacker script -->
+    <rect x="58" y="149" width="108" height="52" rx="8" fill="var(--flow-node-bg, #ffffff)" stroke="var(--diagram-danger-border, #fca5a5)" stroke-width="1.2"/>
+    <text x="112" y="169" font-size="10" class="bold" text-anchor="middle">Attacker Script</text>
+    <text x="112" y="184" font-size="8.5" class="muted mono" text-anchor="middle">&lt;script&gt; payload</text>
+
+    <!-- Connector 1 -> 2: touches border of Node 2 exactly at x=201 -->
+    <line x1="166" y1="175" x2="201" y2="175" stroke="var(--diagram-line, #64748b)" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <!-- Node 2: User's browser -->
+    <rect x="201" y="149" width="108" height="52" rx="8" fill="var(--flow-node-bg, #ffffff)" stroke="var(--diagram-amber-border, #fcd34d)" stroke-width="1.2"/>
+    <text x="255" y="169" font-size="10" class="bold" text-anchor="middle">User Browser</text>
+    <text x="255" y="184" font-size="8.5" class="muted" text-anchor="middle">On trusted site</text>
+
+    <!-- Connector 2 -> 3: touches border of Node 3 exactly at x=344 -->
+    <line x1="309" y1="175" x2="344" y2="175" stroke="var(--diagram-line, #64748b)" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <!-- Node 3: Data theft / actions -->
+    <rect x="344" y="149" width="108" height="52" rx="8" fill="var(--flow-node-bg, #ffffff)" stroke="var(--diagram-danger-border, #fca5a5)" stroke-width="1.2"/>
+    <text x="398" y="169" font-size="10" class="bold" text-anchor="middle">Theft / Actions</text>
+    <text x="398" y="184" font-size="8.5" class="muted" text-anchor="middle">Steal tokens / DOM</text>
+
+    <!-- Section: Why it works -->
+    <text x="58" y="221" font-size="11" class="bold amber-text">Why it works</text>
+    <text x="58" y="235" font-size="10" class="semi">The app lets unsafe script execute directly in the page</text>
+    <text x="58" y="248" font-size="9" class="muted">(renders unescaped input into HTML sinks or uses innerHTML).</text>
+
+    <!-- Section: Helps prevent -->
+    <text x="58" y="273" font-size="11" class="bold success-text">Helps prevent</text>
+
+    <!-- Checkmark 1 -->
+    <circle cx="66" cy="289" r="6" fill="var(--diagram-success, #059669)"/>
+    <path d="M63.5 289 L65.5 291 L68.5 287" fill="none" stroke="var(--badge-success-text, #ffffff)" stroke-width="1.3" stroke-linecap="round"/>
+    <text x="78" y="292.5" font-size="10" class="semi">Context-aware output encoding (HTML, attributes, JS)</text>
+
+    <!-- Checkmark 2 -->
+    <circle cx="66" cy="309" r="6" fill="var(--diagram-success, #059669)"/>
+    <path d="M63.5 309 L65.5 311 L68.5 307" fill="none" stroke="var(--badge-success-text, #ffffff)" stroke-width="1.3" stroke-linecap="round"/>
+    <text x="78" y="312.5" font-size="10" class="semi">Safe DOM APIs (textContent, createElement, DOMPurify)</text>
+
+    <!-- Checkmark 3 -->
+    <circle cx="66" cy="329" r="6" fill="var(--diagram-success, #059669)"/>
+    <path d="M63.5 329 L65.5 331 L68.5 327" fill="none" stroke="var(--badge-success-text, #ffffff)" stroke-width="1.3" stroke-linecap="round"/>
+    <text x="78" y="332.5" font-size="10" class="semi">Content Security Policy (strict script-src nonces/hashes)</text>
+
+    <!-- Key Takeaway Pill: Generous width & multiline text with zero overflow -->
+    <rect x="58" y="354" width="394" height="52" rx="9" fill="var(--diagram-amber-bg, #fffbeb)" stroke="var(--diagram-amber-border, #fcd34d)" stroke-width="1.2"/>
+    <circle cx="80" cy="380" r="10" fill="var(--diagram-amber-solid, #b45309)"/>
+    <!-- Key icon -->
+    <path d="M76 380 A4 4 0 1 1 82 377 L86 377 L86 380 L84 380 L84 382 L82 382 Z" fill="var(--badge-amber-text, #ffffff)"/>
+    <text x="100" y="374" font-size="10.5">
+      <tspan class="bold amber-text">Key Takeaway: </tspan>
+      <tspan class="semi">XSS tricks the browser into executing</tspan>
+    </text>
+    <text x="100" y="390" font-size="10" class="semi">malicious JavaScript code inside the trusted website origin.</text>
+
+    <!-- Outer Card Border Stroke on Top (Mandatory) -->
+    <rect x="32" y="66" width="446" height="356" rx="12" fill="none" stroke="var(--diagram-border, #cbd5e1)" stroke-width="1.3"/>
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- RIGHT COLUMN: 02 CSRF -->
+  <!-- ========================================================================= -->
+  <g id="csrf-column">
+    <!-- Card Background Fill -->
+    <rect x="502" y="66" width="446" height="356" rx="12" fill="var(--diagram-surface, #ffffff)"/>
+
+    <!-- Header Badges with Generous Padding -->
+    <rect x="528" y="80" width="34" height="24" rx="6" fill="var(--diagram-purple-solid, #6d28d9)"/>
+    <text x="545" y="96.5" font-size="11.5" class="bold badge-num-purple-text" text-anchor="middle">02</text>
+
+    <rect x="568" y="80" width="70" height="24" rx="6" fill="var(--badge-purple-pill-bg, #f3e8ff)" stroke="var(--badge-purple-pill-border, #a855f7)" stroke-width="1.2"/>
+    <text x="603" y="96.5" font-size="12" class="bold badge-purple-pill-text" text-anchor="middle">CSRF</text>
+
+    <text x="646" y="97" font-size="13.5" class="bold">Cross-Site Request Forgery</text>
+
+    <!-- Section: What happens -->
+    <text x="528" y="122" font-size="11" class="bold purple-text">What happens</text>
+    <text x="528" y="137" font-size="10.5" class="semi">A logged-in browser is tricked into sending an unwanted request.</text>
+
+    <!-- Mini Process Flow: 3 Nodes (Arrows connect cleanly edge-to-edge) -->
+    <!-- Node 1: Malicious site -->
+    <rect x="528" y="149" width="108" height="52" rx="8" fill="var(--flow-node-bg, #ffffff)" stroke="var(--diagram-danger-border, #fca5a5)" stroke-width="1.2"/>
+    <text x="582" y="169" font-size="10" class="bold" text-anchor="middle">Malicious Site</text>
+    <text x="582" y="184" font-size="8.5" class="muted" text-anchor="middle">Attacker-controlled</text>
+
+    <!-- Connector 1 -> 2: touches border of Node 2 exactly at x=671 -->
+    <line x1="636" y1="175" x2="671" y2="175" stroke="var(--diagram-line, #64748b)" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <!-- Node 2: User's browser -->
+    <rect x="671" y="149" width="108" height="52" rx="8" fill="var(--flow-node-bg, #ffffff)" stroke="var(--diagram-purple-border, #c4b5fd)" stroke-width="1.2"/>
+    <text x="725" y="169" font-size="10" class="bold" text-anchor="middle">User Browser</text>
+    <text x="725" y="184" font-size="8.5" class="muted" text-anchor="middle">Logged in (cookies)</text>
+
+    <!-- Connector 2 -> 3: touches border of Node 3 exactly at x=814 -->
+    <line x1="779" y1="175" x2="814" y2="175" stroke="var(--diagram-line, #64748b)" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <!-- Node 3: Trusted site request -->
+    <rect x="814" y="149" width="108" height="52" rx="8" fill="var(--flow-node-bg, #ffffff)" stroke="var(--diagram-accent-border, #93c5fd)" stroke-width="1.2"/>
+    <text x="868" y="169" font-size="10" class="bold" text-anchor="middle">Trusted Site</text>
+    <text x="868" y="184" font-size="8.5" class="muted" text-anchor="middle">Mutate settings/funds</text>
+
+    <!-- Section: Why it works -->
+    <text x="528" y="221" font-size="11" class="bold purple-text">Why it works</text>
+    <text x="528" y="235" font-size="10" class="semi">The browser automatically sends ambient cookies / credentials</text>
+    <text x="528" y="248" font-size="9" class="muted">(attached on cross-origin requests triggered by external sites).</text>
+
+    <!-- Section: Helps prevent -->
+    <text x="528" y="273" font-size="11" class="bold success-text">Helps prevent</text>
+
+    <!-- Checkmark 1 -->
+    <circle cx="536" cy="289" r="6" fill="var(--diagram-success, #059669)"/>
+    <path d="M533.5 289 L535.5 291 L538.5 287" fill="none" stroke="var(--badge-success-text, #ffffff)" stroke-width="1.3" stroke-linecap="round"/>
+    <text x="548" y="292.5" font-size="10" class="semi">Anti-CSRF synchronizer tokens (X-CSRF-Token / hidden inputs)</text>
+
+    <!-- Checkmark 2 -->
+    <circle cx="536" cy="309" r="6" fill="var(--diagram-success, #059669)"/>
+    <path d="M533.5 309 L535.5 311 L538.5 307" fill="none" stroke="var(--badge-success-text, #ffffff)" stroke-width="1.3" stroke-linecap="round"/>
+    <text x="548" y="312.5" font-size="10" class="semi">SameSite cookies (SameSite=Lax / SameSite=Strict attributes)</text>
+
+    <!-- Checkmark 3 -->
+    <circle cx="536" cy="329" r="6" fill="var(--diagram-success, #059669)"/>
+    <path d="M533.5 329 L535.5 331 L538.5 327" fill="none" stroke="var(--badge-success-text, #ffffff)" stroke-width="1.3" stroke-linecap="round"/>
+    <text x="548" y="332.5" font-size="10" class="semi">Origin and Referer header verification on mutating methods</text>
+
+    <!-- Key Takeaway Pill: Generous width & multiline text with zero overflow -->
+    <rect x="528" y="354" width="394" height="52" rx="9" fill="var(--diagram-purple-bg, #f5f3ff)" stroke="var(--diagram-purple-border, #c4b5fd)" stroke-width="1.2"/>
+    <circle cx="550" cy="380" r="10" fill="var(--diagram-purple-solid, #6d28d9)"/>
+    <!-- Key icon -->
+    <path d="M546 380 A4 4 0 1 1 552 377 L556 377 L556 380 L554 380 L554 382 L552 382 Z" fill="var(--badge-purple-text, #ffffff)"/>
+    <text x="570" y="374" font-size="10.5">
+      <tspan class="bold purple-text">Key Takeaway: </tspan>
+      <tspan class="semi">CSRF tricks the browser into sending an</tspan>
+    </text>
+    <text x="570" y="390" font-size="10" class="semi">unwanted authenticated request to a trusted application.</text>
+
+    <!-- Outer Card Border Stroke on Top (Mandatory) -->
+    <rect x="502" y="66" width="446" height="356" rx="12" fill="none" stroke="var(--diagram-border, #cbd5e1)" stroke-width="1.3"/>
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- BOTTOM COMPARISON & TAKEAWAY BANNER -->
+  <!-- ========================================================================= -->
+  <g id="bottom-banner">
+    <!-- Banner Background Fill -->
+    <rect x="32" y="434" width="916" height="76" rx="10" fill="var(--diagram-surface-subtle, #f1f5f9)"/>
+
+    <!-- Row 1: Key Difference -->
+    <rect x="48" y="443" width="114" height="24" rx="6" fill="var(--diagram-accent-bg, #eff6ff)" stroke="var(--diagram-accent-border, #93c5fd)" stroke-width="1.1"/>
+    <text x="105" y="459" font-size="9" class="bold accent-text" text-anchor="middle">KEY DIFFERENCE</text>
+
+    <text x="174" y="459" font-size="11.5">
+      <tspan class="bold amber-text">XSS</tspan>
+      <tspan class="semi"> = Malicious script executes inside your site's origin</tspan>
+      <tspan fill="var(--diagram-muted, #475569)">   vs.   </tspan>
+      <tspan class="bold purple-text">CSRF</tspan>
+      <tspan class="semi"> = Unwanted request sent from user's browser across origins</tspan>
+    </text>
+
+    <!-- Separator Line -->
+    <line x1="48" y1="474" x2="936" y2="474" stroke="var(--diagram-border, #cbd5e1)" stroke-width="1" stroke-dasharray="3 3"/>
+
+    <!-- Row 2: Security Takeaway (HttpOnly Cookie Boundary) -->
+    <rect x="48" y="480" width="114" height="22" rx="6" fill="var(--diagram-amber-bg, #fffbeb)" stroke="var(--diagram-amber-border, #fcd34d)" stroke-width="1.1"/>
+    <text x="105" y="495" font-size="9" class="bold amber-text" text-anchor="middle">CRITICAL NOTE</text>
+
+    <text x="174" y="495.5" font-size="10.5">
+      <tspan class="bold">HttpOnly cookies</tspan>
+      <tspan> protect session cookies from direct JavaScript access, but do </tspan>
+      <tspan class="bold danger-text">not</tspan>
+      <tspan> stop in-session XSS actions or CSRF risks on their own.</tspan>
+    </text>
+
+    <!-- Outer Banner Border Stroke on Top (Mandatory) -->
+    <rect x="32" y="434" width="916" height="76" rx="10" fill="none" stroke="var(--diagram-border, #cbd5e1)" stroke-width="1.3"/>
+  </g>
+</svg>
