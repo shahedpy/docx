@@ -1,0 +1,399 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="100%" height="100%" role="img" aria-labelledby="wf-title wf-desc">
+  <title id="wf-title">Essential Linux Commands Daily Terminal Workflow</title>
+  <desc id="wf-desc">An interactive operational lifecycle connecting six workflow stages: navigation, file operations, search and inspection, permissions and elevation, service supervision, and archival transfer.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #007C83;
+        --diagram-accent-surface: #ECFEFF;
+        --diagram-accent-border: #A5F3FC;
+        --diagram-success: #0D9488;
+        --diagram-success-surface: #F0FDFA;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-code-bg: #0F172A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-text: #E2E8F0;
+        --diagram-code-accent: #2DD4BF;
+        --diagram-code-border: #334155;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B132B;
+          --diagram-surface: #111D38;
+          --diagram-surface-strong: #172547;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #2D3F66;
+          --diagram-border-subtle: #1E2E4E;
+          --diagram-accent: #2DD4BF;
+          --diagram-accent-surface: #133945;
+          --diagram-accent-border: #0E7490;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #78350F;
+          --diagram-code-bg: #060B17;
+          --diagram-code-header: #0F172A;
+          --diagram-code-text: #E2E8F0;
+          --diagram-code-accent: #2DD4BF;
+          --diagram-code-border: #1E293B;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: 0.35;
+          --badge-accent-text: #042F2E;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B132B;
+        --diagram-surface: #111D38;
+        --diagram-surface-strong: #172547;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #2D3F66;
+        --diagram-border-subtle: #1E2E4E;
+        --diagram-accent: #2DD4BF;
+        --diagram-accent-surface: #133945;
+        --diagram-accent-border: #0E7490;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #78350F;
+        --diagram-code-bg: #060B17;
+        --diagram-code-header: #0F172A;
+        --diagram-code-text: #E2E8F0;
+        --diagram-code-accent: #2DD4BF;
+        --diagram-code-border: #1E293B;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: 0.35;
+        --badge-accent-text: #042F2E;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #007C83;
+        --diagram-accent-surface: #ECFEFF;
+        --diagram-accent-border: #A5F3FC;
+        --diagram-success: #0D9488;
+        --diagram-success-surface: #F0FDFA;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-code-bg: #0F172A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-text: #E2E8F0;
+        --diagram-code-accent: #2DD4BF;
+        --diagram-code-border: #334155;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+      }
+
+      @keyframes blink-cursor {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0; }
+      }
+      .cursor {
+        animation: blink-cursor 1s infinite;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .cursor {
+          animation: none !important;
+          opacity: 1 !important;
+        }
+      }
+    </style>
+    <filter id="wf-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+    <marker id="wf-arrow" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L11 5L1 9L3 5Z" fill="var(--diagram-accent)"/>
+    </marker>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="1200" height="720" rx="20" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
+
+  <!-- Header Section -->
+  <text x="50" y="44" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-accent)" letter-spacing="1">
+    <tspan x="50" dy="0">DEVOPS / LINUX CLI ARCHITECTURE</tspan>
+  </text>
+  <text x="50" y="80" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="28" font-weight="800" fill="var(--diagram-title)">
+    <tspan x="50" dy="0">Essential Linux Commands Daily Terminal Workflow</tspan>
+  </text>
+  <text x="50" y="110" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="15" font-weight="400" fill="var(--diagram-text-muted)">
+    <tspan x="50" dy="0">The end-to-end developer operational lifecycle: navigating filesystems, inspecting state, and supervising services.</tspan>
+  </text>
+
+  <!-- Connectors between stages -->
+  <line x1="220" y1="262" x2="235" y2="262" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#wf-arrow)"/>
+  <line x1="405" y1="262" x2="420" y2="262" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#wf-arrow)"/>
+  <line x1="590" y1="262" x2="605" y2="262" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#wf-arrow)"/>
+  <line x1="775" y1="262" x2="790" y2="262" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#wf-arrow)"/>
+  <line x1="960" y1="262" x2="975" y2="262" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#wf-arrow)"/>
+
+  <!-- ==================== STAGE 1: Navigation ==================== -->
+  <g id="stage-1" transform="translate(50, 138)">
+    <rect width="170" height="245" rx="10" fill="var(--diagram-surface)" filter="url(#wf-shadow)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 160 0 Q 170 0 170 10 L 170 38 L 0 38 Z" fill="var(--diagram-accent-surface)"/>
+    <line x1="0" y1="38" x2="170" y2="38" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+
+    <rect x="12" y="10" width="22" height="18" rx="4" fill="var(--diagram-accent)"/>
+    <text x="23" y="23" font-family="Inter, -apple-system, sans-serif" font-size="11" font-weight="700" fill="var(--badge-accent-text)" text-anchor="middle">1</text>
+    <text x="42" y="24" font-family="Inter, -apple-system, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Navigation</text>
+    
+    <text x="14" y="60" font-family="Inter, -apple-system, sans-serif" font-size="11" font-weight="600" fill="var(--diagram-text)">Context &amp; Paths</text>
+    <text x="14" y="76" font-family="Inter, -apple-system, sans-serif" font-size="10" fill="var(--diagram-text-muted)">
+      <tspan x="14" dy="0">Orient location and</tspan>
+      <tspan x="14" dy="14">traverse tree.</tspan>
+    </text>
+
+    <rect x="10" y="110" width="150" height="118" rx="6" fill="var(--diagram-code-bg)" stroke="var(--diagram-code-border)" stroke-width="1"/>
+    <text x="18" y="130" font-family="Menlo, Monaco, monospace" font-size="10" fill="var(--diagram-code-accent)">$ pwd</text>
+    <text x="18" y="146" font-family="Menlo, Monaco, monospace" font-size="9" fill="var(--diagram-text-muted)">/home/user/apps</text>
+    <text x="18" y="166" font-family="Menlo, Monaco, monospace" font-size="10" fill="var(--diagram-code-accent)">$ ls -la</text>
+    <text x="18" y="182" font-family="Menlo, Monaco, monospace" font-size="9" fill="var(--diagram-text-muted)">total 32 drwxr-x</text>
+    <text x="18" y="202" font-family="Menlo, Monaco, monospace" font-size="10" fill="var(--diagram-code-accent)">$ cd projects</text>
+    <text x="18" y="218" font-family="Menlo, Monaco, monospace" font-size="9" fill="var(--diagram-text-muted)">clear: reset view</text>
+
+    <rect width="170" height="245" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.2" pointer-events="none"/>
+  </g>
+
+  <!-- ==================== STAGE 2: File Creation ==================== -->
+  <g id="stage-2" transform="translate(235, 138)">
+    <rect width="170" height="245" rx="10" fill="var(--diagram-surface)" filter="url(#wf-shadow)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 160 0 Q 170 0 170 10 L 170 38 L 0 38 Z" fill="var(--diagram-accent-surface)"/>
+    <line x1="0" y1="38" x2="170" y2="38" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+
+    <rect x="12" y="10" width="22" height="18" rx="4" fill="var(--diagram-accent)"/>
+    <text x="23" y="23" font-family="Inter, -apple-system, sans-serif" font-size="11" font-weight="700" fill="var(--badge-accent-text)" text-anchor="middle">2</text>
+    <text x="42" y="24" font-family="Inter, -apple-system, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">File &amp; Dir Ops</text>
+
+    <text x="14" y="60" font-family="Inter, -apple-system, sans-serif" font-size="11" font-weight="600" fill="var(--diagram-text)">Create &amp; Organize</text>
+    <text x="14" y="76" font-family="Inter, -apple-system, sans-serif" font-size="10" fill="var(--diagram-text-muted)">
+      <tspan x="14" dy="0">Scaffold nodes and</tspan>
+      <tspan x="14" dy="14">maintain backups.</tspan>
+    </text>
+
+    <rect x="10" y="110" width="150" height="118" rx="6" fill="var(--diagram-code-bg)" stroke="var(--diagram-code-border)" stroke-width="1"/>
+    <text x="18" y="130" font-family="Menlo, Monaco, monospace" font-size="10" fill="var(--diagram-code-accent)">$ mkdir demo</text>
+    <text x="18" y="148" font-family="Menlo, Monaco, monospace" font-size="10" fill="var(--diagram-code-accent)">$ touch file.txt</text>
+    <text x="18" y="166" font-family="Menlo, Monaco, monospace" font-size="10" fill="var(--diagram-code-accent)">$ cp file.txt bak</text>
+    <text x="18" y="184" font-family="Menlo, Monaco, monospace" font-size="10" fill="var(--diagram-code-accent)">$ mv bak archive/</text>
+    <text x="18" y="202" font-family="Menlo, Monaco, monospace" font-size="10" fill="var(--diagram-code-accent)">$ rm old.log</text>
+    <text x="18" y="218" font-family="Menlo, Monaco, monospace" font-size="9" fill="var(--diagram-text-muted)">rmdir: empty dir</text>
+
+    <rect width="170" height="245" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.2" pointer-events="none"/>
+  </g>
+
+  <!-- ==================== STAGE 3: Search & Inspect ==================== -->
+  <g id="stage-3" transform="translate(420, 138)">
+    <rect width="170" height="245" rx="10" fill="var(--diagram-surface)" filter="url(#wf-shadow)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 160 0 Q 170 0 170 10 L 170 38 L 0 38 Z" fill="var(--diagram-accent-surface)"/>
+    <line x1="0" y1="38" x2="170" y2="38" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+
+    <rect x="12" y="10" width="22" height="18" rx="4" fill="var(--diagram-accent)"/>
+    <text x="23" y="23" font-family="Inter, -apple-system, sans-serif" font-size="11" font-weight="700" fill="var(--badge-accent-text)" text-anchor="middle">3</text>
+    <text x="42" y="24" font-family="Inter, -apple-system, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Inspect &amp; Search</text>
+
+    <text x="14" y="60" font-family="Inter, -apple-system, sans-serif" font-size="11" font-weight="600" fill="var(--diagram-text)">Pattern Matching</text>
+    <text x="14" y="76" font-family="Inter, -apple-system, sans-serif" font-size="10" fill="var(--diagram-text-muted)">
+      <tspan x="14" dy="0">Query logs, crawl</tspan>
+      <tspan x="14" dy="14">trees, read text.</tspan>
+    </text>
+
+    <rect x="10" y="110" width="150" height="118" rx="6" fill="var(--diagram-code-bg)" stroke="var(--diagram-code-border)" stroke-width="1"/>
+    <text x="18" y="128" font-family="Menlo, Monaco, monospace" font-size="10" fill="var(--diagram-code-accent)">$ grep "error" log</text>
+    <text x="18" y="146" font-family="Menlo, Monaco, monospace" font-size="10" fill="var(--diagram-code-accent)">$ find . -name "*.conf"</text>
+    <text x="18" y="164" font-family="Menlo, Monaco, monospace" font-size="10" fill="var(--diagram-code-accent)">$ cat app.env</text>
+    <text x="18" y="182" font-family="Menlo, Monaco, monospace" font-size="10" fill="var(--diagram-code-accent)">$ nano / vi file</text>
+    <text x="18" y="200" font-family="Menlo, Monaco, monospace" font-size="10" fill="var(--diagram-code-accent)">$ locate nginx</text>
+    <text x="18" y="218" font-family="Menlo, Monaco, monospace" font-size="9" fill="var(--diagram-text-muted)">man: help pages</text>
+
+    <rect width="170" height="245" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.2" pointer-events="none"/>
+  </g>
+
+  <!-- ==================== STAGE 4: Permissions & Sudo ==================== -->
+  <g id="stage-4" transform="translate(605, 138)">
+    <rect width="170" height="245" rx="10" fill="var(--diagram-surface)" filter="url(#wf-shadow)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 160 0 Q 170 0 170 10 L 170 38 L 0 38 Z" fill="var(--diagram-accent-surface)"/>
+    <line x1="0" y1="38" x2="170" y2="38" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+
+    <rect x="12" y="10" width="22" height="18" rx="4" fill="var(--diagram-accent)"/>
+    <text x="23" y="23" font-family="Inter, -apple-system, sans-serif" font-size="11" font-weight="700" fill="var(--badge-accent-text)" text-anchor="middle">4</text>
+    <text x="42" y="24" font-family="Inter, -apple-system, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Access &amp; Security</text>
+
+    <text x="14" y="60" font-family="Inter, -apple-system, sans-serif" font-size="11" font-weight="600" fill="var(--diagram-text)">Identity &amp; Bits</text>
+    <text x="14" y="76" font-family="Inter, -apple-system, sans-serif" font-size="10" fill="var(--diagram-text-muted)">
+      <tspan x="14" dy="0">Enforce least privilege</tspan>
+      <tspan x="14" dy="14">and elevation.</tspan>
+    </text>
+
+    <rect x="10" y="110" width="150" height="118" rx="6" fill="var(--diagram-code-bg)" stroke="var(--diagram-code-border)" stroke-width="1"/>
+    <text x="18" y="128" font-family="Menlo, Monaco, monospace" font-size="10" fill="var(--diagram-code-accent)">$ chmod 755 run.sh</text>
+    <text x="18" y="146" font-family="Menlo, Monaco, monospace" font-size="10" fill="var(--diagram-code-accent)">$ chown usr:grp f</text>
+    <text x="18" y="164" font-family="Menlo, Monaco, monospace" font-size="10" fill="var(--diagram-code-accent)">$ sudo apt update</text>
+    <text x="18" y="182" font-family="Menlo, Monaco, monospace" font-size="10" fill="var(--diagram-code-accent)">$ whoami</text>
+    <text x="18" y="200" font-family="Menlo, Monaco, monospace" font-size="10" fill="var(--diagram-code-accent)">$ passwd user</text>
+    <text x="18" y="218" font-family="Menlo, Monaco, monospace" font-size="9" fill="var(--diagram-text-muted)">useradd / groupadd</text>
+
+    <rect width="170" height="245" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.2" pointer-events="none"/>
+  </g>
+
+  <!-- ==================== STAGE 5: Service & Process ==================== -->
+  <g id="stage-5" transform="translate(790, 138)">
+    <rect width="170" height="245" rx="10" fill="var(--diagram-surface)" filter="url(#wf-shadow)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 160 0 Q 170 0 170 10 L 170 38 L 0 38 Z" fill="var(--diagram-accent-surface)"/>
+    <line x1="0" y1="38" x2="170" y2="38" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+
+    <rect x="12" y="10" width="22" height="18" rx="4" fill="var(--diagram-accent)"/>
+    <text x="23" y="23" font-family="Inter, -apple-system, sans-serif" font-size="11" font-weight="700" fill="var(--badge-accent-text)" text-anchor="middle">5</text>
+    <text x="42" y="24" font-family="Inter, -apple-system, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Supervision</text>
+
+    <text x="14" y="60" font-family="Inter, -apple-system, sans-serif" font-size="11" font-weight="600" fill="var(--diagram-text)">Process &amp; Systemd</text>
+    <text x="14" y="76" font-family="Inter, -apple-system, sans-serif" font-size="10" fill="var(--diagram-text-muted)">
+      <tspan x="14" dy="0">Monitor workload and</tspan>
+      <tspan x="14" dy="14">daemon states.</tspan>
+    </text>
+
+    <rect x="10" y="110" width="150" height="118" rx="6" fill="var(--diagram-code-bg)" stroke="var(--diagram-code-border)" stroke-width="1"/>
+    <text x="18" y="128" font-family="Menlo, Monaco, monospace" font-size="10" fill="var(--diagram-code-accent)">$ systemctl st app</text>
+    <text x="18" y="146" font-family="Menlo, Monaco, monospace" font-size="10" fill="var(--diagram-code-accent)">$ ps aux | grep app</text>
+    <text x="18" y="164" font-family="Menlo, Monaco, monospace" font-size="10" fill="var(--diagram-code-accent)">$ top</text>
+    <text x="18" y="182" font-family="Menlo, Monaco, monospace" font-size="10" fill="var(--diagram-code-accent)">$ kill -15 2841</text>
+    <text x="18" y="200" font-family="Menlo, Monaco, monospace" font-size="10" fill="var(--diagram-code-accent)">$ uptime</text>
+    <text x="18" y="218" font-family="Menlo, Monaco, monospace" font-size="9" fill="var(--diagram-text-muted)">df -h / du -sh</text>
+
+    <rect width="170" height="245" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.2" pointer-events="none"/>
+  </g>
+
+  <!-- ==================== STAGE 6: Archival & Transfer ==================== -->
+  <g id="stage-6" transform="translate(975, 138)">
+    <rect width="170" height="245" rx="10" fill="var(--diagram-surface)" filter="url(#wf-shadow)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 160 0 Q 170 0 170 10 L 170 38 L 0 38 Z" fill="var(--diagram-accent-surface)"/>
+    <line x1="0" y1="38" x2="170" y2="38" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+
+    <rect x="12" y="10" width="22" height="18" rx="4" fill="var(--diagram-accent)"/>
+    <text x="23" y="23" font-family="Inter, -apple-system, sans-serif" font-size="11" font-weight="700" fill="var(--badge-accent-text)" text-anchor="middle">6</text>
+    <text x="42" y="24" font-family="Inter, -apple-system, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Archive &amp; Sync</text>
+
+    <text x="14" y="60" font-family="Inter, -apple-system, sans-serif" font-size="11" font-weight="600" fill="var(--diagram-text)">Network &amp; Bundle</text>
+    <text x="14" y="76" font-family="Inter, -apple-system, sans-serif" font-size="10" fill="var(--diagram-text-muted)">
+      <tspan x="14" dy="0">Package files and</tspan>
+      <tspan x="14" dy="14">replicate across hosts.</tspan>
+    </text>
+
+    <rect x="10" y="110" width="150" height="118" rx="6" fill="var(--diagram-code-bg)" stroke="var(--diagram-code-border)" stroke-width="1"/>
+    <text x="18" y="128" font-family="Menlo, Monaco, monospace" font-size="10" fill="var(--diagram-code-accent)">$ tar -czf bkp.tgz</text>
+    <text x="18" y="146" font-family="Menlo, Monaco, monospace" font-size="10" fill="var(--diagram-code-accent)">$ rsync -avz src/ dst</text>
+    <text x="18" y="164" font-family="Menlo, Monaco, monospace" font-size="10" fill="var(--diagram-code-accent)">$ scp bkp.tgz rem:</text>
+    <text x="18" y="182" font-family="Menlo, Monaco, monospace" font-size="10" fill="var(--diagram-code-accent)">$ curl -I https://</text>
+    <text x="18" y="200" font-family="Menlo, Monaco, monospace" font-size="10" fill="var(--diagram-code-accent)">$ ping -c 3 host</text>
+    <text x="18" y="218" font-family="Menlo, Monaco, monospace" font-size="9" fill="var(--diagram-text-muted)">zip / unzip / ssh</text>
+
+    <rect width="170" height="245" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.2" pointer-events="none"/>
+  </g>
+
+  <!-- ==================== BOTTOM INTERACTIVE TERMINAL SIMULATION ==================== -->
+  <g id="terminal-simulation" transform="translate(50, 408)">
+    <!-- Terminal Outer Frame: height increased to 275px for comfortable text breathing room -->
+    <rect width="1100" height="275" rx="12" fill="var(--diagram-code-bg)" filter="url(#wf-shadow)"/>
+    
+    <!-- Title Bar with square bottom corners -->
+    <path d="M 0 12 Q 0 0 12 0 L 1088 0 Q 1100 0 1100 12 L 1100 34 L 0 34 Z" fill="var(--diagram-code-header)"/>
+    <line x1="0" y1="34" x2="1100" y2="34" stroke="var(--diagram-code-border)" stroke-width="1"/>
+
+    <!-- Window Control Dots -->
+    <circle cx="20" cy="17" r="5" fill="#EF4444"/>
+    <circle cx="36" cy="17" r="5" fill="#F59E0B"/>
+    <circle cx="52" cy="17" r="5" fill="#10B981"/>
+    <text x="550" y="22" font-family="Menlo, Monaco, monospace" font-size="11" fill="var(--diagram-text-muted)" text-anchor="middle">user@linux-server: ~/projects (bash)</text>
+
+    <!-- Terminal Content Lines: starts cleanly at y=46 with 37px bottom clearance -->
+    <g transform="translate(24, 46)">
+      <!-- Line 1: Navigation & Listing -->
+      <text x="0" y="16" font-family="Menlo, Monaco, monospace" font-size="12">
+        <tspan fill="#38BDF8">user@linux</tspan><tspan fill="#94A3B8">:</tspan><tspan fill="#A7F3D0">~/projects</tspan><tspan fill="#F8FAFC">$ pwd &amp;&amp; ls -la</tspan>
+      </text>
+      <text x="0" y="34" font-family="Menlo, Monaco, monospace" font-size="11" fill="#64748B">
+        <tspan>/home/user/projects | drwxr-xr-x 4 user user 4096 Oct 12 10:24 . | -rw-r--r-- 1 user user 220 notes.txt</tspan>
+      </text>
+
+      <!-- Line 2: Directory Creation & Mode Change -->
+      <text x="0" y="60" font-family="Menlo, Monaco, monospace" font-size="12">
+        <tspan fill="#38BDF8">user@linux</tspan><tspan fill="#94A3B8">:</tspan><tspan fill="#A7F3D0">~/projects</tspan><tspan fill="#F8FAFC">$ mkdir -p demo &amp;&amp; touch demo/app.log &amp;&amp; chmod 755 demo</tspan>
+      </text>
+      <text x="0" y="78" font-family="Menlo, Monaco, monospace" font-size="11" fill="#64748B">
+        <tspan>Directory initialized with standard user permissions (rwxr-xr-x).</tspan>
+      </text>
+
+      <!-- Line 3: Log Inspection & Filtering -->
+      <text x="0" y="104" font-family="Menlo, Monaco, monospace" font-size="12">
+        <tspan fill="#38BDF8">user@linux</tspan><tspan fill="#94A3B8">:</tspan><tspan fill="#A7F3D0">~/projects</tspan><tspan fill="#F8FAFC">$ grep "ERROR" /var/log/nginx/error.log | head -n 3</tspan>
+      </text>
+      <text x="0" y="122" font-family="Menlo, Monaco, monospace" font-size="11" fill="#64748B">
+        <tspan>2026/10/12 10:20:01 [error] 1422#0: *12 open() "/var/www/missing.html" failed (2: No such file or directory)</tspan>
+      </text>
+
+      <!-- Line 4: Service Health & Process Check -->
+      <text x="0" y="148" font-family="Menlo, Monaco, monospace" font-size="12">
+        <tspan fill="#38BDF8">user@linux</tspan><tspan fill="#94A3B8">:</tspan><tspan fill="#A7F3D0">~/projects</tspan><tspan fill="#F8FAFC">$ sudo systemctl status nginx &amp;&amp; ps aux | grep nginx</tspan>
+      </text>
+      <text x="0" y="166" font-family="Menlo, Monaco, monospace" font-size="11" fill="#34D399">
+        <tspan>● nginx.service - A high performance web server and reverse proxy server (active running)</tspan>
+      </text>
+
+      <!-- Line 5: Interactive Archival Prompt with Blinking Cursor -->
+      <text x="0" y="192" font-family="Menlo, Monaco, monospace" font-size="12">
+        <tspan fill="#38BDF8">user@linux</tspan><tspan fill="#94A3B8">:</tspan><tspan fill="#A7F3D0">~/projects</tspan><tspan fill="#F8FAFC">$ tar -czf backup.tar.gz ./demo &amp;&amp; echo "Deployment bundle ready"</tspan>
+      </text>
+      <!-- Cursor positioned cleanly after the closing quote (x=632), well within terminal bounds -->
+      <rect class="cursor" x="632" y="179" width="7.5" height="15" fill="#38BDF8"/>
+    </g>
+
+    <!-- Terminal Feature Chips on the right side -->
+    <g transform="translate(830, 46)">
+      <rect width="240" height="58" rx="6" fill="#131E35" stroke="#1E2E4E" stroke-width="1"/>
+      <text x="14" y="24" font-family="Inter, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#38BDF8">Pipes &amp; Redirection</text>
+      <text x="14" y="42" font-family="Inter, -apple-system, sans-serif" font-size="9.5" fill="#94A3B8">Chain stdout to stdin: command | grep</text>
+
+      <rect y="68" width="240" height="58" rx="6" fill="#131E35" stroke="#1E2E4E" stroke-width="1"/>
+      <text x="14" y="92" font-family="Inter, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#34D399">Conditional Execution</text>
+      <text x="14" y="110" font-family="Inter, -apple-system, sans-serif" font-size="9.5" fill="#94A3B8">Safe pipelines: cmd1 &amp;&amp; cmd2 || cleanup</text>
+
+      <rect y="136" width="240" height="58" rx="6" fill="#131E35" stroke="#1E2E4E" stroke-width="1"/>
+      <text x="14" y="160" font-family="Inter, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#FBBF24">Superuser Elevation</text>
+      <text x="14" y="178" font-family="Inter, -apple-system, sans-serif" font-size="9.5" fill="#94A3B8">Granular privilege via /etc/sudoers</text>
+    </g>
+
+    <!-- Outer border in front: height=275 fully enclosing all text lines -->
+    <rect width="1100" height="275" rx="12" fill="none" stroke="var(--diagram-code-border)" stroke-width="1.2" pointer-events="none"/>
+  </g>
+</svg>
