@@ -276,10 +276,10 @@ problems in O(n) time and O(1) extra space. The technique is unsuitable for
 arbitrary values, and duplicate or out-of-range values need an explicit guard
 to avoid an infinite swap loop.
 
-For an array of distinct values drawn from ``1..n`` with one missing, each
-value ``v`` belongs at index ``v - 1`` when that index is present. The
-following implementation assumes that input contract, rearranges the input,
-and returns the missing value:
+For an array of length ``n`` containing distinct values from ``1..n+1`` with
+one missing, each value ``v`` belongs at index ``v - 1`` when that index is
+present. The following implementation assumes that input contract,
+rearranges the input, and returns the missing value:
 
 .. figure:: assets/cyclic-placement-missing-value.svg
    :alt: Values 1 through 5 are placed at index value minus one where a slot exists; index 1 holds 5 instead of 2, revealing that 2 is missing.

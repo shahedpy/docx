@@ -133,6 +133,8 @@ project's users, content, accessibility needs, and goals before reusing it.
 * `App Store Screenshot Design Inspiration | before.click <https://before.click/>`__
 * `Case Study Club – Curated UX Case Study Gallery <https://www.casestudy.club/>`__
 * `Curated web design inspiration catalog <https://www.curated.design/>`__
+* `Creative Bloq <https://www.creativebloq.com/>`__ — Design, illustration,
+  and creative technology articles and tutorials.
 * `Daily UI Design Challenge, Inspiration, and Resources <https://www.dailyui.co/>`__
 * `Design Spells · Design details that feel like magic <https://designspells.com/>`__
 * `Dark Mode Design 🌘 Handpicked website inspiration <https://www.darkmodedesign.com/>`__
@@ -431,13 +433,12 @@ Learning & Tutorials
 The practice-platform directory above includes interactive courses and
 project-based curricula alongside challenge sites.
 
+For broad course platforms such as Coursera, edX, Udemy, and Skillshare, see
+:doc:`Learning and Career Resources <../resources/learning>`.
+
 * `Codecademy <https://www.codecademy.com/>`_
 * `Frontend Masters <https://frontendmasters.com/>`_
-* `Udemy <https://www.udemy.com/>`_
-* `Coursera <https://www.coursera.org/>`_
-* `edX <https://www.edx.org/>`_
 * `MDN Web Docs <https://developer.mozilla.org/>`_
-* `Skillshare <https://www.skillshare.com/>`_
 * `YouTube <https://www.youtube.com/>`_
 * `Domestika <https://www.domestika.org/en>`_
 * `Envato Tuts+ <https://tutsplus.com/>`_

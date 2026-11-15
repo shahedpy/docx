@@ -165,6 +165,9 @@ Small workloads may need only Linux, Git, a CI pipeline, a container, and
 basic monitoring. Add platforms and automation when they solve a real
 operational problem.
 
+For external roadmaps, tutorials, and operational case studies that complement
+this sequence, see :doc:`DevOps Learning Repositories <learning_resources>`.
+
 .. toctree::
    :maxdepth: 1
    :caption: Linux and Server Administration
@@ -227,3 +230,9 @@ operational problem.
    server_health_checks
    machine_learning_for_devops
    tools
+
+.. toctree::
+   :maxdepth: 1
+   :caption: DevOps Learning Resources
+
+   learning_resources

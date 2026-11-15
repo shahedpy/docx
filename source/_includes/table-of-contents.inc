@@ -87,7 +87,8 @@ Recommended learning path
     <devops/aws/elastic_load_balancing_and_auto_scaling>`, Kubernetes,
     :doc:`CI/CD pipelines and release engineering <devops/delivery/cicd>`,
     observability, and :doc:`VAPT <devops/vapt>` in
-    :doc:`DevOps <devops/index>`.
+    :doc:`DevOps <devops/index>`. Use these practical guides with curated
+    :doc:`DevOps learning repositories <devops/learning_resources>`.
 12. **Advanced Topics and Real-World Practice**: Follow the Python-to-AI
     backend roadmap, explore foundational :doc:`AI Paradigms <ai/ai_paradigms>`,
     follow the 30-day :doc:`AI Engineer Roadmap <ai/roadmap>`,
@@ -134,6 +135,8 @@ Browse by goal
      :doc:`AWS Elastic Load Balancing and EC2 Auto Scaling <devops/aws/elastic_load_balancing_and_auto_scaling>`,
      :doc:`CI/CD <devops/delivery/cicd>`, VAPT, and observability. Nginx guides
      cover production routing, upstream resilience, TLS, caching, and deployment.
+     Find external roadmaps and tutorials in
+     :doc:`DevOps Learning Repositories <devops/learning_resources>`.
    * :doc:`Build AI and retrieval workflows <ai/index>`
      The :doc:`AI Engineer Roadmap <ai/roadmap>`, language models, agent communication protocols,
      :doc:`practical prompting <ai/prompt_engineering>`,
@@ -174,6 +177,9 @@ Reference and further reading
   scoped security assessment, Django test coverage, reporting, and retesting.
 - :doc:`Linux Administration and DevOps Fundamentals <devops/linux/interview_questions>`:
   concepts and diagnostic workflows covering kernel architecture, processes, storage, networking, services, and security.
+- :doc:`DevOps Learning Repositories <devops/learning_resources>`:
+  external roadmaps, Docker and Kubernetes learning paths, Terraform guidance,
+  tool references, and SRE case studies.
 - :doc:`Operating System <operating_system/index>`:
   process states, virtual memory layout, non-preemptive FCFS, preemptive SRTF CPU scheduling, and deadlock Coffman conditions.
 - :doc:`Network Types by Geographic Scope <networking/network_types>`:

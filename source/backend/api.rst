@@ -240,29 +240,119 @@ JSON: Data Serialization and Payloads
 
 **JSON** (JavaScript Object Notation, `RFC 8259 <https://www.rfc-editor.org/rfc/rfc8259.html>`__) is the standard lightweight, text-based data format used to structure and exchange data between APIs and applications.
 
-Core JSON Data Types:
+.. figure:: assets/json-data-shape-and-serialization.svg
+   :alt: A client application value is serialized to JSON text and parsed into a server application value. The JSON example shows an object with string, array, boolean, number, nested object, and null values.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
 
-- **Object**: Unordered collection of zero or more name/value pairs enclosed in curly braces (``{ "key": "value" }``). Member names must be enclosed in double quotes.
-- **Array**: Ordered sequence of zero or more values enclosed in square brackets (``[ "apple", "banana" ]``).
-- **String**: Unicode text enclosed in double quotes (``"Jane Doe"``).
-- **Number**: Integer or floating-point number without quotes (``42``, ``3.14159``, ``-17``).
-- **Boolean**: Literal ``true`` or ``false`` (strictly lowercase).
-- **Null**: Literal ``null`` representing an empty or absent value.
+   JSON turns an application's structured values into text that other programs can read.
+
+JSON Values and Data Types
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+JSON has six value types: objects, arrays, strings, numbers, booleans, and
+``null``.
+
+An object member pairs a string key with a value, separated by a colon. In
+``"name": "Amina"``, ``"name"`` is the key and ``"Amina"`` is a string
+value. A value can also be a number, boolean, ``null``, array, or nested
+object.
+
+.. figure:: assets/json-object-member-anatomy.svg
+   :alt: A JSON object with name, active, and roles members. The highlighted name member is enlarged to show the "name" key, colon separator, and "Amina" string value.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   An object key names a member; the value after the colon contains its data.
+
+- **Object**: An unordered collection of name/value pairs enclosed in curly
+  braces (``{}``). Each member name is a string. Duplicate names can be
+  handled inconsistently, so use each name only once.
+- **Array**: An ordered list of values enclosed in square brackets
+  (``[]``). Its values can have different types.
+- **String**: Unicode text enclosed in double quotes, such as ``"Jane Doe"``.
+- **Number**: A number written without quotes, such as ``42``, ``3.14``, or
+  ``-17``. JSON does not have ``NaN`` or infinity values.
+- **Boolean**: The lowercase literals ``true`` and ``false``.
+- **Null**: The lowercase literal ``null``, used when a value is intentionally
+  absent or unknown.
+
+Objects and arrays can contain other objects and arrays. A JSON text can hold
+any single JSON value at its top level, although APIs commonly expect an object
+or array.
+
+JSON Syntax Rules
+^^^^^^^^^^^^^^^^^
+
+- Separate each object member's name and value with a colon. Separate members
+  and array values with commas.
+- Enclose object names and string values in double quotes. Escape a quote,
+  backslash, or control character inside a string (for example, ``\"`` or
+  ``\n``).
+- Use curly braces for objects and square brackets for arrays.
+- Write ``true``, ``false``, and ``null`` in lowercase. Numbers are not quoted.
+- JSON permits spaces, tabs, and line breaks between tokens. Formatting
+  whitespace does not change a value; whitespace inside a quoted string is
+  part of that string.
+- JSON does not permit comments or trailing commas.
+
+For example, this object combines strings, an array, booleans, a number, a
+nested object, and ``null``:
+
+.. code-block:: json
+
+   {
+     "name": "Amina",
+     "roles": ["editor", "reviewer"],
+     "active": true,
+     "verified": false,
+     "score": 9.5,
+     "profile": {"city": "Dhaka"},
+     "middle_name": null
+   }
 
 Serialization and Deserialization Lifecycle
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-When exchanging data over the network, applications convert native in-memory objects to text and back:
+**Serialization** converts an in-memory value to JSON text. **Parsing** (or
+deserialization) converts JSON text back to an in-memory value.
 
-.. code-block:: text
+In JavaScript, ``JSON.stringify()`` serializes a value and ``JSON.parse()``
+parses JSON text:
 
-   [Client In-Memory Object / Dict]
-               │
-               ▼ Serialization (JSON.stringify / json.dumps)
-   '{"order_id": 8492, "active": true}'  <── Transmitted as UTF-8 over HTTP Wire
-               │
-               ▼ Deserialization (JSON.parse / json.loads)
-   [Server In-Memory Data Model / DTO]
+.. code-block:: javascript
+
+   const user = { name: "Amina", active: true };
+   const jsonText = JSON.stringify(user);
+   const parsedUser = JSON.parse(jsonText);
+
+The ``jsonText`` variable is a string; ``parsedUser`` is an object. Python's
+standard ``json.dumps()`` and ``json.loads()`` provide the corresponding
+conversions. A JavaScript object literal is not itself JSON: JSON requires
+quoted member names and does not allow comments or trailing commas.
+
+Common Uses and Safe Validation
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+JSON is commonly used to:
+
+- Carry request and response bodies between web or mobile clients and APIs.
+- Store application settings in configuration files.
+- Exchange structured records between programs written in different
+  languages.
+- Persist structured data as JSON files or JSON documents in a data store.
+
+JSON provides a text representation and a widely supported syntax. Applications
+still need to choose how to validate, index, secure, and update stored data.
+
+Parsing checks whether text follows JSON syntax. It does not check whether the
+result has the fields, types, or values that an application requires. Validate
+the expected data shape and business constraints before using parsed values,
+and enforce authorization separately. Treat JSON from outside the application
+as untrusted data; parse it with a JSON library instead of evaluating it as
+code.
 
 Core API Concepts Checklist
 ---------------------------
@@ -365,28 +455,8 @@ For method semantics and status codes, see :doc:`../networking/http`.
 JSON Request and Response Bodies
 ---------------------------------
 
-JSON (JavaScript Object Notation) is a text format used to exchange structured
-data. An API may return JSON in a response body or accept it in a request body.
-
-JSON values are objects, arrays, strings, numbers, booleans, or ``null``.
-Objects use quoted names and name-value pairs; arrays hold ordered values.
-Nested objects and arrays let an API represent structured records and lists.
-A JSON text may contain any one JSON value, including a scalar, though APIs
-commonly use an object as the top-level request or response value.
-
-.. code-block:: json
-
-   {
-     "name": "Amina",
-     "roles": ["editor", "reviewer"],
-     "active": true,
-     "profile": null
-   }
-
-Use double quotes around JSON strings and object member names. The literals
-``true``, ``false``, and ``null`` are lowercase. JSON does not allow comments
-or trailing commas. A JSON parser checks syntax; the application must still
-validate required fields, ranges, permissions, and other business rules.
+An API can accept JSON in a request body or return it in a response body. For
+JSON value types, syntax, and parsing, see :ref:`api-term-json`.
 
 **JSON vs. XML:**
 
@@ -412,10 +482,7 @@ validate required fields, ranges, permissions, and other business rules.
 
 For an HTTP request, ``Content-Type: application/json`` describes a JSON body.
 The ``Accept`` request header can state which response formats the client can
-handle. In JavaScript, ``JSON.parse`` converts JSON text to a value and
-``JSON.stringify`` serializes a value as JSON text. Python's standard
-``json.loads`` and ``json.dumps`` perform the corresponding conversions. The
-JSON grammar and value types are defined by `RFC 8259
+handle. The JSON grammar and value types are defined by `RFC 8259
 <https://www.rfc-editor.org/rfc/rfc8259.html>`__.
 
 Types of APIs
