@@ -23,8 +23,10 @@ for your release and dependencies.
    not implement soft deletion. The explicit write services below provide
    those behaviors; every writer must follow the same contract.
 
-Why use an abstract model?
---------------------------
+.. legacy-anchor:: why-use-an-abstract-model
+
+Abstract Model Benefits
+-----------------------
 
 With ``Meta.abstract = True``, Django copies the fields into each concrete
 subclass. The base has no table and cannot be queried or saved directly.
@@ -537,8 +539,10 @@ for API design and idempotency conventions,
 HTTP precondition semantics are specified in `RFC 9110, If-Match
 <https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1>`__.
 
-When to split the base into mixins
-----------------------------------
+.. legacy-anchor:: when-to-split-the-base-into-mixins
+
+Base Model Decomposition into Mixins
+------------------------------------
 
 Use the full base only when every concrete model needs these contracts.
 Append-only audit events may not need mutable revisions or soft deletion;

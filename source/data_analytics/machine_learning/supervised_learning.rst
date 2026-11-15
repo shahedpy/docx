@@ -182,8 +182,10 @@ The analytical closed-form solution (Normal Equation) is given by:
 
    \beta = (X^T X)^{-1} X^T y
 
-When to Use and Core Assumptions
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: when-to-use-and-core-assumptions
+
+Use Cases and Core Assumptions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Use linear regression when the target is continuous and the relationship between
 predictors and the target is approximately linear. Reliable inference depends on
@@ -344,8 +346,10 @@ Alternatively, the **Gini Impurity** provides a computationally lighter metric:
 For regression trees, splits minimize the Mean Squared Error (variance
 reduction) of the target values within each partition.
 
-When to Use and Overfitting Controls
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: when-to-use-and-overfitting-controls
+
+Use Cases and Overfitting Controls
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Decision trees are ideal when model transparency is mandatory or when data
 contains non-linear interactions and mixed data types (numerical and
@@ -482,8 +486,10 @@ the loss function :math:`L(y, F(x))`:
 For squared error loss :math:`L = \frac{1}{2}(y - F)^2`, the negative gradient
 equals the ordinary residual :math:`r_{im} = y_i - F_{m-1}(x_i)`.
 
-When to Use and Modern Frameworks
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: when-to-use-and-modern-frameworks
+
+Use Cases and Modern Frameworks
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Gradient boosting delivers state-of-the-art predictive performance on tabular
 datasets. Key production implementations include:
@@ -647,8 +653,10 @@ Optional distance weighting assigns larger influence to closer neighbors:
 
    w_k = \frac{1}{d(x, x_k)}
 
-When to Use and Scaling Considerations
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: when-to-use-and-scaling-considerations
+
+Use Cases and Scaling Considerations
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 KNN serves as a fast, simple baseline for small-to-medium datasets. Because it
 calculates pairwise vector distances, two considerations are mandatory:
@@ -725,8 +733,10 @@ likelihood becomes :math:`0`, which collapses the entire product to zero.
 
    P(x_i \mid C) = \frac{\text{count}(x_i, C) + \alpha}{\sum \text{count}(x_k, C) + \alpha d}
 
-When to Use and Model Variants
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: when-to-use-and-model-variants
+
+Use Cases and Model Variants
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Naive Bayes trains in a single linear pass over the data, making it exceptionally
 fast and memory-efficient. It is widely used in spam detection, sentiment

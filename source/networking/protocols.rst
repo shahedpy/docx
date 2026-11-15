@@ -36,8 +36,10 @@ Every network protocol specifies three fundamental elements:
    mechanisms that regulate when data is sent and how fast it may be transmitted
    without overwhelming the receiver.
 
-Why Protocols Are Essential
----------------------------
+.. legacy-anchor:: why-protocols-are-essential
+
+Network Protocol Benefits
+-------------------------
 
 Without standardized protocols, modern global networking would be impossible.
 Protocols provide:
@@ -86,8 +88,10 @@ encryption where appropriate; NIST identifies GCM as a general-purpose
 authenticated-encryption mode in its `block cipher guidance
 <https://csrc.nist.gov/projects/block-cipher-techniques/bcm/current-modes>`__.
 
-How Network Protocols Work: The Packet Lifecycle
-------------------------------------------------
+.. legacy-anchor:: how-network-protocols-work-the-packet-lifecycle
+
+Network Packet Lifecycle
+------------------------
 
 When data travels between two networked endpoints, protocols manage an
 end-to-end four-stage transmission lifecycle:
@@ -227,7 +231,7 @@ performance profile:
 Related Topics
 --------------
 
-* :doc:`How the Internet Works <how_the_internet_works>`
+* :doc:`Internet Request Lifecycle <how_the_internet_works>`
 * :doc:`OSI Model and Network Communication <osi_model>`
 * :doc:`IP Addressing and Subnetting <ip>`
 * :doc:`TCP/IP Protocol Suite and Data Transmission <tcp_ip>`

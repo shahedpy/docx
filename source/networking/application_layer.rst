@@ -125,7 +125,7 @@ services, easily remembered using the mnemonic **"H D D F S"**:
 * **Architecture**: A globally distributed, hierarchical database system acting as
   the *"Internet's Phonebook"*. It resolves human-readable domain names (such as
   ``www.google.com``) into machine-routable IP addresses (such as ``142.250.72.14``).
-* **Why Hybrid Transport?**: Standard DNS queries are lightweight; UDP avoids the
+* **Hybrid Transport Rationale**: Standard DNS queries are lightweight; UDP avoids the
   3-way handshake overhead, enabling sub-millisecond lookups. When response payloads
   exceed UDP datagram limits (such as large DNSSEC signatures) or during complete zone
   transfers (AXFR) between authoritative servers, DNS automatically falls back to TCP.
@@ -146,7 +146,7 @@ services, easily remembered using the mnemonic **"H D D F S"**:
   2. **Offer**: DHCP server reserves an available IP and unicasts/broadcasts a ``DHCPOFFER``.
   3. **Request**: Client broadcasts a ``DHCPREQUEST`` accepting the offered IP.
   4. **Acknowledge**: Server confirms the lease duration with a ``DHCPACK``.
-* **Why UDP?**: A newly connected device has no assigned IP address and cannot
+* **UDP Transport Rationale**: A newly connected device has no assigned IP address and cannot
   establish a TCP connection. UDP broadcast (destination ``255.255.255.255``) allows
   communication before IP configuration is established.
 
@@ -184,8 +184,10 @@ services, easily remembered using the mnemonic **"H D D F S"**:
   * **POP3 (Post Office Protocol 3, Port 110 / 995 SSL)**: Downloads email to a single
     local client and removes it from the server.
 
-Transport Protocol Bindings: Why TCP vs. UDP?
----------------------------------------------
+.. legacy-anchor:: transport-protocol-bindings-why-tcp-vs-udp
+
+TCP and UDP Transport Selection
+-------------------------------
 
 Application Layer protocols select their underlying Transport Layer protocol based
 on delivery requirements:

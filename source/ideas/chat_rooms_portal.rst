@@ -87,7 +87,7 @@ an in-memory message broker:
   an ``Upgrade: websocket`` header, passing a JSON Web Token (JWT) either via an
   authorization query parameter or secure session cookie. The gateway validates the token,
   extracts user identity, and registers the connection into an in-memory session pool.
-- **Why Redis Pub/Sub Is Required**: A single server node cannot sustain tens of
+- **Redis Pub/Sub for Cross-Node Messaging**: A single server node cannot sustain tens of
   thousands of concurrent socket connections. When multiple WebSocket worker instances run
   behind an application load balancer:
 

@@ -10,8 +10,10 @@ be inconsistent and should not be treated as a reliable physics simulation.
 
    World models predict possible future states; their accuracy depends on the task and data.
 
-How they differ from text generation
-------------------------------------
+.. legacy-anchor:: how-they-differ-from-text-generation
+
+World Models and Text Generation Compared
+-----------------------------------------
 
 A text model commonly predicts the next token in a sequence. A world model
 predicts a possible next state from the current state and, in some systems, an

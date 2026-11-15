@@ -4,7 +4,7 @@ System Design Roadmap
 =====================
 
 .. figure:: assets/system-design-roadmap-topic-map.svg
-   :alt: A comprehensive 4-phase, 20-stage engineering roadmap outlining prerequisites, computer and network fundamentals, core distributed concepts, scaling, storage, reliability, security, observability, the 7-step interview methodology, and graded real-world system designs.
+   :alt: A comprehensive 4-phase, 20-stage engineering roadmap outlining prerequisites, computer and network fundamentals, core distributed concepts, scaling, storage, reliability, security, observability, a structured system design method, and graded real-world system designs.
    :align: center
    :width: 100%
    :class: topic-infographic
@@ -35,7 +35,7 @@ interconnected phases:
    of observability, microservices boundaries, cloud infrastructure tiers,
    and multi-region streaming.
 4. **Phase 4: Practice and Master (Milestones 18–19)** — The repeatable 7-step
-   system design interview framework alongside graded real-world practice
+   system design framework alongside graded real-world practice
    designs spanning beginner, intermediate, and advanced production systems.
 
 .. container:: start-here
@@ -46,7 +46,7 @@ interconnected phases:
      you trade away (e.g., consistency vs. latency, operational simplicity vs. throughput).
    * **Practice Real Systems**: Deconstruct production systems into bounded
      components with calculated capacity targets.
-   * **Be Interview Ready**: Lead technical architecture discussions with a
+   * **Communicate Design Decisions**: Lead technical architecture discussions with a
      structured, evidence-backed engineering methodology.
 
 Core Engineering Principles
@@ -627,7 +627,7 @@ owned by small autonomous teams:
   * *Compensating Transactions:* If step 3 (Charging Card) fails, the saga
     executes compensating transactions to undo step 2 (Cancel Inventory Hold) and
     step 1 (Cancel Order).
-* **When NOT to Use Microservices:** A monolithic architecture is significantly
+* **Microservices Limitations:** A monolithic architecture is significantly
   easier to build, test, refactor, deploy, and debug. Do not adopt microservices
   until team coordination overhead exceeds monolithic build and deployment pain.
 
@@ -699,26 +699,30 @@ Phase 4: Practice and Master
 ----------------------------
 
 .. figure:: assets/system-design-interview-method-and-practice.svg
-   :alt: A structured visual guide presenting the 7-step system design interview methodology from requirements and capacity estimation to API design and trade-offs, alongside concrete graded practice system architectures from URL shorteners to real-time chat and distributed payment ledgers.
+   :alt: A structured visual guide presenting the system design methodology from requirements and capacity estimation to API design and trade-offs, alongside concrete graded practice system architectures from URL shorteners to real-time chat and distributed payment ledgers.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   The 7-step interview framework grounds design decisions in requirements, scale, and failure modes across beginner, intermediate, and advanced archetypes.
+   The system design framework grounds design decisions in requirements, scale, and failure modes across beginner, intermediate, and advanced archetypes.
 
-Milestone 18: The 7-Step System Design Interview Method
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: milestone-18-the-7-step-system-design-interview-method
 
-During technical interviews or architecture review boards, follow this repeatable
-7-step sequence:
+Milestone 18: System Design Method
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Step 1: Understand Requirements & Scope (First 5 Minutes)
+Use this sequence to connect architecture decisions to requirements, capacity,
+and failure modes during design work and reviews:
+
+.. legacy-anchor:: step-1-understand-requirements-scope-first-5-minutes
+
+Step 1: Understand Requirements and Scope
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Never jump immediately into drawing boxes. Clarify ambiguous constraints:
 
-* **Functional Requirements:** What are the 2–3 core user workflows? What is out
-  of scope for this discussion?
+* **Functional Requirements:** Identify the core user workflows and explicit
+  scope exclusions.
 * **Non-Functional Requirements:**
   
   * Availability target (e.g., 99.99% = 52 minutes downtime/year).
@@ -727,7 +731,9 @@ Never jump immediately into drawing boxes. Clarify ambiguous constraints:
   * Consistency requirements (strict ACID vs. eventual consistency).
   * Data retention and compliance requirements.
 
-Step 2: Estimate Scale & Resource Footprint (5 Minutes)
+.. legacy-anchor:: step-2-estimate-scale-resource-footprint-5-minutes
+
+Step 2: Estimate Scale and Resource Footprint
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Anchor design decisions with basic capacity calculations:
@@ -753,16 +759,20 @@ Anchor design decisions with basic capacity calculations:
 * **Network Bandwidth:** Calculate inbound and outbound bitrates to determine
   whether edge CDN termination is mandatory.
 
-Step 3: Define API Contracts & Data Schemas (5–8 Minutes)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. legacy-anchor:: step-3-define-api-contracts-data-schemas-58-minutes
+
+Step 3: Define API Contracts & Data Schemas
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Draft concrete endpoint signatures and data models:
 
 * Explicit HTTP verbs, paths, request bodies, and headers.
 * Primary keys, foreign keys, index targets, and relational vs. NoSQL choices.
 
-Step 4: Draw High-Level Architecture (8–10 Minutes)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. legacy-anchor:: step-4-draw-high-level-architecture-810-minutes
+
+Step 4: Draw High-Level Architecture
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Sketch the complete request path:
 
@@ -771,19 +781,24 @@ Sketch the complete request path:
 * Large assets directed to Object Storage (S3).
 * Heavy background work pushed to Message Queue (Kafka/SQS) → Worker Fleet.
 
-Step 5: Identify Bottlenecks & Deep-Dive (10–12 Minutes)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. legacy-anchor:: step-5-identify-bottlenecks-deep-dive-1012-minutes
+
+Step 5: Identify Bottlenecks & Deep-Dive
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Identify single points of failure and scale limits:
 
-* Where does data exceed one server? Introduce sharding keys and consistent
-  hashing rings.
-* How do we prevent cache stampedes? Implement mutex locking and probabilistic
-  early expiration.
-* How do we handle hot keys (e.g. celebrity profiles)? Implement fan-out read models.
+* **Data Capacity:** Introduce sharding keys and consistent hashing rings
+  when the workload exceeds one server.
+* **Cache Stampedes:** Consider mutex locking and probabilistic early
+  expiration.
+* **Hot Keys:** Evaluate fan-out read models for high-demand records such as
+  celebrity profiles.
 
-Step 6: Handle Failures, Security & Resilience (5 Minutes)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. legacy-anchor:: step-6-handle-failures-security-resilience-5-minutes
+
+Step 6: Handle Failures, Security & Resilience
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Explain what happens when components die:
 
@@ -792,13 +807,15 @@ Explain what happens when components die:
 * Rate limiting to prevent noisy neighbor and DDoS saturation.
 * TLS termination, JWT verification, and encrypted backups.
 
-Step 7: Discuss Trade-offs & Verification (Final 5 Minutes)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. legacy-anchor:: step-7-discuss-trade-offs-verification-final-5-minutes
+
+Step 7: Discuss Trade-offs & Verification
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Summarize architectural decisions and verification strategies:
 
-* Defend choices: Why PostgreSQL over MongoDB? Why Kafka over RabbitMQ?
-* Detail telemetry: What SLIs and alerts tell operators the system is degraded?
+* Compare alternatives: PostgreSQL and MongoDB; Kafka and RabbitMQ.
+* Detail telemetry: Define SLIs and alerts that indicate degraded service.
 * Explain testing: Chaos testing, load testing, and failover runbooks.
 
 Milestone 19: Graded Practice Designs
@@ -884,7 +901,7 @@ Tier 3: Advanced Archetypes
     document content, and distributed inverted indexes stored on MapReduce/Spark
     clusters.
 
-For practice walkthroughs, see :doc:`Interview Practice Scenarios <interview_questions>`.
+For practice walkthroughs, see :doc:`System Design Practice Scenarios <interview_questions>`.
 
 ---
 

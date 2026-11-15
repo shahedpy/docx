@@ -286,8 +286,10 @@ An OOP method should still use clear sequence, selection, and iteration. OOP
 does not remove the need for readable control flow, focused functions, tests,
 or explicit error handling.
 
-When to Use It
---------------
+.. legacy-anchor:: when-to-use-it
+
+Use Cases
+---------
 
 Consider an object-oriented design when:
 

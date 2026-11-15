@@ -246,8 +246,10 @@ Encoder-Decoder Flow
   4. *Linear & Softmax Projection*: Maps the final decoder hidden representations to
      vocabulary logits, producing probability distributions over the target vocabulary.
 
-When to Use Transformers
-^^^^^^^^^^^^^^^^^^^^^^^^
+.. legacy-anchor:: when-to-use-transformers
+
+Transformer Use Cases
+^^^^^^^^^^^^^^^^^^^^^
 
 * Sequence-to-sequence language translation (e.g., French to English).
 * Autoregressive generative modeling and Large Language Models (LLMs).

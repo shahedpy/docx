@@ -126,16 +126,16 @@ Phase 4: Decision-Making and Planning
 When variance is detected, project leaders perform **root-cause diagnosis**
 before deciding on an intervention:
 
-1. **Is the deviation a planning error or an execution problem?**
+1. **Planning and Execution Causes**
 
    - Did the team underestimate the complexity of an unfamiliar library?
    - Or did team members encounter unexpected infrastructure instability?
 
-2. **Is the deviation localized or systemic?**
+2. **Localized and Systemic Impact**
 
    - Did one challenging integration task slip, or is overall velocity dropping?
 
-3. **What trade-offs exist?**
+3. **Corrective Action Trade-offs**
 
    - Can non-critical features be dropped to protect the release date?
    - Would adding another senior engineer accelerate work, or trigger Brooks's

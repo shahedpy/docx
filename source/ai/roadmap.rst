@@ -15,11 +15,9 @@ Overview
 --------
 
 Prompting a model through a consumer chatbot web interface is not AI engineering.
-In technical interviews and production environments, candidates who only know how
-to write prompts frequently struggle on the first engineering question: how to handle
-network timeouts, manage secrets, calculate operational unit economics, mitigate
-hallucinations with strict fallback bounds, or deploy a decoupled service to cloud
-infrastructure.
+AI engineering also requires handling network timeouts, managing secrets,
+calculating operational unit economics, reducing unsupported answers, and
+deploying decoupled services to cloud infrastructure.
 
 An **AI Engineer** is a software engineer who builds, integrates, evaluates, and
 deploys software systems that interface with foundation models, vector stores, and
@@ -572,8 +570,10 @@ Spaces) using a multi-stage Docker container:
    # Run with production ASGI server
    CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
 
-Why Localhost is Not Enough
-~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: why-localhost-is-not-enough
+
+Public Deployment Benefits
+~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Deploying an application to a public cloud URL (``https://your-app.onrender.com``)
 demonstrates critical capabilities that local execution cannot prove:
@@ -582,7 +582,7 @@ demonstrates critical capabilities that local execution cannot prove:
   cloud runtime secrets rather than reading hardcoded local paths.
 * **Network and Dependency Isolation:** Proves that the service runs in an isolated,
   reproducible Linux container without relying on undocumented local dependencies.
-* **Public Accessibility:** Allows technical interviewers, colleagues, and users to
+* **Public Accessibility:** Allows colleagues and users to
   test the application directly on their own devices without cloning repositories or
   installing runtimes.
 
@@ -598,12 +598,12 @@ can architect resilient systems, manage operational expenses, or diagnose produc
 The Four Pillars of Engineering Proof-of-Work
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-When interviewing for AI engineering roles or presenting work to clients, demonstrate
-competence through four concrete deliverables:
+Document engineering work with concrete deliverables that others can inspect
+and reproduce:
 
 1. **A Live, Publicly Accessible Link:** A deployed application URL
    (``https://rag-app.streamlit.app`` backed by ``https://api-rag.onrender.com``) that
-   interviewers can interact with live during technical discussions.
+   reviewers can interact with during technical discussions.
 2. **An Empirical Benchmark Scorecard:** Documented evaluation results showing quantitative
    accuracy (e.g., 9/10 accuracy score), citation precision, and zero hallucinations on
    out-of-domain test queries.
@@ -613,20 +613,23 @@ competence through four concrete deliverables:
    ``README.md``, system architecture diagrams, a sanitized ``.env.example``, automated
    test scripts, and a reproducible ``Dockerfile``.
 
-Technical Interview Architecture Defense
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: technical-interview-architecture-defense
 
-Be prepared to defend your design decisions against common technical interview questions:
+Architecture Decisions and Trade-offs
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-* **"How do you handle API rate limits during traffic spikes?"**
-  Explain your use of exponential backoff with jitter, client-side token bucket rate
+Document the design choices, failure cases, and measurements behind these
+production concerns:
+
+* **API Rate Limits and Traffic Spikes**
+  Describe the use of exponential backoff with jitter, client-side token bucket rate
   limiters, and background task queues (e.g., Celery or Redis Streams) to decouple user
   requests from synchronous model calls.
-* **"How do you prevent the model from hallucinating customer data?"**
+* **Grounding and Unsupported Customer Data**
   Describe your strict prompt refusal bounding rules, grounding citations to exact page
   numbers, temperature reduction (:math:`\text{temperature} = 0.0`), and your automated
   evaluation test suite with negative control cases.
-* **"How would you scale this RAG pipeline from 10 PDFs to 100,000 PDFs?"**
+* **RAG Scaling from Small to Large Document Collections**
   Explain transitioning from in-memory vector indices (FAISS flat index) to scalable
   distributed vector databases (pgvector with HNSW indexing, Qdrant, or Pinecone),
   implementing hybrid search (dense vector embeddings combined with sparse BM25 keyword
@@ -758,7 +761,7 @@ Follow this day-by-day progression to complete the curriculum:
      - Polished GitHub repository ready for review.
    * - **Day 30**
      - **Capstone Portfolio**
-     - Package live URL, benchmark score, unit cost, and codebase for interviews.
+     - Package the live URL, benchmark score, unit cost, and codebase for review.
      - **Deliverable: 4-Pillar Proof-of-Work Portfolio.**
 
 ---

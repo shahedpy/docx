@@ -271,7 +271,7 @@ Key real-world expressions of Jakob's Law:
   - Blue, underlined, or contrasting colored text signifies a hyperlink.
   - Form validation errors appear directly beneath or beside the invalid input.
 
-- **When to Innovate vs. When to Follow Convention**:
+- **Innovation and Convention Trade-offs**:
 
   - **Follow Convention**: Basic navigation, authentication, search mechanics,
     form inputs, and cart checkouts.

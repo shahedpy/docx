@@ -30,13 +30,17 @@ database engine (MySQL/PostgreSQL).
 
 .. container:: note
 
-   **The Core Mnemonic for Networking and Interviews:**
+   **Network Addressing and Service Endpoints:**
 
-   * **IP Address** answers: *"Which host?"*
-   * **Port Number** answers: *"Which service on that host?"*
+   * **IP Address**: Identifies the network interface.
+   * **Port Number**: Identifies the service endpoint on that interface.
 
-How Ports Work: Multiplexing and Sockets
-----------------------------------------
+.. legacy-anchor:: how-ports-work-multiplexing-and-sockets
+
+.. _network-port-multiplexing:
+
+Port Multiplexing and Sockets
+-----------------------------
 
 Transport protocols such as **TCP (Transmission Control Protocol)** and **UDP (User
 Datagram Protocol)** use port numbers to achieve **multiplexing**—allowing multiple
@@ -64,8 +68,10 @@ When a client sends a packet to ``192.168.1.10:8080``:
    **socket table**, and places the payload into the receive buffer of the process
    bound to port 8080 (such as a Node.js or Python application).
 
-What Is a Socket?
-~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: what-is-a-socket
+
+Socket Fundamentals
+~~~~~~~~~~~~~~~~~~~
 
 A **socket** is the operating system endpoint abstraction through which an
 application process sends and receives network data. In the BSD socket API used across
@@ -80,19 +86,20 @@ Unix, Linux, macOS, and Windows:
 
    { Protocol, Source IP, Source Port, Destination IP, Destination Port }
 
-Why Multiple Clients Can Access Port 443 Concurrently
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: why-multiple-clients-can-access-port-443-concurrently
 
-A common interview question asks: *“If a web server listens on only one port (such as
-port 443), how can tens of thousands of users browse the website at the exact same
-time without packets colliding?”*
+Concurrent Connections on a Shared Server Port
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The answer lies in the **5-tuple**. While the server's destination IP (e.g.,
+A web server can accept many concurrent connections on port 443 because the
+kernel distinguishes connections by their **5-tuple**. While the server's destination IP (e.g.,
 ``203.0.113.10``) and destination port (``443``) remain identical for all clients,
 each client connects from a distinct client IP and a unique, dynamically chosen
 **ephemeral source port** (e.g., ``198.51.100.50:52134``). Because every client
 connection has a distinct 5-tuple, the operating system kernel routes packets to the
 exact matching connection socket without ambiguity.
+
+.. _network-port-number-ranges:
 
 Port Number Ranges (IANA Standards)
 -----------------------------------
@@ -121,6 +128,8 @@ address space into three standardized categories:
      - **Dynamic / Ephemeral / Private Ports**
      - Allocated automatically on-demand by client operating systems as temporary
        outbound source ports. Not assigned to any permanent server service.
+
+.. _network-standard-service-ports:
 
 Essential Well-Known Ports (0 – 1023)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -443,34 +452,22 @@ Managing Ports with Firewalld (RHEL / CentOS / Rocky)
    # List open ports
    sudo firewall-cmd --list-ports
 
-Interview Q&A and Challenge
----------------------------
+.. legacy-anchor:: interview-q-a-and-challenge
 
-**Challenge Question: Which port is standard for HTTPS?**
-  *Answer:* **Port 443**. Standard plaintext HTTP uses port **80**.
+Port Behavior Reference
+-----------------------
 
-**Q1: What is the difference between a port and an IP address?**
-  *Answer:* An IP address operates at the Network Layer (Layer 3) to uniquely identify
-  a physical or virtual machine interface on a network. A port operates at the
-  Transport Layer (Layer 4) to identify a specific application service or process
-  listening on that machine.
+Use the earlier sections for service numbers, address ranges, and socket behavior:
 
-**Q2: What is the maximum possible port number and why?**
-  *Answer:* The maximum port number is **65,535**. Both TCP and UDP packet headers
-  allocate exactly **16 bits** for the Source Port and Destination Port fields.
-  :math:`2^{16} - 1 = 65,535` (with port 0 reserved).
+* :ref:`Port multiplexing <network-port-multiplexing>` separates
+  application endpoints from IP addressing.
+* :ref:`Port number ranges <network-port-number-ranges>` explains the
+  16-bit range and privileged ports.
+* :ref:`Standard service ports <network-standard-service-ports>` includes
+  HTTP on port 80 and HTTPS on port 443.
 
-**Q3: Why can regular (non-root) users not bind to port 80?**
-  *Answer:* Ports 0 through 1023 are classified as **Well-Known / Privileged System
-  Ports**. Unix and Linux require root privileges or the ``CAP_NET_BIND_SERVICE``
-  capability to prevent unprivileged users or malicious scripts from impersonating
-  standard system services (such as SSH, DNS, or HTTP).
-
-**Q4: Can TCP and UDP use the same port number simultaneously?**
-  *Answer:* **Yes.** TCP and UDP maintain entirely separate port namespaces in the
-  kernel. For example, a DNS server routinely listens on both ``53/UDP`` (for standard
-  queries) and ``53/TCP`` (for large responses and zone transfers) at the exact same
-  time without conflict.
+TCP and UDP maintain separate port namespaces. A DNS server can listen on both
+``53/UDP`` and ``53/TCP`` simultaneously without a port conflict.
 
 Related Topics
 --------------

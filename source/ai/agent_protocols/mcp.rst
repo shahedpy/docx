@@ -41,8 +41,10 @@ See the `2026-07-28 release notes
 <https://modelcontextprotocol.io/specification/draft/changelog>`__ for
 version details.
 
-What MCP standardizes
----------------------
+.. legacy-anchor:: what-mcp-standardizes
+
+MCP Standardized Capabilities
+-----------------------------
 
 MCP uses JSON-RPC messages to describe requests and results. A server can
 offer three main capability types:

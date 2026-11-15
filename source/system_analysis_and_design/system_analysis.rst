@@ -11,12 +11,12 @@ Understand the problem
 
 Write a short problem statement before naming a framework or database:
 
-- **Who is affected?** Identify users, operators, maintainers, and external
+- **Stakeholders:** Identify users, operators, maintainers, and external
   systems. Record who can clarify a rule or approve a trade-off.
-- **What happens today?** Describe the current workflow and the pain it causes.
-- **What outcome is needed?** State the observable improvement and how it will
+- **Current Workflow:** Describe the current workflow and the pain it causes.
+- **Expected Outcome:** State the observable improvement and how it will
   be measured.
-- **Where is the boundary?** List what the proposed system owns, what remains
+- **System Boundary:** List what the proposed system owns, what remains
   outside it, and which other systems it must interact with.
 
 For example, a clinic may need patients to book appointments without staff

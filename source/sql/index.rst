@@ -827,7 +827,7 @@ Views vs. Stored Procedures Comparison
    * - **Data Modification**
      - Primarily read-only; updates allowed only under strict constraints
      - Full DML support (``INSERT``, ``UPDATE``, ``DELETE``, transactions)
-   * - **How Invoked**
+   * - **Invocation**
      - Queried in ``FROM`` clause (e.g. ``SELECT * FROM view_name``)
      - Invoked via ``CALL procedure_name(args)`` or ``EXEC``
    * - **Primary Benefit**
@@ -1049,8 +1049,10 @@ The Progressive Normal Forms (1NF through 3NF)
      - **Violation**: A scheduling table ``(student, subject, instructor)`` where each ``instructor`` teaches only one ``subject``, so non-superkey ``instructor`` determines ``subject``.
        **Resolution**: Split into ``(instructor, subject)`` and ``(student, instructor)`` tables.
 
-When to Denormalize
-^^^^^^^^^^^^^^^^^^^
+.. legacy-anchor:: when-to-denormalize
+
+Denormalization Use Cases
+^^^^^^^^^^^^^^^^^^^^^^^^^
 
 While normalized schemas (3NF) are optimal for transactional OLTP systems where
 fast, atomic writes are essential, **denormalization** is deliberately applied in
@@ -1060,25 +1062,29 @@ computations for read-heavy business intelligence dashboards.
 
 .. _sql-interview-core-concepts:
 
-Core SQL Interview Questions and Answers for Analysts and Engineers
--------------------------------------------------------------------
+.. legacy-anchor:: core-sql-interview-questions-and-answers-for-analysts-and-engineers
+
+Core SQL Concept Reference
+--------------------------
 
 .. figure:: assets/sql-interview-core-concepts.svg
-   :alt: Architectural breakdown of the five core SQL interview questions: Indexes, Constraints, Normalization, Views, and Common Table Expressions (CTEs).
+   :alt: Architectural overview of core SQL concepts: Indexes, Constraints, Normalization, Views, and Common Table Expressions (CTEs).
    :align: center
    :width: 100%
    :class: topic-infographic
 
    Mastering the five architectural pillars of SQL: Constraints enforce integrity, Normalization eliminates anomalies, Indexes accelerate access, Views abstract queries, and CTEs structure execution.
 
-The following five questions represent the most frequently asked relational
-database questions in technical interviews for Data Analysts, Business Analysts,
-and Backend Software Engineers.
+This reference connects schema integrity, data organization, query performance,
+and reusable query structure. Use the linked sections for detailed examples
+and engine-specific trade-offs.
 
-1. What is an Index in SQL?
+.. legacy-anchor:: what-is-an-index-in-sql
+
+Indexing Benefits and Costs
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-* **Interview-Ready Answer**:
+* **Definition**:
   An **index** is an auxiliary lookup structure that can help the database find
   rows by indexed values without always examining the whole table. The optimizer
   decides whether the index fits the query and data; see :ref:`sql-indexes` for
@@ -1087,15 +1093,17 @@ and Backend Software Engineers.
   Like the alphabetical index at the back of a textbook: instead of reading all
   1,000 pages to find where "PostgreSQL" is mentioned, you check the index for the
   term and jump directly to page 342.
-* **How to Answer Follow-Up Questions**:
-  Explain the read benefit alongside storage and write costs. Clustered and
+* **Performance Trade-offs**:
+  Balance read benefits against storage and write costs. Clustered and
   secondary index layouts vary by database engine; see :ref:`sql-indexes` before
   describing a specific engine's behavior.
 
-2. What are Constraints in SQL?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: what-are-constraints-in-sql
 
-* **Interview-Ready Answer**:
+Schema Constraints
+~~~~~~~~~~~~~~~~~~
+
+* **Definition**:
   **Constraints** are declarative business rules enforced directly by the RDBMS
   engine at the schema level to guarantee the accuracy, validity, and
   integrity of the stored data.
@@ -1107,10 +1115,12 @@ and Backend Software Engineers.
   4. ``NOT NULL``: Guarantees that a column cannot store missing or blank ``NULL`` entries.
   5. ``CHECK``: Validates that values satisfy a custom boolean condition (e.g. ``CHECK (salary > 0)``).
 
-3. What is Normalization?
-~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: what-is-normalization
 
-* **Interview-Ready Answer**:
+Normalization Principles
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+* **Definition**:
   **Normalization** is the design methodology of decomposing large, redundant
   tables into smaller, logically connected tables to minimize data duplication
   and prevent insertion, update, and deletion anomalies.
@@ -1122,28 +1132,32 @@ and Backend Software Engineers.
 * **Summary Rule of Thumb**:
   *"Every non-key attribute must provide a fact about the key, the whole key, and nothing but the key, so help me Codd."*
 
-4. What is a View in SQL?
-~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: what-is-a-view-in-sql
 
-* **Interview-Ready Answer**:
+Views and Query Abstraction
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* **Definition**:
   A **View** is a virtual table defined by an underlying SQL ``SELECT`` statement.
   Unlike a physical table, a standard view stores only the query definition in the
   database catalog—it consumes no disk space for data rows. When queried, the
   database engine executes or merges the underlying query dynamically.
-* **Why Organizations Use Views**:
+* **View Use Cases**:
 
   * **Query Simplification**: Encapsulates 5-table joins and calculations behind a clean name.
   * **Security & Column Masking**: Exposes employee names and departments while omitting salaries or social security numbers.
   * **Backward Compatibility**: Allows changing underlying schemas without breaking external client applications.
 
-5. What is a CTE (Common Table Expression) in SQL?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: what-is-a-cte-common-table-expression-in-sql
 
-* **Interview-Ready Answer**:
+Common Table Expressions (CTEs)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* **Definition**:
   A **Common Table Expression (CTE)** is a named, temporary result set defined
   using the ``WITH`` clause that exists exclusively within the execution scope
   of a single SQL statement.
-* **Why Use a CTE Instead of Subqueries?**:
+* **CTE Benefits Compared with Subqueries**:
   CTEs replace deeply nested subqueries with a clean, top-down, procedural-like
   reading flow. They can be referenced multiple times within the same statement,
   and recursive CTEs enable traversing hierarchical parent-child data (such as
@@ -1184,22 +1198,22 @@ Summary Architectural Comparison
 
 .. _sql-interview-practical-queries:
 
-Practical SQL Interview Coding Challenges (Filtering, Aggregation, and Ranking)
---------------------------------------------------------------------------------
+.. legacy-anchor:: practical-sql-interview-coding-challenges-filtering-aggregation-and-ranking
+
+SQL Filtering, Aggregation, and Ranking Examples
+------------------------------------------------
 
 .. figure:: assets/sql-query-patterns-cheatsheet.svg
-   :alt: Visual cheatsheet of practical SQL interview query patterns covering WHERE predicates, LIKE wildcards, DISTINCT, GROUP BY aggregates, HAVING group filters, and Nth-highest subqueries.
+   :alt: Visual cheatsheet of practical SQL query patterns covering WHERE predicates, LIKE wildcards, DISTINCT, GROUP BY aggregates, HAVING group filters, and Nth-highest subqueries.
    :align: center
    :width: 100%
    :class: topic-infographic
 
    Essential SQL query archetypes evaluated against the canonical employees table schema.
 
-Technical interviews for data analysts, analytics engineers, and backend
-developers frequently test hands-on SQL query construction using a canonical
-``employees`` table. The questions evaluate your grasp of the logical query
-processing pipeline—specifically how individual rows are filtered, grouped,
-aggregated, and ordered.
+These examples use an ``employees`` table to demonstrate the logical query
+processing pipeline: filtering individual rows, grouping records, calculating
+aggregates, and ordering results.
 
 The examples below evaluate queries against this standard schema:
 
@@ -1216,11 +1230,13 @@ The examples below evaluate queries against this standard schema:
 1. Row Filtering and Range Predicates
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Questions in this category evaluate your ability to filter individual records
-in the ``WHERE`` clause before grouping or aggregation takes place.
+The ``WHERE`` clause filters individual records before grouping or aggregation
+takes place.
 
-Question 11: Find Employees with Salary Greater than 60,000
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. legacy-anchor:: question-11-find-employees-with-salary-greater-than-60-000
+
+Employees with Salary Greater than 60,000
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Filter rows based on a strict numeric inequality threshold:
 
@@ -1236,8 +1252,10 @@ Filter rows based on a strict numeric inequality threshold:
 * **NULL Behavior**: Any row where ``salary`` is ``NULL`` evaluates to
   ``UNKNOWN`` and is excluded by the ``WHERE`` filter.
 
-Question 12: Find Employees Older than 30
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. legacy-anchor:: question-12-find-employees-older-than-30
+
+Employees Older than 30
+^^^^^^^^^^^^^^^^^^^^^^^
 
 .. code-block:: sql
 
@@ -1245,11 +1263,13 @@ Question 12: Find Employees Older than 30
    FROM employees
    WHERE age > 30;
 
-* **Interview Clarification**: Clarify whether "older than 30" is strict (``> 30``)
-  or inclusive (``>= 30``).
+* **Boundary Condition**: "Older than 30" uses the strict comparison ``> 30``.
+  Use ``>= 30`` for "30 or older".
 
-Question 13: Find Employees in HR or IT Departments
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. legacy-anchor:: question-13-find-employees-in-hr-or-it-departments
+
+Employees in HR or IT Departments
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Use the set-membership ``IN`` operator to match multiple candidate values:
 
@@ -1264,8 +1284,10 @@ Use the set-membership ``IN`` operator to match multiple candidate values:
   is more readable, easier to parameterize, and allows the optimizer to construct
   an in-list index scan.
 
-Question 14: Find Employees with Salary Between 40,000 and 70,000
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. legacy-anchor:: question-14-find-employees-with-salary-between-40-000-and-70-000
+
+Employees with Salary Between 40,000 and 70,000
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Use the ``BETWEEN`` operator for bounded numerical or temporal ranges:
 
@@ -1283,11 +1305,13 @@ Use the ``BETWEEN`` operator for bounded numerical or temporal ranges:
 2. Pattern Matching and Deduplication
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-These questions test string inspection with wildcards and result-set
-deduplication during the projection phase.
+Use wildcards to match text patterns and ``DISTINCT`` to remove duplicate
+values from the result set.
 
-Question 15: Find Employees Whose Name Starts with 'A'
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. legacy-anchor:: question-15-find-employees-whose-name-starts-with-a
+
+Employee Names Starting with 'A'
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Use the ``LIKE`` operator with a trailing wildcard (``%``):
 
@@ -1304,8 +1328,10 @@ Use the ``LIKE`` operator with a trailing wildcard (``%``):
   In PostgreSQL, ``LIKE`` is case-sensitive; use ``ILIKE 'a%'`` or
   ``LOWER(name) LIKE 'a%'`` for case-insensitive matching.
 
-Question 16: Find Employees Whose Name Ends with 'n'
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. legacy-anchor:: question-16-find-employees-whose-name-ends-with-n
+
+Employee Names Ending with 'n'
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Use the ``LIKE`` operator with a leading wildcard:
 
@@ -1320,8 +1346,10 @@ Use the ``LIKE`` operator with a leading wildcard:
   Other index methods, such as trigram indexes where supported, may help; check
   the database's options and inspect the plan.
 
-Question 17: Find All Unique Departments
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. legacy-anchor:: question-17-find-all-unique-departments
+
+Unique Departments
+^^^^^^^^^^^^^^^^^^
 
 Eliminate duplicate entries from the projection:
 
@@ -1338,11 +1366,13 @@ Eliminate duplicate entries from the projection:
 3. Aggregation and Group Metrics
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Aggregation questions verify your understanding of how rows are partitioned into
-summary buckets and how group filters differ from row filters.
+Aggregation partitions rows into summary groups. Group filters apply after
+aggregation, while row filters apply before it.
 
-Question 10: Find the Average Salary of Each Department
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. legacy-anchor:: question-10-find-the-average-salary-of-each-department
+
+Average Salary by Department
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. code-block:: sql
 
@@ -1355,30 +1385,34 @@ Question 10: Find the Average Salary of Each Department
   all rows including those with ``NULL`` values.
 * **Rounding Output**: In financial reports, wrap the aggregate in ``ROUND(AVG(salary), 2)``.
 
-Question 18, 19, and 20: Highest, Lowest, and Total Salary by Department
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. legacy-anchor:: question-18-19-and-20-highest-lowest-and-total-salary-by-department
+
+Highest, Lowest, and Total Salary by Department
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Combine multiple aggregate functions across department buckets in a single query:
 
 .. code-block:: sql
 
-   -- Highest salary in each department (Question 18)
+   -- Highest salary in each department
    SELECT department, MAX(salary) AS highest_salary
    FROM employees
    GROUP BY department;
 
-   -- Lowest salary in each department (Question 19)
+   -- Lowest salary in each department
    SELECT department, MIN(salary) AS lowest_salary
    FROM employees
    GROUP BY department;
 
-   -- Total payroll paid by each department (Question 20)
+   -- Total payroll paid by each department
    SELECT department, SUM(salary) AS total_payroll
    FROM employees
    GROUP BY department;
 
-Question 21: Find Departments Having More Than 5 Employees
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. legacy-anchor:: question-21-find-departments-having-more-than-5-employees
+
+Departments with More Than Five Employees
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Filter aggregated groups using the ``HAVING`` clause:
 
@@ -1391,7 +1425,7 @@ Filter aggregated groups using the ``HAVING`` clause:
 
 .. _sql-where-vs-having:
 
-**WHERE vs. HAVING (Critical Interview Distinction)**:
+**WHERE vs. HAVING Processing Order**:
 
 - ``WHERE`` filters rows **before** aggregation takes place.
 - ``HAVING`` filters summary groups **after** ``GROUP BY`` has assembled buckets.
@@ -1403,10 +1437,12 @@ Filter aggregated groups using the ``HAVING`` clause:
 4. Ranking, Pagination, and Nth-Highest Values
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-These questions evaluate sorting, limiting, and retrieving relative ranks.
+Use ordering, limits, and ranking functions to select rows by relative position.
 
-Question 22: Find the Top 3 Highest-Paid Employees
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. legacy-anchor:: question-22-find-the-top-3-highest-paid-employees
+
+Top Three Highest-Paid Employees
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. code-block:: sql
 
@@ -1417,7 +1453,7 @@ Question 22: Find the Top 3 Highest-Paid Employees
 
 * **The Tie-Breaking Problem**: A plain ``ORDER BY salary DESC LIMIT 3``
   arbitrarily truncates results if multiple employees share the 3rd-highest
-  salary. If an interviewer asks to include all employees tied for 3rd place,
+  salary. To include all employees in the top three distinct salary ranks,
   use a window function:
 
 .. code-block:: sql
@@ -1431,11 +1467,13 @@ Question 22: Find the Top 3 Highest-Paid Employees
    FROM ranked_employees
    WHERE salary_rank <= 3;
 
-Question 23: Find the Second-Highest Salary
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. legacy-anchor:: question-23-find-the-second-highest-salary
 
-The second-highest salary is one of the most famous SQL interview questions.
-Proficient candidates demonstrate multiple solutions and address edge cases.
+Second-Highest Salary
+^^^^^^^^^^^^^^^^^^^^^
+
+The following approaches retrieve the second-highest distinct salary and
+illustrate how duplicates and missing results affect the output.
 
 **Approach 1: Correlated Subquery with MAX (Classic)**
 

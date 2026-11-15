@@ -2999,8 +2999,10 @@ The Role of ``__init__.py``
 * **Public API Definition**: Use the ``__all__`` list in ``__init__.py`` to
   explicitly declare which modules, classes, or functions are exported.
 
-How Imports Work
-~~~~~~~~~~~~~~~~
+.. legacy-anchor:: how-imports-work
+
+Python Import Mechanism
+~~~~~~~~~~~~~~~~~~~~~~~
 
 .. figure:: assets/python-topic-map.svg
    :alt: An import request first checks sys.modules. A cached module is reused. Otherwise finders

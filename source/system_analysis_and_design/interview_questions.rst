@@ -18,7 +18,7 @@ engineering topics from API and networking fundamentals to data storage,
 scalability, and operations. Follow the categories in order to build a foundation,
 review concepts and design trade-offs, or follow the complete 4-phase, 20-milestone
 :doc:`System Design Roadmap <roadmap>` for a structured curriculum from computer
-fundamentals to graded interview archetypes.
+fundamentals to progressively more complex practice designs.
 
 API and Backend Fundamentals
 ----------------------------
@@ -102,8 +102,10 @@ DevOps and Architecture
 9. Fault Tolerance
 10. Resilient System Design
 
-System Design Interview Framework
-----------------------------------
+.. legacy-anchor:: system-design-interview-framework
+
+System Design Framework
+-----------------------
 
 Use a repeatable sequence to keep a design discussion tied to requirements and
 evidence. State assumptions as assumptions, and revisit them when a design

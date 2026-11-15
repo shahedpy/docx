@@ -194,26 +194,26 @@ Scrum.
 Compare the Approaches
 ----------------------
 
-.. list-table:: How the approaches organize work
+.. list-table:: Work Organization by Lifecycle Approach
    :header-rows: 1
    :widths: 17 23 23 23 23
 
-   * - Question
+   * - Aspect
      - Waterfall
      - V-model
      - Incremental
      - Agile approaches
-   * - When is value delivered?
+   * - Value Delivery
      - Usually after the main sequence of phases.
      - Usually after planned verification activities.
      - With each usable increment.
      - Frequently, when work is ready; cadence depends on the method.
-   * - When is feedback used?
+   * - Feedback Timing
      - Mainly at phase reviews; earlier feedback can be planned.
      - Through reviews and paired test planning and results.
      - Between increments and during delivery.
      - Continuously or at frequent inspection points.
-   * - What needs attention?
+   * - Key Considerations
      - Late changes to approved requirements and design.
      - Traceability and the cost of late integration findings.
      - Increment boundaries, architecture, and repeated integration.

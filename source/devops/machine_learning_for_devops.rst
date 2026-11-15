@@ -78,8 +78,10 @@ job:
 * **Data Throughput**: Requires high-bandwidth shared storage (NFS, Lustre, or
   optimized S3 object stores) to keep GPU tensor cores saturated with data.
 
-Where Training Breaks
-~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: where-training-breaks
+
+Training Failure Modes
+~~~~~~~~~~~~~~~~~~~~~~
 
 Training runs represent significant financial investments. Common failure modes
 include:
@@ -137,8 +139,10 @@ distinctions:
   (vLLM, NVIDIA Triton, TorchServe, ONNX Runtime, TensorRT-LLM) designed for
   dynamic batching, continuous batching, and KV cache memory management.
 
-Where Inference Breaks
-~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: where-inference-breaks
+
+Inference Failure Modes
+~~~~~~~~~~~~~~~~~~~~~~~
 
 * **Traffic Spikes and Queue Congestion**: Unlike CPU-bound web services where
   threads queue briefly, GPU inference queues saturate quickly. Excess requests
@@ -238,8 +242,10 @@ during the training phase and stores inside its model file (such as ``.safetenso
 
    GPU VRAM sizing formula: calculating base weights, precision types, and dynamic headroom.
 
-Why DevOps Cares: The VRAM Sizing Formula
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: why-devops-cares-the-vram-sizing-formula
+
+GPU VRAM Sizing for Model Serving
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 In traditional software, adding features rarely changes memory requirements by orders
 of magnitude. In machine learning, **the parameter count directly dictates the
@@ -333,10 +339,10 @@ Parameters vs. Hyperparameters
    * - Aspect
      - Parameters
      - Hyperparameters
-   * - **Who sets them?**
+   * - **Configuration Source**
      - The algorithm / model during training.
      - The engineer / data scientist before execution.
-   * - **Where are they stored?**
+   * - **Storage Location**
      - Inside binary weight files (``.safetensors``).
      - In configuration files (YAML, JSON, CLI flags, Git).
    * - **Examples**
@@ -346,8 +352,10 @@ Parameters vs. Hyperparameters
      - VRAM capacity planning and artifact storage.
      - Configuration as code, Git tracking, experiment logging.
 
-Where Hyperparameters Break
-~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: where-hyperparameters-break
+
+Hyperparameter Failure Modes
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Suboptimal hyperparameters waste massive computational resources:
 

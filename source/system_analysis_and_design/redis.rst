@@ -77,8 +77,10 @@ overflow vulnerabilities common in standard C strings.
 
    Strings in action: Cache-aside with automatic TTL expiration and atomic counter increments.
 
-When to Use Strings
-~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: when-to-use-strings
+
+String Use Cases
+~~~~~~~~~~~~~~~~~
 
 - **Cache API Responses:** Store rendered HTML, JSON API responses, or static payloads with an explicit expiration (TTL).
 - **Session Tokens:** Store authentication tokens, refresh token metadata, and user session IDs with automated time-based reclamation.
@@ -130,8 +132,10 @@ transparently converts the hash into an :math:`O(1)` hash table.
 
    Hashes vs. serialized strings: In-place field updates prevent read-modify-write race hazards.
 
-When to Use Hashes
-~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: when-to-use-hashes
+
+Hash Use Cases
+~~~~~~~~~~~~~~~~
 
 - **User Profiles & Account Records:** Store user attributes (name, email, role, preferences) where individual attributes change independently.
 - **E-Commerce Shopping Carts:** Store product IDs as fields and cart quantities as values, updating counts with ``HINCRBY``.
@@ -196,8 +200,10 @@ lists with the compact memory layout and cache locality of arrays.
 
    FIFO queue architecture: Producers push to the left head while workers pop from the right tail.
 
-When to Use Lists
-~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: when-to-use-lists
+
+List Use Cases
+~~~~~~~~~~~~~~~
 
 - **FIFO Work Queues:** Producers push background tasks to the left (``LPUSH``), and workers consume from the right (``BRPOP``).
 - **Capped Activity Feeds:** Store the latest :math:`N` user notifications or audit events, automatically truncating older entries with ``LTRIM``.
@@ -251,8 +257,10 @@ and values are empty null pointers.
 
    Sets in action: Instant duplicate rejection and server-side set intersections (SINTER).
 
-When to Use Sets
-~~~~~~~~~~~~~~~~
+.. legacy-anchor:: when-to-use-sets
+
+Set Use Cases
+~~~~~~~~~~~~~~
 
 - **Tracking Unique Identifiers:** Track unique visitors (DAU/MAU), user IDs who liked a specific post, or unique IP addresses.
 - **Tagging and Categorization:** Assign multiple tags to articles, products, or catalog items.
@@ -312,8 +320,10 @@ Redis implements Sorted Sets using a dual-structure architecture:
 
    Sorted Sets: Atomic score updates rebalance leaderboard ranks in O(log N) time without database queries.
 
-When to Use Sorted Sets
-~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: when-to-use-sorted-sets
+
+Sorted Set Use Cases
+~~~~~~~~~~~~~~~~~~~~~
 
 - **Real-Time Gaming & Application Leaderboards:** Rank players, sales representatives, or content creators by dynamic point totals.
 - **Sliding-Window Rate Limiters:** Store Unix millisecond timestamps as scores and unique request IDs as members, purging expired windows with ``ZREMRANGEBYSCORE``.
@@ -385,8 +395,10 @@ Streams are modeled after modern distributed commit logs (such as Apache Kafka),
 
    Streams architecture: Multi-worker consumer groups with at-least-once delivery and XACK confirmation.
 
-When to Use Streams
-~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: when-to-use-streams
+
+Stream Use Cases
+~~~~~~~~~~~~~~~~~
 
 - **Asynchronous Event-Driven Architectures:** Publish domain events (e.g., ``OrderCreated``, ``PaymentCaptured``) consumed by independent services.
 - **Load-Balanced Worker Groups:** Distribute heavy event processing across multiple worker instances where each event is processed by exactly one worker in the group.
@@ -464,8 +476,10 @@ on geospatial keys.
 
    Geospatial radius search: Finding nearby delivery partners within a 3 km bounding horizon.
 
-When to Use Geospatial Indexes
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: when-to-use-geospatial-indexes
+
+Geospatial Index Use Cases
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - **Ride-Sharing & Delivery Dispatch:** Locate the nearest available delivery partners or drivers relative to a customer pickup coordinate.
 - **Store & Branch Locators:** Find retail branches, ATMs, or restaurants within a 5 km radius of a mobile user.

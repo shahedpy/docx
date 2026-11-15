@@ -25,8 +25,10 @@ engineering and management practices.
    - **Manpower Resources:** Software engineers, architects, UI/UX designers,
      QA analysts, project managers, and domain specialists.
 
-Why Software Projects Are Distinct
-----------------------------------
+.. legacy-anchor:: why-software-projects-are-distinct
+
+Distinctive Characteristics of Software Projects
+------------------------------------------------
 
 In their classic framework, Bob Hughes and Mike Cotterell identify four
 characteristics that distinguish software projects from traditional engineering

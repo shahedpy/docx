@@ -26,8 +26,10 @@ Typical path
 5. Response is built, possibly compressed and cached.
 6. Response is returned to the client.
 
-Why this is important
----------------------
+.. legacy-anchor:: why-this-is-important
+
+Scaling and Troubleshooting Implications
+----------------------------------------
 
 - Horizontal scaling usually means many app instances, not one machine.
 - Effective caching can prevent expensive repeated database reads.

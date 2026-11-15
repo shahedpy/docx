@@ -49,8 +49,10 @@ volume of delivery, and pipe capacity:
 Pillar 1: Latency (Delay and RTT)
 ---------------------------------
 
-What is Latency?
-~~~~~~~~~~~~~~~~
+.. legacy-anchor:: what-is-latency
+
+Latency
+~~~~~~~
 
 Latency is the elapsed time between initiating an action and observing its
 result. In network engineering, latency is typically measured as **Round-Trip
@@ -121,8 +123,10 @@ Nearly 63.4% of composite page loads will experience tail latency.
 Pillar 2: Throughput (Delivered Work Rate)
 ------------------------------------------
 
-What is Throughput?
-~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: what-is-throughput
+
+Throughput
+~~~~~~~~~~
 
 Throughput represents the actual rate of successful data delivery or request
 completion over a transmission channel or through an application system.
@@ -195,8 +199,10 @@ Timeouts.
 Pillar 3: Bandwidth (Maximum Link Capacity)
 -------------------------------------------
 
-What is Bandwidth?
-~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: what-is-bandwidth
+
+Bandwidth
+~~~~~~~~~
 
 Bandwidth is the maximum theoretical rate at which data can be transferred
 across a communications path under ideal conditions. It is determined by the
@@ -277,10 +283,10 @@ The table below summarizes the core distinctions between the three metrics:
      - Throughput
      - Bandwidth
 
-   * - **Core Question**
-     - "How long does a single request take to return?"
-     - "How much work or data is completed per second?"
-     - "What is the maximum theoretical capacity of the link?"
+   * - **Measured Property**
+     - Time required for a single request to return.
+     - Work or data completed per second.
+     - Maximum theoretical link capacity.
 
    * - **Measurement Unit**
      - Milliseconds (ms), microseconds (:math:`\mu\text{s}`)

@@ -137,8 +137,10 @@ An object-oriented program can use structured control flow inside each method.
 Likewise, a procedural program can use structured functions and modules. These
 approaches are complementary rather than mutually exclusive.
 
-When to Use It
---------------
+.. legacy-anchor:: when-to-use-it
+
+Use Cases
+---------
 
 Prefer structured techniques when:
 

@@ -223,16 +223,17 @@ Quick Memory Trick
      - ``240 – 255``
      - **Experimental** (Research & link broadcast)
 
-Interview Tip: Why Classful Addressing Matters in the CIDR Era
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: interview-tip-why-classful-addressing-matters-in-the-cidr-era
 
-A standard technical interview question for systems administrators and network
-engineers asks:
-*"If modern internet routing uses CIDR, why do we still learn Class A, B, and C?"*
+Classful Addressing in the CIDR Era
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Classful addressing provides historical context for subnetting, private address
+blocks, and legacy routing protocols. Modern routing uses CIDR prefixes.
 
 1. **Subnetting Math and Default Masks**: Subnet calculations frequently start
-   from a classful reference. When an interviewer asks to *"subnet a Class C
-   network into four equal subnets"*, they assume a starting prefix of ``/24``
+   from a classful reference. Subnetting a historical Class C
+   network into four equal subnets starts with a ``/24`` prefix
    (yielding four ``/26`` subnets with 62 usable hosts each).
 2. **RFC 1918 Private Block Structure**: The three private IP ranges mirror
    the original classes: one Class A network (``10.0.0.0/8``), 16 Class B
@@ -264,8 +265,10 @@ CIDR notation, an IP address is appended with a forward slash (``/``) followed b
 a decimal number specifying the **prefix length**—the count of contiguous leading
 binary 1s in the subnet mask.
 
-How to Read CIDR Notation
-~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: how-to-read-cidr-notation
+
+CIDR Notation
+~~~~~~~~~~~~~
 
 Instead of writing an IP address and its subnet mask separately, CIDR combines
 both into a single, compact expression:
@@ -284,8 +287,10 @@ both into a single, compact expression:
   followed by 8 zeros: ``11111111.11111111.11111111.00000000``, which equals
   the dotted-decimal mask ``255.255.255.0``.
 
-What Does the Slash Number Mean?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: what-does-the-slash-number-mean
+
+Prefix Length and the Network Boundary
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Every IPv4 address contains exactly 32 bits. The slash number defines the
 division between network and host:
@@ -483,8 +488,10 @@ to ``255`` (``11111111``). The total theoretical address space comprises
 :math:`2^{32} \approx 4,294,967,296` unique addresses (spanning ``0.0.0.0``
 through ``255.255.255.255``).
 
-2. Network Portion ("Which Network?")
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: network-portion-which-network
+
+2. Network Portion
+~~~~~~~~~~~~~~~~~~
 
 The **Network Portion** consists of the leading contiguous bits that identify
 the specific logical network or broadcast domain where the device is located.
@@ -495,8 +502,10 @@ the specific logical network or broadcast domain where the device is located.
 * **Routing**: Routers inspect only the network portion of an IP address to make
   forwarding decisions across the internet.
 
-3. Host Portion ("Which Device?")
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: host-portion-which-device
+
+3. Host Portion
+~~~~~~~~~~~~~~~
 
 The **Host Portion** consists of the remaining bits that identify a specific
 device or interface on that subnet.
@@ -570,11 +579,10 @@ Quick Memory Matrix
    * - **Default Gateway**
      - **Exit Door** (The local router interface leading to outside networks).
 
-Interview Question: How Does a Host Decide to Use the Default Gateway?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: interview-question-how-does-a-host-decide-to-use-the-default-gateway
 
-A frequent technical interview question asks:
-*"When a host wants to send an IP packet, how does it know whether to send it directly or to the default gateway?"*
+Local Delivery and Default Gateway Selection
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The host does not blindly send every packet to the router. Instead, it evaluates
 a mathematical decision algorithm:

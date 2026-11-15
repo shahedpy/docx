@@ -14,8 +14,8 @@ Linux
 Linux administration builds on the command reference below. Learn how users,
 filesystems, processes, services, storage, and network access fit together;
 then use the focused automation and server setup guides for repeatable work.
-For conceptual depth and engineering interviews, consult the
-:doc:`Linux Administration and DevOps Interview Notes <interview_questions>`.
+For concepts and diagnostic workflows, follow
+:doc:`Linux Administration and DevOps Fundamentals <interview_questions>`.
 
 Linux and Distributions
 -----------------------
@@ -61,7 +61,7 @@ For related automation, see :doc:`Bash Scripting and Task Automation
    :caption: Linux Topics
 
    Command Reference <commands>
-   Linux Interview Notes <interview_questions>
+   Administration and DevOps Fundamentals <interview_questions>
    system_administration
    bash_scripting
    workstation_setup

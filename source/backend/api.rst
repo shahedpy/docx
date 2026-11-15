@@ -32,16 +32,20 @@ Think of a restaurant:
 
 In this example, the waiter is the bridge between the client and the server.
 
-How it Works
-------------
+.. legacy-anchor:: how-it-works
+
+Request Processing Workflow
+---------------------------
 - User makes a request
 - API receives the request
 - Server processes it
 - Database is queried
 - Response is sent back
 
-Why APIs Matter
----------------
+.. legacy-anchor:: why-apis-matter
+
+API Benefits
+------------
 - Connect applications
 - Share data securely
 - Save development time
@@ -99,8 +103,10 @@ resources according to the API's contract.
 
 .. _api-how-rest-works:
 
-How REST Works
---------------
+.. legacy-anchor:: how-rest-works
+
+REST Request and Response Lifecycle
+-----------------------------------
 
 .. figure:: assets/api-request-verbs-and-status-codes.svg
    :alt: Animated 3-step explanation of REST APIs: Step 1 shows the client-server request and response cycle exchanging data. Step 2 outlines HTTP verbs (GET, POST, PUT, DELETE) and their operational intent. Step 3 demonstrates HTTP response status codes (200 OK, 404 Not Found, 500 Server Error) communicating operation outcomes.
@@ -379,8 +385,10 @@ API Documentation Formats
 
 .. _read-api-documentation:
 
-How to Read API Documentation
------------------------------
+.. legacy-anchor:: how-to-read-api-documentation
+
+API Documentation Structure and Usage
+-------------------------------------
 
 .. figure:: assets/api-documentation-reading-flow.svg
    :alt: A documentation page anchors six checks: operation and authentication, request

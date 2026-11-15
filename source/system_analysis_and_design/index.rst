@@ -19,7 +19,7 @@ when new constraints or evidence appear.
 5. :doc:`Design the system <system_design>`. Set architecture and
    data boundaries, design APIs and asynchronous work, and account for
    scale, reliability, and security.
-6. :doc:`Practice with design questions <interview_questions>`.
+6. :doc:`Explore backend and system design topics <interview_questions>`.
    Explain assumptions, trade-offs, and how the design would be verified.
 
 .. toctree::

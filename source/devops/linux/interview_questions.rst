@@ -1,34 +1,36 @@
 .. _linux-interview-notes:
 
-Linux Administration and DevOps Interview Notes (30 Core Questions)
-===================================================================
+.. legacy-anchor:: linux-administration-and-devops-interview-notes-30-core-questions
+
+Linux Administration and DevOps Fundamentals
+============================================
 
 .. figure:: assets/linux-interview-notes-topic-map.svg
-   :alt: Thematic architectural map of the 30 essential Linux interview questions, categorized into Kernel and Filesystems, Memory and Processes, Services and Logs, Networking, Security and Users, and File Utilities.
+   :alt: Thematic map of Linux administration fundamentals, organized into Kernel and Filesystems, Memory and Processes, Services and Logs, Networking, Security and Users, and File Utilities.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Mastering core Linux concepts, diagnostic commands, and kernel mechanisms is essential for systems engineering, DevOps, and cloud infrastructure interviews.
+   Linux concepts, diagnostic commands, and kernel mechanisms support reliable infrastructure operations.
 
-Technical interviews for Systems Administrators, DevOps Engineers, and Site
-Reliability Engineers (SREs) frequently assess foundational knowledge of the
-Linux operating system. Rather than testing trivia, top interviewers evaluate
-whether a candidate understands how user-space tools interact with the Linux
-kernel, storage subsystems, process schedulers, and networking stacks.
-
-This guide provides interview-ready answers and operational command workflows
-for 30 core interview questions across six architectural domains:
+This guide explains how user-space tools interact with the Linux kernel,
+storage subsystems, process schedulers, and networking stacks. Follow the
+topics in order for a foundation in Linux administration, then use the
+command examples and incident triage checklist during operational work.
 
 .. contents:: Table of Contents
    :depth: 2
    :local:
 
-Domain 1: Operating System Architecture & Filesystems
------------------------------------------------------
+.. legacy-anchor:: domain-1-operating-system-architecture-filesystems
 
-Q1: What is the difference between Linux and Unix?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Operating System Architecture and Filesystems
+---------------------------------------------
+
+.. legacy-anchor:: q1-what-is-the-difference-between-linux-and-unix
+
+Linux and Unix Compared
+~~~~~~~~~~~~~~~~~~~~~~~
 
 * **Unix**: A family of multitasking, multi-user operating systems originally
   developed in the early 1970s at AT&T Bell Labs. Unix codebases (such as AIX,
@@ -40,8 +42,10 @@ Q1: What is the difference between Linux and Unix?
   distributions (such as Ubuntu, Debian, RHEL, and Rocky Linux) that run on
   virtually any hardware (x86, ARM, RISC-V).
 
-Q2: What is an Inode in a Linux filesystem?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: q2-what-is-an-inode-in-a-linux-filesystem
+
+Linux Filesystem Inodes
+~~~~~~~~~~~~~~~~~~~~~~~
 
 An **inode** (index node) is a fixed-size data structure on a Unix/Linux
 filesystem that stores all metadata about a regular file or directory, except its
@@ -56,8 +60,10 @@ human-readable filename and actual data contents:
   creation) even when disk space is available, especially on systems with millions
   of tiny log or cache files. Inspect inode utilization with ``df -i``.
 
-Q3: How do you check disk space usage? (``df`` vs. ``du``)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: q3-how-do-you-check-disk-space-usage-df-vs-du
+
+Disk Space Usage with df and du
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 * **``df -h`` (Disk Free)**: Inspects filesystem superblocks to report total,
   used, and available disk space in human-readable gigabytes/megabytes across all
@@ -76,8 +82,10 @@ Q3: How do you check disk space usage? (``df`` vs. ``du``)
    # Find the 10 largest directories under /var
    du -ah /var | sort -rh | head -n 10
 
-Q6: What is a Linux Kernel Module?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: q6-what-is-a-linux-kernel-module
+
+Linux Kernel Modules
+~~~~~~~~~~~~~~~~~~~~
 
 A **kernel module** is a compiled binary object (``.ko`` file) that can be
 dynamically loaded into or unloaded from the running Linux kernel on demand,
@@ -94,8 +102,10 @@ without rebooting the physical machine or recompiling the core kernel.
      sudo modprobe overlay          # Dynamically load a module and dependencies
      sudo modprobe -r overlay       # Unload a module safely
 
-Q10: What is the difference between ``/var`` and ``/tmp``?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: q10-what-is-the-difference-between-var-and-tmp
+
+Persistent and Temporary Data in /var and /tmp
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 * **``/var`` (Variable Data)**: Designed for persistent, dynamically changing
   data generated during normal system operation. Includes daemon logs
@@ -106,8 +116,10 @@ Q10: What is the difference between ``/var`` and ``/tmp``?
   mounted as an in-memory **tmpfs** filesystem or automatically purged on system
   reboot and by systemd-tmpfiles aging jobs.
 
-Q28: What is a mount point in Linux?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: q28-what-is-a-mount-point-in-linux
+
+Linux Mount Points
+~~~~~~~~~~~~~~~~~~
 
 A **mount point** is an existing directory in the unified Linux directory tree
 onto which a storage filesystem located on a block device or network share is
@@ -124,11 +136,15 @@ attached and made accessible to user-space processes.
    # Persistent mounts are defined in /etc/fstab using device UUIDs
    UUID=3b8f1a2c-4d5e...  /mnt/data  ext4  defaults,noatime  0  2
 
-Domain 2: Process Management, Memory & Storage
-----------------------------------------------
+.. legacy-anchor:: domain-2-process-management-memory-storage
 
-Q7: How do you find a process by name?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Process Management, Memory, and Storage
+---------------------------------------
+
+.. legacy-anchor:: q7-how-do-you-find-a-process-by-name
+
+Process Lookup by Name
+~~~~~~~~~~~~~~~~~~~~~~
 
 Use ``pgrep`` or ``pidof`` to look up Process IDs (PIDs) without manually parsing
 ``ps aux`` through ``grep``:
@@ -144,8 +160,10 @@ Use ``pgrep`` or ``pidof`` to look up Process IDs (PIDs) without manually parsin
    # Find full command-line matches
    pgrep -fa "python.*worker"
 
-Q8: What is swap space and how do you monitor it?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: q8-what-is-swap-space-and-how-do-you-monitor-it
+
+Swap Space and Monitoring
+~~~~~~~~~~~~~~~~~~~~~~~~~
 
 **Swap space** is dedicated storage on a disk drive (either a raw partition or a
 swap file) that the Linux virtual memory manager uses as an extension of
@@ -161,8 +179,10 @@ to prevent Out-Of-Memory (OOM) crashes.
    # Adjust kernel swappiness (0 = aggressive RAM retention, 60 = default, 100 = aggressive swap)
    sysctl vm.swappiness
 
-Q11: What is a zombie process in Linux?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: q11-what-is-a-zombie-process-in-linux
+
+Zombie Processes
+~~~~~~~~~~~~~~~~
 
 A **zombie process** (also known as a *defunct* process) is a process that has
 completed execution and exited, but its entry remains in the operating system's
@@ -183,8 +203,10 @@ process table:
    ps aux | grep 'Z'
    ps -eo pid,ppid,stat,cmd | grep '[Zz]'
 
-Q19: What is ``ulimit`` and how is it used?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: q19-what-is-ulimit-and-how-is-it-used
+
+Resource Limits with ulimit
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The ``ulimit`` shell builtin displays and enforces resource consumption limits
 for the current shell session and its child processes:
@@ -204,8 +226,10 @@ for the current shell session and its child processes:
    # Increase maximum open file descriptors to 65,535 for the session
    ulimit -n 65535
 
-Q20: How do you inspect and monitor CPU utilization?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: q20-how-do-you-inspect-and-monitor-cpu-utilization
+
+CPU Utilization Monitoring
+~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 * **``top`` / ``htop``**: Interactive, real-time monitors displaying system load
   averages (1, 5, 15 minutes), user CPU (``%us``), system CPU (``%sy``), and I/O
@@ -214,8 +238,10 @@ Q20: How do you inspect and monitor CPU utilization?
   breakdowns to identify single-thread bottlenecks.
 * **``uptime``**: Quickly shows load averages relative to physical CPU core count.
 
-Q21: What is RAID and what are its common levels?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: q21-what-is-raid-and-what-are-its-common-levels
+
+RAID Levels and Trade-offs
+~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 **RAID (Redundant Array of Independent Disks)** combines multiple physical hard
 drives into a single logical storage array to improve fault tolerance, throughput,
@@ -250,8 +276,10 @@ or storage capacity:
      - 4
      - High I/O performance and redundancy; requires 50% capacity overhead
 
-Q22: What is LVM (Logical Volume Manager)?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: q22-what-is-lvm-logical-volume-manager
+
+Logical Volume Management (LVM)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 **Logical Volume Management (LVM)** provides an abstraction layer between
 physical block storage devices and Linux filesystems, allowing administrators to
@@ -266,11 +294,15 @@ offline:
   are formatted with filesystems (``lvcreate -L 50G -n lv_app vg_data``).
 * **Key Advantage**: Online expansion via ``lvextend -r -L +20G /dev/vg_data/lv_app``.
 
-Domain 3: Services, Scheduling & Automation
--------------------------------------------
+.. legacy-anchor:: domain-3-services-scheduling-automation
 
-Q4: What is a cron job and how is it configured?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Services, Scheduling, and Automation
+------------------------------------
+
+.. legacy-anchor:: q4-what-is-a-cron-job-and-how-is-it-configured
+
+Cron Job Scheduling and Configuration
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 A **cron job** is an automated background task scheduled to run at recurring
 fixed dates, times, or intervals managed by the ``cron`` daemon:
@@ -289,8 +321,10 @@ fixed dates, times, or intervals managed by the ``cron`` daemon:
    # Run a healthcheck every 15 minutes
    */15 * * * * /usr/local/bin/check-health.sh
 
-Q14: How do you manage systemd services?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: q14-how-do-you-manage-systemd-services
+
+Systemd Service Management
+~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Modern Linux distributions use **systemd** as the init system (PID 1) and service
 manager. Control services using ``systemctl``:
@@ -311,8 +345,10 @@ manager. Control services using ``systemctl``:
    # List all currently active service units
    systemctl list-units --type=service --state=running
 
-Q18: How do you inspect system logs?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: q18-how-do-you-inspect-system-logs
+
+System Log Inspection
+~~~~~~~~~~~~~~~~~~~~~
 
 * **``journalctl`` (systemd Journal)**: Queries the binary systemd logging daemon:
 
@@ -327,8 +363,10 @@ Q18: How do you inspect system logs?
   - ``/var/log/auth.log`` or ``/var/log/secure``: Authentication attempts and sudo execution.
   - ``tail -f /var/log/auth.log``: Live inspection of authentication events.
 
-Q27: How do you copy files securely between servers? (``scp`` vs. ``rsync``)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: q27-how-do-you-copy-files-securely-between-servers-scp-vs-rsync
+
+Secure File Transfers with scp and rsync
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 * **``scp`` (Secure Copy Protocol)**: Copies entire files and directories over an
   SSH tunnel. Ideal for quick one-off transfers of single files.
@@ -345,8 +383,10 @@ Q27: How do you copy files securely between servers? (``scp`` vs. ``rsync``)
    # Production sync with rsync: archive mode, verbose, compressed, with progress
    rsync -avzP -e "ssh -p 2222" /var/www/site/ admin@10.0.0.5:/var/www/site/
 
-Q30: What is a container and how does it differ from a virtual machine?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: q30-what-is-a-container-and-how-does-it-differ-from-a-virtual-machine
+
+Containers and Virtual Machines Compared
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 * **Virtual Machine (VM)**: Uses a hypervisor (such as KVM, Proxmox, ESXi) to
   virtualize physical hardware. Every VM runs a complete guest operating system,
@@ -361,11 +401,15 @@ Q30: What is a container and how does it differ from a virtual machine?
    # Inspect active running containers
    docker ps
 
-Domain 4: Networking, Sockets & Security Firewalls
---------------------------------------------------
+.. legacy-anchor:: domain-4-networking-sockets-security-firewalls
 
-Q12: How do you check listening ports in Linux? (``ss`` vs. ``netstat``)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Networking, Sockets, and Firewalls
+----------------------------------
+
+.. legacy-anchor:: q12-how-do-you-check-listening-ports-in-linux-ss-vs-netstat
+
+Listening Port Inspection with ss and netstat
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The modern standard is ``ss`` (socket statistics), which queries socket
 information directly from kernel address spaces, making it significantly faster
@@ -379,8 +423,10 @@ than legacy ``netstat`` on systems with thousands of open connections:
    # Filter specifically for listening web server ports
    sudo ss -tulpn | grep ':80\|:443'
 
-Q13: What is the difference between TCP and UDP?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: q13-what-is-the-difference-between-tcp-and-udp
+
+TCP and UDP Compared
+~~~~~~~~~~~~~~~~~~~~
 
 * **TCP (Transmission Control Protocol)**: Connection-oriented transport protocol
   that establishes a session via a 3-way handshake (SYN, SYN-ACK, ACK). Guarantees
@@ -390,8 +436,10 @@ Q13: What is the difference between TCP and UDP?
   protocol with no handshake, ordering, or delivery guarantees. Eliminates latency
   overhead, making it ideal for DNS queries, video streaming, and real-time VoIP.
 
-Q15: What is the purpose of ``/etc/hosts``?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: q15-what-is-the-purpose-of-etc-hosts
+
+Static Hostname Resolution with /etc/hosts
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ``/etc/hosts`` is an operating-system-level static lookup table that maps IP
 addresses directly to hostnames. When an application requests a hostname
@@ -404,8 +452,10 @@ resolution, the system resolver library (via ``/etc/nsswitch.conf``) consults
    127.0.0.1      localhost
    10.10.100.5    db-primary.internal.corp
 
-Q25: What is a Linux firewall and how is it managed?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: q25-what-is-a-linux-firewall-and-how-is-it-managed
+
+Linux Firewall Management
+~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Linux firewalls operate in the kernel via the **Netfilter** packet-filtering
 framework. Administrators control packet inspection rules using management tools:
@@ -416,8 +466,10 @@ framework. Administrators control packet inspection rules using management tools
   ``sudo firewall-cmd --list-all``, ``sudo firewall-cmd --add-service=ssh --permanent``.
 * **``nftables`` / ``iptables``**: Low-level packet-filtering table managers.
 
-Q26: What is DNS and how do you troubleshoot it in Linux?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: q26-what-is-dns-and-how-do-you-troubleshoot-it-in-linux
+
+DNS Resolution and Troubleshooting in Linux
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The **Domain Name System (DNS)** translates human-readable domain names
 (``example.com``) into routable IP addresses (``93.184.216.34``). Linux systems
@@ -434,11 +486,15 @@ configure DNS resolvers in ``/etc/resolv.conf``.
    # Basic resolution test
    nslookup example.com
 
-Domain 5: User Management, Environment & Access Control
--------------------------------------------------------
+.. legacy-anchor:: domain-5-user-management-environment-access-control
 
-Q5: What is SELinux?
-~~~~~~~~~~~~~~~~~~~~
+User Management, Environment, and Access Control
+------------------------------------------------
+
+.. legacy-anchor:: q5-what-is-selinux
+
+SELinux Access Control
+~~~~~~~~~~~~~~~~~~~~~~
 
 **Security-Enhanced Linux (SELinux)** is a Linux kernel security module that
 provides **Mandatory Access Control (MAC)** to supplement traditional
@@ -453,8 +509,10 @@ Discretionary Access Control (DAC: file owner/group permissions).
   actions but logs violations for policy tuning), and ``disabled``. Inspect with
   ``sestatus``.
 
-Q9: How do you set environment variables permanently?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: q9-how-do-you-set-environment-variables-permanently
+
+Persistent Environment Variables
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 * **Per-User Configuration**: Add the export statement to the user's shell
   initialization script (``~/.bashrc`` or ``~/.bash_profile``):
@@ -468,8 +526,10 @@ Q9: How do you set environment variables permanently?
   ``/etc/environment`` (key=value pairs) or create a script in
   ``/etc/profile.d/app_env.sh``.
 
-Q23: How do you create a user in Linux? (``useradd`` vs. ``adduser``)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: q23-how-do-you-create-a-user-in-linux-useradd-vs-adduser
+
+User Creation with useradd and adduser
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 * **``useradd``**: Low-level native Linux binary available on all distributions.
   Flags must be passed explicitly to create a home directory and assign a shell:
@@ -482,8 +542,10 @@ Q23: How do you create a user in Linux? (``useradd`` vs. ``adduser``)
   and Ubuntu that automatically creates home folders, prompts for passwords,
   and sets default shell configurations.
 
-Q24: How do you change a user's password?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: q24-how-do-you-change-a-user-s-password
+
+User Password Management
+~~~~~~~~~~~~~~~~~~~~~~~~
 
 Use the ``passwd`` utility, which updates the encrypted password hash in
 ``/etc/shadow``:
@@ -496,8 +558,10 @@ Use the ``passwd`` utility, which updates the encrypted password hash in
    # Change another user's password as root
    sudo passwd john
 
-Q29: How do you check which users are currently logged in?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: q29-how-do-you-check-which-users-are-currently-logged-in
+
+Active User Sessions
+~~~~~~~~~~~~~~~~~~~~
 
 * **``w``**: Shows logged-in users, active TTY terminals, source IP addresses,
   login times, and their currently executing process.
@@ -505,11 +569,15 @@ Q29: How do you check which users are currently logged in?
 * **``last``**: Reads the binary log file ``/var/log/wtmp`` to display historical
   login sessions and system reboots.
 
-Domain 6: File Searching, Compression & Incident Triage
--------------------------------------------------------
+.. legacy-anchor:: domain-6-file-searching-compression-incident-triage
 
-Q16: How do you create and extract compressed archives?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+File Searching, Compression, and Incident Triage
+------------------------------------------------
+
+.. legacy-anchor:: q16-how-do-you-create-and-extract-compressed-archives
+
+Compressed Archive Creation and Extraction
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Use ``tar`` (Tape Archive) paired with compression algorithms:
 
@@ -527,8 +595,10 @@ Use ``tar`` (Tape Archive) paired with compression algorithms:
    # View contents of an archive without extracting
    tar -tzf backup-data.tar.gz
 
-Q17: What is the difference between ``find`` and ``locate``?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: q17-what-is-the-difference-between-find-and-locate
+
+File Searching with find and locate
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 * **``find``**: Real-time disk search. Traverses the live filesystem hierarchy,
   evaluating file names, sizes, permissions, or modification timestamps. Highly
@@ -545,9 +615,8 @@ Q17: What is the difference between ``find`` and ``locate``?
 Senior SRE Incident Triage Checklist
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-When answering real-world troubleshooting scenarios in technical interviews,
-demonstrating an orderly diagnostic methodology is more impressive than reciting
-isolated syntax:
+Use this diagnostic sequence to narrow down resource and service failures
+before changing the system:
 
 .. list-table::
    :widths: 20 25 55
@@ -555,7 +624,7 @@ isolated syntax:
 
    * - Triage Step
      - Diagnostic Command
-     - What to Look For
+     - Diagnostic Indicators
    * - **1. System Load**
      - ``uptime``
      - Compare 1, 5, and 15-minute load averages against total CPU core count.

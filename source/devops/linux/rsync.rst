@@ -216,5 +216,5 @@ Related Topics
 
 * :doc:`Linux Command Reference <commands>`
 * :doc:`Linux System Administration <system_administration>`
-* :doc:`Linux Interview Questions <interview_questions>`
+* :doc:`Linux Administration and DevOps Fundamentals <interview_questions>`
 * :doc:`Backup and Recovery Strategies <../backup_recovery>`

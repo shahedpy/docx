@@ -103,8 +103,10 @@ Instead, search engines and language servers store lexicons in a **Trie** (prefi
 
    A Trie stores words as character paths. Navigating the typed prefix isolates matching suggestions in the subtree below.
 
-How It Works
-~~~~~~~~~~~~
+.. legacy-anchor:: how-it-works
+
+Trie Prefix Traversal
+~~~~~~~~~~~~~~~~~~~~~
 
 1. Each node in the trie represents a single character. Edges represent sequential transitions.
 2. The root node represents an empty prefix.
@@ -112,8 +114,10 @@ How It Works
 4. This prefix navigation takes :math:`O(k)` time, where :math:`k` is the length of the typed prefix (here, :math:`k = 3`), regardless of whether the dictionary has 1,000 or 10,000,000 words.
 5. All completions starting with ``app`` reside strictly in the subtree rooted at node ``app``. The system performs a bounded traversal (or inspects precomputed top-frequency suggestions stored on the node) to display suggestions.
 
-Implementation Pattern
-~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: implementation-pattern
+
+Trie Implementation Pattern
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. code-block:: python
 
@@ -154,8 +158,10 @@ Implementation Pattern
            for child in node.children.values():
                self._collect(child, results)
 
-Why It Matters in Production
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: why-it-matters-in-production
+
+Trie Production Benefits
+~~~~~~~~~~~~~~~~~~~~~~~~
 
 * **Scale Independence**: Lookup latency depends strictly on prefix length :math:`k`, not total dictionary size :math:`N`.
 * **Shared Storage**: Common prefixes (such as ``app`` in ``apple``, ``application``, and ``apply``) share nodes, reducing redundant character allocations.
@@ -181,8 +187,10 @@ the **Forward Stack**.
 
    Dual LIFO stacks provide strict O(1) push and pop operations for back and forward browser history traversal.
 
-How It Works
-~~~~~~~~~~~~
+.. legacy-anchor:: id1
+
+Browser History Stack Operations
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 1. **Initial Browsing**: When the user visits ``Home → Docs → API → Settings``:
    * ``Settings`` is the active page.
@@ -197,8 +205,10 @@ How It Works
 4. **Visiting a Brand-New Link**:
    * If the user is on ``API`` and types a new URL (e.g., ``Pricing``), ``API`` is pushed to the Back Stack, and the Forward Stack is **cleared completely**. Any previously backed-out timeline is discarded.
 
-Implementation Pattern
-~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: id2
+
+Browser History Implementation Pattern
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. code-block:: python
 
@@ -228,8 +238,10 @@ Implementation Pattern
            self.current_page = self.forward_stack.pop()
            return self.current_page
 
-Why It Matters in Production
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: id3
+
+Browser History Production Benefits
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 * **Instantaneous Transitions**: Pushing and popping from the top of an array-backed stack takes strict :math:`O(1)` time.
 * **Undo/Redo Frameworks**: Text editors (VS Code, Vim), document processors, and design tools (Figma, Photoshop) use the identical dual-stack pattern for command history (Command Pattern).
@@ -261,8 +273,10 @@ Relational databases solve this by organizing indexed columns in a self-balancin
 
    A B-Tree organizes keys into wide, block-aligned nodes, pruning non-matching subtrees and locating target rows in O(log_B N) disk reads.
 
-How It Works
-~~~~~~~~~~~~
+.. legacy-anchor:: id4
+
+B-Tree Index Traversal
+~~~~~~~~~~~~~~~~~~~~~~
 
 1. **High Branching Factor (:math:`B`)**: Unlike binary trees where each node has at most two children, a B-Tree node typically holds hundreds of keys (e.g., :math:`B \ge 100`), perfectly matching the database page size (typically 4KB or 8KB).
 2. **Root Evaluation**: The query engine starts at the Index Root node containing keys ``[100, 500]``.
@@ -287,8 +301,10 @@ Verification via Database Execution Plan
 
 Without the index, the same query requires ``Seq Scan on users (cost=0.00..892451.00 rows=1)`` reading tens of thousands of buffer pages from disk.
 
-Why It Matters in Production
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: id5
+
+B-Tree Production Benefits
+~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 * **Logarithmic Disk I/O**: Searching 1 billion rows (:math:`10^9`) with a branching factor of :math:`B = 100` requires at most :math:`\lceil \log_{100}(10^9) \rceil = 5` disk page reads.
 * **Range Scans**: In a **B+Tree** (used by PostgreSQL, MySQL InnoDB, and SQLite), all values reside in the leaf nodes, which are linked together in a doubly linked list. Queries like ``WHERE id BETWEEN 100 AND 500`` locate key 100 in :math:`O(\log N)` and then traverse the leaf chain sequentially without jumping back up the tree.
@@ -311,8 +327,10 @@ layers (Redis, Memcached) and in-memory structures rely on **Hash Tables**.
 
    A hash function maps a key deterministically to a memory bucket, enabling instant O(1) average key-value lookups.
 
-How It Works
-~~~~~~~~~~~~
+.. legacy-anchor:: id6
+
+Hash Table Lookup
+~~~~~~~~~~~~~~~~~
 
 1. **Deterministic Hashing**: The caller queries key ``"user:42"``. A hash function (e.g., SipHash, MurmurHash, or CityHash) computes a 64-bit integer hash from the string bytes.
 2. **Bucket Mapping**: The integer is mapped modulo the backing array length: ``bucket = hash(key) % capacity``. Here, ``hash("user:42") % 8 = 5``.
@@ -320,8 +338,10 @@ How It Works
 4. **Collision Resolution**: If two different keys map to the same bucket, the engine uses **separate chaining** (linked lists / small unrolled buffers per bucket) or **open addressing** (linear probing, Robin Hood hashing) to resolve the collision.
 5. In the absence of extreme collision clustering, the lookup executes in constant :math:`O(1)` average time.
 
-Implementation Pattern
-~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: id7
+
+Hash Table Implementation Pattern
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. code-block:: python
 
@@ -353,8 +373,10 @@ Implementation Pattern
                    return v
            return None
 
-Why It Matters in Production
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: id8
+
+Hash Table Production Benefits
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 * **Instantaneous Key-Value Caching**: Powers Redis, Memcached, language dictionaries (Python ``dict``, Go ``map``, JavaScript ``Map``), routing tables, and authorization token verification.
 * **Load Factor Management**: When the ratio of stored items to bucket capacity (the load factor :math:`\alpha = N / \text{capacity}`) exceeds a threshold (typically 0.75), the table allocates a larger array (doubling size) and rehashes keys to maintain :math:`O(1)` performance.
@@ -382,8 +404,10 @@ Schedulers solve this trade-off using a **Binary Min-Heap** (Priority Queue).
 
    A binary heap keeps the highest-priority item accessible at the root in O(1) peek time, while inserts and extractions take O(log N).
 
-How It Works
-~~~~~~~~~~~~
+.. legacy-anchor:: id9
+
+Heap Task Selection
+~~~~~~~~~~~~~~~~~~~
 
 1. **Local Order Property**: In a min-heap, every parent node has a priority value less than or equal to its children. The lowest numerical value (Priority 1 = highest urgency) is guaranteed to sit at the root.
 2. **Compact Array Representation**: A binary heap is a complete tree, meaning it can be stored in a contiguous array without pointers:
@@ -394,8 +418,10 @@ How It Works
 4. **Extract Next Task**: When Priority 1 executes, it is removed. The last element in the array moves to the root and sifted down (:math:`O(\log N)` bubble-down) until the heap property is restored.
 5. **Insert New Task**: When a new task arrives, it appends to the array end and sifts up (:math:`O(\log N)` bubble-up).
 
-Implementation Pattern
-~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: id10
+
+Binary Heap Implementation Pattern
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. code-block:: python
 
@@ -423,8 +449,10 @@ Implementation Pattern
                return None
            return heapq.heappop(self.heap)
 
-Why It Matters in Production
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: id11
+
+Binary Heap Production Benefits
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 * **Optimal Scheduler Efficiency**: Insertions and removals cost :math:`O(\log N)` while inspection is :math:`O(1)`, preventing scheduler starvation under heavy task loads.
 * **Production Engines**: Powers Python's ``heapq`` and ``asyncio`` event loops, Java's ``PriorityQueue``, Linux CPU Completely Fair Scheduler (CFS) timer trees, and Dijkstra's shortest-path algorithm.
@@ -449,8 +477,10 @@ These systems represent the world as a **Weighted Graph**.
 
    A weighted graph models places as vertices and roads as weighted edges, allowing shortest-path algorithms to find optimal routes.
 
-How It Works
-~~~~~~~~~~~~
+.. legacy-anchor:: id12
+
+Weighted Graph Pathfinding
+~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 1. **Vertices and Edges**:
    * Locations (Home, Station, Cafe, Gym, Park, Office) are **nodes** (vertices :math:`V`).
@@ -464,8 +494,10 @@ How It Works
    * At each step, it visits the unvisited node with the lowest recorded travel time, relaxing adjacent edges until reaching the destination (``Office``).
    * It determines that the 12-minute lower route is strictly optimal without evaluating irrelevant distant roads.
 
-Implementation Pattern
-~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: id13
+
+Weighted Graph Implementation Pattern
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. code-block:: python
 
@@ -506,8 +538,10 @@ Implementation Pattern
 
        return distances[target], path
 
-Why It Matters in Production
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: id14
+
+Weighted Graph Production Benefits
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 * **Universal Relationship Modeling**: Unlike flat tables or hierarchical trees, graphs support arbitrary cyclical connections and multi-dimensional relationship attributes.
 * **High-Speed Routing Engines**: Engines like Open Source Routing Machine (OSRM) and GraphHopper precompute **Contraction Hierarchies** on road graphs to answer cross-continent shortest-path queries in single-digit milliseconds.
@@ -534,8 +568,10 @@ Pipelines model tasks and prerequisites as a **Directed Acyclic Graph (DAG)**.
 
    A DAG models task prerequisites without cycles, allowing build engines to topologically sort tasks and execute independent branches in parallel.
 
-How It Works
-~~~~~~~~~~~~
+.. legacy-anchor:: id15
+
+DAG Dependency Ordering
+~~~~~~~~~~~~~~~~~~~~~~~
 
 1. **Directed Edges as Prerequisites**: An arrow from ``01 Install dependencies`` to ``02 Compile code`` means "Task 01 must finish successfully before Task 02 begins".
 2. **Cycle Prevention**: The graph must be **acyclic** (no cycles allowed). If Task 04 (Deploy) depended on Task 01 (Install) while Task 01 depended on Task 04, a circular dependency deadlock would occur, freezing the pipeline indefinitely.
@@ -578,8 +614,10 @@ Implementation Pattern (Kahn's Algorithm)
 
        return execution_order
 
-Why It Matters in Production
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: id16
+
+DAG Production Benefits
+~~~~~~~~~~~~~~~~~~~~~~~
 
 * **Deadlock Prevention**: Cycle detection guarantees that pipelines will not hang waiting on mutually dependent steps.
 * **Maximum Concurrency**: Build tools (Bazel, Turborepo) and data orchestrators (Airflow, dbt) inspect the DAG to dispatch independent task subtrees across worker clusters in parallel.

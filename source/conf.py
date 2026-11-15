@@ -18,7 +18,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).parent / '_ext'))
-extensions = ['infographics']
+extensions = ['infographics', 'legacy_anchors']
 
 templates_path = ['_templates']
 exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store', '**/.DS_Store']
