@@ -8,6 +8,7 @@ deliver software.
 .. toctree::
    :maxdepth: 1
 
+   software_developer_vs_software_engineer
    sdlc_models
 
 Software development and software engineering
@@ -26,6 +27,9 @@ these tasks; a larger organization may divide them among specialists. Choose
 roles by the work and responsibility a team needs, rather than assuming a
 universal boundary between the titles.
 
+For an in-depth comparison of execution scopes, problem-solving depth, non-functional
+attributes, and organizational career dynamics, see
+:doc:`Software Developer vs. Software Engineer <software_developer_vs_software_engineer>`.
 For broader lifecycle practices, see :doc:`SDLC models <sdlc_models>` and
 :doc:`DevOps <../devops/index>`.
 

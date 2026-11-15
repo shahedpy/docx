@@ -179,6 +179,8 @@ Reference and further reading
   compare PAN, LAN, CAN, MAN, and WAN by their approximate reach.
 - :doc:`OSI Model and Network Communication <networking/osi_model>`:
   seven-layer abstraction stack, encapsulation, decapsulation, and troubleshooting from the lowest boundary.
+- :doc:`Software Developer vs. Software Engineer <software_engineering/software_developer_vs_software_engineer>`:
+  compare execution focus, architectural scope, problem-solving depth, non-functional requirements, and career dynamics.
 - :doc:`Software Development Life Cycle Models <software_engineering/sdlc_models>`:
   Waterfall, V-model development-to-test pairings, incremental releases, and Agile methodologies.
 - :doc:`IP Addressing and Subnetting <networking/ip>`:
