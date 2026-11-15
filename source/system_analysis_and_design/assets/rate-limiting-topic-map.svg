@@ -1,0 +1,363 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Rate Limiting and Traffic Shaping Topic Map</title>
+  <desc id="desc">Comprehensive architectural topic map of rate limiting concepts, including defensive tiers at edge and gateway, token and leaky bucket algorithms, fixed and sliding window algorithms, and distributed Redis counter state with standard HTTP 429 response headers.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EFF8FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #0F6CBD;
+        --diagram-accent-surface: #EFF8FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #1e3752;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-accent: #60A5FA;
+          --diagram-accent-surface: #1e3752;
+          --diagram-accent-border: #2563EB;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #059669;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #78350F;
+          --diagram-warning-border: #D97706;
+          --diagram-danger: #F87171;
+          --diagram-danger-surface: #7F1D1D;
+          --diagram-danger-border: #DC2626;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .25;
+          --diagram-arrow-muted: #94A3B8;
+          --badge-accent-text: #0F172A;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+          --badge-danger-text: #450A0A;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #1e3752;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-accent: #60A5FA;
+        --diagram-accent-surface: #1e3752;
+        --diagram-accent-border: #2563EB;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #059669;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #78350F;
+        --diagram-warning-border: #D97706;
+        --diagram-danger: #F87171;
+        --diagram-danger-surface: #7F1D1D;
+        --diagram-danger-border: #DC2626;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .25;
+        --diagram-arrow-muted: #94A3B8;
+        --badge-accent-text: #0F172A;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+        --badge-danger-text: #450A0A;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EFF8FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #0F6CBD;
+        --diagram-accent-surface: #EFF8FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+      }
+      .flow-packet {
+        pointer-events: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet,
+        animateMotion {
+          display: none !important;
+        }
+      }
+    </style>
+    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/>
+    </filter>
+  </defs>
+
+  <!-- Outer Canvas Frame -->
+  <rect width="1200" height="680" rx="20" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+
+  <!-- Canvas Header -->
+  <text x="50" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" letter-spacing="0.08em"><tspan x="50" dy="0">SYSTEM DESIGN / TRAFFIC MANAGEMENT</tspan></text>
+  <text x="50" y="70" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="24" font-weight="700" fill="var(--diagram-title, #0F172A)"><tspan x="50" dy="0">Rate Limiting and Traffic Shaping Topic Map</tspan></text>
+  <text x="50" y="96" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="400" fill="var(--diagram-text-muted, #526176)"><tspan x="50" dy="0">Architectural tiers, algorithm trade-offs, and distributed state synchronization for resilient services.</tspan></text>
+
+  <!-- ==================== COLUMN 1: WHY RATE LIMIT & DEFENSE TIERS ==================== -->
+  <g id="col-defense-tiers">
+    <rect x="50" y="122" width="260" height="428" rx="14" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow)"/>
+    <!-- Header fill: rounded top, square bottom -->
+    <path d="M 64 122 H 296 A 14 14 0 0 1 310 136 V 176 H 50 V 136 A 14 14 0 0 1 64 122 Z" fill="var(--diagram-surface-strong, #EFF8FF)"/>
+    <path d="M 50 176 H 310" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+
+    <text x="68" y="145" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" letter-spacing="0.06em"><tspan x="68" dy="0">01 / PERIMETER DEFENSE</tspan></text>
+    <text x="68" y="166" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="16" font-weight="700" fill="var(--diagram-title, #0F172A)"><tspan x="68" dy="0">Why Rate Limit?</tspan></text>
+
+    <!-- Item 1: The Core Threats -->
+    <rect x="66" y="190" width="228" height="74" rx="8" fill="var(--diagram-danger-surface, #FEF2F2)" stroke="var(--diagram-danger-border, #FECACA)" stroke-width="1"/>
+    <text x="78" y="208" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-danger, #DC2626)"><tspan x="78" dy="0">Threats Prevented</tspan></text>
+    <text x="78" y="225" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text, #172033)">
+      <tspan x="78" dy="0">&#8226; Server overload &amp; service crashes</tspan>
+      <tspan x="78" dy="14">&#8226; Bot scraping, brute-force &amp; abuse</tspan>
+      <tspan x="78" dy="14">&#8226; Cloud compute billing explosion</tspan>
+    </text>
+
+    <!-- Item 2: Multi-Tier Placement -->
+    <rect x="66" y="274" width="228" height="116" rx="8" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <text x="78" y="292" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-accent, #0F6CBD)"><tspan x="78" dy="0">Multi-Tier Enforcement</tspan></text>
+    <text x="78" y="309" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-title, #0F172A)"><tspan x="78" dy="0">1. CDN / Edge WAF:</tspan></text>
+    <text x="82" y="322" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="9.5" fill="var(--diagram-text-muted, #526176)"><tspan x="82" dy="0">IP reputation &amp; volumetric DDoS block</tspan></text>
+    <text x="78" y="337" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-title, #0F172A)"><tspan x="78" dy="0">2. Load Balancer:</tspan></text>
+    <text x="82" y="350" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="9.5" fill="var(--diagram-text-muted, #526176)"><tspan x="82" dy="0">Raw connection throttling &amp; TCP limits</tspan></text>
+    <text x="78" y="365" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-title, #0F172A)"><tspan x="78" dy="0">3. API Gateway:</tspan></text>
+    <text x="82" y="378" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="9.5" fill="var(--diagram-text-muted, #526176)"><tspan x="82" dy="0">API key, user ID, &amp; route-based quotas</tspan></text>
+
+    <!-- Key Benefit Capsule -->
+    <rect x="66" y="402" width="228" height="60" rx="8" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1"/>
+    <text x="78" y="420" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-success, #059669)"><tspan x="78" dy="0">Fair Usage &amp; Reliability</tspan></text>
+    <text x="78" y="437" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="9.5" fill="var(--diagram-text, #172033)">
+      <tspan x="78" dy="0">Guarantees predictable response latency</tspan>
+      <tspan x="78" dy="13">for all tenants during sudden spikes.</tspan>
+    </text>
+
+    <!-- Tag Badge -->
+    <rect x="66" y="474" width="138" height="24" rx="12" fill="var(--diagram-accent, #0F6CBD)"/>
+    <text x="135" y="490" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10" font-weight="700" fill="var(--badge-accent-text, #FFFFFF)" text-anchor="middle"><tspan x="135" dy="0">EDGE &amp; PERIMETER</tspan></text>
+
+    <!-- Outer card border kept in front -->
+    <rect x="50" y="122" width="260" height="428" rx="14" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  </g>
+
+  <!-- ==================== COLUMN 2: BUCKET ALGORITHMS ==================== -->
+  <g id="col-bucket-algorithms">
+    <rect x="330" y="122" width="260" height="428" rx="14" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow)"/>
+    <path d="M 344 122 H 576 A 14 14 0 0 1 590 136 V 176 H 330 V 136 A 14 14 0 0 1 344 122 Z" fill="var(--diagram-surface-strong, #EFF8FF)"/>
+    <path d="M 330 176 H 590" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+
+    <text x="348" y="145" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" letter-spacing="0.06em"><tspan x="348" dy="0">02 / BUCKET MODELS</tspan></text>
+    <text x="348" y="166" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="16" font-weight="700" fill="var(--diagram-title, #0F172A)"><tspan x="348" dy="0">Token &amp; Leaky Bucket</tspan></text>
+
+    <!-- Token Bucket Card -->
+    <rect x="346" y="190" width="228" height="98" rx="8" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <text x="358" y="208" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-accent, #0F6CBD)"><tspan x="358" dy="0">Token Bucket (Burst Tolerant)</tspan></text>
+    <text x="358" y="225" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="9.5" fill="var(--diagram-text, #172033)">
+      <tspan x="358" dy="0">&#8226; Tokens refill at constant rate r.</tspan>
+      <tspan x="358" dy="13">&#8226; Requests consume 1 token instantly.</tspan>
+      <tspan x="358" dy="13">&#8226; Permits short bursts up to capacity C.</tspan>
+      <tspan x="358" dy="13">&#8226; Zero queuing delay for active tokens.</tspan>
+    </text>
+    <text x="358" y="278" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="9" font-weight="600" fill="var(--diagram-accent, #0F6CBD)"><tspan x="358" dy="0">Industry: Stripe, AWS, GitHub API</tspan></text>
+
+    <!-- Leaky Bucket Card -->
+    <rect x="346" y="298" width="228" height="98" rx="8" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <text x="358" y="316" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-title, #0F172A)"><tspan x="358" dy="0">Leaky Bucket (Traffic Smoothing)</tspan></text>
+    <text x="358" y="333" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="9.5" fill="var(--diagram-text, #172033)">
+      <tspan x="358" dy="0">&#8226; Requests enter a fixed-size FIFO buffer.</tspan>
+      <tspan x="358" dy="13">&#8226; Work leaks out at strict constant rate.</tspan>
+      <tspan x="358" dy="13">&#8226; Full buffer drops excess with HTTP 429.</tspan>
+      <tspan x="358" dy="13">&#8226; Prevents burst propagation downstream.</tspan>
+    </text>
+    <text x="358" y="386" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="9" font-weight="600" fill="var(--diagram-text-muted, #526176)"><tspan x="358" dy="0">Best for: Downstream database protection</tspan></text>
+
+    <!-- Trade-off note -->
+    <rect x="346" y="406" width="228" height="56" rx="8" fill="var(--diagram-warning-surface, #FFFBEB)" stroke="var(--diagram-warning-border, #FDE68A)" stroke-width="1"/>
+    <text x="358" y="423" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-warning, #D97706)"><tspan x="358" dy="0">Latency vs. Smoothing</tspan></text>
+    <text x="358" y="438" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="9" fill="var(--diagram-text, #172033)">
+      <tspan x="358" dy="0">Token Bucket trades smoothness for low latency.</tspan>
+      <tspan x="358" dy="12">Leaky Bucket trades latency for flat throughput.</tspan>
+    </text>
+
+    <!-- Tag Badge -->
+    <rect x="346" y="474" width="128" height="24" rx="12" fill="var(--diagram-accent, #0F6CBD)"/>
+    <text x="410" y="490" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10" font-weight="700" fill="var(--badge-accent-text, #FFFFFF)" text-anchor="middle"><tspan x="410" dy="0">BURST SHAPING</tspan></text>
+
+    <rect x="330" y="122" width="260" height="428" rx="14" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  </g>
+
+  <!-- ==================== COLUMN 3: WINDOW ALGORITHMS ==================== -->
+  <g id="col-window-algorithms">
+    <rect x="610" y="122" width="260" height="428" rx="14" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow)"/>
+    <path d="M 624 122 H 856 A 14 14 0 0 1 870 136 V 176 H 610 V 136 A 14 14 0 0 1 624 122 Z" fill="var(--diagram-surface-strong, #EFF8FF)"/>
+    <path d="M 610 176 H 870" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+
+    <text x="628" y="145" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" letter-spacing="0.06em"><tspan x="628" dy="0">03 / TIME WINDOWS</tspan></text>
+    <text x="628" y="166" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="16" font-weight="700" fill="var(--diagram-title, #0F172A)"><tspan x="628" dy="0">Fixed vs. Sliding</tspan></text>
+
+    <!-- Fixed Window Card -->
+    <rect x="626" y="190" width="228" height="88" rx="8" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <text x="638" y="208" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-title, #0F172A)"><tspan x="638" dy="0">Fixed Window Counter</tspan></text>
+    <text x="638" y="225" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="9.5" fill="var(--diagram-text, #172033)">
+      <tspan x="638" dy="0">&#8226; Resets counter at discrete intervals.</tspan>
+      <tspan x="638" dy="13">&#8226; Extremely fast, minimal O(1) memory.</tspan>
+      <tspan x="638" dy="13">&#8226; Vulnerable to 2x burst across boundaries</tspan>
+      <tspan x="638" dy="13">  (e.g., 100 at 12:00:59 + 100 at 12:01:01).</tspan>
+    </text>
+
+    <!-- Sliding Window Log Card -->
+    <rect x="626" y="288" width="228" height="84" rx="8" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <text x="638" y="306" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-accent, #0F6CBD)"><tspan x="638" dy="0">Sliding Window Log</tspan></text>
+    <text x="638" y="323" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="9.5" fill="var(--diagram-text, #172033)">
+      <tspan x="638" dy="0">&#8226; Redis Sorted Set tracks every timestamp.</tspan>
+      <tspan x="638" dy="13">&#8226; ZREMRANGEBYSCORE clears old entries.</tspan>
+      <tspan x="638" dy="13">&#8226; Mathematically exact; memory scales O(N).</tspan>
+    </text>
+
+    <!-- Sliding Window Counter Card -->
+    <rect x="626" y="382" width="228" height="80" rx="8" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1"/>
+    <text x="638" y="399" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-success, #059669)"><tspan x="638" dy="0">Sliding Window Counter</tspan></text>
+    <text x="638" y="415" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="9" fill="var(--diagram-text, #172033)">
+      <tspan x="638" dy="0">&#8226; Weighted sum of current &amp; previous window.</tspan>
+      <tspan x="638" dy="12">&#8226; Prevents boundary spikes with O(1) state.</tspan>
+      <tspan x="638" dy="12">&#8226; Industry standard for high-throughput APIs.</tspan>
+    </text>
+
+    <!-- Tag Badge -->
+    <rect x="626" y="474" width="138" height="24" rx="12" fill="var(--diagram-accent, #0F6CBD)"/>
+    <text x="695" y="490" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10" font-weight="700" fill="var(--badge-accent-text, #FFFFFF)" text-anchor="middle"><tspan x="695" dy="0">ROLLING INTERVALS</tspan></text>
+
+    <rect x="610" y="122" width="260" height="428" rx="14" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  </g>
+
+  <!-- ==================== COLUMN 4: DISTRIBUTED STATE & HTTP ==================== -->
+  <g id="col-distributed-redis">
+    <rect x="890" y="122" width="260" height="428" rx="14" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow)"/>
+    <path d="M 904 122 H 1136 A 14 14 0 0 1 1150 136 V 176 H 890 V 136 A 14 14 0 0 1 904 122 Z" fill="var(--diagram-surface-strong, #EFF8FF)"/>
+    <path d="M 890 176 H 1150" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+
+    <text x="908" y="145" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" letter-spacing="0.06em"><tspan x="908" dy="0">04 / DISTRIBUTED STATE</tspan></text>
+    <text x="908" y="166" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="16" font-weight="700" fill="var(--diagram-title, #0F172A)"><tspan x="908" dy="0">Redis &amp; Contracts</tspan></text>
+
+    <!-- Atomic Lua Scripts -->
+    <rect x="906" y="190" width="228" height="88" rx="8" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <text x="918" y="208" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-accent, #0F6CBD)"><tspan x="918" dy="0">Atomic Redis Lua Scripts</tspan></text>
+    <text x="918" y="225" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="9.5" fill="var(--diagram-text, #172033)">
+      <tspan x="918" dy="0">&#8226; Eliminates check-then-set race conditions.</tspan>
+      <tspan x="918" dy="13">&#8226; EVALSHA bundles read, decrement, TTL.</tspan>
+      <tspan x="918" dy="13">&#8226; Single network round-trip from Gateway.</tspan>
+    </text>
+
+    <!-- High Availability Policies -->
+    <rect x="906" y="288" width="228" height="80" rx="8" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <text x="918" y="306" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-title, #0F172A)"><tspan x="918" dy="0">Failure Modes: Open vs. Closed</tspan></text>
+    <text x="918" y="323" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="9" fill="var(--diagram-text, #172033)">
+      <tspan x="918" dy="0">&#8226; Fail-Open: Allow traffic if Redis is down</tspan>
+      <tspan x="918" dy="12">  to protect client availability.</tspan>
+      <tspan x="918" dy="12">&#8226; Fail-Closed: Block if downstream DB would crash.</tspan>
+    </text>
+
+    <!-- HTTP Headers Contract -->
+    <rect x="906" y="378" width="228" height="84" rx="8" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <text x="918" y="396" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-accent, #0F6CBD)"><tspan x="918" dy="0">Standard HTTP 429 Contract</tspan></text>
+    <text x="918" y="413" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="9" fill="var(--diagram-text, #172033)">
+      <tspan x="918" dy="0">HTTP/1.1 429 Too Many Requests</tspan>
+      <tspan x="918" dy="12">Retry-After: 30</tspan>
+      <tspan x="918" dy="12">RateLimit-Limit: 100, remaining: 0</tspan>
+    </text>
+
+    <!-- Tag Badge -->
+    <rect x="906" y="474" width="138" height="24" rx="12" fill="var(--diagram-accent, #0F6CBD)"/>
+    <text x="975" y="490" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10" font-weight="700" fill="var(--badge-accent-text, #FFFFFF)" text-anchor="middle"><tspan x="975" dy="0">DISTRIBUTED CLUSTER</tspan></text>
+
+    <rect x="890" y="122" width="260" height="428" rx="14" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  </g>
+
+  <!-- ==================== BOTTOM SUMMARY RAIL ==================== -->
+  <g id="bottom-summary-rail">
+    <rect x="50" y="570" width="1100" height="80" rx="12" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1" filter="url(#shadow)"/>
+
+    <!-- Pillar 1 -->
+    <g transform="translate(70, 586)">
+      <circle cx="12" cy="14" r="10" fill="var(--diagram-accent, #0F6CBD)"/>
+      <text x="12" y="18" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--badge-accent-text, #FFFFFF)" text-anchor="middle"><tspan x="12" dy="0">1</tspan></text>
+      <text x="32" y="12" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-title, #0F172A)"><tspan x="32" dy="0">Layered Edge Security</tspan></text>
+      <text x="32" y="28" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="9.5" fill="var(--diagram-text-muted, #526176)"><tspan x="32" dy="0">Drop volumetric bursts at WAF</tspan></text>
+      <text x="32" y="41" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="9.5" fill="var(--diagram-text-muted, #526176)"><tspan x="32" dy="0">before hitting microservices.</tspan></text>
+    </g>
+
+    <!-- Pillar 2 -->
+    <g transform="translate(345, 586)">
+      <circle cx="12" cy="14" r="10" fill="var(--diagram-accent, #0F6CBD)"/>
+      <text x="12" y="18" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--badge-accent-text, #FFFFFF)" text-anchor="middle"><tspan x="12" dy="0">2</tspan></text>
+      <text x="32" y="12" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-title, #0F172A)"><tspan x="32" dy="0">Match Algorithm to Workload</tspan></text>
+      <text x="32" y="28" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="9.5" fill="var(--diagram-text-muted, #526176)"><tspan x="32" dy="0">Token Bucket for bursty web APIs;</tspan></text>
+      <text x="32" y="41" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="9.5" fill="var(--diagram-text-muted, #526176)"><tspan x="32" dy="0">Leaky Bucket to protect databases.</tspan></text>
+    </g>
+
+    <!-- Pillar 3 -->
+    <g transform="translate(625, 586)">
+      <circle cx="12" cy="14" r="10" fill="var(--diagram-accent, #0F6CBD)"/>
+      <text x="12" y="18" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="700" fill="var(--badge-accent-text, #FFFFFF)" text-anchor="middle"><tspan x="12" dy="0">3</tspan></text>
+      <text x="32" y="12" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-title, #0F172A)"><tspan x="32" dy="0">Atomic State Execution</tspan></text>
+      <text x="32" y="28" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="9.5" fill="var(--diagram-text-muted, #526176)"><tspan x="32" dy="0">Execute Lua scripts on Redis to</tspan></text>
+      <text x="32" y="41" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="9.5" fill="var(--diagram-text-muted, #526176)"><tspan x="32" dy="0">eliminate multi-instance race gaps.</tspan></text>
+    </g>
+
+    <!-- Pillar 4 -->
+    <g transform="translate(905, 586)">
+      <circle cx="12" cy="14" r="10" fill="var(--diagram-accent, #0F6CBD)"/>
+      <text x="12" y="18" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--badge-accent-text, #FFFFFF)" text-anchor="middle"><tspan x="12" dy="0">4</tspan></text>
+      <text x="32" y="12" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-title, #0F172A)"><tspan x="32" dy="0">Transparent Backoff</tspan></text>
+      <text x="32" y="28" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="9.5" fill="var(--diagram-text-muted, #526176)"><tspan x="32" dy="0">Always provide Retry-After to enable</tspan></text>
+      <text x="32" y="41" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="9.5" fill="var(--diagram-text-muted, #526176)"><tspan x="32" dy="0">exponential jitter backoff on clients.</tspan></text>
+    </g>
+  </g>
+</svg>

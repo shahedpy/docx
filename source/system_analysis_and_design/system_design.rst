@@ -604,10 +604,12 @@ access but does not replace an independent backup or restore test. See
 :doc:`data management and disaster recovery <../devops/backup_recovery>` and
 :doc:`Amazon S3 operations <../devops/aws/s3>` for operational guidance.
 
-.. _system-design-rate-limiting:
+.. _system-design-rate-limiting-overview:
 
 Rate Limiting
 -------------
+
+For the complete architectural guide, multi-tier defense topology, algorithm comparisons, and Redis distributed implementations, see the canonical guide: :doc:`rate_limiting`.
 
 Rate limiting restricts how many requests a client can make within a time
 window.
@@ -840,6 +842,7 @@ Data and performance
    database
    caching
    redis
+   rate_limiting
 
 Interfaces, reliability, and security
 -------------------------------------

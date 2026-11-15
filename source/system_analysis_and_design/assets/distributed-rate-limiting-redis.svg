@@ -1,0 +1,337 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Distributed Rate Limiting with Redis Atomic State</title>
+  <desc id="desc">System design of distributed rate limiting across horizontally scaled application servers coordinated by a centralized Redis cluster executing atomic Lua scripts to eliminate race conditions.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EFF8FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #0F6CBD;
+        --diagram-accent-surface: #EFF8FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #1e3752;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-accent: #60A5FA;
+          --diagram-accent-surface: #1e3752;
+          --diagram-accent-border: #2563EB;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #059669;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #78350F;
+          --diagram-warning-border: #D97706;
+          --diagram-danger: #F87171;
+          --diagram-danger-surface: #7F1D1D;
+          --diagram-danger-border: #DC2626;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .25;
+          --diagram-arrow-muted: #94A3B8;
+          --badge-accent-text: #0F172A;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+          --badge-danger-text: #450A0A;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #1e3752;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-accent: #60A5FA;
+        --diagram-accent-surface: #1e3752;
+        --diagram-accent-border: #2563EB;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #059669;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #78350F;
+        --diagram-warning-border: #D97706;
+        --diagram-danger: #F87171;
+        --diagram-danger-surface: #7F1D1D;
+        --diagram-danger-border: #DC2626;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .25;
+        --diagram-arrow-muted: #94A3B8;
+        --badge-accent-text: #0F172A;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+        --badge-danger-text: #450A0A;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EFF8FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #0F6CBD;
+        --diagram-accent-surface: #EFF8FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+      }
+      .flow-packet {
+        pointer-events: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet,
+        animateMotion {
+          display: none !important;
+        }
+      }
+    </style>
+    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/>
+    </filter>
+    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #0F6CBD)"/>
+    </marker>
+    <marker id="arrow-success" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-success, #059669)"/>
+    </marker>
+    <marker id="arrow-danger" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-danger, #DC2626)"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Canvas Frame -->
+  <rect width="1200" height="640" rx="20" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+
+  <!-- Canvas Header -->
+  <text x="50" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" letter-spacing="0.08em"><tspan x="50" dy="0">SYSTEM DESIGN / DISTRIBUTED ARCHITECTURE</tspan></text>
+  <text x="50" y="70" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="24" font-weight="700" fill="var(--diagram-title, #0F172A)"><tspan x="50" dy="0">Distributed Rate Limiting with Redis Atomic State</tspan></text>
+  <text x="50" y="96" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="400" fill="var(--diagram-text-muted, #526176)"><tspan x="50" dy="0">Preventing multi-server concurrency gaps with atomic Lua scripts, fail-open resilience, and HTTP contracts.</tspan></text>
+
+  <!-- ==================== STAGE 1: CLIENTS & LOAD BALANCER ==================== -->
+  <g id="clients-and-lb">
+    <!-- Clients Card -->
+    <rect x="50" y="175" width="120" height="180" rx="12" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow)"/>
+    <path d="M 62 175 H 158 A 12 12 0 0 1 170 187 V 207 H 50 V 187 A 12 12 0 0 1 62 175 Z" fill="var(--diagram-surface-strong, #EFF8FF)"/>
+    <path d="M 50 207 H 170" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <text x="110" y="195" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle"><tspan x="110" dy="0">Clients</tspan></text>
+
+    <rect x="62" y="223" width="96" height="34" rx="6" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <text x="110" y="244" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-title, #0F172A)" text-anchor="middle"><tspan x="110" dy="0">Web App</tspan></text>
+
+    <rect x="62" y="265" width="96" height="34" rx="6" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <text x="110" y="286" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-title, #0F172A)" text-anchor="middle"><tspan x="110" dy="0">Mobile App</tspan></text>
+
+    <rect x="62" y="307" width="96" height="34" rx="6" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <text x="110" y="328" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-title, #0F172A)" text-anchor="middle"><tspan x="110" dy="0">Partner API</tspan></text>
+
+    <rect x="50" y="175" width="120" height="180" rx="12" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+
+    <!-- Load Balancer Node -->
+    <rect x="205" y="200" width="105" height="180" rx="10" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow)"/>
+    <path d="M 215 200 H 300 A 10 10 0 0 1 310 210 V 232 H 205 V 210 A 10 10 0 0 1 215 200 Z" fill="var(--diagram-surface-strong, #EFF8FF)"/>
+    <path d="M 205 232 H 310" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <text x="257.5" y="220" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" text-anchor="middle"><tspan x="257.5" dy="0">Load Balancer</tspan></text>
+
+    <text x="215" y="258" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="9" fill="var(--diagram-text, #172033)">
+      <tspan x="215" dy="0">&#8226; Round-robin</tspan>
+      <tspan x="215" dy="13">&#8226; Health checks</tspan>
+      <tspan x="215" dy="13">&#8226; SSL offload</tspan>
+      <tspan x="215" dy="13">&#8226; Horiz routing</tspan>
+    </text>
+
+    <rect x="212" y="340" width="90" height="18" rx="4" fill="var(--diagram-accent, #0F6CBD)"/>
+    <text x="257" y="352" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="8.5" font-weight="700" fill="var(--badge-accent-text, #FFFFFF)" text-anchor="middle"><tspan x="257" dy="0">DISTRIBUTOR</tspan></text>
+
+    <rect x="205" y="200" width="105" height="180" rx="10" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  </g>
+
+  <!-- Connectors: Clients -> Load Balancer -->
+  <path d="M 170 240 H 205" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 170 282 H 205" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 170 324 H 205" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- ==================== STAGE 2: APPLICATION SERVERS ==================== -->
+  <g id="app-servers">
+    <!-- Server 1 -->
+    <rect x="350" y="145" width="145" height="74" rx="8" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow)"/>
+    <path d="M 358 145 H 487 A 8 8 0 0 1 495 153 V 171 H 350 V 153 A 8 8 0 0 1 358 145 Z" fill="var(--diagram-surface-strong, #EFF8FF)"/>
+    <path d="M 350 171 H 495" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <text x="422.5" y="161" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle"><tspan x="422.5" dy="0">App Server 1 (Node.js)</tspan></text>
+    <text x="360" y="188" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="8.5" fill="var(--diagram-text-muted, #526176)"><tspan x="360" dy="0">No local state; stateless</tspan></text>
+    <text x="360" y="202" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="8.5" font-weight="600" fill="var(--diagram-accent, #0F6CBD)"><tspan x="360" dy="0">Calls Redis evalsha()</tspan></text>
+    <rect x="350" y="145" width="145" height="74" rx="8" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+
+    <!-- Server 2 -->
+    <rect x="350" y="245" width="145" height="74" rx="8" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow)"/>
+    <path d="M 358 245 H 487 A 8 8 0 0 1 495 253 V 271 H 350 V 253 A 8 8 0 0 1 358 245 Z" fill="var(--diagram-surface-strong, #EFF8FF)"/>
+    <path d="M 350 271 H 495" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <text x="422.5" y="261" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle"><tspan x="422.5" dy="0">App Server 2 (Node.js)</tspan></text>
+    <text x="360" y="288" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="8.5" fill="var(--diagram-text-muted, #526176)"><tspan x="360" dy="0">No local state; stateless</tspan></text>
+    <text x="360" y="302" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="8.5" font-weight="600" fill="var(--diagram-accent, #0F6CBD)"><tspan x="360" dy="0">Calls Redis evalsha()</tspan></text>
+    <rect x="350" y="245" width="145" height="74" rx="8" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+
+    <!-- Server 3 -->
+    <rect x="350" y="345" width="145" height="74" rx="8" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow)"/>
+    <path d="M 358 345 H 487 A 8 8 0 0 1 495 353 V 371 H 350 V 353 A 8 8 0 0 1 358 345 Z" fill="var(--diagram-surface-strong, #EFF8FF)"/>
+    <path d="M 350 371 H 495" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <text x="422.5" y="361" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle"><tspan x="422.5" dy="0">App Server 3 (Node.js)</tspan></text>
+    <text x="360" y="388" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="8.5" fill="var(--diagram-text-muted, #526176)"><tspan x="360" dy="0">No local state; stateless</tspan></text>
+    <text x="360" y="402" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="8.5" font-weight="600" fill="var(--diagram-accent, #0F6CBD)"><tspan x="360" dy="0">Calls Redis evalsha()</tspan></text>
+    <rect x="350" y="345" width="145" height="74" rx="8" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  </g>
+
+  <!-- Connectors: LB -> App Servers -->
+  <path d="M 310 240 Q 330 240 330 182 L 350 182" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 310 282 H 350" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 310 324 Q 330 324 330 382 L 350 382" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- ==================== STAGE 3: REDIS SHARED STATE STORE ==================== -->
+  <g id="redis-shared-store">
+    <rect x="540" y="130" width="310" height="320" rx="14" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow)"/>
+    <path d="M 554 130 H 836 A 14 14 0 0 1 850 144 V 172 H 540 V 144 A 14 14 0 0 1 554 130 Z" fill="var(--diagram-surface-strong, #EFF8FF)"/>
+    <path d="M 540 172 H 850" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+
+    <text x="695" y="156" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" text-anchor="middle"><tspan x="695" dy="0">Redis Cluster (Atomic Shared State)</tspan></text>
+
+    <!-- Race Condition Warning Box -->
+    <rect x="555" y="186" width="280" height="66" rx="6" fill="var(--diagram-danger-surface, #FEF2F2)" stroke="var(--diagram-danger-border, #FECACA)" stroke-width="1"/>
+    <text x="565" y="204" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-danger, #DC2626)"><tspan x="565" dy="0">The Concurrency Challenge (Race Condition):</tspan></text>
+    <text x="565" y="220" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="8.5" fill="var(--diagram-text, #172033)">
+      <tspan x="565" dy="0">Server 1 &amp; Server 2 read count=99 simultaneously.</tspan>
+      <tspan x="565" dy="12">Both allow requests 100 &amp; 101, breaching the limit!</tspan>
+    </text>
+
+    <!-- Atomic Lua Solution Box -->
+    <rect x="555" y="260" width="280" height="120" rx="6" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1"/>
+    <text x="565" y="278" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-success, #059669)"><tspan x="565" dy="0">The Solution: Atomic Lua Execution</tspan></text>
+    <text x="565" y="295" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="8.5" fill="var(--diagram-title, #0F172A)">
+      <tspan x="565" dy="0">local current = redis.call('INCR', KEYS[1])</tspan>
+      <tspan x="565" dy="12">if current == 1 then</tspan>
+      <tspan x="565" dy="12">  redis.call('EXPIRE', KEYS[1], ARGV[1])</tspan>
+      <tspan x="565" dy="12">end</tspan>
+      <tspan x="565" dy="12">return current &lt;= tonumber(ARGV[2])</tspan>
+    </text>
+    <text x="565" y="366" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="8" font-weight="600" fill="var(--diagram-success, #059669)"><tspan x="565" dy="0">&#10003; Zero concurrency gap: Single-threaded Redis atomicity</tspan></text>
+
+    <!-- High Availability status pill -->
+    <rect x="555" y="390" width="280" height="44" rx="6" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <text x="565" y="408" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-title, #0F172A)"><tspan x="565" dy="0">Resilience Policy:</tspan></text>
+    <text x="565" y="422" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="8.5" fill="var(--diagram-text-muted, #526176)"><tspan x="565" dy="0">Fail-Open (allow if Redis timeout) vs Fail-Closed</tspan></text>
+
+    <rect x="540" y="130" width="310" height="320" rx="14" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  </g>
+
+  <!-- Connectors: App Servers <-> Redis -->
+  <path d="M 495 182 H 540" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 495 282 H 540" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 495 382 H 540" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- ==================== STAGE 4: ALLOW / REJECT OUTCOMES ==================== -->
+  <g id="outcomes">
+    <!-- Allowed Outcome -->
+    <rect x="890" y="145" width="260" height="135" rx="10" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow)"/>
+    <path d="M 900 145 H 1140 A 10 10 0 0 1 1150 155 V 175 H 890 V 155 A 10 10 0 0 1 900 145 Z" fill="var(--diagram-success-surface, #ECFDF5)"/>
+    <path d="M 890 175 H 1150" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1"/>
+    <text x="1020" y="163" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-success, #059669)" text-anchor="middle"><tspan x="1020" dy="0">Request Allowed (Within Quota)</tspan></text>
+
+    <text x="905" y="196" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="9.5" fill="var(--diagram-text, #172033)">
+      <tspan x="905" dy="0">&#8226; Forward to Database / Microservices</tspan>
+      <tspan x="905" dy="14">&#8226; Add response tracking headers:</tspan>
+    </text>
+    <rect x="905" y="218" width="230" height="48" rx="4" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <text x="915" y="234" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="8.5" fill="var(--diagram-title, #0F172A)">
+      <tspan x="915" dy="0">RateLimit-Limit: 100</tspan>
+      <tspan x="915" dy="12">RateLimit-Remaining: 42</tspan>
+      <tspan x="915" dy="12">RateLimit-Reset: 18</tspan>
+    </text>
+    <rect x="890" y="145" width="260" height="135" rx="10" fill="none" stroke="var(--diagram-success, #059669)" stroke-width="1.5"/>
+
+    <!-- Rejected Outcome (HTTP 429) -->
+    <rect x="890" y="300" width="260" height="150" rx="10" fill="var(--diagram-danger-surface, #FEF2F2)" filter="url(#shadow)"/>
+    <path d="M 900 300 H 1140 A 10 10 0 0 1 1150 310 V 330 H 890 V 310 A 10 10 0 0 1 900 300 Z" fill="var(--diagram-danger, #DC2626)"/>
+    <text x="1020" y="318" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--badge-danger-text, #FFFFFF)" text-anchor="middle"><tspan x="1020" dy="0">HTTP 429 Too Many Requests</tspan></text>
+
+    <text x="905" y="350" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="9.5" fill="var(--diagram-text, #172033)">
+      <tspan x="905" dy="0">&#8226; Terminated immediately at App/Gateway</tspan>
+      <tspan x="905" dy="14">&#8226; RFC 9110 standard retry contract:</tspan>
+    </text>
+    <rect x="905" y="372" width="230" height="64" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-danger, #DC2626)" stroke-width="1"/>
+    <text x="915" y="390" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="8.5" fill="var(--diagram-danger, #DC2626)">
+      <tspan x="915" dy="0">HTTP/1.1 429 Too Many Requests</tspan>
+      <tspan x="915" dy="12">Retry-After: 30</tspan>
+      <tspan x="915" dy="12">RateLimit-Remaining: 0</tspan>
+      <tspan x="915" dy="12">{"error": "rate_limit_exceeded"}</tspan>
+    </text>
+    <rect x="890" y="300" width="260" height="150" rx="10" fill="none" stroke="var(--diagram-danger, #DC2626)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Connectors: Redis -> Outcomes -->
+  <path d="M 850 212 H 890" fill="none" stroke="var(--diagram-success, #059669)" stroke-width="2" marker-end="url(#arrow-success)"/>
+  <path d="M 850 375 H 890" fill="none" stroke="var(--diagram-danger, #DC2626)" stroke-width="2" marker-end="url(#arrow-danger)"/>
+
+  <!-- ==================== BOTTOM PRINCIPLES BANNER ==================== -->
+  <g id="bottom-banner">
+    <rect x="50" y="480" width="1100" height="130" rx="12" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1" filter="url(#shadow)"/>
+
+    <text x="70" y="508" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5">
+      <tspan font-weight="700" fill="var(--diagram-title, #0F172A)">1. Atomic Lua Scripting:</tspan>
+      <tspan x="220" fill="var(--diagram-text, #172033)">Always package check, increment, and expiration inside a Redis Lua script (EVALSHA) to eliminate race conditions.</tspan>
+    </text>
+    <text x="70" y="534" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5">
+      <tspan font-weight="700" fill="var(--diagram-title, #0F172A)">2. Local Token Pre-Fetching:</tspan>
+      <tspan x="220" fill="var(--diagram-text, #172033)">Under massive traffic, have app nodes pre-fetch token batches (e.g., 50 tokens) from Redis to reduce network hops by 95%.</tspan>
+    </text>
+    <text x="70" y="560" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5">
+      <tspan font-weight="700" fill="var(--diagram-title, #0F172A)">3. Fail-Open vs Fail-Closed:</tspan>
+      <tspan x="220" fill="var(--diagram-text, #172033)">Adopt Fail-Open for public content APIs to protect uptime; adopt Fail-Closed for payment &amp; database write endpoints.</tspan>
+    </text>
+    <text x="70" y="586" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5">
+      <tspan font-weight="700" fill="var(--diagram-title, #0F172A)">4. Client Backoff Contract:</tspan>
+      <tspan x="220" fill="var(--diagram-text, #172033)">Always include Retry-After headers so well-behaved API clients back off with exponential jitter rather than slamming retries.</tspan>
+    </text>
+  </g>
+</svg>

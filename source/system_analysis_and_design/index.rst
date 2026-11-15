@@ -85,8 +85,8 @@ copies of the same guidance.
      - :doc:`Event-Driven Systems <event_driven_systems>`
    * - File and object storage
      - :ref:`Object Storage <system-design-object-storage>`
-   * - Rate limiting and throttling
-     - :ref:`Rate Limiting <system-design-rate-limiting>`
+   * - Rate limiting and traffic shaping
+     - :doc:`Rate Limiting <rate_limiting>`
    * - Authentication, authorization, and security
      - :doc:`Authentication <../authentication/index>` and :doc:`API security patterns <../backend/rest_api_design_patterns>`
    * - Monitoring, logging, and distributed tracing

@@ -59,7 +59,8 @@ Recommended learning path
    messaging, resilience, and capacity in :doc:`System Analysis and Design
    <system_analysis_and_design/index>`. Its :doc:`system design guide
    <system_analysis_and_design/system_design>` links to load balancing,
-   gateways, caching, storage, security, and observability guidance.
+   gateways, caching, :doc:`rate limiting <system_analysis_and_design/rate_limiting>`,
+   storage, security, and observability guidance.
 10. **Backend Development and Security**: Structure server-side applications,
     apply :doc:`REST API design patterns <backend/rest_api_design_patterns>`, guard
     endpoints against :doc:`Backend Security Vulnerabilities <backend/web_security_threats>`, secure

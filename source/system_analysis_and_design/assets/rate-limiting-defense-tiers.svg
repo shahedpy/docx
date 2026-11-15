@@ -1,0 +1,417 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Multi-Tier Rate Limiting and Perimeter Defense Architecture</title>
+  <desc id="desc">Visual architecture showing multi-tier rate limiting across CDN and Web Application Firewall, Load Balancer, and API Gateway backed by a distributed Redis counter store. Legitimate web and mobile requests pass to downstream microservices, while abusive bot traffic is short-circuited with HTTP 429 Too Many Requests.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EFF8FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #0F6CBD;
+        --diagram-accent-surface: #EFF8FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #1e3752;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-accent: #60A5FA;
+          --diagram-accent-surface: #1e3752;
+          --diagram-accent-border: #2563EB;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #059669;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #78350F;
+          --diagram-warning-border: #D97706;
+          --diagram-danger: #F87171;
+          --diagram-danger-surface: #7F1D1D;
+          --diagram-danger-border: #DC2626;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .25;
+          --diagram-arrow-muted: #94A3B8;
+          --badge-accent-text: #0F172A;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+          --badge-danger-text: #450A0A;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #1e3752;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-accent: #60A5FA;
+        --diagram-accent-surface: #1e3752;
+        --diagram-accent-border: #2563EB;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #059669;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #78350F;
+        --diagram-warning-border: #D97706;
+        --diagram-danger: #F87171;
+        --diagram-danger-surface: #7F1D1D;
+        --diagram-danger-border: #DC2626;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .25;
+        --diagram-arrow-muted: #94A3B8;
+        --badge-accent-text: #0F172A;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+        --badge-danger-text: #450A0A;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EFF8FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #0F6CBD;
+        --diagram-accent-surface: #EFF8FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .04;
+        --diagram-arrow-muted: #64748B;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+      }
+      .flow-packet {
+        pointer-events: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet,
+        animateMotion {
+          display: none !important;
+        }
+      }
+    </style>
+    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/>
+    </filter>
+    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #0F6CBD)"/>
+    </marker>
+    <marker id="arrow-success" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-success, #059669)"/>
+    </marker>
+    <marker id="arrow-danger" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-danger, #DC2626)"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-arrow-muted, #64748B)"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Outer Background -->
+  <rect width="1200" height="620" rx="20" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+
+  <!-- Canvas Header -->
+  <text x="50" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" letter-spacing="0.08em"><tspan x="50" dy="0">SYSTEM DESIGN / MULTI-TIER DEFENSE</tspan></text>
+  <text x="50" y="70" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="24" font-weight="700" fill="var(--diagram-title, #0F172A)"><tspan x="50" dy="0">Multi-Tier Rate Limiting Architecture</tspan></text>
+  <text x="50" y="96" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="400" fill="var(--diagram-text-muted, #526176)"><tspan x="50" dy="0">Traffic classification, edge WAF filtering, load balancer throttling, and API Gateway Redis counter evaluation.</tspan></text>
+
+  <!-- ==================== TIER 0: CLIENT TRAFFIC CLASSIFICATION ==================== -->
+  <g id="clients-tier">
+    <!-- Container Box -->
+    <rect x="50" y="120" width="180" height="340" rx="14" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow)"/>
+    <path d="M 64 120 H 216 A 14 14 0 0 1 230 134 V 162 H 50 V 134 A 14 14 0 0 1 64 120 Z" fill="var(--diagram-surface-strong, #EFF8FF)"/>
+    <path d="M 50 162 H 230" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <text x="140" y="146" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle"><tspan x="140" dy="0">Incoming Traffic</tspan></text>
+
+    <!-- Client A (Normal) -->
+    <rect x="65" y="176" width="150" height="66" rx="8" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1.5"/>
+    <text x="75" y="196" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-success, #059669)"><tspan x="75" dy="0">User A (Web App)</tspan></text>
+    <text x="75" y="214" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10" fill="var(--diagram-text-muted, #526176)"><tspan x="75" dy="0">10 req / minute</tspan></text>
+    <rect x="75" y="222" width="68" height="14" rx="7" fill="var(--diagram-success, #059669)"/>
+    <text x="109" y="232" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="8.5" font-weight="700" fill="var(--badge-success-text, #FFFFFF)" text-anchor="middle"><tspan x="109" dy="0">NORMAL</tspan></text>
+
+    <!-- Client B (Normal) -->
+    <rect x="65" y="254" width="150" height="66" rx="8" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1.5"/>
+    <text x="75" y="274" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-success, #059669)"><tspan x="75" dy="0">User B (Mobile App)</tspan></text>
+    <text x="75" y="292" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10" fill="var(--diagram-text-muted, #526176)"><tspan x="75" dy="0">20 req / minute</tspan></text>
+    <rect x="75" y="300" width="68" height="14" rx="7" fill="var(--diagram-success, #059669)"/>
+    <text x="109" y="310" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="8.5" font-weight="700" fill="var(--badge-success-text, #FFFFFF)" text-anchor="middle"><tspan x="109" dy="0">NORMAL</tspan></text>
+
+    <!-- Client C (Bad Bot / Abuser) -->
+    <rect x="65" y="332" width="150" height="74" rx="8" fill="var(--diagram-danger-surface, #FEF2F2)" stroke="var(--diagram-danger-border, #FECACA)" stroke-width="1.5"/>
+    <text x="75" y="352" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-danger, #DC2626)"><tspan x="75" dy="0">Abusive Bot / Scraper</tspan></text>
+    <text x="75" y="370" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10" font-weight="600" fill="var(--diagram-danger, #DC2626)"><tspan x="75" dy="0">1,000 req / minute burst</tspan></text>
+    <rect x="75" y="378" width="76" height="14" rx="7" fill="var(--diagram-danger, #DC2626)"/>
+    <text x="113" y="388" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="8.5" font-weight="700" fill="var(--badge-danger-text, #FFFFFF)" text-anchor="middle"><tspan x="113" dy="0">UNAUTHORIZED</tspan></text>
+
+    <!-- Outer border in front -->
+    <rect x="50" y="120" width="180" height="340" rx="14" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  </g>
+
+  <!-- Connectors from Clients to Edge WAF -->
+  <path d="M 215 209 H 280" fill="none" stroke="var(--diagram-success, #059669)" stroke-width="2" marker-end="url(#arrow-success)"/>
+  <path d="M 215 287 H 280" fill="none" stroke="var(--diagram-success, #059669)" stroke-width="2" marker-end="url(#arrow-success)"/>
+  <path d="M 215 369 H 280" fill="none" stroke="var(--diagram-danger, #DC2626)" stroke-width="2.5" marker-end="url(#arrow-danger)"/>
+
+  <!-- ==================== TIER 1: CDN / EDGE WAF ==================== -->
+  <g id="tier-1-waf">
+    <rect x="280" y="140" width="170" height="300" rx="12" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow)"/>
+    <path d="M 292 140 H 438 A 12 12 0 0 1 450 152 V 180 H 280 V 152 A 12 12 0 0 1 292 140 Z" fill="var(--diagram-surface-strong, #EFF8FF)"/>
+    <path d="M 280 180 H 450" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <text x="365" y="162" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" text-anchor="middle"><tspan x="365" dy="0">Tier 1: CDN / WAF</tspan></text>
+
+    <text x="295" y="206" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title, #0F172A)"><tspan x="295" dy="0">Cloudflare / CloudFront</tspan></text>
+    <text x="295" y="226" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="9.5" fill="var(--diagram-text, #172033)">
+      <tspan x="295" dy="0">&#8226; Volumetric DDoS shield</tspan>
+      <tspan x="295" dy="14">&#8226; IP reputation score</tspan>
+      <tspan x="295" dy="14">&#8226; Geoblocking &amp; ASNs</tspan>
+      <tspan x="295" dy="14">&#8226; Bot challenge (JS/CAPTCHA)</tspan>
+    </text>
+
+    <rect x="295" y="300" width="140" height="70" rx="6" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <text x="305" y="318" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title, #0F172A)"><tspan x="305" dy="0">Edge Rules:</tspan></text>
+    <text x="305" y="334" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="9" fill="var(--diagram-text-muted, #526176)">
+      <tspan x="305" dy="0">Drop massive IP floods</tspan>
+      <tspan x="305" dy="12">before origin ingress.</tspan>
+    </text>
+
+    <rect x="295" y="390" width="108" height="20" rx="4" fill="var(--diagram-accent-surface, #EFF8FF)" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="1"/>
+    <text x="349" y="404" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" text-anchor="middle"><tspan x="349" dy="0">PERIMETER FILTER</tspan></text>
+
+    <rect x="280" y="140" width="170" height="300" rx="12" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  </g>
+
+  <!-- Connector from Tier 1 to Tier 2 -->
+  <path d="M 450 220 H 500" fill="none" stroke="var(--diagram-success, #059669)" stroke-width="2" marker-end="url(#arrow-success)"/>
+  <path d="M 450 369 H 500" fill="none" stroke="var(--diagram-danger, #DC2626)" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrow-danger)"/>
+
+  <!-- ==================== TIER 2: LOAD BALANCER ==================== -->
+  <g id="tier-2-lb">
+    <rect x="500" y="150" width="160" height="280" rx="12" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow)"/>
+    <path d="M 512 150 H 648 A 12 12 0 0 1 660 162 V 188 H 500 V 162 A 12 12 0 0 1 512 150 Z" fill="var(--diagram-surface-strong, #EFF8FF)"/>
+    <path d="M 500 188 H 660" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <text x="580" y="171" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" text-anchor="middle"><tspan x="580" dy="0">Tier 2: Load Balancer</tspan></text>
+
+    <text x="515" y="212" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title, #0F172A)"><tspan x="515" dy="0">Nginx / AWS ALB</tspan></text>
+    <text x="515" y="232" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="9.5" fill="var(--diagram-text, #172033)">
+      <tspan x="515" dy="0">&#8226; TCP connection limits</tspan>
+      <tspan x="515" dy="14">&#8226; limit_req_zone by IP</tspan>
+      <tspan x="515" dy="14">&#8226; TLS termination</tspan>
+      <tspan x="515" dy="14">&#8226; Health checks &amp; hashing</tspan>
+    </text>
+
+    <rect x="515" y="300" width="130" height="66" rx="6" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <text x="525" y="318" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title, #0F172A)"><tspan x="525" dy="0">Transport Limit:</tspan></text>
+    <text x="525" y="334" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="9" fill="var(--diagram-text-muted, #526176)">
+      <tspan x="525" dy="0">Throttle single IPs</tspan>
+      <tspan x="525" dy="12">opening >100 conn/s.</tspan>
+    </text>
+
+    <rect x="515" y="380" width="118" height="20" rx="4" fill="var(--diagram-accent-surface, #EFF8FF)" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="1"/>
+    <text x="574" y="394" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" text-anchor="middle"><tspan x="574" dy="0">CONNECTION LIMITS</tspan></text>
+
+    <rect x="500" y="150" width="160" height="280" rx="12" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  </g>
+
+  <!-- Connector from Tier 2 to Tier 3 (API Gateway) -->
+  <path d="M 660 220 H 710" fill="none" stroke="var(--diagram-success, #059669)" stroke-width="2" marker-end="url(#arrow-success)"/>
+  <path d="M 660 369 H 710" fill="none" stroke="var(--diagram-danger, #DC2626)" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrow-danger)"/>
+
+  <!-- ==================== TIER 3: API GATEWAY + REDIS STORE ==================== -->
+  <g id="tier-3-gateway">
+    <!-- API Gateway Box -->
+    <rect x="710" y="120" width="200" height="340" rx="14" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow)"/>
+    <path d="M 724 120 H 896 A 14 14 0 0 1 910 134 V 162 H 710 V 134 A 14 14 0 0 1 724 120 Z" fill="var(--diagram-surface-strong, #EFF8FF)"/>
+    <path d="M 710 162 H 910" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <text x="810" y="146" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" text-anchor="middle"><tspan x="810" dy="0">Tier 3: API Gateway (Edge)</tspan></text>
+
+    <text x="726" y="186" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title, #0F172A)"><tspan x="726" dy="0">Envoy / Kong / Spring Cloud</tspan></text>
+    <text x="726" y="204" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="9.5" fill="var(--diagram-text, #172033)">
+      <tspan x="726" dy="0">&#8226; API Key &amp; OAuth Token Auth</tspan>
+      <tspan x="726" dy="14">&#8226; User ID / Tenant ID Scopes</tspan>
+      <tspan x="726" dy="14">&#8226; Tier Quota (Free vs Paid Tier)</tspan>
+      <tspan x="726" dy="14">&#8226; Endpoint Specific Rules</tspan>
+    </text>
+
+    <!-- Redis Store Sub-Card inside Gateway -->
+    <rect x="724" y="270" width="172" height="96" rx="8" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="1.5"/>
+    <text x="810" y="292" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" text-anchor="middle"><tspan x="810" dy="0">Redis Cluster (State)</tspan></text>
+    <text x="734" y="312" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="9" fill="var(--diagram-text, #172033)">
+      <tspan x="734" dy="0">&#8226; Atomic INCR / Lua eval</tspan>
+      <tspan x="734" dy="13">&#8226; Window key: rate:client:12:01</tspan>
+      <tspan x="734" dy="13">&#8226; Sliding counter interpolation</tspan>
+    </text>
+    <rect x="734" y="342" width="112" height="16" rx="4" fill="var(--diagram-accent, #0F6CBD)"/>
+    <text x="790" y="354" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="8.5" font-weight="700" fill="var(--badge-accent-text, #FFFFFF)" text-anchor="middle"><tspan x="790" dy="0">CENTRALIZED STORE</tspan></text>
+
+    <!-- Quota decision pill -->
+    <rect x="724" y="380" width="172" height="42" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <text x="734" y="398" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-title, #0F172A)"><tspan x="734" dy="0">Decision Engine:</tspan></text>
+    <text x="734" y="412" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="8.5" fill="var(--diagram-text-muted, #526176)"><tspan x="734" dy="0">Under limit ? Forward : 429</tspan></text>
+
+    <rect x="710" y="120" width="200" height="340" rx="14" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+  </g>
+
+  <!-- Connectors from Gateway to Backend and Reject -->
+  <!-- Allow Path (Green) -->
+  <path d="M 910 220 H 980" fill="none" stroke="var(--diagram-success, #059669)" stroke-width="2.5" marker-end="url(#arrow-success)"/>
+  <rect x="918" y="196" width="48" height="18" rx="4" fill="var(--diagram-success, #059669)"/>
+  <text x="942" y="209" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="9" font-weight="700" fill="var(--badge-success-text, #FFFFFF)" text-anchor="middle"><tspan x="942" dy="0">ALLOW</tspan></text>
+
+  <!-- Reject Path (Red) -->
+  <path d="M 910 369 H 980" fill="none" stroke="var(--diagram-danger, #DC2626)" stroke-width="2.5" marker-end="url(#arrow-danger)"/>
+  <rect x="916" y="345" width="52" height="18" rx="4" fill="var(--diagram-danger, #DC2626)"/>
+  <text x="942" y="358" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="9" font-weight="700" fill="var(--badge-danger-text, #FFFFFF)" text-anchor="middle"><tspan x="942" dy="0">REJECT</tspan></text>
+
+  <!-- ==================== DESTINATIONS ==================== -->
+  <!-- Destination 1: Backend Microservices (Allowed) -->
+  <g id="dest-backend">
+    <rect x="980" y="130" width="170" height="170" rx="12" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow)"/>
+    <path d="M 992 130 H 1138 A 12 12 0 0 1 1150 142 V 166 H 980 V 142 A 12 12 0 0 1 992 130 Z" fill="var(--diagram-success-surface, #ECFDF5)"/>
+    <path d="M 980 166 H 1150" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1"/>
+    <text x="1065" y="152" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-success, #059669)" text-anchor="middle"><tspan x="1065" dy="0">Backend Services</tspan></text>
+
+    <rect x="995" y="178" width="140" height="26" rx="6" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <text x="1065" y="195" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10" font-weight="600" fill="var(--diagram-title, #0F172A)" text-anchor="middle"><tspan x="1065" dy="0">User Service</tspan></text>
+
+    <rect x="995" y="212" width="140" height="26" rx="6" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <text x="1065" y="229" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10" font-weight="600" fill="var(--diagram-title, #0F172A)" text-anchor="middle"><tspan x="1065" dy="0">Order Service</tspan></text>
+
+    <rect x="995" y="246" width="140" height="26" rx="6" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+    <text x="1065" y="263" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10" font-weight="600" fill="var(--diagram-title, #0F172A)" text-anchor="middle"><tspan x="1065" dy="0">Payment Service</tspan></text>
+
+    <rect x="980" y="130" width="170" height="170" rx="12" fill="none" stroke="var(--diagram-success, #059669)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Destination 2: Short-Circuit Rejection (Rejected 429) -->
+  <g id="dest-rejection">
+    <rect x="980" y="320" width="170" height="140" rx="12" fill="var(--diagram-danger-surface, #FEF2F2)" filter="url(#shadow)"/>
+    <path d="M 992 320 H 1138 A 12 12 0 0 1 1150 332 V 356 H 980 V 332 A 12 12 0 0 1 992 320 Z" fill="var(--diagram-danger, #DC2626)"/>
+    <text x="1065" y="342" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--badge-danger-text, #FFFFFF)" text-anchor="middle"><tspan x="1065" dy="0">Short-Circuited Edge</tspan></text>
+
+    <text x="995" y="380" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-danger, #DC2626)"><tspan x="995" dy="0">HTTP 429 Too Many</tspan></text>
+    <text x="995" y="398" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="9" fill="var(--diagram-text, #172033)">
+      <tspan x="995" dy="0">Retry-After: 60</tspan>
+      <tspan x="995" dy="13">Zero compute load on DB</tspan>
+      <tspan x="995" dy="13">Client told when to backoff</tspan>
+    </text>
+
+    <rect x="980" y="320" width="170" height="140" rx="12" fill="none" stroke="var(--diagram-danger, #DC2626)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Animated Flow Packets strictly following connector lines -->
+  <g id="flow-packets">
+    <!-- ===== LEGITIMATE TRAFFIC (Green) ===== -->
+    <!-- Stage 1A: User A (Web App) -> Tier 1 WAF -->
+    <circle class="flow-packet" r="3.5" fill="var(--diagram-success, #059669)" opacity="0">
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.88;1" dur="2.4s" begin="0.0s" repeatCount="indefinite"/>
+      <animateMotion path="M 215 209 H 274" dur="2.4s" begin="0.0s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Stage 1B: User B (Mobile App) -> Tier 1 WAF -->
+    <circle class="flow-packet" r="3.5" fill="var(--diagram-success, #059669)" opacity="0">
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.88;1" dur="2.4s" begin="1.2s" repeatCount="indefinite"/>
+      <animateMotion path="M 215 287 H 274" dur="2.4s" begin="1.2s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Stage 2: Tier 1 WAF -> Tier 2 Load Balancer -->
+    <circle class="flow-packet" r="3.5" fill="var(--diagram-success, #059669)" opacity="0">
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.88;1" dur="2.4s" begin="0.6s" repeatCount="indefinite"/>
+      <animateMotion path="M 450 220 H 494" dur="2.4s" begin="0.6s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Stage 3: Tier 2 Load Balancer -> Tier 3 API Gateway -->
+    <circle class="flow-packet" r="3.5" fill="var(--diagram-success, #059669)" opacity="0">
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.88;1" dur="2.4s" begin="1.2s" repeatCount="indefinite"/>
+      <animateMotion path="M 660 220 H 704" dur="2.4s" begin="1.2s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Stage 4: Tier 3 API Gateway -> Backend Services (ALLOW) -->
+    <circle class="flow-packet" r="3.5" fill="var(--diagram-success, #059669)" opacity="0">
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.88;1" dur="2.4s" begin="1.8s" repeatCount="indefinite"/>
+      <animateMotion path="M 910 220 H 974" dur="2.4s" begin="1.8s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- ===== MALICIOUS / ABUSIVE TRAFFIC (Red) ===== -->
+    <!-- Stage 1: Abusive Bot -> Tier 1 WAF -->
+    <circle class="flow-packet" r="3.5" fill="var(--diagram-danger, #DC2626)" opacity="0">
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.88;1" dur="2.4s" begin="0.3s" repeatCount="indefinite"/>
+      <animateMotion path="M 215 369 H 274" dur="2.4s" begin="0.3s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Stage 2: Tier 1 WAF -> Tier 2 Load Balancer (Throttled transport) -->
+    <circle class="flow-packet" r="3.5" fill="var(--diagram-danger, #DC2626)" opacity="0">
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.88;1" dur="2.4s" begin="0.9s" repeatCount="indefinite"/>
+      <animateMotion path="M 450 369 H 494" dur="2.4s" begin="0.9s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Stage 3: Tier 2 Load Balancer -> Tier 3 API Gateway -->
+    <circle class="flow-packet" r="3.5" fill="var(--diagram-danger, #DC2626)" opacity="0">
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.88;1" dur="2.4s" begin="1.5s" repeatCount="indefinite"/>
+      <animateMotion path="M 660 369 H 704" dur="2.4s" begin="1.5s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Stage 4: Tier 3 API Gateway -> HTTP 429 Edge Rejection (REJECT) -->
+    <circle class="flow-packet" r="3.5" fill="var(--diagram-danger, #DC2626)" opacity="0">
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.88;1" dur="2.4s" begin="2.1s" repeatCount="indefinite"/>
+      <animateMotion path="M 910 369 H 974" dur="2.4s" begin="2.1s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- ==================== BOTTOM PRINCIPLES BANNER ==================== -->
+  <g id="bottom-banner">
+    <rect x="50" y="490" width="1100" height="100" rx="12" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1" filter="url(#shadow)"/>
+
+    <text x="70" y="520" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5">
+      <tspan font-weight="700" fill="var(--diagram-title, #0F172A)">Tier 1 (Edge WAF):</tspan>
+      <tspan x="200" fill="var(--diagram-text, #172033)">Inspects IP reputation, blocks volumetric DDoS bursts, and solves CAPTCHAs before bandwidth enters cloud VPC.</tspan>
+    </text>
+    <text x="70" y="546" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5">
+      <tspan font-weight="700" fill="var(--diagram-title, #0F172A)">Tier 2 (Load Balancer):</tspan>
+      <tspan x="200" fill="var(--diagram-text, #172033)">Caps concurrent TCP connections and limits raw IP socket creation to protect reverse proxy workers from exhaustion.</tspan>
+    </text>
+    <text x="70" y="572" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5">
+      <tspan font-weight="700" fill="var(--diagram-title, #0F172A)">Tier 3 (API Gateway):</tspan>
+      <tspan x="200" fill="var(--diagram-text, #172033)">Evaluates fine-grained user ID, API key, and subscription tier quotas against Redis, rejecting offenders with 429.</tspan>
+    </text>
+  </g>
+</svg>
