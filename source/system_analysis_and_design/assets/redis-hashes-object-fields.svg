@@ -178,32 +178,41 @@
 
     <!-- Key & Blob Visualization -->
     <g transform="translate(20, 45)">
-      <rect x="0" y="0" width="80" height="26" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
-      <text x="40" y="17" font-size="9.5" class="t-mono" fill="var(--diagram-title)" text-anchor="middle">user:42</text>
-      <text x="95" y="18" font-size="12" class="t-title">→</text>
-      <rect x="115" y="0" width="280" height="26" rx="4" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1"/>
-      <text x="255" y="17" font-size="9" class="t-mono" fill="var(--diagram-danger)" text-anchor="middle">&#123; "name": "Asha", "city": "Pune", "plan": "Pro" &#125;</text>
+      <rect x="0" y="0" width="75" height="26" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="37.5" y="17" font-size="9.5" class="t-mono" fill="var(--diagram-title)" text-anchor="middle">user:42</text>
+      <text x="88" y="18" font-size="12" class="t-title">→</text>
+      <rect x="105" y="0" width="290" height="26" rx="4" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1"/>
+      <text x="250" y="17" font-size="9" class="t-mono" fill="var(--diagram-danger)" text-anchor="middle">&#123; "name": "Asha", "city": "Pune", "plan": "Pro" &#125;</text>
     </g>
 
     <!-- Bottleneck Explanation -->
-    <g transform="translate(20, 85)">
-      <rect x="0" y="0" width="395" height="65" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
-      <text x="14" y="20" font-size="9.5" class="t-title" fill="var(--diagram-danger)">Mutation Workflow Penalty (Updating city to "Mumbai"):</text>
-      <text x="14" y="38" font-size="9" class="t-muted">1. Client executes <tspan font-weight="600">GET</tspan> to retrieve entire 300+ byte JSON payload over network.</text>
-      <text x="14" y="53" font-size="9" class="t-muted">2. Deserializes JSON, mutates field, reserializes, and issues <tspan font-weight="600">SET</tspan>.</text>
+    <g transform="translate(20, 80)">
+      <rect x="0" y="0" width="395" height="68" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="14" y="18" font-size="9.5" class="t-title" fill="var(--diagram-danger)">Mutation Workflow Penalty (Updating city to "Mumbai"):</text>
+      <text x="14" y="34" font-size="9" class="t-muted">
+        <tspan x="14" dy="0">1. Client executes <tspan font-weight="600">GET</tspan> to fetch entire JSON payload over network.</tspan>
+        <tspan x="14" dy="14">2. App deserializes JSON, mutates field, and reserializes string.</tspan>
+        <tspan x="14" dy="14">3. Client sends full mutated JSON string back using <tspan font-weight="600">SET</tspan>.</tspan>
+      </text>
     </g>
 
     <!-- Code Block -->
-    <rect x="20" y="160" width="395" height="90" rx="6" fill="var(--diagram-code-bg)"/>
-    <text x="32" y="183" font-size="10.5" class="t-mono" fill="#F87171"># Risk: Concurrent threads overwrite each other's fields</text>
-    <text x="32" y="203" font-size="10.5" class="t-mono" fill="var(--diagram-code-text)">val = json.loads(redis.get("user:42"))</text>
-    <text x="32" y="223" font-size="10.5" class="t-mono" fill="var(--diagram-code-text)">val["city"] = "Mumbai"; redis.set("user:42", json.dumps(val))</text>
+    <rect x="20" y="156" width="395" height="86" rx="6" fill="var(--diagram-code-bg)"/>
+    <text x="32" y="175" font-size="9.5" class="t-mono" fill="#F87171"># Risk: Race hazard overwrites concurrent updates</text>
+    <text x="32" y="193" font-size="10" class="t-mono" fill="var(--diagram-code-text)">val = json.loads(redis.get("user:42"))</text>
+    <text x="32" y="211" font-size="10" class="t-mono" fill="var(--diagram-code-text)">val["city"] = "Mumbai"</text>
+    <text x="32" y="229" font-size="10" class="t-mono" fill="var(--diagram-code-text)">redis.set("user:42", json.dumps(val))</text>
 
     <!-- Risk Pill -->
-    <rect x="20" y="260" width="395" height="50" rx="6" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1"/>
-    <text x="32" y="280" font-size="10" font-weight="700" fill="var(--diagram-danger)">Major Drawback:</text>
-    <text x="135" y="280" font-size="10" class="t-text">Read-modify-write race hazards &amp; bandwidth waste.</text>
-    <text x="32" y="298" font-size="9.5" class="t-muted">Any concurrent update between GET and SET causes silent data loss.</text>
+    <rect x="20" y="250" width="395" height="62" rx="6" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1"/>
+    <text x="32" y="268" font-size="9.5">
+      <tspan font-weight="700" fill="var(--diagram-danger)">Major Drawback: </tspan>
+      <tspan class="t-text">Read-modify-write race hazard &amp; bandwidth waste.</tspan>
+    </text>
+    <text x="32" y="285" font-size="9" class="t-muted">
+      <tspan x="32" dy="0">Any concurrent write between GET and SET causes silent data loss,</tspan>
+      <tspan x="32" dy="13">requiring distributed locks or WATCH transactions to mutate safely.</tspan>
+    </text>
 
     <rect x="0" y="0" width="435" height="325" rx="10" fill="none" stroke="var(--diagram-danger-border)" stroke-width="1.2"/>
   </g>
@@ -219,7 +228,7 @@
     <!-- Key & Hash Table -->
     <g transform="translate(20, 45)">
       <rect x="0" y="0" width="75" height="26" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
-      <text x="37" y="17" font-size="9.5" class="t-mono" fill="var(--diagram-title)" text-anchor="middle">user:42</text>
+      <text x="37.5" y="17" font-size="9.5" class="t-mono" fill="var(--diagram-title)" text-anchor="middle">user:42</text>
       <text x="88" y="18" font-size="12" class="t-title">→</text>
 
       <!-- Hash Table Box -->
@@ -241,22 +250,30 @@
         <!-- Row 2: city (highlighted in emerald) -->
         <text x="65" y="63" font-size="9" class="t-mono" fill="var(--diagram-success)" text-anchor="middle">city</text>
         <text x="210" y="63" font-size="9" font-weight="700" class="t-mono" fill="var(--diagram-success)" text-anchor="middle">"Pune" → "Mumbai"</text>
+
+        <!-- Unbroken Outer Border -->
+        <rect x="0" y="0" width="290" height="75" rx="5" fill="none" stroke="var(--diagram-purple-border)" stroke-width="1"/>
       </g>
     </g>
 
     <!-- Code Block -->
-    <rect x="20" y="135" width="395" height="115" rx="6" fill="var(--diagram-code-bg)"/>
-    <text x="32" y="158" font-size="10.5" class="t-mono" fill="var(--diagram-code-text)">HSET user:42 name "Asha" city "Pune" plan "Pro"</text>
-    <text x="32" y="178" font-size="10" class="t-mono" fill="#34D399"># Atomic in-place mutation of a single field:</text>
-    <text x="32" y="198" font-size="10.5" class="t-mono" fill="var(--diagram-code-text)">HSET user:42 city "Mumbai"</text>
-    <text x="32" y="218" font-size="10.5" class="t-mono" fill="var(--diagram-code-text)">HGET user:42 city</text>
-    <text x="32" y="238" font-size="10" class="t-mono" fill="#38BDF8"># Returns "Mumbai" in O(1) time without deserialization</text>
+    <rect x="20" y="128" width="395" height="114" rx="6" fill="var(--diagram-code-bg)"/>
+    <text x="32" y="148" font-size="10" class="t-mono" fill="var(--diagram-code-text)">HSET user:42 name "Asha" city "Pune" plan "Pro"</text>
+    <text x="32" y="167" font-size="9.5" class="t-mono" fill="#34D399"># Atomic in-place mutation of a single field:</text>
+    <text x="32" y="186" font-size="10" class="t-mono" fill="var(--diagram-code-text)">HSET user:42 city "Mumbai"</text>
+    <text x="32" y="205" font-size="10" class="t-mono" fill="var(--diagram-code-text)">HGET user:42 city</text>
+    <text x="32" y="224" font-size="9.5" class="t-mono" fill="#38BDF8"># Returns "Mumbai" in O(1) without deserialization</text>
 
     <!-- Benefit Note -->
-    <rect x="20" y="260" width="395" height="50" rx="6" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)" stroke-width="1"/>
-    <text x="32" y="280" font-size="10" class="t-title">Best For:</text>
-    <text x="85" y="280" font-size="10" class="t-text">User profile fields, shopping cart quantities, and partial record updates.</text>
-    <text x="32" y="298" font-size="9.5" class="t-muted">Uses memory-efficient <tspan font-weight="600">listpack / ziplist</tspan> encoding when fields &lt; 128 items.</text>
+    <rect x="20" y="250" width="395" height="62" rx="6" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)" stroke-width="1"/>
+    <text x="32" y="268" font-size="9.5">
+      <tspan font-weight="700" class="t-title">Best For: </tspan>
+      <tspan class="t-text">User profiles, shopping carts, and partial updates.</tspan>
+    </text>
+    <text x="32" y="285" font-size="9" class="t-muted">
+      <tspan x="32" dy="0">Uses memory-efficient <tspan font-weight="600">listpack / ziplist</tspan> encoding when</tspan>
+      <tspan x="32" dy="13">fields &lt; 128 items, saving up to 60% memory overhead.</tspan>
+    </text>
 
     <rect x="0" y="0" width="435" height="325" rx="10" fill="none" stroke="var(--diagram-purple-border)" stroke-width="1.2"/>
   </g>

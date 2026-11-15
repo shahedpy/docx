@@ -212,17 +212,22 @@
     <text x="332" y="116" font-size="9" class="t-mono" fill="var(--diagram-warning)" text-anchor="middle">TTL: 300s (Auto-Expire)</text>
 
     <!-- Code in Action Box -->
-    <rect x="20" y="145" width="395" height="105" rx="6" fill="var(--diagram-code-bg)"/>
+    <rect x="20" y="145" width="395" height="100" rx="6" fill="var(--diagram-code-bg)"/>
     <text x="32" y="168" font-size="10.5" class="t-mono" fill="var(--diagram-code-text)">SET product:42 "In Stock" EX 300</text>
     <text x="32" y="188" font-size="10" class="t-mono" fill="#94A3B8"># Response: OK</text>
     <text x="32" y="208" font-size="10.5" class="t-mono" fill="var(--diagram-code-text)">GET product:42</text>
     <text x="32" y="228" font-size="10" class="t-mono" fill="#34D399"># Returns "In Stock" (Sub-millisecond RAM hit)</text>
 
     <!-- Benefit Note -->
-    <rect x="20" y="260" width="395" height="50" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
-    <text x="32" y="278" font-size="10" class="t-title">Best For:</text>
-    <text x="85" y="278" font-size="10" class="t-text">Caching API responses, JWT session revoking, and tokens.</text>
-    <text x="32" y="296" font-size="9.5" class="t-muted"><tspan font-weight="600" fill="var(--diagram-accent)">EX 300</tspan> automatically purges the key after 5 minutes, preventing cache bloat.</text>
+    <rect x="20" y="254" width="395" height="58" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="32" y="272" font-size="9.5">
+      <tspan font-weight="700" class="t-title">Best For: </tspan>
+      <tspan class="t-text">Caching API responses, JWT session revoking, and tokens.</tspan>
+    </text>
+    <text x="32" y="289" font-size="9" class="t-muted">
+      <tspan x="32" dy="0"><tspan font-weight="600" fill="var(--diagram-accent)">EX 300</tspan> automatically purges expired keys in background,</tspan>
+      <tspan x="32" dy="13">preventing cache bloat without manual application cleanup.</tspan>
+    </text>
 
     <rect x="0" y="0" width="435" height="325" rx="10" fill="none" stroke="var(--diagram-accent-border)" stroke-width="1.2"/>
   </g>
@@ -258,17 +263,22 @@
     </g>
 
     <!-- Code Block -->
-    <rect x="20" y="145" width="395" height="105" rx="6" fill="var(--diagram-code-bg)"/>
+    <rect x="20" y="145" width="395" height="100" rx="6" fill="var(--diagram-code-bg)"/>
     <text x="32" y="168" font-size="10.5" class="t-mono" fill="var(--diagram-code-text)">INCR rate:limit:user_42</text>
     <text x="32" y="188" font-size="10" class="t-mono" fill="#34D399"># Atomically returns 1 (no locks needed)</text>
     <text x="32" y="208" font-size="10.5" class="t-mono" fill="var(--diagram-code-text)">EXPIRE rate:limit:user_42 60</text>
     <text x="32" y="228" font-size="10" class="t-mono" fill="#94A3B8"># Sets 1-minute rolling rate window</text>
 
     <!-- Benefit Note -->
-    <rect x="20" y="260" width="395" height="50" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
-    <text x="32" y="278" font-size="10" class="t-title">Best For:</text>
-    <text x="85" y="278" font-size="10" class="t-text">API rate limiting, real-time page views, and inventory holds.</text>
-    <text x="32" y="296" font-size="9.5" class="t-muted">Eliminates database row contention and guarantees race-free updates at 100K+ QPS.</text>
+    <rect x="20" y="254" width="395" height="58" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="32" y="272" font-size="9.5">
+      <tspan font-weight="700" class="t-title">Best For: </tspan>
+      <tspan class="t-text">API rate limiting, real-time page views, and inventory holds.</tspan>
+    </text>
+    <text x="32" y="289" font-size="9" class="t-muted">
+      <tspan x="32" dy="0">Eliminates database row contention and guarantees race-free</tspan>
+      <tspan x="32" dy="13">atomic increments at 100K+ QPS across concurrent threads.</tspan>
+    </text>
 
     <rect x="0" y="0" width="435" height="325" rx="10" fill="none" stroke="var(--diagram-success-border)" stroke-width="1.2"/>
   </g>

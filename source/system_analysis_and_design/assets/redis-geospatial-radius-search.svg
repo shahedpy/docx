@@ -232,8 +232,8 @@
       <circle cx="120" cy="8" r="5" fill="var(--diagram-success)"/>
       <text x="132" y="12" font-size="8.5" class="t-text">Within 3 km Radius</text>
 
-      <circle cx="260" cy="8" r="5" fill="var(--diagram-border)"/>
-      <text x="272" y="12" font-size="8.5" class="t-muted">Beyond Search Horizon (Excluded)</text>
+      <circle cx="255" cy="8" r="5" fill="var(--diagram-border)"/>
+      <text x="267" y="12" font-size="8.5" class="t-muted">Beyond 3 km Horizon (Excluded)</text>
     </g>
 
     <rect x="0" y="0" width="435" height="325" rx="10" fill="none" stroke="var(--diagram-success-border)" stroke-width="1.2"/>
@@ -255,19 +255,22 @@
     </g>
 
     <!-- Code Block -->
-    <rect x="20" y="100" width="395" height="145" rx="6" fill="var(--diagram-code-bg)"/>
-    <text x="32" y="122" font-size="10" class="t-mono" fill="#94A3B8"># 1. Add coordinates (Longitude Latitude Member):</text>
-    <text x="32" y="140" font-size="10.5" class="t-mono" fill="var(--diagram-code-text)">GEOADD drivers 78.4867 17.3850 driver42</text>
-    <text x="32" y="162" font-size="10" class="t-mono" fill="#94A3B8"># 2. Radius search ordered by proximity:</text>
-    <text x="32" y="180" font-size="10.5" class="t-mono" fill="var(--diagram-code-text)">GEOSEARCH drivers FROMLONLAT 78.4867 17.3850</text>
-    <text x="32" y="198" font-size="10.5" class="t-mono" fill="var(--diagram-code-text)">          BYRADIUS 3 km ASC COUNT 5</text>
-    <text x="32" y="222" font-size="10" class="t-mono" fill="#34D399"># Returns top 5 closest drivers in O(N + log M) time</text>
+    <rect x="20" y="100" width="395" height="138" rx="6" fill="var(--diagram-code-bg)"/>
+    <text x="32" y="121" font-size="10" class="t-mono" fill="#94A3B8"># 1. Add coordinates (Longitude Latitude Member):</text>
+    <text x="32" y="139" font-size="10.5" class="t-mono" fill="var(--diagram-code-text)">GEOADD drivers 78.4867 17.3850 driver42</text>
+    <text x="32" y="160" font-size="10" class="t-mono" fill="#94A3B8"># 2. Radius search ordered by proximity:</text>
+    <text x="32" y="178" font-size="10.5" class="t-mono" fill="var(--diagram-code-text)">GEOSEARCH drivers FROMLONLAT 78.4867 17.3850</text>
+    <text x="32" y="196" font-size="10.5" class="t-mono" fill="var(--diagram-code-text)">          BYRADIUS 3 km ASC COUNT 5</text>
+    <text x="32" y="219" font-size="10" class="t-mono" fill="#34D399"># Returns top 5 closest drivers in O(N + log M) time</text>
 
     <!-- Benefit Note -->
-    <rect x="20" y="255" width="395" height="55" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
-    <text x="32" y="275" font-size="10" class="t-title">Best For:</text>
-    <text x="85" y="275" font-size="10" class="t-text">Delivery partner dispatch, nearby store discovery, and geofences.</text>
-    <text x="32" y="293" font-size="9" class="t-muted">Calculates great-circle distance on Earth (WGS 84 ellipsoid) with zero external GIS plugins.</text>
+    <rect x="20" y="248" width="395" height="64" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="32" y="267" font-size="9.5">
+      <tspan font-weight="700" class="t-title">Best For: </tspan>
+      <tspan class="t-text">Delivery partner dispatch, nearby store discovery,</tspan>
+    </text>
+    <text x="32" y="283" font-size="9.5" class="t-text">and geofences (sub-millisecond radius search).</text>
+    <text x="32" y="300" font-size="8.5" class="t-muted">Calculates great-circle distance (WGS 84 ellipsoid) with zero GIS plugins.</text>
 
     <rect x="0" y="0" width="435" height="325" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.2"/>
   </g>

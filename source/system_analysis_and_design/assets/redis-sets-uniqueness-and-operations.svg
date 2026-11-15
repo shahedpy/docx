@@ -207,18 +207,23 @@
     </g>
 
     <!-- Code Block -->
-    <rect x="20" y="135" width="395" height="115" rx="6" fill="var(--diagram-code-bg)"/>
-    <text x="32" y="158" font-size="10.5" class="t-mono" fill="var(--diagram-code-text)">SADD post:42:likes user7 user9 user12</text>
-    <text x="32" y="178" font-size="10" class="t-mono" fill="#34D399"># Returns 3 (new members inserted)</text>
-    <text x="32" y="198" font-size="10.5" class="t-mono" fill="var(--diagram-code-text)">SADD post:42:likes user7</text>
-    <text x="32" y="218" font-size="10" class="t-mono" fill="#F87171"># Returns 0 (user7 already in set; no duplicate added)</text>
-    <text x="32" y="238" font-size="10.5" class="t-mono" fill="var(--diagram-code-text)">SISMEMBER post:42:likes user7   # Returns 1 (O(1) test)</text>
+    <rect x="20" y="135" width="395" height="110" rx="6" fill="var(--diagram-code-bg)"/>
+    <text x="32" y="156" font-size="10.5" class="t-mono" fill="var(--diagram-code-text)">SADD post:42:likes user7 user9 user12</text>
+    <text x="32" y="174" font-size="10" class="t-mono" fill="#34D399"># Returns 3 (new members inserted)</text>
+    <text x="32" y="194" font-size="10.5" class="t-mono" fill="var(--diagram-code-text)">SADD post:42:likes user7</text>
+    <text x="32" y="214" font-size="10" class="t-mono" fill="#F87171"># Returns 0 (user7 already in set; no duplicate added)</text>
+    <text x="32" y="234" font-size="10.5" class="t-mono" fill="var(--diagram-code-text)">SISMEMBER post:42:likes user7   # Returns 1 (O(1) test)</text>
 
     <!-- Benefit Note -->
-    <rect x="20" y="260" width="395" height="50" rx="6" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1"/>
-    <text x="32" y="280" font-size="10" class="t-title">Best For:</text>
-    <text x="85" y="280" font-size="10" class="t-text">Social likes, unique daily active users (DAU), and tag indices.</text>
-    <text x="32" y="298" font-size="9.5" class="t-muted">Uses <tspan font-weight="600">intset</tspan> when elements are integers &lt; 512, saving up to 80% RAM.</text>
+    <rect x="20" y="252" width="395" height="60" rx="6" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1"/>
+    <text x="32" y="270" font-size="9.5">
+      <tspan font-weight="700" class="t-title">Best For: </tspan>
+      <tspan class="t-text">Social likes, unique DAU tracking, and tag indices.</tspan>
+    </text>
+    <text x="32" y="286" font-size="9" class="t-muted">
+      <tspan x="32" dy="0">Uses memory-optimized <tspan font-weight="600">intset</tspan> encoding for small integer collections,</tspan>
+      <tspan x="32" dy="13">saving up to 80% RAM compared to standard hash tables.</tspan>
+    </text>
 
     <rect x="0" y="0" width="435" height="325" rx="10" fill="none" stroke="var(--diagram-success-border)" stroke-width="1.2"/>
   </g>
@@ -254,17 +259,22 @@
     </g>
 
     <!-- Code Block -->
-    <rect x="20" y="155" width="395" height="95" rx="6" fill="var(--diagram-code-bg)"/>
-    <text x="32" y="176" font-size="10.5" class="t-mono" fill="var(--diagram-code-text)">SINTER post:1:likes post:2:likes</text>
-    <text x="32" y="194" font-size="10" class="t-mono" fill="#34D399"># Returns user9 (Common members who liked both)</text>
-    <text x="32" y="214" font-size="10.5" class="t-mono" fill="var(--diagram-code-text)">SUNION post:1:likes post:2:likes  # All unique viewers</text>
-    <text x="32" y="234" font-size="10.5" class="t-mono" fill="var(--diagram-code-text)">SDIFF post:1:likes post:2:likes   # Liked 1 but NOT 2</text>
+    <rect x="20" y="155" width="395" height="90" rx="6" fill="var(--diagram-code-bg)"/>
+    <text x="32" y="175" font-size="10.5" class="t-mono" fill="var(--diagram-code-text)">SINTER post:1:likes post:2:likes</text>
+    <text x="32" y="193" font-size="10" class="t-mono" fill="#34D399"># Returns user9 (Common members who liked both)</text>
+    <text x="32" y="213" font-size="10.5" class="t-mono" fill="var(--diagram-code-text)">SUNION post:1:likes post:2:likes  # All unique viewers</text>
+    <text x="32" y="233" font-size="10.5" class="t-mono" fill="var(--diagram-code-text)">SDIFF post:1:likes post:2:likes   # Liked 1 but NOT 2</text>
 
     <!-- Benefit Note -->
-    <rect x="20" y="260" width="395" height="50" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
-    <text x="32" y="280" font-size="10" class="t-title">Best For:</text>
-    <text x="85" y="280" font-size="10" class="t-text">Mutual friend recommendations, shared interest matching.</text>
-    <text x="32" y="298" font-size="9.5" class="t-muted">Executes server-side in Redis memory without shipping large lists to application code.</text>
+    <rect x="20" y="252" width="395" height="60" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+    <text x="32" y="270" font-size="9.5">
+      <tspan font-weight="700" class="t-title">Best For: </tspan>
+      <tspan class="t-text">Mutual friend recommendations &amp; audience overlap.</tspan>
+    </text>
+    <text x="32" y="286" font-size="9" class="t-muted">
+      <tspan x="32" dy="0">Executes server-side in Redis memory in O(N) time without</tspan>
+      <tspan x="32" dy="13">shipping large lists across the network to application code.</tspan>
+    </text>
 
     <rect x="0" y="0" width="435" height="325" rx="10" fill="none" stroke="var(--diagram-accent-border)" stroke-width="1.2"/>
   </g>
