@@ -156,6 +156,9 @@
     <filter id="shadow-9" x="-10%" y="-10%" width="120%" height="120%">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
     </filter>
+    <clipPath id="table-clip-9">
+      <rect x="0" y="0" width="900" height="235" rx="8"/>
+    </clipPath>
   </defs>
 
   <rect width="960" height="450" rx="12" fill="var(--diagram-bg)"/>
@@ -172,7 +175,13 @@
   <!-- Matrix Table Card -->
   <g transform="translate(30, 80)" filter="url(#shadow-9)">
     <rect x="0" y="0" width="900" height="235" rx="8" fill="var(--diagram-surface)"/>
-    <path d="M 0 8 Q 0 0 8 0 L 892 0 Q 900 0 900 8 L 900 26 L 0 26 Z" fill="var(--diagram-surface-subtle)"/>
+    <g clip-path="url(#table-clip-9)">
+      <rect x="0" y="0" width="900" height="26" fill="var(--diagram-surface-subtle)"/>
+      <!-- Alternating striped row backgrounds (Rows 2, 4, 6) -->
+      <rect x="0" y="56" width="900" height="30" fill="var(--diagram-surface-subtle)"/>
+      <rect x="0" y="116" width="900" height="30" fill="var(--diagram-surface-subtle)"/>
+      <rect x="0" y="176" width="900" height="30" fill="var(--diagram-surface-subtle)"/>
+    </g>
 
     <!-- Table Columns: Structure (140), Best Use Case (330), Key Commands (310), Complexity (120) -->
     <text x="20" y="17" font-size="9" font-weight="700" fill="var(--diagram-title)">Data Structure</text>
