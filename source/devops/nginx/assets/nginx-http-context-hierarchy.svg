@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 510" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Nginx HTTP Configuration Contexts</title>
+  <desc id="desc">A hierarchy showing the main Nginx configuration context branching to events and HTTP. Inside HTTP, an upstream group and a server block are siblings. A location block is nested inside the server block.</desc>
+  <defs>
+    <style>
+      :root {
+        --bg: #F8FAFC; --surface: #FFFFFF; --surface-alt: #ECFDF5;
+        --border: #CBD5E1; --title: #0F172A; --text: #1E293B; --muted: #526176;
+        --green: #0F766E; --green-soft: #ECFDF5; --blue: #1D4ED8; --blue-soft: #EFF6FF;
+        --amber: #B45309; --amber-soft: #FFFBEB;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root { --bg: #0F172A; --surface: #1E293B; --surface-alt: #123C35; --border: #334155; --title: #F8FAFC; --text: #E2E8F0; --muted: #94A3B8; --green: #2DD4BF; --green-soft: #123C35; --blue: #60A5FA; --blue-soft: #182E4E; --amber: #FBBF24; --amber-soft: #3B301A; }
+      }
+      :root[data-theme="dark"], [data-theme="dark"] { --bg: #0F172A; --surface: #1E293B; --surface-alt: #123C35; --border: #334155; --title: #F8FAFC; --text: #E2E8F0; --muted: #94A3B8; --green: #2DD4BF; --green-soft: #123C35; --blue: #60A5FA; --blue-soft: #182E4E; --amber: #FBBF24; --amber-soft: #3B301A; }
+      :root[data-theme="light"], [data-theme="light"] { --bg: #F8FAFC; --surface: #FFFFFF; --surface-alt: #ECFDF5; --border: #CBD5E1; --title: #0F172A; --text: #1E293B; --muted: #526176; --green: #0F766E; --green-soft: #ECFDF5; --blue: #1D4ED8; --blue-soft: #EFF6FF; --amber: #B45309; --amber-soft: #FFFBEB; }
+      svg { font-family: Inter, Arial, ui-sans-serif, sans-serif; }
+      .flow-path { fill: none; stroke: var(--green, #0F766E); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 8 8; animation: flow 2.6s linear infinite; }
+      @keyframes flow { to { stroke-dashoffset: -32; } }
+      @media (prefers-reduced-motion: reduce) { .flow-path { animation: none !important; } }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="var(--green, #0F766E)"/>
+    </marker>
+  </defs>
+  <rect width="1080" height="510" rx="22" fill="var(--bg, #F8FAFC)" stroke="var(--border, #CBD5E1)"/>
+  <text x="54" y="48" font-size="13" font-weight="800" letter-spacing="1.2" fill="var(--green, #0F766E)">NGINX CONFIGURATION MODEL</text>
+  <text x="54" y="82" font-size="27" font-weight="800" fill="var(--title, #0F172A)">HTTP rules live in nested contexts</text>
+  <text x="54" y="108" font-size="15" fill="var(--muted, #526176)">The block you choose controls where a directive is valid and which requests it can affect.</text>
+
+  <!-- Main context branches to the peer events and HTTP contexts. -->
+  <path class="flow-path" d="M540 178V198H210V216" marker-end="url(#arrow)"/>
+  <path class="flow-path" d="M540 178V198H706V216" marker-end="url(#arrow)"/>
+  <!-- HTTP contains peer upstream and server contexts; location belongs inside server. -->
+
+  <rect x="380" y="112" width="320" height="66" rx="12" fill="var(--surface, #FFFFFF)" stroke="var(--green, #0F766E)" stroke-width="2"/>
+  <text x="540" y="139" text-anchor="middle" font-size="19" font-weight="800" fill="var(--title, #0F172A)">main</text>
+  <text x="540" y="160" text-anchor="middle" font-size="13" fill="var(--muted, #526176)">worker_processes • error_log • include</text>
+
+  <rect x="58" y="216" width="304" height="132" rx="14" fill="var(--surface, #FFFFFF)" stroke="var(--border, #CBD5E1)" stroke-width="1.5"/>
+  <text x="82" y="247" font-size="19" font-weight="800" fill="var(--blue, #1D4ED8)">events</text>
+  <text x="82" y="275" font-size="14" fill="var(--text, #1E293B)">Connection handling</text>
+  <text x="82" y="298" font-size="13" fill="var(--muted, #526176)">worker_connections</text>
+  <text x="82" y="321" font-size="13" fill="var(--muted, #526176)">I/O event settings</text>
+
+  <rect x="390" y="216" width="632" height="230" rx="16" fill="var(--surface, #FFFFFF)" stroke="var(--green, #0F766E)" stroke-width="2"/>
+  <path class="flow-path" d="M706 278V290H535V300" marker-end="url(#arrow)"/>
+  <path class="flow-path" d="M706 278V290H833V300" marker-end="url(#arrow)"/>
+  <text x="420" y="249" font-size="20" font-weight="800" fill="var(--green, #0F766E)">http</text>
+  <text x="420" y="273" font-size="13" fill="var(--muted, #526176)">HTTP-wide settings, upstream groups, and virtual servers</text>
+
+  <rect x="430" y="300" width="210" height="112" rx="12" fill="var(--blue-soft, #EFF6FF)" stroke="var(--blue, #1D4ED8)" stroke-width="1.5"/>
+  <text x="535" y="329" text-anchor="middle" font-size="16" font-weight="800" fill="var(--blue, #1D4ED8)">upstream api</text>
+  <text x="535" y="354" text-anchor="middle" font-size="13" fill="var(--text, #1E293B)">Backend server group</text>
+  <text x="535" y="377" text-anchor="middle" font-size="12" fill="var(--muted, #526176)">server • keepalive</text>
+
+  <rect x="680" y="300" width="306" height="126" rx="12" fill="var(--surface-alt, #ECFDF5)" stroke="var(--green, #0F766E)" stroke-width="1.5"/>
+  <text x="833" y="328" text-anchor="middle" font-size="16" font-weight="800" fill="var(--green, #0F766E)">server example.com</text>
+  <text x="833" y="350" text-anchor="middle" font-size="12.5" fill="var(--text, #1E293B)">listen • server_name • certificates</text>
+  <rect x="710" y="365" width="246" height="46" rx="9" fill="var(--surface, #FFFFFF)" stroke="var(--border, #CBD5E1)"/>
+  <text x="833" y="385" text-anchor="middle" font-size="14" font-weight="800" fill="var(--title, #0F172A)">location /api/</text>
+  <text x="833" y="402" text-anchor="middle" font-size="11.5" fill="var(--muted, #526176)">proxy_pass • try_files</text>
+
+  <rect x="58" y="374" width="304" height="52" rx="11" fill="var(--amber-soft, #FFFBEB)" stroke="var(--amber, #B45309)" stroke-width="1.2"/>
+  <text x="210" y="396" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--amber, #B45309)">Separate connection tuning</text>
+  <text x="210" y="415" text-anchor="middle" font-size="12" fill="var(--text, #1E293B)">from HTTP request routing</text>
+
+  <text x="58" y="476" font-size="13" fill="var(--muted, #526176)">A directive must be placed in a context supported by its module.</text>
+</svg>

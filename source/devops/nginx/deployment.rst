@@ -36,6 +36,14 @@ A syntax check catches parsing and file-reference errors, but it cannot
 prove that a new upstream, route, certificate, or access policy behaves
 correctly.
 
+.. figure:: assets/nginx-safe-deployment.svg
+   :alt: Safe Nginx configuration release sequence: edit and version the file, run nginx -t, reload Nginx, verify endpoints and logs, and restore the known-good config if verification fails.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Validate before reloading, then confirm the changed route or service works.
+
 .. code-block:: console
 
    sudo nginx -t

@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">HTTP Method Safety and Idempotency</title>
+  <desc id="desc">A two by two classification of HTTP methods. GET, HEAD, OPTIONS, and TRACE are safe and idempotent. PUT and DELETE can change state but are idempotent. POST and PATCH can change state and are not generally guaranteed idempotent. No standard safe method is non-idempotent.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-accent: #0F6CBD;
+        --diagram-accent-surface: #EFF8FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #047857;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #B45309;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FCD34D;
+        --diagram-empty: #F1F5F9;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-surface: #1E293B;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-muted: #A8B5C7;
+          --diagram-border: #475569;
+          --diagram-accent: #93C5FD;
+          --diagram-accent-surface: #172B45;
+          --diagram-accent-border: #315782;
+          --diagram-success: #6EE7B7;
+          --diagram-success-surface: #102C29;
+          --diagram-success-border: #246A54;
+          --diagram-warning: #FCD34D;
+          --diagram-warning-surface: #34260F;
+          --diagram-warning-border: #815D20;
+          --diagram-empty: #182334;
+        }
+      }
+      :root[data-theme="dark"], svg[data-theme="dark"], [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-surface: #1E293B;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-muted: #A8B5C7;
+        --diagram-border: #475569;
+        --diagram-accent: #93C5FD;
+        --diagram-accent-surface: #172B45;
+        --diagram-accent-border: #315782;
+        --diagram-success: #6EE7B7;
+        --diagram-success-surface: #102C29;
+        --diagram-success-border: #246A54;
+        --diagram-warning: #FCD34D;
+        --diagram-warning-surface: #34260F;
+        --diagram-warning-border: #815D20;
+        --diagram-empty: #182334;
+      }
+      :root[data-theme="light"], svg[data-theme="light"], [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-accent: #0F6CBD;
+        --diagram-accent-surface: #EFF8FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #047857;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #B45309;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FCD34D;
+        --diagram-empty: #F1F5F9;
+      }
+    </style>
+  </defs>
+
+  <rect width="1100" height="520" rx="20" fill="var(--diagram-bg, #F8FAFC)"/>
+  <text x="50" y="48" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" letter-spacing="0.7">HTTP / REQUEST SEMANTICS</text>
+  <text x="50" y="86" font-family="Inter,Arial,sans-serif" font-size="30" font-weight="750" fill="var(--diagram-title, #0F172A)">Safety and idempotency are different properties</text>
+  <text x="50" y="116" font-family="Inter,Arial,sans-serif" font-size="16" fill="var(--diagram-muted, #526176)">Safety asks whether the client requested a change; idempotency asks what happens when the request is repeated.</text>
+
+  <text x="442" y="151" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="var(--diagram-success, #047857)" text-anchor="middle">Safe: no requested state change</text>
+  <text x="842" y="151" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="var(--diagram-accent, #0F6CBD)" text-anchor="middle">State-changing: unsafe</text>
+
+  <text x="52" y="211" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="var(--diagram-title, #0F172A)">Idempotent</text>
+  <text x="52" y="235" font-family="Inter,Arial,sans-serif" font-size="14" fill="var(--diagram-muted, #526176)">Same intended effect</text>
+  <text x="52" y="351" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="var(--diagram-title, #0F172A)">Not guaranteed</text>
+  <text x="52" y="375" font-family="Inter,Arial,sans-serif" font-size="14" fill="var(--diagram-muted, #526176)">Repeated effects may differ</text>
+
+  <g id="safe-idempotent">
+    <rect x="250" y="166" width="380" height="116" rx="12" fill="var(--diagram-success-surface, #ECFDF5)"/>
+    <text x="270" y="196" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="750" fill="var(--diagram-success, #047857)">GET · HEAD · OPTIONS · TRACE</text>
+    <text x="270" y="222" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-title, #0F172A)">Read-only intent; repeatable effect</text>
+    <text x="270" y="248" font-family="Inter,Arial,sans-serif" font-size="14" fill="var(--diagram-text, #172033)">A repeated request does not ask to change</text>
+    <text x="270" y="268" font-family="Inter,Arial,sans-serif" font-size="14" fill="var(--diagram-text, #172033)">the target resource.</text>
+    <rect x="250" y="166" width="380" height="116" rx="12" fill="none" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1.5"/>
+  </g>
+
+  <g id="unsafe-idempotent">
+    <rect x="650" y="166" width="380" height="116" rx="12" fill="var(--diagram-accent-surface, #EFF8FF)"/>
+    <text x="670" y="196" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="750" fill="var(--diagram-accent, #0F6CBD)">PUT · DELETE</text>
+    <text x="670" y="222" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-title, #0F172A)">Can change state; repeatable effect</text>
+    <text x="670" y="248" font-family="Inter,Arial,sans-serif" font-size="14" fill="var(--diagram-text, #172033)">Repeating the same request has the same</text>
+    <text x="670" y="268" font-family="Inter,Arial,sans-serif" font-size="14" fill="var(--diagram-text, #172033)">intended effect on server state.</text>
+    <rect x="650" y="166" width="380" height="116" rx="12" fill="none" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="1.5"/>
+  </g>
+
+  <g id="safe-not-idempotent">
+    <rect x="250" y="296" width="380" height="116" rx="12" fill="var(--diagram-empty, #F1F5F9)"/>
+    <text x="270" y="328" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="750" fill="var(--diagram-title, #0F172A)">No standard method</text>
+    <text x="270" y="355" font-family="Inter,Arial,sans-serif" font-size="14" fill="var(--diagram-text, #172033)">HTTP's defined safe methods are also</text>
+    <text x="270" y="376" font-family="Inter,Arial,sans-serif" font-size="14" fill="var(--diagram-text, #172033)">idempotent.</text>
+    <rect x="250" y="296" width="380" height="116" rx="12" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5"/>
+  </g>
+
+  <g id="unsafe-not-guaranteed">
+    <rect x="650" y="296" width="380" height="116" rx="12" fill="var(--diagram-warning-surface, #FFFBEB)"/>
+    <text x="670" y="328" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="750" fill="var(--diagram-warning, #B45309)">POST · PATCH</text>
+    <text x="670" y="355" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-title, #0F172A)">No general idempotency guarantee</text>
+    <text x="670" y="381" font-family="Inter,Arial,sans-serif" font-size="14" fill="var(--diagram-text, #172033)">Retry only when the API contract allows it.</text>
+    <rect x="650" y="296" width="380" height="116" rx="12" fill="none" stroke="var(--diagram-warning-border, #FCD34D)" stroke-width="1.5"/>
+  </g>
+
+  <line x1="50" y1="449" x2="1050" y2="449" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+  <text x="50" y="479" font-family="Inter,Arial,sans-serif" font-size="15" fill="var(--diagram-muted, #526176)">Idempotency concerns the intended server-side effect; response codes and incidental logging can differ.</text>
+</svg>

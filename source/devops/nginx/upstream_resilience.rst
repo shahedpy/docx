@@ -11,7 +11,9 @@ Diagnose 502 and 504 responses
 
 A 502 or 504 identifies a failed request path, not necessarily a failed Nginx
 process. Check the proxy and upstream independently before editing
-configuration.
+configuration. For the relationship between these responses and local
+403/404 errors, see :ref:`the Nginx response-status overview
+<nginx-response-status-troubleshooting>`.
 
 .. code-block:: console
 

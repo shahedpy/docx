@@ -126,6 +126,13 @@ Coding
 * `Codex <https://developers.openai.com/learn/codex>`__ — coding-agent learning resources.
 * `Claude Code <https://code.claude.com/docs/en/overview>`__ — coding-agent documentation.
 * `Cursor <https://cursor.com/>`__ — AI-assisted coding environment.
+* `Replit <https://replit.com/>`__ — Build, run, and deploy applications in a
+  hosted development workspace with an AI agent.
+* `GitHub Copilot <https://github.com/features/copilot>`__ — GitHub's AI
+  coding assistant and agent features.
+* `Devin Desktop <https://devin.ai/desktop>`__ — Manage coding-agent sessions
+  locally or in the cloud. The former Codeium website currently redirects to
+  this product.
 * `Lovable <https://lovable.dev/>`__ — app and website builder.
 * `AI assistant for software developers | Tabnine <https://www.tabnine.com/>`__
 * `BLACKBOX AI <https://www.blackbox.ai/>`__

@@ -125,7 +125,6 @@ General programming
 * `Open Weaver - Build your ideas with Open Source - learn, experiment and showcase <https://community.openweaver.com/>`__
 * `Overleaf, Online LaTeX Editor <https://www.overleaf.com/>`__
 * `Our e-books – CodeWithCurious <https://codewithcurious.com/our-ebooks>`__
-* `PageSpeed Insights <https://pagespeed.web.dev/>`__
 * `paperdraw.dev <https://paperdraw.dev/>`__
 * `Phosphor Icons <https://phosphoricons.com/>`__
 * `PineTools - Free online tools <https://pinetools.com/>`__
@@ -437,7 +436,6 @@ PHP and WordPress
 APIs and data
 -------------
 
-* `A Collaborative List Of 1400+ Public APIs For Developers <https://publicapis.dev/>`__
 * `API Docs | Mapbox <https://docs.mapbox.com/api/overview>`__
 * `api.aladhan.com/v1/calendarByCity/2023/11?city=Dhaka&country=Bangladesh&method=1&school=1&adjustment=-1&month=11&year=2023 <https://api.aladhan.com/v1/calendarByCity/2023/11?city=Dhaka&country=Bangladesh&method=1&school=1&adjustment=-1&month=11&year=2023>`__
 * `Apidog An integrated platform for API design, debugging, development, mock, and testing <https://apidog.com/>`__
@@ -934,7 +932,6 @@ are retained as non-clickable text until a working replacement is verified.
 A missing GitHub repository may have become private rather than been deleted.
 
 * A Guide to Build a URL Shortener App with Django — ``https://geekflare.com/build-url-shortener-app-in-django``
-* Rapid API Learn — ``https://rapidapi.com/learn``
 * 19+ Library Management System Project Ideas For Students - Top Project Ideas — ``https://topprojectideas.com/library-management-system-project-ideas``
 * alamin589/school-management-system — ``https://github.com/alamin589/school-management-system``
 * kabirnayeem99/du_marketing_sms: Dhaka University Marketing Department School Management Software - User Application. — ``https://github.com/kabirnayeem99/du_marketing_sms``

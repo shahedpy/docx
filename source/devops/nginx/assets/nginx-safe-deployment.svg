@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 450" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Safe Nginx Configuration Deployment</title>
+  <desc id="desc">A deployment sequence edits and versions a Nginx configuration, validates it with nginx -t, reloads Nginx so new workers use it while old workers drain, and verifies endpoints and logs. If verification fails, restore the last-known-good configuration and repeat validation and reload.</desc>
+  <defs>
+    <style>
+      :root { --bg: #F8FAFC; --surface: #FFFFFF; --border: #CBD5E1; --title: #0F172A; --text: #1E293B; --muted: #526176; --green: #0F766E; --green-soft: #ECFDF5; --blue: #1D4ED8; --blue-soft: #EFF6FF; --amber: #B45309; --amber-soft: #FFFBEB; --red: #B91C1C; --red-soft: #FEF2F2; }
+      @media (prefers-color-scheme: dark) { :root { --bg: #0F172A; --surface: #1E293B; --border: #334155; --title: #F8FAFC; --text: #E2E8F0; --muted: #94A3B8; --green: #2DD4BF; --green-soft: #123C35; --blue: #60A5FA; --blue-soft: #182E4E; --amber: #FBBF24; --amber-soft: #3B301A; --red: #F87171; --red-soft: #3B2028; } }
+      :root[data-theme="dark"], [data-theme="dark"] { --bg: #0F172A; --surface: #1E293B; --border: #334155; --title: #F8FAFC; --text: #E2E8F0; --muted: #94A3B8; --green: #2DD4BF; --green-soft: #123C35; --blue: #60A5FA; --blue-soft: #182E4E; --amber: #FBBF24; --amber-soft: #3B301A; --red: #F87171; --red-soft: #3B2028; }
+      :root[data-theme="light"], [data-theme="light"] { --bg: #F8FAFC; --surface: #FFFFFF; --border: #CBD5E1; --title: #0F172A; --text: #1E293B; --muted: #526176; --green: #0F766E; --green-soft: #ECFDF5; --blue: #1D4ED8; --blue-soft: #EFF6FF; --amber: #B45309; --amber-soft: #FFFBEB; --red: #B91C1C; --red-soft: #FEF2F2; }
+      svg { font-family: Inter, Arial, ui-sans-serif, sans-serif; }
+      .flow-path { fill: none; stroke: var(--green, #0F766E); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 8 8; animation: flow 2.6s linear infinite; }
+      @keyframes flow { to { stroke-dashoffset: -32; } }
+      @media (prefers-reduced-motion: reduce) { .flow-path { animation: none !important; } }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--green, #0F766E)"/></marker>
+  </defs>
+  <rect width="1080" height="450" rx="22" fill="var(--bg, #F8FAFC)" stroke="var(--border, #CBD5E1)"/>
+  <text x="54" y="48" font-size="13" font-weight="800" letter-spacing="1.2" fill="var(--green, #0F766E)">CONFIGURATION RELEASE</text>
+  <text x="54" y="82" font-size="27" font-weight="800" fill="var(--title, #0F172A)">Validate, reload, then verify</text>
+  <text x="54" y="108" font-size="15" fill="var(--muted, #526176)">A syntax check catches configuration errors; endpoint checks confirm runtime behavior.</text>
+
+  <!-- The release path moves through four operational stages. -->
+  <path class="flow-path" d="M280 222H315" marker-end="url(#arrow)"/>
+  <path class="flow-path" d="M530 222H565" marker-end="url(#arrow)"/>
+  <path class="flow-path" d="M780 222H815" marker-end="url(#arrow)"/>
+  <path class="flow-path" d="M922.5 294V310Q922.5 316 916.5 316H846Q840 316 840 322V329" marker-end="url(#arrow)"/>
+
+  <rect x="50" y="150" width="230" height="144" rx="15" fill="var(--surface, #FFFFFF)" stroke="var(--border, #CBD5E1)" stroke-width="1.5"/>
+  <text x="75" y="181" font-size="12" font-weight="800" fill="var(--blue, #1D4ED8)">01 / PREPARE</text>
+  <text x="75" y="210" font-size="17" font-weight="800" fill="var(--title, #0F172A)">Edit and version</text>
+  <text x="75" y="239" font-size="13" fill="var(--text, #1E293B)">Keep a known-good</text>
+  <text x="75" y="259" font-size="13" fill="var(--text, #1E293B)">configuration for rollback.</text>
+  <text x="75" y="281" font-size="11.5" fill="var(--muted, #526176)">Review shared settings and scope.</text>
+
+  <rect x="315" y="150" width="215" height="144" rx="15" fill="var(--blue-soft, #EFF6FF)" stroke="var(--blue, #1D4ED8)" stroke-width="1.5"/>
+  <text x="340" y="181" font-size="12" font-weight="800" fill="var(--blue, #1D4ED8)">02 / CHECK</text>
+  <text x="340" y="210" font-size="17" font-weight="800" fill="var(--title, #0F172A)">nginx -t</text>
+  <text x="340" y="239" font-size="13" fill="var(--text, #1E293B)">Checks syntax and</text>
+  <text x="340" y="259" font-size="13" fill="var(--text, #1E293B)">referenced files.</text>
+  <text x="340" y="281" font-size="11.5" fill="var(--muted, #526176)">Stop here if the test fails.</text>
+
+  <rect x="565" y="150" width="215" height="144" rx="15" fill="var(--green-soft, #ECFDF5)" stroke="var(--green, #0F766E)" stroke-width="1.5"/>
+  <text x="590" y="181" font-size="12" font-weight="800" fill="var(--green, #0F766E)">03 / APPLY</text>
+  <text x="590" y="210" font-size="17" font-weight="800" fill="var(--title, #0F172A)">Reload Nginx</text>
+  <text x="590" y="239" font-size="12.5" fill="var(--text, #1E293B)">New workers take the</text>
+  <text x="590" y="259" font-size="12.5" fill="var(--text, #1E293B)">config; old workers drain.</text>
+  <text x="590" y="281" font-size="11.5" fill="var(--muted, #526176)">systemctl reload nginx</text>
+
+  <rect x="815" y="150" width="215" height="144" rx="15" fill="var(--surface, #FFFFFF)" stroke="var(--border, #CBD5E1)" stroke-width="1.5"/>
+  <text x="840" y="181" font-size="12" font-weight="800" fill="var(--blue, #1D4ED8)">04 / VERIFY</text>
+  <text x="840" y="210" font-size="17" font-weight="800" fill="var(--title, #0F172A)">Check behavior</text>
+  <text x="840" y="239" font-size="13" fill="var(--text, #1E293B)">Health endpoint, routes,</text>
+  <text x="840" y="259" font-size="13" fill="var(--text, #1E293B)">and access/error logs.</text>
+  <text x="840" y="281" font-size="11.5" fill="var(--muted, #526176)">Confirm the intended change.</text>
+
+  <rect x="670" y="329" width="340" height="72" rx="14" fill="var(--red-soft, #FEF2F2)" stroke="var(--red, #B91C1C)" stroke-width="1.5"/>
+  <text x="696" y="356" font-size="13" font-weight="800" fill="var(--red, #B91C1C)">IF VERIFICATION FAILS</text>
+  <text x="696" y="381" font-size="12.5" fill="var(--text, #1E293B)">Restore known-good config → test → reload</text>
+
+  <text x="50" y="370" font-size="13" fill="var(--muted, #526176)">Review nginx -T locally before sharing it; the expanded config may contain sensitive values.</text>
+  <text x="50" y="394" font-size="12" fill="var(--muted, #526176)">A graceful reload can leave old workers serving active requests until they finish.</text>
+</svg>

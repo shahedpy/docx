@@ -20,6 +20,9 @@ Application Programming Interfaces
 
 API stands for **Application Programming Interface**. It allows two applications to communicate with each other.
 
+For concise interview review, see :doc:`API Interview Questions: Fundamentals
+and HTTP Semantics <api_interview_questions>`.
+
 Real-Life Example
 -----------------
 
@@ -163,7 +166,7 @@ HTTP methods define what action the API should perform on the targeted resource.
      - Conditional (non-standard)
      - ``200 OK``, ``204 No Content``
    * - ``DELETE``
-     - Remove targeted resource permanently
+     - Request removal of the target resource's association
      - No
      - Yes
      - ``204 No Content``, ``200 OK``
@@ -179,7 +182,7 @@ HTTP methods define what action the API should perform on the targeted resource.
      - ``204 No Content``, ``200 OK``
 
 - **Safety**: An HTTP method is safe if it does not alter server-side resource state. Calling ``GET`` or ``HEAD`` multiple times must never trigger orders, bill credit cards, or purge data.
-- **Idempotency**: An HTTP method is idempotent if executing it multiple times produces the identical side-effect on server state as executing it once. ``PUT`` and ``DELETE`` are idempotent; submitting ``POST`` multiple times typically creates multiple duplicate records unless protected by an ``Idempotency-Key``.
+- **Idempotency**: A method is idempotent if repeating an identical request has the same intended effect on server state as making it once; responses and incidental logging can differ. ``PUT``, ``DELETE``, and safe methods are idempotent. ``POST`` and ``PATCH`` have no general idempotency guarantee, though an API can define additional retry safeguards.
 
 .. _api-term-headers:
 
@@ -423,7 +426,7 @@ REST APIs use HTTP methods to work with resources:
 - ``POST`` to create new data (for example, publish a new listing)
 - ``PUT`` to replace or update data (for example, change the price of listing #42)
 - ``PATCH`` to update part of the data
-- ``DELETE`` to remove data (for example, take down listing #42)
+- ``DELETE`` to request removal of a resource's association (for example, remove listing #42 from the API-visible collection)
 
 They exchange data over structured HTTP request and response pairs, communicate operational intent using standard verbs, and return numeric status codes (such as ``200 OK``, ``404 Not Found``, or ``500 Internal Server Error``) to indicate whether the action succeeded.
 
@@ -622,9 +625,12 @@ API Testing Tools
 Postman
 ~~~~~~~
 
-Postman is one of the most widely used tools for manual and automated API
-testing. It supports request collections, environments, scripting, and API
-documentation.
+`Postman <https://www.postman.com/>`__ supports request collections,
+environments, scripting, and API documentation for manual and automated
+testing.
+
+`Hoppscotch <https://hoppscotch.io/>`__ is a browser-based API client for
+building and sending requests and inspecting responses.
 
 Ping API
 ~~~~~~~~
@@ -651,11 +657,20 @@ Common testing types:
 For a practical workflow covering request construction, response assertions
 and API test cases, see :doc:`../software_testing/api_testing`.
 
+API Catalogs and Discovery
+--------------------------
+
+* `RapidAPI <https://rapidapi.com/>`__ — Browse an API hub and try listed
+  endpoints with its web client.
+* `Public APIs <https://publicapis.dev/>`__ — Search a community-maintained
+  collection of public APIs.
+
 
 API Documentation Formats
 -------------------------
 
-- OpenAPI / Swagger
+- OpenAPI / Swagger; edit an OpenAPI definition with the
+  `Swagger Editor <https://editor.swagger.io/>`__.
 - API Blueprint
 - RAML
 - Postman Collections

@@ -161,6 +161,28 @@ public directories; filesystem permissions are an additional boundary, not a
 substitute for the correct document root. Test expected files and sensitive
 paths from a client after deployment.
 
+Diagnose 403 and 404 responses
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+For a 404, confirm the request reached the intended server block and
+location, then compare the URI with the path produced by ``root`` or
+``alias``. Check that the file exists and that any ``try_files`` fallback is
+intentional.
+
+For a 403, check ``allow`` and ``deny`` rules and confirm the Nginx worker can
+traverse each parent directory and read the file. Do not make the web root
+world-writable to work around a permission problem.
+
+.. code-block:: console
+
+   curl -i --resolve app.example.com:80:SERVER_IP http://app.example.com/static/site.css
+   sudo namei -l /var/www/app/static/site.css
+   sudo tail -n 100 /var/log/nginx/error.log
+
+Replace the host, server address, and file path with values from the
+deployment. Package defaults for the error log path can differ; inspect the
+active ``error_log`` directive if this path is absent.
+
 Related Topics
 --------------
 

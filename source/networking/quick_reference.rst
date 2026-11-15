@@ -218,21 +218,8 @@ troubleshooting escalations, see :doc:`ping_vs_curl`.
 On Windows, use ``ping -n 4 example.com`` to send a bounded number of probes;
 Linux and macOS use ``-c`` for the count.
 
-Nmap can discover hosts or probe selected services on networks you own or have
-permission to assess:
-
-.. code-block:: console
-
-   nmap -sn 192.168.1.0/24
-   nmap -sV -p 22,80,443 example.com
-
-``-sn`` performs host discovery without a port scan. Discovery methods depend
-on the network and filtering, so silent hosts may be missed. ``-sV`` sends
-service-detection probes to the selected ports; results are observations, not
-a guarantee that the service is secure or correctly configured. See the
-`Nmap host discovery guide <https://nmap.org/book/man-host-discovery.html>`__
-and `service detection guide
-<https://nmap.org/book/man-version-detection.html>`__.
+For authorized host discovery and selected port or service checks, see
+:doc:`Nmap Host and Service Discovery <nmap>`.
 
 Other useful commands
 ~~~~~~~~~~~~~~~~~~~~~

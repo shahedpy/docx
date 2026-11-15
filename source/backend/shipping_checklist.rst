@@ -51,7 +51,8 @@ ORM and Query Layer
 
 Choose how the application talks to the database.
 
-- Prisma for typed schema-first application development
+- `Prisma <https://www.prisma.io/>`__ for typed, schema-first application
+  development
 - Drizzle for lightweight TypeScript SQL workflows
 - Django ORM for Django applications
 - SQLAlchemy for Python services that need explicit database control
@@ -62,10 +63,13 @@ Database
 Select the database based on data shape, consistency needs, and scale.
 
 - PostgreSQL for relational data, transactions, JSON support, and strong
-  consistency
-- MongoDB for document-style data with flexible schemas
-- Supabase when PostgreSQL plus hosted auth, storage, and realtime features
-  are useful
+  consistency. `Neon <https://neon.com/>`__ provides serverless PostgreSQL;
+  `Supabase <https://supabase.com/>`__ combines PostgreSQL with hosted auth,
+  storage, and realtime features.
+- `MongoDB Atlas <https://www.mongodb.com/atlas>`__ for a managed MongoDB
+  service when document-style data fits the application.
+- `Firebase <https://firebase.google.com/>`__ when its managed application
+  services match the data, authentication, and hosting requirements.
 
 API Testing
 ~~~~~~~~~~~

@@ -134,15 +134,28 @@ cached at multiple layers:
 * **Recursive Resolver Cache**: The resolver (ISP or public DNS) caches records
   for the duration specified in the record's **TTL (Time to Live)**.
 
-A shorter TTL allows DNS changes to propagate faster when updating servers, but
-increases query volume. A longer TTL reduces server load and latency, but delays
-global visibility of record updates.
+A shorter TTL lets caches reuse an answer for less time, so they can observe a
+changed authoritative answer sooner after the old cached answer expires. It also
+increases query volume. A longer TTL reduces repeated queries but can keep an old
+answer in caches longer. TTL does not force a record change to propagate; caches
+may apply their own policies.
 
 Common DNS Records
 ------------------
 
 DNS stores more than host-to-address mappings. A domain's zone can contain
 several record types, each answering a different kind of query:
+
+.. figure:: assets/dns-record-roles.svg
+   :alt: A DNS zone maps A and AAAA records to IPv4 and IPv6 addresses, a CNAME
+         from www.example.com to example.com, an MX record to a mail exchanger,
+         and TXT data to verification or policy use. Each answer has its own TTL.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   DNS records publish different kinds of data for web addressing, aliases,
+   mail routing, and domain metadata.
 
 .. list-table:: Common DNS record types
    :header-rows: 1

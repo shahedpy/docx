@@ -72,6 +72,7 @@ Browse backend guides
 
    overview
    api
+   api_interview_questions
    rest_api_design_patterns
    ../authentication/index
    web_security_threats

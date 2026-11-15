@@ -150,6 +150,18 @@ services, easily remembered using the mnemonic **"H D D F S"**:
   establish a TCP connection. UDP broadcast (destination ``255.255.255.255``) allows
   communication before IP configuration is established.
 
+.. figure:: assets/dhcp-dora-exchange.svg
+   :alt: A DHCP client broadcasts Discover, receives an Offer, broadcasts
+         Request, and receives Acknowledge. The lease can provide an address,
+         subnet prefix, default gateway, DNS resolvers, and lease duration.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   The DORA exchange lets a client request and receive configuration before
+   it has a usable address. Discover and Request are broadcast on the local
+   network during initial address assignment.
+
 4. FTP (File Transfer Protocol)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

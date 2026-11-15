@@ -9,15 +9,20 @@ For machine learning infrastructure, GPU memory sizing, and 24/7 inference servi
 :doc:`Machine Learning and MLOps Fundamentals for DevOps <devops/machine_learning_for_devops>`.
 For external DevOps roadmaps, tutorials, and operations case studies, see
 :doc:`DevOps Learning Repositories <devops/learning_resources>`.
+For a concise review of API fundamentals, REST, and HTTP semantics, see
+:doc:`API Interview Questions <backend/api_interview_questions>`.
 System Analysis and Design progresses from requirements analysis to the SRS,
 modeling, and a system design guide for service boundaries, scaling,
 consistency, resilience, and performance. The :doc:`architecture patterns guide
 <system_analysis_and_design/architecture_patterns>` covers modular monoliths,
 gateways, CQRS, sagas, and durable execution alongside the canonical
 :doc:`event-driven systems guide <system_analysis_and_design/event_driven_systems>`.
+For a customer-facing path through engineering, integrations, AI, production,
+and field feedback, see the :doc:`Forward Deployed Engineering Roadmap
+<software_engineering/forward_deployed_engineering>`.
 Networking Fundamentals begins with
 geographic network scope, then builds toward protocols, the
-:doc:`OSI model <networking/osi_model>`, addressing, and web requests.
+:doc:`OSI model <networking/osi_model>`, addressing, diagnostics, and web requests.
 For Linux concepts and diagnostic workflows, follow
 :doc:`Linux Administration and DevOps Fundamentals <devops/linux/interview_questions>`.
 For production web serving and reverse proxies, see the DevOps guide to
