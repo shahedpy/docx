@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Reverse a Singly Linked List In Place</title>
+  <desc id="desc">The links between nodes 1, 2, 3, and 4 are reversed to produce 4, 3, 2, 1. Save the next node before rewiring each link.</desc>
+  <defs>
+    <style>
+      :root { --diagram-bg:#F8FAFC; --diagram-surface:#FFFFFF; --diagram-blue-soft:#DBEAFE; --diagram-teal-soft:#CCFBF1; --diagram-title:#0F172A; --diagram-text:#1E293B; --diagram-muted:#475569; --diagram-border:#CBD5E1; --diagram-blue:#2563EB; --diagram-teal:#0F766E; --diagram-line:#64748B; }
+      @media (prefers-color-scheme:dark) { :root { --diagram-bg:#0D1117; --diagram-surface:#161B22; --diagram-blue-soft:#172554; --diagram-teal-soft:#0F2D2A; --diagram-title:#F0F6FC; --diagram-text:#C9D1D9; --diagram-muted:#8B949E; --diagram-border:#30363D; --diagram-blue:#60A5FA; --diagram-teal:#2DD4BF; --diagram-line:#8B949E; } }
+      :root[data-theme="dark"] svg, [data-theme="dark"] svg { --diagram-bg:#0D1117; --diagram-surface:#161B22; --diagram-blue-soft:#172554; --diagram-teal-soft:#0F2D2A; --diagram-title:#F0F6FC; --diagram-text:#C9D1D9; --diagram-muted:#8B949E; --diagram-border:#30363D; --diagram-blue:#60A5FA; --diagram-teal:#2DD4BF; --diagram-line:#8B949E; }
+      :root[data-theme="light"] svg, [data-theme="light"] svg { --diagram-bg:#F8FAFC; --diagram-surface:#FFFFFF; --diagram-blue-soft:#DBEAFE; --diagram-teal-soft:#CCFBF1; --diagram-title:#0F172A; --diagram-text:#1E293B; --diagram-muted:#475569; --diagram-border:#CBD5E1; --diagram-blue:#2563EB; --diagram-teal:#0F766E; --diagram-line:#64748B; }
+      .sans { font-family:Inter,Arial,sans-serif; }
+    </style>
+    <marker id="list-arrow-before" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 2 L10 6 L1 10" fill="none" stroke="var(--diagram-blue,#2563EB)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="list-arrow-after" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 2 L10 6 L1 10" fill="none" stroke="var(--diagram-teal,#0F766E)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect width="760" height="350" rx="14" fill="var(--diagram-bg,#F8FAFC)"/>
+  <text x="28" y="42" class="sans" font-size="23" font-weight="750" fill="var(--diagram-title,#0F172A)">Reverse links while keeping the remaining list reachable</text>
+  <text x="28" y="68" class="sans" font-size="15" fill="var(--diagram-muted,#475569)">Save the next node before redirecting the current link.</text>
+
+  <text x="32" y="140" class="sans" font-size="15" font-weight="700" fill="var(--diagram-blue,#2563EB)">Before</text>
+  <text x="32" y="251" class="sans" font-size="15" font-weight="700" fill="var(--diagram-teal,#0F766E)">After</text>
+  <text x="84" y="136" class="sans" font-size="13" fill="var(--diagram-muted,#475569)">head</text>
+  <line x1="116" y1="132" x2="132" y2="132" stroke="var(--diagram-blue,#2563EB)" stroke-width="1.6" marker-end="url(#list-arrow-before)"/>
+  <text x="161" y="209" text-anchor="middle" class="sans" font-size="13" fill="var(--diagram-muted,#475569)">new head</text>
+
+  <g stroke-width="1.5" class="sans" font-size="18" font-weight="750" text-anchor="middle" fill="var(--diagram-title,#0F172A)">
+    <g><rect x="132" y="109" width="58" height="46" rx="7" fill="var(--diagram-blue-soft,#DBEAFE)" stroke="var(--diagram-blue,#2563EB)"/><text x="161" y="138" stroke="none">1</text></g>
+    <g><rect x="255" y="109" width="58" height="46" rx="7" fill="var(--diagram-blue-soft,#DBEAFE)" stroke="var(--diagram-blue,#2563EB)"/><text x="284" y="138" stroke="none">2</text></g>
+    <g><rect x="378" y="109" width="58" height="46" rx="7" fill="var(--diagram-blue-soft,#DBEAFE)" stroke="var(--diagram-blue,#2563EB)"/><text x="407" y="138" stroke="none">3</text></g>
+    <g><rect x="501" y="109" width="58" height="46" rx="7" fill="var(--diagram-blue-soft,#DBEAFE)" stroke="var(--diagram-blue,#2563EB)"/><text x="530" y="138" stroke="none">4</text></g>
+    <g><rect x="132" y="220" width="58" height="46" rx="7" fill="var(--diagram-teal-soft,#CCFBF1)" stroke="var(--diagram-teal,#0F766E)"/><text x="161" y="249" stroke="none">4</text></g>
+    <g><rect x="255" y="220" width="58" height="46" rx="7" fill="var(--diagram-teal-soft,#CCFBF1)" stroke="var(--diagram-teal,#0F766E)"/><text x="284" y="249" stroke="none">3</text></g>
+    <g><rect x="378" y="220" width="58" height="46" rx="7" fill="var(--diagram-teal-soft,#CCFBF1)" stroke="var(--diagram-teal,#0F766E)"/><text x="407" y="249" stroke="none">2</text></g>
+    <g><rect x="501" y="220" width="58" height="46" rx="7" fill="var(--diagram-teal-soft,#CCFBF1)" stroke="var(--diagram-teal,#0F766E)"/><text x="530" y="249" stroke="none">1</text></g>
+  </g>
+
+  <g stroke-width="2.2" fill="none">
+    <line x1="192" y1="132" x2="248" y2="132" stroke="var(--diagram-blue,#2563EB)" marker-end="url(#list-arrow-before)"/>
+    <line x1="315" y1="132" x2="371" y2="132" stroke="var(--diagram-blue,#2563EB)" marker-end="url(#list-arrow-before)"/>
+    <line x1="438" y1="132" x2="494" y2="132" stroke="var(--diagram-blue,#2563EB)" marker-end="url(#list-arrow-before)"/>
+    <line x1="562" y1="132" x2="610" y2="132" stroke="var(--diagram-blue,#2563EB)" marker-end="url(#list-arrow-before)"/>
+    <line x1="192" y1="243" x2="248" y2="243" stroke="var(--diagram-teal,#0F766E)" marker-end="url(#list-arrow-after)"/>
+    <line x1="315" y1="243" x2="371" y2="243" stroke="var(--diagram-teal,#0F766E)" marker-end="url(#list-arrow-after)"/>
+    <line x1="438" y1="243" x2="494" y2="243" stroke="var(--diagram-teal,#0F766E)" marker-end="url(#list-arrow-after)"/>
+    <line x1="562" y1="243" x2="610" y2="243" stroke="var(--diagram-teal,#0F766E)" marker-end="url(#list-arrow-after)"/>
+  </g>
+  <text x="625" y="138" class="sans" font-size="16" fill="var(--diagram-muted,#475569)">null</text>
+  <text x="625" y="249" class="sans" font-size="16" fill="var(--diagram-muted,#475569)">null</text>
+
+  <rect x="84" y="291" width="592" height="38" rx="8" fill="var(--diagram-surface,#FFFFFF)" stroke="var(--diagram-border,#CBD5E1)" stroke-width="1.2"/>
+  <text x="380" y="316" text-anchor="middle" class="sans" font-size="15" font-weight="700" fill="var(--diagram-title,#0F172A)">One pass · O(n) time · O(1) auxiliary space</text>
+</svg>

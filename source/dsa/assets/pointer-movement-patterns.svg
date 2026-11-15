@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 410" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Converging and Fast-Slow Pointer Patterns</title>
+  <desc id="desc">Two pointer movement strategies: left and right pointers move inward through a sorted array, while slow and fast pointers advance one and two links through a cyclic linked list.</desc>
+  <defs>
+    <style>
+      :root { --diagram-bg:#F8FAFC; --diagram-surface:#FFFFFF; --diagram-soft:#EFF6FF; --diagram-soft-2:#F0FDFA; --diagram-title:#0F172A; --diagram-text:#1E293B; --diagram-muted:#475569; --diagram-border:#CBD5E1; --diagram-line:#64748B; --diagram-blue:#2563EB; --diagram-blue-soft:#DBEAFE; --diagram-teal:#0F766E; --diagram-teal-soft:#CCFBF1; --diagram-amber:#B45309; --diagram-amber-soft:#FEF3C7; }
+      @media (prefers-color-scheme:dark) { :root { --diagram-bg:#0D1117; --diagram-surface:#161B22; --diagram-soft:#172554; --diagram-soft-2:#0F2D2A; --diagram-title:#F0F6FC; --diagram-text:#C9D1D9; --diagram-muted:#8B949E; --diagram-border:#30363D; --diagram-line:#8B949E; --diagram-blue:#60A5FA; --diagram-blue-soft:#172554; --diagram-teal:#2DD4BF; --diagram-teal-soft:#0F2D2A; --diagram-amber:#FBBF24; --diagram-amber-soft:#2F2008; } }
+      :root[data-theme="dark"] svg, [data-theme="dark"] svg { --diagram-bg:#0D1117; --diagram-surface:#161B22; --diagram-soft:#172554; --diagram-soft-2:#0F2D2A; --diagram-title:#F0F6FC; --diagram-text:#C9D1D9; --diagram-muted:#8B949E; --diagram-border:#30363D; --diagram-line:#8B949E; --diagram-blue:#60A5FA; --diagram-blue-soft:#172554; --diagram-teal:#2DD4BF; --diagram-teal-soft:#0F2D2A; --diagram-amber:#FBBF24; --diagram-amber-soft:#2F2008; }
+      :root[data-theme="light"] svg, [data-theme="light"] svg { --diagram-bg:#F8FAFC; --diagram-surface:#FFFFFF; --diagram-soft:#EFF6FF; --diagram-soft-2:#F0FDFA; --diagram-title:#0F172A; --diagram-text:#1E293B; --diagram-muted:#475569; --diagram-border:#CBD5E1; --diagram-line:#64748B; --diagram-blue:#2563EB; --diagram-blue-soft:#DBEAFE; --diagram-teal:#0F766E; --diagram-teal-soft:#CCFBF1; --diagram-amber:#B45309; --diagram-amber-soft:#FEF3C7; }
+      .sans { font-family:Inter,Arial,sans-serif; }
+    </style>
+    <marker id="arrow-left-right" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 2 L10 6 L1 10" fill="none" stroke="var(--diagram-blue,#2563EB)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arrow-cycle" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 2 L10 6 L1 10" fill="none" stroke="var(--diagram-teal,#0F766E)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect width="760" height="410" rx="14" fill="var(--diagram-bg,#F8FAFC)"/>
+  <text x="28" y="42" class="sans" font-size="23" font-weight="750" fill="var(--diagram-title,#0F172A)">Pointer movement follows the invariant</text>
+  <text x="28" y="68" class="sans" font-size="15" fill="var(--diagram-muted,#475569)">Choose how positions move based on the structure of the problem.</text>
+  <line x1="28" y1="223" x2="732" y2="223" stroke="var(--diagram-border,#CBD5E1)" stroke-width="1.2"/>
+
+  <text x="32" y="105" class="sans" font-size="17" font-weight="700" fill="var(--diagram-blue,#2563EB)">Converging pointers · sorted sequence</text>
+  <text x="32" y="129" class="sans" font-size="14" fill="var(--diagram-muted,#475569)">Move inward; the comparison tells which side can still match.</text>
+  <g>
+    <rect x="165" y="146" width="68" height="48" rx="7" fill="var(--diagram-blue-soft,#DBEAFE)" stroke="var(--diagram-blue,#2563EB)" stroke-width="1.5"/>
+    <rect x="237" y="146" width="68" height="48" rx="7" fill="var(--diagram-surface,#FFFFFF)" stroke="var(--diagram-border,#CBD5E1)" stroke-width="1.5"/>
+    <rect x="309" y="146" width="68" height="48" rx="7" fill="var(--diagram-surface,#FFFFFF)" stroke="var(--diagram-border,#CBD5E1)" stroke-width="1.5"/>
+    <rect x="381" y="146" width="68" height="48" rx="7" fill="var(--diagram-surface,#FFFFFF)" stroke="var(--diagram-border,#CBD5E1)" stroke-width="1.5"/>
+    <rect x="453" y="146" width="68" height="48" rx="7" fill="var(--diagram-blue-soft,#DBEAFE)" stroke="var(--diagram-blue,#2563EB)" stroke-width="1.5"/>
+    <text x="199" y="177" text-anchor="middle" class="sans" font-size="21" font-weight="700" fill="var(--diagram-title,#0F172A)">1</text>
+    <text x="271" y="177" text-anchor="middle" class="sans" font-size="21" fill="var(--diagram-title,#0F172A)">2</text>
+    <text x="343" y="177" text-anchor="middle" class="sans" font-size="21" fill="var(--diagram-title,#0F172A)">3</text>
+    <text x="415" y="177" text-anchor="middle" class="sans" font-size="21" fill="var(--diagram-title,#0F172A)">4</text>
+    <text x="487" y="177" text-anchor="middle" class="sans" font-size="21" font-weight="700" fill="var(--diagram-title,#0F172A)">6</text>
+    <text x="199" y="210" text-anchor="middle" class="sans" font-size="14" font-weight="700" fill="var(--diagram-blue,#2563EB)">left</text>
+    <text x="487" y="210" text-anchor="middle" class="sans" font-size="14" font-weight="700" fill="var(--diagram-blue,#2563EB)">right</text>
+    <line x1="216" y1="139" x2="303" y2="139" stroke="var(--diagram-blue,#2563EB)" stroke-width="2.2" marker-end="url(#arrow-left-right)"/>
+    <line x1="470" y1="139" x2="383" y2="139" stroke="var(--diagram-blue,#2563EB)" stroke-width="2.2" marker-end="url(#arrow-left-right)"/>
+  </g>
+
+  <text x="32" y="252" class="sans" font-size="17" font-weight="700" fill="var(--diagram-teal,#0F766E)">Fast and slow pointers · linked list</text>
+  <text x="32" y="276" class="sans" font-size="14" fill="var(--diagram-muted,#475569)">Advance one link and two links; a cycle makes fast catch slow.</text>
+  <g fill="var(--diagram-surface,#FFFFFF)" stroke="var(--diagram-teal,#0F766E)" stroke-width="1.7">
+    <circle cx="110" cy="339" r="22"/><circle cx="210" cy="339" r="22"/><circle cx="310" cy="339" r="22"/>
+    <circle cx="410" cy="339" r="22"/><circle cx="510" cy="339" r="22"/><circle cx="610" cy="339" r="22"/>
+  </g>
+  <g class="sans" font-size="17" font-weight="700" fill="var(--diagram-title,#0F172A)" text-anchor="middle">
+    <text x="110" y="345">1</text><text x="210" y="345">2</text><text x="310" y="345">3</text>
+    <text x="410" y="345">4</text><text x="510" y="345">5</text><text x="610" y="345">6</text>
+  </g>
+  <g stroke="var(--diagram-line,#64748B)" stroke-width="1.8" marker-end="url(#arrow-cycle)">
+    <line x1="133" y1="339" x2="183" y2="339"/><line x1="233" y1="339" x2="283" y2="339"/>
+    <line x1="333" y1="339" x2="383" y2="339"/><line x1="433" y1="339" x2="483" y2="339"/><line x1="533" y1="339" x2="583" y2="339"/>
+  </g>
+  <path d="M610 362 C610 396 410 396 410 362" fill="none" stroke="var(--diagram-teal,#0F766E)" stroke-width="2.2" marker-end="url(#arrow-cycle)"/>
+  <rect x="280" y="285" width="62" height="24" rx="12" fill="var(--diagram-blue-soft,#DBEAFE)" stroke="var(--diagram-blue,#2563EB)" stroke-width="1"/>
+  <text x="311" y="302" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="var(--diagram-blue,#2563EB)">slow</text>
+  <line x1="310" y1="309" x2="310" y2="315" stroke="var(--diagram-blue,#2563EB)" stroke-width="1.5"/>
+  <rect x="478" y="285" width="62" height="24" rx="12" fill="var(--diagram-teal-soft,#CCFBF1)" stroke="var(--diagram-teal,#0F766E)" stroke-width="1"/>
+  <text x="509" y="302" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="var(--diagram-teal,#0F766E)">fast</text>
+  <line x1="510" y1="309" x2="510" y2="315" stroke="var(--diagram-teal,#0F766E)" stroke-width="1.5"/>
+  <text x="625" y="397" class="sans" font-size="13" fill="var(--diagram-muted,#475569)">cycle</text>
+  <rect x="32" y="367" width="182" height="26" rx="13" fill="var(--diagram-surface,#FFFFFF)" stroke="var(--diagram-border,#CBD5E1)" stroke-width="1"/>
+  <text x="123" y="385" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="var(--diagram-text,#1E293B)">one list, two speeds</text>
+</svg>
