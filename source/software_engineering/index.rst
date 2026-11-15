@@ -10,6 +10,7 @@ deliver software.
 
    software_developer_vs_software_engineer
    sdlc_models
+   forward_deployed_engineering
 
 Software development and software engineering
 ----------------------------------------------
@@ -32,6 +33,10 @@ attributes, and organizational career dynamics, see
 :doc:`Software Developer vs. Software Engineer <software_developer_vs_software_engineer>`.
 For broader lifecycle practices, see :doc:`SDLC models <sdlc_models>` and
 :doc:`DevOps <../devops/index>`.
+
+For a customer-facing engineering path that connects discovery, system
+integration, AI, production delivery, and product feedback, see the
+:doc:`Forward Deployed Engineering Roadmap <forward_deployed_engineering>`.
 
 Testing Basics
 --------------
