@@ -50,6 +50,22 @@ documentation.
      - Web & API Architecture
      - Specific network URI and HTTP method combination exposing an accessible resource.
      - ``POST /api/v1/orders``
+   * - :ref:`HTTP Methods <vocab-term-http-methods>`
+     - Web & API Architecture
+     - Standardized verbs defining operational action intent on targeted resources.
+     - ``GET``, ``POST``, ``PUT``, ``DELETE``
+   * - :ref:`Headers <vocab-term-headers>`
+     - Web & API Architecture
+     - Key-value metadata controlling authentication, content negotiation, caching, and limits.
+     - ``Authorization``, ``Content-Type``
+   * - :ref:`REST <vocab-term-rest>`
+     - Web & API Architecture
+     - Architectural style governing stateless, decoupled, resource-oriented web communication.
+     - Uniform Interface, Stateless
+   * - :ref:`JSON <vocab-term-json>`
+     - Web & API Architecture
+     - Lightweight text format used to serialize and exchange structured data between APIs.
+     - ``{"status": "ok", "code": 200}``
    * - :ref:`Payload <vocab-term-payload>`
      - Web & API Architecture
      - Actual structured data transmitted in the request or response body, separate from headers.
@@ -167,7 +183,76 @@ Common endpoint patterns include:
 - ``DELETE /api/v1/sessions/current`` (Terminates the current user session)
 
 For network routing and server packet traversal, see :doc:`Networking
-Fundamentals <../networking/index>`.
+Fundamentals <../networking/index>`. For complete URL anatomy, see
+:ref:`Endpoint: Resource Addressing and Structure <api-term-endpoint>`.
+
+.. _vocab-term-http-methods:
+
+HTTP Methods
+~~~~~~~~~~~~
+
+**HTTP Methods** (or verbs) define the operational action intent to execute on an
+API resource, establishing whether an operation is safe (read-only) or
+idempotent (repeatable without cumulative side-effects).
+
+- **Standard Verbs**: ``GET`` (retrieve), ``POST`` (create), ``PUT`` (replace),
+  ``PATCH`` (modify), ``DELETE`` (remove).
+- **Semantics**: Methods decouple actions from endpoint paths, keeping URIs
+  predictable and noun-based.
+
+For the safety and idempotency matrix, see :ref:`HTTP Methods: Semantic Action
+Verbs <api-term-http-methods>`.
+
+.. _vocab-term-headers:
+
+Headers
+~~~~~~~
+
+**Headers** are key-value metadata fields transmitted alongside HTTP requests and
+responses, conveying authentication credentials, media types, caching policies,
+and rate limits without cluttering message bodies.
+
+- **Request Headers**: ``Authorization`` (bearer tokens), ``Accept`` (desired format),
+  ``Content-Type`` (body MIME type).
+- **Response Headers**: ``Cache-Control`` (expiration), ``ETag`` (cache validation),
+  ``X-RateLimit-Remaining`` (quota).
+
+For header categories and envelope design, see :ref:`Headers: Protocol and
+Context Metadata <api-term-headers>`.
+
+.. _vocab-term-rest:
+
+REST (Representational State Transfer)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**REST** is an architectural style for distributed networked systems that models
+entities as resources manipulated through standardized representations and
+stateless request-response cycles.
+
+- **Core Constraints**: Client-server separation, stateless interactions,
+  cacheable representations, uniform interfaces, and layered infrastructure.
+- **Benefits**: Scalability, independent client/server deployments, and protocol
+  predictability.
+
+For complete architectural constraints and guarantees, see :ref:`REST:
+Architectural Style and Constraints <api-term-rest>`.
+
+.. _vocab-term-json:
+
+JSON (JavaScript Object Notation)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**JSON** is a lightweight, human-readable, language-independent text serialization
+format used to exchange structured key-value maps and arrays across APIs and
+microservices.
+
+- **Types**: Object, array, string, number, boolean, null (`RFC 8259
+  <https://www.rfc-editor.org/rfc/rfc8259.html>`__).
+- **Lifecycle**: Serialized from memory objects via ``JSON.stringify``/``json.dumps``
+  and parsed back into native structures upon receipt.
+
+For data typing, schemas, and serialization lifecycles, see :ref:`JSON: Data
+Serialization and Payloads <api-term-json>`.
 
 .. _vocab-term-payload:
 

@@ -53,8 +53,219 @@ API Benefits
 
 Many applications expose or consume APIs.
 
-Core API Concepts at a Glance
------------------------------
+.. _essential-api-terms:
+
+.. _api-terms-every-developer-should-know:
+
+.. _core-api-concepts:
+
+Essential API Concepts and Architecture
+---------------------------------------
+
+.. figure:: assets/essential-api-terms-and-anatomy.svg
+   :alt: Architectural breakdown of the five foundational API concepts showing how Endpoint, HTTP Method, Headers, REST principles, and JSON payloads integrate across a client-server transaction.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   The five core pillars of modern APIs: Endpoint, HTTP Method, Headers, REST Architecture, and JSON Payloads operating across a client-server exchange.
+
+Every web API interaction—from simple mobile apps to high-throughput microservices—relies on five foundational building blocks:
+
+1. :ref:`api-term-endpoint`: The network address and URI path where requests are received.
+2. :ref:`api-term-http-methods`: The operational verbs defining the intent of the action.
+3. :ref:`api-term-headers`: The transport and protocol metadata controlling authentication, content negotiation, caching, and rate limits.
+4. :ref:`api-term-rest`: The architectural style establishing statelessness, uniform interfaces, and resource-based design.
+5. :ref:`api-term-json`: The lightweight serialization format used to exchange structured data between clients and servers.
+
+.. _api-term-endpoint:
+
+Endpoint: Resource Addressing and Structure
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+An **Endpoint** is a specific URL (Uniform Resource Locator) or URI path where an API receives requests to access or perform operations on a resource. In RESTful systems, endpoints represent noun-based entities rather than remote procedure call (RPC) actions.
+
+.. figure:: assets/api-endpoint-anatomy.svg
+   :alt: Deconstruction of an API URL showing Scheme, Host, API Version prefix, Resource Collection, Identifier parameter, and Query Parameters.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Anatomy of an API endpoint: URL components, hierarchical paths, identifier scoping, and non-destructive query parameters.
+
+URL Anatomy and Parameter Types
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+A production API endpoint separates address concerns across structured segments:
+
+- **Protocol / Scheme (``https://``)**: Secures transport using Transport Layer Security (TLS), encrypting query parameters, headers, and payloads against eavesdropping.
+- **Host / Authority (``api.example.com``)**: Resolves via DNS to an API Gateway, reverse proxy, or load balancer.
+- **API Version (``/v1``)**: Establishes contract stability, ensuring backward compatibility when schemas evolve.
+- **Resource Collection (``/customers``)**: Plural noun identifying the primary entity set.
+- **Path Parameter (``/{customer_id}``)**: Unique identifier (UUID, integer ID, or slug) that scopes operations to a single record instance.
+- **Sub-Resource Path (``/orders``)**: Hierarchical relation declaring sub-entities owned by the parent resource.
+- **Query Parameters (``?status=shipped&limit=20``)**: Key-value string pairs appended after ``?`` used for non-destructive filtering, pagination, sorting, or projection without altering resource identity.
+
+.. list-table:: Path Parameters vs. Query Parameters
+   :header-rows: 1
+   :widths: 20 40 40
+
+   * - Aspect
+     - Path Parameters
+     - Query Parameters
+   * - **Location**
+     - Embedded directly in URL path (``/users/{id}``)
+     - Appended after ``?`` (``/users?role=admin``)
+   * - **Semantic Role**
+     - Identifies a specific resource instance
+     - Filters, sorts, paginates, or customizes representation
+   * - **Cardinality**
+     - Mandatory to identify the target entity
+     - Optional; defaults apply if omitted
+   * - **REST Anti-Pattern**
+     - Do not use for optional flags or search terms
+     - Do not use to identify essential parent-child entity ownership
+
+.. _api-term-http-methods:
+
+HTTP Methods: Semantic Action Verbs
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+HTTP methods define what action the API should perform on the targeted resource. Rather than embedding action verbs in the endpoint path (e.g. ``/getUser`` or ``/deleteOrder``), REST relies on standardized HTTP verbs to declare operational intent.
+
+.. list-table:: Core HTTP Methods Matrix
+   :header-rows: 1
+   :widths: 14 26 15 15 30
+
+   * - Method
+     - Primary Semantic Action
+     - Safe (Read-Only)
+     - Idempotent
+     - Typical Response Status
+   * - ``GET``
+     - Retrieve representation of resource
+     - Yes
+     - Yes
+     - ``200 OK``, ``304 Not Modified``
+   * - ``POST``
+     - Create new resource or submit non-idempotent task
+     - No
+     - No
+     - ``201 Created``, ``202 Accepted``
+   * - ``PUT``
+     - Completely replace target resource
+     - No
+     - Yes
+     - ``200 OK``, ``204 No Content``
+   * - ``PATCH``
+     - Partially update specified fields of resource
+     - No
+     - Conditional (non-standard)
+     - ``200 OK``, ``204 No Content``
+   * - ``DELETE``
+     - Remove targeted resource permanently
+     - No
+     - Yes
+     - ``204 No Content``, ``200 OK``
+   * - ``HEAD``
+     - Retrieve headers only (no response body)
+     - Yes
+     - Yes
+     - ``200 OK``, ``404 Not Found``
+   * - ``OPTIONS``
+     - Discover allowed methods & CORS preflight
+     - Yes
+     - Yes
+     - ``204 No Content``, ``200 OK``
+
+- **Safety**: An HTTP method is safe if it does not alter server-side resource state. Calling ``GET`` or ``HEAD`` multiple times must never trigger orders, bill credit cards, or purge data.
+- **Idempotency**: An HTTP method is idempotent if executing it multiple times produces the identical side-effect on server state as executing it once. ``PUT`` and ``DELETE`` are idempotent; submitting ``POST`` multiple times typically creates multiple duplicate records unless protected by an ``Idempotency-Key``.
+
+.. _api-term-headers:
+
+Headers: Protocol and Context Metadata
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**HTTP Headers** carry contextual metadata about the request or response, decoupled from the message body payload. They govern transport security, client authentication, content type negotiation, caching lifetimes, and rate limits.
+
+.. figure:: assets/api-headers-request-response.svg
+   :alt: Categorized breakdown of HTTP request and response headers across Authentication, Content Negotiation, Caching, Rate Limiting, and Observability.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   HTTP Request and Response Headers: Transport metadata governing security, content formats, caching lifetimes, and rate limits.
+
+Request Headers vs. Response Headers
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Headers operate in two distinct message envelopes:
+
+- **Request Headers (Client → Server)**:
+  - ``Authorization: Bearer <token>``: Transmits cryptographic credentials (JWT, OAuth 2.0 access token, or API key).
+  - ``Accept: application/json``: Declares which representation format the client can process.
+  - ``Content-Type: application/json; charset=utf-8``: Identifies the MIME serialization format of the request body.
+  - ``If-None-Match: "w/38f9b"``: Conditional caching check comparing client ETag with server state to save bandwidth.
+  - ``X-Request-ID: req_01HX87``: Distributed trace identifier correlated across upstream gateways and backend microservices.
+- **Response Headers (Server → Client)**:
+  - ``Content-Type: application/json; charset=utf-8``: Tells client how to parse incoming bytes.
+  - ``Location: /v1/orders/8492``: URI of the newly created resource returned upon ``201 Created``.
+  - ``Cache-Control: public, max-age=3600``: Explicit caching instructions for browser and intermediary CDNs.
+  - ``ETag: "w/38f9b"``: Cryptographic hash or validator token of the returned representation.
+  - ``X-RateLimit-Remaining: 73``: Remaining request budget before hitting HTTP ``429 Too Many Requests``.
+  - ``Strict-Transport-Security``: Enforces exclusive HTTPS communication (HSTS).
+
+.. _api-term-rest:
+
+REST: Architectural Style and Constraints
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**REST** (Representational State Transfer) is an architectural style designed by Roy Fielding for distributed hypermedia systems. Rather than a rigid wire protocol, REST defines six architectural constraints that ensure scalability, reliability, and independent evolvability:
+
+1. **Client-Server Separation**: UI and user state are separated from data storage and business logic. Clients and servers evolve independently.
+2. **Statelessness**: Every request from client to server must contain all contextual information needed to understand and process the request. The server stores no client session context between requests.
+3. **Cacheability**: Responses must declare themselves as cacheable or non-cacheable (via ``Cache-Control`` and ``ETag``), preventing clients from repeatedly fetching unchanged data.
+4. **Uniform Interface**: Systems interact via a standardized, predictable contract:
+   - *Resource Identification in Requests*: Individual resources are identified by uniform URIs (e.g. ``/v1/orders/8492``).
+   - *Manipulation Through Representations*: Clients hold a representation of a resource (e.g. JSON) and modify it using standard HTTP verbs.
+   - *Self-Descriptive Messages*: Each message includes headers explaining how to parse it (e.g. ``Content-Type: application/json``).
+   - *HATEOAS (Hypermedia As The Engine Of Application State)*: Responses supply navigable links (``_links``) to related actions.
+5. **Layered System**: Clients cannot tell whether they are connected directly to the end server or to an intermediary such as a proxy, cache, or load balancer.
+6. **Code-on-Demand (Optional)**: Servers can temporarily extend client functionality by transferring executable code (such as JavaScript scripts).
+
+.. _api-term-json:
+
+JSON: Data Serialization and Payloads
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**JSON** (JavaScript Object Notation, `RFC 8259 <https://www.rfc-editor.org/rfc/rfc8259.html>`__) is the standard lightweight, text-based data format used to structure and exchange data between APIs and applications.
+
+Core JSON Data Types:
+
+- **Object**: Unordered collection of zero or more name/value pairs enclosed in curly braces (``{ "key": "value" }``). Member names must be enclosed in double quotes.
+- **Array**: Ordered sequence of zero or more values enclosed in square brackets (``[ "apple", "banana" ]``).
+- **String**: Unicode text enclosed in double quotes (``"Jane Doe"``).
+- **Number**: Integer or floating-point number without quotes (``42``, ``3.14159``, ``-17``).
+- **Boolean**: Literal ``true`` or ``false`` (strictly lowercase).
+- **Null**: Literal ``null`` representing an empty or absent value.
+
+Serialization and Deserialization Lifecycle
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+When exchanging data over the network, applications convert native in-memory objects to text and back:
+
+.. code-block:: text
+
+   [Client In-Memory Object / Dict]
+               │
+               ▼ Serialization (JSON.stringify / json.dumps)
+   '{"order_id": 8492, "active": true}'  <── Transmitted as UTF-8 over HTTP Wire
+               │
+               ▼ Deserialization (JSON.parse / json.loads)
+   [Server In-Memory Data Model / DTO]
+
+Core API Concepts Checklist
+---------------------------
 
 Use these concepts as a quick checklist when designing or reading an API:
 

@@ -1,0 +1,546 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 700" width="100%" height="100%" role="img" aria-labelledby="title desc">
+  <title id="title">Essential API Concepts and Architecture: The Five Foundational Building Blocks</title>
+  <desc id="desc">Architectural overview connecting the five essential API terms: Endpoint, HTTP Method, Headers, REST Architecture, and JSON Payload in a single end-to-end client-server exchange.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EEF2FF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #4F46E5;
+        --diagram-accent-surface: #EEF2FF;
+        --diagram-accent-border: #C7D2FE;
+        --diagram-get: #059669;
+        --diagram-get-surface: #ECFDF5;
+        --diagram-get-border: #A7F3D0;
+        --diagram-post: #2563EB;
+        --diagram-post-surface: #EFF6FF;
+        --diagram-post-border: #BFDBFE;
+        --diagram-put: #D97706;
+        --diagram-put-surface: #FFFBEB;
+        --diagram-put-border: #FDE68A;
+        --diagram-delete: #DC2626;
+        --diagram-delete-surface: #FEF2F2;
+        --diagram-delete-border: #FECACA;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-code-bg: #0F172A;
+        --diagram-code-text: #38BDF8;
+        --badge-accent-text: #FFFFFF;
+        --badge-get-text: #FFFFFF;
+        --badge-post-text: #FFFFFF;
+        --badge-put-text: #451A03;
+        --badge-delete-text: #FFFFFF;
+        --badge-purple-text: #FFFFFF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #272E59;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #818CF8;
+          --diagram-accent-surface: #272E59;
+          --diagram-accent-border: #4338CA;
+          --diagram-get: #34D399;
+          --diagram-get-surface: #064E3B;
+          --diagram-get-border: #059669;
+          --diagram-post: #60A5FA;
+          --diagram-post-surface: #1E3A8A;
+          --diagram-post-border: #2563EB;
+          --diagram-put: #FBBF24;
+          --diagram-put-surface: #451A03;
+          --diagram-put-border: #B45309;
+          --diagram-delete: #F87171;
+          --diagram-delete-surface: #450A0A;
+          --diagram-delete-border: #DC2626;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-surface: #2E1065;
+          --diagram-purple-border: #7C3AED;
+          --diagram-code-bg: #030712;
+          --diagram-code-text: #7DD3FC;
+          --badge-accent-text: #0F172A;
+          --badge-get-text: #022C22;
+          --badge-post-text: #0F172A;
+          --badge-put-text: #451A03;
+          --badge-delete-text: #450A0A;
+          --badge-purple-text: #0F172A;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .4;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #272E59;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #818CF8;
+        --diagram-accent-surface: #272E59;
+        --diagram-accent-border: #4338CA;
+        --diagram-get: #34D399;
+        --diagram-get-surface: #064E3B;
+        --diagram-get-border: #059669;
+        --diagram-post: #60A5FA;
+        --diagram-post-surface: #1E3A8A;
+        --diagram-post-border: #2563EB;
+        --diagram-put: #FBBF24;
+        --diagram-put-surface: #451A03;
+        --diagram-put-border: #B45309;
+        --diagram-delete: #F87171;
+        --diagram-delete-surface: #450A0A;
+        --diagram-delete-border: #DC2626;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-surface: #2E1065;
+        --diagram-purple-border: #7C3AED;
+        --diagram-code-bg: #030712;
+        --diagram-code-text: #7DD3FC;
+        --badge-accent-text: #0F172A;
+        --badge-get-text: #022C22;
+        --badge-post-text: #0F172A;
+        --badge-put-text: #451A03;
+        --badge-delete-text: #450A0A;
+        --badge-purple-text: #0F172A;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .4;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EEF2FF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #4F46E5;
+        --diagram-accent-surface: #EEF2FF;
+        --diagram-accent-border: #C7D2FE;
+        --diagram-get: #059669;
+        --diagram-get-surface: #ECFDF5;
+        --diagram-get-border: #A7F3D0;
+        --diagram-post: #2563EB;
+        --diagram-post-surface: #EFF6FF;
+        --diagram-post-border: #BFDBFE;
+        --diagram-put: #D97706;
+        --diagram-put-surface: #FFFBEB;
+        --diagram-put-border: #FDE68A;
+        --diagram-delete: #DC2626;
+        --diagram-delete-surface: #FEF2F2;
+        --diagram-delete-border: #FECACA;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-code-bg: #0F172A;
+        --diagram-code-text: #38BDF8;
+        --badge-accent-text: #FFFFFF;
+        --badge-get-text: #FFFFFF;
+        --badge-post-text: #FFFFFF;
+        --badge-put-text: #451A03;
+        --badge-delete-text: #FFFFFF;
+        --badge-purple-text: #FFFFFF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+      }
+
+      /* Animated flow streams */
+      .flow-stream {
+        stroke-dasharray: 8 8;
+        animation: flowDash 2.4s linear infinite;
+      }
+      .flow-stream-rev {
+        stroke-dasharray: 8 8;
+        animation: flowDashRev 2.4s linear infinite;
+      }
+      @keyframes flowDash {
+        to { stroke-dashoffset: -32; }
+      }
+      @keyframes flowDashRev {
+        to { stroke-dashoffset: 32; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream, .flow-stream-rev {
+          animation: none !important;
+        }
+        .flow-packet, circle[class*="packet"] {
+          display: none !important;
+        }
+      }
+    </style>
+
+    <filter id="card-shadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity=".06" />
+    </filter>
+
+    <marker id="arrow-req" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="#2563EB" />
+    </marker>
+    <marker id="arrow-res" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="#059669" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1160" height="700" rx="16" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
+
+  <!-- ==================== HEADER ZONE ==================== -->
+  <g id="header-group">
+    <rect x="40" y="24" width="220" height="24" rx="6" fill="var(--diagram-accent-surface, #EEF2FF)" stroke="var(--diagram-accent, #4F46E5)" stroke-width="1" />
+    <text x="52" y="40" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent, #4F46E5)" letter-spacing="0.6">BACKEND / API ARCHITECTURE</text>
+
+    <text x="40" y="74" font-family="Inter,Arial,sans-serif" font-size="24" font-weight="800" fill="var(--diagram-title, #0F172A)">Essential API Architecture: The Five Core Concepts</text>
+    <text x="40" y="98" font-family="Inter,Arial,sans-serif" font-size="13.5" font-weight="400" fill="var(--diagram-text-muted, #526176)">How Endpoint, HTTP Method, Headers, REST principles, and JSON payloads integrate across a client-server transaction.</text>
+  </g>
+
+  <!-- ==================== FIVE PILLARS SUMMARY RAIL ==================== -->
+  <g id="pillars-rail">
+    <!-- Pillar 1: Endpoint -->
+    <g transform="translate(40, 116)">
+      <rect width="204" height="66" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" filter="url(#card-shadow)" />
+      <rect x="10" y="10" width="22" height="22" rx="5" fill="var(--diagram-post, #2563EB)" />
+      <text x="21" y="25" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="800" fill="var(--badge-post-text, #FFFFFF)" text-anchor="middle">1</text>
+      <text x="38" y="25" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="750" fill="var(--diagram-title, #0F172A)">Endpoint</text>
+      <text x="12" y="44" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="var(--diagram-text-muted, #526176)">Resource URL/URI path</text>
+      <text x="12" y="57" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="600" fill="var(--diagram-post, #2563EB)">e.g. /v1/orders/{id}</text>
+    </g>
+
+    <!-- Pillar 2: HTTP Method -->
+    <g transform="translate(260, 116)">
+      <rect width="204" height="66" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" filter="url(#card-shadow)" />
+      <rect x="10" y="10" width="22" height="22" rx="5" fill="var(--diagram-get, #059669)" />
+      <text x="21" y="25" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="800" fill="var(--badge-get-text, #FFFFFF)" text-anchor="middle">2</text>
+      <text x="38" y="25" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="750" fill="var(--diagram-title, #0F172A)">HTTP Methods</text>
+      <text x="12" y="44" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="var(--diagram-text-muted, #526176)">Operational intent verbs</text>
+      <text x="12" y="57" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="600" fill="var(--diagram-get, #059669)">GET, POST, PUT, DELETE</text>
+    </g>
+
+    <!-- Pillar 3: Headers -->
+    <g transform="translate(480, 116)">
+      <rect width="204" height="66" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" filter="url(#card-shadow)" />
+      <rect x="10" y="10" width="22" height="22" rx="5" fill="var(--diagram-purple, #7C3AED)" />
+      <text x="21" y="25" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="800" fill="var(--badge-purple-text, #FFFFFF)" text-anchor="middle">3</text>
+      <text x="38" y="25" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="750" fill="var(--diagram-title, #0F172A)">Headers</text>
+      <text x="12" y="44" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="var(--diagram-text-muted, #526176)">Protocol &amp; context metadata</text>
+      <text x="12" y="57" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="600" fill="var(--diagram-purple, #7C3AED)">Auth, Content-Type, Cache</text>
+    </g>
+
+    <!-- Pillar 4: REST -->
+    <g transform="translate(700, 116)">
+      <rect width="204" height="66" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" filter="url(#card-shadow)" />
+      <rect x="10" y="10" width="22" height="22" rx="5" fill="var(--diagram-accent, #4F46E5)" />
+      <text x="21" y="25" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="800" fill="var(--badge-accent-text, #FFFFFF)" text-anchor="middle">4</text>
+      <text x="38" y="25" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="750" fill="var(--diagram-title, #0F172A)">REST</text>
+      <text x="12" y="44" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="var(--diagram-text-muted, #526176)">Architectural pattern</text>
+      <text x="12" y="57" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="600" fill="var(--diagram-accent, #4F46E5)">Stateless resource contract</text>
+    </g>
+
+    <!-- Pillar 5: JSON -->
+    <g transform="translate(920, 116)">
+      <rect width="200" height="66" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" filter="url(#card-shadow)" />
+      <rect x="10" y="10" width="22" height="22" rx="5" fill="var(--diagram-put, #D97706)" />
+      <text x="21" y="25" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="800" fill="var(--badge-put-text, #451A03)" text-anchor="middle">5</text>
+      <text x="38" y="25" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="750" fill="var(--diagram-title, #0F172A)">JSON</text>
+      <text x="12" y="44" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="var(--diagram-text-muted, #526176)">Serialization data format</text>
+      <text x="12" y="57" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="600" fill="var(--diagram-put, #D97706)">Lightweight key-value payload</text>
+    </g>
+  </g>
+
+  <!-- ==================== FLOW CONNECTOR PATHS (DOM ordered behind nodes) ==================== -->
+  <g id="flow-connectors">
+    <!-- 1. Request Track (Top Channel: Client x=270 to Server x=890) -->
+    <path d="M 270 290 H 890" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="2.5" />
+    <path d="M 270 290 H 890" fill="none" stroke="var(--diagram-post, #2563EB)" stroke-width="2.5" class="flow-stream" marker-end="url(#arrow-req)" />
+    
+    <!-- Moving Request Packet Dot -->
+    <circle class="flow-packet" r="4.5" fill="var(--diagram-post, #2563EB)">
+      <animateMotion path="M 270 290 H 890" dur="2.4s" repeatCount="indefinite" />
+    </circle>
+
+    <!-- 2. Response Track (Bottom Channel: Server x=890 to Client x=270) -->
+    <path d="M 890 515 H 270" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="2.5" />
+    <path d="M 890 515 H 270" fill="none" stroke="var(--diagram-get, #059669)" stroke-width="2.5" class="flow-stream-rev" marker-end="url(#arrow-res)" />
+
+    <!-- Moving Response Packet Dot -->
+    <circle class="flow-packet" r="4.5" fill="var(--diagram-get, #059669)">
+      <animateMotion path="M 890 515 H 270" dur="2.4s" repeatCount="indefinite" />
+    </circle>
+  </g>
+
+  <!-- ==================== LEFT NODE: CLIENT (CONSUMER) ==================== -->
+  <g id="client-node" transform="translate(40, 202)">
+    <!-- Container background with drop shadow -->
+    <rect width="230" height="385" rx="12" fill="var(--diagram-surface, #FFFFFF)" filter="url(#card-shadow)" />
+
+    <!-- Card Header (rounded top corners, square bottom corners) -->
+    <path d="M 0 12 Q 0 0 12 0 L 218 0 Q 230 0 230 12 L 230 38 L 0 38 Z" fill="var(--diagram-surface-strong, #EEF2FF)" />
+    <line x1="0" y1="38" x2="230" y2="38" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
+
+    <text x="16" y="24" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="750" fill="var(--diagram-title, #0F172A)">Client Application</text>
+    <rect x="156" y="8" width="62" height="20" rx="4" fill="var(--diagram-accent-surface, #EEF2FF)" stroke="var(--diagram-accent-border, #C7D2FE)" stroke-width="1" />
+    <text x="187" y="22" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-accent, #4F46E5)" text-anchor="middle">CONSUMER</text>
+
+    <!-- Client Content -->
+    <g transform="translate(16, 52)">
+      <!-- Visual terminal / device frame -->
+      <rect width="198" height="74" rx="6" fill="var(--diagram-code-bg, #0F172A)" />
+      <!-- Window dots -->
+      <circle cx="12" cy="12" r="3" fill="#EF4444" />
+      <circle cx="22" cy="12" r="3" fill="#F59E0B" />
+      <circle cx="32" cy="12" r="3" fill="#10B981" />
+      <!-- Simulated client code -->
+      <text x="12" y="32" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="10" font-weight="600" fill="var(--diagram-code-text, #38BDF8)">fetch(endpoint, {</text>
+      <text x="24" y="46" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="10" fill="#94A3B8">method: 'POST',</text>
+      <text x="24" y="60" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="10" fill="#94A3B8">headers: { ... },</text>
+    </g>
+
+    <!-- Responsibilities list -->
+    <g transform="translate(16, 142)">
+      <text x="0" y="14" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-title, #0F172A)">Client Responsibilities:</text>
+      
+      <circle cx="6" cy="34" r="2.5" fill="var(--diagram-post, #2563EB)" />
+      <text x="16" y="38" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="var(--diagram-text, #1E293B)">1. Target specific <tspan font-weight="700">Endpoint</tspan></text>
+      
+      <circle cx="6" cy="54" r="2.5" fill="var(--diagram-get, #059669)" />
+      <text x="16" y="58" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="var(--diagram-text, #1E293B)">2. Select <tspan font-weight="700">HTTP Method</tspan> verb</text>
+      
+      <circle cx="6" cy="74" r="2.5" fill="var(--diagram-purple, #7C3AED)" />
+      <text x="16" y="78" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="var(--diagram-text, #1E293B)">3. Supply credentials in <tspan font-weight="700">Headers</tspan></text>
+      
+      <circle cx="6" cy="94" r="2.5" fill="var(--diagram-accent, #4F46E5)" />
+      <text x="16" y="98" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="var(--diagram-text, #1E293B)">4. Formulate <tspan font-weight="700">REST</tspan> request</text>
+      
+      <circle cx="6" cy="114" r="2.5" fill="var(--diagram-put, #D97706)" />
+      <text x="16" y="118" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="var(--diagram-text, #1E293B)">5. Serialize body as <tspan font-weight="700">JSON</tspan></text>
+    </g>
+
+    <!-- Incoming response processing box -->
+    <g transform="translate(16, 280)">
+      <rect width="198" height="88" rx="6" fill="var(--diagram-get-surface, #ECFDF5)" stroke="var(--diagram-get-border, #A7F3D0)" stroke-width="1" />
+      <text x="12" y="20" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="750" fill="var(--diagram-get, #059669)">Response Ingestion:</text>
+      <text x="12" y="38" font-family="Inter,Arial,sans-serif" font-size="10" fill="var(--diagram-text, #1E293B)">• Reads 2xx/4xx status code</text>
+      <text x="12" y="54" font-family="Inter,Arial,sans-serif" font-size="10" fill="var(--diagram-text, #1E293B)">• Inspects caching &amp; limits</text>
+      <text x="12" y="70" font-family="Inter,Arial,sans-serif" font-size="10" fill="var(--diagram-text, #1E293B)">• Deserializes JSON to models</text>
+    </g>
+
+    <!-- Topmost outer border overlay -->
+    <rect width="230" height="385" rx="12" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5" />
+  </g>
+
+  <!-- ==================== CENTER CHANNEL: REQUEST & RESPONSE ENVELOPES ==================== -->
+  
+  <!-- 1. Outbound Request Card (Centered on line y=290: y = 290 - 75 = 215) -->
+  <g id="request-packet-card" transform="translate(300, 202)">
+    <rect width="540" height="175" rx="10" fill="var(--diagram-surface, #FFFFFF)" filter="url(#card-shadow)" />
+    
+    <!-- Header with method and endpoint -->
+    <path d="M 0 10 Q 0 0 10 0 L 530 0 Q 540 0 540 10 L 540 38 L 0 38 Z" fill="var(--diagram-post-surface, #EFF6FF)" />
+    <line x1="0" y1="38" x2="540" y2="38" stroke="var(--diagram-post-border, #BFDBFE)" stroke-width="1" />
+
+    <!-- Method pill [2] -->
+    <rect x="12" y="8" width="54" height="22" rx="4" fill="var(--diagram-post, #2563EB)" />
+    <text x="39" y="23" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="800" fill="var(--badge-post-text, #FFFFFF)" text-anchor="middle">POST</text>
+
+    <!-- Endpoint URI pill [1] -->
+    <rect x="74" y="8" width="290" height="22" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-post-border, #BFDBFE)" stroke-width="1" />
+    <text x="84" y="23" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" font-weight="700" fill="var(--diagram-title, #0F172A)">https://api.store.com/v1/orders</text>
+
+    <!-- Label pill -->
+    <rect x="396" y="8" width="132" height="22" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-post-border, #BFDBFE)" stroke-width="1" />
+    <text x="462" y="23" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-post, #2563EB)" text-anchor="middle">HTTP REQUEST FLOW</text>
+
+    <!-- Request Body Grid (Left: Headers [3], Right: JSON Payload [5]) -->
+    <!-- Headers Block [3] -->
+    <g transform="translate(14, 48)">
+      <rect width="250" height="114" rx="6" fill="var(--diagram-purple-surface, #F5F3FF)" stroke="var(--diagram-purple-border, #DDD6FE)" stroke-width="1" />
+      <text x="10" y="18" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="750" fill="var(--diagram-purple, #7C3AED)">[3] REQUEST HEADERS (Metadata)</text>
+      <line x1="10" y1="24" x2="240" y2="24" stroke="var(--diagram-purple-border, #DDD6FE)" stroke-width="0.75" />
+      
+      <text x="10" y="42" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="9.5" fill="var(--diagram-title, #0F172A)">
+        <tspan font-weight="700" fill="var(--diagram-purple, #7C3AED)">Authorization:</tspan> Bearer eyJhbG...
+      </text>
+      <text x="10" y="60" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="9.5" fill="var(--diagram-title, #0F172A)">
+        <tspan font-weight="700" fill="var(--diagram-purple, #7C3AED)">Content-Type:</tspan> application/json
+      </text>
+      <text x="10" y="78" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="9.5" fill="var(--diagram-title, #0F172A)">
+        <tspan font-weight="700" fill="var(--diagram-purple, #7C3AED)">Accept:</tspan> application/json
+      </text>
+      <text x="10" y="96" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="9.5" fill="var(--diagram-title, #0F172A)">
+        <tspan font-weight="700" fill="var(--diagram-purple, #7C3AED)">X-Request-ID:</tspan> req_984f-21a
+      </text>
+    </g>
+
+    <!-- JSON Payload Block [5] -->
+    <g transform="translate(276, 48)">
+      <rect width="250" height="114" rx="6" fill="var(--diagram-code-bg, #0F172A)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
+      <text x="10" y="18" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="750" fill="#FBBF24">[5] JSON PAYLOAD (Body)</text>
+      <line x1="10" y1="24" x2="240" y2="24" stroke="#334155" stroke-width="0.75" />
+      
+      <text x="10" y="42" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="10" fill="#94A3B8">{</text>
+      <text x="22" y="58" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="9.5" fill="#38BDF8">"item_id"<tspan fill="#E2E8F0">: </tspan><tspan fill="#34D399">"BK-902"</tspan><tspan fill="#E2E8F0">,</tspan></text>
+      <text x="22" y="74" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="9.5" fill="#38BDF8">"quantity"<tspan fill="#E2E8F0">: </tspan><tspan fill="#F59E0B">2</tspan><tspan fill="#E2E8F0">,</tspan></text>
+      <text x="22" y="90" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="9.5" fill="#38BDF8">"coupon"<tspan fill="#E2E8F0">: </tspan><tspan fill="#F472B6">null</tspan></text>
+      <text x="10" y="106" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="10" fill="#94A3B8">}</text>
+    </g>
+
+    <!-- Topmost outer border overlay -->
+    <rect width="540" height="175" rx="10" fill="none" stroke="var(--diagram-post-border, #BFDBFE)" stroke-width="1.5" />
+  </g>
+
+  <!-- 2. Inbound Response Card (Centered on line y=515: y = 515 - 87 = 428) -->
+  <g id="response-packet-card" transform="translate(300, 428)">
+    <rect width="540" height="175" rx="10" fill="var(--diagram-surface, #FFFFFF)" filter="url(#card-shadow)" />
+    
+    <!-- Header with status and format -->
+    <path d="M 0 10 Q 0 0 10 0 L 530 0 Q 540 0 540 10 L 540 38 L 0 38 Z" fill="var(--diagram-get-surface, #ECFDF5)" />
+    <line x1="0" y1="38" x2="540" y2="38" stroke="var(--diagram-get-border, #A7F3D0)" stroke-width="1" />
+
+    <!-- Status pill -->
+    <rect x="12" y="8" width="94" height="22" rx="4" fill="var(--diagram-get, #059669)" />
+    <text x="59" y="23" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="800" fill="var(--badge-get-text, #FFFFFF)" text-anchor="middle">201 CREATED</text>
+
+    <!-- REST Resource URI pill [4] -->
+    <rect x="114" y="8" width="246" height="22" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-get-border, #A7F3D0)" stroke-width="1" />
+    <text x="124" y="23" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" font-weight="700" fill="var(--diagram-title, #0F172A)">Location: /v1/orders/8492</text>
+
+    <!-- Label pill -->
+    <rect x="390" y="8" width="138" height="22" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-get-border, #A7F3D0)" stroke-width="1" />
+    <text x="459" y="23" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-get, #059669)" text-anchor="middle">HTTP RESPONSE FLOW</text>
+
+    <!-- Response Body Grid (Left: Response Headers [3], Right: JSON Response [5]) -->
+    <!-- Headers Block [3] -->
+    <g transform="translate(14, 48)">
+      <rect width="250" height="114" rx="6" fill="var(--diagram-purple-surface, #F5F3FF)" stroke="var(--diagram-purple-border, #DDD6FE)" stroke-width="1" />
+      <text x="10" y="18" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="750" fill="var(--diagram-purple, #7C3AED)">[3] RESPONSE HEADERS (Directives)</text>
+      <line x1="10" y1="24" x2="240" y2="24" stroke="var(--diagram-purple-border, #DDD6FE)" stroke-width="0.75" />
+      
+      <text x="10" y="42" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="9.5" fill="var(--diagram-title, #0F172A)">
+        <tspan font-weight="700" fill="var(--diagram-purple, #7C3AED)">Content-Type:</tspan> application/json
+      </text>
+      <text x="10" y="60" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="9.5" fill="var(--diagram-title, #0F172A)">
+        <tspan font-weight="700" fill="var(--diagram-purple, #7C3AED)">Cache-Control:</tspan> no-store, private
+      </text>
+      <text x="10" y="78" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="9.5" fill="var(--diagram-title, #0F172A)">
+        <tspan font-weight="700" fill="var(--diagram-purple, #7C3AED)">ETag:</tspan> "ord_8492_v1"
+      </text>
+      <text x="10" y="96" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="9.5" fill="var(--diagram-title, #0F172A)">
+        <tspan font-weight="700" fill="var(--diagram-purple, #7C3AED)">X-RateLimit-Remain:</tspan> 99 / 100
+      </text>
+    </g>
+
+    <!-- JSON Payload Block [5] -->
+    <g transform="translate(276, 48)">
+      <rect width="250" height="114" rx="6" fill="var(--diagram-code-bg, #0F172A)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
+      <text x="10" y="18" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="750" fill="#34D399">[5] JSON RESPONSE (Representation)</text>
+      <line x1="10" y1="24" x2="240" y2="24" stroke="#334155" stroke-width="0.75" />
+      
+      <text x="10" y="42" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="10" fill="#94A3B8">{</text>
+      <text x="22" y="58" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="9.5" fill="#38BDF8">"order_id"<tspan fill="#E2E8F0">: </tspan><tspan fill="#F59E0B">8492</tspan><tspan fill="#E2E8F0">,</tspan></text>
+      <text x="22" y="74" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="9.5" fill="#38BDF8">"status"<tspan fill="#E2E8F0">: </tspan><tspan fill="#34D399">"confirmed"</tspan><tspan fill="#E2E8F0">,</tspan></text>
+      <text x="22" y="90" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="9.5" fill="#38BDF8">"created_at"<tspan fill="#E2E8F0">: </tspan><tspan fill="#34D399">"2026-11-15T..."</tspan></text>
+      <text x="10" y="106" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="10" fill="#94A3B8">}</text>
+    </g>
+
+    <!-- Topmost outer border overlay -->
+    <rect width="540" height="175" rx="10" fill="none" stroke="var(--diagram-get-border, #A7F3D0)" stroke-width="1.5" />
+  </g>
+
+  <!-- ==================== RIGHT NODE: API SERVER / REST GATEWAY ==================== -->
+  <g id="server-node" transform="translate(890, 202)">
+    <!-- Container background with drop shadow -->
+    <rect width="230" height="385" rx="12" fill="var(--diagram-surface, #FFFFFF)" filter="url(#card-shadow)" />
+
+    <!-- Card Header (rounded top corners, square bottom corners) -->
+    <path d="M 0 12 Q 0 0 12 0 L 218 0 Q 230 0 230 12 L 230 38 L 0 38 Z" fill="var(--diagram-surface-strong, #EEF2FF)" />
+    <line x1="0" y1="38" x2="230" y2="38" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
+
+    <text x="16" y="24" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="750" fill="var(--diagram-title, #0F172A)">API Server &amp; Gateway</text>
+    <rect x="156" y="8" width="62" height="20" rx="4" fill="var(--diagram-get-surface, #ECFDF5)" stroke="var(--diagram-get-border, #A7F3D0)" stroke-width="1" />
+    <text x="187" y="22" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-get, #059669)" text-anchor="middle">PROVIDER</text>
+
+    <!-- REST Constraint Box [4] -->
+    <g transform="translate(16, 52)">
+      <rect width="198" height="98" rx="6" fill="var(--diagram-accent-surface, #EEF2FF)" stroke="var(--diagram-accent-border, #C7D2FE)" stroke-width="1" />
+      <text x="12" y="20" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="750" fill="var(--diagram-accent, #4F46E5)">[4] REST Architectural Style:</text>
+      <text x="12" y="38" font-family="Inter,Arial,sans-serif" font-size="10" fill="var(--diagram-text, #1E293B)">• <tspan font-weight="700">Stateless:</tspan> No session in memory</text>
+      <text x="12" y="54" font-family="Inter,Arial,sans-serif" font-size="10" fill="var(--diagram-text, #1E293B)">• <tspan font-weight="700">Uniform Interface:</tspan> Standard verbs</text>
+      <text x="12" y="70" font-family="Inter,Arial,sans-serif" font-size="10" fill="var(--diagram-text, #1E293B)">• <tspan font-weight="700">Resource Model:</tspan> Noun paths</text>
+      <text x="12" y="86" font-family="Inter,Arial,sans-serif" font-size="10" fill="var(--diagram-text, #1E293B)">• <tspan font-weight="700">Cacheable:</tspan> Explicit TTL directives</text>
+    </g>
+
+    <!-- Server Internal Stages -->
+    <g transform="translate(16, 162)">
+      <text x="0" y="14" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-title, #0F172A)">Server Pipeline Execution:</text>
+
+      <!-- Stage 1 -->
+      <rect x="0" y="24" width="198" height="34" rx="5" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
+      <rect x="8" y="32" width="18" height="18" rx="3" fill="var(--diagram-purple, #7C3AED)" />
+      <text x="17" y="45" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--badge-purple-text, #FFFFFF)" text-anchor="middle">H</text>
+      <text x="34" y="39" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title, #0F172A)">Header &amp; Auth Validator</text>
+      <text x="34" y="51" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text-muted, #526176)">Validates JWT token &amp; rate limit</text>
+
+      <!-- Stage 2 -->
+      <rect x="0" y="66" width="198" height="34" rx="5" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
+      <rect x="8" y="74" width="18" height="18" rx="3" fill="var(--diagram-post, #2563EB)" />
+      <text x="17" y="87" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--badge-post-text, #FFFFFF)" text-anchor="middle">E</text>
+      <text x="34" y="81" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title, #0F172A)">Endpoint Router</text>
+      <text x="34" y="93" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text-muted, #526176)">Matches POST /v1/orders handler</text>
+
+      <!-- Stage 3 -->
+      <rect x="0" y="108" width="198" height="34" rx="5" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
+      <rect x="8" y="116" width="18" height="18" rx="3" fill="var(--diagram-put, #D97706)" />
+      <text x="17" y="129" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--badge-put-text, #451A03)" text-anchor="middle">J</text>
+      <text x="34" y="123" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title, #0F172A)">JSON Parser &amp; Schema</text>
+      <text x="34" y="135" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text-muted, #526176)">Deserializes body into DTO</text>
+
+      <!-- Stage 4: Database / Persistence -->
+      <rect x="0" y="150" width="198" height="34" rx="5" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
+      <rect x="8" y="158" width="18" height="18" rx="3" fill="var(--diagram-get, #059669)" />
+      <text x="17" y="171" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--badge-get-text, #FFFFFF)" text-anchor="middle">DB</text>
+      <text x="34" y="165" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title, #0F172A)">Database Transaction</text>
+      <text x="34" y="177" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text-muted, #526176)">Inserts order &amp; commits record</text>
+    </g>
+
+    <!-- Topmost outer border overlay -->
+    <rect width="230" height="385" rx="12" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5" />
+  </g>
+
+  <!-- ==================== BOTTOM ARCHITECTURAL TAKEAWAY BANNER ==================== -->
+  <g id="bottom-banner" transform="translate(40, 604)">
+    <rect width="1080" height="74" rx="10" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" filter="url(#card-shadow)" />
+    
+    <text x="24" y="28" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="750" fill="var(--diagram-accent, #4F46E5)">KEY ARCHITECTURAL TAKEAWAY:</text>
+    
+    <text x="24" y="48" font-family="Inter,Arial,sans-serif" font-size="11" fill="var(--diagram-title, #0F172A)">
+      <tspan font-weight="700">1. Endpoint</tspan> defines the target resource address;
+      <tspan font-weight="700">2. Method</tspan> defines operational intent;
+      <tspan font-weight="700">3. Headers</tspan> control context, security, and caching;
+    </text>
+    <text x="24" y="64" font-family="Inter,Arial,sans-serif" font-size="11" fill="var(--diagram-title, #0F172A)">
+      <tspan font-weight="700">4. REST</tspan> enforces stateless, decoupled contracts; and
+      <tspan font-weight="700">5. JSON</tspan> packages the serialized representation across the network wire.
+    </text>
+  </g>
+</svg>

@@ -1,0 +1,358 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" width="100%" height="100%" role="img" aria-labelledby="title desc">
+  <title id="title">HTTP Request and Response Headers</title>
+  <desc id="desc">Categorized breakdown of HTTP request and response headers across Authentication, Content Negotiation, Caching, Rate Limiting, and Observability.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EEF2FF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #4F46E5;
+        --diagram-accent-surface: #EEF2FF;
+        --diagram-accent-border: #C7D2FE;
+        --diagram-get: #059669;
+        --diagram-get-surface: #ECFDF5;
+        --diagram-get-border: #A7F3D0;
+        --diagram-post: #2563EB;
+        --diagram-post-surface: #EFF6FF;
+        --diagram-post-border: #BFDBFE;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-amber: #D97706;
+        --diagram-amber-surface: #FFFBEB;
+        --diagram-amber-border: #FDE68A;
+        --diagram-rose: #E11D48;
+        --diagram-rose-surface: #FFF1F2;
+        --diagram-rose-border: #FECDD3;
+        --diagram-code-bg: #0F172A;
+        --badge-post-text: #FFFFFF;
+        --badge-get-text: #FFFFFF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #272E59;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #818CF8;
+          --diagram-accent-surface: #272E59;
+          --diagram-accent-border: #4338CA;
+          --diagram-get: #34D399;
+          --diagram-get-surface: #064E3B;
+          --diagram-get-border: #059669;
+          --diagram-post: #60A5FA;
+          --diagram-post-surface: #1E3A8A;
+          --diagram-post-border: #2563EB;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-surface: #2E1065;
+          --diagram-purple-border: #7C3AED;
+          --diagram-amber: #FBBF24;
+          --diagram-amber-surface: #451A03;
+          --diagram-amber-border: #B45309;
+          --diagram-rose: #FB7185;
+          --diagram-rose-surface: #4C0519;
+          --diagram-rose-border: #E11D48;
+          --diagram-code-bg: #030712;
+          --badge-post-text: #0F172A;
+          --badge-get-text: #022C22;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .4;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #272E59;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #818CF8;
+        --diagram-accent-surface: #272E59;
+        --diagram-accent-border: #4338CA;
+        --diagram-get: #34D399;
+        --diagram-get-surface: #064E3B;
+        --diagram-get-border: #059669;
+        --diagram-post: #60A5FA;
+        --diagram-post-surface: #1E3A8A;
+        --diagram-post-border: #2563EB;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-surface: #2E1065;
+        --diagram-purple-border: #7C3AED;
+        --diagram-amber: #FBBF24;
+        --diagram-amber-surface: #451A03;
+        --diagram-amber-border: #B45309;
+        --diagram-rose: #FB7185;
+        --diagram-rose-surface: #4C0519;
+        --diagram-rose-border: #E11D48;
+        --diagram-code-bg: #030712;
+        --badge-post-text: #0F172A;
+        --badge-get-text: #022C22;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .4;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EEF2FF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #4F46E5;
+        --diagram-accent-surface: #EEF2FF;
+        --diagram-accent-border: #C7D2FE;
+        --diagram-get: #059669;
+        --diagram-get-surface: #ECFDF5;
+        --diagram-get-border: #A7F3D0;
+        --diagram-post: #2563EB;
+        --diagram-post-surface: #EFF6FF;
+        --diagram-post-border: #BFDBFE;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-amber: #D97706;
+        --diagram-amber-surface: #FFFBEB;
+        --diagram-amber-border: #FDE68A;
+        --diagram-rose: #E11D48;
+        --diagram-rose-surface: #FFF1F2;
+        --diagram-rose-border: #FECDD3;
+        --diagram-code-bg: #0F172A;
+        --badge-post-text: #FFFFFF;
+        --badge-get-text: #FFFFFF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+      }
+
+      /* Flow animation */
+      .flow-stream {
+        stroke-dasharray: 6 6;
+        animation: flowRight 2.2s linear infinite;
+      }
+      .flow-stream-rev {
+        stroke-dasharray: 6 6;
+        animation: flowLeft 2.2s linear infinite;
+      }
+      @keyframes flowRight {
+        to { stroke-dashoffset: -24; }
+      }
+      @keyframes flowLeft {
+        to { stroke-dashoffset: 24; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream, .flow-stream-rev {
+          animation: none !important;
+        }
+        .flow-packet, circle[class*="packet"] {
+          display: none !important;
+        }
+      }
+    </style>
+
+    <filter id="card-shadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity=".06" />
+    </filter>
+
+    <marker id="arrow-req" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="#2563EB" />
+    </marker>
+    <marker id="arrow-res" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="#059669" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1100" height="560" rx="16" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
+
+  <!-- ==================== HEADER ZONE ==================== -->
+  <g id="header-group">
+    <rect x="40" y="22" width="230" height="24" rx="6" fill="var(--diagram-purple-surface, #F5F3FF)" stroke="var(--diagram-purple, #7C3AED)" stroke-width="1" />
+    <text x="52" y="38" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-purple, #7C3AED)" letter-spacing="0.6">PROTOCOL &amp; CONTEXT METADATA</text>
+
+    <text x="40" y="72" font-family="Inter,Arial,sans-serif" font-size="24" font-weight="800" fill="var(--diagram-title, #0F172A)">HTTP Request and Response Headers</text>
+    <text x="40" y="94" font-family="Inter,Arial,sans-serif" font-size="13.5" font-weight="400" fill="var(--diagram-text-muted, #526176)">How headers transmit authentication, content negotiation, caching directives, and rate limits without polluting data payloads.</text>
+  </g>
+
+  <!-- ==================== CENTER FLOW CONNECTORS ==================== -->
+  <g id="center-flow">
+    <!-- Request Flow (Top Channel: x=530 to x=570) -->
+    <path d="M 530 230 H 570" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="2.5" />
+    <path d="M 530 230 H 570" fill="none" stroke="var(--diagram-post, #2563EB)" stroke-width="2.5" class="flow-stream" marker-end="url(#arrow-req)" />
+    <circle class="flow-packet" r="4" fill="var(--diagram-post, #2563EB)">
+      <animateMotion path="M 530 230 H 570" dur="2.2s" repeatCount="indefinite" />
+    </circle>
+
+    <!-- Response Flow (Bottom Channel: x=570 to x=530) -->
+    <path d="M 570 380 H 530" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="2.5" />
+    <path d="M 570 380 H 530" fill="none" stroke="var(--diagram-get, #059669)" stroke-width="2.5" class="flow-stream-rev" marker-end="url(#arrow-res)" />
+    <circle class="flow-packet" r="4" fill="var(--diagram-get, #059669)">
+      <animateMotion path="M 570 380 H 530" dur="2.2s" repeatCount="indefinite" />
+    </circle>
+  </g>
+
+  <!-- ==================== LEFT CARD: REQUEST HEADERS (CLIENT -> SERVER) ==================== -->
+  <g id="request-headers-card" transform="translate(40, 110)">
+    <rect width="490" height="380" rx="12" fill="var(--diagram-surface, #FFFFFF)" filter="url(#card-shadow)" />
+
+    <!-- Card Header -->
+    <path d="M 0 12 Q 0 0 12 0 L 478 0 Q 490 0 490 12 L 490 38 L 0 38 Z" fill="var(--diagram-post-surface, #EFF6FF)" />
+    <line x1="0" y1="38" x2="490" y2="38" stroke="var(--diagram-post-border, #BFDBFE)" stroke-width="1" />
+
+    <rect x="14" y="8" width="80" height="22" rx="4" fill="var(--diagram-post, #2563EB)" />
+    <text x="54" y="23" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="800" fill="var(--badge-post-text, #FFFFFF)" text-anchor="middle">REQUEST</text>
+    
+    <text x="104" y="24" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="750" fill="var(--diagram-title, #0F172A)">Client Request Headers Envelope</text>
+    <text x="474" y="24" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-post, #2563EB)" text-anchor="end">CLIENT → SERVER</text>
+
+    <!-- Header Item 1: Authorization -->
+    <g transform="translate(16, 50)">
+      <rect width="458" height="56" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
+      <rect x="10" y="8" width="94" height="18" rx="3" fill="#2E1065" />
+      <text x="57" y="21" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="750" fill="#DDD6FE" text-anchor="middle">AUTHENTICATION</text>
+      <text x="114" y="22" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" font-weight="700" fill="var(--diagram-purple, #7C3AED)">Authorization:</text>
+      <text x="210" y="22" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="10.5" fill="var(--diagram-title, #0F172A)">Bearer eyJhbGciOi...</text>
+      <text x="12" y="44" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="var(--diagram-text-muted, #526176)">Authenticates caller identity &amp; proves delegated OAuth/JWT permissions.</text>
+    </g>
+
+    <!-- Header Item 2: Content Negotiation (Accept) -->
+    <g transform="translate(16, 114)">
+      <rect width="458" height="56" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
+      <rect x="10" y="8" width="94" height="18" rx="3" fill="#0C4A6E" />
+      <text x="57" y="21" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="750" fill="#BAE6FD" text-anchor="middle">NEGOTIATION</text>
+      <text x="114" y="22" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" font-weight="700" fill="var(--diagram-post, #2563EB)">Accept:</text>
+      <text x="168" y="22" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="10.5" fill="var(--diagram-title, #0F172A)">application/json</text>
+      <text x="12" y="44" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="var(--diagram-text-muted, #526176)">Informs origin server which representation data formats client can parse.</text>
+    </g>
+
+    <!-- Header Item 3: Payload Descriptor (Content-Type) -->
+    <g transform="translate(16, 178)">
+      <rect width="458" height="56" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
+      <rect x="10" y="8" width="94" height="18" rx="3" fill="#064E3B" />
+      <text x="57" y="21" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="750" fill="#A7F3D0" text-anchor="middle">MEDIA TYPE</text>
+      <text x="114" y="22" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" font-weight="700" fill="var(--diagram-get, #059669)">Content-Type:</text>
+      <text x="210" y="22" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="10.5" fill="var(--diagram-title, #0F172A)">application/json; charset=utf-8</text>
+      <text x="12" y="44" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="var(--diagram-text-muted, #526176)">Defines MIME serialization of request body so parser deserializes accurately.</text>
+    </g>
+
+    <!-- Header Item 4: Conditional Caching (If-None-Match) -->
+    <g transform="translate(16, 242)">
+      <rect width="458" height="56" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
+      <rect x="10" y="8" width="94" height="18" rx="3" fill="#451A03" />
+      <text x="57" y="21" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="750" fill="#FDE68A" text-anchor="middle">CONDITIONAL</text>
+      <text x="114" y="22" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" font-weight="700" fill="var(--diagram-amber, #D97706)">If-None-Match:</text>
+      <text x="220" y="22" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="10.5" fill="var(--diagram-title, #0F172A)">"w/38f9b201"</text>
+      <text x="12" y="44" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="var(--diagram-text-muted, #526176)">Validates client's cached copy; allows server to return 304 Not Modified.</text>
+    </g>
+
+    <!-- Header Item 5: Tracing (X-Request-ID) -->
+    <g transform="translate(16, 306)">
+      <rect width="458" height="56" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
+      <rect x="10" y="8" width="94" height="18" rx="3" fill="#1E293B" />
+      <text x="57" y="21" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="750" fill="#CBD5E1" text-anchor="middle">OBSERVABILITY</text>
+      <text x="114" y="22" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" font-weight="700" fill="var(--diagram-title, #0F172A)">X-Request-ID:</text>
+      <text x="210" y="22" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="10.5" fill="var(--diagram-title, #0F172A)">req_01HX87_a9f1</text>
+      <text x="12" y="44" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="var(--diagram-text-muted, #526176)">Correlates distributed telemetry across microservices, logs, and gateways.</text>
+    </g>
+
+    <!-- Topmost outer border overlay -->
+    <rect width="490" height="380" rx="12" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5" />
+  </g>
+
+  <!-- ==================== RIGHT CARD: RESPONSE HEADERS (SERVER -> CLIENT) ==================== -->
+  <g id="response-headers-card" transform="translate(570, 110)">
+    <rect width="490" height="380" rx="12" fill="var(--diagram-surface, #FFFFFF)" filter="url(#card-shadow)" />
+
+    <!-- Card Header -->
+    <path d="M 0 12 Q 0 0 12 0 L 478 0 Q 490 0 490 12 L 490 38 L 0 38 Z" fill="var(--diagram-get-surface, #ECFDF5)" />
+    <line x1="0" y1="38" x2="490" y2="38" stroke="var(--diagram-get-border, #A7F3D0)" stroke-width="1" />
+
+    <rect x="14" y="8" width="86" height="22" rx="4" fill="var(--diagram-get, #059669)" />
+    <text x="57" y="23" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="800" fill="var(--badge-get-text, #FFFFFF)" text-anchor="middle">RESPONSE</text>
+    
+    <text x="110" y="24" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="750" fill="var(--diagram-title, #0F172A)">Server Response Headers Envelope</text>
+    <text x="474" y="24" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-get, #059669)" text-anchor="end">SERVER → CLIENT</text>
+
+    <!-- Header Item 1: Status & Location -->
+    <g transform="translate(16, 50)">
+      <rect width="458" height="56" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
+      <rect x="10" y="8" width="94" height="18" rx="3" fill="#064E3B" />
+      <text x="57" y="21" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="750" fill="#A7F3D0" text-anchor="middle">STATUS / URI</text>
+      <text x="114" y="22" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" font-weight="700" fill="var(--diagram-get, #059669)">Location:</text>
+      <text x="185" y="22" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="10.5" fill="var(--diagram-title, #0F172A)">/v1/orders/8492</text>
+      <text x="12" y="44" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="var(--diagram-text-muted, #526176)">Identifies the newly created resource URI after a successful 201 Created POST.</text>
+    </g>
+
+    <!-- Header Item 2: Caching Directives -->
+    <g transform="translate(16, 114)">
+      <rect width="458" height="56" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
+      <rect x="10" y="8" width="94" height="18" rx="3" fill="#451A03" />
+      <text x="57" y="21" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="750" fill="#FDE68A" text-anchor="middle">CACHE CONTROL</text>
+      <text x="114" y="22" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" font-weight="700" fill="var(--diagram-amber, #D97706)">Cache-Control:</text>
+      <text x="225" y="22" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="10" fill="var(--diagram-title, #0F172A)">public, max-age=3600</text>
+      <text x="12" y="44" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="var(--diagram-text-muted, #526176)">Directs browser and CDN proxies how long the response can be safely cached.</text>
+    </g>
+
+    <!-- Header Item 3: Rate Limiting & Protection -->
+    <g transform="translate(16, 178)">
+      <rect width="458" height="56" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
+      <rect x="10" y="8" width="94" height="18" rx="3" fill="#4C0519" />
+      <text x="57" y="21" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="750" fill="#FECDD3" text-anchor="middle">RATE LIMITING</text>
+      <text x="114" y="22" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" font-weight="700" fill="var(--diagram-rose, #E11D48)">X-RateLimit-Remain:</text>
+      <text x="272" y="22" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="10.5" fill="var(--diagram-title, #0F172A)">73 / 100</text>
+      <text x="12" y="44" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="var(--diagram-text-muted, #526176)">Communicates remaining budget; returns Retry-After on 429 Too Many Requests.</text>
+    </g>
+
+    <!-- Header Item 4: Entity Tag (ETag) -->
+    <g transform="translate(16, 242)">
+      <rect width="458" height="56" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
+      <rect x="10" y="8" width="94" height="18" rx="3" fill="#0C4A6E" />
+      <text x="57" y="21" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="750" fill="#BAE6FD" text-anchor="middle">VALIDATION</text>
+      <text x="114" y="22" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" font-weight="700" fill="var(--diagram-post, #2563EB)">ETag:</text>
+      <text x="156" y="22" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="10.5" fill="var(--diagram-title, #0F172A)">"w/38f9b201"</text>
+      <text x="12" y="44" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="var(--diagram-text-muted, #526176)">Cryptographic hash of response representation enabling cache re-validation.</text>
+    </g>
+
+    <!-- Header Item 5: Security Policy (HSTS) -->
+    <g transform="translate(16, 306)">
+      <rect width="458" height="56" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
+      <rect x="10" y="8" width="94" height="18" rx="3" fill="#2E1065" />
+      <text x="57" y="21" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="750" fill="#DDD6FE" text-anchor="middle">WEB SECURITY</text>
+      <text x="114" y="22" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" font-weight="700" fill="var(--diagram-purple, #7C3AED)">Strict-Transport-Sec:</text>
+      <text x="278" y="22" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="10" fill="var(--diagram-title, #0F172A)">max-age=31536000</text>
+      <text x="12" y="44" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="var(--diagram-text-muted, #526176)">Forces clients to communicate exclusively over HTTPS; prevents downgrade attacks.</text>
+    </g>
+
+    <!-- Topmost outer border overlay -->
+    <rect width="490" height="380" rx="12" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5" />
+  </g>
+
+  <!-- ==================== BOTTOM BANNER ==================== -->
+  <g id="bottom-banner" transform="translate(40, 506)">
+    <rect width="1020" height="38" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" filter="url(#card-shadow)" />
+    <text x="20" y="24" font-family="Inter,Arial,sans-serif" font-size="11" fill="var(--diagram-title, #0F172A)">
+      <tspan font-weight="750" fill="var(--diagram-purple, #7C3AED)">Core Architectural Principle:</tspan> Payloads convey domain business data; headers govern transport security, caching, routing, and delivery guarantees.
+    </text>
+  </g>
+</svg>
