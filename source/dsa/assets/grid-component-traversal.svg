@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Find Connected Components in a Grid</title>
+  <desc id="desc">A binary grid contains four orthogonally connected land components. A depth-first or breadth-first search marks one component before starting at the next unvisited land cell.</desc>
+  <defs>
+    <style>
+      :root { --diagram-bg:#F8FAFC; --diagram-surface:#FFFFFF; --diagram-water:#F1F5F9; --diagram-teal-soft:#CCFBF1; --diagram-blue-soft:#DBEAFE; --diagram-title:#0F172A; --diagram-text:#1E293B; --diagram-muted:#475569; --diagram-border:#CBD5E1; --diagram-teal:#0F766E; --diagram-blue:#2563EB; --diagram-amber:#B45309; }
+      @media (prefers-color-scheme:dark) { :root { --diagram-bg:#0D1117; --diagram-surface:#161B22; --diagram-water:#21262D; --diagram-teal-soft:#0F2D2A; --diagram-blue-soft:#172554; --diagram-title:#F0F6FC; --diagram-text:#C9D1D9; --diagram-muted:#8B949E; --diagram-border:#30363D; --diagram-teal:#2DD4BF; --diagram-blue:#60A5FA; --diagram-amber:#FBBF24; } }
+      :root[data-theme="dark"] svg, [data-theme="dark"] svg { --diagram-bg:#0D1117; --diagram-surface:#161B22; --diagram-water:#21262D; --diagram-teal-soft:#0F2D2A; --diagram-blue-soft:#172554; --diagram-title:#F0F6FC; --diagram-text:#C9D1D9; --diagram-muted:#8B949E; --diagram-border:#30363D; --diagram-teal:#2DD4BF; --diagram-blue:#60A5FA; --diagram-amber:#FBBF24; }
+      :root[data-theme="light"] svg, [data-theme="light"] svg { --diagram-bg:#F8FAFC; --diagram-surface:#FFFFFF; --diagram-water:#F1F5F9; --diagram-teal-soft:#CCFBF1; --diagram-blue-soft:#DBEAFE; --diagram-title:#0F172A; --diagram-text:#1E293B; --diagram-muted:#475569; --diagram-border:#CBD5E1; --diagram-teal:#0F766E; --diagram-blue:#2563EB; --diagram-amber:#B45309; }
+      .sans { font-family:Inter,Arial,sans-serif; }
+    </style>
+  </defs>
+  <rect width="760" height="380" rx="14" fill="var(--diagram-bg,#F8FAFC)"/>
+  <text x="28" y="42" class="sans" font-size="23" font-weight="750" fill="var(--diagram-title,#0F172A)">Explore connected cells without revisiting them</text>
+  <text x="28" y="68" class="sans" font-size="15" fill="var(--diagram-muted,#475569)">A grid is a graph: each cell connects to its valid up, down, left, and right neighbors.</text>
+  <text x="54" y="103" class="sans" font-size="14" font-weight="700" fill="var(--diagram-muted,#475569)">land = 1</text>
+  <rect x="126" y="88" width="22" height="20" rx="4" fill="var(--diagram-teal-soft,#CCFBF1)" stroke="var(--diagram-teal,#0F766E)"/>
+  <text x="166" y="103" class="sans" font-size="14" fill="var(--diagram-muted,#475569)">visited component</text>
+  <rect x="302" y="88" width="22" height="20" rx="4" fill="var(--diagram-blue-soft,#DBEAFE)" stroke="var(--diagram-blue,#2563EB)"/>
+  <text x="342" y="103" class="sans" font-size="14" fill="var(--diagram-muted,#475569)">unvisited land</text>
+
+  <g stroke="var(--diagram-border,#CBD5E1)" stroke-width="1.4" class="sans" font-size="18" font-weight="700" text-anchor="middle" fill="var(--diagram-title,#0F172A)">
+    <g><rect x="52" y="122" width="54" height="48" rx="5" fill="var(--diagram-teal-soft,#CCFBF1)" stroke="var(--diagram-teal,#0F766E)" stroke-width="2"/><text x="79" y="152" stroke="none">1</text></g>
+    <g><rect x="110" y="122" width="54" height="48" rx="5" fill="var(--diagram-teal-soft,#CCFBF1)" stroke="var(--diagram-teal,#0F766E)"/><text x="137" y="152" stroke="none">1</text></g>
+    <g><rect x="168" y="122" width="54" height="48" rx="5" fill="var(--diagram-water,#F1F5F9)"/><text x="195" y="152" stroke="none">0</text></g>
+    <g><rect x="226" y="122" width="54" height="48" rx="5" fill="var(--diagram-water,#F1F5F9)"/><text x="253" y="152" stroke="none">0</text></g>
+    <g><rect x="284" y="122" width="54" height="48" rx="5" fill="var(--diagram-water,#F1F5F9)"/><text x="311" y="152" stroke="none">0</text></g>
+    <g><rect x="52" y="174" width="54" height="48" rx="5" fill="var(--diagram-teal-soft,#CCFBF1)" stroke="var(--diagram-teal,#0F766E)"/><text x="79" y="204" stroke="none">1</text></g>
+    <g><rect x="110" y="174" width="54" height="48" rx="5" fill="var(--diagram-water,#F1F5F9)"/><text x="137" y="204" stroke="none">0</text></g>
+    <g><rect x="168" y="174" width="54" height="48" rx="5" fill="var(--diagram-water,#F1F5F9)"/><text x="195" y="204" stroke="none">0</text></g>
+    <g><rect x="226" y="174" width="54" height="48" rx="5" fill="var(--diagram-blue-soft,#DBEAFE)" stroke="var(--diagram-blue,#2563EB)"/><text x="253" y="204" stroke="none">1</text></g>
+    <g><rect x="284" y="174" width="54" height="48" rx="5" fill="var(--diagram-blue-soft,#DBEAFE)" stroke="var(--diagram-blue,#2563EB)"/><text x="311" y="204" stroke="none">1</text></g>
+    <g><rect x="52" y="226" width="54" height="48" rx="5" fill="var(--diagram-water,#F1F5F9)"/><text x="79" y="256" stroke="none">0</text></g>
+    <g><rect x="110" y="226" width="54" height="48" rx="5" fill="var(--diagram-water,#F1F5F9)"/><text x="137" y="256" stroke="none">0</text></g>
+    <g><rect x="168" y="226" width="54" height="48" rx="5" fill="var(--diagram-blue-soft,#DBEAFE)" stroke="var(--diagram-blue,#2563EB)"/><text x="195" y="256" stroke="none">1</text></g>
+    <g><rect x="226" y="226" width="54" height="48" rx="5" fill="var(--diagram-blue-soft,#DBEAFE)" stroke="var(--diagram-blue,#2563EB)"/><text x="253" y="256" stroke="none">1</text></g>
+    <g><rect x="284" y="226" width="54" height="48" rx="5" fill="var(--diagram-water,#F1F5F9)"/><text x="311" y="256" stroke="none">0</text></g>
+    <g><rect x="52" y="278" width="54" height="48" rx="5" fill="var(--diagram-blue-soft,#DBEAFE)" stroke="var(--diagram-blue,#2563EB)"/><text x="79" y="308" stroke="none">1</text></g>
+    <g><rect x="110" y="278" width="54" height="48" rx="5" fill="var(--diagram-water,#F1F5F9)"/><text x="137" y="308" stroke="none">0</text></g>
+    <g><rect x="168" y="278" width="54" height="48" rx="5" fill="var(--diagram-water,#F1F5F9)"/><text x="195" y="308" stroke="none">0</text></g>
+    <g><rect x="226" y="278" width="54" height="48" rx="5" fill="var(--diagram-water,#F1F5F9)"/><text x="253" y="308" stroke="none">0</text></g>
+    <g><rect x="284" y="278" width="54" height="48" rx="5" fill="var(--diagram-blue-soft,#DBEAFE)" stroke="var(--diagram-blue,#2563EB)"/><text x="311" y="308" stroke="none">1</text></g>
+  </g>
+  <line x1="365" y1="122" x2="365" y2="326" stroke="var(--diagram-border,#CBD5E1)" stroke-width="1.5"/>
+  <text x="395" y="151" class="sans" font-size="17" font-weight="700" fill="var(--diagram-teal,#0F766E)">One search marks</text>
+  <text x="395" y="175" class="sans" font-size="17" font-weight="700" fill="var(--diagram-teal,#0F766E)">one component</text>
+  <text x="395" y="216" class="sans" font-size="15" fill="var(--diagram-text,#1E293B)">Start at an unvisited 1.</text>
+  <text x="395" y="240" class="sans" font-size="15" fill="var(--diagram-text,#1E293B)">Mark it when discovered.</text>
+  <text x="395" y="264" class="sans" font-size="15" fill="var(--diagram-text,#1E293B)">Visit valid neighbors only.</text>
+  <rect x="390" y="286" width="300" height="48" rx="9" fill="var(--diagram-surface,#FFFFFF)" stroke="var(--diagram-border,#CBD5E1)" stroke-width="1.2"/>
+  <text x="540" y="307" text-anchor="middle" class="sans" font-size="14" font-weight="700" fill="var(--diagram-title,#0F172A)">Count a new island when</text>
+  <text x="540" y="326" text-anchor="middle" class="sans" font-size="14" font-weight="700" fill="var(--diagram-title,#0F172A)">the next unvisited 1 is found.</text>
+  <text x="28" y="359" class="sans" font-size="14" fill="var(--diagram-muted,#475569)">Here, land cells form 4 orthogonal components; diagonal contact does not connect them.</text>
+</svg>

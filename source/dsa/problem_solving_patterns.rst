@@ -45,6 +45,11 @@ the left pointer is the only way to increase it. The scan takes O(n) time and
 O(1) extra space. Sorting an unsorted input first changes the total cost and
 may change the original positions.
 
+Common applications include finding a pair in a sorted array and checking
+whether a sequence is a palindrome. Three-way partitioning, such as the Dutch
+National Flag problem, uses an additional boundary pointer and a different
+invariant.
+
 Symmetric Verification (Palindromes)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -95,11 +100,13 @@ moves.
 Fast and Slow Pointers
 ----------------------
 
-Move one pointer by one link and another by two links to detect a cycle in a
-linked list. If the list contains a cycle, the faster pointer eventually
-catches the slower one. The method takes O(n) time and O(1) extra space. It is
-also useful for locating a midpoint, with the returned position depending on
-the chosen loop condition.
+Also called Floyd's cycle-finding algorithm, this technique moves one pointer
+by one link and another by two links. If a linked list contains a cycle, the
+faster pointer eventually catches the slower one. The method takes O(n) time
+and O(1) extra space. It can also locate a midpoint, with the returned
+position depending on the chosen loop condition. The same speed difference
+can detect repetition in other deterministic sequences, such as the values
+visited while checking whether a number is happy.
 
 .. code-block:: cpp
 
@@ -122,6 +129,15 @@ the chosen loop condition.
 
        return false;
    }
+
+.. figure:: assets/pointer-movement-patterns.svg
+   :alt: A sorted array uses left and right pointers moving inward, while a cyclic linked list uses slow and fast pointers advancing one and two links.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Converging pointers and fast-slow pointers share one sequence but follow
+   different movement rules.
 
 Matrix Traversal
 -----------------
@@ -151,6 +167,14 @@ Iterating each row directly also works when rows have different lengths. If
 an algorithm computes neighbors, validate the candidate row and column before
 accessing the cell; an index that is valid in one row may not exist in another.
 
+.. figure:: assets/matrix-row-major-traversal.svg
+   :alt: A four by four matrix is visited left to right across each row, then the next row, for sixteen total cell visits.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Nested row and column loops visit each matrix cell once.
+
 Grid and Graph Traversal
 ------------------------
 
@@ -162,8 +186,36 @@ they are not queued repeatedly. For graph traversal details and weighted
 paths, see :doc:`graph_algorithms`.
 
 Common applications include flood fill, connected regions, and shortest paths
-in an unweighted grid. A rectangular grid helper should check row and column
-bounds before reading a neighbor.
+in an unweighted grid. To count regions, start a new search at each unvisited
+land cell; BFS or DFS marks that whole component before the next start is
+considered. A rectangular grid helper should check row and column bounds
+before reading a neighbor.
+
+.. figure:: assets/grid-component-traversal.svg
+   :alt: A binary grid shows four orthogonally connected land components, with one component visited and the other land cells still unvisited.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Mark each cell when discovered so it is not added to the worklist again.
+
+Typical problems include Number of Islands, Flood Fill, cycle detection in a
+matrix, and shortest paths in an unweighted grid.
+
+The same FIFO rule works on trees and general graphs. In a tree, it visits all
+nodes at one depth before moving to the next:
+
+.. figure:: assets/breadth-first-search-level-order.svg
+   :alt: A seven-node tree labels its breadth-first visit order as A, B, C, D, E, F, G, one level at a time.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   BFS is useful for level-order traversal and shortest paths in unweighted
+   graphs.
+
+Typical tree problems include finding minimum depth and connecting nodes at
+the same level. For general graph traversal, see :doc:`graph_algorithms`.
 
 Merging Intervals
 -----------------
@@ -171,6 +223,15 @@ Merging Intervals
 Sort intervals by start value, then keep one output interval for the current
 overlapping group. This example treats interval endpoints as inclusive, so
 ``[2, 5]`` and ``[5, 8]`` overlap:
+
+.. figure:: assets/merge-overlapping-intervals.svg
+   :alt: Intervals [1, 4] and [3, 6] overlap and merge into [1, 6], while [8, 10] remains separate on the same time axis.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Sorting makes it possible to compare each interval with the current merged
+   range.
 
 .. code-block:: cpp
 
@@ -199,8 +260,14 @@ Sorting dominates at O(n log n) time; the output uses O(n) space. If the
 application uses half-open intervals, define whether adjacent boundaries count
 as overlap and adjust the comparison accordingly.
 
-Cyclic Placement
-----------------
+This pattern is useful for conflicting appointments and for finding how many
+meeting rooms are needed. Room counting requires tracking active intervals
+after sorting, often with a min-heap or sweep line.
+
+.. _cyclic-placement:
+
+Cyclic Sort (Cyclic Placement)
+---------------------------------
 
 When an array contains values in a known index-related range such as
 ``1..n``, place each value at its matching index and inspect the positions
@@ -209,11 +276,70 @@ problems in O(n) time and O(1) extra space. The technique is unsuitable for
 arbitrary values, and duplicate or out-of-range values need an explicit guard
 to avoid an infinite swap loop.
 
+For an array of length ``n`` containing distinct values from ``1..n+1`` with
+one missing, each value ``v`` belongs at index ``v - 1`` when that index is
+present. The following implementation assumes that input contract,
+rearranges the input, and returns the missing value:
+
+.. figure:: assets/cyclic-placement-missing-value.svg
+   :alt: Values 1 through 5 are placed at index value minus one where a slot exists; index 1 holds 5 instead of 2, revealing that 2 is missing.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   After placement, the first mismatch reveals the missing value.
+
+.. code-block:: cpp
+
+   #include <cstddef>
+   #include <utility>
+   #include <vector>
+
+   int find_missing_value(std::vector<int>& values) {
+       const std::size_t size = values.size();
+       std::size_t index = 0;
+
+       while (index < size) {
+           const int value = values[index];
+           if (value >= 1 && static_cast<std::size_t>(value) <= size) {
+               const std::size_t target = static_cast<std::size_t>(value - 1);
+               if (values[index] != values[target]) {
+                   std::swap(values[index], values[target]);
+                   continue;
+               }
+           }
+           ++index;
+       }
+
+       for (std::size_t i = 0; i < size; ++i) {
+           if (values[i] != static_cast<int>(i + 1)) {
+               return static_cast<int>(i + 1);
+           }
+       }
+
+       return static_cast<int>(size + 1);
+   }
+
+The swaps take O(n) time and O(1) auxiliary space. This modifies the input
+array.
+
+The same idea can find duplicate values or the first ``k`` missing positive
+values when the input range and duplicate behavior are defined.
+
 Reversing a Linked List
 -----------------------
 
 Reverse links in one pass by saving the next node before changing the current
 link. Return the new head after the original head points to ``nullptr``:
+
+.. figure:: assets/in-place-linked-list-reversal.svg
+   :alt: A linked list changes from 1 to 2 to 3 to 4 into 4 to 3 to 2 to 1 by reversing each next link in place.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Save the next node before redirecting a link, then advance to that saved
+   node.
 
 .. code-block:: cpp
 
@@ -238,6 +364,9 @@ link. Return the new head after the original head points to ``nullptr``:
 
 The method uses O(n) time and O(1) extra space. Save ``next_node`` before
 rewiring, or the rest of the list becomes unreachable.
+
+The same pointer-rewiring idea appears in reversing a sublist or rotating a
+linked list, though those operations also need careful boundary handling.
 
 .. _dsa-prime-sieve:
 
