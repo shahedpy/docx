@@ -32,8 +32,9 @@ Recommended learning path
    computing ethics in :doc:`Project Management and Professional Ethics
    <project_management_and_professional_ethics/index>`.
 6. **Web and Networking Foundations**: Compare geographic network scope in
-   :doc:`Network Types by Geographic Scope <networking/network_types>`, then trace
-   how packets, addresses, and protocols traverse the internet—from the OSI Application Layer,
+   :doc:`Network Types by Geographic Scope <networking/network_types>`, explore
+   the six core server roles in :doc:`Types of Servers <networking/server_types>`,
+   then trace how packets, addresses, and protocols traverse the internet—from the OSI Application Layer,
    foundational protocols, and IPv4 addressing and subnetting through TCP/IP, :doc:`Network Ports and Sockets <networking/ports>`,
    :doc:`Latency, Throughput, and Bandwidth <networking/latency_throughput_bandwidth>`, network switches,
    SSH, diagnostic tools (ping vs curl), and server request lifecycles—in

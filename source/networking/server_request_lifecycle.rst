@@ -45,3 +45,9 @@ Flow sketch
    -> app server (logic)
    -> cache or database
    -> response
+
+Related Topics
+--------------
+
+- For the architectural breakdown of web, database, proxy, and other specialized server roles, see :doc:`server_types`.
+- For distributing ingress requests across backend server pools, see :doc:`load_balancing`.

@@ -1,0 +1,354 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 460" width="1100" height="460" role="img" aria-labelledby="title-comm desc-comm" preserveAspectRatio="xMidYMid meet">
+  <title id="title-comm">Server Communication Paradigms: Request-Response, Store-and-Forward, and Authoritative Streaming</title>
+  <desc id="desc-comm">Architectural comparison of the three primary network communication models: Request-Response (used by Web and Database servers), Store-and-Forward (used by Mail and File servers), and Authoritative Real-Time Streaming (used by Game servers).</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EFF6FF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+
+        --badge-accent-text: #FFFFFF;
+        --badge-purple-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #172B4D;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #60A5FA;
+          --diagram-accent-surface: #1E3A8A;
+          --diagram-accent-border: #2563EB;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #059669;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #B45309;
+          --diagram-danger: #F87171;
+          --diagram-danger-surface: #450A0A;
+          --diagram-danger-border: #DC2626;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-surface: #3B0764;
+          --diagram-purple-border: #7C3AED;
+
+          --badge-accent-text: #0F172A;
+          --badge-purple-text: #1E1B4B;
+          --badge-danger-text: #450A0A;
+
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .35;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #172B4D;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #60A5FA;
+        --diagram-accent-surface: #1E3A8A;
+        --diagram-accent-border: #2563EB;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #059669;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #B45309;
+        --diagram-danger: #F87171;
+        --diagram-danger-surface: #450A0A;
+        --diagram-danger-border: #DC2626;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-surface: #3B0764;
+        --diagram-purple-border: #7C3AED;
+
+        --badge-accent-text: #0F172A;
+        --badge-purple-text: #1E1B4B;
+        --badge-danger-text: #450A0A;
+
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .35;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EFF6FF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+
+        --badge-accent-text: #FFFFFF;
+        --badge-purple-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+      }
+
+      .flow-stream {
+        stroke-dasharray: 5 5;
+        animation: commDash 2.4s linear infinite;
+      }
+      @keyframes commDash {
+        to { stroke-dashoffset: -20; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream {
+          animation: none !important;
+        }
+      }
+    </style>
+
+    <filter id="comm-shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
+    </filter>
+
+    <marker id="marker-accent" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="11" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent)" />
+    </marker>
+    <marker id="marker-purple" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="11" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-purple)" />
+    </marker>
+    <marker id="marker-danger" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="11" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-danger)" />
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1100" height="460" rx="16" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1" />
+
+  <!-- Title & Eyebrow -->
+  <g transform="translate(40, 22)">
+    <rect width="250" height="20" rx="10" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+    <text x="125" y="14" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--diagram-accent)" text-anchor="middle" letter-spacing="0.5">NETWORKING / ARCHITECTURAL PATTERNS</text>
+  </g>
+
+  <text x="40" y="64" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" fill="var(--diagram-title)">Server Communication Paradigms</text>
+  <text x="40" y="86" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="var(--diagram-text-muted)">Why different server types use fundamentally different transport bindings, state synchronizations, and latency thresholds.</text>
+
+  <!-- ========================================== -->
+  <!-- COLUMN 1: REQUEST-RESPONSE                -->
+  <!-- ========================================== -->
+  <g transform="translate(40, 105)">
+    <!-- Background -->
+    <rect width="320" height="335" rx="12" fill="var(--diagram-surface)" filter="url(#comm-shadow)" />
+
+    <!-- Header Path -->
+    <path d="M 0 12 A 12 12 0 0 1 12 0 H 308 A 12 12 0 0 1 320 12 V 42 H 0 Z" fill="var(--diagram-accent-surface)" />
+    <line x1="0" y1="42" x2="320" y2="42" stroke="var(--diagram-accent-border)" stroke-width="1" />
+
+    <text x="16" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="750" fill="var(--diagram-title)">1. Request–Response</text>
+    <rect x="202" y="11" width="104" height="20" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+    <text x="254" y="24.5" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="750" fill="var(--diagram-accent)" text-anchor="middle">WEB &amp; DATABASE</text>
+
+    <!-- Communication Diagram within Card -->
+    <g transform="translate(16, 54)">
+      <!-- Client Box -->
+      <rect x="0" y="0" width="76" height="54" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="38" y="23" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Client</text>
+      <text x="38" y="38" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Browser / App</text>
+
+      <!-- Server Box -->
+      <rect x="212" y="0" width="76" height="54" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+      <text x="250" y="23" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">Server</text>
+      <text x="250" y="38" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Web / DB</text>
+
+      <!-- Flow Lines -->
+      <line x1="76" y1="18" x2="212" y2="18" stroke="var(--diagram-accent)" stroke-width="1.8" class="flow-stream" marker-end="url(#marker-accent)" />
+      <text x="144" y="13" font-family="ui-monospace, monospace" font-size="8" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">GET /products</text>
+
+      <line x1="212" y1="38" x2="76" y2="38" stroke="var(--diagram-success)" stroke-width="1.8" class="flow-stream" marker-end="url(#marker-accent)" />
+      <text x="144" y="49" font-family="ui-monospace, monospace" font-size="8" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">200 OK (JSON)</text>
+    </g>
+
+    <!-- Detailed Stacked Rows -->
+    <g transform="translate(16, 128)">
+      <text x="0" y="6" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-text-muted)" letter-spacing="0.3">INTERACTION MODEL</text>
+      <text x="0" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text)">Synchronous pull initiated by client</text>
+
+      <text x="0" y="44" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-text-muted)" letter-spacing="0.3">TRANSPORT &amp; STATE</text>
+      <text x="0" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text)">TCP / TLS byte stream; stateless protocol</text>
+
+      <text x="0" y="82" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-text-muted)" letter-spacing="0.3">LATENCY THRESHOLD</text>
+      <text x="0" y="98" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="600" fill="var(--diagram-title)">50 ms – 300 ms acceptable</text>
+    </g>
+
+    <!-- Bottom Summary Banner -->
+    <rect x="14" y="274" width="292" height="46" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+    <text x="24" y="292" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="750" fill="var(--diagram-accent)" letter-spacing="0.4">SCALING PATTERN</text>
+    <text x="24" y="308" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="500" fill="var(--diagram-text)">Horizontal stateless application pools</text>
+
+    <!-- Topmost Border -->
+    <rect width="320" height="335" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+  </g>
+
+  <!-- ========================================== -->
+  <!-- COLUMN 2: STORE-AND-FORWARD               -->
+  <!-- ========================================== -->
+  <g transform="translate(390, 105)">
+    <!-- Background -->
+    <rect width="320" height="335" rx="12" fill="var(--diagram-surface)" filter="url(#comm-shadow)" />
+
+    <!-- Header Path -->
+    <path d="M 0 12 A 12 12 0 0 1 12 0 H 308 A 12 12 0 0 1 320 12 V 42 H 0 Z" fill="var(--diagram-purple-surface)" />
+    <line x1="0" y1="42" x2="320" y2="42" stroke="var(--diagram-purple-border)" stroke-width="1" />
+
+    <text x="16" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="750" fill="var(--diagram-title)">2. Store-and-Forward</text>
+    <rect x="202" y="11" width="104" height="20" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-purple-border)" stroke-width="1" />
+    <text x="254" y="24.5" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="750" fill="var(--diagram-purple)" text-anchor="middle">MAIL &amp; FILE SPOOL</text>
+
+    <!-- Communication Diagram within Card -->
+    <g transform="translate(16, 54)">
+      <!-- Client Box -->
+      <rect x="0" y="0" width="70" height="54" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="35" y="23" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Sender</text>
+      <text x="35" y="38" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">MUA / Client</text>
+
+      <!-- Relay / Spool Server Box -->
+      <rect x="108" y="0" width="72" height="54" rx="6" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)" stroke-width="1" />
+      <text x="144" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-purple)" text-anchor="middle">Mail Spool</text>
+      <text x="144" y="37" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Queue Disk</text>
+
+      <!-- Destination Box -->
+      <rect x="218" y="0" width="70" height="54" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="253" y="23" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Receiver</text>
+      <text x="253" y="38" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Remote MTA</text>
+
+      <!-- Flow Lines -->
+      <line x1="70" y1="27" x2="108" y2="27" stroke="var(--diagram-purple)" stroke-width="1.8" class="flow-stream" marker-end="url(#marker-purple)" />
+      <line x1="180" y1="27" x2="218" y2="27" stroke="var(--diagram-purple)" stroke-width="1.8" class="flow-stream" marker-end="url(#marker-purple)" />
+    </g>
+
+    <!-- Detailed Stacked Rows -->
+    <g transform="translate(16, 128)">
+      <text x="0" y="6" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-text-muted)" letter-spacing="0.3">INTERACTION MODEL</text>
+      <text x="0" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text)">Decoupled asynchronous message relay</text>
+
+      <text x="0" y="44" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-text-muted)" letter-spacing="0.3">TRANSPORT &amp; PERSISTENCE</text>
+      <text x="0" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text)">TCP (SMTP/IMAP) with disk queue spooling</text>
+
+      <text x="0" y="82" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-text-muted)" letter-spacing="0.3">LATENCY THRESHOLD</text>
+      <text x="0" y="98" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="600" fill="var(--diagram-title)">Seconds to hours (Eventual consistency)</text>
+    </g>
+
+    <!-- Bottom Summary Banner -->
+    <rect x="14" y="274" width="292" height="46" rx="6" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)" stroke-width="1" />
+    <text x="24" y="292" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="750" fill="var(--diagram-purple)" letter-spacing="0.4">RELIABILITY GUARANTEE</text>
+    <text x="24" y="308" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="500" fill="var(--diagram-text)">Durable queue with automatic retry policies</text>
+
+    <!-- Topmost Border -->
+    <rect width="320" height="335" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+  </g>
+
+  <!-- ========================================== -->
+  <!-- COLUMN 3: AUTHORITATIVE STREAMING          -->
+  <!-- ========================================== -->
+  <g transform="translate(740, 105)">
+    <!-- Background -->
+    <rect width="320" height="335" rx="12" fill="var(--diagram-surface)" filter="url(#comm-shadow)" />
+
+    <!-- Header Path -->
+    <path d="M 0 12 A 12 12 0 0 1 12 0 H 308 A 12 12 0 0 1 320 12 V 42 H 0 Z" fill="var(--diagram-danger-surface)" />
+    <line x1="0" y1="42" x2="320" y2="42" stroke="var(--diagram-danger-border)" stroke-width="1" />
+
+    <text x="16" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="750" fill="var(--diagram-title)">3. Authoritative Tick Loop</text>
+    <rect x="202" y="11" width="104" height="20" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
+    <text x="254" y="24.5" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="750" fill="var(--diagram-danger)" text-anchor="middle">GAME SERVERS</text>
+
+    <!-- Communication Diagram within Card -->
+    <g transform="translate(16, 54)">
+      <!-- Player 1 Box -->
+      <rect x="0" y="0" width="76" height="24" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="38" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Player A</text>
+
+      <!-- Player 2 Box -->
+      <rect x="0" y="30" width="76" height="24" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="38" y="46" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Player B</text>
+
+      <!-- Server Tick Loop Box -->
+      <rect x="204" y="0" width="84" height="54" rx="6" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
+      <text x="246" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-danger)" text-anchor="middle">Game Server</text>
+      <text x="246" y="37" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="middle">128 Hz Tick</text>
+
+      <!-- Bidirectional UDP Flow Lines -->
+      <line x1="76" y1="12" x2="204" y2="12" stroke="var(--diagram-danger)" stroke-width="1.8" class="flow-stream" marker-end="url(#marker-danger)" />
+      <line x1="204" y1="42" x2="76" y2="42" stroke="var(--diagram-danger)" stroke-width="1.8" class="flow-stream" marker-end="url(#marker-danger)" />
+    </g>
+
+    <!-- Detailed Stacked Rows -->
+    <g transform="translate(16, 128)">
+      <text x="0" y="6" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-text-muted)" letter-spacing="0.3">INTERACTION MODEL</text>
+      <text x="0" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text)">Continuous push/pull simulation loop</text>
+
+      <text x="0" y="44" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-text-muted)" letter-spacing="0.3">TRANSPORT &amp; PACKETS</text>
+      <text x="0" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text)">UDP datagrams (stale state dropped)</text>
+
+      <text x="0" y="82" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-text-muted)" letter-spacing="0.3">LATENCY THRESHOLD</text>
+      <text x="0" y="98" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="600" fill="var(--diagram-title)">&lt; 30 ms (Sub-tick critical)</text>
+    </g>
+
+    <!-- Bottom Summary Banner -->
+    <rect x="14" y="274" width="292" height="46" rx="6" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
+    <text x="24" y="292" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="750" fill="var(--diagram-danger)" letter-spacing="0.4">LATENCY OPTIMIZATION</text>
+    <text x="24" y="308" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="500" fill="var(--diagram-text)">Zero head-of-line blocking via raw UDP</text>
+
+    <!-- Topmost Border -->
+    <rect width="320" height="335" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+  </g>
+</svg>

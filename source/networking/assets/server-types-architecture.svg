@@ -1,0 +1,615 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 910" width="1200" height="910" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">The Six Core Server Types in Modern Networks</title>
+  <desc id="desc">Architectural overview comparing the six foundational server types in computer networks: Web Server, Database Server, Proxy Server, Mail Server, File Server, and Game Server. Details their core protocols, default ports, operational mechanics, state models, and workload characteristics.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EFF6FF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-cyan: #0891B2;
+        --diagram-cyan-surface: #ECFEFF;
+        --diagram-cyan-border: #A5F3FC;
+
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+        --badge-purple-text: #FFFFFF;
+        --badge-cyan-text: #FFFFFF;
+
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #172B4D;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #60A5FA;
+          --diagram-accent-surface: #1E3A8A;
+          --diagram-accent-border: #2563EB;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #059669;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #B45309;
+          --diagram-danger: #F87171;
+          --diagram-danger-surface: #450A0A;
+          --diagram-danger-border: #DC2626;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-surface: #3B0764;
+          --diagram-purple-border: #7C3AED;
+          --diagram-cyan: #22D3EE;
+          --diagram-cyan-surface: #164E63;
+          --diagram-cyan-border: #0891B2;
+
+          --badge-accent-text: #0F172A;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+          --badge-danger-text: #450A0A;
+          --badge-purple-text: #1E1B4B;
+          --badge-cyan-text: #083344;
+
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .35;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #172B4D;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #60A5FA;
+        --diagram-accent-surface: #1E3A8A;
+        --diagram-accent-border: #2563EB;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #059669;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #B45309;
+        --diagram-danger: #F87171;
+        --diagram-danger-surface: #450A0A;
+        --diagram-danger-border: #DC2626;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-surface: #3B0764;
+        --diagram-purple-border: #7C3AED;
+        --diagram-cyan: #22D3EE;
+        --diagram-cyan-surface: #164E63;
+        --diagram-cyan-border: #0891B2;
+
+        --badge-accent-text: #0F172A;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+        --badge-danger-text: #450A0A;
+        --badge-purple-text: #1E1B4B;
+        --badge-cyan-text: #083344;
+
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .35;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EFF6FF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-cyan: #0891B2;
+        --diagram-cyan-surface: #ECFEFF;
+        --diagram-cyan-border: #A5F3FC;
+
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+        --badge-purple-text: #FFFFFF;
+        --badge-cyan-text: #FFFFFF;
+
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+      }
+
+      .flow-stream {
+        stroke-dasharray: 6 6;
+        animation: flowStream 2.5s linear infinite;
+      }
+      @keyframes flowStream {
+        to { stroke-dashoffset: -24; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream {
+          animation: none !important;
+        }
+      }
+    </style>
+
+    <filter id="card-shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
+    </filter>
+
+    <marker id="arrow-accent" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent)" />
+    </marker>
+    <marker id="arrow-success" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-success)" />
+    </marker>
+    <marker id="arrow-purple" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-purple)" />
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1200" height="910" rx="16" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1" />
+
+  <!-- Header Section -->
+  <g transform="translate(40, 24)">
+    <rect width="280" height="22" rx="11" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+    <text x="140" y="15" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="750" fill="var(--diagram-accent)" text-anchor="middle" letter-spacing="0.5">NETWORKING / SERVER ROLES</text>
+  </g>
+
+  <text x="40" y="68" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="800" fill="var(--diagram-title)">The Six Core Server Types in Modern Networks</text>
+  <text x="40" y="93" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="400" fill="var(--diagram-text-muted)">Architectural specialization: how dedicated daemons manage protocols, state, and distinct workloads across the client–server boundary.</text>
+
+  <!-- Connectors between cards in DOM before cards -->
+  <g id="connectors">
+    <!-- Stream 1: Proxy -> Web Server (x=390 to x=425 at y=290) -->
+    <line x1="390" y1="290" x2="425" y2="290" stroke="var(--diagram-border)" stroke-width="2" />
+    <line x1="390" y1="290" x2="425" y2="290" stroke="var(--diagram-accent)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-accent)" />
+
+    <!-- Stream 2: Web Server -> Database Server (x=775 to x=810 at y=290) -->
+    <line x1="775" y1="290" x2="810" y2="290" stroke="var(--diagram-border)" stroke-width="2" />
+    <line x1="775" y1="290" x2="810" y2="290" stroke="var(--diagram-success)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-success)" />
+
+    <!-- Stream 3: Web Server -> Mail Server (Orthogonal down & left: from Web Server x=600, y=475 -> Mail Server x=215, y=515) -->
+    <path d="M 600 475 V 490 Q 600 495 594 495 H 221 Q 215 495 215 500 V 515" fill="none" stroke="var(--diagram-border)" stroke-width="2" />
+    <path d="M 600 475 V 490 Q 600 495 594 495 H 221 Q 215 495 215 500 V 515" fill="none" stroke="var(--diagram-purple)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-purple)" />
+
+    <!-- Stream 4: Web Server -> File Server (Vertical down: from Web Server x=600, y=475 -> File Server x=600, y=515) -->
+    <line x1="600" y1="475" x2="600" y2="515" stroke="var(--diagram-border)" stroke-width="2" />
+    <line x1="600" y1="475" x2="600" y2="515" stroke="var(--diagram-accent)" stroke-width="2" class="flow-stream" marker-end="url(#arrow-accent)" />
+  </g>
+
+  <!-- ========================================== -->
+  <!-- CARD 1: PROXY SERVER (x=40, y=120)        -->
+  <!-- ========================================== -->
+  <g transform="translate(40, 120)">
+    <!-- 1. Background Fill -->
+    <rect width="350" height="355" rx="12" fill="var(--diagram-surface)" filter="url(#card-shadow)" />
+
+    <!-- 2. Header Fill (Rounded top, square bottom) -->
+    <path d="M 0 12 A 12 12 0 0 1 12 0 H 338 A 12 12 0 0 1 350 12 V 44 H 0 Z" fill="var(--diagram-cyan-surface)" />
+    <line x1="0" y1="44" x2="350" y2="44" stroke="var(--diagram-cyan-border)" stroke-width="1" />
+
+    <!-- Header Content -->
+    <g transform="translate(14, 10)">
+      <rect width="24" height="24" rx="6" fill="var(--diagram-cyan)" />
+      <path d="M 6 12 L 18 12 M 14 8 L 18 12 L 14 16" stroke="var(--badge-cyan-text)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <circle cx="8" cy="8" r="1.5" fill="var(--badge-cyan-text)" />
+      <circle cx="8" cy="16" r="1.5" fill="var(--badge-cyan-text)" />
+    </g>
+    <text x="46" y="27" font-family="system-ui, -apple-system, sans-serif" font-size="14.5" font-weight="750" fill="var(--diagram-title)">1. Proxy Server</text>
+    <rect x="238" y="12" width="98" height="20" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-cyan-border)" stroke-width="1" />
+    <text x="287" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-cyan)" text-anchor="middle">INTERMEDIARY</text>
+
+    <!-- Body Content -->
+    <!-- Primary Role -->
+    <text x="16" y="65" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Primary Role:</text>
+    <text x="16" y="82" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">
+      <tspan x="16" dy="0">Intermediary gateway between clients and the internet;</tspan>
+      <tspan x="16" dy="14">provides privacy, content caching, and ingress security.</tspan>
+    </text>
+
+    <!-- Protocols & Ports Box -->
+    <rect x="14" y="104" width="322" height="56" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+    <text x="24" y="121" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--diagram-text-muted)">CORE PROTOCOLS &amp; PORTS</text>
+    <g transform="translate(24, 128)">
+      <rect width="84" height="20" rx="3" fill="var(--diagram-cyan-surface)" stroke="var(--diagram-cyan-border)" stroke-width="1" />
+      <text x="42" y="14" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--diagram-cyan)" text-anchor="middle">HTTP: 8080</text>
+      
+      <rect x="92" width="90" height="20" rx="3" fill="var(--diagram-cyan-surface)" stroke="var(--diagram-cyan-border)" stroke-width="1" />
+      <text x="137" y="14" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--diagram-cyan)" text-anchor="middle">Squid: 3128</text>
+
+      <rect x="190" width="96" height="20" rx="3" fill="var(--diagram-cyan-surface)" stroke="var(--diagram-cyan-border)" stroke-width="1" />
+      <text x="238" y="14" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--diagram-cyan)" text-anchor="middle">SOCKS5: 1080</text>
+    </g>
+
+    <!-- Architecture & Mechanics (Structured Stacked Rows) -->
+    <g transform="translate(16, 174)">
+      <text x="0" y="6" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--diagram-text-muted)" letter-spacing="0.3">DEPLOYMENT MODES</text>
+      <text x="0" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text)">Forward (Client egress) &amp; Reverse (Ingress TLS)</text>
+
+      <text x="0" y="44" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--diagram-text-muted)" letter-spacing="0.3">PRIMARY BENEFITS</text>
+      <text x="0" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text)">IP masking, TLS termination, WAF, rate limits</text>
+
+      <text x="0" y="82" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--diagram-text-muted)" letter-spacing="0.3">STANDARD SOFTWARE</text>
+      <text x="0" y="98" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="600" fill="var(--diagram-title)">Envoy, HAProxy, Squid, Nginx, Traefik</text>
+    </g>
+
+    <!-- Bottom Rail (Two-Line Banner) -->
+    <rect x="14" y="294" width="322" height="46" rx="6" fill="var(--diagram-cyan-surface)" stroke="var(--diagram-cyan-border)" stroke-width="1" />
+    <text x="24" y="312" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="750" fill="var(--diagram-cyan)" letter-spacing="0.4">WORKLOAD PROFILE</text>
+    <text x="24" y="328" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text)">High network concurrency &amp; low RAM latency</text>
+
+    <!-- 5. CRITICAL: Topmost border overlay -->
+    <rect width="350" height="355" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+  </g>
+
+  <!-- ========================================== -->
+  <!-- CARD 2: WEB SERVER (x=425, y=120)          -->
+  <!-- ========================================== -->
+  <g transform="translate(425, 120)">
+    <!-- 1. Background Fill -->
+    <rect width="350" height="355" rx="12" fill="var(--diagram-surface)" filter="url(#card-shadow)" />
+
+    <!-- 2. Header Fill -->
+    <path d="M 0 12 A 12 12 0 0 1 12 0 H 338 A 12 12 0 0 1 350 12 V 44 H 0 Z" fill="var(--diagram-accent-surface)" />
+    <line x1="0" y1="44" x2="350" y2="44" stroke="var(--diagram-accent-border)" stroke-width="1" />
+
+    <!-- Header Content -->
+    <g transform="translate(14, 10)">
+      <rect width="24" height="24" rx="6" fill="var(--diagram-accent)" />
+      <circle cx="12" cy="12" r="7" stroke="var(--badge-accent-text)" stroke-width="1.6" fill="none" />
+      <ellipse cx="12" cy="12" rx="3.5" ry="7" stroke="var(--badge-accent-text)" stroke-width="1.2" fill="none" />
+      <line x1="5" y1="12" x2="19" y2="12" stroke="var(--badge-accent-text)" stroke-width="1.2" />
+    </g>
+    <text x="46" y="27" font-family="system-ui, -apple-system, sans-serif" font-size="14.5" font-weight="750" fill="var(--diagram-title)">2. Web Server</text>
+    <rect x="238" y="12" width="98" height="20" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+    <text x="287" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-accent)" text-anchor="middle">HTTP / CONTENT</text>
+
+    <!-- Body Content -->
+    <!-- Primary Role -->
+    <text x="16" y="65" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Primary Role:</text>
+    <text x="16" y="82" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">
+      <tspan x="16" dy="0">Delivers websites, HTML, CSS, JS, and media to clients;</tspan>
+      <tspan x="16" dy="14">routes dynamic API endpoints to application runtimes.</tspan>
+    </text>
+
+    <!-- Protocols & Ports Box -->
+    <rect x="14" y="104" width="322" height="56" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+    <text x="24" y="121" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--diagram-text-muted)">CORE PROTOCOLS &amp; PORTS</text>
+    <g transform="translate(24, 128)">
+      <rect width="76" height="20" rx="3" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+      <text x="38" y="14" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">HTTP: 80</text>
+      
+      <rect x="84" width="88" height="20" rx="3" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+      <text x="128" y="14" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">HTTPS: 443</text>
+
+      <rect x="180" width="106" height="20" rx="3" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+      <text x="233" y="14" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">HTTP/3: UDP 443</text>
+    </g>
+
+    <!-- Architecture & Mechanics -->
+    <g transform="translate(16, 174)">
+      <text x="0" y="6" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--diagram-text-muted)" letter-spacing="0.3">I/O ARCHITECTURE</text>
+      <text x="0" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text)">Event-driven async I/O (epoll) or worker pools</text>
+
+      <text x="0" y="44" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--diagram-text-muted)" letter-spacing="0.3">CORE ACCELERATION</text>
+      <text x="0" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text)">Zero-copy sendfile, brotli, HTTP/2 multiplexing</text>
+
+      <text x="0" y="82" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--diagram-text-muted)" letter-spacing="0.3">STANDARD SOFTWARE</text>
+      <text x="0" y="98" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="600" fill="var(--diagram-title)">Nginx, Apache HTTP Server, Caddy, IIS</text>
+    </g>
+
+    <!-- Bottom Rail -->
+    <rect x="14" y="294" width="322" height="46" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+    <text x="24" y="312" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="750" fill="var(--diagram-accent)" letter-spacing="0.4">WORKLOAD PROFILE</text>
+    <text x="24" y="328" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text)">High connection volume &amp; static file throughput</text>
+
+    <!-- 5. Topmost border overlay -->
+    <rect width="350" height="355" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+  </g>
+
+  <!-- ========================================== -->
+  <!-- CARD 3: DATABASE SERVER (x=810, y=120)    -->
+  <!-- ========================================== -->
+  <g transform="translate(810, 120)">
+    <!-- 1. Background Fill -->
+    <rect width="350" height="355" rx="12" fill="var(--diagram-surface)" filter="url(#card-shadow)" />
+
+    <!-- 2. Header Fill -->
+    <path d="M 0 12 A 12 12 0 0 1 12 0 H 338 A 12 12 0 0 1 350 12 V 44 H 0 Z" fill="var(--diagram-success-surface)" />
+    <line x1="0" y1="44" x2="350" y2="44" stroke="var(--diagram-success-border)" stroke-width="1" />
+
+    <!-- Header Content -->
+    <g transform="translate(14, 10)">
+      <rect width="24" height="24" rx="6" fill="var(--diagram-success)" />
+      <ellipse cx="12" cy="7" rx="6" ry="2.2" stroke="var(--badge-success-text)" stroke-width="1.3" fill="none" />
+      <path d="M 6 7 V 17 A 6 2.2 0 0 0 18 17 V 7" stroke="var(--badge-success-text)" stroke-width="1.3" fill="none" />
+      <path d="M 6 12 A 6 2.2 0 0 0 18 12" stroke="var(--badge-success-text)" stroke-width="1.3" fill="none" />
+    </g>
+    <text x="46" y="27" font-family="system-ui, -apple-system, sans-serif" font-size="14.5" font-weight="750" fill="var(--diagram-title)">3. Database Server</text>
+    <rect x="238" y="12" width="98" height="20" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-success-border)" stroke-width="1" />
+    <text x="287" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-success)" text-anchor="middle">PERSISTENCE</text>
+
+    <!-- Body Content -->
+    <!-- Primary Role -->
+    <text x="16" y="65" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Primary Role:</text>
+    <text x="16" y="82" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">
+      <tspan x="16" dy="0">Manages structured data storage, transactional integrity,</tspan>
+      <tspan x="16" dy="14">indexing, query optimization, and persistent recovery.</tspan>
+    </text>
+
+    <!-- Protocols & Ports Box -->
+    <rect x="14" y="104" width="322" height="56" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+    <text x="24" y="121" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--diagram-text-muted)">CORE PROTOCOLS &amp; PORTS</text>
+    <g transform="translate(24, 128)">
+      <rect width="84" height="20" rx="3" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1" />
+      <text x="42" y="14" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">Postgres: 5432</text>
+      
+      <rect x="92" width="88" height="20" rx="3" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1" />
+      <text x="136" y="14" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">MySQL: 3306</text>
+
+      <rect x="188" width="98" height="20" rx="3" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1" />
+      <text x="237" y="14" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">MongoDB: 27017</text>
+    </g>
+
+    <!-- Architecture & Mechanics -->
+    <g transform="translate(16, 174)">
+      <text x="0" y="6" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--diagram-text-muted)" letter-spacing="0.3">DATA PERSISTENCE MODEL</text>
+      <text x="0" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text)">Relational (SQL/ACID) &amp; Document/Key-Value</text>
+
+      <text x="0" y="44" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--diagram-text-muted)" letter-spacing="0.3">INTERNAL SUBSYSTEMS</text>
+      <text x="0" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text)">Buffer pool memory, Write-Ahead Log (WAL), B-Trees</text>
+
+      <text x="0" y="82" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--diagram-text-muted)" letter-spacing="0.3">STANDARD SOFTWARE</text>
+      <text x="0" y="98" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="600" fill="var(--diagram-title)">PostgreSQL, MySQL, MongoDB, Redis, Oracle</text>
+    </g>
+
+    <!-- Bottom Rail -->
+    <rect x="14" y="294" width="322" height="46" rx="6" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1" />
+    <text x="24" y="312" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="750" fill="var(--diagram-success)" letter-spacing="0.4">WORKLOAD PROFILE</text>
+    <text x="24" y="328" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text)">Heavy random disk IOPS &amp; memory-bound caching</text>
+
+    <!-- 5. Topmost border overlay -->
+    <rect width="350" height="355" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+  </g>
+
+  <!-- ========================================== -->
+  <!-- CARD 4: MAIL SERVER (x=40, y=515)         -->
+  <!-- ========================================== -->
+  <g transform="translate(40, 515)">
+    <!-- 1. Background Fill -->
+    <rect width="350" height="355" rx="12" fill="var(--diagram-surface)" filter="url(#card-shadow)" />
+
+    <!-- 2. Header Fill -->
+    <path d="M 0 12 A 12 12 0 0 1 12 0 H 338 A 12 12 0 0 1 350 12 V 44 H 0 Z" fill="var(--diagram-purple-surface)" />
+    <line x1="0" y1="44" x2="350" y2="44" stroke="var(--diagram-purple-border)" stroke-width="1" />
+
+    <!-- Header Content -->
+    <g transform="translate(14, 10)">
+      <rect width="24" height="24" rx="6" fill="var(--diagram-purple)" />
+      <rect x="5" y="7" width="14" height="10" rx="1.5" stroke="var(--badge-purple-text)" stroke-width="1.3" fill="none" />
+      <path d="M 5 8.5 L 12 13 L 19 8.5" stroke="var(--badge-purple-text)" stroke-width="1.2" fill="none" />
+    </g>
+    <text x="46" y="27" font-family="system-ui, -apple-system, sans-serif" font-size="14.5" font-weight="750" fill="var(--diagram-title)">4. Mail Server</text>
+    <rect x="238" y="12" width="98" height="20" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-purple-border)" stroke-width="1" />
+    <text x="287" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-purple)" text-anchor="middle">MTA / SPOOL</text>
+
+    <!-- Body Content -->
+    <!-- Primary Role -->
+    <text x="16" y="65" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Primary Role:</text>
+    <text x="16" y="82" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">
+      <tspan x="16" dy="0">Sends, receives, routes, and stores electronic messages;</tspan>
+      <tspan x="16" dy="14">coordinates asynchronous delivery across mail domains.</tspan>
+    </text>
+
+    <!-- Protocols & Ports Box -->
+    <rect x="14" y="104" width="322" height="56" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+    <text x="24" y="121" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--diagram-text-muted)">CORE PROTOCOLS &amp; PORTS</text>
+    <g transform="translate(24, 128)">
+      <rect width="94" height="20" rx="3" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)" stroke-width="1" />
+      <text x="47" y="14" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--diagram-purple)" text-anchor="middle">SMTP: 25/587</text>
+      
+      <rect x="102" width="84" height="20" rx="3" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)" stroke-width="1" />
+      <text x="144" y="14" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--diagram-purple)" text-anchor="middle">IMAP: 993</text>
+
+      <rect x="194" width="84" height="20" rx="3" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)" stroke-width="1" />
+      <text x="236" y="14" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--diagram-purple)" text-anchor="middle">POP3: 995</text>
+    </g>
+
+    <!-- Architecture & Mechanics -->
+    <g transform="translate(16, 174)">
+      <text x="0" y="6" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--diagram-text-muted)" letter-spacing="0.3">DELIVERY CHAIN</text>
+      <text x="0" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text)">MTA (Relay), MDA (Delivery), MUA (Client access)</text>
+
+      <text x="0" y="44" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--diagram-text-muted)" letter-spacing="0.3">AUTHENTICATION &amp; TRUST</text>
+      <text x="0" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text)">DNS MX records, SPF, DKIM signatures, DMARC</text>
+
+      <text x="0" y="82" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--diagram-text-muted)" letter-spacing="0.3">STANDARD SOFTWARE</text>
+      <text x="0" y="98" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="600" fill="var(--diagram-title)">Postfix, Microsoft Exchange, Dovecot, Exim</text>
+    </g>
+
+    <!-- Bottom Rail -->
+    <rect x="14" y="294" width="322" height="46" rx="6" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)" stroke-width="1" />
+    <text x="24" y="312" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="750" fill="var(--diagram-purple)" letter-spacing="0.4">WORKLOAD PROFILE</text>
+    <text x="24" y="328" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text)">Store-and-forward spooling &amp; reputation checks</text>
+
+    <!-- 5. Topmost border overlay -->
+    <rect width="350" height="355" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+  </g>
+
+  <!-- ========================================== -->
+  <!-- CARD 5: FILE SERVER (x=425, y=515)         -->
+  <!-- ========================================== -->
+  <g transform="translate(425, 515)">
+    <!-- 1. Background Fill -->
+    <rect width="350" height="355" rx="12" fill="var(--diagram-surface)" filter="url(#card-shadow)" />
+
+    <!-- 2. Header Fill -->
+    <path d="M 0 12 A 12 12 0 0 1 12 0 H 338 A 12 12 0 0 1 350 12 V 44 H 0 Z" fill="var(--diagram-warning-surface)" />
+    <line x1="0" y1="44" x2="350" y2="44" stroke="var(--diagram-warning-border)" stroke-width="1" />
+
+    <!-- Header Content -->
+    <g transform="translate(14, 10)">
+      <rect width="24" height="24" rx="6" fill="var(--diagram-warning)" />
+      <path d="M 5 8 L 9 8 L 11 10 L 19 10 A 1 1 0 0 1 20 11 L 20 17 A 1 1 0 0 1 19 18 L 5 18 A 1 1 0 0 1 4 17 L 4 9 A 1 1 0 0 1 5 8 Z" stroke="var(--badge-warning-text)" stroke-width="1.3" fill="none" />
+    </g>
+    <text x="46" y="27" font-family="system-ui, -apple-system, sans-serif" font-size="14.5" font-weight="750" fill="var(--diagram-title)">5. File Server</text>
+    <rect x="238" y="12" width="98" height="20" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-warning-border)" stroke-width="1" />
+    <text x="287" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-warning)" text-anchor="middle">STORAGE / NAS</text>
+
+    <!-- Body Content -->
+    <!-- Primary Role -->
+    <text x="16" y="65" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Primary Role:</text>
+    <text x="16" y="82" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">
+      <tspan x="16" dy="0">Stores, manages, and shares files across local networks;</tspan>
+      <tspan x="16" dy="14">provides centralized permissions, locking, and backups.</tspan>
+    </text>
+
+    <!-- Protocols & Ports Box -->
+    <rect x="14" y="104" width="322" height="56" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+    <text x="24" y="121" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--diagram-text-muted)">CORE PROTOCOLS &amp; PORTS</text>
+    <g transform="translate(24, 128)">
+      <rect width="104" height="20" rx="3" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1" />
+      <text x="52" y="14" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--diagram-warning)" text-anchor="middle">SMB/CIFS: 445</text>
+      
+      <rect x="112" width="80" height="20" rx="3" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1" />
+      <text x="152" y="14" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--diagram-warning)" text-anchor="middle">NFS: 2049</text>
+
+      <rect x="200" width="76" height="20" rx="3" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1" />
+      <text x="238" y="14" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--diagram-warning)" text-anchor="middle">SFTP: 22</text>
+    </g>
+
+    <!-- Architecture & Mechanics -->
+    <g transform="translate(16, 174)">
+      <text x="0" y="6" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--diagram-text-muted)" letter-spacing="0.3">ACCESS &amp; AUTHENTICATION</text>
+      <text x="0" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text)">POSIX ACLs, Active Directory, role-based access</text>
+
+      <text x="0" y="44" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--diagram-text-muted)" letter-spacing="0.3">CONCURRENCY &amp; SNAPSHOTS</text>
+      <text x="0" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text)">Opportunistic file locking, quotas, ZFS scrubbing</text>
+
+      <text x="0" y="82" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--diagram-text-muted)" letter-spacing="0.3">STANDARD SOFTWARE</text>
+      <text x="0" y="98" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="600" fill="var(--diagram-title)">Samba, TrueNAS, Windows Server, Nextcloud</text>
+    </g>
+
+    <!-- Bottom Rail -->
+    <rect x="14" y="294" width="322" height="46" rx="6" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1" />
+    <text x="24" y="312" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="750" fill="var(--diagram-warning)" letter-spacing="0.4">WORKLOAD PROFILE</text>
+    <text x="24" y="328" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text)">Sequential read/write throughput &amp; storage disks</text>
+
+    <!-- 5. Topmost border overlay -->
+    <rect width="350" height="355" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+  </g>
+
+  <!-- ========================================== -->
+  <!-- CARD 6: GAME SERVER (x=810, y=515)         -->
+  <!-- ========================================== -->
+  <g transform="translate(810, 515)">
+    <!-- 1. Background Fill -->
+    <rect width="350" height="355" rx="12" fill="var(--diagram-surface)" filter="url(#card-shadow)" />
+
+    <!-- 2. Header Fill -->
+    <path d="M 0 12 A 12 12 0 0 1 12 0 H 338 A 12 12 0 0 1 350 12 V 44 H 0 Z" fill="var(--diagram-danger-surface)" />
+    <line x1="0" y1="44" x2="350" y2="44" stroke="var(--diagram-danger-border)" stroke-width="1" />
+
+    <!-- Header Content -->
+    <g transform="translate(14, 10)">
+      <rect width="24" height="24" rx="6" fill="var(--diagram-danger)" />
+      <rect x="5" y="8" width="14" height="9" rx="3.5" stroke="var(--badge-danger-text)" stroke-width="1.3" fill="none" />
+      <line x1="8" y1="12.5" x2="10" y2="12.5" stroke="var(--badge-danger-text)" stroke-width="1.3" />
+      <line x1="9" y1="11.5" x2="9" y2="13.5" stroke="var(--badge-danger-text)" stroke-width="1.3" />
+      <circle cx="15" cy="12.5" r="0.9" fill="var(--badge-danger-text)" />
+    </g>
+    <text x="46" y="27" font-family="system-ui, -apple-system, sans-serif" font-size="14.5" font-weight="750" fill="var(--diagram-title)">6. Game Server</text>
+    <rect x="238" y="12" width="98" height="20" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
+    <text x="287" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-danger)" text-anchor="middle">REAL-TIME / UDP</text>
+
+    <!-- Body Content -->
+    <!-- Primary Role -->
+    <text x="16" y="65" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Primary Role:</text>
+    <text x="16" y="82" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text)">
+      <tspan x="16" dy="0">Hosts multiplayer online gameplay; synchronizes players</tspan>
+      <tspan x="16" dy="14">and physics world state in real-time with sub-20ms jitter.</tspan>
+    </text>
+
+    <!-- Protocols & Ports Box -->
+    <rect x="14" y="104" width="322" height="56" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+    <text x="24" y="121" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--diagram-text-muted)">CORE PROTOCOLS &amp; PORTS</text>
+    <g transform="translate(24, 128)">
+      <rect width="86" height="20" rx="3" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
+      <text x="43" y="14" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--diagram-danger)" text-anchor="middle">Custom UDP</text>
+      
+      <rect x="94" width="96" height="20" rx="3" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
+      <text x="142" y="14" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--diagram-danger)" text-anchor="middle">SRCDS: 27015</text>
+
+      <rect x="198" width="84" height="20" rx="3" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
+      <text x="240" y="14" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--diagram-danger)" text-anchor="middle">WebSocket</text>
+    </g>
+
+    <!-- Architecture & Mechanics -->
+    <g transform="translate(16, 174)">
+      <text x="0" y="6" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--diagram-text-muted)" letter-spacing="0.3">SIMULATION LOOP</text>
+      <text x="0" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text)">Fixed authoritative tick rate (64 Hz / 128 Hz)</text>
+
+      <text x="0" y="44" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--diagram-text-muted)" letter-spacing="0.3">LAG COMPENSATION</text>
+      <text x="0" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text)">Client prediction, server reconciliation, interpolation</text>
+
+      <text x="0" y="82" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--diagram-text-muted)" letter-spacing="0.3">STANDARD SOFTWARE</text>
+      <text x="0" y="98" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="600" fill="var(--diagram-title)">Unreal/Unity Server, Agones, Nakama, Photon</text>
+    </g>
+
+    <!-- Bottom Rail -->
+    <rect x="14" y="294" width="322" height="46" rx="6" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
+    <text x="24" y="312" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="750" fill="var(--diagram-danger)" letter-spacing="0.4">WORKLOAD PROFILE</text>
+    <text x="24" y="328" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text)">Single-core CPU clock &amp; sub-20ms UDP packet loops</text>
+
+    <!-- 5. Topmost border overlay -->
+    <rect width="350" height="355" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+  </g>
+</svg>
