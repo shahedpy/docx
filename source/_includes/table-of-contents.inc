@@ -23,7 +23,10 @@ Recommended learning path
    patterns in :doc:`Data Structures and Algorithms <dsa/index>`, and explore
    :doc:`Hidden Data Structures in Everyday Software <dsa/hidden_data_structures_in_everyday_software>`.
 4. **Software Engineering and Quality Assurance**: Learn development lifecycles
-   in :doc:`Software Engineering <software_engineering/index>`, then verify
+   and customer-facing delivery in :doc:`Software Engineering
+   <software_engineering/index>` and the
+   :doc:`Forward Deployed Engineering Roadmap
+   <software_engineering/forward_deployed_engineering>`, then verify
    system behavior across all test levels—from unit and component testing to
    release testing, user acceptance and automation—in :doc:`Software Testing and Quality
    Assurance <software_testing/index>`.
@@ -37,7 +40,8 @@ Recommended learning path
    then trace how packets, addresses, and protocols traverse the internet—from the OSI Application Layer,
    foundational protocols, and IPv4 addressing and subnetting through TCP/IP, :doc:`Network Ports and Sockets <networking/ports>`,
    :doc:`Latency, Throughput, and Bandwidth <networking/latency_throughput_bandwidth>`, network switches,
-   SSH, diagnostic tools (ping vs curl), and server request lifecycles—in
+   SSH, diagnostic tools (:doc:`ping vs curl <networking/ping_vs_curl>` and
+   :doc:`Nmap Host and Service Discovery <networking/nmap>`), and server request lifecycles—in
    :doc:`Networking Fundamentals <networking/index>`.
 7. **Frontend and Browser Technologies**: Build accessible, reactive user
    interfaces with semantic HTML, modern CSS, JavaScript, browser APIs, UX
@@ -68,6 +72,8 @@ Recommended learning path
     workflows with :doc:`Authentication <authentication/index>`, and build production
     services using :doc:`Spring Boot <backend/spring_boot/index>`, :doc:`Django <backend/django/index>`,
     or :doc:`FastAPI <backend/fastapi/index>` in :doc:`Backend Development <backend/index>`.
+    Review :doc:`API interview questions <backend/api_interview_questions>` for concise answers on
+    API basics, REST constraints, and HTTP method semantics.
     After Quick Start, use Django → Project Structure and Best Practices →
     :doc:`Organizing Django Applications Using an apps/ Directory
     <backend/django/application_directory>` to choose a layout and move apps safely.
@@ -118,7 +124,7 @@ Browse by goal
    * :doc:`Lead projects and uphold ethics <project_management_and_professional_ethics/index>`
      Governance lifecycles, EVM control, estimation, risk analysis, and professional conduct.
    * :doc:`Understand internet protocols and networking <networking/index>`
-     PAN through WAN scope, addressing, OSI Application Layer protocols, DNS, TCP/IP, HTTP, switches, server request paths, and load balancers.
+     PAN through WAN scope, addressing, OSI Application Layer protocols, DNS, TCP/IP, HTTP, Nmap, switches, server request paths, and load balancers.
    * :doc:`Build modern browser interfaces <frontend/index>`
      HTML, modern CSS, JavaScript, Web APIs, UX principles, React, Angular, and the :doc:`step-by-step roadmap <frontend/roadmap>`.
    * :doc:`Model relational data and manage databases <sql/index>`
@@ -129,6 +135,7 @@ Browse by goal
      Requirements analysis, the :doc:`System Design Roadmap <system_analysis_and_design/roadmap>`, system modeling, service architecture, data scaling, :doc:`caching <system_analysis_and_design/caching>`, :doc:`Redis data structures <system_analysis_and_design/redis>`, event systems, reliability, and capacity planning.
    * :doc:`Develop secure backend services <backend/index>`
      API design, authentication, token vaults, Django, FastAPI, and release checklists.
+     Review :doc:`API interview questions <backend/api_interview_questions>` for REST and HTTP fundamentals.
      For Django layout choices, see :doc:`application organization <backend/django/application_directory>`.
    * :doc:`Deploy and operate production infrastructure <devops/index>`
      Linux servers, Proxmox virtualization, cloud platforms, Docker, Kubernetes,
@@ -168,6 +175,8 @@ Reference and further reading
   Django Model Design, atomic version checks, and soft-deletion policies.
 - :doc:`REST API Design Patterns <backend/rest_api_design_patterns>`:
   10 essential best practices, versioning, pagination, rate limiting, idempotency keys, HATEOAS, and structured errors.
+- :doc:`API Interview Questions <backend/api_interview_questions>`:
+  concise answers covering API fundamentals, REST constraints, HTTP methods, PUT vs PATCH, and idempotency.
 - :doc:`CI/CD Fundamentals and Release Engineering <devops/delivery/cicd>`:
   Jenkins, GitHub Actions, GitLab CI/CD, build artifacts, progressive delivery,
   database migrations, and recovery.
@@ -190,6 +199,9 @@ Reference and further reading
   compare execution focus, architectural scope, problem-solving depth, non-functional requirements, and career dynamics.
 - :doc:`Software Development Life Cycle Models <software_engineering/sdlc_models>`:
   Waterfall, V-model development-to-test pairings, incremental releases, and Agile methodologies.
+- :doc:`Forward Deployed Engineering Roadmap <software_engineering/forward_deployed_engineering>`:
+  a 22-group learning map for customer discovery, integrations, AI systems,
+  evaluation, production delivery, and field feedback.
 - :doc:`IP Addressing and Subnetting <networking/ip>`:
   IPv4 32-bit structure, octets, address classes (A–E), RFC 1918 private ranges, subnet masks, CIDR, and default gateway routing logic.
 - :doc:`Network Ports and Sockets <networking/ports>`:
