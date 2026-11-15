@@ -251,7 +251,21 @@ JSON: Data Serialization and Payloads
 JSON Values and Data Types
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-JSON has six value types:
+JSON has six value types: objects, arrays, strings, numbers, booleans, and
+``null``.
+
+An object member pairs a string key with a value, separated by a colon. In
+``"name": "Amina"``, ``"name"`` is the key and ``"Amina"`` is a string
+value. A value can also be a number, boolean, ``null``, array, or nested
+object.
+
+.. figure:: assets/json-object-member-anatomy.svg
+   :alt: A JSON object with name, active, and roles members. The highlighted name member is enlarged to show the "name" key, colon separator, and "Amina" string value.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   An object key names a member; the value after the colon contains its data.
 
 - **Object**: An unordered collection of name/value pairs enclosed in curly
   braces (``{}``). Each member name is a string. Duplicate names can be
@@ -322,8 +336,16 @@ quoted member names and does not allow comments or trailing commas.
 Common Uses and Safe Validation
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-JSON is commonly used for API request and response bodies, configuration
-files, and data exchanged between programs written in different languages.
+JSON is commonly used to:
+
+- Carry request and response bodies between web or mobile clients and APIs.
+- Store application settings in configuration files.
+- Exchange structured records between programs written in different
+  languages.
+- Persist structured data as JSON files or JSON documents in a data store.
+
+JSON provides a text representation and a widely supported syntax. Applications
+still need to choose how to validate, index, secure, and update stored data.
 
 Parsing checks whether text follows JSON syntax. It does not check whether the
 result has the fields, types, or values that an application requires. Validate
