@@ -1,0 +1,275 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title-2 desc-2">
+  <title id="title-2">Redis Strings: Key-Value Caching and Atomic Operations</title>
+  <desc id="desc-2">Illustrates the simplest Redis structure: scalar key-value storage with TTL expiration for API responses and single-threaded atomic counter increments without concurrency races.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-line: #94A3B8;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #F0F9FF;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+        --diagram-code-bg: #0F172A;
+        --diagram-code-text: #38BDF8;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #162235;
+          --diagram-title: #F1F5F9;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-line: #64748B;
+          --diagram-accent: #38BDF8;
+          --diagram-accent-surface: #0C2A44;
+          --diagram-accent-border: #0284C7;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #059669;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #D97706;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-surface: #2E1065;
+          --diagram-purple-border: #7C3AED;
+          --diagram-danger: #F87171;
+          --diagram-danger-surface: #450A0A;
+          --diagram-danger-border: #DC2626;
+          --badge-accent-text: #082F49;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+          --badge-danger-text: #450A0A;
+          --diagram-code-bg: #020617;
+          --diagram-code-text: #38BDF8;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .25;
+        }
+      }
+      :root[data-theme="dark"], [data-theme="dark"] {
+        --diagram-bg: #0F172A;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #162235;
+        --diagram-title: #F1F5F9;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-line: #64748B;
+        --diagram-accent: #38BDF8;
+        --diagram-accent-surface: #0C2A44;
+        --diagram-accent-border: #0284C7;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #059669;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #D97706;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-surface: #2E1065;
+        --diagram-purple-border: #7C3AED;
+        --diagram-danger: #F87171;
+        --diagram-danger-surface: #450A0A;
+        --diagram-danger-border: #DC2626;
+        --badge-accent-text: #082F49;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+        --badge-danger-text: #450A0A;
+        --diagram-code-bg: #020617;
+        --diagram-code-text: #38BDF8;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .25;
+      }
+      :root[data-theme="light"], [data-theme="light"] {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-line: #94A3B8;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #F0F9FF;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+        --diagram-code-bg: #0F172A;
+        --diagram-code-text: #38BDF8;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+      }
+      text {
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+      .t-title { font-weight: 700; fill: var(--diagram-title); }
+      .t-text { fill: var(--diagram-text); }
+      .t-muted { fill: var(--diagram-text-muted); }
+      .t-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream, .pulse-beacon, .animated-element, .flow-path {
+          animation: none !important;
+        }
+        .flow-packet, circle[class*="dot"], circle[class*="packet"] {
+          display: none !important;
+        }
+      }
+    </style>
+    <filter id="shadow-2" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+    <marker id="arrow-blue-2" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent)"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="420" rx="12" fill="var(--diagram-bg)"/>
+  <rect width="960" height="420" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+
+  <!-- Header -->
+  <g transform="translate(30, 20)">
+    <rect x="0" y="0" width="170" height="18" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+    <text x="85" y="12.5" font-size="9" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle" letter-spacing="0.5">DATA STRUCTURE 1: STRINGS</text>
+    <text x="0" y="38" font-size="18" class="t-title">Strings: Cached Payloads, Expiration, and Atomic Counters</text>
+  </g>
+
+  <!-- Left Card: Cache-Aside Flow with TTL -->
+  <g transform="translate(30, 75)" filter="url(#shadow-2)">
+    <rect x="0" y="0" width="435" height="325" rx="10" fill="var(--diagram-surface)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 425 0 Q 435 0 435 10 L 435 30 L 0 30 Z" fill="var(--diagram-accent-surface)"/>
+    <text x="16" y="20" font-size="11.5" font-weight="700" fill="var(--diagram-accent)">Cache-Aside with TTL Expiration</text>
+    <rect x="330" y="6" width="90" height="18" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-accent-border)" stroke-width="0.8"/>
+    <text x="375" y="18" font-size="9" font-weight="600" fill="var(--diagram-accent)" text-anchor="middle">TTL Lifecycle</text>
+
+    <!-- API Server Node -->
+    <rect x="20" y="45" width="110" height="80" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="75" y="75" font-size="11" class="t-title" text-anchor="middle">API Server</text>
+    <text x="75" y="93" font-size="9.5" class="t-muted" text-anchor="middle">Application Tier</text>
+
+    <!-- Connectors -->
+    <!-- Outbound GET -->
+    <line x1="130" y1="68" x2="245" y2="68" stroke="var(--diagram-accent)" stroke-width="1.5" marker-end="url(#arrow-blue-2)"/>
+    <text x="187" y="62" font-size="9" class="t-mono" fill="var(--diagram-accent)" text-anchor="middle">GET product:42</text>
+    <!-- Inbound Return -->
+    <line x1="245" y1="102" x2="135" y2="102" stroke="var(--diagram-accent)" stroke-width="1.5" marker-end="url(#arrow-blue-2)"/>
+    <text x="187" y="117" font-size="9" class="t-mono" fill="var(--diagram-accent)" text-anchor="middle">"In Stock"</text>
+
+    <!-- Animated Data Packets -->
+    <circle r="3.5" fill="var(--diagram-accent)" class="flow-packet" opacity="0">
+      <animateMotion path="M 130 68 L 245 68" dur="2s" repeatCount="indefinite"/>
+      <set attributeName="opacity" to="1" begin="0.1s"/>
+    </circle>
+    <circle r="3.5" fill="var(--diagram-accent)" class="flow-packet" opacity="0">
+      <animateMotion path="M 245 102 L 135 102" dur="2s" begin="1s" repeatCount="indefinite"/>
+      <set attributeName="opacity" to="1" begin="1.1s"/>
+    </circle>
+
+    <!-- Redis Store Node -->
+    <rect x="250" y="45" width="165" height="85" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+    <text x="332" y="65" font-size="10" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">Key-Value in Redis</text>
+    <rect x="260" y="73" width="145" height="24" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+    <text x="332" y="89" font-size="9.5" class="t-mono" fill="var(--diagram-title)" text-anchor="middle">product:42 → "In Stock"</text>
+    <rect x="260" y="103" width="145" height="18" rx="3" fill="var(--diagram-surface-subtle)"/>
+    <text x="332" y="116" font-size="9" class="t-mono" fill="var(--diagram-warning)" text-anchor="middle">TTL: 300s (Auto-Expire)</text>
+
+    <!-- Code in Action Box -->
+    <rect x="20" y="145" width="395" height="105" rx="6" fill="var(--diagram-code-bg)"/>
+    <text x="32" y="168" font-size="10.5" class="t-mono" fill="var(--diagram-code-text)">SET product:42 "In Stock" EX 300</text>
+    <text x="32" y="188" font-size="10" class="t-mono" fill="#94A3B8"># Response: OK</text>
+    <text x="32" y="208" font-size="10.5" class="t-mono" fill="var(--diagram-code-text)">GET product:42</text>
+    <text x="32" y="228" font-size="10" class="t-mono" fill="#34D399"># Returns "In Stock" (Sub-millisecond RAM hit)</text>
+
+    <!-- Benefit Note -->
+    <rect x="20" y="260" width="395" height="50" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="32" y="278" font-size="10" class="t-title">Best For:</text>
+    <text x="85" y="278" font-size="10" class="t-text">Caching API responses, JWT session revoking, and tokens.</text>
+    <text x="32" y="296" font-size="9.5" class="t-muted"><tspan font-weight="600" fill="var(--diagram-accent)">EX 300</tspan> automatically purges the key after 5 minutes, preventing cache bloat.</text>
+
+    <rect x="0" y="0" width="435" height="325" rx="10" fill="none" stroke="var(--diagram-accent-border)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Right Card: Atomic Counters -->
+  <g transform="translate(495, 75)" filter="url(#shadow-2)">
+    <rect x="0" y="0" width="435" height="325" rx="10" fill="var(--diagram-surface)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 425 0 Q 435 0 435 10 L 435 30 L 0 30 Z" fill="var(--diagram-success-surface)"/>
+    <text x="16" y="20" font-size="11.5" font-weight="700" fill="var(--diagram-success)">Single-Threaded Atomic Counters</text>
+    <rect x="330" y="6" width="90" height="18" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-success-border)" stroke-width="0.8"/>
+    <text x="375" y="18" font-size="9" font-weight="600" fill="var(--diagram-success)" text-anchor="middle">Zero Race Hazards</text>
+
+    <!-- Three Concurrent Threads -->
+    <g transform="translate(20, 45)">
+      <rect x="0" y="0" width="115" height="28" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="57" y="18" font-size="9.5" class="t-mono" fill="var(--diagram-title)" text-anchor="middle">Thread 1: INCR</text>
+      <rect x="135" y="0" width="115" height="28" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="192" y="18" font-size="9.5" class="t-mono" fill="var(--diagram-title)" text-anchor="middle">Thread 2: INCR</text>
+      <rect x="270" y="0" width="115" height="28" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="327" y="18" font-size="9.5" class="t-mono" fill="var(--diagram-title)" text-anchor="middle">Thread 3: INCR</text>
+
+      <!-- Converging Arrows -->
+      <path d="M 57 28 L 57 44 Q 57 52 70 52 L 180 52" fill="none" stroke="var(--diagram-success)" stroke-width="1.2"/>
+      <line x1="192" y1="28" x2="192" y2="52" stroke="var(--diagram-success)" stroke-width="1.2"/>
+      <path d="M 327 28 L 327 44 Q 327 52 314 52 L 205 52" fill="none" stroke="var(--diagram-success)" stroke-width="1.2"/>
+      <line x1="192" y1="52" x2="192" y2="60" stroke="var(--diagram-success)" stroke-width="1.5" marker-end="url(#arrow-blue-2)"/>
+    </g>
+
+    <!-- Event Loop Execution -->
+    <g transform="translate(115, 115)">
+      <rect x="0" y="0" width="205" height="26" rx="5" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1"/>
+      <text x="102" y="17" font-size="9.5" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">Redis Event Loop (Serialized O(1))</text>
+    </g>
+
+    <!-- Code Block -->
+    <rect x="20" y="145" width="395" height="105" rx="6" fill="var(--diagram-code-bg)"/>
+    <text x="32" y="168" font-size="10.5" class="t-mono" fill="var(--diagram-code-text)">INCR rate:limit:user_42</text>
+    <text x="32" y="188" font-size="10" class="t-mono" fill="#34D399"># Atomically returns 1 (no locks needed)</text>
+    <text x="32" y="208" font-size="10.5" class="t-mono" fill="var(--diagram-code-text)">EXPIRE rate:limit:user_42 60</text>
+    <text x="32" y="228" font-size="10" class="t-mono" fill="#94A3B8"># Sets 1-minute rolling rate window</text>
+
+    <!-- Benefit Note -->
+    <rect x="20" y="260" width="395" height="50" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="32" y="278" font-size="10" class="t-title">Best For:</text>
+    <text x="85" y="278" font-size="10" class="t-text">API rate limiting, real-time page views, and inventory holds.</text>
+    <text x="32" y="296" font-size="9.5" class="t-muted">Eliminates database row contention and guarantees race-free updates at 100K+ QPS.</text>
+
+    <rect x="0" y="0" width="435" height="325" rx="10" fill="none" stroke="var(--diagram-success-border)" stroke-width="1.2"/>
+  </g>
+</svg>

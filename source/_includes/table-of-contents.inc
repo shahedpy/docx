@@ -123,7 +123,7 @@ Browse by goal
    * :doc:`Analyze data and build analytics pipelines <data_analytics/index>`
      Analysis fundamentals, Excel, Python and pandas, visualization, machine learning, model evaluation, data pipelines, BI, and orchestration.
    * :doc:`Architect distributed systems <system_analysis_and_design/index>`
-     Requirements analysis, the :doc:`System Design Roadmap <system_analysis_and_design/roadmap>`, system modeling, service architecture, data scaling, event systems, reliability, and capacity planning.
+     Requirements analysis, the :doc:`System Design Roadmap <system_analysis_and_design/roadmap>`, system modeling, service architecture, data scaling, :doc:`caching <system_analysis_and_design/caching>`, :doc:`Redis data structures <system_analysis_and_design/redis>`, event systems, reliability, and capacity planning.
    * :doc:`Develop secure backend services <backend/index>`
      API design, authentication, token vaults, Django, FastAPI, and release checklists.
      For Django layout choices, see :doc:`application organization <backend/django/application_directory>`.
@@ -151,6 +151,8 @@ Reference and further reading
   autonomous domain services, API gateways, database-per-service, sagas, Docker, Kubernetes, and observability.
 - :doc:`System design practice <system_analysis_and_design/interview_questions>`:
   realistic architecture interview scenarios and trade-off analyses.
+- :doc:`Redis architecture and data structures <system_analysis_and_design/redis>`:
+  in-memory engine, strings, hashes, lists, sets, sorted sets, streams, and geospatial indexes.
 - :doc:`Spring Boot <backend/spring_boot/index>`, :doc:`Django <backend/django/index>`,
   and :doc:`FastAPI <backend/fastapi/index>`: framework-specific implementation guides.
 - :doc:`Organizing Django Applications Using an apps/ Directory <backend/django/application_directory>`:

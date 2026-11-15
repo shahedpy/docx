@@ -644,7 +644,9 @@ Redis
 ~~~~~
 
 Redis is an open-source, in-memory data store supporting rich data structures, persistence,
-and clustering.
+and clustering. For an in-depth architectural guide to the seven native structures, memory
+encodings, streaming consumer groups, and proximity queries, see
+:doc:`Redis Architecture and Data Structures <redis>`.
 
 **Core Capabilities:**
 
@@ -750,6 +752,7 @@ Before deploying caching to production, verify each configuration requirement:
 Related Topics
 --------------
 
+- :doc:`redis` covers the seven core in-memory data structures, streams, and geospatial indexes.
 - :doc:`system_design` covers high-throughput data boundaries and scaling.
 - :doc:`database` covers primary storage engines, replication, and indexing.
 - :ref:`architecture-resilience-patterns` covers circuit breakers, retries, and fallbacks.

@@ -60,6 +60,7 @@ problem, jump directly to the relevant guide.
    before deployment.
 6. After operating a working application, study :doc:`database choices <../system_analysis_and_design/database>`,
    :doc:`caching <../system_analysis_and_design/caching>`,
+   :doc:`Redis in-memory architecture <../system_analysis_and_design/redis>`,
    :doc:`event-driven work <../system_analysis_and_design/event_driven_systems>`,
    and :doc:`system design <../system_analysis_and_design/system_design>`.
 
@@ -87,6 +88,7 @@ Related Guides
 - :doc:`Production Launch Checklist <production_launch_checklist>`
 - :doc:`Shipping Checklist <shipping_checklist>`
 - :doc:`System Design <../system_analysis_and_design/system_design>`
+- :doc:`Redis Architecture and Data Structures <../system_analysis_and_design/redis>`
 - :doc:`SQL <../sql/index>`
 - :doc:`PostgreSQL <../postgres/index>`
 - :doc:`Authentication <../authentication/index>`

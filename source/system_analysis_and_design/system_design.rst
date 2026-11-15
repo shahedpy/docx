@@ -837,6 +837,7 @@ Data and performance
 
    database
    caching
+   redis
 
 Interfaces, reliability, and security
 -------------------------------------

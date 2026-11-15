@@ -1,0 +1,311 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title-7 desc-7">
+  <title id="title-7">Redis Streams: Append-Only Event Pipelines and Consumer Groups</title>
+  <desc id="desc-7">Illustrates persistent append-only event logs with timestamp IDs, consumer groups for message distribution across multiple workers, and acknowledgment handling via XACK.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-line: #94A3B8;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #F0F9FF;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+        --diagram-code-bg: #0F172A;
+        --diagram-code-text: #38BDF8;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #162235;
+          --diagram-title: #F1F5F9;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-line: #64748B;
+          --diagram-accent: #38BDF8;
+          --diagram-accent-surface: #0C2A44;
+          --diagram-accent-border: #0284C7;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #059669;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #D97706;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-surface: #2E1065;
+          --diagram-purple-border: #7C3AED;
+          --diagram-danger: #F87171;
+          --diagram-danger-surface: #450A0A;
+          --diagram-danger-border: #DC2626;
+          --badge-accent-text: #082F49;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+          --badge-danger-text: #450A0A;
+          --diagram-code-bg: #020617;
+          --diagram-code-text: #38BDF8;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .25;
+        }
+      }
+      :root[data-theme="dark"], [data-theme="dark"] {
+        --diagram-bg: #0F172A;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #162235;
+        --diagram-title: #F1F5F9;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-line: #64748B;
+        --diagram-accent: #38BDF8;
+        --diagram-accent-surface: #0C2A44;
+        --diagram-accent-border: #0284C7;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #059669;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #D97706;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-surface: #2E1065;
+        --diagram-purple-border: #7C3AED;
+        --diagram-danger: #F87171;
+        --diagram-danger-surface: #450A0A;
+        --diagram-danger-border: #DC2626;
+        --badge-accent-text: #082F49;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+        --badge-danger-text: #450A0A;
+        --diagram-code-bg: #020617;
+        --diagram-code-text: #38BDF8;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .25;
+      }
+      :root[data-theme="light"], [data-theme="light"] {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-line: #94A3B8;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #F0F9FF;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+        --diagram-code-bg: #0F172A;
+        --diagram-code-text: #38BDF8;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+      }
+      text {
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+      .t-title { font-weight: 700; fill: var(--diagram-title); }
+      .t-text { fill: var(--diagram-text); }
+      .t-muted { fill: var(--diagram-text-muted); }
+      .t-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream, .pulse-beacon, .animated-element, .flow-path {
+          animation: none !important;
+        }
+        .flow-packet, circle[class*="dot"], circle[class*="packet"] {
+          display: none !important;
+        }
+      }
+    </style>
+    <filter id="shadow-7" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+    <marker id="arrow-amber-7" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-warning)"/>
+    </marker>
+    <marker id="arrow-blue-7" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent)"/>
+    </marker>
+    <marker id="arrow-success-7" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-success)"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="420" rx="12" fill="var(--diagram-bg)"/>
+  <rect width="960" height="420" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+
+  <!-- Header -->
+  <g transform="translate(30, 20)">
+    <rect x="0" y="0" width="165" height="18" rx="4" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1"/>
+    <text x="82.5" y="12.5" font-size="9" font-weight="700" fill="var(--diagram-warning)" text-anchor="middle" letter-spacing="0.5">DATA STRUCTURE 6: STREAMS</text>
+    <text x="0" y="38" font-size="18" class="t-title">Streams: Append-Only Event Pipelines and Consumer Groups</text>
+  </g>
+
+  <!-- Connectors (DOM rendered behind) -->
+  <!-- Producer to Stream -->
+  <line x1="175" y1="135" x2="225" y2="135" stroke="var(--diagram-warning)" stroke-width="2" marker-end="url(#arrow-amber-7)"/>
+  <!-- Stream to Consumer Group -->
+  <line x1="565" y1="135" x2="615" y2="135" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#arrow-blue-7)"/>
+  <!-- Return XACK Path from Consumer Group to Stream -->
+  <path d="M 615 195 L 430 195 Q 420 195 420 185 L 420 175" fill="none" stroke="var(--diagram-success)" stroke-width="1.5" stroke-dasharray="4 2" marker-end="url(#arrow-success-7)"/>
+  <text x="515" y="210" font-size="8.5" class="t-mono" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">XACK (Acknowledge Processed Event)</text>
+
+  <!-- Animated Moving Packets -->
+  <circle r="4" fill="var(--diagram-warning)" class="flow-packet" opacity="0">
+    <animateMotion path="M 175 135 L 225 135" dur="2s" repeatCount="indefinite"/>
+    <set attributeName="opacity" to="1" begin="0.1s"/>
+  </circle>
+  <circle r="4" fill="var(--diagram-accent)" class="flow-packet" opacity="0">
+    <animateMotion path="M 565 135 L 615 135" dur="2s" begin="0.8s" repeatCount="indefinite"/>
+    <set attributeName="opacity" to="1" begin="0.9s"/>
+  </circle>
+
+  <!-- Left: Order Service Producer -->
+  <g transform="translate(30, 80)" filter="url(#shadow-7)">
+    <rect x="0" y="0" width="145" height="115" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 137 0 Q 145 0 145 8 L 145 26 L 0 26 Z" fill="var(--diagram-warning-surface)"/>
+    <text x="72" y="17" font-size="10" font-weight="700" fill="var(--diagram-warning)" text-anchor="middle">ORDER SERVICE</text>
+    <text x="72" y="46" font-size="11" class="t-title" text-anchor="middle">Event Producer</text>
+    <text x="72" y="62" font-size="8.5" class="t-muted" text-anchor="middle">Emits Order Facts</text>
+    <rect x="10" y="72" width="125" height="30" rx="4" fill="var(--diagram-code-bg)"/>
+    <text x="72" y="91" font-size="8.5" class="t-mono" fill="var(--diagram-code-text)" text-anchor="middle">XADD orders:events</text>
+    <rect x="0" y="0" width="145" height="115" rx="8" fill="none" stroke="var(--diagram-warning-border)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Middle: Redis Stream Append-Only Log -->
+  <g transform="translate(230, 75)" filter="url(#shadow-7)">
+    <rect x="0" y="0" width="335" height="150" rx="10" fill="var(--diagram-surface)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 325 0 Q 335 0 335 10 L 335 28 L 0 28 Z" fill="var(--diagram-surface-subtle)"/>
+    <text x="16" y="19" font-size="11" font-weight="700" fill="var(--diagram-title)">Redis Stream: "orders:events"</text>
+    <rect x="235" y="5" width="90" height="18" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="0.8"/>
+    <text x="280" y="17" font-size="8.5" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="middle">Append-Only</text>
+
+    <!-- Event 101 -->
+    <rect x="15" y="38" width="305" height="28" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="0.8"/>
+    <text x="25" y="55" font-size="9" class="t-mono" font-weight="700" fill="var(--diagram-accent)">ID: 173812-1</text>
+    <text x="115" y="55" font-size="9" class="t-mono" fill="var(--diagram-title)">orderId: 42</text>
+    <text x="210" y="55" font-size="9" class="t-mono" fill="var(--diagram-success)">status: paid</text>
+
+    <!-- Event 102 -->
+    <rect x="15" y="70" width="305" height="28" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="0.8"/>
+    <text x="25" y="87" font-size="9" class="t-mono" font-weight="700" fill="var(--diagram-accent)">ID: 173812-2</text>
+    <text x="115" y="87" font-size="9" class="t-mono" fill="var(--diagram-title)">orderId: 43</text>
+    <text x="210" y="87" font-size="9" class="t-mono" fill="var(--diagram-warning)">status: packed</text>
+
+    <!-- Event 103 -->
+    <rect x="15" y="102" width="305" height="28" rx="4" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1"/>
+    <text x="25" y="119" font-size="9" class="t-mono" font-weight="700" fill="var(--diagram-warning)">ID: 173812-3</text>
+    <text x="115" y="119" font-size="9" class="t-mono" fill="var(--diagram-title)">orderId: 44</text>
+    <text x="210" y="119" font-size="9" class="t-mono" fill="var(--diagram-accent)">status: shipped</text>
+
+    <text x="167" y="142" font-size="8.5" class="t-muted" text-anchor="middle">Radix tree + listpack • Auto-generated monotonic millisecond IDs</text>
+    <rect x="0" y="0" width="335" height="150" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Right: Consumer Group & Workers -->
+  <g transform="translate(620, 75)" filter="url(#shadow-7)">
+    <rect x="0" y="0" width="310" height="160" rx="10" fill="var(--diagram-surface)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 300 0 Q 310 0 310 10 L 310 28 L 0 28 Z" fill="var(--diagram-accent-surface)"/>
+    <text x="16" y="19" font-size="11" font-weight="700" fill="var(--diagram-accent)">Consumer Group: "order-workers"</text>
+    <rect x="215" y="5" width="85" height="18" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-accent-border)" stroke-width="0.8"/>
+    <text x="257" y="17" font-size="8.5" font-weight="600" fill="var(--diagram-accent)" text-anchor="middle">XREADGROUP</text>
+
+    <!-- Worker A -->
+    <g transform="translate(15, 36)">
+      <rect x="0" y="0" width="280" height="32" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="12" y="20" font-size="9.5" font-weight="700" fill="var(--diagram-title)">Worker A</text>
+      <text x="80" y="20" font-size="9" class="t-mono" fill="var(--diagram-success)">Processing Event 101</text>
+      <circle cx="265" cy="16" r="4" fill="var(--diagram-success)"/>
+    </g>
+
+    <!-- Worker B -->
+    <g transform="translate(15, 74)">
+      <rect x="0" y="0" width="280" height="32" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="12" y="20" font-size="9.5" font-weight="700" fill="var(--diagram-title)">Worker B</text>
+      <text x="80" y="20" font-size="9" class="t-mono" fill="var(--diagram-warning)">Processing Event 102</text>
+      <circle cx="265" cy="16" r="4" fill="var(--diagram-warning)"/>
+    </g>
+
+    <!-- Worker C -->
+    <g transform="translate(15, 112)">
+      <rect x="0" y="0" width="280" height="32" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="12" y="20" font-size="9.5" font-weight="700" fill="var(--diagram-title)">Worker C</text>
+      <text x="80" y="20" font-size="9" class="t-mono" fill="var(--diagram-accent)">Processing Event 103</text>
+      <circle cx="265" cy="16" r="4" fill="var(--diagram-accent)"/>
+    </g>
+
+    <rect x="0" y="0" width="310" height="160" rx="10" fill="none" stroke="var(--diagram-accent-border)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Bottom Comparison Card: Streams vs Pub/Sub -->
+  <g transform="translate(30, 245)" filter="url(#shadow-7)">
+    <rect x="0" y="0" width="900" height="155" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 892 0 Q 900 0 900 8 L 900 28 L 0 28 Z" fill="var(--diagram-surface-subtle)"/>
+    <text x="20" y="19" font-size="11" font-weight="700" fill="var(--diagram-title)">Architectural Trade-Off: Redis Streams vs. Redis Pub/Sub</text>
+
+    <!-- Table -->
+    <g transform="translate(20, 36)">
+      <!-- Table Header -->
+      <rect x="0" y="0" width="860" height="22" fill="var(--diagram-surface-subtle)"/>
+      <text x="15" y="15" font-size="9" font-weight="700" fill="var(--diagram-title)">Feature</text>
+      <text x="220" y="15" font-size="9" font-weight="700" fill="var(--diagram-accent)">Redis Streams</text>
+      <text x="540" y="15" font-size="9" font-weight="700" fill="var(--diagram-text-muted)">Redis Pub/Sub</text>
+      <line x1="0" y1="22" x2="860" y2="22" stroke="var(--diagram-border)" stroke-width="1"/>
+
+      <!-- Row 1 -->
+      <text x="15" y="38" font-size="9" class="t-title">Persistence &amp; History</text>
+      <text x="220" y="38" font-size="9" fill="var(--diagram-success)" font-weight="600">Persistent log on disk (RDB/AOF); new consumers can replay history.</text>
+      <text x="540" y="38" font-size="9" class="t-muted">Fire-and-forget; messages lost if subscriber is disconnected.</text>
+      <line x1="0" y1="46" x2="860" y2="46" stroke="var(--diagram-border)" stroke-width="0.6"/>
+
+      <!-- Row 2 -->
+      <text x="15" y="62" font-size="9" class="t-title">Consumer Scaling</text>
+      <text x="220" y="62" font-size="9" fill="var(--diagram-success)" font-weight="600">Consumer Groups divide and load-balance messages across workers.</text>
+      <text x="540" y="62" font-size="9" class="t-muted">Broadcast only; all connected subscribers receive every message.</text>
+      <line x1="0" y1="70" x2="860" y2="70" stroke="var(--diagram-border)" stroke-width="0.6"/>
+
+      <!-- Row 3 -->
+      <text x="15" y="86" font-size="9" class="t-title">Delivery Guarantees</text>
+      <text x="220" y="86" font-size="9" fill="var(--diagram-success)" font-weight="600">At-least-once via Pending Entries List (PEL) and XACK acknowledgments.</text>
+      <text x="540" y="86" font-size="9" class="t-muted">At-most-once with zero delivery confirmation or retry mechanism.</text>
+    </g>
+
+    <rect x="0" y="0" width="900" height="155" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1.2"/>
+  </g>
+</svg>

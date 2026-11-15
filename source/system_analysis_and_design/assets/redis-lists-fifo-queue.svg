@@ -1,0 +1,298 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title-4 desc-4">
+  <title id="title-4">Redis Lists: FIFO Queue and Producer-Consumer Architecture</title>
+  <desc id="desc-4">Illustrates ordered string sequences functioning as a FIFO job queue with LPUSH appending to the left head and BRPOP blocking-popping from the right tail.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-line: #94A3B8;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #F0F9FF;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+        --diagram-code-bg: #0F172A;
+        --diagram-code-text: #38BDF8;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #162235;
+          --diagram-title: #F1F5F9;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-line: #64748B;
+          --diagram-accent: #38BDF8;
+          --diagram-accent-surface: #0C2A44;
+          --diagram-accent-border: #0284C7;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #059669;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #D97706;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-surface: #2E1065;
+          --diagram-purple-border: #7C3AED;
+          --diagram-danger: #F87171;
+          --diagram-danger-surface: #450A0A;
+          --diagram-danger-border: #DC2626;
+          --badge-accent-text: #082F49;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+          --badge-danger-text: #450A0A;
+          --diagram-code-bg: #020617;
+          --diagram-code-text: #38BDF8;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .25;
+        }
+      }
+      :root[data-theme="dark"], [data-theme="dark"] {
+        --diagram-bg: #0F172A;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #162235;
+        --diagram-title: #F1F5F9;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-line: #64748B;
+        --diagram-accent: #38BDF8;
+        --diagram-accent-surface: #0C2A44;
+        --diagram-accent-border: #0284C7;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #059669;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #D97706;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-surface: #2E1065;
+        --diagram-purple-border: #7C3AED;
+        --diagram-danger: #F87171;
+        --diagram-danger-surface: #450A0A;
+        --diagram-danger-border: #DC2626;
+        --badge-accent-text: #082F49;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+        --badge-danger-text: #450A0A;
+        --diagram-code-bg: #020617;
+        --diagram-code-text: #38BDF8;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .25;
+      }
+      :root[data-theme="light"], [data-theme="light"] {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-line: #94A3B8;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #F0F9FF;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+        --diagram-code-bg: #0F172A;
+        --diagram-code-text: #38BDF8;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+      }
+      text {
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+      .t-title { font-weight: 700; fill: var(--diagram-title); }
+      .t-text { fill: var(--diagram-text); }
+      .t-muted { fill: var(--diagram-text-muted); }
+      .t-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream, .pulse-beacon, .animated-element, .flow-path {
+          animation: none !important;
+        }
+        .flow-packet, circle[class*="dot"], circle[class*="packet"] {
+          display: none !important;
+        }
+      }
+    </style>
+    <filter id="shadow-4" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+    <marker id="arrow-amber-4" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-warning)"/>
+    </marker>
+    <marker id="arrow-success-4" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-success)"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="420" rx="12" fill="var(--diagram-bg)"/>
+  <rect width="960" height="420" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+
+  <!-- Header -->
+  <g transform="translate(30, 20)">
+    <rect x="0" y="0" width="150" height="18" rx="4" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1"/>
+    <text x="75" y="12.5" font-size="9" font-weight="700" fill="var(--diagram-warning)" text-anchor="middle" letter-spacing="0.5">DATA STRUCTURE 3: LISTS</text>
+    <text x="0" y="38" font-size="18" class="t-title">Lists: FIFO Task Queues and Producer-Consumer Workflows</text>
+  </g>
+
+  <!-- Flow Track Connectors (DOM rendered behind nodes) -->
+  <!-- Producer to List Head -->
+  <line x1="170" y1="145" x2="235" y2="145" stroke="var(--diagram-warning)" stroke-width="2" marker-end="url(#arrow-amber-4)"/>
+  <!-- List Tail to Worker -->
+  <line x1="725" y1="145" x2="785" y2="145" stroke="var(--diagram-success)" stroke-width="2" marker-end="url(#arrow-success-4)"/>
+
+  <!-- Animated Moving Packets -->
+  <circle r="4" fill="var(--diagram-warning)" class="flow-packet" opacity="0">
+    <animateMotion path="M 170 145 L 235 145" dur="2s" repeatCount="indefinite"/>
+    <set attributeName="opacity" to="1" begin="0.1s"/>
+  </circle>
+  <circle r="4" fill="var(--diagram-success)" class="flow-packet" opacity="0">
+    <animateMotion path="M 725 145 L 785 145" dur="2s" begin="1s" repeatCount="indefinite"/>
+    <set attributeName="opacity" to="1" begin="1.1s"/>
+  </circle>
+
+  <!-- Left: Producer Node -->
+  <g transform="translate(30, 85)" filter="url(#shadow-4)">
+    <rect x="0" y="0" width="140" height="120" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 132 0 Q 140 0 140 8 L 140 26 L 0 26 Z" fill="var(--diagram-warning-surface)"/>
+    <text x="70" y="17" font-size="10.5" font-weight="700" fill="var(--diagram-warning)" text-anchor="middle">PRODUCER</text>
+    <text x="70" y="48" font-size="12" class="t-title" text-anchor="middle">Web / API App</text>
+    <text x="70" y="65" font-size="9" class="t-muted" text-anchor="middle">Dispatches Job</text>
+    <rect x="12" y="75" width="116" height="32" rx="4" fill="var(--diagram-code-bg)"/>
+    <text x="70" y="94" font-size="9" class="t-mono" fill="var(--diagram-code-text)" text-anchor="middle">LPUSH jobs e101</text>
+    <rect x="0" y="0" width="140" height="120" rx="8" fill="none" stroke="var(--diagram-warning-border)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Middle: Redis List Queue Container -->
+  <g transform="translate(240, 75)" filter="url(#shadow-4)">
+    <rect x="0" y="0" width="480" height="140" rx="10" fill="var(--diagram-surface)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 470 0 Q 480 0 480 10 L 480 28 L 0 28 Z" fill="var(--diagram-surface-subtle)"/>
+    <text x="20" y="19" font-size="11" font-weight="700" fill="var(--diagram-title)">Redis List: "jobs" (FIFO Work Queue)</text>
+    <rect x="365" y="5" width="105" height="18" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="0.8"/>
+    <text x="417" y="17" font-size="8.5" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="middle">Internal: quicklist</text>
+
+    <!-- Sub-headers for Queue Ends -->
+    <text x="25" y="44" font-size="9.5" font-weight="700" fill="var(--diagram-warning)">← Left (Head: Newest)</text>
+    <text x="455" y="44" font-size="9.5" font-weight="700" fill="var(--diagram-success)" text-anchor="end">Right (Tail: Oldest) →</text>
+
+    <!-- Queue Cells -->
+    <g transform="translate(20, 52)">
+      <!-- Cell 1: Job D (Incoming) -->
+      <rect x="0" y="0" width="100" height="48" rx="6" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning)" stroke-width="1.5" stroke-dasharray="4 2"/>
+      <text x="50" y="22" font-size="10" class="t-mono" font-weight="700" fill="var(--diagram-warning)" text-anchor="middle">Job D (New)</text>
+      <text x="50" y="38" font-size="8.5" class="t-mono" fill="var(--diagram-text-muted)" text-anchor="middle">email_101</text>
+
+      <text x="106" y="28" font-size="11" fill="var(--diagram-text-muted)">→</text>
+
+      <!-- Cell 2: Job C -->
+      <rect x="114" y="0" width="100" height="48" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="164" y="22" font-size="10" class="t-mono" fill="var(--diagram-title)" text-anchor="middle">Job C</text>
+      <text x="164" y="38" font-size="8.5" class="t-mono" fill="var(--diagram-text-muted)" text-anchor="middle">invoice_42</text>
+
+      <text x="220" y="28" font-size="11" fill="var(--diagram-text-muted)">→</text>
+
+      <!-- Cell 3: Job B -->
+      <rect x="228" y="0" width="100" height="48" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="278" y="22" font-size="10" class="t-mono" fill="var(--diagram-title)" text-anchor="middle">Job B</text>
+      <text x="278" y="38" font-size="8.5" class="t-mono" fill="var(--diagram-text-muted)" text-anchor="middle">sync_user</text>
+
+      <text x="334" y="28" font-size="11" fill="var(--diagram-text-muted)">→</text>
+
+      <!-- Cell 4: Job A (Next to be consumed) -->
+      <rect x="342" y="0" width="98" height="48" rx="6" fill="var(--diagram-success-surface)" stroke="var(--diagram-success)" stroke-width="1.5"/>
+      <text x="391" y="22" font-size="10" class="t-mono" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">Job A (Oldest)</text>
+      <text x="391" y="38" font-size="8.5" class="t-mono" fill="var(--diagram-text-muted)" text-anchor="middle">report_09</text>
+    </g>
+
+    <text x="240" y="125" font-size="9.5" class="t-muted" text-anchor="middle">Push from left (LPUSH) in O(1) time • Consume from right (BRPOP) in O(1) time</text>
+    <rect x="0" y="0" width="480" height="140" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Right: Worker Node -->
+  <g transform="translate(790, 85)" filter="url(#shadow-4)">
+    <rect x="0" y="0" width="140" height="120" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 132 0 Q 140 0 140 8 L 140 26 L 0 26 Z" fill="var(--diagram-success-surface)"/>
+    <text x="70" y="17" font-size="10.5" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">WORKER</text>
+    <text x="70" y="48" font-size="12" class="t-title" text-anchor="middle">Background Job</text>
+    <text x="70" y="65" font-size="9" class="t-muted" text-anchor="middle">Pulls &amp; Executes</text>
+    <rect x="12" y="75" width="116" height="32" rx="4" fill="var(--diagram-code-bg)"/>
+    <text x="70" y="94" font-size="9" class="t-mono" fill="#34D399" text-anchor="middle">BRPOP jobs 0</text>
+    <rect x="0" y="0" width="140" height="120" rx="8" fill="none" stroke="var(--diagram-success-border)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Bottom Commands & Best Practices Card -->
+  <g transform="translate(30, 235)" filter="url(#shadow-4)">
+    <rect x="0" y="0" width="900" height="165" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 892 0 Q 900 0 900 8 L 900 28 L 0 28 Z" fill="var(--diagram-surface-subtle)"/>
+    <text x="20" y="19" font-size="11" font-weight="700" fill="var(--diagram-title)">Redis Lists in Action: Production Patterns</text>
+
+    <!-- 3 Column Pattern Grid -->
+    <!-- Col 1: Simple Queue -->
+    <g transform="translate(20, 38)">
+      <rect x="0" y="0" width="270" height="112" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="14" y="20" font-size="10" font-weight="700" fill="var(--diagram-title)">1. Simple FIFO Queue</text>
+      <text x="14" y="38" font-size="9.5" class="t-mono" fill="var(--diagram-accent)">LPUSH jobs task_id</text>
+      <text x="14" y="56" font-size="9.5" class="t-mono" fill="var(--diagram-success)">BRPOP jobs 0</text>
+      <text x="14" y="78" font-size="8.5" class="t-muted">BRPOP blocks until an element is pushed, avoiding CPU-spinning polling loops.</text>
+    </g>
+
+    <!-- Col 2: Capped List -->
+    <g transform="translate(310, 38)">
+      <rect x="0" y="0" width="270" height="112" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="14" y="20" font-size="10" font-weight="700" fill="var(--diagram-title)">2. Fixed-Size Activity Feed</text>
+      <text x="14" y="38" font-size="9.5" class="t-mono" fill="var(--diagram-accent)">LPUSH activity:u42 "login"</text>
+      <text x="14" y="56" font-size="9.5" class="t-mono" fill="var(--diagram-warning)">LTRIM activity:u42 0 99</text>
+      <text x="14" y="78" font-size="8.5" class="t-muted">Maintains the latest 100 events in constant memory, automatically dropping older elements.</text>
+    </g>
+
+    <!-- Col 3: Reliable Queue -->
+    <g transform="translate(600, 38)">
+      <rect x="0" y="0" width="280" height="112" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="14" y="20" font-size="10" font-weight="700" fill="var(--diagram-title)">3. Reliable Processing Queue</text>
+      <text x="14" y="38" font-size="9.5" class="t-mono" fill="var(--diagram-purple)">RPOPLPUSH jobs jobs:active</text>
+      <text x="14" y="56" font-size="9.5" class="t-mono" fill="var(--diagram-accent)">LREM jobs:active 1 task_id</text>
+      <text x="14" y="78" font-size="8.5" class="t-muted">Atomically transfers the job to an active queue; if worker crashes, job is safely re-queued.</text>
+    </g>
+
+    <rect x="0" y="0" width="900" height="165" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1.2"/>
+  </g>
+</svg>

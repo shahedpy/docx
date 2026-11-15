@@ -1,0 +1,321 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" role="img" aria-labelledby="title-1 desc-1">
+  <title id="title-1">Redis Architecture and Data Structures Topic Map</title>
+  <desc id="desc-1">Architectural overview illustrating Redis as a multi-model in-memory data platform connecting Strings, Hashes, Lists, Sets, Sorted Sets, Streams, and Geospatial indexes to real-world backend workloads.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-line: #94A3B8;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #F0F9FF;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+        --diagram-code-bg: #0F172A;
+        --diagram-code-text: #38BDF8;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #162235;
+          --diagram-title: #F1F5F9;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-line: #64748B;
+          --diagram-accent: #38BDF8;
+          --diagram-accent-surface: #0C2A44;
+          --diagram-accent-border: #0284C7;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #059669;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #D97706;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-surface: #2E1065;
+          --diagram-purple-border: #7C3AED;
+          --diagram-danger: #F87171;
+          --diagram-danger-surface: #450A0A;
+          --diagram-danger-border: #DC2626;
+          --badge-accent-text: #082F49;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+          --badge-danger-text: #450A0A;
+          --diagram-code-bg: #020617;
+          --diagram-code-text: #38BDF8;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .25;
+        }
+      }
+      :root[data-theme="dark"], [data-theme="dark"] {
+        --diagram-bg: #0F172A;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #162235;
+        --diagram-title: #F1F5F9;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-line: #64748B;
+        --diagram-accent: #38BDF8;
+        --diagram-accent-surface: #0C2A44;
+        --diagram-accent-border: #0284C7;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #059669;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #D97706;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-surface: #2E1065;
+        --diagram-purple-border: #7C3AED;
+        --diagram-danger: #F87171;
+        --diagram-danger-surface: #450A0A;
+        --diagram-danger-border: #DC2626;
+        --badge-accent-text: #082F49;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+        --badge-danger-text: #450A0A;
+        --diagram-code-bg: #020617;
+        --diagram-code-text: #38BDF8;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .25;
+      }
+      :root[data-theme="light"], [data-theme="light"] {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-line: #94A3B8;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #F0F9FF;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+        --diagram-code-bg: #0F172A;
+        --diagram-code-text: #38BDF8;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+      }
+      text {
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+      .t-title { font-weight: 700; fill: var(--diagram-title, #0F172A); }
+      .t-text { fill: var(--diagram-text, #1E293B); }
+      .t-muted { fill: var(--diagram-text-muted, #64748B); }
+      .t-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream, .pulse-beacon, .animated-element, .flow-path {
+          animation: none !important;
+        }
+        .flow-packet, circle[class*="dot"], circle[class*="packet"] {
+          display: none !important;
+        }
+      }
+    </style>
+    <filter id="shadow-1" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, 0.05)"/>
+    </filter>
+    <marker id="arrow-accent" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #0284C7)"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-purple, #7C3AED)"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-warning, #D97706)"/>
+    </marker>
+    <marker id="arrow-success" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-success, #059669)"/>
+    </marker>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="960" height="450" rx="12" fill="var(--diagram-bg, #F8FAFC)"/>
+  <rect width="960" height="450" rx="12" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+
+  <!-- Header -->
+  <g transform="translate(30, 24)">
+    <rect x="0" y="0" width="168" height="18" rx="4" fill="var(--diagram-accent-surface, #F0F9FF)" stroke="var(--diagram-accent-border, #BAE6FD)" stroke-width="1"/>
+    <text x="84" y="12.5" font-size="9" font-weight="700" fill="var(--diagram-accent, #0284C7)" text-anchor="middle" letter-spacing="0.5">TOPIC MAP &amp; OVERVIEW</text>
+    <text x="0" y="38" font-size="18" class="t-title">Redis Architecture: 7 Core In-Memory Data Structures</text>
+    <text x="0" y="54" font-size="11" class="t-muted">Choosing the right data structure simplifies backend design—moving beyond simple key-value caching to full system capabilities.</text>
+  </g>
+
+  <!-- Flow Paths from Center (Rendered behind nodes) -->
+  <!-- Left Side Connectors -->
+  <!-- Center top to Strings (x=280, y=128) -->
+  <path d="M 400 160 L 370 160 Q 360 160 360 150 L 360 138 Q 360 128 350 128 L 280 128" fill="none" stroke="var(--diagram-accent, #0284C7)" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+  <!-- Center mid to Lists (x=280, y=228) -->
+  <path d="M 400 185 L 320 185 Q 310 185 310 195 L 310 218 Q 310 228 300 228 L 280 228" fill="none" stroke="var(--diagram-warning, #D97706)" stroke-width="1.5" marker-end="url(#arrow-amber)"/>
+  <!-- Center bottom to Sets (x=280, y=328) -->
+  <path d="M 400 210 L 345 210 Q 335 210 335 220 L 335 318 Q 335 328 325 328 L 280 328" fill="none" stroke="var(--diagram-success, #059669)" stroke-width="1.5" marker-end="url(#arrow-success)"/>
+
+  <!-- Right Side Connectors -->
+  <!-- Center top to Hashes (x=680, y=128) -->
+  <path d="M 560 160 L 590 160 Q 600 160 600 150 L 600 138 Q 600 128 610 128 L 680 128" fill="none" stroke="var(--diagram-purple, #7C3AED)" stroke-width="1.5" marker-end="url(#arrow-purple)"/>
+  <!-- Center mid to Sorted Sets (x=680, y=228) -->
+  <path d="M 560 185 L 640 185 Q 650 185 650 195 L 650 218 Q 650 228 660 228 L 680 228" fill="none" stroke="var(--diagram-accent, #0284C7)" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+  <!-- Center bottom to Streams (x=680, y=328) -->
+  <path d="M 560 210 L 615 210 Q 625 210 625 220 L 625 318 Q 625 328 635 328 L 680 328" fill="none" stroke="var(--diagram-warning, #D97706)" stroke-width="1.5" marker-end="url(#arrow-amber)"/>
+
+  <!-- Bottom Connector to Geospatial (x=480, y=295) -->
+  <path d="M 480 235 L 480 295" fill="none" stroke="var(--diagram-success, #059669)" stroke-width="1.5" marker-end="url(#arrow-success)"/>
+
+  <!-- Central Hub: Redis In-Memory Engine -->
+  <g transform="translate(400, 135)" filter="url(#shadow-1)">
+    <!-- Base Cylinder / Server Housing -->
+    <rect x="0" y="0" width="160" height="100" rx="10" fill="var(--diagram-surface, #FFFFFF)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 150 0 Q 160 0 160 10 L 160 28 L 0 28 Z" fill="var(--diagram-accent-surface, #F0F9FF)"/>
+    <line x1="0" y1="28" x2="160" y2="28" stroke="var(--diagram-accent-border, #BAE6FD)" stroke-width="1"/>
+    <text x="80" y="19" font-size="11" font-weight="700" fill="var(--diagram-accent, #0284C7)" text-anchor="middle">REDIS SERVER</text>
+    <text x="80" y="48" font-size="13" class="t-title" text-anchor="middle">In-Memory Engine</text>
+    <text x="80" y="65" font-size="10" class="t-muted" text-anchor="middle">Single-Threaded Event Loop</text>
+    <rect x="25" y="73" width="110" height="18" rx="4" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    <text x="80" y="85.5" font-size="9" class="t-mono" fill="var(--diagram-accent, #0284C7)" text-anchor="middle">&lt; 1 ms Latency</text>
+    <rect x="0" y="0" width="160" height="100" rx="10" fill="none" stroke="var(--diagram-accent-border, #BAE6FD)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Left Column Cards -->
+  <!-- Card 1: Strings -->
+  <g transform="translate(30, 85)" filter="url(#shadow-1)">
+    <rect x="0" y="0" width="250" height="85" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 242 0 Q 250 0 250 8 L 250 24 L 0 24 Z" fill="var(--diagram-accent-surface, #F0F9FF)"/>
+    <text x="12" y="16" font-size="11" font-weight="700" fill="var(--diagram-accent, #0284C7)">1. STRINGS</text>
+    <rect x="138" y="4" width="104" height="16" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent-border, #BAE6FD)" stroke-width="0.8"/>
+    <text x="190" y="15" font-size="8.5" font-weight="600" fill="var(--diagram-accent, #0284C7)" text-anchor="middle">Cache &amp; Counters</text>
+    <text x="12" y="43" font-size="10" class="t-text">Scalar bytes, JSON, and counters.</text>
+    <text x="12" y="58" font-size="9.5" class="t-muted">Workload: API responses, sessions, rate limits.</text>
+    <text x="12" y="73" font-size="9" class="t-mono" fill="var(--diagram-accent, #0284C7)">SET key val EX 300 | INCR</text>
+    <rect x="0" y="0" width="250" height="85" rx="8" fill="none" stroke="var(--diagram-accent-border, #BAE6FD)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Card 2: Lists -->
+  <g transform="translate(30, 185)" filter="url(#shadow-1)">
+    <rect x="0" y="0" width="250" height="85" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 242 0 Q 250 0 250 8 L 250 24 L 0 24 Z" fill="var(--diagram-warning-surface, #FFFBEB)"/>
+    <text x="12" y="16" font-size="11" font-weight="700" fill="var(--diagram-warning, #D97706)">2. LISTS</text>
+    <rect x="138" y="4" width="104" height="16" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-warning-border, #FDE68A)" stroke-width="0.8"/>
+    <text x="190" y="15" font-size="8.5" font-weight="600" fill="var(--diagram-warning, #D97706)" text-anchor="middle">FIFO Work Queues</text>
+    <text x="12" y="43" font-size="10" class="t-text">Ordered sequence of string elements.</text>
+    <text x="12" y="58" font-size="9.5" class="t-muted">Workload: Producer-consumer background jobs.</text>
+    <text x="12" y="73" font-size="9" class="t-mono" fill="var(--diagram-warning, #D97706)">LPUSH jobs task | BRPOP jobs 0</text>
+    <rect x="0" y="0" width="250" height="85" rx="8" fill="none" stroke="var(--diagram-warning-border, #FDE68A)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Card 3: Sets -->
+  <g transform="translate(30, 285)" filter="url(#shadow-1)">
+    <rect x="0" y="0" width="250" height="85" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 242 0 Q 250 0 250 8 L 250 24 L 0 24 Z" fill="var(--diagram-success-surface, #ECFDF5)"/>
+    <text x="12" y="16" font-size="11" font-weight="700" fill="var(--diagram-success, #059669)">3. SETS</text>
+    <rect x="120" y="4" width="122" height="16" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="0.8"/>
+    <text x="181" y="15" font-size="8.5" font-weight="600" fill="var(--diagram-success, #059669)" text-anchor="middle">Unique Deduplication</text>
+    <text x="12" y="43" font-size="10" class="t-text">Unordered unique string members.</text>
+    <text x="12" y="58" font-size="9.5" class="t-muted">Workload: Likes, tags, visitor IDs, SINTER.</text>
+    <text x="12" y="73" font-size="9" class="t-mono" fill="var(--diagram-success, #059669)">SADD post:likes u1 | SISMEMBER</text>
+    <rect x="0" y="0" width="250" height="85" rx="8" fill="none" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Right Column Cards -->
+  <!-- Card 4: Hashes -->
+  <g transform="translate(680, 85)" filter="url(#shadow-1)">
+    <rect x="0" y="0" width="250" height="85" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 242 0 Q 250 0 250 8 L 250 24 L 0 24 Z" fill="var(--diagram-purple-surface, #F5F3FF)"/>
+    <text x="12" y="16" font-size="11" font-weight="700" fill="var(--diagram-purple, #7C3AED)">4. HASHES</text>
+    <rect x="132" y="4" width="110" height="16" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-purple-border, #DDD6FE)" stroke-width="0.8"/>
+    <text x="187" y="15" font-size="8.5" font-weight="600" fill="var(--diagram-purple, #7C3AED)" text-anchor="middle">Structured Objects</text>
+    <text x="12" y="43" font-size="10" class="t-text">Field-value maps inside a single key.</text>
+    <text x="12" y="58" font-size="9.5" class="t-muted">Workload: User profiles, shopping cart items.</text>
+    <text x="12" y="73" font-size="9" class="t-mono" fill="var(--diagram-purple, #7C3AED)">HSET user:42 name &quot;Asha&quot; city &quot;Pune&quot;</text>
+    <rect x="0" y="0" width="250" height="85" rx="8" fill="none" stroke="var(--diagram-purple-border, #DDD6FE)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Card 5: Sorted Sets -->
+  <g transform="translate(680, 185)" filter="url(#shadow-1)">
+    <rect x="0" y="0" width="250" height="85" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 242 0 Q 250 0 250 8 L 250 24 L 0 24 Z" fill="var(--diagram-accent-surface, #F0F9FF)"/>
+    <text x="12" y="16" font-size="11" font-weight="700" fill="var(--diagram-accent, #0284C7)">5. SORTED SETS</text>
+    <rect x="130" y="4" width="112" height="16" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent-border, #BAE6FD)" stroke-width="0.8"/>
+    <text x="186" y="15" font-size="8.5" font-weight="600" fill="var(--diagram-accent, #0284C7)" text-anchor="middle">Rankings &amp; Scores</text>
+    <text x="12" y="43" font-size="10" class="t-text">Unique members ordered by numeric score.</text>
+    <text x="12" y="58" font-size="9.5" class="t-muted">Workload: Leaderboards, sliding rate limiters.</text>
+    <text x="12" y="73" font-size="9" class="t-mono" fill="var(--diagram-accent, #0284C7)">ZADD rank 9500 u7 | ZREVRANGE</text>
+    <rect x="0" y="0" width="250" height="85" rx="8" fill="none" stroke="var(--diagram-accent-border, #BAE6FD)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Card 6: Streams -->
+  <g transform="translate(680, 285)" filter="url(#shadow-1)">
+    <rect x="0" y="0" width="250" height="85" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 242 0 Q 250 0 250 8 L 250 24 L 0 24 Z" fill="var(--diagram-warning-surface, #FFFBEB)"/>
+    <text x="12" y="16" font-size="11" font-weight="700" fill="var(--diagram-warning, #D97706)">6. STREAMS</text>
+    <rect x="116" y="4" width="126" height="16" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-warning-border, #FDE68A)" stroke-width="0.8"/>
+    <text x="179" y="15" font-size="8.5" font-weight="600" fill="var(--diagram-warning, #D97706)" text-anchor="middle">Event Pipelines &amp; Ack</text>
+    <text x="12" y="43" font-size="10" class="t-text">Append-only log with auto IDs &amp; groups.</text>
+    <text x="12" y="58" font-size="9.5" class="t-muted">Workload: Order event streams, worker fanout.</text>
+    <text x="12" y="73" font-size="9" class="t-mono" fill="var(--diagram-warning, #D97706)">XADD events * order 42 | XREADGROUP</text>
+    <rect x="0" y="0" width="250" height="85" rx="8" fill="none" stroke="var(--diagram-warning-border, #FDE68A)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Card 7: Geospatial Indexes (Bottom Center) -->
+  <g transform="translate(355, 295)" filter="url(#shadow-1)">
+    <rect x="0" y="0" width="250" height="85" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 242 0 Q 250 0 250 8 L 250 24 L 0 24 Z" fill="var(--diagram-success-surface, #ECFDF5)"/>
+    <text x="12" y="16" font-size="11" font-weight="700" fill="var(--diagram-success, #059669)">7. GEOSPATIAL</text>
+    <rect x="128" y="4" width="114" height="16" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="0.8"/>
+    <text x="185" y="15" font-size="8.5" font-weight="600" fill="var(--diagram-success, #059669)" text-anchor="middle">Radius &amp; Proximity</text>
+    <text x="12" y="43" font-size="10" class="t-text">52-bit Geohash sorted set coordinates.</text>
+    <text x="12" y="58" font-size="9.5" class="t-muted">Workload: Nearby drivers, delivery geofencing.</text>
+    <text x="12" y="73" font-size="9" class="t-mono" fill="var(--diagram-success, #059669)">GEOSEARCH loc BYRADIUS 3 km</text>
+    <rect x="0" y="0" width="250" height="85" rx="8" fill="none" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Summary Footer Rail -->
+  <g transform="translate(30, 395)">
+    <rect x="0" y="0" width="900" height="42" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    <text x="16" y="18" font-size="10.5">
+      <tspan font-weight="700" fill="var(--diagram-title, #0F172A)">Key Architectural Principle:</tspan>
+      <tspan x="180" fill="var(--diagram-text-muted, #64748B)">Do not force every entity into JSON strings. Choosing the right native data structure delivers</tspan>
+    </text>
+    <text x="180" y="33" font-size="10.5" fill="var(--diagram-text-muted, #64748B)">atomic operations, eliminates serialization penalties, and guarantees sub-millisecond throughput.</text>
+  </g>
+</svg>

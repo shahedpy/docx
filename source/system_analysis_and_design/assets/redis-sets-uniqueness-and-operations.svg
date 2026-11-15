@@ -1,0 +1,271 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title-5 desc-5">
+  <title id="title-5">Redis Sets: Deduplication and Mathematical Set Operations</title>
+  <desc id="desc-5">Illustrates unique unordered string storage rejecting duplicate entries and performing O(N) mathematical set operations including intersection, union, and difference.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-line: #94A3B8;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #F0F9FF;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+        --diagram-code-bg: #0F172A;
+        --diagram-code-text: #38BDF8;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #162235;
+          --diagram-title: #F1F5F9;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-line: #64748B;
+          --diagram-accent: #38BDF8;
+          --diagram-accent-surface: #0C2A44;
+          --diagram-accent-border: #0284C7;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #059669;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #D97706;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-surface: #2E1065;
+          --diagram-purple-border: #7C3AED;
+          --diagram-danger: #F87171;
+          --diagram-danger-surface: #450A0A;
+          --diagram-danger-border: #DC2626;
+          --badge-accent-text: #082F49;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+          --badge-danger-text: #450A0A;
+          --diagram-code-bg: #020617;
+          --diagram-code-text: #38BDF8;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .25;
+        }
+      }
+      :root[data-theme="dark"], [data-theme="dark"] {
+        --diagram-bg: #0F172A;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #162235;
+        --diagram-title: #F1F5F9;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-line: #64748B;
+        --diagram-accent: #38BDF8;
+        --diagram-accent-surface: #0C2A44;
+        --diagram-accent-border: #0284C7;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #059669;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #D97706;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-surface: #2E1065;
+        --diagram-purple-border: #7C3AED;
+        --diagram-danger: #F87171;
+        --diagram-danger-surface: #450A0A;
+        --diagram-danger-border: #DC2626;
+        --badge-accent-text: #082F49;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+        --badge-danger-text: #450A0A;
+        --diagram-code-bg: #020617;
+        --diagram-code-text: #38BDF8;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .25;
+      }
+      :root[data-theme="light"], [data-theme="light"] {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-line: #94A3B8;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #F0F9FF;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+        --diagram-code-bg: #0F172A;
+        --diagram-code-text: #38BDF8;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+      }
+      text {
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+      .t-title { font-weight: 700; fill: var(--diagram-title); }
+      .t-text { fill: var(--diagram-text); }
+      .t-muted { fill: var(--diagram-text-muted); }
+      .t-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream, .pulse-beacon, .animated-element, .flow-path {
+          animation: none !important;
+        }
+        .flow-packet, circle[class*="dot"], circle[class*="packet"] {
+          display: none !important;
+        }
+      }
+    </style>
+    <filter id="shadow-5" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+    <marker id="arrow-success-5" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-success)"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="420" rx="12" fill="var(--diagram-bg)"/>
+  <rect width="960" height="420" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+
+  <!-- Header -->
+  <g transform="translate(30, 20)">
+    <rect x="0" y="0" width="145" height="18" rx="4" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1"/>
+    <text x="72.5" y="12.5" font-size="9" font-weight="700" fill="var(--diagram-success)" text-anchor="middle" letter-spacing="0.5">DATA STRUCTURE 4: SETS</text>
+    <text x="0" y="38" font-size="18" class="t-title">Sets: Guaranteed Uniqueness and Mathematical Set Operations</text>
+  </g>
+
+  <!-- Left Card: Automatic Deduplication -->
+  <g transform="translate(30, 75)" filter="url(#shadow-5)">
+    <rect x="0" y="0" width="435" height="325" rx="10" fill="var(--diagram-surface)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 425 0 Q 435 0 435 10 L 435 30 L 0 30 Z" fill="var(--diagram-success-surface)"/>
+    <text x="16" y="20" font-size="11.5" font-weight="700" fill="var(--diagram-success)">Automatic Uniqueness &amp; Duplicate Rejection</text>
+    <rect x="330" y="6" width="90" height="18" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-success-border)" stroke-width="0.8"/>
+    <text x="375" y="18" font-size="9" font-weight="600" fill="var(--diagram-success)" text-anchor="middle">No Duplicates</text>
+
+    <!-- Visual: Attempting duplicate add -->
+    <g transform="translate(20, 45)">
+      <!-- Incoming Member -->
+      <rect x="0" y="20" width="85" height="32" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="42" y="40" font-size="10" class="t-mono" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">user7</text>
+      <text x="42" y="12" font-size="8.5" class="t-muted" text-anchor="middle">Duplicate</text>
+
+      <!-- Rejection Barrier -->
+      <line x1="88" y1="36" x2="135" y2="36" stroke="var(--diagram-danger)" stroke-width="1.5" stroke-dasharray="3 2"/>
+      <circle cx="145" cy="36" r="10" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger)" stroke-width="1.5"/>
+      <text x="145" y="40" font-size="11" font-weight="800" fill="var(--diagram-danger)" text-anchor="middle">✕</text>
+
+      <!-- Target Set Container -->
+      <g transform="translate(170, 0)">
+        <rect x="0" y="0" width="225" height="75" rx="6" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1"/>
+        <text x="112" y="18" font-size="9.5" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">Set: post:42:likes</text>
+        <!-- Unique pills inside -->
+        <rect x="15" y="28" width="55" height="24" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-success)" stroke-width="1.2"/>
+        <text x="42" y="44" font-size="9" class="t-mono" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">user7</text>
+        <rect x="85" y="28" width="55" height="24" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="112" y="44" font-size="9" class="t-mono" fill="var(--diagram-title)" text-anchor="middle">user9</text>
+        <rect x="155" y="28" width="55" height="24" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="182" y="44" font-size="9" class="t-mono" fill="var(--diagram-title)" text-anchor="middle">user12</text>
+        <text x="112" y="66" font-size="8.5" class="t-muted" text-anchor="middle">Unique members only (returns 0: ignored)</text>
+      </g>
+    </g>
+
+    <!-- Code Block -->
+    <rect x="20" y="135" width="395" height="115" rx="6" fill="var(--diagram-code-bg)"/>
+    <text x="32" y="158" font-size="10.5" class="t-mono" fill="var(--diagram-code-text)">SADD post:42:likes user7 user9 user12</text>
+    <text x="32" y="178" font-size="10" class="t-mono" fill="#34D399"># Returns 3 (new members inserted)</text>
+    <text x="32" y="198" font-size="10.5" class="t-mono" fill="var(--diagram-code-text)">SADD post:42:likes user7</text>
+    <text x="32" y="218" font-size="10" class="t-mono" fill="#F87171"># Returns 0 (user7 already in set; no duplicate added)</text>
+    <text x="32" y="238" font-size="10.5" class="t-mono" fill="var(--diagram-code-text)">SISMEMBER post:42:likes user7   # Returns 1 (O(1) test)</text>
+
+    <!-- Benefit Note -->
+    <rect x="20" y="260" width="395" height="50" rx="6" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1"/>
+    <text x="32" y="280" font-size="10" class="t-title">Best For:</text>
+    <text x="85" y="280" font-size="10" class="t-text">Social likes, unique daily active users (DAU), and tag indices.</text>
+    <text x="32" y="298" font-size="9.5" class="t-muted">Uses <tspan font-weight="600">intset</tspan> when elements are integers &lt; 512, saving up to 80% RAM.</text>
+
+    <rect x="0" y="0" width="435" height="325" rx="10" fill="none" stroke="var(--diagram-success-border)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Right Card: Set Operations (Venn Diagram) -->
+  <g transform="translate(495, 75)" filter="url(#shadow-5)">
+    <rect x="0" y="0" width="435" height="325" rx="10" fill="var(--diagram-surface)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 425 0 Q 435 0 435 10 L 435 30 L 0 30 Z" fill="var(--diagram-accent-surface)"/>
+    <text x="16" y="20" font-size="11.5" font-weight="700" fill="var(--diagram-accent)">Mathematical Operations: SINTER, SUNION, SDIFF</text>
+    <rect x="330" y="6" width="90" height="18" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-accent-border)" stroke-width="0.8"/>
+    <text x="375" y="18" font-size="9" font-weight="600" fill="var(--diagram-accent)" text-anchor="middle">Set Math</text>
+
+    <!-- Venn Diagram Visualization -->
+    <g transform="translate(60, 45)">
+      <!-- Left Circle: Post 1 -->
+      <circle cx="110" cy="40" r="46" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1.5" opacity="0.8"/>
+      <!-- Right Circle: Post 2 -->
+      <circle cx="205" cy="40" r="46" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple)" stroke-width="1.5" opacity="0.8"/>
+
+      <!-- Labels -->
+      <text x="85" y="32" font-size="9" class="t-mono" fill="var(--diagram-title)">user7</text>
+      <text x="85" y="48" font-size="9" class="t-mono" fill="var(--diagram-title)">user15</text>
+      <text x="85" y="98" font-size="8.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">Post #1 Likes</text>
+
+      <!-- Center Intersection -->
+      <text x="157" y="42" font-size="10" class="t-mono" font-weight="800" fill="var(--diagram-success)" text-anchor="middle">user9</text>
+      <text x="157" y="10" font-size="8.5" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">SINTER</text>
+
+      <!-- Right Exclusive -->
+      <text x="230" y="32" font-size="9" class="t-mono" fill="var(--diagram-title)">user12</text>
+      <text x="230" y="48" font-size="9" class="t-mono" fill="var(--diagram-title)">user20</text>
+      <text x="230" y="98" font-size="8.5" font-weight="700" fill="var(--diagram-purple)" text-anchor="middle">Post #2 Likes</text>
+    </g>
+
+    <!-- Code Block -->
+    <rect x="20" y="155" width="395" height="95" rx="6" fill="var(--diagram-code-bg)"/>
+    <text x="32" y="176" font-size="10.5" class="t-mono" fill="var(--diagram-code-text)">SINTER post:1:likes post:2:likes</text>
+    <text x="32" y="194" font-size="10" class="t-mono" fill="#34D399"># Returns user9 (Common members who liked both)</text>
+    <text x="32" y="214" font-size="10.5" class="t-mono" fill="var(--diagram-code-text)">SUNION post:1:likes post:2:likes  # All unique viewers</text>
+    <text x="32" y="234" font-size="10.5" class="t-mono" fill="var(--diagram-code-text)">SDIFF post:1:likes post:2:likes   # Liked 1 but NOT 2</text>
+
+    <!-- Benefit Note -->
+    <rect x="20" y="260" width="395" height="50" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+    <text x="32" y="280" font-size="10" class="t-title">Best For:</text>
+    <text x="85" y="280" font-size="10" class="t-text">Mutual friend recommendations, shared interest matching.</text>
+    <text x="32" y="298" font-size="9.5" class="t-muted">Executes server-side in Redis memory without shipping large lists to application code.</text>
+
+    <rect x="0" y="0" width="435" height="325" rx="10" fill="none" stroke="var(--diagram-accent-border)" stroke-width="1.2"/>
+  </g>
+</svg>

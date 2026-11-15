@@ -65,6 +65,8 @@ copies of the same guidance.
      - :ref:`API Gateways and Service Meshes <architecture-api-gateway-and-service-mesh>`
    * - Caching strategies
      - :doc:`Caching <caching>`
+   * - In-memory architecture and Redis data structures
+     - :doc:`Redis Architecture and Data Structures <redis>`
    * - CDN and edge caching
      - :doc:`CDNs <../networking/cdn>` and :doc:`Caching <caching>`
    * - Database models and indexing
