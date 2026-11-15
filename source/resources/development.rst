@@ -67,7 +67,9 @@ General programming
 * `Data Structure Visualization <https://cmps-people.ok.ubc.ca/ylucet/DS/Algorithms.html>`__
 * `DE Zoomcamp · Streamlit <https://dezoomcamp.streamlit.app/>`__
 * `Detect which CMS a site is using - What CMS? <https://whatcms.org/>`__
-* `Developer Roadmaps - roadmap.sh <https://roadmap.sh/>`__
+* `Developer Roadmaps - roadmap.sh <https://roadmap.sh/>`__ — Interactive
+  roadmaps for developers. For its DevOps path and complementary repositories,
+  see :doc:`DevOps Learning Repositories <../devops/learning_resources>`.
 * `Dialogflow | Google Cloud <https://cloud.google.com/dialogflow>`__
 * `DNS Propagation Checker - Global DNS Testing Tool <https://www.whatsmydns.net/>`__
 * `Docz <https://www.docz.site/>`__
