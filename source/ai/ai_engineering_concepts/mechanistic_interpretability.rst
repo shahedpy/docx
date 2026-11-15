@@ -30,8 +30,10 @@ Here, :math:`h` is an activation vector, :math:`f` is the learned feature vector
 and :math:`\hat{h}` is its reconstruction. Researchers assess both how well the
 SAE reconstructs activations and whether its features are useful to interpret.
 
-What this research can and cannot show
---------------------------------------
+.. legacy-anchor:: what-this-research-can-and-cannot-show
+
+Research Capabilities and Limitations
+-------------------------------------
 
 Feature analysis can help investigate model behavior. Interventions such as
 activation steering can change outputs in experiments, but they may affect

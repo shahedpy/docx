@@ -216,8 +216,10 @@ budget (cost baseline), and schedule are integrated and compared to
 :doc:`Earned Value Management (EVM) <project_control_cycle>` metrics for performance
 measurement.
 
-Why Project Reporting Is Conducted at the Control Account Stage
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. legacy-anchor:: why-project-reporting-is-conducted-at-the-control-account-stage
+
+Project Reporting at the Control Account Stage
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 In professional project governance, executive status reporting is performed at the
 **Control Account stage** rather than at the individual work package level:
@@ -319,7 +321,7 @@ The 3-Tier Decomposition Model
 
 .. important::
 
-   **Why Level 3 (Work Package) Is the Core Unit of Management:**
+   **Level 3 Work Packages as the Core Management Unit:**
    
    - **Lowest Level of Decomposition:** In project management examinations and PMI
      standards, remember that **a Work Package is always at the lowest level** of
@@ -345,8 +347,10 @@ granularity is the **8/80 Rule**:
   hours (two working weeks). If a package is larger than two weeks, estimation
   uncertainty increases dramatically and variance cannot be detected early.
 
-Be Cautious: The Over-Decomposition Trap (How Much Is Too Much?)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. legacy-anchor:: be-cautious-the-over-decomposition-trap-how-much-is-too-much
+
+Risks of Excessive Work Decomposition
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 In systems engineering curricula and project management examinations (such as
 **LESSON 1, Slide 9**), engineering managers are taught a crucial cautionary principle:
@@ -829,7 +833,7 @@ Integrating WBS with Downstream Management
 A Work Breakdown Structure is not an isolated diagram; it serves as the foundation
 for every subsequent phase of project management:
 
-.. list-table:: How the WBS Powers Downstream Engineering Activities
+.. list-table:: WBS Support for Downstream Engineering Activities
    :header-rows: 1
    :widths: 25 35 40
 

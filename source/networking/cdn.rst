@@ -20,7 +20,9 @@ them requires careful cache-control and privacy rules.
 
    A fresh reusable cache entry avoids the origin round trip.
 
-How CDN delivery works
+.. legacy-anchor:: how-cdn-delivery-works
+
+CDN Delivery Lifecycle
 ----------------------
 
 1. User requests an asset.

@@ -543,8 +543,10 @@ Advantages and Disadvantages
    * - **Dynamic Adaptability**: Evaluates scheduling decisions in real time upon every task creation or I/O wake-up.
      - **Implementation Complexity**: Requires min-heap priority queues (:math:`O(\log n)`) and runtime hardware timer interrupt management.
 
-When to Use SRTF
-----------------
+.. legacy-anchor:: when-to-use-srtf
+
+SRTF Use Cases
+--------------
 
 Appropriate Domains
 ~~~~~~~~~~~~~~~~~~~

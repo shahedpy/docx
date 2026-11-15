@@ -29,8 +29,10 @@ Parts:
 - **Path**: ``/path``
 - **Query string**: ``q=1``
 
-What happens after typing a URL
--------------------------------
+.. legacy-anchor:: what-happens-after-typing-a-url
+
+Browser URL Request Lifecycle
+-----------------------------
 
 1. Browser parses the URL.
 2. Browser checks cache and policy rules.

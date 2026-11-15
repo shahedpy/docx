@@ -226,8 +226,10 @@ This field example assumes ``from django.db import models``. Likewise,
 custom user model actually exists; URL includes use Python paths such as
 ``include("apps.blog.urls")`` when the app defines ``urls.py``.
 
-What Belongs Inside and Outside apps/
--------------------------------------
+.. legacy-anchor:: what-belongs-inside-and-outside-apps
+
+Application and Project File Placement
+--------------------------------------
 
 - **apps/**: business-domain Django apps such as ``blog`` and ``accounts``.
   Keep each app's models, migrations, views, admin registration, tests,

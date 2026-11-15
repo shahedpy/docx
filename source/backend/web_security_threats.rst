@@ -40,15 +40,19 @@ tree. An attacker supplying single quotes (``'``), boolean clauses (such as
 ``' OR 1=1 --``), or union commands can bypass authentication checks, mutate
 tables, execute administrative database routines, or dump entire schemas.
 
-Where It Happens
-~~~~~~~~~~~~~~~~
+.. legacy-anchor:: where-it-happens
+
+SQL Injection Exposure Points
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - Login and authentication database queries
 - Search, sorting, and dynamic filtering endpoints
 - Dynamic queries constructed using string concatenation or template interpolation
 
-Vulnerable versus Secure Implementation
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: vulnerable-versus-secure-implementation
+
+SQL Injection: Vulnerable and Secure Implementations
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. figure:: assets/sql-injection-parameterized-query-defense.svg
    :alt: Comparison of SQL Injection vulnerability and defense. In the vulnerable flow, untrusted user input is concatenated directly into SQL syntax, altering the query parse tree and exposing the entire database. In the secure flow, prepared statements compile SQL structure beforehand, binding input strictly as literal data parameters that cannot execute commands.
@@ -81,8 +85,10 @@ In Python with SQLAlchemy or Psycopg:
    # SECURE: Parameter placeholders bound separately by DB driver
    cursor.execute("SELECT id, role FROM users WHERE email = %(email)s", {"email": email})
 
-Defenses
-~~~~~~~~
+.. legacy-anchor:: defenses
+
+SQL Injection Defenses
+~~~~~~~~~~~~~~~~~~~~~~
 
 1. **Always use parameterized queries (prepared statements):** Separate code
    from data. The database driver compiles the query execution plan before
@@ -115,8 +121,10 @@ Common Mistakes
 - Long-lived session tokens that cannot be revoked on the server
 - Failing to rotate session identifiers upon successful authentication or privilege elevation
 
-Vulnerable versus Secure Implementation
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: id1
+
+Authentication and Sessions: Vulnerable and Secure Implementations
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. figure:: assets/broken-authentication-session-defense.svg
    :alt: Comparison of authentication and session management security. In the vulnerable path, un-throttled logins, non-expiring tokens, and scripts reading cookies from local storage allow attackers to hijack accounts. In the secure path, MFA, login rate limiting, HttpOnly Secure SameSite cookies, session rotation, and server-side revocation protect user identity.
@@ -134,8 +142,10 @@ Vulnerable versus Secure Implementation
    # SECURE: Hardened cookie flags restricting transport, JavaScript access, and cross-site leaks
    Set-Cookie: session=3a8f9c1b...; HttpOnly; Secure; SameSite=Lax; Max-Age=1800; Path=/
 
-Defenses
-~~~~~~~~
+.. legacy-anchor:: id2
+
+Authentication and Sessions Defenses
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 1. **Deliver cookies with ``HttpOnly``, ``Secure``, and ``SameSite=Lax``:**
 
@@ -169,15 +179,19 @@ a resource identifier from client input (such as ``GET /api/orders/4242``)
 without verifying that the authenticated caller has permission to view or
 mutate that specific object.
 
-Where It Happens
-~~~~~~~~~~~~~~~~
+.. legacy-anchor:: id3
+
+Object Authorization Exposure Points
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - Viewing another user's orders, invoices, or receipts by incrementing IDs
 - Accessing or downloading private documents and attachments
 - Modifying profile records, payment methods, or settings belonging to another tenant
 
-Vulnerable versus Secure Implementation
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: id4
+
+Object Authorization: Vulnerable and Secure Implementations
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. figure:: assets/idor-vulnerability-authorization-bypass.svg
    :alt: Insecure Direct Object Reference (IDOR) exploit lifecycle and authorization guard. An authenticated client tampers with the object identifier in an HTTP request. In the vulnerable handler, direct database lookup exfiltrates another user's private invoice. In the secure handler, server-side object ownership and tenant scope verification blocks unauthorized access and returns HTTP 404 to prevent resource enumeration.
@@ -216,8 +230,10 @@ Vulnerable versus Secure Implementation
      return res.json(order);
    });
 
-Defenses
-~~~~~~~~
+.. legacy-anchor:: id5
+
+Object Authorization Defenses
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 1. **Authorize every protected resource operation:** Never rely solely on
    client UI hiding links or checking authentication status. Enforce object
@@ -243,16 +259,20 @@ to scan internal VPC subnets, access non-routable services, or steal cloud
 infrastructure credentials from cloud metadata endpoints (such as
 ``http://169.254.169.254/``).
 
-Where It Happens
-~~~~~~~~~~~~~~~~
+.. legacy-anchor:: id6
+
+SSRF Exposure Points
+~~~~~~~~~~~~~~~~~~~~
 
 - URL preview generators and link unfurlers
 - Webhook testing, configuration, and notification dispatchers
 - Import-from-URL features (uploading profile images, avatars, or CSV feeds)
 - PDF/image rendering services converting remote URLs to assets
 
-Vulnerable versus Secure Implementation
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: id7
+
+SSRF: Vulnerable and Secure Implementations
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. figure:: assets/ssrf-server-side-request-forgery-defense.svg
    :alt: Architectural diagram contrasting Server-Side Request Forgery vulnerability and mitigation. An attacker provides URLs targeting private internal subnets or cloud metadata services. The backend egress guard parses destination URLs, resolves DNS, and blocks requests targeting RFC 1918, loopback, and metadata IPs, while allowing approved public endpoints.
@@ -300,8 +320,10 @@ Vulnerable versus Secure Implementation
        response = requests.get(user_url, allow_redirects=False, timeout=5)
        return response.text
 
-Defenses
-~~~~~~~~
+.. legacy-anchor:: id8
+
+SSRF Defenses
+~~~~~~~~~~~~~
 
 1. **Validate and resolve destination IPs before connecting:** Resolve the
    hostname via DNS and verify that none of the returned IP addresses fall
@@ -328,15 +350,19 @@ entities without restricting which properties clients may modify. Attackers
 inject extra properties into their request payload (such as ``{"role": "admin"}``,
 ``{"is_verified": true}``, or ``{"balance": 100000}``) to modify protected attributes.
 
-Where It Happens
-~~~~~~~~~~~~~~~~
+.. legacy-anchor:: id9
+
+Mass Assignment Exposure Points
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - User profile update endpoints (``PATCH /api/users/me``)
 - Account registration forms
 - Billing and subscription preference updates
 
-Vulnerable versus Secure Implementation
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: id10
+
+Mass Assignment: Vulnerable and Secure Implementations
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. figure:: assets/mass-assignment-dto-allowlist-defense.svg
    :alt: Diagram showing how mass assignment vulnerabilities occur and how dedicated Data Transfer Objects protect backend models. In the vulnerable flow, an API binds all JSON keys directly to the database entity, letting an attacker escalate privileges by supplying role: admin. In the secure flow, an explicit DTO allowlist accepts the profile name while dropping unauthorized fields.
@@ -372,8 +398,10 @@ Vulnerable versus Secure Implementation
        return ResponseEntity.ok(user);
    }
 
-Defenses
-~~~~~~~~
+.. legacy-anchor:: id11
+
+Mass Assignment Defenses
+~~~~~~~~~~~~~~~~~~~~~~~~
 
 1. **Use explicit Request DTOs:** Never bind incoming request bodies directly
    to JPA/Hibernate entities, Django models, or ActiveRecord classes. Map
@@ -398,16 +426,20 @@ triggers arbitrary constructors or methods (such as ``readObject()`` or
 ``__reduce__()``), resulting in Remote Code Execution (RCE) or arbitrary file
 system writes.
 
-Where It Happens
-~~~~~~~~~~~~~~~~
+.. legacy-anchor:: id12
+
+Deserialization Exposure Points
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - APIs accepting native serialized binary objects over HTTP or sockets
 - RPC and message queue listeners (RabbitMQ, Kafka, JMS) deserializing untrusted payloads
 - Caching layers (Redis, Memcached) caching serialized language objects
 - JSON and YAML frameworks configured with unrestricted polymorphic type handling (e.g. Jackson default typing)
 
-Vulnerable versus Secure Implementation
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: id13
+
+Deserialization: Vulnerable and Secure Implementations
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. figure:: assets/insecure-deserialization-dto-defense.svg
    :alt: Comparison of insecure deserialization vulnerability and defense. In the vulnerable path, native object deserialization or open polymorphic JSON typing allows attackers to instantiate arbitrary gadget classes, leading to Remote Code Execution. In the secure path, explicit DTO classes and input validation parse payloads strictly into known, safe data structures.
@@ -446,8 +478,10 @@ In Python:
 
    user = UserPayload.model_validate_json(untrusted_json_string)
 
-Defenses
-~~~~~~~~
+.. legacy-anchor:: id14
+
+Deserialization Defenses
+~~~~~~~~~~~~~~~~~~~~~~~~
 
 1. **Avoid native object serialization:** Do not accept Java ``Serializable``,
    Python ``pickle``, or PHP ``unserialize()`` payloads from untrusted clients.
@@ -472,16 +506,20 @@ or unencrypted storage. When developers log raw HTTP requests or database
 queries, authentication secrets are written to centralized log aggregators,
 converting operational logging into a data breach.
 
-Where It Happens
-~~~~~~~~~~~~~~~~
+.. legacy-anchor:: id15
+
+Sensitive Data Exposure Points
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - Logging incoming HTTP headers (``Authorization: Bearer <real-token>``, ``Cookie: ...``)
 - Writing user passwords, credit card numbers, or auth tokens to log aggregators
 - Returning verbose database stack traces or SQL syntax errors in API responses
 - Transmitting API traffic over unencrypted HTTP or storing backups without encryption at rest
 
-Vulnerable versus Secure Implementation
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: id16
+
+Sensitive Data: Vulnerable and Secure Implementations
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. figure:: assets/sensitive-data-exposure-log-redaction.svg
    :alt: Architectural diagram illustrating sensitive data exposure prevention across transit, logging, and storage. In the vulnerable logging path, bearer tokens and passwords are recorded in application logs, creating a data breach. In the secure path, TLS protects data in transit, AES-256 protects database storage, and a logging interceptor redacts credentials while preserving request IDs and operational metrics.
@@ -508,8 +546,10 @@ Vulnerable versus Secure Implementation
      status: 200
      duration_ms: 24
 
-Defenses
-~~~~~~~~
+.. legacy-anchor:: id17
+
+Sensitive Data Defenses
+~~~~~~~~~~~~~~~~~~~~~~~
 
 1. **Configure logging redaction filters:** Implement logging interceptors and
    filter masks that automatically replace values for keys like
@@ -580,7 +620,7 @@ via fundamentally inverted trust models:
    * - **Trust Exploited**
      - User trusts your application origin.
      - Application trusts the user's browser and ambient credentials.
-   * - **Where Code Runs**
+   * - **Code Execution Location**
      - Target website DOM in victim's browser.
      - Attacker's external website (no attacker code runs on target site).
    * - **Attacker Capabilities**
@@ -618,8 +658,10 @@ XSS attacks generally fall into three categories:
    passed into an execution sink (e.g., ``innerHTML``, ``document.write``, ``eval``)
    without server involvement.
 
-Vulnerable versus Secure Implementation
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. legacy-anchor:: id18
+
+XSS: Vulnerable and Secure Implementations
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 In frontend JavaScript and DOM manipulation:
 
@@ -645,8 +687,10 @@ request nonces to disallow unauthorized inline scripts:
    Content-Security-Policy: default-src 'self'; script-src 'self' 'nonce-rAnd0m123'; object-src 'none'; base-uri 'self';
    X-Content-Type-Options: nosniff
 
-Defenses
-^^^^^^^^
+.. legacy-anchor:: id19
+
+XSS Defenses
+^^^^^^^^^^^^
 
 1. **Context-aware output encoding:** Escape user strings for the exact output
    context (HTML body text nodes, HTML attributes, JavaScript variables, URL query
@@ -676,8 +720,10 @@ hidden form or script on ``evil.example`` can silently trigger a state-changing
 attaches the user's session cookie, the server processes the forged request as
 authorized unless structural anti-CSRF protections are enforced.
 
-Vulnerable versus Secure Implementation
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. legacy-anchor:: id20
+
+CSRF: Vulnerable and Secure Implementations
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 In a vulnerable application, mutating endpoints accept ambient browser cookies
 without verifying request origin or requiring an anti-forgery token:
@@ -728,8 +774,10 @@ In HTTP response headers:
    HTTP/1.1 200 OK
    Set-Cookie: session_id=s8f41...; Path=/; Secure; HttpOnly; SameSite=Lax
 
-Defenses
-^^^^^^^^
+.. legacy-anchor:: id21
+
+CSRF Defenses
+^^^^^^^^^^^^^
 
 1. **Synchronizer CSRF tokens:** Issue a cryptographic per-session or per-request
    anti-CSRF token embedded in forms or custom request headers (``X-CSRF-Token`` /
@@ -761,7 +809,7 @@ A common architectural misconception is that configuring ``HttpOnly`` on session
 cookies completely eliminates XSS or CSRF risks. While ``HttpOnly`` is a vital
 defense-in-depth measure, it does not stop either threat on its own:
 
-1. **Why HttpOnly does not stop in-session XSS actions:**
+1. **HttpOnly Limitations During In-Session XSS:**
    The ``HttpOnly`` flag prevents client-side scripts from reading the cookie value
    via ``document.cookie``, effectively stopping attackers from exfiltrating the raw
    session identifier to external servers. However, the injected XSS payload is
@@ -771,7 +819,7 @@ defense-in-depth measure, it does not stop either threat on its own:
    will automatically attach the ``HttpOnly`` session cookie to those requests! The
    attacker can therefore perform unauthorized transactions, modify account settings,
    and read internal API responses without ever seeing the cookie value.
-2. **Why HttpOnly does not prevent CSRF:**
+2. **HttpOnly Limitations Against CSRF:**
    The ``HttpOnly`` attribute is designed solely to restrict client JavaScript
    access to cookies; it has **no effect on browser network transport**. When a user
    visits ``evil.example`` and that site submits a cross-origin form to ``bank.example``,

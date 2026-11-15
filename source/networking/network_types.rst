@@ -40,8 +40,10 @@ The rough progression from smaller to larger scope is **PAN → LAN → CAN → 
 The meaning of **CAN** here is *Campus Area Network*; in vehicle and industrial
 contexts, CAN commonly means *Controller Area Network* instead.
 
-How the Scopes Fit Together
----------------------------
+.. legacy-anchor:: how-the-scopes-fit-together
+
+Relationships Between Network Scopes
+------------------------------------
 
 One environment can contain several of these scopes. Personal devices may form
 a PAN, connect through a home LAN, and reach a company's WAN over the Internet.
@@ -56,6 +58,6 @@ not another geographic area type.
 Related Topics
 --------------
 
-- :doc:`How the Internet Works <how_the_internet_works>`
+- :doc:`Internet Request Lifecycle <how_the_internet_works>`
 - :doc:`IP Addressing and Routing <ip>`
 - :doc:`Network Switch Types <network_switches>`

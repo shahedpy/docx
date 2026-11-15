@@ -28,7 +28,7 @@ iterative ways to revisit requirements.
 Related documents answer different questions. Their names and boundaries vary
 by organization, so agree on ownership before maintaining several artifacts.
 
-.. list-table:: How common documents relate
+.. list-table:: Relationships Between Common Documents
    :header-rows: 1
    :widths: 16 41 43
 

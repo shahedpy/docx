@@ -25,8 +25,10 @@ SSH was created to replace insecure legacy protocols such as **Telnet**,
 **rlogin**, and **rsh**, which transmit passwords, usernames, and administrative
 commands in unencrypted cleartext.
 
-Why Use SSH?
-~~~~~~~~~~~~
+.. legacy-anchor:: why-use-ssh
+
+SSH Benefits and Use Cases
+~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 * **Encrypted Communication**: Encrypts all transmitted data, commands, and
   responses using robust symmetric ciphers (such as AES or ChaCha20).

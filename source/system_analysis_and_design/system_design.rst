@@ -11,7 +11,7 @@ Requirements Specification <software_requirements_specification>`, and
 problem and boundaries. Follow the step-by-step :doc:`System Design Roadmap <roadmap>`
 for the complete 4-phase, 20-milestone engineering curriculum progressing from
 computer and networking fundamentals to distributed consensus, microservices, and
-graded system design interviews. Then follow the :doc:`backend application path
+progressively more complex practice designs. Then follow the :doc:`backend application path
 <../backend/index>` and learn :doc:`SQL <../sql/index>`,
 :doc:`networking <../networking/index>`, and basic :doc:`operations
 <../devops/index>`. These guides use those concepts to reason about scale and
@@ -39,7 +39,7 @@ components into schemas, API details, algorithms, state transitions, and error
 handling. HLD establishes the constraints that LLD must satisfy; detailed
 decisions can reveal a need to revisit the higher-level design.
 
-.. list-table:: How design detail changes from HLD to LLD
+.. list-table:: Design Detail from HLD to LLD
    :header-rows: 1
    :widths: 22 39 39
 
@@ -198,8 +198,10 @@ and optimize the measured constraint. Re-run the same workload after each
 change; adding instances will not fix a saturated database, a hot key, or an
 inefficient query by itself.
 
-How Systems Grow
-----------------
+.. legacy-anchor:: how-systems-grow
+
+System Growth and Evolution
+---------------------------
 
 Systems often begin with one application deployment and one primary data
 store. As use grows, a new component can address a measured limit or a

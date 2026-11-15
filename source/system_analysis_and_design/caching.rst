@@ -48,8 +48,10 @@ Caching operates at multiple physical and architectural tiers:
 6. **Database Buffer Pool:** Internal database memory engines (e.g., PostgreSQL shared
    buffers, MySQL InnoDB buffer pool) cache index pages and table blocks in RAM.
 
-When to Cache
-~~~~~~~~~~~~~
+.. legacy-anchor:: when-to-cache
+
+Caching Use Cases
+~~~~~~~~~~~~~~~~~
 
 Apply caching when data satisfies these criteria:
 
@@ -60,8 +62,10 @@ Apply caching when data satisfies these criteria:
 - **Tolerant of Bounded Staleness:** The application domain allows an eventual
   consistency delay of seconds or minutes.
 
-When to Avoid Caching
-~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: when-to-avoid-caching
+
+Caching Limitations
+~~~~~~~~~~~~~~~~~~~
 
 Avoid caching under the following conditions:
 

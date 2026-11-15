@@ -16,6 +16,8 @@ gateways, CQRS, sagas, and durable execution alongside the canonical
 Networking Fundamentals begins with
 geographic network scope, then builds toward protocols, the
 :doc:`OSI model <networking/osi_model>`, addressing, and web requests.
+For Linux concepts and diagnostic workflows, follow
+:doc:`Linux Administration and DevOps Fundamentals <devops/linux/interview_questions>`.
 For production web serving and reverse proxies, see the DevOps guide to
 :doc:`Nginx <devops/nginx/index>`.
 For AWS target health and multi-AZ EC2 capacity, see

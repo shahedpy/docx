@@ -297,8 +297,10 @@ sequence known as the **Instruction Cycle**:
    * The computed result is written back to an internal register (like the Accumulator)
      or stored in a primary memory address.
 
-Why Architecture Matters to Software Engineers
-----------------------------------------------
+.. legacy-anchor:: why-architecture-matters-to-software-engineers
+
+Architecture Implications for Software Engineering
+--------------------------------------------------
 
 Modern high-level languages (Python, Go, Java, TypeScript) abstract away physical
 hardware, but software performance is directly constrained by computer architecture:

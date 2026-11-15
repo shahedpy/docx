@@ -133,7 +133,7 @@ Trade-offs and Decision Matrix
 Neither architecture is universally superior. Adopt the pattern that matches your
 organizational scale, product maturity, and operational capability:
 
-**When to choose a Monolithic Architecture:**
+**Monolithic Architecture Selection Criteria:**
 
 - Early-stage startups, minimum viable products (MVPs), and proof-of-concept projects.
 - Small engineering teams (fewer than 10 to 15 engineers) where team coordination costs are low.
@@ -141,7 +141,7 @@ organizational scale, product maturity, and operational capability:
 - Applications with limited traffic that easily run on single-node or basic load-balanced servers.
 - Teams lacking dedicated platform engineering or container orchestration infrastructure.
 
-**When to choose a Microservices Architecture:**
+**Microservices Architecture Selection Criteria:**
 
 - Large, multi-team engineering organizations requiring autonomous release cycles.
 - Applications with high transaction volume and distinct scaling bottlenecks (e.g., streaming vs. billing).

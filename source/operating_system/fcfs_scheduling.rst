@@ -370,8 +370,10 @@ Advantages and Disadvantages
    * - **Fairness by Arrival Sequence**: Free from bias or subjective priority penalties; behaves deterministically.
      - **No Priority Awareness**: Urgent emergency tasks or high-priority operating system daemons cannot jump ahead of background jobs.
 
-When to Use FCFS
-----------------
+.. legacy-anchor:: when-to-use-fcfs
+
+FCFS Use Cases
+--------------
 
 Despite its limitations in interactive systems, FCFS remains widely used in
 domains where simplicity and order matter most:

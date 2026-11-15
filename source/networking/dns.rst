@@ -29,8 +29,10 @@ Humans communicate using memorable names, while routers, switches, and network
 interfaces route traffic using numeric addresses. Without DNS, users would have
 to memorize and type raw IP addresses for every service on the internet.
 
-How DNS Works: Resolution Lifecycle
------------------------------------
+.. legacy-anchor:: how-dns-works-resolution-lifecycle
+
+DNS Resolution Lifecycle
+------------------------
 
 When a user visits a website, a four-step sequence resolves the domain name into
 an IP address:
@@ -238,7 +240,7 @@ to `RFC 1035 <https://www.rfc-editor.org/rfc/rfc1035.html>`__ and `RFC 3596
 Related Topics
 --------------
 
-* :doc:`How the Internet Works <how_the_internet_works>`
+* :doc:`Internet Request Lifecycle <how_the_internet_works>`
 * :doc:`Uniform Resource Locators (URL) <url>`
 * :doc:`IP Addressing and Subnetting <ip>`
 * :doc:`TCP/IP Protocol Suite and Data Transmission <tcp_ip>`

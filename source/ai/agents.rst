@@ -262,8 +262,10 @@ To keep planning reliable in production:
 * **Bound planning overhead:** Cap total steps, replanning retries, and token
   budgets so the agent cannot loop indefinitely when a sub-task is impossible.
 
-Workflow or agent?
-~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: workflow-or-agent
+
+Workflow and Agent Selection
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. list-table:: Choosing a control pattern
    :header-rows: 1
@@ -504,8 +506,10 @@ For cross-service discovery and task exchange between independently operated
 agents, see :ref:`ai-protocol-agent2agent`. For multi-agent retrieval across
 external knowledge sources, see :doc:`agentic_rag`.
 
-Where agents are used
-~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: where-agents-are-used
+
+Agent Applications
+~~~~~~~~~~~~~~~~~~
 
 Agentic systems can help with tasks that require combining language
 understanding, information retrieval, and bounded actions, for example:

@@ -460,7 +460,7 @@ environments with limited modification.
         - Maintainability
         - Perform static code inspection and dependency analysis; assess architectural modularity and change impact.
 
-   **Why correct calculations alone cannot establish quality:**
+   **Software Quality Beyond Correct Calculations:**
    Correct calculations satisfy only functional correctness (manufacturing view).
    If members cannot navigate cancellations easily, reports stall, sessions drop
    unreliably, or minor rule updates require scattered code edits, the software
@@ -475,7 +475,7 @@ defect reporting and root-cause analysis. Different references may use
 *fault* and *defect* as near-synonyms; state the intended meaning
 consistently.
 
-**How a software problem propagates:**
+**Software Problem Propagation:**
 
 1. **Human error** — the programmer misunderstands or makes a mistake.
 2. **Fault or defect** — incorrect code, design or logic is introduced.

@@ -291,8 +291,10 @@ Click the **"Add profile section"** button to complete supplementary sections:
 Written recommendations provide third-party validation that cannot be faked with
 keyword optimization. Aim for 3 to 5 detailed recommendations:
 
-Who to Ask
-~~~~~~~~~~
+.. legacy-anchor:: who-to-ask
+
+Recommendation Sources
+~~~~~~~~~~~~~~~~~~~~~~
 
 - **Engineering Managers / Tech Leads**: To vouch for your project delivery,
   problem-solving autonomy, and architectural discipline.
@@ -301,8 +303,10 @@ Who to Ask
 - **Cross-Functional Partners (Product Managers / QA)**: To highlight your
   clear communication, requirement breakdown, and commitment to system reliability.
 
-How to Request a Recommendation
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: how-to-request-a-recommendation
+
+Recommendation Requests
+~~~~~~~~~~~~~~~~~~~~~~~
 
 Provide your recommender with specific talking points to make their writing easy:
 

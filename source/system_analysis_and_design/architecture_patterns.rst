@@ -456,8 +456,10 @@ Example request:
      "order_id": "ORD-1001"
    }
 
-What to Store
-~~~~~~~~~~~~~
+.. legacy-anchor:: what-to-store
+
+Idempotency Record Contents
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Store enough information to identify and safely replay the original result:
 

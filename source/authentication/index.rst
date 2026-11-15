@@ -451,12 +451,12 @@ Architectural Trade-offs: Stateful vs. Stateless
    * - Criterion
      - Server-managed session cookie
      - JWT bearer token
-   * - **Where state lives**
+   * - **State Location**
      - The server keeps a session record; the cookie usually carries an opaque
        session ID. Some systems store signed session data in the cookie.
      - Claims travel in the token. An application may still keep revocation
        records or look up current permissions.
-   * - **What requests carry**
+   * - **Request Contents**
      - Usually a session ID cookie, which the browser sends automatically when
        its cookie rules match.
      - Commonly an ``Authorization: Bearer`` header. A JWT can also be placed

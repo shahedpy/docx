@@ -48,19 +48,19 @@ Function calling and the Model Context Protocol address different boundaries:
    :header-rows: 1
    :widths: 24 38 38
 
-   * - Question
+   * - Integration Aspect
      - Function calling
      - MCP
-   * - Where does it operate?
+   * - Integration Boundary
      - Between a model API and application code.
      - Between a host application and an external server.
-   * - What does it define?
+   * - Contract Scope
      - How a model request can name a function and provide arguments. Formats vary by provider.
      - How compatible clients and servers exchange protocol requests and results.
-   * - Who runs the function or tool?
+   * - Execution Owner
      - The application or service that owns the function.
      - The MCP server after a client request; the host still controls the model workflow.
-   * - How do you add controls?
+   * - Control Placement
      - Validate, authorize, and review in application code.
      - Validate, authorize, and review in the host and server implementation.
 

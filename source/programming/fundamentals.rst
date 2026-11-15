@@ -51,50 +51,50 @@ steps, not simply “whole program” versus “one line at a time.”
 Computer Science Quick Review
 -----------------------------
 
-These short answers are a recall aid; follow the links for the full
-explanations and examples.
+Use this topic summary to connect programming concepts with related guides.
+Follow the links for complete explanations and examples.
 
-.. list-table:: Twelve foundational questions
+.. list-table:: Foundational computer science concepts
    :header-rows: 1
    :widths: 26 50 24
 
-   * - Question
-     - Short answer
+   * - Topic
+     - Summary
      - Learn more
-   * - What does HTML stand for?
+   * - HTML
      - HyperText Markup Language; it describes the structure and meaning of web content.
      - :doc:`HTML <../frontend/html>`
-   * - What is the difference between a compiler and an interpreter?
+   * - Compilers and Interpreters
      - A compiler translates code before execution; an interpreter executes instructions through a runtime. Real language toolchains can use both.
      - :ref:`Compiler and Interpreter <compiler-and-interpreter>`
-   * - What does CPU stand for?
+   * - CPU
      - Central Processing Unit, the processor that executes machine instructions.
      - :doc:`Computer Architecture <computer_architecture>`
-   * - What is an operating system?
+   * - Operating Systems
      - System software that manages computer resources and provides common services to applications.
      - :doc:`Operating System <../operating_system/index>`
-   * - What does URL stand for?
+   * - URLs
      - Uniform Resource Locator, an address that identifies a resource and how to access it.
      - :doc:`URLs <../networking/url>`
-   * - Which data structure follows LIFO?
+   * - Stacks and LIFO
      - A stack: the most recently added item is removed first.
      - :doc:`Data Structures <../dsa/data_structures>`
-   * - What is a variable?
+   * - Variables
      - A name associated with a value that a program can read or assign.
      - :ref:`Variables and Data Types <programming-variables>`
-   * - What does RAM stand for?
+   * - RAM
      - Random Access Memory, volatile working memory used by running programs and data.
      - :doc:`Computer Architecture <computer_architecture>`
-   * - What is the difference between HTTP and HTTPS?
+   * - HTTP and HTTPS
      - HTTPS is HTTP protected by TLS, which encrypts and integrity-protects traffic and supports server authentication.
      - :doc:`HTTP and HTTPS <../networking/http>`
-   * - What is an algorithm?
+   * - Algorithms
      - A finite, well-defined sequence of steps for solving a problem or computing a result.
      - :doc:`Data Structures and Algorithms <../dsa/index>`
-   * - What does OOP stand for?
+   * - Object-Oriented Programming
      - Object-Oriented Programming, which organizes software around objects with state and behavior.
      - :doc:`Object-Oriented Programming <object_oriented_programming>`
-   * - Which language is used for Android app development?
+   * - Android Development Languages
      - Kotlin is Android’s Kotlin-first direction; Java is also supported and interoperates with Kotlin.
      - `Android Kotlin-first approach <https://developer.android.com/kotlin/first>`__
 

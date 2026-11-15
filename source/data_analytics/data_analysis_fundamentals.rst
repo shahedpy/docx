@@ -11,8 +11,10 @@ data to answer a question and support a decision. It includes more than making
 charts: useful analysis starts with a clear question, accounts for how the data
 was produced, and communicates what the evidence can and cannot show.
 
-Why Analyze Data?
------------------
+.. legacy-anchor:: why-analyze-data
+
+Data Analysis Goals
+-------------------
 
 Analysis can help people:
 

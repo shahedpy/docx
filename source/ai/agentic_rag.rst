@@ -21,8 +21,10 @@ modes, so use it only when a measured need justifies the extra control flow.
 
    A model can coordinate multiple retrieval steps and sources.
 
-How it works
-------------
+.. legacy-anchor:: how-it-works
+
+Agentic Retrieval Workflow
+--------------------------
 
 An agentic retrieval workflow commonly:
 
@@ -37,8 +39,10 @@ The controller can be one agent with several tools. Separate subagents are
 optional; they may help isolate responsibilities, but add coordination and
 review work. See :doc:`AI Agents <agents>` for the agent loop and tool design.
 
-When to use it
---------------
+.. legacy-anchor:: when-to-use-it
+
+Retrieval Workflow Selection
+----------------------------
 
 .. list-table:: Choose the simplest retrieval flow that meets the need
    :header-rows: 1

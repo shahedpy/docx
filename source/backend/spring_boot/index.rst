@@ -112,8 +112,10 @@ configuration classes:
      - Method-level annotation inside ``@Configuration`` returning third-party or customized objects as beans.
      - Infrastructure wiring
 
-How Spring Boot Starts Up
--------------------------
+.. legacy-anchor:: how-spring-boot-starts-up
+
+Spring Boot Startup Lifecycle
+-----------------------------
 
 An entry class annotated with ``@SpringBootApplication`` combines
 ``@SpringBootConfiguration``, ``@EnableAutoConfiguration``, and

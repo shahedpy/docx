@@ -4,7 +4,7 @@ Difference Between Ping and Curl in Linux Networking
 ====================================================
 
 .. figure:: assets/ping-vs-curl.svg
-   :alt: Visual comparison between ping and curl in Linux networking, detailing OSI Layer 3 ICMP host reachability versus Layer 7 HTTP/HTTPS application health, diagnostic workflows, and interview questions.
+   :alt: Visual comparison between ping and curl in Linux networking, detailing OSI Layer 3 ICMP host reachability versus Layer 7 HTTP/HTTPS application health, diagnostic workflows, and troubleshooting scenarios.
    :align: center
    :width: 100%
    :class: topic-infographic
@@ -30,19 +30,23 @@ distinct diagnostic signals.
   and inspects HTTP status codes and response headers.
 
 Understanding the distinction is vital for troubleshooting outages, configuring
-firewalls, designing health checks, and answering networking interview questions.
+firewalls, designing health checks, and diagnosing connectivity failures.
 
 Deep Dive: Ping (Layer 3)
 -------------------------
 
-What is Ping?
+.. legacy-anchor:: what-is-ping
+
+Ping Overview
 ~~~~~~~~~~~~~
 
 ``ping`` (Packet Internet Groper) is an administrative utility that tests whether a
 remote host is active and reachable across an IP network.
 
-How it Works
-~~~~~~~~~~~~
+.. legacy-anchor:: how-it-works
+
+ICMP Echo Request and Reply
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 1. The client sends an **ICMP Echo Request** packet (ICMP Type 8) directed to the
    target host's IP address.
@@ -53,8 +57,10 @@ How it Works
 4. ``ping`` calculates the elapsed time between sending the request and receiving the
    reply, reporting the **Round-Trip Time (RTT)** in milliseconds.
 
-Sample Command and Output
-~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: sample-command-and-output
+
+Ping Command and Output
+~~~~~~~~~~~~~~~~~~~~~~~
 
 .. code-block:: console
 
@@ -104,15 +110,19 @@ Limitations of Ping
 Deep Dive: Curl (Layer 7)
 -------------------------
 
-What is Curl?
+.. legacy-anchor:: what-is-curl
+
+Curl Overview
 ~~~~~~~~~~~~~
 
 ``curl`` (Client URL) is a versatile command-line tool and library (``libcurl``)
 used for transferring data with URLs. It supports over 25 protocols, but is primarily
 utilized for HTTP and HTTPS testing in DevOps and software engineering.
 
-How it Works
-~~~~~~~~~~~~
+.. legacy-anchor:: id1
+
+HTTP Request Lifecycle
+~~~~~~~~~~~~~~~~~~~~~~
 
 When you execute ``curl -I https://example.com``:
 
@@ -124,8 +134,10 @@ When you execute ``curl -I https://example.com``:
 4. **HTTP Request / Response**: Sends an HTTP request (such as ``HEAD`` or ``GET``)
    and processes the server's HTTP status code, response headers, and payload.
 
-Sample Command and Output
-~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: id2
+
+Curl Command and Output
+~~~~~~~~~~~~~~~~~~~~~~~
 
 .. code-block:: console
 
@@ -227,11 +239,15 @@ escalation ladder:
       ├── HTTP 502 / 504 --> Reverse proxy cannot reach upstream application server.
       └── HTTP 200 OK --> Web application is fully operational!
 
-Top Interview Scenarios & Questions
------------------------------------
+.. legacy-anchor:: top-interview-scenarios-questions
 
-Scenario 1: "Ping succeeds, but Curl fails"
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Common Troubleshooting Scenarios
+--------------------------------
+
+.. legacy-anchor:: scenario-1-ping-succeeds-but-curl-fails
+
+Ping Succeeds but Curl Fails
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 * **Symptom**: Running ``ping example.com`` returns 0% packet loss, but
   ``curl -I https://example.com`` hangs, times out, or returns ``Connection refused``.
@@ -244,8 +260,10 @@ Scenario 1: "Ping succeeds, but Curl fails"
   * The reverse proxy is returning an HTTP error (such as a 502 Bad Gateway) due to
     an upstream backend crash.
 
-Scenario 2: "Curl succeeds, but Ping fails"
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: scenario-2-curl-succeeds-but-ping-fails
+
+Curl Succeeds but Ping Fails
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 * **Symptom**: Running ``curl -I https://example.com`` returns ``HTTP/2 200 OK``, but
   ``ping example.com`` reports ``100% packet loss`` or ``Request timed out``.
@@ -257,13 +275,14 @@ Scenario 2: "Curl succeeds, but Ping fails"
   * The server's OS kernel is configured to ignore broadcast or echo requests
     (``net.ipv4.icmp_echo_ignore_all = 1`` in ``/etc/sysctl.conf``).
 
-Scenario 3: "Which command should you use in an automated health check?"
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: scenario-3-which-command-should-you-use-in-an-automated-health-check
 
-* **Answer**: **Always use ``curl`` (or an equivalent HTTP client library), never ``ping``.**
-  A ``ping`` check only proves that the host machine's network interface card is
-  powered on; it cannot detect if your web server has crashed, if your database
-  connection pool is exhausted, or if an API route is returning 500 errors.
+HTTP Application Health Checks
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Use ``curl`` or an equivalent HTTP client to check an HTTP application
+endpoint. A successful ``ping`` response establishes ICMP reachability; it
+does not establish web server, database, or API health.
 
 Complementary Diagnostic Tools
 ------------------------------

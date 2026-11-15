@@ -36,8 +36,10 @@ dependencies also need their own availability plan.
 
 .. _core-mechanics-how-load-balancers-prevent-downtime:
 
-How Load Balancers Reduce Downtime
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: how-load-balancers-reduce-downtime
+
+Load Balancing and Availability
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 1. **Single-server bottleneck:** When all client requests converge on one
    server, a traffic surge can exhaust CPU, memory, network, or connection
@@ -151,8 +153,10 @@ to reappear again several refreshes later.
 
       Round-robin requests expose that the session exists only in Server 1's process memory.
 
-Why the Cart Keeps Disappearing
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. legacy-anchor:: why-the-cart-keeps-disappearing
+
+Session Loss Across Backend Servers
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 In a multi-server deployment without a shared session cache or sticky routing:
 
@@ -175,7 +179,7 @@ To the end user, their data appears to mysteriously vanish and reappear at rando
 Diagnostic Analysis: Common Misconceptions
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-When diagnosing this behavior in engineering interviews or production troubleshooting:
+When diagnosing this behavior in production:
 
 - **A. "The cache is serving an old copy" (Incorrect):** A stale cache would
   return an outdated item count or stale price, but it would not oscillate
@@ -317,8 +321,10 @@ inspecting HTTP requests. The exact feature set depends on the product and
 configuration. For API concepts and the API gateway role, see
 :doc:`../backend/api`.
 
-How They Work Together
-----------------------
+.. legacy-anchor:: how-they-work-together
+
+Combined Proxy, Load Balancer, and Gateway Roles
+------------------------------------------------
 
 One tool such as Nginx, HAProxy, Caddy, or a cloud service may combine reverse
 proxy and load-balancing functions. API gateway products may combine those

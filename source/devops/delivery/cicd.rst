@@ -22,7 +22,7 @@ application-specific health checks.
 CI, Delivery, and Deployment
 ----------------------------
 
-.. list-table:: Where automation ends
+.. list-table:: Automation Boundaries
    :header-rows: 1
    :class: wrapped-table
    :widths: 24 46 30

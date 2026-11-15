@@ -36,8 +36,10 @@ All of this data is kept inside a database so the app can show the right
 information to the right user when it is needed.
 
 
-Why We Need Databases
----------------------
+.. legacy-anchor:: why-we-need-databases
+
+Database Benefits
+-----------------
 
 Databases help applications:
 

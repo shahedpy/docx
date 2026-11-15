@@ -16,7 +16,7 @@ execution.
 
    Choose a communication layer based on the systems that need to interact.
 
-.. list-table:: Which guide should I read?
+.. list-table:: Communication Protocol Guide Selection
    :header-rows: 1
    :widths: 22 38 40
 

@@ -891,7 +891,7 @@ A company is developing a mobile banking application. The project activities hav
   * Branch 1 (A → B → D → F): :math:`2.0 + 3.0 + 3.0 + 2.0 = 10.0 \text{ days}` (Float on B and D is :math:`3.0 \text{ days}`)
   * Branch 2 (A → C → E → F): :math:`2.0 + 4.0 + 5.0 + 2.0 = 13.0 \text{ days}` (Float is :math:`0.0 \text{ days}`)
 * **Critical Path:** **A → C → E → F** with total duration of **13.0 days**.
-* **Why the Longest Path Governs Project Completion:**
+* **Project Completion and the Longest Path:**
   * Activity F has Finish-to-Start dependencies on **both** D and E.
   * Even though Branch 1 finishes its work at Day 8, Activity F cannot legally or technically begin until Branch 2 finishes its work at Day 11.
   * Therefore, the longest chain of interdependent activities establishes the absolute minimum mathematical threshold required before all project deliverables converge for final integration.
@@ -1074,7 +1074,7 @@ Using :math:`\text{TE} = \frac{O + 4M + P}{6}`:
 
 * **Uncertainty Analysis:**
   * **Activity C has the greatest uncertainty**, exhibiting the highest variance (2.78) and widest range (:math:`P - O = 10 \text{ days}`).
-  * **Why Most Likely (:math:`M`) Alone Is Misleading:**
+  * **Limitations of the Most Likely Estimate (:math:`M`):**
 
     * Both Activity B and Activity C have the **exact same most likely estimate** (:math:`M = 5 \text{ days}`).
     * However, Activity B is tightly constrained and predictable (range: 4 to 6 days; variance: 0.11).
@@ -1457,8 +1457,10 @@ A software company develops a facial recognition system for a university campus.
 Domain 8: Digital Tracking, Responsibility, and Intellectual Property
 ---------------------------------------------------------------------
 
-Set 33: How Can Websites Track Users?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: set-33-how-can-websites-track-users
+
+Set 33: Website Tracking Mechanisms
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 **Scenario:**
 An online retailer displays advertisements based on the products a customer viewed on other websites. The customer is unaware of how the advertisements are personalized.

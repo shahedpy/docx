@@ -9,8 +9,10 @@ individual lives and societal structures. Technical capability alone does not
 confer ethical legitimacy: the question is not merely *can we build this system?*,
 but *ought we build it, and under what safeguards?*
 
-Why Information Systems Create Ethical Challenges
--------------------------------------------------
+.. legacy-anchor:: why-information-systems-create-ethical-challenges
+
+Ethical Challenges in Information Systems
+-----------------------------------------
 
 The "Calm Pond" Ripple Effect Model
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

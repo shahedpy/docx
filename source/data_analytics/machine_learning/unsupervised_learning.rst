@@ -123,8 +123,10 @@ mean of all sample vectors assigned to :math:`C_i`:
 
 where :math:`|C_i|` denotes the number of observations belonging to cluster :math:`i`.
 
-When to Use K-Means
-^^^^^^^^^^^^^^^^^^^
+.. legacy-anchor:: when-to-use-k-means
+
+K-Means Use Cases
+^^^^^^^^^^^^^^^^^
 
 * When discovering natural, latent groupings in unlabeled numeric data.
 * When clusters are roughly spherical, convex, and of comparable variance and scale.
@@ -139,8 +141,10 @@ When to Use K-Means
 
    K-Means partitions data by alternating between nearest-centroid assignment and centroid mean recalculation until convergence.
 
-How the Algorithm Works (Iterative Loop)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. legacy-anchor:: how-the-algorithm-works-iterative-loop
+
+K-Means Iterative Algorithm
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 K-Means executes Lloyd's algorithm through an iterative 4-step convergence cycle:
 

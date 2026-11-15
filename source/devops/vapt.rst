@@ -96,8 +96,10 @@ VAPT Lifecycle
    Keep the evidence and finding ID through remediation and retesting so the
    outcome remains traceable.
 
-What to Test
-------------
+.. legacy-anchor:: what-to-test
+
+Assessment Scope
+----------------
 
 Use the system's threat model and data flows to choose cases. The layers
 below overlap: a web page may call an API, which depends on a reverse proxy,

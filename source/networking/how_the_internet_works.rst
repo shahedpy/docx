@@ -1,5 +1,7 @@
-How the Internet Works
-======================
+.. legacy-anchor:: how-the-internet-works
+
+Internet Request Lifecycle
+==========================
 
 When you open a website, several systems coordinate within milliseconds.
 The process is not magic, it is layered engineering.

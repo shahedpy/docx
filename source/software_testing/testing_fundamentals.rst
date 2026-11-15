@@ -204,7 +204,7 @@ Test cases generally serve one of two complementary purposes:
    0, and the other user receives a clear rejection without corrupting data or
    causing a negative balance.
 
-**Why passing I/O tests does not prove defect-free software:**
+**Limits of Passing Input and Output Tests:**
 
 As Edsger W. Dijkstra observed, *program testing can be used to show the presence
 of defects, but never to show their absence*. Passing sequential I/O tests proves
@@ -296,7 +296,7 @@ Complete testing would examine every possible input, path, state, sequence,
 timing and environment combination. For realistic software, the test space
 grows too quickly to execute completely.
 
-**Why complete testing is usually impossible:**
+**Practical Limits of Exhaustive Testing:**
 
 - Many inputs — even a single text field can accept an enormous number of
   values.
@@ -440,8 +440,10 @@ off-by-one and comparison faults are most common.
 - Test 80 (at the boundary)
 - Test 81 (just above the boundary)
 
-Why Complete Branch Coverage Can Miss Boundary Faults
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. legacy-anchor:: why-complete-branch-coverage-can-miss-boundary-faults
+
+Boundary Faults Beyond Complete Branch Coverage
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 A common misconception is that achieving 100% white-box statement or branch
 coverage guarantees thorough testing. While branch coverage confirms that every

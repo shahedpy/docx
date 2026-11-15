@@ -44,7 +44,7 @@ Recommended learning path
    :doc:`Frontend Development <frontend/index>` and
    :doc:`Frontend Development Roadmap <frontend/roadmap>`.
 8. **Databases and Data Analysis**: Design normalized schemas, manage constraints,
-   indexes, CTEs, views, stored procedures, and interview query patterns in
+   indexes, CTEs, views, stored procedures, and practical query patterns in
    :ref:`Real-World SQL Query Patterns <sql-real-world-query-patterns>`, run transactional queries, and enforce
    ACID guarantees with :doc:`SQL <sql/index>`, administer databases and spatial extensions in
    :doc:`PostgreSQL Operations <postgres/index>`. Learn data analysis
@@ -80,7 +80,7 @@ Recommended learning path
     <backend/shipping_checklist>` and execute operational pre-launch gates with the
     :doc:`Production Launch Checklist <backend/production_launch_checklist>`.
 11. **DevOps and Infrastructure**: Automate environments with :doc:`Linux
-    administration <devops/linux/index>` and :doc:`interview notes <devops/linux/interview_questions>`, Proxmox VE virtualization, web servers, cloud platforms, containers,
+    administration <devops/linux/index>` and :doc:`administration fundamentals <devops/linux/interview_questions>`, Proxmox VE virtualization, web servers, cloud platforms, containers,
     :doc:`AWS Elastic Load Balancing and EC2 Auto Scaling
     <devops/aws/elastic_load_balancing_and_auto_scaling>`, Kubernetes,
     :doc:`CI/CD pipelines and release engineering <devops/delivery/cicd>`,
@@ -150,7 +150,7 @@ Reference and further reading
 - :doc:`Microservices architecture <system_analysis_and_design/microservices>`:
   autonomous domain services, API gateways, database-per-service, sagas, Docker, Kubernetes, and observability.
 - :doc:`System design practice <system_analysis_and_design/interview_questions>`:
-  realistic architecture interview scenarios and trade-off analyses.
+  realistic architecture scenarios and trade-off analyses.
 - :doc:`Redis architecture and data structures <system_analysis_and_design/redis>`:
   in-memory engine, strings, hashes, lists, sets, sorted sets, streams, and geospatial indexes.
 - :doc:`Spring Boot <backend/spring_boot/index>`, :doc:`Django <backend/django/index>`,
@@ -170,8 +170,8 @@ Reference and further reading
   batch GPU training, fault-tolerant checkpointing, VRAM sizing, and 24/7 autoscaled inference services.
 - :doc:`Vulnerability Assessment and Penetration Testing <devops/vapt>`:
   scoped security assessment, Django test coverage, reporting, and retesting.
-- :doc:`Linux Interview Notes <devops/linux/interview_questions>`:
-  30 core interview questions and answers covering kernel architecture, processes, storage, networking, services, and security.
+- :doc:`Linux Administration and DevOps Fundamentals <devops/linux/interview_questions>`:
+  concepts and diagnostic workflows covering kernel architecture, processes, storage, networking, services, and security.
 - :doc:`Operating System <operating_system/index>`:
   process states, virtual memory layout, non-preemptive FCFS, preemptive SRTF CPU scheduling, and deadlock Coffman conditions.
 - :doc:`Network Types by Geographic Scope <networking/network_types>`:

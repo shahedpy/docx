@@ -16,8 +16,10 @@ meet a stable behavior requirement.
 
    Fine-tuning may reduce repeated instructions, but does not remove the need for evaluation or validation.
 
-When fine-tuning may help
--------------------------
+.. legacy-anchor:: when-fine-tuning-may-help
+
+Fine-Tuning Use Cases
+---------------------
 
 Consider fine-tuning when the task, output pattern, or style is stable and you
 have representative examples. Parameter-efficient methods such as LoRA train

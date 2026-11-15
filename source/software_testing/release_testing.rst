@@ -226,11 +226,11 @@ all planned conditions executed, when that is the agreed coverage rule.
 
       \text{Coverage} = \frac{20}{25} \times 100 = 80.0\%
 
-   **What the 80% measure shows:**
+   **Evidence Provided by the 80% Measure:**
    It shows that 80% of identified testable requirements had at least one test
    case executed against the candidate build.
 
-   **What the 80% measure does NOT show:**
+   **Limitations of the 80% Measure:**
 
    - It does *not* indicate that 80% of tests passed (two covered requirements
      actually failed).
@@ -440,17 +440,17 @@ release review should consider:
    :header-rows: 1
    :widths: 35 65
 
-   * - Decision question
+   * - Release Criterion
      - Evidence required
-   * - Did required behavior work?
+   * - Required Behavior
      - Requirements-based test results, boundary checks and RTM links
-   * - Did realistic goals complete?
+   * - End-to-End Goals
      - End-to-end scenario results, concurrency checks and final-state audit
-   * - Did performance targets pass?
+   * - Performance Targets
      - p95 latency, throughput, error rate and resource utilization under workload
-   * - What remains unknown?
+   * - Evidence Gaps
      - Blocked tests, untested features and environment fidelity differences
-   * - What risk remains?
+   * - Residual Risk
      - Defect severity, affected users, data impact and available workarounds
 
 The outcome may be to release, hold the candidate, or release with explicitly
