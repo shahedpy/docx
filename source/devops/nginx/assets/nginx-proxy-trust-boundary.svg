@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 490" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Trust Forwarded Headers Across Nginx</title>
+  <desc id="desc">A browser sends an untrusted request to an optional trusted load balancer, then to Nginx and a private application. The edge proxy sanitizes forwarded headers, Nginx accepts them only from configured proxy addresses, and the application trusts metadata supplied by Nginx.</desc>
+  <defs>
+    <style>
+      :root { --bg: #F8FAFC; --surface: #FFFFFF; --border: #CBD5E1; --title: #0F172A; --text: #1E293B; --muted: #526176; --green: #0F766E; --green-soft: #ECFDF5; --blue: #1D4ED8; --blue-soft: #EFF6FF; --amber: #B45309; --amber-soft: #FFFBEB; --red: #B91C1C; --red-soft: #FEF2F2; }
+      @media (prefers-color-scheme: dark) { :root { --bg: #0F172A; --surface: #1E293B; --border: #334155; --title: #F8FAFC; --text: #E2E8F0; --muted: #94A3B8; --green: #2DD4BF; --green-soft: #123C35; --blue: #60A5FA; --blue-soft: #182E4E; --amber: #FBBF24; --amber-soft: #3B301A; --red: #F87171; --red-soft: #3B2028; } }
+      :root[data-theme="dark"], [data-theme="dark"] { --bg: #0F172A; --surface: #1E293B; --border: #334155; --title: #F8FAFC; --text: #E2E8F0; --muted: #94A3B8; --green: #2DD4BF; --green-soft: #123C35; --blue: #60A5FA; --blue-soft: #182E4E; --amber: #FBBF24; --amber-soft: #3B301A; --red: #F87171; --red-soft: #3B2028; }
+      :root[data-theme="light"], [data-theme="light"] { --bg: #F8FAFC; --surface: #FFFFFF; --border: #CBD5E1; --title: #0F172A; --text: #1E293B; --muted: #526176; --green: #0F766E; --green-soft: #ECFDF5; --blue: #1D4ED8; --blue-soft: #EFF6FF; --amber: #B45309; --amber-soft: #FFFBEB; --red: #B91C1C; --red-soft: #FEF2F2; }
+      svg { font-family: Inter, Arial, ui-sans-serif, sans-serif; }
+      .flow-path { fill: none; stroke: var(--green, #0F766E); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 8 8; animation: flow 2.6s linear infinite; }
+      @keyframes flow { to { stroke-dashoffset: -32; } }
+      @media (prefers-reduced-motion: reduce) { .flow-path { animation: none !important; } }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--green, #0F766E)"/></marker>
+  </defs>
+  <rect width="1080" height="490" rx="22" fill="var(--bg, #F8FAFC)" stroke="var(--border, #CBD5E1)"/>
+  <text x="54" y="48" font-size="13" font-weight="800" letter-spacing="1.2" fill="var(--green, #0F766E)">CLIENT IDENTITY AND SCHEME</text>
+  <text x="54" y="82" font-size="27" font-weight="800" fill="var(--title, #0F172A)">Trust forwarded headers at each proxy hop</text>
+  <text x="54" y="108" font-size="15" fill="var(--muted, #526176)">A header value is trustworthy only when it came from a proxy you control.</text>
+
+  <!-- One request crosses a chain of actors; each connector names the trust action at that hop. -->
+  <path class="flow-path" d="M220 229H281" marker-end="url(#arrow)"/>
+  <path class="flow-path" d="M486 229H548" marker-end="url(#arrow)"/>
+  <path class="flow-path" d="M760 229H827" marker-end="url(#arrow)"/>
+
+  <rect x="50" y="165" width="170" height="128" rx="15" fill="var(--red-soft, #FEF2F2)" stroke="var(--red, #B91C1C)" stroke-width="1.5"/>
+  <text x="135" y="197" text-anchor="middle" font-size="16" font-weight="800" fill="var(--red, #B91C1C)">Client</text>
+  <text x="135" y="225" text-anchor="middle" font-size="12.5" fill="var(--text, #1E293B)">Untrusted input</text>
+  <text x="135" y="248" text-anchor="middle" font-size="12" fill="var(--muted, #526176)">May send spoofed</text>
+  <text x="135" y="266" text-anchor="middle" font-size="12" fill="var(--muted, #526176)">X-Forwarded-* values</text>
+
+  <rect x="281" y="165" width="205" height="128" rx="15" fill="var(--blue-soft, #EFF6FF)" stroke="var(--blue, #1D4ED8)" stroke-width="1.5"/>
+  <text x="383" y="197" text-anchor="middle" font-size="15" font-weight="800" fill="var(--blue, #1D4ED8)">Trusted edge</text>
+  <text x="383" y="220" text-anchor="middle" font-size="12" fill="var(--muted, #526176)">(optional load balancer)</text>
+  <text x="383" y="249" text-anchor="middle" font-size="12" fill="var(--text, #1E293B)">Strip client-supplied</text>
+  <text x="383" y="267" text-anchor="middle" font-size="12" fill="var(--text, #1E293B)">headers; set real IP + scheme</text>
+
+  <rect x="548" y="165" width="212" height="128" rx="15" fill="var(--green-soft, #ECFDF5)" stroke="var(--green, #0F766E)" stroke-width="2"/>
+  <text x="654" y="197" text-anchor="middle" font-size="16" font-weight="800" fill="var(--green, #0F766E)">Nginx</text>
+  <text x="654" y="222" text-anchor="middle" font-size="12" fill="var(--text, #1E293B)">Trust only configured CIDRs</text>
+  <text x="654" y="246" text-anchor="middle" font-size="11.5" fill="var(--muted, #526176)">set_real_ip_from</text>
+  <text x="654" y="266" text-anchor="middle" font-size="11.5" fill="var(--muted, #526176)">pass normalized values onward</text>
+
+  <rect x="827" y="165" width="203" height="128" rx="15" fill="var(--surface, #FFFFFF)" stroke="var(--border, #CBD5E1)" stroke-width="1.5"/>
+  <text x="928" y="197" text-anchor="middle" font-size="16" font-weight="800" fill="var(--title, #0F172A)">Private app</text>
+  <text x="928" y="225" text-anchor="middle" font-size="12" fill="var(--text, #1E293B)">Trust only its known proxy</text>
+  <text x="928" y="249" text-anchor="middle" font-size="11.5" fill="var(--muted, #526176)">Host • X-Real-IP</text>
+  <text x="928" y="268" text-anchor="middle" font-size="11.5" fill="var(--muted, #526176)">X-Forwarded-For • Proto</text>
+
+  <rect x="50" y="330" width="980" height="83" rx="14" fill="var(--surface, #FFFFFF)" stroke="var(--border, #CBD5E1)" stroke-width="1.2"/>
+  <text x="76" y="359" font-size="14" font-weight="800" fill="var(--title, #0F172A)">When Nginx is internet-facing</text>
+  <text x="76" y="383" font-size="13" fill="var(--text, #1E293B)">Use the socket peer ($remote_addr) and TLS scheme ($scheme); do not trust arbitrary forwarded headers.</text>
+  <text x="54" y="451" font-size="12.5" fill="var(--muted, #526176)">Block direct access to the application and test the client address recorded in Nginx logs.</text>
+</svg>

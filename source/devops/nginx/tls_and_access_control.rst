@@ -6,6 +6,14 @@ decisions. Use the patterns here with the
 :doc:`Nginx configuration fundamentals <index>`; replace example names,
 paths, and proxy ranges with values from the deployment.
 
+.. figure:: assets/nginx-proxy-trust-boundary.svg
+   :alt: A client sends untrusted forwarded headers to an optional trusted edge proxy, then to Nginx and a private application. The edge sanitizes client metadata, Nginx trusts only configured proxy CIDRs, and the application trusts metadata from Nginx.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Forwarded client identity and scheme are trustworthy only across configured proxy hops.
+
 Preserve client identity behind trusted proxies
 ------------------------------------------------
 

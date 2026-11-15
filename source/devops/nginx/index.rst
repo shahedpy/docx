@@ -208,7 +208,10 @@ For a reverse proxy, each proxied request consumes two connections (one from the
 the upstream), so the effective simultaneous client capacity is approximately half the calculated
 maximum.
 
-Zero-Downtime Graceful Reload
+.. _nginx-graceful-reload:
+.. _zero-downtime-graceful-reload:
+
+Graceful Configuration Reload
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 When modifying Nginx configuration, apply changes using ``systemctl reload nginx`` or ``nginx -s reload``
@@ -221,7 +224,10 @@ rather than restarting the service:
 5. Old workers immediately stop accepting new incoming connections.
 6. Old workers continue serving their active in-flight requests until complete, then terminate cleanly.
 
-This guarantees zero dropped connections and continuous service availability during deployments.
+This graceful transition is intended to keep active requests working while
+new workers use the updated configuration. It does not replace health checks:
+failed reloads, application failures, or long-lived connections can still
+affect availability.
 
 Installation and service control
 ---------------------------------
@@ -255,10 +261,10 @@ Manage the Nginx systemd daemon using standard operations:
    # Check active runtime status and worker PID tree
    sudo systemctl status nginx
 
-   # Apply configuration changes gracefully with zero dropped connections
+   # Apply configuration changes through a graceful worker reload
    sudo systemctl reload nginx
 
-   # Hard restart (drops active connections; use only for binary upgrades)
+   # Restart the service; this may interrupt active connections
    sudo systemctl restart nginx
 
    # Stop or start the daemon
@@ -267,8 +273,9 @@ Manage the Nginx systemd daemon using standard operations:
 
 .. warning::
 
-   Always prefer ``systemctl reload`` over ``systemctl restart`` in production. A restart kills
-   running processes and drops active TCP streams, whereas a reload swaps workers with zero downtime.
+   Prefer ``systemctl reload`` for configuration changes. Nginx starts workers with the new
+   configuration and gracefully drains old workers; a service restart may interrupt active
+   connections.
 
 Verification and Diagnostics
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -382,6 +389,14 @@ file commonly includes other files; the active include paths depend on the
 distribution's package layout. A file placed in a directory is not necessarily
 loaded unless an ``include`` directive matches it.
 
+.. figure:: assets/nginx-http-context-hierarchy.svg
+   :alt: Nginx context hierarchy showing the top-level main context, the sibling events and http contexts, upstream and server blocks inside http, and a location block inside a server block.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   HTTP routing rules are nested under http, server, and location contexts; upstream groups are defined alongside server blocks.
+
 The usual HTTP hierarchy is:
 
 * The ``http`` context contains HTTP-wide settings and virtual servers.
@@ -439,6 +454,14 @@ writable by the web-server account unless the application requires it. The
 
 Location selection
 ------------------
+
+.. figure:: assets/nginx-location-precedence.svg
+   :alt: Nginx location selection flow: match an exact location first, remember the longest prefix, skip regular expressions for a caret-tilde prefix, otherwise use the first matching regular expression or fall back to the remembered prefix.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Nginx checks the selected virtual server's locations in a defined order.
 
 Nginx first checks for an exact ``location =`` match. Otherwise it remembers
 the longest matching prefix location. Unless that prefix uses ``^~``, Nginx
@@ -546,11 +569,28 @@ before reload.
 Logs and troubleshooting
 ------------------------
 
+.. _nginx-response-status-troubleshooting:
+
+.. figure:: assets/nginx-error-boundaries.svg
+   :alt: Request path from a client through Nginx to a local file or an upstream application, with common 403 and 404 local causes and common 502 and 504 upstream causes.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Use the response code to choose which request hop to inspect first.
+
 For an incident, compare Nginx access and error logs with upstream
 application and dependency signals. A 502 or 504 is a symptom; identify which
 hop failed before changing timeouts. See
 :doc:`upstream resilience <upstream_resilience>` and
 :doc:`capacity and observability <capacity_and_observability>`.
+
+For a local file route, a 403 often points to an access rule or a file that
+the worker cannot read; a 404 often points to a missing file or an incorrect
+URI-to-path mapping. A proxied application can return these statuses too, so
+confirm their origin in the logs. See
+:doc:`file routing and 403/404 checks <routing_and_static_content>` for the
+local path and permission checks.
 
 Nginx can also run in a container or serve as a controller-managed ingress
 component. In those deployments, configuration and lifecycle are owned by the

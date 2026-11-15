@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 480" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Common Nginx HTTP Error Boundaries</title>
+  <desc id="desc">A client request reaches Nginx and follows either a local file route or a proxied upstream route. Local access problems commonly produce 403 or 404 responses; an unavailable or invalid upstream response commonly produces 502, while a late upstream response can produce 504.</desc>
+  <defs>
+    <style>
+      :root { --bg: #F8FAFC; --surface: #FFFFFF; --border: #CBD5E1; --title: #0F172A; --text: #1E293B; --muted: #526176; --green: #0F766E; --green-soft: #ECFDF5; --blue: #1D4ED8; --blue-soft: #EFF6FF; --amber: #B45309; --amber-soft: #FFFBEB; --red: #B91C1C; --red-soft: #FEF2F2; }
+      @media (prefers-color-scheme: dark) { :root { --bg: #0F172A; --surface: #1E293B; --border: #334155; --title: #F8FAFC; --text: #E2E8F0; --muted: #94A3B8; --green: #2DD4BF; --green-soft: #123C35; --blue: #60A5FA; --blue-soft: #182E4E; --amber: #FBBF24; --amber-soft: #3B301A; --red: #F87171; --red-soft: #3B2028; } }
+      :root[data-theme="dark"], [data-theme="dark"] { --bg: #0F172A; --surface: #1E293B; --border: #334155; --title: #F8FAFC; --text: #E2E8F0; --muted: #94A3B8; --green: #2DD4BF; --green-soft: #123C35; --blue: #60A5FA; --blue-soft: #182E4E; --amber: #FBBF24; --amber-soft: #3B301A; --red: #F87171; --red-soft: #3B2028; }
+      :root[data-theme="light"], [data-theme="light"] { --bg: #F8FAFC; --surface: #FFFFFF; --border: #CBD5E1; --title: #0F172A; --text: #1E293B; --muted: #526176; --green: #0F766E; --green-soft: #ECFDF5; --blue: #1D4ED8; --blue-soft: #EFF6FF; --amber: #B45309; --amber-soft: #FFFBEB; --red: #B91C1C; --red-soft: #FEF2F2; }
+      svg { font-family: Inter, Arial, ui-sans-serif, sans-serif; }
+      .flow-path { fill: none; stroke: var(--green, #0F766E); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 8 8; animation: flow 2.6s linear infinite; }
+      @keyframes flow { to { stroke-dashoffset: -32; } }
+      @media (prefers-reduced-motion: reduce) { .flow-path { animation: none !important; } }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--green, #0F766E)"/></marker>
+  </defs>
+  <rect width="1080" height="480" rx="22" fill="var(--bg, #F8FAFC)" stroke="var(--border, #CBD5E1)"/>
+  <text x="54" y="48" font-size="13" font-weight="800" letter-spacing="1.2" fill="var(--green, #0F766E)">TROUBLESHOOT BY REQUEST HOP</text>
+  <text x="54" y="82" font-size="27" font-weight="800" fill="var(--title, #0F172A)">Find where the response failed</text>
+  <text x="54" y="108" font-size="15" fill="var(--muted, #526176)">A status code is a clue. Check the access and error logs to confirm who generated it.</text>
+
+  <!-- Client request enters Nginx, then branches to local file handling or an upstream. -->
+  <path class="flow-path" d="M220 235H335" marker-end="url(#arrow)"/>
+  <path class="flow-path" d="M555 218H628Q638 218 638 208V176Q638 166 648 166H714" marker-end="url(#arrow)"/>
+  <path class="flow-path" d="M555 252H628Q638 252 638 262V344Q638 354 648 354H714" marker-end="url(#arrow)"/>
+
+  <rect x="50" y="190" width="170" height="90" rx="16" fill="var(--surface, #FFFFFF)" stroke="var(--blue, #1D4ED8)" stroke-width="1.6"/>
+  <text x="135" y="225" text-anchor="middle" font-size="17" font-weight="800" fill="var(--blue, #1D4ED8)">Client</text>
+  <text x="135" y="250" text-anchor="middle" font-size="13" fill="var(--muted, #526176)">HTTP request</text>
+  <text x="135" y="268" text-anchor="middle" font-size="12" fill="var(--muted, #526176)">host + path</text>
+
+  <rect x="335" y="190" width="220" height="90" rx="16" fill="var(--green-soft, #ECFDF5)" stroke="var(--green, #0F766E)" stroke-width="2"/>
+  <text x="445" y="225" text-anchor="middle" font-size="19" font-weight="800" fill="var(--green, #0F766E)">Nginx</text>
+  <text x="445" y="250" text-anchor="middle" font-size="13" fill="var(--text, #1E293B)">selects server + route</text>
+  <text x="445" y="268" text-anchor="middle" font-size="12" fill="var(--muted, #526176)">then serves or proxies</text>
+
+  <rect x="714" y="94" width="316" height="144" rx="15" fill="var(--surface, #FFFFFF)" stroke="var(--blue, #1D4ED8)" stroke-width="1.6"/>
+  <text x="740" y="124" font-size="16" font-weight="800" fill="var(--blue, #1D4ED8)">LOCAL FILE ROUTE</text>
+  <text x="740" y="151" font-size="13" fill="var(--text, #1E293B)">403  Access denied, unreadable file, or rule</text>
+  <text x="740" y="176" font-size="13" fill="var(--text, #1E293B)">404  Missing file or incorrect URI-to-path map</text>
+  <text x="740" y="209" font-size="12" fill="var(--muted, #526176)">Check location, root / alias, file, and permissions.</text>
+
+  <rect x="714" y="282" width="316" height="144" rx="15" fill="var(--surface, #FFFFFF)" stroke="var(--amber, #B45309)" stroke-width="1.6"/>
+  <text x="740" y="312" font-size="16" font-weight="800" fill="var(--amber, #B45309)">PROXIED UPSTREAM ROUTE</text>
+  <text x="740" y="339" font-size="13" fill="var(--text, #1E293B)">502  Connection failed or response was invalid</text>
+  <text x="740" y="364" font-size="12.5" fill="var(--text, #1E293B)">504  No upstream data before read timeout</text>
+  <text x="740" y="397" font-size="12" fill="var(--muted, #526176)">Test the backend directly; compare Nginx logs.</text>
+
+  <rect x="50" y="330" width="505" height="96" rx="14" fill="var(--surface, #FFFFFF)" stroke="var(--border, #CBD5E1)" stroke-width="1.2"/>
+  <text x="76" y="360" font-size="14" font-weight="800" fill="var(--title, #0F172A)">Trace the failing hop</text>
+  <text x="76" y="385" font-size="13" fill="var(--text, #1E293B)">Request path → selected location → file or upstream</text>
+  <text x="76" y="407" font-size="12" fill="var(--muted, #526176)">An application can also return these status codes itself.</text>
+
+  <text x="54" y="457" font-size="12.5" fill="var(--muted, #526176)">Confirm the source in access/error logs; an upstream application can return these statuses too.</text>
+</svg>

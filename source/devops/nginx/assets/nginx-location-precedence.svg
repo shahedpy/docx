@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 665" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Nginx Location Matching Precedence</title>
+  <desc id="desc">A decision flow for HTTP location matching: Nginx selects a virtual server first, then uses an exact location if one matches. Otherwise it remembers the longest prefix; a prefix marked with caret-tilde wins before regular expressions. If not, the first matching regular expression wins, falling back to the remembered prefix when none matches.</desc>
+  <defs>
+    <style>
+      :root { --bg: #F8FAFC; --surface: #FFFFFF; --border: #CBD5E1; --title: #0F172A; --text: #1E293B; --muted: #526176; --green: #0F766E; --green-soft: #ECFDF5; --blue: #1D4ED8; --blue-soft: #EFF6FF; --amber: #B45309; --amber-soft: #FFFBEB; }
+      @media (prefers-color-scheme: dark) { :root { --bg: #0F172A; --surface: #1E293B; --border: #334155; --title: #F8FAFC; --text: #E2E8F0; --muted: #94A3B8; --green: #2DD4BF; --green-soft: #123C35; --blue: #60A5FA; --blue-soft: #182E4E; --amber: #FBBF24; --amber-soft: #3B301A; } }
+      :root[data-theme="dark"], [data-theme="dark"] { --bg: #0F172A; --surface: #1E293B; --border: #334155; --title: #F8FAFC; --text: #E2E8F0; --muted: #94A3B8; --green: #2DD4BF; --green-soft: #123C35; --blue: #60A5FA; --blue-soft: #182E4E; --amber: #FBBF24; --amber-soft: #3B301A; }
+      :root[data-theme="light"], [data-theme="light"] { --bg: #F8FAFC; --surface: #FFFFFF; --border: #CBD5E1; --title: #0F172A; --text: #1E293B; --muted: #526176; --green: #0F766E; --green-soft: #ECFDF5; --blue: #1D4ED8; --blue-soft: #EFF6FF; --amber: #B45309; --amber-soft: #FFFBEB; }
+      svg { font-family: Inter, Arial, ui-sans-serif, sans-serif; }
+      .flow-path { fill: none; stroke: var(--green, #0F766E); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 8 8; animation: flow 2.6s linear infinite; }
+      @keyframes flow { to { stroke-dashoffset: -32; } }
+      @media (prefers-reduced-motion: reduce) { .flow-path { animation: none !important; } }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--green, #0F766E)"/></marker>
+  </defs>
+  <rect width="1080" height="665" rx="22" fill="var(--bg, #F8FAFC)" stroke="var(--border, #CBD5E1)"/>
+  <text x="54" y="48" font-size="13" font-weight="800" letter-spacing="1.2" fill="var(--green, #0F766E)">REQUEST ROUTING</text>
+  <text x="54" y="82" font-size="27" font-weight="800" fill="var(--title, #0F172A)">How Nginx chooses a location</text>
+  <text x="54" y="108" font-size="15" fill="var(--muted, #526176)">Nginx selects the virtual server by listener and host before it matches the request URI.</text>
+
+  <!-- The location algorithm follows a single vertical path with explicit terminal branches. -->
+  <path class="flow-path" d="M540 155V173" marker-end="url(#arrow)"/>
+  <path class="flow-path" d="M490 229V239Q490 246 497 246H533Q540 246 540 252" marker-end="url(#arrow)"/>
+  <path class="flow-path" d="M540 308V315Q540 321 534 321H496Q490 321 490 327" marker-end="url(#arrow)"/>
+  <path class="flow-path" d="M490 383V393Q490 400 497 400H533Q540 400 540 406" marker-end="url(#arrow)"/>
+  <path class="flow-path" d="M540 462V468Q540 475 534 475H496Q490 475 490 481" marker-end="url(#arrow)"/>
+  <path class="flow-path" d="M490 537V544Q490 551 497 551H533Q540 551 540 558" marker-end="url(#arrow)"/>
+  <path class="flow-path" d="M680 201H780" marker-end="url(#arrow)"/>
+  <path class="flow-path" d="M680 355H780" marker-end="url(#arrow)"/>
+  <path class="flow-path" d="M680 509H780" marker-end="url(#arrow)"/>
+
+  <rect x="300" y="110" width="480" height="45" rx="12" fill="var(--blue-soft, #EFF6FF)" stroke="var(--blue, #1D4ED8)" stroke-width="1.5"/>
+  <text x="540" y="138" text-anchor="middle" font-size="15" font-weight="800" fill="var(--blue, #1D4ED8)">Match address, port, and server_name</text>
+
+  <rect x="300" y="173" width="380" height="56" rx="12" fill="var(--surface, #FFFFFF)" stroke="var(--border, #CBD5E1)" stroke-width="1.5"/>
+  <text x="490" y="197" text-anchor="middle" font-size="16" font-weight="800" fill="var(--title, #0F172A)">Exact location = /health?</text>
+  <text x="490" y="216" text-anchor="middle" font-size="12.5" fill="var(--muted, #526176)">An exact match ends the search.</text>
+  <text x="713" y="193" font-size="12" font-weight="800" fill="var(--green, #0F766E)">YES</text>
+  <rect x="780" y="173" width="250" height="56" rx="12" fill="var(--green-soft, #ECFDF5)" stroke="var(--green, #0F766E)" stroke-width="1.5"/>
+  <text x="905" y="197" text-anchor="middle" font-size="15" font-weight="800" fill="var(--green, #0F766E)">Use exact location</text>
+  <text x="905" y="216" text-anchor="middle" font-size="12" fill="var(--muted, #526176)">Highest priority</text>
+  <text x="415" y="246" font-size="12" font-weight="800" fill="var(--muted, #526176)">NO</text>
+
+  <rect x="300" y="252" width="480" height="56" rx="12" fill="var(--surface, #FFFFFF)" stroke="var(--border, #CBD5E1)" stroke-width="1.5"/>
+  <text x="540" y="276" text-anchor="middle" font-size="16" font-weight="800" fill="var(--title, #0F172A)">Remember the longest matching prefix</text>
+  <text x="540" y="295" text-anchor="middle" font-size="12.5" fill="var(--muted, #526176)">For example, /api/ is more specific than /.</text>
+
+  <rect x="300" y="327" width="380" height="56" rx="12" fill="var(--surface, #FFFFFF)" stroke="var(--border, #CBD5E1)" stroke-width="1.5"/>
+  <text x="490" y="351" text-anchor="middle" font-size="16" font-weight="800" fill="var(--title, #0F172A)">Does that prefix use ^~?</text>
+  <text x="490" y="370" text-anchor="middle" font-size="12.5" fill="var(--muted, #526176)">This skips regex location checks.</text>
+  <text x="713" y="349" font-size="12" font-weight="800" fill="var(--green, #0F766E)">YES</text>
+  <rect x="780" y="327" width="250" height="56" rx="12" fill="var(--green-soft, #ECFDF5)" stroke="var(--green, #0F766E)" stroke-width="1.5"/>
+  <text x="905" y="351" text-anchor="middle" font-size="15" font-weight="800" fill="var(--green, #0F766E)">Use that prefix</text>
+  <text x="905" y="370" text-anchor="middle" font-size="12" fill="var(--muted, #526176)">Regex is not checked</text>
+  <text x="415" y="400" font-size="12" font-weight="800" fill="var(--muted, #526176)">NO</text>
+
+  <rect x="300" y="406" width="480" height="56" rx="12" fill="var(--blue-soft, #EFF6FF)" stroke="var(--blue, #1D4ED8)" stroke-width="1.5"/>
+  <text x="540" y="430" text-anchor="middle" font-size="16" font-weight="800" fill="var(--blue, #1D4ED8)">Check regex locations in config order</text>
+  <text x="540" y="449" text-anchor="middle" font-size="12.5" fill="var(--muted, #526176)">The first matching regular expression wins.</text>
+
+  <rect x="300" y="481" width="380" height="56" rx="12" fill="var(--surface, #FFFFFF)" stroke="var(--border, #CBD5E1)" stroke-width="1.5"/>
+  <text x="490" y="505" text-anchor="middle" font-size="16" font-weight="800" fill="var(--title, #0F172A)">Did a regex match?</text>
+  <text x="490" y="524" text-anchor="middle" font-size="12.5" fill="var(--muted, #526176)">Regex can override an ordinary prefix.</text>
+  <text x="713" y="503" font-size="12" font-weight="800" fill="var(--green, #0F766E)">YES</text>
+  <rect x="780" y="481" width="250" height="56" rx="12" fill="var(--blue-soft, #EFF6FF)" stroke="var(--blue, #1D4ED8)" stroke-width="1.5"/>
+  <text x="905" y="505" text-anchor="middle" font-size="15" font-weight="800" fill="var(--blue, #1D4ED8)">Use first regex match</text>
+  <text x="905" y="524" text-anchor="middle" font-size="12" fill="var(--muted, #526176)">Order matters</text>
+  <text x="415" y="551" font-size="12" font-weight="800" fill="var(--muted, #526176)">NO</text>
+
+  <rect x="300" y="558" width="480" height="56" rx="12" fill="var(--amber-soft, #FFFBEB)" stroke="var(--amber, #B45309)" stroke-width="1.5"/>
+  <text x="540" y="582" text-anchor="middle" font-size="15" font-weight="800" fill="var(--amber, #B45309)">No regex match: use remembered prefix</text>
+  <text x="540" y="601" text-anchor="middle" font-size="12" fill="var(--text, #1E293B)">Keep regex rules narrow and test representative paths.</text>
+</svg>
