@@ -149,7 +149,6 @@ General web utilities
 * `Home - Goblin Tools <https://goblin.tools/>`__
 * `Home | Coding Coach <https://codingcoach.io/>`__
 * `Homepage - Teta <https://teta.so/>`__
-* `HubSpot Academy - Homepage <https://academy.hubspot.com/>`__
 * `iLovePDF | Online PDF tools for PDF lovers <https://www.ilovepdf.com/>`__
 * `Instantly Compare AI Answers | Accurate AI Aggregator <https://www.eye2.ai/>`__
 * `Intelligent Diagramming | Lucidchart <https://www.lucidchart.com/pages>`__

@@ -15,6 +15,152 @@ Learning and Career Resources
 
 Public courses, tutorials, practice sites, educational media, and career resources for technical learning.
 
+Learning Platforms by Subject
+-----------------------------
+
+Use these directories to find learning platforms by subject. Course formats,
+availability, and access terms vary by provider.
+
+Coding and Technology
+~~~~~~~~~~~~~~~~~~~~~
+
+* `Dataquest <https://www.dataquest.io/>`__ — Interactive data science and
+  analytics learning.
+* `DataCamp <https://www.datacamp.com/>`__ — Interactive courses in data
+  science, analytics, and programming.
+* `GeeksforGeeks <https://www.geeksforgeeks.org/>`__ — Programming tutorials,
+  computer science topics, and coding problems.
+* `LeetCode <https://leetcode.com/>`__ — Coding problems and interview
+  practice.
+* `Treehouse <https://teamtreehouse.com/>`__ — Guided technology courses and
+  learning tracks.
+* `Code.org <https://code.org/>`__ — Introductory computer science lessons
+  and activities.
+* `Code with Mosh <https://codewithmosh.com/>`__ — Programming courses and
+  tutorials.
+* `Educative <https://www.educative.io/>`__ — Interactive, text-based
+  programming and technology courses.
+* `W3Schools <https://www.w3schools.com/>`__ — Beginner-friendly tutorials
+  for web technologies and programming.
+
+Web development curricula and documentation—including freeCodeCamp, MDN Web
+Docs, Scrimba, and The Odin Project—are listed in :doc:`Frontend Design and
+Practice Resources <../frontend/resources>`. For Kaggle and roadmap.sh, see
+:doc:`Development Resources <development>`.
+
+General Learning
+~~~~~~~~~~~~~~~~
+
+* `Khan Academy <https://www.khanacademy.org/>`__ — Lessons and practice across
+  academic subjects.
+* `Coursera <https://www.coursera.org/>`__ — Online courses and credentials
+  from universities and companies.
+* `edX <https://www.edx.org/>`__ — University and professional courses.
+* `Udemy <https://www.udemy.com/>`__ — On-demand courses across professional
+  and personal skills.
+* `Skillshare <https://www.skillshare.com/>`__ — Classes in creative and
+  professional skills.
+* `LinkedIn Learning <https://www.linkedin.com/learning/>`__ — Career and
+  professional development courses.
+* `FutureLearn <https://www.futurelearn.com/>`__ — Online courses from
+  universities and organizations.
+* `Alison <https://alison.com/>`__ — Online courses and certificates across
+  professional subjects.
+* `MasterClass <https://www.masterclass.com/>`__ — Expert-led classes across
+  creative and professional fields.
+* `OpenLearn <https://www.open.edu/openlearn/>`__ — Learning materials from
+  The Open University.
+* `Pluralsight <https://www.pluralsight.com/>`__ — Technology skills training.
+* `Class Central <https://www.classcentral.com/>`__ — Search and reviews for
+  online courses from multiple providers.
+* `Upskillist <https://www.upskillist.com/>`__ — Online courses in career and
+  personal development subjects.
+* `Harvard Online <https://pll.harvard.edu/>`__ — Courses and programs from
+  Harvard University.
+* `Stanford Online <https://online.stanford.edu/>`__ — Online courses and
+  programs from Stanford University.
+
+Artificial intelligence and data science courses are listed in
+:doc:`AI Resources <../ai/resources>`. Design courses and creative references
+are listed in :doc:`Frontend Design and Practice Resources
+<../frontend/resources>`.
+
+Business and Marketing
+~~~~~~~~~~~~~~~~~~~~~~
+
+* `HubSpot Academy <https://academy.hubspot.com/>`__ — Marketing and business
+  training.
+* `Google Fundamentals of Digital Marketing
+  <https://skillshop.exceedlms.com/student/collection/1830706-fundamentals-of-digital-marketing>`__
+  — Google's digital marketing course in Skillshop.
+* `Meta Blueprint <https://www.facebookblueprint.com/student/catalog>`__ —
+  Training for marketing and advertising with Meta products.
+* `Semrush Academy <https://www.semrush.com/academy/>`__ — SEO and digital
+  marketing courses.
+* `Ahrefs Blog <https://ahrefs.com/blog/>`__ — SEO and content marketing
+  guides.
+* `Neil Patel <https://neilpatel.com/blog/>`__ — Digital marketing articles
+  and guides.
+* `Copyblogger <https://copyblogger.com/>`__ — Content marketing and writing
+  resources.
+* `Shopify Learn <https://www.shopify.com/learn>`__ — Ecommerce and online
+  business education.
+* `Moz Academy <https://academy.moz.com/>`__ — SEO courses and training.
+* `Buffer Resources <https://buffer.com/resources/>`__ — Social media and
+  content marketing guides.
+
+Finance and Productivity
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+* `Investopedia <https://www.investopedia.com/>`__ — Finance and investing
+  education.
+* `NerdWallet <https://www.nerdwallet.com/>`__ — Personal finance and money
+  management guides.
+* `Coursera Finance Courses
+  <https://www.coursera.org/browse/business/finance>`__ — Finance courses on
+  Coursera.
+* `Notion Academy <https://academy.notion.com/>`__ — Courses for learning
+  Notion and building workflows.
+* `Todoist Inspiration <https://www.todoist.com/inspiration>`__ — Productivity
+  articles and tips from Todoist.
+* `ClickUp University <https://university.clickup.com/>`__ — Courses and
+  learning paths for ClickUp and workplace productivity.
+* `Zapier Academy <https://learn.zapier.com/>`__ — Self-paced lessons for
+  automation workflows.
+* `Trello Guide <https://trello.com/guide>`__ — Guides to Trello boards,
+  workflows, and project management.
+
+Language Learning
+~~~~~~~~~~~~~~~~~
+
+* `Duolingo <https://www.duolingo.com/>`__ — Language lessons and practice.
+* `Memrise <https://www.memrise.com/>`__ — Vocabulary and language practice.
+* `Busuu <https://www.busuu.com/>`__ — Structured language lessons.
+* `BBC Learning English <https://feeds.bbci.co.uk/learningenglish>`__ —
+  English lessons, programmes, and practice materials.
+* `LingQ <https://www.lingq.com/>`__ — Reading- and listening-based language
+  learning.
+* `Rosetta Stone <https://www.rosettastone.com/>`__ — Language lessons with an
+  immersion-based approach.
+
+Cybersecurity and IT
+~~~~~~~~~~~~~~~~~~~~
+
+Use practice targets and lab environments provided by these platforms. Get
+explicit authorization before testing other systems.
+
+* `TryHackMe <https://tryhackme.com/>`__ — Guided cybersecurity labs.
+* `Hack The Box <https://www.hackthebox.com/>`__ — Hands-on cybersecurity and
+  penetration testing labs.
+* `Cybrary <https://www.cybrary.it/>`__ — Cybersecurity courses and career
+  learning paths.
+* `Cisco Networking Academy <https://www.netacad.com/>`__ — Networking,
+  cybersecurity, and IT courses.
+* `OverTheWire <https://overthewire.org/wargames/>`__ — Security wargames for
+  practising Linux and security concepts.
+* `Kali Training <https://www.kali.org/docs/general-use/kali-training/>`__ —
+  The Kali Linux Revealed book and practice exams.
+
 Courses and tutorials
 ---------------------
 
@@ -30,7 +176,6 @@ Courses and tutorials
 * `Best Tutorial About Python, Javascript, C++, GIT, and more – Delft Stack <https://www.delftstack.com/>`__
 * `C# Windows Forms Application Tutorial with Example <https://www.guru99.com/c-sharp-windows-forms-application.html>`__
 * `Catalog Home | Codecademy <https://www.codecademy.com/catalog>`__
-* `Class Central • Find the best courses, wherever they exist. <https://www.classcentral.com/>`__
 * `CourseBuffet - Find free online courses from 200+ top universities like Harvard, Stanford, MIT & platforms Coursera, edX, Udacity, etc <https://www.coursebuffet.com/>`__
 * `Create Invoicing App with Django and Bootstrap Part 1 | by Skolo Online Learning | Nerd For Tech | Medium <https://medium.com/nerd-for-tech/create-invoicing-app-with-django-and-bootstrap-part-1-6619d493060d>`__
 * `Design Patterns in Java Tutorial <https://www.tutorialspoint.com/design_pattern/index.htm>`__
@@ -87,7 +232,6 @@ Courses and tutorials
 * `Tutorials | LearnDjango.com <https://learndjango.com/tutorials>`__
 * `Unstop: Connecting talent, colleges, & recruiters! <https://unstop.com/>`__
 * `Upwork | The World’s Work Marketplace <https://www.upwork.com/>`__
-* `W3Schools Online Web Tutorials <https://www.w3schools.com/>`__
 * `W3schools Tutorials, Examples, Resources, and Tests <https://www.w3schools.in/>`__
 * `Welcome - The complete PHP tutorial <https://php5-tutorial.com/>`__
 * `x4nth055/pythoncode-tutorials: The Python Code Tutorials <https://github.com/x4nth055/pythoncode-tutorials>`__

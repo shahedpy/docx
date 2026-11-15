@@ -12,6 +12,33 @@ AI Resources
 
 Public tools and references for artificial intelligence workflows. Direct account, workspace, and sign-in URLs are intentionally omitted.
 
+AI and Data Science Learning
+----------------------------
+
+Courses, tutorials, and technical articles for studying machine learning,
+deep learning, and related tools.
+
+* `DeepLearning.AI <https://www.deeplearning.ai/courses/>`__ — Courses in AI,
+  machine learning, and data engineering.
+* `fast.ai <https://course.fast.ai/>`__ — Practical deep learning lessons
+  built around coding and projects.
+* `Google AI Learning <https://ai.google/learn-ai-skills/>`__ — Introductory AI
+  learning resources and links to Google's broader course catalog.
+* `Hugging Face Learn <https://huggingface.co/learn>`__ — Courses on language
+  models, transformers, agents, and other AI topics.
+* `IBM SkillsBuild <https://skillsbuild.org/>`__ — Learning paths covering AI,
+  cloud, and career skills.
+* `TensorFlow Tutorials <https://www.tensorflow.org/tutorials>`__ — Tutorials
+  for building machine learning models with TensorFlow.
+* `PyTorch Tutorials <https://pytorch.org/tutorials/>`__ — Tutorials for
+  learning and using the PyTorch framework.
+* `Analytics Vidhya <https://www.analyticsvidhya.com/>`__ — Data science and
+  machine learning articles, courses, and practice.
+* `Machine Learning Mastery <https://machinelearningmastery.com/>`__ — Practical
+  machine learning tutorials and guides.
+* `Towards Data Science <https://towardsdatascience.com/>`__ — Articles on data
+  science, machine learning, and AI.
+
 .. _ai-toolkit-directory:
 
 Choose an AI toolkit
