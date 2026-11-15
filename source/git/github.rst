@@ -354,6 +354,55 @@ Verify the remaining Codespaces:
 
    gh codespace list
 
+Open-Source Discovery and Contribution
+--------------------------------------
+
+Use the directory and forge that match the project, then follow its
+contribution guide and verify its license before changing or reusing code.
+
+.. figure:: assets/open-source-contribution-path.svg
+   :alt: Four milestones move from discovering a project to checking its
+         license and activity, choosing a suitable issue, and preparing a
+         contribution. Package metadata and profile tools support discovery
+         and project presentation.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Check project fit and contribution guidance before opening a change.
+
+.. list-table:: Open-Source Project Resources by Task
+   :header-rows: 1
+   :widths: 22 78
+
+   * - Task
+     - Resources
+   * - Host or browse repositories
+     - `GitHub <https://github.com/>`__, `GitLab <https://gitlab.com/>`__,
+       and `Codeberg <https://codeberg.org/>`__ provide Git hosting and
+       collaboration. Codeberg focuses on free and open-source projects.
+   * - Discover projects and packages
+     - `Open Source Alternatives <https://opensourcealternative.to/>`__
+       helps find open-source replacements; `Awesome Lists
+       <https://awesome.re/>`__ collect curated resources; `Libraries.io
+       <https://libraries.io/>`__ indexes open-source packages and dependency
+       metadata.
+   * - Find a first task
+     - `Up For Grabs <https://up-for-grabs.net/>`__ lists projects with
+       tasks intended for new contributors. `First Contributions
+       <https://firstcontributions.github.io/>`__ walks through a first
+       contribution workflow.
+   * - Present project activity
+     - `GitHub Readme Stats
+       <https://github.com/anuraghazra/github-readme-stats>`__ creates
+       profile cards from GitHub activity. `Shields.io
+       <https://shields.io/>`__ generates status badges for READMEs and
+       project pages.
+
+Review an upstream project's license, maintenance history, contribution
+instructions, and task scope before choosing an issue. A badge or activity
+stat is only a summary; inspect the repository itself.
+
 Related Topics
 --------------
 

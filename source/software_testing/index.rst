@@ -63,6 +63,36 @@ Recommended reading order
 10. **Automate the repeatable work.** Follow :doc:`test_automation` for
     assertions, Python and Django testing examples, and checks in CI pipelines.
 
+Testing and Debugging Tools
+---------------------------
+
+The tools below provide different kinds of feedback. Choose them to match
+the application, test scope, browser coverage, and production monitoring
+needs.
+
+.. figure:: assets/testing-tools-feedback-scope.svg
+   :alt: Four tool groups cover code checks, browser workflows, browser compatibility and performance, and deployed error signals. A right-pointing arrow marks broader feedback scope from code behavior toward runtime signals; it is not a required test sequence.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Add feedback at the layer where a failure can be reproduced and understood.
+
+* `Jest <https://jestjs.io/>`__, `Vitest <https://vitest.dev/>`__, and
+  `Testing Library <https://testing-library.com/>`__ support JavaScript and
+  UI-focused automated tests.
+* `Playwright <https://playwright.dev/>`__ and
+  `Cypress <https://www.cypress.io/>`__ automate browser workflows.
+  `Testing Playground <https://testing-playground.com/>`__ helps inspect
+  accessible queries for Testing Library.
+* `BrowserStack <https://www.browserstack.com/>`__ runs browser and device
+  checks across hosted environments. `Chrome DevTools
+  <https://developer.chrome.com/docs/devtools/>`__ helps inspect browser
+  behavior and performance. `PageSpeed Insights
+  <https://pagespeed.web.dev/>`__ audits page performance.
+* `Sentry <https://sentry.io/>`__ captures and groups application errors for
+  investigation.
+
 Related topics
 --------------
 

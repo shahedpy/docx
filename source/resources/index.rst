@@ -2,15 +2,14 @@ Tools & Resources
 =================
 
 .. figure:: assets/tools-resources-topic-map.svg
-   :alt: A browser directory lists development, learning, AI, utilities, and public data as distinct
-         destinations. An evaluation sheet checks need, maintenance, licensing, privacy, quality,
-         and fit before a small trial. Useful resources stay in one canonical category; unsuitable
-         ones are discarded.
+   :alt: A developer resource directory groups references by task, including frontend design, APIs,
+         open-source collaboration, AI, testing, learning, deployment, and utilities. An evaluation
+         sheet checks the need, maintenance, license, privacy, quality, and fit before a small trial.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Keep a small set of vetted resources organized by the work they support.
+   Find resources by task, then check their fit before adopting them.
 
 This section is the canonical directory for public development resources,
 learning references, AI tools, web utilities, and public datasets. The
@@ -27,6 +26,35 @@ frontend section keeps the related design and practice directory; see
    public_data
    linkedin_profile_optimization
 
+Developer Websites by Task
+--------------------------
+
+Use these canonical directories to find the sites from this collection without
+maintaining a second copy of each resource.
+
+* Frontend tools, CSS design, and UI references:
+  :doc:`Frontend Design and Practice Resources <../frontend/resources>`
+* API clients and catalogs:
+  :doc:`API Fundamentals and Integration <../backend/api>`
+* Backend service choices:
+  :doc:`Backend Shipping Checklist <../backend/shipping_checklist>`
+* Open-source hosting, project discovery, and contribution:
+  :doc:`GitHub and Open-Source Workflows <../git/github>`
+* AI research and coding assistants:
+  :doc:`AI Resources <../ai/resources>`
+* Test automation, browser debugging, and performance checks:
+  :doc:`Software Testing and Quality Assurance <../software_testing/index>`
+* Courses, roadmaps, and practice:
+  :doc:`Learning and Career Resources <learning>`
+* Application and static-site hosting:
+  :ref:`developer-hosting-platforms`
+* General development references:
+  :doc:`Development Resources <development>`
+* Browser-based utilities and productivity tools:
+  :doc:`Web Utilities and Productivity Tools <utilities>`
+* Public datasets and geospatial data:
+  :doc:`Public Data Resources <public_data>`
+
 Coding Websites
 ---------------
 
@@ -39,7 +67,8 @@ Coding Websites
 - `OverAPI <https://overapi.com/>`__ - A comprehensive collection of cheat sheets for various programming languages and tools.
 - `Tech Interview Handbook <https://www.techinterviewhandbook.org/>`__ - A resource for preparing for technical interviews with coding problems and solutions.
 - `DevDocs <https://devdocs.io/>`__ - An extensive collection of API documentation for various programming languages and frameworks.
-- `Public APIs <https://publicapis.io/>`__ - A directory of free and open APIs for various purposes.
+- For API catalogs, clients, and test services, see
+  :doc:`API Fundamentals and Integration <../backend/api>`.
 - `SitePoint <https://www.sitepoint.com/>`__ - A resource for web developers with articles, tutorials, and courses on various web technologies.
 - `Web.dev <https://web.dev/>`__ - A resource for learning about modern web development practices and tools.
 - `30 Seconds of Code <https://www.30secondsofcode.org/>`__ - A collection of short code snippets for various programming languages and tools.
@@ -53,7 +82,9 @@ UI Design Resources
 
 - `Craftwork <https://craftwork.design/>`__ **Craftwork** - A collection of high-quality design resources, including UI kits, icons, and illustrations.
 - `Landing Love <https://www.landing.love/>`__ **Landing Love** - A showcase of beautifully designed landing pages for inspiration.
-- `SaaSpo <https://saaspo.com/>`__ **SaaSpo** - A collection of SaaS product design inspiration and resources.
+- For curated SaaS landing page and section references, see
+  :ref:`Website and Product UI References <website-design-inspiration-galleries>`
+  in the frontend design resources.
 - `Navbar Gallery <https://www.navbar.gallery/>`__ **Navbar Gallery** - A gallery of creative and unique navigation bar designs for web applications.
 - `CTA Gallery <https://www.cta.gallery/>`__ **CTA Gallery** - A collection of well-designed call-to-action (CTA) buttons and elements for web design inspiration.
 
@@ -64,7 +95,6 @@ Underrated Websites
 - `IT Tools <https://it-tools.tech/>`__
 - `Free for Dev <https://free-for.dev/>`__
 - `Git Diagram <https://gitdiagram.com/>`__
-- `Uiverse <https://uiverse.io/>`__
 - `Goal Kicker <https://goalkicker.com/>`__
 - `Easing Wizard <https://easingwizard.com/>`__
 - `CSS Loaders <https://css-loaders.com/>`__
@@ -78,7 +108,6 @@ Underrated GitHub Repos for Developers
 - Coolify: Self-hosted PaaS, like Railway/Vercel.
 - Papercups: Open-source customer support platform.
 - Trigger.dev: Dev-first workflow automation for developers.
-- Hoppscotch: Open-source API development suite.
 - PocketBase: Open-source backend for web and mobile apps.
 - n8n: Open-source workflow automation tool for everyone.
 - S3 Browser: GUI tool for Amazon S3.
@@ -88,7 +117,6 @@ Hidden Developer Websites
 
 - `Ray.so <https://ray.so/>`__ - Create beautiful images of your code snippets for sharing on social media or documentation.
 - `Whimsical <https://whimsical.com/>`__ - A collaborative platform for creating diagrams, flowcharts, and wireframes.
-- `Hoppscotch <https://hoppscotch.io/>`__ - An open-source API development suite.
 - `Mockaroo <https://www.mockaroo.com/>`__ - Generate realistic test data for your applications.
 - `Diffchecker <https://www.diffchecker.com/>`__ - Compare text and find differences between files.
 
@@ -133,7 +161,13 @@ on them for production or commercial workloads.
   or SaaS. See the `GitHub Pages limits and terms
   <https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits>`__.
 
-Other hosting and application platforms include Fly.io, Google Cloud, Koyeb,
-AwardSpace, Heroku, Freehostia, Surge, InfinityFree, GoogieHost, and Firebase.
-Their products and pricing models differ; check each provider's current
-pricing and service limits before choosing one.
+Other application platforms include `Railway <https://railway.com/>`__,
+`Fly.io <https://fly.io/>`__, and `DigitalOcean
+<https://www.digitalocean.com/>`__. `Docker Hub
+<https://hub.docker.com/>`__ hosts container images, while `Namecheap
+<https://www.namecheap.com/>`__ provides domain registration and related
+services. Compare current product limits and pricing before choosing a
+provider.
+
+Other hosting providers include Google Cloud, Koyeb, AwardSpace, Heroku,
+Freehostia, Surge, InfinityFree, and GoogieHost.

@@ -36,6 +36,9 @@ HTML, CSS, and Layout
 * `CodePen <https://codepen.io/>`_ — Write HTML, CSS, and JavaScript in a
   browser-based editor, preview the result, and share demos. **Best for:** quick
   experiments, components, and small prototypes.
+* `StackBlitz Developer Docs <https://developer.stackblitz.com/>`_ — Learn
+  how to create browser-based demos and open repositories in StackBlitz.
+  **Best for:** runnable examples, demos, and project repros.
 
 JavaScript and Problem-Solving Practice
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -81,12 +84,34 @@ Design Inspiration
 For hands-on website recreation and layout challenges, see
 :ref:`Frontend Practice Platforms <frontend-practice-platforms>`.
 
+.. _website-design-inspiration-galleries:
+
 Curated Website and Product UI References
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Use these galleries to study published websites and shipped product
 interfaces. Treat examples as references: check that a pattern fits the
 project's users, content, accessibility needs, and goals before reusing it.
+
+.. figure:: assets/design-inspiration-libraries.svg
+   :alt: Four browser previews show Supahero's hero-section library, SeeSaw's categorized website gallery,
+         SaaSpo's filtered SaaS page library, and Search System's broader design-reference archive.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Pick a reference library by the part of a design you want to study.
+
+* `Supahero <https://supahero.io/>`_ — Compare website hero sections,
+  headlines, and first-screen layouts. Supahero is now part of
+  `ScreensDesign <https://screensdesign.com/>`_.
+* `SeeSaw <https://www.seesaw.website/>`_ — Browse a daily, categorized
+  selection of live websites for current web design references.
+* `SaaSpo <https://saaspo.com/>`_ — Explore SaaS landing pages and sections;
+  filter examples by page type, industry, style, assets, and stack.
+* `Search System <https://searchsystem.co/>`_ — Explore a broader, curated
+  archive of visual design references and tools, including typography and
+  graphic design.
 
 * `Awwwards <https://www.awwwards.com/>`__ — Browse award selections,
   nominees, and collections for distinctive web design, interaction, and
@@ -250,6 +275,8 @@ Design Systems
 * `Foundation <https://get.foundation/>`_
 * `Bulma <https://bulma.io/>`_
 * `Tailwind CSS <https://tailwindcss.com/>`_
+* `Radix Primitives <https://www.radix-ui.com/primitives>`_ — Unstyled,
+  accessible React primitives for building interfaces and design systems.
 * `Semantic UI <https://semantic-ui.com/>`_
 * `UIkit <https://getuikit.com/>`_
 * `Carbon Design System <https://www.carbondesignsystem.com/>`_
@@ -325,6 +352,7 @@ Icons
 * `Flaticon <https://www.flaticon.com/>`_
 * `Iconscout <https://iconscout.com/>`_
 * `Feather Icons <https://feathericons.com/>`_
+* `Lucide <https://lucide.dev/>`_ — Customizable, open-source SVG icons.
 * `Material Design Icons <https://fonts.google.com/icons>`_
 * `SVG Repo <https://www.svgrepo.com/>`_ - Free SVG icons and vectors for web and app projects.
 
@@ -466,6 +494,8 @@ Background
 * `Grainient <https://grainient.supply/>`_
 * `Gradients FM <https://www.gradients.fm/>`_
 * `Pattern Monster <https://pattern.monster/>`_ - A repeatable SVG pattern generator.
+* `PatternPad <https://patternpad.com/>`_ - Generate configurable graphic
+  patterns for presentations, social media, and branding.
 
 .. BEGIN GENERATED PUBLIC BOOKMARKS
 
@@ -898,6 +928,8 @@ Templates and UI examples
 UI components and design systems
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+* `Uiverse <https://uiverse.io/>`__ — Browse community-contributed
+  interface components and examples.
 * `100+ Bootstrap, React, Angular & Vue Admin Templates <https://codedthemes.com/>`__
 * `25 Free Bootstrap Dashboard & Admin Templates for 2023 <https://speckyboy.com/free-bootstrap-admin-themes>`__
 * `50+ Free Bootstrap Admin Dashboard Templates 2022 <https://cssauthor.com/free-bootstrap-4-admin-dashboard-templates>`__

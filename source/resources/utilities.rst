@@ -23,6 +23,17 @@ Developer utilities
 * `ExplainShell <https://explainshell.com/>`__ - Explain the parts of a shell command.
 * `Free PHP Projects & Ideas with Source Codes for Students | mayurik <https://mayurik.com/>`__
 * `gitignore.io <https://www.toptal.com/developers/gitignore>`__ - Generate curated ``.gitignore`` templates for languages, operating systems, and IDEs.
+* `Bundlephobia <https://bundlephobia.com/>`__ — Inspect the bundle-size cost
+  of an npm package before adding it to a project.
+* `npm trends <https://npmtrends.com/>`__ — Compare npm package download
+  trends over a selected period; treat downloads as one signal rather than a
+  measure of quality.
+* `Transform <https://transform.tools/>`__ — Convert data and code between
+  formats such as JSON, TypeScript, GraphQL, and CSS.
+* `Crontab Guru <https://crontab.guru/>`__ — Compose and read cron schedule
+  expressions.
+* `tldr pages <https://tldr.sh/>`__ — Find concise, example-based command
+  references for common terminal tasks.
 * `invoice-generator · GitHub Topics <https://github.com/topics/invoice-generator?l=python>`__
 * `Locofy.ai - ship your products 5-10x faster — with low code <https://www.locofy.ai/>`__
 * `Rishabhsaini0204/Invoice_Generator_In_Django_With_Source_Code-Free <https://github.com/Rishabhsaini0204/Invoice_Generator_In_Django_With_Source_Code-Free>`__
@@ -81,7 +92,6 @@ Website analysis and testing
 * `Heurio - The Simple Way to Collaborate on Websites <https://www.heurio.co/>`__
 * `How to Download a Website for Offline Viewing - DYNO Mapper <https://dynomapper.com/blog/inventory-content/how-to-download-a-website-for-offline-viewing>`__
 * `Merlin | One-click access to ChatGPT /GPT-4 on all Websites <https://merlin.foyer.work/>`__
-* `Most Reliable App & Cross Browser Testing Platform | BrowserStack <https://www.browserstack.com/>`__
 * `Downdetector <https://downdetector.com/>`__ - Check reports of outages and service disruptions.
 * `PDF Tools for Documents and Web Pages - PrintFriendly <https://www.printfriendly.com/>`__
 * `PentestGPT - Autonomous Penetration Testing <https://pentestgpt.com/>`__
@@ -103,6 +113,8 @@ Productivity tools
 
 * `Edit Pad - Online Text Editor & Wordpad (Notepad) for Notes <https://www.editpad.org/>`__
 * `Notion <https://www.notion.com/>`__ - Organize notes, documents, databases, and team workspaces.
+* `Raycast <https://www.raycast.com/>`__ — Keyboard-first launcher and
+  productivity tools for macOS.
 * `Text To Handwriting Converter - Create Assignments Now <https://texttohandwriting.com/>`__
 * `Trello <https://trello.com/>`__ - Manage work with boards, lists, and cards.
 
@@ -171,7 +183,6 @@ General web utilities
 * `Raybo.org <https://raybo.org/>`__
 * `Rezi <https://rezi.one/>`__
 * `SAVEE <https://savee.it/>`__
-* `Shields.io <https://shields.io/>`__
 * `Specificity Calculator <https://specificity.keegan.st/>`__
 * `The W3C Markup Validation Service <https://validator.w3.org/>`__
 * `ToolFK Online Tools - all in one tool <https://www.toolfk.com/>`__
