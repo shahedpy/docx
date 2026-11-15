@@ -32,15 +32,27 @@ Operating System Architecture and Filesystems
 Linux and Unix Compared
 ~~~~~~~~~~~~~~~~~~~~~~~
 
-* **Unix**: A family of multitasking, multi-user operating systems originally
-  developed in the early 1970s at AT&T Bell Labs. Unix codebases (such as AIX,
-  HP-UX, and Solaris) are historically commercial, proprietary, and closely tied
-  to specific vendor hardware architectures.
-* **Linux**: An open-source, Unix-like operating system kernel created by Linus
-  Torvalds in 1991. Linux was built from scratch without AT&T code, conforms to
-  POSIX standards, and is packaged with GNU user-space utilities into
-  distributions (such as Ubuntu, Debian, RHEL, and Rocky Linux) that run on
-  virtually any hardware (x86, ARM, RISC-V).
+.. list-table:: Linux and Unix compared
+   :header-rows: 1
+   :widths: 18 41 41
+
+   * - Aspect
+     - Unix
+     - Linux
+   * - Type
+     - A family of multitasking, multi-user operating systems.
+     - An open-source, Unix-like operating system kernel that conforms to
+       POSIX standards.
+   * - Origin
+     - Originally developed in the early 1970s at AT&T Bell Labs.
+     - Created by Linus Torvalds in 1991, without AT&T code.
+   * - Licensing and hardware
+     - Unix codebases such as AIX, HP-UX, and Solaris are historically
+       commercial, proprietary, and closely tied to specific vendor hardware
+       architectures.
+     - Packaged with GNU user-space utilities into distributions such as
+       Ubuntu, Debian, RHEL, and Rocky Linux, which run on x86, ARM, RISC-V,
+       and other hardware.
 
 .. legacy-anchor:: q2-what-is-an-inode-in-a-linux-filesystem
 
