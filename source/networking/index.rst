@@ -42,6 +42,7 @@ balancing, CDNs, secure remote shell access, network switches, diagnostic tools
    ssh
    network_switches
    ping_vs_curl
+   nmap
    mikrotik
    network_automation
    quick_reference

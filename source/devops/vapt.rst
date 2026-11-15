@@ -163,7 +163,8 @@ from a version string when the vulnerable path is unreachable or patched.
        See the :doc:`DevSecOps baseline example <security>`.
    * - Nmap
      - Inventory reachable hosts, ports, and services within an approved
-       network scope.
+       network scope. See :doc:`Nmap Host and Service Discovery
+       <../networking/nmap>` for the command workflow and scan-state limits.
    * - Nikto
      - Check an authorized web server for known misconfiguration and
        potentially risky files; verify results manually.
