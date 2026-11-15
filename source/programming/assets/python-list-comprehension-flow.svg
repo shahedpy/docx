@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 400" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">How a Python list comprehension filters and transforms items</title>
+  <desc id="desc">The syntax [x ** 2 for x in range(6) if x % 2 == 0] iterates over zero through five. The trailing condition keeps zero, two, and four, which are squared to produce the list [0, 4, 16]. Odd values are skipped before the expression is evaluated.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-alt: #F1F5F9;
+        --diagram-title: #172033;
+        --diagram-text: #1E293B;
+        --diagram-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-accent: #0369A1;
+        --diagram-accent-surface: #E0F2FE;
+        --diagram-success: #047857;
+        --diagram-success-surface: #D1FAE5;
+        --diagram-skip: #64748B;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-text: #F1F5F9;
+        --diagram-code-accent: #7DD3FC;
+        --diagram-code-condition: #FCD34D;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-surface: #1E293B;
+          --diagram-surface-alt: #182234;
+          --diagram-title: #F1F5F9;
+          --diagram-text: #E2E8F0;
+          --diagram-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-accent: #7DD3FC;
+          --diagram-accent-surface: #123047;
+          --diagram-success: #6EE7B7;
+          --diagram-success-surface: #12352E;
+          --diagram-skip: #94A3B8;
+          --diagram-code-bg: #0B131E;
+          --diagram-code-text: #E2E8F0;
+          --diagram-code-accent: #7DD3FC;
+          --diagram-code-condition: #FCD34D;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-surface: #1E293B;
+        --diagram-surface-alt: #182234;
+        --diagram-title: #F1F5F9;
+        --diagram-text: #E2E8F0;
+        --diagram-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-accent: #7DD3FC;
+        --diagram-accent-surface: #123047;
+        --diagram-success: #6EE7B7;
+        --diagram-success-surface: #12352E;
+        --diagram-skip: #94A3B8;
+        --diagram-code-bg: #0B131E;
+        --diagram-code-text: #E2E8F0;
+        --diagram-code-accent: #7DD3FC;
+        --diagram-code-condition: #FCD34D;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-alt: #F1F5F9;
+        --diagram-title: #172033;
+        --diagram-text: #1E293B;
+        --diagram-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-accent: #0369A1;
+        --diagram-accent-surface: #E0F2FE;
+        --diagram-success: #047857;
+        --diagram-success-surface: #D1FAE5;
+        --diagram-skip: #64748B;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-text: #F1F5F9;
+        --diagram-code-accent: #7DD3FC;
+        --diagram-code-condition: #FCD34D;
+      }
+    </style>
+    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #0369A1)"/>
+    </marker>
+  </defs>
+
+  <rect width="1080" height="400" rx="18" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+
+  <text x="48" y="36" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-accent, #0369A1)" letter-spacing=".8">PYTHON / LIST COMPREHENSIONS</text>
+  <text x="48" y="75" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="27" font-weight="700" fill="var(--diagram-title, #172033)">Filter, transform, and collect</text>
+  <text x="48" y="101" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" fill="var(--diagram-muted, #526176)">The optional trailing condition decides which items reach the expression.</text>
+
+  <rect x="48" y="121" width="984" height="54" rx="10" fill="var(--diagram-code-bg, #101C2A)"/>
+  <text x="70" y="155" font-family="SFMono-Regular,Consolas,Menlo,monospace" font-size="18" font-weight="500">
+    <tspan x="70" fill="var(--diagram-code-accent, #7DD3FC)">[</tspan>
+    <tspan x="92" fill="var(--diagram-code-text, #F1F5F9)">x ** 2</tspan>
+    <tspan x="167.5" fill="var(--diagram-code-accent, #7DD3FC)">for x in</tspan>
+    <tspan x="265" fill="var(--diagram-code-text, #F1F5F9)">range(6)</tspan>
+    <tspan x="362.5" fill="var(--diagram-code-condition, #FCD34D)">if x % 2 == 0</tspan>
+    <tspan x="514" fill="var(--diagram-code-accent, #7DD3FC)">]</tspan>
+  </text>
+
+  <!-- The connectors show values moving from the iterable through the filter and transform into the result list. -->
+  <path d="M247 275 H300" fill="none" stroke="var(--diagram-accent, #0369A1)" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <path d="M552 275 H602" fill="none" stroke="var(--diagram-accent, #0369A1)" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <path d="M803 275 H850" fill="none" stroke="var(--diagram-accent, #0369A1)" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow)"/>
+
+  <text x="52" y="211" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-accent, #0369A1)" letter-spacing=".6">ITERABLE</text>
+  <text x="52" y="237" font-family="SFMono-Regular,Consolas,Menlo,monospace" font-size="15" font-weight="600" fill="var(--diagram-text, #1E293B)">range(6)</text>
+  <path d="M53 251 H247 V299 H53 Z" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2"/>
+  <g font-family="SFMono-Regular,Consolas,Menlo,monospace" font-size="13" font-weight="600" text-anchor="middle" fill="var(--diagram-text, #1E293B)">
+    <text x="69" y="281">0</text><text x="104" y="281">1</text><text x="139" y="281">2</text>
+    <text x="174" y="281">3</text><text x="209" y="281">4</text><text x="234" y="281">5</text>
+  </g>
+  <text x="52" y="325" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" fill="var(--diagram-muted, #526176)">Each value is considered in turn.</text>
+
+  <rect x="300" y="190" width="252" height="170" rx="12" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2"/>
+  <path d="M301 202 Q301 191 312 191 H540 Q551 191 551 202 V222 H301 Z" fill="var(--diagram-accent-surface, #E0F2FE)"/>
+  <text x="318" y="212" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-accent, #0369A1)" letter-spacing=".6">FILTER</text>
+  <text x="318" y="247" font-family="SFMono-Regular,Consolas,Menlo,monospace" font-size="15" font-weight="600" fill="var(--diagram-text, #1E293B)">x % 2 == 0</text>
+  <text x="318" y="280" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-success, #047857)">KEEP</text>
+  <g font-family="SFMono-Regular,Consolas,Menlo,monospace" font-size="13" font-weight="700" text-anchor="middle" fill="var(--diagram-success, #047857)">
+    <rect x="367" y="262" width="30" height="26" rx="7" fill="var(--diagram-success-surface, #D1FAE5)"/><text x="382" y="280">0</text>
+    <rect x="405" y="262" width="30" height="26" rx="7" fill="var(--diagram-success-surface, #D1FAE5)"/><text x="420" y="280">2</text>
+    <rect x="443" y="262" width="30" height="26" rx="7" fill="var(--diagram-success-surface, #D1FAE5)"/><text x="458" y="280">4</text>
+  </g>
+  <text x="318" y="316" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-skip, #64748B)">SKIP</text>
+  <g font-family="SFMono-Regular,Consolas,Menlo,monospace" font-size="13" font-weight="600" text-anchor="middle" fill="var(--diagram-skip, #64748B)">
+    <text x="382" y="316">1</text><text x="420" y="316">3</text><text x="458" y="316">5</text>
+  </g>
+  <text x="318" y="343" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" fill="var(--diagram-muted, #526176)">Only passing values continue.</text>
+  <rect x="300.5" y="190.5" width="251" height="169" rx="11.5" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+
+  <rect x="602" y="190" width="201" height="170" rx="12" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2"/>
+  <path d="M603 202 Q603 191 614 191 H791 Q802 191 802 202 V222 H603 Z" fill="var(--diagram-accent-surface, #E0F2FE)"/>
+  <text x="620" y="212" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-accent, #0369A1)" letter-spacing=".6">TRANSFORM</text>
+  <text x="620" y="247" font-family="SFMono-Regular,Consolas,Menlo,monospace" font-size="15" font-weight="600" fill="var(--diagram-text, #1E293B)">x ** 2</text>
+  <g font-family="SFMono-Regular,Consolas,Menlo,monospace" font-size="14" font-weight="600" fill="var(--diagram-text, #1E293B)">
+    <text x="628" y="279">0  →  0</text>
+    <text x="628" y="305">2  →  4</text>
+    <text x="628" y="331">4  →  16</text>
+  </g>
+  <rect x="602.5" y="190.5" width="200" height="169" rx="11.5" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+
+  <rect x="850" y="190" width="182" height="170" rx="12" fill="var(--diagram-success-surface, #D1FAE5)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2"/>
+  <text x="868" y="212" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-success, #047857)" letter-spacing=".5">NEW LIST</text>
+  <path d="M869 247 V307 Q869 316 879 316 H1003 Q1013 316 1013 307 V247" fill="none" stroke="var(--diagram-success, #047857)" stroke-width="2" stroke-linecap="round"/>
+  <text x="941" y="283" font-family="SFMono-Regular,Consolas,Menlo,monospace" font-size="16" font-weight="700" fill="var(--diagram-text, #1E293B)" text-anchor="middle">[0, 4, 16]</text>
+  <text x="868" y="343" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" fill="var(--diagram-muted, #526176)">Built immediately.</text>
+  <rect x="850.5" y="190.5" width="181" height="169" rx="11.5" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+
+  <text x="52" y="380" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" fill="var(--diagram-muted, #526176)">A trailing <tspan font-family="SFMono-Regular,Consolas,Menlo,monospace" fill="var(--diagram-text, #1E293B)">if</tspan> omits an item; an <tspan font-family="SFMono-Regular,Consolas,Menlo,monospace" fill="var(--diagram-text, #1E293B)">if/else</tspan> expression chooses its value.</text>
+</svg>

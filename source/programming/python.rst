@@ -497,24 +497,18 @@ curly braces ``{}`` or the ``dict()`` constructor:
    overrides = {"port": 5433, "debug": True}
    active_config = config | overrides
 
+.. _python-generators:
+
 Day 16: List Comprehensions & Generators
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Comprehensions provide readable, concise syntax for creating collections.
-Generator expressions evaluate lazily, saving memory on large datasets:
+Comprehensions provide concise syntax for creating collections. For list,
+set, and dictionary comprehensions, including filtering and nested clauses,
+see :ref:`python-comprehensions`. Generator expressions evaluate lazily, so
+they can avoid building the full result list when a consumer can process
+values one at a time:
 
 .. code-block:: python
-
-   names = ["alice", "bob", "charlie", "david"]
-
-   # List comprehension (eager allocation)
-   capitalized = [name.capitalize() for name in names if len(name) > 3]
-
-   # Dictionary comprehension
-   name_lengths = {name: len(name) for name in names}
-
-   # Set comprehension
-   unique_lengths = {len(name) for name in names}
 
    # Generator expression (lazy streaming pipeline)
    large_sequence = (x ** 2 for x in range(10_000_000))
@@ -1666,29 +1660,93 @@ its body must evaluate to a single expression that is returned implicitly:
    by_age = sorted(users, key=lambda user: user[1])
    print(by_age)          # [('Bob', 22), ('Alice', 28), ('Charlie', 35)]
 
+.. _python-comprehensions:
+
 Comprehensions
 ~~~~~~~~~~~~~~
 
-Comprehensions provide a concise, declarative syntax for constructing lists,
-sets, and dictionaries from an iterable:
+A list comprehension constructs a new list by evaluating an expression for
+each item from an iterable. An optional trailing ``if`` clause keeps only
+items that satisfy a condition.
+
+.. figure:: assets/python-list-comprehension-flow.svg
+   :alt: A trace of a list comprehension using range(6). The condition keeps
+         0, 2, and 4; the expression squares those values; the resulting list
+         is [0, 4, 16]. Odd values are skipped before the expression is applied.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   A trailing condition filters items before the expression adds their results
+   to the new list.
+
+The general form is:
+
+.. code-block:: python
+
+   [expression for item in iterable if condition]
+
+The ``if condition`` part is optional. The expression determines each value
+in the new list, ``item`` takes each value from the iterable, and the trailing
+condition filters items before the expression is evaluated for them. For
+example:
+
+.. code-block:: python
+
+   squares = [x ** 2 for x in range(6)]
+   even_squares = [x ** 2 for x in range(6) if x % 2 == 0]
+
+   print(squares)       # [0, 1, 4, 9, 16, 25]
+   print(even_squares)  # [0, 4, 16]
+
+Use a trailing ``if`` to exclude items. Use a conditional expression before
+``for`` when every item should produce a value, chosen by a condition:
+
+.. code-block:: python
+
+   evens = [x for x in range(10) if x % 2 == 0]
+   labels = ["Even" if x % 2 == 0 else "Odd" for x in range(5)]
+
+   print(evens)   # [0, 2, 4, 6, 8]
+   print(labels)  # ['Even', 'Odd', 'Even', 'Odd', 'Even']
+
+In the first example, the trailing ``if`` removes odd numbers. In the second,
+the conditional expression selects a label for every number, so the result
+has the same number of items as the input iterable.
+
+Multiple ``for`` clauses behave like nested loops written from left to right:
+
+.. code-block:: python
+
+   pairs = [(x, y) for x in [1, 2] for y in [3, 4]]
+   print(pairs)  # [(1, 3), (1, 4), (2, 3), (2, 4)]
+
+The order and nesting match these loops:
+
+.. code-block:: python
+
+   pairs = []
+   for x in [1, 2]:
+       for y in [3, 4]:
+           pairs.append((x, y))
+
+Set and dictionary comprehensions use the same iteration and filtering
+structure, with braces and a set value or ``key: value`` pair respectively:
 
 .. code-block:: python
 
    nums = [1, 2, 3, 4, 5]
-
-   # List comprehension: transform and filter
-   squares = [x ** 2 for x in nums]
-   evens = [x for x in nums if x % 2 == 0]
-   print(squares)         # [1, 4, 9, 16, 25]
-   print(evens)           # [2, 4]
-
-   # Set comprehension (automatically deduplicates)
    unique_mods = {x % 3 for x in nums}
-   print(unique_mods)     # {0, 1, 2}
-
-   # Dictionary comprehension
    cube_map = {x: x ** 3 for x in nums}
-   print(cube_map)        # {1: 1, 2: 8, 3: 27, 4: 64, 5: 125}
+
+   print(sorted(unique_mods))  # [0, 1, 2]
+   print(cube_map)             # {1: 1, 2: 8, 3: 27, 4: 64, 5: 125}
+
+Prefer a comprehension when its transformation and conditions are easy to
+understand at a glance. Use a regular loop when several branches, deeply
+nested clauses, or side effects make the comprehension hard to read. A list
+comprehension builds the whole list immediately; use a generator expression
+when values can be consumed one at a time. See :ref:`python-generators`.
 
 Functional Built-ins (map, filter, zip)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
