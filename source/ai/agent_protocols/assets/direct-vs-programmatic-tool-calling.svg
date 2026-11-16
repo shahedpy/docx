@@ -433,91 +433,91 @@
       <rect x="14" y="-9" width="206" height="18" rx="3" fill="var(--diagram-emerald-surface)" stroke="var(--diagram-emerald)" stroke-width="1" />
       <text x="117" y="3.5" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-emerald)" text-anchor="middle">CODE SANDBOX (ISOLATED RUNTIME)</text>
 
-      <!-- Stage 1 inside sandbox -->
-      <g transform="translate(10, 18)">
-        <rect width="370" height="32" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
-        <text x="8" y="20" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-text-muted)">1. Call list_projects()</text>
-        <path d="M 112 16 H 124" fill="none" stroke="var(--diagram-border)" stroke-width="1.2" />
-        <rect x="128" y="5" width="124" height="22" rx="3" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
-        <text x="190" y="19.5" font-family="Courier,monospace,sans-serif" font-size="8" fill="var(--diagram-accent)" text-anchor="middle">projs = ['A', 'B', 'C']</text>
-        <text x="312" y="20" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="600" fill="var(--diagram-text-muted)">IDs in RAM</text>
+      <!-- Stage 1 inside sandbox: Positioned at y=30 to align with list_projects() and avoid header collision -->
+      <g transform="translate(10, 30)">
+        <rect width="370" height="30" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+        <text x="8" y="19" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-text-muted)">1. Call list_projects()</text>
+        <path d="M 112 15 H 124" fill="none" stroke="var(--diagram-border)" stroke-width="1.2" />
+        <rect x="128" y="5" width="124" height="20" rx="3" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+        <text x="190" y="18.5" font-family="Courier,monospace,sans-serif" font-size="8" fill="var(--diagram-accent)" text-anchor="middle">projs = ['A', 'B', 'C']</text>
+        <text x="312" y="19" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="600" fill="var(--diagram-text-muted)">IDs in RAM</text>
       </g>
 
       <!-- Stage 2 inside sandbox: Parallel calls via code -->
-      <g transform="translate(10, 58)">
-        <rect width="370" height="32" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
-        <text x="8" y="20" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-text-muted)">2. Async/Thread Pool</text>
-        <path d="M 112 16 H 124" fill="none" stroke="var(--diagram-border)" stroke-width="1.2" />
-        <rect x="128" y="5" width="124" height="22" rx="3" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
-        <text x="190" y="19.5" font-family="Courier,monospace,sans-serif" font-size="8" fill="var(--diagram-purple)" text-anchor="middle">gather(get_runs(p))</text>
-        <rect x="256" y="5" width="106" height="22" rx="3" fill="var(--diagram-emerald-surface)" stroke="var(--diagram-emerald-border)" stroke-width="1" />
-        <text x="309" y="19.5" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="700" fill="var(--diagram-emerald)" text-anchor="middle">15 Records in RAM</text>
+      <g transform="translate(10, 68)">
+        <rect width="370" height="30" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+        <text x="8" y="19" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-text-muted)">2. Async/Thread Pool</text>
+        <path d="M 112 15 H 124" fill="none" stroke="var(--diagram-border)" stroke-width="1.2" />
+        <rect x="128" y="5" width="124" height="20" rx="3" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+        <text x="190" y="18.5" font-family="Courier,monospace,sans-serif" font-size="8" fill="var(--diagram-purple)" text-anchor="middle">gather(get_runs(p))</text>
+        <rect x="256" y="5" width="106" height="20" rx="3" fill="var(--diagram-emerald-surface)" stroke="var(--diagram-emerald-border)" stroke-width="1" />
+        <text x="309" y="18.5" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="700" fill="var(--diagram-emerald)" text-anchor="middle">15 Records in RAM</text>
       </g>
 
       <!-- Stage 3 inside sandbox: Deterministic Code Filter -->
-      <g transform="translate(10, 98)">
-        <rect width="370" height="32" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
-        <text x="8" y="20" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-text-muted)">3. Keep Failed Runs</text>
-        <path d="M 112 16 H 124" fill="none" stroke="var(--diagram-border)" stroke-width="1.2" />
-        <rect x="128" y="5" width="234" height="22" rx="3" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
-        <text x="245" y="19.5" font-family="Courier,monospace,sans-serif" font-size="7.5" fill="var(--diagram-purple)" text-anchor="middle">failed = [r for r in runs if r.status == 'failed']</text>
+      <g transform="translate(10, 106)">
+        <rect width="370" height="30" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+        <text x="8" y="19" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-text-muted)">3. Keep Failed Runs</text>
+        <path d="M 112 15 H 124" fill="none" stroke="var(--diagram-border)" stroke-width="1.2" />
+        <rect x="128" y="5" width="234" height="20" rx="3" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+        <text x="245" y="18.5" font-family="Courier,monospace,sans-serif" font-size="7.5" fill="var(--diagram-purple)" text-anchor="middle">failed = [r for r in runs if r.status == 'failed']</text>
       </g>
 
       <!-- Stage 4 inside sandbox: Local Aggregation -->
-      <g transform="translate(10, 138)">
-        <rect width="370" height="36" rx="4" fill="var(--diagram-emerald-surface)" stroke="var(--diagram-emerald-border)" stroke-width="1.2" />
-        <text x="8" y="22" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="var(--diagram-emerald)">4. Local Aggregation</text>
-        <path d="M 112 18 H 124" fill="none" stroke="var(--diagram-emerald)" stroke-width="1.2" />
-        <rect x="128" y="5" width="234" height="26" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-emerald-border)" stroke-width="1" />
-        <text x="245" y="21.5" font-family="Courier,monospace,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-emerald)" text-anchor="middle">Counter(failed) -> {'A': 2, 'B': 4, 'C': 1}</text>
+      <g transform="translate(10, 144)">
+        <rect width="370" height="34" rx="4" fill="var(--diagram-emerald-surface)" stroke="var(--diagram-emerald-border)" stroke-width="1.2" />
+        <text x="8" y="21" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="var(--diagram-emerald)">4. Local Aggregation</text>
+        <path d="M 112 17 H 124" fill="none" stroke="var(--diagram-emerald)" stroke-width="1.2" />
+        <rect x="128" y="5" width="234" height="24" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-emerald-border)" stroke-width="1" />
+        <text x="245" y="20.5" font-family="Courier,monospace,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-emerald)" text-anchor="middle">Counter(failed) -> {'A': 2, 'B': 4, 'C': 1}</text>
       </g>
     </g>
 
-    <!-- Connectors between Sandbox and Host Tools / APIs with generous 70px gap and crisp labels -->
-    <!-- Top connector: API call 1 & return -->
-    <path d="M 596 72 H 666" fill="none" stroke="var(--diagram-accent)" stroke-width="1.5" class="flow-stream" marker-end="url(#arr-accent)" />
-    <text x="631" y="66" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">API call</text>
+    <!-- Connectors between Sandbox and Host Tools / APIs - lowered so they point cleanly to API boxes, well below the header line -->
+    <!-- Top connector: API call 1 & return - aligned with list_projects() at y=94 and y=110 -->
+    <path d="M 596 94 H 666" fill="none" stroke="var(--diagram-accent)" stroke-width="1.5" class="flow-stream" marker-end="url(#arr-accent)" />
+    <text x="631" y="88" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">API call</text>
 
-    <path d="M 666 90 H 596" fill="none" stroke="var(--diagram-emerald)" stroke-width="1.5" class="flow-stream" marker-end="url(#arr-emerald)" />
-    <text x="631" y="102" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="700" fill="var(--diagram-emerald)" text-anchor="middle">IDs return</text>
+    <path d="M 666 110 H 596" fill="none" stroke="var(--diagram-emerald)" stroke-width="1.5" class="flow-stream" marker-end="url(#arr-emerald)" />
+    <text x="631" y="122" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="700" fill="var(--diagram-emerald)" text-anchor="middle">IDs return</text>
 
-    <!-- Bottom connector: Parallel API calls & raw returns -->
-    <path d="M 596 136 H 666" fill="none" stroke="var(--diagram-accent)" stroke-width="1.5" class="flow-stream" marker-end="url(#arr-accent)" />
-    <text x="631" y="130" font-family="Inter,Arial,sans-serif" font-size="7" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">API calls (parallel)</text>
+    <!-- Bottom connector: Parallel API calls & raw returns - aligned with get_runs group at y=144 and y=162 -->
+    <path d="M 596 144 H 666" fill="none" stroke="var(--diagram-accent)" stroke-width="1.5" class="flow-stream" marker-end="url(#arr-accent)" />
+    <text x="631" y="138" font-family="Inter,Arial,sans-serif" font-size="7" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">API calls (parallel)</text>
 
-    <path d="M 666 156 H 596" fill="none" stroke="var(--diagram-emerald)" stroke-width="1.5" class="flow-stream" marker-end="url(#arr-emerald)" />
-    <text x="631" y="168" font-family="Inter,Arial,sans-serif" font-size="7" font-weight="700" fill="var(--diagram-emerald)" text-anchor="middle">Run records return</text>
+    <path d="M 666 162 H 596" fill="none" stroke="var(--diagram-emerald)" stroke-width="1.5" class="flow-stream" marker-end="url(#arr-emerald)" />
+    <text x="631" y="174" font-family="Inter,Arial,sans-serif" font-size="7" font-weight="700" fill="var(--diagram-emerald)" text-anchor="middle">Run records return</text>
 
     <!-- RIGHT COLUMN: External Host Tools / APIs Container -->
     <g transform="translate(666, 54)">
       <rect width="206" height="192" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" filter="url(#shadow)" />
       
-      <!-- Header -->
+      <!-- Header: ends at y=26 (panel y=80), well above the first connecting arrow at panel y=94 -->
       <path d="M 0 8 A 8 8 0 0 1 8 0 H 198 A 8 8 0 0 1 206 8 V 26 H 0 Z" fill="var(--diagram-surface-strong)" />
       <line x1="0" y1="26" x2="206" y2="26" stroke="var(--diagram-border-subtle)" stroke-width="1" />
       <text x="103" y="17" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Host Tools / Backend APIs</text>
 
-      <!-- API 1: list_projects -->
-      <g transform="translate(10, 36)">
+      <!-- API 1: list_projects (starts at y=32, panel y=86 to 110, perfectly receiving the top connector arrows) -->
+      <g transform="translate(10, 32)">
         <rect width="186" height="24" rx="3" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
         <text x="93" y="16" font-family="Courier,monospace,sans-serif" font-size="8" fill="var(--diagram-text)" text-anchor="middle">list_projects()</text>
       </g>
 
-      <!-- APIs 2, 3, 4: get_runs -->
-      <g transform="translate(10, 68)">
+      <!-- APIs 2, 3, 4: get_runs (starts at y=64, panel y=118 to 206, receiving the parallel fetch arrows) -->
+      <g transform="translate(10, 64)">
         <rect width="186" height="24" rx="3" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
         <text x="93" y="16" font-family="Courier,monospace,sans-serif" font-size="8" fill="var(--diagram-text)" text-anchor="middle">get_runs(A, yesterday)</text>
       </g>
-      <g transform="translate(10, 100)">
+      <g transform="translate(10, 96)">
         <rect width="186" height="24" rx="3" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
         <text x="93" y="16" font-family="Courier,monospace,sans-serif" font-size="8" fill="var(--diagram-text)" text-anchor="middle">get_runs(B, yesterday)</text>
       </g>
-      <g transform="translate(10, 132)">
+      <g transform="translate(10, 128)">
         <rect width="186" height="24" rx="3" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
         <text x="93" y="16" font-family="Courier,monospace,sans-serif" font-size="8" fill="var(--diagram-text)" text-anchor="middle">get_runs(C, yesterday)</text>
       </g>
 
-      <text x="103" y="176" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="middle">Same 4 API endpoints</text>
+      <text x="103" y="174" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="middle">Same 4 API endpoints</text>
     </g>
 
     <!-- Bottom summary line in Programmatic panel - perfectly padded with 16px above and 12px below -->
