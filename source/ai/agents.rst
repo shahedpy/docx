@@ -376,12 +376,14 @@ separate read operations from writes. Require appropriate authorization or
 human approval for consequential actions. Treat retrieved pages and tool output
 as data to evaluate, not as trusted instructions.
 
-The function-calling request/response cycle, JSON Schema examples, and host
-execution flow are covered in :ref:`ai-protocol-function-calling`. For external
-tool discovery and access, see the :ref:`ai-protocol-mcp` section in
-:doc:`agent_protocols/index`. For a detailed runtime and architectural comparison
-contrasting decoupled client-server protocols with direct model function calling,
-see :ref:`ai-mcp-vs-function-calling`.
+The function-calling request/response cycle, direct vs. programmatic tool
+calling (Code Mode), JSON Schema examples, and host execution flow are covered
+in :ref:`ai-protocol-function-calling` and
+:ref:`ai-direct-vs-programmatic-tool-calling`. For external tool discovery and
+access, see the :ref:`ai-protocol-mcp` section in :doc:`agent_protocols/index`.
+For a detailed runtime and architectural comparison contrasting decoupled
+client-server protocols with direct model function calling, see
+:ref:`ai-mcp-vs-function-calling`.
 
 .. _ai-agent-memory:
 

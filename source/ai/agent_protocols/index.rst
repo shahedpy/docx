@@ -28,7 +28,7 @@ execution.
      - Event-based messages between an agent runtime and a frontend.
    * - Let a model request application functions
      - Function calling
-     - The model proposes a call; application code validates and executes it.
+     - The model proposes a direct call or executes sandboxed code (Code Mode).
    * - Connect an application to reusable tools or data servers
      - MCP
      - A host and server exchange protocol-defined requests and results.
