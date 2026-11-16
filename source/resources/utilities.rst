@@ -37,6 +37,7 @@ Developer utilities
 * `invoice-generator · GitHub Topics <https://github.com/topics/invoice-generator?l=python>`__
 * `Locofy.ai - ship your products 5-10x faster — with low code <https://www.locofy.ai/>`__
 * `Rishabhsaini0204/Invoice_Generator_In_Django_With_Source_Code-Free <https://github.com/Rishabhsaini0204/Invoice_Generator_In_Django_With_Source_Code-Free>`__
+* `ScreenStream <https://screenstream.io/>`__ — Stream Android screen and audio to web browsers, OBS Studio, and media players over WebRTC, MJPEG, or RTSP.
 
 Documentation tools
 -------------------

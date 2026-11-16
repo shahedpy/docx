@@ -339,6 +339,7 @@ Flutter and mobile development
 * `Notification Category : Free Flutter Source Code <https://freefluttersource.com/elements/notification>`__
 * `Open Source Flutter UI Library to Ease Your Flutter App Development - Getwidget <https://www.getwidget.dev/>`__
 * `Reminder - Flutter Awesome <https://flutterawesome.com/tag/reminder>`__
+* `ScreenStream <https://screenstream.io/>`__ — Stream Android screen and audio to web browsers, OBS Studio, and media players over WebRTC, MJPEG, or RTSP.
 * `shimmer | Flutter Package <https://pub.dev/packages/shimmer>`__
 * `The ultimate guide to GetX state management in Flutter - LogRocket Blog <https://blog.logrocket.com/ultimate-guide-getx-state-management-flutter>`__
 * `The world's most powerful screenshot builder | AppMockUp Studio - Compelling screenshots for all apps <https://app-mockup.com/>`__
