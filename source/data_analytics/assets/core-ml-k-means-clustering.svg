@@ -1,0 +1,276 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-labelledby="km-title km-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="km-title">K-Means Clustering: Centroid Optimization and Lloyd Convergence</title>
+  <desc id="km-desc">An educational infographic illustrating K-Means Clustering: partitioning unlabeled data into K spatial clusters by iteratively recomputing centroid means to minimize within-cluster variance.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+
+        --c-amber: #D97706;
+        --c-amber-soft: #FFFBEB;
+        --c-amber-border: #FDE68A;
+        --c-amber-text: #92400E;
+
+        --c-blue: #2563EB;
+        --c-blue-soft: #EFF6FF;
+        --c-blue-border: #93C5FD;
+        --c-blue-text: #1E40AF;
+
+        --c-emerald: #059669;
+        --c-emerald-soft: #ECFDF5;
+        --c-emerald-border: #A7F3D0;
+        --c-emerald-text: #065F46;
+
+        --badge-warning-text: #FFFFFF;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: 0.35;
+
+          --c-amber: #FBBF24;
+          --c-amber-soft: #451A03;
+          --c-amber-border: #D97706;
+          --c-amber-text: #FDE68A;
+
+          --c-blue: #60A5FA;
+          --c-blue-soft: #1E3A8A;
+          --c-blue-border: #3B82F6;
+          --c-blue-text: #BFDBFE;
+
+          --c-emerald: #34D399;
+          --c-emerald-soft: #064E3B;
+          --c-emerald-border: #059669;
+          --c-emerald-text: #A7F3D0;
+
+          --badge-warning-text: #451A03;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: 0.35;
+
+        --c-amber: #FBBF24;
+        --c-amber-soft: #451A03;
+        --c-amber-border: #D97706;
+        --c-amber-text: #FDE68A;
+
+        --c-blue: #60A5FA;
+        --c-blue-soft: #1E3A8A;
+        --c-blue-border: #3B82F6;
+        --c-blue-text: #BFDBFE;
+
+        --c-emerald: #34D399;
+        --c-emerald-soft: #064E3B;
+        --c-emerald-border: #059669;
+        --c-emerald-text: #A7F3D0;
+
+        --badge-warning-text: #451A03;
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+
+        --c-amber: #D97706;
+        --c-amber-soft: #FFFBEB;
+        --c-amber-border: #FDE68A;
+        --c-amber-text: #92400E;
+
+        --c-blue: #2563EB;
+        --c-blue-soft: #EFF6FF;
+        --c-blue-border: #93C5FD;
+        --c-blue-text: #1E40AF;
+
+        --c-emerald: #059669;
+        --c-emerald-soft: #ECFDF5;
+        --c-emerald-border: #A7F3D0;
+        --c-emerald-text: #065F46;
+
+        --badge-warning-text: #FFFFFF;
+      }
+
+      @keyframes centroidBreathe {
+        0%, 100% { opacity: 0.85; }
+        50% { opacity: 0.25; }
+      }
+
+      .centroid-pulse {
+        animation: centroidBreathe 2.4s ease-in-out infinite;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .centroid-pulse {
+          animation: none !important;
+        }
+      }
+    </style>
+
+    <filter id="km-shadow" x="-5%" y="-5%" width="110%" height="110%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+  </defs>
+
+  <!-- Background Surface -->
+  <rect width="960" height="400" rx="12" fill="var(--diagram-bg)"/>
+
+  <!-- ==================== HEADER ==================== -->
+  <g transform="translate(36, 22)">
+    <rect x="0" y="0" width="186" height="22" rx="4" fill="var(--c-amber-soft)" stroke="var(--c-amber-border)" stroke-width="1"/>
+    <text x="93" y="15" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--c-amber-text)" letter-spacing="0.06em">UNSUPERVISED CLUSTERING</text>
+
+    <text x="0" y="47" font-family="system-ui, -apple-system, sans-serif" font-size="18.5" font-weight="800" fill="var(--diagram-title)">K-Means Clustering: Centroids &amp; Lloyd Convergence</text>
+    <text x="0" y="66" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="450" fill="var(--diagram-text-muted)">Partitions unlabeled data into K spatial clusters by minimizing Within-Cluster Sum of Squares (WCSS) via iterative mean updates</text>
+  </g>
+
+  <!-- ==================== LEFT PANEL: GEOMETRIC K-MEANS DIAGRAM ==================== -->
+  <g transform="translate(36, 96)">
+    <!-- Container -->
+    <rect width="520" height="280" rx="8" fill="var(--diagram-surface)" filter="url(#km-shadow)"/>
+
+    <!-- Inner Viewport -->
+    <g transform="translate(20, 20)">
+      <rect width="480" height="240" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+
+      <!-- Cluster 1: Blue Points (Top-Left) -->
+      <g>
+        <circle cx="70" cy="55" r="4.5" fill="var(--c-blue)"/>
+        <circle cx="95" cy="40" r="4.5" fill="var(--c-blue)"/>
+        <circle cx="58" cy="85" r="4.5" fill="var(--c-blue)"/>
+        <circle cx="90" cy="80" r="4.5" fill="var(--c-blue)"/>
+        <circle cx="118" cy="65" r="4.5" fill="var(--c-blue)"/>
+        <circle cx="75" cy="115" r="4.5" fill="var(--c-blue)"/>
+        <circle cx="110" cy="110" r="4.5" fill="var(--c-blue)"/>
+        <circle cx="135" cy="90" r="4.5" fill="var(--c-blue)"/>
+
+        <!-- Centroid 1 Cross (mu_1) with stationary opacity breathe -->
+        <circle cx="92" cy="78" r="11" fill="none" stroke="var(--c-blue)" stroke-width="1.6" class="centroid-pulse"/>
+        <path d="M 86 72 L 98 84 M 98 72 L 86 84" stroke="var(--c-blue)" stroke-width="2.6" stroke-linecap="round"/>
+        <text x="92" y="103" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="800" fill="var(--c-blue)">&#956;&#8321;</text>
+      </g>
+
+      <!-- Cluster 2: Emerald Points (Center-Right) -->
+      <g>
+        <circle cx="230" cy="105" r="4.5" fill="var(--c-emerald)"/>
+        <circle cx="255" cy="85" r="4.5" fill="var(--c-emerald)"/>
+        <circle cx="218" cy="135" r="4.5" fill="var(--c-emerald)"/>
+        <circle cx="248" cy="130" r="4.5" fill="var(--c-emerald)"/>
+        <circle cx="278" cy="115" r="4.5" fill="var(--c-emerald)"/>
+        <circle cx="235" cy="165" r="4.5" fill="var(--c-emerald)"/>
+        <circle cx="270" cy="158" r="4.5" fill="var(--c-emerald)"/>
+        <circle cx="295" cy="140" r="4.5" fill="var(--c-emerald)"/>
+
+        <!-- Centroid 2 Cross (mu_2) with stationary opacity breathe -->
+        <circle cx="252" cy="126" r="11" fill="none" stroke="var(--c-emerald)" stroke-width="1.6" class="centroid-pulse"/>
+        <path d="M 246 120 L 258 132 M 258 120 L 246 132" stroke="var(--c-emerald)" stroke-width="2.6" stroke-linecap="round"/>
+        <text x="252" y="151" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="800" fill="var(--c-emerald)">&#956;&#8322;</text>
+      </g>
+
+      <!-- Cluster 3: Amber Points (Far-Right Top) -->
+      <g>
+        <circle cx="370" cy="60" r="4.5" fill="var(--c-amber)"/>
+        <circle cx="400" cy="45" r="4.5" fill="var(--c-amber)"/>
+        <circle cx="360" cy="95" r="4.5" fill="var(--c-amber)"/>
+        <circle cx="390" cy="90" r="4.5" fill="var(--c-amber)"/>
+        <circle cx="420" cy="75" r="4.5" fill="var(--c-amber)"/>
+        <circle cx="375" cy="130" r="4.5" fill="var(--c-amber)"/>
+        <circle cx="410" cy="120" r="4.5" fill="var(--c-amber)"/>
+        <circle cx="435" cy="100" r="4.5" fill="var(--c-amber)"/>
+
+        <!-- Centroid 3 Cross (mu_3) with stationary opacity breathe -->
+        <circle cx="392" cy="84" r="11" fill="none" stroke="var(--c-amber)" stroke-width="1.6" class="centroid-pulse"/>
+        <path d="M 386 78 L 398 90 M 398 78 L 386 90" stroke="var(--c-amber)" stroke-width="2.6" stroke-linecap="round"/>
+        <text x="392" y="109" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="800" fill="var(--c-amber)">&#956;&#8323;</text>
+      </g>
+
+      <!-- Subtle Dashed Voronoi Boundaries -->
+      <line x1="168" y1="15" x2="182" y2="225" stroke="var(--diagram-border)" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <line x1="325" y1="15" x2="335" y2="225" stroke="var(--diagram-border)" stroke-width="1.2" stroke-dasharray="4 3"/>
+
+      <!-- Convergence Status Badge -->
+      <rect x="125" y="198" width="230" height="24" rx="4" fill="var(--diagram-surface)" stroke="var(--c-amber-border)" stroke-width="1.2"/>
+      <text x="240" y="214" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="800" fill="var(--c-amber-text)">K=3 Centroids Converged via Lloyd EM</text>
+    </g>
+
+    <!-- Outer Border (Brought to front!) -->
+    <rect width="520" height="280" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- ==================== RIGHT PANEL: MATHEMATICAL MECHANICS ==================== -->
+  <g transform="translate(574, 96)">
+    <rect width="350" height="280" rx="8" fill="var(--diagram-surface)" filter="url(#km-shadow)"/>
+
+    <!-- Header Strip -->
+    <path d="M 0 8 Q 0 0 8 0 L 342 0 Q 350 0 350 8 L 350 36 L 0 36 Z" fill="var(--c-amber-soft)"/>
+    <line x1="0" y1="36" x2="350" y2="36" stroke="var(--c-amber-border)" stroke-width="1"/>
+    <text x="18" y="23" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="800" fill="var(--c-amber-text)">WITHIN-CLUSTER VARIANCE (WCSS)</text>
+
+    <!-- Formula Box 1: Lloyd WCSS Objective -->
+    <g transform="translate(18, 48)">
+      <rect width="314" height="48" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="14" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="750" fill="var(--c-amber-text)">INERTIA / WCSS OBJECTIVE &amp; CENTROID MEAN</text>
+      <text x="14" y="35" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-title)">min &#8721;&#7517; &#8721;&#8339;&#1013;S&#7517; ||x - &#956;&#7517;||&#178;  |  &#956;&#7517; = (1/|S&#7517;|) &#8721; x</text>
+    </g>
+
+    <!-- Feature Properties -->
+    <g transform="translate(18, 110)">
+      <text x="0" y="12" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--diagram-title)">Iterative Convergence Cycle:</text>
+      <text x="12" y="28" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">1. Assignment step: points assigned to nearest centroid</text>
+      <text x="12" y="44" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">2. Update step: centroids shift to mean of assigned points</text>
+      <text x="12" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">3. Repeat until centroids stabilize (zero coordinate delta)</text>
+      <text x="12" y="76" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">4. K selected via Elbow inertia or Silhouette analysis</text>
+
+      <!-- Key Trade-offs -->
+      <line x1="0" y1="92" x2="314" y2="92" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="0" y="108" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-title)">Strengths:</text>
+      <text x="68" y="108" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">Scales linearly O(n&#183;K&#183;d&#183;i); simple &amp; intuitive</text>
+
+      <text x="0" y="126" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-title)">Limitation:</text>
+      <text x="68" y="126" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">Requires pre-specifying K; assumes spherical clusters</text>
+
+      <text x="0" y="144" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-title)">Best For:</text>
+      <text x="68" y="144" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--c-amber-text)">Customer segmentation, image palette compression</text>
+    </g>
+
+    <!-- Outer Border (Brought to front!) -->
+    <rect width="350" height="280" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+</svg>

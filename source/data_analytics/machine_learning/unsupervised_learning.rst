@@ -53,7 +53,9 @@ Clustering
 
 Clustering assigns examples to groups according to a chosen notion of
 similarity or density. Results depend on feature preparation, distance
-measure, and algorithm assumptions.
+measure, and algorithm assumptions. For a high-level comparison of K-Means
+alongside foundational supervised algorithms, see
+:ref:`core-machine-learning-algorithms`.
 
 .. list-table:: Common clustering approaches
    :header-rows: 1

@@ -80,7 +80,9 @@ Common Algorithms
 
 The following methods are starting points, not a universal ranking. Compare
 them on the same data split and metric, and include preprocessing in the
-evaluation workflow.
+evaluation workflow. For an overarching visual landscape comparing core
+supervised models with unsupervised clustering, see
+:ref:`core-machine-learning-algorithms`.
 
 .. list-table:: Common supervised model families
    :header-rows: 1

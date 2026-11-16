@@ -82,7 +82,8 @@ In supervised learning, a model uses labeled examples to estimate a mapping
 from features to a target. **Classification** predicts a category, such as
 spam or not spam. **Regression** predicts a numeric value, such as a price.
 See :doc:`Supervised Learning <supervised_learning>` for algorithms and task
-examples.
+examples, or see :ref:`core-machine-learning-algorithms` for an overview of
+foundational algorithms.
 
 Unsupervised Learning
 ~~~~~~~~~~~~~~~~~~~~~
@@ -92,7 +93,8 @@ can group similar examples, find item associations, or create a lower
 dimensional representation. The discovered structure needs interpretation and
 validation; an algorithm cannot determine whether a grouping is useful to a
 business or scientific question. See :doc:`Unsupervised Learning
-<unsupervised_learning>`.
+<unsupervised_learning>`, or consult the :ref:`core-machine-learning-algorithms`
+cheat sheet for K-Means clustering.
 
 Reinforcement Learning
 ~~~~~~~~~~~~~~~~~~~~~~
