@@ -40,6 +40,10 @@ maintaining a second copy of each resource.
   :doc:`Backend Shipping Checklist <../backend/shipping_checklist>`
 * Open-source hosting, project discovery, and contribution:
   :doc:`GitHub and Open-Source Workflows <../git/github>`
+* Version control and workflows:
+  :doc:`Git and Version Control <../git/index>`
+* DevOps tools and infrastructure:
+  :doc:`DevOps Tools <../devops/tools>`
 * AI research and coding assistants:
   :doc:`AI Resources <../ai/resources>`
 * Test automation, browser debugging, and performance checks:
@@ -55,70 +59,45 @@ maintaining a second copy of each resource.
 * Public datasets and geospatial data:
   :doc:`Public Data Resources <public_data>`
 
-Coding Websites
----------------
+Adopting Developer Tools
+------------------------
 
-- `QuickRef <https://quickref.me/>`__  -A quick reference for various programming languages and tools.
-- `Gaozih Git <https://git.gaozih.com/>`__ - A personal Git repository hosting various projects and resources.
-- `Learn Anything <https://learn-anything.xyz/>`__ - A platform for learning various topics through curated resources and guides.
-- `Learn X in Y Minutes <https://learnxinyminutes.com/>`__ - A collection of concise programming language tutorials.
-- `DevHints <https://devhints.io/>`__ - A collection of cheat sheets for various programming languages and tools.
-- `StackShare <https://stackshare.io/>`__ - A platform for discovering and sharing software tools and services used by companies.
-- `OverAPI <https://overapi.com/>`__ - A comprehensive collection of cheat sheets for various programming languages and tools.
-- `Tech Interview Handbook <https://www.techinterviewhandbook.org/>`__ - A resource for preparing for technical interviews with coding problems and solutions.
-- `DevDocs <https://devdocs.io/>`__ - An extensive collection of API documentation for various programming languages and frameworks.
-- For API catalogs, clients, and test services, see
-  :doc:`API Fundamentals and Integration <../backend/api>`.
-- `SitePoint <https://www.sitepoint.com/>`__ - A resource for web developers with articles, tutorials, and courses on various web technologies.
-- `Web.dev <https://web.dev/>`__ - A resource for learning about modern web development practices and tools.
-- `30 Seconds of Code <https://www.30secondsofcode.org/>`__ - A collection of short code snippets for various programming languages and tools.
-- For frontend projects, layout challenges, JavaScript exercises, and guided
-  curricula, see :ref:`Frontend Practice Platforms <frontend-practice-platforms>`.
+.. figure:: assets/developer-tools-topic-map.svg
+   :alt: A command-line tool trial begins with a repeated problem and platform fit. A sandboxed
+         representative input, scoped permissions, and reproducible configuration produce an output
+         to check. Verified tools become documented workflow steps; unsuitable tools are discarded.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Try one representative task before making a tool part of the workflow.
+
+Before making a new tool part of regular development or team operations, run a
+small trial with a representative input, scoped permissions, and reproducible
+settings. Keep the command, configuration, and verification steps together for
+tools worth retaining, and discard tools that do not solve a recurring problem.
+
+Canonical tool guides across the documentation:
+
+* :doc:`Git and Version Control <../git/index>`:
+  Branching strategies, repository workflows, and command reference.
+* :doc:`DevOps Tools <../devops/tools>`:
+  Terminal multiplexing (``tmux``), containerization, orchestration, and infrastructure utilities.
+* :doc:`Web Utilities and Productivity Tools <utilities>`:
+  Code conversion, cron expressions, formatters, and browser-based developer utilities.
+* :doc:`Development Resources <development>`:
+  Public documentation, libraries, frameworks, and language references.
+* :doc:`Software Testing and Quality Assurance <../software_testing/index>`:
+  Browser debugging, test automation, and performance measurement tools.
 
 .. _websites-that-will-level-up-your-ui-design:
 
 UI Design Resources
 -------------------
 
-- `Craftwork <https://craftwork.design/>`__ **Craftwork** - A collection of high-quality design resources, including UI kits, icons, and illustrations.
-- `Landing Love <https://www.landing.love/>`__ **Landing Love** - A showcase of beautifully designed landing pages for inspiration.
-- For curated SaaS landing page and section references, see
-  :ref:`Website and Product UI References <website-design-inspiration-galleries>`
-  in the frontend design resources.
-- `Navbar Gallery <https://www.navbar.gallery/>`__ **Navbar Gallery** - A gallery of creative and unique navigation bar designs for web applications.
-- `CTA Gallery <https://www.cta.gallery/>`__ **CTA Gallery** - A collection of well-designed call-to-action (CTA) buttons and elements for web design inspiration.
-
-Underrated Websites
--------------------
-
-- `Staying Fun <https://staying.fun/en>`__
-- `IT Tools <https://it-tools.tech/>`__
-- `Free for Dev <https://free-for.dev/>`__
-- `Git Diagram <https://gitdiagram.com/>`__
-- `Goal Kicker <https://goalkicker.com/>`__
-- `Easing Wizard <https://easingwizard.com/>`__
-- `CSS Loaders <https://css-loaders.com/>`__
-- `Smol CSS <https://smolcss.dev/>`__
-- `HTML Rev <https://htmlrev.com/>`__
-- `Lamp <https://kamran.fyi/lamp>`__
-
-Underrated GitHub Repos for Developers
---------------------------------------
-
-- Coolify: Self-hosted PaaS, like Railway/Vercel.
-- Papercups: Open-source customer support platform.
-- Trigger.dev: Dev-first workflow automation for developers.
-- PocketBase: Open-source backend for web and mobile apps.
-- n8n: Open-source workflow automation tool for everyone.
-- S3 Browser: GUI tool for Amazon S3.
-
-Hidden Developer Websites
--------------------------
-
-- `Ray.so <https://ray.so/>`__ - Create beautiful images of your code snippets for sharing on social media or documentation.
-- `Whimsical <https://whimsical.com/>`__ - A collaborative platform for creating diagrams, flowcharts, and wireframes.
-- `Mockaroo <https://www.mockaroo.com/>`__ - Generate realistic test data for your applications.
-- `Diffchecker <https://www.diffchecker.com/>`__ - Compare text and find differences between files.
+Curated UI design kits, inspiration galleries, component libraries, CSS animations, and layout
+references have moved to their canonical home in
+:doc:`Frontend Design and Practice Resources <../frontend/resources>`.
 
 .. _developer-hosting-platforms:
 

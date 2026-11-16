@@ -167,6 +167,10 @@ project's users, content, accessibility needs, and goals before reusing it.
 * `Page Collective - landing page design inspiration <https://pagecollective.com/>`__
 * `Screenlane - Web & mobile UI design inspiration <https://screenlane.com/>`__
 * `Search by Muzli <https://search.muz.li/>`__
+* `Craftwork <https://craftwork.design/>`_ — High-quality design resources, including UI kits, icons, and illustrations.
+* `Landing Love <https://www.landing.love/>`_ — A showcase of beautifully designed landing pages for inspiration.
+* `Navbar Gallery <https://www.navbar.gallery/>`_ — A gallery of creative and unique navigation bar designs.
+* `CTA Gallery <https://www.cta.gallery/>`_ — A collection of call-to-action (CTA) buttons and elements for web design inspiration.
 
 Mockups
 -------
@@ -413,6 +417,8 @@ Motion Design
   designs with video, GIF, and Lottie-oriented export workflows.
 * `Keyshape <https://www.keyshapeapp.com/>`_ - Desktop editor for animated 2D
   vector graphics.
+* `Easing Wizard <https://easingwizard.com/>`_ - Visual cubic-bezier easing curve
+  generator for CSS transitions and animations.
 
 PNGs
 ----
@@ -930,6 +936,9 @@ UI components and design systems
 
 * `Uiverse <https://uiverse.io/>`__ — Browse community-contributed
   interface components and examples.
+* `CSS Loaders <https://css-loaders.com/>`__ — Pure CSS loading spinner animations and indicators.
+* `Smol CSS <https://smolcss.dev/>`__ — Minimal, modern CSS snippets for everyday layouts and components.
+* `HTML Rev <https://htmlrev.com/>`__ — Free HTML landing page templates and web components.
 * `100+ Bootstrap, React, Angular & Vue Admin Templates <https://codedthemes.com/>`__
 * `25 Free Bootstrap Dashboard & Admin Templates for 2023 <https://speckyboy.com/free-bootstrap-admin-themes>`__
 * `50+ Free Bootstrap Admin Dashboard Templates 2022 <https://cssauthor.com/free-bootstrap-4-admin-dashboard-templates>`__

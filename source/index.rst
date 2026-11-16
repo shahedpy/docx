@@ -127,7 +127,6 @@ such as process lifecycles, memory layout, CPU scheduling, and deadlocks.
    :maxdepth: 1
    :hidden:
 
-   tools/index
    resources/index
 
 .. toctree::

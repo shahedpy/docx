@@ -227,7 +227,7 @@ Reference and further reading
   comparative execution models, ARC vs. GC, and flagship applications for Python, JavaScript, and Swift across AI, web, mobile, server-side, IoT, and automation.
 - :doc:`Swift Programming Language <programming/swift>`:
   compiled systems and application development, ARC memory determinism, value types, SwiftPM, and structured concurrency.
-- :doc:`Developer tools <tools/index>`, :doc:`curated resources <resources/index>`,
+- :doc:`Tools and resources <resources/index>`
   and :doc:`LinkedIn Profile Optimization <resources/linkedin_profile_optimization>`:
   vetted tools, learning portals, utilities, public datasets, and technical career presence.
 

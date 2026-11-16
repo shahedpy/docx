@@ -37,7 +37,7 @@ independent copies.
 | System analysis and design | [`source/system_analysis_and_design/index.rst`](source/system_analysis_and_design/index.rst) |
 | AI | [`source/ai/index.rst`](source/ai/index.rst) |
 | Project practice | [`source/ideas/index.rst`](source/ideas/index.rst) |
-| Tools and resources | [`source/tools/index.rst`](source/tools/index.rst) |
+| Tools and resources | [`source/resources/index.rst`](source/resources/index.rst) |
 
 ## Build locally
 

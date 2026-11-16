@@ -19,6 +19,17 @@ Public documentation, libraries, examples, repositories, and services for softwa
 General programming
 -------------------
 
+* `QuickRef <https://quickref.me/>`__ — Quick reference cheat sheets for programming languages, tools, and commands.
+* `DevHints <https://devhints.io/>`__ — Curated collection of cheat sheets for programming languages, frameworks, and CLI tools.
+* `OverAPI <https://overapi.com/>`__ — Comprehensive collection of cheat sheets and developer reference guides.
+* `DevDocs <https://devdocs.io/>`__ — Fast, unified, offline-capable API documentation browser across dozens of languages and frameworks.
+* `30 Seconds of Code <https://www.30secondsofcode.org/>`__ — Short, curated code snippets for JavaScript, Python, and CSS.
+* `Free for Dev <https://free-for.dev/>`__ — A curated directory of software (SaaS, PaaS, IaaS) offering free tiers for developers.
+* `StackShare <https://stackshare.io/>`__ — Platform for discovering and comparing software tools, technology stacks, and cloud services.
+* `Lamp <https://kamran.fyi/lamp>`__ — Curated developer bookmark directory and personal toolkit by Kamran Ahmed.
+* `Staying Fun <https://staying.fun/en>`__ — Collection of creative developer projects, generative toys, and visual web experiments.
+* `Gaozih Git <https://git.gaozih.com/>`__ — Personal Git repository hosting various open-source tools, scripts, and project references.
+
 * `#549da0 hex color <https://www.colorhexa.com/549da0>`__
 * `(PDF) The Digital Library Management System 2021 : Design and Implementation of an integrated Library Management System <https://www.researchgate.net/publication/369020218_The_Digital_Library_Management_System_2021_Design_and_Implementation_of_an_integrated_Library_Management_System>`__
 * `.NET Success Platform - Dofactory <https://www.dofactory.com/>`__
@@ -485,6 +496,13 @@ Databases and backend services
 
 DevOps, hosting, and open source
 --------------------------------
+
+* `Coolify <https://coolify.io/>`__ — Self-hosted, open-source PaaS alternative to Heroku, Netlify, and Vercel.
+* `Papercups <https://papercups.io/>`__ — Open-source customer messaging and live-chat platform for web and mobile apps.
+* `PocketBase <https://pocketbase.io/>`__ — Open-source single-file backend with embedded SQLite, authentication, and real-time subscriptions.
+* `Trigger.dev <https://trigger.dev/>`__ — Developer-first background jobs, long-running tasks, and workflow automation.
+* `n8n <https://n8n.io/>`__ — Open-source extendable workflow automation tool with node-based integrations.
+* `S3 Browser <https://s3browser.com/>`__ — Windows GUI client for Amazon S3 and S3-compatible cloud storage.
 
 * `Buddy: The DevOps Automation Platform <https://buddy.works/>`__
 * `Debian (Ubuntu is based on Debian) <http://www.debian.org/>`__

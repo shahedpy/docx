@@ -38,6 +38,11 @@ Developer utilities
 * `Locofy.ai - ship your products 5-10x faster — with low code <https://www.locofy.ai/>`__
 * `Rishabhsaini0204/Invoice_Generator_In_Django_With_Source_Code-Free <https://github.com/Rishabhsaini0204/Invoice_Generator_In_Django_With_Source_Code-Free>`__
 * `ScreenStream <https://screenstream.io/>`__ — Stream Android screen and audio to web browsers, OBS Studio, and media players over WebRTC, MJPEG, or RTSP.
+* `IT Tools <https://it-tools.tech/>`__ — Handy browser-based developer utilities including token generators, encoders, UUID generators, hashers, and formatters.
+* `Git Diagram <https://gitdiagram.com/>`__ — Visualize and diagram any public GitHub repository architecture instantly.
+* `Diffchecker <https://www.diffchecker.com/>`__ — Online diff utility to compare text, code, images, and files side by side.
+* `Ray.so <https://ray.so/>`__ — Create syntax-highlighted screenshot graphics of code snippets for documentation and technical posts.
+* `Whimsical <https://whimsical.com/>`__ — Collaborative platform for creating flowcharts, wireframes, mind maps, and technical diagrams.
 
 Documentation tools
 -------------------
@@ -55,6 +60,7 @@ Data and format tools
 
 * `Best JSON Formatter and JSON Validator: Online JSON Formatter <https://jsonformatter.org/>`__
 * `JSON to Table Converter - Convert Complex JSON to HTML Table Online | Free Tool <https://jsontotable.org/>`__
+* `Mockaroo <https://www.mockaroo.com/>`__ — Generate realistic mock and test datasets in CSV, JSON, SQL, and Excel formats.
 
 Image and media tools
 ---------------------

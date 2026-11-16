@@ -42,6 +42,14 @@ Coding and Technology
   programming and technology courses.
 * `W3Schools <https://www.w3schools.com/>`__ — Beginner-friendly tutorials
   for web technologies and programming.
+* `Learn Anything <https://learn-anything.xyz/>`__ — Discover learning paths and
+  curated technical guides through interactive mind maps.
+* `Learn X in Y Minutes <https://learnxinyminutes.com/>`__ — Community-driven
+  tours and syntax overviews of programming languages and ecosystems.
+* `Tech Interview Handbook <https://www.techinterviewhandbook.org/>`__ — Curated
+  preparation guide covering coding problems, algorithms, and technical interview strategy.
+* `Goal Kicker <https://goalkicker.com/>`__ — Free programming notes and books
+  compiled from Stack Overflow documentation across dozens of technologies.
 
 Web development curricula and documentation—including freeCodeCamp, MDN Web
 Docs, Scrimba, and The Odin Project—are listed in :doc:`Frontend Design and
