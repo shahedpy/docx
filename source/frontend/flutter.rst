@@ -24,6 +24,270 @@ Project Setup & Management
    flutter upgrade
    flutter downgrade
 
+Dependencies
+------------
+
+Use Flutter's package manager (Pub) to manage project dependencies:
+
+.. code-block:: bash
+
+   flutter pub get
+   flutter pub upgrade
+   flutter pub outdated
+   flutter pub add PACKAGE_NAME
+   flutter pub add http # Add a regular runtime dependency
+   flutter pub add --dev flutter_lints # Add a development dependency
+   flutter pub remove PACKAGE_NAME
+   flutter pub cache repair
+   flutter pub cache clear
+   flutter pub cache add PACKAGE_NAME
+
+.. _flutter-http-package:
+
+HTTP Requests with the http Package
+-----------------------------------
+
+The official Dart ``http`` package provides composable Future-based utilities
+for sending HTTP requests, parsing server responses, and communicating with
+REST APIs.
+
+Add the package to the project:
+
+.. code-block:: bash
+
+   flutter pub add http
+
+This declares the dependency in ``pubspec.yaml``:
+
+.. code-block:: yaml
+
+   dependencies:
+     flutter:
+       sdk: flutter
+     http: ^1.2.2
+
+Platform Permissions & Network Security
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Operating systems restrict outgoing network traffic and cleartext (unencrypted HTTP)
+connections by default. Configure permissions and transport security for your
+target platforms:
+
+- **Android (``android/app/src/main/AndroidManifest.xml``)**:
+  Declare the internet permission directly inside the ``<manifest>`` tag. To allow
+  unencrypted HTTP traffic during local development (Android 9+ blocks cleartext
+  traffic by default), set ``android:usesCleartextTraffic="true"`` on the
+  ``<application>`` tag:
+
+  .. code-block:: xml
+
+     <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+         <uses-permission android:name="android.permission.INTERNET" />
+
+         <application
+             android:label="my_app"
+             android:usesCleartextTraffic="true">
+             <!-- Application components -->
+         </application>
+     </manifest>
+
+  .. note::
+
+     Only enable ``android:usesCleartextTraffic="true"`` when connecting to local
+     or development servers that do not support HTTPS. Production apps should
+     always communicate over encrypted HTTPS endpoints.
+
+- **iOS (``ios/Runner/Info.plist``)**:
+  Apple Transport Security (ATS) blocks insecure HTTP connections by default.
+  To allow plain HTTP requests during local development or testing against a local
+  server, add the ``NSAppTransportSecurity`` dictionary inside the main ``<dict>``
+  tag in ``ios/Runner/Info.plist``:
+
+  .. code-block:: xml
+
+     <key>NSAppTransportSecurity</key>
+     <dict>
+         <key>NSAllowsArbitraryLoads</key>
+         <true/>
+     </dict>
+
+  .. warning::
+
+     App Store review may require justification or reject apps with global
+     ``NSAllowsArbitraryLoads`` enabled in production releases. Use HTTPS for
+     production builds.
+
+- **macOS (``macos/Runner/*.entitlements``)**:
+  Flutter desktop on macOS runs inside an App Sandbox. Enable client network access
+  in both ``macos/Runner/DebugProfile.entitlements`` and
+  ``macos/Runner/Release.entitlements``:
+
+  .. code-block:: xml
+
+     <key>com.apple.security.network.client</key>
+     <true/>
+
+Core Requests and JSON Parsing
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Import ``package:http/http.dart`` with a namespace prefix and ``dart:convert``
+for JSON serialization:
+
+.. code-block:: dart
+
+   import 'dart:convert';
+   import 'package:http/http.dart' as http;
+
+GET Request
+^^^^^^^^^^^
+
+Send a GET request, verify the HTTP status code, and deserialize the JSON body:
+
+.. code-block:: dart
+
+   Future<Map<String, dynamic>> fetchItem(int id) async {
+     final url = Uri.parse('https://api.example.com/items/$id');
+     final response = await http.get(
+       url,
+       headers: {
+         'Accept': 'application/json',
+       },
+     ).timeout(const Duration(seconds: 10));
+
+     if (response.statusCode == 200) {
+       return jsonDecode(response.body) as Map<String, dynamic>;
+     } else {
+       throw Exception('Failed to load item: ${response.statusCode}');
+     }
+   }
+
+POST Request
+^^^^^^^^^^^^
+
+Encode a Dart map as JSON and include the ``Content-Type`` header:
+
+.. code-block:: dart
+
+   Future<Map<String, dynamic>> createItem(Map<String, dynamic> data) async {
+     final url = Uri.parse('https://api.example.com/items');
+     final response = await http.post(
+       url,
+       headers: {
+         'Content-Type': 'application/json; charset=UTF-8',
+         'Accept': 'application/json',
+       },
+       body: jsonEncode(data),
+     ).timeout(const Duration(seconds: 10));
+
+     if (response.statusCode == 201 || response.statusCode == 200) {
+       return jsonDecode(response.body) as Map<String, dynamic>;
+     } else {
+       throw Exception('Failed to create item: ${response.statusCode}');
+     }
+   }
+
+Connection Reuse with http.Client
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+When executing multiple requests against the same origin, instantiate a shared
+``http.Client`` to reuse persistent TCP connections rather than opening and
+closing sockets on every call. Close the client when finished:
+
+.. code-block:: dart
+
+   Future<void> fetchDashboardData() async {
+     final client = http.Client();
+     try {
+       final userRes = await client.get(Uri.parse('https://api.example.com/user'));
+       final statsRes = await client.get(Uri.parse('https://api.example.com/stats'));
+       // Process responses...
+     } finally {
+       client.close();
+     }
+   }
+
+Error Handling and Resilience
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Production networking must handle connectivity losses, server timeouts, and
+malformed responses:
+
+.. code-block:: dart
+
+   import 'dart:async';
+   import 'dart:io';
+
+   try {
+     final response = await http
+         .get(Uri.parse('https://api.example.com/items'))
+         .timeout(const Duration(seconds: 10));
+
+     if (response.statusCode == 200) {
+       final data = jsonDecode(response.body);
+     } else {
+       // Server returned a 4xx or 5xx HTTP response
+       print('Server error: ${response.statusCode}');
+     }
+   } on SocketException {
+     // Offline device, DNS failure, or connection refused
+     print('No network connectivity');
+   } on TimeoutException {
+     // Request exceeded the timeout threshold
+     print('Connection timed out');
+   } on http.ClientException catch (e) {
+     // HTTP transport failure
+     print('Client error: $e');
+   } on FormatException {
+     // Failed to parse JSON response
+     print('Invalid response format');
+   }
+
+Displaying Network Data in Widgets
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Use ``FutureBuilder`` to bind asynchronous HTTP calls to widget trees while
+handling loading, error, and completed states:
+
+.. code-block:: dart
+
+   class ItemDetailScreen extends StatelessWidget {
+     final int itemId;
+
+     const ItemDetailScreen({super.key, required this.itemId});
+
+     @override
+     Widget build(BuildContext context) {
+       return Scaffold(
+         appBar: AppBar(title: const Text('Item Detail')),
+         body: FutureBuilder<Map<String, dynamic>>(
+           future: fetchItem(itemId),
+           builder: (context, snapshot) {
+             if (snapshot.connectionState == ConnectionState.waiting) {
+               return const Center(child: CircularProgressIndicator());
+             }
+             if (snapshot.hasError) {
+               return Center(child: Text('Error: ${snapshot.error}'));
+             }
+             if (snapshot.hasData) {
+               final item = snapshot.data!;
+               return ListTile(
+                 title: Text(item['name'] as String? ?? 'Unnamed'),
+                 subtitle: Text(item['description'] as String? ?? ''),
+               );
+             }
+             return const Center(child: Text('No data found'));
+           },
+         ),
+       );
+     }
+   }
+
+References:
+
+- `http package on pub.dev <https://pub.dev/packages/http>`__
+- `Fetch data from the internet (Flutter Docs) <https://docs.flutter.dev/cookbook/networking/fetch-data>`__
+- `Send data to the internet (Flutter Docs) <https://docs.flutter.dev/cookbook/networking/send-data>`__
+
 Firebase Setup
 --------------
 
@@ -80,21 +344,6 @@ References:
 - `Firebase for Flutter setup
   <https://firebase.google.com/docs/flutter/setup>`__
 
-Dependencies
-------------
-
-.. code-block:: bash
-
-   flutter pub get
-   flutter pub upgrade
-   flutter pub outdated
-   flutter pub add PACKAGE_NAME
-   flutter pub add --dev PACKAGE_NAME # Add a package to your `dev_dependencies`:
-   flutter pub remove PACKAGE_NAME
-   flutter pub cache repair
-   flutter pub cache clear
-   flutter pub cache add PACKAGE_NAME
-   
 Hot Reload & Restart
 --------------------
 
