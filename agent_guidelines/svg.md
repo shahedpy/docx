@@ -353,6 +353,31 @@ Every text block must have a defined safe zone.
    - When placing 5 or 6 capability pillars across a bottom summary rail (e.g., 980px wide on a 1040px canvas), space items evenly: `spacing = (available_width - 2 × padding) / count`.
    - Ensure the rightmost item (e.g., Pillar 5 or 6) maintains at least **20px to 30px of clearance from the right container border** (`x + width <= container_width - padding`), preventing text from colliding with the container stroke.
 
+8. **HTTP Method Chips, Protocol Badges, and Architectural Role Tags**:
+   - Never use arbitrary fixed small widths ($\le 60\text{px}$) for multi-word, compound, or uppercase badges such as `HTTP GET`, `HTTP / JSON`, `REST CLIENT`, `BACKEND`, `PAYLOAD`, or `CLIENT`.
+   - In bold uppercase typography ($8.5\text{px}$–$10\text{px}$), characters average $7.5\text{px}$–$8.5\text{px}$ wide.
+   - Enforce the formula: `badge_width >= (character_count × 8.5px) + 24px` ($12\text{px}$–$14\text{px}$ horizontal margin on both sides).
+     - `HTTP GET` (8 chars): requires width $\mathbf{\ge 76\text{px}–80\text{px}}$ (never squeeze into $48\text{px}$).
+     - `HTTP / JSON` (11 chars): requires width $\mathbf{\ge 92\text{px}–96\text{px}}$ (never squeeze into $62\text{px}$).
+     - `BACKEND` / `PAYLOAD` (7 chars): requires width $\mathbf{\ge 72\text{px}–76\text{px}}$ (never squeeze into $56\text{px}$).
+     - `CLIENT` (6 chars): requires width $\mathbf{\ge 68\text{px}–72\text{px}}$.
+   - Text must never touch, graze, or extend beyond the pill borders or corner radii (`rx`).
+
+9. **Fallback, Status, and Compound Annotations (Single Pill vs. Structured 2-Line Container)**:
+   - Never squeeze a code statement together with an architectural explanation into a single un-wrapped pill (e.g. `DEFAULT: SizedBox.shrink() [SAFE FORWARD-COMPAT]` is 47 characters and will always overflow standard $240\text{px}–260\text{px}$ card columns).
+   - Always split compound status annotations into a structured 2-line container ($h \ge 32\text{px}$):
+     - Line 1: Primary code action (e.g., `default → const SizedBox.shrink()`) centered with $\ge 30\text{px}$ side clearance.
+     - Line 2: Purpose or architectural role (e.g., `[Safe Forward-Compatibility Fallback]`) centered with $\ge 30\text{px}$ side clearance.
+
+10. **Code Snippet Blocks and Vertical Floor Clearance**:
+    - When placing multi-line JSON, YAML, or code payloads inside an architecture card, count total lines: `required_height = (line_count × line_height) + (2 × vertical_padding)`.
+    - Ensure the bottom-most closing braces (`]`, `}`) or statements maintain at least $\mathbf{20\text{px}–28\text{px}}$ of clear vertical breathing room above the inner code container floor and card bottom border. Never allow closing syntax to sit on or poke through container edges.
+
+11. **Multi-Column Summary Rails and Mandatory `<tspan>` Wrapping**:
+    - In bottom summary rails or multi-pillar banners (typically 4–6 columns), each column width is only $180\text{px}–245\text{px}$.
+    - A single sentence of 40–50 characters is ~300px wide and WILL horizontally collide with adjacent columns and escape the right canvas edge.
+    - NEVER place a column subtitle or description on a single line. ALWAYS wrap column descriptions into multiple structured `<tspan x="..." dy="...">` lines with a strict budget of $\mathbf{20–26}$ characters per line.
+
 ### Final Text-Fit Gate
 
 SVG <text> does not wrap automatically. Before accepting a new or edited

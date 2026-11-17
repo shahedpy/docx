@@ -741,7 +741,12 @@ Before finalizing a change:
 
 ## Infographics
 
-See `agent_guidelines/svg.md` for the complete SVG infographic checklist.
+- [ ] Every pill, capsule, badge, and chip is mathematically sized: `badge_width >= (char_count * 8.5px) + 24px` with $\ge 12\text{px}$ inner padding on both sides
+- [ ] No badge (e.g., `HTTP GET`, `HTTP / JSON`, role chips) touches, grazes, or overflows container borders or rounded corners (`rx`)
+- [ ] Multi-part status or fallback annotations (e.g., `default → const SizedBox.shrink()`) use structured 2-line containers rather than single crowded pills
+- [ ] Code snippet boxes provide $\ge 20\text{px}$ vertical clearance so closing brackets/braces (`]`, `}`) do not poke out
+- [ ] Summary rail columns wrap descriptions into multi-line `<tspan>` lines (max 20–26 chars/line); zero horizontal collisions
+- [ ] See `agent_guidelines/svg.md` for the complete SVG infographic checklist.
 
 ## Validation
 
@@ -862,6 +867,13 @@ Rendered quality is part of correctness.
 - Classify external-link failures before changing references. A 403, timeout,
   or rate limit does not prove that a resource is gone. Preserve unavailable
   references as clearly labeled archival text when no verified replacement exists.
+- Prevent badge and pill container overflow in SVG assets. Never assign arbitrary
+  fixed small widths (such as 48px or 62px) to compound or uppercase labels
+  (e.g., `HTTP GET`, `HTTP / JSON`, `BACKEND`, `CLIENT`). Size badges using
+  `badge_width >= (character_count * 8.5px) + 24px` to guarantee at least 12px
+  of horizontal inner padding on both sides. Multi-part annotations must use
+  structured 2-line containers rather than single overcrowded pills, and code
+  boxes must maintain $\ge 20\text{px}$ vertical floor clearance above closing braces.
 
 ## Git Commit Guidelines
 
