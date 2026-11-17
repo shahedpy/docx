@@ -76,7 +76,9 @@ Recommended learning path
     API basics, REST constraints, and HTTP method semantics.
     After Quick Start, use Django → Project Structure and Best Practices →
     :doc:`Organizing Django Applications Using an apps/ Directory
-    <backend/django/application_directory>` to choose a layout and move apps safely.
+    <backend/django/application_directory>` to choose a layout and move apps safely,
+    and :doc:`Configure Django Settings with python-decouple
+    <backend/django/environment_variables>` to isolate credentials and debug flags.
     Continue with Django → Model Design → :doc:`Designing a Reusable Django
     Base Model <backend/django/model_base>` for shared fields and safe writes.
     For detail views and focused updates, see :doc:`Inline Editing on Detail Pages
@@ -169,6 +171,8 @@ Reference and further reading
   and :doc:`FastAPI <backend/fastapi/index>`: framework-specific implementation guides.
 - :doc:`Organizing Django Applications Using an apps/ Directory <backend/django/application_directory>`:
   Django project layouts, import paths, and safe relocation of existing apps.
+- :doc:`Configure Django Settings with python-decouple <backend/django/environment_variables>`:
+  decouple secrets, debug flags, and allowed hosts using environment variables.
 - :doc:`OpenAPI 3 with drf-spectacular <backend/django/rest_framework/drf_spectacular>`:
   Django REST Framework schema generation, Swagger UI, ReDoc, and CI contract validation.
 - :doc:`Designing a Reusable Django Base Model <backend/django/model_base>`:

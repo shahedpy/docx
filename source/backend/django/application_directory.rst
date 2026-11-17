@@ -259,7 +259,8 @@ imports consistent.
 Keep the virtual environment (for example ``.venv/``) out of Git. The sample
 ``.env`` is a local configuration file, not a place to commit credentials;
 ignore it too and provide a sanitized ``.env.example`` when useful.
-This directory layout does not load environment variables automatically.
+This directory layout does not load environment variables automatically; see
+:doc:`environment_variables` to load them using ``python-decouple``.
 
 Move an Existing Application Safely
 -----------------------------------

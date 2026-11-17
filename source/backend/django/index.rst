@@ -31,6 +31,7 @@ settings, and infrastructure, see :ref:`VAPT for Django applications
    :caption: Project Structure and Best Practices
 
    application_directory
+   environment_variables
 
 .. toctree::
    :maxdepth: 1

@@ -48,6 +48,48 @@ Install Django and create the project and application:
 Add ``"core.apps.CoreConfig"`` to ``INSTALLED_APPS`` in ``config/settings.py``.
 A project holds site configuration; an app groups a reusable feature.
 
+Configure Environment Variables
+-------------------------------
+
+Decouple configuration parameters and secrets from source code rather than
+hardcoding values in ``config/settings.py``. Install ``python-decouple``:
+
+.. code-block:: bash
+
+   python -m pip install python-decouple
+
+Create a ``.env`` file in the project root:
+
+.. code-block:: ini
+
+   SECRET_KEY='YOUR_SECRET_KEY'
+   DEBUG=True
+   ALLOWED_HOSTS=localhost,127.0.0.1,10.0.2.2
+
+.. note::
+
+   Wrap the ``SECRET_KEY`` in quotes when it contains special characters such as
+   ``#`` to avoid comment truncation. The IP address ``10.0.2.2`` routes to your
+   host computer's ``127.0.0.1`` inside the standard Android emulator, allowing
+   mobile clients to reach the local Django development server.
+
+Load these parameters in ``config/settings.py``:
+
+.. code-block:: python
+
+   from decouple import Csv, config
+
+   SECRET_KEY = config("SECRET_KEY")
+   DEBUG = config("DEBUG", default=False, cast=bool)
+   ALLOWED_HOSTS = config(
+       "ALLOWED_HOSTS",
+       default="127.0.0.1,localhost",
+       cast=Csv(),
+   )
+
+For complete secret management, casting options, and ``.gitignore`` rules, see
+:doc:`environment_variables`.
+
 Initialize the Database
 ------------------------
 
@@ -129,6 +171,7 @@ Verification and Next Steps
 ---------------------------
 
 - Check that both example routes return the expected text.
+- Configure environment variables and secrets with :doc:`environment_variables`.
 - For growing projects, compare layouts and configure grouped apps in
   :doc:`application_directory`.
 - Run :doc:`commands/index` for migrations, tests, and other project tasks.

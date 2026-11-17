@@ -67,6 +67,7 @@ project before adopting it. Names alone do not establish current suitability.
 - Django Widget Tweaks
 - Django CORS Headers
 - Django Environ
+- :doc:`Python Decouple <environment_variables>`
 - Django Two-Factor Authentication
 
 Built-in DRF Features
