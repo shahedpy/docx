@@ -300,6 +300,11 @@ Read that file in full before creating or modifying any SVG asset. It covers com
 - Maintain shared typography, color tokens, and border styling across related infographics.
 - Render every SVG and inspect the output before considering work complete.
 - When a visual defect is found in one infographic, search the related SVG family and fix all occurrences.
+- Use standard $+X$ arrowhead paths for `<marker orient="auto">` (never pre-flip for leftward lines, preventing double-inversion backward arrows).
+- Sequence packet animations chronologically in protocol flows and multi-step handshakes (never animate all packets simultaneously).
+- Ensure zero text collision: connector lines and moving dots must maintain $\ge 8\text{px}$ clearance from labels.
+- Use dedicated `<g transform="translate(x, y)">` for repeated chips/columns to prevent zero-offset label collapses.
+- Container cards with secondary UI badges require $\ge 95\text{px}$ height with badges placed in a dedicated row below title/description.
 
 ---
 
@@ -522,6 +527,12 @@ Subsection
 ~~~~~~~~~~
 ```
 
+.. note::
+
+   **Heading Underline Length**: In reStructuredText, the underline string (`====`, `----`, `~~~~`, `""""`)
+   MUST be at least as long as the heading text above it. Shorter underlines trigger Sphinx build warnings
+   that fail `-W` strict validation.
+
 Use Sphinx directives where appropriate:
 
 ```rst
@@ -734,6 +745,7 @@ Before finalizing a change:
 - [ ] Used a clear and searchable title
 - [ ] Avoided unstable numeric counts in titles when appropriate
 - [ ] Followed existing Sphinx formatting
+- [ ] Confirmed all heading underline strings are at least as long as the heading text
 - [ ] Added or updated the correct `toctree`
 - [ ] Used cross-references where appropriate
 - [ ] Verified commands and code examples
@@ -746,6 +758,11 @@ Before finalizing a change:
 - [ ] Multi-part status or fallback annotations (e.g., `default → const SizedBox.shrink()`) use structured 2-line containers rather than single crowded pills
 - [ ] Code snippet boxes provide $\ge 20\text{px}$ vertical clearance so closing brackets/braces (`]`, `}`) do not poke out
 - [ ] Summary rail columns wrap descriptions into multi-line `<tspan>` lines (max 20–26 chars/line); zero horizontal collisions
+- [ ] Marker arrowheads use standard $+X$ definitions with `orient="auto"` (never pre-flipped paths on reverse lines)
+- [ ] Multi-step protocol handshakes sequence packet animations chronologically (never all dots moving simultaneously)
+- [ ] Connector lines, dashed rails, and moving packet dots have $\ge 8\text{px}$ clearance from text labels (never crossing through text)
+- [ ] Container cards with secondary UI badges have $\ge 95\text{px}$ height with badges placed in a dedicated row below title/description
+- [ ] Repeated chips/columns wrap both `<rect>` and `<text>` inside their own `<g transform="translate(x, y)">` (zero zero-offset text stacking)
 - [ ] See `agent_guidelines/svg.md` for the complete SVG infographic checklist.
 
 ## Validation

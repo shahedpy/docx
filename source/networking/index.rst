@@ -25,6 +25,7 @@ balancing, CDNs, secure remote shell access, network switches, diagnostic tools
 
    how_the_internet_works
    network_types
+   network_components
    server_types
    protocols
    osi_model
@@ -45,4 +46,5 @@ balancing, CDNs, secure remote shell access, network switches, diagnostic tools
    nmap
    mikrotik
    network_automation
+   network_troubleshooting_tools
    quick_reference

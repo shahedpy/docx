@@ -1,0 +1,387 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 480" width="100%" height="100%" class="network-types-scope" role="img" aria-labelledby="nts-title nts-desc">
+  <title id="nts-title">Computer Network Classifications by Geographic Scope</title>
+  <desc id="nts-desc">Architectural visualization of network types by geographic reach: PAN (Personal), LAN (Local), CAN (Campus), MAN (Metropolitan), WAN (Wide Area), and SONET submarine optical fiber carrier infrastructure.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-surface-chip: #E2E8F0;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-text: #0F172A;
+        --diagram-text-muted: #64748B;
+        --diagram-title: #0F172A;
+
+        --diagram-accent-blue: #2563EB;
+        --diagram-accent-blue-bg: #EFF6FF;
+        --diagram-accent-cyan: #0284C7;
+        --diagram-accent-cyan-bg: #F0F9FF;
+        --diagram-accent-green: #16A34A;
+        --diagram-accent-green-bg: #F0FDF4;
+        --diagram-accent-amber: #D97706;
+        --diagram-accent-amber-bg: #FFFBEB;
+        --diagram-accent-purple: #7C3AED;
+        --diagram-accent-purple-bg: #F5F3FF;
+
+        --header-pill-bg: #EFF6FF;
+        --header-pill-border: #BFDBFE;
+        --header-pill-text: #1D4ED8;
+        --shadow-color: rgba(15, 23, 42, 0.08);
+
+        --badge-blue-text: #FFFFFF;
+        --badge-cyan-text: #FFFFFF;
+        --badge-green-text: #FFFFFF;
+        --badge-amber-text: #FFFFFF;
+        --badge-purple-text: #FFFFFF;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-surface-chip: #1F2E47;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #24344D;
+          --diagram-text: #F8FAFC;
+          --diagram-text-muted: #94A3B8;
+          --diagram-title: #F1F5F9;
+
+          --diagram-accent-blue: #60A5FA;
+          --diagram-accent-blue-bg: rgba(59, 130, 246, 0.16);
+          --diagram-accent-cyan: #38BDF8;
+          --diagram-accent-cyan-bg: rgba(56, 189, 248, 0.16);
+          --diagram-accent-green: #4ADE80;
+          --diagram-accent-green-bg: rgba(34, 197, 94, 0.16);
+          --diagram-accent-amber: #FBBF24;
+          --diagram-accent-amber-bg: rgba(245, 158, 11, 0.16);
+          --diagram-accent-purple: #C084FC;
+          --diagram-accent-purple-bg: rgba(168, 85, 247, 0.16);
+
+          --header-pill-bg: rgba(59, 130, 246, 0.18);
+          --header-pill-border: rgba(96, 165, 250, 0.35);
+          --header-pill-text: #93C5FD;
+          --shadow-color: rgba(0, 0, 0, 0.35);
+
+          --badge-blue-text: #0F172A;
+          --badge-cyan-text: #082F49;
+          --badge-green-text: #052E16;
+          --badge-amber-text: #451A03;
+          --badge-purple-text: #2E1065;
+        }
+      }
+
+      svg[data-theme="dark"],
+      :root[data-theme="dark"] svg.network-types-scope,
+      [data-theme="dark"] svg.network-types-scope,
+      :root[data-theme="dark"] .network-types-scope,
+      [data-theme="dark"] .network-types-scope,
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-surface-chip: #1F2E47;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #24344D;
+        --diagram-text: #F8FAFC;
+        --diagram-text-muted: #94A3B8;
+        --diagram-title: #F1F5F9;
+
+        --diagram-accent-blue: #60A5FA;
+        --diagram-accent-blue-bg: rgba(59, 130, 246, 0.16);
+        --diagram-accent-cyan: #38BDF8;
+        --diagram-accent-cyan-bg: rgba(56, 189, 248, 0.16);
+        --diagram-accent-green: #4ADE80;
+        --diagram-accent-green-bg: rgba(34, 197, 94, 0.16);
+        --diagram-accent-amber: #FBBF24;
+        --diagram-accent-amber-bg: rgba(245, 158, 11, 0.16);
+        --diagram-accent-purple: #C084FC;
+        --diagram-accent-purple-bg: rgba(168, 85, 247, 0.16);
+
+        --header-pill-bg: rgba(59, 130, 246, 0.18);
+        --header-pill-border: rgba(96, 165, 250, 0.35);
+        --header-pill-text: #93C5FD;
+        --shadow-color: rgba(0, 0, 0, 0.35);
+
+        --badge-blue-text: #0F172A;
+        --badge-cyan-text: #082F49;
+        --badge-green-text: #052E16;
+        --badge-amber-text: #451A03;
+        --badge-purple-text: #2E1065;
+      }
+
+      .flow-pulse {
+        animation: pulseFlow 2.8s linear infinite;
+      }
+
+      @keyframes pulseFlow {
+        0% { stroke-dashoffset: 40; }
+        100% { stroke-dashoffset: 0; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .flow-pulse {
+          animation: none !important;
+        }
+        .flow-packet-dot {
+          display: none !important;
+        }
+      }
+    </style>
+
+    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--shadow-color)"/>
+    </filter>
+
+    <marker id="prog-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 7 5 L 1 8 Z" fill="var(--diagram-border)"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1060" height="480" rx="12" fill="var(--diagram-bg)"/>
+
+  <!-- Header Banner -->
+  <g transform="translate(30, 24)">
+    <rect x="0" y="0" width="168" height="22" rx="4" fill="var(--header-pill-bg)" stroke="var(--header-pill-border)" stroke-width="1"/>
+    <text x="84" y="15" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--header-pill-text)" text-anchor="middle" letter-spacing="0.05em">GEOGRAPHIC SCOPE</text>
+
+    <text x="0" y="44" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="800" fill="var(--diagram-title)">Computer Network Types by Geographic Reach</text>
+    <text x="0" y="63" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted)">From personal short-range wireless channels to high-speed trans-oceanic submarine fiber-optic backbones.</text>
+
+    <!-- Scale progression badge -->
+    <rect x="730" y="10" width="270" height="26" rx="13" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="865" y="27" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="middle">Scope Progression: PAN → LAN → CAN → MAN → WAN</text>
+  </g>
+
+  <!-- Inter-Card Progression Indicators in Gutters (Between Cards at y=124) -->
+  <g>
+    <!-- Gutter 1: between PAN (x=214) and LAN (x=234) -->
+    <line x1="218" y1="124" x2="230" y2="124" stroke="var(--diagram-border)" stroke-width="2" marker-end="url(#prog-arrow)"/>
+
+    <!-- Gutter 2: between LAN (x=418) and CAN (x=438) -->
+    <line x1="422" y1="124" x2="434" y2="124" stroke="var(--diagram-border)" stroke-width="2" marker-end="url(#prog-arrow)"/>
+
+    <!-- Gutter 3: between CAN (x=622) and MAN (x=642) -->
+    <line x1="626" y1="124" x2="638" y2="124" stroke="var(--diagram-border)" stroke-width="2" marker-end="url(#prog-arrow)"/>
+
+    <!-- Gutter 4: between MAN (x=826) and WAN (x=846) -->
+    <line x1="830" y1="124" x2="842" y2="124" stroke="var(--diagram-border)" stroke-width="2" marker-end="url(#prog-arrow)"/>
+  </g>
+
+  <!-- 5 Geographic Scope Cards: 184px each, 20px gutters across 1000px span -->
+  <!-- Card 1: PAN (x=30) -->
+  <g transform="translate(30, 105)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="184" height="220" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 176 0 Q 184 0 184 8 L 184 38 L 0 38 Z" fill="var(--diagram-accent-blue-bg)"/>
+    <line x1="0" y1="38" x2="184" y2="38" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+
+    <!-- Header Content -->
+    <rect x="12" y="8" width="44" height="22" rx="4" fill="var(--diagram-accent-blue)"/>
+    <text x="34" y="23" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="800" fill="var(--badge-blue-text)" text-anchor="middle">PAN</text>
+    <text x="64" y="23" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Personal Area</text>
+
+    <!-- Body Info -->
+    <rect x="12" y="48" width="160" height="22" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="92" y="63" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-accent-blue)" text-anchor="middle">Reach: ~1 to 10 meters</text>
+
+    <text x="12" y="92" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="var(--diagram-text)">
+      <tspan x="12" dy="0" font-weight="600">Context &amp; Purpose:</tspan>
+      <tspan x="12" dy="14" fill="var(--diagram-text-muted)">Connects personal devices</tspan>
+      <tspan x="12" dy="14" fill="var(--diagram-text-muted)">centered around a single</tspan>
+      <tspan x="12" dy="14" fill="var(--diagram-text-muted)">individual's workspace.</tspan>
+    </text>
+
+    <rect x="12" y="150" width="160" height="58" rx="4" fill="var(--diagram-surface-subtle)"/>
+    <text x="18" y="166" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-title)">Examples &amp; Tech:</text>
+    <text x="18" y="180" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text-muted)">• Bluetooth / BLE, Zigbee</text>
+    <text x="18" y="194" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text-muted)">• Smartwatch, Earbuds, Phone</text>
+
+    <!-- Topmost Outer Border Overlay -->
+    <rect x="0" y="0" width="184" height="220" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Card 2: LAN (x=234) -->
+  <g transform="translate(234, 105)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="184" height="220" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 176 0 Q 184 0 184 8 L 184 38 L 0 38 Z" fill="var(--diagram-accent-cyan-bg)"/>
+    <line x1="0" y1="38" x2="184" y2="38" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+
+    <!-- Header Content -->
+    <rect x="12" y="8" width="44" height="22" rx="4" fill="var(--diagram-accent-cyan)"/>
+    <text x="34" y="23" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="800" fill="var(--badge-cyan-text)" text-anchor="middle">LAN</text>
+    <text x="64" y="23" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Local Area</text>
+
+    <!-- Body Info -->
+    <rect x="12" y="48" width="160" height="22" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="92" y="63" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-accent-cyan)" text-anchor="middle">Reach: Up to ~100 meters</text>
+
+    <text x="12" y="92" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="var(--diagram-text)">
+      <tspan x="12" dy="0" font-weight="600">Context &amp; Purpose:</tspan>
+      <tspan x="12" dy="14" fill="var(--diagram-text-muted)">Interconnects computers,</tspan>
+      <tspan x="12" dy="14" fill="var(--diagram-text-muted)">printers, and devices within</tspan>
+      <tspan x="12" dy="14" fill="var(--diagram-text-muted)">a residence, school, or office.</tspan>
+    </text>
+
+    <rect x="12" y="150" width="160" height="58" rx="4" fill="var(--diagram-surface-subtle)"/>
+    <text x="18" y="166" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-title)">Examples &amp; Tech:</text>
+    <text x="18" y="180" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text-muted)">• Ethernet (Cat6a), Wi-Fi 6/7</text>
+    <text x="18" y="194" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text-muted)">• Home router, Office switch</text>
+
+    <!-- Topmost Outer Border Overlay -->
+    <rect x="0" y="0" width="184" height="220" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Card 3: CAN (x=438) -->
+  <g transform="translate(438, 105)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="184" height="220" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 176 0 Q 184 0 184 8 L 184 38 L 0 38 Z" fill="var(--diagram-accent-green-bg)"/>
+    <line x1="0" y1="38" x2="184" y2="38" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+
+    <!-- Header Content -->
+    <rect x="12" y="8" width="44" height="22" rx="4" fill="var(--diagram-accent-green)"/>
+    <text x="34" y="23" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="800" fill="var(--badge-green-text)" text-anchor="middle">CAN</text>
+    <text x="64" y="23" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Campus Area</text>
+
+    <!-- Body Info -->
+    <rect x="12" y="48" width="160" height="22" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="92" y="63" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-accent-green)" text-anchor="middle">Reach: ~1 to 5 kilometers</text>
+
+    <text x="12" y="92" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="var(--diagram-text)">
+      <tspan x="12" dy="0" font-weight="600">Context &amp; Purpose:</tspan>
+      <tspan x="12" dy="14" fill="var(--diagram-text-muted)">Connects multiple adjacent</tspan>
+      <tspan x="12" dy="14" fill="var(--diagram-text-muted)">building LANs across a</tspan>
+      <tspan x="12" dy="14" fill="var(--diagram-text-muted)">single organizational site.</tspan>
+    </text>
+
+    <rect x="12" y="150" width="160" height="58" rx="4" fill="var(--diagram-surface-subtle)"/>
+    <text x="18" y="166" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-title)">Examples &amp; Tech:</text>
+    <text x="18" y="180" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text-muted)">• Campus optical fiber ring</text>
+    <text x="18" y="194" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text-muted)">• Universities, Corporate sites</text>
+
+    <!-- Topmost Outer Border Overlay -->
+    <rect x="0" y="0" width="184" height="220" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Card 4: MAN (x=642) -->
+  <g transform="translate(642, 105)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="184" height="220" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 176 0 Q 184 0 184 8 L 184 38 L 0 38 Z" fill="var(--diagram-accent-amber-bg)"/>
+    <line x1="0" y1="38" x2="184" y2="38" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+
+    <!-- Header Content -->
+    <rect x="12" y="8" width="44" height="22" rx="4" fill="var(--diagram-accent-amber)"/>
+    <text x="34" y="23" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="800" fill="var(--badge-amber-text)" text-anchor="middle">MAN</text>
+    <text x="64" y="23" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Metropolitan</text>
+
+    <!-- Body Info -->
+    <rect x="12" y="48" width="160" height="22" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="92" y="63" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-accent-amber)" text-anchor="middle">Reach: ~5 to 50 kilometers</text>
+
+    <text x="12" y="92" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="var(--diagram-text)">
+      <tspan x="12" dy="0" font-weight="600">Context &amp; Purpose:</tspan>
+      <tspan x="12" dy="14" fill="var(--diagram-text-muted)">Spans an entire city or</tspan>
+      <tspan x="12" dy="14" fill="var(--diagram-text-muted)">metropolitan region to link</tspan>
+      <tspan x="12" dy="14" fill="var(--diagram-text-muted)">corporate branch offices.</tspan>
+    </text>
+
+    <rect x="12" y="150" width="160" height="58" rx="4" fill="var(--diagram-surface-subtle)"/>
+    <text x="18" y="166" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-title)">Examples &amp; Tech:</text>
+    <text x="18" y="180" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text-muted)">• Metro Ethernet, Dark Fiber</text>
+    <text x="18" y="194" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text-muted)">• Municipal Wi-Fi, Cable TV</text>
+
+    <!-- Topmost Outer Border Overlay -->
+    <rect x="0" y="0" width="184" height="220" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Card 5: WAN (x=846) -->
+  <g transform="translate(846, 105)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="184" height="220" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 176 0 Q 184 0 184 8 L 184 38 L 0 38 Z" fill="var(--diagram-accent-purple-bg)"/>
+    <line x1="0" y1="38" x2="184" y2="38" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+
+    <!-- Header Content -->
+    <rect x="12" y="8" width="44" height="22" rx="4" fill="var(--diagram-accent-purple)"/>
+    <text x="34" y="23" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="800" fill="var(--badge-purple-text)" text-anchor="middle">WAN</text>
+    <text x="64" y="23" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Wide Area</text>
+
+    <!-- Body Info -->
+    <rect x="12" y="48" width="160" height="22" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="92" y="63" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-accent-purple)" text-anchor="middle">Reach: Country to Global</text>
+
+    <text x="12" y="92" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="var(--diagram-text)">
+      <tspan x="12" dy="0" font-weight="600">Context &amp; Purpose:</tspan>
+      <tspan x="12" dy="14" fill="var(--diagram-text-muted)">Interconnects networks</tspan>
+      <tspan x="12" dy="14" fill="var(--diagram-text-muted)">across nations, continents,</tspan>
+      <tspan x="12" dy="14" fill="var(--diagram-text-muted)">and trans-oceanic spans.</tspan>
+    </text>
+
+    <rect x="12" y="150" width="160" height="58" rx="4" fill="var(--diagram-surface-subtle)"/>
+    <text x="18" y="166" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-title)">Examples &amp; Tech:</text>
+    <text x="18" y="180" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text-muted)">• The Global Internet</text>
+    <text x="18" y="194" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text-muted)">• Satellite links &amp; BGP</text>
+
+    <!-- Topmost Outer Border Overlay -->
+    <rect x="0" y="0" width="184" height="220" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Bottom Infrastructure Banner: Submarine Cables & SONET / SDH (width=1000px) -->
+  <g transform="translate(30, 345)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="1000" height="110" rx="8" fill="var(--diagram-surface)"/>
+    <!-- Left Accent Strip -->
+    <path d="M 0 8 Q 0 0 8 0 L 8 0 L 8 110 L 8 110 Q 0 110 0 102 Z" fill="var(--diagram-accent-blue)"/>
+
+    <!-- Left Badge & Title -->
+    <rect x="22" y="14" width="154" height="24" rx="4" fill="var(--diagram-accent-blue-bg)" stroke="var(--header-pill-border)" stroke-width="1"/>
+    <text x="99" y="30" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="800" fill="var(--diagram-accent-blue)" text-anchor="middle">PHYSICAL BACKBONE</text>
+
+    <text x="190" y="31" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="800" fill="var(--diagram-title)">SONET / SDH and Submarine Optical Infrastructure</text>
+
+    <!-- Animated Optical Conduit -->
+    <line x1="22" y1="48" x2="978" y2="48" stroke="var(--diagram-border-subtle)" stroke-width="4" stroke-linecap="round"/>
+    <line x1="22" y1="48" x2="978" y2="48" stroke="var(--diagram-accent-blue)" stroke-width="2.5" stroke-dasharray="10 16" stroke-linecap="round" class="flow-pulse"/>
+
+    <!-- Animated Moving Packet Dots strictly following visible stroke -->
+    <circle cx="0" cy="0" r="4.5" fill="var(--diagram-accent-cyan)" class="flow-packet-dot">
+      <animateMotion path="M 22 48 L 978 48" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="0" cy="0" r="4.5" fill="var(--diagram-accent-purple)" opacity="0" class="flow-packet-dot">
+      <set attributeName="opacity" to="1" begin="1.5s"/>
+      <animateMotion path="M 22 48 L 978 48" dur="3s" begin="1.5s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Explanatory 3 Columns: strictly wrapped and contained within bounds -->
+    <g transform="translate(22, 60)">
+      <!-- Col 1: width 300px -->
+      <text x="0" y="13" font-family="Inter,Arial,sans-serif" font-size="10">
+        <tspan font-weight="700" fill="var(--diagram-title)">SONET / SDH Standards:</tspan>
+        <tspan x="0" dy="13" fill="var(--diagram-text-muted)">Synchronous Optical Network (ANSI) and</tspan>
+        <tspan x="0" dy="12" fill="var(--diagram-text-muted)">SDH (ITU) provide synchronized multi-gigabit</tspan>
+        <tspan x="0" dy="12" fill="var(--diagram-text-muted)">TDM optical backbone transport.</tspan>
+      </text>
+
+      <!-- Col 2: width 300px -->
+      <text x="330" y="13" font-family="Inter,Arial,sans-serif" font-size="10">
+        <tspan font-weight="700" fill="var(--diagram-title)">Submarine Optical Fiber:</tspan>
+        <tspan x="330" dy="13" fill="var(--diagram-text-muted)">Undersea cables cross oceans, carrying over</tspan>
+        <tspan x="330" dy="12" fill="var(--diagram-text-muted)">99% of all intercontinental internet data</tspan>
+        <tspan x="330" dy="12" fill="var(--diagram-text-muted)">between global WAN backbones.</tspan>
+      </text>
+
+      <!-- Col 3: width 300px -->
+      <text x="660" y="13" font-family="Inter,Arial,sans-serif" font-size="10">
+        <tspan font-weight="700" fill="var(--diagram-title)">Carrier-Grade Reliability:</tspan>
+        <tspan x="660" dy="13" fill="var(--diagram-text-muted)">Self-healing dual-ring architecture provides</tspan>
+        <tspan x="660" dy="12" fill="var(--diagram-text-muted)">sub-50ms automatic protection switching</tspan>
+        <tspan x="660" dy="12" fill="var(--diagram-text-muted)">(APS) during optical fiber cuts.</tspan>
+      </text>
+    </g>
+
+    <!-- Topmost Outer Border Overlay -->
+    <rect x="0" y="0" width="1000" height="110" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+</svg>

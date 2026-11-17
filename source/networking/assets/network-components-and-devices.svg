@@ -1,0 +1,397 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 520" width="100%" height="100%" class="network-components-diag" role="img" aria-labelledby="ncd-title ncd-desc">
+  <title id="ncd-title">Network Components and Infrastructure Architecture</title>
+  <desc id="ncd-desc">End-to-end architectural diagram showing how Modems, Routers, Firewalls, Switches, Wireless Access Points, NICs, Servers, and Load Balancers interconnect to form enterprise and home networks.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-surface-chip: #E2E8F0;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-text: #0F172A;
+        --diagram-text-muted: #64748B;
+        --diagram-title: #0F172A;
+
+        --diagram-accent-blue: #2563EB;
+        --diagram-accent-blue-bg: #EFF6FF;
+        --diagram-accent-cyan: #0284C7;
+        --diagram-accent-cyan-bg: #F0F9FF;
+        --diagram-accent-green: #16A34A;
+        --diagram-accent-green-bg: #F0FDF4;
+        --diagram-accent-amber: #D97706;
+        --diagram-accent-amber-bg: #FFFBEB;
+        --diagram-accent-purple: #7C3AED;
+        --diagram-accent-purple-bg: #F5F3FF;
+        --diagram-accent-rose: #E11D48;
+        --diagram-accent-rose-bg: #FFF1F2;
+
+        --header-pill-bg: #EFF6FF;
+        --header-pill-border: #BFDBFE;
+        --header-pill-text: #1D4ED8;
+        --shadow-color: rgba(15, 23, 42, 0.08);
+
+        --badge-blue-text: #FFFFFF;
+        --badge-cyan-text: #FFFFFF;
+        --badge-green-text: #FFFFFF;
+        --badge-amber-text: #FFFFFF;
+        --badge-purple-text: #FFFFFF;
+        --badge-rose-text: #FFFFFF;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-surface-chip: #1F2E47;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #24344D;
+          --diagram-text: #F8FAFC;
+          --diagram-text-muted: #94A3B8;
+          --diagram-title: #F1F5F9;
+
+          --diagram-accent-blue: #60A5FA;
+          --diagram-accent-blue-bg: rgba(59, 130, 246, 0.16);
+          --diagram-accent-cyan: #38BDF8;
+          --diagram-accent-cyan-bg: rgba(56, 189, 248, 0.16);
+          --diagram-accent-green: #4ADE80;
+          --diagram-accent-green-bg: rgba(34, 197, 94, 0.16);
+          --diagram-accent-amber: #FBBF24;
+          --diagram-accent-amber-bg: rgba(245, 158, 11, 0.16);
+          --diagram-accent-purple: #C084FC;
+          --diagram-accent-purple-bg: rgba(168, 85, 247, 0.16);
+          --diagram-accent-rose: #FB7185;
+          --diagram-accent-rose-bg: rgba(244, 63, 94, 0.16);
+
+          --header-pill-bg: rgba(59, 130, 246, 0.18);
+          --header-pill-border: rgba(96, 165, 250, 0.35);
+          --header-pill-text: #93C5FD;
+          --shadow-color: rgba(0, 0, 0, 0.35);
+
+          --badge-blue-text: #0F172A;
+          --badge-cyan-text: #082F49;
+          --badge-green-text: #052E16;
+          --badge-amber-text: #451A03;
+          --badge-purple-text: #2E1065;
+          --badge-rose-text: #4C0519;
+        }
+      }
+
+      svg[data-theme="dark"],
+      :root[data-theme="dark"] svg.network-components-diag,
+      [data-theme="dark"] svg.network-components-diag,
+      :root[data-theme="dark"] .network-components-diag,
+      [data-theme="dark"] .network-components-diag,
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-surface-chip: #1F2E47;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #24344D;
+        --diagram-text: #F8FAFC;
+        --diagram-text-muted: #94A3B8;
+        --diagram-title: #F1F5F9;
+
+        --diagram-accent-blue: #60A5FA;
+        --diagram-accent-blue-bg: rgba(59, 130, 246, 0.16);
+        --diagram-accent-cyan: #38BDF8;
+        --diagram-accent-cyan-bg: rgba(56, 189, 248, 0.16);
+        --diagram-accent-green: #4ADE80;
+        --diagram-accent-green-bg: rgba(34, 197, 94, 0.16);
+        --diagram-accent-amber: #FBBF24;
+        --diagram-accent-amber-bg: rgba(245, 158, 11, 0.16);
+        --diagram-accent-purple: #C084FC;
+        --diagram-accent-purple-bg: rgba(168, 85, 247, 0.16);
+        --diagram-accent-rose: #FB7185;
+        --diagram-accent-rose-bg: rgba(244, 63, 94, 0.16);
+
+        --header-pill-bg: rgba(59, 130, 246, 0.18);
+        --header-pill-border: rgba(96, 165, 250, 0.35);
+        --header-pill-text: #93C5FD;
+        --shadow-color: rgba(0, 0, 0, 0.35);
+
+        --badge-blue-text: #0F172A;
+        --badge-cyan-text: #082F49;
+        --badge-green-text: #052E16;
+        --badge-amber-text: #451A03;
+        --badge-purple-text: #2E1065;
+        --badge-rose-text: #4C0519;
+      }
+
+      .conn-path {
+        stroke: var(--diagram-border);
+        stroke-width: 2.5;
+        fill: none;
+      }
+
+      .active-stream {
+        stroke: var(--diagram-accent-blue);
+        stroke-width: 2.5;
+        stroke-dasharray: 6 8;
+        fill: none;
+        animation: streamMove 2.5s linear infinite;
+      }
+
+      @keyframes streamMove {
+        0% { stroke-dashoffset: 28; }
+        100% { stroke-dashoffset: 0; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .active-stream {
+          animation: none !important;
+        }
+        .flow-packet-dot {
+          display: none !important;
+        }
+      }
+    </style>
+
+    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--shadow-color)"/>
+    </filter>
+
+    <!-- High-Contrast Luminous Arrow Markers -->
+    <marker id="arrow-down-blue" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 2 1 L 5 8 L 8 1 Z" fill="var(--diagram-accent-blue)"/>
+    </marker>
+    <marker id="arrow-right-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-accent-blue)"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1060" height="520" rx="12" fill="var(--diagram-bg)"/>
+
+  <!-- Header Section -->
+  <g transform="translate(30, 20)">
+    <rect x="0" y="0" width="180" height="22" rx="4" fill="var(--header-pill-bg)" stroke="var(--header-pill-border)" stroke-width="1"/>
+    <text x="90" y="15" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--header-pill-text)" text-anchor="middle" letter-spacing="0.05em">NETWORK ARCHITECTURE</text>
+
+    <text x="0" y="44" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="800" fill="var(--diagram-title)">Network Components and Infrastructure Architecture</text>
+    <text x="0" y="63" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted)">The hardware and software building blocks connecting endpoints, directing traffic, enforcing security, and hosting services.</text>
+
+    <!-- Legend Tags -->
+    <g transform="translate(620, 10)">
+      <rect x="0" y="0" width="80" height="22" rx="4" fill="var(--diagram-accent-purple-bg)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="40" y="15" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-accent-purple)" text-anchor="middle">Layer 1 Physical</text>
+
+      <rect x="90" y="0" width="84" height="22" rx="4" fill="var(--diagram-accent-cyan-bg)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="132" y="15" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-accent-cyan)" text-anchor="middle">Layer 2 Link/MAC</text>
+
+      <rect x="184" y="0" width="80" height="22" rx="4" fill="var(--diagram-accent-blue-bg)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="224" y="15" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-accent-blue)" text-anchor="middle">Layer 3 Routing</text>
+
+      <rect x="274" y="0" width="106" height="22" rx="4" fill="var(--diagram-accent-rose-bg)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="327" y="15" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-accent-rose)" text-anchor="middle">Layer 4-7 Sec/App</text>
+    </g>
+  </g>
+
+  <!-- CONNECTORS & RAILS (High-contrast, razor-sharp endpoints) -->
+  <!-- 1. Horizontal Link: Internet -> Modem (x=160 to x=190, y=145) -->
+  <line x1="160" y1="145" x2="185" y2="145" class="conn-path" marker-end="url(#arrow-right-blue)"/>
+  <line x1="160" y1="145" x2="180" y2="145" class="active-stream"/>
+
+  <!-- 2. Horizontal Link: Modem -> Router/Firewall (x=360 to x=390, y=145) -->
+  <line x1="360" y1="145" x2="385" y2="145" class="conn-path" marker-end="url(#arrow-right-blue)"/>
+  <line x1="360" y1="145" x2="380" y2="145" class="active-stream"/>
+
+  <!-- 3. Horizontal Link: Router -> VPN Gateway (x=630 to x=660, y=145) -->
+  <line x1="630" y1="145" x2="655" y2="145" class="conn-path" marker-end="url(#arrow-right-blue)"/>
+  <line x1="630" y1="145" x2="650" y2="145" class="active-stream"/>
+
+  <!-- 4. Vertical Trunk: Router Bottom (x=510, y=190) -> Switch Top (x=510, y=220) -->
+  <line x1="510" y1="190" x2="510" y2="215" class="conn-path" marker-end="url(#arrow-down-blue)"/>
+  <line x1="510" y1="190" x2="510" y2="210" class="active-stream"/>
+
+  <!-- 5. Downlink 1: Switch Port 1 (x=170, y=318) -> WAP Top (x=170, y=365) -->
+  <line x1="170" y1="318" x2="170" y2="360" class="conn-path" marker-end="url(#arrow-down-blue)"/>
+  <line x1="170" y1="318" x2="170" y2="355" class="active-stream"/>
+
+  <!-- 6. Downlink 2: Switch Port 2 (x=500, y=318) -> Wired Endpoints Top (x=500, y=365) -->
+  <line x1="500" y1="318" x2="500" y2="360" class="conn-path" marker-end="url(#arrow-down-blue)"/>
+  <line x1="500" y1="318" x2="500" y2="355" class="active-stream"/>
+
+  <!-- 7. Downlink 3: Switch Port 3 (x=764, y=318) -> Load Balancer Top (x=764, y=365) -->
+  <line x1="764" y1="318" x2="764" y2="360" class="conn-path" marker-end="url(#arrow-down-blue)"/>
+  <line x1="764" y1="318" x2="764" y2="355" class="active-stream"/>
+
+  <!-- ANIMATED PACKET DOTS -->
+  <circle cx="0" cy="0" r="4.5" fill="var(--diagram-accent-purple)" class="flow-packet-dot">
+    <animateMotion path="M 160 145 L 180 145" dur="1.2s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="0" cy="0" r="4.5" fill="var(--diagram-accent-blue)" class="flow-packet-dot">
+    <animateMotion path="M 360 145 L 380 145" dur="1.2s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="0" cy="0" r="4.5" fill="var(--diagram-accent-blue)" class="flow-packet-dot">
+    <animateMotion path="M 510 190 L 510 210" dur="1.4s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="0" cy="0" r="4.5" fill="var(--diagram-accent-green)" class="flow-packet-dot">
+    <animateMotion path="M 170 318 L 170 355" dur="1.6s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="0" cy="0" r="4.5" fill="var(--diagram-accent-cyan)" class="flow-packet-dot">
+    <animateMotion path="M 500 318 L 500 355" dur="1.6s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="0" cy="0" r="4.5" fill="var(--diagram-accent-amber)" class="flow-packet-dot">
+    <animateMotion path="M 764 318 L 764 355" dur="1.6s" repeatCount="indefinite"/>
+  </circle>
+
+
+  <!-- TIER 1: PERIMETER & EXTERNAL (y=100 to y=190) -->
+  <!-- Box 1: The Internet / ISP WAN -->
+  <g transform="translate(30, 100)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="130" height="90" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 122 0 Q 130 0 130 8 L 130 26 L 0 26 Z" fill="var(--diagram-accent-purple-bg)"/>
+    <text x="65" y="17" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-accent-purple)" text-anchor="middle">EXTERNAL WAN</text>
+
+    <text x="65" y="48" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--diagram-title)" text-anchor="middle">The Internet</text>
+    <text x="65" y="66" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)" text-anchor="middle">Public Networks</text>
+    <text x="65" y="79" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text-muted)" text-anchor="middle">ISP Fiber / Coax</text>
+
+    <rect x="0" y="0" width="130" height="90" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Box 2: Modem / Optical ONT -->
+  <g transform="translate(190, 100)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="170" height="90" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 162 0 Q 170 0 170 8 L 170 26 L 0 26 Z" fill="var(--diagram-accent-purple-bg)"/>
+    <text x="85" y="17" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-accent-purple)" text-anchor="middle">LAYER 1 MODEM / ONT</text>
+
+    <text x="85" y="47" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--diagram-title)" text-anchor="middle">Modem (ONT / Cable)</text>
+    <text x="85" y="64" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)" text-anchor="middle">Signal Translator / Carrier</text>
+    <text x="85" y="78" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-accent-purple)" text-anchor="middle">Modulation / Demodulation</text>
+
+    <rect x="0" y="0" width="170" height="90" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Box 3: Router & Stateful Firewall -->
+  <g transform="translate(390, 100)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="240" height="90" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 232 0 Q 240 0 240 8 L 240 26 L 0 26 Z" fill="var(--diagram-accent-blue-bg)"/>
+    <text x="120" y="17" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-accent-blue)" text-anchor="middle">LAYER 3 GATEWAY &amp; SECURITY</text>
+
+    <text x="120" y="47" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--diagram-title)" text-anchor="middle">Router &amp; Firewall Gateway</text>
+    <text x="120" y="64" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)" text-anchor="middle">Directs IP Packets Across Networks</text>
+    <text x="120" y="78" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-accent-blue)" text-anchor="middle">NAT • Stateful Inspection • DHCP</text>
+
+    <rect x="0" y="0" width="240" height="90" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Box 4: VPN Gateway -->
+  <g transform="translate(660, 100)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="370" height="90" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 362 0 Q 370 0 370 8 L 370 26 L 0 26 Z" fill="var(--diagram-accent-rose-bg)"/>
+    <text x="185" y="17" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-accent-rose)" text-anchor="middle">REMOTE ACCESS ENCRYPTION</text>
+
+    <text x="185" y="47" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--diagram-title)" text-anchor="middle">VPN (Virtual Private Network)</text>
+    <text x="185" y="64" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)" text-anchor="middle">Secure Encrypted Tunnel Between Remote Users and Corporate LAN</text>
+    <text x="185" y="78" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-accent-rose)" text-anchor="middle">IPsec • WireGuard • OpenVPN Encrypted Gateway</text>
+
+    <rect x="0" y="0" width="370" height="90" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+
+  <!-- TIER 2: CORE SWITCHING & DISTRIBUTION (y=220 to y=318, Height 98: Zero Text Collision) -->
+  <g transform="translate(30, 220)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="1000" height="98" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 992 0 Q 1000 0 1000 8 L 1000 24 L 0 24 Z" fill="var(--diagram-accent-cyan-bg)"/>
+    <text x="500" y="16" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-accent-cyan)" text-anchor="middle">LAYER 2 LOCAL AREA NETWORK DISTRIBUTION (ETHERNET SWITCH)</text>
+
+    <!-- Switch Title & Description (Cleanly placed at top) -->
+    <text x="24" y="46" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="800" fill="var(--diagram-title)">Managed Core / Distribution Switch</text>
+    <text x="24" y="62" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Connects local devices using hardware MAC addresses • Fast CAM Table Forwarding • 802.1Q VLAN Isolation • Full-Duplex GbE</text>
+
+    <!-- Role Pill (Top right) -->
+    <rect x="856" y="32" width="124" height="24" rx="4" fill="var(--diagram-accent-cyan)"/>
+    <text x="918" y="48" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" fill="var(--badge-cyan-text)" text-anchor="middle">POSTAL SORTER</text>
+
+    <!-- Downlink Port Badges (Cleanly separated in bottom row at y=72, zero overlap with text above) -->
+    <!-- Port 1: Centered above WAP downlink at x=170 (in group: 170 - 30 = 140) -->
+    <rect x="85" y="70" width="110" height="20" rx="3" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="140" y="84" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-accent-green)" text-anchor="middle">Port 1: PoE / WAP</text>
+
+    <!-- Port 2: Centered above Wired drop at x=500 (in group: 500 - 30 = 470) -->
+    <rect x="415" y="70" width="110" height="20" rx="3" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="470" y="84" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-accent-cyan)" text-anchor="middle">Port 2: Access LAN</text>
+
+    <!-- Port 3: Centered above Server drop at x=764 (in group: 764 - 30 = 734) -->
+    <rect x="679" y="70" width="110" height="20" rx="3" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="734" y="84" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-accent-amber)" text-anchor="middle">Port 3: SFP+ Trunk</text>
+
+    <rect x="0" y="0" width="1000" height="98" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+
+  <!-- TIER 3: ACCESS & ENDPOINTS (y=365 to y=495) -->
+  <!-- Col 1: Wireless Access Point & Mobile Endpoints -->
+  <g transform="translate(30, 365)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="280" height="130" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 272 0 Q 280 0 280 8 L 280 26 L 0 26 Z" fill="var(--diagram-accent-green-bg)"/>
+    <text x="140" y="17" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-accent-green)" text-anchor="middle">WIRELESS ACCESS (WAP)</text>
+
+    <text x="14" y="44" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="800" fill="var(--diagram-title)">Access Point (WAP)</text>
+    <text x="14" y="58" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Extends wired LAN over radio waves</text>
+
+    <rect x="14" y="68" width="252" height="50" rx="4" fill="var(--diagram-surface-subtle)"/>
+    <text x="22" y="83" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-title)">Wi-Fi Clients with Wireless NICs:</text>
+    <text x="22" y="96" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">• Laptops, Tablets, Smartphones</text>
+    <text x="22" y="108" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">• Wireless MAC Address Authentication</text>
+
+    <rect x="0" y="0" width="280" height="130" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Col 2: Wired Workstations & Network Peripherals -->
+  <g transform="translate(340, 365)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="320" height="130" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 312 0 Q 320 0 320 8 L 320 26 L 0 26 Z" fill="var(--diagram-accent-blue-bg)"/>
+    <text x="160" y="17" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-accent-blue)" text-anchor="middle">WIRED CLIENTS &amp; PERIPHERALS</text>
+
+    <text x="14" y="44" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="800" fill="var(--diagram-title)">Ethernet Cables &amp; Endpoints</text>
+    <text x="14" y="58" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Twisted Pair Cat6a Cables with RJ45</text>
+
+    <rect x="14" y="68" width="292" height="50" rx="4" fill="var(--diagram-surface-subtle)"/>
+    <text x="22" y="83" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-title)">Network Interface Cards (NICs):</text>
+    <text x="22" y="96" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">• Desktop Workstations &amp; Smart TVs</text>
+    <text x="22" y="108" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">• Networked Office Printers &amp; Scanners</text>
+
+    <rect x="0" y="0" width="320" height="130" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Col 3: Load Balancer & Server Farm -->
+  <g transform="translate(690, 365)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="340" height="130" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 332 0 Q 340 0 340 8 L 340 26 L 0 26 Z" fill="var(--diagram-accent-amber-bg)"/>
+    <text x="170" y="17" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-accent-amber)" text-anchor="middle">APPLICATION CLUSTERS &amp; SERVICES</text>
+
+    <!-- Sub-Box Left: Load Balancer (x=14 to x=134, width=120, centered at x=74 inside card -> absolute x=764!) -->
+    <g transform="translate(14, 34)">
+      <rect x="0" y="0" width="120" height="84" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="60" y="16" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Load Balancer</text>
+      <text x="60" y="30" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text-muted)" text-anchor="middle">Traffic Distributor</text>
+      <text x="60" y="44" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)" text-anchor="middle">Health Checks</text>
+      <text x="60" y="58" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)" text-anchor="middle">Zero Single Failure</text>
+      <rect x="10" y="66" width="100" height="14" rx="3" fill="var(--diagram-accent-amber)"/>
+      <text x="60" y="76" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="800" fill="var(--badge-amber-text)" text-anchor="middle">HA PROXY</text>
+    </g>
+
+    <!-- Arrow from LB to Server pool -->
+    <line x1="138" y1="76" x2="150" y2="76" stroke="var(--diagram-border)" stroke-width="2" marker-end="url(#arrow-right-blue)"/>
+
+    <!-- Sub-Box Right: Server Pool (x=156, width=170) -->
+    <g transform="translate(156, 34)">
+      <rect x="0" y="0" width="170" height="84" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="10" y="15" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-title)">Dedicated Server Roles:</text>
+      <text x="10" y="29" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)">• Web &amp; API (Nginx / Node)</text>
+      <text x="10" y="42" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)">• Databases (Postgres / Redis)</text>
+      <text x="10" y="55" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)">• DHCP &amp; DNS Daemons</text>
+      <text x="10" y="70" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="700" fill="var(--diagram-accent-blue)">Libraries of Files &amp; Compute</text>
+    </g>
+
+    <rect x="0" y="0" width="340" height="130" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+</svg>

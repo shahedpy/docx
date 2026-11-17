@@ -1,0 +1,394 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 550" width="100%" height="100%" class="osi-tcpip-comp" role="img" aria-labelledby="otc-title otc-desc">
+  <title id="otc-title">OSI 7-Layer Reference Model vs. TCP/IP 4-Layer Suite</title>
+  <desc id="otc-desc">Side-by-side comparison and functional mapping between the 7 layers of the theoretical OSI model and the 4 practical layers of the TCP/IP Internet Protocol suite, showing protocols, port numbers, and protocol data units (PDUs).</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-surface-chip: #E2E8F0;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-text: #0F172A;
+        --diagram-text-muted: #64748B;
+        --diagram-title: #0F172A;
+
+        --diagram-accent-blue: #2563EB;
+        --diagram-accent-blue-bg: #EFF6FF;
+        --diagram-accent-cyan: #0284C7;
+        --diagram-accent-cyan-bg: #F0F9FF;
+        --diagram-accent-green: #16A34A;
+        --diagram-accent-green-bg: #F0FDF4;
+        --diagram-accent-amber: #D97706;
+        --diagram-accent-amber-bg: #FFFBEB;
+        --diagram-accent-purple: #7C3AED;
+        --diagram-accent-purple-bg: #F5F3FF;
+
+        --header-pill-bg: #EFF6FF;
+        --header-pill-border: #BFDBFE;
+        --header-pill-text: #1D4ED8;
+        --shadow-color: rgba(15, 23, 42, 0.08);
+
+        --badge-blue-text: #FFFFFF;
+        --badge-cyan-text: #FFFFFF;
+        --badge-green-text: #FFFFFF;
+        --badge-amber-text: #FFFFFF;
+        --badge-purple-text: #FFFFFF;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-surface-chip: #1F2E47;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #24344D;
+          --diagram-text: #F8FAFC;
+          --diagram-text-muted: #94A3B8;
+          --diagram-title: #F1F5F9;
+
+          --diagram-accent-blue: #60A5FA;
+          --diagram-accent-blue-bg: rgba(59, 130, 246, 0.16);
+          --diagram-accent-cyan: #38BDF8;
+          --diagram-accent-cyan-bg: rgba(56, 189, 248, 0.16);
+          --diagram-accent-green: #4ADE80;
+          --diagram-accent-green-bg: rgba(34, 197, 94, 0.16);
+          --diagram-accent-amber: #FBBF24;
+          --diagram-accent-amber-bg: rgba(245, 158, 11, 0.16);
+          --diagram-accent-purple: #C084FC;
+          --diagram-accent-purple-bg: rgba(168, 85, 247, 0.16);
+
+          --header-pill-bg: rgba(59, 130, 246, 0.18);
+          --header-pill-border: rgba(96, 165, 250, 0.35);
+          --header-pill-text: #93C5FD;
+          --shadow-color: rgba(0, 0, 0, 0.35);
+
+          --badge-blue-text: #0F172A;
+          --badge-cyan-text: #082F49;
+          --badge-green-text: #052E16;
+          --badge-amber-text: #451A03;
+          --badge-purple-text: #2E1065;
+        }
+      }
+
+      svg[data-theme="dark"],
+      :root[data-theme="dark"] svg.osi-tcpip-comp,
+      [data-theme="dark"] svg.osi-tcpip-comp,
+      :root[data-theme="dark"] .osi-tcpip-comp,
+      [data-theme="dark"] .osi-tcpip-comp,
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-surface-chip: #1F2E47;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #24344D;
+        --diagram-text: #F8FAFC;
+        --diagram-text-muted: #94A3B8;
+        --diagram-title: #F1F5F9;
+
+        --diagram-accent-blue: #60A5FA;
+        --diagram-accent-blue-bg: rgba(59, 130, 246, 0.16);
+        --diagram-accent-cyan: #38BDF8;
+        --diagram-accent-cyan-bg: rgba(56, 189, 248, 0.16);
+        --diagram-accent-green: #4ADE80;
+        --diagram-accent-green-bg: rgba(34, 197, 94, 0.16);
+        --diagram-accent-amber: #FBBF24;
+        --diagram-accent-amber-bg: rgba(245, 158, 11, 0.16);
+        --diagram-accent-purple: #C084FC;
+        --diagram-accent-purple-bg: rgba(168, 85, 247, 0.16);
+
+        --header-pill-bg: rgba(59, 130, 246, 0.18);
+        --header-pill-border: rgba(96, 165, 250, 0.35);
+        --header-pill-text: #93C5FD;
+        --shadow-color: rgba(0, 0, 0, 0.35);
+
+        --badge-blue-text: #0F172A;
+        --badge-cyan-text: #082F49;
+        --badge-green-text: #052E16;
+        --badge-amber-text: #451A03;
+        --badge-purple-text: #2E1065;
+      }
+
+      .map-bracket {
+        stroke: var(--diagram-border);
+        stroke-width: 2;
+        fill: none;
+      }
+
+      .pulse-stream {
+        stroke: var(--diagram-accent-blue);
+        stroke-width: 2;
+        stroke-dasharray: 6 8;
+        fill: none;
+        animation: mapFlow 2.8s linear infinite;
+      }
+
+      @keyframes mapFlow {
+        0% { stroke-dashoffset: 28; }
+        100% { stroke-dashoffset: 0; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .pulse-stream {
+          animation: none !important;
+        }
+        .flow-packet-dot {
+          display: none !important;
+        }
+      }
+    </style>
+
+    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--shadow-color)"/>
+    </filter>
+
+    <marker id="map-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-border)"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1060" height="550" rx="12" fill="var(--diagram-bg)"/>
+
+  <!-- Header Section with Safe Clearances -->
+  <g transform="translate(30, 20)">
+    <rect x="0" y="0" width="186" height="22" rx="4" fill="var(--header-pill-bg)" stroke="var(--header-pill-border)" stroke-width="1"/>
+    <text x="93" y="15" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--header-pill-text)" text-anchor="middle" letter-spacing="0.05em">PROTOCOL ARCHITECTURES</text>
+
+    <text x="0" y="44" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="800" fill="var(--diagram-title)">OSI 7-Layer Reference Model vs. TCP/IP 4-Layer Protocol Suite</text>
+    <text x="0" y="63" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted)">Mapping the theoretical 7-tier ISO conceptual model to the practical 4-tier Internet Protocol stack that runs the global web.</text>
+  </g>
+
+  <!-- Section Column Headers (y=98) -->
+  <g transform="translate(30, 98)">
+    <rect x="0" y="0" width="440" height="24" rx="4" fill="var(--diagram-surface-chip)"/>
+    <text x="12" y="16" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="800" fill="var(--diagram-title)">OSI 7-LAYER REFERENCE MODEL (ISO)</text>
+    <text x="375" y="16" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-text-muted)" text-anchor="middle">DATA UNIT (PDU)</text>
+
+    <rect x="540" y="0" width="460" height="24" rx="4" fill="var(--diagram-surface-chip)"/>
+    <text x="554" y="16" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="800" fill="var(--diagram-title)">TCP/IP 4-LAYER PRODUCTION SUITE (IETF)</text>
+    <text x="940" y="16" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-text-muted)" text-anchor="middle">MAPPING &amp; SCOPE</text>
+  </g>
+
+
+  <!-- CONNECTING MAPPING BRACKETS (Center Gutter: x=470 to x=570) -->
+  <!-- 1. Upper Symmetrical Bracket: Consolidates OSI 7 (y=162), 6 (y=212), 5 (y=262) into TCP/IP Application (y=212) -->
+  <!-- Arm from Layer 7 (y=162) down to trunk (y=212) -->
+  <path d="M 470 162 L 505 162 Q 520 162 520 177 L 520 212" class="map-bracket"/>
+  <!-- Arm from Layer 5 (y=262) up to trunk (y=212) -->
+  <path d="M 470 262 L 505 262 Q 520 262 520 247 L 520 212" class="map-bracket"/>
+  <!-- Straight arm from Layer 6 (y=212) through center to TCP/IP App (y=212) -->
+  <line x1="470" y1="212" x2="565" y2="212" class="map-bracket" marker-end="url(#map-arrow)"/>
+  <line x1="520" y1="212" x2="560" y2="212" class="pulse-stream"/>
+
+  <!-- 2. Pure Straight Horizontal Bridge: OSI 4 Transport (y=312) -> TCP/IP Transport (y=312) -->
+  <line x1="470" y1="312" x2="565" y2="312" class="map-bracket" marker-end="url(#map-arrow)"/>
+  <line x1="470" y1="312" x2="560" y2="312" class="pulse-stream"/>
+
+  <!-- 3. Pure Straight Horizontal Bridge: OSI 3 Network (y=362) -> TCP/IP Internet (y=362) -->
+  <line x1="470" y1="362" x2="565" y2="362" class="map-bracket" marker-end="url(#map-arrow)"/>
+  <line x1="470" y1="362" x2="560" y2="362" class="pulse-stream"/>
+
+  <!-- 4. Lower Symmetrical Bracket: Consolidates OSI 2 (y=412) and OSI 1 (y=462) into TCP/IP Network Access (y=437) -->
+  <!-- Arm from Layer 2 (y=412) down to trunk (y=437) -->
+  <path d="M 470 412 L 505 412 Q 520 412 520 422 L 520 437" class="map-bracket"/>
+  <!-- Arm from Layer 1 (y=462) up to trunk (y=437) -->
+  <path d="M 470 462 L 505 462 Q 520 462 520 452 L 520 437" class="map-bracket"/>
+  <!-- Unified trunk from (520, 437) to TCP/IP Network Access (565, 437) -->
+  <line x1="520" y1="437" x2="565" y2="437" class="map-bracket" marker-end="url(#map-arrow)"/>
+  <line x1="520" y1="437" x2="560" y2="437" class="pulse-stream"/>
+
+  <!-- ANIMATED PACKET DOTS: strictly traveling on visible stroke rails -->
+  <!-- Dot on Application Trunk (y=212) -->
+  <circle cx="0" cy="0" r="4.5" fill="var(--diagram-accent-blue)" class="flow-packet-dot">
+    <animateMotion path="M 470 212 L 560 212" dur="2s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Dot on Transport Bridge (y=312) -->
+  <circle cx="0" cy="0" r="4.5" fill="var(--diagram-accent-cyan)" class="flow-packet-dot">
+    <animateMotion path="M 470 312 L 560 312" dur="2s" begin="0.5s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Dot on Internet Bridge (y=362) -->
+  <circle cx="0" cy="0" r="4.5" fill="var(--diagram-accent-green)" class="flow-packet-dot">
+    <animateMotion path="M 470 362 L 560 362" dur="2s" begin="1s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Dot on Network Access Trunk (y=437) -->
+  <circle cx="0" cy="0" r="4.5" fill="var(--diagram-accent-purple)" class="flow-packet-dot">
+    <animateMotion path="M 520 437 L 560 437" dur="1.5s" begin="1.5s" repeatCount="indefinite"/>
+  </circle>
+
+
+  <!-- LEFT COLUMN: OSI 7-LAYER STACK (Start y=140, Each height=44, gap=6) -->
+  <g transform="translate(30, 0)">
+    <!-- Layer 7: Application (y=140 to 184, center y=162) -->
+    <g transform="translate(0, 140)" filter="url(#card-shadow)">
+      <rect x="0" y="0" width="440" height="44" rx="6" fill="var(--diagram-surface)"/>
+      <rect x="0" y="0" width="36" height="44" rx="6" fill="var(--diagram-accent-blue)"/>
+      <rect x="30" y="0" width="6" height="44" fill="var(--diagram-accent-blue)"/>
+      <text x="18" y="27" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="800" fill="var(--badge-blue-text)" text-anchor="middle">7</text>
+
+      <text x="46" y="19" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="800" fill="var(--diagram-title)">Application Layer</text>
+      <text x="46" y="33" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text-muted)">HTTP (80), HTTPS (443), DNS (53), SMTP (25), FTP (20/21)</text>
+      <text x="405" y="26" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-accent-blue)" text-anchor="middle">DATA</text>
+      <rect x="0" y="0" width="440" height="44" rx="6" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Layer 6: Presentation (y=190 to 234, center y=212) -->
+    <g transform="translate(0, 190)" filter="url(#card-shadow)">
+      <rect x="0" y="0" width="440" height="44" rx="6" fill="var(--diagram-surface)"/>
+      <rect x="0" y="0" width="36" height="44" rx="6" fill="var(--diagram-accent-blue)"/>
+      <rect x="30" y="0" width="6" height="44" fill="var(--diagram-accent-blue)"/>
+      <text x="18" y="27" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="800" fill="var(--badge-blue-text)" text-anchor="middle">6</text>
+
+      <text x="46" y="19" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="800" fill="var(--diagram-title)">Presentation Layer</text>
+      <text x="46" y="33" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text-muted)">SSL/TLS (443), MIME, Character Encoding (UTF-8), JPEG/PNG</text>
+      <text x="405" y="26" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-accent-blue)" text-anchor="middle">DATA</text>
+      <rect x="0" y="0" width="440" height="44" rx="6" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Layer 5: Session (y=240 to 284, center y=262) -->
+    <g transform="translate(0, 240)" filter="url(#card-shadow)">
+      <rect x="0" y="0" width="440" height="44" rx="6" fill="var(--diagram-surface)"/>
+      <rect x="0" y="0" width="36" height="44" rx="6" fill="var(--diagram-accent-blue)"/>
+      <rect x="30" y="0" width="6" height="44" fill="var(--diagram-accent-blue)"/>
+      <text x="18" y="27" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="800" fill="var(--badge-blue-text)" text-anchor="middle">5</text>
+
+      <text x="46" y="19" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="800" fill="var(--diagram-title)">Session Layer</text>
+      <text x="46" y="33" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text-muted)">PPTP (1723), NetBIOS (137-139), RPC Dialogue Coordination</text>
+      <text x="405" y="26" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-accent-blue)" text-anchor="middle">DATA</text>
+      <rect x="0" y="0" width="440" height="44" rx="6" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Layer 4: Transport (y=290 to 334, center y=312) -->
+    <g transform="translate(0, 290)" filter="url(#card-shadow)">
+      <rect x="0" y="0" width="440" height="44" rx="6" fill="var(--diagram-surface)"/>
+      <rect x="0" y="0" width="36" height="44" rx="6" fill="var(--diagram-accent-cyan)"/>
+      <rect x="30" y="0" width="6" height="44" fill="var(--diagram-accent-cyan)"/>
+      <text x="18" y="27" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="800" fill="var(--badge-cyan-text)" text-anchor="middle">4</text>
+
+      <text x="46" y="19" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="800" fill="var(--diagram-title)">Transport Layer</text>
+      <text x="46" y="33" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text-muted)">TCP (Reliable / ACKs), UDP (Fast / Datagrams), SCTP, Ports</text>
+      <text x="405" y="26" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-accent-cyan)" text-anchor="middle">SEGMENT</text>
+      <rect x="0" y="0" width="440" height="44" rx="6" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Layer 3: Network (y=340 to 384, center y=362) -->
+    <g transform="translate(0, 340)" filter="url(#card-shadow)">
+      <rect x="0" y="0" width="440" height="44" rx="6" fill="var(--diagram-surface)"/>
+      <rect x="0" y="0" width="36" height="44" rx="6" fill="var(--diagram-accent-green)"/>
+      <rect x="30" y="0" width="6" height="44" fill="var(--diagram-accent-green)"/>
+      <text x="18" y="27" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="800" fill="var(--badge-green-text)" text-anchor="middle">3</text>
+
+      <text x="46" y="19" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="800" fill="var(--diagram-title)">Network Layer</text>
+      <text x="46" y="33" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text-muted)">IP (IPv4 / IPv6 Addressing), ICMP (Ping), OSPF / BGP Routing</text>
+      <text x="405" y="26" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-accent-green)" text-anchor="middle">PACKET</text>
+      <rect x="0" y="0" width="440" height="44" rx="6" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Layer 2: Data Link (y=390 to 434, center y=412) -->
+    <g transform="translate(0, 390)" filter="url(#card-shadow)">
+      <rect x="0" y="0" width="440" height="44" rx="6" fill="var(--diagram-surface)"/>
+      <rect x="0" y="0" width="36" height="44" rx="6" fill="var(--diagram-accent-purple)"/>
+      <rect x="30" y="0" width="6" height="44" fill="var(--diagram-accent-purple)"/>
+      <text x="18" y="27" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="800" fill="var(--badge-purple-text)" text-anchor="middle">2</text>
+
+      <text x="46" y="19" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="800" fill="var(--diagram-title)">Data Link Layer</text>
+      <text x="46" y="33" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text-muted)">Ethernet (802.3 MAC addresses), Wi-Fi (802.11), ARP, PPP</text>
+      <text x="405" y="26" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-accent-purple)" text-anchor="middle">FRAME</text>
+      <rect x="0" y="0" width="440" height="44" rx="6" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Layer 1: Physical (y=440 to 484, center y=462) -->
+    <g transform="translate(0, 440)" filter="url(#card-shadow)">
+      <rect x="0" y="0" width="440" height="44" rx="6" fill="var(--diagram-surface)"/>
+      <rect x="0" y="0" width="36" height="44" rx="6" fill="var(--diagram-accent-purple)"/>
+      <rect x="30" y="0" width="6" height="44" fill="var(--diagram-accent-purple)"/>
+      <text x="18" y="27" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="800" fill="var(--badge-purple-text)" text-anchor="middle">1</text>
+
+      <text x="46" y="19" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="800" fill="var(--diagram-title)">Physical Layer</text>
+      <text x="46" y="33" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text-muted)">Ethernet Signaling, Copper Cat6a, Fiber Optic, Radio Waves, USB</text>
+      <text x="405" y="26" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-accent-purple)" text-anchor="middle">BITS</text>
+      <rect x="0" y="0" width="440" height="44" rx="6" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+  </g>
+
+
+  <!-- RIGHT COLUMN: TCP/IP 4-LAYER SUITE (Exact Vertical Synchronization with Left Stack) -->
+  <g transform="translate(570, 0)">
+    <!-- TCP/IP Layer 4: Application Layer (y=140 to 284, height=144, EXACT match to OSI 7+6+5) -->
+    <g transform="translate(0, 140)" filter="url(#card-shadow)">
+      <rect x="0" y="0" width="460" height="144" rx="6" fill="var(--diagram-surface)"/>
+      <rect x="0" y="0" width="40" height="144" rx="6" fill="var(--diagram-accent-blue)"/>
+      <rect x="32" y="0" width="8" height="144" fill="var(--diagram-accent-blue)"/>
+      <text x="20" y="77" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="800" fill="var(--badge-blue-text)" text-anchor="middle">4</text>
+
+      <text x="52" y="26" font-family="Inter,Arial,sans-serif" font-size="13.5" font-weight="800" fill="var(--diagram-title)">Application Layer</text>
+      <text x="52" y="44" font-family="Inter,Arial,sans-serif" font-size="10" fill="var(--diagram-text-muted)">Consolidates OSI Application (7), Presentation (6), and Session (5)</text>
+
+      <rect x="52" y="56" width="394" height="74" rx="4" fill="var(--diagram-surface-subtle)"/>
+      <text x="64" y="74" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-title)">Core Protocols &amp; Standard Ports:</text>
+      <text x="64" y="90" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text-muted)">• HTTP/HTTPS (80/443), DNS (53), SMTP (25), SSH (22), FTP (21)</text>
+      <text x="64" y="104" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text-muted)">• Built-in TLS 1.3 Encryption, JSON/UTF-8 Serialization, Session Tokens</text>
+      <text x="64" y="118" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-accent-blue)">Application code directly manages presentation &amp; session states</text>
+
+      <rect x="0" y="0" width="460" height="144" rx="6" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- TCP/IP Layer 3: Transport Layer (y=290 to 334, height=44, EXACT match to OSI 4) -->
+    <g transform="translate(0, 290)" filter="url(#card-shadow)">
+      <rect x="0" y="0" width="460" height="44" rx="6" fill="var(--diagram-surface)"/>
+      <rect x="0" y="0" width="40" height="44" rx="6" fill="var(--diagram-accent-cyan)"/>
+      <rect x="32" y="0" width="8" height="44" fill="var(--diagram-accent-cyan)"/>
+      <text x="20" y="27" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="800" fill="var(--badge-cyan-text)" text-anchor="middle">3</text>
+
+      <text x="52" y="19" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="800" fill="var(--diagram-title)">Transport Layer</text>
+      <text x="52" y="33" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text-muted)">Maps to OSI Transport (4) • TCP (Stream / Handshake) • UDP (Datagrams) • Port Multiplexing</text>
+
+      <rect x="0" y="0" width="460" height="44" rx="6" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- TCP/IP Layer 2: Internet Layer (y=340 to 384, height=44, EXACT match to OSI 3) -->
+    <g transform="translate(0, 340)" filter="url(#card-shadow)">
+      <rect x="0" y="0" width="460" height="44" rx="6" fill="var(--diagram-surface)"/>
+      <rect x="0" y="0" width="40" height="44" rx="6" fill="var(--diagram-accent-green)"/>
+      <rect x="32" y="0" width="8" height="44" fill="var(--diagram-accent-green)"/>
+      <text x="20" y="27" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="800" fill="var(--badge-green-text)" text-anchor="middle">2</text>
+
+      <text x="52" y="19" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="800" fill="var(--diagram-title)">Internet Layer</text>
+      <text x="52" y="33" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text-muted)">Maps to OSI Network (3) • IPv4 / IPv6 Addressing • ICMP (Echo Probes) • ARP • Packet Routing</text>
+
+      <rect x="0" y="0" width="460" height="44" rx="6" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- TCP/IP Layer 1: Network Access Layer (y=390 to 484, height=94, EXACT match to OSI 2+1) -->
+    <g transform="translate(0, 390)" filter="url(#card-shadow)">
+      <rect x="0" y="0" width="460" height="94" rx="6" fill="var(--diagram-surface)"/>
+      <rect x="0" y="0" width="40" height="94" rx="6" fill="var(--diagram-accent-purple)"/>
+      <rect x="32" y="0" width="8" height="94" fill="var(--diagram-accent-purple)"/>
+      <text x="20" y="52" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="800" fill="var(--badge-purple-text)" text-anchor="middle">1</text>
+
+      <text x="52" y="24" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="800" fill="var(--diagram-title)">Network Access Layer (Link Layer)</text>
+      <text x="52" y="42" font-family="Inter,Arial,sans-serif" font-size="10" fill="var(--diagram-text-muted)">Consolidates OSI Data Link (2) and Physical (1) Media</text>
+
+      <rect x="52" y="52" width="394" height="32" rx="4" fill="var(--diagram-surface-subtle)"/>
+      <text x="64" y="66" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-title)">Physical Framing &amp; Signaling:</text>
+      <text x="64" y="77" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">• Ethernet (802.3 MAC Frames) • Wi-Fi (802.11) • Cat6a Copper • Optical Fiber ONT</text>
+
+      <rect x="0" y="0" width="460" height="94" rx="6" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+  </g>
+
+  <!-- Bottom Takeaway Bar (y=504, height=30) -->
+  <g transform="translate(30, 504)">
+    <rect x="0" y="0" width="1000" height="30" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="16" y="19" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">Key Contrast:</text>
+    <text x="96" y="19" font-family="Inter,Arial,sans-serif" font-size="10" fill="var(--diagram-text-muted)">The OSI model serves as a 7-tier theoretical framework for diagnostics; TCP/IP is the practical 4-layer architecture running the Internet.</text>
+  </g>
+</svg>

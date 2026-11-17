@@ -447,6 +447,25 @@ bounding shape:
 - Maintain at least 12px to 16px of horizontal inner padding between text
   and container boundaries.
 
+### Container Card Height for Secondary UI Badges and Port Chips
+
+When a container card (e.g., an Ethernet Switch, Server, or Gateway card) contains secondary port chips, role badges, or action tags:
+
+1. **Vertical Row Separation:** Badges must never share horizontal or vertical space with the card title or subtitle text.
+2. **Adequate Card Height:** Ensure the container card has sufficient height ($\ge 95\text{px}$) to accommodate:
+   - Header band: `y=0..24`
+   - Card Title: `y=46`
+   - Card Description: `y=64`
+   - Dedicated Badge Row: `y=72..92` (bottom margin $\ge 6\text{px}$ before card border).
+3. **Zero Collision:** Verify visually and programmatically that no badge rectangle overlaps or intersects title/description text baselines.
+
+### Independent Translation Groups for Repeated Elements
+
+When rendering repeated summary chips, parameter badges, or multi-column data cards:
+
+1. **Wrap in Dedicated `<g transform="translate(x, y)">`:** Every repeated item—including its background `<rect>` and all accompanying `<text>` and `<tspan>` elements—must be enclosed inside its own translation group.
+2. **Prevent Zero-Offset Text Collapses:** Never specify `x="..."` on `<rect>` while leaving `<text>` untranslated with `x="0"` or `x="8"`. Omitting individual translation groups causes all text labels across all columns to collapse and stack illegibly in the first box.
+
 ---
 
 ## Card and Node Rules
@@ -652,6 +671,30 @@ embedded callout pill, badge, or description box:
 4. Clean layering: Ensure the callout box has a solid or surface fill and
    is ordered after the path in the SVG DOM so the line neatly enters the
    box's left side and exits its right side.
+
+### Separation of Connector Lines and Step Labels (Zero Text Collision)
+
+Connector lines, dashed rails, and animated moving packet dots must NEVER run directly through, across, or behind text labels, step badges, or description pills:
+
+1. **Clear vertical distance:** Place step badges and text blocks with comfortable vertical clearance ($\ge 8\text{px}$) above or below horizontal connector lines.
+2. **Dedicated inter-node gaps:** In hierarchical or stepped node diagrams (e.g., Root → TLD → Authoritative), place referral badges in the clear horizontal gap between cards above the line rather than straddling the card borders or covering line corners.
+3. **Line breaks around pills:** If a label pill must sit directly on a connector path, explicitly break the line before the pill and resume after it, or place an opaque solid background plate (`fill="var(--diagram-surface)"`) behind the text so neither dashed strokes nor animated packet dots cross through the typography.
+
+### SVG Marker Arrowhead Orientation (`orient="auto"` and Reverse Vectors)
+
+When using `<marker id="..." orient="auto">` for line and path arrowheads:
+
+1. **Standard $+X$ (0°) Local Definition:**
+   The arrowhead path inside `<marker>` must ALWAYS be drawn pointing toward $+X$ (rightwards) in local coordinates:
+   ```xml
+   <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+     <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-accent-blue)"/>
+   </marker>
+   ```
+2. **Never pre-flip marker paths for reverse lines:**
+   When a `<line>` or `<path>` is drawn from right to left (e.g. `x1="920" y1="274" x2="145" y2="274"`), the path's tangent vector at the endpoint points LEFT ($180^\circ$). The SVG renderer automatically applies a $180^\circ$ rotation to the marker. If the marker path is pre-drawn pointing left (e.g. `d="M 8 2 L 2 5 L 8 8 Z"`), the $180^\circ$ tangent rotation causes a double-inversion ($180^\circ + 180^\circ = 360^\circ$), resulting in an arrowhead that points backward (facing right instead of left)!
+3. **Universal Marker Rule:**
+   A single standard $+X$ marker definition works correctly for all directions (left, right, up, down, diagonal) when using `marker-end` and `orient="auto"`. Avoid creating separate "left-facing" marker definitions with pre-flipped paths.
 
 ### Vertical Timeline and Step Sequence Spine Termination (Zero Retaining Lines Below Final Step)
 
@@ -1127,6 +1170,17 @@ Every animated SVG must follow these technical requirements:
    or decorative containers where no visible flow connector exists. Users must never see dots moving freely
    without following an underlying visible connector rail.
 
+10. Chronological sequencing in protocol flow and handshake animations:
+    In protocol handshakes, sequential request-response exchanges, and multi-step lifecycle diagrams (e.g., DHCP DORA, TCP 3-way handshake, TLS negotiation, DNS recursive resolution):
+    - Packets do NOT travel simultaneously across all rows. Step 2 cannot occur before Step 1 arrives; Step 3 cannot occur before Step 2 arrives.
+    - Never animate all packet dots concurrently on identical intervals.
+    - Sequence the moving dots over a unified cycle duration (e.g., $T = 4.8\text{s}$ with 1.2s per step) using synchronized `keyTimes`, `keyPoints`, and opacity transitions:
+      - **Step 1 (0.0s – 1.2s)**: moves from sender to receiver, then fades out.
+      - **Step 2 (1.2s – 2.4s)**: emerges at receiver and moves back to sender, then fades out.
+      - **Step 3 (2.4s – 3.6s)**: emerges at sender and moves to receiver.
+      - **Step 4 (3.6s – 4.8s)**: emerges at receiver and returns to sender to complete the cycle.
+    - Only one packet is in flight at any given moment, strictly illustrating the sequential exchange order of the protocol.
+
 ---
 
 ## Component Proportions and Storage Icon Geometry
@@ -1466,6 +1520,11 @@ Before finalizing any SVG change, confirm:
 - [ ] Confirmed SVG title and description match the final visual
 - [ ] Added purposeful animation where dynamic flow, sequential steps, or
       packet movement improves clarity
+- [ ] Confirmed SVG marker arrowheads use standard $+X$ definitions with `orient="auto"` (never pre-flipped paths on reverse lines, which cause double-inversion backward arrows)
+- [ ] Confirmed protocol handshakes and multi-step exchange flows sequence packet animations chronologically (never all dots moving simultaneously)
+- [ ] Confirmed connector lines, dashed rails, and moving packet dots have $\ge 8\text{px}$ clearance from text labels (never cutting through or crossing behind text)
+- [ ] Confirmed container cards with secondary UI badges have $\ge 95\text{px}$ height with badges in a dedicated row below title/description (zero text collision)
+- [ ] Confirmed repeated chips/columns wrap both `<rect>` and `<text>` inside their own `<g transform="translate(x, y)">` (zero zero-offset text stacking in first box)
 - [ ] Confirmed moving packet dots strictly follow their motion path
       without detachment or scale displacement
 - [ ] Confirmed animated packet dots follow visible stroke lines only (zero stray dots moving freely over chevrons or tabs)

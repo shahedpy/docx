@@ -268,6 +268,98 @@ Backend services, microservices, databases, and caches typically bind within thi
      - MongoDB
      - Document-oriented NoSQL database.
 
+.. _network-ports-by-infrastructure-domain:
+
+Essential Ports by Infrastructure Domain
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+In modern DevOps, cloud, and microservices environments, ports are categorized by operational responsibility:
+
+.. list-table:: Essential Ports by Domain
+   :header-rows: 1
+   :widths: 14 16 18 52
+
+   * - Domain
+     - Port(s)
+     - Protocol / Tech
+     - Operational Purpose & Context
+   * - **Web Services**
+     - ``80``, ``443``
+     - HTTP, HTTPS
+     - Standard plaintext (80) and TLS-encrypted (443) web ingress.
+   * -
+     - ``8080``, ``3000``
+     - App Web Ingress
+     - Common default ports for custom apps (Spring Boot/Tomcat on 8080, Node.js/React/Grafana on 3000).
+   * - **Database Engines**
+     - ``3306``
+     - MySQL / MariaDB
+     - Default relational database client connection listener.
+   * -
+     - ``5432``
+     - PostgreSQL
+     - PostgreSQL database server socket.
+   * -
+     - ``27017``
+     - MongoDB
+     - Document-oriented NoSQL database listener.
+   * -
+     - ``6379``
+     - Redis
+     - In-memory key-value data store, cache, and pub/sub message broker.
+   * -
+     - ``9200`` / ``9300``
+     - Elasticsearch
+     - Port 9200 for REST client HTTP APIs; port 9300 for internal cluster node-to-node transport.
+   * - **Remote Access**
+     - ``22``
+     - SSH / SFTP
+     - Secure encrypted remote shell login and file transfers.
+   * -
+     - ``23``
+     - Telnet
+     - Legacy unencrypted command terminal (insecure; avoid in production).
+   * - **Kubernetes**
+     - ``10250``
+     - Kubelet API
+     - HTTPS worker node agent API used by control plane and monitoring daemons.
+   * -
+     - ``30000 – 32767``
+     - NodePort Services
+     - Standard IANA range for external service exposure on worker nodes.
+   * - **Monitoring**
+     - ``9090``
+     - Prometheus
+     - Time-series metrics collection server and web query dashboard.
+   * -
+     - ``3000``
+     - Grafana
+     - Observability visualization dashboard and alerts interface.
+   * - **File Transfer**
+     - ``20 / 21``
+     - FTP (Data / Control)
+     - File Transfer Protocol (20 data, 21 command channel).
+   * -
+     - ``22``
+     - SFTP
+     - SSH File Transfer Protocol (tunnelled over SSH port 22).
+   * -
+     - ``990``
+     - FTPS (Implicit)
+     - Legacy TLS-wrapped FTP control connection.
+   * - **Messaging & RPC**
+     - ``5672``
+     - AMQP (RabbitMQ)
+     - Advanced Message Queuing Protocol broker listener.
+   * -
+     - ``50051``
+     - gRPC
+     - High-performance HTTP/2 binary RPC default service listener.
+   * -
+     - ``80 / 443``
+     - WebSocket
+     - Full-duplex persistent browser socket initiated via HTTP ``Upgrade`` header.
+
 Dynamic / Ephemeral Ports (49152 – 65535)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

@@ -119,6 +119,34 @@ left:
 * **Subdomain**: A prefix defined under the second-level domain to route specific
   services (e.g., ``www``, ``api``, or ``mail``).
 
+Domains, Zones, and Delegation Hierarchy
+----------------------------------------
+
+.. figure:: assets/dns-zone-delegation-hierarchy.svg
+   :alt: DNS Domains, Zones, and Nameserver Delegation Hierarchy showing Root Nameserver delegating .com to Verisign via NS records, which in turn delegates example.com to authoritative nameservers hosting A, AAAA, CNAME, ALIAS, MX, and TXT records.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   DNS delegation partitions authority across independent administrative zones using NS records.
+
+Domains vs. Zones
+~~~~~~~~~~~~~~~~~
+
+While frequently used interchangeably in informal discussion, **domain** and **zone** have precise technical distinctions in RFC 1034/1035:
+
+* **Domain**: An entire subtree of the global DNS namespace. For example, the domain ``example.com`` encompasses all subdomains beneath it, such as ``api.example.com``, ``dev.api.example.com``, and ``mail.example.com``.
+* **Zone**: An administrative boundary or partition of a domain managed by a single administrative entity. A single zone contains the resource records for the domain names that have not been delegated further down the tree.
+
+Delegation via NS Records
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Delegation is the administrative handoff of authority from a parent zone to a child zone:
+
+1. **Root Zone Delegation**: ICANN/IANA manages the root zone (``.``) and delegates management of top-level domains like ``.com`` to registry operators (e.g., Verisign) by publishing ``NS`` (Nameserver) records for ``com.`` in the root zone file.
+2. **TLD Delegation**: The ``.com`` registry nameservers delegate individual second-level domains (e.g., ``example.com``) to third-party authoritative nameservers (such as Route 53 or Cloudflare) by publishing ``NS`` records pointing to those nameservers.
+3. **Sub-Zone Delegation**: If an enterprise wants its engineering team to manage ``dev.example.com`` independently, the primary zone file for ``example.com`` adds ``NS`` records for ``dev`` pointing to the engineering department's dedicated nameservers.
+
 Caching Layers
 --------------
 

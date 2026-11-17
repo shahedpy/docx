@@ -36,12 +36,14 @@ Recommended learning path
    <project_management_and_professional_ethics/index>`.
 6. **Web and Networking Foundations**: Compare geographic network scope in
    :doc:`Network Types by Geographic Scope <networking/network_types>`, explore
+   infrastructure building blocks in :doc:`Network Components and Infrastructure Devices <networking/network_components>`,
    the six core server roles in :doc:`Types of Servers <networking/server_types>`,
    then trace how packets, addresses, and protocols traverse the internet—from the OSI Application Layer,
    foundational protocols, and IPv4 addressing and subnetting through TCP/IP, :doc:`Network Ports and Sockets <networking/ports>`,
    :doc:`Latency, Throughput, and Bandwidth <networking/latency_throughput_bandwidth>`, network switches,
-   SSH, diagnostic tools (:doc:`ping vs curl <networking/ping_vs_curl>` and
-   :doc:`Nmap Host and Service Discovery <networking/nmap>`), and server request lifecycles—in
+   SSH, diagnostic tools (:doc:`ping vs curl <networking/ping_vs_curl>`,
+   :doc:`Nmap Host and Service Discovery <networking/nmap>`, and
+   :doc:`Network Troubleshooting Tools <networking/network_troubleshooting_tools>`), and server request lifecycles—in
    :doc:`Networking Fundamentals <networking/index>`.
 7. **Frontend and Browser Technologies**: Build accessible, reactive user
    interfaces with semantic HTML, modern CSS, JavaScript, browser APIs, UX
@@ -199,6 +201,8 @@ Reference and further reading
   process states, virtual memory layout, non-preemptive FCFS, preemptive SRTF CPU scheduling, and deadlock Coffman conditions.
 - :doc:`Network Types by Geographic Scope <networking/network_types>`:
   compare PAN, LAN, CAN, MAN, and WAN by their approximate reach.
+- :doc:`Network Components and Infrastructure Devices <networking/network_components>`:
+  hardware building blocks: routers, switches, modems, cabling, WAPs, NICs, firewalls, and load balancers.
 - :doc:`OSI Model and Network Communication <networking/osi_model>`:
   seven-layer abstraction stack, encapsulation, decapsulation, and troubleshooting from the lowest boundary.
 - :doc:`Software Developer vs. Software Engineer <software_engineering/software_developer_vs_software_engineer>`:
@@ -218,6 +222,8 @@ Reference and further reading
   the analysis workflow, structured and unstructured data, and the roles of spreadsheets, SQL, Python, R, and BI tools.
 - :doc:`Secure Shell (SSH) and Network Device Management <networking/ssh>`:
   protocol essentials, 10 essential client commands, port forwarding, bastion traversal, Cisco IOS configuration, and hardening.
+- :doc:`Network Troubleshooting Tools and Command Reference <networking/network_troubleshooting_tools>`:
+  layer-by-layer diagnostic toolkit: ping, traceroute, ss, telnet/nc, nmap, curl, dig, ssh, and 5-step escalation runbook.
 - :doc:`AI Agent Communication Protocols <ai/agent_protocols/index>`:
   architectural standards for AG-UI, Function Calling, Model Context Protocol (MCP), MCP vs. Function Calling paradigms, and Agent2Agent (A2A) collaboration.
 - :doc:`Practical AI Workflows <ai/practical_ai_workflows>` and

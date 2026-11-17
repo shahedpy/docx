@@ -1,0 +1,324 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 480" width="100%" height="100%" class="ipv4-subnet-part" role="img" aria-labelledby="isp-title isp-desc">
+  <title id="isp-title">Practical IPv4 Subnet Partitioning: 192.168.1.0/24 into 4 Subnets</title>
+  <desc id="isp-desc">Architectural diagram illustrating how a Class C /24 network is partitioned into four /26 subnets of 64 addresses each for printers, workstations, Wi-Fi devices, and servers, showing network IDs, usable host ranges, and broadcast boundaries.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-surface-chip: #E2E8F0;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-text: #0F172A;
+        --diagram-text-muted: #64748B;
+        --diagram-title: #0F172A;
+
+        --diagram-accent-blue: #2563EB;
+        --diagram-accent-blue-bg: #EFF6FF;
+        --diagram-accent-cyan: #0284C7;
+        --diagram-accent-cyan-bg: #F0F9FF;
+        --diagram-accent-green: #16A34A;
+        --diagram-accent-green-bg: #F0FDF4;
+        --diagram-accent-amber: #D97706;
+        --diagram-accent-amber-bg: #FFFBEB;
+        --diagram-accent-purple: #7C3AED;
+        --diagram-accent-purple-bg: #F5F3FF;
+
+        --header-pill-bg: #EFF6FF;
+        --header-pill-border: #BFDBFE;
+        --header-pill-text: #1D4ED8;
+        --shadow-color: rgba(15, 23, 42, 0.08);
+
+        --badge-blue-text: #FFFFFF;
+        --badge-cyan-text: #FFFFFF;
+        --badge-green-text: #FFFFFF;
+        --badge-amber-text: #FFFFFF;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-surface-chip: #1F2E47;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #24344D;
+          --diagram-text: #F8FAFC;
+          --diagram-text-muted: #94A3B8;
+          --diagram-title: #F1F5F9;
+
+          --diagram-accent-blue: #60A5FA;
+          --diagram-accent-blue-bg: rgba(59, 130, 246, 0.16);
+          --diagram-accent-cyan: #38BDF8;
+          --diagram-accent-cyan-bg: rgba(56, 189, 248, 0.16);
+          --diagram-accent-green: #4ADE80;
+          --diagram-accent-green-bg: rgba(34, 197, 94, 0.16);
+          --diagram-accent-amber: #FBBF24;
+          --diagram-accent-amber-bg: rgba(245, 158, 11, 0.16);
+          --diagram-accent-purple: #C084FC;
+          --diagram-accent-purple-bg: rgba(168, 85, 247, 0.16);
+
+          --header-pill-bg: rgba(59, 130, 246, 0.18);
+          --header-pill-border: rgba(96, 165, 250, 0.35);
+          --header-pill-text: #93C5FD;
+          --shadow-color: rgba(0, 0, 0, 0.35);
+
+          --badge-blue-text: #0F172A;
+          --badge-cyan-text: #082F49;
+          --badge-green-text: #052E16;
+          --badge-amber-text: #451A03;
+        }
+      }
+
+      svg[data-theme="dark"],
+      :root[data-theme="dark"] svg.ipv4-subnet-part,
+      [data-theme="dark"] svg.ipv4-subnet-part,
+      :root[data-theme="dark"] .ipv4-subnet-part,
+      [data-theme="dark"] .ipv4-subnet-part,
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-surface-chip: #1F2E47;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #24344D;
+        --diagram-text: #F8FAFC;
+        --diagram-text-muted: #94A3B8;
+        --diagram-title: #F1F5F9;
+
+        --diagram-accent-blue: #60A5FA;
+        --diagram-accent-blue-bg: rgba(59, 130, 246, 0.16);
+        --diagram-accent-cyan: #38BDF8;
+        --diagram-accent-cyan-bg: rgba(56, 189, 248, 0.16);
+        --diagram-accent-green: #4ADE80;
+        --diagram-accent-green-bg: rgba(34, 197, 94, 0.16);
+        --diagram-accent-amber: #FBBF24;
+        --diagram-accent-amber-bg: rgba(245, 158, 11, 0.16);
+        --diagram-accent-purple: #C084FC;
+        --diagram-accent-purple-bg: rgba(168, 85, 247, 0.16);
+
+        --header-pill-bg: rgba(59, 130, 246, 0.18);
+        --header-pill-border: rgba(96, 165, 250, 0.35);
+        --header-pill-text: #93C5FD;
+        --shadow-color: rgba(0, 0, 0, 0.35);
+
+        --badge-blue-text: #0F172A;
+        --badge-cyan-text: #082F49;
+        --badge-green-text: #052E16;
+        --badge-amber-text: #451A03;
+      }
+
+      .pulse-stream {
+        stroke: var(--diagram-accent-blue);
+        stroke-width: 2;
+        stroke-dasharray: 6 8;
+        fill: none;
+        animation: streamDash 3s linear infinite;
+      }
+
+      @keyframes streamDash {
+        0% { stroke-dashoffset: 28; }
+        100% { stroke-dashoffset: 0; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .pulse-stream {
+          animation: none !important;
+        }
+        .flow-packet-dot {
+          display: none !important;
+        }
+      }
+    </style>
+
+    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--shadow-color)"/>
+    </filter>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1060" height="480" rx="12" fill="var(--diagram-bg)"/>
+
+  <!-- Header Banner -->
+  <g transform="translate(30, 22)">
+    <rect x="0" y="0" width="168" height="22" rx="4" fill="var(--header-pill-bg)" stroke="var(--header-pill-border)" stroke-width="1"/>
+    <text x="84" y="15" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--header-pill-text)" text-anchor="middle" letter-spacing="0.05em">PRACTICAL SUBNETTING</text>
+
+    <text x="0" y="44" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="800" fill="var(--diagram-title)">IPv4 Subnet Partitioning: 192.168.1.0/24 Divided into 4 Equal /26 Subnets</text>
+    <text x="0" y="63" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted)">Borrowing 2 host bits (2² = 4 subnets), leaving 6 host bits (2⁶ - 2 = 62 usable hosts per subnet). Mask: 255.255.255.192.</text>
+
+    <!-- Formula Capsule -->
+    <rect x="740" y="10" width="260" height="26" rx="13" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="870" y="27" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent-blue)" text-anchor="middle">Subnet Mask: 255.255.255.192 (/26)</text>
+  </g>
+
+  <!-- Top Visual: 32-bit Address Space Bar Breakdown -->
+  <g transform="translate(30, 96)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="1000" height="52" rx="8" fill="var(--diagram-surface)"/>
+    <rect x="0" y="0" width="1000" height="52" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+
+    <!-- 4 Subnet colored segments of the /24 block -->
+    <g transform="translate(16, 12)">
+      <!-- Segment 1 -->
+      <rect x="0" y="0" width="236" height="28" rx="4" fill="var(--diagram-accent-blue-bg)" stroke="var(--diagram-accent-blue)" stroke-width="1"/>
+      <text x="118" y="18" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-accent-blue)" text-anchor="middle">Subnet 1: 192.168.1.0/26 (64 IPs)</text>
+
+      <!-- Segment 2 -->
+      <rect x="244" y="0" width="236" height="28" rx="4" fill="var(--diagram-accent-cyan-bg)" stroke="var(--diagram-accent-cyan)" stroke-width="1"/>
+      <text x="362" y="18" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-accent-cyan)" text-anchor="middle">Subnet 2: 192.168.1.64/26 (64 IPs)</text>
+
+      <!-- Segment 3 -->
+      <rect x="488" y="0" width="236" height="28" rx="4" fill="var(--diagram-accent-green-bg)" stroke="var(--diagram-accent-green)" stroke-width="1"/>
+      <text x="606" y="18" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-accent-green)" text-anchor="middle">Subnet 3: 192.168.1.128/26 (64 IPs)</text>
+
+      <!-- Segment 4 -->
+      <rect x="732" y="0" width="236" height="28" rx="4" fill="var(--diagram-accent-amber-bg)" stroke="var(--diagram-accent-amber)" stroke-width="1"/>
+      <text x="850" y="18" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-accent-amber)" text-anchor="middle">Subnet 4: 192.168.1.192/26 (64 IPs)</text>
+    </g>
+  </g>
+
+  <!-- 4 Subnet Detail Cards -->
+  <!-- Card 1: Printers -->
+  <g transform="translate(30, 164)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="238" height="200" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 230 0 Q 238 0 238 8 L 238 36 L 0 36 Z" fill="var(--diagram-accent-blue-bg)"/>
+    <line x1="0" y1="36" x2="238" y2="36" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+
+    <!-- Header Content -->
+    <rect x="12" y="7" width="70" height="22" rx="4" fill="var(--diagram-accent-blue)"/>
+    <text x="47" y="22" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="800" fill="var(--badge-blue-text)" text-anchor="middle">SUBNET 1</text>
+    <text x="92" y="22" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Office Printers</text>
+
+    <!-- Address Breakdown -->
+    <g transform="translate(12, 48)">
+      <text x="0" y="14" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">CIDR Network ID:</text>
+      <text x="0" y="28" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="800" fill="var(--diagram-accent-blue)">192.168.1.0 /26</text>
+
+      <text x="0" y="52" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">Usable Host Range:</text>
+      <text x="0" y="66" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="var(--diagram-text)">192.168.1.1 – 192.168.1.62</text>
+
+      <text x="0" y="90" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">Broadcast Address:</text>
+      <text x="0" y="104" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="var(--diagram-text-muted)">192.168.1.63</text>
+
+      <!-- Department Role Pill -->
+      <rect x="0" y="118" width="214" height="24" rx="4" fill="var(--diagram-surface-subtle)"/>
+      <text x="107" y="134" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-text)" text-anchor="middle">62 Usable Hosts • Network Printers</text>
+    </g>
+
+    <rect x="0" y="0" width="238" height="200" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Card 2: Workstations / Computers -->
+  <g transform="translate(284, 164)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="238" height="200" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 230 0 Q 238 0 238 8 L 238 36 L 0 36 Z" fill="var(--diagram-accent-cyan-bg)"/>
+    <line x1="0" y1="36" x2="238" y2="36" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+
+    <!-- Header Content -->
+    <rect x="12" y="7" width="70" height="22" rx="4" fill="var(--diagram-accent-cyan)"/>
+    <text x="47" y="22" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="800" fill="var(--badge-cyan-text)" text-anchor="middle">SUBNET 2</text>
+    <text x="92" y="22" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Staff Computers</text>
+
+    <!-- Address Breakdown -->
+    <g transform="translate(12, 48)">
+      <text x="0" y="14" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">CIDR Network ID:</text>
+      <text x="0" y="28" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="800" fill="var(--diagram-accent-cyan)">192.168.1.64 /26</text>
+
+      <text x="0" y="52" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">Usable Host Range:</text>
+      <text x="0" y="66" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="var(--diagram-text)">192.168.1.65 – 192.168.1.126</text>
+
+      <text x="0" y="90" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">Broadcast Address:</text>
+      <text x="0" y="104" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="var(--diagram-text-muted)">192.168.1.127</text>
+
+      <!-- Department Role Pill -->
+      <rect x="0" y="118" width="214" height="24" rx="4" fill="var(--diagram-surface-subtle)"/>
+      <text x="107" y="134" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-text)" text-anchor="middle">62 Usable Hosts • Wired Workstations</text>
+    </g>
+
+    <rect x="0" y="0" width="238" height="200" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Card 3: Wi-Fi Devices -->
+  <g transform="translate(538, 164)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="238" height="200" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 230 0 Q 238 0 238 8 L 238 36 L 0 36 Z" fill="var(--diagram-accent-green-bg)"/>
+    <line x1="0" y1="36" x2="238" y2="36" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+
+    <!-- Header Content -->
+    <rect x="12" y="7" width="70" height="22" rx="4" fill="var(--diagram-accent-green)"/>
+    <text x="47" y="22" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="800" fill="var(--badge-green-text)" text-anchor="middle">SUBNET 3</text>
+    <text x="92" y="22" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Wi-Fi Devices</text>
+
+    <!-- Address Breakdown -->
+    <g transform="translate(12, 48)">
+      <text x="0" y="14" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">CIDR Network ID:</text>
+      <text x="0" y="28" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="800" fill="var(--diagram-accent-green)">192.168.1.128 /26</text>
+
+      <text x="0" y="52" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">Usable Host Range:</text>
+      <text x="0" y="66" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="var(--diagram-text)">192.168.1.129 – 192.168.1.190</text>
+
+      <text x="0" y="90" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">Broadcast Address:</text>
+      <text x="0" y="104" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="var(--diagram-text-muted)">192.168.1.191</text>
+
+      <!-- Department Role Pill -->
+      <rect x="0" y="118" width="214" height="24" rx="4" fill="var(--diagram-surface-subtle)"/>
+      <text x="107" y="134" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-text)" text-anchor="middle">62 Usable Hosts • Mobile / Laptops</text>
+    </g>
+
+    <rect x="0" y="0" width="238" height="200" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Card 4: Internal Servers -->
+  <g transform="translate(792, 164)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="238" height="200" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 230 0 Q 238 0 238 8 L 238 36 L 0 36 Z" fill="var(--diagram-accent-amber-bg)"/>
+    <line x1="0" y1="36" x2="238" y2="36" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+
+    <!-- Header Content -->
+    <rect x="12" y="7" width="70" height="22" rx="4" fill="var(--diagram-accent-amber)"/>
+    <text x="47" y="22" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="800" fill="var(--badge-amber-text)" text-anchor="middle">SUBNET 4</text>
+    <text x="92" y="22" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Internal Servers</text>
+
+    <!-- Address Breakdown -->
+    <g transform="translate(12, 48)">
+      <text x="0" y="14" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">CIDR Network ID:</text>
+      <text x="0" y="28" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="800" fill="var(--diagram-accent-amber)">192.168.1.192 /26</text>
+
+      <text x="0" y="52" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">Usable Host Range:</text>
+      <text x="0" y="66" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="var(--diagram-text)">192.168.1.193 – 192.168.1.254</text>
+
+      <text x="0" y="90" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">Broadcast Address:</text>
+      <text x="0" y="104" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="var(--diagram-text-muted)">192.168.1.255</text>
+
+      <!-- Department Role Pill -->
+      <rect x="0" y="118" width="214" height="24" rx="4" fill="var(--diagram-surface-subtle)"/>
+      <text x="107" y="134" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-text)" text-anchor="middle">62 Usable Hosts • Static Server Farm</text>
+    </g>
+
+    <rect x="0" y="0" width="238" height="200" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Bottom Core Architectural Rule Banner -->
+  <g transform="translate(30, 380)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="1000" height="76" rx="8" fill="var(--diagram-surface)"/>
+    <!-- Left Accent Strip -->
+    <path d="M 0 8 Q 0 0 8 0 L 8 0 L 8 76 L 8 76 Q 0 76 0 68 Z" fill="var(--diagram-accent-purple)"/>
+
+    <g transform="translate(24, 18)">
+      <text x="0" y="14" font-family="Inter,Arial,sans-serif" font-size="11.5">
+        <tspan font-weight="800" fill="var(--diagram-accent-purple)">DIRECT SWITCH CONNECTION:</tspan>
+        <tspan x="220" font-weight="600" fill="var(--diagram-title)">Devices with the same Network ID connect directly via Layer 2 switch without a router.</tspan>
+      </text>
+
+      <text x="0" y="38" font-family="Inter,Arial,sans-serif" font-size="11.5">
+        <tspan font-weight="800" fill="var(--diagram-accent-blue)">ROUTER REQUIREMENT:</tspan>
+        <tspan x="220" font-weight="600" fill="var(--diagram-title)">Devices on different Network IDs (e.g. Subnet 2 to Subnet 4) require a Layer 3 router to communicate.</tspan>
+      </text>
+    </g>
+
+    <rect x="0" y="0" width="1000" height="76" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+</svg>

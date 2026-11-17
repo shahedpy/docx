@@ -1,122 +1,304 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
-  <title id="title">DHCP Address Assignment with DORA</title>
-  <desc id="desc">A DHCP client and server exchange Discover, Offer, Request, and Acknowledge messages in order. The client begins without a configured address. The server's lease can include an IP address, subnet prefix, default gateway, DNS resolvers, and a duration.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 520" width="100%" height="100%" class="dhcp-dora-diag" role="img" aria-labelledby="dhcp-title dhcp-desc">
+  <title id="dhcp-title">DHCP DORA 4-Step Network Lease Exchange</title>
+  <desc id="dhcp-desc">Sequential protocol flow diagram showing the 4-way DHCP handshake in chronological order: 1. Discover (broadcast), 2. Offer (server proposal), 3. Request (client selection), and 4. Acknowledge (lease commitment and option delivery).</desc>
+
   <defs>
     <style>
       :root {
-        --diagram-bg: #F8FAFC; --diagram-surface: #FFFFFF;
-        --diagram-title: #0F172A; --diagram-text: #1E293B;
-        --diagram-muted: #526176; --diagram-border: #CBD5E1;
-        --diagram-accent: #4F46E5; --diagram-accent-soft: #EEF2FF;
-        --diagram-green: #047857; --diagram-green-soft: #ECFDF5;
-        --diagram-rose: #BE123C; --diagram-rose-soft: #FFF1F2;
-        --diagram-warning: #B45309; --diagram-warning-soft: #FFFBEB;
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-surface-chip: #E2E8F0;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-text: #0F172A;
+        --diagram-text-muted: #64748B;
+        --diagram-title: #0F172A;
+
+        --diagram-accent-blue: #2563EB;
+        --diagram-accent-blue-bg: #EFF6FF;
+        --diagram-accent-cyan: #0284C7;
+        --diagram-accent-cyan-bg: #F0F9FF;
+        --diagram-accent-green: #16A34A;
+        --diagram-accent-green-bg: #F0FDF4;
+        --diagram-accent-amber: #D97706;
+        --diagram-accent-amber-bg: #FFFBEB;
+        --diagram-accent-purple: #7C3AED;
+        --diagram-accent-purple-bg: #F5F3FF;
+
+        --header-pill-bg: #EFF6FF;
+        --header-pill-border: #BFDBFE;
+        --header-pill-text: #1D4ED8;
+        --shadow-color: rgba(15, 23, 42, 0.08);
+
+        --badge-blue-text: #FFFFFF;
+        --badge-green-text: #FFFFFF;
+        --badge-purple-text: #FFFFFF;
       }
+
       @media (prefers-color-scheme: dark) {
         :root {
-          --diagram-bg: #0B1120; --diagram-surface: #1E293B;
-          --diagram-title: #F8FAFC; --diagram-text: #E2E8F0;
-          --diagram-muted: #94A3B8; --diagram-border: #334155;
-          --diagram-accent: #A5B4FC; --diagram-accent-soft: #272E59;
-          --diagram-green: #6EE7B7; --diagram-green-soft: #064E3B;
-          --diagram-rose: #FDA4AF; --diagram-rose-soft: #4C0519;
-          --diagram-warning: #FCD34D; --diagram-warning-soft: #451A03;
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-surface-chip: #1F2E47;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #24344D;
+          --diagram-text: #F8FAFC;
+          --diagram-text-muted: #94A3B8;
+          --diagram-title: #F1F5F9;
+
+          --diagram-accent-blue: #60A5FA;
+          --diagram-accent-blue-bg: rgba(59, 130, 246, 0.16);
+          --diagram-accent-cyan: #38BDF8;
+          --diagram-accent-cyan-bg: rgba(56, 189, 248, 0.16);
+          --diagram-accent-green: #4ADE80;
+          --diagram-accent-green-bg: rgba(34, 197, 94, 0.16);
+          --diagram-accent-amber: #FBBF24;
+          --diagram-accent-amber-bg: rgba(245, 158, 11, 0.16);
+          --diagram-accent-purple: #C084FC;
+          --diagram-accent-purple-bg: rgba(168, 85, 247, 0.16);
+
+          --header-pill-bg: rgba(59, 130, 246, 0.18);
+          --header-pill-border: rgba(96, 165, 250, 0.35);
+          --header-pill-text: #93C5FD;
+          --shadow-color: rgba(0, 0, 0, 0.35);
+
+          --badge-blue-text: #0F172A;
+          --badge-green-text: #052E16;
+          --badge-purple-text: #2E1065;
         }
       }
-      :root[data-theme="dark"] svg, [data-theme="dark"] svg {
-        --diagram-bg: #0B1120; --diagram-surface: #1E293B;
-        --diagram-title: #F8FAFC; --diagram-text: #E2E8F0;
-        --diagram-muted: #94A3B8; --diagram-border: #334155;
-        --diagram-accent: #A5B4FC; --diagram-accent-soft: #272E59;
-        --diagram-green: #6EE7B7; --diagram-green-soft: #064E3B;
-        --diagram-rose: #FDA4AF; --diagram-rose-soft: #4C0519;
-        --diagram-warning: #FCD34D; --diagram-warning-soft: #451A03;
+
+      svg[data-theme="dark"],
+      :root[data-theme="dark"] svg.dhcp-dora-diag,
+      [data-theme="dark"] svg.dhcp-dora-diag,
+      :root[data-theme="dark"] .dhcp-dora-diag,
+      [data-theme="dark"] .dhcp-dora-diag,
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-surface-chip: #1F2E47;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #24344D;
+        --diagram-text: #F8FAFC;
+        --diagram-text-muted: #94A3B8;
+        --diagram-title: #F1F5F9;
+
+        --diagram-accent-blue: #60A5FA;
+        --diagram-accent-blue-bg: rgba(59, 130, 246, 0.16);
+        --diagram-accent-cyan: #38BDF8;
+        --diagram-accent-cyan-bg: rgba(56, 189, 248, 0.16);
+        --diagram-accent-green: #4ADE80;
+        --diagram-accent-green-bg: rgba(34, 197, 94, 0.16);
+        --diagram-accent-amber: #FBBF24;
+        --diagram-accent-amber-bg: rgba(245, 158, 11, 0.16);
+        --diagram-accent-purple: #C084FC;
+        --diagram-accent-purple-bg: rgba(168, 85, 247, 0.16);
+
+        --header-pill-bg: rgba(59, 130, 246, 0.18);
+        --header-pill-border: rgba(96, 165, 250, 0.35);
+        --header-pill-text: #93C5FD;
+        --shadow-color: rgba(0, 0, 0, 0.35);
+
+        --badge-blue-text: #0F172A;
+        --badge-green-text: #052E16;
+        --badge-purple-text: #2E1065;
       }
-      :root[data-theme="light"] svg, [data-theme="light"] svg {
-        --diagram-bg: #F8FAFC; --diagram-surface: #FFFFFF;
-        --diagram-title: #0F172A; --diagram-text: #1E293B;
-        --diagram-muted: #526176; --diagram-border: #CBD5E1;
-        --diagram-accent: #4F46E5; --diagram-accent-soft: #EEF2FF;
-        --diagram-green: #047857; --diagram-green-soft: #ECFDF5;
-        --diagram-rose: #BE123C; --diagram-rose-soft: #FFF1F2;
-        --diagram-warning: #B45309; --diagram-warning-soft: #FFFBEB;
+
+      .flow-path-blue {
+        stroke: var(--diagram-accent-blue);
+        stroke-width: 2.5;
+        stroke-dasharray: 6 8;
+        fill: none;
       }
-      text { font-family: Inter, system-ui, sans-serif; }
-      .flow { stroke-dasharray: 9 8; animation: flow 2.6s linear infinite; }
-      @keyframes flow { to { stroke-dashoffset: -34; } }
+
+      .flow-path-green {
+        stroke: var(--diagram-accent-green);
+        stroke-width: 2.5;
+        stroke-dasharray: 6 8;
+        fill: none;
+      }
+
       @media (prefers-reduced-motion: reduce) {
-        .flow { animation: none !important; }
-        .flow-packet { display: none !important; }
+        .flow-packet-dot {
+          display: none !important;
+        }
       }
     </style>
-    <marker id="arrow-client" viewBox="-2 -2 14 14" refX="10" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
-      <path d="M1 1L10 5L1 9Z" fill="var(--diagram-accent)"/>
+
+    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--shadow-color)"/>
+    </filter>
+
+    <!-- Standard Arrow Markers with orient="auto" -->
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-accent-blue)"/>
     </marker>
-    <marker id="arrow-server" viewBox="-2 -2 14 14" refX="10" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
-      <path d="M1 1L10 5L1 9Z" fill="var(--diagram-green)"/>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-accent-green)"/>
     </marker>
   </defs>
-  <rect width="1200" height="520" rx="18" fill="var(--diagram-bg)"/>
-  <text x="48" y="48" font-size="13" font-weight="750" letter-spacing="1.2" fill="var(--diagram-accent)">NETWORKING / DHCP</text>
-  <text x="48" y="88" font-size="31" font-weight="750" fill="var(--diagram-title)">A client receives network settings through DORA</text>
-  <text x="48" y="118" font-size="17" fill="var(--diagram-muted)">The client broadcasts its initial request before it has an assigned IP address.</text>
 
-  <!-- Client and server lifelines anchor all four message arrows. -->
-  <g transform="translate(117 137)">
-    <rect x="14" y="0" width="80" height="49" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-accent)" stroke-width="2"/>
-    <rect x="22" y="8" width="64" height="33" rx="3" fill="var(--diagram-accent-soft)"/>
-    <path d="M0 55H108L98 64H10Z" fill="var(--diagram-surface)" stroke="var(--diagram-accent)" stroke-width="2" stroke-linejoin="round"/>
-    <circle cx="54" cy="52" r="2" fill="var(--diagram-accent)"/>
-  </g>
-  <text x="171" y="219" font-size="18" font-weight="750" fill="var(--diagram-title)" text-anchor="middle">DHCP client</text>
-  <text x="171" y="240" font-size="14" fill="var(--diagram-muted)" text-anchor="middle">starts without an address</text>
+  <!-- Canvas Background -->
+  <rect width="1060" height="520" rx="12" fill="var(--diagram-bg)"/>
 
-  <g transform="translate(968 135)">
-    <rect x="0" y="0" width="102" height="28" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-green)" stroke-width="2"/>
-    <rect x="0" y="34" width="102" height="28" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-green)" stroke-width="2"/>
-    <rect x="0" y="68" width="102" height="28" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-green)" stroke-width="2"/>
-    <circle cx="15" cy="14" r="3.5" fill="var(--diagram-green)"/>
-    <circle cx="15" cy="48" r="3.5" fill="var(--diagram-green)"/>
-    <circle cx="15" cy="82" r="3.5" fill="var(--diagram-green)"/>
-    <path d="M28 14H87M28 48H87M28 82H87" stroke="var(--diagram-border)" stroke-width="2" stroke-linecap="round"/>
-  </g>
-  <text x="1019" y="251" font-size="18" font-weight="750" fill="var(--diagram-title)" text-anchor="middle">DHCP server</text>
-  <text x="1019" y="272" font-size="14" fill="var(--diagram-muted)" text-anchor="middle">offers a lease</text>
+  <!-- Header Banner -->
+  <g transform="translate(30, 20)">
+    <rect x="0" y="0" width="168" height="22" rx="4" fill="var(--header-pill-bg)" stroke="var(--header-pill-border)" stroke-width="1"/>
+    <text x="84" y="15" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--header-pill-text)" text-anchor="middle" letter-spacing="0.05em">NETWORKING / DHCP</text>
 
-  <g>
-    <text x="595" y="181" font-size="16" font-weight="750" fill="var(--diagram-accent)" text-anchor="middle">D · DISCOVER</text>
-    <text x="595" y="201" font-size="14" fill="var(--diagram-muted)" text-anchor="middle">Client broadcasts to find available configuration.</text>
-    <path class="flow" d="M226 214H964" fill="none" stroke="var(--diagram-accent)" stroke-width="2.5" marker-end="url(#arrow-client)"/>
-    <circle class="flow-packet" r="5" fill="var(--diagram-accent)">
-      <animateMotion dur="2.6s" repeatCount="indefinite" path="M226 214H964"/>
-    </circle>
-  </g>
-  <g>
-    <text x="595" y="245" font-size="16" font-weight="750" fill="var(--diagram-green)" text-anchor="middle">O · OFFER</text>
-    <text x="595" y="265" font-size="14" fill="var(--diagram-muted)" text-anchor="middle">Server proposes an address and lease options.</text>
-    <path class="flow" d="M964 278H226" fill="none" stroke="var(--diagram-green)" stroke-width="2.5" marker-end="url(#arrow-server)"/>
-    <circle class="flow-packet" r="5" fill="var(--diagram-green)">
-      <animateMotion dur="2.6s" repeatCount="indefinite" path="M964 278H226"/>
-    </circle>
-  </g>
-  <g>
-    <text x="595" y="309" font-size="16" font-weight="750" fill="var(--diagram-accent)" text-anchor="middle">R · REQUEST</text>
-    <text x="595" y="329" font-size="14" fill="var(--diagram-muted)" text-anchor="middle">Client broadcasts a request for the selected offer.</text>
-    <path class="flow" d="M226 342H964" fill="none" stroke="var(--diagram-accent)" stroke-width="2.5" marker-end="url(#arrow-client)"/>
-    <circle class="flow-packet" r="5" fill="var(--diagram-accent)">
-      <animateMotion dur="2.6s" repeatCount="indefinite" path="M226 342H964"/>
-    </circle>
-  </g>
-  <g>
-    <text x="595" y="373" font-size="16" font-weight="750" fill="var(--diagram-green)" text-anchor="middle">A · ACKNOWLEDGE</text>
-    <text x="595" y="393" font-size="14" fill="var(--diagram-muted)" text-anchor="middle">Server confirms the lease.</text>
-    <path class="flow" d="M964 406H226" fill="none" stroke="var(--diagram-green)" stroke-width="2.5" marker-end="url(#arrow-server)"/>
-    <circle class="flow-packet" r="5" fill="var(--diagram-green)">
-      <animateMotion dur="2.6s" repeatCount="indefinite" path="M964 406H226"/>
-    </circle>
+    <text x="0" y="44" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="800" fill="var(--diagram-title)">A Client Receives Network Settings Through DORA</text>
+    <text x="0" y="63" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted)">The client broadcasts its initial request before it has an assigned IP address; the DHCP server offers, confirms, and leases configuration.</text>
   </g>
 
-  <rect x="48" y="452" width="1104" height="44" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)"/>
-  <text x="70" y="479" font-size="14" font-weight="750" fill="var(--diagram-title)">Lease options:</text>
-  <text x="185" y="479" font-size="14" fill="var(--diagram-text)">IP address · subnet prefix · default gateway · DNS resolvers · lease duration</text>
+  <!-- VERTICAL LIFELINES (Behind messages) -->
+  <!-- Client Lifeline at x=140 -->
+  <line x1="140" y1="168" x2="140" y2="420" stroke="var(--diagram-border)" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <!-- Server Lifeline at x=920 -->
+  <line x1="920" y1="168" x2="920" y2="420" stroke="var(--diagram-border)" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+  <!-- LEFT COLUMN: DHCP CLIENT CARD (x=45, y=95) -->
+  <g transform="translate(45, 95)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="190" height="72" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 182 0 Q 190 0 190 8 L 190 22 L 0 22 Z" fill="var(--diagram-accent-blue-bg)"/>
+    <text x="95" y="15" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-accent-blue)" text-anchor="middle">CLIENT (PORT 68 / UDP)</text>
+
+    <text x="95" y="42" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--diagram-title)" text-anchor="middle">DHCP Client (Host)</text>
+    <text x="95" y="58" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)" text-anchor="middle">Initial IP: 0.0.0.0 (Unbound)</text>
+    <rect x="0" y="0" width="190" height="72" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- RIGHT COLUMN: DHCP SERVER CARD (x=825, y=95) -->
+  <g transform="translate(825, 95)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="190" height="72" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 182 0 Q 190 0 190 8 L 190 22 L 0 22 Z" fill="var(--diagram-accent-green-bg)"/>
+    <text x="95" y="15" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-accent-green)" text-anchor="middle">SERVER (PORT 67 / UDP)</text>
+
+    <text x="95" y="42" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--diagram-title)" text-anchor="middle">DHCP Server Daemon</text>
+    <text x="95" y="58" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)" text-anchor="middle">Pool: 192.168.1.100–250</text>
+    <rect x="0" y="0" width="190" height="72" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+
+  <!-- DORA MESSAGE FLOWS: Sequential 4-Step Exchange (Total Cycle: 4.8s, 1.2s per step) -->
+
+  <!-- ==================== STEP 1: DISCOVER (Active: 0.0s – 1.2s) ==================== -->
+  <g transform="translate(305, 172)">
+    <rect x="0" y="0" width="450" height="26" rx="4" fill="var(--diagram-surface)" stroke="var(--header-pill-border)" stroke-width="1.5"/>
+    <rect x="6" y="4" width="94" height="18" rx="3" fill="var(--diagram-accent-blue)"/>
+    <text x="53" y="16.5" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--badge-blue-text)" text-anchor="middle">1. DISCOVER</text>
+    <text x="110" y="16.5" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-title)">Client broadcasts (255.255.255.255)</text>
+    <text x="312" y="16.5" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text-muted)">to locate DHCP servers</text>
+  </g>
+  <!-- Arrow 1 (y=210): Client (x=140) -> Server (x=915) -->
+  <line x1="140" y1="210" x2="915" y2="210" stroke="var(--diagram-border)" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <line x1="140" y1="210" x2="915" y2="210" class="flow-path-blue"/>
+  <!-- Step 1 Dot: travels from t=0.0s to 1.2s, invisible thereafter -->
+  <circle cx="0" cy="0" r="5" fill="var(--diagram-accent-blue)" class="flow-packet-dot">
+    <animateMotion path="M 140 210 L 915 210" dur="4.8s" keyPoints="0;1;1" keyTimes="0;0.25;1" calcMode="linear" repeatCount="indefinite"/>
+    <animate attributeName="opacity" dur="4.8s" values="0;1;1;0;0" keyTimes="0;0.02;0.23;0.25;1" calcMode="linear" repeatCount="indefinite"/>
+  </circle>
+
+
+  <!-- ==================== STEP 2: OFFER (Active: 1.2s – 2.4s) ==================== -->
+  <g transform="translate(305, 236)">
+    <rect x="0" y="0" width="450" height="26" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5"/>
+    <rect x="6" y="4" width="76" height="18" rx="3" fill="var(--diagram-accent-green)"/>
+    <text x="44" y="16.5" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--badge-green-text)" text-anchor="middle">2. OFFER</text>
+    <text x="92" y="16.5" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-title)">Server proposes IP 192.168.1.105</text>
+    <text x="272" y="16.5" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text-muted)">with subnet prefix &amp; lease duration</text>
+  </g>
+  <!-- Arrow 2 (y=274): Server (x=920) -> Client (x=145) -->
+  <line x1="920" y1="274" x2="145" y2="274" stroke="var(--diagram-border)" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <line x1="920" y1="274" x2="145" y2="274" class="flow-path-green"/>
+  <!-- Step 2 Dot: travels from t=1.2s to 2.4s, invisible otherwise -->
+  <circle cx="0" cy="0" r="5" fill="var(--diagram-accent-green)" class="flow-packet-dot">
+    <animateMotion path="M 920 274 L 145 274" dur="4.8s" keyPoints="0;0;1;1" keyTimes="0;0.25;0.50;1" calcMode="linear" repeatCount="indefinite"/>
+    <animate attributeName="opacity" dur="4.8s" values="0;0;1;1;0;0" keyTimes="0;0.25;0.27;0.48;0.50;1" calcMode="linear" repeatCount="indefinite"/>
+  </circle>
+
+
+  <!-- ==================== STEP 3: REQUEST (Active: 2.4s – 3.6s) ==================== -->
+  <g transform="translate(305, 300)">
+    <rect x="0" y="0" width="450" height="26" rx="4" fill="var(--diagram-surface)" stroke="var(--header-pill-border)" stroke-width="1.5"/>
+    <rect x="6" y="4" width="88" height="18" rx="3" fill="var(--diagram-accent-blue)"/>
+    <text x="50" y="16.5" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--badge-blue-text)" text-anchor="middle">3. REQUEST</text>
+    <text x="104" y="16.5" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-title)">Client broadcasts request</text>
+    <text x="245" y="16.5" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text-muted)">accepting this lease and notifying other servers</text>
+  </g>
+  <!-- Arrow 3 (y=338): Client (x=140) -> Server (x=915) -->
+  <line x1="140" y1="338" x2="915" y2="338" stroke="var(--diagram-border)" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <line x1="140" y1="338" x2="915" y2="338" class="flow-path-blue"/>
+  <!-- Step 3 Dot: travels from t=2.4s to 3.6s, invisible otherwise -->
+  <circle cx="0" cy="0" r="5" fill="var(--diagram-accent-blue)" class="flow-packet-dot">
+    <animateMotion path="M 140 338 L 915 338" dur="4.8s" keyPoints="0;0;1;1" keyTimes="0;0.50;0.75;1" calcMode="linear" repeatCount="indefinite"/>
+    <animate attributeName="opacity" dur="4.8s" values="0;0;1;1;0;0" keyTimes="0;0.50;0.52;0.73;0.75;1" calcMode="linear" repeatCount="indefinite"/>
+  </circle>
+
+
+  <!-- ==================== STEP 4: ACKNOWLEDGE (Active: 3.6s – 4.8s) ==================== -->
+  <g transform="translate(305, 364)">
+    <rect x="0" y="0" width="450" height="26" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5"/>
+    <rect x="6" y="4" width="118" height="18" rx="3" fill="var(--diagram-accent-green)"/>
+    <text x="65" y="16.5" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--badge-green-text)" text-anchor="middle">4. ACKNOWLEDGE</text>
+    <text x="134" y="16.5" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-title)">Server finalizes lease commitment</text>
+    <text x="316" y="16.5" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text-muted)">Client binds 192.168.1.105</text>
+  </g>
+  <!-- Arrow 4 (y=402): Server (x=920) -> Client (x=145) -->
+  <line x1="920" y1="402" x2="145" y2="402" stroke="var(--diagram-border)" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <line x1="920" y1="402" x2="145" y2="402" class="flow-path-green"/>
+  <!-- Step 4 Dot: travels from t=3.6s to 4.8s, invisible otherwise -->
+  <circle cx="0" cy="0" r="5" fill="var(--diagram-accent-green)" class="flow-packet-dot">
+    <animateMotion path="M 920 402 L 145 402" dur="4.8s" keyPoints="0;0;1" keyTimes="0;0.75;1" calcMode="linear" repeatCount="indefinite"/>
+    <animate attributeName="opacity" dur="4.8s" values="0;0;1;1;0" keyTimes="0;0.75;0.77;0.98;1" calcMode="linear" repeatCount="indefinite"/>
+  </circle>
+
+
+  <!-- BOTTOM SUMMARY CARD: STANDARD DHCP LEASE OPTIONS (y=440 to y=495) -->
+  <g transform="translate(30, 440)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="1000" height="55" rx="8" fill="var(--diagram-surface)"/>
+    <!-- Left Accent Strip -->
+    <path d="M 0 8 Q 0 0 8 0 L 8 0 L 8 55 L 8 55 Q 0 55 0 47 Z" fill="var(--diagram-accent-blue)"/>
+
+    <g transform="translate(24, 14)">
+      <rect x="0" y="0" width="140" height="26" rx="4" fill="var(--diagram-accent-blue-bg)" stroke="var(--header-pill-border)" stroke-width="1"/>
+      <text x="70" y="17" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" fill="var(--diagram-accent-blue)" text-anchor="middle">DHCP LEASE OPTIONS</text>
+
+      <!-- Option Chips: 4 distinct columns with independent translation groups -->
+      <g transform="translate(155, 0)">
+        <!-- Option 1: x=0 -->
+        <g transform="translate(0, 0)">
+          <rect x="0" y="0" width="190" height="26" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+          <text x="8" y="17" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-title)">Option 1:</text>
+          <text x="56" y="17" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">Subnet (255.255.255.0)</text>
+        </g>
+
+        <!-- Option 3: x=200 -->
+        <g transform="translate(200, 0)">
+          <rect x="0" y="0" width="190" height="26" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+          <text x="8" y="17" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-title)">Option 3:</text>
+          <text x="56" y="17" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">Gateway (192.168.1.1)</text>
+        </g>
+
+        <!-- Option 6: x=400 -->
+        <g transform="translate(400, 0)">
+          <rect x="0" y="0" width="190" height="26" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+          <text x="8" y="17" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-title)">Option 6:</text>
+          <text x="56" y="17" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">DNS (1.1.1.1, 8.8.8.8)</text>
+        </g>
+
+        <!-- Option 51: x=600 -->
+        <g transform="translate(600, 0)">
+          <rect x="0" y="0" width="190" height="26" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+          <text x="8" y="17" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-title)">Option 51:</text>
+          <text x="60" y="17" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">Lease Time (86,400s)</text>
+        </g>
+      </g>
+    </g>
+
+    <rect x="0" y="0" width="1000" height="55" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
 </svg>

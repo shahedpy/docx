@@ -1,0 +1,310 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 480" width="100%" height="100%" class="dns-delegation-diag" role="img" aria-labelledby="dzd-title dzd-desc">
+  <title id="dzd-title">DNS Domains, Zones, and Nameserver Delegation Hierarchy</title>
+  <desc id="dzd-desc">Hierarchical delegation diagram showing how the Root Zone managed by ICANN delegates TLD zones like .com to Verisign via NS records, which in turn delegates example.com to authoritative nameservers hosting A, AAAA, CNAME, ALIAS, MX, and TXT records.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-surface-chip: #E2E8F0;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-text: #0F172A;
+        --diagram-text-muted: #64748B;
+        --diagram-title: #0F172A;
+
+        --diagram-accent-blue: #2563EB;
+        --diagram-accent-blue-bg: #EFF6FF;
+        --diagram-accent-cyan: #0284C7;
+        --diagram-accent-cyan-bg: #F0F9FF;
+        --diagram-accent-green: #16A34A;
+        --diagram-accent-green-bg: #F0FDF4;
+        --diagram-accent-amber: #D97706;
+        --diagram-accent-amber-bg: #FFFBEB;
+        --diagram-accent-purple: #7C3AED;
+        --diagram-accent-purple-bg: #F5F3FF;
+
+        --header-pill-bg: #EFF6FF;
+        --header-pill-border: #BFDBFE;
+        --header-pill-text: #1D4ED8;
+        --shadow-color: rgba(15, 23, 42, 0.08);
+
+        --badge-blue-text: #FFFFFF;
+        --badge-cyan-text: #FFFFFF;
+        --badge-green-text: #FFFFFF;
+        --badge-amber-text: #FFFFFF;
+        --badge-purple-text: #FFFFFF;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-surface-chip: #1F2E47;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #24344D;
+          --diagram-text: #F8FAFC;
+          --diagram-text-muted: #94A3B8;
+          --diagram-title: #F1F5F9;
+
+          --diagram-accent-blue: #60A5FA;
+          --diagram-accent-blue-bg: rgba(59, 130, 246, 0.16);
+          --diagram-accent-cyan: #38BDF8;
+          --diagram-accent-cyan-bg: rgba(56, 189, 248, 0.16);
+          --diagram-accent-green: #4ADE80;
+          --diagram-accent-green-bg: rgba(34, 197, 94, 0.16);
+          --diagram-accent-amber: #FBBF24;
+          --diagram-accent-amber-bg: rgba(245, 158, 11, 0.16);
+          --diagram-accent-purple: #C084FC;
+          --diagram-accent-purple-bg: rgba(168, 85, 247, 0.16);
+
+          --header-pill-bg: rgba(59, 130, 246, 0.18);
+          --header-pill-border: rgba(96, 165, 250, 0.35);
+          --header-pill-text: #93C5FD;
+          --shadow-color: rgba(0, 0, 0, 0.35);
+
+          --badge-blue-text: #0F172A;
+          --badge-cyan-text: #082F49;
+          --badge-green-text: #052E16;
+          --badge-amber-text: #451A03;
+          --badge-purple-text: #2E1065;
+        }
+      }
+
+      svg[data-theme="dark"],
+      :root[data-theme="dark"] svg.dns-delegation-diag,
+      [data-theme="dark"] svg.dns-delegation-diag,
+      :root[data-theme="dark"] .dns-delegation-diag,
+      [data-theme="dark"] .dns-delegation-diag,
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-surface-chip: #1F2E47;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #24344D;
+        --diagram-text: #F8FAFC;
+        --diagram-text-muted: #94A3B8;
+        --diagram-title: #F1F5F9;
+
+        --diagram-accent-blue: #60A5FA;
+        --diagram-accent-blue-bg: rgba(59, 130, 246, 0.16);
+        --diagram-accent-cyan: #38BDF8;
+        --diagram-accent-cyan-bg: rgba(56, 189, 248, 0.16);
+        --diagram-accent-green: #4ADE80;
+        --diagram-accent-green-bg: rgba(34, 197, 94, 0.16);
+        --diagram-accent-amber: #FBBF24;
+        --diagram-accent-amber-bg: rgba(245, 158, 11, 0.16);
+        --diagram-accent-purple: #C084FC;
+        --diagram-accent-purple-bg: rgba(168, 85, 247, 0.16);
+
+        --header-pill-bg: rgba(59, 130, 246, 0.18);
+        --header-pill-border: rgba(96, 165, 250, 0.35);
+        --header-pill-text: #93C5FD;
+        --shadow-color: rgba(0, 0, 0, 0.35);
+
+        --badge-blue-text: #0F172A;
+        --badge-cyan-text: #082F49;
+        --badge-green-text: #052E16;
+        --badge-amber-text: #451A03;
+        --badge-purple-text: #2E1065;
+      }
+
+      .del-path {
+        stroke: var(--diagram-border);
+        stroke-width: 2.5;
+        fill: none;
+      }
+
+      .pulse-stream {
+        stroke: var(--diagram-accent-blue);
+        stroke-width: 2.5;
+        stroke-dasharray: 6 8;
+        fill: none;
+        animation: streamFlow 2.8s linear infinite;
+      }
+
+      @keyframes streamFlow {
+        0% { stroke-dashoffset: 28; }
+        100% { stroke-dashoffset: 0; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .pulse-stream {
+          animation: none !important;
+        }
+        .flow-packet-dot {
+          display: none !important;
+        }
+      }
+    </style>
+
+    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--shadow-color)"/>
+    </filter>
+
+    <marker id="del-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-accent-blue)"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1060" height="480" rx="12" fill="var(--diagram-bg)"/>
+
+  <!-- Header Banner -->
+  <g transform="translate(30, 20)">
+    <rect x="0" y="0" width="186" height="22" rx="4" fill="var(--header-pill-bg)" stroke="var(--header-pill-border)" stroke-width="1"/>
+    <text x="93" y="15" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--header-pill-text)" text-anchor="middle" letter-spacing="0.05em">DNS HIERARCHY &amp; ZONES</text>
+
+    <text x="0" y="44" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="800" fill="var(--diagram-title)">DNS Domains, Zones, and Nameserver Delegation Hierarchy</text>
+    <text x="0" y="63" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted)">How ICANN, TLD registry operators, and domain owners partition administrative zones and delegate authority via NS records.</text>
+  </g>
+
+  <!-- DELEGATION CONNECTOR LINES (Clean, orthogonal steps completely unobscured by labels) -->
+  <!-- Line 1: Root Server (x=220, y=142.5) -> TLD Server (x=330, y=227.5) -->
+  <path d="M 220 142.5 L 275 142.5 Q 280 142.5 280 147.5 L 280 222.5 Q 280 227.5 285 227.5 L 325 227.5" class="del-path" marker-end="url(#del-arrow)"/>
+  <path d="M 220 142.5 L 275 142.5 Q 280 142.5 280 147.5 L 280 222.5 Q 280 227.5 285 227.5 L 325 227.5" class="pulse-stream"/>
+
+  <!-- Line 2: TLD Server (x=520, y=227.5) -> Authoritative Server (x=630, y=312.5) -->
+  <path d="M 520 227.5 L 575 227.5 Q 580 227.5 580 232.5 L 580 307.5 Q 580 312.5 585 312.5 L 625 312.5" class="del-path" marker-end="url(#del-arrow)"/>
+  <path d="M 520 227.5 L 575 227.5 Q 580 227.5 580 232.5 L 580 307.5 Q 580 312.5 585 312.5 L 625 312.5" class="pulse-stream"/>
+
+  <!-- Animated Moving Referral Packet Dots along the visible delegation paths -->
+  <circle cx="0" cy="0" r="4.5" fill="var(--diagram-accent-blue)" class="flow-packet-dot">
+    <animateMotion path="M 220 142.5 L 275 142.5 Q 280 142.5 280 147.5 L 280 222.5 Q 280 227.5 285 227.5 L 325 227.5" dur="2.2s" repeatCount="indefinite"/>
+  </circle>
+
+  <circle cx="0" cy="0" r="4.5" fill="var(--diagram-accent-cyan)" class="flow-packet-dot">
+    <animateMotion path="M 520 227.5 L 575 227.5 Q 580 227.5 580 232.5 L 580 307.5 Q 580 312.5 585 312.5 L 625 312.5" dur="2.2s" begin="1.1s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- DELEGATION LABELS (Placed cleanly ABOVE lines in the 110px inter-card gaps; ZERO overlap) -->
+  <!-- Step 1 Label: In gap between Root (x=220) and TLD (x=330), above the y=142.5 line -->
+  <g transform="translate(232, 112)">
+    <rect x="0" y="0" width="86" height="22" rx="4" fill="var(--diagram-surface)" stroke="var(--header-pill-border)" stroke-width="1.5"/>
+    <text x="43" y="15" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="var(--diagram-accent-blue)" text-anchor="middle">NS com. → TLD</text>
+  </g>
+
+  <!-- Step 2 Label: In gap between TLD (x=520) and Auth (x=630), above the y=227.5 line -->
+  <g transform="translate(526, 197)">
+    <rect x="0" y="0" width="98" height="22" rx="4" fill="var(--diagram-surface)" stroke="var(--header-pill-border)" stroke-width="1.5"/>
+    <text x="49" y="15" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="var(--diagram-accent-cyan)" text-anchor="middle">NS example.com</text>
+  </g>
+
+
+  <!-- TIER 1: ROOT NAMESERVER (x=30, y=95) -->
+  <g transform="translate(30, 95)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="190" height="95" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 182 0 Q 190 0 190 8 L 190 26 L 0 26 Z" fill="var(--diagram-accent-purple-bg)"/>
+    <text x="95" y="17" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-accent-purple)" text-anchor="middle">ROOT ZONE (.)</text>
+
+    <text x="14" y="46" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--diagram-title)">Root Nameserver</text>
+    <text x="14" y="62" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Managed by ICANN / IANA</text>
+    <text x="14" y="78" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="600" fill="var(--diagram-accent-purple)">Delegates TLDs (.com, .org)</text>
+
+    <rect x="0" y="0" width="190" height="95" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- TIER 2: TLD NAMESERVER (x=330, y=180) -->
+  <g transform="translate(330, 180)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="190" height="95" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 182 0 Q 190 0 190 8 L 190 26 L 0 26 Z" fill="var(--diagram-accent-blue-bg)"/>
+    <text x="95" y="17" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-accent-blue)" text-anchor="middle">TLD ZONE (.com)</text>
+
+    <text x="14" y="46" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--diagram-title)">.com TLD Nameserver</text>
+    <text x="14" y="62" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Operated by Verisign Registry</text>
+    <text x="14" y="78" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="600" fill="var(--diagram-accent-blue)">Delegates SLDs (example.com)</text>
+
+    <rect x="0" y="0" width="190" height="95" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- TIER 3: AUTHORITATIVE NAMESERVER (x=630, y=265) -->
+  <g transform="translate(630, 265)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="190" height="95" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 182 0 Q 190 0 190 8 L 190 26 L 0 26 Z" fill="var(--diagram-accent-cyan-bg)"/>
+    <text x="95" y="17" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-accent-cyan)" text-anchor="middle">AUTHORITATIVE ZONE</text>
+
+    <text x="14" y="46" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--diagram-title)">Authoritative Server</text>
+    <text x="14" y="62" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Managed by Org / DNS Host</text>
+    <text x="14" y="78" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="600" fill="var(--diagram-accent-green)">Answers with Zone Records</text>
+
+    <rect x="0" y="0" width="190" height="95" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+
+  <!-- RIGHT PANEL: AUTHORITATIVE DNS ZONE FILE RECORDS (x=840, y=95) -->
+  <g transform="translate(840, 95)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="190" height="265" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 182 0 Q 190 0 190 8 L 190 26 L 0 26 Z" fill="var(--diagram-surface-chip)"/>
+    <text x="95" y="17" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">DNS RECORD TYPES</text>
+
+    <!-- Record Type Rows -->
+    <g transform="translate(10, 34)">
+      <!-- Row 1: A Record -->
+      <rect x="0" y="0" width="44" height="20" rx="3" fill="var(--diagram-accent-blue)"/>
+      <text x="22" y="14" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" fill="var(--badge-blue-text)" text-anchor="middle">A</text>
+      <text x="52" y="14" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">Host IPv4 (93.184.216.34)</text>
+
+      <!-- Row 2: AAAA Record -->
+      <rect x="0" y="26" width="44" height="20" rx="3" fill="var(--diagram-accent-cyan)"/>
+      <text x="22" y="40" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--badge-cyan-text)" text-anchor="middle">AAAA</text>
+      <text x="52" y="40" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">Host IPv6 (128-bit hex)</text>
+
+      <!-- Row 3: CNAME Record -->
+      <rect x="0" y="52" width="44" height="20" rx="3" fill="var(--diagram-accent-green)"/>
+      <text x="22" y="66" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="800" fill="var(--badge-green-text)" text-anchor="middle">CNAME</text>
+      <text x="52" y="66" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">Canonical Alias (subdomain)</text>
+
+      <!-- Row 4: ALIAS Record -->
+      <rect x="0" y="78" width="44" height="20" rx="3" fill="var(--diagram-accent-purple)"/>
+      <text x="22" y="92" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="800" fill="var(--badge-purple-text)" text-anchor="middle">ALIAS</text>
+      <text x="52" y="92" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">Apex alias (at zone root)</text>
+
+      <!-- Row 5: MX Record -->
+      <rect x="0" y="104" width="44" height="20" rx="3" fill="var(--diagram-accent-amber)"/>
+      <text x="22" y="118" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="var(--badge-amber-text)" text-anchor="middle">MX</text>
+      <text x="52" y="118" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">Mail routing &amp; priority</text>
+
+      <!-- Row 6: NS Record -->
+      <rect x="0" y="130" width="44" height="20" rx="3" fill="var(--diagram-accent-blue)"/>
+      <text x="22" y="144" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="var(--badge-blue-text)" text-anchor="middle">NS</text>
+      <text x="52" y="144" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">Delegation name pointer</text>
+
+      <!-- Row 7: TXT Record -->
+      <rect x="0" y="156" width="44" height="20" rx="3" fill="var(--diagram-surface-chip)"/>
+      <text x="22" y="170" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="var(--diagram-title)" text-anchor="middle">TXT</text>
+      <text x="52" y="170" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">Verification, SPF, DKIM</text>
+
+      <!-- TTL Explanation Note -->
+      <rect x="0" y="186" width="170" height="34" rx="4" fill="var(--diagram-surface-subtle)"/>
+      <text x="85" y="200" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" fill="var(--diagram-text-muted)" text-anchor="middle">Zone Time To Live (TTL):</text>
+      <text x="85" y="212" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text-muted)" text-anchor="middle">Resolver cache duration (e.g. 300s)</text>
+    </g>
+
+    <rect x="0" y="0" width="190" height="265" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+
+  <!-- BOTTOM SUMMARY CARD: DOMAINS VS. ZONES & DELEGATION (x=30, y=380) -->
+  <g transform="translate(30, 380)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="1000" height="75" rx="8" fill="var(--diagram-surface)"/>
+    <!-- Left Accent Strip -->
+    <path d="M 0 8 Q 0 0 8 0 L 8 0 L 8 75 L 8 75 Q 0 75 0 67 Z" fill="var(--diagram-accent-blue)"/>
+
+    <g transform="translate(24, 20)">
+      <!-- Row 1: Domain vs Zone Definition -->
+      <text x="0" y="14" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="800" fill="var(--diagram-accent-blue)">DOMAINS VS. ZONES:</text>
+      <text x="175" y="14" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text)">A domain is an entire tree branch (example.com); a zone is an administrative partition managed by one entity.</text>
+
+      <!-- Row 2: Zone Delegation Concept -->
+      <text x="0" y="38" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="800" fill="var(--diagram-accent-green)">ZONE DELEGATION (NS):</text>
+      <text x="175" y="38" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text)">Parent zones hand over sub-domain authority by publishing NS records pointing to the child's authoritative nameservers.</text>
+    </g>
+
+    <rect x="0" y="0" width="1000" height="75" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+</svg>

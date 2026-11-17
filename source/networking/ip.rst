@@ -21,11 +21,30 @@ Main tasks
 - **Routing support**: enabling packet forwarding across interconnected networks.
 - **Fragmentation (IPv4)**: splitting packets to fit path MTU constraints.
 
-IP versions
------------
+IP versions: IPv4 and IPv6
+--------------------------
 
-- **IPv4**: 32-bit addresses (for example, ``192.168.1.1``)
-- **IPv6**: 128-bit addresses (for example, ``2001:db8::1``)
+Every device connecting to an IP network requires a unique IP address to
+communicate. Two versions exist in production today:
+
+* **IPv4 (Internet Protocol version 4)**:
+  A **32-bit numeric address** expressed in **dotted-decimal notation** as four decimal
+  numbers (octets) separated by dots (e.g., ``123.89.46.72``). Each octet represents
+  exactly 8 bits (1 byte), yielding a total address length of 4 bytes (32 bits).
+  With 32 bits, IPv4 supports a theoretical maximum of :math:`2^{32} \approx 4.29\text{ billion}`
+  unique addresses.
+
+  .. code-block:: text
+
+     IPv4 Address:       123    .    89    .    46    .    72
+     Binary Breakdown: 01111011 . 01011001 . 00101110 . 01001000
+     Byte Structure:    1 Byte     1 Byte     1 Byte     1 Byte  = 4 Bytes (32 Bits)
+
+* **IPv6 (Internet Protocol version 6)**:
+  A **128-bit hexadecimal address** written as eight groups of four hexadecimal digits
+  separated by colons (e.g., ``2001:0db8:85a3:0000:0000:8a2e:0370:7334``). Developed to
+  replace IPv4 following global address exhaustion, IPv6 supports :math:`2^{128} \approx 3.4 \times 10^{38}`
+  unique addresses—an effectively inexhaustible pool.
 
 Public and Private Addressing
 -----------------------------
@@ -222,6 +241,61 @@ Quick Memory Trick
    * - **E**
      - ``240 – 255``
      - **Experimental** (Research & link broadcast)
+
+Binary Derivation of Class Boundaries
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The numerical ranges of IPv4 address classes are not arbitrary; they are derived
+directly from the **leading bits** of the first octet. Every octet consists of 8 bits
+with positional binary weights corresponding to powers of 2:
+
+.. code-block:: text
+
+   Bit Position:   2^7    2^6    2^5    2^4    2^3    2^2    2^1    2^0
+   Decimal Value: (128)  (64)   (32)   (16)    (8)    (4)    (2)    (1)
+
+* **Class A (Leading bit: ``0``)**:
+  First octet binary spans ``00000000`` to ``01111111`` (:math:`0` to :math:`127`).
+  Excluding reserved network ``0.0.0.0`` (unspecified address) and ``127.0.0.0/8``
+  (loopback), the usable range is **1 – 126**.
+* **Class B (Leading bits: ``10``)**:
+  First octet binary spans ``10000000`` to ``10111111`` (:math:`128` to :math:`128 + 63 = 191`).
+  The range is **128 – 191**.
+* **Class C (Leading bits: ``110``)**:
+  First octet binary spans ``11000000`` to ``11011111`` (:math:`192` to :math:`192 + 31 = 223`).
+  The range is **192 – 223**.
+* **Class D (Leading bits: ``1110``)**:
+  First octet binary spans ``11100000`` to ``11101111`` (:math:`224` to :math:`224 + 15 = 239`).
+  The range is **224 – 239** (Multicast).
+* **Class E (Leading bits: ``1111``)**:
+  First octet binary spans ``11110000`` to ``11111111`` (:math:`240` to :math:`240 + 15 = 255`).
+  The range is **240 – 255** (Experimental/Research).
+
+Special IP Addresses: Loopback and Default Route
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+* **``0.0.0.0`` (Default Route / Unspecified)**: In routing tables, ``0.0.0.0/0`` denotes
+  the default route (matching all destination networks). When used as a service binding
+  (``0.0.0.0``), it instructs a daemon to listen across all network interfaces.
+* **``127.0.0.0/8`` (Loopback / localhost)**: Any packet sent to ``127.x.x.x`` (most
+  commonly ``127.0.0.1``) loops back directly into the local operating system network stack
+  without ever being transmitted onto a physical wire. This allows software developers to test
+  network applications locally without needing an external network connection or active router.
+
+Network ID vs. Host ID: The Routing Rule
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Every IPv4 address contains two distinct logical parts: a **Network ID** and a **Host ID**.
+The relationship between Network IDs dictates how devices communicate physically:
+
+1. **Direct Connection (Same Network ID)**:
+   Devices configured with the **same Network ID** reside on the same broadcast domain.
+   They can communicate **directly via a Layer 2 switch** using ARP frame delivery
+   without ever invoking a router.
+2. **Router Requirement (Different Network IDs)**:
+   Devices configured with **different Network IDs** reside on separate logical networks.
+   They **cannot communicate directly** through a switch; all packets between them must be
+   transmitted to a **Layer 3 router (Default Gateway)** to be routed.
 
 .. legacy-anchor:: interview-tip-why-classful-addressing-matters-in-the-cidr-era
 
@@ -422,6 +496,133 @@ Workstation 1 transmits data to Workstation 2, traffic flows directly across the
 local Layer 2 switch using ARP resolution—the router is never invoked. The router
 interface (``192.168.10.1``) is only contacted when a host needs to exit the subnet
 to reach the external internet.
+
+Practical Subnetting Walkthrough: Partitioning 192.168.1.0/24 into 4 Subnets
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A **subnet** (subnetwork) is a smaller, logically segmented network created inside
+a larger network block. Subnetting improves routing efficiency, enhances security
+by isolating departmental broadcast domains, and prevents broadcast storm degradation.
+
+.. figure:: assets/ipv4-subnetting-practical-partition.svg
+   :alt: Visual guide to partitioning 192.168.1.0/24 into four /26 subnets of 64 addresses each, showing network IDs, usable host ranges, broadcast addresses, and departmental assignments.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Partitioning a /24 address block into four /26 subnets borrows 2 bits from the host portion, yielding 62 usable addresses per department.
+
+Walkthrough Scenario
+^^^^^^^^^^^^^^^^^^^^
+
+Assume an organization possesses the single Class C network block ``192.168.1.0/24``
+(yielding 256 total IP addresses spanning ``192.168.1.0`` through ``192.168.1.255``).
+The goal is to divide this single network into **4 equal subnets** to isolate departmental
+traffic for printers, staff computers, Wi-Fi endpoints, and internal servers.
+
+Step 1: Calculate the Borrowed Subnet Bits
+""""""""""""""""""""""""""""""""""""""""""""""""""
+
+To create 4 subnets, find the power of 2 that satisfies :math:`2^s \ge 4`:
+
+.. math::
+
+   2^2 = 4 \implies s = 2 \text{ bits borrowed}
+
+Borrowing 2 bits from the 8-bit host portion increases the prefix length from ``/24`` to ``/26``
+(:math:`24 + 2 = 26`). The new subnet mask is:
+
+.. code-block:: text
+
+   Binary Mask:  11111111 . 11111111 . 11111111 . 11000000
+   Decimal Mask:    255   .    255   .    255   .   192   (CIDR: /26)
+
+With 2 bits borrowed, :math:`32 - 26 = 6` host bits remain. Each subnet has:
+
+* **Total IP Addresses**: :math:`2^6 = 64` addresses per subnet.
+* **Usable Host Capacity**: :math:`2^6 - 2 = 62` usable host devices per subnet.
+* **Block Size (Magic Number)**: :math:`256 - 192 = 64`. Network IDs increment by 64.
+
+Step 2: Define Subnet Boundaries and Assignments
+""""""""""""""""""""""""""""""""""""""""""""""""
+
+.. list-table:: Departmental Subnet Allocations
+   :header-rows: 1
+   :widths: 15 22 26 15 22
+
+   * - Subnet
+     - CIDR Prefix
+     - Usable Host Range
+     - Broadcast IP
+     - Department Assignment
+   * - **Subnet 1**
+     - ``192.168.1.0/26``
+     - ``192.168.1.1 – 192.168.1.62``
+     - ``192.168.1.63``
+     - Office Printers
+   * - **Subnet 2**
+     - ``192.168.1.64/26``
+     - ``192.168.1.65 – 192.168.1.126``
+     - ``192.168.1.127``
+     - Staff Workstations
+   * - **Subnet 3**
+     - ``192.168.1.128/26``
+     - ``192.168.1.129 – 192.168.1.190``
+     - ``192.168.1.191``
+     - Wi-Fi Access Endpoints
+   * - **Subnet 4**
+     - ``192.168.1.192/26``
+     - ``192.168.1.193 – 192.168.1.254``
+     - ``192.168.1.255``
+     - Internal Servers
+
+CIDR Prefix and Class Relationship Reference
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. list-table:: CIDR Prefixes, Netmasks, and Historical Class Relations
+   :header-rows: 1
+   :widths: 14 26 18 20 22
+
+   * - CIDR Prefix
+     - Netmask
+     - Total Addresses
+     - Relation to Class
+     - Architectural Note
+   * - ``/32``
+     - ``255.255.255.255``
+     - 1
+     - Class C / 256
+     - Single host in a network / loopback
+   * - ``/26``
+     - ``255.255.255.192``
+     - 64
+     - Class C / 4
+     - Departmental subnet (62 usable hosts)
+   * - ``/25``
+     - ``255.255.255.128``
+     - 128
+     - Class C / 2
+     - Half Class C network (126 usable hosts)
+   * - ``/24``
+     - ``255.255.255.0``
+     - 256
+     - Class C
+     - Standard LAN (254 usable hosts)
+   * - ``/23``
+     - ``255.255.254.0``
+     - 512
+     - Class C * 2
+     - Dual aggregated Class C networks
+   * - ``/16``
+     - ``255.255.0.0``
+     - 65,536
+     - Class B
+     - Enterprise campus network
+   * - ``/8``
+     - ``255.0.0.0``
+     - 16,777,216
+     - Class A
+     - Cloud provider VPC / carrier block
 
 Real-World Value: Why CIDR Matters
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
