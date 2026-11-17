@@ -43,6 +43,7 @@ Follow this structured sequence to build hands-on mastery:
 
 6. **Production Retrieval-Augmented Generation (RAG):**
    Ground model output in :doc:`Production RAG <production_rag/index>`:
+   :doc:`upstream data cleaning and layout-aware extraction <production_rag/data_cleaning>`,
    ingestion pipelines, chunking strategies, page-level citations, strict refusal fallbacks,
    and centralized :doc:`LLM Gateway architecture <production_rag/llm_gateway>` for caching
    and token unit economics.

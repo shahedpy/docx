@@ -1,0 +1,351 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="extract-title extract-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="extract-title">Document Extraction: Naive Flattening vs. Structure Preservation</title>
+  <desc id="extract-desc">Visual comparison showing how naive text extraction interleaves multi-column pages into gibberish and destroys table row/column relationships, contrasted with layout-aware block extraction and declarative row serialization.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #E0F2FE;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-indigo: #4F46E5;
+        --diagram-indigo-surface: #EEF2FF;
+        --diagram-indigo-border: #C7D2FE;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+        --badge-indigo-text: #FFFFFF;
+        --diagram-shadow: rgba(15, 23, 42, 0.06);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #152238;
+          --diagram-surface-subtle: #0F172A;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #38BDF8;
+          --diagram-accent-surface: #082F49;
+          --diagram-accent-border: #0369A1;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #047857;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #78350F;
+          --diagram-danger: #F87171;
+          --diagram-danger-surface: #450A0A;
+          --diagram-danger-border: #991B1B;
+          --diagram-indigo: #818CF8;
+          --diagram-indigo-surface: #1E1B4B;
+          --diagram-indigo-border: #3730A3;
+          --badge-accent-text: #082F49;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+          --badge-danger-text: #450A0A;
+          --badge-indigo-text: #0F172A;
+          --diagram-shadow: rgba(0, 0, 0, 0.35);
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #152238;
+        --diagram-surface-subtle: #0F172A;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #38BDF8;
+        --diagram-accent-surface: #082F49;
+        --diagram-accent-border: #0369A1;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #047857;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #78350F;
+        --diagram-danger: #F87171;
+        --diagram-danger-surface: #450A0A;
+        --diagram-danger-border: #991B1B;
+        --diagram-indigo: #818CF8;
+        --diagram-indigo-surface: #1E1B4B;
+        --diagram-indigo-border: #3730A3;
+        --badge-accent-text: #082F49;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+        --badge-danger-text: #450A0A;
+        --badge-indigo-text: #0F172A;
+        --diagram-shadow: rgba(0, 0, 0, 0.35);
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #E0F2FE;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-indigo: #4F46E5;
+        --diagram-indigo-surface: #EEF2FF;
+        --diagram-indigo-border: #C7D2FE;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+        --badge-indigo-text: #FFFFFF;
+        --diagram-shadow: rgba(15, 23, 42, 0.06);
+      }
+
+      .flow-stream {
+        stroke-dasharray: 6 4;
+        animation: flowDash 2.4s linear infinite;
+      }
+      @keyframes flowDash {
+        to { stroke-dashoffset: -20; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream {
+          animation: none !important;
+        }
+        .flow-packet {
+          display: none !important;
+        }
+        animate, animateMotion {
+          dur: 0s !important;
+          repeatCount: 0 !important;
+        }
+      }
+    </style>
+
+    <filter id="card-shadow-2" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow)" />
+    </filter>
+
+    <marker id="arr-danger-2" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-danger)" />
+    </marker>
+    <marker id="arr-success-2" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-success)" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="500" rx="14" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1" />
+
+  <!-- Header -->
+  <g id="header-group">
+    <rect x="36" y="14" width="260" height="22" rx="5" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
+    <text x="48" y="29" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-danger)" letter-spacing="0.5">EXTRACTION INTEGRITY • SILENT DATA DEFEATS</text>
+
+    <rect x="670" y="14" width="254" height="22" rx="5" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+    <text x="797" y="29" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-accent)" text-anchor="middle">5 Min Inspection Beats 1 Week Debugging</text>
+
+    <text x="36" y="56" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="800" fill="var(--diagram-title)">Document Extraction: Naive Flattening vs. Structure Preservation</text>
+    <text x="36" y="74" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text-muted)">The text you extract is rarely the text on the page; naive extraction creates nonsensical embeddings and breaks retrieval.</text>
+  </g>
+
+  <!-- ==================== CONTAINER 1: MULTI-COLUMN INGESTION (y=88 to 252, h=164) ==================== -->
+  <g id="multi-column-container" filter="url(#card-shadow-2)">
+    <rect x="36" y="88" width="888" height="164" rx="10" fill="var(--diagram-surface)" />
+    <!-- Header Band with square bottom corners -->
+    <path d="M 36 98 A 10 10 0 0 1 46 88 L 914 88 A 10 10 0 0 1 924 98 L 924 114 L 36 114 Z" fill="var(--diagram-surface-strong)" />
+    <text x="48" y="105" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" fill="var(--diagram-title)">CASE A: MULTI-COLUMN LAYOUT INGESTION (PDFs &amp; REPORTS)</text>
+
+    <!-- Subcard 1: The Visual Page (x=52, y=124, w=236, h=114) -->
+    <g transform="translate(52, 124)">
+      <rect width="236" height="114" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <rect x="10" y="8" width="102" height="18" rx="3" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="0.7" />
+      <text x="61" y="20" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">COLUMN 1</text>
+      <rect x="124" y="8" width="102" height="18" rx="3" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="0.7" />
+      <text x="175" y="20" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">COLUMN 2</text>
+
+      <text x="12" y="42" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">
+        <tspan x="12" dy="0">Revenue grew 14%</tspan>
+        <tspan x="12" dy="13">in 2024 across all</tspan>
+        <tspan x="12" dy="13">European sectors...</tspan>
+      </text>
+
+      <text x="126" y="42" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">
+        <tspan x="126" dy="0">Costs fell sharply</tspan>
+        <tspan x="126" dy="13">due to supply chain</tspan>
+        <tspan x="126" dy="13">efficiencies...</tspan>
+      </text>
+
+      <rect x="10" y="88" width="216" height="18" rx="3" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)" stroke-width="0.7" />
+      <text x="118" y="100.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="middle">What human eye reads on the printed page</text>
+    </g>
+
+    <!-- Connectors: Out of Subcard 1 to Naive (top) and Structured (bottom) -->
+    <!-- Line to Naive -->
+    <path d="M 288 156 L 332 156" stroke="var(--diagram-danger)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-danger-2)" />
+    <!-- Line to Layout-Aware -->
+    <path d="M 288 196 L 306 196 Q 312 196 312 201 L 312 216 Q 312 221 318 221 L 626 221 Q 632 221 632 216 L 632 196 L 642 196" fill="none" stroke="var(--diagram-success)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-success-2)" />
+
+    <!-- Subcard 2: Naive Linear Extraction (x=336, y=124, w=286, h=114) -->
+    <g transform="translate(336, 124)">
+      <rect width="286" height="114" rx="6" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
+      <rect x="10" y="8" width="136" height="18" rx="3" fill="var(--diagram-danger)" />
+      <text x="78" y="20.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="800" fill="var(--badge-danger-text)" text-anchor="middle">NAIVE EXTRACTION</text>
+
+      <rect x="10" y="32" width="266" height="42" rx="4" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)" stroke-width="0.7" />
+      <text x="18" y="47" font-family="monospace" font-size="8" fill="var(--diagram-danger)">
+        <tspan x="18" dy="0">"Revenue grew Costs fell 14% in 2024</tspan>
+        <tspan x="18" dy="12">due to sharply across all European..."</tspan>
+      </text>
+
+      <text x="10" y="90" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="600" fill="var(--diagram-danger)">
+        <tspan x="10" dy="0">• Columns interleaved into meaningless word soup</tspan>
+        <tspan x="10" dy="12">• Embeds to garbage vector; zero relevant hits</tspan>
+      </text>
+    </g>
+
+    <!-- Subcard 3: Layout-Aware Block Extraction (x=646, y=124, w=266, h=114) -->
+    <g transform="translate(646, 124)">
+      <rect width="266" height="114" rx="6" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1" />
+      <rect x="10" y="8" width="168" height="18" rx="3" fill="var(--diagram-success)" />
+      <text x="94" y="20.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="800" fill="var(--badge-success-text)" text-anchor="middle">LAYOUT-AWARE (`fitz.blocks`)</text>
+
+      <rect x="10" y="32" width="246" height="42" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-success-border)" stroke-width="0.7" />
+      <text x="18" y="47" font-family="monospace" font-size="8" fill="var(--diagram-success)">
+        <tspan x="18" dy="0">Block 0: "Revenue grew 14% in 2024..."</tspan>
+        <tspan x="18" dy="12">Block 1: "Costs fell sharply due to..."</tspan>
+      </text>
+
+      <text x="10" y="90" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="600" fill="var(--diagram-success)">
+        <tspan x="10" dy="0">• Column bounding boxes separated cleanly</tspan>
+        <tspan x="10" dy="12">• High-fidelity semantic vector representation</tspan>
+      </text>
+    </g>
+
+    <!-- Outer border brought to front -->
+    <rect x="36" y="88" width="888" height="164" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+  </g>
+
+  <!-- ==================== CONTAINER 2: TABULAR DATA INGESTION (y=264 to 428, h=164) ==================== -->
+  <g id="table-container" filter="url(#card-shadow-2)">
+    <rect x="36" y="264" width="888" height="164" rx="10" fill="var(--diagram-surface)" />
+    <path d="M 36 274 A 10 10 0 0 1 46 264 L 914 264 A 10 10 0 0 1 924 274 L 924 290 L 36 290 Z" fill="var(--diagram-surface-strong)" />
+    <text x="48" y="281" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" fill="var(--diagram-title)">CASE B: TABULAR GRID DATA INGESTION (FINANCIALS, SPECS, RATES)</text>
+
+    <!-- Subcard 1: Visual Table Grid (x=52, y=300, w=236, h=114) -->
+    <g transform="translate(52, 300)">
+      <rect width="236" height="114" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <rect x="10" y="8" width="216" height="16" rx="2" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)" stroke-width="0.5" />
+      <text x="20" y="19" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="700" fill="var(--diagram-title)">Region</text>
+      <text x="75" y="19" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="700" fill="var(--diagram-title)">Plan</text>
+      <text x="130" y="19" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="700" fill="var(--diagram-title)">Q1 MRR</text>
+      <text x="185" y="19" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="700" fill="var(--diagram-title)">Q2 MRR</text>
+
+      <line x1="10" y1="44" x2="226" y2="44" stroke="var(--diagram-border-subtle)" stroke-width="0.7" />
+      <text x="20" y="38" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text)">EMEA</text>
+      <text x="75" y="38" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text)">Pro</text>
+      <text x="130" y="38" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text)">$4.2M</text>
+      <text x="185" y="38" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text)">$5.1M</text>
+
+      <line x1="10" y1="64" x2="226" y2="64" stroke="var(--diagram-border-subtle)" stroke-width="0.7" />
+      <text x="20" y="58" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text)">APAC</text>
+      <text x="75" y="58" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text)">Ent</text>
+      <text x="130" y="58" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text)">$3.3M</text>
+      <text x="185" y="58" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text)">$3.9M</text>
+
+      <rect x="10" y="88" width="216" height="18" rx="3" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="0.7" />
+      <text x="118" y="100.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">Rows &amp; Columns Carry Core Relational Meaning</text>
+    </g>
+
+    <!-- Connectors -->
+    <path d="M 288 332 L 332 332" stroke="var(--diagram-danger)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-danger-2)" />
+    <path d="M 288 372 L 306 372 Q 312 372 312 377 L 312 392 Q 312 397 318 397 L 626 397 Q 632 397 632 392 L 632 372 L 642 372" fill="none" stroke="var(--diagram-success)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-success-2)" />
+
+    <!-- Subcard 2: Naive Flattened Table (x=336, y=300, w=286, h=114) -->
+    <g transform="translate(336, 300)">
+      <rect width="286" height="114" rx="6" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
+      <rect x="10" y="8" width="146" height="18" rx="3" fill="var(--diagram-danger)" />
+      <text x="83" y="20.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="800" fill="var(--badge-danger-text)" text-anchor="middle">NAIVE FLATTENED STRING</text>
+
+      <rect x="10" y="32" width="266" height="42" rx="4" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)" stroke-width="0.7" />
+      <text x="18" y="47" font-family="monospace" font-size="7.5" fill="var(--diagram-danger)">
+        <tspan x="18" dy="0">"Region Plan Q1 MRR Q2 MRR EMEA Pro</tspan>
+        <tspan x="18" dy="12">$4.2M $5.1M APAC Ent $3.3M $3.9M"</tspan>
+      </text>
+
+      <text x="10" y="90" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="600" fill="var(--diagram-danger)">
+        <tspan x="10" dy="0">• Spatial relations obliterated; numbers unmapped</tspan>
+        <tspan x="10" dy="12">• LLM hallucinates values or states "I don't know"</tspan>
+      </text>
+    </g>
+
+    <!-- Subcard 3: Structure-Preserving Tables (x=646, y=300, w=266, h=114) -->
+    <g transform="translate(646, 300)">
+      <rect width="266" height="114" rx="6" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1" />
+      <rect x="10" y="8" width="186" height="18" rx="3" fill="var(--diagram-success)" />
+      <text x="103" y="20.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="800" fill="var(--badge-success-text)" text-anchor="middle">MARKDOWN &amp; ROW SENTENCES</text>
+
+      <rect x="10" y="32" width="246" height="42" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-success-border)" stroke-width="0.7" />
+      <text x="16" y="47" font-family="monospace" font-size="7" fill="var(--diagram-success)">
+        <tspan x="16" dy="0">Small: "| Region | Plan | Q1 MRR | Q2 MRR |"</tspan>
+        <tspan x="16" dy="12">Large: "EMEA Pro Q1 MRR is $4.2M, Q2 is $5.1M"</tspan>
+      </text>
+
+      <text x="10" y="90" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="600" fill="var(--diagram-success)">
+        <tspan x="10" dy="0">• Markdown maintains matrix for small tables</tspan>
+        <tspan x="10" dy="12">• Row sentences make large tables 100% retrievable</tspan>
+      </text>
+    </g>
+
+    <rect x="36" y="264" width="888" height="164" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+  </g>
+
+  <!-- ==================== FOOTER SUMMARY ==================== -->
+  <g id="summary-banner-2" transform="translate(36, 442)">
+    <rect width="888" height="44" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+    <path d="M 0 8 A 8 8 0 0 1 8 0 L 14 0 L 14 44 L 8 44 A 8 8 0 0 1 0 36 Z" fill="var(--diagram-success)" />
+    <text x="26" y="18" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="750" fill="var(--diagram-title)">
+      Core Extractor Decision Rule:
+      <tspan font-weight="400" fill="var(--diagram-text)"> Does extract_text() return real text? If NO, route to OCR pipeline. If YES, verify multi-column blocks and tables.</tspan>
+    </text>
+    <text x="26" y="33" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-text-muted)">
+      Table Rule of Thumb:
+      <tspan font-weight="400" fill="var(--diagram-text)"> Small tables stay as markdown inside chunks; large tables become row-level declarative sentences. Never flatten into space-separated strings.</tspan>
+    </text>
+  </g>
+</svg>

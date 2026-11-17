@@ -6,6 +6,10 @@ Parsing quality sets a ceiling on every later stage: a retriever cannot find
 text that was dropped, garbled, or attached to the wrong page during
 extraction.
 
+For the complete upstream document preparation guide—covering multi-column
+extraction, table serialization, Unicode normalisation, ligature repair,
+boilerplate removal, and multi-tier deduplication—see :doc:`data_cleaning`.
+
 Design the ingestion job to:
 
 1. **Handle formats explicitly.** Select and validate parsers for the formats
@@ -115,3 +119,11 @@ fingerprint and embedding configuration. If that configuration changes,
 create and evaluate a compatible index version, then migrate traffic and
 retire the old index according to a rollback plan. Do not compare vectors
 from incompatible embedding spaces.
+
+Related Topics
+--------------
+
+* :doc:`data_cleaning` covers upstream extraction, sanitization, boilerplate removal, structure preservation, deduplication, and quality validation.
+* :doc:`retrieval_and_generation` covers two-stage retrieval (bi-encoders and cross-encoders) and prompt context formatting.
+* :doc:`llm_gateway` covers centralized LLM gateway caching, query deduplication, model routing, and cost telemetry.
+* :doc:`../vector_database/index` covers vector similarity metrics and indexing algorithms (HNSW, IVF).

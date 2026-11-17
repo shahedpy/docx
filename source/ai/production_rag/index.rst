@@ -139,7 +139,8 @@ Complete RAG Architecture
 Choose a guide
 --------------
 
-* :doc:`ingestion` covers parsing, chunking strategies, dense neural encoding, and vector index lifecycle.
+* :doc:`data_cleaning` covers upstream extraction, sanitization, boilerplate removal, structure preservation, deduplication, and quality validation.
+* :doc:`ingestion` covers chunking strategies, dense neural encoding, and vector index lifecycle.
 * :doc:`retrieval_and_generation` covers two-stage retrieval (bi-encoders and cross-encoders), multi-source request lifecycles, and context assembly.
 * :doc:`llm_gateway` covers telemetry (Count), exact and semantic caching (Cache), model routing (Route), and RAG cost explainability (Explain).
 * :doc:`faiss_example` demonstrates a hands-on local retrieval implementation in Python.
@@ -158,6 +159,7 @@ the :doc:`Artificial Intelligence curriculum <../index>`.
 .. toctree::
    :maxdepth: 1
 
+   data_cleaning
    ingestion
    retrieval_and_generation
    llm_gateway

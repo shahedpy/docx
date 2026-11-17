@@ -1,0 +1,282 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" role="img" aria-labelledby="dedupe-title dedupe-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="dedupe-title">Three-Tier Deduplication and Version Conflict Governance</title>
+  <desc id="dedupe-desc">Architecture showing exact, near, and semantic deduplication strategies to preserve top-k retrieval diversity alongside version conflict resolution to eliminate contradictory policy hallucinations.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #E0F2FE;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-indigo: #4F46E5;
+        --diagram-indigo-surface: #EEF2FF;
+        --diagram-indigo-border: #C7D2FE;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+        --badge-indigo-text: #FFFFFF;
+        --diagram-shadow: rgba(15, 23, 42, 0.06);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #152238;
+          --diagram-surface-subtle: #0F172A;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #38BDF8;
+          --diagram-accent-surface: #082F49;
+          --diagram-accent-border: #0369A1;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #047857;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #78350F;
+          --diagram-danger: #F87171;
+          --diagram-danger-surface: #450A0A;
+          --diagram-danger-border: #991B1B;
+          --diagram-indigo: #818CF8;
+          --diagram-indigo-surface: #1E1B4B;
+          --diagram-indigo-border: #3730A3;
+          --badge-accent-text: #082F49;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+          --badge-danger-text: #450A0A;
+          --badge-indigo-text: #0F172A;
+          --diagram-shadow: rgba(0, 0, 0, 0.35);
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #152238;
+        --diagram-surface-subtle: #0F172A;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #38BDF8;
+        --diagram-accent-surface: #082F49;
+        --diagram-accent-border: #0369A1;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #047857;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #78350F;
+        --diagram-danger: #F87171;
+        --diagram-danger-surface: #450A0A;
+        --diagram-danger-border: #991B1B;
+        --diagram-indigo: #818CF8;
+        --diagram-indigo-surface: #1E1B4B;
+        --diagram-indigo-border: #3730A3;
+        --badge-accent-text: #082F49;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+        --badge-danger-text: #450A0A;
+        --badge-indigo-text: #0F172A;
+        --diagram-shadow: rgba(0, 0, 0, 0.35);
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #E0F2FE;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-indigo: #4F46E5;
+        --diagram-indigo-surface: #EEF2FF;
+        --diagram-indigo-border: #C7D2FE;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+        --badge-indigo-text: #FFFFFF;
+        --diagram-shadow: rgba(15, 23, 42, 0.06);
+      }
+    </style>
+
+    <filter id="card-shadow-3" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow)" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="480" rx="14" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1" />
+
+  <!-- Header -->
+  <g id="header-group">
+    <rect x="36" y="14" width="286" height="22" rx="5" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1" />
+    <text x="48" y="29" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-warning)" letter-spacing="0.5">CORPUS PURITY • DEDUPLICATION &amp; GOVERNANCE</text>
+
+    <rect x="710" y="14" width="214" height="22" rx="5" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+    <text x="817" y="29" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-accent)" text-anchor="middle">Every Top-k Slot Must Count</text>
+
+    <text x="36" y="56" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="800" fill="var(--diagram-title)">Three-Tier Deduplication &amp; Version Conflict Governance</text>
+    <text x="36" y="74" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text-muted)">Unchecked duplicates crowd out relevant passages; unmanaged versions force models into arbitrary hallucinations.</text>
+  </g>
+
+  <!-- ==================== LEFT CONTAINER: DEDUPLICATION TIERS (x=36, w=430, y=88 to 418, h=330) ==================== -->
+  <g id="dedupe-tiers-container" filter="url(#card-shadow-3)">
+    <rect x="36" y="88" width="430" height="330" rx="10" fill="var(--diagram-surface)" />
+    <path d="M 36 98 A 10 10 0 0 1 46 88 L 456 88 A 10 10 0 0 1 466 98 L 466 114 L 36 114 Z" fill="var(--diagram-surface-strong)" />
+    <text x="48" y="105" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" fill="var(--diagram-title)">THREE DEDUPLICATION TIERS (COST VS. PRECISION)</text>
+
+    <!-- Tier 1: Exact Duplicate (y=124, h=62) -->
+    <g transform="translate(50, 124)">
+      <rect width="402" height="62" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <rect x="10" y="8" width="102" height="18" rx="3" fill="var(--diagram-success)" />
+      <text x="61" y="20.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="800" fill="var(--badge-success-text)" text-anchor="middle">1. EXACT DUPLICATE</text>
+      <rect x="328" y="8" width="64" height="18" rx="3" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="0.7" />
+      <text x="360" y="20.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">CHEAP O(1)</text>
+
+      <text x="10" y="38" font-family="monospace" font-size="7.5" fill="var(--diagram-text)">sha256(normalize_spaces(text.lower()))</text>
+      <text x="10" y="52" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)">Drops identical uploads, replicated sections, and redundant records.</text>
+    </g>
+
+    <!-- Tier 2: Near Duplicate (y=194, h=62) -->
+    <g transform="translate(50, 194)">
+      <rect width="402" height="62" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <rect x="10" y="8" width="98" height="18" rx="3" fill="var(--diagram-accent)" />
+      <text x="59" y="20.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="800" fill="var(--badge-accent-text)" text-anchor="middle">2. NEAR DUPLICATE</text>
+      <rect x="332" y="8" width="60" height="18" rx="3" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="0.7" />
+      <text x="362" y="20.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">MEDIUM</text>
+
+      <text x="10" y="38" font-family="monospace" font-size="7.5" fill="var(--diagram-text)">Jaccard = len(sa &amp; sb) / len(sa | sb) &gt; 0.90</text>
+      <text x="10" y="52" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)">Shingling / MinHash catches minor wording tweaks and revisions.</text>
+    </g>
+
+    <!-- Tier 3: Semantic Duplicate (y=264, h=62) -->
+    <g transform="translate(50, 264)">
+      <rect width="402" height="62" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <rect x="10" y="8" width="112" height="18" rx="3" fill="var(--diagram-indigo)" />
+      <text x="66" y="20.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="800" fill="var(--badge-indigo-text)" text-anchor="middle">3. SEMANTIC DUPLICATE</text>
+      <rect x="334" y="8" width="58" height="18" rx="3" fill="var(--diagram-indigo-surface)" stroke="var(--diagram-indigo-border)" stroke-width="0.7" />
+      <text x="363" y="20.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" fill="var(--diagram-indigo)" text-anchor="middle">COSTLY</text>
+
+      <text x="10" y="38" font-family="monospace" font-size="7.5" fill="var(--diagram-text)">cosine_similarity(emb_i, emb_j) &gt; 0.95</text>
+      <text x="10" y="52" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)">Identifies paraphrased policies across wikis and email threads.</text>
+    </g>
+
+    <!-- Danger Callout Box (y=334, h=74) -->
+    <g transform="translate(50, 334)">
+      <rect width="402" height="74" rx="6" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
+      <text x="12" y="19" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--diagram-danger)">CRITICAL IMPACT ON RETRIEVAL QUALITY</text>
+      <text x="12" y="35" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">
+        <tspan x="12" dy="0">Without deduplication, top_k = 5 returns 5 copies of the same refund</tspan>
+        <tspan x="12" dy="13">policy (v2, v3, FAQ page, support email). Every diverse evidence slot is</tspan>
+        <tspan x="12" dy="13">exhausted, starving the model of supplementary context.</tspan>
+      </text>
+    </g>
+
+    <rect x="36" y="88" width="430" height="330" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+  </g>
+
+  <!-- ==================== RIGHT CONTAINER: VERSION CONFLICTS (x=494, w=430, y=88 to 418, h=330) ==================== -->
+  <g id="versioning-container" filter="url(#card-shadow-3)">
+    <rect x="494" y="88" width="430" height="330" rx="10" fill="var(--diagram-surface)" />
+    <path d="M 494 98 A 10 10 0 0 1 504 88 L 914 88 A 10 10 0 0 1 924 98 L 924 114 L 494 114 Z" fill="var(--diagram-warning-surface)" />
+    <text x="506" y="105" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" fill="var(--diagram-warning)">VERSION CONFLICTS &amp; CONTRADICTION GOVERNANCE</text>
+
+    <!-- The Contradiction Hazard Box (y=124, h=76) -->
+    <g transform="translate(508, 124)">
+      <rect width="402" height="76" rx="6" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
+      <rect x="10" y="8" width="144" height="18" rx="3" fill="var(--diagram-danger)" />
+      <text x="82" y="20.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="800" fill="var(--badge-danger-text)" text-anchor="middle">CONTRADICTION HAZARD</text>
+
+      <text x="12" y="38" font-family="monospace" font-size="7.5" fill="var(--diagram-danger)">
+        <tspan x="12" dy="0">policy_v2.pdf : "Refunds processed within 14 days."</tspan>
+        <tspan x="12" dy="12">policy_v3.pdf : "Refunds processed within 30 days."</tspan>
+      </text>
+      <text x="12" y="68" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="600" fill="var(--diagram-text)">If both indexed, model picks randomly or blends an untrue compromise.</text>
+    </g>
+
+    <!-- Three Remediation Solutions (y=208, h=118) -->
+    <g transform="translate(508, 208)">
+      <rect width="402" height="118" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+
+      <!-- Fix 1 -->
+      <rect x="10" y="8" width="124" height="18" rx="3" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="0.7" />
+      <text x="72" y="20" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="800" fill="var(--diagram-success)" text-anchor="middle">1. INDEX CURRENT ONLY</text>
+      <text x="144" y="20" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text)">Superseded documents never enter vector index</text>
+
+      <!-- Fix 2 -->
+      <rect x="10" y="44" width="124" height="18" rx="3" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="0.7" />
+      <text x="72" y="56" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="800" fill="var(--diagram-accent)" text-anchor="middle">2. METADATA FILTER</text>
+      <text x="144" y="56" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text)">Enforce filter={"status": "current"} at retrieval</text>
+
+      <!-- Fix 3 -->
+      <rect x="10" y="80" width="124" height="18" rx="3" fill="var(--diagram-indigo-surface)" stroke="var(--diagram-indigo-border)" stroke-width="0.7" />
+      <text x="72" y="92" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="800" fill="var(--diagram-indigo)" text-anchor="middle">3. RECENCY RANKING</text>
+      <text x="144" y="92" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text)">Boost effective_date during cross-encoder rerank</text>
+    </g>
+
+    <!-- Governance Callout (y=334, h=74) -->
+    <g transform="translate(508, 334)">
+      <rect width="402" height="74" rx="6" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1" />
+      <text x="12" y="19" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--diagram-warning)">THE CORE GOVERNANCE QUESTION</text>
+      <text x="12" y="35" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">
+        <tspan x="12" dy="0">"Who marks a document superseded in your organization?"</tspan>
+        <tspan x="12" dy="13">If the answer is "nobody", no reranker or prompt can prevent the</tspan>
+        <tspan x="12" dy="13">index from silently drifting into contradictory enterprise assertions.</tspan>
+      </text>
+    </g>
+
+    <rect x="494" y="88" width="430" height="330" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+  </g>
+
+  <!-- ==================== FOOTER SUMMARY ==================== -->
+  <g id="summary-banner-3" transform="translate(36, 428)">
+    <rect width="888" height="40" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+    <path d="M 0 8 A 8 8 0 0 1 8 0 L 14 0 L 14 40 L 8 40 A 8 8 0 0 1 0 32 Z" fill="var(--diagram-warning)" />
+    <text x="26" y="16" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="750" fill="var(--diagram-title)">
+      Corpus Hygiene Principle:
+      <tspan font-weight="400" fill="var(--diagram-text)"> Deduplication maximizes top-k context diversity; document status metadata prevents fatal version collisions.</tspan>
+    </text>
+    <text x="26" y="30" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-text-muted)">
+      Implementation:
+      <tspan font-weight="400" fill="var(--diagram-text)"> Combine hash deduplication with explicit status="current" metadata filters to keep vector candidate pools pure.</tspan>
+    </text>
+  </g>
+</svg>

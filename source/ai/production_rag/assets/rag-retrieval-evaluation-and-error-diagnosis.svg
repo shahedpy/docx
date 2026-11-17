@@ -1,0 +1,296 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="eval-diag-title eval-diag-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="eval-diag-title">Deterministic Retrieval Evaluation and Production Error Matrix</title>
+  <desc id="eval-diag-desc">Three-step deterministic retrieval evaluation methodology using Hit Rate and MRR alongside a diagnostic root-cause matrix mapping reported LLM symptoms to upstream data defects.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #E0F2FE;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-indigo: #4F46E5;
+        --diagram-indigo-surface: #EEF2FF;
+        --diagram-indigo-border: #C7D2FE;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+        --badge-indigo-text: #FFFFFF;
+        --diagram-shadow: rgba(15, 23, 42, 0.06);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #152238;
+          --diagram-surface-subtle: #0F172A;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #38BDF8;
+          --diagram-accent-surface: #082F49;
+          --diagram-accent-border: #0369A1;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #047857;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #78350F;
+          --diagram-danger: #F87171;
+          --diagram-danger-surface: #450A0A;
+          --diagram-danger-border: #991B1B;
+          --diagram-indigo: #818CF8;
+          --diagram-indigo-surface: #1E1B4B;
+          --diagram-indigo-border: #3730A3;
+          --badge-accent-text: #082F49;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+          --badge-danger-text: #450A0A;
+          --badge-indigo-text: #0F172A;
+          --diagram-shadow: rgba(0, 0, 0, 0.35);
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #152238;
+        --diagram-surface-subtle: #0F172A;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #38BDF8;
+        --diagram-accent-surface: #082F49;
+        --diagram-accent-border: #0369A1;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #047857;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #78350F;
+        --diagram-danger: #F87171;
+        --diagram-danger-surface: #450A0A;
+        --diagram-danger-border: #991B1B;
+        --diagram-indigo: #818CF8;
+        --diagram-indigo-surface: #1E1B4B;
+        --diagram-indigo-border: #3730A3;
+        --badge-accent-text: #082F49;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+        --badge-danger-text: #450A0A;
+        --badge-indigo-text: #0F172A;
+        --diagram-shadow: rgba(0, 0, 0, 0.35);
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #E0F2FE;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-indigo: #4F46E5;
+        --diagram-indigo-surface: #EEF2FF;
+        --diagram-indigo-border: #C7D2FE;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+        --badge-indigo-text: #FFFFFF;
+        --diagram-shadow: rgba(15, 23, 42, 0.06);
+      }
+    </style>
+
+    <filter id="card-shadow-5" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow)" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="520" rx="14" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1" />
+
+  <!-- Header -->
+  <g id="header-group">
+    <rect x="36" y="14" width="296" height="22" rx="5" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1" />
+    <text x="48" y="29" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-success)" letter-spacing="0.5">RETRIEVAL BENCHMARKING • DIAGNOSTIC MATRIX</text>
+
+    <rect x="714" y="14" width="210" height="22" rx="5" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+    <text x="819" y="29" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-accent)" text-anchor="middle">Measure Retrieval, Not Vibes</text>
+
+    <text x="36" y="56" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="800" fill="var(--diagram-title)">Deterministic Retrieval Evaluation &amp; Production Error Matrix</text>
+    <text x="36" y="74" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text-muted)">Benchmark retrieval with cheap deterministic metrics before tuning prompts; diagnose runtime symptoms back to data causes.</text>
+  </g>
+
+  <!-- ==================== LEFT CONTAINER: EVALUATION LOOP (x=36, w=430, y=88 to 448, h=360) ==================== -->
+  <g id="eval-loop-container" filter="url(#card-shadow-5)">
+    <rect x="36" y="88" width="430" height="360" rx="10" fill="var(--diagram-surface)" />
+    <path d="M 36 98 A 10 10 0 0 1 46 88 L 456 88 A 10 10 0 0 1 466 98 L 466 114 L 36 114 Z" fill="var(--diagram-success-surface)" />
+    <text x="48" y="105" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" fill="var(--diagram-success)">DETERMINISTIC RETRIEVAL EVALUATION LOOP</text>
+
+    <!-- Step 1: Golden Set (y=122, h=62) -->
+    <g transform="translate(50, 122)">
+      <rect width="402" height="62" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <rect x="10" y="8" width="128" height="18" rx="3" fill="var(--diagram-accent)" />
+      <text x="74" y="20.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="800" fill="var(--badge-accent-text)" text-anchor="middle">1. BUILD GOLDEN SET</text>
+      <rect x="330" y="8" width="62" height="18" rx="3" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="0.7" />
+      <text x="361" y="20.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">DO ONCE</text>
+
+      <text x="12" y="38" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="600" fill="var(--diagram-title)">Curate 30–50 representative domain queries</text>
+      <text x="12" y="52" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)">Map each question to its expected ground-truth chunk IDs.</text>
+    </g>
+
+    <!-- Step 2: Measure Baseline & Isolate (y=190, h=62) -->
+    <g transform="translate(50, 190)">
+      <rect width="402" height="62" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <rect x="10" y="8" width="138" height="18" rx="3" fill="var(--diagram-warning)" />
+      <text x="79" y="20.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="800" fill="var(--badge-warning-text)" text-anchor="middle">2. ISOLATE ONE CHANGE</text>
+      <rect x="330" y="8" width="62" height="18" rx="3" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="0.7" />
+      <text x="361" y="20.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" fill="var(--diagram-warning)" text-anchor="middle">ISOLATE</text>
+
+      <text x="12" y="38" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="600" fill="var(--diagram-title)">Benchmark baseline, then modify ONE cleaning rule</text>
+      <text x="12" y="52" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)">E.g., add heading path, or de-hyphenate, or remove boilerplate.</text>
+    </g>
+
+    <!-- Step 3: Re-measure & Decide (y=258, h=62) -->
+    <g transform="translate(50, 258)">
+      <rect width="402" height="62" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <rect x="10" y="8" width="128" height="18" rx="3" fill="var(--diagram-success)" />
+      <text x="74" y="20.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="800" fill="var(--badge-success-text)" text-anchor="middle">3. RE-MEASURE &amp; DECIDE</text>
+      <rect x="330" y="8" width="62" height="18" rx="3" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="0.7" />
+      <text x="361" y="20.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">DECIDE</text>
+
+      <text x="12" y="38" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="600" fill="var(--diagram-title)">Compare Hit Rate @ k and MRR @ k against baseline</text>
+      <text x="12" y="52" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)">Adopt if metrics improve; immediately revert if regression occurs.</text>
+    </g>
+
+    <!-- Metrics Callout (y=328, h=108) -->
+    <g transform="translate(50, 328)">
+      <rect width="402" height="108" rx="6" fill="var(--diagram-indigo-surface)" stroke="var(--diagram-indigo-border)" stroke-width="1" />
+      <text x="12" y="18" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="var(--diagram-indigo)">DETERMINISTIC RETRIEVAL METRICS (NO LLM REQUIRED)</text>
+
+      <text x="12" y="36" font-family="monospace" font-size="7.5" fill="var(--diagram-text)">Hit Rate @ k = count(expected in top_k) / len(eval_set)</text>
+      <text x="12" y="50" font-family="monospace" font-size="7.5" fill="var(--diagram-text)">MRR @ k      = mean(1 / (rank_of_first_expected_match + 1))</text>
+
+      <rect x="10" y="62" width="382" height="38" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-indigo-border)" stroke-width="0.7" />
+      <text x="20" y="77" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" fill="var(--diagram-indigo)">Zero LLM in the Loop:</text>
+      <text x="20" y="90" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text-muted)">Retrieval benchmarks execute in milliseconds at $0.00 inference cost.</text>
+    </g>
+
+    <rect x="36" y="88" width="430" height="360" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+  </g>
+
+  <!-- ==================== RIGHT CONTAINER: DIAGNOSTIC MATRIX (x=494, w=430, y=88 to 448, h=360) ==================== -->
+  <g id="diagnostic-matrix-container" filter="url(#card-shadow-5)">
+    <rect x="494" y="88" width="430" height="360" rx="10" fill="var(--diagram-surface)" />
+    <path d="M 494 98 A 10 10 0 0 1 504 88 L 914 88 A 10 10 0 0 1 924 98 L 924 114 L 494 114 Z" fill="var(--diagram-danger-surface)" />
+    <text x="506" y="105" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" fill="var(--diagram-danger)">ROOT CAUSE MATRIX: SYMPTOM VS. UPSTREAM DATA BUG</text>
+
+    <!-- Table Header (y=122, h=20) -->
+    <g transform="translate(506, 122)">
+      <rect width="406" height="20" rx="3" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)" stroke-width="0.7" />
+      <text x="12" y="14" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="800" fill="var(--diagram-title)">REPORTED SYMPTOM</text>
+      <text x="176" y="14" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="800" fill="var(--diagram-title)">UPSTREAM ROOT CAUSE IN CORPUS</text>
+    </g>
+
+    <!-- Table Rows (y=146 to 346, 7 rows of h=28) -->
+    <g transform="translate(506, 146)">
+      <!-- Row 1 -->
+      <rect y="0" width="406" height="26" rx="3" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="0.5" />
+      <text x="10" y="16.5" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="700" fill="var(--diagram-danger)">"model hallucinated"</text>
+      <text x="176" y="16.5" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text)">Right chunk was never retrieved</text>
+
+      <!-- Row 2 -->
+      <rect y="29" width="406" height="26" rx="3" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="0.5" />
+      <text x="10" y="45.5" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="700" fill="var(--diagram-danger)">"answer is half right"</text>
+      <text x="176" y="45.5" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text)">Answer split across arbitrary chunk boundary</text>
+
+      <!-- Row 3 -->
+      <rect y="58" width="406" height="26" rx="3" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="0.5" />
+      <text x="10" y="74.5" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="700" fill="var(--diagram-danger)">"scores all ~0.70"</text>
+      <text x="176" y="74.5" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text)">Boilerplate headers on every chunk</text>
+
+      <!-- Row 4 -->
+      <rect y="87" width="406" height="26" rx="3" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="0.5" />
+      <text x="10" y="103.5" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="700" fill="var(--diagram-danger)">"top_k is all identical"</text>
+      <text x="176" y="103.5" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text)">No deduplication (5 copies of same doc)</text>
+
+      <!-- Row 5 -->
+      <rect y="116" width="406" height="26" rx="3" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="0.5" />
+      <text x="10" y="132.5" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="700" fill="var(--diagram-danger)">"cites outdated policy"</text>
+      <text x="176" y="132.5" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text)">Old chunks never deleted upon update</text>
+
+      <!-- Row 6 -->
+      <rect y="145" width="406" height="26" rx="3" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="0.5" />
+      <text x="10" y="161.5" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="700" fill="var(--diagram-danger)">"numbers are wrong"</text>
+      <text x="176" y="161.5" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text)">Table flattened during extraction</text>
+
+      <!-- Row 7 -->
+      <rect y="174" width="406" height="26" rx="3" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="0.5" />
+      <text x="10" y="190.5" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="700" fill="var(--diagram-danger)">"worse after upgrade"</text>
+      <text x="176" y="190.5" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text)">Embedding changed without corpus rebuild</text>
+    </g>
+
+    <!-- Bottom Diagnosis Banner (y=360, h=76) -->
+    <g transform="translate(506, 360)">
+      <rect width="406" height="76" rx="6" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
+      <text x="12" y="18" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="var(--diagram-danger)">THE CARDINAL PRODUCTION PRINCIPLE</text>
+      <text x="12" y="34" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">
+        <tspan x="12" dy="0" font-weight="700">"Every row is a data bug wearing a model bug's clothes."</tspan>
+        <tspan x="12" dy="13">No embedding model, reranker, or clever system prompt can fix an</tspan>
+        <tspan x="12" dy="13">upstream data defect. Always check the indexed corpus first.</tspan>
+      </text>
+    </g>
+
+    <rect x="494" y="88" width="430" height="360" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+  </g>
+
+  <!-- ==================== FOOTER SUMMARY ==================== -->
+  <g id="summary-banner-5" transform="translate(36, 458)">
+    <rect width="888" height="42" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+    <path d="M 0 8 A 8 8 0 0 1 8 0 L 14 0 L 14 42 L 8 42 A 8 8 0 0 1 0 34 Z" fill="var(--diagram-success)" />
+    <text x="26" y="17" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="750" fill="var(--diagram-title)">
+      Production Pipeline Checklist:
+      <tspan font-weight="400" fill="var(--diagram-text)"> Sixteen audit boxes across Extraction, Structure, Cleaning, and Freshness.</tspan>
+    </text>
+    <text x="26" y="32" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-text-muted)">
+      Golden Rule:
+      <tspan font-weight="400" fill="var(--diagram-text)"> Any unticked data cleaning box is a significantly cheaper and more permanent fix than swapping your embedding model.</tspan>
+    </text>
+  </g>
+</svg>

@@ -1,0 +1,416 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="clean-pipe-title clean-pipe-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="clean-pipe-title">The Seven-Stage RAG Data Preparation Pipeline</title>
+  <desc id="clean-pipe-desc">Comprehensive architectural flow showing the 7 stages of enterprise RAG data cleaning: Source Ingestion, Layout-Aware Extraction, Normalization and Sanitization, Hierarchy Structuring, Multi-Tier Deduplication, Metadata Enrichment, and Structural Chunking with Pre-Index Quality Validation.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #E0F2FE;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-indigo: #4F46E5;
+        --diagram-indigo-surface: #EEF2FF;
+        --diagram-indigo-border: #C7D2FE;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+        --badge-indigo-text: #FFFFFF;
+        --diagram-shadow: rgba(15, 23, 42, 0.06);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #152238;
+          --diagram-surface-subtle: #0F172A;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #38BDF8;
+          --diagram-accent-surface: #082F49;
+          --diagram-accent-border: #0369A1;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #047857;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #78350F;
+          --diagram-danger: #F87171;
+          --diagram-danger-surface: #450A0A;
+          --diagram-danger-border: #991B1B;
+          --diagram-indigo: #818CF8;
+          --diagram-indigo-surface: #1E1B4B;
+          --diagram-indigo-border: #3730A3;
+          --badge-accent-text: #082F49;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+          --badge-danger-text: #450A0A;
+          --badge-indigo-text: #0F172A;
+          --diagram-shadow: rgba(0, 0, 0, 0.35);
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #152238;
+        --diagram-surface-subtle: #0F172A;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #38BDF8;
+        --diagram-accent-surface: #082F49;
+        --diagram-accent-border: #0369A1;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #047857;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #78350F;
+        --diagram-danger: #F87171;
+        --diagram-danger-surface: #450A0A;
+        --diagram-danger-border: #991B1B;
+        --diagram-indigo: #818CF8;
+        --diagram-indigo-surface: #1E1B4B;
+        --diagram-indigo-border: #3730A3;
+        --badge-accent-text: #082F49;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+        --badge-danger-text: #450A0A;
+        --badge-indigo-text: #0F172A;
+        --diagram-shadow: rgba(0, 0, 0, 0.35);
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #E0F2FE;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-indigo: #4F46E5;
+        --diagram-indigo-surface: #EEF2FF;
+        --diagram-indigo-border: #C7D2FE;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+        --badge-indigo-text: #FFFFFF;
+        --diagram-shadow: rgba(15, 23, 42, 0.06);
+      }
+
+      .flow-stream {
+        stroke-dasharray: 6 4;
+        animation: flowDash 2.4s linear infinite;
+      }
+      @keyframes flowDash {
+        to { stroke-dashoffset: -20; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream {
+          animation: none !important;
+        }
+        .flow-packet {
+          display: none !important;
+        }
+        animate, animateMotion {
+          dur: 0s !important;
+          repeatCount: 0 !important;
+        }
+      }
+    </style>
+
+    <filter id="card-shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow)" />
+    </filter>
+
+    <marker id="arr-accent" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent)" />
+    </marker>
+    <marker id="arr-success" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-success)" />
+    </marker>
+    <marker id="arr-indigo" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-indigo)" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="520" rx="14" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1" />
+
+  <!-- Header -->
+  <g id="header-group">
+    <rect x="36" y="14" width="270" height="22" rx="5" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+    <text x="48" y="29" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-accent)" letter-spacing="0.5">ENTERPRISE RAG PRODUCTION GUIDE</text>
+
+    <rect x="670" y="14" width="254" height="22" rx="5" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1" />
+    <text x="797" y="29" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-success)" text-anchor="middle">Retrieval Quality = f(Upstream Cleanliness)</text>
+
+    <text x="36" y="56" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="800" fill="var(--diagram-title)">Seven-Stage RAG Data Preparation Pipeline</text>
+    <text x="36" y="74" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text-muted)">Stages 2 to 6 are where critical context silently dies; structured sanitization bridges raw documents to vector search.</text>
+  </g>
+
+  <!-- Flow Rail Layer (DOM: Under cards so packets move cleanly) -->
+  <g id="flow-rail-layer">
+    <!-- Top Row connectors: 1 -> 2, 2 -> 3, 3 -> 4 -->
+    <path d="M 234 165 L 264 165" stroke="var(--diagram-accent)" stroke-width="2" class="flow-stream" marker-end="url(#arr-accent)" />
+    <path d="M 462 165 L 492 165" stroke="var(--diagram-accent)" stroke-width="2" class="flow-stream" marker-end="url(#arr-accent)" />
+    <path d="M 690 165 L 720 165" stroke="var(--diagram-accent)" stroke-width="2" class="flow-stream" marker-end="url(#arr-accent)" />
+
+    <!-- Looping Bus: Stage 4 (right x=821, y=242) down and around to Stage 5 (left x=135, y=280) -->
+    <!-- Orthogonal routing with smooth fillets: down from bottom of Stage 4 (x=821, y=242) -> y=261 -> left to x=135 -> down to top of Stage 5 (x=135, y=280) -->
+    <path d="M 821 242 L 821 256 Q 821 261 816 261 L 140 261 Q 135 261 135 266 L 135 276" fill="none" stroke="var(--diagram-indigo)" stroke-width="2" class="flow-stream" marker-end="url(#arr-indigo)" />
+
+    <!-- Bottom Row connectors: 5 -> 6, 6 -> 7, 7 -> Destination -->
+    <path d="M 234 355 L 264 355" stroke="var(--diagram-indigo)" stroke-width="2" class="flow-stream" marker-end="url(#arr-indigo)" />
+    <path d="M 462 355 L 492 355" stroke="var(--diagram-indigo)" stroke-width="2" class="flow-stream" marker-end="url(#arr-indigo)" />
+    <path d="M 690 355 L 720 355" stroke="var(--diagram-success)" stroke-width="2" class="flow-stream" marker-end="url(#arr-success)" />
+
+    <!-- Moving packet dots -->
+    <circle class="flow-packet" r="4" fill="var(--diagram-accent)">
+      <animateMotion path="M 234 165 L 264 165" dur="1.2s" repeatCount="indefinite" />
+    </circle>
+    <circle class="flow-packet" r="4" fill="var(--diagram-accent)">
+      <animateMotion path="M 462 165 L 492 165" dur="1.2s" repeatCount="indefinite" />
+    </circle>
+    <circle class="flow-packet" r="4" fill="var(--diagram-accent)">
+      <animateMotion path="M 690 165 L 720 165" dur="1.2s" repeatCount="indefinite" />
+    </circle>
+    <circle class="flow-packet" r="4" fill="var(--diagram-indigo)">
+      <animateMotion path="M 821 242 L 821 256 Q 821 261 816 261 L 140 261 Q 135 261 135 266 L 135 276" dur="2.4s" repeatCount="indefinite" />
+    </circle>
+    <circle class="flow-packet" r="4" fill="var(--diagram-indigo)">
+      <animateMotion path="M 234 355 L 264 355" dur="1.2s" repeatCount="indefinite" />
+    </circle>
+    <circle class="flow-packet" r="4" fill="var(--diagram-indigo)">
+      <animateMotion path="M 462 355 L 492 355" dur="1.2s" repeatCount="indefinite" />
+    </circle>
+    <circle class="flow-packet" r="4" fill="var(--diagram-success)">
+      <animateMotion path="M 690 355 L 720 355" dur="1.2s" repeatCount="indefinite" />
+    </circle>
+  </g>
+
+  <!-- ==================== TIER 1: STAGES 1 TO 4 (y=88 to 242) ==================== -->
+  <!-- Card 1: Stage 1 SOURCE (x=36, w=198, h=154) -->
+  <g id="stage-1" filter="url(#card-shadow)">
+    <rect x="36" y="88" width="198" height="154" rx="8" fill="var(--diagram-surface)" />
+    <!-- Header path with top rounded, bottom square -->
+    <path d="M 36 96 A 8 8 0 0 1 44 88 L 226 88 A 8 8 0 0 1 234 96 L 234 116 L 36 116 Z" fill="var(--diagram-surface-strong)" />
+    <text x="48" y="107" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--diagram-text)">1. SOURCE INGESTION</text>
+    <rect x="178" y="93" width="46" height="16" rx="3" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="0.7" />
+    <text x="201" y="104.5" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">INGEST</text>
+
+    <!-- Card Body Content -->
+    <text x="48" y="134" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Multi-Format Raw Docs</text>
+    <text x="48" y="152" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text)">
+      <tspan x="48" dy="0">• PDFs, HTML portals, Word DOCX</tspan>
+      <tspan x="48" dy="15">• Excel spreadsheets, CSV data</tspan>
+      <tspan x="48" dy="15">• Notion pages &amp; Slack threads</tspan>
+      <tspan x="48" dy="15">• Immutable source URI tracking</tspan>
+    </text>
+    <rect x="48" y="218" width="174" height="16" rx="3" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)" stroke-width="0.7" />
+    <text x="135" y="229.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="middle">Store raw bytes + content hash</text>
+
+    <!-- Outer Border Brought to Front -->
+    <rect x="36" y="88" width="198" height="154" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+  </g>
+
+  <!-- Card 2: Stage 2 EXTRACT (x=264, w=198, h=154) -->
+  <g id="stage-2" filter="url(#card-shadow)">
+    <rect x="264" y="88" width="198" height="154" rx="8" fill="var(--diagram-surface)" />
+    <path d="M 264 96 A 8 8 0 0 1 272 88 L 454 88 A 8 8 0 0 1 462 96 L 462 116 L 264 116 Z" fill="var(--diagram-danger-surface)" />
+    <text x="276" y="107" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--diagram-danger)">2. LAYOUT-AWARE EXTRACT</text>
+    <rect x="390" y="93" width="62" height="16" rx="3" fill="var(--diagram-danger)" />
+    <text x="421" y="104.5" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="800" fill="var(--badge-danger-text)" text-anchor="middle">INFO DIES HERE</text>
+
+    <text x="276" y="134" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Match Tool to Document</text>
+    <text x="276" y="152" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text)">
+      <tspan x="276" dy="0">• Simple PDF: PyPDF PdfReader</tspan>
+      <tspan x="276" dy="15">• Multi-column: PyMuPDF blocks</tspan>
+      <tspan x="276" dy="15">• Tables: pdfplumber extract</tspan>
+      <tspan x="276" dy="15">• Scanned docs: OCR with Tesseract</tspan>
+    </text>
+    <rect x="276" y="218" width="174" height="16" rx="3" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="0.7" />
+    <text x="363" y="229.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" fill="var(--diagram-danger)" text-anchor="middle">Rule: 5 min doc inspection beats debug</text>
+
+    <rect x="264" y="88" width="198" height="154" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+  </g>
+
+  <!-- Card 3: Stage 3 CLEAN (x=492, w=198, h=154) -->
+  <g id="stage-3" filter="url(#card-shadow)">
+    <rect x="492" y="88" width="198" height="154" rx="8" fill="var(--diagram-surface)" />
+    <path d="M 492 96 A 8 8 0 0 1 500 88 L 682 88 A 8 8 0 0 1 690 96 L 690 116 L 492 116 Z" fill="var(--diagram-accent-surface)" />
+    <text x="504" y="107" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--diagram-accent)">3. SANITIZE &amp; CLEAN</text>
+    <rect x="626" y="93" width="54" height="16" rx="3" fill="var(--diagram-accent)" />
+    <text x="653" y="104.5" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="800" fill="var(--badge-accent-text)" text-anchor="middle">AT INGEST</text>
+
+    <text x="504" y="134" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Glyphs, Spacing &amp; Boilerplate</text>
+    <text x="504" y="152" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text)">
+      <tspan x="504" dy="0">• Unicode NFKC normalisation</tspan>
+      <tspan x="504" dy="15">• PDF ligatures: fi, fl, ffi cleanup</tspan>
+      <tspan x="504" dy="15">• De-hyphenate words across lines</tspan>
+      <tspan x="504" dy="15">• Strip headers/footers (>60% freq)</tspan>
+    </text>
+    <rect x="504" y="218" width="174" height="16" rx="3" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="0.7" />
+    <text x="591" y="229.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="600" fill="var(--diagram-accent)" text-anchor="middle">Prevents ~0.7 score compression</text>
+
+    <rect x="492" y="88" width="198" height="154" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+  </g>
+
+  <!-- Card 4: Stage 4 STRUCTURE (x=720, w=204, h=154) -->
+  <g id="stage-4" filter="url(#card-shadow)">
+    <rect x="720" y="88" width="204" height="154" rx="8" fill="var(--diagram-surface)" />
+    <path d="M 720 96 A 8 8 0 0 1 728 88 L 916 88 A 8 8 0 0 1 924 96 L 924 116 L 720 116 Z" fill="var(--diagram-indigo-surface)" />
+    <text x="732" y="107" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--diagram-indigo)">4. STRUCTURE &amp; HIERARCHY</text>
+    <rect x="862" y="93" width="52" height="16" rx="3" fill="var(--diagram-indigo)" />
+    <text x="888" y="104.5" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="800" fill="var(--badge-indigo-text)" text-anchor="middle">CONTEXT</text>
+
+    <text x="732" y="134" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Headings &amp; Table Serialization</text>
+    <text x="732" y="152" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text)">
+      <tspan x="732" dy="0">• Build heading stack breadcrumbs</tspan>
+      <tspan x="732" dy="15">• Prepend heading path to chunk text</tspan>
+      <tspan x="732" dy="15">• Small tables: Markdown grid preserved</tspan>
+      <tspan x="732" dy="15">• Large tables: Row-level sentences</tspan>
+    </text>
+    <rect x="732" y="218" width="180" height="16" rx="3" fill="var(--diagram-indigo-surface)" stroke="var(--diagram-indigo-border)" stroke-width="0.7" />
+    <text x="822" y="229.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" fill="var(--diagram-indigo)" text-anchor="middle">Prepend: Handbook > Benefits > Life</text>
+
+    <rect x="720" y="88" width="204" height="154" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+  </g>
+
+  <!-- ==================== TIER 2: STAGES 5 TO 7 + DESTINATION (y=280 to 434) ==================== -->
+  <!-- Card 5: Stage 5 DEDUPLICATE (x=36, w=198, h=154) -->
+  <g id="stage-5" filter="url(#card-shadow)">
+    <rect x="36" y="280" width="198" height="154" rx="8" fill="var(--diagram-surface)" />
+    <path d="M 36 288 A 8 8 0 0 1 44 280 L 226 280 A 8 8 0 0 1 234 288 L 234 308 L 36 308 Z" fill="var(--diagram-warning-surface)" />
+    <text x="48" y="299" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--diagram-warning)">5. MULTI-TIER DEDUPLICATE</text>
+    <rect x="180" y="285" width="44" height="16" rx="3" fill="var(--diagram-warning)" />
+    <text x="202" y="296.5" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="800" fill="var(--badge-warning-text)" text-anchor="middle">3 TIERS</text>
+
+    <text x="48" y="326" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Prevent Duplicate Sludge</text>
+    <text x="48" y="344" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text)">
+      <tspan x="48" dy="0">• Exact: Normalized SHA-256 hash</tspan>
+      <tspan x="48" dy="15">• Near: Shingles Jaccard sim > 0.90</tspan>
+      <tspan x="48" dy="15">• Semantic: Cosine similarity > 0.95</tspan>
+      <tspan x="48" dy="15">• Versioning: Supersede old policies</tspan>
+    </text>
+    <rect x="48" y="410" width="174" height="16" rx="3" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="0.7" />
+    <text x="135" y="421.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="600" fill="var(--diagram-warning)" text-anchor="middle">Stops top_k filled with same policy</text>
+
+    <rect x="36" y="280" width="198" height="154" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+  </g>
+
+  <!-- Card 6: Stage 6 ENRICH (x=264, w=198, h=154) -->
+  <g id="stage-6" filter="url(#card-shadow)">
+    <rect x="264" y="280" width="198" height="154" rx="8" fill="var(--diagram-surface)" />
+    <path d="M 264 288 A 8 8 0 0 1 272 280 L 454 280 A 8 8 0 0 1 462 288 L 462 308 L 264 308 Z" fill="var(--diagram-indigo-surface)" />
+    <text x="276" y="299" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--diagram-indigo)">6. METADATA ENRICHMENT</text>
+    <rect x="408" y="285" width="44" height="16" rx="3" fill="var(--diagram-indigo)" />
+    <text x="430" y="296.5" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="800" fill="var(--badge-indigo-text)" text-anchor="middle">FILTER</text>
+
+    <text x="276" y="326" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Traceability &amp; Security</text>
+    <text x="276" y="344" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text)">
+      <tspan x="276" dy="0">• Provenance: doc_id, page, breadcrumb</tspan>
+      <tspan x="276" dy="15">• Hybrid search: department, doc_type</tspan>
+      <tspan x="276" dy="15">• Access control: roles, tenant_id</tspan>
+      <tspan x="276" dy="15">• Temporal: effective_date, status</tspan>
+    </text>
+    <rect x="276" y="410" width="174" height="16" rx="3" fill="var(--diagram-indigo-surface)" stroke="var(--diagram-indigo-border)" stroke-width="0.7" />
+    <text x="363" y="421.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" fill="var(--diagram-indigo)" text-anchor="middle">RBAC in vector layer, never in prompt</text>
+
+    <rect x="264" y="280" width="198" height="154" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+  </g>
+
+  <!-- Card 7: Stage 7 STRUCTURAL CHUNK & GATE (x=492, w=198, h=154) -->
+  <g id="stage-7" filter="url(#card-shadow)">
+    <rect x="492" y="280" width="198" height="154" rx="8" fill="var(--diagram-surface)" />
+    <path d="M 492 288 A 8 8 0 0 1 500 280 L 682 280 A 8 8 0 0 1 690 288 L 690 308 L 492 308 Z" fill="var(--diagram-warning-surface)" />
+    <text x="504" y="299" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--diagram-warning)">7. CHUNK &amp; VALIDATE GATE</text>
+    <rect x="638" y="285" width="42" height="16" rx="3" fill="var(--diagram-warning)" />
+    <text x="659" y="296.5" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="800" fill="var(--badge-warning-text)" text-anchor="middle">GATE</text>
+
+    <text x="504" y="326" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Meaning Splits &amp; Safety</text>
+    <text x="504" y="344" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text)">
+      <tspan x="504" dy="0">• Split at section / heading boundaries</tspan>
+      <tspan x="504" dy="15">• Trap: tokens &gt; embedder limit</tspan>
+      <tspan x="504" dy="15">• Reject if alnum ratio &lt; 0.60</tspan>
+      <tspan x="504" dy="15">• Enforce terminal punctuation</tspan>
+    </text>
+    <rect x="504" y="410" width="174" height="16" rx="3" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="0.7" />
+    <text x="591" y="421.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" fill="var(--diagram-warning)" text-anchor="middle">Prevents silent 400-token truncation</text>
+
+    <rect x="492" y="280" width="198" height="154" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+  </g>
+
+  <!-- Destination: VECTOR INDEX & RETRIEVER (x=720, w=204, h=154) -->
+  <g id="destination-index" filter="url(#card-shadow)">
+    <rect x="720" y="280" width="204" height="154" rx="8" fill="var(--diagram-surface)" />
+    <path d="M 720 288 A 8 8 0 0 1 728 280 L 916 280 A 8 8 0 0 1 924 288 L 924 308 L 720 308 Z" fill="var(--diagram-success-surface)" />
+    <text x="732" y="299" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--diagram-success)">DESTINATION: CLEAN VECTOR INDEX</text>
+    <rect x="862" y="285" width="52" height="16" rx="3" fill="var(--diagram-success)" />
+    <text x="888" y="296.5" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="800" fill="var(--badge-success-text)" text-anchor="middle">GROUNDED</text>
+
+    <text x="732" y="326" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">High-Precision Retrieval</text>
+    <text x="732" y="344" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text)">
+      <tspan x="732" dy="0">• L2-normalized dense embeddings</tspan>
+      <tspan x="732" dy="15">• Hybrid search: BM25 + dense vectors</tspan>
+      <tspan x="732" dy="15">• Rich page-level source attribution</tspan>
+      <tspan x="732" dy="15">• Atomic chunk update on doc refresh</tspan>
+    </text>
+    <rect x="732" y="410" width="180" height="16" rx="3" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="0.7" />
+    <text x="822" y="421.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">Zero sludge • Accurate LLM synthesis</text>
+
+    <rect x="720" y="280" width="204" height="154" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+  </g>
+
+  <!-- ==================== BOTTOM SUMMARY BANNER ==================== -->
+  <g id="summary-banner" transform="translate(36, 452)">
+    <rect width="888" height="52" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+    <path d="M 0 8 A 8 8 0 0 1 8 0 L 14 0 L 14 52 L 8 52 A 8 8 0 0 1 0 44 Z" fill="var(--diagram-accent)" />
+    <text x="26" y="21" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="750" fill="var(--diagram-title)">
+      The Uncomfortable Ratio:
+      <tspan font-weight="400" fill="var(--diagram-text)"> Upstream data preparation accounts for 80%+ of real-world retrieval gains; model selection is secondary.</tspan>
+    </text>
+    <text x="26" y="38" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="600" fill="var(--diagram-text-muted)">
+      Golden Rule:
+      <tspan font-weight="400" fill="var(--diagram-text)"> Normalise and structure once at ingest. Doing fixes at query time cannot repair what is already in the vector index.</tspan>
+    </text>
+  </g>
+</svg>
