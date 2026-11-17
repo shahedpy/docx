@@ -862,7 +862,8 @@ Synthesis and practice
 ----------------------
 
 Review foundational architectural patterns in
-:doc:`Architecture Patterns <architecture_patterns>`
+:doc:`Architecture Patterns <architecture_patterns>`, master
+the :doc:`System Design Core Concepts <system_design_concepts>` matrix,
 and practice system design trade-offs:
 
 .. toctree::
@@ -873,6 +874,7 @@ and practice system design trade-offs:
 Related Guides
 --------------
 
+- :doc:`System Design Core Concepts <system_design_concepts>`
 - :doc:`System Design Roadmap <roadmap>`
 - :doc:`Architecture Patterns <architecture_patterns>`
 - :doc:`Microservices Architecture <microservices>`

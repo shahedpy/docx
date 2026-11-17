@@ -1,0 +1,445 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 930" width="1200" height="930" role="img" aria-labelledby="title-cs desc-cs" preserveAspectRatio="xMidYMid meet">
+  <title id="title-cs">System Design Core Concepts Cheat Sheet</title>
+  <desc id="desc-cs">Architectural reference matrix categorizing thirteen foundational system design concepts across compute scaling, edge routing, communication, distributed data consistency, and database indexing.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EFF6FF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+        --badge-purple-text: #FFFFFF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #172B4D;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #60A5FA;
+          --diagram-accent-surface: #1E3A8A;
+          --diagram-accent-border: #2563EB;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #059669;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #B45309;
+          --diagram-danger: #F87171;
+          --diagram-danger-surface: #450A0A;
+          --diagram-danger-border: #DC2626;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-surface: #3B0764;
+          --diagram-purple-border: #6D28D9;
+          --badge-accent-text: #0B1120;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+          --badge-danger-text: #450A0A;
+          --badge-purple-text: #0B1120;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .35;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #172B4D;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #60A5FA;
+        --diagram-accent-surface: #1E3A8A;
+        --diagram-accent-border: #2563EB;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #059669;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #B45309;
+        --diagram-danger: #F87171;
+        --diagram-danger-surface: #450A0A;
+        --diagram-danger-border: #DC2626;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-surface: #3B0764;
+        --diagram-purple-border: #6D28D9;
+        --badge-accent-text: #0B1120;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+        --badge-danger-text: #450A0A;
+        --badge-purple-text: #0B1120;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .35;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EFF6FF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+        --badge-purple-text: #FFFFFF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+      }
+      .font-sans { font-family: Inter, system-ui, -apple-system, sans-serif; }
+    </style>
+    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="930" rx="16" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
+
+  <!-- Header Banner -->
+  <g class="font-sans" transform="translate(40, 36)">
+    <rect width="180" height="24" rx="12" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+    <text x="90" y="16" font-size="11" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle" letter-spacing="0.5">INTERVIEW REFERENCE</text>
+    <text x="0" y="54" font-size="26" font-weight="800" fill="var(--diagram-title)">System Design Core Concepts: Architectural Matrix</text>
+    <text x="0" y="78" font-size="14" font-weight="400" fill="var(--diagram-text-muted)">13 Foundational distributed systems building blocks: problem intuition, mechanisms, and production trade-offs.</text>
+  </g>
+
+  <!-- Grid Layout: 3 Columns x 5 Rows -->
+  <!-- Column 1: Compute & Performance (x=40, w=354) -->
+  <!-- Column 2: Edge, Gateway & Real-Time (x=422, w=354) -->
+  <!-- Column 3: Data, Consistency & Storage (x=804, w=354) -->
+
+  <!-- ==================== COLUMN 1 ==================== -->
+  <g class="font-sans" transform="translate(40, 134)">
+    <text x="0" y="0" font-size="13" font-weight="700" fill="var(--diagram-accent)" letter-spacing="0.5">PILLAR 1: COMPUTE &amp; ESTIMATION</text>
+
+    <!-- Card 1: Scalability -->
+    <g transform="translate(0, 14)">
+      <rect width="354" height="116" rx="10" fill="var(--diagram-surface)" filter="url(#card-shadow)"/>
+      <rect x="14" y="14" width="28" height="20" rx="4" fill="var(--diagram-accent)"/>
+      <text x="28" y="28" font-size="11" font-weight="800" fill="var(--badge-accent-text)" text-anchor="middle">01</text>
+      <text x="50" y="29" font-size="14" font-weight="700" fill="var(--diagram-title)">Scalability (Scale Up vs Out)</text>
+      <text x="14" y="56" font-size="12" fill="var(--diagram-text)">
+        <tspan x="14" dy="0" font-weight="600">Core Intuition:</tspan>
+        <tspan dx="4" fill="var(--diagram-text-muted)">Bigger single server vs pool of machines.</tspan>
+      </text>
+      <text x="14" y="76" font-size="11" fill="var(--diagram-text)">
+        <tspan x="14" dy="0" font-weight="600" fill="var(--diagram-warning)">Trade-off:</tspan>
+        <tspan dx="4" fill="var(--diagram-text-muted)">Scale-up hits hardware limits; scale-out</tspan>
+        <tspan x="14" dy="16" fill="var(--diagram-text-muted)">adds load balancing &amp; state coordination cost.</tspan>
+      </text>
+      <rect width="354" height="116" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Card 2: Latency vs Throughput -->
+    <g transform="translate(0, 144)">
+      <rect width="354" height="116" rx="10" fill="var(--diagram-surface)" filter="url(#card-shadow)"/>
+      <rect x="14" y="14" width="28" height="20" rx="4" fill="var(--diagram-accent)"/>
+      <text x="28" y="28" font-size="11" font-weight="800" fill="var(--badge-accent-text)" text-anchor="middle">02</text>
+      <text x="50" y="29" font-size="14" font-weight="700" fill="var(--diagram-title)">Latency vs. Throughput</text>
+      <text x="14" y="56" font-size="12" fill="var(--diagram-text)">
+        <tspan x="14" dy="0" font-weight="600">Core Intuition:</tspan>
+        <tspan dx="4" fill="var(--diagram-text-muted)">Travel duration vs vehicles per hour.</tspan>
+      </text>
+      <text x="14" y="76" font-size="11" fill="var(--diagram-text)">
+        <tspan x="14" dy="0" font-weight="600" fill="var(--diagram-warning)">Trade-off:</tspan>
+        <tspan dx="4" fill="var(--diagram-text-muted)">Batching raises throughput by amortizing</tspan>
+        <tspan x="14" dy="16" fill="var(--diagram-text-muted)">overhead, but increases per-request latency.</tspan>
+      </text>
+      <rect width="354" height="116" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Card 3: Back-of-Envelope Estimation -->
+    <g transform="translate(0, 274)">
+      <rect width="354" height="116" rx="10" fill="var(--diagram-surface)" filter="url(#card-shadow)"/>
+      <rect x="14" y="14" width="28" height="20" rx="4" fill="var(--diagram-accent)"/>
+      <text x="28" y="28" font-size="11" font-weight="800" fill="var(--badge-accent-text)" text-anchor="middle">03</text>
+      <text x="50" y="29" font-size="14" font-weight="700" fill="var(--diagram-title)">Back-of-Envelope Estimation</text>
+      <text x="14" y="56" font-size="12" fill="var(--diagram-text)">
+        <tspan x="14" dy="0" font-weight="600">Core Intuition:</tspan>
+        <tspan dx="4" fill="var(--diagram-text-muted)">Party planning: guest counts, food, seats.</tspan>
+      </text>
+      <text x="14" y="76" font-size="11" fill="var(--diagram-text)">
+        <tspan x="14" dy="0" font-weight="600" fill="var(--diagram-warning)">Trade-off:</tspan>
+        <tspan dx="4" fill="var(--diagram-text-muted)">Rough, aggressive rounding beats slow exact</tspan>
+        <tspan x="14" dy="16" fill="var(--diagram-text-muted)">math; sizes IOPS, RAM, and storage scale.</tspan>
+      </text>
+      <rect width="354" height="116" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Card 8: Load Balancing -->
+    <g transform="translate(0, 404)">
+      <rect width="354" height="116" rx="10" fill="var(--diagram-surface)" filter="url(#card-shadow)"/>
+      <rect x="14" y="14" width="28" height="20" rx="4" fill="var(--diagram-accent)"/>
+      <text x="28" y="28" font-size="11" font-weight="800" fill="var(--badge-accent-text)" text-anchor="middle">08</text>
+      <text x="50" y="29" font-size="14" font-weight="700" fill="var(--diagram-title)">Load Balancing</text>
+      <text x="14" y="56" font-size="12" fill="var(--diagram-text)">
+        <tspan x="14" dy="0" font-weight="600">Core Intuition:</tspan>
+        <tspan dx="4" fill="var(--diagram-text-muted)">Host seating guests at open dining tables.</tspan>
+      </text>
+      <text x="14" y="76" font-size="11" fill="var(--diagram-text)">
+        <tspan x="14" dy="0" font-weight="600" fill="var(--diagram-warning)">Trade-off:</tspan>
+        <tspan dx="4" fill="var(--diagram-text-muted)">Spreads load and bypasses dead servers;</tspan>
+        <tspan x="14" dy="16" fill="var(--diagram-text-muted)">requires redundant pairs to avoid balancer SPOF.</tspan>
+      </text>
+      <rect width="354" height="116" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Card 10: Rate Limiting -->
+    <g transform="translate(0, 534)">
+      <rect width="354" height="116" rx="10" fill="var(--diagram-surface)" filter="url(#card-shadow)"/>
+      <rect x="14" y="14" width="28" height="20" rx="4" fill="var(--diagram-accent)"/>
+      <text x="28" y="28" font-size="11" font-weight="800" fill="var(--badge-accent-text)" text-anchor="middle">10</text>
+      <text x="50" y="29" font-size="14" font-weight="700" fill="var(--diagram-title)">Rate Limiting (Token Bucket)</text>
+      <text x="14" y="56" font-size="12" fill="var(--diagram-text)">
+        <tspan x="14" dy="0" font-weight="600">Core Intuition:</tspan>
+        <tspan dx="4" fill="var(--diagram-text-muted)">Turnstile admitting a fixed quota per min.</tspan>
+      </text>
+      <text x="14" y="76" font-size="11" fill="var(--diagram-text)">
+        <tspan x="14" dy="0" font-weight="600" fill="var(--diagram-warning)">Trade-off:</tspan>
+        <tspan dx="4" fill="var(--diagram-text-muted)">Stops abusive traffic &amp; surges; overly</tspan>
+        <tspan x="14" dy="16" fill="var(--diagram-text-muted)">strict rules risk blocking legitimate users.</tspan>
+      </text>
+      <rect width="354" height="116" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+  </g>
+
+  <!-- ==================== COLUMN 2 ==================== -->
+  <g class="font-sans" transform="translate(422, 134)">
+    <text x="0" y="0" font-size="13" font-weight="700" fill="var(--diagram-purple)" letter-spacing="0.5">PILLAR 2: EDGE &amp; COMMUNICATION</text>
+
+    <!-- Card 6: DNS -->
+    <g transform="translate(0, 14)">
+      <rect width="354" height="116" rx="10" fill="var(--diagram-surface)" filter="url(#card-shadow)"/>
+      <rect x="14" y="14" width="28" height="20" rx="4" fill="var(--diagram-purple)"/>
+      <text x="28" y="28" font-size="11" font-weight="800" fill="var(--badge-purple-text)" text-anchor="middle">06</text>
+      <text x="50" y="29" font-size="14" font-weight="700" fill="var(--diagram-title)">DNS (Domain Name System)</text>
+      <text x="14" y="56" font-size="12" fill="var(--diagram-text)">
+        <tspan x="14" dy="0" font-weight="600">Core Intuition:</tspan>
+        <tspan dx="4" fill="var(--diagram-text-muted)">Smartphone contacts list: name to phone #.</tspan>
+      </text>
+      <text x="14" y="76" font-size="11" fill="var(--diagram-text)">
+        <tspan x="14" dy="0" font-weight="600" fill="var(--diagram-warning)">Trade-off:</tspan>
+        <tspan dx="4" fill="var(--diagram-text-muted)">Answers are cached for speed (TTL); record</tspan>
+        <tspan x="14" dy="16" fill="var(--diagram-text-muted)">updates take time to propagate globally.</tspan>
+      </text>
+      <rect width="354" height="116" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Card 7: CDN -->
+    <g transform="translate(0, 144)">
+      <rect width="354" height="116" rx="10" fill="var(--diagram-surface)" filter="url(#card-shadow)"/>
+      <rect x="14" y="14" width="28" height="20" rx="4" fill="var(--diagram-purple)"/>
+      <text x="28" y="28" font-size="11" font-weight="800" fill="var(--badge-purple-text)" text-anchor="middle">07</text>
+      <text x="50" y="29" font-size="14" font-weight="700" fill="var(--diagram-title)">CDN (Content Delivery Network)</text>
+      <text x="14" y="56" font-size="12" fill="var(--diagram-text)">
+        <tspan x="14" dy="0" font-weight="600">Core Intuition:</tspan>
+        <tspan dx="4" fill="var(--diagram-text-muted)">Warehouses stocking goods in each city.</tspan>
+      </text>
+      <text x="14" y="76" font-size="11" fill="var(--diagram-text)">
+        <tspan x="14" dy="0" font-weight="600" fill="var(--diagram-warning)">Trade-off:</tspan>
+        <tspan dx="4" fill="var(--diagram-text-muted)">Low TTFB &amp; reduced origin load; cache</tspan>
+        <tspan x="14" dy="16" fill="var(--diagram-text-muted)">invalidation &amp; stale asset hazards at edge.</tspan>
+      </text>
+      <rect width="354" height="116" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Card 9: API Gateway -->
+    <g transform="translate(0, 274)">
+      <rect width="354" height="116" rx="10" fill="var(--diagram-surface)" filter="url(#card-shadow)"/>
+      <rect x="14" y="14" width="28" height="20" rx="4" fill="var(--diagram-purple)"/>
+      <text x="28" y="28" font-size="11" font-weight="800" fill="var(--badge-purple-text)" text-anchor="middle">09</text>
+      <text x="50" y="29" font-size="14" font-weight="700" fill="var(--diagram-title)">API Gateway</text>
+      <text x="14" y="56" font-size="12" fill="var(--diagram-text)">
+        <tspan x="14" dy="0" font-weight="600">Core Intuition:</tspan>
+        <tspan dx="4" fill="var(--diagram-text-muted)">Hotel reception desk routing guest requests.</tspan>
+      </text>
+      <text x="14" y="76" font-size="11" fill="var(--diagram-text)">
+        <tspan x="14" dy="0" font-weight="600" fill="var(--diagram-warning)">Trade-off:</tspan>
+        <tspan dx="4" fill="var(--diagram-text-muted)">Single entry point for auth, routing &amp; limits;</tspan>
+        <tspan x="14" dy="16" fill="var(--diagram-text-muted)">must stay thin to avoid distributed monolith.</tspan>
+      </text>
+      <rect width="354" height="116" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Card 11: Real-Time Communication -->
+    <g transform="translate(0, 404)">
+      <rect width="354" height="116" rx="10" fill="var(--diagram-surface)" filter="url(#card-shadow)"/>
+      <rect x="14" y="14" width="28" height="20" rx="4" fill="var(--diagram-purple)"/>
+      <text x="28" y="28" font-size="11" font-weight="800" fill="var(--badge-purple-text)" text-anchor="middle">11</text>
+      <text x="50" y="29" font-size="14" font-weight="700" fill="var(--diagram-title)">Real-Time (Polling / WS / SSE)</text>
+      <text x="14" y="56" font-size="12" fill="var(--diagram-text)">
+        <tspan x="14" dy="0" font-weight="600">Core Intuition:</tspan>
+        <tspan dx="4" fill="var(--diagram-text-muted)">Checking mailbox vs open telephone call.</tspan>
+      </text>
+      <text x="14" y="76" font-size="11" fill="var(--diagram-text)">
+        <tspan x="14" dy="0" font-weight="600" fill="var(--diagram-warning)">Trade-off:</tspan>
+        <tspan dx="4" fill="var(--diagram-text-muted)">Persistent sockets give instant duplex updates;</tspan>
+        <tspan x="14" dy="16" fill="var(--diagram-text-muted)">consumes open server file descriptors &amp; RAM.</tspan>
+      </text>
+      <rect width="354" height="116" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Interview Focus Note -->
+    <g transform="translate(0, 534)">
+      <rect width="354" height="116" rx="10" fill="var(--diagram-surface-strong)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+      <text x="18" y="28" font-size="12" font-weight="700" fill="var(--diagram-accent)">INTERVIEW EXCELLENCE</text>
+      <text x="18" y="50" font-size="12" fill="var(--diagram-title)" font-weight="600">The 7-Step Evaluation Standard:</text>
+      <text x="18" y="72" font-size="11" fill="var(--diagram-text-muted)">
+        <tspan x="18" dy="0">1. Problem</tspan>
+        <tspan dx="12">2. Analogy</tspan>
+        <tspan dx="12">3. Diagram</tspan>
+        <tspan dx="12">4. Tradeoff</tspan>
+        <tspan x="18" dy="18">5. Interview Q</tspan>
+        <tspan dx="16">6. Used By</tspan>
+        <tspan dx="16">7. Common Mistake</tspan>
+      </text>
+    </g>
+  </g>
+
+  <!-- ==================== COLUMN 3 ==================== -->
+  <g class="font-sans" transform="translate(804, 134)">
+    <text x="0" y="0" font-size="13" font-weight="700" fill="var(--diagram-success)" letter-spacing="0.5">PILLAR 3: DATA &amp; CONSISTENCY</text>
+
+    <!-- Card 4: CAP Theorem -->
+    <g transform="translate(0, 14)">
+      <rect width="354" height="116" rx="10" fill="var(--diagram-surface)" filter="url(#card-shadow)"/>
+      <rect x="14" y="14" width="28" height="20" rx="4" fill="var(--diagram-success)"/>
+      <text x="28" y="28" font-size="11" font-weight="800" fill="var(--badge-success-text)" text-anchor="middle">04</text>
+      <text x="50" y="29" font-size="14" font-weight="700" fill="var(--diagram-title)">The CAP Theorem</text>
+      <text x="14" y="56" font-size="12" fill="var(--diagram-text)">
+        <tspan x="14" dy="0" font-weight="600">Core Intuition:</tspan>
+        <tspan dx="4" fill="var(--diagram-text-muted)">Bank branches losing phone connection.</tspan>
+      </text>
+      <text x="14" y="76" font-size="11" fill="var(--diagram-text)">
+        <tspan x="14" dy="0" font-weight="600" fill="var(--diagram-warning)">Trade-off:</tspan>
+        <tspan dx="4" fill="var(--diagram-text-muted)">During a partition (P), choose Consistency</tspan>
+        <tspan x="14" dy="16" fill="var(--diagram-text-muted)">(refuse/wait) or Availability (serve stale).</tspan>
+      </text>
+      <rect width="354" height="116" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Card 5: Consistency Models -->
+    <g transform="translate(0, 144)">
+      <rect width="354" height="116" rx="10" fill="var(--diagram-surface)" filter="url(#card-shadow)"/>
+      <rect x="14" y="14" width="28" height="20" rx="4" fill="var(--diagram-success)"/>
+      <text x="28" y="28" font-size="11" font-weight="800" fill="var(--badge-success-text)" text-anchor="middle">05</text>
+      <text x="50" y="29" font-size="14" font-weight="700" fill="var(--diagram-title)">Consistency (Strong vs Eventual)</text>
+      <text x="14" y="56" font-size="12" fill="var(--diagram-text)">
+        <tspan x="14" dy="0" font-weight="600">Core Intuition:</tspan>
+        <tspan dx="4" fill="var(--diagram-text-muted)">Live TV broadcast vs word of mouth news.</tspan>
+      </text>
+      <text x="14" y="76" font-size="11" fill="var(--diagram-text)">
+        <tspan x="14" dy="0" font-weight="600" fill="var(--diagram-warning)">Trade-off:</tspan>
+        <tspan dx="4" fill="var(--diagram-text-muted)">Strong gives freshest state but adds sync</tspan>
+        <tspan x="14" dy="16" fill="var(--diagram-text-muted)">delay; eventual gives fast writes with lag.</tspan>
+      </text>
+      <rect width="354" height="116" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Card 12: SQL vs NoSQL -->
+    <g transform="translate(0, 274)">
+      <rect width="354" height="116" rx="10" fill="var(--diagram-surface)" filter="url(#card-shadow)"/>
+      <rect x="14" y="14" width="28" height="20" rx="4" fill="var(--diagram-success)"/>
+      <text x="28" y="28" font-size="11" font-weight="800" fill="var(--badge-success-text)" text-anchor="middle">12</text>
+      <text x="50" y="29" font-size="14" font-weight="700" fill="var(--diagram-title)">SQL vs. NoSQL Databases</text>
+      <text x="14" y="56" font-size="12" fill="var(--diagram-text)">
+        <tspan x="14" dy="0" font-weight="600">Core Intuition:</tspan>
+        <tspan dx="4" fill="var(--diagram-text-muted)">Strict tabular sheet vs flexible file folders.</tspan>
+      </text>
+      <text x="14" y="76" font-size="11" fill="var(--diagram-text)">
+        <tspan x="14" dy="0" font-weight="600" fill="var(--diagram-warning)">Trade-off:</tspan>
+        <tspan dx="4" fill="var(--diagram-text-muted)">SQL provides ACID &amp; joins; NoSQL fits</tspan>
+        <tspan x="14" dy="16" fill="var(--diagram-text-muted)">specialized access patterns. Both scale!</tspan>
+      </text>
+      <rect width="354" height="116" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Card 13: Indexing -->
+    <g transform="translate(0, 404)">
+      <rect width="354" height="116" rx="10" fill="var(--diagram-surface)" filter="url(#card-shadow)"/>
+      <rect x="14" y="14" width="28" height="20" rx="4" fill="var(--diagram-success)"/>
+      <text x="28" y="28" font-size="11" font-weight="800" fill="var(--badge-success-text)" text-anchor="middle">13</text>
+      <text x="50" y="29" font-size="14" font-weight="700" fill="var(--diagram-title)">Database Indexing (B-Tree)</text>
+      <text x="14" y="56" font-size="12" fill="var(--diagram-text)">
+        <tspan x="14" dy="0" font-weight="600">Core Intuition:</tspan>
+        <tspan dx="4" fill="var(--diagram-text-muted)">The index at the back of a reference book.</tspan>
+      </text>
+      <text x="14" y="76" font-size="11" fill="var(--diagram-text)">
+        <tspan x="14" dy="0" font-weight="600" fill="var(--diagram-warning)">Trade-off:</tspan>
+        <tspan dx="4" fill="var(--diagram-text-muted)">Fast reads O(log N) bypassing table scans;</tspan>
+        <tspan x="14" dy="16" fill="var(--diagram-text-muted)">degrades write speeds &amp; inflates storage.</tspan>
+      </text>
+      <rect width="354" height="116" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Quiz Summary Banner -->
+    <g transform="translate(0, 534)">
+      <rect width="354" height="116" rx="10" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="18" y="28" font-size="12" font-weight="700" fill="var(--diagram-title)">SCENARIO SELF-CHECK QUIZ</text>
+      <text x="18" y="50" font-size="11" fill="var(--diagram-text)">• Slow Brazil asset load: <tspan font-weight="700" fill="var(--diagram-accent)">Deploy Edge CDN</tspan></text>
+      <text x="18" y="68" font-size="11" fill="var(--diagram-text)">• Bot flooding API: <tspan font-weight="700" fill="var(--diagram-warning)">Token Bucket Rate Limit</tspan></text>
+      <text x="18" y="86" font-size="11" fill="var(--diagram-text)">• Bank balances: <tspan font-weight="700" fill="var(--diagram-success)">Strong ACID Consistency</tspan></text>
+    </g>
+  </g>
+
+  <!-- Bottom Summary Rail: Generously spaced with 50px breathing room above (y=834) -->
+  <g class="font-sans" transform="translate(40, 834)">
+    <rect width="1120" height="46" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="24" y="28" font-size="12" font-weight="700" fill="var(--diagram-title)">CORE PRINCIPLE:</text>
+    <text x="156" y="28" font-size="12" fill="var(--diagram-text-muted)">No architecture is free of trade-offs: every design decision trades complexity, consistency, or cost for scale.</text>
+  </g>
+</svg>

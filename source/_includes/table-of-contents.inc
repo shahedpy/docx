@@ -60,8 +60,9 @@ Recommended learning path
 9. **System Analysis and Design**: Deconstruct business requirements, create
    a :doc:`Software Requirements Specification
    <system_analysis_and_design/software_requirements_specification>`, follow the
-   :doc:`System Design Roadmap <system_analysis_and_design/roadmap>`, create
-   structural models, and design service boundaries, data consistency,
+   :doc:`System Design Roadmap <system_analysis_and_design/roadmap>`, master
+   :doc:`System Design Core Concepts <system_analysis_and_design/system_design_concepts>`,
+   create structural models, and design service boundaries, data consistency,
    messaging, resilience, and capacity in :doc:`System Analysis and Design
    <system_analysis_and_design/index>`. Its :doc:`system design guide
    <system_analysis_and_design/system_design>` links to load balancing,
@@ -160,8 +161,8 @@ Reference and further reading
 
 - :doc:`Artificial Intelligence Curriculum <ai/index>`:
   a progressive curriculum from software foundations to token unit economics, grounded RAG with evaluation, and cloud deployment.
-- :doc:`System design roadmap <system_analysis_and_design/roadmap>`, :doc:`architecture patterns <system_analysis_and_design/architecture_patterns>`, and :doc:`system design <system_analysis_and_design/system_design>`:
-  end-to-end curriculum, modular monoliths, gateways, CQRS, sagas, durable execution, and scaling trade-offs.
+- :doc:`System design roadmap <system_analysis_and_design/roadmap>`, :doc:`system design core concepts <system_analysis_and_design/system_design_concepts>`, :doc:`architecture patterns <system_analysis_and_design/architecture_patterns>`, and :doc:`system design <system_analysis_and_design/system_design>`:
+  end-to-end curriculum, architectural matrix, modular monoliths, gateways, CQRS, sagas, durable execution, and scaling trade-offs.
 - :doc:`Microservices architecture <system_analysis_and_design/microservices>`:
   autonomous domain services, API gateways, database-per-service, sagas, Docker, Kubernetes, and observability.
 - :doc:`System design practice <system_analysis_and_design/interview_questions>`:

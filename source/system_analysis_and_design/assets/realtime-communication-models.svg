@@ -1,0 +1,303 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" role="img" aria-labelledby="title-rt desc-rt" preserveAspectRatio="xMidYMid meet">
+  <title id="title-rt">Real-Time Communication Protocols: Polling vs. WebSockets vs. Server-Sent Events</title>
+  <desc id="desc-rt">Comparative architectural breakdown of Short Polling (wasteful repeated requests), WebSockets (persistent bidirectional full-duplex TCP stream), and Server-Sent Events (unidirectional HTTP streaming for notifications and LLM tokens).</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EFF6FF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+        --badge-purple-text: #FFFFFF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #172B4D;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #60A5FA;
+          --diagram-accent-surface: #1E3A8A;
+          --diagram-accent-border: #2563EB;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #059669;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #B45309;
+          --diagram-danger: #F87171;
+          --diagram-danger-surface: #450A0A;
+          --diagram-danger-border: #DC2626;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-surface: #3B0764;
+          --diagram-purple-border: #6D28D9;
+          --badge-accent-text: #0B1120;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+          --badge-danger-text: #450A0A;
+          --badge-purple-text: #0B1120;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .35;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #172B4D;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #60A5FA;
+        --diagram-accent-surface: #1E3A8A;
+        --diagram-accent-border: #2563EB;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #059669;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #B45309;
+        --diagram-danger: #F87171;
+        --diagram-danger-surface: #450A0A;
+        --diagram-danger-border: #DC2626;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-surface: #3B0764;
+        --diagram-purple-border: #6D28D9;
+        --badge-accent-text: #0B1120;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+        --badge-danger-text: #450A0A;
+        --badge-purple-text: #0B1120;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .35;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EFF6FF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+        --badge-purple-text: #FFFFFF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+      }
+      .font-sans { font-family: Inter, system-ui, -apple-system, sans-serif; }
+    </style>
+    <filter id="rt-shadow" x="-3%" y="-4%" width="106%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+    <marker id="m-blue" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent)"/>
+    </marker>
+    <marker id="m-green" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-success)"/>
+    </marker>
+    <marker id="m-danger" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-danger)"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="700" rx="16" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
+
+  <!-- Header -->
+  <g class="font-sans" transform="translate(48, 32)">
+    <rect width="186" height="24" rx="12" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+    <text x="93" y="16" font-size="11" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle" letter-spacing="0.5">NETWORK TRANSPORT</text>
+    <text x="0" y="52" font-size="24" font-weight="800" fill="var(--diagram-title)">Real-Time Communication: Polling vs. WebSockets vs. SSE</text>
+    <text x="0" y="76" font-size="14" font-weight="400" fill="var(--diagram-text-muted)">Selecting the right real-time mechanism based on duplex requirements, firewall traversal, and overhead.</text>
+  </g>
+
+  <!-- Track 1: Short Polling (y=125, h=165) -->
+  <g class="font-sans" transform="translate(48, 125)">
+    <rect width="1104" height="165" rx="12" fill="var(--diagram-surface)" filter="url(#rt-shadow)"/>
+    
+    <g transform="translate(24, 18)">
+      <rect width="134" height="24" rx="12" fill="var(--diagram-danger)"/>
+      <text x="67" y="16" font-size="11" font-weight="800" fill="var(--badge-danger-text)" text-anchor="middle" letter-spacing="0.5">SHORT POLLING</text>
+      <text x="146" y="18" font-size="15" font-weight="700" fill="var(--diagram-title)">"Asking for mail every minute" — Repetitive &amp; Wasteful</text>
+      <text x="1056" y="18" font-size="11.5" font-weight="600" fill="var(--diagram-danger)" text-anchor="end">Drawback: Header bloat, high CPU, delayed delivery</text>
+    </g>
+
+    <g transform="translate(48, 54)">
+      <!-- Client Box -->
+      <rect x="0" y="8" width="130" height="74" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1.5"/>
+      <text x="65" y="38" font-size="14" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Client</text>
+      <text x="65" y="58" font-size="11" fill="var(--diagram-text-muted)" text-anchor="middle">Browser / App</text>
+
+      <!-- Flow Lines: Multiple Request/Responses -->
+      <!-- Request 1 -->
+      <line x1="140" y1="20" x2="480" y2="20" stroke="var(--diagram-accent)" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#m-blue)"/>
+      <text x="310" y="14" font-size="11" font-weight="600" fill="var(--diagram-accent)" text-anchor="middle">GET /messages ("Anything new?")</text>
+      <!-- Response 1 -->
+      <line x1="480" y1="36" x2="140" y2="36" stroke="var(--diagram-danger)" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#m-danger)"/>
+      <text x="310" y="48" font-size="10.5" fill="var(--diagram-danger)" text-anchor="middle">304 Not Modified ("No.") — Repeats wastefully</text>
+
+      <!-- Request 2 -->
+      <line x1="140" y1="62" x2="480" y2="62" stroke="var(--diagram-accent)" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#m-blue)"/>
+      <!-- Response 2 with data -->
+      <line x1="480" y1="78" x2="140" y2="78" stroke="var(--diagram-success)" stroke-width="2" marker-end="url(#m-green)"/>
+      <text x="310" y="90" font-size="10.5" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">200 OK [{"id": 42, "msg": "Hello"}]</text>
+
+      <!-- Server Box -->
+      <rect x="490" y="8" width="130" height="74" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1.5"/>
+      <text x="555" y="38" font-size="14" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Server</text>
+      <text x="555" y="58" font-size="11" fill="var(--diagram-text-muted)" text-anchor="middle">API Cluster</text>
+
+      <!-- Summary Note -->
+      <g transform="translate(640, 8)">
+        <rect width="368" height="74" rx="8" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1"/>
+        <text x="16" y="24" font-size="11.5" font-weight="700" fill="var(--diagram-danger)">Operational Cost:</text>
+        <text x="16" y="44" font-size="11" fill="var(--diagram-text)">95%+ of requests return empty responses, creating</text>
+        <text x="16" y="60" font-size="11" fill="var(--diagram-text)">massive TLS handshake and connection churn.</text>
+      </g>
+    </g>
+
+    <rect width="1104" height="165" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Track 2: WebSockets (y=305, h=165) -->
+  <g class="font-sans" transform="translate(48, 305)">
+    <rect width="1104" height="165" rx="12" fill="var(--diagram-surface)" filter="url(#rt-shadow)"/>
+    
+    <g transform="translate(24, 18)">
+      <rect width="116" height="24" rx="12" fill="var(--diagram-success)"/>
+      <text x="58" y="16" font-size="11" font-weight="800" fill="var(--badge-success-text)" text-anchor="middle" letter-spacing="0.5">WEBSOCKETS</text>
+      <text x="128" y="18" font-size="15" font-weight="700" fill="var(--diagram-title)">"Open Phone Line" — Persistent Full-Duplex TCP Socket</text>
+      <text x="1056" y="18" font-size="11.5" font-weight="600" fill="var(--diagram-success)" text-anchor="end">Used By: Slack, Discord, Multiplayer Games, Trading</text>
+    </g>
+
+    <g transform="translate(48, 54)">
+      <!-- Client Box -->
+      <rect x="0" y="8" width="130" height="74" rx="8" fill="var(--diagram-surface-strong)" stroke="var(--diagram-accent-border)" stroke-width="1.5"/>
+      <text x="65" y="38" font-size="14" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Client</text>
+      <text x="65" y="58" font-size="11" fill="var(--diagram-text-muted)" text-anchor="middle">Persistent State</text>
+
+      <!-- Bidirectional arrows -->
+      <line x1="140" y1="36" x2="480" y2="36" stroke="var(--diagram-success)" stroke-width="3" marker-end="url(#m-green)"/>
+      <line x1="480" y1="56" x2="140" y2="56" stroke="var(--diagram-success)" stroke-width="3" marker-end="url(#m-green)"/>
+      <text x="310" y="26" font-size="11" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">Client → Server Data Frames (instant)</text>
+      <text x="310" y="74" font-size="11" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">Server → Client Data Frames (instant)</text>
+
+      <!-- Server Box -->
+      <rect x="490" y="8" width="130" height="74" rx="8" fill="var(--diagram-surface-strong)" stroke="var(--diagram-accent-border)" stroke-width="1.5"/>
+      <text x="555" y="38" font-size="14" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">WS Server</text>
+      <text x="555" y="58" font-size="11" fill="var(--diagram-text-muted)" text-anchor="middle">Socket Pool</text>
+
+      <!-- Summary Note -->
+      <g transform="translate(640, 8)">
+        <rect width="368" height="74" rx="8" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1"/>
+        <text x="16" y="24" font-size="11.5" font-weight="700" fill="var(--diagram-success)">Architectural Benefit:</text>
+        <text x="16" y="44" font-size="11" fill="var(--diagram-text)">Zero HTTP header overhead per message (2-byte frame).</text>
+        <text x="16" y="60" font-size="11" fill="var(--diagram-text)">Requires Redis pub/sub backplane across servers.</text>
+      </g>
+    </g>
+
+    <rect width="1104" height="165" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Track 3: Server-Sent Events / SSE (y=485, h=175) -->
+  <g class="font-sans" transform="translate(48, 485)">
+    <rect width="1104" height="175" rx="12" fill="var(--diagram-surface)" filter="url(#rt-shadow)"/>
+    
+    <g transform="translate(24, 18)">
+      <rect width="168" height="24" rx="12" fill="var(--diagram-purple)"/>
+      <text x="84" y="16" font-size="11" font-weight="800" fill="var(--badge-purple-text)" text-anchor="middle" letter-spacing="0.5">SERVER-SENT EVENTS</text>
+      <text x="180" y="18" font-size="15" font-weight="700" fill="var(--diagram-title)">"Live FM Radio Broadcast" — Unidirectional HTTP Event Stream</text>
+      <text x="1056" y="18" font-size="11.5" font-weight="600" fill="var(--diagram-purple)" text-anchor="end">Used By: ChatGPT, Claude, Stock Tickers, Live Sports</text>
+    </g>
+
+    <g transform="translate(48, 54)">
+      <!-- Client Box -->
+      <rect x="0" y="8" width="130" height="84" rx="8" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)" stroke-width="1.5"/>
+      <text x="65" y="38" font-size="14" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Client</text>
+      <text x="65" y="58" font-size="11" fill="var(--diagram-text-muted)" text-anchor="middle">EventSource API</text>
+      <text x="65" y="74" font-size="9.5" fill="var(--diagram-purple)" text-anchor="middle">Auto-reconnects</text>
+
+      <!-- HTTP GET handshake -->
+      <line x1="140" y1="26" x2="480" y2="26" stroke="var(--diagram-purple)" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#m-blue)"/>
+      <text x="310" y="20" font-size="11" font-weight="600" fill="var(--diagram-purple)" text-anchor="middle">GET /stream (Accept: text/event-stream)</text>
+
+      <!-- Unidirectional event stream lines -->
+      <line x1="480" y1="54" x2="140" y2="54" stroke="var(--diagram-purple)" stroke-width="3" marker-end="url(#m-blue)"/>
+      <text x="310" y="48" font-size="11" font-weight="700" fill="var(--diagram-purple)" text-anchor="middle">event: "message", data: "token_1"</text>
+
+      <line x1="480" y1="78" x2="140" y2="78" stroke="var(--diagram-purple)" stroke-width="3" marker-end="url(#m-blue)"/>
+      <text x="310" y="72" font-size="11" font-weight="700" fill="var(--diagram-purple)" text-anchor="middle">event: "message", data: "token_2"</text>
+
+      <!-- Server Box -->
+      <rect x="490" y="8" width="130" height="84" rx="8" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)" stroke-width="1.5"/>
+      <text x="555" y="38" font-size="14" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">AI / App Server</text>
+      <text x="555" y="58" font-size="11" fill="var(--diagram-text-muted)" text-anchor="middle">Streaming Response</text>
+      <text x="555" y="74" font-size="9.5" fill="var(--diagram-purple)" text-anchor="middle">HTTP/2 Multiplexed</text>
+
+      <!-- Summary Note -->
+      <g transform="translate(640, 8)">
+        <rect width="368" height="84" rx="8" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)" stroke-width="1"/>
+        <text x="16" y="24" font-size="11.5" font-weight="700" fill="var(--diagram-purple)">Why Pick SSE over WebSockets?</text>
+        <text x="16" y="44" font-size="11" fill="var(--diagram-text)">Runs over standard HTTP/2, traverses enterprise proxies</text>
+        <text x="16" y="60" font-size="11" fill="var(--diagram-text)">and firewalls cleanly, and includes native client auto-retry.</text>
+      </g>
+    </g>
+
+    <rect width="1104" height="175" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+</svg>

@@ -19,7 +19,10 @@ when new constraints or evidence appear.
 5. :doc:`Design the system <system_design>`. Set architecture and
    data boundaries, design APIs and asynchronous work, and account for
    scale, reliability, and security.
-6. :doc:`Explore backend and system design topics <interview_questions>`.
+6. :doc:`Master core system design concepts <system_design_concepts>`.
+   Review foundational building blocks, analogies, architectural trade-offs,
+   and scenario quizzes.
+7. :doc:`Explore backend and system design topics <interview_questions>`.
    Explain assumptions, trade-offs, and how the design would be verified.
 
 .. toctree::
@@ -30,6 +33,7 @@ when new constraints or evidence appear.
    software_requirements_specification
    modeling
    system_design
+   system_design_concepts
 
 System design topics
 --------------------
@@ -46,6 +50,8 @@ copies of the same guidance.
      - Canonical guide
    * - System design curriculum and learning roadmap
      - :doc:`System Design Roadmap <roadmap>`
+   * - Foundational building blocks and architectural matrix
+     - :doc:`System Design Core Concepts <system_design_concepts>`
    * - Requirements and scope
      - :doc:`System Analysis <system_analysis>` and the
        :doc:`Software Requirements Specification <software_requirements_specification>`

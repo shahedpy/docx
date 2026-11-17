@@ -12,7 +12,9 @@ For external DevOps roadmaps, tutorials, and operations case studies, see
 For a concise review of API fundamentals, REST, and HTTP semantics, see
 :doc:`API Interview Questions <backend/api_interview_questions>`.
 System Analysis and Design progresses from requirements analysis to the SRS,
-modeling, and a system design guide for service boundaries, scaling,
+modeling, the :doc:`System Design Roadmap <system_analysis_and_design/roadmap>`,
+and :doc:`Core Concepts <system_analysis_and_design/system_design_concepts>`
+alongside a comprehensive system design guide for service boundaries, scaling,
 consistency, resilience, and performance. The :doc:`architecture patterns guide
 <system_analysis_and_design/architecture_patterns>` covers modular monoliths,
 gateways, CQRS, sagas, and durable execution alongside the canonical
