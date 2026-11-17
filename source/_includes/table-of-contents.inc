@@ -128,7 +128,7 @@ Browse by goal
    * :doc:`Build modern browser interfaces <frontend/index>`
      HTML, modern CSS, JavaScript, Web APIs, UX principles, React, Angular, and the :doc:`step-by-step roadmap <frontend/roadmap>`.
    * :doc:`Model relational data and manage databases <sql/index>`
-     Relational design, normalization, constraints, indexes, CTEs, views, stored procedures, :doc:`transactions and concurrency <sql/transactions_and_concurrency>`, :ref:`practical SQL query patterns <sql-real-world-query-patterns>`, PostgreSQL operations, and PostGIS.
+     Relational design, normalization, constraints, indexes, CTEs, views, stored procedures, :doc:`transactions and concurrency <sql/transactions_and_concurrency>`, :doc:`window functions <sql/window_functions>`, :ref:`practical SQL query patterns <sql-real-world-query-patterns>`, PostgreSQL operations, and PostGIS.
    * :doc:`Analyze data and build analytics pipelines <data_analytics/index>`
      Analysis fundamentals, Excel, Python and pandas, visualization, machine learning, model evaluation, data pipelines, BI, and orchestration.
    * :doc:`Architect distributed systems <system_analysis_and_design/index>`

@@ -556,6 +556,13 @@ This form ignores duplicate rows at the highest salary:
 
 The result is ``NULL`` when no lower distinct salary exists.
 
+For in-depth architectural coverage of analytic window function mechanics,
+ranking functions (``ROW_NUMBER``, ``RANK``, ``DENSE_RANK``, ``NTILE``), value
+navigation (``LAG``, ``LEAD``, ``FIRST_VALUE``, ``LAST_VALUE``), cumulative
+sums, and window frame clauses:
+
+* See the comprehensive canonical guide: :doc:`window_functions`.
+
 The expanded query cookbook is organized by use case in
 :ref:`Real-World SQL Query Patterns <sql-real-world-query-patterns>`.
 
@@ -565,6 +572,7 @@ The expanded query cookbook is organized by use case in
    :maxdepth: 2
    :caption: Real-World SQL Query Patterns
 
+   window_functions
    employee_queries
    sales_reporting
    data_quality

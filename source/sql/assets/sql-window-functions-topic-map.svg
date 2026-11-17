@@ -1,0 +1,273 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 520" width="980" height="520" role="img" aria-labelledby="title desc">
+  <title id="title">SQL Window Functions: Core Architecture and Syntax Anatomy</title>
+  <desc id="desc">Visual architecture guide illustrating the difference between GROUP BY row collapse and window function row preservation, the complete syntax anatomy of OVER, PARTITION BY, ORDER BY, and frame clauses, and the three core functional families: ranking, value navigation, and window aggregates.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #f8fafc;
+        --diagram-surface: #ffffff;
+        --diagram-surface-subtle: #f1f5f9;
+        --diagram-text: #0f172a;
+        --diagram-muted: #475569;
+        --diagram-border: #cbd5e1;
+        --diagram-accent: #0f6cbd;
+        --diagram-accent-bg: #eff6ff;
+        --diagram-accent-border: #93c5fd;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ecfdf5;
+        --diagram-success-border: #6ee7b7;
+        --diagram-purple: #6d28d9;
+        --diagram-purple-bg: #f5f3ff;
+        --diagram-purple-border: #c4b5fd;
+        --diagram-amber: #b45309;
+        --diagram-amber-bg: #fffbeb;
+        --diagram-amber-border: #fcd34d;
+        --diagram-code-bg: #1e293b;
+        --diagram-code-text: #e2e8f0;
+        --diagram-code-kw: #f472b6;
+        --diagram-code-fn: #38bdf8;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0f172a;
+          --diagram-surface: #1e293b;
+          --diagram-surface-subtle: #162235;
+          --diagram-text: #f1f5f9;
+          --diagram-muted: #94a3b8;
+          --diagram-border: #334155;
+          --diagram-accent: #60a5fa;
+          --diagram-accent-bg: #172d4d;
+          --diagram-accent-border: #1d4ed8;
+          --diagram-success: #34d399;
+          --diagram-success-bg: #12382b;
+          --diagram-success-border: #059669;
+          --diagram-purple: #a78bfa;
+          --diagram-purple-bg: #26174a;
+          --diagram-purple-border: #6d28d9;
+          --diagram-amber: #fbbf24;
+          --diagram-amber-bg: #3b2208;
+          --diagram-amber-border: #b45309;
+          --diagram-code-bg: #0b132b;
+          --diagram-code-text: #e2e8f0;
+          --diagram-code-kw: #f472b6;
+          --diagram-code-fn: #38bdf8;
+        }
+      }
+      :root[data-theme="dark"], [data-theme="dark"] {
+        --diagram-bg: #0f172a;
+        --diagram-surface: #1e293b;
+        --diagram-surface-subtle: #162235;
+        --diagram-text: #f1f5f9;
+        --diagram-muted: #94a3b8;
+        --diagram-border: #334155;
+        --diagram-accent: #60a5fa;
+        --diagram-accent-bg: #172d4d;
+        --diagram-accent-border: #1d4ed8;
+        --diagram-success: #34d399;
+        --diagram-success-bg: #12382b;
+        --diagram-success-border: #059669;
+        --diagram-purple: #a78bfa;
+        --diagram-purple-bg: #26174a;
+        --diagram-purple-border: #6d28d9;
+        --diagram-amber: #fbbf24;
+        --diagram-amber-bg: #3b2208;
+        --diagram-amber-border: #b45309;
+        --diagram-code-bg: #0b132b;
+        --diagram-code-text: #e2e8f0;
+        --diagram-code-kw: #f472b6;
+        --diagram-code-fn: #38bdf8;
+      }
+      :root[data-theme="light"], [data-theme="light"] {
+        --diagram-bg: #f8fafc;
+        --diagram-surface: #ffffff;
+        --diagram-surface-subtle: #f1f5f9;
+        --diagram-text: #0f172a;
+        --diagram-muted: #475569;
+        --diagram-border: #cbd5e1;
+        --diagram-accent: #0f6cbd;
+        --diagram-accent-bg: #eff6ff;
+        --diagram-accent-border: #93c5fd;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ecfdf5;
+        --diagram-success-border: #6ee7b7;
+        --diagram-purple: #6d28d9;
+        --diagram-purple-bg: #f5f3ff;
+        --diagram-purple-border: #c4b5fd;
+        --diagram-amber: #b45309;
+        --diagram-amber-bg: #fffbeb;
+        --diagram-amber-border: #fcd34d;
+        --diagram-code-bg: #1e293b;
+        --diagram-code-text: #e2e8f0;
+        --diagram-code-kw: #f472b6;
+        --diagram-code-fn: #38bdf8;
+      }
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: var(--diagram-text, #0f172a); }
+      .muted { fill: var(--diagram-muted, #475569); }
+      .bold { font-weight: 700; }
+      .semi { font-weight: 600; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect x="1" y="1" width="978" height="518" rx="16" fill="var(--diagram-bg, #f8fafc)" stroke="var(--diagram-border, #cbd5e1)" stroke-width="1.5"/>
+
+  <!-- Main Header -->
+  <text x="32" y="38" font-size="20" class="bold">SQL Window Functions: Core Architecture &amp; Anatomy</text>
+  <text x="32" y="58" font-size="13" class="muted">Calculates analytical metrics across partitioned row sets while preserving 100% of individual row identities</text>
+
+  <!-- TOP SECTION: GROUP BY vs WINDOW FUNCTION COMPARISON -->
+  <!-- Left Box: GROUP BY -->
+  <g transform="translate(32, 74)">
+    <rect x="0" y="0" width="448" height="120" rx="12" fill="var(--diagram-surface, #ffffff)"/>
+    <path d="M 0 12 A 12 12 0 0 1 12 0 H 436 A 12 12 0 0 1 448 12 V 32 H 0 Z" fill="var(--diagram-amber-bg, #fffbeb)"/>
+    <line x1="0" y1="32" x2="448" y2="32" stroke="var(--diagram-amber-border, #fcd34d)" stroke-width="1"/>
+    <text x="16" y="22" font-size="12" class="bold mono" fill="var(--diagram-amber, #b45309)">STANDARD GROUP BY (Collapses Rows)</text>
+    <text x="16" y="50" font-size="11" class="muted">Folds multiple input records into a single aggregate row per group:</text>
+    
+    <!-- Mini row comparison -->
+    <rect x="16" y="64" width="156" height="44" rx="6" fill="var(--diagram-surface-subtle, #f1f5f9)" stroke="var(--diagram-border, #cbd5e1)" stroke-width="1"/>
+    <text x="24" y="81" font-size="10" class="bold">6 Input Records</text>
+    <text x="24" y="97" font-size="9" class="mono muted">Sales(3), Eng(2), Mkt(1)</text>
+
+    <!-- Arrow -->
+    <path d="M 184 86 L 222 86" stroke="var(--diagram-amber, #b45309)" stroke-width="2"/>
+    <polygon points="222,82 230,86 222,90" fill="var(--diagram-amber, #b45309)"/>
+    <text x="203" y="77" font-size="8.5" text-anchor="middle" class="semi" fill="var(--diagram-amber, #b45309)">COLLAPSE</text>
+
+    <rect x="238" y="64" width="194" height="44" rx="6" fill="var(--diagram-amber-bg, #fffbeb)" stroke="var(--diagram-amber-border, #fcd34d)" stroke-width="1"/>
+    <text x="248" y="81" font-size="10" class="bold" fill="var(--diagram-amber, #b45309)">3 Summary Rows Out</text>
+    <text x="248" y="97" font-size="9" class="muted">Individual rows collapsed</text>
+
+    <rect x="0" y="0" width="448" height="120" rx="12" fill="none" stroke="var(--diagram-border, #cbd5e1)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Right Box: WINDOW FUNCTION -->
+  <g transform="translate(500, 74)">
+    <rect x="0" y="0" width="448" height="120" rx="12" fill="var(--diagram-surface, #ffffff)"/>
+    <path d="M 0 12 A 12 12 0 0 1 12 0 H 436 A 12 12 0 0 1 448 12 V 32 H 0 Z" fill="var(--diagram-accent-bg, #eff6ff)"/>
+    <line x1="0" y1="32" x2="448" y2="32" stroke="var(--diagram-accent-border, #93c5fd)" stroke-width="1"/>
+    <text x="16" y="22" font-size="12" class="bold mono" fill="var(--diagram-accent, #0f6cbd)">SQL WINDOW FUNCTION (Preserves Rows)</text>
+    <text x="16" y="50" font-size="11" class="muted">Computes metrics across partition frames while keeping each record:</text>
+
+    <!-- Mini row comparison -->
+    <rect x="16" y="64" width="156" height="44" rx="6" fill="var(--diagram-surface-subtle, #f1f5f9)" stroke="var(--diagram-border, #cbd5e1)" stroke-width="1"/>
+    <text x="24" y="81" font-size="10" class="bold">6 Input Records</text>
+    <text x="24" y="97" font-size="9" class="mono muted">Alice, Bob, Carol...</text>
+
+    <!-- Arrow -->
+    <path d="M 184 86 L 222 86" stroke="var(--diagram-accent, #0f6cbd)" stroke-width="2"/>
+    <polygon points="222,82 230,86 222,90" fill="var(--diagram-accent, #0f6cbd)"/>
+    <text x="203" y="77" font-size="8.5" text-anchor="middle" class="semi" fill="var(--diagram-accent, #0f6cbd)">OVER()</text>
+
+    <rect x="238" y="64" width="194" height="44" rx="6" fill="var(--diagram-accent-bg, #eff6ff)" stroke="var(--diagram-accent-border, #93c5fd)" stroke-width="1"/>
+    <text x="248" y="81" font-size="10" class="bold" fill="var(--diagram-accent, #0f6cbd)">6 Detailed Rows Out</text>
+    <text x="248" y="97" font-size="9" class="muted">All rows kept + metric added</text>
+
+    <rect x="0" y="0" width="448" height="120" rx="12" fill="none" stroke="var(--diagram-border, #cbd5e1)" stroke-width="1.2"/>
+  </g>
+
+  <!-- MIDDLE SECTION: SYNTAX ANATOMY BANNER -->
+  <g transform="translate(32, 206)">
+    <rect x="0" y="0" width="916" height="88" rx="12" fill="var(--diagram-code-bg, #1e293b)"/>
+    
+    <!-- Code line -->
+    <text x="20" y="32" font-size="13" class="mono">
+      <tspan fill="var(--diagram-code-kw, #f472b6)">SELECT </tspan>
+      <tspan fill="#e2e8f0">dept, name, salary, </tspan>
+      <tspan fill="var(--diagram-code-fn, #38bdf8)" font-weight="700">FUNCTION() </tspan>
+      <tspan fill="var(--diagram-code-kw, #f472b6)">OVER </tspan>
+      <tspan fill="#e2e8f0">( </tspan>
+      <tspan fill="#fbbf24">PARTITION BY </tspan><tspan fill="#e2e8f0">dept </tspan>
+      <tspan fill="#34d399">ORDER BY </tspan><tspan fill="#e2e8f0">salary DESC </tspan>
+      <tspan fill="#c084fc">ROWS BETWEEN ... </tspan>
+      <tspan fill="#e2e8f0">) </tspan>
+      <tspan fill="var(--diagram-code-kw, #f472b6)">FROM </tspan>
+      <tspan fill="#e2e8f0">Employee;</tspan>
+    </text>
+
+    <!-- Syntax callout pills evenly distributed -->
+    <!-- Pill 1: Function -->
+    <rect x="20" y="52" width="210" height="24" rx="5" fill="rgba(56, 189, 248, 0.18)" stroke="#38bdf8" stroke-width="1"/>
+    <text x="125" y="68" font-size="10" class="bold" fill="#38bdf8" text-anchor="middle">1. FUNCTION() Logic</text>
+
+    <!-- Pill 2: Partition By -->
+    <rect x="248" y="52" width="210" height="24" rx="5" fill="rgba(251, 191, 36, 0.18)" stroke="#fbbf24" stroke-width="1"/>
+    <text x="353" y="68" font-size="10" class="bold" fill="#fbbf24" text-anchor="middle">2. PARTITION BY Groups</text>
+
+    <!-- Pill 3: Order By -->
+    <rect x="476" y="52" width="210" height="24" rx="5" fill="rgba(52, 211, 153, 0.18)" stroke="#34d399" stroke-width="1"/>
+    <text x="581" y="68" font-size="10" class="bold" fill="#34d399" text-anchor="middle">3. ORDER BY Row Sequence</text>
+
+    <!-- Pill 4: Frame -->
+    <rect x="704" y="52" width="192" height="24" rx="5" fill="rgba(192, 132, 252, 0.18)" stroke="#c084fc" stroke-width="1"/>
+    <text x="800" y="68" font-size="10" class="bold" fill="#c084fc" text-anchor="middle">4. FRAME (ROWS/RANGE)</text>
+  </g>
+
+  <!-- BOTTOM SECTION: THREE FUNCTIONAL FAMILIES -->
+  <!-- Card 1: Ranking Functions -->
+  <g transform="translate(32, 306)">
+    <rect x="0" y="0" width="294" height="196" rx="12" fill="var(--diagram-surface, #ffffff)"/>
+    <path d="M 0 12 A 12 12 0 0 1 12 0 H 282 A 12 12 0 0 1 294 12 V 36 H 0 Z" fill="var(--diagram-accent-bg, #eff6ff)"/>
+    <line x1="0" y1="36" x2="294" y2="36" stroke="var(--diagram-accent-border, #93c5fd)" stroke-width="1"/>
+    <text x="16" y="24" font-size="12.5" class="bold mono" fill="var(--diagram-accent, #0f6cbd)">1. RANKING FUNCTIONS</text>
+
+    <text x="16" y="58" font-size="11" class="bold mono">ROW_NUMBER()</text>
+    <text x="16" y="72" font-size="9.5" class="muted">Strict unique integers (1, 2, 3...); never ties.</text>
+
+    <text x="16" y="94" font-size="11" class="bold mono">RANK()</text>
+    <text x="16" y="108" font-size="9.5" class="muted">Ties share rank; next skipped (1, 2, 2, 4).</text>
+
+    <text x="16" y="130" font-size="11" class="bold mono">DENSE_RANK()</text>
+    <text x="16" y="144" font-size="9.5" class="muted">Ties share rank; no gaps (1, 2, 2, 3).</text>
+
+    <text x="16" y="166" font-size="11" class="bold mono">NTILE(n)</text>
+    <text x="16" y="180" font-size="9.5" class="muted">Divides rows into n equal buckets (quartiles).</text>
+
+    <rect x="0" y="0" width="294" height="196" rx="12" fill="none" stroke="var(--diagram-accent-border, #93c5fd)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Card 2: Value Navigation -->
+  <g transform="translate(343, 306)">
+    <rect x="0" y="0" width="294" height="196" rx="12" fill="var(--diagram-surface, #ffffff)"/>
+    <path d="M 0 12 A 12 12 0 0 1 12 0 H 282 A 12 12 0 0 1 294 12 V 36 H 0 Z" fill="var(--diagram-purple-bg, #f5f3ff)"/>
+    <line x1="0" y1="36" x2="294" y2="36" stroke="var(--diagram-purple-border, #c4b5fd)" stroke-width="1"/>
+    <text x="16" y="24" font-size="12.5" class="bold mono" fill="var(--diagram-purple, #6d28d9)">2. VALUE NAVIGATION</text>
+
+    <text x="16" y="58" font-size="11" class="bold mono">LAG(col, offset)</text>
+    <text x="16" y="72" font-size="9.5" class="muted">Fetches value from prior row (MoM growth).</text>
+
+    <text x="16" y="94" font-size="11" class="bold mono">LEAD(col, offset)</text>
+    <text x="16" y="108" font-size="9.5" class="muted">Looks ahead to next row (churn / duration).</text>
+
+    <text x="16" y="130" font-size="11" class="bold mono">FIRST_VALUE(col)</text>
+    <text x="16" y="144" font-size="9.5" class="muted">Returns first value in partition frame.</text>
+
+    <text x="16" y="166" font-size="11" class="bold mono">LAST_VALUE(col)</text>
+    <text x="16" y="180" font-size="9.5" class="muted">Returns frame end (needs explicit bounds!).</text>
+
+    <rect x="0" y="0" width="294" height="196" rx="12" fill="none" stroke="var(--diagram-purple-border, #c4b5fd)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Card 3: Window Aggregates -->
+  <g transform="translate(654, 306)">
+    <rect x="0" y="0" width="294" height="196" rx="12" fill="var(--diagram-surface, #ffffff)"/>
+    <path d="M 0 12 A 12 12 0 0 1 12 0 H 282 A 12 12 0 0 1 294 12 V 36 H 0 Z" fill="var(--diagram-success-bg, #ecfdf5)"/>
+    <line x1="0" y1="36" x2="294" y2="36" stroke="var(--diagram-success-border, #6ee7b7)" stroke-width="1"/>
+    <text x="16" y="24" font-size="12.5" class="bold mono" fill="var(--diagram-success, #059669)">3. WINDOW AGGREGATES</text>
+
+    <text x="16" y="58" font-size="11" class="bold mono">SUM() OVER (...)</text>
+    <text x="16" y="72" font-size="9.5" class="muted">Running cumulative sums across ordered rows.</text>
+
+    <text x="16" y="94" font-size="11" class="bold mono">AVG() OVER ()</text>
+    <text x="16" y="108" font-size="9.5" class="muted">Grand table average repeated on every row.</text>
+
+    <text x="16" y="130" font-size="11" class="bold mono">AVG() OVER (PARTITION BY)</text>
+    <text x="16" y="144" font-size="9.5" class="muted">Department baseline without collapsing rows.</text>
+
+    <text x="16" y="166" font-size="11" class="bold mono">COUNT() / MIN() / MAX()</text>
+    <text x="16" y="180" font-size="9.5" class="muted">Rolling window stats and group extrema.</text>
+
+    <rect x="0" y="0" width="294" height="196" rx="12" fill="none" stroke="var(--diagram-success-border, #6ee7b7)" stroke-width="1.5"/>
+  </g>
+</svg>

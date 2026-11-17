@@ -1,0 +1,272 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 520" width="980" height="520" role="img" aria-labelledby="title desc">
+  <title id="title">SQL Window Value Navigation: LAG, LEAD, FIRST_VALUE, and LAST_VALUE Frame Trap</title>
+  <desc id="desc">Visual architecture guide explaining offset navigation with LAG and LEAD, boundary tracking with FIRST_VALUE, and the critical window framing trap where LAST_VALUE requires ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #f8fafc;
+        --diagram-surface: #ffffff;
+        --diagram-surface-subtle: #f1f5f9;
+        --diagram-text: #0f172a;
+        --diagram-muted: #475569;
+        --diagram-border: #cbd5e1;
+        --diagram-accent: #0f6cbd;
+        --diagram-accent-bg: #eff6ff;
+        --diagram-accent-border: #93c5fd;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ecfdf5;
+        --diagram-success-border: #6ee7b7;
+        --diagram-purple: #6d28d9;
+        --diagram-purple-bg: #f5f3ff;
+        --diagram-purple-border: #c4b5fd;
+        --diagram-amber: #b45309;
+        --diagram-amber-bg: #fffbeb;
+        --diagram-amber-border: #fcd34d;
+        --diagram-danger: #dc2626;
+        --diagram-danger-bg: #fef2f2;
+        --diagram-danger-border: #fca5a5;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0f172a;
+          --diagram-surface: #1e293b;
+          --diagram-surface-subtle: #162235;
+          --diagram-text: #f1f5f9;
+          --diagram-muted: #94a3b8;
+          --diagram-border: #334155;
+          --diagram-accent: #60a5fa;
+          --diagram-accent-bg: #172d4d;
+          --diagram-accent-border: #1d4ed8;
+          --diagram-success: #34d399;
+          --diagram-success-bg: #12382b;
+          --diagram-success-border: #059669;
+          --diagram-purple: #a78bfa;
+          --diagram-purple-bg: #26174a;
+          --diagram-purple-border: #6d28d9;
+          --diagram-amber: #fbbf24;
+          --diagram-amber-bg: #3b2208;
+          --diagram-amber-border: #b45309;
+          --diagram-danger: #f87171;
+          --diagram-danger-bg: #450a0a;
+          --diagram-danger-border: #dc2626;
+        }
+      }
+      :root[data-theme="dark"], [data-theme="dark"] {
+        --diagram-bg: #0f172a;
+        --diagram-surface: #1e293b;
+        --diagram-surface-subtle: #162235;
+        --diagram-text: #f1f5f9;
+        --diagram-muted: #94a3b8;
+        --diagram-border: #334155;
+        --diagram-accent: #60a5fa;
+        --diagram-accent-bg: #172d4d;
+        --diagram-accent-border: #1d4ed8;
+        --diagram-success: #34d399;
+        --diagram-success-bg: #12382b;
+        --diagram-success-border: #059669;
+        --diagram-purple: #a78bfa;
+        --diagram-purple-bg: #26174a;
+        --diagram-purple-border: #6d28d9;
+        --diagram-amber: #fbbf24;
+        --diagram-amber-bg: #3b2208;
+        --diagram-amber-border: #b45309;
+        --diagram-danger: #f87171;
+        --diagram-danger-bg: #450a0a;
+        --diagram-danger-border: #dc2626;
+      }
+      :root[data-theme="light"], [data-theme="light"] {
+        --diagram-bg: #f8fafc;
+        --diagram-surface: #ffffff;
+        --diagram-surface-subtle: #f1f5f9;
+        --diagram-text: #0f172a;
+        --diagram-muted: #475569;
+        --diagram-border: #cbd5e1;
+        --diagram-accent: #0f6cbd;
+        --diagram-accent-bg: #eff6ff;
+        --diagram-accent-border: #93c5fd;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ecfdf5;
+        --diagram-success-border: #6ee7b7;
+        --diagram-purple: #6d28d9;
+        --diagram-purple-bg: #f5f3ff;
+        --diagram-purple-border: #c4b5fd;
+        --diagram-amber: #b45309;
+        --diagram-amber-bg: #fffbeb;
+        --diagram-amber-border: #fcd34d;
+        --diagram-danger: #dc2626;
+        --diagram-danger-bg: #fef2f2;
+        --diagram-danger-border: #fca5a5;
+      }
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: var(--diagram-text, #0f172a); }
+      .muted { fill: var(--diagram-muted, #475569); }
+      .bold { font-weight: 700; }
+      .semi { font-weight: 600; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="1" y="1" width="978" height="518" rx="16" fill="var(--diagram-bg, #f8fafc)" stroke="var(--diagram-border, #cbd5e1)" stroke-width="1.5"/>
+
+  <!-- Main Header -->
+  <text x="32" y="38" font-size="20" class="bold">SQL Window Value Navigation: Offsets &amp; Frame Boundaries</text>
+  <text x="32" y="58" font-size="13" class="muted">Accessing preceding and following rows without self-joins, and avoiding the default LAST_VALUE() window frame trap</text>
+
+  <!-- TOP LEFT: LAG() AND LEAD() OFFSET NAVIGATION (448px wide) -->
+  <g transform="translate(32, 74)">
+    <rect x="0" y="0" width="448" height="260" rx="12" fill="var(--diagram-surface, #ffffff)"/>
+    <path d="M 0 12 A 12 12 0 0 1 12 0 H 436 A 12 12 0 0 1 448 12 V 36 H 0 Z" fill="var(--diagram-purple-bg, #f5f3ff)"/>
+    <line x1="0" y1="36" x2="448" y2="36" stroke="var(--diagram-purple-border, #c4b5fd)" stroke-width="1"/>
+    <text x="16" y="24" font-size="12.5" class="bold mono" fill="var(--diagram-purple, #6d28d9)">OFFSET NAVIGATION: LAG() &amp; LEAD()</text>
+
+    <!-- Table of Rows with Current Row in Focus -->
+    <!-- Row 1: 40k -->
+    <rect x="16" y="46" width="220" height="28" rx="4" fill="var(--diagram-surface-subtle, #f1f5f9)"/>
+    <text x="24" y="64" font-size="11" class="mono">Row 1: Emp A | $40k</text>
+    <text x="248" y="64" font-size="10.5" class="mono muted">LAG = <tspan fill="var(--diagram-danger, #dc2626)">NULL</tspan></text>
+
+    <!-- Row 2: 50k (Previous Row) -->
+    <rect x="16" y="78" width="220" height="28" rx="4" fill="var(--diagram-purple-bg, #f5f3ff)" stroke="var(--diagram-purple-border, #c4b5fd)" stroke-width="1"/>
+    <text x="24" y="96" font-size="11" class="mono bold" fill="var(--diagram-purple, #6d28d9)">Row 2: Emp B | $50k</text>
+    <text x="248" y="96" font-size="10.5" class="mono muted">Prev Row (i - 1)</text>
+
+    <!-- Arrow LAG pointing up from Row 3 to Row 2 -->
+    <path d="M 126 112 L 126 108" stroke="var(--diagram-purple, #6d28d9)" stroke-width="2"/>
+
+    <!-- Row 3: 60k (CURRENT ROW) -->
+    <rect x="16" y="112" width="220" height="34" rx="6" fill="var(--diagram-accent, #0f6cbd)"/>
+    <text x="24" y="133" font-size="12" class="mono bold" fill="#ffffff">Row 3: Emp C | $60k</text>
+    <rect x="244" y="115" width="186" height="26" rx="4" fill="var(--diagram-accent-bg, #eff6ff)" stroke="var(--diagram-accent-border, #93c5fd)" stroke-width="1"/>
+    <text x="252" y="132" font-size="10.5" class="bold" fill="var(--diagram-accent, #0f6cbd)">CURRENT ROW (i)</text>
+
+    <!-- Arrow LEAD pointing down from Row 3 to Row 4 -->
+    <path d="M 126 148 L 126 152" stroke="var(--diagram-success, #059669)" stroke-width="2"/>
+
+    <!-- Row 4: 70k (Next Row) -->
+    <rect x="16" y="152" width="220" height="28" rx="4" fill="var(--diagram-success-bg, #ecfdf5)" stroke="var(--diagram-success-border, #6ee7b7)" stroke-width="1"/>
+    <text x="24" y="170" font-size="11" class="mono bold" fill="var(--diagram-success, #059669)">Row 4: Emp D | $70k</text>
+    <text x="248" y="170" font-size="10.5" class="mono muted">Next Row (i + 1)</text>
+
+    <!-- Row 5: 100k -->
+    <rect x="16" y="184" width="220" height="28" rx="4" fill="var(--diagram-surface-subtle, #f1f5f9)"/>
+    <text x="24" y="202" font-size="11" class="mono">Row 5: Emp E | $100k</text>
+    <text x="248" y="202" font-size="10.5" class="mono muted">LEAD = <tspan fill="var(--diagram-danger, #dc2626)">NULL</tspan></text>
+
+    <!-- Takeaways -->
+    <text x="16" y="232" font-size="10" class="semi">
+      <tspan fill="var(--diagram-purple, #6d28d9)">• LAG(Salary, 1)</tspan> reads $50k
+      <tspan dx="15" fill="var(--diagram-success, #059669)">• LEAD(Salary, 1)</tspan> reads $70k
+    </text>
+    <text x="16" y="248" font-size="9" class="muted">Calculates period deltas (growth, session time) without self-joins</text>
+
+    <rect x="0" y="0" width="448" height="260" rx="12" fill="none" stroke="var(--diagram-purple-border, #c4b5fd)" stroke-width="1.2"/>
+  </g>
+
+  <!-- TOP RIGHT: FIRST_VALUE() & THE LAST_VALUE() TRAP (448px wide) -->
+  <g transform="translate(500, 74)">
+    <rect x="0" y="0" width="448" height="260" rx="12" fill="var(--diagram-surface, #ffffff)"/>
+    <path d="M 0 12 A 12 12 0 0 1 12 0 H 436 A 12 12 0 0 1 448 12 V 36 H 0 Z" fill="var(--diagram-danger-bg, #fef2f2)"/>
+    <line x1="0" y1="36" x2="448" y2="36" stroke="var(--diagram-danger-border, #fca5a5)" stroke-width="1"/>
+    <text x="16" y="24" font-size="12" class="bold mono" fill="var(--diagram-danger, #dc2626)">CRITICAL TRAP: LAST_VALUE() DEFAULT FRAME</text>
+
+    <!-- FIRST_VALUE section -->
+    <rect x="16" y="44" width="416" height="38" rx="6" fill="var(--diagram-success-bg, #ecfdf5)" stroke="var(--diagram-success-border, #6ee7b7)" stroke-width="1"/>
+    <text x="24" y="60" font-size="10.5" class="bold mono" fill="var(--diagram-success, #059669)">FIRST_VALUE(Name)</text>
+    <text x="24" y="74" font-size="9" class="muted">Anchors to partition start (Alice, $90k Top Earner).</text>
+
+    <!-- LAST_VALUE TRAP EXPLANATION -->
+    <rect x="16" y="88" width="416" height="66" rx="6" fill="var(--diagram-danger-bg, #fef2f2)" stroke="var(--diagram-danger-border, #fca5a5)" stroke-width="1"/>
+    <text x="24" y="104" font-size="10.5" class="bold mono" fill="var(--diagram-danger, #dc2626)">THE DEFAULT FRAME PITFALL:</text>
+    <text x="24" y="118" font-size="8.8" class="muted">Default: <tspan class="bold mono">RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</tspan></text>
+    <text x="24" y="131" font-size="8.8" class="muted">
+      <tspan x="24" dy="0">Without an explicit frame, LAST_VALUE() stops</tspan>
+      <tspan x="24" dy="11">at CURRENT ROW and evaluates only to itself!</tspan>
+    </text>
+
+    <!-- THE CORRECT SYNTAX FIX -->
+    <rect x="16" y="160" width="416" height="88" rx="6" fill="var(--diagram-accent-bg, #eff6ff)" stroke="var(--diagram-accent-border, #93c5fd)" stroke-width="1"/>
+    <text x="24" y="176" font-size="10" class="bold mono" fill="var(--diagram-accent, #0f6cbd)">MANDATORY SOLUTION FOR LAST_VALUE():</text>
+    <text x="24" y="192" font-size="9.5" class="mono bold" fill="var(--diagram-text, #0f172a)">LAST_VALUE(Name) OVER ( ...</text>
+    <text x="24" y="206" font-size="9" class="mono bold" fill="var(--diagram-accent, #0f6cbd)">  ROWS BETWEEN UNBOUNDED PRECEDING</text>
+    <text x="24" y="219" font-size="9" class="mono bold" fill="var(--diagram-accent, #0f6cbd)">  AND UNBOUNDED FOLLOWING )</text>
+    <text x="24" y="233" font-size="8.5" class="muted">
+      <tspan x="24" dy="0">Expands frame across full partition to return</tspan>
+      <tspan x="24" dy="10">the true group minimum (Carol, $50k).</tspan>
+    </text>
+
+    <rect x="0" y="0" width="448" height="260" rx="12" fill="none" stroke="var(--diagram-danger-border, #fca5a5)" stroke-width="1.2"/>
+  </g>
+
+  <!-- BOTTOM SECTION: FOUR VALUE RECIPES (916px total, 4 cards 214px each, gap 20px) -->
+  <!-- Recipe 1: LAG MoM -->
+  <g transform="translate(32, 346)">
+    <rect x="0" y="0" width="214" height="154" rx="10" fill="var(--diagram-surface, #ffffff)"/>
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 204 A 10 10 0 0 1 214 10 V 30 H 0 Z" fill="var(--diagram-purple-bg, #f5f3ff)"/>
+    <line x1="0" y1="30" x2="214" y2="30" stroke="var(--diagram-purple-border, #c4b5fd)" stroke-width="1"/>
+    <text x="12" y="20" font-size="11" class="bold mono" fill="var(--diagram-purple, #6d28d9)">1. MoM Revenue Delta</text>
+
+    <text x="12" y="46" font-size="9" class="mono bold">LAG(revenue, 1) OVER (</text>
+    <text x="12" y="60" font-size="9" class="mono bold">  ORDER BY month_start)</text>
+    
+    <text x="12" y="80" font-size="9.5" class="bold">Purpose:</text>
+    <text x="12" y="94" font-size="9" class="muted">Calculates percentage change</text>
+    <text x="12" y="108" font-size="9" class="muted">vs prior period without self-joining</text>
+    <text x="12" y="122" font-size="9" class="muted">the same transaction table.</text>
+
+    <rect x="0" y="0" width="214" height="154" rx="10" fill="none" stroke="var(--diagram-purple-border, #c4b5fd)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Recipe 2: LEAD Next Event -->
+  <g transform="translate(266, 346)">
+    <rect x="0" y="0" width="214" height="154" rx="10" fill="var(--diagram-surface, #ffffff)"/>
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 204 A 10 10 0 0 1 214 10 V 30 H 0 Z" fill="var(--diagram-success-bg, #ecfdf5)"/>
+    <line x1="0" y1="30" x2="214" y2="30" stroke="var(--diagram-success-border, #6ee7b7)" stroke-width="1"/>
+    <text x="12" y="20" font-size="11" class="bold mono" fill="var(--diagram-success, #059669)">2. Next Activity / Churn</text>
+
+    <text x="12" y="46" font-size="9" class="mono bold">LEAD(event_time, 1) OVER (</text>
+    <text x="12" y="60" font-size="9" class="mono bold">  PARTITION BY user_id ...)</text>
+
+    <text x="12" y="80" font-size="9.5" class="bold">Purpose:</text>
+    <text x="12" y="94" font-size="9" class="muted">Measures time elapsed until</text>
+    <text x="12" y="108" font-size="9" class="muted">subsequent action; flags session</text>
+    <text x="12" y="122" font-size="9" class="muted">endings when next date is NULL.</text>
+
+    <rect x="0" y="0" width="214" height="154" rx="10" fill="none" stroke="var(--diagram-success-border, #6ee7b7)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Recipe 3: FIRST_VALUE Benchmark -->
+  <g transform="translate(500, 346)">
+    <rect x="0" y="0" width="214" height="154" rx="10" fill="var(--diagram-surface, #ffffff)"/>
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 204 A 10 10 0 0 1 214 10 V 30 H 0 Z" fill="var(--diagram-accent-bg, #eff6ff)"/>
+    <line x1="0" y1="30" x2="214" y2="30" stroke="var(--diagram-accent-border, #93c5fd)" stroke-width="1"/>
+    <text x="12" y="20" font-size="11" class="bold mono" fill="var(--diagram-accent, #0f6cbd)">3. Top Performer Ratio</text>
+
+    <text x="12" y="46" font-size="9" class="mono bold">FIRST_VALUE(salary) OVER (</text>
+    <text x="12" y="60" font-size="9" class="mono bold">  PARTITION BY dept ...)</text>
+
+    <text x="12" y="80" font-size="9.5" class="bold">Purpose:</text>
+    <text x="12" y="94" font-size="9" class="muted">Appends group leader's score</text>
+    <text x="12" y="108" font-size="9" class="muted">to every member's row for direct</text>
+    <text x="12" y="122" font-size="9" class="muted">percentage-of-max comparisons.</text>
+
+    <rect x="0" y="0" width="214" height="154" rx="10" fill="none" stroke="var(--diagram-accent-border, #93c5fd)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Recipe 4: LAST_VALUE Boundary -->
+  <g transform="translate(734, 346)">
+    <rect x="0" y="0" width="214" height="154" rx="10" fill="var(--diagram-surface, #ffffff)"/>
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 204 A 10 10 0 0 1 214 10 V 30 H 0 Z" fill="var(--diagram-amber-bg, #fffbeb)"/>
+    <line x1="0" y1="30" x2="214" y2="30" stroke="var(--diagram-amber-border, #fcd34d)" stroke-width="1"/>
+    <text x="12" y="20" font-size="11" class="bold mono" fill="var(--diagram-amber, #b45309)">4. Group Minimum Range</text>
+
+    <text x="12" y="46" font-size="9" class="mono bold">LAST_VALUE(salary) OVER (</text>
+    <text x="12" y="60" font-size="9" class="mono bold">  ROWS BETWEEN ... FOLLOWING)</text>
+
+    <text x="12" y="80" font-size="9.5" class="bold">Purpose:</text>
+    <text x="12" y="94" font-size="9" class="muted">Appends lowest performer to</text>
+    <text x="12" y="108" font-size="9" class="muted">calculate intra-department salary</text>
+    <text x="12" y="122" font-size="9" class="muted">spread (Max - Min) per record.</text>
+
+    <rect x="0" y="0" width="214" height="154" rx="10" fill="none" stroke="var(--diagram-amber-border, #fcd34d)" stroke-width="1.2"/>
+  </g>
+</svg>

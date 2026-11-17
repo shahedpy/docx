@@ -1,0 +1,271 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 520" width="980" height="520" role="img" aria-labelledby="title desc">
+  <title id="title">SQL Window Aggregates: Running Totals, Baselines, and Moving Window Frames</title>
+  <desc id="desc">Visual architecture guide illustrating cumulative running totals with SUM() OVER, global and partitioned benchmarks with AVG() OVER without collapsing row identity, and moving window frame clauses.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #f8fafc;
+        --diagram-surface: #ffffff;
+        --diagram-surface-subtle: #f1f5f9;
+        --diagram-text: #0f172a;
+        --diagram-muted: #475569;
+        --diagram-border: #cbd5e1;
+        --diagram-accent: #0f6cbd;
+        --diagram-accent-bg: #eff6ff;
+        --diagram-accent-border: #93c5fd;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ecfdf5;
+        --diagram-success-border: #6ee7b7;
+        --diagram-purple: #6d28d9;
+        --diagram-purple-bg: #f5f3ff;
+        --diagram-purple-border: #c4b5fd;
+        --diagram-amber: #b45309;
+        --diagram-amber-bg: #fffbeb;
+        --diagram-amber-border: #fcd34d;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0f172a;
+          --diagram-surface: #1e293b;
+          --diagram-surface-subtle: #162235;
+          --diagram-text: #f1f5f9;
+          --diagram-muted: #94a3b8;
+          --diagram-border: #334155;
+          --diagram-accent: #60a5fa;
+          --diagram-accent-bg: #172d4d;
+          --diagram-accent-border: #1d4ed8;
+          --diagram-success: #34d399;
+          --diagram-success-bg: #12382b;
+          --diagram-success-border: #059669;
+          --diagram-purple: #a78bfa;
+          --diagram-purple-bg: #26174a;
+          --diagram-purple-border: #6d28d9;
+          --diagram-amber: #fbbf24;
+          --diagram-amber-bg: #3b2208;
+          --diagram-amber-border: #b45309;
+        }
+      }
+      :root[data-theme="dark"], [data-theme="dark"] {
+        --diagram-bg: #0f172a;
+        --diagram-surface: #1e293b;
+        --diagram-surface-subtle: #162235;
+        --diagram-text: #f1f5f9;
+        --diagram-muted: #94a3b8;
+        --diagram-border: #334155;
+        --diagram-accent: #60a5fa;
+        --diagram-accent-bg: #172d4d;
+        --diagram-accent-border: #1d4ed8;
+        --diagram-success: #34d399;
+        --diagram-success-bg: #12382b;
+        --diagram-success-border: #059669;
+        --diagram-purple: #a78bfa;
+        --diagram-purple-bg: #26174a;
+        --diagram-purple-border: #6d28d9;
+        --diagram-amber: #fbbf24;
+        --diagram-amber-bg: #3b2208;
+        --diagram-amber-border: #b45309;
+      }
+      :root[data-theme="light"], [data-theme="light"] {
+        --diagram-bg: #f8fafc;
+        --diagram-surface: #ffffff;
+        --diagram-surface-subtle: #f1f5f9;
+        --diagram-text: #0f172a;
+        --diagram-muted: #475569;
+        --diagram-border: #cbd5e1;
+        --diagram-accent: #0f6cbd;
+        --diagram-accent-bg: #eff6ff;
+        --diagram-accent-border: #93c5fd;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ecfdf5;
+        --diagram-success-border: #6ee7b7;
+        --diagram-purple: #6d28d9;
+        --diagram-purple-bg: #f5f3ff;
+        --diagram-purple-border: #c4b5fd;
+        --diagram-amber: #b45309;
+        --diagram-amber-bg: #fffbeb;
+        --diagram-amber-border: #fcd34d;
+      }
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: var(--diagram-text, #0f172a); }
+      .muted { fill: var(--diagram-muted, #475569); }
+      .bold { font-weight: 700; }
+      .semi { font-weight: 600; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect x="1" y="1" width="978" height="518" rx="16" fill="var(--diagram-bg, #f8fafc)" stroke="var(--diagram-border, #cbd5e1)" stroke-width="1.5"/>
+
+  <!-- Main Header -->
+  <text x="32" y="38" font-size="20" class="bold">SQL Window Aggregates: Running Totals &amp; Row-Level Baselines</text>
+  <text x="32" y="58" font-size="13" class="muted">Cumulative calculations and group benchmarks attached to each record without collapsing rows via GROUP BY</text>
+
+  <!-- TOP LEFT: SUM() OVER () RUNNING TOTAL (448px wide) -->
+  <g transform="translate(32, 74)">
+    <rect x="0" y="0" width="448" height="260" rx="12" fill="var(--diagram-surface, #ffffff)"/>
+    <path d="M 0 12 A 12 12 0 0 1 12 0 H 436 A 12 12 0 0 1 448 12 V 36 H 0 Z" fill="var(--diagram-success-bg, #ecfdf5)"/>
+    <line x1="0" y1="36" x2="448" y2="36" stroke="var(--diagram-success-border, #6ee7b7)" stroke-width="1"/>
+    <text x="16" y="24" font-size="12.5" class="bold mono" fill="var(--diagram-success, #059669)">SUM(Salary) OVER (ORDER BY Salary)</text>
+
+    <!-- Column Headers -->
+    <text x="16" y="54" font-size="10.5" class="bold mono muted">EMPLOYEE</text>
+    <text x="110" y="54" font-size="10.5" class="bold mono muted">SALARY</text>
+    <text x="190" y="54" font-size="10.5" class="bold mono" fill="var(--diagram-success, #059669)">RUNNING TOTAL</text>
+    <text x="310" y="54" font-size="10.5" class="bold mono muted">CUMULATIVE BAR</text>
+
+    <!-- Row 1: Alice 20k -->
+    <text x="16" y="78" font-size="11" class="semi">Alice</text>
+    <text x="110" y="78" font-size="11" class="mono">$20k</text>
+    <text x="190" y="78" font-size="11" class="mono bold" fill="var(--diagram-success, #059669)">$20k</text>
+    <rect x="310" y="68" width="22" height="13" rx="3" fill="var(--diagram-success, #059669)"/>
+
+    <!-- Row 2: Ben 30k -->
+    <text x="16" y="108" font-size="11" class="semi">Ben</text>
+    <text x="110" y="108" font-size="11" class="mono">$30k</text>
+    <text x="190" y="108" font-size="11" class="mono bold" fill="var(--diagram-success, #059669)">$50k <tspan font-size="9" class="muted">(20+30)</tspan></text>
+    <rect x="310" y="98" width="55" height="13" rx="3" fill="var(--diagram-success, #059669)"/>
+
+    <!-- Row 3: Cara 40k -->
+    <text x="16" y="138" font-size="11" class="semi">Cara</text>
+    <text x="110" y="138" font-size="11" class="mono">$40k</text>
+    <text x="190" y="138" font-size="11" class="mono bold" fill="var(--diagram-success, #059669)">$90k <tspan font-size="9" class="muted">(50+40)</tspan></text>
+    <rect x="310" y="128" width="77" height="13" rx="3" fill="var(--diagram-success, #059669)"/>
+
+    <!-- Row 4: David 50k -->
+    <text x="16" y="168" font-size="11" class="semi">David</text>
+    <text x="110" y="168" font-size="11" class="mono">$50k</text>
+    <text x="190" y="168" font-size="11" class="mono bold" fill="var(--diagram-success, #059669)">$140k <tspan font-size="9" class="muted">(90+50)</tspan></text>
+    <rect x="310" y="158" width="98" height="13" rx="3" fill="var(--diagram-success, #059669)"/>
+
+    <!-- Row 5: Eva 60k -->
+    <text x="16" y="198" font-size="11" class="semi">Eva</text>
+    <text x="110" y="198" font-size="11" class="mono">$60k</text>
+    <text x="190" y="198" font-size="11" class="mono bold" fill="var(--diagram-success, #059669)">$200k <tspan font-size="9" class="muted">(140+60)</tspan></text>
+    <rect x="310" y="188" width="120" height="13" rx="3" fill="var(--diagram-success, #059669)"/>
+
+    <!-- Summary note -->
+    <rect x="16" y="218" width="416" height="30" rx="5" fill="var(--diagram-success-bg, #ecfdf5)" stroke="var(--diagram-success-border, #6ee7b7)" stroke-width="1"/>
+    <text x="24" y="237" font-size="9" class="bold" fill="var(--diagram-success, #059669)">Key Benefit: <tspan font-weight="normal" fill="var(--diagram-text, #0f172a)">Computes cumulative totals while preserving each transaction row.</tspan></text>
+
+    <rect x="0" y="0" width="448" height="260" rx="12" fill="none" stroke="var(--diagram-success-border, #6ee7b7)" stroke-width="1.2"/>
+  </g>
+
+  <!-- TOP RIGHT: AVG() OVER () TABLE & PARTITION BASELINES (448px wide) -->
+  <g transform="translate(500, 74)">
+    <rect x="0" y="0" width="448" height="260" rx="12" fill="var(--diagram-surface, #ffffff)"/>
+    <path d="M 0 12 A 12 12 0 0 1 12 0 H 436 A 12 12 0 0 1 448 12 V 36 H 0 Z" fill="var(--diagram-accent-bg, #eff6ff)"/>
+    <line x1="0" y1="36" x2="448" y2="36" stroke="var(--diagram-accent-border, #93c5fd)" stroke-width="1"/>
+    <text x="16" y="24" font-size="12.5" class="bold mono" fill="var(--diagram-accent, #0f6cbd)">AVG() OVER () &amp; PARTITION BASELINES</text>
+
+    <!-- Column Headers -->
+    <text x="16" y="54" font-size="10" class="bold mono muted">NAME</text>
+    <text x="75" y="54" font-size="10" class="bold mono muted">DEPT</text>
+    <text x="145" y="54" font-size="10" class="bold mono muted">SALARY</text>
+    <text x="220" y="54" font-size="10" class="bold mono" fill="var(--diagram-purple, #6d28d9)">OVER ()</text>
+    <text x="320" y="54" font-size="10" class="bold mono" fill="var(--diagram-accent, #0f6cbd)">PARTITION DEPT</text>
+
+    <!-- Rows -->
+    <!-- Sales Group -->
+    <rect x="12" y="62" width="424" height="46" rx="5" fill="var(--diagram-accent-bg, #eff6ff)" stroke="var(--diagram-accent-border, #93c5fd)" stroke-width="0.8"/>
+    <text x="16" y="80" font-size="10.5" class="semi">Alice</text>
+    <text x="75" y="80" font-size="10.5" class="muted">Sales</text>
+    <text x="145" y="80" font-size="10.5" class="mono">$70k</text>
+    <text x="220" y="80" font-size="10.5" class="mono bold" fill="var(--diagram-purple, #6d28d9)">$60k</text>
+    <text x="320" y="80" font-size="10.5" class="mono bold" fill="var(--diagram-accent, #0f6cbd)">$70k</text>
+
+    <text x="16" y="100" font-size="10.5" class="semi">Bob</text>
+    <text x="75" y="100" font-size="10.5" class="muted">Sales</text>
+    <text x="145" y="100" font-size="10.5" class="mono">$70k</text>
+    <text x="220" y="100" font-size="10.5" class="mono bold" fill="var(--diagram-purple, #6d28d9)">$60k</text>
+    <text x="320" y="100" font-size="10.5" class="mono bold" fill="var(--diagram-accent, #0f6cbd)">$70k</text>
+
+    <!-- Eng Group -->
+    <rect x="12" y="112" width="424" height="46" rx="5" fill="var(--diagram-surface-subtle, #f1f5f9)" stroke="var(--diagram-border, #cbd5e1)" stroke-width="0.8"/>
+    <text x="16" y="130" font-size="10.5" class="semi">Charlie</text>
+    <text x="75" y="130" font-size="10.5" class="muted">Eng</text>
+    <text x="145" y="130" font-size="10.5" class="mono">$50k</text>
+    <text x="220" y="130" font-size="10.5" class="mono bold" fill="var(--diagram-purple, #6d28d9)">$60k</text>
+    <text x="320" y="130" font-size="10.5" class="mono bold" fill="var(--diagram-accent, #0f6cbd)">$50k</text>
+
+    <text x="16" y="150" font-size="10.5" class="semi">David</text>
+    <text x="75" y="150" font-size="10.5" class="muted">Eng</text>
+    <text x="145" y="150" font-size="10.5" class="mono">$50k</text>
+    <text x="220" y="150" font-size="10.5" class="mono bold" fill="var(--diagram-purple, #6d28d9)">$60k</text>
+    <text x="320" y="150" font-size="10.5" class="mono bold" fill="var(--diagram-accent, #0f6cbd)">$50k</text>
+
+    <!-- Marketing Group -->
+    <rect x="12" y="162" width="424" height="46" rx="5" fill="var(--diagram-purple-bg, #f5f3ff)" stroke="var(--diagram-purple-border, #c4b5fd)" stroke-width="0.8"/>
+    <text x="16" y="180" font-size="10.5" class="semi">Eve</text>
+    <text x="75" y="180" font-size="10.5" class="muted">Mkt</text>
+    <text x="145" y="180" font-size="10.5" class="mono">$60k</text>
+    <text x="220" y="180" font-size="10.5" class="mono bold" fill="var(--diagram-purple, #6d28d9)">$60k</text>
+    <text x="320" y="180" font-size="10.5" class="mono bold" fill="var(--diagram-accent, #0f6cbd)">$60k</text>
+
+    <text x="16" y="200" font-size="10.5" class="semi">Frank</text>
+    <text x="75" y="200" font-size="10.5" class="muted">Mkt</text>
+    <text x="145" y="200" font-size="10.5" class="mono">$60k</text>
+    <text x="220" y="200" font-size="10.5" class="mono bold" fill="var(--diagram-purple, #6d28d9)">$60k</text>
+    <text x="320" y="200" font-size="10.5" class="mono bold" fill="var(--diagram-accent, #0f6cbd)">$60k</text>
+
+    <!-- Summary note -->
+    <rect x="12" y="218" width="424" height="30" rx="5" fill="var(--diagram-accent-bg, #eff6ff)" stroke="var(--diagram-accent-border, #93c5fd)" stroke-width="1"/>
+    <text x="20" y="237" font-size="9" class="bold" fill="var(--diagram-accent, #0f6cbd)">Empty OVER(): <tspan font-weight="normal" fill="var(--diagram-text, #0f172a)">Evaluates whole table ($60k). PARTITION yields Dept baseline.</tspan></text>
+
+    <rect x="0" y="0" width="448" height="260" rx="12" fill="none" stroke="var(--diagram-accent-border, #93c5fd)" stroke-width="1.2"/>
+  </g>
+
+  <!-- BOTTOM SECTION: THREE WINDOW FRAME SPECIFICATIONS (916px total, 3 cards 294px each, gap 17px) -->
+  <!-- Frame Card 1: Cumulative Running Frame -->
+  <g transform="translate(32, 346)">
+    <rect x="0" y="0" width="294" height="154" rx="10" fill="var(--diagram-surface, #ffffff)"/>
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 284 A 10 10 0 0 1 294 10 V 30 H 0 Z" fill="var(--diagram-success-bg, #ecfdf5)"/>
+    <line x1="0" y1="30" x2="294" y2="30" stroke="var(--diagram-success-border, #6ee7b7)" stroke-width="1"/>
+    <text x="12" y="20" font-size="11" class="bold mono" fill="var(--diagram-success, #059669)">1. CUMULATIVE RUNNING FRAME</text>
+
+    <text x="12" y="48" font-size="9" class="mono bold">ROWS BETWEEN UNBOUNDED PRECEDING</text>
+    <text x="12" y="62" font-size="9" class="mono bold">  AND CURRENT ROW</text>
+
+    <text x="12" y="86" font-size="10" class="bold">Scope:</text>
+    <text x="12" y="100" font-size="9" class="muted">From start of partition up to the current</text>
+    <text x="12" y="114" font-size="9" class="muted">evaluating row. Standard for running sums,</text>
+    <text x="12" y="128" font-size="9" class="muted">YTD totals, and progressive counters.</text>
+
+    <rect x="0" y="0" width="294" height="154" rx="10" fill="none" stroke="var(--diagram-success-border, #6ee7b7)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Frame Card 2: Centered Moving Window -->
+  <g transform="translate(343, 346)">
+    <rect x="0" y="0" width="294" height="154" rx="10" fill="var(--diagram-surface, #ffffff)"/>
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 284 A 10 10 0 0 1 294 10 V 30 H 0 Z" fill="var(--diagram-accent-bg, #eff6ff)"/>
+    <line x1="0" y1="30" x2="294" y2="30" stroke="var(--diagram-accent-border, #93c5fd)" stroke-width="1"/>
+    <text x="12" y="20" font-size="11" class="bold mono" fill="var(--diagram-accent, #0f6cbd)">2. CENTERED MOVING WINDOW</text>
+
+    <text x="12" y="48" font-size="9" class="mono bold">ROWS BETWEEN 1 PRECEDING</text>
+    <text x="12" y="62" font-size="9" class="mono bold">  AND 1 FOLLOWING</text>
+
+    <text x="12" y="86" font-size="10" class="bold">Scope:</text>
+    <text x="12" y="100" font-size="9" class="muted">Examines current row, 1 row before, and</text>
+    <text x="12" y="114" font-size="9" class="muted">1 row after (3-period centered average).</text>
+    <text x="12" y="128" font-size="9" class="muted">Smooths out short-term spikes in metrics.</text>
+
+    <rect x="0" y="0" width="294" height="154" rx="10" fill="none" stroke="var(--diagram-accent-border, #93c5fd)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Frame Card 3: Trailing Moving Window -->
+  <g transform="translate(654, 346)">
+    <rect x="0" y="0" width="294" height="154" rx="10" fill="var(--diagram-surface, #ffffff)"/>
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 284 A 10 10 0 0 1 294 10 V 30 H 0 Z" fill="var(--diagram-purple-bg, #f5f3ff)"/>
+    <line x1="0" y1="30" x2="294" y2="30" stroke="var(--diagram-purple-border, #c4b5fd)" stroke-width="1"/>
+    <text x="12" y="20" font-size="11" class="bold mono" fill="var(--diagram-purple, #6d28d9)">3. TRAILING MOVING WINDOW</text>
+
+    <text x="12" y="48" font-size="9" class="mono bold">ROWS BETWEEN 2 PRECEDING</text>
+    <text x="12" y="62" font-size="9" class="mono bold">  AND CURRENT ROW</text>
+
+    <text x="12" y="86" font-size="10" class="bold">Scope:</text>
+    <text x="12" y="100" font-size="9" class="muted">Examines current row and prior 2 rows</text>
+    <text x="12" y="114" font-size="9" class="muted">(3-day/month rolling trend).</text>
+    <text x="12" y="128" font-size="9.5" class="muted">Strictly causal; no future data leakage.</text>
+
+    <rect x="0" y="0" width="294" height="154" rx="10" fill="none" stroke="var(--diagram-purple-border, #c4b5fd)" stroke-width="1.2"/>
+  </g>
+</svg>

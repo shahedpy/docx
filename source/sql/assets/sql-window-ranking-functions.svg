@@ -1,0 +1,296 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540" role="img" aria-labelledby="title desc">
+  <title id="title">SQL Window Ranking Functions: ROW_NUMBER, RANK, DENSE_RANK, and NTILE Compared</title>
+  <desc id="desc">Visual comparison of SQL ranking window functions illustrating tie handling, rank gap creation in RANK, consecutive ordering in DENSE_RANK, unique row numbering in ROW_NUMBER, and quartile distribution in NTILE.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #f8fafc;
+        --diagram-surface: #ffffff;
+        --diagram-surface-subtle: #f1f5f9;
+        --diagram-text: #0f172a;
+        --diagram-muted: #475569;
+        --diagram-border: #cbd5e1;
+        --diagram-accent: #0f6cbd;
+        --diagram-accent-bg: #eff6ff;
+        --diagram-accent-border: #93c5fd;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ecfdf5;
+        --diagram-success-border: #6ee7b7;
+        --diagram-purple: #6d28d9;
+        --diagram-purple-bg: #f5f3ff;
+        --diagram-purple-border: #c4b5fd;
+        --diagram-amber: #b45309;
+        --diagram-amber-bg: #fffbeb;
+        --diagram-amber-border: #fcd34d;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0f172a;
+          --diagram-surface: #1e293b;
+          --diagram-surface-subtle: #162235;
+          --diagram-text: #f1f5f9;
+          --diagram-muted: #94a3b8;
+          --diagram-border: #334155;
+          --diagram-accent: #60a5fa;
+          --diagram-accent-bg: #172d4d;
+          --diagram-accent-border: #1d4ed8;
+          --diagram-success: #34d399;
+          --diagram-success-bg: #12382b;
+          --diagram-success-border: #059669;
+          --diagram-purple: #a78bfa;
+          --diagram-purple-bg: #26174a;
+          --diagram-purple-border: #6d28d9;
+          --diagram-amber: #fbbf24;
+          --diagram-amber-bg: #3b2208;
+          --diagram-amber-border: #b45309;
+        }
+      }
+      :root[data-theme="dark"], [data-theme="dark"] {
+        --diagram-bg: #0f172a;
+        --diagram-surface: #1e293b;
+        --diagram-surface-subtle: #162235;
+        --diagram-text: #f1f5f9;
+        --diagram-muted: #94a3b8;
+        --diagram-border: #334155;
+        --diagram-accent: #60a5fa;
+        --diagram-accent-bg: #172d4d;
+        --diagram-accent-border: #1d4ed8;
+        --diagram-success: #34d399;
+        --diagram-success-bg: #12382b;
+        --diagram-success-border: #059669;
+        --diagram-purple: #a78bfa;
+        --diagram-purple-bg: #26174a;
+        --diagram-purple-border: #6d28d9;
+        --diagram-amber: #fbbf24;
+        --diagram-amber-bg: #3b2208;
+        --diagram-amber-border: #b45309;
+      }
+      :root[data-theme="light"], [data-theme="light"] {
+        --diagram-bg: #f8fafc;
+        --diagram-surface: #ffffff;
+        --diagram-surface-subtle: #f1f5f9;
+        --diagram-text: #0f172a;
+        --diagram-muted: #475569;
+        --diagram-border: #cbd5e1;
+        --diagram-accent: #0f6cbd;
+        --diagram-accent-bg: #eff6ff;
+        --diagram-accent-border: #93c5fd;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ecfdf5;
+        --diagram-success-border: #6ee7b7;
+        --diagram-purple: #6d28d9;
+        --diagram-purple-bg: #f5f3ff;
+        --diagram-purple-border: #c4b5fd;
+        --diagram-amber: #b45309;
+        --diagram-amber-bg: #fffbeb;
+        --diagram-amber-border: #fcd34d;
+      }
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: var(--diagram-text, #0f172a); }
+      .muted { fill: var(--diagram-muted, #475569); }
+      .bold { font-weight: 700; }
+      .semi { font-weight: 600; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect x="1" y="1" width="978" height="538" rx="16" fill="var(--diagram-bg, #f8fafc)" stroke="var(--diagram-border, #cbd5e1)" stroke-width="1.5"/>
+
+  <!-- Main Header -->
+  <text x="32" y="38" font-size="20" class="bold">SQL Window Ranking Functions: Tie Handling &amp; Partition Buckets</text>
+  <text x="32" y="58" font-size="13" class="muted">Side-by-side comparison of ROW_NUMBER(), RANK(), DENSE_RANK() on tied values, and NTILE() quartile segmentation</text>
+
+  <!-- TOP LEFT: COMPARISON TABLE (580px wide, height 270px) -->
+  <g transform="translate(32, 74)">
+    <rect x="0" y="0" width="580" height="270" rx="12" fill="var(--diagram-surface, #ffffff)"/>
+    <path d="M 0 12 A 12 12 0 0 1 12 0 H 568 A 12 12 0 0 1 580 12 V 36 H 0 Z" fill="var(--diagram-surface-subtle, #f1f5f9)"/>
+    <line x1="0" y1="36" x2="580" y2="36" stroke="var(--diagram-border, #cbd5e1)" stroke-width="1"/>
+    
+    <!-- Table Column Headers with Safe Spacing -->
+    <text x="20" y="24" font-size="11.5" class="bold mono">Employee</text>
+    <text x="150" y="24" font-size="11.5" class="bold mono">Salary</text>
+    <text x="245" y="24" font-size="11.5" class="bold mono" fill="var(--diagram-accent, #0f6cbd)" text-anchor="middle">ROW_NUMBER()</text>
+    <text x="360" y="24" font-size="11.5" class="bold mono" fill="var(--diagram-amber, #b45309)" text-anchor="middle">RANK()</text>
+    <text x="485" y="24" font-size="11.5" class="bold mono" fill="var(--diagram-success, #059669)" text-anchor="middle">DENSE_RANK()</text>
+
+    <!-- Row 1: Alice 100k -->
+    <rect x="10" y="42" width="560" height="30" rx="6" fill="var(--diagram-surface, #ffffff)"/>
+    <text x="20" y="62" font-size="12" class="semi">Alice</text>
+    <text x="150" y="62" font-size="12" class="mono bold">$100k</text>
+    <text x="245" y="62" font-size="12" class="mono bold" text-anchor="middle">1</text>
+    <text x="360" y="62" font-size="12" class="mono bold" text-anchor="middle">1</text>
+    <text x="485" y="62" font-size="12" class="mono bold" text-anchor="middle">1</text>
+
+    <!-- Row 2: Bob 90k (Tie) -->
+    <rect x="10" y="76" width="560" height="30" rx="6" fill="var(--diagram-amber-bg, #fffbeb)" stroke="var(--diagram-amber-border, #fcd34d)" stroke-width="0.8"/>
+    <text x="20" y="96" font-size="12" class="semi">Bob <tspan font-size="9.5" class="muted">(Tie)</tspan></text>
+    <text x="150" y="96" font-size="12" class="mono bold">$90k</text>
+    <text x="245" y="96" font-size="12" class="mono bold" text-anchor="middle">2</text>
+    <text x="360" y="96" font-size="12" class="mono bold" fill="var(--diagram-amber, #b45309)" text-anchor="middle">2</text>
+    <text x="485" y="96" font-size="12" class="mono bold" fill="var(--diagram-success, #059669)" text-anchor="middle">2</text>
+
+    <!-- Row 3: Carol 90k (Tie) - Zero Collision with Salary! -->
+    <rect x="10" y="110" width="560" height="30" rx="6" fill="var(--diagram-amber-bg, #fffbeb)" stroke="var(--diagram-amber-border, #fcd34d)" stroke-width="0.8"/>
+    <text x="20" y="130" font-size="12" class="semi">Carol <tspan font-size="9.5" class="muted">(Tie)</tspan></text>
+    <text x="150" y="130" font-size="12" class="mono bold">$90k</text>
+    <text x="245" y="130" font-size="12" class="mono bold" text-anchor="middle">3</text>
+    <text x="360" y="130" font-size="12" class="mono bold" fill="var(--diagram-amber, #b45309)" text-anchor="middle">2</text>
+    <text x="485" y="130" font-size="12" class="mono bold" fill="var(--diagram-success, #059669)" text-anchor="middle">2</text>
+
+    <!-- Row 4: David 80k (Gap vs Dense) -->
+    <rect x="10" y="144" width="560" height="34" rx="6" fill="var(--diagram-surface, #ffffff)"/>
+    <text x="20" y="166" font-size="12" class="semi">David</text>
+    <text x="150" y="166" font-size="12" class="mono bold">$80k</text>
+    <text x="245" y="166" font-size="12" class="mono bold" text-anchor="middle">4</text>
+    <!-- RANK gap badge centered at 360 -->
+    <rect x="325" y="150" width="70" height="24" rx="5" fill="var(--diagram-amber-bg, #fffbeb)" stroke="var(--diagram-amber-border, #fcd34d)" stroke-width="1"/>
+    <text x="360" y="166" font-size="11" class="mono bold" fill="var(--diagram-amber, #b45309)" text-anchor="middle">4 (Gap!)</text>
+    <!-- DENSE_RANK no-gap badge centered at 485 -->
+    <rect x="450" y="150" width="70" height="24" rx="5" fill="var(--diagram-success-bg, #ecfdf5)" stroke="var(--diagram-success-border, #6ee7b7)" stroke-width="1"/>
+    <text x="485" y="166" font-size="11" class="mono bold" fill="var(--diagram-success, #059669)" text-anchor="middle">3 (No gap)</text>
+
+    <!-- Row 5: Eve 70k -->
+    <rect x="10" y="182" width="560" height="30" rx="6" fill="var(--diagram-surface, #ffffff)"/>
+    <text x="20" y="202" font-size="12" class="semi">Eve</text>
+    <text x="150" y="202" font-size="12" class="mono bold">$70k</text>
+    <text x="245" y="202" font-size="12" class="mono bold" text-anchor="middle">5</text>
+    <text x="360" y="202" font-size="12" class="mono bold" text-anchor="middle">5</text>
+    <text x="485" y="202" font-size="12" class="mono bold" text-anchor="middle">4</text>
+
+    <line x1="20" y1="220" x2="560" y2="220" stroke="var(--diagram-border, #cbd5e1)" stroke-width="0.8"/>
+
+    <!-- Two-line note with 18px clearance above bottom border -->
+    <text x="20" y="238" font-size="9" class="muted">
+      <tspan x="20" dy="0">Note: RANK() skips to 4 (gaps) because 2 rows tied at rank 2.</tspan>
+      <tspan x="20" dy="13">DENSE_RANK() never skips numbers and advances consecutively to rank 3.</tspan>
+    </text>
+
+    <rect x="0" y="0" width="580" height="270" rx="12" fill="none" stroke="var(--diagram-border, #cbd5e1)" stroke-width="1.2"/>
+  </g>
+
+  <!-- TOP RIGHT: NTILE(4) QUARTILE DISTRIBUTION (316px wide, height 270px) -->
+  <g transform="translate(632, 74)">
+    <rect x="0" y="0" width="316" height="270" rx="12" fill="var(--diagram-surface, #ffffff)"/>
+    <path d="M 0 12 A 12 12 0 0 1 12 0 H 304 A 12 12 0 0 1 316 12 V 36 H 0 Z" fill="var(--diagram-purple-bg, #f5f3ff)"/>
+    <line x1="0" y1="36" x2="316" y2="36" stroke="var(--diagram-purple-border, #c4b5fd)" stroke-width="1"/>
+    <text x="16" y="24" font-size="12" class="bold mono" fill="var(--diagram-purple, #6d28d9)">NTILE(4) QUARTILE BUCKETS</text>
+
+    <!-- 4 Buckets -->
+    <!-- Bucket 1 -->
+    <rect x="12" y="44" width="292" height="42" rx="6" fill="var(--diagram-accent-bg, #eff6ff)" stroke="var(--diagram-accent-border, #93c5fd)" stroke-width="0.8"/>
+    <text x="20" y="60" font-size="11" class="bold mono" fill="var(--diagram-accent, #0f6cbd)">Bucket 1 (Top 25%)</text>
+    <text x="20" y="76" font-size="10" class="mono muted">Alex ($100k), Bella ($90k)</text>
+    <rect x="246" y="52" width="50" height="24" rx="4" fill="var(--diagram-accent, #0f6cbd)"/>
+    <text x="271" y="68" font-size="11" class="bold mono" fill="#ffffff" text-anchor="middle">Q1</text>
+
+    <!-- Bucket 2 -->
+    <rect x="12" y="94" width="292" height="42" rx="6" fill="var(--diagram-success-bg, #ecfdf5)" stroke="var(--diagram-success-border, #6ee7b7)" stroke-width="0.8"/>
+    <text x="20" y="110" font-size="11" class="bold mono" fill="var(--diagram-success, #059669)">Bucket 2 (25% - 50%)</text>
+    <text x="20" y="126" font-size="10" class="mono muted">Chris ($80k), Dana ($70k)</text>
+    <rect x="246" y="102" width="50" height="24" rx="4" fill="var(--diagram-success, #059669)"/>
+    <text x="271" y="118" font-size="11" class="bold mono" fill="#ffffff" text-anchor="middle">Q2</text>
+
+    <!-- Bucket 3 -->
+    <rect x="12" y="144" width="292" height="42" rx="6" fill="var(--diagram-amber-bg, #fffbeb)" stroke="var(--diagram-amber-border, #fcd34d)" stroke-width="0.8"/>
+    <text x="20" y="160" font-size="11" class="bold mono" fill="var(--diagram-amber, #b45309)">Bucket 3 (50% - 75%)</text>
+    <text x="20" y="176" font-size="10" class="mono muted">Eli ($60k), Fran ($50k)</text>
+    <rect x="246" y="152" width="50" height="24" rx="4" fill="var(--diagram-amber, #b45309)"/>
+    <text x="271" y="168" font-size="11" class="bold mono" fill="#ffffff" text-anchor="middle">Q3</text>
+
+    <!-- Bucket 4 -->
+    <rect x="12" y="194" width="292" height="42" rx="6" fill="var(--diagram-surface-subtle, #f1f5f9)" stroke="var(--diagram-border, #cbd5e1)" stroke-width="0.8"/>
+    <text x="20" y="210" font-size="11" class="bold mono" fill="var(--diagram-muted, #475569)">Bucket 4 (Bottom 25%)</text>
+    <text x="20" y="226" font-size="10" class="mono muted">Grace ($40k), Henry ($30k)</text>
+    <rect x="246" y="202" width="50" height="24" rx="4" fill="var(--diagram-muted, #475569)"/>
+    <text x="271" y="218" font-size="11" class="bold mono" fill="#ffffff" text-anchor="middle">Q4</text>
+
+    <text x="16" y="254" font-size="9" class="muted">Divides 8 ordered rows into 4 equal 2-row buckets</text>
+
+    <rect x="0" y="0" width="316" height="270" rx="12" fill="none" stroke="var(--diagram-border, #cbd5e1)" stroke-width="1.2"/>
+  </g>
+
+  <!-- BOTTOM SECTION: 4 EXPLANATORY CARDS (214px wide each, gap 20px, y=360) -->
+  <!-- Card 1: ROW_NUMBER() -->
+  <g transform="translate(32, 360)">
+    <rect x="0" y="0" width="214" height="158" rx="10" fill="var(--diagram-surface, #ffffff)"/>
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 204 A 10 10 0 0 1 214 10 V 30 H 0 Z" fill="var(--diagram-accent-bg, #eff6ff)"/>
+    <line x1="0" y1="30" x2="214" y2="30" stroke="var(--diagram-accent-border, #93c5fd)" stroke-width="1"/>
+    <text x="12" y="20" font-size="11" class="bold mono" fill="var(--diagram-accent, #0f6cbd)">ROW_NUMBER()</text>
+
+    <text x="12" y="46" font-size="10" class="bold">Behavior:</text>
+    <text x="12" y="60" font-size="9" class="muted">
+      <tspan x="12" dy="0">Strict unique integer (1, 2, 3...).</tspan>
+      <tspan x="12" dy="12">Never produces ties.</tspan>
+    </text>
+
+    <text x="12" y="90" font-size="10" class="bold">Best For:</text>
+    <text x="12" y="104" font-size="9" class="muted">• Pagination (LIMIT / OFFSET)</text>
+    <text x="12" y="118" font-size="9" class="muted">• Deduplication (WHERE rn=1)</text>
+    <text x="12" y="132" font-size="9" class="muted">• Top 1 record per group</text>
+
+    <rect x="0" y="0" width="214" height="158" rx="10" fill="none" stroke="var(--diagram-accent-border, #93c5fd)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Card 2: RANK() -->
+  <g transform="translate(266, 360)">
+    <rect x="0" y="0" width="214" height="158" rx="10" fill="var(--diagram-surface, #ffffff)"/>
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 204 A 10 10 0 0 1 214 10 V 30 H 0 Z" fill="var(--diagram-amber-bg, #fffbeb)"/>
+    <line x1="0" y1="30" x2="214" y2="30" stroke="var(--diagram-amber-border, #fcd34d)" stroke-width="1"/>
+    <text x="12" y="20" font-size="11" class="bold mono" fill="var(--diagram-amber, #b45309)">RANK()</text>
+
+    <text x="12" y="46" font-size="10" class="bold">Behavior:</text>
+    <text x="12" y="60" font-size="9" class="muted">
+      <tspan x="12" dy="0">Ties share rank; next rank is</tspan>
+      <tspan x="12" dy="12">skipped (leaves gaps: 1, 2, 2, 4).</tspan>
+    </text>
+
+    <text x="12" y="90" font-size="10" class="bold">Best For:</text>
+    <text x="12" y="104" font-size="9" class="muted">• Olympic-style leaderboards</text>
+    <text x="12" y="118" font-size="9" class="muted">• Competition scoring</text>
+    <text x="12" y="132" font-size="9" class="muted">• Displaying tied standings</text>
+
+    <rect x="0" y="0" width="214" height="158" rx="10" fill="none" stroke="var(--diagram-amber-border, #fcd34d)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Card 3: DENSE_RANK() -->
+  <g transform="translate(500, 360)">
+    <rect x="0" y="0" width="214" height="158" rx="10" fill="var(--diagram-surface, #ffffff)"/>
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 204 A 10 10 0 0 1 214 10 V 30 H 0 Z" fill="var(--diagram-success-bg, #ecfdf5)"/>
+    <line x1="0" y1="30" x2="214" y2="30" stroke="var(--diagram-success-border, #6ee7b7)" stroke-width="1"/>
+    <text x="12" y="20" font-size="11" class="bold mono" fill="var(--diagram-success, #059669)">DENSE_RANK()</text>
+
+    <text x="12" y="46" font-size="10" class="bold">Behavior:</text>
+    <text x="12" y="60" font-size="9" class="muted">
+      <tspan x="12" dy="0">Ties share rank; next rank is</tspan>
+      <tspan x="12" dy="12">NOT skipped (no gaps: 1, 2, 2, 3).</tspan>
+    </text>
+
+    <text x="12" y="90" font-size="10" class="bold">Best For:</text>
+    <text x="12" y="104" font-size="9" class="muted">• Nth-Highest salary queries</text>
+    <text x="12" y="118" font-size="9" class="muted">• Continuous tiering levels</text>
+    <text x="12" y="132" font-size="9" class="muted">• Top N distinct salary bands</text>
+
+    <rect x="0" y="0" width="214" height="158" rx="10" fill="none" stroke="var(--diagram-success-border, #6ee7b7)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Card 4: NTILE(n) -->
+  <g transform="translate(734, 360)">
+    <rect x="0" y="0" width="214" height="158" rx="10" fill="var(--diagram-surface, #ffffff)"/>
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 204 A 10 10 0 0 1 214 10 V 30 H 0 Z" fill="var(--diagram-purple-bg, #f5f3ff)"/>
+    <line x1="0" y1="30" x2="214" y2="30" stroke="var(--diagram-purple-border, #c4b5fd)" stroke-width="1"/>
+    <text x="12" y="20" font-size="11" class="bold mono" fill="var(--diagram-purple, #6d28d9)">NTILE(n)</text>
+
+    <text x="12" y="46" font-size="10" class="bold">Behavior:</text>
+    <text x="12" y="60" font-size="9" class="muted">
+      <tspan x="12" dy="0">Splits rows into n equal buckets;</tspan>
+      <tspan x="12" dy="12">remainder to early buckets.</tspan>
+    </text>
+
+    <text x="12" y="90" font-size="10" class="bold">Best For:</text>
+    <text x="12" y="104" font-size="9" class="muted">• Customer deciles / quartiles</text>
+    <text x="12" y="118" font-size="9" class="muted">• Percentile segmentation</text>
+    <text x="12" y="132" font-size="9" class="muted">• RFM cohort analysis</text>
+
+    <rect x="0" y="0" width="214" height="158" rx="10" fill="none" stroke="var(--diagram-purple-border, #c4b5fd)" stroke-width="1.2"/>
+  </g>
+</svg>
