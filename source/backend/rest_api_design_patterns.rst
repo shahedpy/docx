@@ -599,6 +599,7 @@ Related Guides
 --------------
 
 - :doc:`API fundamentals and reading a contract <api>`
+- :doc:`Server-Driven UI (SDUI) component contracts <../frontend/server_driven_ui>`
 - :doc:`HTTP methods and status codes <../networking/http>`
 - :doc:`Authentication, tokens, OAuth, and authorization <../authentication/index>`
 - :doc:`Caching and invalidation <../system_analysis_and_design/caching>`

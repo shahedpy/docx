@@ -1,0 +1,344 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 510" role="img" aria-labelledby="sdui-title sdui-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="sdui-title">Server-Driven UI Architecture</title>
+  <desc id="sdui-desc">A Django REST Framework backend delivers structured JSON component trees over HTTP to a Flutter mobile application. The client deserializes the payload and uses a recursive UiRenderer widget engine to construct native Column, Text, Card, and Button widgets while safely falling back to SizedBox.shrink for unsupported types.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EFF6FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #E0F2FE;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-django: #092E20;
+        --diagram-django-surface: #E8F5E9;
+        --diagram-django-border: #A5D6A7;
+        --diagram-flutter: #02569B;
+        --diagram-flutter-surface: #E1F5FE;
+        --diagram-flutter-border: #81D4FA;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-code-bg: #0F172A;
+        --diagram-code-text: #E2E8F0;
+        --badge-accent-text: #FFFFFF;
+        --badge-django-text: #FFFFFF;
+        --badge-flutter-text: #FFFFFF;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B132B;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #1E3A5F;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-accent: #38BDF8;
+          --diagram-accent-surface: #0C4A6E;
+          --diagram-accent-border: #0284C7;
+          --diagram-django: #4ADE80;
+          --diagram-django-surface: #064E3B;
+          --diagram-django-border: #059669;
+          --diagram-flutter: #38BDF8;
+          --diagram-flutter-surface: #0C4A6E;
+          --diagram-flutter-border: #0284C7;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #78350F;
+          --diagram-code-bg: #020617;
+          --diagram-code-text: #F1F5F9;
+          --badge-accent-text: #0F172A;
+          --badge-django-text: #052E16;
+          --badge-flutter-text: #082F49;
+        }
+      }
+      :root[data-theme="dark"] svg, [data-theme="dark"] svg {
+        --diagram-bg: #0B132B;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #1E3A5F;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-accent: #38BDF8;
+        --diagram-accent-surface: #0C4A6E;
+        --diagram-accent-border: #0284C7;
+        --diagram-django: #4ADE80;
+        --diagram-django-surface: #064E3B;
+        --diagram-django-border: #059669;
+        --diagram-flutter: #38BDF8;
+        --diagram-flutter-surface: #0C4A6E;
+        --diagram-flutter-border: #0284C7;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #78350F;
+        --diagram-code-bg: #020617;
+        --diagram-code-text: #F1F5F9;
+        --badge-accent-text: #0F172A;
+        --badge-django-text: #052E16;
+        --badge-flutter-text: #082F49;
+      }
+      :root[data-theme="light"] svg, [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EFF6FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #E0F2FE;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-django: #092E20;
+        --diagram-django-surface: #E8F5E9;
+        --diagram-django-border: #A5D6A7;
+        --diagram-flutter: #02569B;
+        --diagram-flutter-surface: #E1F5FE;
+        --diagram-flutter-border: #81D4FA;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-code-bg: #0F172A;
+        --diagram-code-text: #E2E8F0;
+        --badge-accent-text: #FFFFFF;
+        --badge-django-text: #FFFFFF;
+        --badge-flutter-text: #FFFFFF;
+      }
+      @keyframes dashAnim { to { stroke-dashoffset: -20; } }
+      .flow-line { stroke-dasharray: 6 4; animation: dashAnim 1.6s linear infinite; }
+      @media (prefers-reduced-motion: reduce) { .flow-line { animation: none; } }
+      .lbl-title { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13px; font-weight: 700; }
+      .lbl-sub { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 500; }
+      .lbl-code { font-family: "JetBrains Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10px; }
+      .lbl-pill { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 9px; font-weight: 700; }
+    </style>
+
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--diagram-accent)"/>
+    </marker>
+    <filter id="soft-shadow" x="-5%" y="-5%" width="110%" height="112%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="1040" height="510" rx="12" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
+
+  <!-- ==================== TIER 1: DJANGO REST FRAMEWORK BACKEND ==================== -->
+  <g transform="translate(30, 35)" filter="url(#soft-shadow)">
+    <!-- Card Base -->
+    <rect width="290" height="360" rx="10" fill="var(--diagram-surface)"/>
+    <!-- Header with top rounded arcs, square bottom -->
+    <path d="M 0 10 Q 0 0 10 0 L 280 0 Q 290 0 290 10 L 290 42 L 0 42 Z" fill="var(--diagram-django-surface)"/>
+    <line x1="0" y1="42" x2="290" y2="42" stroke="var(--diagram-django-border)" stroke-width="1"/>
+    
+    <!-- Header text & badge -->
+    <text x="16" y="26" fill="var(--diagram-django)" class="lbl-title">Django REST Framework</text>
+    <rect x="202" y="12" width="76" height="20" rx="4" fill="var(--diagram-django)"/>
+    <text x="240" y="25.5" fill="var(--badge-django-text)" text-anchor="middle" class="lbl-pill">BACKEND</text>
+
+    <!-- Subtitle / API Route -->
+    <rect x="14" y="52" width="262" height="28" rx="5" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="0.8"/>
+    <text x="22" y="70" fill="var(--diagram-text)" class="lbl-code">GET /api/ui/home/</text>
+    <rect x="188" y="57" width="80" height="18" rx="4" fill="var(--diagram-accent)"/>
+    <text x="228" y="69.5" fill="var(--badge-accent-text)" text-anchor="middle" class="lbl-pill">HTTP GET</text>
+
+    <!-- Internal Modules inside Django -->
+    <!-- 1. Screen View -->
+    <rect x="14" y="88" width="262" height="66" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="24" y="107" fill="var(--diagram-title)" class="lbl-title">HomeScreenAPIView</text>
+    <text x="24" y="124" fill="var(--diagram-text-muted)" class="lbl-sub">
+      <tspan x="24" dy="0">• Assembles screen component tree</tspan>
+      <tspan x="24" dy="16">• Formulates layout hierarchy &amp; rules</tspan>
+    </text>
+
+    <!-- 2. Dynamic Assembly Engine -->
+    <rect x="14" y="162" width="262" height="84" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="24" y="181" fill="var(--diagram-title)" class="lbl-title">Layout &amp; Role Engine</text>
+    <text x="24" y="198" fill="var(--diagram-text-muted)" class="lbl-sub">
+      <tspan x="24" dy="0">• Personalization &amp; user role rules</tspan>
+      <tspan x="24" dy="16">• Instant A/B experiment variants</tspan>
+      <tspan x="24" dy="16">• Zero client-side release delay</tspan>
+    </text>
+
+    <!-- 3. Cache & Output Layer -->
+    <rect x="14" y="254" width="262" height="84" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="24" y="273" fill="var(--diagram-title)" class="lbl-title">Serialization &amp; Caching</text>
+    <text x="24" y="290" fill="var(--diagram-text-muted)" class="lbl-sub">
+      <tspan x="24" dy="0">• ETag &amp; HTTP cache validation</tspan>
+      <tspan x="24" dy="16">• Standardized JSON contract</tspan>
+      <tspan x="24" dy="16">• Backward compatibility defense</tspan>
+    </text>
+
+    <!-- Top-most border overlay to ensure clean stroke -->
+    <rect width="290" height="360" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.2"/>
+  </g>
+
+  <!-- ==================== FLOW CONNECTOR: BACKEND TO PAYLOAD ==================== -->
+  <path d="M 320 200 L 354 200" fill="none" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#arrow-accent)" class="flow-line"/>
+
+  <!-- ==================== TIER 2: JSON WIRE PROTOCOL ==================== -->
+  <g transform="translate(360, 35)" filter="url(#soft-shadow)">
+    <!-- Card Base -->
+    <rect width="310" height="360" rx="10" fill="var(--diagram-surface)"/>
+    <!-- Header with top rounded arcs, square bottom -->
+    <path d="M 0 10 Q 0 0 10 0 L 300 0 Q 310 0 310 10 L 310 42 L 0 42 Z" fill="var(--diagram-accent-surface)"/>
+    <line x1="0" y1="42" x2="310" y2="42" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+
+    <!-- Header text & badge -->
+    <text x="16" y="26" fill="var(--diagram-accent)" class="lbl-title">Component Schema (JSON)</text>
+    <rect x="222" y="12" width="76" height="20" rx="4" fill="var(--diagram-accent)"/>
+    <text x="260" y="25.5" fill="var(--badge-accent-text)" text-anchor="middle" class="lbl-pill">PAYLOAD</text>
+
+    <!-- Code Block Container (Height adjusted with safe inner clearance) -->
+    <rect x="12" y="50" width="286" height="298" rx="6" fill="var(--diagram-code-bg)" stroke="var(--diagram-border)" stroke-width="0.8"/>
+    <text x="22" y="68" fill="var(--diagram-code-text)" class="lbl-code">
+      <tspan x="22" dy="0">{</tspan>
+      <tspan x="32" dy="14" fill="#F472B6">"type"</tspan><tspan fill="var(--diagram-code-text)">: </tspan><tspan fill="#34D399">"column"</tspan><tspan fill="var(--diagram-code-text)">,</tspan>
+      <tspan x="32" dy="14" fill="#F472B6">"children"</tspan><tspan fill="var(--diagram-code-text)">: [</tspan>
+      <tspan x="42" dy="14" fill="var(--diagram-code-text)">{</tspan>
+      <tspan x="52" dy="14" fill="#F472B6">"type"</tspan><tspan fill="var(--diagram-code-text)">: </tspan><tspan fill="#34D399">"text"</tspan><tspan fill="var(--diagram-code-text)">, </tspan><tspan fill="#F472B6">"fontSize"</tspan><tspan fill="var(--diagram-code-text)">: </tspan><tspan fill="#FBBF24">28</tspan><tspan fill="var(--diagram-code-text)">,</tspan>
+      <tspan x="52" dy="14" fill="#F472B6">"value"</tspan><tspan fill="var(--diagram-code-text)">: </tspan><tspan fill="#38BDF8">"Welcome..."</tspan>
+      <tspan x="42" dy="14" fill="var(--diagram-code-text)">},</tspan>
+      <tspan x="42" dy="14" fill="var(--diagram-code-text)">{</tspan>
+      <tspan x="52" dy="14" fill="#F472B6">"type"</tspan><tspan fill="var(--diagram-code-text)">: </tspan><tspan fill="#34D399">"card"</tspan><tspan fill="var(--diagram-code-text)">,</tspan>
+      <tspan x="52" dy="14" fill="#F472B6">"title"</tspan><tspan fill="var(--diagram-code-text)">: </tspan><tspan fill="#38BDF8">"Dashboard"</tspan><tspan fill="var(--diagram-code-text)">,</tspan>
+      <tspan x="52" dy="14" fill="#F472B6">"description"</tspan><tspan fill="var(--diagram-code-text)">: </tspan><tspan fill="#38BDF8">"Django DRF"</tspan>
+      <tspan x="42" dy="14" fill="var(--diagram-code-text)">},</tspan>
+      <tspan x="42" dy="14" fill="var(--diagram-code-text)">{</tspan>
+      <tspan x="52" dy="14" fill="#F472B6">"type"</tspan><tspan fill="var(--diagram-code-text)">: </tspan><tspan fill="#34D399">"button"</tspan><tspan fill="var(--diagram-code-text)">,</tspan>
+      <tspan x="52" dy="14" fill="#F472B6">"label"</tspan><tspan fill="var(--diagram-code-text)">: </tspan><tspan fill="#38BDF8">"Click Me"</tspan><tspan fill="var(--diagram-code-text)">,</tspan>
+      <tspan x="52" dy="14" fill="#F472B6">"action"</tspan><tspan fill="var(--diagram-code-text)">: </tspan><tspan fill="#FBBF24">"show_message"</tspan>
+      <tspan x="42" dy="14" fill="var(--diagram-code-text)">}</tspan>
+      <tspan x="32" dy="14" fill="var(--diagram-code-text)">]</tspan>
+      <tspan x="22" dy="14" fill="var(--diagram-code-text)">}</tspan>
+    </text>
+
+    <!-- Top-most border overlay -->
+    <rect width="310" height="360" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.2"/>
+  </g>
+
+  <!-- ==================== FLOW CONNECTOR: PAYLOAD TO CLIENT ==================== -->
+  <path d="M 670 200 L 704 200" fill="none" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#arrow-accent)" class="flow-line"/>
+
+  <!-- ==================== TIER 3: FLUTTER MOBILE CLIENT ==================== -->
+  <g transform="translate(710, 35)" filter="url(#soft-shadow)">
+    <!-- Card Base -->
+    <rect width="300" height="360" rx="10" fill="var(--diagram-surface)"/>
+    <!-- Header with top rounded arcs, square bottom -->
+    <path d="M 0 10 Q 0 0 10 0 L 290 0 Q 300 0 300 10 L 300 42 L 0 42 Z" fill="var(--diagram-flutter-surface)"/>
+    <line x1="0" y1="42" x2="300" y2="42" stroke="var(--diagram-flutter-border)" stroke-width="1"/>
+
+    <!-- Header text & badge -->
+    <text x="16" y="26" fill="var(--diagram-flutter)" class="lbl-title">Flutter Mobile Client</text>
+    <rect x="214" y="12" width="72" height="20" rx="4" fill="var(--diagram-flutter)"/>
+    <text x="250" y="25.5" fill="var(--badge-flutter-text)" text-anchor="middle" class="lbl-pill">CLIENT</text>
+
+    <!-- 1. Network Layer (UiService) -->
+    <rect x="14" y="52" width="272" height="46" rx="5" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="0.8"/>
+    <text x="24" y="70" fill="var(--diagram-title)" class="lbl-title">UiService</text>
+    <rect x="180" y="57" width="96" height="18" rx="4" fill="var(--diagram-accent)"/>
+    <text x="228" y="69.5" fill="var(--badge-accent-text)" text-anchor="middle" class="lbl-pill">HTTP / JSON</text>
+    <text x="24" y="87" fill="var(--diagram-text-muted)" class="lbl-sub">Timeout (10s), error checks &amp; decoding</text>
+
+    <!-- 2. UI State Orchestration (HomeScreen FutureBuilder) -->
+    <rect x="14" y="106" width="272" height="46" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="0.8"/>
+    <text x="24" y="124" fill="var(--diagram-title)" class="lbl-title">HomeScreen (FutureBuilder)</text>
+    <text x="24" y="141" fill="var(--diagram-text-muted)" class="lbl-sub">Loading state, error handling, refresh trigger</text>
+
+    <!-- 3. Recursive Engine (UiRenderer) -->
+    <rect x="14" y="160" width="272" height="126" rx="6" fill="var(--diagram-surface-strong)" stroke="var(--diagram-flutter-border)" stroke-width="1"/>
+    <text x="24" y="178" fill="var(--diagram-flutter)" class="lbl-title">UiRenderer (Recursive Mapper)</text>
+    
+    <!-- Widget branch pills inside UiRenderer -->
+    <g transform="translate(18, 188)">
+      <!-- Column -->
+      <rect x="0" y="0" width="126" height="22" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="0.8"/>
+      <circle cx="8" cy="11" r="3" fill="var(--diagram-accent)"/>
+      <text x="16" y="15" fill="var(--diagram-text)" class="lbl-sub">'column' → Column</text>
+      
+      <!-- Text -->
+      <rect x="134" y="0" width="130" height="22" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="0.8"/>
+      <circle cx="142" cy="11" r="3" fill="var(--diagram-success)"/>
+      <text x="150" y="15" fill="var(--diagram-text)" class="lbl-sub">'text' → Text</text>
+
+      <!-- Card -->
+      <rect x="0" y="28" width="126" height="22" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="0.8"/>
+      <circle cx="8" cy="39" r="3" fill="var(--diagram-warning)"/>
+      <text x="16" y="43" fill="var(--diagram-text)" class="lbl-sub">'card' → Card</text>
+
+      <!-- Button -->
+      <rect x="134" y="28" width="130" height="22" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="0.8"/>
+      <circle cx="142" cy="39" r="3" fill="#C0266D"/>
+      <text x="150" y="43" fill="var(--diagram-text)" class="lbl-sub">'button' → Button</text>
+    </g>
+
+    <!-- 4. Unknown Fallback Box (Structured 2-Line Container with Generous 35px+ Horizontal Margin) -->
+    <rect x="18" y="246" width="264" height="32" rx="4" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning)" stroke-width="0.8"/>
+    <text x="150" y="258" fill="var(--diagram-warning)" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="700">default → const SizedBox.shrink()</text>
+    <text x="150" y="271" fill="var(--diagram-text-muted)" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.5" font-weight="600">Safe Forward-Compatibility Fallback</text>
+
+    <!-- 5. User Interaction / Action Dispatcher -->
+    <rect x="14" y="294" width="272" height="48" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="0.8"/>
+    <text x="24" y="312" fill="var(--diagram-title)" class="lbl-title">Action Handler</text>
+    <text x="24" y="329" fill="var(--diagram-text-muted)" class="lbl-sub">
+      <tspan x="24" dy="0">'show_message' → SnackBar / Navigation</tspan>
+    </text>
+
+    <!-- Top-most border overlay -->
+    <rect width="300" height="360" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.2"/>
+  </g>
+
+  <!-- ==================== BOTTOM CAPABILITY SUMMARY RAIL ==================== -->
+  <g transform="translate(30, 412)">
+    <rect width="980" height="74" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+    
+    <!-- Pillar 1: Schema as Contract -->
+    <g transform="translate(18, 12)">
+      <text x="0" y="16" fill="var(--diagram-title)" class="lbl-title">1. Schema as Contract</text>
+      <text x="0" y="33" fill="var(--diagram-text-muted)" class="lbl-sub">
+        <tspan x="0" dy="0">Deterministic JSON tree</tspan>
+        <tspan x="0" dy="15">drives native widgets</tspan>
+      </text>
+    </g>
+    <line x1="245" y1="10" x2="245" y2="64" stroke="var(--diagram-border)" stroke-width="1"/>
+
+    <!-- Pillar 2: Recursive Parsing -->
+    <g transform="translate(263, 12)">
+      <text x="0" y="16" fill="var(--diagram-title)" class="lbl-title">2. Recursive Parsing</text>
+      <text x="0" y="33" fill="var(--diagram-text-muted)" class="lbl-sub">
+        <tspan x="0" dy="0">Parent nodes recursively</tspan>
+        <tspan x="0" dy="15">render child widgets</tspan>
+      </text>
+    </g>
+    <line x1="490" y1="10" x2="490" y2="64" stroke="var(--diagram-border)" stroke-width="1"/>
+
+    <!-- Pillar 3: Graceful Fallback -->
+    <g transform="translate(508, 12)">
+      <text x="0" y="16" fill="var(--diagram-title)" class="lbl-title">3. Graceful Fallback</text>
+      <text x="0" y="33" fill="var(--diagram-text-muted)" class="lbl-sub">
+        <tspan x="0" dy="0">SizedBox.shrink() fallback</tspan>
+        <tspan x="0" dy="15">prevents client crashes</tspan>
+      </text>
+    </g>
+    <line x1="735" y1="10" x2="735" y2="64" stroke="var(--diagram-border)" stroke-width="1"/>
+
+    <!-- Pillar 4: Zero App Store Delay -->
+    <g transform="translate(753, 12)">
+      <text x="0" y="16" fill="var(--diagram-title)" class="lbl-title">4. Zero App Store Delay</text>
+      <text x="0" y="33" fill="var(--diagram-text-muted)" class="lbl-sub">
+        <tspan x="0" dy="0">Instant screen updates</tspan>
+        <tspan x="0" dy="15">without app store delay</tspan>
+      </text>
+    </g>
+  </g>
+</svg>

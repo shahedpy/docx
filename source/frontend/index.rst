@@ -23,7 +23,8 @@ production cloud deployment.
 Start with HTML, CSS, JavaScript, and browser APIs. Then study interface
 principles and components before choosing a framework. Flutter is a separate
 cross-platform application path that benefits from the same interface
-principles.
+principles, including dynamic architectures such as
+:doc:`Server-Driven UI (SDUI) <server_driven_ui>`.
 
 .. toctree::
    :maxdepth: 2
@@ -40,4 +41,5 @@ principles.
    react
    angular
    flutter
+   server_driven_ui
    resources

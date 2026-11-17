@@ -616,5 +616,20 @@ Top Flutter Widgets
 - FloatingActionButton: A prominent button for the screen's primary action.
 - IconButton: An icon-based action; provide a tooltip and an accessible label.
 
+Server-Driven UI in Flutter
+---------------------------
+
+Flutter's declarative widget tree and compositional architecture make it an
+ideal framework for Server-Driven UI (SDUI). In an SDUI architecture, a remote
+backend transmits a hierarchical JSON component schema over HTTP, which the
+mobile app dynamically deserializes and maps into native Flutter widgets
+(such as ``Column``, ``Card``, ``Text``, and ``ElevatedButton``) at runtime.
+This enables instant layout updates, seasonal promotions, and dynamic A/B
+testing without triggering mobile app store review cycles.
+
+For complete architectural patterns, wire JSON schemas, Django REST Framework
+backend endpoints, recursive ``UiRenderer`` implementations, and defensive
+fallback strategies, see :doc:`Server-Driven UI (SDUI) <server_driven_ui>`.
+
 For current commands and platform flags, use ``flutter COMMAND --help`` and
 the `Flutter CLI reference <https://docs.flutter.dev/reference/flutter-cli>`__.

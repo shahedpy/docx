@@ -45,8 +45,9 @@ Recommended learning path
    :doc:`Networking Fundamentals <networking/index>`.
 7. **Frontend and Browser Technologies**: Build accessible, reactive user
    interfaces with semantic HTML, modern CSS, JavaScript, browser APIs, UX
-   principles, frameworks, and a structured 26-week curriculum in
-   :doc:`Frontend Development <frontend/index>` and
+   principles, frameworks, Flutter mobile applications, and
+   :doc:`Server-Driven UI (SDUI) <frontend/server_driven_ui>`, alongside a structured
+   26-week curriculum in :doc:`Frontend Development <frontend/index>` and
    :doc:`Frontend Development Roadmap <frontend/roadmap>`.
 8. **Databases and Data Analysis**: Design normalized schemas, manage constraints,
    indexes, CTEs, views, stored procedures, and practical query patterns in
@@ -128,7 +129,7 @@ Browse by goal
    * :doc:`Understand internet protocols and networking <networking/index>`
      PAN through WAN scope, addressing, OSI Application Layer protocols, DNS, TCP/IP, HTTP, Nmap, switches, server request paths, and load balancers.
    * :doc:`Build modern browser interfaces <frontend/index>`
-     HTML, modern CSS, JavaScript, Web APIs, UX principles, React, Angular, and the :doc:`step-by-step roadmap <frontend/roadmap>`.
+     HTML, modern CSS, JavaScript, Web APIs, UX principles, React, Angular, :doc:`Flutter <frontend/flutter>`, :doc:`Server-Driven UI <frontend/server_driven_ui>`, and the :doc:`step-by-step roadmap <frontend/roadmap>`.
    * :doc:`Model relational data and manage databases <sql/index>`
      Relational design, normalization, constraints, indexes, CTEs, views, stored procedures, :doc:`transactions and concurrency <sql/transactions_and_concurrency>`, :doc:`window functions <sql/window_functions>`, :ref:`practical SQL query patterns <sql-real-world-query-patterns>`, PostgreSQL operations, and PostGIS.
    * :doc:`Analyze data and build analytics pipelines <data_analytics/index>`

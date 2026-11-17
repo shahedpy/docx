@@ -54,6 +54,8 @@ copies of the same guidance.
    * - API and interface design
      - :doc:`REST API Design Patterns <../backend/rest_api_design_patterns>` and
        :doc:`HTTP <../networking/http>`
+   * - Server-Driven UI and dynamic client schemas
+     - :doc:`Server-Driven UI (SDUI) <../frontend/server_driven_ui>`
    * - Advanced load balancing and traffic management
      - :doc:`Load Balancing and Reverse Proxies <../networking/load_balancing>`
    * - Modular monoliths and microservices
