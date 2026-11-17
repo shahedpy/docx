@@ -96,8 +96,8 @@ Recommended learning path
     :doc:`DevOps <devops/index>`. Use these practical guides with curated
     :doc:`DevOps learning repositories <devops/learning_resources>`.
 12. **Advanced Topics and Real-World Practice**: Follow the Python-to-AI
-    backend roadmap, explore foundational :doc:`AI Paradigms <ai/ai_paradigms>`,
-    follow the 30-day :doc:`AI Engineer Roadmap <ai/roadmap>`,
+    backend path, explore foundational :doc:`AI Paradigms <ai/ai_paradigms>`,
+    follow the sequential :doc:`AI Learning Path <ai/index>`,
     and learn local models, embeddings, and vector databases in :doc:`Artificial Intelligence <ai/index>`. For
     production ingestion, multi-source request lifecycles, LLM gateway caching, and monitoring, see
     :doc:`Production RAG <ai/production_rag/index>` and
@@ -145,7 +145,7 @@ Browse by goal
      Find external roadmaps and tutorials in
      :doc:`DevOps Learning Repositories <devops/learning_resources>`.
    * :doc:`Build AI and retrieval workflows <ai/index>`
-     The :doc:`AI Engineer Roadmap <ai/roadmap>`, language models, agent communication protocols,
+     The :doc:`AI Learning Path <ai/index>`, language models, agent communication protocols,
      :doc:`practical prompting <ai/prompt_engineering>`,
      :doc:`tool selection and prompt-to-product workflows <ai/practical_ai_workflows>`,
      Ollama, vector databases, production RAG, and evaluation.
@@ -155,8 +155,8 @@ Browse by goal
 Reference and further reading
 -----------------------------
 
-- :doc:`AI Engineer Roadmap <ai/roadmap>`:
-  a 30-day curriculum progressing from Python API runtimes to token unit economics, grounded RAG with evaluation, and cloud deployment.
+- :doc:`Artificial Intelligence Curriculum <ai/index>`:
+  a progressive curriculum from software foundations to token unit economics, grounded RAG with evaluation, and cloud deployment.
 - :doc:`System design roadmap <system_analysis_and_design/roadmap>`, :doc:`architecture patterns <system_analysis_and_design/architecture_patterns>`, and :doc:`system design <system_analysis_and_design/system_design>`:
   end-to-end curriculum, modular monoliths, gateways, CQRS, sagas, durable execution, and scaling trade-offs.
 - :doc:`Microservices architecture <system_analysis_and_design/microservices>`:

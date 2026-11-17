@@ -9,6 +9,8 @@ with the fundamentals, then open the guide that matches your design question.
    :maxdepth: 1
 
    model_fundamentals
+   deep_learning_pipeline
+   resilience_and_contracts
    fine_tuning
    distillation
    quantization

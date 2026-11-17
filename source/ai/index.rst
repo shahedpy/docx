@@ -2,83 +2,93 @@ Artificial Intelligence
 =======================
 
 Use these guides to learn core AI concepts, build model-powered features,
-search your own data, and design reliable workflows. Start with the task you
-need to do; you do not need to read every page in order.
+search your own data, design autonomous agents, evaluate accuracy, and deploy
+reliable production systems.
 
-.. figure:: assets/artificial-intelligence-topic-map.svg
-   :alt: Applications send input to models and use the resulting output. Evaluation can guide
-         changes to the data, prompts, retrieval, or model.
+.. figure:: assets/ai-engineer-roadmap-topic-map.svg
+   :alt: A structured 6-phase engineering curriculum architecture progressing from software engineering fundamentals to machine learning, LLM engineering, autonomous agents, evaluation benchmarks, and cloud system deployment.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   A simple view of an AI application: input, model, output, and evaluation.
+   A progressive engineering curriculum architecture from software foundations to production AI systems.
 
-Choose a guide
---------------
+Suggested Learning Progression: Which to Learn First, Which to Learn Next
+--------------------------------------------------------------------------------
 
-* **Follow the practical engineering roadmap:** Follow the :doc:`AI Engineer Roadmap
-  <roadmap>` for a structured 90-day curriculum covering software engineering
-  foundations, machine learning, LLM engineering, agentic AI, evaluation benchmarks,
-  and cloud deployment.
-* **Explore AI paradigms:** Read :doc:`AI Paradigms and Architecture Layers
-  <ai_paradigms>` to understand the progression from rule-based systems to machine
-  learning, deep learning, generative AI, and autonomous agents.
-* **Understand model behavior:** Read :doc:`AI Engineering Concepts
-  <ai_engineering_concepts/index>` for language models, context, sampling, and
-  reliability.
-* **Write better prompts:** Start with :doc:`Prompt Engineering
-  <prompt_engineering>`; use :doc:`Practical AI Workflows
-  <practical_ai_workflows>` to carry a task through review and delivery.
-* **Search your own data:** Learn :doc:`Vector Databases <vector_database/index>`,
-  then follow :doc:`Production RAG <production_rag/index>` for an end-to-end retrieval
-  workflow, multi-source request lifecycle, and :doc:`LLM Gateway architecture
-  <production_rag/llm_gateway>` for telemetry and token economics.
-* **Build an agent:** Read :doc:`AI Agents <agents>` for agent loops, planning,
-  memory, human-in-the-loop controls, and multi-agent patterns, and
-  :doc:`Agent Protocols <agent_protocols/index>` for communication boundaries.
-* **Run a model locally:** See :doc:`Ollama <ollama>` for local model setup and
-  trade-offs.
-* **Operate ML & LLM infrastructure:** See :doc:`Machine Learning and MLOps Fundamentals for DevOps
-  <../devops/machine_learning_for_devops>` for batch GPU training, fault-tolerant checkpointing,
-  VRAM sizing, and 24/7 autoscaled inference serving.
-* **Find external tools and references:** Browse the :doc:`AI Resources
-  directory <resources>`.
+Follow this structured sequence to build hands-on mastery:
 
-Suggested learning path
------------------------
+1. **Paradigms and Architecture Continuum (Learn First):**
+   Start with :doc:`AI Paradigms and Architecture Layers <ai_paradigms>` to
+   understand the continuum from deterministic rule engines to classical machine
+   learning, deep learning, foundation models, and autonomous agents.
 
-1. Start with :doc:`AI Paradigms and Architecture Layers <ai_paradigms>` to
-   understand the continuum from rule engines to autonomous agents.
-2. Follow the 90-day :doc:`AI Engineer Roadmap <roadmap>` for a hands-on
-   implementation path from software foundations to production AI systems.
-3. Learn the foundational mechanics in :doc:`AI Engineering Concepts
-   <ai_engineering_concepts/index>` and practice writing clear requests with
-   :doc:`Prompt Engineering <prompt_engineering>`.
-4. Choose a small task and work through :doc:`Practical AI Workflows
-   <practical_ai_workflows>`. Check the output before relying on it.
-5. If the task needs your documents, learn :doc:`Vector Databases
-   <vector_database/index>` and then :doc:`Production RAG <production_rag/index>`.
-6. Add tools or automation only when needed. Use :doc:`AI Agents <agents>` and
-   :doc:`Agent Protocols <agent_protocols/index>` to understand their responsibilities
-   and boundaries.
+2. **Core AI Engineering Concepts:**
+   Master model mechanics in :doc:`AI Engineering Concepts <ai_engineering_concepts/index>`:
+   tokens, embeddings, self-attention, :doc:`deep learning pipelines <ai_engineering_concepts/deep_learning_pipeline>`,
+   :doc:`network resilience and Pydantic data contracts <ai_engineering_concepts/resilience_and_contracts>`,
+   context window budgeting, and output reliability.
 
-The guides link to related topics, so you can follow only the parts that fit
-your project.
+3. **Prompt Engineering and Structured Outputs:**
+   Learn systematic instruction design in :doc:`Prompt Engineering <prompt_engineering>`:
+   system prompts, few-shot conditioning, structured JSON schemas, and prompt frameworks.
+
+4. **Practical AI Workflows:**
+   Carry tasks from prompt to product in :doc:`Practical AI Workflows <practical_ai_workflows>`
+   using iterative verification gates and automated test loops.
+
+5. **Vector Databases and Similarity Search:**
+   Learn external data indexing in :doc:`Vector Databases <vector_database/index>`:
+   dense vector embeddings, similarity metrics, and indexing algorithms (HNSW, IVF).
+
+6. **Production Retrieval-Augmented Generation (RAG):**
+   Ground model output in :doc:`Production RAG <production_rag/index>`:
+   ingestion pipelines, chunking strategies, page-level citations, strict refusal fallbacks,
+   and centralized :doc:`LLM Gateway architecture <production_rag/llm_gateway>` for caching
+   and token unit economics.
+
+7. **Autonomous AI Agents:**
+   Build systems that reason and execute actions in :doc:`AI Agents <agents>`:
+   perception-reasoning-action loops, the ReAct pattern, short-term and episodic memory,
+   and human-in-the-loop safety controls.
+
+8. **Agent Protocols and Tool Connectivity:**
+   Standardize agent boundaries in :doc:`Agent Protocols <agent_protocols/index>`:
+   function calling, Model Context Protocol (MCP) clients and servers, and permission sandboxes.
+
+9. **Agentic RAG:**
+   Combine multi-step agent reasoning with dynamic multi-source retrieval in :doc:`Agentic RAG <agentic_rag>`.
+
+10. **AI Evaluation and Observability:**
+    Measure and safeguard quality in :doc:`AI Evaluation and Observability <evaluation_and_observability>`:
+    automated evaluation suites, LLM-as-a-judge rubrics, hallucination detection,
+    and OpenTelemetry distributed tracing for latency (TTFT) and token spend.
+
+11. **Production Architecture and Deployment:**
+    Deliver scalable systems in :doc:`Production AI Architecture and Deployment <production_deployment>`:
+    decoupled FastAPI REST APIs, multi-stage Docker containerization, GPU model serving (vLLM, Ollama),
+    system design capacity planning, and engineering proof-of-work standards.
+
+12. **Local Model Runtimes and Serving:**
+    Run and serve models on private hardware with :doc:`Ollama <ollama>`.
+
+13. **Tools and References:**
+    Explore curated libraries, frameworks, and benchmarks in :doc:`AI Resources <resources>`.
 
 .. toctree::
    :maxdepth: 2
-   :caption: AI Topics
+   :caption: AI Learning Path
 
    ai_paradigms
-   roadmap
    ai_engineering_concepts/index
    prompt_engineering
    practical_ai_workflows
    vector_database/index
    production_rag/index
-   agentic_rag
-   agent_protocols/index
    agents
+   agent_protocols/index
+   agentic_rag
+   evaluation_and_observability
+   production_deployment
    ollama
    resources

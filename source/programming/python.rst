@@ -64,8 +64,8 @@ Stage 1: Python Basics
 Stage 1 establishes working familiarity with the Python runtime, scalar data
 types, expressions, formatted input/output, and fundamental collection types.
 
-Day 1: Introduction to Python & Setup
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Introduction to Python & Setup
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Python code is compiled into bytecode and executed by the CPython virtual
 machine (or alternative runtimes such as PyPy). Verify the active interpreter
@@ -97,8 +97,8 @@ effects:
    if __name__ == "__main__":
        main()
 
-Day 2: Variables & Data Types
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Variables & Data Types
+~~~~~~~~~~~~~~~~~~~~~~
 
 In Python, variables are named references bound to objects in memory; they are
 not typed memory containers. Multiple names can reference the same object.
@@ -129,8 +129,8 @@ Inspect runtime identity with ``id()`` and data types with ``type()``:
    print(type(count))  # <class 'int'>
    print(id(count))    # Memory address integer
 
-Day 3: Operators & Expressions
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Operators & Expressions
+~~~~~~~~~~~~~~~~~~~~~~~
 
 Python provides a complete set of operators for arithmetic, comparison, logical,
 bitwise, and identity operations:
@@ -163,8 +163,8 @@ bitwise, and identity operations:
    print(a == b)     # True (values are equivalent)
    print(a is b)     # False (distinct objects in memory)
 
-Day 4: Input & Output Functions
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Input & Output Functions
+~~~~~~~~~~~~~~~~~~~~~~~~
 
 Use ``print()`` for console output and ``input()`` for user input. Because
 ``input()`` always returns a string, cast numeric inputs explicitly:
@@ -183,8 +183,8 @@ Use ``print()`` for console output and ``input()`` for user input. Because
    threshold = 80
    print(f"{threshold=}")  # Output: threshold=80
 
-Day 5: Strings & String Operations
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Strings & String Operations
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Strings are immutable sequences. Modifying a string creates a new string object:
 
@@ -208,8 +208,8 @@ A negative slice step ``[::-1]`` reverses a sequence. For full palindrome
 verification patterns, phrase normalization, and performance trade-offs, see
 :ref:`python-palindrome-check`.
 
-Day 6: Lists & List Methods
-~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Lists & List Methods
+~~~~~~~~~~~~~~~~~~~~
 
 Lists are ordered, mutable sequences that support dynamic resizing:
 
@@ -230,8 +230,8 @@ Lists are ordered, mutable sequences that support dynamic resizing:
    alias = items                    # Binds same object
    copy_items = items.copy()        # Shallow copy
 
-Day 7: Tuples & Sets
-~~~~~~~~~~~~~~~~~~~~
+Tuples & Sets
+~~~~~~~~~~~~~
 
 Tuples are immutable sequences, ideal for fixed records and dictionary keys. Sets
 are unordered collections of unique, hashable objects:
@@ -263,8 +263,8 @@ Stage 2: Control Flow & Functions
 Stage 2 develops structured execution flow, branching logic, loop controls,
 reusable functions, scope management, and functional primitives.
 
-Day 8: Conditional Statements (if/elif/else)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Conditional Statements (if/elif/else)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Branch execution based on boolean conditions. Use conditional expressions
 (ternary operator) for concise value assignments:
@@ -285,8 +285,8 @@ Branch execution based on boolean conditions. Use conditional expressions
    # Conditional expression (ternary)
    access_level = "Admin" if status_code == 200 else "Guest"
 
-Day 9: Loops (for, while)
-~~~~~~~~~~~~~~~~~~~~~~~~~
+Loops (for, while)
+~~~~~~~~~~~~~~~~~~
 
 Iterate over collections with ``for`` loops, and perform indefinite iteration
 with ``while`` loops:
@@ -314,8 +314,8 @@ with ``while`` loops:
        print(f"Countdown: {counter}")
        counter -= 1
 
-Day 10: Nested Loops & Loop Control (break, continue, pass)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Nested Loops & Loop Control (break, continue, pass)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Control loop execution with ``break`` (immediate termination), ``continue``
 (skip remaining statements in current iteration), and ``pass`` (syntactical no-op):
@@ -356,8 +356,8 @@ algorithms that terminate on the first counterexample. For comprehensive prime
 number verification, streaming generators, and the Sieve of Eratosthenes, see
 :ref:`python-prime-numbers`.
 
-Day 11: Functions – Defining & Calling
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Functions – Defining & Calling
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Functions encapsulate reusable logic with explicit parameters and return values:
 
@@ -377,8 +377,8 @@ subproblems (recursion), such as calculating mathematical factorials. See
 :ref:`python-factorial` for recursive, iterative, and built-in implementations,
 and :ref:`dsa-recursion` for the complete call-stack execution model.
 
-Day 12: Function Arguments (``*args``, ``**kwargs``)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Function Arguments (``*args``, ``**kwargs``)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Support flexible signatures using positional arguments, default arguments,
 arbitrary positional arguments (``*args``), and arbitrary keyword arguments
@@ -400,8 +400,8 @@ arbitrary positional arguments (``*args``), and arbitrary keyword arguments
    values. Defaults are evaluated once when the function is defined, causing
    state to persist across calls. Use ``None`` as a sentinel value instead.
 
-Day 13: Return Values & Scope (LEGB Rule)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Return Values & Scope (LEGB Rule)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Python resolves variable names using the LEGB hierarchy:
 **L**\ ocal → **E**\ nclosing → **G**\ lobal → **B**\ uilt-in.
@@ -429,8 +429,8 @@ Python resolves variable names using the LEGB hierarchy:
 
    minimum, average, maximum = compute_stats([10.0, 20.0, 30.0])
 
-Day 14: Lambda Functions & Map/Filter/Reduce
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Lambda Functions & Map/Filter/Reduce
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Lambdas are small anonymous functions defined with ``lambda parameters: expression``.
 Use functional utilities for element transformation and folding:
@@ -462,8 +462,8 @@ Stage 3: Intermediate Python
 Stage 3 transitions into production-level Python: hash tables, comprehensions,
 structured file I/O, robust error handling, and object-oriented architectures.
 
-Day 15: Dictionaries & Dictionary Methods
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Dictionaries & Dictionary Methods
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 A dictionary in Python stores data in key-value pairs where each key is unique,
 hashable, and linked to a value. Dictionaries are mutable, insertion-ordered,
@@ -499,8 +499,8 @@ curly braces ``{}`` or the ``dict()`` constructor:
 
 .. _python-generators:
 
-Day 16: List Comprehensions & Generators
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+List Comprehensions & Generators
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Comprehensions provide concise syntax for creating collections. For list,
 set, and dictionary comprehensions, including filtering and nested clauses,
@@ -514,8 +514,8 @@ values one at a time:
    large_sequence = (x ** 2 for x in range(10_000_000))
    first_value = next(large_sequence)  # Computes only the first item (0)
 
-Day 17: Modules & Importing Libraries
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Modules & Importing Libraries
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Organize code across multiple files and packages. See :ref:`python-modules-and-packages`
 for comprehensive packaging standards, namespace isolation, and import mechanics:
@@ -530,8 +530,8 @@ for comprehensive packaging standards, namespace isolation, and import mechanics
    # Access imported functions
    root = math.isqrt(144)  # 12
 
-Day 18: File Handling (Read/Write)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+File Handling (Read/Write)
+~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Always manage file handles using context managers (``with`` statements) to guarantee
 deterministic file closure even if an exception occurs:
@@ -561,8 +561,8 @@ deterministic file closure even if an exception occurs:
                if "ERROR" in line:
                    print(line.strip())
 
-Day 19: Error Handling with Try/Except
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Error Handling with Try/Except
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Handle exceptions deliberately using the ``try`` / ``except`` / ``else`` /
 ``finally`` construct:
@@ -586,8 +586,8 @@ Handle exceptions deliberately using the ``try`` / ``except`` / ``else`` /
        finally:
            print("Validation cycle completed.")
 
-Day 20: Classes & Objects (OOP Basics)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Classes & Objects (OOP Basics)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Classes bundle state (attributes) and behavior (methods) into reusable blueprints:
 
@@ -615,8 +615,8 @@ Classes bundle state (attributes) and behavior (methods) into reusable blueprint
        def __repr__(self) -> str:
            return f"ServiceEndpoint(name={self.name!r}, host={self.host!r}, port={self.port})"
 
-Day 21: Inheritance & Polymorphism
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Inheritance & Polymorphism
+~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Inheritance allows subclasses to specialize behavior from a base class.
 Polymorphism enables uniform interfaces across distinct implementations:
@@ -657,8 +657,8 @@ Stage 4: Advanced Concepts
 Stage 4 covers the Python data model, metaprogramming, resource lifecycles,
 dependency management, scientific packages, web APIs, and databases.
 
-Day 22: Iterators & Generators Deep Dive
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Iterators & Generators Deep Dive
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 An iterable implements ``__iter__()``. An iterator implements ``__iter__()`` and
 ``__next__()``, raising ``StopIteration`` when exhausted. Use ``yield`` and
@@ -687,8 +687,8 @@ An iterable implements ``__iter__()``. An iterator implements ``__iter__()`` and
    for error_event in pipeline:
        print("Alert:", error_event)
 
-Day 23: Decorators & Closures
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Decorators & Closures
+~~~~~~~~~~~~~~~~~~~~~
 
 A closure is a function that retains access to variables in its enclosing
 lexical scope. Decorators wrap callable objects to transparently extend behavior:
@@ -715,8 +715,8 @@ lexical scope. Decorators wrap callable objects to transparently extend behavior
 
    process_heavy_batch(500_000)
 
-Day 24: Context Managers & With Statement
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Context Managers & With Statement
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Context managers manage resource lifecycles through the ``__enter__()`` and
 ``__exit__()`` methods, or via the ``contextlib`` generator decorator:
@@ -739,8 +739,8 @@ Context managers manage resource lifecycles through the ``__enter__()`` and
    with timer_context("Database Query Simulation"):
        time.sleep(0.05)
 
-Day 25: Virtual Environments & pip
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Virtual Environments & pip
+~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Isolate project dependencies to avoid library collisions across different tools:
 
@@ -764,8 +764,8 @@ Isolate project dependencies to avoid library collisions across different tools:
    # Install dependencies from manifest
    pip install -r requirements.txt
 
-Day 26: Working with Popular Libraries (NumPy & Pandas)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Working with Popular Libraries (NumPy & Pandas)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 NumPy provides fast, vectorized multi-dimensional arrays (``ndarray``). Pandas
 provides structured tabular data manipulation (``DataFrame`` and ``Series``):
@@ -791,8 +791,8 @@ provides structured tabular data manipulation (``DataFrame`` and ``Series``):
    summary = df.groupby("service")["latency_ms"].mean()
    print("Average latency per service:\n", summary)
 
-Day 27: API Requests & JSON Handling
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+API Requests & JSON Handling
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Interact with REST APIs using the ``urllib.request`` standard library or third-party
 HTTP clients such as ``requests``:
@@ -814,8 +814,8 @@ HTTP clients such as ``requests``:
    except urllib.error.URLError as err:
        print("Failed to reach endpoint:", err)
 
-Day 28: Working with Databases in Python (SQLite & MySQL)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Working with Databases in Python (SQLite & MySQL)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Python includes built-in transactional SQL database support via ``sqlite3``.
 Always use parameterized queries with ``?`` placeholders to prevent SQL
@@ -862,8 +862,8 @@ Stage 5: Practical Projects
 Stage 5 demonstrates end-to-end engineering practices: modular design, input
 parsing, error tolerance, data transformation, and automated verification.
 
-Day 29: Build a Mini Project (CLI Task Manager)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Mini Project: CLI Task Manager
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 A complete, self-contained Command-Line Task Manager demonstrating dataclasses,
 JSON persistence, command-line argument parsing, and structured error handling:
@@ -950,8 +950,8 @@ JSON persistence, command-line argument parsing, and structured error handling:
    if __name__ == "__main__":
        main()
 
-Day 30: Build a Data Project (ETL Pipeline & Scraper)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Data Project: ETL Pipeline and Web Scraper
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 A structured web data extraction and transformation pipeline demonstrating HTTP
 client headers, structured parsing, validation, and CSV export:

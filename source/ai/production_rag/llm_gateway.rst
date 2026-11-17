@@ -330,5 +330,5 @@ Related Topics
 * :ref:`rag-online-retrieval` covers two-stage retrieval and context assembly.
 * :ref:`vector-pipeline-mechanics` covers vector embeddings and similarity search algorithms.
 * :doc:`operations` covers evaluation benchmarks, observability traces, and release checklists.
-* :doc:`../roadmap` covers the complete 90-day curriculum for building and operating AI systems.
+* :doc:`../index` covers the complete learning path for building and operating AI systems.
 

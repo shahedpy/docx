@@ -251,6 +251,59 @@ structure how steps are chosen and revised.
      - Evaluate an intermediate draft, test failure, or tool output against acceptance criteria before proceeding.
      - Catching syntax, coverage, or formatting mistakes early; adds extra model turns.
 
+.. figure:: assets/agentic-loop-react-mcp.svg
+   :alt: Architecture diagram illustrating the autonomous agentic loop featuring short and long-term memory, the ReAct thought-action-observation reasoning cycle, Model Context Protocol integration, and human-in-the-loop safety controls.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Agentic AI loops cycle through thoughts, actions (tool calling), and observations until goals are completed.
+
+The ReAct Reasoning Loop
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+In the **ReAct (Reasoning + Acting)** pattern, the model explicitly articulates its
+internal reasoning before selecting a tool action:
+
+1. **Thought:** The agent reasons about its current state, intermediate findings, and what data is missing.
+2. **Action:** The agent selects a registered tool and generates structured input arguments matching its JSON schema.
+3. **Observation:** The host executes the tool in a secure sandbox and returns the output to the agent's context.
+
+.. code-block:: python
+
+   import json
+   from typing import Dict, Any, List
+
+   def execute_agent_step(goal: str, scratchpad: List[Dict[str, Any]], tool_registry: Dict[str, Any]) -> str:
+       system_prompt = f"""You are an autonomous agent solving: {goal}
+   Available Tools: {list(tool_registry.keys())}
+   Respond in JSON with format:
+   {{"thought": "reasoning step", "action": "tool_name", "action_input": {{...}}}}
+   or {{"thought": "final deduction", "final_answer": "completed solution"}}
+   """
+       # In practice: Call LLM API with system_prompt and current scratchpad history
+       action_payload = {
+           "thought": "I need to query the database to find revenue figures for Q3.",
+           "action": "run_sql",
+           "action_input": {"query": "SELECT SUM(amount) FROM sales WHERE quarter = 'Q3';"}
+       }
+
+       if "final_answer" in action_payload:
+           return action_payload["final_answer"]
+
+       # Execute tool securely
+       tool_name = action_payload["action"]
+       tool_fn = tool_registry[tool_name]
+       observation = tool_fn(**action_payload["action_input"])
+
+       # Append step to scratchpad and recurse until finished
+       scratchpad.append({
+           "thought": action_payload["thought"],
+           "action": tool_name,
+           "observation": observation
+       })
+       return f"Observed: {observation}"
+
 To keep planning reliable in production:
 
 * **Keep plans revisable:** Treat an initial plan as a working hypothesis, not a

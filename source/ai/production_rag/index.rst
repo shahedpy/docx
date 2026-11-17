@@ -152,8 +152,8 @@ monitoring.
 
 Start with :doc:`../vector_database/index` for vector search fundamentals. For
 agent-led multi-hop retrieval workflows, see :doc:`../agentic_rag`. For a
-structured 90-day curriculum from software foundations to production AI systems, see
-the :doc:`AI Engineer Roadmap <../roadmap>`.
+structured learning progression from software foundations to production AI systems, see
+the :doc:`Artificial Intelligence curriculum <../index>`.
 
 .. toctree::
    :maxdepth: 1
