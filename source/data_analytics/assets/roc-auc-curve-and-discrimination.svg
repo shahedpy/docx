@@ -1,0 +1,379 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" width="1000" height="440" role="img" aria-labelledby="roc-title roc-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="roc-title">ROC Curve, AUC and Threshold Discrimination</title>
+  <desc id="roc-desc">Visual infographic explaining the Receiver Operating Characteristic (ROC) curve, Area Under the Curve (AUC), TPR versus FPR trade-off, and discrimination interpretation benchmarks.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+
+        --c-blue: #2563EB;
+        --c-blue-soft: #EFF6FF;
+        --c-blue-border: #93C5FD;
+        --c-blue-text: #1E40AF;
+
+        --c-purple: #7C3AED;
+        --c-purple-soft: #F5F3FF;
+        --c-purple-border: #DDD6FE;
+        --c-purple-text: #5B21B6;
+
+        --c-rose: #E11D48;
+        --c-rose-soft: #FFF1F2;
+        --c-rose-border: #FECDD3;
+        --c-rose-text: #9F1239;
+
+        --c-emerald: #059669;
+        --c-emerald-soft: #ECFDF5;
+        --c-emerald-border: #A7F3D0;
+        --c-emerald-text: #065F46;
+
+        --c-amber: #D97706;
+        --c-amber-soft: #FFFBEB;
+        --c-amber-border: #FDE68A;
+        --c-amber-text: #92400E;
+
+        --c-cyan: #0891B2;
+        --c-cyan-soft: #ECFEFF;
+        --c-cyan-border: #A5F3FC;
+        --c-cyan-text: #155E75;
+
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+
+        --chart-grid: #E2E8F0;
+        --chart-axis: #64748B;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: 0.35;
+
+          --c-blue: #60A5FA;
+          --c-blue-soft: #1E3A8A;
+          --c-blue-border: #3B82F6;
+          --c-blue-text: #BFDBFE;
+
+          --c-purple: #A78BFA;
+          --c-purple-soft: #3B0764;
+          --c-purple-border: #7C3AED;
+          --c-purple-text: #DDD6FE;
+
+          --c-rose: #FB7185;
+          --c-rose-soft: #4C0519;
+          --c-rose-border: #E11D48;
+          --c-rose-text: #FECDD3;
+
+          --c-emerald: #34D399;
+          --c-emerald-soft: #064E3B;
+          --c-emerald-border: #059669;
+          --c-emerald-text: #A7F3D0;
+
+          --c-amber: #FBBF24;
+          --c-amber-soft: #451A03;
+          --c-amber-border: #D97706;
+          --c-amber-text: #FDE68A;
+
+          --c-cyan: #22D3EE;
+          --c-cyan-soft: #164E63;
+          --c-cyan-border: #0891B2;
+          --c-cyan-text: #A5F3FC;
+
+          --badge-accent-text: #0F172A;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+
+          --chart-grid: #243247;
+          --chart-axis: #94A3B8;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: 0.35;
+
+        --c-blue: #60A5FA;
+        --c-blue-soft: #1E3A8A;
+        --c-blue-border: #3B82F6;
+        --c-blue-text: #BFDBFE;
+
+        --c-purple: #A78BFA;
+        --c-purple-soft: #3B0764;
+        --c-purple-border: #7C3AED;
+        --c-purple-text: #DDD6FE;
+
+        --c-rose: #FB7185;
+        --c-rose-soft: #4C0519;
+        --c-rose-border: #E11D48;
+        --c-rose-text: #FECDD3;
+
+        --c-emerald: #34D399;
+        --c-emerald-soft: #064E3B;
+        --c-emerald-border: #059669;
+        --c-emerald-text: #A7F3D0;
+
+        --c-amber: #FBBF24;
+        --c-amber-soft: #451A03;
+        --c-amber-border: #D97706;
+        --c-amber-text: #FDE68A;
+
+        --c-cyan: #22D3EE;
+        --c-cyan-soft: #164E63;
+        --c-cyan-border: #0891B2;
+        --c-cyan-text: #A5F3FC;
+
+        --badge-accent-text: #0F172A;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+
+        --chart-grid: #243247;
+        --chart-axis: #94A3B8;
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+
+        --c-blue: #2563EB;
+        --c-blue-soft: #EFF6FF;
+        --c-blue-border: #93C5FD;
+        --c-blue-text: #1E40AF;
+
+        --c-purple: #7C3AED;
+        --c-purple-soft: #F5F3FF;
+        --c-purple-border: #DDD6FE;
+        --c-purple-text: #5B21B6;
+
+        --c-rose: #E11D48;
+        --c-rose-soft: #FFF1F2;
+        --c-rose-border: #FECDD3;
+        --c-rose-text: #9F1239;
+
+        --c-emerald: #059669;
+        --c-emerald-soft: #ECFDF5;
+        --c-emerald-border: #A7F3D0;
+        --c-emerald-text: #065F46;
+
+        --c-amber: #D97706;
+        --c-amber-soft: #FFFBEB;
+        --c-amber-border: #FDE68A;
+        --c-amber-text: #92400E;
+
+        --c-cyan: #0891B2;
+        --c-cyan-soft: #ECFEFF;
+        --c-cyan-border: #A5F3FC;
+        --c-cyan-text: #155E75;
+
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+
+        --chart-grid: #E2E8F0;
+        --chart-axis: #64748B;
+      }
+
+      .flow-pulse {
+        animation: pulseFade 3s ease-in-out infinite;
+      }
+
+      @keyframes pulseFade {
+        0%, 100% { opacity: 0.7; }
+        50% { opacity: 1; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .flow-pulse {
+          animation: none !important;
+        }
+        .flow-packet, circle[class*="packet"] {
+          display: none !important;
+        }
+      }
+    </style>
+
+    <filter id="roc-shadow" x="-5%" y="-5%" width="110%" height="115%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="1000" height="440" rx="12" fill="var(--diagram-bg)"/>
+
+  <!-- ==================== HEADER ==================== -->
+  <g transform="translate(32, 22)">
+    <rect x="0" y="0" width="160" height="22" rx="4" fill="var(--c-purple-soft)" stroke="var(--c-purple-border)" stroke-width="1"/>
+    <text x="80" y="15" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--c-purple-text)" letter-spacing="0.06em">DISCRIMINATION METRIC</text>
+    
+    <text x="0" y="46" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="800" fill="var(--diagram-title)">ROC Curve &amp; AUC: Model Discrimination Dynamics</text>
+    <text x="0" y="66" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="450" fill="var(--diagram-text-muted)">Evaluating ranking separation between classes across continuous decision thresholds</text>
+  </g>
+
+  <!-- ==================== LEFT CARD: THE ROC GRAPH ==================== -->
+  <g transform="translate(32, 96)">
+    <rect width="440" height="274" rx="8" fill="var(--diagram-surface)" filter="url(#roc-shadow)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 432 0 Q 440 0 440 8 L 440 32 L 0 32 Z" fill="var(--c-purple-soft)"/>
+    <line x1="0" y1="32" x2="440" y2="32" stroke="var(--c-purple-border)" stroke-width="1"/>
+    <circle cx="16" cy="16" r="4.5" fill="var(--c-purple)"/>
+    <text x="28" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="750" fill="var(--c-purple-text)">1. The Receiver Operating Characteristic (ROC) Space</text>
+
+    <!-- The Plot Area (Origin at x=64, y=214, Width=260, Height=170) -->
+    <g transform="translate(36, 42)">
+      <!-- Grid Lines -->
+      <line x1="50" y1="30" x2="330" y2="30" stroke="var(--chart-grid)" stroke-width="1" stroke-dasharray="3,3"/>
+      <line x1="50" y1="105" x2="330" y2="105" stroke="var(--chart-grid)" stroke-width="1" stroke-dasharray="3,3"/>
+      <line x1="190" y1="30" x2="190" y2="180" stroke="var(--chart-grid)" stroke-width="1" stroke-dasharray="3,3"/>
+      <line x1="330" y1="30" x2="330" y2="180" stroke="var(--chart-grid)" stroke-width="1" stroke-dasharray="3,3"/>
+
+      <!-- Axes -->
+      <line x1="50" y1="180" x2="350" y2="180" stroke="var(--chart-axis)" stroke-width="1.8"/>
+      <line x1="50" y1="180" x2="50" y2="20" stroke="var(--chart-axis)" stroke-width="1.8"/>
+
+      <!-- Axis Ticks & Labels -->
+      <text x="44" y="184" text-anchor="end" font-family="ui-monospace, monospace" font-size="9" fill="var(--diagram-text-muted)">0.0</text>
+      <text x="44" y="109" text-anchor="end" font-family="ui-monospace, monospace" font-size="9" fill="var(--diagram-text-muted)">0.5</text>
+      <text x="44" y="34" text-anchor="end" font-family="ui-monospace, monospace" font-size="9" fill="var(--diagram-text-muted)">1.0</text>
+
+      <text x="50" y="196" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" fill="var(--diagram-text-muted)">0.0</text>
+      <text x="190" y="196" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" fill="var(--diagram-text-muted)">0.5</text>
+      <text x="330" y="196" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" fill="var(--diagram-text-muted)">1.0</text>
+
+      <!-- Axis Titles -->
+      <text x="24" y="18" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--c-purple-text)">TPR (Recall)</text>
+      <text x="200" y="212" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--diagram-title)">FPR = 1 - Specificity</text>
+
+      <!-- Shaded Area Under ROC Curve -->
+      <path d="M 50 180 Q 56 32 330 30 L 330 180 Z" fill="var(--c-emerald-soft)" opacity="0.45"/>
+
+      <!-- Diagonal Random Line (0.5 AUC) -->
+      <line x1="50" y1="180" x2="330" y2="30" stroke="var(--chart-axis)" stroke-width="1.5" stroke-dasharray="4,4"/>
+      <text x="254" y="122" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="650" fill="var(--diagram-text-muted)" transform="rotate(-28, 254, 122)">Random Guess (AUC=0.5)</text>
+
+      <!-- Smooth ROC Curve Path -->
+      <path id="rocCurvePath" d="M 50 180 Q 56 32 330 30" fill="none" stroke="var(--c-emerald)" stroke-width="3" stroke-linecap="round"/>
+
+      <!-- Perfect Classifier Point (0, 1) -->
+      <circle cx="50" cy="30" r="4" fill="var(--c-purple)"/>
+      <text x="58" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="750" fill="var(--c-purple-text)">Perfect (0, 1)</text>
+
+      <!-- AUC Badge Display -->
+      <rect x="156" y="74" width="90" height="26" rx="4" fill="var(--diagram-surface)" stroke="var(--c-emerald)" stroke-width="1.2"/>
+      <text x="201" y="91" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="800" fill="var(--c-emerald-text)">AUC = 0.92</text>
+
+      <!-- Dynamic Sweeping Threshold Operating Point -->
+      <circle class="flow-packet" r="5" fill="var(--c-rose)">
+        <animateMotion dur="4s" repeatCount="indefinite" path="M 330 30 Q 56 32 50 180"/>
+      </circle>
+    </g>
+
+    <rect width="440" height="274" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- ==================== RIGHT CARDS: AUC BENCHMARKS & RULES ==================== -->
+  <g transform="translate(488, 96)">
+    <rect width="480" height="274" rx="8" fill="var(--diagram-surface)" filter="url(#roc-shadow)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 472 0 Q 480 0 480 8 L 480 32 L 0 32 Z" fill="var(--c-cyan-soft)"/>
+    <line x1="0" y1="32" x2="480" y2="32" stroke="var(--c-cyan-border)" stroke-width="1"/>
+    <circle cx="16" cy="16" r="4.5" fill="var(--c-cyan)"/>
+    <text x="28" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="750" fill="var(--c-cyan-text)">2. AUC Interpretation Scale &amp; Threshold Rules</text>
+
+    <!-- 3 Pillar Cards -->
+    <g transform="translate(14, 40)">
+      <!-- Tier 1: Benchmarks -->
+      <g transform="translate(0, 0)">
+        <rect width="452" height="64" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+        <rect x="8" y="8" width="124" height="20" rx="3" fill="var(--c-emerald-soft)" stroke="var(--c-emerald-border)" stroke-width="1"/>
+        <text x="70" y="21" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="800" fill="var(--c-emerald-text)">AUC INTERPRETATION</text>
+
+        <!-- Benchmark Pills -->
+        <rect x="138" y="8" width="70" height="20" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="173" y="21" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" font-weight="750" fill="var(--c-emerald-text)">1.0 Perfect</text>
+
+        <rect x="214" y="8" width="70" height="20" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="249" y="21" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" font-weight="750" fill="var(--c-blue-text)">&gt; 0.8 Good</text>
+
+        <rect x="290" y="8" width="74" height="20" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="327" y="21" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" font-weight="750" fill="var(--diagram-text-muted)">0.5 Random</text>
+
+        <text x="10" y="42" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="var(--diagram-text)">Probability that a randomly chosen positive scores higher than a negative.</text>
+        <text x="10" y="55" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" fill="var(--c-rose-text)">AUC &lt; 0.5 indicates predictions are worse than random guessing (inverted labels).</text>
+      </g>
+
+      <!-- Tier 2: Threshold Sweeping -->
+      <g transform="translate(0, 72)">
+        <rect width="452" height="66" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+        <rect x="8" y="8" width="134" height="20" rx="3" fill="var(--c-purple-soft)" stroke="var(--c-purple-border)" stroke-width="1"/>
+        <text x="75" y="21" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="800" fill="var(--c-purple-text)">OPERATING THRESHOLD (τ)</text>
+
+        <rect x="148" y="8" width="138" height="20" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="217" y="21" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--c-purple-text)">Threshold τ ∈ [0, 1]</text>
+
+        <text x="10" y="42" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="var(--diagram-text)">AUC measures ranking quality across <tspan font-weight="700">all</tspan> thresholds independently.</text>
+        <text x="10" y="56" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="var(--diagram-text)">Deploying requires fixing <tspan font-weight="700">one</tspan> operating point τ to balance FPR vs Recall.</text>
+      </g>
+
+      <!-- Tier 3: Class Imbalance Caution -->
+      <g transform="translate(0, 146)">
+        <rect width="452" height="66" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+        <rect x="8" y="8" width="134" height="20" rx="3" fill="var(--c-amber-soft)" stroke="var(--c-amber-border)" stroke-width="1"/>
+        <text x="75" y="21" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="800" fill="var(--c-amber-text)">CLASS IMBALANCE TRAP</text>
+
+        <rect x="148" y="8" width="138" height="20" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="217" y="21" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--c-amber-text)">Prefer PR-AUC for 1:99+</text>
+
+        <text x="10" y="42" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="var(--diagram-text)">Large True Negative counts keep FPR low, creating artificially high ROC-AUC.</text>
+        <text x="10" y="56" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="var(--diagram-text)">When positive cases are rare (&lt;5%), evaluate <tspan font-weight="700" fill="var(--c-cyan-text)">Precision-Recall Curves (PR-AUC)</tspan>.</text>
+      </g>
+    </g>
+
+    <rect width="480" height="274" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- ==================== BOTTOM ARCHITECTURAL BANNER ==================== -->
+  <g transform="translate(32, 384)">
+    <rect width="936" height="42" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+    
+    <text x="16" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="10.5">
+      <tspan font-weight="750" fill="var(--c-purple-text)">API Usage:</tspan>
+      <tspan fill="var(--diagram-text)" dx="6">Compute continuous AUC with <tspan font-family="ui-monospace, monospace" font-weight="700">roc_auc_score(y_true, y_prob)</tspan>. Plot with <tspan font-family="ui-monospace, monospace" font-weight="700">RocCurveDisplay.from_predictions()</tspan>.</tspan>
+    </text>
+    <text x="16" y="33" font-family="system-ui, -apple-system, sans-serif" font-size="10.5">
+      <tspan font-weight="750" fill="var(--c-emerald-text)">Key Intuition:</tspan>
+      <tspan fill="var(--diagram-text)" dx="6">AUC=0.92 indicates the classifier assigns a higher probability to a randomly drawn positive than a negative 92% of the time.</tspan>
+    </text>
+  </g>
+</svg>
