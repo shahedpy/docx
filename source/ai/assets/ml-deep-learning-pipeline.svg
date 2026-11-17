@@ -1,0 +1,275 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-labelledby="ml-pipeline-title ml-pipeline-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="ml-pipeline-title">Machine Learning and Deep Learning: Training Loop vs. Inference Pipeline</title>
+  <desc id="ml-pipeline-desc">Illustrates the deep learning lifecycle from raw feature preprocessing and PyTorch backward pass optimization to the transformer multi-head attention core and low-latency GPU inference serving.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #F4F1FF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F4F1FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #6D4AFF;
+        --diagram-accent-surface: #F4F1FF;
+        --diagram-accent-border: #DDD6FE;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-text: #D9FBEF;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --diagram-pill-bg: #F1F5F9;
+        --diagram-pill-border: #CBD5E1;
+        --diagram-pill-text: #334155;
+        --diagram-highlight: #D97706;
+        --diagram-highlight-bg: #FEF3C7;
+        --diagram-success: #059669;
+        --diagram-success-bg: #D1FAE5;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-bg-start: #152232;
+          --diagram-bg-end: #221D42;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #30285C;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-accent: #A78BFA;
+          --diagram-accent-surface: #30285C;
+          --diagram-accent-border: #5B4896;
+          --diagram-code-bg: #0B131E;
+          --diagram-code-border: #2D3F56;
+          --diagram-code-text: #A7F3D0;
+          --badge-accent-text: #0F172A;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+          --diagram-pill-bg: #1A2536;
+          --diagram-pill-border: #334458;
+          --diagram-pill-text: #CBD5E1;
+          --diagram-highlight: #FBBF24;
+          --diagram-highlight-bg: #3B2A10;
+          --diagram-success: #34D399;
+          --diagram-success-bg: #064E3B;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-bg-start: #152232;
+        --diagram-bg-end: #221D42;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #30285C;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-accent: #A78BFA;
+        --diagram-accent-surface: #30285C;
+        --diagram-accent-border: #5B4896;
+        --diagram-code-bg: #0B131E;
+        --diagram-code-border: #2D3F56;
+        --diagram-code-text: #A7F3D0;
+        --badge-accent-text: #0F172A;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+        --diagram-pill-bg: #1A2536;
+        --diagram-pill-border: #334458;
+        --diagram-pill-text: #CBD5E1;
+        --diagram-highlight: #FBBF24;
+        --diagram-highlight-bg: #3B2A10;
+        --diagram-success: #34D399;
+        --diagram-success-bg: #064E3B;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #F4F1FF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F4F1FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #6D4AFF;
+        --diagram-accent-surface: #F4F1FF;
+        --diagram-accent-border: #DDD6FE;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-text: #D9FBEF;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --diagram-pill-bg: #F1F5F9;
+        --diagram-pill-border: #CBD5E1;
+        --diagram-pill-text: #334155;
+        --diagram-highlight: #D97706;
+        --diagram-highlight-bg: #FEF3C7;
+        --diagram-success: #059669;
+        --diagram-success-bg: #D1FAE5;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream, .pulse-beacon, .animated-element, .flow-path {
+          animation: none !important;
+        }
+        .flow-packet, circle[class*="dot"], circle[class*="packet"] {
+          display: none !important;
+        }
+      }
+    </style>
+    <linearGradient id="ml-bg-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="var(--diagram-bg-start)" />
+      <stop offset="100%" stop-color="var(--diagram-bg-end)" />
+    </linearGradient>
+    <marker id="arrow-ml" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--diagram-accent)" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="400" rx="14" fill="url(#ml-bg-gradient)" stroke="var(--diagram-border)" stroke-width="1.5" />
+
+  <!-- Eyebrow & Title -->
+  <g id="header-group">
+    <rect x="30" y="16" width="310" height="22" rx="11" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1" />
+    <text x="185" y="31" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--diagram-accent)" text-anchor="middle" letter-spacing="0.6">PHASE 2 / DAYS 16–30: ML &amp; DEEP LEARNING</text>
+    <text x="30" y="58" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="800" fill="var(--diagram-title)">PyTorch Training Loop vs. Real-Time GPU Inference Pipeline</text>
+  </g>
+
+  <!-- Connectors between containers -->
+  <line x1="315" y1="225" x2="338" y2="225" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#arrow-ml)" />
+  <line x1="630" y1="225" x2="653" y2="225" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#arrow-ml)" />
+
+  <!-- Column 1: Training Loop (Left) -->
+  <g id="col-training">
+    <rect x="30" y="75" width="285" height="305" rx="10" fill="var(--diagram-surface)" />
+    <!-- Header with square bottom corners -->
+    <path d="M 30 85 Q 30 75 40 75 L 305 75 Q 315 75 315 85 L 315 110 L 30 110 Z" fill="var(--diagram-accent-surface)" />
+    <line x1="30" y1="110" x2="315" y2="110" stroke="var(--diagram-accent-border)" stroke-width="1" />
+
+    <rect x="42" y="83" width="70" height="18" rx="9" fill="var(--diagram-accent)" />
+    <text x="77" y="96" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--badge-accent-text, #FFFFFF)" text-anchor="middle">TRAINING</text>
+    <text x="303" y="96" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="end">PyTorch Loop</text>
+
+    <!-- Subtitle -->
+    <text x="42" y="130" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="750" fill="var(--diagram-title)">Iterative Optimization</text>
+    <text x="42" y="145" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">Forward pass, loss computation &amp; backprop</text>
+
+    <!-- Steps -->
+    <g transform="translate(42, 155)">
+      <!-- Step 1 -->
+      <rect x="0" y="0" width="261" height="34" rx="6" fill="var(--diagram-pill-bg)" stroke="var(--diagram-pill-border)" stroke-width="1" />
+      <text x="10" y="14" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">1. Ingestion &amp; DataLoader</text>
+      <text x="10" y="27" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text-muted)">Tensors, normalization, mini-batches</text>
+
+      <!-- Step 2 -->
+      <rect x="0" y="42" width="261" height="34" rx="6" fill="var(--diagram-pill-bg)" stroke="var(--diagram-pill-border)" stroke-width="1" />
+      <text x="10" y="56" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">2. Forward Pass &amp; Loss</text>
+      <text x="10" y="69" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text-muted)">Predictions vs targets (CrossEntropy / MSE)</text>
+
+      <!-- Step 3 -->
+      <rect x="0" y="84" width="261" height="34" rx="6" fill="var(--diagram-pill-bg)" stroke="var(--diagram-pill-border)" stroke-width="1" />
+      <text x="10" y="98" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">3. Autograd &amp; Backpropagation</text>
+      <text x="10" y="111" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text-muted)">Compute gradients (loss.backward())</text>
+
+      <!-- Step 4 -->
+      <rect x="0" y="126" width="261" height="34" rx="6" fill="var(--diagram-pill-bg)" stroke="var(--diagram-pill-border)" stroke-width="1" />
+      <text x="10" y="140" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">4. AdamW Optimizer Step</text>
+      <text x="10" y="153" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text-muted)">Update weights &amp; save checkpoint (.pt)</text>
+    </g>
+
+    <rect x="42" y="332" width="261" height="34" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+    <text x="52" y="346" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-accent)">GOAL: Minimize empirical loss</text>
+    <text x="52" y="359" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="500" fill="var(--diagram-text)">Prevents overfitting via regularization (L1/L2)</text>
+
+    <!-- Topmost border -->
+    <rect x="30" y="75" width="285" height="305" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- Column 2: Transformer Attention Core (Center) -->
+  <g id="col-transformer">
+    <rect x="345" y="75" width="285" height="305" rx="10" fill="var(--diagram-surface)" />
+    <!-- Header with square bottom corners -->
+    <path d="M 345 85 Q 345 75 355 75 L 620 75 Q 630 75 630 85 L 630 110 L 345 110 Z" fill="var(--diagram-accent-surface)" />
+    <line x1="345" y1="110" x2="630" y2="110" stroke="var(--diagram-accent-border)" stroke-width="1" />
+
+    <rect x="357" y="83" width="96" height="18" rx="9" fill="var(--diagram-accent)" />
+    <text x="405" y="96" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--badge-accent-text, #FFFFFF)" text-anchor="middle">ARCHITECTURE</text>
+    <text x="618" y="96" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="end">Transformers</text>
+
+    <!-- Subtitle -->
+    <text x="357" y="130" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="750" fill="var(--diagram-title)">Multi-Head Self-Attention</text>
+    <text x="357" y="145" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">The mathematical engine of modern AI models</text>
+
+    <!-- Attention Blocks -->
+    <g transform="translate(357, 155)">
+      <rect x="0" y="0" width="261" height="34" rx="6" fill="var(--diagram-pill-bg)" stroke="var(--diagram-pill-border)" stroke-width="1" />
+      <text x="10" y="14" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">Linear Projections: Q, K, V</text>
+      <text x="10" y="27" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text-muted)">Query, Key, and Value vector matrices</text>
+
+      <rect x="0" y="42" width="261" height="42" rx="6" fill="var(--diagram-code-bg)" stroke="var(--diagram-code-border)" stroke-width="1" />
+      <text x="10" y="58" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="var(--diagram-code-text)">Attention(Q,K,V) =</text>
+      <text x="10" y="74" font-family="ui-monospace, monospace" font-size="10" font-weight="600" fill="var(--diagram-code-text)">softmax(Q·K^T / √d_k) · V</text>
+
+      <rect x="0" y="92" width="261" height="34" rx="6" fill="var(--diagram-pill-bg)" stroke="var(--diagram-pill-border)" stroke-width="1" />
+      <text x="10" y="106" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">Add &amp; LayerNorm</text>
+      <text x="10" y="119" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text-muted)">Residual connections preserve gradient flow</text>
+
+      <rect x="0" y="134" width="261" height="34" rx="6" fill="var(--diagram-pill-bg)" stroke="var(--diagram-pill-border)" stroke-width="1" />
+      <text x="10" y="148" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">Feed-Forward Network (FFN)</text>
+      <text x="10" y="161" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text-muted)">Two linear layers with non-linear activation</text>
+    </g>
+
+    <!-- Topmost border -->
+    <rect x="345" y="75" width="285" height="305" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- Column 3: Inference Serving (Right) -->
+  <g id="col-inference">
+    <rect x="660" y="75" width="270" height="305" rx="10" fill="var(--diagram-surface)" />
+    <!-- Header with square bottom corners -->
+    <path d="M 660 85 Q 660 75 670 75 L 920 75 Q 930 75 930 85 L 930 110 L 660 110 Z" fill="var(--diagram-accent-surface)" />
+    <line x1="660" y1="110" x2="930" y2="110" stroke="var(--diagram-accent-border)" stroke-width="1" />
+
+    <rect x="672" y="83" width="76" height="18" rx="9" fill="var(--diagram-success)" />
+    <text x="710" y="96" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--badge-success-text, #FFFFFF)" text-anchor="middle">INFERENCE</text>
+    <text x="918" y="96" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-success)" text-anchor="end">Production API</text>
+
+    <!-- Subtitle -->
+    <text x="672" y="130" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="750" fill="var(--diagram-title)">GPU Serving Pipeline</text>
+    <text x="672" y="145" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">Fast forward pass, zero backward pass</text>
+
+    <!-- Steps -->
+    <g transform="translate(672, 155)">
+      <rect x="0" y="0" width="246" height="34" rx="6" fill="var(--diagram-pill-bg)" stroke="var(--diagram-pill-border)" stroke-width="1" />
+      <text x="10" y="14" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">1. Model Quantization</text>
+      <text x="10" y="27" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text-muted)">FP16 / BF16 / INT8 memory optimization</text>
+
+      <rect x="0" y="42" width="246" height="34" rx="6" fill="var(--diagram-pill-bg)" stroke="var(--diagram-pill-border)" stroke-width="1" />
+      <text x="10" y="56" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">2. CUDA VRAM Allocation</text>
+      <text x="10" y="69" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text-muted)">torch.no_grad() disables autograd</text>
+
+      <rect x="0" y="84" width="246" height="34" rx="6" fill="var(--diagram-pill-bg)" stroke="var(--diagram-pill-border)" stroke-width="1" />
+      <text x="10" y="98" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">3. Low-Latency Execution</text>
+      <text x="10" y="111" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text-muted)">Real-time fraud score &amp; classification</text>
+
+      <rect x="0" y="126" width="246" height="34" rx="6" fill="var(--diagram-pill-bg)" stroke="var(--diagram-pill-border)" stroke-width="1" />
+      <text x="10" y="140" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">4. Operational Evaluation</text>
+      <text x="10" y="153" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text-muted)">Precision, recall, p99 latency &amp; QPS</text>
+    </g>
+
+    <rect x="672" y="332" width="246" height="34" rx="6" fill="var(--diagram-success-bg)" stroke="var(--diagram-border)" stroke-width="1" />
+    <text x="682" y="346" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-success)">GOAL: Low latency &amp; high throughput</text>
+    <text x="682" y="359" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="500" fill="var(--diagram-text)">Sub-50ms inference on production GPU</text>
+
+    <!-- Topmost border -->
+    <rect x="660" y="75" width="270" height="305" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+</svg>

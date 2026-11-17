@@ -152,7 +152,7 @@ monitoring.
 
 Start with :doc:`../vector_database/index` for vector search fundamentals. For
 agent-led multi-hop retrieval workflows, see :doc:`../agentic_rag`. For a
-structured 30-day curriculum from API clients to deployed RAG applications, see
+structured 90-day curriculum from software foundations to production AI systems, see
 the :doc:`AI Engineer Roadmap <../roadmap>`.
 
 .. toctree::

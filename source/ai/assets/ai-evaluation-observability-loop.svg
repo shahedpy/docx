@@ -1,0 +1,277 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-labelledby="eval-title eval-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="eval-title">AI Evaluation, Guardrails, and Production Observability</title>
+  <desc id="eval-desc">Illustrates the continuous AI quality lifecycle from pre-deployment LLM-as-a-judge benchmarking and input/output guardrails to real-time OpenTelemetry tracing, latency profiling, and unit cost telemetry.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #F4F1FF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F4F1FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #6D4AFF;
+        --diagram-accent-surface: #F4F1FF;
+        --diagram-accent-border: #DDD6FE;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-text: #D9FBEF;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --diagram-pill-bg: #F1F5F9;
+        --diagram-pill-border: #CBD5E1;
+        --diagram-pill-text: #334155;
+        --diagram-highlight: #D97706;
+        --diagram-highlight-bg: #FEF3C7;
+        --diagram-success: #059669;
+        --diagram-success-bg: #D1FAE5;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-bg-start: #152232;
+          --diagram-bg-end: #221D42;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #30285C;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-accent: #A78BFA;
+          --diagram-accent-surface: #30285C;
+          --diagram-accent-border: #5B4896;
+          --diagram-code-bg: #0B131E;
+          --diagram-code-border: #2D3F56;
+          --diagram-code-text: #A7F3D0;
+          --badge-accent-text: #0F172A;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+          --diagram-pill-bg: #1A2536;
+          --diagram-pill-border: #334458;
+          --diagram-pill-text: #CBD5E1;
+          --diagram-highlight: #FBBF24;
+          --diagram-highlight-bg: #3B2A10;
+          --diagram-success: #34D399;
+          --diagram-success-bg: #064E3B;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-bg-start: #152232;
+        --diagram-bg-end: #221D42;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #30285C;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-accent: #A78BFA;
+        --diagram-accent-surface: #30285C;
+        --diagram-accent-border: #5B4896;
+        --diagram-code-bg: #0B131E;
+        --diagram-code-border: #2D3F56;
+        --diagram-code-text: #A7F3D0;
+        --badge-accent-text: #0F172A;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+        --diagram-pill-bg: #1A2536;
+        --diagram-pill-border: #334458;
+        --diagram-pill-text: #CBD5E1;
+        --diagram-highlight: #FBBF24;
+        --diagram-highlight-bg: #3B2A10;
+        --diagram-success: #34D399;
+        --diagram-success-bg: #064E3B;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #F4F1FF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F4F1FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #6D4AFF;
+        --diagram-accent-surface: #F4F1FF;
+        --diagram-accent-border: #DDD6FE;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-text: #D9FBEF;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --diagram-pill-bg: #F1F5F9;
+        --diagram-pill-border: #CBD5E1;
+        --diagram-pill-text: #334155;
+        --diagram-highlight: #D97706;
+        --diagram-highlight-bg: #FEF3C7;
+        --diagram-success: #059669;
+        --diagram-success-bg: #D1FAE5;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream, .pulse-beacon, .animated-element, .flow-path {
+          animation: none !important;
+        }
+        .flow-packet, circle[class*="dot"], circle[class*="packet"] {
+          display: none !important;
+        }
+      }
+    </style>
+    <linearGradient id="eval-bg-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="var(--diagram-bg-start)" />
+      <stop offset="100%" stop-color="var(--diagram-bg-end)" />
+    </linearGradient>
+    <marker id="arrow-eval" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--diagram-accent)" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="400" rx="14" fill="url(#eval-bg-gradient)" stroke="var(--diagram-border)" stroke-width="1.5" />
+
+  <!-- Eyebrow & Title -->
+  <g id="header-group">
+    <rect x="30" y="16" width="320" height="22" rx="11" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1" />
+    <text x="190" y="31" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--diagram-accent)" text-anchor="middle" letter-spacing="0.6">PHASE 5 / DAYS 61–75: EVALUATION &amp; PRODUCTION</text>
+    <text x="30" y="58" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="800" fill="var(--diagram-title)">Automated Evaluation Benchmarking, Guardrails &amp; AI Observability</text>
+  </g>
+
+  <!-- Connectors between Columns -->
+  <!-- Col 1 to Col 2 -->
+  <line x1="315" y1="225" x2="338" y2="225" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#arrow-eval)" />
+  <!-- Col 2 to Col 3 -->
+  <line x1="630" y1="225" x2="653" y2="225" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#arrow-eval)" />
+
+  <!-- Column 1: Pre-Deployment Evaluation (Left) -->
+  <g id="col-eval">
+    <rect x="30" y="75" width="285" height="305" rx="10" fill="var(--diagram-surface)" />
+    <!-- Header with square bottom corners -->
+    <path d="M 30 85 Q 30 75 40 75 L 305 75 Q 315 75 315 85 L 315 110 L 30 110 Z" fill="var(--diagram-accent-surface)" />
+    <line x1="30" y1="110" x2="315" y2="110" stroke="var(--diagram-accent-border)" stroke-width="1" />
+
+    <rect x="42" y="83" width="76" height="18" rx="9" fill="var(--diagram-accent)" />
+    <text x="80" y="96" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--badge-accent-text, #FFFFFF)" text-anchor="middle">OFFLINE EVAL</text>
+    <text x="303" y="96" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="end">CI/CD Gate</text>
+
+    <!-- Subtitle -->
+    <text x="42" y="130" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="750" fill="var(--diagram-title)">Automated Evaluation Suite</text>
+    <text x="42" y="145" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">Deterministic tests &amp; LLM-as-a-judge</text>
+
+    <!-- Steps -->
+    <g transform="translate(42, 155)">
+      <rect x="0" y="0" width="261" height="34" rx="6" fill="var(--diagram-pill-bg)" stroke="var(--diagram-pill-border)" stroke-width="1" />
+      <text x="10" y="14" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">1. Golden Benchmark Dataset</text>
+      <text x="10" y="27" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text-muted)">Curated QA pairs &amp; out-of-domain traps</text>
+
+      <rect x="0" y="42" width="261" height="34" rx="6" fill="var(--diagram-pill-bg)" stroke="var(--diagram-pill-border)" stroke-width="1" />
+      <text x="10" y="56" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">2. LLM-as-a-Judge Scoring</text>
+      <text x="10" y="69" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text-muted)">Rubrics for accuracy, tone &amp; relevance</text>
+
+      <rect x="0" y="84" width="261" height="34" rx="6" fill="var(--diagram-pill-bg)" stroke="var(--diagram-pill-border)" stroke-width="1" />
+      <text x="10" y="98" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">3. Hallucination Detection</text>
+      <text x="10" y="111" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text-muted)">Verify exact citation overlap against docs</text>
+
+      <rect x="0" y="126" width="261" height="34" rx="6" fill="var(--diagram-pill-bg)" stroke="var(--diagram-pill-border)" stroke-width="1" />
+      <text x="10" y="140" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">4. Regression Scorecard</text>
+      <text x="10" y="153" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text-muted)">Blocks PR if accuracy score drops below threshold</text>
+    </g>
+
+    <rect x="42" y="332" width="261" height="34" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+    <text x="52" y="346" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-accent)">QUALITY ASSURANCE</text>
+    <text x="52" y="359" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="500" fill="var(--diagram-text)">Prevents silent prompt &amp; model drift</text>
+
+    <!-- Topmost border -->
+    <rect x="30" y="75" width="285" height="305" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- Column 2: Runtime Gateway & Guardrails (Center) -->
+  <g id="col-guardrails">
+    <rect x="345" y="75" width="285" height="305" rx="10" fill="var(--diagram-surface)" />
+    <!-- Header with square bottom corners -->
+    <path d="M 345 85 Q 345 75 355 75 L 620 75 Q 630 75 630 85 L 630 110 L 345 110 Z" fill="var(--diagram-accent-surface)" />
+    <line x1="345" y1="110" x2="630" y2="110" stroke="var(--diagram-accent-border)" stroke-width="1" />
+
+    <rect x="357" y="83" width="76" height="18" rx="9" fill="var(--diagram-highlight)" />
+    <text x="395" y="96" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--badge-warning-text, #FFFFFF)" text-anchor="middle">DEFENSE</text>
+    <text x="618" y="96" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-highlight)" text-anchor="end">Guardrails</text>
+
+    <!-- Subtitle -->
+    <text x="357" y="130" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="750" fill="var(--diagram-title)">Runtime Safety &amp; Routing</text>
+    <text x="357" y="145" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">In-flight validation &amp; caching proxy</text>
+
+    <!-- Guardrail Blocks -->
+    <g transform="translate(357, 155)">
+      <rect x="0" y="0" width="261" height="34" rx="6" fill="var(--diagram-pill-bg)" stroke="var(--diagram-pill-border)" stroke-width="1" />
+      <text x="10" y="14" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">Input Guardrails &amp; Sanitization</text>
+      <text x="10" y="27" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text-muted)">PII scrubbing, prompt injection detection</text>
+
+      <rect x="0" y="42" width="261" height="34" rx="6" fill="var(--diagram-pill-bg)" stroke="var(--diagram-pill-border)" stroke-width="1" />
+      <text x="10" y="56" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">Exact &amp; Semantic Prompt Caching</text>
+      <text x="10" y="69" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text-muted)">Redis hash/vector cache saves &gt;40% cost</text>
+
+      <rect x="0" y="84" width="261" height="34" rx="6" fill="var(--diagram-pill-bg)" stroke="var(--diagram-pill-border)" stroke-width="1" />
+      <text x="10" y="98" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">Model Fallback &amp; Circuit Breakers</text>
+      <text x="10" y="111" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text-muted)">Gracefully reroutes on provider 429/5xx</text>
+
+      <rect x="0" y="126" width="261" height="34" rx="6" fill="var(--diagram-pill-bg)" stroke="var(--diagram-pill-border)" stroke-width="1" />
+      <text x="10" y="140" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">Output Validation (Pydantic / Regex)</text>
+      <text x="10" y="153" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text-muted)">Enforces structured schema &amp; content policy</text>
+    </g>
+
+    <rect x="357" y="332" width="261" height="34" rx="6" fill="var(--diagram-highlight-bg)" stroke="var(--diagram-highlight)" stroke-width="1" />
+    <text x="367" y="346" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-highlight)">RELIABILITY SHIELD</text>
+    <text x="367" y="359" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="500" fill="var(--diagram-text)">Guarantees predictable, safe outputs</text>
+
+    <!-- Topmost border -->
+    <rect x="345" y="75" width="285" height="305" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- Column 3: AI Observability (Right) -->
+  <g id="col-observability">
+    <rect x="660" y="75" width="270" height="305" rx="10" fill="var(--diagram-surface)" />
+    <!-- Header with square bottom corners -->
+    <path d="M 660 85 Q 660 75 670 75 L 920 75 Q 930 75 930 85 L 930 110 L 660 110 Z" fill="var(--diagram-accent-surface)" />
+    <line x1="660" y1="110" x2="930" y2="110" stroke="var(--diagram-accent-border)" stroke-width="1" />
+
+    <rect x="672" y="83" width="76" height="18" rx="9" fill="var(--diagram-success)" />
+    <text x="710" y="96" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--badge-success-text, #FFFFFF)" text-anchor="middle">TELEMETRY</text>
+    <text x="918" y="96" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-success)" text-anchor="end">OpenTelemetry</text>
+
+    <!-- Subtitle -->
+    <text x="672" y="130" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="750" fill="var(--diagram-title)">Real-Time APM Tracing</text>
+    <text x="672" y="145" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">Latency, token budgets &amp; cost auditing</text>
+
+    <!-- Observability Steps -->
+    <g transform="translate(672, 155)">
+      <rect x="0" y="0" width="246" height="34" rx="6" fill="var(--diagram-pill-bg)" stroke="var(--diagram-pill-border)" stroke-width="1" />
+      <text x="10" y="14" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">1. Distributed Trace Spans</text>
+      <text x="10" y="27" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text-muted)">Span hierarchy: retrieval → tool → LLM</text>
+
+      <rect x="0" y="42" width="246" height="34" rx="6" fill="var(--diagram-pill-bg)" stroke="var(--diagram-pill-border)" stroke-width="1" />
+      <text x="10" y="56" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--diagram-title)">2. Latency: TTFT vs Output</text>
+      <text x="10" y="69" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text-muted)">Time-to-first-token &amp; tokens/sec metrics</text>
+
+      <rect x="0" y="84" width="246" height="34" rx="6" fill="var(--diagram-pill-bg)" stroke="var(--diagram-pill-border)" stroke-width="1" />
+      <text x="10" y="98" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--diagram-title)">3. Financial Unit Economics</text>
+      <text x="10" y="111" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text-muted)">Cost per call computed in USD &amp; local currency</text>
+
+      <rect x="0" y="126" width="246" height="34" rx="6" fill="var(--diagram-pill-bg)" stroke="var(--diagram-pill-border)" stroke-width="1" />
+      <text x="10" y="140" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--diagram-title)">4. Operational Alerting</text>
+      <text x="10" y="153" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text-muted)">Alerts on budget spikes, 429s &amp; error rates</text>
+    </g>
+
+    <rect x="672" y="332" width="246" height="34" rx="6" fill="var(--diagram-success-bg)" stroke="var(--diagram-border)" stroke-width="1" />
+    <text x="682" y="346" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-success)">VISIBILITY &amp; GOVERNANCE</text>
+    <text x="682" y="359" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="500" fill="var(--diagram-text)">Full auditing across production traffic</text>
+
+    <!-- Topmost border -->
+    <rect x="660" y="75" width="270" height="305" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+</svg>

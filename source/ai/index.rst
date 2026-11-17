@@ -18,8 +18,9 @@ Choose a guide
 --------------
 
 * **Follow the practical engineering roadmap:** Follow the :doc:`AI Engineer Roadmap
-  <roadmap>` for a structured 30-day curriculum covering Python API clients, unit
-  economics, grounded RAG, evaluation benchmarks, and cloud deployment.
+  <roadmap>` for a structured 90-day curriculum covering software engineering
+  foundations, machine learning, LLM engineering, agentic AI, evaluation benchmarks,
+  and cloud deployment.
 * **Explore AI paradigms:** Read :doc:`AI Paradigms and Architecture Layers
   <ai_paradigms>` to understand the progression from rule-based systems to machine
   learning, deep learning, generative AI, and autonomous agents.
@@ -49,8 +50,8 @@ Suggested learning path
 
 1. Start with :doc:`AI Paradigms and Architecture Layers <ai_paradigms>` to
    understand the continuum from rule engines to autonomous agents.
-2. Follow the 30-day :doc:`AI Engineer Roadmap <roadmap>` for a hands-on
-   implementation path from API clients to cloud-deployed RAG applications.
+2. Follow the 90-day :doc:`AI Engineer Roadmap <roadmap>` for a hands-on
+   implementation path from software foundations to production AI systems.
 3. Learn the foundational mechanics in :doc:`AI Engineering Concepts
    <ai_engineering_concepts/index>` and practice writing clear requests with
    :doc:`Prompt Engineering <prompt_engineering>`.

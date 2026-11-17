@@ -1,0 +1,286 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="agent-title agent-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="agent-title">Agentic AI Architecture: ReAct Loop, Memory, and Model Context Protocol (MCP)</title>
+  <desc id="agent-desc">Illustrates the autonomous agentic loop featuring short and long-term memory, the ReAct thought-action-observation reasoning cycle, Model Context Protocol integration, and human-in-the-loop safety controls.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #F4F1FF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F4F1FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #6D4AFF;
+        --diagram-accent-surface: #F4F1FF;
+        --diagram-accent-border: #DDD6FE;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-text: #D9FBEF;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --diagram-pill-bg: #F1F5F9;
+        --diagram-pill-border: #CBD5E1;
+        --diagram-pill-text: #334155;
+        --diagram-highlight: #D97706;
+        --diagram-highlight-bg: #FEF3C7;
+        --diagram-success: #059669;
+        --diagram-success-bg: #D1FAE5;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-bg-start: #152232;
+          --diagram-bg-end: #221D42;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #30285C;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-accent: #A78BFA;
+          --diagram-accent-surface: #30285C;
+          --diagram-accent-border: #5B4896;
+          --diagram-code-bg: #0B131E;
+          --diagram-code-border: #2D3F56;
+          --diagram-code-text: #A7F3D0;
+          --badge-accent-text: #0F172A;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+          --diagram-pill-bg: #1A2536;
+          --diagram-pill-border: #334458;
+          --diagram-pill-text: #CBD5E1;
+          --diagram-highlight: #FBBF24;
+          --diagram-highlight-bg: #3B2A10;
+          --diagram-success: #34D399;
+          --diagram-success-bg: #064E3B;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-bg-start: #152232;
+        --diagram-bg-end: #221D42;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #30285C;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-accent: #A78BFA;
+        --diagram-accent-surface: #30285C;
+        --diagram-accent-border: #5B4896;
+        --diagram-code-bg: #0B131E;
+        --diagram-code-border: #2D3F56;
+        --diagram-code-text: #A7F3D0;
+        --badge-accent-text: #0F172A;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+        --diagram-pill-bg: #1A2536;
+        --diagram-pill-border: #334458;
+        --diagram-pill-text: #CBD5E1;
+        --diagram-highlight: #FBBF24;
+        --diagram-highlight-bg: #3B2A10;
+        --diagram-success: #34D399;
+        --diagram-success-bg: #064E3B;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #F4F1FF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F4F1FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #6D4AFF;
+        --diagram-accent-surface: #F4F1FF;
+        --diagram-accent-border: #DDD6FE;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-text: #D9FBEF;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --diagram-pill-bg: #F1F5F9;
+        --diagram-pill-border: #CBD5E1;
+        --diagram-pill-text: #334155;
+        --diagram-highlight: #D97706;
+        --diagram-highlight-bg: #FEF3C7;
+        --diagram-success: #059669;
+        --diagram-success-bg: #D1FAE5;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream, .pulse-beacon, .animated-element, .flow-path {
+          animation: none !important;
+        }
+        .flow-packet, circle[class*="dot"], circle[class*="packet"] {
+          display: none !important;
+        }
+      }
+    </style>
+    <linearGradient id="agent-bg-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="var(--diagram-bg-start)" />
+      <stop offset="100%" stop-color="var(--diagram-bg-end)" />
+    </linearGradient>
+    <marker id="arrow-agent" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--diagram-accent)" />
+    </marker>
+    <marker id="arrow-success" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--diagram-success)" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="420" rx="14" fill="url(#agent-bg-gradient)" stroke="var(--diagram-border)" stroke-width="1.5" />
+
+  <!-- Eyebrow & Title -->
+  <g id="header-group">
+    <rect x="30" y="16" width="300" height="22" rx="11" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1" />
+    <text x="180" y="31" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--diagram-accent)" text-anchor="middle" letter-spacing="0.6">PHASE 4 / DAYS 46–60: AGENTIC AI</text>
+    <text x="30" y="58" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="800" fill="var(--diagram-title)">ReAct Reasoning Loop, Dual-Tier Memory &amp; Model Context Protocol (MCP)</text>
+  </g>
+
+  <!-- Connectors between Columns -->
+  <!-- Col 1 to Col 2 -->
+  <line x1="305" y1="210" x2="333" y2="210" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#arrow-agent)" />
+  <!-- Col 2 to Col 3 -->
+  <line x1="630" y1="210" x2="658" y2="210" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#arrow-agent)" />
+
+  <!-- Column 1: Perception, Goal & Memory (Left) -->
+  <g id="col-memory">
+    <rect x="30" y="75" width="275" height="325" rx="10" fill="var(--diagram-surface)" />
+    <!-- Header with square bottom corners -->
+    <path d="M 30 85 Q 30 75 40 75 L 295 75 Q 305 75 305 85 L 305 110 L 30 110 Z" fill="var(--diagram-accent-surface)" />
+    <line x1="30" y1="110" x2="305" y2="110" stroke="var(--diagram-accent-border)" stroke-width="1" />
+
+    <rect x="42" y="83" width="76" height="18" rx="9" fill="var(--diagram-accent)" />
+    <text x="80" y="96" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--badge-accent-text, #FFFFFF)" text-anchor="middle">PERCEPTION</text>
+    <text x="293" y="96" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="end">Goal &amp; Context</text>
+
+    <!-- Subtitle -->
+    <text x="42" y="130" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="750" fill="var(--diagram-title)">Task Ingestion &amp; Memory</text>
+    <text x="42" y="145" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">State preserved across execution turns</text>
+
+    <!-- Memory Blocks -->
+    <g transform="translate(42, 155)">
+      <!-- Goal -->
+      <rect x="0" y="0" width="251" height="42" rx="6" fill="var(--diagram-pill-bg)" stroke="var(--diagram-pill-border)" stroke-width="1" />
+      <text x="10" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--diagram-title)">User Goal &amp; Environment Inputs</text>
+      <text x="10" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text-muted)">Natural language task prompt + constraints</text>
+
+      <!-- Working Memory -->
+      <rect x="0" y="52" width="251" height="48" rx="6" fill="var(--diagram-pill-bg)" stroke="var(--diagram-pill-border)" stroke-width="1" />
+      <text x="10" y="68" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--diagram-title)">Short-Term Working Memory</text>
+      <text x="10" y="82" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text-muted)">In-context scratchpad, step history,</text>
+      <text x="10" y="94" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text-muted)">and variable state buffer</text>
+
+      <!-- Long-Term Memory -->
+      <rect x="0" y="110" width="251" height="48" rx="6" fill="var(--diagram-pill-bg)" stroke="var(--diagram-pill-border)" stroke-width="1" />
+      <text x="10" y="126" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--diagram-title)">Long-Term Episodic Memory</text>
+      <text x="10" y="140" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text-muted)">Vector database retrieval for historical</text>
+      <text x="10" y="152" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text-muted)">sessions, facts &amp; user preferences</text>
+    </g>
+
+    <rect x="42" y="345" width="251" height="40" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+    <text x="52" y="360" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-accent)">CONTEXT MANAGEMENT</text>
+    <text x="52" y="374" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="500" fill="var(--diagram-text)">Summarization &amp; sliding window history</text>
+
+    <!-- Topmost border -->
+    <rect x="30" y="75" width="275" height="325" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- Column 2: ReAct Loop Core (Center) -->
+  <g id="col-react">
+    <rect x="340" y="75" width="290" height="325" rx="10" fill="var(--diagram-surface)" />
+    <!-- Header with square bottom corners -->
+    <path d="M 340 85 Q 340 75 350 75 L 620 75 Q 630 75 630 85 L 630 110 L 340 110 Z" fill="var(--diagram-accent-surface)" />
+    <line x1="340" y1="110" x2="630" y2="110" stroke="var(--diagram-accent-border)" stroke-width="1" />
+
+    <rect x="352" y="83" width="76" height="18" rx="9" fill="var(--diagram-accent)" />
+    <text x="390" y="96" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--badge-accent-text, #FFFFFF)" text-anchor="middle">REASONING</text>
+    <text x="618" y="96" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="end">ReAct Pattern</text>
+
+    <!-- Subtitle -->
+    <text x="352" y="130" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="750" fill="var(--diagram-title)">Thought · Action · Observation</text>
+    <text x="352" y="145" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">Autonomous multi-turn decision loop</text>
+
+    <!-- ReAct Cycle Blocks -->
+    <g transform="translate(352, 155)">
+      <!-- 1. Thought -->
+      <rect x="0" y="0" width="266" height="44" rx="6" fill="var(--diagram-pill-bg)" stroke="var(--diagram-accent)" stroke-width="1.5" />
+      <text x="10" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="750" fill="var(--diagram-accent)">1. THOUGHT (Plan &amp; Decompose)</text>
+      <text x="10" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="500" fill="var(--diagram-text)">Analyze context: &quot;I need to query sales DB.&quot;</text>
+
+      <!-- Down Arrow -->
+      <line x1="133" y1="44" x2="133" y2="58" stroke="var(--diagram-accent)" stroke-width="1.5" marker-end="url(#arrow-agent)" />
+
+      <!-- 2. Action -->
+      <rect x="0" y="60" width="266" height="44" rx="6" fill="var(--diagram-pill-bg)" stroke="var(--diagram-accent)" stroke-width="1.5" />
+      <text x="10" y="76" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="750" fill="var(--diagram-accent)">2. ACTION (Tool Calling)</text>
+      <text x="10" y="92" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="500" fill="var(--diagram-text)">Call tool: run_sql(query=&quot;SELECT...&quot;)</text>
+
+      <!-- Down Arrow -->
+      <line x1="133" y1="104" x2="133" y2="118" stroke="var(--diagram-accent)" stroke-width="1.5" marker-end="url(#arrow-agent)" />
+
+      <!-- 3. Observation -->
+      <rect x="0" y="120" width="266" height="44" rx="6" fill="var(--diagram-pill-bg)" stroke="var(--diagram-accent)" stroke-width="1.5" />
+      <text x="10" y="136" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="750" fill="var(--diagram-accent)">3. OBSERVATION (Inspect Result)</text>
+      <text x="10" y="152" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="500" fill="var(--diagram-text)">Parse JSON: &quot;Returned 42 rows of data.&quot;</text>
+    </g>
+
+    <!-- Feedback Arrow (Observation back to Thought) -->
+    <path d="M 605 322 L 618 322 Q 624 322 624 316 L 624 183 Q 624 177 618 177 L 605 177" fill="none" stroke="var(--diagram-accent)" stroke-width="1.5" stroke-dasharray="3,3" marker-end="url(#arrow-agent)" />
+
+    <rect x="352" y="345" width="266" height="40" rx="6" fill="var(--diagram-pill-bg)" stroke="var(--diagram-pill-border)" stroke-width="1" />
+    <text x="362" y="360" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-title)">ITERATION TERMINATION GATE</text>
+    <text x="362" y="374" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="500" fill="var(--diagram-text-muted)">Repeats until goal completed or max steps</text>
+
+    <!-- Topmost border -->
+    <rect x="340" y="75" width="290" height="325" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- Column 3: MCP & Tool Execution (Right) -->
+  <g id="col-tools">
+    <rect x="665" y="75" width="265" height="325" rx="10" fill="var(--diagram-surface)" />
+    <!-- Header with square bottom corners -->
+    <path d="M 665 85 Q 665 75 675 75 L 920 75 Q 930 75 930 85 L 930 110 L 665 110 Z" fill="var(--diagram-accent-surface)" />
+    <line x1="665" y1="110" x2="930" y2="110" stroke="var(--diagram-accent-border)" stroke-width="1" />
+
+    <rect x="677" y="83" width="60" height="18" rx="9" fill="var(--diagram-success)" />
+    <text x="707" y="96" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--badge-success-text, #FFFFFF)" text-anchor="middle">TOOLS</text>
+    <text x="918" y="96" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-success)" text-anchor="end">MCP Protocol</text>
+
+    <!-- Subtitle -->
+    <text x="677" y="130" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="750" fill="var(--diagram-title)">Model Context Protocol</text>
+    <text x="677" y="145" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">Standardized tool discovery &amp; sandboxing</text>
+
+    <!-- Tool Blocks -->
+    <g transform="translate(677, 155)">
+      <rect x="0" y="0" width="241" height="42" rx="6" fill="var(--diagram-pill-bg)" stroke="var(--diagram-pill-border)" stroke-width="1" />
+      <text x="10" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--diagram-title)">MCP Server: Python Sandbox</text>
+      <text x="10" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text-muted)">Executes analytics &amp; generates charts</text>
+
+      <rect x="0" y="52" width="241" height="42" rx="6" fill="var(--diagram-pill-bg)" stroke="var(--diagram-pill-border)" stroke-width="1" />
+      <text x="10" y="68" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--diagram-title)">MCP Server: Database &amp; APIs</text>
+      <text x="10" y="84" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text-muted)">Read-only SQL schemas &amp; search endpoints</text>
+
+      <rect x="0" y="104" width="241" height="58" rx="6" fill="var(--diagram-highlight-bg)" stroke="var(--diagram-highlight)" stroke-width="1.2" />
+      <text x="10" y="120" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--diagram-title)">Human-in-the-Loop Safety Gate</text>
+      <text x="10" y="136" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="500" fill="var(--diagram-text)">Requires manual approval before</text>
+      <text x="10" y="148" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="500" fill="var(--diagram-text)">destructive writes, git pushes, or emails</text>
+    </g>
+
+    <rect x="677" y="345" width="241" height="40" rx="6" fill="var(--diagram-success-bg)" stroke="var(--diagram-border)" stroke-width="1" />
+    <text x="687" y="360" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-success)">MULTI-AGENT ORCHESTRATION</text>
+    <text x="687" y="374" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="500" fill="var(--diagram-text)">Coordinator delegating to specialized workers</text>
+
+    <!-- Topmost border -->
+    <rect x="665" y="75" width="265" height="325" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+</svg>

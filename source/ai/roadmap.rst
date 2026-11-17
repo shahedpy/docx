@@ -1,57 +1,71 @@
 .. _ai-engineer-roadmap:
 
-AI Engineer Roadmap: 30-Day Practical Curriculum
-================================================
+AI Engineer Roadmap
+===================
 
 .. figure:: assets/ai-engineer-roadmap-topic-map.svg
-   :alt: A structured 4-week, 30-day curriculum progressing from Python API runtimes to token unit economics, grounded RAG with evaluation, and decoupled cloud deployment with proof-of-work portfolio deliverables.
+   :alt: A comprehensive 6-phase, 90-day AI Engineer curriculum progressing from software engineering foundations to machine learning and deep learning, LLM engineering, agentic AI, evaluation benchmarks, and cloud deployment with system design.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   A progressive 30-day engineering curriculum from Python API clients to cloud-deployed, evaluation-backed AI applications.
+   A progressive 6-phase, 90-day engineering curriculum from software foundations to production AI systems.
 
 Overview
 --------
 
 Prompting a model through a consumer chatbot web interface is not AI engineering.
-AI engineering also requires handling network timeouts, managing secrets,
-calculating operational unit economics, reducing unsupported answers, and
-deploying decoupled services to cloud infrastructure.
+Production AI systems require robust software foundations: handling network timeouts,
+validating data contracts, calculating operational unit economics, eliminating
+unsupported hallucinations, orchestrating autonomous reasoning loops, and deploying
+decoupled services to scalable cloud infrastructure.
 
-An **AI Engineer** is a software engineer who builds, integrates, evaluates, and
-deploys software systems that interface with foundation models, vector stores, and
-external APIs to solve business problems predictably, securely, and cost-effectively.
+An **AI Engineer** is a software engineer who builds, evaluates, secures, and
+deploys software systems that interface with foundation models, vector stores,
+custom machine learning pipelines, and external APIs to solve business problems
+predictably, securely, and cost-effectively.
 
-This 30-day roadmap provides a structured, hands-on engineering curriculum divided
-into four progressive weekly phases:
+This comprehensive 90-day roadmap provides a structured, hands-on engineering curriculum
+organized into six progressive phases:
 
-* **Week 1 (Days 1–7): Python Runtimes, HTTP Protocols, and Secure API Integration** —
-  Master HTTP client runtimes, explicit timeouts, exponential backoff, JSON schema
-  validation, and secret isolation with environment variable vaults.
-* **Week 2 (Days 8–14): LLM APIs, Token Mechanics, and Unit Economics** —
-  Understand Byte-Pair Encoding (BPE), prompt versus completion tokens, context window
-  budgeting, and real-time financial cost calculation per query in local currencies.
-* **Week 3 (Days 15–21): Grounded RAG, Citations, and the Evaluation Trap** —
-  Build an end-to-end Retrieval-Augmented Generation pipeline over unstructured PDFs,
-  enforce page-level citations, implement strict refusal fallbacks to block
-  hallucinations, and benchmark accuracy with an automated 10-question evaluation suite.
-* **Week 4 (Days 22–28): Decoupled Full-Stack Architecture and Cloud Deployment** —
-  Architect a decoupled FastAPI backend and Streamlit frontend, containerize with
-  Docker, and deploy to cloud PaaS with a public HTTPS endpoint.
-* **Days 29–30: Proof-of-Work Over Certificates** —
-  Consolidate deliverables into a portfolio that provides tangible signal to hiring
-  teams: a live cloud URL, documented benchmark accuracy, calculated unit economics,
-  and a clean, reproducible open-source repository.
+* **Phase 1 (Days 1–15): Software Engineering Foundations** —
+  Master Python OOP, data structures, algorithms, asynchronous programming with asyncio,
+  Git collaboration, Linux command-line operations, SQL relational modeling, and REST APIs.
+* **Phase 2 (Days 16–30): Machine Learning & Deep Learning** —
+  Understand linear algebra, probability, loss functions, PyTorch tensors, autograd,
+  training vs. inference loops, GPU computing, and transformer multi-head self-attention.
+* **Phase 3 (Days 31–45): LLM Engineering & Retrieval** —
+  Integrate foundation model APIs, master prompt engineering, enforce structured JSON
+  outputs, compute token unit economics, implement dense vector retrieval (RAG) with
+  page citations, and explore parameter-efficient fine-tuning (LoRA/QLoRA).
+* **Phase 4 (Days 46–60): Agentic Artificial Intelligence** —
+  Architect autonomous perception-reasoning-action loops, implement the ReAct pattern,
+  manage short-term and long-term memory, connect external tools via Model Context Protocol (MCP),
+  and orchestrate multi-agent collaboration with human-in-the-loop safety controls.
+* **Phase 5 (Days 61–75): AI Evaluation & Production** —
+  Build automated evaluation suites, design LLM-as-a-judge scoring rubrics, detect and
+  mitigate hallucinations, enforce input/output guardrails, and instrument OpenTelemetry
+  tracing for latency (TTFT) and token spend.
+* **Phase 6 (Days 76–90): Deployment & System Design** —
+  Containerize services with Docker, manage Kubernetes autoscaling (HPA), serve models
+  with high-throughput engines (vLLM, Ollama), implement caching and message queues, defend
+  against prompt injections, and master end-to-end AI system design.
+
+.. container:: start-here
+
+   * **Code Every Day**: Complete the 18 milestone portfolio projects across all six phases.
+   * **Measure Everything**: Track latency (p50/p95), token counts, and cost per query before scaling.
+   * **Ground Every Output**: Eliminate hallucinations using strict refusal fallbacks and page citations.
+   * **Ship to the Cloud**: Deploy services with public HTTPS URLs rather than leaving them on localhost.
 
 Core Engineering Principles
 ---------------------------
 
-Before writing code, adopt four foundational engineering principles that separate
+Before writing code, adopt five foundational engineering principles that separate
 production AI engineers from prompt consumers:
 
 1. **Software Engineering Precedes AI:** An AI application is 90% software engineering
-   (networking, authentication, data structures, concurrency, error handling, and
+   (networking, authentication, data modeling, concurrency, error handling, CI/CD, and
    deployment) and 10% model inference. Weak software fundamentals cannot be compensated
    for by clever prompting.
 2. **Never Hardcode Secrets:** API keys and credentials must never exist in source code
@@ -63,18 +77,43 @@ production AI engineers from prompt consumers:
 4. **Groundedness Over Guessing:** If retrieved document context does not contain the
    evidence needed to answer a query, the application must explicitly return a "Not Found"
    refusal rather than letting the model fabricate facts.
+5. **Evaluation Drives Architecture:** Never evaluate an AI system by casually chatting with
+   it. Build automated, reproducible benchmark test suites with ground-truth test cases and
+   track empirical accuracy across code revisions.
 
 ---
 
-Week 1: Python Runtimes and API Integration
--------------------------------------------
+Phase 1: Software Engineering Foundations (Days 1–15)
+-----------------------------------------------------
 
-The first week focuses on robust networking and client-side resilience. Production AI
-applications continuously interact with remote inference endpoints over HTTP/REST and
-WebSocket protocols.
+Production AI applications continuously interact with remote inference endpoints, relational
+databases, and external data sources. A solid software engineering foundation ensures your
+applications are maintainable, testable, and resilient under failure.
 
-HTTP Clients and Network Resilience
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Curriculum: What to Learn
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* **Python Programming & OOP:** Python data models, type hints, dataclasses, object-oriented
+  architecture (encapsulation, inheritance, polymorphism), and module packaging.
+* **Data Structures & Algorithms:** Arrays, hash maps, queues, stacks, trees, graphs,
+  sorting algorithms, and Big-O computational complexity.
+* **Git & GitHub Workflows:** Branching strategies, pull requests, resolving merge conflicts,
+  commit hygiene, and GitHub Actions basics.
+* **APIs & REST Architecture:** HTTP methods (GET, POST, PUT, DELETE), status codes (2xx, 4xx, 5xx),
+  request/response headers, JSON serialization, and Pydantic validation contracts.
+* **SQL & Relational Databases:** Schema design, primary and foreign keys, indexing strategies,
+  table joins, and ACID transactional guarantees using PostgreSQL or SQLite.
+* **Linux & Command Line:** Bash scripting, process management (ps, kill), file permissions (chmod),
+  SSH access, piping, and text processing (grep, awk, curl).
+* **Testing & Debugging:** Unit testing with ``pytest``, test fixtures, mocking external API calls,
+  and interactive debugging with ``pdb``.
+* **Python Virtual Environments:** Dependency isolation using ``venv``, pinning packages in
+  ``requirements.txt``, and modern dependency management with Poetry.
+* **Asynchronous Programming:** Python ``asyncio``, event loops, coroutines, tasks, and
+  concurrent network I/O with ``httpx.AsyncClient``.
+
+Network Resilience & Pydantic Data Contracts
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 When communicating with external model APIs, default client configurations can lead
 to thread exhaustion and cascading failures:
@@ -88,13 +127,6 @@ to thread exhaustion and cascading failures:
 * **Connection Pooling:** Reuse TCP connections with persistent sessions (using
   ``requests.Session()`` or ``httpx.AsyncClient()``) to eliminate repeated TLS handshake
   latencies.
-
-JSON Serialization and Schema Validation
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Model providers exchange structured JSON payloads. Manual dictionary indexing
-(``data["choices"][0]["message"]["content"]``) is brittle and prone to runtime
-``KeyError`` crashes.
 
 Use Pydantic to enforce strict data contracts on both outgoing requests and incoming
 responses:
@@ -189,14 +221,127 @@ compromised credentials and runaway billing.
       LLM_API_KEY="your-api-key-here"
       DATABASE_URL="postgresql://user:password@localhost:5432/dbname"
 
+Phase 1 Deliverables: What to Build
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+1. **AI-Powered Personal Finance API:** A RESTful backend that accepts financial transactions,
+   categorizes spending into budget buckets, and computes statistical summaries.
+2. **Async Web Scraping & Data Extraction Tool:** A high-throughput scraper using ``httpx``
+   and ``BeautifulSoup`` that extracts structured articles and handles rate limiting.
+3. **Task Management API with FastAPI:** A production CRUD API with Pydantic request validation,
+   relational SQLite/PostgreSQL persistence, and a suite of unit tests run with ``pytest``.
+
 ---
 
-Week 2: LLM APIs, Token Mechanics, and Unit Economics
------------------------------------------------------
+Phase 2: Machine Learning & Deep Learning (Days 16–30)
+------------------------------------------------------
 
-Language models do not read characters or words directly; they process discrete tokens
-generated through Byte-Pair Encoding (BPE). Understanding token economics is critical
-for managing context windows and production operating costs.
+Understanding machine learning fundamentals gives AI engineers the intuition required to
+diagnose why models fail, select appropriate loss functions, fine-tune models effectively,
+and optimize inference serving on specialized hardware.
+
+.. figure:: assets/ml-deep-learning-pipeline.svg
+   :alt: Diagram illustrating the deep learning lifecycle from PyTorch training loops and backpropagation to the transformer multi-head self-attention core and GPU inference serving.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Deep learning workflows contrast training loops (backward pass) with low-latency GPU inference serving (forward pass only).
+
+Curriculum: What to Learn
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* **Linear Algebra & Vector Math:** Matrix multiplication, dot products, vector norms,
+  projections, and high-dimensional vector spaces.
+* **Probability & Statistics:** Probability distributions (Normal, Bernoulli), Bayes' theorem,
+  expectation, variance, and standard deviation.
+* **Machine Learning Fundamentals:** Bias-variance tradeoff, underfitting vs. overfitting,
+  k-fold cross-validation, and L1 (Lasso) / L2 (Ridge) regularization.
+* **Supervised & Unsupervised Algorithms:** Linear/logistic regression, decision trees,
+  Random Forests, Gradient Boosting (XGBoost), k-Means clustering, and PCA dimensionality reduction.
+* **Feature Engineering:** Handling missing values, one-hot encoding, feature scaling (StandardScaler,
+  MinMaxScaler), and outlier detection.
+* **Neural Networks & Backpropagation:** Perceptrons, multi-layer perceptrons (MLPs), activation
+  functions (ReLU, GELU, Sigmoid), computational graphs, and chain rule gradient derivation.
+* **Transformers & Self-Attention:** The transformer architecture, scaled dot-product attention,
+  multi-head attention, positional encoding, and residual connections.
+* **PyTorch Runtimes:** Tensors, autograd engine (``loss.backward()``), ``nn.Module`` architecture,
+  custom ``Dataset`` and ``DataLoader`` implementations, and the AdamW optimizer.
+* **Training vs. Inference Serving:** Memory footprints during training (activations + gradients)
+  versus inference (forward pass only), weight checkpointing (``.safetensors``), and quantization.
+* **Model Evaluation Metrics:** Accuracy, Precision, Recall, F1-Score, ROC-AUC curve, and confusion
+  matrices for balanced vs. imbalanced datasets.
+* **GPU Computing & Acceleration:** CUDA fundamentals, NVIDIA Tensor Cores, batch sizing, VRAM
+  budgeting, and mixed-precision training (FP16 / BF16).
+
+PyTorch Training Loop Mechanics
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Every neural network model trains through an iterative four-step optimization cycle:
+
+.. code-block:: python
+
+   import torch
+   import torch.nn as nn
+   from torch.utils.data import DataLoader, TensorDataset
+
+   # 1. Define modular neural network architecture
+   class SimpleClassifier(nn.Module):
+       def __init__(self, input_dim: int, hidden_dim: int, num_classes: int):
+           super().__init__()
+           self.network = nn.Sequential(
+               nn.Linear(input_dim, hidden_dim),
+               nn.ReLU(),
+               nn.Dropout(p=0.2),
+               nn.Linear(hidden_dim, num_classes)
+           )
+
+       def forward(self, x: torch.Tensor) -> torch.Tensor:
+           return self.network(x)
+
+   # 2. Setup synthetic data, loss function, and optimizer
+   features = torch.randn(1000, 32)
+   labels = torch.randint(0, 2, (1000,))
+   dataset = TensorDataset(features, labels)
+   dataloader = DataLoader(dataset, batch_size=32, shuffle=True)
+
+   model = SimpleClassifier(input_dim=32, hidden_dim=64, num_classes=2)
+   criterion = nn.CrossEntropyLoss()
+   optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=1e-2)
+
+   # 3. Standard training loop
+   model.train()
+   for epoch in range(5):
+       total_loss = 0.0
+       for batch_x, batch_y in dataloader:
+           optimizer.zero_grad()               # Reset gradients from previous step
+           predictions = model(batch_x)        # Forward pass
+           loss = criterion(predictions, batch_y)  # Compute loss
+           loss.backward()                     # Backward pass (autograd chain rule)
+           optimizer.step()                    # Update model parameters
+           total_loss += loss.item()
+
+       avg_loss = total_loss / len(dataloader)
+       print(f"Epoch {epoch + 1}: Loss = {avg_loss:.4f}")
+
+Phase 2 Deliverables: What to Build
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+1. **Real-Time Fraud Detection System:** A machine learning classification pipeline trained
+   with scikit-learn/XGBoost that predicts fraudulent financial transactions on streaming data.
+2. **PyTorch Image Classifier:** A convolutional or vision transformer model trained using
+   transfer learning on a customized dataset with precision/recall evaluation.
+3. **Recommendation Engine:** A collaborative filtering and matrix factorization system
+   generating personalized item recommendations based on user interaction matrices.
+
+---
+
+Phase 3: LLM Engineering & Retrieval (Days 31–45)
+-------------------------------------------------
+
+Language models process discrete tokens generated through Byte-Pair Encoding (BPE).
+Building production LLM applications requires mastering token economics, vector embeddings,
+semantic retrieval (RAG), and hallucination mitigation.
 
 .. figure:: assets/llm-api-token-unit-economics.svg
    :alt: Diagram illustrating client secret injection, Byte-Pair Encoding tokenization, input and output token division, and real-time per-call financial cost computation in USD and local currency.
@@ -206,20 +351,28 @@ for managing context windows and production operating costs.
 
    LLM requests split into prompt and completion tokens, each billed at different unit rates.
 
-Tokenization and Context Window Constraints
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Curriculum: What to Learn
+~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Every model has a fixed maximum context window (e.g., 8,192 tokens, 128,000 tokens,
-or 1,000,000 tokens) that must accommodate both input prompts and generated responses:
-
-* **Input (Prompt) Tokens:** Includes the system instructions, developer guidelines,
-  retrieved reference documents, conversational history, and the user's current question.
-* **Output (Completion) Tokens:** The tokens autoregressively generated by the model.
-  Generating output tokens requires continuous GPU memory bandwidth and computation, making
-  output tokens 3x to 4x more expensive than input tokens.
-* **Token-to-Word Rule of Thumb:** In English, 1,000 tokens correspond to approximately
-  750 words (or ~4 characters per token). For non-English languages or code, token density
-  can be substantially higher.
+* **LLM APIs & Runtimes:** Interacting with foundation models (Gemini, Claude, GPT), streaming
+  tokens with server-sent events (SSE), temperature, and top-p sampling.
+* **Prompt Engineering Frameworks:** System instructions, zero-shot/few-shot prompting,
+  chain-of-thought (CoT), and structured role definition.
+* **Structured Outputs:** Enforcing JSON mode, Pydantic schema validation, and tool function schemas.
+* **Function Calling & Tool Use:** Declaring JSON tool definitions, executing function arguments,
+  and handling multi-turn conversational tool execution.
+* **Vector Embeddings:** Dense semantic vector representations, embedding models, dimensionalities
+  (768, 1536, 3072), and cosine similarity vs. dot product distance metrics.
+* **Vector Databases & Indices:** FAISS, Chroma, Qdrant, and pgvector; indexing algorithms including
+  Inverted File Index (IVF) and Hierarchical Navigable Small World (HNSW) graphs.
+* **Retrieval-Augmented Generation (RAG):** Ingestion pipelines, recursive character chunking,
+  sliding window token overlap, and injecting contextual document snippets.
+* **Hybrid Search & Reranking:** Combining BM25 keyword matching with dense vector similarity,
+  Reciprocal Rank Fusion (RRF), and cross-encoder rerankers.
+* **Context Window Budgeting:** Managing input token limits, sliding window conversational history,
+  and context compression.
+* **Fine-Tuning & LoRA:** Parameter-Efficient Fine-Tuning (PEFT), Low-Rank Adaptation (LoRA),
+  QLoRA quantization, and dataset formatting for instruction tuning.
 
 The Unit Economics Equation
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -231,95 +384,8 @@ Calculate the exact cost per invocation:
 
    \text{Cost}_{\text{query}} = \left( \frac{T_{\text{in}}}{1{,}000{,}000} \times P_{\text{in}} \right) + \left( \frac{T_{\text{out}}}{1{,}000{,}000} \times P_{\text{out}} \right)
 
-Where:
-
-* :math:`T_{\text{in}}` = Number of prompt/input tokens.
-* :math:`T_{\text{out}}` = Number of completion/output tokens.
-* :math:`P_{\text{in}}` = Price per 1,000,000 input tokens in USD.
-* :math:`P_{\text{out}}` = Price per 1,000,000 output tokens in USD.
-
-To maintain visibility for engineering budgets, convert the cost to your operational
-currency (e.g., Indian Rupee INR ₹, Euro €, British Pound £):
-
-.. list-table:: Unit Cost Calculation Example (Representative Modern Tier)
-   :header-rows: 1
-   :widths: 20 20 30 30
-
-   * - Token Category
-     - Count
-     - Pricing Rate (per 1M)
-     - Calculated Cost (USD)
-   * - Prompt (Input)
-     - 1,240 tokens
-     - $0.150 / 1M tokens
-     - $0.000186
-   * - Completion (Output)
-     - 310 tokens
-     - $0.600 / 1M tokens
-     - $0.000186
-   * - **Total Per Query**
-     - **1,550 tokens**
-     - **Combined Tier**
-     - **$0.000372 (~₹0.0322)**
-
-Instrumenting Cost and Latency Logging
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Integrate real-time financial tracking into every model call:
-
-.. code-block:: python
-
-   import time
-   from dataclasses import dataclass
-
-   USD_TO_INR_RATE = 86.50  # Exchange rate multiplier
-
-   @dataclass
-   class CostMetrics:
-       prompt_tokens: int
-       completion_tokens: int
-       total_tokens: int
-       cost_usd: float
-       cost_inr: float
-       latency_ms: float
-
-   def calculate_query_cost(
-       prompt_tokens: int,
-       completion_tokens: int,
-       price_in_per_million: float = 0.15,
-       price_out_per_million: float = 0.60,
-       latency_ms: float = 0.0,
-   ) -> CostMetrics:
-       cost_in = (prompt_tokens / 1_000_000) * price_in_per_million
-       cost_out = (completion_tokens / 1_000_000) * price_out_per_million
-       total_usd = cost_in + cost_out
-       total_inr = total_usd * USD_TO_INR_RATE
-
-       metrics = CostMetrics(
-           prompt_tokens=prompt_tokens,
-           completion_tokens=completion_tokens,
-           total_tokens=prompt_tokens + completion_tokens,
-           cost_usd=round(total_usd, 6),
-           cost_inr=round(total_inr, 4),
-           latency_ms=round(latency_ms, 2),
-       )
-
-       # Print telemetry log on each execution
-       print(
-           f"[TELEMETRY] Tokens: {metrics.total_tokens} (In: {metrics.prompt_tokens}, Out: {metrics.completion_tokens}) | "
-           f"Cost: ${metrics.cost_usd:.6f} (₹{metrics.cost_inr:.4f}) | Latency: {metrics.latency_ms}ms"
-       )
-       return metrics
-
----
-
-Week 3: Grounded RAG, Citations, and the Evaluation Trap
---------------------------------------------------------
-
-Retrieval-Augmented Generation (RAG) grounds language model outputs in private domain
-documents, such as organizational PDFs, technical manuals, or customer support archives.
-However, building a prototype that retrieves text is simple; building a grounded system
-that avoids hallucinations and measures accuracy requires deliberate engineering.
+Where :math:`T_{\text{in}}` is prompt tokens, :math:`T_{\text{out}}` is completion tokens,
+and :math:`P` is price per million tokens.
 
 .. figure:: assets/rag-citation-and-evaluation-loop.svg
    :alt: Diagram showing the complete RAG lifecycle: PDF parsing, chunking with page metadata, vector embedding retrieval, strict groundedness verification to block hallucinations, exact page citation generation, and a 10-question evaluation test suite.
@@ -329,60 +395,11 @@ that avoids hallucinations and measures accuracy requires deliberate engineering
 
    A complete RAG architecture combines document chunking, citation-backed generation, refusal fallbacks, and benchmark evaluation.
 
-Document Parsing and Semantic Chunking
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Hallucination Defense: The Strict Refusal Fallback
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Unstructured documents cannot be passed directly into vector databases as raw text.
-They must be parsed into granular semantic passages:
-
-1. **Text Extraction with Page Tracking:** Use libraries such as ``pypdf`` or
-   ``pdfplumber`` to extract text while explicitly recording the originating page number
-   and document filename:
-
-   .. code-block:: python
-
-      from pypdf import PdfReader
-
-      def extract_pdf_pages(file_path: str):
-          reader = PdfReader(file_path)
-          pages = []
-          for idx, page in enumerate(reader.pages):
-              text = page.extract_text() or ""
-              if text.strip():
-                  pages.append({"page_number": idx + 1, "text": text})
-          return pages
-
-2. **Chunking Strategy:** Split document text into bounded chunks (typically 400–600 tokens)
-   with a 10–20% sliding window overlap. Overlap prevents critical semantic context from
-   being severed across chunk boundaries.
-3. **Metadata Attachment:** Every chunk must retain its metadata dictionary:
-   ``{"source": "annual_report.pdf", "page": 14, "chunk_id": "chunk_042"}``. Without
-   metadata, source citations cannot be traced back to original pages.
-
-Vector Embeddings and Similarity Search
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Pass each text chunk through an embedding model to generate dense numerical vectors
-(e.g., 768 or 1,536 dimensions). Store vectors alongside metadata in a local vector
-index (such as FAISS or Chroma):
-
-* **Embedding Query:** When a user asks a question, compute the embedding vector for the
-  question using the identical embedding model.
-* **Top-k Cosine Similarity:** Retrieve the top-:math:`k` (e.g., :math:`k=3` or :math:`k=5`)
-  chunks whose vectors have the highest cosine similarity to the query vector.
-* **Context Assembly:** Format the retrieved passages into an augmented prompt with
-  explicit page markers.
-
-The Beginner Trap: Hallucination Prevention
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-The most critical trap in AI engineering is allowing the model to fabricate answers
-when the retrieved context does not contain the necessary information.
-
-A naive prompt causes the model to guess based on pre-training weights, producing
-hallucinations that sound authoritative but are factually wrong.
-
-To prevent hallucinations, enforce a strict system refusal instruction:
+The most dangerous failure in AI engineering is allowing the model to fabricate answers
+when the retrieved context lacks the necessary information. Enforce strict grounding:
 
 .. code-block:: text
 
@@ -399,67 +416,207 @@ To prevent hallucinations, enforce a strict system refusal instruction:
    [Document: handbook.pdf, Page 4]
    Our remote work policy permits employees to work outside the office up to 2 days per week.
 
-   [Document: handbook.pdf, Page 12]
-   Health insurance coverage begins on the first calendar day of the month following 30 days of employment.
-
    QUESTION:
    What is the company's annual education reimbursement budget?
 
    RESPONSE:
    The requested information was not found in the uploaded documents.
 
-Quantitative Evaluation Benchmark
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Phase 3 Deliverables: What to Build
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Never evaluate a RAG application solely by asking two manual questions in a chat interface.
-Create an automated test suite containing at least 10 ground-truth questions representing
-real-world distribution:
-
-* **Direct Factual Questions (5–6 tests):** Answers clearly present on single pages.
-* **Cross-Page Synthesis Questions (2–3 tests):** Answers requiring context from multiple
-  separate pages.
-* **Out-of-Domain Trick Questions (2 tests):** Questions whose answers are deliberately
-  absent from the document. The model passes only if it refuses to answer.
-
-Calculate the system's empirical accuracy score:
-
-.. math::
-
-   \text{Accuracy} = \frac{N_{\text{correct responses}}}{N_{\text{total evaluation questions}}}
-
-.. code-block:: python
-
-   def evaluate_rag_pipeline(eval_dataset, rag_query_fn):
-       passed = 0
-       for item in eval_dataset:
-           question = item["question"]
-           expected_answer = item["expected_answer"]
-           is_out_of_domain = item.get("should_refuse", False)
-
-           response = rag_query_fn(question)
-
-           if is_out_of_domain:
-               # Must refuse
-               if "not found" in response.lower():
-                   passed += 1
-           else:
-               # Must contain ground-truth keywords and cite page
-               if item["keyword"].lower() in response.lower() and f"[Page {item['page']}]" in response:
-                   passed += 1
-
-       score = (passed / len(eval_dataset)) * 10
-       print(f"[EVALUATION SCORE] Accuracy: {passed}/{len(eval_dataset)} ({score:.1f}/10)")
-       return score
+1. **AI Research Assistant for PDF Documents:** A complete RAG pipeline that parses PDFs,
+   chunks text with metadata, retrieves top-k passages, and outputs verified page citations.
+2. **Codebase Q&A Application:** An application that parses Git repositories into Abstract
+   Syntax Tree (AST) functional chunks and answers architectural questions with file line links.
+3. **Semantic Search Engine:** A hybrid search engine combining vector embeddings with BM25
+   keyword filtering and cross-encoder reranking over a product catalog.
 
 ---
 
-Week 4: Decoupled Architecture and Cloud Deployment
----------------------------------------------------
+Phase 4: Agentic Artificial Intelligence (Days 46–60)
+-----------------------------------------------------
 
-A project running exclusively on a local laptop (``localhost:8000``) is not yet a
-production system. Week 4 focuses on decoupling the application into a scalable REST
-API service and an interactive user client, then deploying the system to public cloud
-infrastructure.
+While traditional RAG systems execute a single retrieval step, autonomous AI agents
+observe their environment, reason through intermediate thoughts, execute tools,
+and adapt their trajectory dynamically.
+
+.. figure:: assets/agentic-loop-react-mcp.svg
+   :alt: Architecture diagram illustrating the autonomous agentic loop featuring short and long-term memory, the ReAct thought-action-observation reasoning cycle, Model Context Protocol integration, and human-in-the-loop safety controls.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Agentic AI loops cycle through thoughts, actions (tool calling), and observations until goals are completed.
+
+Curriculum: What to Learn
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* **AI Agent Architectures:** Perception-reasoning-action loops, cognitive architectures,
+  and autonomous decision-making boundaries.
+* **Tool Calling & Execution:** Schema declaration, structured parameter extraction, sandboxed
+  tool execution, and automated error recovery.
+* **The ReAct Pattern:** Synergizing Reasoning and Acting: cycling through Thought, Action,
+  and Observation steps until task resolution.
+* **Planning & Task Decomposition:** Plan-and-solve prompting, sub-task graphs, dependency
+  tracking, and dynamic replanning on intermediate failure.
+* **Agent Memory Systems:** Short-term working memory (in-context buffers) versus long-term
+  episodic memory (vector databases for persistent user preferences and history).
+* **Multi-Agent Systems:** Specialized worker roles, coordinator-dispatcher topologies,
+  inter-agent communication, and debate-based consensus.
+* **Model Context Protocol (MCP):** The open standard connecting LLMs to data sources,
+  external APIs, and development environments via client-server JSON-RPC transports (stdio/SSE).
+* **Human-in-the-Loop (HITL) Controls:** Interrupt gates requiring manual confirmation for
+  destructive operations (e.g., database writes, financial transactions, sending emails).
+* **Agent Frameworks & Orchestration:** State graph management, cycle handling, persistence,
+  and checkpointing using frameworks like LangGraph or custom state machines.
+
+The ReAct Reasoning Loop
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+In the ReAct pattern, the model reasons about its current state before taking any action:
+
+.. code-block:: python
+
+   import json
+   from typing import Dict, Any
+
+   def execute_agent_step(goal: str, scratchpad: list, tool_registry: Dict[str, Any]) -> str:
+       system_prompt = f"""You are an autonomous agent solving: {goal}
+   Available Tools: {list(tool_registry.keys())}
+   Respond in JSON with format:
+   {{"thought": "reasoning step", "action": "tool_name", "action_input": {{...}}}}
+   or {{"thought": "final deduction", "final_answer": "completed solution"}}
+   """
+       # In practice: Call LLM API with system_prompt and current scratchpad history
+       # ...
+       # Simulated response:
+       action_payload = {
+           "thought": "I need to query the database to find revenue figures for Q3.",
+           "action": "run_sql",
+           "action_input": {"query": "SELECT SUM(amount) FROM sales WHERE quarter = 'Q3';"}
+       }
+
+       if "final_answer" in action_payload:
+           return action_payload["final_answer"]
+
+       # Execute tool securely
+       tool_name = action_payload["action"]
+       tool_fn = tool_registry[tool_name]
+       observation = tool_fn(**action_payload["action_input"])
+
+       # Append step to scratchpad and recurse until finished
+       scratchpad.append({
+           "thought": action_payload["thought"],
+           "action": tool_name,
+           "observation": observation
+       })
+       return f"Observed: {observation}"
+
+Phase 4 Deliverables: What to Build
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+1. **Autonomous Data Analysis Agent:** An agent that takes raw CSV files, analyzes schema,
+   writes and executes Python code in a secure sandbox, and returns generated visualization charts.
+2. **AI Software Development Agent:** An automated bot that clones a repository branch, reads
+   source files, modifies code, runs ``pytest``, and submits a GitHub Pull Request with a changelog.
+3. **Multi-Agent Market Research System:** A multi-agent network where a coordinator delegates
+   tasks to a web search agent, a summarizing agent, and a fact-checking agent to produce reports.
+
+---
+
+Phase 5: AI Evaluation & Production (Days 61–75)
+------------------------------------------------
+
+Deploying AI without systematic evaluation is flying blind. Phase 5 focuses on automating
+evaluations in CI/CD, designing objective scoring rubrics, detecting hallucinations,
+and instrumenting real-time observability.
+
+.. figure:: assets/ai-evaluation-observability-loop.svg
+   :alt: Diagram illustrating the continuous AI quality lifecycle from pre-deployment LLM-as-a-judge benchmarking and input/output guardrails to real-time OpenTelemetry tracing, latency profiling, and unit cost telemetry.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Continuous AI quality combines pre-deployment evaluation gates with real-time runtime guardrails and observability.
+
+Curriculum: What to Learn
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* **LLM Evaluation Methodologies:** Deterministic assertions (regex, JSON schema) versus
+  model-based probabilistic evaluation; curated "golden" ground-truth test datasets.
+* **Automated CI/CD Evaluation:** Integrating test suites into GitHub Actions to block pull
+  requests when accuracy, latency, or refusal thresholds regress.
+* **LLM-as-a-Judge:** Using capable foundation models to grade candidate responses using explicit
+  rubrics, pairwise comparisons, and position-bias mitigation.
+* **Failure Analysis & Error Taxonomy:** Classifying failures into retrieval errors, context
+  overflow, reasoning breakdowns, formatting violations, and factual hallucinations.
+* **Hallucination Detection:** Checking factual overlap between output claims and source
+  context using natural language inference (NLI) entailment scoring.
+* **Guardrails & Content Safety:** Enforcing input/output validation, PII redaction, topic
+  restriction, and prompt injection defense using frameworks like NeMo Guardrails or Guardrails AI.
+* **AI Observability & APM:** Request tracing with OpenTelemetry, span hierarchies (retrieval ->
+  tool -> inference), and tracking Time-to-First-Token (TTFT) and generation throughput.
+* **Cost & Latency Optimization:** Exact prompt hash caching, Redis vector semantic caching,
+  token pruning, model routing, and speculative decoding.
+* **Reliability & Error Handling:** Circuit breakers, exponential backoff with jitter, fallback
+  model tiers, and graceful service degradation under outages.
+
+Automated Evaluation Suite with LLM-as-a-Judge
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Never evaluate an application by manually typing two queries into a chat box. Build automated
+regression benchmarks:
+
+.. code-block:: python
+
+   from dataclasses import dataclass
+   from typing import List
+
+   @dataclass
+   class EvalCase:
+       question: str
+       expected_facts: List[str]
+       should_refuse: bool
+
+   def evaluate_pipeline(test_suite: List[EvalCase], pipeline_fn) -> float:
+       passed = 0
+       for case in test_suite:
+           response = pipeline_fn(case.question)
+
+           if case.should_refuse:
+               # Must refuse when information is absent
+               if "not found" in response.lower() or "cannot answer" in response.lower():
+                   passed += 1
+           else:
+               # Must contain all ground-truth facts and cite sources
+               facts_present = all(fact.lower() in response.lower() for fact in case.expected_facts)
+               has_citation = "[page" in response.lower() or "[doc" in response.lower()
+               if facts_present and has_citation:
+                   passed += 1
+
+       accuracy_score = (passed / len(test_suite)) * 100
+       print(f"[EVALUATION BENCHMARK] Passed: {passed}/{len(test_suite)} ({accuracy_score:.1f}%)")
+       return accuracy_score
+
+Phase 5 Deliverables: What to Build
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+1. **LLM Evaluation Framework:** An automated benchmarking CLI that executes test datasets
+   against multiple model versions, scores outputs with an LLM judge, and generates visual reports.
+2. **AI Application Monitoring Dashboard:** An observability stack using OpenTelemetry and
+   Grafana that tracks latency (p50/p95/p99), token consumption, error rates, and costs in real time.
+3. **Automated Hallucination Detection System:** A standalone verification microservice that
+   compares LLM answers against reference context snippets and scores groundedness before delivery.
+
+---
+
+Phase 6: Deployment & System Design (Days 76–90)
+------------------------------------------------
+
+A service running on your local laptop (``localhost:8000``) is not yet production software.
+Phase 6 brings the entire stack together: containerizing applications, orchestrating
+deployments with Kubernetes, serving high-throughput inference APIs, and architecting scalable systems.
 
 .. figure:: assets/ai-production-deployment-stack.svg
    :alt: Architectural diagram illustrating a decoupled Streamlit frontend and FastAPI backend hosted on cloud PaaS with public HTTPS access, health checks, and the four proof-of-work portfolio deliverables.
@@ -469,38 +626,42 @@ infrastructure.
 
    Decoupling the API backend from the UI client allows independent scaling, containerization, and public cloud deployment.
 
-Decoupled System Architecture
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Curriculum: What to Learn
+~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Separate the system into two distinct architectural layers:
+* **Docker & Containerization:** Multi-stage Docker builds, layer caching, minimal base images
+  (distroless / alpine), and NVIDIA container toolkit for GPU passthrough.
+* **Kubernetes Orchestration:** Pods, Deployments, Services, Ingress controllers, and Horizontal
+  Pod Autoscaling (HPA) triggered by GPU metrics and request queues.
+* **Continuous Integration & Delivery (CI/CD):** GitHub Actions workflows for automated linting,
+  testing, Docker building, vulnerability scanning, and cloud deployment promotion.
+* **Cloud Infrastructure Platforms:** Deploying containerized workloads to cloud providers
+  (AWS ECS/EKS, GCP Cloud Run, Azure Container Apps, or Render/Railway PaaS).
+* **High-Throughput Model Serving:** Serving open-source models with specialized runtimes
+  (vLLM, TGI, Triton Inference Server, Ollama), PagedAttention, and continuous batching.
+* **Distributed System Patterns:** Reverse proxies, API gateways, load balancers, stateless
+  API replicas, and distributed rate limiting.
+* **Caching & Message Queues:** In-memory caching with Redis, asynchronous task workers with
+  Celery or Redis Streams, and event streaming with Kafka.
+* **AI Security & Defensive Engineering:** Prompt injection defense (delimiters, system prompt
+  hardening), data leakage prevention, secret vaults, and SSRF protection.
+* **Scalability & System Design Framework:** Structuring end-to-end AI system architectures:
+  calculating QPS capacity, storage requirements, GPU VRAM budgets, and availability SLAs.
 
-1. **Backend REST Service (FastAPI):**
+Decoupled FastAPI Service Architecture
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-   * Exposes clean REST endpoints (``POST /api/v1/query``, ``POST /api/v1/upload``).
-   * Manages document parsing, vector indexing, retrieval, and LLM orchestration.
-   * Provides health check probes (``GET /health``) and operational metrics (``GET /metrics``).
-   * Configured with CORS middleware to allow cross-origin requests from the web frontend.
-
-2. **Frontend User Client (Streamlit):**
-
-   * Provides a clean interface for drag-and-drop document uploads and conversational chat.
-   * Renders streaming text responses, interactive citation drawers, and real-time query
-     cost meters.
-   * Calls the FastAPI backend asynchronously over HTTP.
-
-FastAPI Backend Implementation
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Separate your system into an asynchronous backend REST API and an independent frontend:
 
 .. code-block:: python
 
-   from fastapi import FastAPI, HTTPException, UploadFile, File
+   from fastapi import FastAPI, HTTPException
    from fastapi.middleware.cors import CORSMiddleware
    from pydantic import BaseModel
-   from typing import List, Optional
+   from typing import List
 
-   app = FastAPI(title="Grounded Document Q&A API", version="1.0.0")
+   app = FastAPI(title="Production AI Inference Service", version="1.0.0")
 
-   # Enable CORS for decoupled frontend
    app.add_middleware(
        CORSMiddleware,
        allow_origins=["*"],
@@ -521,262 +682,202 @@ FastAPI Backend Implementation
    class QueryResponse(BaseModel):
        answer: str
        citations: List[Citation]
-       prompt_tokens: int
-       completion_tokens: int
+       total_tokens: int
        cost_usd: float
 
    @app.get("/health")
    def health_check():
-       return {"status": "healthy", "service": "rag-backend"}
+       return {"status": "healthy", "service": "ai-backend-v1"}
 
    @app.post("/api/v1/query", response_model=QueryResponse)
    async def handle_query(request: QueryRequest):
        if not request.question.strip():
-           raise HTTPException(status_code=400, detail="Question cannot be empty.")
+           raise HTTPException(status_code=400, detail="Query cannot be empty.")
 
-       # Execute retrieval and model synthesis (implementation details from Week 3)
-       # ...
+       # Execute RAG retrieval and model generation pipeline
        return QueryResponse(
            answer="Health insurance starts after 30 days of employment [Page 12].",
-           citations=[Citation(document="handbook.pdf", page=12, snippet="coverage begins on...")],
-           prompt_tokens=850,
-           completion_tokens=45,
+           citations=[Citation(document="handbook.pdf", page=12, snippet="Coverage begins on...")],
+           total_tokens=420,
            cost_usd=0.000155,
        )
 
-Containerization and Cloud Deployment
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Deploy the service to cloud container platforms (such as Render, Railway, or Hugging Face
-Spaces) using a multi-stage Docker container:
+Multi-Stage Dockerfile
+~~~~~~~~~~~~~~~~~~~~~~
 
 .. code-block:: dockerfile
 
-   # Dockerfile
-   FROM python:3.11-slim
-
+   # Build stage
+   FROM python:3.11-slim AS builder
    WORKDIR /app
-
-   # Install dependencies
    COPY requirements.txt .
-   RUN pip install --no-cache-dir -r requirements.txt
+   RUN pip install --no-cache-dir --user -r requirements.txt
 
-   # Copy application code
+   # Final runtime stage
+   FROM python:3.11-slim
+   WORKDIR /app
+   COPY --from=builder /root/.local /root/.local
    COPY . .
-
-   # Expose FastAPI default port
+   ENV PATH=/root/.local/bin:$PATH
    EXPOSE 8000
-
-   # Run with production ASGI server
    CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
 
-.. legacy-anchor:: why-localhost-is-not-enough
+Phase 6 Deliverables: What to Build
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Public Deployment Benefits
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Deploying an application to a public cloud URL (``https://your-app.onrender.com``)
-demonstrates critical capabilities that local execution cannot prove:
-
-* **Environment Variable Management:** Verifies that credentials are injected through
-  cloud runtime secrets rather than reading hardcoded local paths.
-* **Network and Dependency Isolation:** Proves that the service runs in an isolated,
-  reproducible Linux container without relying on undocumented local dependencies.
-* **Public Accessibility:** Allows colleagues and users to
-  test the application directly on their own devices without cloning repositories or
-  installing runtimes.
+1. **Cloud AI Application Deployment:** A decoupled FastAPI backend and Streamlit/React frontend
+   deployed to cloud container infrastructure (Render, Railway, or AWS) with public HTTPS.
+2. **Scalable AI Inference API:** A high-throughput inference wrapper service with rate limiting,
+   connection pooling, and health probes that serves completions via vLLM or Ollama.
+3. **End-to-End MLOps Pipeline:** A complete automated pipeline that ingests data, evaluates
+   model quality, builds Docker containers, and deploys updates with zero downtime.
 
 ---
 
-Days 29–30: Proof-of-Work Over Certificates
--------------------------------------------
+Days 89–90: Capstone Proof-of-Work Over Certificates
+----------------------------------------------------
 
-Generic certificates of completion from online course platforms carry negligible signal
-in technical hiring. They prove only that video lectures were played, not that an engineer
-can architect resilient systems, manage operational expenses, or diagnose production bugs.
+Generic course certificates carry negligible signal in engineering hiring. They prove only
+that video lectures were played, not that an engineer can build reliable software, diagnose
+distributed bugs, or manage cloud infrastructure budgets.
 
 The Four Pillars of Engineering Proof-of-Work
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Document engineering work with concrete deliverables that others can inspect
-and reproduce:
+Document your 90-day engineering output with four tangible artifacts:
 
 1. **A Live, Publicly Accessible Link:** A deployed application URL
    (``https://rag-app.streamlit.app`` backed by ``https://api-rag.onrender.com``) that
-   reviewers can interact with during technical discussions.
-2. **An Empirical Benchmark Scorecard:** Documented evaluation results showing quantitative
-   accuracy (e.g., 9/10 accuracy score), citation precision, and zero hallucinations on
-   out-of-domain test queries.
-3. **Calculated Unit Economics:** A clear breakdown of the cost per query (e.g., $0.00037 /
-   ₹0.032 per question) and p50/p95 latency metrics, demonstrating commercial awareness.
-4. **A Production-Ready Codebase:** A clean GitHub repository containing a comprehensive
-   ``README.md``, system architecture diagrams, a sanitized ``.env.example``, automated
-   test scripts, and a reproducible ``Dockerfile``.
+   interviewers and colleagues can test in real time.
+2. **An Empirical Benchmark Scorecard:** Documented evaluation results proving quantitative
+   accuracy (e.g., 95% eval score), citation precision, and zero hallucinations on trick queries.
+3. **Calculated Unit Economics Profile:** A clear breakdown of token consumption, cost per
+   query (e.g., $0.00037 per question), and p50/p95 latency metrics under load.
+4. **A Production-Ready Codebase:** A clean GitHub repository containing architecture diagrams,
+   a sanitized ``.env.example``, automated pytest suites, and a reproducible ``Dockerfile``.
 
-.. legacy-anchor:: technical-interview-architecture-defense
+Architecture Decisions and Trade-offs (Interview Defense Guide)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Architecture Decisions and Trade-offs
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Be prepared to defend these core design choices in technical discussions:
 
-Document the design choices, failure cases, and measurements behind these
-production concerns:
-
-* **API Rate Limits and Traffic Spikes**
-  Describe the use of exponential backoff with jitter, client-side token bucket rate
-  limiters, and background task queues (e.g., Celery or Redis Streams) to decouple user
-  requests from synchronous model calls.
-* **Grounding and Unsupported Customer Data**
-  Describe your strict prompt refusal bounding rules, grounding citations to exact page
-  numbers, temperature reduction (:math:`\text{temperature} = 0.0`), and your automated
-  evaluation test suite with negative control cases.
-* **RAG Scaling from Small to Large Document Collections**
-  Explain transitioning from in-memory vector indices (FAISS flat index) to scalable
-  distributed vector databases (pgvector with HNSW indexing, Qdrant, or Pinecone),
-  implementing hybrid search (dense vector embeddings combined with sparse BM25 keyword
-  filtering), and applying cross-encoder reranking.
+* **API Rate Limits and Spike Handling:** Explain how you use exponential backoff with randomized
+  jitter, token-bucket client rate limiters, and Celery/Redis asynchronous queues to prevent thread exhaustion.
+* **Grounding vs. Hallucination Mitigation:** Detail your strict prompt refusal instructions,
+  temperature reduction (:math:`\text{temperature} = 0.0`), page metadata tracking, and negative control test cases.
+* **Vector Index Scaling:** Explain when to transition from in-memory flat indices (FAISS) to
+  distributed vector databases (pgvector with HNSW indexing or Qdrant) and when to introduce hybrid search and reranking.
+* **Cost Optimization Strategies:** Describe how exact prompt hash caching, Redis vector semantic
+  caching, and tier downsampling (routing easy queries to lighter models) cut operating costs by 40–60%.
 
 ---
 
-30-Day Step-by-Step Curriculum Matrix
--------------------------------------
+Comprehensive 90-Day Curriculum Matrix
+--------------------------------------
 
-Follow this day-by-day progression to complete the curriculum:
+Follow this day-by-day progression to complete the 90-day curriculum:
 
-.. list-table:: 30-Day AI Engineer Implementation Roadmap
+.. list-table:: 90-Day AI Engineer Implementation Roadmap
    :header-rows: 1
    :class: wrapped-table
-   :widths: 12 28 35 25
+   :widths: 15 25 35 25
 
-   * - Day
+   * - Phase & Days
      - Focus Area
-     - Key Concepts & Tasks
+     - Key Concepts & Topics
      - Verification Deliverable
-   * - **Day 1**
-     - Python Environment Setup
-     - Virtual environments, dependency pinning with ``requirements.txt``, Git initialization.
-     - Working repo with strict ``.gitignore``.
-   * - **Day 2**
-     - HTTP Client Runtimes
-     - ``requests``, ``httpx``, session management, connect and read timeouts.
-     - Python script fetching public REST API with timeout.
-   * - **Day 3**
-     - JSON & Pydantic
-     - Structured JSON deserialization, Pydantic data models, type enforcement.
-     - Validated schema models handling edge-case payloads.
-   * - **Day 4**
-     - Secrets Hygiene
-     - ``.env`` vaults, ``python-dotenv``, sanitizing ``.env.example`` templates.
-     - Secrets loaded from OS environment; zero keys in Git.
-   * - **Day 5**
-     - Error & Retry Handling
-     - Status code checks, backoff logic on HTTP 429, retry strategies.
-     - Resilient caller surviving simulated 500 errors.
-   * - **Days 6–7**
-     - **Milestone 1 Review**
-     - Build a resilient CLI client consuming an external REST API.
-     - **Deliverable: Resilient CLI Tool.**
-   * - **Day 8**
-     - Tokenization Mechanics
-     - Byte-Pair Encoding (BPE), subword tokens, token counts via ``tiktoken``.
-     - Script measuring prompt vs completion token lengths.
-   * - **Day 9**
-     - LLM API Client Integration
-     - SDK and raw HTTP calls, temperature sampling, streaming responses.
-     - Working model integration with streaming output.
-   * - **Day 10**
-     - Context Window Budgeting
-     - Calculating token budgets across system prompt, history, and user input.
-     - Context trimmer enforcing maximum token boundaries.
-   * - **Day 11**
-     - Cost Calculation Formula
-     - Pricing formulas, prompt vs completion token multipliers, local currency conversion.
-     - Exact USD and INR ₹ calculation per request.
-   * - **Day 12**
-     - Telemetry & APM Logging
-     - Structured logging of tokens, costs, and latency on every call.
-     - Console and logfile telemetry emitter.
-   * - **Days 13–14**
-     - **Milestone 2 Review**
-     - Build a cost-instrumented LLM wrapper CLI.
-     - **Deliverable: Cost-Instrumented LLM Caller.**
-   * - **Day 15**
-     - PDF Ingestion & Parsing
-     - Text extraction with ``pypdf``, page number indexing, handling whitespace.
-     - Parser producing structured page dictionaries.
-   * - **Day 16**
-     - Text Chunking Strategies
-     - Sliding window chunking, token overlap, attaching metadata tags.
-     - Chunk generator preserving page numbers.
-   * - **Day 17**
-     - Vector Embeddings
-     - Dense embedding generation, vector dimensionality, cosine similarity math.
-     - Vector embeddings generated for all document chunks.
-   * - **Day 18**
-     - Vector Store Indexing
-     - FAISS / Chroma indexing, similarity search, Top-:math:`k` retrieval.
-     - Search query returning relevant document passages.
-   * - **Day 19**
-     - Citation Grounding
-     - Augmented prompt assembly, injecting page markers, strict output rules.
-     - Model answers containing exact ``[Page X]`` citations.
-   * - **Day 20**
-     - Hallucination Trap Defense
-     - Strict "Not Found" refusal rule when context lacks evidence.
-     - Negative test query successfully returning refusal.
-   * - **Day 21**
-     - **Milestone 3 Review**
-     - Build 10-question evaluation benchmark suite and measure accuracy.
-     - **Deliverable: Grounded RAG with 9+/10 Eval Score.**
-   * - **Day 22**
-     - FastAPI Foundations
-     - Route handlers, Pydantic request/response models, CORS configuration.
-     - Working local FastAPI server on ``/health``.
-   * - **Day 23**
-     - Query & Upload Endpoints
-     - Wire PDF upload and RAG search into asynchronous FastAPI routes.
-     - Verified ``POST /api/v1/query`` endpoint returning JSON.
-   * - **Day 24**
-     - Streamlit Frontend
-     - Streamlit web UI, file uploader component, interactive chat thread.
-     - Working local web client communicating with FastAPI.
-   * - **Day 25**
-     - Citation & Cost Meters
-     - Render expandable citation cards and real-time query cost gauges in UI.
-     - Frontend displaying source snippets and ₹ cost per question.
-   * - **Day 26**
-     - Docker Containerization
-     - Multi-stage Dockerfile, dependency caching, environment configuration.
-     - Container building and executing cleanly locally.
-   * - **Day 27**
-     - Cloud PaaS Deployment
-     - Deploy service to Render or Railway, configure cloud secret variables.
-     - Public HTTPS URL serving live application.
-   * - **Day 28**
-     - **Milestone 4 Review**
-     - End-to-end integration testing on live cloud URL.
-     - **Deliverable: Live Public Application.**
-   * - **Day 29**
-     - Documentation & Repository
-     - Comprehensive ``README.md``, architectural diagram, setup instructions.
-     - Polished GitHub repository ready for review.
-   * - **Day 30**
-     - **Capstone Portfolio**
-     - Package the live URL, benchmark score, unit cost, and codebase for review.
-     - **Deliverable: 4-Pillar Proof-of-Work Portfolio.**
+   * - **Days 1–5**
+     - Python, OOP & Git
+     - Data models, classes, dataclasses, typing, Git branches, PRs, and Linux CLI.
+     - GitHub repo with tests and strict ``.gitignore``.
+   * - **Days 6–10**
+     - Data Structures & SQL
+     - Hash maps, trees, Big-O analysis, relational schemas, PostgreSQL joins, and ACID transactions.
+     - Database schema with indexed query benchmarks.
+   * - **Days 11–15**
+     - REST APIs & Async
+     - FastAPI, Pydantic schemas, ``httpx`` async client, explicit timeouts, and unit testing with pytest.
+     - **Milestone 1:** AI Personal Finance API & Web Scraper.
+   * - **Days 16–20**
+     - Linear Algebra & ML
+     - Vectors, matrices, dot products, probability, Bayes' theorem, bias-variance tradeoff, and scikit-learn.
+     - Machine learning feature pipeline with cross-validation.
+   * - **Days 21–25**
+     - Neural Nets & PyTorch
+     - Perceptrons, activation functions, autograd, backpropagation, and PyTorch training loops.
+     - Working neural network classifier trained with AdamW.
+   * - **Days 26–30**
+     - Transformers & GPUs
+     - Self-attention mechanism, multi-head attention, positional encoding, CUDA, and mixed-precision fp16.
+     - **Milestone 2:** Real-Time Fraud Detection & Image Classifier.
+   * - **Days 31–35**
+     - LLM APIs & Prompting
+     - Multi-provider APIs, streaming completions, few-shot prompting, and structured Pydantic outputs.
+     - Cost-instrumented LLM caller tracking token economics.
+   * - **Days 36–40**
+     - Vector DBs & RAG
+     - Dense embeddings, cosine similarity, FAISS/pgvector, HNSW indexing, chunking, and metadata.
+     - Vector search index retrieving document passages.
+   * - **Days 41–45**
+     - Grounding & Fine-Tuning
+     - Page citations, refusal fallbacks, hybrid search (BM25 + vector), reranking, and LoRA fine-tuning.
+     - **Milestone 3:** Grounded PDF Research Assistant & Code Q&A.
+   * - **Days 46–50**
+     - Agent Architectures
+     - Perception-reasoning-action loops, tool calling, JSON schema routing, and sandboxing.
+     - Autonomous agent executing local tools in a loop.
+   * - **Days 51–55**
+     - ReAct & Agent Memory
+     - ReAct pattern (Thought/Action/Observation), short-term buffers, and long-term vector memory.
+     - ReAct agent with persistent session memory.
+   * - **Days 56–60**
+     - MCP & Multi-Agent
+     - Model Context Protocol (MCP) clients/servers, multi-agent coordination, and human approval gates.
+     - **Milestone 4:** Autonomous Data Agent & Coding Bot.
+   * - **Days 61–65**
+     - Automated Evals
+     - Deterministic assertions, golden test datasets, and continuous regression testing in CI/CD.
+     - Automated test runner reporting accuracy scores.
+   * - **Days 66–70**
+     - LLM-as-a-Judge & Safety
+     - Evaluation rubrics, pairwise comparisons, hallucination testing, and NeMo output guardrails.
+     - Automated hallucination detection verification pipeline.
+   * - **Days 71–75**
+     - Observability & APM
+     - OpenTelemetry tracing, TTFT latency tracking, prompt caching, and cost attribution dashboards.
+     - **Milestone 5:** AI Monitoring Dashboard & Eval Framework.
+   * - **Days 76–80**
+     - Docker & Serving
+     - Multi-stage Dockerfiles, GPU container runtimes, and high-throughput model serving with vLLM/Ollama.
+     - Containerized inference service running locally on GPU.
+   * - **Days 81–85**
+     - Cloud & Kubernetes
+     - Cloud deployment (AWS/GCP/Render), Kubernetes Deployments, HPA scaling, and GitHub Actions CI/CD.
+     - Live public cloud HTTPS endpoint serving requests.
+   * - **Days 86–88**
+     - AI System Design
+     - End-to-end distributed system design, caching tiers, message queues, and prompt injection defense.
+     - Architectural design document and capacity model.
+   * - **Days 89–90**
+     - Capstone Proof-of-Work
+     - Consolidate public link, benchmark scorecard, unit economics profile, and reproducible repository.
+     - **Milestone 6:** 4-Pillar Proof-of-Work Engineering Portfolio.
 
 ---
 
 Related Topics
 --------------
 
-* :doc:`ai_paradigms` — Understand the spectrum from rule engines to autonomous agents.
-* :doc:`ai_engineering_concepts/index` — Core deep-dive into model fundamentals, context state, and output reliability.
+* :doc:`ai_paradigms` — Understand the spectrum from rule engines to machine learning, deep learning, and autonomous agents.
+* :doc:`ai_engineering_concepts/index` — Deep dive into model fundamentals, conversation context, and output reliability.
 * :doc:`prompt_engineering` — Systematic prompt frameworks (ART, CO-STAR) and context preparation.
 * :doc:`practical_ai_workflows` — From prompt to product with verification gates.
 * :doc:`vector_database/index` — Vector indexing algorithms, distance metrics, and storage trade-offs.
 * :doc:`production_rag/index` — Production ingestion pipelines, hybrid retrieval, and monitoring.
-* :doc:`production_rag/llm_gateway` — Centralized LLM gateway telemetry, exact and semantic caching, model routing, and token optimization.
+* :doc:`production_rag/llm_gateway` — Centralized LLM gateway telemetry, exact and semantic caching, and token optimization.
 * :doc:`agentic_rag` — Multi-step retrieval and reflection loops for complex reasoning.
 * :doc:`agents` — Autonomous agent architectures, tool execution loops, and human-in-the-loop patterns.
+* :doc:`agent_protocols/index` — Model Context Protocol (MCP) clients, servers, and security boundaries.
 * :doc:`../backend/fastapi/index` — Production REST API engineering with FastAPI.
 * :doc:`../devops/docker` — Containerization workflows and Dockerfile optimization.
+* :doc:`../devops/machine_learning_for_devops` — GPU infrastructure, batch training, and distributed inference serving.
