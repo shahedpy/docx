@@ -81,8 +81,11 @@ Recommended learning path
     After Quick Start, use Django → Project Structure and Best Practices →
     :doc:`Organizing Django Applications Using an apps/ Directory
     <backend/django/application_directory>` to choose a layout and move apps safely,
-    and :doc:`Configure Django Settings with python-decouple
-    <backend/django/environment_variables>` to isolate credentials and debug flags.
+    :doc:`Configure Django Settings with python-decouple
+    <backend/django/environment_variables>` to isolate credentials and debug flags,
+    and :doc:`Configure Static and Media Storage with STORAGES in Django
+    <backend/django/static_and_media_storage>` to configure media uploads and
+    cache-busted static asset delivery.
     Continue with Django → Model Design → :doc:`Designing a Reusable Django
     Base Model <backend/django/model_base>` for shared fields and safe writes.
     For detail views and focused updates, see :doc:`Inline Editing on Detail Pages
@@ -179,6 +182,8 @@ Reference and further reading
   Django project layouts, import paths, and safe relocation of existing apps.
 - :doc:`Configure Django Settings with python-decouple <backend/django/environment_variables>`:
   decouple secrets, debug flags, and allowed hosts using environment variables.
+- :doc:`Configure Static and Media Storage with STORAGES in Django <backend/django/static_and_media_storage>`:
+  manage user media uploads, ManifestStaticFilesStorage cache-busting, and cloud storage backends.
 - :doc:`OpenAPI 3 with drf-spectacular <backend/django/rest_framework/drf_spectacular>`:
   Django REST Framework schema generation, Swagger UI, ReDoc, and CI contract validation.
 - :doc:`Designing a Reusable Django Base Model <backend/django/model_base>`:

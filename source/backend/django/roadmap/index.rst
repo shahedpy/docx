@@ -36,7 +36,8 @@ Learning Sequence
 6. Add authentication and permissions, then test access boundaries.
 7. Build an API with :doc:`../rest_framework/index` when a separate client
    needs one.
-8. Configure static/media files, settings, logging, and production deployment.
+8. Configure :doc:`static and media storage <../static_and_media_storage>`,
+   settings, logging, and production deployment.
 
 Build a small application through each stage, then verify it from a clean
 setup. Use :doc:`../commands/index` as the command reference.

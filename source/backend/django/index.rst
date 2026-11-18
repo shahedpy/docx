@@ -32,6 +32,7 @@ settings, and infrastructure, see :ref:`VAPT for Django applications
 
    application_directory
    environment_variables
+   static_and_media_storage
 
 .. toctree::
    :maxdepth: 1
@@ -103,7 +104,8 @@ Choose integrations for a concrete requirement and verify version support:
 - APIs: Django REST framework for serializers, permissions, and viewsets.
 - Background work: Celery and a broker such as Redis for slow or scheduled jobs.
 - Caching: Redis or Memcached; see :doc:`../../system_analysis_and_design/caching`.
-- Files: object storage such as S3 or Google Cloud Storage for shared media.
+- Files: object storage such as S3 or Google Cloud Storage for shared media;
+  see :doc:`static_and_media_storage`.
 - Search: Elasticsearch or Django Haystack when database queries are insufficient.
 - Observability: Sentry for errors and Prometheus/Grafana for metrics.
 - Spreadsheets: openpyxl for Excel import and export.

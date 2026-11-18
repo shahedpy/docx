@@ -174,6 +174,8 @@ Verification and Next Steps
 - Configure environment variables and secrets with :doc:`environment_variables`.
 - For growing projects, compare layouts and configure grouped apps in
   :doc:`application_directory`.
+- Configure static asset hashing and media uploads with
+  :doc:`static_and_media_storage`.
 - Run :doc:`commands/index` for migrations, tests, and other project tasks.
 - Use :doc:`admin` for model registration and admin customization.
 - See :doc:`roadmap/index` for the learning sequence and :doc:`index` for

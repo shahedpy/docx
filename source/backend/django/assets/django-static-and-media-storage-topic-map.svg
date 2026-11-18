@@ -1,0 +1,251 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Django STORAGES Architecture and Asset Pipeline</title>
+  <desc id="desc">The STORAGES setting routes file operations into two paths: default storage handles user uploads via FileSystemStorage under MEDIA_ROOT, while staticfiles storage compiles project static assets using ManifestStaticFilesStorage with MD5 content hashes and staticfiles.json for immutable HTTP caching.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #ECFDF5;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-accent: #087F5B;
+        --diagram-accent-surface: #E6F7F0;
+        --diagram-warning-surface: #FEF3C7;
+        --diagram-warning-text: #92400E;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-header: #1E293B;
+        --diagram-code-header-text: #CBD5E1;
+        --diagram-code-text: #D9FBEF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+        --diagram-arrow-muted: #64748B;
+      }
+      .flow-stream {
+        stroke-dasharray: 6 6;
+        animation: flowDash 2.4s linear infinite;
+      }
+      @keyframes flowDash {
+        to {
+          stroke-dashoffset: -24;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream {
+          animation: none !important;
+        }
+        .flow-packet {
+          display: none !important;
+        }
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #16382C;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-accent: #34D399;
+          --diagram-accent-surface: #14382B;
+          --diagram-warning-surface: #362913;
+          --diagram-warning-text: #FDE68A;
+          --diagram-code-bg: #0B131E;
+          --diagram-code-border: #1E2D3D;
+          --diagram-code-header: #152232;
+          --diagram-code-header-text: #94A3B8;
+          --diagram-code-text: #A7F3D0;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .25;
+          --diagram-arrow-muted: #94A3B8;
+        }
+      }
+    </style>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .05)"/>
+    </filter>
+    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #087F5B)"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1200" height="680" rx="20" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+
+  <!-- Header Category & Titles -->
+  <text x="60" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent, #087F5B)" letter-spacing="0.06em">DJANGO / STORAGE ARCHITECTURE</text>
+  <text x="60" y="78" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="30" font-weight="700" fill="var(--diagram-title, #0F172A)">Django STORAGES Architecture &amp; Delivery Pipeline</text>
+  <text x="60" y="110" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="16.5" font-weight="400" fill="var(--diagram-text-muted, #526176)">Unified configuration separating user-uploaded media from compiled, cache-busted static assets.</text>
+
+  <!-- TOP SECTION: Configuration & Migration Context -->
+  <!-- Left Box: Code Snippet -->
+  <g transform="translate(60, 132)">
+    <rect width="580" height="206" rx="14" fill="var(--diagram-code-bg, #101C2A)" stroke="var(--diagram-code-border, #25364A)" stroke-width="1.5" filter="url(#shadow)"/>
+    <path d="M 14 0 H 566 A 14 14 0 0 1 580 14 V 32 H 0 V 14 A 14 14 0 0 1 14 0 Z" fill="var(--diagram-code-header, #1E293B)"/>
+    <circle cx="20" cy="16" r="4.5" fill="#EF4444"/>
+    <circle cx="34" cy="16" r="4.5" fill="#F59E0B"/>
+    <circle cx="48" cy="16" r="4.5" fill="#10B981"/>
+    <text x="66" y="21" font-family="Menlo,monospace" font-size="12" font-weight="700" fill="var(--diagram-code-header-text, #CBD5E1)">config/settings.py — STORAGES Setting</text>
+
+    <text x="24" y="52" font-family="Menlo,monospace" font-size="12" fill="var(--diagram-code-text, #D9FBEF)">
+      <tspan fill="#F472B6">STORAGES</tspan> = {
+    </text>
+    <text x="44" y="70" font-family="Menlo,monospace" font-size="12" fill="var(--diagram-code-text, #D9FBEF)">
+      <tspan fill="#FCD34D">'default'</tspan>: {
+    </text>
+    <text x="64" y="88" font-family="Menlo,monospace" font-size="12" fill="var(--diagram-code-text, #D9FBEF)">
+      <tspan fill="#6EE7B7">'BACKEND'</tspan>: <tspan fill="#93C5FD">'django.core.files.storage.FileSystemStorage'</tspan>,
+    </text>
+    <text x="44" y="106" font-family="Menlo,monospace" font-size="12" fill="var(--diagram-code-text, #D9FBEF)">
+      },
+    </text>
+    <text x="44" y="124" font-family="Menlo,monospace" font-size="12" fill="var(--diagram-code-text, #D9FBEF)">
+      <tspan fill="#FCD34D">'staticfiles'</tspan>: {
+    </text>
+    <text x="64" y="142" font-family="Menlo,monospace" font-size="12" fill="var(--diagram-code-text, #D9FBEF)">
+      <tspan fill="#6EE7B7">'BACKEND'</tspan>: <tspan fill="#93C5FD">'django.contrib.staticfiles.storage'</tspan>
+    </text>
+    <text x="144" y="160" font-family="Menlo,monospace" font-size="12" fill="var(--diagram-code-text, #D9FBEF)">
+      <tspan fill="#93C5FD">'.ManifestStaticFilesStorage'</tspan>,
+    </text>
+    <text x="44" y="178" font-family="Menlo,monospace" font-size="12" fill="var(--diagram-code-text, #D9FBEF)">
+      },
+    </text>
+    <text x="24" y="196" font-family="Menlo,monospace" font-size="12" fill="var(--diagram-code-text, #D9FBEF)">}</text>
+  </g>
+
+  <!-- Right Box: Evolution & Role Card -->
+  <g transform="translate(660, 132)">
+    <rect width="480" height="206" rx="14" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5" filter="url(#shadow)"/>
+    <path d="M 14 0 H 466 A 14 14 0 0 1 480 14 V 32 H 0 V 14 A 14 14 0 0 1 14 0 Z" fill="var(--diagram-surface-strong, #ECFDF5)"/>
+    <text x="20" y="21" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12.5" font-weight="700" fill="var(--diagram-accent, #087F5B)" letter-spacing="0.04em">WHY STORAGES REPLACES LEGACY SETTINGS</text>
+
+    <!-- Deprecated Row -->
+    <g transform="translate(20, 44)">
+      <g transform="translate(0, 0)">
+        <rect width="88" height="22" rx="6" fill="var(--diagram-warning-surface, #FEF3C7)" stroke="none"/>
+        <text x="14" y="15" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-warning-text, #92400E)">REMOVED</text>
+      </g>
+      <text x="98" y="15" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="600" fill="var(--diagram-text, #172033)">Django 5.1 removed legacy file storage settings:</text>
+      <text x="98" y="32" font-family="Menlo,monospace" font-size="10.5" fill="var(--diagram-text-muted, #526176)">DEFAULT_FILE_STORAGE &amp; STATICFILES_STORAGE</text>
+    </g>
+
+    <!-- Modern Standard Row -->
+    <g transform="translate(20, 90)">
+      <g transform="translate(0, 0)">
+        <rect width="96" height="22" rx="6" fill="var(--diagram-accent-surface, #E6F7F0)" stroke="none"/>
+        <text x="14" y="15" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent, #087F5B)">STANDARD</text>
+      </g>
+      <text x="106" y="15" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="600" fill="var(--diagram-text, #172033)">Django 4.2+ unified configuration dictionary</text>
+    </g>
+
+    <!-- Bullets -->
+    <text x="20" y="138" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted, #526176)">
+      <tspan x="20" dy="0">• Replaces scattered settings with a typed, unified dictionary.</tspan>
+      <tspan x="20" dy="19">• Allows passing backend-specific "OPTIONS" (buckets, permissions).</tspan>
+      <tspan x="20" dy="19">• Enables custom storage aliases (e.g., private_reports vs. public).</tspan>
+    </text>
+  </g>
+
+  <!-- BOTTOM SECTION: The Two Pipelines -->
+
+  <!-- PIPELINE 1: User Media Pipeline (Left) -->
+  <g transform="translate(60, 355)">
+    <rect width="525" height="260" rx="14" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5" filter="url(#shadow)"/>
+    <path d="M 14 0 H 511 A 14 14 0 0 1 525 14 V 40 H 0 V 14 A 14 14 0 0 1 14 0 Z" fill="var(--diagram-surface-strong, #ECFDF5)"/>
+    <text x="18" y="26" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14.5" font-weight="700" fill="var(--diagram-title, #0F172A)">1. User Uploads Pipeline: STORAGES['default']</text>
+
+    <!-- Badge: MEDIA_ROOT -->
+    <g transform="translate(393, 8)">
+      <rect width="116" height="24" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      <text x="14" y="16.5" font-family="Menlo,monospace" font-size="11" font-weight="700" fill="var(--diagram-accent, #087F5B)">MEDIA_ROOT</text>
+    </g>
+
+    <!-- Step A: Upload Source -->
+    <g transform="translate(18, 54)">
+      <rect width="215" height="66" rx="8" fill="var(--diagram-surface-strong, #ECFDF5)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      <text x="14" y="24" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-text, #172033)">User Uploads</text>
+      <text x="14" y="44" font-family="Menlo,monospace" font-size="11" fill="var(--diagram-text-muted, #526176)">FileField / ImageField</text>
+      <text x="14" y="58" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10.5" fill="var(--diagram-text-muted, #526176)">Dynamic runtime user writes</text>
+    </g>
+
+    <!-- Arrow between Step A and B -->
+    <path d="M 239 87 H 267" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- Step B: Backend -->
+    <g transform="translate(275, 54)">
+      <rect width="232" height="66" rx="8" fill="var(--diagram-surface-strong, #ECFDF5)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      <text x="14" y="24" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-text, #172033)">FileSystemStorage</text>
+      <text x="14" y="44" font-family="Menlo,monospace" font-size="11" fill="var(--diagram-text-muted, #526176)">BASE_DIR / 'media'</text>
+      <text x="14" y="58" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10.5" fill="var(--diagram-text-muted, #526176)">Or S3 via django-storages</text>
+    </g>
+
+    <!-- Serving Guidance Card -->
+    <g transform="translate(18, 132)">
+      <rect width="489" height="114" rx="8" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      <text x="14" y="22" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12.5" font-weight="700" fill="var(--diagram-title, #0F172A)">Serving &amp; Production Security Rules</text>
+      <text x="14" y="44" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" fill="var(--diagram-text, #172033)">
+        <tspan x="14" dy="0">• Dev: static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT) in urls.py</tspan>
+        <tspan x="14" dy="19">• Prod: Served by Nginx or Cloud bucket directly; never dynamic through Django.</tspan>
+        <tspan x="14" dy="19">• Security: Strictly disable script/PHP execution in media upload directories.</tspan>
+        <tspan x="14" dy="19">• Scalability: Use object storage (S3/GCS) when running multi-instance clusters.</tspan>
+      </text>
+    </g>
+  </g>
+
+  <!-- PIPELINE 2: Static Files Pipeline (Right) -->
+  <g transform="translate(615, 355)">
+    <rect width="525" height="260" rx="14" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5" filter="url(#shadow)"/>
+    <path d="M 14 0 H 511 A 14 14 0 0 1 525 14 V 40 H 0 V 14 A 14 14 0 0 1 14 0 Z" fill="var(--diagram-surface-strong, #ECFDF5)"/>
+    <text x="18" y="26" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14.5" font-weight="700" fill="var(--diagram-title, #0F172A)">2. Static Assets Pipeline: STORAGES['staticfiles']</text>
+
+    <!-- Badge: STATIC_ROOT -->
+    <g transform="translate(385, 8)">
+      <rect width="124" height="24" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      <text x="14" y="16.5" font-family="Menlo,monospace" font-size="11" font-weight="700" fill="var(--diagram-accent, #087F5B)">STATIC_ROOT</text>
+    </g>
+
+    <!-- Step A: Source Folders -->
+    <g transform="translate(18, 54)">
+      <rect width="215" height="66" rx="8" fill="var(--diagram-surface-strong, #ECFDF5)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      <text x="14" y="24" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-text, #172033)">App &amp; Project Assets</text>
+      <text x="14" y="44" font-family="Menlo,monospace" font-size="11" fill="var(--diagram-text-muted, #526176)">STATICFILES_DIRS</text>
+      <text x="14" y="58" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10.5" fill="var(--diagram-text-muted, #526176)">CSS, JavaScript, fonts, SVGs</text>
+    </g>
+
+    <!-- Arrow between Step A and B -->
+    <path d="M 239 87 H 267" fill="none" stroke="var(--diagram-accent, #087F5B)" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- Step B: ManifestStaticFilesStorage -->
+    <g transform="translate(275, 54)">
+      <rect width="232" height="66" rx="8" fill="var(--diagram-surface-strong, #ECFDF5)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      <text x="14" y="24" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-text, #172033)">ManifestStaticFilesStorage</text>
+      <text x="14" y="44" font-family="Menlo,monospace" font-size="11" fill="var(--diagram-text-muted, #526176)">collectstatic --noinput</text>
+      <text x="14" y="58" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10.5" fill="var(--diagram-text-muted, #526176)">Generates MD5 content hash</text>
+    </g>
+
+    <!-- Cache-Busting Output Card -->
+    <g transform="translate(18, 132)">
+      <rect width="489" height="114" rx="8" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      <text x="14" y="22" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12.5" font-weight="700" fill="var(--diagram-title, #0F172A)">Hashed File Output &amp; Immutable Caching</text>
+      <text x="14" y="44" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" fill="var(--diagram-text, #172033)">
+        <tspan x="14" dy="0">• Hash: site.css → site.6b24d7f52504.css with manifest map staticfiles.json</tspan>
+        <tspan x="14" dy="19">• Template: {% static 'site.css' %} resolves hashed path automatically</tspan>
+        <tspan x="14" dy="19">• Header: Cache-Control: max-age=31536000, immutable (forever caching)</tspan>
+        <tspan x="14" dy="19">• Zero Stale Cache: File changes update hash; browser re-fetches instantly.</tspan>
+      </text>
+    </g>
+  </g>
+
+  <!-- Divider Line -->
+  <path d="M 60 630 H 1140" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+
+  <!-- Footer Insight -->
+  <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="400" fill="var(--diagram-text-muted, #526176)">
+    <tspan font-weight="700" fill="var(--diagram-title, #0F172A)">Key Takeaway:</tspan> STORAGES unifies file handling in Django 4.2+ &amp; 5.x. ManifestStaticFilesStorage eliminates stale browser caches, while FileSystemStorage isolates dynamic uploads.
+  </text>
+</svg>

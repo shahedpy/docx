@@ -170,6 +170,9 @@ Static Files, Sessions, and Caches
    python manage.py clearsessions
    python manage.py createcachetable
 
+For storage backend configuration, hashed assets, and cache-busting with
+``ManifestStaticFilesStorage``, see :doc:`../static_and_media_storage`.
+
 Content Types and Translations
 ------------------------------
 
