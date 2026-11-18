@@ -1,0 +1,576 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 750" width="1040" height="750" role="img" aria-labelledby="matrix-title matrix-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="matrix-title">Machine Learning Algorithms: Computational Time Complexity Matrix</title>
+  <desc id="matrix-desc">Comprehensive comparative matrix illustrating training fit and inference prediction computational time complexity in Big-O notation for 10 foundational machine learning algorithms, including parameter definitions and serving latency profiles.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-surface-row-alt: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+
+        --c-blue: #2563EB;
+        --c-blue-soft: #EFF6FF;
+        --c-blue-border: #93C5FD;
+        --c-blue-text: #1E40AF;
+
+        --c-purple: #7C3AED;
+        --c-purple-soft: #F5F3FF;
+        --c-purple-border: #DDD6FE;
+        --c-purple-text: #5B21B6;
+
+        --c-emerald: #059669;
+        --c-emerald-soft: #ECFDF5;
+        --c-emerald-border: #A7F3D0;
+        --c-emerald-text: #065F46;
+
+        --c-amber: #D97706;
+        --c-amber-soft: #FFFBEB;
+        --c-amber-border: #FDE68A;
+        --c-amber-text: #92400E;
+
+        --c-rose: #E11D48;
+        --c-rose-soft: #FFF1F2;
+        --c-rose-border: #FECDD3;
+        --c-rose-text: #9F1239;
+
+        --c-cyan: #0891B2;
+        --c-cyan-soft: #ECFEFF;
+        --c-cyan-border: #A5F3FC;
+        --c-cyan-text: #155E75;
+
+        --badge-success-text: #FFFFFF;
+        --badge-accent-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-surface-row-alt: #16243A;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: 0.35;
+
+          --c-blue: #60A5FA;
+          --c-blue-soft: #1E3A8A;
+          --c-blue-border: #3B82F6;
+          --c-blue-text: #BFDBFE;
+
+          --c-purple: #A78BFA;
+          --c-purple-soft: #3B0764;
+          --c-purple-border: #7C3AED;
+          --c-purple-text: #DDD6FE;
+
+          --c-emerald: #34D399;
+          --c-emerald-soft: #064E3B;
+          --c-emerald-border: #059669;
+          --c-emerald-text: #A7F3D0;
+
+          --c-amber: #FBBF24;
+          --c-amber-soft: #451A03;
+          --c-amber-border: #D97706;
+          --c-amber-text: #FDE68A;
+
+          --c-rose: #FB7185;
+          --c-rose-soft: #4C0519;
+          --c-rose-border: #E11D48;
+          --c-rose-text: #FECDD3;
+
+          --c-cyan: #22D3EE;
+          --c-cyan-soft: #164E63;
+          --c-cyan-border: #0891B2;
+          --c-cyan-text: #A5F3FC;
+
+          --badge-success-text: #022C22;
+          --badge-accent-text: #0F172A;
+          --badge-warning-text: #451A03;
+          --badge-danger-text: #4C0519;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-surface-row-alt: #16243A;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: 0.35;
+
+        --c-blue: #60A5FA;
+        --c-blue-soft: #1E3A8A;
+        --c-blue-border: #3B82F6;
+        --c-blue-text: #BFDBFE;
+
+        --c-purple: #A78BFA;
+        --c-purple-soft: #3B0764;
+        --c-purple-border: #7C3AED;
+        --c-purple-text: #DDD6FE;
+
+        --c-emerald: #34D399;
+        --c-emerald-soft: #064E3B;
+        --c-emerald-border: #059669;
+        --c-emerald-text: #A7F3D0;
+
+        --c-amber: #FBBF24;
+        --c-amber-soft: #451A03;
+        --c-amber-border: #D97706;
+        --c-amber-text: #FDE68A;
+
+        --c-rose: #FB7185;
+        --c-rose-soft: #4C0519;
+        --c-rose-border: #E11D48;
+        --c-rose-text: #FECDD3;
+
+        --c-cyan: #22D3EE;
+        --c-cyan-soft: #164E63;
+        --c-cyan-border: #0891B2;
+        --c-cyan-text: #A5F3FC;
+
+        --badge-success-text: #022C22;
+        --badge-accent-text: #0F172A;
+        --badge-warning-text: #451A03;
+        --badge-danger-text: #4C0519;
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-surface-row-alt: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+
+        --c-blue: #2563EB;
+        --c-blue-soft: #EFF6FF;
+        --c-blue-border: #93C5FD;
+        --c-blue-text: #1E40AF;
+
+        --c-purple: #7C3AED;
+        --c-purple-soft: #F5F3FF;
+        --c-purple-border: #DDD6FE;
+        --c-purple-text: #5B21B6;
+
+        --c-emerald: #059669;
+        --c-emerald-soft: #ECFDF5;
+        --c-emerald-border: #A7F3D0;
+        --c-emerald-text: #065F46;
+
+        --c-amber: #D97706;
+        --c-amber-soft: #FFFBEB;
+        --c-amber-border: #FDE68A;
+        --c-amber-text: #92400E;
+
+        --c-rose: #E11D48;
+        --c-rose-soft: #FFF1F2;
+        --c-rose-border: #FECDD3;
+        --c-rose-text: #9F1239;
+
+        --c-cyan: #0891B2;
+        --c-cyan-soft: #ECFEFF;
+        --c-cyan-border: #A5F3FC;
+        --c-cyan-text: #155E75;
+
+        --badge-success-text: #FFFFFF;
+        --badge-accent-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+      }
+    </style>
+
+    <filter id="card-shadow" x="-2%" y="-1%" width="104%" height="103%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="1040" height="750" fill="var(--diagram-bg)" />
+
+  <!-- Header Section -->
+  <g transform="translate(24, 18)">
+    <text x="0" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="800" fill="var(--diagram-title)" letter-spacing="-0.01em">Machine Learning Algorithms: Computational Time Complexity</text>
+    <text x="0" y="40" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="var(--diagram-text-muted)">Asymptotic Big-O scaling across Training (Fit) vs. Inference (Predict) phases for classical machine learning models</text>
+
+    <!-- Quiz Solved Banner Pill (flush right-aligned with matrix table at x=992) -->
+    <g transform="translate(756, 6)">
+      <rect width="236" height="30" rx="6" fill="var(--c-emerald-soft)" stroke="var(--c-emerald-border)" stroke-width="1.2" />
+      <circle cx="15" cy="15" r="5" fill="var(--c-emerald)" />
+      <text x="26" y="19" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--c-emerald-text)">K-Means Inference: <tspan font-family="ui-monospace, monospace" font-size="11">O(k · m)</tspan></text>
+    </g>
+  </g>
+
+  <!-- Main Comparison Matrix Container Card -->
+  <g transform="translate(24, 70)">
+    <!-- Base fill with drop shadow -->
+    <rect width="992" height="576" rx="8" fill="var(--diagram-surface)" filter="url(#card-shadow)" />
+
+    <!-- Table Header Bar -->
+    <path d="M 0 8 Q 0 0 8 0 L 984 0 Q 992 0 992 8 L 992 36 L 0 36 Z" fill="var(--diagram-surface-subtle)" />
+    <line x1="0" y1="36" x2="992" y2="36" stroke="var(--diagram-border)" stroke-width="1" />
+
+    <!-- Header Column Labels -->
+    <text x="20" y="23" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="750" fill="var(--diagram-title)" letter-spacing="0.04em">ALGORITHM &amp; PARADIGM</text>
+    <text x="280" y="23" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="750" fill="var(--c-emerald-text)" letter-spacing="0.04em">TRAINING COMPLEXITY (FIT)</text>
+    <text x="556" y="23" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="750" fill="var(--c-blue-text)" letter-spacing="0.04em">INFERENCE COMPLEXITY (PREDICT)</text>
+    <text x="800" y="23" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="750" fill="var(--diagram-title)" letter-spacing="0.04em">BOTTLENECK &amp; SLA</text>
+    <!-- Row 1: Linear Regression (OLS) -->
+    <g transform="translate(20, 36)">
+      <text x="0" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Linear Regression (OLS)</text>
+      <text x="0" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Analytical Normal Eq: (XᵀX)⁻¹Xᵀy</text>
+    </g>
+    <!-- Train Pill -->
+    <g transform="translate(280, 45)">
+      <rect width="180" height="26" rx="5" fill="var(--c-emerald-soft)" stroke="var(--c-emerald-border)" stroke-width="1" />
+      <text x="90" y="17" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="var(--c-emerald-text)">O(n · m² + m³)</text>
+    </g>
+    <!-- Infer Pill -->
+    <g transform="translate(556, 45)">
+      <rect width="96" height="26" rx="5" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1" />
+      <text x="48" y="17" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="750" fill="var(--c-blue-text)">O(m)</text>
+    </g>
+    <!-- Badge Cell -->
+    <g transform="translate(800, 47)">
+      <rect width="174" height="22" rx="4" fill="var(--c-amber-soft)" stroke="var(--c-amber-border)" stroke-width="1" />
+      <text x="87" y="15" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--c-amber-text)">Feature Bound O(m³)</text>
+    </g>
+    <line x1="0" y1="81" x2="992" y2="81" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+
+    <rect x="1" y="81" width="990" height="45" fill="var(--diagram-surface-row-alt)" />
+    <!-- Row 2: Linear Regression (SGD) -->
+    <g transform="translate(20, 81)">
+      <text x="0" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Linear Regression (SGD)</text>
+      <text x="0" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Iterative gradient update per step</text>
+    </g>
+    <!-- Train Pill -->
+    <g transform="translate(280, 90)">
+      <rect width="204" height="26" rx="5" fill="var(--c-emerald-soft)" stroke="var(--c-emerald-border)" stroke-width="1" />
+      <text x="102" y="17" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="var(--c-emerald-text)">O(n_epoch · n · m)</text>
+    </g>
+    <!-- Infer Pill -->
+    <g transform="translate(556, 90)">
+      <rect width="96" height="26" rx="5" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1" />
+      <text x="48" y="17" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="750" fill="var(--c-blue-text)">O(m)</text>
+    </g>
+    <!-- Badge Cell -->
+    <g transform="translate(800, 92)">
+      <rect width="174" height="22" rx="4" fill="var(--c-cyan-soft)" stroke="var(--c-cyan-border)" stroke-width="1" />
+      <text x="87" y="15" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--c-cyan-text)">Streaming Scale</text>
+    </g>
+    <line x1="0" y1="126" x2="992" y2="126" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+
+    <!-- Row 3: Logistic Regression (Binary) -->
+    <g transform="translate(20, 126)">
+      <text x="0" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Logistic Regression (Binary)</text>
+      <text x="0" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Sigmoid cross-entropy optimization</text>
+    </g>
+    <!-- Train Pill -->
+    <g transform="translate(280, 135)">
+      <rect width="204" height="26" rx="5" fill="var(--c-emerald-soft)" stroke="var(--c-emerald-border)" stroke-width="1" />
+      <text x="102" y="17" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="var(--c-emerald-text)">O(n_epoch · n · m)</text>
+    </g>
+    <!-- Infer Pill -->
+    <g transform="translate(556, 135)">
+      <rect width="96" height="26" rx="5" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1" />
+      <text x="48" y="17" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="750" fill="var(--c-blue-text)">O(m)</text>
+    </g>
+    <!-- Badge Cell -->
+    <g transform="translate(800, 137)">
+      <rect width="174" height="22" rx="4" fill="var(--c-cyan-soft)" stroke="var(--c-cyan-border)" stroke-width="1" />
+      <text x="87" y="15" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--c-cyan-text)">Sub-Millisecond SLA</text>
+    </g>
+    <line x1="0" y1="171" x2="992" y2="171" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+
+    <rect x="1" y="171" width="990" height="45" fill="var(--diagram-surface-row-alt)" />
+    <!-- Row 4: Logistic Regression (OvR) -->
+    <g transform="translate(20, 171)">
+      <text x="0" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Logistic Regression (OvR)</text>
+      <text x="0" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Multiclass: c binary classifiers</text>
+    </g>
+    <!-- Train Pill -->
+    <g transform="translate(280, 180)">
+      <rect width="226" height="26" rx="5" fill="var(--c-emerald-soft)" stroke="var(--c-emerald-border)" stroke-width="1" />
+      <text x="113" y="17" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="var(--c-emerald-text)">O(n_epoch · n · m · c)</text>
+    </g>
+    <!-- Infer Pill -->
+    <g transform="translate(556, 180)">
+      <rect width="116" height="26" rx="5" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1" />
+      <text x="58" y="17" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="750" fill="var(--c-blue-text)">O(m · c)</text>
+    </g>
+    <!-- Badge Cell -->
+    <g transform="translate(800, 182)">
+      <rect width="174" height="22" rx="4" fill="var(--c-cyan-soft)" stroke="var(--c-cyan-border)" stroke-width="1" />
+      <text x="87" y="15" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--c-cyan-text)">Linear in Classes</text>
+    </g>
+    <line x1="0" y1="216" x2="992" y2="216" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+    <!-- Row 5: Decision Tree (CART) -->
+    <g transform="translate(20, 216)">
+      <text x="0" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Decision Tree (CART)</text>
+      <text x="0" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Recursive feature partition &amp; purity</text>
+    </g>
+    <!-- Train Pill -->
+    <g transform="translate(280, 225)">
+      <rect width="260" height="26" rx="5" fill="var(--c-emerald-soft)" stroke="var(--c-emerald-border)" stroke-width="1" />
+      <text x="130" y="17" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="var(--c-emerald-text)">O(n log n · m)  [Worst: O(n²m)]</text>
+    </g>
+    <!-- Infer Pill -->
+    <g transform="translate(556, 225)">
+      <rect width="120" height="26" rx="5" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1" />
+      <text x="60" y="17" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="750" fill="var(--c-blue-text)">O(d_tree)</text>
+    </g>
+    <!-- Badge Cell -->
+    <g transform="translate(800, 227)">
+      <rect width="174" height="22" rx="4" fill="var(--c-purple-soft)" stroke="var(--c-purple-border)" stroke-width="1" />
+      <text x="87" y="15" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--c-purple-text)">Tree Depth O(d)</text>
+    </g>
+    <line x1="0" y1="261" x2="992" y2="261" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+
+    <rect x="1" y="261" width="990" height="45" fill="var(--diagram-surface-row-alt)" />
+    <!-- Row 6: Random Forest Classifier -->
+    <g transform="translate(20, 261)">
+      <text x="0" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Random Forest Classifier</text>
+      <text x="0" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Bagging: n_trees independent trees</text>
+    </g>
+    <!-- Train Pill -->
+    <g transform="translate(280, 270)">
+      <rect width="236" height="26" rx="5" fill="var(--c-emerald-soft)" stroke="var(--c-emerald-border)" stroke-width="1" />
+      <text x="118" y="17" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="var(--c-emerald-text)">O(n_trees · n log n · m)</text>
+    </g>
+    <!-- Infer Pill -->
+    <g transform="translate(556, 270)">
+      <rect width="172" height="26" rx="5" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1" />
+      <text x="86" y="17" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="750" fill="var(--c-blue-text)">O(n_trees · d_tree)</text>
+    </g>
+    <!-- Badge Cell -->
+    <g transform="translate(800, 272)">
+      <rect width="174" height="22" rx="4" fill="var(--c-purple-soft)" stroke="var(--c-purple-border)" stroke-width="1" />
+      <text x="87" y="15" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--c-purple-text)">Parallel Ensemble</text>
+    </g>
+    <line x1="0" y1="306" x2="992" y2="306" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+
+    <!-- Row 7: Support Vector Machine -->
+    <g transform="translate(20, 306)">
+      <text x="0" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Support Vector Machine</text>
+      <text x="0" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Convex QP dual optimization (SMO)</text>
+    </g>
+    <!-- Train Pill -->
+    <g transform="translate(280, 315)">
+      <rect width="216" height="26" rx="5" fill="var(--c-amber-soft)" stroke="var(--c-amber-border)" stroke-width="1" />
+      <text x="108" y="17" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="var(--c-amber-text)">O(n² · m) to O(n³ · m)</text>
+    </g>
+    <!-- Infer Pill -->
+    <g transform="translate(556, 315)">
+      <rect width="136" height="26" rx="5" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1" />
+      <text x="68" y="17" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="750" fill="var(--c-blue-text)">O(m · n_sv)</text>
+    </g>
+    <!-- Badge Cell -->
+    <g transform="translate(800, 317)">
+      <rect width="174" height="22" rx="4" fill="var(--c-rose-soft)" stroke="var(--c-rose-border)" stroke-width="1" />
+      <text x="87" y="15" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--c-rose-text)">Sample Bound O(n²)</text>
+    </g>
+    <line x1="0" y1="351" x2="992" y2="351" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+
+    <rect x="1" y="351" width="990" height="45" fill="var(--diagram-surface-row-alt)" />
+    <!-- Row 8: K-Nearest Neighbors (KNN) -->
+    <g transform="translate(20, 351)">
+      <text x="0" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">K-Nearest Neighbors (KNN)</text>
+      <text x="0" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Lazy learning (zero parameter training)</text>
+    </g>
+    <!-- Train Pill -->
+    <g transform="translate(280, 360)">
+      <rect width="242" height="26" rx="5" fill="var(--c-cyan-soft)" stroke="var(--c-cyan-border)" stroke-width="1" />
+      <text x="121" y="17" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="var(--c-cyan-text)">O(1)  [Index: O(m·n log n)]</text>
+    </g>
+    <!-- Infer Pill -->
+    <g transform="translate(556, 360)">
+      <rect width="204" height="26" rx="5" fill="var(--c-rose-soft)" stroke="var(--c-rose-border)" stroke-width="1" />
+      <text x="102" y="17" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="750" fill="var(--c-rose-text)">O(n · m)  [Brute Force]</text>
+    </g>
+    <!-- Badge Cell -->
+    <g transform="translate(800, 362)">
+      <rect width="174" height="22" rx="4" fill="var(--c-rose-soft)" stroke="var(--c-rose-border)" stroke-width="1" />
+      <text x="87" y="15" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--c-rose-text)">Serving Bottleneck</text>
+    </g>
+    <line x1="0" y1="396" x2="992" y2="396" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+
+    <!-- Row 9: Naive Bayes (Multinomial/Gauss) -->
+    <g transform="translate(20, 396)">
+      <text x="0" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Naive Bayes (Multinomial/Gauss)</text>
+      <text x="0" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Conditional feature independence</text>
+    </g>
+    <!-- Train Pill -->
+    <g transform="translate(280, 405)">
+      <rect width="136" height="26" rx="5" fill="var(--c-emerald-soft)" stroke="var(--c-emerald-border)" stroke-width="1" />
+      <text x="68" y="17" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="var(--c-emerald-text)">O(n · m)</text>
+    </g>
+    <!-- Infer Pill -->
+    <g transform="translate(556, 405)">
+      <rect width="116" height="26" rx="5" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1" />
+      <text x="58" y="17" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="750" fill="var(--c-blue-text)">O(m · c)</text>
+    </g>
+    <!-- Badge Cell -->
+    <g transform="translate(800, 407)">
+      <rect width="174" height="22" rx="4" fill="var(--c-cyan-soft)" stroke="var(--c-cyan-border)" stroke-width="1" />
+      <text x="87" y="15" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--c-cyan-text)">Single Linear Pass</text>
+    </g>
+    <line x1="0" y1="441" x2="992" y2="441" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+
+    <rect x="1" y="441" width="990" height="45" fill="var(--diagram-surface-row-alt)" />
+    <!-- Row 10: PCA (Dimensionality Reduction) -->
+    <g transform="translate(20, 441)">
+      <text x="0" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">PCA (Dimensionality Reduction)</text>
+      <text x="0" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Covariance matrix SVD / Eigen</text>
+    </g>
+    <!-- Train Pill -->
+    <g transform="translate(280, 450)">
+      <rect width="180" height="26" rx="5" fill="var(--c-emerald-soft)" stroke="var(--c-emerald-border)" stroke-width="1" />
+      <text x="90" y="17" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="var(--c-emerald-text)">O(n · m² + m³)</text>
+    </g>
+    <!-- Infer Pill -->
+    <g transform="translate(556, 450)">
+      <rect width="126" height="26" rx="5" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1" />
+      <text x="63" y="17" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="750" fill="var(--c-blue-text)">O(m · m*)</text>
+    </g>
+    <!-- Badge Cell -->
+    <g transform="translate(800, 452)">
+      <rect width="174" height="22" rx="4" fill="var(--c-amber-soft)" stroke="var(--c-amber-border)" stroke-width="1" />
+      <text x="87" y="15" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--c-amber-text)">Matrix SVD O(m³)</text>
+    </g>
+    <line x1="0" y1="486" x2="992" y2="486" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+
+    <!-- Row 11: t-SNE (Manifold Visualization) -->
+    <g transform="translate(20, 486)">
+      <text x="0" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">t-SNE (Manifold Visualization)</text>
+      <text x="0" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Pairwise KL divergence minimization</text>
+    </g>
+    <!-- Train Pill -->
+    <g transform="translate(280, 495)">
+      <rect width="260" height="26" rx="5" fill="var(--c-amber-soft)" stroke="var(--c-amber-border)" stroke-width="1" />
+      <text x="130" y="17" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="var(--c-amber-text)">O(n²)  [Barnes-Hut: O(n log n)]</text>
+    </g>
+    <!-- Infer Pill -->
+    <g transform="translate(556, 495)">
+      <rect width="184" height="26" rx="5" fill="var(--c-purple-soft)" stroke="var(--c-purple-border)" stroke-width="1" />
+      <text x="92" y="17" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="750" fill="var(--c-purple-text)">—  [Non-Parametric]</text>
+    </g>
+    <!-- Badge Cell -->
+    <g transform="translate(800, 497)">
+      <rect width="174" height="22" rx="4" fill="var(--c-purple-soft)" stroke="var(--c-purple-border)" stroke-width="1" />
+      <text x="87" y="15" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--c-purple-text)">Transductive Only</text>
+    </g>
+    <line x1="0" y1="531" x2="992" y2="531" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+
+    <rect x="1" y="531" width="990" height="45" fill="var(--diagram-surface-row-alt)" />
+    <!-- Row 12: K-Means Clustering (Lloyd's) -->
+    <g transform="translate(20, 531)">
+      <text x="0" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">K-Means Clustering (Lloyd's)</text>
+      <text x="0" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Iterative centroid Expectation-Max</text>
+    </g>
+    <!-- Train Pill -->
+    <g transform="translate(280, 540)">
+      <rect width="192" height="26" rx="5" fill="var(--c-emerald-soft)" stroke="var(--c-emerald-border)" stroke-width="1" />
+      <text x="96" y="17" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="var(--c-emerald-text)">O(i · k · n · m)</text>
+    </g>
+    <!-- Infer Pill -->
+    <g transform="translate(556, 540)">
+      <rect width="180" height="26" rx="5" fill="var(--c-emerald-soft)" stroke="var(--c-emerald-border)" stroke-width="1.4" />
+      <text x="90" y="17" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="750" fill="var(--c-emerald-text)">O(k · m)  [Solved]</text>
+    </g>
+    <!-- Badge Cell -->
+    <g transform="translate(800, 542)">
+      <rect width="174" height="22" rx="4" fill="var(--c-emerald-soft)" stroke="var(--c-emerald-border)" stroke-width="1" />
+      <text x="87" y="15" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--c-emerald-text)">Centroid Scan O(km)</text>
+    </g>
+
+    <!-- Outer Border overlay brought to top -->
+    <rect width="992" height="576" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+  </g>
+
+  <!-- Bottom Notation Rail (Parameter Legend) -->
+  <g transform="translate(24, 658)">
+    <rect width="992" height="72" rx="8" fill="var(--diagram-surface)" filter="url(#card-shadow)" />
+    <path d="M 0 8 Q 0 0 8 0 L 984 0 Q 992 0 992 8 L 992 24 L 0 24 Z" fill="var(--diagram-surface-subtle)" />
+    <text x="20" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--diagram-title)" letter-spacing="0.04em">PARAMETER NOTATION &amp; VARIABLE DICTIONARY</text>
+    <line x1="0" y1="24" x2="992" y2="24" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+
+    <!-- 10 Dedicated Translation Groups for Parameters -->
+    <g transform="translate(18, 34)">
+      <rect width="84" height="28" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="42" y="14" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="800" fill="var(--diagram-title)">n</text>
+      <text x="42" y="24" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">samples / rows</text>
+    </g>
+    <g transform="translate(108, 34)">
+      <rect width="84" height="28" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="42" y="14" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="800" fill="var(--diagram-title)">m</text>
+      <text x="42" y="24" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">features / dims</text>
+    </g>
+    <g transform="translate(204, 34)">
+      <rect width="84" height="28" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="42" y="14" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="800" fill="var(--diagram-title)">n_epoch</text>
+      <text x="42" y="24" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">training epochs</text>
+    </g>
+    <g transform="translate(310, 34)">
+      <rect width="84" height="28" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="42" y="14" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="800" fill="var(--diagram-title)">c</text>
+      <text x="42" y="24" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">output classes</text>
+    </g>
+    <g transform="translate(408, 34)">
+      <rect width="84" height="28" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="42" y="14" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="800" fill="var(--diagram-title)">d_tree</text>
+      <text x="42" y="24" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">tree depth</text>
+    </g>
+    <g transform="translate(498, 34)">
+      <rect width="84" height="28" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="42" y="14" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="800" fill="var(--diagram-title)">n_trees</text>
+      <text x="42" y="24" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">forest trees</text>
+    </g>
+    <g transform="translate(594, 34)">
+      <rect width="84" height="28" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="42" y="14" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="800" fill="var(--diagram-title)">n_sv</text>
+      <text x="42" y="24" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">support vectors</text>
+    </g>
+    <g transform="translate(702, 34)">
+      <rect width="84" height="28" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="42" y="14" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="800" fill="var(--diagram-title)">k</text>
+      <text x="42" y="24" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">clusters</text>
+    </g>
+    <g transform="translate(784, 34)">
+      <rect width="84" height="28" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="42" y="14" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="800" fill="var(--diagram-title)">i</text>
+      <text x="42" y="24" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">iterations</text>
+    </g>
+    <g transform="translate(868, 34)">
+      <rect width="84" height="28" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="42" y="14" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="800" fill="var(--diagram-title)">m*</text>
+      <text x="42" y="24" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">reduced dims</text>
+    </g>
+    <!-- Outer border for legend -->
+    <rect width="992" height="72" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
+  </g>
+</svg>

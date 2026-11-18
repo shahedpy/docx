@@ -214,6 +214,7 @@ Related Topics
 
 * :doc:`Supervised Learning <supervised_learning>`
 * :doc:`Unsupervised Learning <unsupervised_learning>`
+* :doc:`Computational Time Complexity <time_complexity>`
 * :doc:`Evaluate Predictive Models <../model_evaluation>`
 * :doc:`Analyze Data with Python and pandas <../python_for_data_analysis>`
 

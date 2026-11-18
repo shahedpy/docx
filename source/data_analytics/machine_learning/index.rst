@@ -28,6 +28,7 @@ Learning Path
    supervised_learning
    unsupervised_learning
    model_development
+   time_complexity
 
 .. contents:: Table of Contents
    :local:
@@ -340,6 +341,13 @@ scale, interpretability requirements, and feature distributions:
      - Iterative centroid expectation-maximization (Lloyd's WCSS)
      - Fast :math:`O(n \cdot K \cdot d \cdot i)`, discovers latent structure
      - :ref:`k-means-clustering`
+
+.. note::
+
+   **Computational Time Complexity and Serving SLAs**:
+   For complete asymptotic Big-O derivations comparing offline training time
+   against real-time inference latency across these models (as well as Random Forest,
+   Naive Bayes, PCA, and t-SNE), see :ref:`machine-learning-time-complexity`.
 
 ---
 
