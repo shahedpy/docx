@@ -1,0 +1,508 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 720" role="img" aria-labelledby="title desc">
+  <title id="title">10 Linux Commands to Debug a Slow Server</title>
+  <desc id="desc">A structured 3-phase triage workflow to diagnose a slow or unresponsive Linux server: Phase 1 checks server overload via uptime, top, and free -h; Phase 2 isolates disk bottlenecks via vmstat 1, iostat -x, and df -h; Phase 3 inspects network latency and system logs via ss -tulpn, ping, dmesg -T, and journalctl -xe.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-card: #FFFFFF;
+        --diagram-surface-sub: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #E2E8F0;
+        --diagram-border-card: #CBD5E1;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.05;
+
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #F0F9FF;
+        --diagram-accent-border: #BAE6FD;
+        --badge-accent-text: #FFFFFF;
+
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --badge-warning-text: #FFFFFF;
+
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --badge-purple-text: #FFFFFF;
+
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --badge-danger-text: #FFFFFF;
+
+        --diagram-success: #16A34A;
+        --diagram-success-surface: #F0FDF4;
+        --diagram-success-border: #BBF7D0;
+        --badge-success-text: #FFFFFF;
+
+        --diagram-code-bg: #0F172A;
+        --diagram-code-text: #38BDF8;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-card: #1E293B;
+          --diagram-surface-sub: #0F172A;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-card: #475569;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: 0.35;
+
+          --diagram-accent: #38BDF8;
+          --diagram-accent-surface: #0C4A6E;
+          --diagram-accent-border: #0369A1;
+          --badge-accent-text: #082F49;
+
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #78350F;
+          --badge-warning-text: #451A03;
+
+          --diagram-purple: #A78BFA;
+          --diagram-purple-surface: #2E1065;
+          --diagram-purple-border: #5B21B6;
+          --badge-purple-text: #1E1B4B;
+
+          --diagram-danger: #F87171;
+          --diagram-danger-surface: #450A0A;
+          --diagram-danger-border: #991B1B;
+          --badge-danger-text: #450A0A;
+
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #047857;
+          --badge-success-text: #022C22;
+
+          --diagram-code-bg: #020617;
+          --diagram-code-text: #7DD3FC;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-card: #1E293B;
+        --diagram-surface-sub: #0F172A;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-card: #475569;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: 0.35;
+
+        --diagram-accent: #38BDF8;
+        --diagram-accent-surface: #0C4A6E;
+        --diagram-accent-border: #0369A1;
+        --badge-accent-text: #082F49;
+
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #78350F;
+        --badge-warning-text: #451A03;
+
+        --diagram-purple: #A78BFA;
+        --diagram-purple-surface: #2E1065;
+        --diagram-purple-border: #5B21B6;
+        --badge-purple-text: #1E1B4B;
+
+        --diagram-danger: #F87171;
+        --diagram-danger-surface: #450A0A;
+        --diagram-danger-border: #991B1B;
+        --badge-danger-text: #450A0A;
+
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #047857;
+        --badge-success-text: #022C22;
+
+        --diagram-code-bg: #020617;
+        --diagram-code-text: #7DD3FC;
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-card: #FFFFFF;
+        --diagram-surface-sub: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #E2E8F0;
+        --diagram-border-card: #CBD5E1;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.05;
+
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #F0F9FF;
+        --diagram-accent-border: #BAE6FD;
+        --badge-accent-text: #FFFFFF;
+
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --badge-warning-text: #FFFFFF;
+
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --badge-purple-text: #FFFFFF;
+
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --badge-danger-text: #FFFFFF;
+
+        --diagram-success: #16A34A;
+        --diagram-success-surface: #F0FDF4;
+        --diagram-success-border: #BBF7D0;
+        --badge-success-text: #FFFFFF;
+
+        --diagram-code-bg: #0F172A;
+        --diagram-code-text: #38BDF8;
+      }
+
+      @keyframes pulseDot {
+        0%, 100% { opacity: 0.4; }
+        50% { opacity: 1; }
+      }
+
+      .pulse-1 { animation: pulseDot 2.4s ease-in-out infinite; }
+      .pulse-2 { animation: pulseDot 2.4s ease-in-out 0.8s infinite; }
+      .pulse-3 { animation: pulseDot 2.4s ease-in-out 1.6s infinite; }
+    </style>
+
+    <filter id="card-shadow" x="-8%" y="-6%" width="116%" height="116%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, 0.05)"/>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="1180" height="720" rx="16" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1.5"/>
+
+  <!-- Canvas Header -->
+  <g transform="translate(32, 28)">
+    <rect width="186" height="20" rx="4" fill="var(--diagram-accent-surface, #F0F9FF)" stroke="var(--diagram-accent-border, #BAE6FD)" stroke-width="1"/>
+    <text x="93" y="14" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-accent, #0284C7)" text-anchor="middle" letter-spacing="0.5">SRE INCIDENT TRIAGE GUIDE</text>
+    <text x="0" y="44" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="800" fill="var(--diagram-title, #0F172A)">10 Linux Commands to Debug a Slow Server</text>
+    <text x="0" y="64" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="500" fill="var(--diagram-text-muted, #64748B)">A structured three-phase diagnostic triage to rapidly isolate CPU, memory, storage I/O, network, and system service bottlenecks.</text>
+  </g>
+
+  <!-- ========================================== -->
+  <!-- COLUMN 1: PHASE 1 - SERVER OVERLOAD (CPU/RAM) -->
+  <!-- ========================================== -->
+  <g transform="translate(26, 106)">
+    <!-- Column Outer Shell -->
+    <rect width="360" height="498" rx="12" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1.5" filter="url(#card-shadow)"/>
+
+    <!-- Column Header (Rounded top, square bottom) -->
+    <path d="M 0 12 Q 0 0 12 0 L 348 0 Q 360 0 360 12 L 360 42 L 0 42 Z" fill="var(--diagram-warning-surface, #FFFBEB)"/>
+    <line x1="0" y1="42" x2="360" y2="42" stroke="var(--diagram-warning-border, #FDE68A)" stroke-width="1"/>
+
+    <!-- Header Badge & Title -->
+    <rect x="14" y="11" width="62" height="20" rx="4" fill="var(--diagram-warning, #D97706)"/>
+    <text x="45" y="25" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="800" fill="var(--badge-warning-text, #FFFFFF)" text-anchor="middle">PHASE 1</text>
+    <text x="86" y="26" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="800" fill="var(--diagram-title, #0F172A)">SERVER OVERLOAD (3/10)</text>
+
+    <!-- Animated Status Indicator -->
+    <circle cx="340" cy="21" r="5" fill="var(--diagram-warning, #D97706)" class="pulse-1"/>
+
+    <!-- Section Focus Prompt -->
+    <text x="14" y="60" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="600" fill="var(--diagram-text-muted, #64748B)">Is compute or memory capacity saturated?</text>
+
+    <!-- Item 1: uptime -->
+    <g transform="translate(12, 70)">
+      <rect width="336" height="124" rx="8" fill="var(--diagram-surface-sub, #F1F5F9)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+      <!-- Command Chip -->
+      <rect x="12" y="10" width="76" height="22" rx="4" fill="var(--diagram-code-bg, #0F172A)"/>
+      <text x="50" y="25" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" font-weight="700" fill="var(--diagram-code-text, #38BDF8)" text-anchor="middle">uptime</text>
+      <!-- Role Tag -->
+      <rect x="188" y="10" width="136" height="22" rx="4" fill="var(--diagram-warning-surface, #FFFBEB)" stroke="var(--diagram-warning-border, #FDE68A)" stroke-width="1"/>
+      <text x="256" y="25" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-warning, #D97706)" text-anchor="middle">LOAD AVG VS CPU CORES</text>
+      <!-- Description -->
+      <text x="12" y="50" font-family="Inter,Arial,sans-serif" font-size="11" fill="var(--diagram-text, #1E293B)">
+        <tspan x="12" dy="0">Inspect 1, 5, and 15-minute load averages.</tspan>
+        <tspan x="12" dy="16" fill="var(--diagram-text-muted, #64748B)">Compares active task demand against available vCPUs.</tspan>
+      </text>
+      <!-- Diagnostic Rule Pill -->
+      <rect x="12" y="86" width="312" height="26" rx="5" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-warning-border, #FDE68A)" stroke-width="1"/>
+      <text x="20" y="103" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="600" fill="var(--diagram-warning, #D97706)">Triage Rule: Overloaded if load avg &gt; total CPU cores</text>
+    </g>
+
+    <!-- Item 2: top -->
+    <g transform="translate(12, 204)">
+      <rect width="336" height="124" rx="8" fill="var(--diagram-surface-sub, #F1F5F9)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+      <!-- Command Chip -->
+      <rect x="12" y="10" width="58" height="22" rx="4" fill="var(--diagram-code-bg, #0F172A)"/>
+      <text x="41" y="25" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" font-weight="700" fill="var(--diagram-code-text, #38BDF8)" text-anchor="middle">top</text>
+      <!-- Role Tag -->
+      <rect x="190" y="10" width="134" height="22" rx="4" fill="var(--diagram-warning-surface, #FFFBEB)" stroke="var(--diagram-warning-border, #FDE68A)" stroke-width="1"/>
+      <text x="257" y="25" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-warning, #D97706)" text-anchor="middle">PROCESS RESOURCE HOGS</text>
+      <!-- Description -->
+      <text x="12" y="50" font-family="Inter,Arial,sans-serif" font-size="11" fill="var(--diagram-text, #1E293B)">
+        <tspan x="12" dy="0">Real-time process monitor for CPU and RAM consumption.</tspan>
+        <tspan x="12" dy="16" fill="var(--diagram-text-muted, #64748B)">Press Shift+P (sort by CPU) or Shift+M (sort by memory).</tspan>
+      </text>
+      <!-- Diagnostic Rule Pill -->
+      <rect x="12" y="86" width="312" height="26" rx="5" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-warning-border, #FDE68A)" stroke-width="1"/>
+      <text x="20" y="103" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="600" fill="var(--diagram-warning, #D97706)">Triage Rule: Check %us (user app) vs %sy (kernel lock)</text>
+    </g>
+
+    <!-- Item 3: free -h -->
+    <g transform="translate(12, 338)">
+      <rect width="336" height="124" rx="8" fill="var(--diagram-surface-sub, #F1F5F9)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+      <!-- Command Chip -->
+      <rect x="12" y="10" width="76" height="22" rx="4" fill="var(--diagram-code-bg, #0F172A)"/>
+      <text x="50" y="25" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" font-weight="700" fill="var(--diagram-code-text, #38BDF8)" text-anchor="middle">free -h</text>
+      <!-- Role Tag -->
+      <rect x="180" y="10" width="144" height="22" rx="4" fill="var(--diagram-warning-surface, #FFFBEB)" stroke="var(--diagram-warning-border, #FDE68A)" stroke-width="1"/>
+      <text x="252" y="25" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-warning, #D97706)" text-anchor="middle">MEMORY &amp; SWAP USAGE</text>
+      <!-- Description -->
+      <text x="12" y="50" font-family="Inter,Arial,sans-serif" font-size="11" fill="var(--diagram-text, #1E293B)">
+        <tspan x="12" dy="0">Evaluates available physical memory vs active swap.</tspan>
+        <tspan x="12" dy="16" fill="var(--diagram-text-muted, #64748B)">Look at available column, not bare free column.</tspan>
+      </text>
+      <!-- Diagnostic Rule Pill -->
+      <rect x="12" y="86" width="312" height="26" rx="5" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-warning-border, #FDE68A)" stroke-width="1"/>
+      <text x="20" y="103" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="600" fill="var(--diagram-warning, #D97706)">Triage Rule: Low available RAM + growing swap = thrashing</text>
+    </g>
+
+    <!-- Bring Card Outer Border to Front -->
+    <rect width="360" height="498" rx="12" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1.5"/>
+  </g>
+
+  <!-- ========================================== -->
+  <!-- COLUMN 2: PHASE 2 - DISK THE PROBLEM? (I/O) -->
+  <!-- ========================================== -->
+  <g transform="translate(410, 106)">
+    <!-- Column Outer Shell -->
+    <rect width="360" height="498" rx="12" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1.5" filter="url(#card-shadow)"/>
+
+    <!-- Column Header -->
+    <path d="M 0 12 Q 0 0 12 0 L 348 0 Q 360 0 360 12 L 360 42 L 0 42 Z" fill="var(--diagram-purple-surface, #F5F3FF)"/>
+    <line x1="0" y1="42" x2="360" y2="42" stroke="var(--diagram-purple-border, #DDD6FE)" stroke-width="1"/>
+
+    <!-- Header Badge & Title -->
+    <rect x="14" y="11" width="62" height="20" rx="4" fill="var(--diagram-purple, #7C3AED)"/>
+    <text x="45" y="25" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="800" fill="var(--badge-purple-text, #FFFFFF)" text-anchor="middle">PHASE 2</text>
+    <text x="86" y="26" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="800" fill="var(--diagram-title, #0F172A)">DISK &amp; STORAGE (6/10)</text>
+
+    <!-- Animated Status Indicator -->
+    <circle cx="340" cy="21" r="5" fill="var(--diagram-purple, #7C3AED)" class="pulse-2"/>
+
+    <!-- Section Focus Prompt -->
+    <text x="14" y="60" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="600" fill="var(--diagram-text-muted, #64748B)">Is storage saturated or waiting on block I/O?</text>
+
+    <!-- Item 4: vmstat 1 -->
+    <g transform="translate(12, 70)">
+      <rect width="336" height="124" rx="8" fill="var(--diagram-surface-sub, #F1F5F9)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+      <!-- Command Chip -->
+      <rect x="12" y="10" width="86" height="22" rx="4" fill="var(--diagram-code-bg, #0F172A)"/>
+      <text x="55" y="25" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" font-weight="700" fill="var(--diagram-code-text, #38BDF8)" text-anchor="middle">vmstat 1</text>
+      <!-- Role Tag -->
+      <rect x="178" y="10" width="146" height="22" rx="4" fill="var(--diagram-purple-surface, #F5F3FF)" stroke="var(--diagram-purple-border, #DDD6FE)" stroke-width="1"/>
+      <text x="251" y="25" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-purple, #7C3AED)" text-anchor="middle">LIVE I/O WAIT &amp; RUN QUEUE</text>
+      <!-- Description -->
+      <text x="12" y="50" font-family="Inter,Arial,sans-serif" font-size="11" fill="var(--diagram-text, #1E293B)">
+        <tspan x="12" dy="0">Streaming breakdown of CPU run queue, swapping, and wait.</tspan>
+        <tspan x="12" dy="16" fill="var(--diagram-text-muted, #64748B)">Column r = runnable tasks; column b = blocked on I/O.</tspan>
+      </text>
+      <!-- Diagnostic Rule Pill -->
+      <rect x="12" y="86" width="312" height="26" rx="5" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-purple-border, #DDD6FE)" stroke-width="1"/>
+      <text x="20" y="103" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="600" fill="var(--diagram-purple, #7C3AED)">Triage Rule: High wa (I/O wait) + b &gt; 0 = disk choke</text>
+    </g>
+
+    <!-- Item 5: iostat -x -->
+    <g transform="translate(12, 204)">
+      <rect width="336" height="124" rx="8" fill="var(--diagram-surface-sub, #F1F5F9)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+      <!-- Command Chip -->
+      <rect x="12" y="10" width="88" height="22" rx="4" fill="var(--diagram-code-bg, #0F172A)"/>
+      <text x="56" y="25" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" font-weight="700" fill="var(--diagram-code-text, #38BDF8)" text-anchor="middle">iostat -x</text>
+      <!-- Role Tag -->
+      <rect x="180" y="10" width="144" height="22" rx="4" fill="var(--diagram-purple-surface, #F5F3FF)" stroke="var(--diagram-purple-border, #DDD6FE)" stroke-width="1"/>
+      <text x="252" y="25" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-purple, #7C3AED)" text-anchor="middle">DEVICE SATURATION %</text>
+      <!-- Description -->
+      <text x="12" y="50" font-family="Inter,Arial,sans-serif" font-size="11" fill="var(--diagram-text, #1E293B)">
+        <tspan x="12" dy="0">Extended disk statistics (provided by sysstat package).</tspan>
+        <tspan x="12" dy="16" fill="var(--diagram-text-muted, #64748B)">Measures %util, r_await, and w_await response latencies.</tspan>
+      </text>
+      <!-- Diagnostic Rule Pill -->
+      <rect x="12" y="86" width="312" height="26" rx="5" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-purple-border, #DDD6FE)" stroke-width="1"/>
+      <text x="20" y="103" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="600" fill="var(--diagram-purple, #7C3AED)">Triage Rule: %util &gt; 90% or await &gt; 15ms = disk saturated</text>
+    </g>
+
+    <!-- Item 6: df -h -->
+    <g transform="translate(12, 338)">
+      <rect width="336" height="124" rx="8" fill="var(--diagram-surface-sub, #F1F5F9)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+      <!-- Command Chip -->
+      <rect x="12" y="10" width="68" height="22" rx="4" fill="var(--diagram-code-bg, #0F172A)"/>
+      <text x="46" y="25" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" font-weight="700" fill="var(--diagram-code-text, #38BDF8)" text-anchor="middle">df -h</text>
+      <!-- Role Tag -->
+      <rect x="182" y="10" width="142" height="22" rx="4" fill="var(--diagram-purple-surface, #F5F3FF)" stroke="var(--diagram-purple-border, #DDD6FE)" stroke-width="1"/>
+      <text x="253" y="25" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-purple, #7C3AED)" text-anchor="middle">FILESYSTEM CAPACITY</text>
+      <!-- Description -->
+      <text x="12" y="50" font-family="Inter,Arial,sans-serif" font-size="11" fill="var(--diagram-text, #1E293B)">
+        <tspan x="12" dy="0">Shows human-readable disk capacity across all mount points.</tspan>
+        <tspan x="12" dy="16" fill="var(--diagram-text-muted, #64748B)">Also check df -i for inode exhaustion when space is free.</tspan>
+      </text>
+      <!-- Diagnostic Rule Pill -->
+      <rect x="12" y="86" width="312" height="26" rx="5" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-purple-border, #DDD6FE)" stroke-width="1"/>
+      <text x="20" y="103" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="600" fill="var(--diagram-purple, #7C3AED)">Triage Rule: 100% full partition locks databases &amp; logs</text>
+    </g>
+
+    <!-- Bring Card Outer Border to Front -->
+    <rect width="360" height="498" rx="12" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1.5"/>
+  </g>
+
+  <!-- ========================================== -->
+  <!-- COLUMN 3: PHASE 3 - NETWORK & LOGS (10/10) -->
+  <!-- ========================================== -->
+  <g transform="translate(794, 106)">
+    <!-- Column Outer Shell -->
+    <rect width="360" height="498" rx="12" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1.5" filter="url(#card-shadow)"/>
+
+    <!-- Column Header -->
+    <path d="M 0 12 Q 0 0 12 0 L 348 0 Q 360 0 360 12 L 360 42 L 0 42 Z" fill="var(--diagram-accent-surface, #F0F9FF)"/>
+    <line x1="0" y1="42" x2="360" y2="42" stroke="var(--diagram-accent-border, #BAE6FD)" stroke-width="1"/>
+
+    <!-- Header Badge & Title -->
+    <rect x="14" y="11" width="62" height="20" rx="4" fill="var(--diagram-accent, #0284C7)"/>
+    <text x="45" y="25" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="800" fill="var(--badge-accent-text, #FFFFFF)" text-anchor="middle">PHASE 3</text>
+    <text x="86" y="26" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="800" fill="var(--diagram-title, #0F172A)">NETWORK &amp; LOGS (10/10)</text>
+
+    <!-- Animated Status Indicator -->
+    <circle cx="340" cy="21" r="5" fill="var(--diagram-accent, #0284C7)" class="pulse-3"/>
+
+    <!-- Section Focus Prompt -->
+    <text x="14" y="60" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="600" fill="var(--diagram-text-muted, #64748B)">Are sockets listening or services throwing errors?</text>
+
+    <!-- Item 7: ss -tulpn -->
+    <g transform="translate(12, 70)">
+      <rect width="336" height="94" rx="8" fill="var(--diagram-surface-sub, #F1F5F9)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+      <!-- Command Chip -->
+      <rect x="12" y="8" width="92" height="20" rx="4" fill="var(--diagram-code-bg, #0F172A)"/>
+      <text x="58" y="22" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10.5" font-weight="700" fill="var(--diagram-code-text, #38BDF8)" text-anchor="middle">ss -tulpn</text>
+      <!-- Role Tag -->
+      <rect x="198" y="8" width="126" height="20" rx="4" fill="var(--diagram-accent-surface, #F0F9FF)" stroke="var(--diagram-accent-border, #BAE6FD)" stroke-width="1"/>
+      <text x="261" y="22" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-accent, #0284C7)" text-anchor="middle">SOCKETS &amp; PORT BIND</text>
+      <!-- Description -->
+      <text x="12" y="44" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="var(--diagram-text, #1E293B)">
+        <tspan x="12" dy="0">Maps listening TCP/UDP ports to owning PID and process name.</tspan>
+        <tspan x="12" dy="14" fill="var(--diagram-text-muted, #64748B)">Confirms binding interface (0.0.0.0 vs 127.0.0.1 loopback).</tspan>
+      </text>
+      <!-- Threshold Pill -->
+      <rect x="12" y="66" width="312" height="20" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent-border, #BAE6FD)" stroke-width="1"/>
+      <text x="18" y="80" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-accent, #0284C7)">Check: Unbound ports, port collision, or backlogged sockets</text>
+    </g>
+
+    <!-- Item 8: ping <host> -->
+    <g transform="translate(12, 172)">
+      <rect width="336" height="94" rx="8" fill="var(--diagram-surface-sub, #F1F5F9)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+      <!-- Command Chip -->
+      <rect x="12" y="8" width="98" height="20" rx="4" fill="var(--diagram-code-bg, #0F172A)"/>
+      <text x="61" y="22" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10.5" font-weight="700" fill="var(--diagram-code-text, #38BDF8)" text-anchor="middle">ping &lt;host&gt;</text>
+      <!-- Role Tag -->
+      <rect x="196" y="8" width="128" height="20" rx="4" fill="var(--diagram-accent-surface, #F0F9FF)" stroke="var(--diagram-accent-border, #BAE6FD)" stroke-width="1"/>
+      <text x="260" y="22" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-accent, #0284C7)" text-anchor="middle">LATENCY &amp; PACKET LOSS</text>
+      <!-- Description -->
+      <text x="12" y="44" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="var(--diagram-text, #1E293B)">
+        <tspan x="12" dy="0">Tests reachability and round-trip time (RTT) to gateways or APIs.</tspan>
+        <tspan x="12" dy="14" fill="var(--diagram-text-muted, #64748B)">Isolates whether slowness stems from upstream network transit.</tspan>
+      </text>
+      <!-- Threshold Pill -->
+      <rect x="12" y="66" width="312" height="20" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent-border, #BAE6FD)" stroke-width="1"/>
+      <text x="18" y="80" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-accent, #0284C7)">Alert: &gt; 1% packet loss or jitter indicates network path degradation</text>
+    </g>
+
+    <!-- Item 9: dmesg -T | tail -->
+    <g transform="translate(12, 274)">
+      <rect width="336" height="94" rx="8" fill="var(--diagram-surface-sub, #F1F5F9)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+      <!-- Command Chip -->
+      <rect x="12" y="8" width="120" height="20" rx="4" fill="var(--diagram-code-bg, #0F172A)"/>
+      <text x="72" y="22" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10.5" font-weight="700" fill="var(--diagram-code-text, #38BDF8)" text-anchor="middle">dmesg -T | tail</text>
+      <!-- Role Tag -->
+      <rect x="182" y="8" width="142" height="20" rx="4" fill="var(--diagram-danger-surface, #FEF2F2)" stroke="var(--diagram-danger-border, #FECACA)" stroke-width="1"/>
+      <text x="253" y="22" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-danger, #DC2626)" text-anchor="middle">OOM KILLER &amp; KERNEL</text>
+      <!-- Description -->
+      <text x="12" y="44" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="var(--diagram-text, #1E293B)">
+        <tspan x="12" dy="0">Dumps kernel ring buffer messages with human-readable timestamps.</tspan>
+        <tspan x="12" dy="14" fill="var(--diagram-text-muted, #64748B)">Catches disk controller failures and Out-Of-Memory (OOM) kills.</tspan>
+      </text>
+      <!-- Threshold Pill -->
+      <rect x="12" y="66" width="312" height="20" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-danger-border, #FECACA)" stroke-width="1"/>
+      <text x="18" y="80" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-danger, #DC2626)">Alert: "Out of memory: Kill process" proves kernel terminated apps</text>
+    </g>
+
+    <!-- Item 10: journalctl -xe -->
+    <g transform="translate(12, 376)">
+      <rect width="336" height="106" rx="8" fill="var(--diagram-surface-sub, #F1F5F9)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+      <!-- Command Chip -->
+      <rect x="12" y="8" width="124" height="20" rx="4" fill="var(--diagram-code-bg, #0F172A)"/>
+      <text x="74" y="22" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10.5" font-weight="700" fill="var(--diagram-code-text, #38BDF8)" text-anchor="middle">journalctl -xe</text>
+      <!-- Role Tag -->
+      <rect x="184" y="8" width="140" height="20" rx="4" fill="var(--diagram-accent-surface, #F0F9FF)" stroke="var(--diagram-accent-border, #BAE6FD)" stroke-width="1"/>
+      <text x="254" y="22" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-accent, #0284C7)" text-anchor="middle">SERVICE ERROR TRACES</text>
+      <!-- Description -->
+      <text x="12" y="44" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="var(--diagram-text, #1E293B)">
+        <tspan x="12" dy="0">Systemd journal error logs jumped to the end with explanations.</tspan>
+        <tspan x="12" dy="14" fill="var(--diagram-text-muted, #64748B)">Pinpoints failed services, crashing daemon units, and bad configs.</tspan>
+      </text>
+      <!-- Threshold Pill -->
+      <rect x="12" y="74" width="312" height="22" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent-border, #BAE6FD)" stroke-width="1"/>
+      <text x="18" y="89" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-accent, #0284C7)">Check: systemd unit exit codes (e.g. status=1/FAILURE, SIGSEGV)</text>
+    </g>
+
+    <!-- Bring Card Outer Border to Front -->
+    <rect width="360" height="498" rx="12" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1.5"/>
+  </g>
+
+  <!-- ========================================== -->
+  <!-- BOTTOM SUMMARY RAIL: SRE TRIAGE PRINCIPLES -->
+  <!-- ========================================== -->
+  <g transform="translate(26, 616)">
+    <rect width="1128" height="84" rx="10" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1.5" filter="url(#card-shadow)"/>
+
+    <!-- Pillar 1 -->
+    <g transform="translate(18, 14)">
+      <rect width="348" height="56" rx="6" fill="var(--diagram-surface-sub, #F1F5F9)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+      <text x="14" y="22" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="800" fill="var(--diagram-warning, #D97706)">1. CORRELATE LOAD WITH VCPUS</text>
+      <text x="14" y="38" font-family="Inter,Arial,sans-serif" font-size="10" fill="var(--diagram-text-muted, #64748B)">
+        <tspan x="14" dy="0">Check nproc before judging uptime. Load 8.0 on a 4-core box is</tspan>
+        <tspan x="14" dy="13">severely saturated; on a 64-core host, it is virtually idle.</tspan>
+      </text>
+    </g>
+
+    <!-- Pillar 2 -->
+    <g transform="translate(390, 14)">
+      <rect width="348" height="56" rx="6" fill="var(--diagram-surface-sub, #F1F5F9)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+      <text x="14" y="22" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="800" fill="var(--diagram-purple, #7C3AED)">2. IDENTIFY DISK I/O BOTTLENECK</text>
+      <text x="14" y="38" font-family="Inter,Arial,sans-serif" font-size="10" fill="var(--diagram-text-muted, #64748B)">
+        <tspan x="14" dy="0">High load with low %us (user CPU) and high %wa (I/O wait) means</tspan>
+        <tspan x="14" dy="13">the processor is healthy but blocked on slow or saturated storage.</tspan>
+      </text>
+    </g>
+
+    <!-- Pillar 3 -->
+    <g transform="translate(762, 14)">
+      <rect width="348" height="56" rx="6" fill="var(--diagram-surface-sub, #F1F5F9)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
+      <text x="14" y="22" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="800" fill="var(--diagram-accent, #0284C7)">3. NEVER RESTART BLINDLY</text>
+      <text x="14" y="38" font-family="Inter,Arial,sans-serif" font-size="10" fill="var(--diagram-text-muted, #64748B)">
+        <tspan x="14" dy="0">Check dmesg -T and journalctl -xe before rebooting. A restart</tspan>
+        <tspan x="14" dy="13">wipes live diagnostic state, sockets, and pending crash evidence.</tspan>
+      </text>
+    </g>
+  </g>
+</svg>

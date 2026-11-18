@@ -656,10 +656,15 @@ before changing the system:
      - ``ss -tulpn``
      - Confirm daemon process is bound to the expected interface (``0.0.0.0`` vs ``127.0.0.1``).
 
+For the complete 10-command SRE diagnostic runbook, correlation matrix, and triage
+infographic, see :ref:`slow-server-10-commands` in
+:doc:`Server Health Checks and Performance Triage <../server_health_checks>`.
+
 Related Documentation
 ---------------------
 
 * :doc:`Linux Command Reference <commands>`
+* :doc:`Server Health Checks and Performance Triage <../server_health_checks>`
 * :doc:`Linux System Administration <system_administration>`
 * :doc:`Bash Scripting and Task Automation <bash_scripting>`
 * :doc:`Rsync File Synchronization <rsync>`

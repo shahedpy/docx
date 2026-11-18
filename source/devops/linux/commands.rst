@@ -863,7 +863,9 @@ Inspect system operating duration and CPU run queue metrics:
 Load averages represent the average number of threads in a runnable state (using CPU
 or waiting for CPU) or uninterruptible sleep state (waiting for disk I/O) over 1,
 5, and 15 minutes. On a 4-core CPU, a load average of 4.0 indicates 100% capacity;
-values above 4.0 indicate processes are queuing.
+values above 4.0 indicate processes are queuing. For the structured three-phase
+diagnostic triage across CPU, memory, storage I/O, network, and system logs, see
+:ref:`slow-server-10-commands` in :doc:`Server Health Checks and Performance Triage <../server_health_checks>`.
 
 System Hostname Management
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
