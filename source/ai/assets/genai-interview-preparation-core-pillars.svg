@@ -1,0 +1,334 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="100%" height="100%" role="img" aria-labelledby="pillars-title pillars-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="pillars-title">Generative AI Interview Preparation: 6 Core Engineering Pillars</title>
+  <desc id="pillars-desc">Architecture and roadmap covering the six pillars of GenAI engineering interviews: LLM Fundamentals, Retrieval-Augmented Generation, Autonomous Agents, Model Evaluation, Fine-Tuning and Alignment, and Production Serving.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #F4F1FF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F4F1FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #6D4AFF;
+        --diagram-accent-surface: #F4F1FF;
+        --diagram-accent-border: #DDD6FE;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-text: #D9FBEF;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --diagram-pill-bg: #F1F5F9;
+        --diagram-pill-border: #CBD5E1;
+        --diagram-pill-text: #334155;
+        --diagram-highlight: #D97706;
+        --diagram-highlight-bg: #FEF3C7;
+        --diagram-success: #059669;
+        --diagram-success-bg: #D1FAE5;
+        --diagram-cyan: #0284C7;
+        --diagram-cyan-bg: #E0F2FE;
+        --diagram-rose: #E11D48;
+        --diagram-rose-bg: #FFE4E6;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-bg-start: #152232;
+          --diagram-bg-end: #221D42;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #30285C;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-accent: #A78BFA;
+          --diagram-accent-surface: #30285C;
+          --diagram-accent-border: #5B4896;
+          --diagram-code-bg: #0B131E;
+          --diagram-code-border: #2D3F56;
+          --diagram-code-text: #A7F3D0;
+          --badge-accent-text: #0F172A;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+          --diagram-pill-bg: #1A2536;
+          --diagram-pill-border: #334458;
+          --diagram-pill-text: #CBD5E1;
+          --diagram-highlight: #FBBF24;
+          --diagram-highlight-bg: #3B2A10;
+          --diagram-success: #34D399;
+          --diagram-success-bg: #064E3B;
+          --diagram-cyan: #38BDF8;
+          --diagram-cyan-bg: #0C4A6E;
+          --diagram-rose: #FB7185;
+          --diagram-rose-bg: #4C0519;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-bg-start: #152232;
+        --diagram-bg-end: #221D42;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #30285C;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-accent: #A78BFA;
+        --diagram-accent-surface: #30285C;
+        --diagram-accent-border: #5B4896;
+        --diagram-code-bg: #0B131E;
+        --diagram-code-border: #2D3F56;
+        --diagram-code-text: #A7F3D0;
+        --badge-accent-text: #0F172A;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+        --diagram-pill-bg: #1A2536;
+        --diagram-pill-border: #334458;
+        --diagram-pill-text: #CBD5E1;
+        --diagram-highlight: #FBBF24;
+        --diagram-highlight-bg: #3B2A10;
+        --diagram-success: #34D399;
+        --diagram-success-bg: #064E3B;
+        --diagram-cyan: #38BDF8;
+        --diagram-cyan-bg: #0C4A6E;
+        --diagram-rose: #FB7185;
+        --diagram-rose-bg: #4C0519;
+      }
+      .font-sans {
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      }
+      .font-mono {
+        font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+      }
+      .flow-path {
+        stroke-dasharray: 6 4;
+        animation: flowDash 20s linear infinite;
+      }
+      @keyframes flowDash {
+        to {
+          stroke-dashoffset: -100;
+        }
+      }
+      .pulse-dot {
+        animation: pulseOpacity 2.5s ease-in-out infinite;
+      }
+      @keyframes pulseOpacity {
+        0%, 100% { opacity: 0.3; transform: scale(0.9); }
+        50% { opacity: 1; transform: scale(1.1); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-path, .pulse-dot {
+          animation: none !important;
+        }
+        .flow-packet {
+          display: none !important;
+        }
+      }
+    </style>
+
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="var(--diagram-bg-start, #FFFFFF)" />
+      <stop offset="100%" stop-color="var(--diagram-bg-end, #F4F1FF)" />
+    </linearGradient>
+
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--diagram-accent, #6D4AFF)" />
+    </marker>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--diagram-cyan, #0284C7)" />
+    </marker>
+    <marker id="arrow-success" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--diagram-success, #059669)" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="960" height="440" rx="12" fill="url(#bgGrad)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1" />
+
+  <!-- Header Section -->
+  <g transform="translate(40, 24)">
+    <rect x="0" y="0" width="168" height="24" rx="12" fill="var(--diagram-accent-surface, #F4F1FF)" stroke="var(--diagram-accent-border, #DDD6FE)" stroke-width="1" />
+    <text x="84" y="16" class="font-sans" font-size="11" font-weight="700" fill="var(--diagram-accent, #6D4AFF)" text-anchor="middle" letter-spacing="0.06em">GENAI INTERVIEW PREP</text>
+
+    <text x="0" y="44" class="font-sans" font-size="20" font-weight="700" fill="var(--diagram-title, #0F172A)">Generative AI Engineering: 6 Core Interview Pillars</text>
+    <text x="0" y="62" class="font-sans" font-size="12" fill="var(--diagram-text-muted, #475569)">Essential knowledge areas required for senior GenAI engineering, model evaluation, and production deployment interviews.</text>
+  </g>
+
+  <!-- Connecting Rail between Rows -->
+
+  <!-- ROW 1: Pillars 1, 2, 3 -->
+  <!-- Card 1: LLM Fundamentals -->
+  <g transform="translate(40, 100)">
+    <rect x="0" y="0" width="270" height="130" rx="8" fill="var(--diagram-surface, #FFFFFF)" />
+    <path d="M 0 8 Q 0 0 8 0 L 262 0 Q 270 0 270 8 L 270 28 L 0 28 Z" fill="var(--diagram-accent-surface, #F4F1FF)" />
+    <line x1="0" y1="28" x2="270" y2="28" stroke="var(--diagram-accent-border, #DDD6FE)" stroke-width="1" />
+    <rect x="12" y="7" width="28" height="14" rx="4" fill="var(--diagram-accent, #6D4AFF)" />
+    <text x="26" y="18" class="font-sans" font-size="9" font-weight="700" fill="var(--badge-accent-text, #FFFFFF)" text-anchor="middle">01</text>
+    <text x="48" y="19" class="font-sans" font-size="12" font-weight="700" fill="var(--diagram-accent, #6D4AFF)">LLM Fundamentals</text>
+
+    <g transform="translate(14, 38)">
+      <circle cx="4" cy="9" r="2.5" fill="var(--diagram-accent, #6D4AFF)" />
+      <text x="14" y="13" class="font-sans" font-size="11.5" fill="var(--diagram-text, #1E293B)">Tokenization (BPE, WordPiece)</text>
+
+      <circle cx="4" cy="30" r="2.5" fill="var(--diagram-accent, #6D4AFF)" />
+      <text x="14" y="34" class="font-sans" font-size="11.5" fill="var(--diagram-text, #1E293B)">Embeddings &amp; Vector Space</text>
+
+      <circle cx="4" cy="51" r="2.5" fill="var(--diagram-accent, #6D4AFF)" />
+      <text x="14" y="55" class="font-sans" font-size="11.5" fill="var(--diagram-text, #1E293B)">Attention (MHA/GQA) + KV Cache</text>
+
+      <circle cx="4" cy="72" r="2.5" fill="var(--diagram-accent, #6D4AFF)" />
+      <text x="14" y="76" class="font-sans" font-size="11.5" fill="var(--diagram-text, #1E293B)">Temperature, Top-p &amp; Sampling</text>
+    </g>
+    <rect x="0" y="0" width="270" height="130" rx="8" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5" />
+  </g>
+
+  <!-- Connector 1 -> 2 -->
+  <line x1="310" y1="165" x2="344" y2="165" stroke="var(--diagram-accent, #6D4AFF)" stroke-width="2" marker-end="url(#arrow-accent)" />
+
+  <!-- Card 2: RAG Systems -->
+  <g transform="translate(345, 100)">
+    <rect x="0" y="0" width="270" height="130" rx="8" fill="var(--diagram-surface, #FFFFFF)" />
+    <path d="M 0 8 Q 0 0 8 0 L 262 0 Q 270 0 270 8 L 270 28 L 0 28 Z" fill="var(--diagram-cyan-bg, #E0F2FE)" />
+    <line x1="0" y1="28" x2="270" y2="28" stroke="var(--diagram-cyan, #0284C7)" stroke-width="1" />
+    <rect x="12" y="7" width="28" height="14" rx="4" fill="var(--diagram-cyan, #0284C7)" />
+    <text x="26" y="18" class="font-sans" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">02</text>
+    <text x="48" y="19" class="font-sans" font-size="12" font-weight="700" fill="var(--diagram-cyan, #0284C7)">RAG Architecture</text>
+
+    <g transform="translate(14, 38)">
+      <circle cx="4" cy="9" r="2.5" fill="var(--diagram-cyan, #0284C7)" />
+      <text x="14" y="13" class="font-sans" font-size="11.5" fill="var(--diagram-text, #1E293B)">Chunking (Semantic &amp; Layout-Aware)</text>
+
+      <circle cx="4" cy="30" r="2.5" fill="var(--diagram-cyan, #0284C7)" />
+      <text x="14" y="34" class="font-sans" font-size="11.5" fill="var(--diagram-text, #1E293B)">Vector Search (HNSW, IVF Indexing)</text>
+
+      <circle cx="4" cy="51" r="2.5" fill="var(--diagram-cyan, #0284C7)" />
+      <text x="14" y="55" class="font-sans" font-size="11.5" fill="var(--diagram-text, #1E293B)">Hybrid Search (Dense + BM25 &amp; RRF)</text>
+
+      <circle cx="4" cy="72" r="2.5" fill="var(--diagram-cyan, #0284C7)" />
+      <text x="14" y="76" class="font-sans" font-size="11.5" fill="var(--diagram-text, #1E293B)">Cross-Encoder Reranking</text>
+    </g>
+    <rect x="0" y="0" width="270" height="130" rx="8" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5" />
+  </g>
+
+  <!-- Connector 2 -> 3 -->
+  <line x1="614" y1="165" x2="648" y2="165" stroke="var(--diagram-cyan, #0284C7)" stroke-width="2" marker-end="url(#arrow-cyan)" />
+
+  <!-- Card 3: Autonomous Agents -->
+  <g transform="translate(650, 100)">
+    <rect x="0" y="0" width="270" height="130" rx="8" fill="var(--diagram-surface, #FFFFFF)" />
+    <path d="M 0 8 Q 0 0 8 0 L 262 0 Q 270 0 270 8 L 270 28 L 0 28 Z" fill="var(--diagram-highlight-bg, #FEF3C7)" />
+    <line x1="0" y1="28" x2="270" y2="28" stroke="var(--diagram-highlight, #D97706)" stroke-width="1" />
+    <rect x="12" y="7" width="28" height="14" rx="4" fill="var(--diagram-highlight, #D97706)" />
+    <text x="26" y="18" class="font-sans" font-size="9" font-weight="700" fill="var(--badge-warning-text, #FFFFFF)" text-anchor="middle">03</text>
+    <text x="48" y="19" class="font-sans" font-size="12" font-weight="700" fill="var(--diagram-highlight, #D97706)">Autonomous Agents</text>
+
+    <g transform="translate(14, 38)">
+      <circle cx="4" cy="9" r="2.5" fill="var(--diagram-highlight, #D97706)" />
+      <text x="14" y="13" class="font-sans" font-size="11.5" fill="var(--diagram-text, #1E293B)">ReAct Loop (Think &#8594; Act &#8594; Observe)</text>
+
+      <circle cx="4" cy="30" r="2.5" fill="var(--diagram-highlight, #D97706)" />
+      <text x="14" y="34" class="font-sans" font-size="11.5" fill="var(--diagram-text, #1E293B)">Tool Calling &amp; Schema Validation</text>
+
+      <circle cx="4" cy="51" r="2.5" fill="var(--diagram-highlight, #D97706)" />
+      <text x="14" y="55" class="font-sans" font-size="11.5" fill="var(--diagram-text, #1E293B)">Memory (Short-Term &amp; Episodic)</text>
+
+      <circle cx="4" cy="72" r="2.5" fill="var(--diagram-highlight, #D97706)" />
+      <text x="14" y="76" class="font-sans" font-size="11.5" fill="var(--diagram-text, #1E293B)">Model Context Protocol (MCP)</text>
+    </g>
+    <rect x="0" y="0" width="270" height="130" rx="8" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5" />
+  </g>
+
+  <!-- ROW 2: Pillars 6, 5, 4 (Right-to-Left or 4, 5, 6) -->
+  <!-- Let's organize Row 2: Pillar 4 (left), Pillar 5 (middle), Pillar 6 (right) with top-down arrow transitions -->
+
+  <!-- Card 4: LLM Evaluation -->
+  <g transform="translate(40, 260)">
+    <rect x="0" y="0" width="270" height="130" rx="8" fill="var(--diagram-surface, #FFFFFF)" />
+    <path d="M 0 8 Q 0 0 8 0 L 262 0 Q 270 0 270 8 L 270 28 L 0 28 Z" fill="var(--diagram-rose-bg, #FFE4E6)" />
+    <line x1="0" y1="28" x2="270" y2="28" stroke="var(--diagram-rose, #E11D48)" stroke-width="1" />
+    <rect x="12" y="7" width="28" height="14" rx="4" fill="var(--diagram-rose, #E11D48)" />
+    <text x="26" y="18" class="font-sans" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">04</text>
+    <text x="48" y="19" class="font-sans" font-size="12" font-weight="700" fill="var(--diagram-rose, #E11D48)">Model Evaluation (Evals)</text>
+
+    <g transform="translate(14, 38)">
+      <circle cx="4" cy="9" r="2.5" fill="var(--diagram-rose, #E11D48)" />
+      <text x="14" y="13" class="font-sans" font-size="11.5" fill="var(--diagram-text, #1E293B)">Golden Dataset Benchmark Design</text>
+
+      <circle cx="4" cy="30" r="2.5" fill="var(--diagram-rose, #E11D48)" />
+      <text x="14" y="34" class="font-sans" font-size="11.5" fill="var(--diagram-text, #1E293B)">LLM-as-a-Judge &amp; Bias Mitigation</text>
+
+      <circle cx="4" cy="51" r="2.5" fill="var(--diagram-rose, #E11D48)" />
+      <text x="14" y="55" class="font-sans" font-size="11.5" fill="var(--diagram-text, #1E293B)">Faithfulness (Hallucination Metric)</text>
+
+      <circle cx="4" cy="72" r="2.5" fill="var(--diagram-rose, #E11D48)" />
+      <text x="14" y="76" class="font-sans" font-size="11.5" fill="var(--diagram-text, #1E293B)">Context Precision &amp; Context Recall</text>
+    </g>
+    <rect x="0" y="0" width="270" height="130" rx="8" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5" />
+  </g>
+
+  <!-- Connector 4 -> 5 -->
+  <line x1="310" y1="325" x2="344" y2="325" stroke="var(--diagram-rose, #E11D48)" stroke-width="2" marker-end="url(#arrow-accent)" />
+
+  <!-- Card 5: Fine-Tuning & Alignment -->
+  <g transform="translate(345, 260)">
+    <rect x="0" y="0" width="270" height="130" rx="8" fill="var(--diagram-surface, #FFFFFF)" />
+    <path d="M 0 8 Q 0 0 8 0 L 262 0 Q 270 0 270 8 L 270 28 L 0 28 Z" fill="var(--diagram-accent-surface, #F4F1FF)" />
+    <line x1="0" y1="28" x2="270" y2="28" stroke="var(--diagram-accent-border, #DDD6FE)" stroke-width="1" />
+    <rect x="12" y="7" width="28" height="14" rx="4" fill="var(--diagram-accent, #6D4AFF)" />
+    <text x="26" y="18" class="font-sans" font-size="9" font-weight="700" fill="var(--badge-accent-text, #FFFFFF)" text-anchor="middle">05</text>
+    <text x="48" y="19" class="font-sans" font-size="12" font-weight="700" fill="var(--diagram-accent, #6D4AFF)">Fine-Tuning &amp; Alignment</text>
+
+    <g transform="translate(14, 38)">
+      <circle cx="4" cy="9" r="2.5" fill="var(--diagram-accent, #6D4AFF)" />
+      <text x="14" y="13" class="font-sans" font-size="11.5" fill="var(--diagram-text, #1E293B)">RAG vs Fine-Tuning Decision Rules</text>
+
+      <circle cx="4" cy="30" r="2.5" fill="var(--diagram-accent, #6D4AFF)" />
+      <text x="14" y="34" class="font-sans" font-size="11.5" fill="var(--diagram-text, #1E293B)">Supervised Fine-Tuning (SFT)</text>
+
+      <circle cx="4" cy="51" r="2.5" fill="var(--diagram-accent, #6D4AFF)" />
+      <text x="14" y="55" class="font-sans" font-size="11.5" fill="var(--diagram-text, #1E293B)">Parameter-Efficient LoRA / QLoRA</text>
+
+      <circle cx="4" cy="72" r="2.5" fill="var(--diagram-accent, #6D4AFF)" />
+      <text x="14" y="76" class="font-sans" font-size="11.5" fill="var(--diagram-text, #1E293B)">Preference Alignment: DPO vs RLHF</text>
+    </g>
+    <rect x="0" y="0" width="270" height="130" rx="8" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5" />
+  </g>
+
+  <!-- Connector 5 -> 6 -->
+  <line x1="614" y1="325" x2="648" y2="325" stroke="var(--diagram-accent, #6D4AFF)" stroke-width="2" marker-end="url(#arrow-success)" />
+
+  <!-- Card 6: Production Engineering -->
+  <g transform="translate(650, 260)">
+    <rect x="0" y="0" width="270" height="130" rx="8" fill="var(--diagram-surface, #FFFFFF)" />
+    <path d="M 0 8 Q 0 0 8 0 L 262 0 Q 270 0 270 8 L 270 28 L 0 28 Z" fill="var(--diagram-success-bg, #D1FAE5)" />
+    <line x1="0" y1="28" x2="270" y2="28" stroke="var(--diagram-success, #059669)" stroke-width="1" />
+    <rect x="12" y="7" width="28" height="14" rx="4" fill="var(--diagram-success, #059669)" />
+    <text x="26" y="18" class="font-sans" font-size="9" font-weight="700" fill="var(--badge-success-text, #FFFFFF)" text-anchor="middle">06</text>
+    <text x="48" y="19" class="font-sans" font-size="12" font-weight="700" fill="var(--diagram-success, #059669)">Production Deployment</text>
+
+    <g transform="translate(14, 38)">
+      <circle cx="4" cy="9" r="2.5" fill="var(--diagram-success, #059669)" />
+      <text x="14" y="13" class="font-sans" font-size="11.5" fill="var(--diagram-text, #1E293B)">Latency, TTFT &amp; SSE Streaming</text>
+
+      <circle cx="4" cy="30" r="2.5" fill="var(--diagram-success, #059669)" />
+      <text x="14" y="34" class="font-sans" font-size="11.5" fill="var(--diagram-text, #1E293B)">Prompt Prefix &amp; Semantic Caching</text>
+
+      <circle cx="4" cy="51" r="2.5" fill="var(--diagram-success, #059669)" />
+      <text x="14" y="55" class="font-sans" font-size="11.5" fill="var(--diagram-text, #1E293B)">Cost Control &amp; Model Routing</text>
+
+      <circle cx="4" cy="72" r="2.5" fill="var(--diagram-success, #059669)" />
+      <text x="14" y="76" class="font-sans" font-size="11.5" fill="var(--diagram-text, #1E293B)">Dual-Perimeter Safety Guardrails</text>
+    </g>
+  </g>
+
+  <!-- Bottom Takeaway Banner -->
+  <g transform="translate(40, 404)">
+    <text x="0" y="12" class="font-sans" font-size="11" font-weight="600" fill="var(--diagram-text-muted, #475569)">Interview Success Strategy:</text>
+    <text x="185" y="12" class="font-sans" font-size="11" fill="var(--diagram-text, #1E293B)">Master the trade-offs between accuracy, latency, and cost across all 6 architectural layers.</text>
+  </g>
+</svg>

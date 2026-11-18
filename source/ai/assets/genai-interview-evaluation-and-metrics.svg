@@ -1,0 +1,289 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="100%" height="100%" role="img" aria-labelledby="eval-prep-title eval-prep-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="eval-prep-title">LLM Evaluation: Golden Datasets, LLM-as-a-Judge, and RAG Triad Metrics</title>
+  <desc id="eval-prep-desc">Illustrates the automated LLM evaluation pipeline featuring golden dataset benchmarking, LLM-as-a-judge scoring rubrics, and the core RAG evaluation metrics: Faithfulness, Context Precision, and Context Recall.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #FFF1F2;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #FFE4E6;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #E11D48;
+        --diagram-accent-surface: #FFE4E6;
+        --diagram-accent-border: #FECDD3;
+        --diagram-code-bg: #1F1218;
+        --diagram-code-border: #381E29;
+        --diagram-code-text: #FFE4E6;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --diagram-pill-bg: #F1F5F9;
+        --diagram-pill-border: #CBD5E1;
+        --diagram-pill-text: #334155;
+        --diagram-highlight: #D97706;
+        --diagram-highlight-bg: #FEF3C7;
+        --diagram-success: #059669;
+        --diagram-success-bg: #D1FAE5;
+        --diagram-cyan: #0284C7;
+        --diagram-cyan-bg: #E0F2FE;
+        --diagram-bar-bg: #E2E8F0;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-bg-start: #1F1018;
+          --diagram-bg-end: #1E293B;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #4C0519;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-accent: #FB7185;
+          --diagram-accent-surface: #4C0519;
+          --diagram-accent-border: #881337;
+          --diagram-code-bg: #14070D;
+          --diagram-code-border: #2B111D;
+          --diagram-code-text: #FECDD3;
+          --badge-accent-text: #0F172A;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+          --diagram-pill-bg: #1A2536;
+          --diagram-pill-border: #334458;
+          --diagram-pill-text: #CBD5E1;
+          --diagram-highlight: #FBBF24;
+          --diagram-highlight-bg: #3B2A10;
+          --diagram-success: #34D399;
+          --diagram-success-bg: #064E3B;
+          --diagram-cyan: #38BDF8;
+          --diagram-cyan-bg: #0C4A6E;
+          --diagram-bar-bg: #2B3A4F;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-bg-start: #1F1018;
+        --diagram-bg-end: #1E293B;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #4C0519;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-accent: #FB7185;
+        --diagram-accent-surface: #4C0519;
+        --diagram-accent-border: #881337;
+        --diagram-code-bg: #14070D;
+        --diagram-code-border: #2B111D;
+        --diagram-code-text: #FECDD3;
+        --badge-accent-text: #0F172A;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+        --diagram-pill-bg: #1A2536;
+        --diagram-pill-border: #334458;
+        --diagram-pill-text: #CBD5E1;
+        --diagram-highlight: #FBBF24;
+        --diagram-highlight-bg: #3B2A10;
+        --diagram-success: #34D399;
+        --diagram-success-bg: #064E3B;
+        --diagram-cyan: #38BDF8;
+        --diagram-cyan-bg: #0C4A6E;
+        --diagram-bar-bg: #2B3A4F;
+      }
+      .font-sans {
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      }
+      .font-mono {
+        font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+      }
+      .test-dot {
+        animation: testDotPulse 2s ease-in-out infinite;
+      }
+      @keyframes testDotPulse {
+        0%, 100% { opacity: 0.4; }
+        50% { opacity: 1; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .test-dot {
+          animation: none !important;
+        }
+      }
+    </style>
+
+    <linearGradient id="evalBgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="var(--diagram-bg-start, #FFFFFF)" />
+      <stop offset="100%" stop-color="var(--diagram-bg-end, #F4F1FF)" />
+    </linearGradient>
+
+    <marker id="arrow-eval-rose" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--diagram-accent, #6D4AFF)" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="960" height="420" rx="12" fill="url(#evalBgGrad)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
+
+  <!-- Header -->
+  <g transform="translate(36, 24)">
+    <rect x="0" y="0" width="168" height="22" rx="11" fill="var(--diagram-accent-surface, #F4F1FF)" stroke="var(--diagram-accent-border, #DDD6FE)" stroke-width="1" />
+    <text x="84" y="15" class="font-sans" font-size="10" font-weight="700" fill="var(--diagram-accent, #6D4AFF)" text-anchor="middle" letter-spacing="0.06em">PILLAR 04: EVALUATION</text>
+
+    <text x="0" y="44" class="font-sans" font-size="19" font-weight="700" fill="var(--diagram-title, #0F172A)">Model Evaluation (Evals): Golden Benchmarks &amp; RAG Triad</text>
+    <text x="0" y="60" class="font-sans" font-size="12" fill="var(--diagram-text-muted, #475569)">Systematic testing with golden datasets, LLM-as-a-judge scoring rubrics, and quantitative hallucination metrics.</text>
+  </g>
+
+  <!-- Left: Golden Dataset Test Suite -->
+  <g transform="translate(36, 96)">
+    <rect x="0" y="0" width="220" height="270" rx="10" fill="var(--diagram-surface, #FFFFFF)" />
+    <path d="M 0 10 Q 0 0 10 0 L 210 0 Q 220 0 220 10 L 220 30 L 0 30 Z" fill="var(--diagram-accent-surface, #F4F1FF)" />
+    <line x1="0" y1="30" x2="220" y2="30" stroke="var(--diagram-accent-border, #DDD6FE)" stroke-width="1" />
+    <text x="14" y="20" class="font-sans" font-size="11.5" font-weight="700" fill="var(--diagram-accent, #6D4AFF)">01. Golden Test Suite</text>
+
+    <!-- Test Cards -->
+    <g transform="translate(14, 44)">
+      <g transform="translate(0, 0)">
+        <rect x="0" y="0" width="192" height="36" rx="6" fill="var(--diagram-pill-bg, #F1F5F9)" stroke="var(--diagram-pill-border, #CBD5E1)" stroke-width="1" />
+        <circle cx="14" cy="18" r="4" fill="var(--diagram-success, #059669)" />
+        <text x="26" y="17" class="font-sans" font-size="10.5" font-weight="700" fill="var(--diagram-text, #1E293B)">Test 01: Factual Recall</text>
+        <text x="26" y="29" class="font-mono" font-size="8.5" fill="var(--diagram-text-muted, #475569)">Ground truth Q&amp;A pair</text>
+      </g>
+
+      <g transform="translate(0, 44)">
+        <rect x="0" y="0" width="192" height="36" rx="6" fill="var(--diagram-pill-bg, #F1F5F9)" stroke="var(--diagram-pill-border, #CBD5E1)" stroke-width="1" />
+        <circle cx="14" cy="18" r="4" fill="var(--diagram-cyan, #0284C7)" />
+        <text x="26" y="17" class="font-sans" font-size="10.5" font-weight="700" fill="var(--diagram-text, #1E293B)">Test 02: Multi-Hop Reasoning</text>
+        <text x="26" y="29" class="font-mono" font-size="8.5" fill="var(--diagram-text-muted, #475569)">Cross-document synthesis</text>
+      </g>
+
+      <g transform="translate(0, 88)">
+        <rect x="0" y="0" width="192" height="36" rx="6" fill="var(--diagram-pill-bg, #F1F5F9)" stroke="var(--diagram-pill-border, #CBD5E1)" stroke-width="1" />
+        <circle cx="14" cy="18" r="4" fill="var(--diagram-highlight, #D97706)" />
+        <text x="26" y="17" class="font-sans" font-size="10.5" font-weight="700" fill="var(--diagram-text, #1E293B)">Test 03: Negative / Refusal</text>
+        <text x="26" y="29" class="font-mono" font-size="8.5" fill="var(--diagram-text-muted, #475569)">Out-of-domain prompt</text>
+      </g>
+
+      <g transform="translate(0, 132)">
+        <rect x="0" y="0" width="192" height="36" rx="6" fill="var(--diagram-pill-bg, #F1F5F9)" stroke="var(--diagram-pill-border, #CBD5E1)" stroke-width="1" />
+        <circle cx="14" cy="18" r="4" fill="var(--diagram-accent, #6D4AFF)" />
+        <text x="26" y="17" class="font-sans" font-size="10.5" font-weight="700" fill="var(--diagram-text, #1E293B)">Test 04: Adversarial Injection</text>
+        <text x="26" y="29" class="font-mono" font-size="8.5" fill="var(--diagram-text-muted, #475569)">Jailbreak attempt defense</text>
+      </g>
+
+      <g transform="translate(0, 178)">
+        <text x="0" y="12" class="font-sans" font-size="10" font-weight="600" fill="var(--diagram-text-muted, #475569)">Dataset Scale: 200–500 curated cases</text>
+        <text x="0" y="26" class="font-sans" font-size="10" fill="var(--diagram-text-muted, #475569)">Human validated baseline</text>
+      </g>
+    </g>
+    <rect x="0" y="0" width="220" height="270" rx="10" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5" />
+  </g>
+
+  <!-- Connector Tests -> Judge -->
+  <line x1="256" y1="230" x2="292" y2="230" stroke="var(--diagram-accent, #6D4AFF)" stroke-width="2" marker-end="url(#arrow-eval-rose)" />
+
+  <!-- Middle: LLM-as-a-Judge -->
+  <g transform="translate(292, 96)">
+    <rect x="0" y="0" width="230" height="270" rx="10" fill="var(--diagram-surface, #FFFFFF)" />
+    <path d="M 0 10 Q 0 0 10 0 L 220 0 Q 230 0 230 10 L 230 30 L 0 30 Z" fill="var(--diagram-accent-surface, #F4F1FF)" />
+    <line x1="0" y1="30" x2="230" y2="30" stroke="var(--diagram-accent-border, #DDD6FE)" stroke-width="1" />
+    <text x="14" y="20" class="font-sans" font-size="11.5" font-weight="700" fill="var(--diagram-accent, #6D4AFF)">02. LLM-as-a-Judge Engine</text>
+
+    <!-- Judge Card -->
+    <g transform="translate(14, 44)">
+      <rect x="0" y="0" width="202" height="82" rx="8" fill="var(--diagram-code-bg, #101C2A)" stroke="var(--diagram-code-border, #25364A)" stroke-width="1.5" />
+      <rect x="12" y="10" width="80" height="18" rx="4" fill="var(--diagram-accent, #6D4AFF)" />
+      <text x="52" y="22" class="font-sans" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">FRONTIER LLM</text>
+
+      <text x="12" y="44" class="font-sans" font-size="11" font-weight="700" fill="var(--diagram-code-text, #D9FBEF)">Judge Model (e.g. GPT-4o)</text>
+      <text x="12" y="58" class="font-sans" font-size="8.5" fill="var(--diagram-code-text, #D9FBEF)">Evaluates outputs against rubrics</text>
+      <text x="12" y="70" class="font-sans" font-size="8.5" fill="var(--diagram-text-muted, #475569)">Mitigates position &amp; verbosity bias</text>
+    </g>
+
+    <!-- Bias Mitigations -->
+    <g transform="translate(14, 136)">
+      <text x="0" y="12" class="font-sans" font-size="10.5" font-weight="700" fill="var(--diagram-title, #0F172A)">Bias Mitigations Required:</text>
+
+      <g transform="translate(0, 20)">
+        <rect x="0" y="0" width="202" height="22" rx="4" fill="var(--diagram-pill-bg, #F1F5F9)" stroke="var(--diagram-pill-border, #CBD5E1)" stroke-width="1" />
+        <text x="8" y="15" class="font-sans" font-size="9.5" fill="var(--diagram-text, #1E293B)">• Position Bias &#8594; Swap option order (A/B)</text>
+      </g>
+
+      <g transform="translate(0, 46)">
+        <rect x="0" y="0" width="202" height="22" rx="4" fill="var(--diagram-pill-bg, #F1F5F9)" stroke="var(--diagram-pill-border, #CBD5E1)" stroke-width="1" />
+        <text x="8" y="15" class="font-sans" font-size="9.5" fill="var(--diagram-text, #1E293B)">• Verbosity Bias &#8594; Word count penalization</text>
+      </g>
+
+      <g transform="translate(0, 72)">
+        <rect x="0" y="0" width="202" height="22" rx="4" fill="var(--diagram-pill-bg, #F1F5F9)" stroke="var(--diagram-pill-border, #CBD5E1)" stroke-width="1" />
+        <text x="8" y="15" class="font-sans" font-size="9.5" fill="var(--diagram-text, #1E293B)">• Self-Enhancement &#8594; Cross-model family</text>
+      </g>
+    </g>
+    <rect x="0" y="0" width="230" height="270" rx="10" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5" />
+  </g>
+
+  <!-- Connector Judge -> Metrics -->
+  <line x1="522" y1="230" x2="558" y2="230" stroke="var(--diagram-accent, #6D4AFF)" stroke-width="2" marker-end="url(#arrow-eval-rose)" />
+
+  <!-- Right: Core Evaluation Metrics (RAG Triad) -->
+  <g transform="translate(558, 96)">
+    <rect x="0" y="0" width="366" height="270" rx="10" fill="var(--diagram-surface, #FFFFFF)" />
+    <path d="M 0 10 Q 0 0 10 0 L 356 0 Q 366 0 366 10 L 366 30 L 0 30 Z" fill="var(--diagram-success-bg, #D1FAE5)" />
+    <line x1="0" y1="30" x2="366" y2="30" stroke="var(--diagram-success, #059669)" stroke-width="1" />
+    <text x="14" y="20" class="font-sans" font-size="11.5" font-weight="700" fill="var(--diagram-success, #059669)">03. Quantitative Metrics &amp; RAG Triad</text>
+
+    <!-- Metrics Progress Bars -->
+    <g transform="translate(18, 44)">
+      <!-- Metric 1: Faithfulness -->
+      <g transform="translate(0, 0)">
+        <text x="0" y="12" class="font-sans" font-size="11" font-weight="700" fill="var(--diagram-text, #1E293B)">Faithfulness (Groundedness)</text>
+        <text x="330" y="12" class="font-mono" font-size="11" font-weight="700" fill="var(--diagram-success, #059669)" text-anchor="end">0.94</text>
+        <!-- Bar Container -->
+        <rect x="0" y="18" width="330" height="10" rx="5" fill="var(--diagram-bar-bg, #E2E8F0)" />
+        <rect x="0" y="18" width="310" height="10" rx="5" fill="var(--diagram-success, #059669)" />
+        <text x="0" y="38" class="font-sans" font-size="9" fill="var(--diagram-text-muted, #475569)">Claims in answer backed by context / total claims (Hallucination detector)</text>
+      </g>
+
+      <!-- Metric 2: Context Precision -->
+      <g transform="translate(0, 52)">
+        <text x="0" y="12" class="font-sans" font-size="11" font-weight="700" fill="var(--diagram-text, #1E293B)">Context Precision</text>
+        <text x="330" y="12" class="font-mono" font-size="11" font-weight="700" fill="var(--diagram-cyan, #0284C7)" text-anchor="end">0.88</text>
+        <!-- Bar Container -->
+        <rect x="0" y="18" width="330" height="10" rx="5" fill="var(--diagram-bar-bg, #E2E8F0)" />
+        <rect x="0" y="18" width="290" height="10" rx="5" fill="var(--diagram-cyan, #0284C7)" />
+        <text x="0" y="38" class="font-sans" font-size="9" fill="var(--diagram-text-muted, #475569)">Signal-to-noise ratio: are relevant chunks placed at top ranks?</text>
+      </g>
+
+      <!-- Metric 3: Context Recall -->
+      <g transform="translate(0, 104)">
+        <text x="0" y="12" class="font-sans" font-size="11" font-weight="700" fill="var(--diagram-text, #1E293B)">Context Recall</text>
+        <text x="330" y="12" class="font-mono" font-size="11" font-weight="700" fill="var(--diagram-cyan, #0284C7)" text-anchor="end">0.82</text>
+        <!-- Bar Container -->
+        <rect x="0" y="18" width="330" height="10" rx="5" fill="var(--diagram-bar-bg, #E2E8F0)" />
+        <rect x="0" y="18" width="270" height="10" rx="5" fill="var(--diagram-cyan, #0284C7)" />
+        <text x="0" y="38" class="font-sans" font-size="9" fill="var(--diagram-text-muted, #475569)">Proportion of ground truth facts successfully retrieved into prompt</text>
+      </g>
+
+      <!-- Metric 4: Answer Relevance -->
+      <g transform="translate(0, 156)">
+        <text x="0" y="12" class="font-sans" font-size="11" font-weight="700" fill="var(--diagram-text, #1E293B)">Answer Relevance</text>
+        <text x="330" y="12" class="font-mono" font-size="11" font-weight="700" fill="var(--diagram-highlight, #D97706)" text-anchor="end">0.91</text>
+        <!-- Bar Container -->
+        <rect x="0" y="18" width="330" height="10" rx="5" fill="var(--diagram-bar-bg, #E2E8F0)" />
+        <rect x="0" y="18" width="300" height="10" rx="5" fill="var(--diagram-highlight, #D97706)" />
+        <text x="0" y="38" class="font-sans" font-size="9" fill="var(--diagram-text-muted, #475569)">Embedding similarity between user query and generated response</text>
+      </g>
+    </g>
+    <rect x="0" y="0" width="366" height="270" rx="10" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5" />
+  </g>
+
+  <!-- Footer Insight -->
+  <g transform="translate(36, 388)">
+    <text x="0" y="12" class="font-sans" font-size="11" font-weight="600" fill="var(--diagram-text-muted, #475569)">Interview Essential:</text>
+    <text x="135" y="12" class="font-sans" font-size="11" fill="var(--diagram-text, #1E293B)">Never deploy a prompt or model change without running regression evals against the golden dataset.</text>
+  </g>
+</svg>

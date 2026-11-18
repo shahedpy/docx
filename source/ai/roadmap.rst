@@ -25,5 +25,6 @@ Follow these guides in sequence:
 10. :doc:`evaluation_and_observability` — Automated evaluation suites, LLM-as-a-judge rubrics, hallucination detection, and OpenTelemetry tracing.
 11. :doc:`production_deployment` — Decoupled FastAPI architecture, Docker containerization, model serving runtimes, and engineering proof-of-work.
 12. :doc:`ollama` — Local model execution and self-hosted inference serving.
+13. :doc:`interview_questions` — Master the six core engineering pillars for technical interviews and production system design.
 
 For the full overview, architecture map, and learning paths, see the :doc:`Artificial Intelligence Index <index>`.

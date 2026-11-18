@@ -1,0 +1,255 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="100%" height="100%" role="img" aria-labelledby="tune-prep-title tune-prep-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="tune-prep-title">Fine-Tuning &amp; Alignment: RAG vs Fine-Tuning, LoRA/QLoRA, and DPO</title>
+  <desc id="tune-prep-desc">Illustrates the decision framework between RAG and fine-tuning, parameter-efficient LoRA adapter decomposition, and preference alignment via Direct Preference Optimization.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #F5F3FF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EDE9FE;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #7C3AED;
+        --diagram-accent-surface: #EDE9FE;
+        --diagram-accent-border: #DDD6FE;
+        --diagram-code-bg: #150F26;
+        --diagram-code-border: #2D2248;
+        --diagram-code-text: #EDE9FE;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --diagram-pill-bg: #F1F5F9;
+        --diagram-pill-border: #CBD5E1;
+        --diagram-pill-text: #334155;
+        --diagram-highlight: #D97706;
+        --diagram-highlight-bg: #FEF3C7;
+        --diagram-success: #059669;
+        --diagram-success-bg: #D1FAE5;
+        --diagram-rose: #E11D48;
+        --diagram-rose-bg: #FFE4E6;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-bg-start: #160D29;
+          --diagram-bg-end: #1E293B;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #3B2068;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-accent: #A78BFA;
+          --diagram-accent-surface: #3B2068;
+          --diagram-accent-border: #6D28D9;
+          --diagram-code-bg: #0E071A;
+          --diagram-code-border: #22143B;
+          --diagram-code-text: #DDD6FE;
+          --badge-accent-text: #0F172A;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+          --diagram-pill-bg: #1A2536;
+          --diagram-pill-border: #334458;
+          --diagram-pill-text: #CBD5E1;
+          --diagram-highlight: #FBBF24;
+          --diagram-highlight-bg: #3B2A10;
+          --diagram-success: #34D399;
+          --diagram-success-bg: #064E3B;
+          --diagram-rose: #FB7185;
+          --diagram-rose-bg: #4C0519;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-bg-start: #160D29;
+        --diagram-bg-end: #1E293B;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #3B2068;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-accent: #A78BFA;
+        --diagram-accent-surface: #3B2068;
+        --diagram-accent-border: #6D28D9;
+        --diagram-code-bg: #0E071A;
+        --diagram-code-border: #22143B;
+        --diagram-code-text: #DDD6FE;
+        --badge-accent-text: #0F172A;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+        --diagram-pill-bg: #1A2536;
+        --diagram-pill-border: #334458;
+        --diagram-pill-text: #CBD5E1;
+        --diagram-highlight: #FBBF24;
+        --diagram-highlight-bg: #3B2A10;
+        --diagram-success: #34D399;
+        --diagram-success-bg: #064E3B;
+        --diagram-rose: #FB7185;
+        --diagram-rose-bg: #4C0519;
+      }
+      .font-sans {
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      }
+      .font-mono {
+        font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+      }
+    </style>
+
+    <linearGradient id="tuneBgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="var(--diagram-bg-start, #FFFFFF)" />
+      <stop offset="100%" stop-color="var(--diagram-bg-end, #F4F1FF)" />
+    </linearGradient>
+
+    <marker id="arrow-tune" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--diagram-accent, #6D4AFF)" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="960" height="420" rx="12" fill="url(#tuneBgGrad)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
+
+  <!-- Header -->
+  <g transform="translate(36, 24)">
+    <rect x="0" y="0" width="168" height="22" rx="11" fill="var(--diagram-accent-surface, #F4F1FF)" stroke="var(--diagram-accent-border, #DDD6FE)" stroke-width="1" />
+    <text x="84" y="15" class="font-sans" font-size="10" font-weight="700" fill="var(--diagram-accent, #6D4AFF)" text-anchor="middle" letter-spacing="0.06em">PILLAR 05: ADAPTATION</text>
+
+    <text x="0" y="44" class="font-sans" font-size="19" font-weight="700" fill="var(--diagram-title, #0F172A)">Fine-Tuning &amp; Alignment: SFT, LoRA/QLoRA &amp; DPO</text>
+    <text x="0" y="60" class="font-sans" font-size="12" fill="var(--diagram-text-muted, #475569)">The strategic divide between RAG and fine-tuning, parameter-efficient adapters, and direct preference optimization.</text>
+  </g>
+
+  <!-- Section 1: The Core Strategic Decision (Left) -->
+  <g transform="translate(36, 96)">
+    <rect x="0" y="0" width="260" height="270" rx="10" fill="var(--diagram-surface, #FFFFFF)" />
+    <path d="M 0 10 Q 0 0 10 0 L 250 0 Q 260 0 260 10 L 260 30 L 0 30 Z" fill="var(--diagram-accent-surface, #F4F1FF)" />
+    <line x1="0" y1="30" x2="260" y2="30" stroke="var(--diagram-accent-border, #DDD6FE)" stroke-width="1" />
+    <text x="14" y="20" class="font-sans" font-size="11.5" font-weight="700" fill="var(--diagram-accent, #6D4AFF)">01. RAG vs Fine-Tuning Matrix</text>
+
+    <g transform="translate(14, 44)">
+      <!-- Choice A: RAG -->
+      <g transform="translate(0, 0)">
+        <rect x="0" y="0" width="232" height="74" rx="8" fill="var(--diagram-highlight-bg, #FEF3C7)" stroke="var(--diagram-highlight, #D97706)" stroke-width="1.5" />
+        <rect x="12" y="10" width="160" height="20" rx="4" fill="var(--diagram-highlight, #D97706)" />
+        <text x="92" y="24" class="font-sans" font-size="9.5" font-weight="700" fill="var(--badge-warning-text, #FFFFFF)" text-anchor="middle">Needs Knowledge &#8594; RAG</text>
+        <text x="12" y="46" class="font-sans" font-size="9.5" fill="var(--diagram-title, #0F172A)">• Dynamic / rapidly changing facts</text>
+        <text x="12" y="60" class="font-sans" font-size="9.5" fill="var(--diagram-title, #0F172A)">• Strict source attribution &amp; citations</text>
+      </g>
+
+      <!-- Choice B: Fine-Tuning -->
+      <g transform="translate(0, 86)">
+        <rect x="0" y="0" width="232" height="74" rx="8" fill="var(--diagram-accent-surface, #F4F1FF)" stroke="var(--diagram-accent, #6D4AFF)" stroke-width="1.5" />
+        <rect x="12" y="10" width="168" height="20" rx="4" fill="var(--diagram-accent, #6D4AFF)" />
+        <text x="96" y="24" class="font-sans" font-size="9.5" font-weight="700" fill="var(--badge-accent-text, #FFFFFF)" text-anchor="middle">Needs Behaviour &#8594; TUNE</text>
+        <text x="12" y="46" class="font-sans" font-size="9.5" fill="var(--diagram-title, #0F172A)">• Specific dialect, tone, or JSON schema</text>
+        <text x="12" y="60" class="font-sans" font-size="9.5" fill="var(--diagram-title, #0F172A)">• Eliminates long few-shot prompts</text>
+      </g>
+
+      <!-- Hybrid Pattern Note -->
+      <g transform="translate(0, 172)">
+        <rect x="0" y="0" width="232" height="40" rx="6" fill="var(--diagram-pill-bg, #F1F5F9)" stroke="var(--diagram-pill-border, #CBD5E1)" stroke-width="1" />
+        <text x="10" y="16" class="font-sans" font-size="10" font-weight="700" fill="var(--diagram-text, #1E293B)">Hybrid Ideal Pattern:</text>
+        <text x="10" y="30" class="font-sans" font-size="9" fill="var(--diagram-text-muted, #475569)">Tune for tool syntax + RAG for facts.</text>
+      </g>
+    </g>
+    <rect x="0" y="0" width="260" height="270" rx="10" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5" />
+  </g>
+
+  <!-- Connector 1 -> 2 -->
+  <line x1="296" y1="230" x2="330" y2="230" stroke="var(--diagram-accent, #6D4AFF)" stroke-width="2" marker-end="url(#arrow-tune)" />
+
+  <!-- Section 2: Parameter-Efficient Fine-Tuning (LoRA / QLoRA) -->
+  <g transform="translate(330, 96)">
+    <rect x="0" y="0" width="310" height="270" rx="10" fill="var(--diagram-surface, #FFFFFF)" />
+    <path d="M 0 10 Q 0 0 10 0 L 300 0 Q 310 0 310 10 L 310 30 L 0 30 Z" fill="var(--diagram-accent-surface, #F4F1FF)" />
+    <line x1="0" y1="30" x2="310" y2="30" stroke="var(--diagram-accent-border, #DDD6FE)" stroke-width="1" />
+    <text x="14" y="20" class="font-sans" font-size="11.5" font-weight="700" fill="var(--diagram-accent, #6D4AFF)">02. LoRA / QLoRA Decomposition</text>
+
+    <g transform="translate(16, 44)">
+      <!-- Frozen Base Model Card -->
+      <rect x="0" y="0" width="170" height="130" rx="8" fill="var(--diagram-code-bg, #101C2A)" stroke="var(--diagram-code-border, #25364A)" stroke-width="1.5" />
+      <text x="14" y="22" class="font-sans" font-size="11.5" font-weight="700" fill="var(--diagram-code-text, #D9FBEF)">Base Model</text>
+      <text x="14" y="38" class="font-mono" font-size="10" fill="var(--diagram-text-muted, #475569)">W₀ ∈ ℝ^(d × k)</text>
+      <rect x="14" y="52" width="70" height="18" rx="4" fill="var(--diagram-rose, #E11D48)" />
+      <text x="49" y="64" class="font-sans" font-size="8.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">FROZEN</text>
+      <text x="14" y="88" class="font-sans" font-size="9" fill="var(--diagram-text-muted, #475569)">Pre-trained weights</text>
+      <text x="14" y="102" class="font-sans" font-size="9" fill="var(--diagram-text-muted, #475569)">4-bit NF4 in QLoRA</text>
+
+      <!-- Low-Rank Adapter Box (LoRA) -->
+      <g transform="translate(186, 0)">
+        <rect x="0" y="0" width="92" height="130" rx="8" fill="var(--diagram-highlight-bg, #FEF3C7)" stroke="var(--diagram-highlight, #D97706)" stroke-width="1.5" />
+        <text x="46" y="22" class="font-sans" font-size="12" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle">LoRA</text>
+        <text x="46" y="38" class="font-mono" font-size="9" fill="var(--diagram-text, #1E293B)" text-anchor="middle">ΔW = B · A</text>
+
+        <!-- Matrix A & B representation -->
+        <rect x="14" y="50" width="64" height="18" rx="3" fill="var(--diagram-highlight, #D97706)" />
+        <text x="46" y="62" class="font-mono" font-size="8.5" font-weight="700" fill="var(--badge-warning-text, #FFFFFF)" text-anchor="middle">B (d × r)</text>
+
+        <rect x="14" y="74" width="64" height="18" rx="3" fill="var(--diagram-highlight, #D97706)" />
+        <text x="46" y="86" class="font-mono" font-size="8.5" font-weight="700" fill="var(--badge-warning-text, #FFFFFF)" text-anchor="middle">A (r × k)</text>
+
+        <text x="46" y="112" class="font-sans" font-size="8.5" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle">r = 8 or 16</text>
+      </g>
+
+      <!-- Formula Summary -->
+      <g transform="translate(0, 146)">
+        <rect x="0" y="0" width="278" height="64" rx="6" fill="var(--diagram-pill-bg, #F1F5F9)" stroke="var(--diagram-pill-border, #CBD5E1)" stroke-width="1" />
+        <text x="10" y="18" class="font-mono" font-size="10" font-weight="700" fill="var(--diagram-accent, #6D4AFF)">h = W₀x + (α/r) · BAx</text>
+        <text x="10" y="34" class="font-sans" font-size="9" fill="var(--diagram-text-muted, #475569)">• Trains &lt; 1% of total parameters</text>
+        <text x="10" y="48" class="font-sans" font-size="9" fill="var(--diagram-text-muted, #475569)">• Swap adapters per tenant without reloading base</text>
+      </g>
+    </g>
+    <rect x="0" y="0" width="310" height="270" rx="10" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5" />
+  </g>
+
+  <!-- Connector 2 -> 3 -->
+  <line x1="640" y1="230" x2="674" y2="230" stroke="var(--diagram-accent, #6D4AFF)" stroke-width="2" marker-end="url(#arrow-tune)" />
+
+  <!-- Section 3: Preference Alignment (DPO vs RLHF) -->
+  <g transform="translate(674, 96)">
+    <rect x="0" y="0" width="250" height="270" rx="10" fill="var(--diagram-surface, #FFFFFF)" />
+    <path d="M 0 10 Q 0 0 10 0 L 240 0 Q 250 0 250 10 L 250 30 L 0 30 Z" fill="var(--diagram-success-bg, #D1FAE5)" />
+    <line x1="0" y1="30" x2="250" y2="30" stroke="var(--diagram-success, #059669)" stroke-width="1" />
+    <text x="14" y="20" class="font-sans" font-size="11.5" font-weight="700" fill="var(--diagram-success, #059669)">03. Alignment: DPO vs RLHF</text>
+
+    <g transform="translate(14, 44)">
+      <text x="0" y="12" class="font-sans" font-size="10.5" font-weight="700" fill="var(--diagram-text, #1E293B)">Pairwise Preference Optimization:</text>
+
+      <!-- Answer A (Winner) -->
+      <g transform="translate(0, 20)">
+        <rect x="0" y="0" width="222" height="42" rx="6" fill="var(--diagram-success-bg, #D1FAE5)" stroke="var(--diagram-success, #059669)" stroke-width="1.5" />
+        <rect x="10" y="10" width="84" height="22" rx="4" fill="var(--diagram-success, #059669)" />
+        <text x="52" y="24" class="font-mono" font-size="9" font-weight="700" fill="var(--badge-success-text, #FFFFFF)" text-anchor="middle">Answer A  ✓</text>
+        <text x="102" y="24" class="font-sans" font-size="9" fill="var(--diagram-text, #1E293B)">Preferred response (y_w)</text>
+      </g>
+
+      <!-- Answer B (Loser) -->
+      <g transform="translate(0, 70)">
+        <rect x="0" y="0" width="222" height="42" rx="6" fill="var(--diagram-rose-bg, #FFE4E6)" stroke="var(--diagram-rose, #E11D48)" stroke-width="1.5" />
+        <rect x="10" y="10" width="84" height="22" rx="4" fill="var(--diagram-rose, #E11D48)" />
+        <text x="52" y="24" class="font-mono" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">Answer B  ✗</text>
+        <text x="102" y="24" class="font-sans" font-size="9" fill="var(--diagram-text, #1E293B)">Dispreferred (y_l)</text>
+      </g>
+
+      <!-- DPO Advantage Box -->
+      <g transform="translate(0, 126)">
+        <rect x="0" y="0" width="222" height="84" rx="6" fill="var(--diagram-code-bg, #101C2A)" stroke="var(--diagram-code-border, #25364A)" stroke-width="1" />
+        <text x="10" y="18" class="font-mono" font-size="9.5" font-weight="700" fill="#38BDF8">Direct Preference Opt (DPO)</text>
+        <text x="10" y="34" class="font-sans" font-size="8.5" fill="var(--diagram-code-text, #D9FBEF)">• No separate reward model</text>
+        <text x="10" y="48" class="font-sans" font-size="8.5" fill="var(--diagram-code-text, #D9FBEF)">• No unstable PPO policy gradient</text>
+        <text x="10" y="62" class="font-sans" font-size="8.5" fill="var(--diagram-code-text, #D9FBEF)">• Simple binary cross-entropy loss</text>
+      </g>
+    </g>
+    <rect x="0" y="0" width="250" height="270" rx="10" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5" />
+  </g>
+
+  <!-- Footer Insight -->
+  <g transform="translate(36, 388)">
+    <text x="0" y="12" class="font-sans" font-size="11" font-weight="600" fill="var(--diagram-text-muted, #475569)">Interview Tip:</text>
+    <text x="110" y="12" class="font-sans" font-size="11" fill="var(--diagram-text, #1E293B)">When asked how to eliminate hallucinations, the correct answer is RAG with grounded evaluation, NOT fine-tuning alone.</text>
+  </g>
+</svg>

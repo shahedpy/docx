@@ -1,0 +1,326 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 425" width="100%" height="100%" role="img" aria-labelledby="agent-prep-title agent-prep-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="agent-prep-title">Autonomous AI Agents: ReAct Loop, Tools, Memory &amp; MCP</title>
+  <desc id="agent-prep-desc">Illustrates the autonomous agent architecture featuring the ReAct reasoning-action-observation cycle, deterministic tool calling schemas, context memory, and Model Context Protocol integration.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-bg-start: #FFFFFF;
+        --diagram-bg-end: #F4F1FF;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F4F1FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-accent: #6D4AFF;
+        --diagram-accent-surface: #F4F1FF;
+        --diagram-accent-border: #DDD6FE;
+        --diagram-code-bg: #101C2A;
+        --diagram-code-border: #25364A;
+        --diagram-code-text: #D9FBEF;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --diagram-pill-bg: #F1F5F9;
+        --diagram-pill-border: #CBD5E1;
+        --diagram-pill-text: #334155;
+        --diagram-highlight: #D97706;
+        --diagram-highlight-bg: #FEF3C7;
+        --diagram-success: #059669;
+        --diagram-success-bg: #D1FAE5;
+        --diagram-cyan: #0284C7;
+        --diagram-cyan-bg: #E0F2FE;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-bg-start: #152232;
+          --diagram-bg-end: #221D42;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #30285C;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-accent: #A78BFA;
+          --diagram-accent-surface: #30285C;
+          --diagram-accent-border: #5B4896;
+          --diagram-code-bg: #0B131E;
+          --diagram-code-border: #2D3F56;
+          --diagram-code-text: #A7F3D0;
+          --badge-accent-text: #0F172A;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+          --diagram-pill-bg: #1A2536;
+          --diagram-pill-border: #334458;
+          --diagram-pill-text: #CBD5E1;
+          --diagram-highlight: #FBBF24;
+          --diagram-highlight-bg: #3B2A10;
+          --diagram-success: #34D399;
+          --diagram-success-bg: #064E3B;
+          --diagram-cyan: #38BDF8;
+          --diagram-cyan-bg: #0C4A6E;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-bg-start: #152232;
+        --diagram-bg-end: #221D42;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #30285C;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-accent: #A78BFA;
+        --diagram-accent-surface: #30285C;
+        --diagram-accent-border: #5B4896;
+        --diagram-code-bg: #0B131E;
+        --diagram-code-border: #2D3F56;
+        --diagram-code-text: #A7F3D0;
+        --badge-accent-text: #0F172A;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+        --diagram-pill-bg: #1A2536;
+        --diagram-pill-border: #334458;
+        --diagram-pill-text: #CBD5E1;
+        --diagram-highlight: #FBBF24;
+        --diagram-highlight-bg: #3B2A10;
+        --diagram-success: #34D399;
+        --diagram-success-bg: #064E3B;
+        --diagram-cyan: #38BDF8;
+        --diagram-cyan-bg: #0C4A6E;
+      }
+      .font-sans {
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      }
+      .font-mono {
+        font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+      }
+    </style>
+
+    <linearGradient id="agentBgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="var(--diagram-bg-start, #FFFFFF)" />
+      <stop offset="100%" stop-color="var(--diagram-bg-end, #F4F1FF)" />
+    </linearGradient>
+
+    <marker id="arrow-agent-accent" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--diagram-accent, #6D4AFF)" />
+    </marker>
+    <marker id="arrow-agent-warn" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--diagram-highlight, #D97706)" />
+    </marker>
+    <marker id="arrow-agent-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--diagram-cyan, #0284C7)" />
+    </marker>
+    <marker id="arrow-agent-success" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--diagram-success, #059669)" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="960" height="425" rx="12" fill="url(#agentBgGrad)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
+
+  <!-- Header -->
+  <g transform="translate(36, 24)">
+    <rect x="0" y="0" width="160" height="22" rx="11" fill="var(--diagram-accent-surface, #F4F1FF)" stroke="var(--diagram-accent-border, #DDD6FE)" stroke-width="1" />
+    <text x="80" y="15" class="font-sans" font-size="10" font-weight="700" fill="var(--diagram-accent, #6D4AFF)" text-anchor="middle" letter-spacing="0.06em">PILLAR 03: AGENTS</text>
+
+    <text x="0" y="44" class="font-sans" font-size="19" font-weight="700" fill="var(--diagram-title, #0F172A)">Autonomous Agents: ReAct Loop, Tools, Memory &amp; MCP</text>
+    <text x="0" y="60" class="font-sans" font-size="12" fill="var(--diagram-text-muted, #475569)">The reasoning-action-observation lifecycle, deterministic tool calling schemas, context memory, and Model Context Protocol.</text>
+  </g>
+
+  <!-- PANEL 1: ReAct Reasoning Cycle & Memory State (x=36, y=90, width=370, height=292) -->
+  <g transform="translate(36, 90)">
+    <!-- Card Background Fill -->
+    <rect x="0" y="0" width="370" height="292" rx="10" fill="var(--diagram-surface, #FFFFFF)" />
+    <!-- Header with Square Bottom Corners -->
+    <path d="M 0 10 Q 0 0 10 0 L 360 0 Q 370 0 370 10 L 370 32 L 0 32 Z" fill="var(--diagram-accent-surface, #F4F1FF)" />
+    <line x1="0" y1="32" x2="370" y2="32" stroke="var(--diagram-accent-border, #DDD6FE)" stroke-width="1" />
+    <text x="16" y="21" class="font-sans" font-size="12" font-weight="700" fill="var(--diagram-accent, #6D4AFF)">01. ReAct Execution Loop &amp; Memory State</text>
+
+    <!-- Node 1: Think (Top-Left) -->
+    <g transform="translate(18, 46)">
+      <rect x="0" y="0" width="146" height="44" rx="6" fill="var(--diagram-accent-surface, #F4F1FF)" stroke="var(--diagram-accent, #6D4AFF)" stroke-width="1.5" />
+      <text x="73" y="19" class="font-sans" font-size="11" font-weight="700" fill="var(--diagram-accent, #6D4AFF)" text-anchor="middle">1. Think (Reasoning)</text>
+      <text x="73" y="33" class="font-mono" font-size="8.5" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">Decompose &amp; plan next</text>
+    </g>
+
+    <!-- Flow 1: Think -> Act -->
+    <line x1="164" y1="68" x2="204" y2="68" stroke="var(--diagram-accent, #6D4AFF)" stroke-width="2" marker-end="url(#arrow-agent-accent)" />
+
+    <!-- Node 2: Act (Top-Right) -->
+    <g transform="translate(206, 46)">
+      <rect x="0" y="0" width="146" height="44" rx="6" fill="var(--diagram-highlight-bg, #FEF3C7)" stroke="var(--diagram-highlight, #D97706)" stroke-width="1.5" />
+      <text x="73" y="19" class="font-sans" font-size="11" font-weight="700" fill="var(--diagram-highlight, #D97706)" text-anchor="middle">2. Act (Tool Call)</text>
+      <text x="73" y="33" class="font-mono" font-size="8.5" fill="var(--diagram-highlight, #D97706)" text-anchor="middle">Emits tool_call(JSON)</text>
+    </g>
+
+    <!-- Node 3: Observe (Bottom-Right) -->
+    <g transform="translate(206, 118)">
+      <rect x="0" y="0" width="146" height="44" rx="6" fill="var(--diagram-cyan-bg, #E0F2FE)" stroke="var(--diagram-cyan, #0284C7)" stroke-width="1.5" />
+      <text x="73" y="19" class="font-sans" font-size="11" font-weight="700" fill="var(--diagram-cyan, #0284C7)" text-anchor="middle">3. Observe (Result)</text>
+      <text x="73" y="33" class="font-mono" font-size="8.5" fill="var(--diagram-cyan, #0284C7)" text-anchor="middle">Parses payload / error</text>
+    </g>
+
+    <!-- Flow 3: Observe -> Memory Context -->
+    <line x1="206" y1="140" x2="166" y2="140" stroke="var(--diagram-cyan, #0284C7)" stroke-width="2" marker-end="url(#arrow-agent-cyan)" />
+
+    <!-- Node 4: Memory Context (Bottom-Left) -->
+    <g transform="translate(18, 118)">
+      <rect x="0" y="0" width="146" height="44" rx="6" fill="var(--diagram-pill-bg, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5" />
+      <text x="73" y="19" class="font-sans" font-size="11" font-weight="700" fill="var(--diagram-text, #1E293B)" text-anchor="middle">Memory Context</text>
+      <text x="73" y="33" class="font-mono" font-size="8.5" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">Append turn &amp; scratchpad</text>
+    </g>
+
+    <!-- Flow 4: Memory Context -> Think (Upward) -->
+    <line x1="91" y1="118" x2="91" y2="92" stroke="var(--diagram-accent, #6D4AFF)" stroke-width="2" marker-end="url(#arrow-agent-accent)" />
+
+    <!-- Bottom Memory Architecture Box -->
+    <g transform="translate(18, 180)">
+      <rect x="0" y="0" width="334" height="96" rx="8" fill="var(--diagram-pill-bg, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
+      <text x="14" y="20" class="font-sans" font-size="11" font-weight="700" fill="var(--diagram-title, #0F172A)">Memory Architecture Breakdown:</text>
+      <text x="14" y="38" class="font-sans" font-size="9" fill="var(--diagram-text, #1E293B)">• <tspan font-weight="700">Short-Term / Working:</tspan> Context window turns &amp; scratchpad</text>
+      <text x="14" y="56" class="font-sans" font-size="9" fill="var(--diagram-text, #1E293B)">• <tspan font-weight="700">Long-Term / Episodic:</tspan> External Vector DB semantic recall</text>
+      <text x="14" y="74" class="font-sans" font-size="9" fill="var(--diagram-text, #1E293B)">• <tspan font-weight="700">Compaction:</tspan> Summarizes older turns when token budget nears limit</text>
+    </g>
+
+    <!-- Outer Card Border in Front -->
+    <rect x="0" y="0" width="370" height="292" rx="10" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5" />
+  </g>
+
+  <!-- PANEL 2: Deterministic Tools & Model Context Protocol (MCP) (x=484, y=90, width=440, height=292) -->
+  <g transform="translate(484, 90)">
+    <!-- Card Background Fill -->
+    <rect x="0" y="0" width="440" height="292" rx="10" fill="var(--diagram-surface, #FFFFFF)" />
+    <!-- Header with Square Bottom Corners -->
+    <path d="M 0 10 Q 0 0 10 0 L 430 0 Q 440 0 440 10 L 440 32 L 0 32 Z" fill="var(--diagram-highlight-bg, #FEF3C7)" />
+    <line x1="0" y1="32" x2="440" y2="32" stroke="var(--diagram-highlight, #D97706)" stroke-width="1" />
+    <text x="16" y="21" class="font-sans" font-size="12" font-weight="700" fill="var(--diagram-highlight, #D97706)">02. Deterministic Tools &amp; Model Context Protocol (MCP)</text>
+
+    <!-- INCOMING TOOL CALL DISPATCH ROUTER (Amber Bus at x=20) -->
+    <line x1="0" y1="68" x2="20" y2="68" stroke="var(--diagram-highlight, #D97706)" stroke-width="2.5" />
+    <line x1="20" y1="68" x2="20" y2="168" stroke="var(--diagram-highlight, #D97706)" stroke-width="2" />
+    <!-- Branch to Tool 1: search() at y=80 -->
+    <line x1="20" y1="80" x2="28" y2="80" stroke="var(--diagram-highlight, #D97706)" stroke-width="1.5" marker-end="url(#arrow-agent-warn)" />
+    <!-- Branch to Tool 2: run_sql() at y=124 -->
+    <line x1="20" y1="124" x2="28" y2="124" stroke="var(--diagram-highlight, #D97706)" stroke-width="1.5" marker-end="url(#arrow-agent-warn)" />
+    <!-- Branch to Tool 3: send_alert() at y=168 -->
+    <line x1="20" y1="168" x2="28" y2="168" stroke="var(--diagram-highlight, #D97706)" stroke-width="1.5" marker-end="url(#arrow-agent-warn)" />
+
+    <!-- OUTGOING OBSERVATION RETURN ROUTER (Cyan Bus at x=12) -->
+    <!-- Rises from Observation Feedback box (y=216) up to y=140, then exits left to wall (x=0) -->
+    <line x1="16" y1="228" x2="12" y2="228" stroke="var(--diagram-cyan, #0284C7)" stroke-width="1.8" />
+    <line x1="12" y1="228" x2="12" y2="140" stroke="var(--diagram-cyan, #0284C7)" stroke-width="2" />
+    <line x1="12" y1="140" x2="0" y2="140" stroke="var(--diagram-cyan, #0284C7)" stroke-width="2.5" />
+
+    <!-- Column 1: Local Functions (Width 170, translate x=30) -->
+    <g transform="translate(30, 44)">
+      <text x="0" y="12" class="font-sans" font-size="10.5" font-weight="700" fill="var(--diagram-text, #1E293B)">Deterministic Local Tools:</text>
+
+      <!-- Tool 1: search() -->
+      <g transform="translate(0, 18)">
+        <rect x="0" y="0" width="168" height="36" rx="6" fill="var(--diagram-code-bg, #101C2A)" stroke="var(--diagram-code-border, #25364A)" stroke-width="1" />
+        <text x="10" y="15" class="font-mono" font-size="9.5" font-weight="700" fill="#38BDF8">search(query: str)</text>
+        <text x="10" y="28" class="font-sans" font-size="8" fill="var(--diagram-code-text, #D9FBEF)">Fetch live docs &amp; web chunks</text>
+      </g>
+
+      <!-- Tool 2: run_sql() -->
+      <g transform="translate(0, 62)">
+        <rect x="0" y="0" width="168" height="36" rx="6" fill="var(--diagram-code-bg, #101C2A)" stroke="var(--diagram-code-border, #25364A)" stroke-width="1" />
+        <text x="10" y="15" class="font-mono" font-size="9.5" font-weight="700" fill="#FBBF24">run_sql(query: str)</text>
+        <text x="10" y="28" class="font-sans" font-size="8" fill="var(--diagram-code-text, #D9FBEF)">Execute read-only SQL query</text>
+      </g>
+
+      <!-- Tool 3: send_alert() -->
+      <g transform="translate(0, 106)">
+        <rect x="0" y="0" width="168" height="36" rx="6" fill="var(--diagram-code-bg, #101C2A)" stroke="var(--diagram-code-border, #25364A)" stroke-width="1" />
+        <text x="10" y="15" class="font-mono" font-size="9.5" font-weight="700" fill="#34D399">send_alert(body: dict)</text>
+        <text x="10" y="28" class="font-sans" font-size="8" fill="var(--diagram-code-text, #D9FBEF)">Trigger Slack / PagerDuty webhook</text>
+      </g>
+    </g>
+
+    <!-- Column 2: Model Context Protocol (MCP) (Width 214, translate x=214) -->
+    <g transform="translate(214, 44)">
+      <text x="0" y="12" class="font-sans" font-size="10.5" font-weight="700" fill="var(--diagram-text, #1E293B)">MCP Architecture Standard:</text>
+
+      <!-- MCP Architecture Outer Card (Height 144) -->
+      <g transform="translate(0, 18)">
+        <rect x="0" y="0" width="214" height="144" rx="8" fill="var(--diagram-accent-surface, #F4F1FF)" stroke="var(--diagram-accent-border, #DDD6FE)" stroke-width="1.5" />
+
+        <!-- MCP CLIENT Card -->
+        <g transform="translate(8, 8)">
+          <rect x="0" y="0" width="88" height="44" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent, #6D4AFF)" stroke-width="1.5" />
+          <path d="M 0 6 Q 0 0 6 0 L 82 0 Q 88 0 88 6 L 88 18 L 0 18 Z" fill="var(--diagram-accent-surface, #F4F1FF)" />
+          <line x1="0" y1="18" x2="88" y2="18" stroke="var(--diagram-accent-border, #DDD6FE)" stroke-width="1" />
+          <text x="44" y="13" class="font-sans" font-size="9.5" font-weight="800" fill="var(--diagram-accent, #6D4AFF)" text-anchor="middle" letter-spacing="0.04em">MCP CLIENT</text>
+          <text x="44" y="32" class="font-sans" font-size="9" font-weight="700" fill="var(--diagram-text, #1E293B)" text-anchor="middle">Agent Host</text>
+          <rect x="0" y="0" width="88" height="44" rx="6" fill="none" stroke="var(--diagram-accent, #6D4AFF)" stroke-width="1.5" />
+        </g>
+
+        <!-- Bidirectional Protocol Arrow Bridge -->
+        <g transform="translate(96, 20)">
+          <text x="11" y="8" class="font-mono" font-size="7.5" font-weight="700" fill="var(--diagram-accent, #6D4AFF)" text-anchor="middle">RPC</text>
+          <line x1="2" y1="14" x2="20" y2="14" stroke="var(--diagram-accent, #6D4AFF)" stroke-width="1.5" stroke-dasharray="2 2" />
+        </g>
+
+        <!-- MCP SERVER Card -->
+        <g transform="translate(118, 8)">
+          <rect x="0" y="0" width="88" height="44" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-success, #059669)" stroke-width="1.5" />
+          <path d="M 0 6 Q 0 0 6 0 L 82 0 Q 88 0 88 6 L 88 18 L 0 18 Z" fill="var(--diagram-success-bg, #D1FAE5)" />
+          <line x1="0" y1="18" x2="88" y2="18" stroke="var(--diagram-success, #059669)" stroke-width="1" />
+          <text x="44" y="13" class="font-sans" font-size="9.5" font-weight="800" fill="var(--diagram-success, #059669)" text-anchor="middle" letter-spacing="0.04em">MCP SERVER</text>
+          <text x="44" y="32" class="font-sans" font-size="9" font-weight="700" fill="var(--diagram-text, #1E293B)" text-anchor="middle">Tool Provider</text>
+          <rect x="0" y="0" width="88" height="44" rx="6" fill="none" stroke="var(--diagram-success, #059669)" stroke-width="1.5" />
+        </g>
+
+        <!-- Exposed Primitives Pill -->
+        <g transform="translate(7, 60)">
+          <rect x="0" y="0" width="200" height="36" rx="5" fill="var(--diagram-pill-bg, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
+          <text x="100" y="14" class="font-sans" font-size="9" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle">Exposed Protocol Primitives:</text>
+          <text x="100" y="28" class="font-sans" font-size="8.5" fill="var(--diagram-text, #1E293B)" text-anchor="middle">⚡ <tspan font-weight="700">Tools</tspan>  •  📄 <tspan font-weight="700">Resources</tspan>  •  💬 <tspan font-weight="700">Prompts</tspan></text>
+        </g>
+
+        <!-- Transport Badge -->
+        <g transform="translate(7, 104)">
+          <rect x="0" y="0" width="200" height="28" rx="4" fill="var(--diagram-code-bg, #101C2A)" stroke="var(--diagram-code-border, #25364A)" stroke-width="1" />
+          <text x="100" y="18" class="font-mono" font-size="9" font-weight="700" fill="#38BDF8" text-anchor="middle">JSON-RPC 2.0 (stdio / SSE)</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- Downward return flow from tools & MCP into Observation Feedback -->
+    <path d="M 114 188 L 114 212" fill="none" stroke="var(--diagram-cyan, #0284C7)" stroke-width="1.5" stroke-dasharray="3 2" marker-end="url(#arrow-agent-cyan)" />
+    <path d="M 321 188 L 321 212" fill="none" stroke="var(--diagram-cyan, #0284C7)" stroke-width="1.5" stroke-dasharray="3 2" marker-end="url(#arrow-agent-cyan)" />
+
+    <!-- Bottom Bar: Observation Feedback & Self-Correction (y=216) -->
+    <g transform="translate(16, 216)">
+      <rect x="0" y="0" width="408" height="62" rx="6" fill="var(--diagram-pill-bg, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
+      <text x="12" y="17" class="font-sans" font-size="10.5" font-weight="700" fill="var(--diagram-cyan, #0284C7)">Observation Feedback &amp; Self-Correction Pipeline:</text>
+      <text x="12" y="33" class="font-sans" font-size="9" fill="var(--diagram-text-muted, #475569)">1. Structured tool return payloads flow directly back into <tspan font-weight="700" fill="var(--diagram-cyan, #0284C7)">3. Observe</tspan>.</text>
+      <text x="12" y="49" class="font-sans" font-size="9" fill="var(--diagram-text-muted, #475569)">2. Tool execution tracebacks trigger self-healing loops to retry or replan.</text>
+    </g>
+
+    <!-- Outer Card Border in Front -->
+    <rect x="0" y="0" width="440" height="292" rx="10" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5" />
+  </g>
+
+  <!-- INTER-PANEL HIGHWAYS (Drawn on top of panels for perfect layering) -->
+  <!-- 1. Outbound Tool Call Highway (y=158) from 2. Act (x=388) to Panel 2 (x=484) -->
+  <line x1="388" y1="158" x2="484" y2="158" stroke="var(--diagram-highlight, #D97706)" stroke-width="2.5" />
+  <rect x="398" y="146" width="76" height="24" rx="5" fill="var(--diagram-highlight-bg, #FEF3C7)" stroke="var(--diagram-highlight, #D97706)" stroke-width="1.2" />
+  <text x="436" y="161" class="font-sans" font-size="8.5" font-weight="700" fill="var(--diagram-highlight, #D97706)" text-anchor="middle">Tool Call &#8594;</text>
+
+  <!-- 2. Inbound Observation Highway (y=230) from Panel 2 (x=484) into 3. Observe (x=388) -->
+  <line x1="484" y1="230" x2="388" y2="230" stroke="var(--diagram-cyan, #0284C7)" stroke-width="2.5" marker-end="url(#arrow-agent-cyan)" />
+  <rect x="398" y="218" width="76" height="24" rx="5" fill="var(--diagram-cyan-bg, #E0F2FE)" stroke="var(--diagram-cyan, #0284C7)" stroke-width="1.2" />
+  <text x="436" y="233" class="font-sans" font-size="8.5" font-weight="700" fill="var(--diagram-cyan, #0284C7)" text-anchor="middle">&#8592; Observation</text>
+
+  <!-- Footer Insight -->
+  <g transform="translate(36, 404)">
+    <text x="0" y="12" class="font-sans" font-size="11" font-weight="600" fill="var(--diagram-text-muted, #475569)">Interview Essential:</text>
+    <text x="135" y="12" class="font-sans" font-size="11" fill="var(--diagram-text, #1E293B)">Agents require circuit breakers (max iteration limits, token budgets) to prevent infinite reasoning loops.</text>
+  </g>
+</svg>

@@ -76,6 +76,10 @@ Follow this structured sequence to build hands-on mastery:
 13. **Tools and References:**
     Explore curated libraries, frameworks, and benchmarks in :doc:`AI Resources <resources>`.
 
+14. **Interview Preparation and System Design:**
+    Prepare for technical interviews and system design challenges in
+    :doc:`Generative AI Interview Preparation <interview_questions>`.
+
 .. toctree::
    :maxdepth: 2
    :caption: AI Learning Path
@@ -92,4 +96,5 @@ Follow this structured sequence to build hands-on mastery:
    evaluation_and_observability
    production_deployment
    ollama
+   interview_questions
    resources
