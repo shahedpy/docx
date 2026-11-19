@@ -139,7 +139,7 @@ Browse by goal
    * :doc:`Model relational data and manage databases <sql/index>`
      Relational design, normalization, constraints, indexes, CTEs, views, stored procedures, :doc:`transactions and concurrency <sql/transactions_and_concurrency>`, :doc:`window functions <sql/window_functions>`, :ref:`practical SQL query patterns <sql-real-world-query-patterns>`, PostgreSQL operations, and PostGIS.
    * :doc:`Analyze data and build analytics pipelines <data_analytics/index>`
-     Analysis fundamentals, Excel, Python and pandas, visualization, machine learning, model evaluation, data pipelines, BI, and orchestration.
+     Analysis fundamentals, Excel, Python and pandas, visualization, machine learning, :doc:`data and model training <data_analytics/machine_learning/data_and_model_training>`, model evaluation, data pipelines, BI, and orchestration.
    * :doc:`Architect distributed systems <system_analysis_and_design/index>`
      Requirements analysis, the :doc:`System Design Roadmap <system_analysis_and_design/roadmap>`, system modeling, service architecture, data scaling, :doc:`caching <system_analysis_and_design/caching>`, :doc:`Redis data structures <system_analysis_and_design/redis>`, event systems, reliability, and capacity planning.
    * :doc:`Develop secure backend services <backend/index>`

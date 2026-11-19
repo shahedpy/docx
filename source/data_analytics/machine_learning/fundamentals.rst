@@ -48,8 +48,10 @@ Typical Workflow
 
 The workflow is iterative. Exploration can reveal a data problem or a better
 question, but information from the final test set must not guide model or
-feature choices. See :doc:`Model Development and Selection
-<model_development>` for split strategies and leakage controls.
+feature choices. See :doc:`Data and Model Training <data_and_model_training>`
+for the complete 8-stage lifecycle and leakage-safe pipelines, or consult
+:doc:`Model Development and Selection <model_development>` for split strategies
+and regularized loss objectives.
 
 Learning Paradigms
 ------------------
@@ -240,6 +242,8 @@ parameter individually based on exponential moving averages of past gradients.
 Related Topics
 --------------
 
+* :doc:`Data and Model Training <data_and_model_training>` for the 8-stage
+  lifecycle, feature taxonomy, leakage-safe pipelines, and interview preparation.
 * :doc:`Supervised Learning <supervised_learning>` for regression and
   classification algorithms.
 * :doc:`Unsupervised Learning <unsupervised_learning>` for clustering and

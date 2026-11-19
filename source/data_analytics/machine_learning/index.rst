@@ -25,6 +25,7 @@ Learning Path
    :caption: Machine Learning Topics
 
    fundamentals
+   data_and_model_training
    supervised_learning
    unsupervised_learning
    model_development

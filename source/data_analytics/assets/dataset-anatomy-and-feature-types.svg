@@ -1,0 +1,325 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" width="1000" height="520" role="img" aria-labelledby="dna-title dna-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="dna-title">Anatomy of a Dataset and Feature Engineering Taxonomy</title>
+  <desc id="dna-desc">An educational reference infographic breaking down tabular dataset anatomy into samples, feature matrices, target labels, and excluded identifiers, alongside the multi-type feature engineering and preprocessing taxonomy.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+
+        --c-blue: #2563EB;
+        --c-blue-soft: #EFF6FF;
+        --c-blue-border: #93C5FD;
+        --c-blue-text: #1E40AF;
+
+        --c-purple: #7C3AED;
+        --c-purple-soft: #F5F3FF;
+        --c-purple-border: #DDD6FE;
+        --c-purple-text: #5B21B6;
+
+        --c-rose: #E11D48;
+        --c-rose-soft: #FFF1F2;
+        --c-rose-border: #FECDD3;
+        --c-rose-text: #9F1239;
+
+        --c-emerald: #059669;
+        --c-emerald-soft: #ECFDF5;
+        --c-emerald-border: #A7F3D0;
+        --c-emerald-text: #065F46;
+
+        --c-amber: #D97706;
+        --c-amber-soft: #FFFBEB;
+        --c-amber-border: #FDE68A;
+        --c-amber-text: #92400E;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: 0.35;
+
+          --c-blue: #60A5FA;
+          --c-blue-soft: #1E3A8A;
+          --c-blue-border: #3B82F6;
+          --c-blue-text: #BFDBFE;
+
+          --c-purple: #A78BFA;
+          --c-purple-soft: #3B0764;
+          --c-purple-border: #7C3AED;
+          --c-purple-text: #DDD6FE;
+
+          --c-rose: #FB7185;
+          --c-rose-soft: #4C0519;
+          --c-rose-border: #E11D48;
+          --c-rose-text: #FECDD3;
+
+          --c-emerald: #34D399;
+          --c-emerald-soft: #064E3B;
+          --c-emerald-border: #059669;
+          --c-emerald-text: #A7F3D0;
+
+          --c-amber: #FBBF24;
+          --c-amber-soft: #451A03;
+          --c-amber-border: #D97706;
+          --c-amber-text: #FDE68A;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: 0.35;
+
+        --c-blue: #60A5FA;
+        --c-blue-soft: #1E3A8A;
+        --c-blue-border: #3B82F6;
+        --c-blue-text: #BFDBFE;
+
+        --c-purple: #A78BFA;
+        --c-purple-soft: #3B0764;
+        --c-purple-border: #7C3AED;
+        --c-purple-text: #DDD6FE;
+
+        --c-rose: #FB7185;
+        --c-rose-soft: #4C0519;
+        --c-rose-border: #E11D48;
+        --c-rose-text: #FECDD3;
+
+        --c-emerald: #34D399;
+        --c-emerald-soft: #064E3B;
+        --c-emerald-border: #059669;
+        --c-emerald-text: #A7F3D0;
+
+        --c-amber: #FBBF24;
+        --c-amber-soft: #451A03;
+        --c-amber-border: #D97706;
+        --c-amber-text: #FDE68A;
+      }
+
+      <filter id="dna-shadow" x="-5%" y="-5%" width="110%" height="110%">
+        <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
+      </filter>
+    </style>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="1000" height="520" rx="12" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1" />
+
+  <!-- Header Section -->
+  <g transform="translate(30, 20)">
+    <rect x="0" y="0" width="290" height="22" rx="11" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1" />
+    <text x="145" y="15" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--c-blue-text)" text-anchor="middle" letter-spacing="0.5">DATA REPRESENTATION &amp; TAXONOMY</text>
+    <text x="0" y="44" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="var(--diagram-title)">Anatomy of a Dataset &amp; Feature Preprocessing Matrix</text>
+    <text x="0" y="63" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="var(--diagram-text-muted)">Structuring tabular observations into predictive matrices, eliminating identifier leakage, and mapping data types to encodings.</text>
+  </g>
+
+  <!-- ==================== LEFT PANEL: ANATOMY OF A DATASET ==================== -->
+  <g transform="translate(30, 96)">
+    <rect width="455" height="402" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" filter="url(#dna-shadow)" />
+
+    <!-- Panel Header -->
+    <text x="16" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">2.1 Anatomy of a Tabular Dataset</text>
+    <text x="16" y="38" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="var(--diagram-text-muted)">Supervised formulation: Input feature matrix X predicts ground truth label y</text>
+
+    <!-- Column Classification Labels above table -->
+    <!-- Identifier Column Tag -->
+    <rect x="16" y="52" width="76" height="16" rx="4" fill="var(--c-rose-soft)" stroke="var(--c-rose-border)" stroke-width="1" />
+    <text x="54" y="63.5" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" font-weight="700" fill="var(--c-rose-text)" text-anchor="middle">EXCLUDE ID</text>
+
+    <!-- Feature Matrix Tag -->
+    <rect x="96" y="52" width="250" height="16" rx="4" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1" />
+    <text x="221" y="63.5" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" font-weight="700" fill="var(--c-blue-text)" text-anchor="middle">INPUT FEATURE MATRIX X (4 COLUMNS)</text>
+
+    <!-- Target Label Tag -->
+    <rect x="350" y="52" width="88" height="16" rx="4" fill="var(--c-purple-soft)" stroke="var(--c-purple-border)" stroke-width="1" />
+    <text x="394" y="63.5" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" font-weight="700" fill="var(--c-purple-text)" text-anchor="middle">LABEL y (TARGET)</text>
+
+    <!-- Table Graphic Container -->
+    <g transform="translate(16, 74)">
+      <!-- Table Header Row -->
+      <rect width="422" height="24" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="8" y="16" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="var(--c-rose-text)">cust_id</text>
+      <text x="86" y="16" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="var(--c-blue-text)">age</text>
+      <text x="136" y="16" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="var(--c-blue-text)">city</text>
+      <text x="200" y="16" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="var(--c-blue-text)">monthly_spend</text>
+      <text x="288" y="16" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="var(--c-blue-text)">tenure</text>
+      <text x="342" y="16" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="var(--c-purple-text)">churned (y)</text>
+
+      <!-- Row 1 -->
+      <rect y="26" width="422" height="22" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="8" y="41" font-family="ui-monospace, monospace" font-size="8" fill="var(--diagram-text-muted)">1001</text>
+      <text x="86" y="41" font-family="ui-monospace, monospace" font-size="8" fill="var(--diagram-text)">34</text>
+      <text x="136" y="41" font-family="ui-monospace, monospace" font-size="8" fill="var(--diagram-text)">Pune</text>
+      <text x="200" y="41" font-family="ui-monospace, monospace" font-size="8" fill="var(--diagram-text)">1,250</text>
+      <text x="288" y="41" font-family="ui-monospace, monospace" font-size="8" fill="var(--diagram-text)">18</text>
+      <text x="342" y="41" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="var(--c-emerald-text)">0 (Retained)</text>
+
+      <!-- Row 2 -->
+      <rect y="50" width="422" height="22" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="8" y="65" font-family="ui-monospace, monospace" font-size="8" fill="var(--diagram-text-muted)">1002</text>
+      <text x="86" y="65" font-family="ui-monospace, monospace" font-size="8" fill="var(--diagram-text)">52</text>
+      <text x="136" y="65" font-family="ui-monospace, monospace" font-size="8" fill="var(--diagram-text)">Delhi</text>
+      <text x="200" y="65" font-family="ui-monospace, monospace" font-size="8" fill="var(--diagram-text)">430</text>
+      <text x="288" y="65" font-family="ui-monospace, monospace" font-size="8" fill="var(--diagram-text)">4</text>
+      <text x="342" y="65" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="var(--c-rose-text)">1 (Churned)</text>
+
+      <!-- Row 3 -->
+      <rect y="74" width="422" height="22" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="8" y="89" font-family="ui-monospace, monospace" font-size="8" fill="var(--diagram-text-muted)">1003</text>
+      <text x="86" y="89" font-family="ui-monospace, monospace" font-size="8" fill="var(--diagram-text)">27</text>
+      <text x="136" y="89" font-family="ui-monospace, monospace" font-size="8" fill="var(--diagram-text)">Mumbai</text>
+      <text x="200" y="89" font-family="ui-monospace, monospace" font-size="8" fill="var(--diagram-text)">2,100</text>
+      <text x="288" y="89" font-family="ui-monospace, monospace" font-size="8" fill="var(--diagram-text)">30</text>
+      <text x="342" y="89" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="var(--c-emerald-text)">0 (Retained)</text>
+
+      <!-- Row 4 (Contains Missing Value) -->
+      <rect y="98" width="422" height="22" fill="var(--c-amber-soft)" stroke="var(--c-amber-border)" stroke-width="1" />
+      <text x="8" y="113" font-family="ui-monospace, monospace" font-size="8" fill="var(--diagram-text-muted)">1004</text>
+      <text x="86" y="113" font-family="ui-monospace, monospace" font-size="8" fill="var(--diagram-text)">45</text>
+      <text x="136" y="113" font-family="ui-monospace, monospace" font-size="8" font-weight="700" fill="var(--c-rose-text)">NaN (Missing)</text>
+      <text x="200" y="113" font-family="ui-monospace, monospace" font-size="8" fill="var(--diagram-text)">980</text>
+      <text x="288" y="113" font-family="ui-monospace, monospace" font-size="8" fill="var(--diagram-text)">9</text>
+      <text x="342" y="113" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="var(--c-rose-text)">1 (Churned)</text>
+    </g>
+
+    <!-- Rule 1: Identifiers Warning Box -->
+    <g transform="translate(16, 208)">
+      <rect width="422" height="56" rx="6" fill="var(--c-rose-soft)" stroke="var(--c-rose-border)" stroke-width="1" />
+      <text x="12" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--c-rose-text)">🚫 IDENTIFIERS ARE NOT FEATURES</text>
+      <text x="12" y="33" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" fill="var(--diagram-text)">
+        <tspan x="12" dy="0">Primary keys (IDs, UUIDs) carry zero causal structure. Fitting on IDs</tspan>
+        <tspan x="12" dy="12">causes catastrophic memorization and spurious high-variance overfitting.</tspan>
+      </text>
+    </g>
+
+    <!-- Rule 2: Mathematical Learning Goal -->
+    <g transform="translate(16, 272)">
+      <rect width="422" height="56" rx="6" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1" />
+      <text x="12" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--c-blue-text)">📐 THE FUNCTION APPROXIMATION GOAL: f(X) ≈ y</text>
+      <text x="12" y="33" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" fill="var(--diagram-text)">
+        <tspan x="12" dy="0">A supervised model fits parameterized function f(X; θ) mapping inputs</tspan>
+        <tspan x="12" dy="12">to true labels y. In test/serving, label y is unknown and predicted.</tspan>
+      </text>
+    </g>
+
+    <!-- Rule 3: Schema Validation Contract -->
+    <g transform="translate(16, 336)">
+      <rect width="422" height="54" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="12" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--diagram-title)">📋 STRICT SCHEMA CONTRACTS PREVENT SILENT BUGS</text>
+      <text x="12" y="33" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">
+        <tspan x="12" dy="0">Explicitly validate column data types, allowed bounds, and nullability</tspan>
+        <tspan x="12" dy="12">rules to arrest upstream silent data corruption before pipeline ingestion.</tspan>
+      </text>
+    </g>
+  </g>
+
+  <!-- ==================== RIGHT PANEL: FEATURE TAXONOMY ==================== -->
+  <g transform="translate(505, 96)">
+    <rect width="465" height="402" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" filter="url(#dna-shadow)" />
+
+    <!-- Panel Header -->
+    <text x="16" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">2.2 Types of Data &amp; Feature Preprocessing Matrix</text>
+    <text x="16" y="38" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="var(--diagram-text-muted)">Select mathematical transforms matched to semantic type constraints</text>
+
+    <!-- 6 Modular Category Cards in a 2-Column Grid -->
+    <!-- Col 1, Card 1: Numerical Continuous -->
+    <g transform="translate(16, 52)">
+      <rect width="210" height="98" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--c-blue-border)" stroke-width="1" />
+      <text x="10" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--c-blue-text)">1. Numeric Continuous</text>
+      <text x="10" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">Values in continuous range</text>
+      <text x="10" y="46" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="600" fill="var(--diagram-text)">Ex: Height, spend, latency</text>
+      <line x1="10" y1="52" x2="200" y2="52" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="10" y="66" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--c-emerald-text)">Handling: Scale &amp; Trim</text>
+      <text x="10" y="79" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">StandardScaler, RobustScaler,</text>
+      <text x="10" y="90" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">IQR outlier bounds</text>
+    </g>
+
+    <!-- Col 2, Card 1: Numerical Discrete -->
+    <g transform="translate(238, 52)">
+      <rect width="210" height="98" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--c-blue-border)" stroke-width="1" />
+      <text x="10" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--c-blue-text)">2. Numeric Discrete</text>
+      <text x="10" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">Counts &amp; positive integers</text>
+      <text x="10" y="46" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="600" fill="var(--diagram-text)">Ex: Clicks, retries, items</text>
+      <line x1="10" y1="52" x2="200" y2="52" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="10" y="66" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--c-emerald-text)">Handling: Log Transforms</text>
+      <text x="10" y="79" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">log1p() to compress long tails,</text>
+      <text x="10" y="90" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">binning into quantile tiers</text>
+    </g>
+
+    <!-- Col 1, Card 2: Categorical Nominal -->
+    <g transform="translate(16, 158)">
+      <rect width="210" height="98" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--c-purple-border)" stroke-width="1" />
+      <text x="10" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--c-purple-text)">3. Categorical Nominal</text>
+      <text x="10" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">Classes without intrinsic rank</text>
+      <text x="10" y="46" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="600" fill="var(--diagram-text)">Ex: City, device, OS, protocol</text>
+      <line x1="10" y1="52" x2="200" y2="52" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="10" y="66" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--c-purple-text)">Handling: One-Hot / Target</text>
+      <text x="10" y="79" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">OneHotEncoder (low card);</text>
+      <text x="10" y="90" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">Smoothed target/hash encoding</text>
+    </g>
+
+    <!-- Col 2, Card 2: Categorical Ordinal -->
+    <g transform="translate(238, 158)">
+      <rect width="210" height="98" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--c-purple-border)" stroke-width="1" />
+      <text x="10" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--c-purple-text)">4. Categorical Ordinal</text>
+      <text x="10" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">Ordered classes with hierarchy</text>
+      <text x="10" y="46" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="600" fill="var(--diagram-text)">Ex: Tier (Basic/Pro/Enterprise)</text>
+      <line x1="10" y1="52" x2="200" y2="52" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="10" y="66" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--c-purple-text)">Handling: Ordinal Encoding</text>
+      <text x="10" y="79" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">Explicit monotonic integer</text>
+      <text x="10" y="90" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">mapping (0 &lt; 1 &lt; 2)</text>
+    </g>
+
+    <!-- Col 1, Card 3: Binary & Flags -->
+    <g transform="translate(16, 264)">
+      <rect width="210" height="90" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--c-amber-border)" stroke-width="1" />
+      <text x="10" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--c-amber-text)">5. Binary &amp; Flags</text>
+      <text x="10" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">Exactly two mutually exclusive states</text>
+      <text x="10" y="46" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="600" fill="var(--diagram-text)">Ex: is_verified, has_discount</text>
+      <line x1="10" y1="52" x2="200" y2="52" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="10" y="66" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--c-amber-text)">Handling: Boolean / 0-1</text>
+      <text x="10" y="79" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">Direct int conversion {0, 1}</text>
+    </g>
+
+    <!-- Col 2, Card 3: Unstructured & Temporal -->
+    <g transform="translate(238, 264)">
+      <rect width="210" height="90" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--c-emerald-border)" stroke-width="1" />
+      <text x="10" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--c-emerald-text)">6. Unstructured &amp; Temporal</text>
+      <text x="10" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">Tokens, audio, time-ordered series</text>
+      <text x="10" y="46" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="600" fill="var(--diagram-text)">Ex: Customer review, sensor stream</text>
+      <line x1="10" y1="52" x2="200" y2="52" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="10" y="66" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--c-emerald-text)">Handling: Embeddings &amp; Lags</text>
+      <text x="10" y="79" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">Dense vector embeddings, lags</text>
+    </g>
+
+    <!-- Bottom Notification Pill -->
+    <g transform="translate(16, 362)">
+      <rect width="432" height="28" rx="6" fill="var(--c-emerald-soft)" stroke="var(--c-emerald-border)" stroke-width="1" />
+      <text x="216" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c-emerald-text)" text-anchor="middle">⚡ Golden Rule: Fit all scalers &amp; encoders ONLY on training folds to prevent leakage!</text>
+    </g>
+  </g>
+</svg>

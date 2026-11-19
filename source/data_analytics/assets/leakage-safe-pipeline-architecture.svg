@@ -1,0 +1,349 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" width="1000" height="540" role="img" aria-labelledby="lsp-title lsp-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="lsp-title">Leakage-Safe Scikit-Learn Pipeline and ColumnTransformer Architecture</title>
+  <desc id="lsp-desc">An educational architecture infographic illustrating how scikit-learn Pipeline and ColumnTransformer encapsulate imputation, scaling, and one-hot encoding inside cross-validation folds to eliminate data leakage and train-serving skew, alongside the 6-step production script skeleton.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+
+        --c-blue: #2563EB;
+        --c-blue-soft: #EFF6FF;
+        --c-blue-border: #93C5FD;
+        --c-blue-text: #1E40AF;
+
+        --c-purple: #7C3AED;
+        --c-purple-soft: #F5F3FF;
+        --c-purple-border: #DDD6FE;
+        --c-purple-text: #5B21B6;
+
+        --c-rose: #E11D48;
+        --c-rose-soft: #FFF1F2;
+        --c-rose-border: #FECDD3;
+        --c-rose-text: #9F1239;
+
+        --c-emerald: #059669;
+        --c-emerald-soft: #ECFDF5;
+        --c-emerald-border: #A7F3D0;
+        --c-emerald-text: #065F46;
+
+        --c-amber: #D97706;
+        --c-amber-soft: #FFFBEB;
+        --c-amber-border: #FDE68A;
+        --c-amber-text: #92400E;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: 0.35;
+
+          --c-blue: #60A5FA;
+          --c-blue-soft: #1E3A8A;
+          --c-blue-border: #3B82F6;
+          --c-blue-text: #BFDBFE;
+
+          --c-purple: #A78BFA;
+          --c-purple-soft: #3B0764;
+          --c-purple-border: #7C3AED;
+          --c-purple-text: #DDD6FE;
+
+          --c-rose: #FB7185;
+          --c-rose-soft: #4C0519;
+          --c-rose-border: #E11D48;
+          --c-rose-text: #FECDD3;
+
+          --c-emerald: #34D399;
+          --c-emerald-soft: #064E3B;
+          --c-emerald-border: #059669;
+          --c-emerald-text: #A7F3D0;
+
+          --c-amber: #FBBF24;
+          --c-amber-soft: #451A03;
+          --c-amber-border: #D97706;
+          --c-amber-text: #FDE68A;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: 0.35;
+
+        --c-blue: #60A5FA;
+        --c-blue-soft: #1E3A8A;
+        --c-blue-border: #3B82F6;
+        --c-blue-text: #BFDBFE;
+
+        --c-purple: #A78BFA;
+        --c-purple-soft: #3B0764;
+        --c-purple-border: #7C3AED;
+        --c-purple-text: #DDD6FE;
+
+        --c-rose: #FB7185;
+        --c-rose-soft: #4C0519;
+        --c-rose-border: #E11D48;
+        --c-rose-text: #FECDD3;
+
+        --c-emerald: #34D399;
+        --c-emerald-soft: #064E3B;
+        --c-emerald-border: #059669;
+        --c-emerald-text: #A7F3D0;
+
+        --c-amber: #FBBF24;
+        --c-amber-soft: #451A03;
+        --c-amber-border: #D97706;
+        --c-amber-text: #FDE68A;
+      }
+
+      @keyframes lsp-dash {
+        to { stroke-dashoffset: -18; }
+      }
+
+      .animated-flow {
+        stroke-dasharray: 5 4;
+        animation: lsp-dash 2s linear infinite;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .animated-flow {
+          animation: none;
+        }
+      }
+    </style>
+
+    <marker id="lsp-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--c-blue)" />
+    </marker>
+    <marker id="lsp-arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--c-emerald)" />
+    </marker>
+    <marker id="lsp-arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--c-purple)" />
+    </marker>
+    <filter id="lsp-shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="1000" height="540" rx="12" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1" />
+
+  <!-- Header Section -->
+  <g transform="translate(30, 20)">
+    <rect x="0" y="0" width="270" height="22" rx="11" fill="var(--c-emerald-soft)" stroke="var(--c-emerald-border)" stroke-width="1" />
+    <text x="135" y="15" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--c-emerald-text)" text-anchor="middle" letter-spacing="0.5">LEAKAGE-SAFE PIPELINE ARCHITECTURE</text>
+    <text x="0" y="44" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="var(--diagram-title)">Scikit-Learn Pipeline &amp; ColumnTransformer Architecture</text>
+    <text x="0" y="63" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="var(--diagram-text-muted)">Encapsulating imputation, scaling, and one-hot encoding within cross-validation to guarantee zero leakage and zero serving skew.</text>
+  </g>
+
+  <!-- ==================== TOP ROW: ANTI-PATTERN VS PRODUCTION PATTERN ==================== -->
+  <g transform="translate(30, 96)">
+    <!-- Anti-Pattern Card (Left) -->
+    <g transform="translate(0, 0)">
+      <rect width="455" height="112" rx="8" fill="var(--c-rose-soft)" stroke="var(--c-rose-border)" stroke-width="1.2" filter="url(#lsp-shadow)" />
+      <rect x="14" y="10" width="260" height="18" rx="9" fill="var(--diagram-surface)" stroke="var(--c-rose-border)" stroke-width="1" />
+      <text x="144" y="22.5" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c-rose-text)" text-anchor="middle">❌ THE ANTI-PATTERN: NAKED PREPROCESSING</text>
+      <text x="14" y="44" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--c-rose-text)">Fitting Scalers / Imputers BEFORE Data Splitting:</text>
+      <text x="14" y="58" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" fill="var(--diagram-text)">
+        <tspan x="14" dy="0">Computing mean, variance, or modes across the full dataset contaminates</tspan>
+        <tspan x="14" dy="12">training folds with validation statistics. Metrics appear artificially high,</tspan>
+        <tspan x="14" dy="12">leading to catastrophic performance collapse on real production data.</tspan>
+      </text>
+    </g>
+
+    <!-- Production Pattern Card (Right) -->
+    <g transform="translate(485, 0)">
+      <rect width="455" height="112" rx="8" fill="var(--c-emerald-soft)" stroke="var(--c-emerald-border)" stroke-width="1.2" filter="url(#lsp-shadow)" />
+      <rect x="14" y="10" width="270" height="18" rx="9" fill="var(--diagram-surface)" stroke="var(--c-emerald-border)" stroke-width="1" />
+      <text x="149" y="22.5" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c-emerald-text)" text-anchor="middle">✅ THE PRODUCTION PATTERN: PIPELINE WRAPPER</text>
+      <text x="14" y="44" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--c-emerald-text)">Strict Isolation via ColumnTransformer &amp; Pipeline:</text>
+      <text x="14" y="58" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" fill="var(--diagram-text)">
+        <tspan x="14" dy="0">Cross-validation refits every imputer and scaler strictly on each training fold.</tspan>
+        <tspan x="14" dy="12">Validation folds remain completely untouched. The entire pipeline exports as</tspan>
+        <tspan x="14" dy="12">a single atomic artifact, guaranteeing identical runtime feature logic.</tspan>
+      </text>
+    </g>
+  </g>
+
+  <!-- ==================== MIDDLE SECTION: PIPELINE ARCHITECTURE ENGINE ==================== -->
+  <g transform="translate(30, 222)">
+    <rect width="940" height="188" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" filter="url(#lsp-shadow)" />
+
+    <!-- Section Title -->
+    <text x="18" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-title)">MODULAR PREPROCESSING ENGINE (ColumnTransformer + Pipeline + LogisticRegression)</text>
+
+    <!-- Block 1: Raw DataFrame Input -->
+    <g transform="translate(18, 36)">
+      <rect width="140" height="136" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <rect x="8" y="8" width="124" height="18" rx="4" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1" />
+      <text x="70" y="20.5" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--c-blue-text)" text-anchor="middle">RAW INPUT df (4 COLS)</text>
+      <text x="12" y="44" font-family="ui-monospace, monospace" font-size="8" font-weight="600" fill="var(--diagram-text)">• age: num (NaNs)</text>
+      <text x="12" y="60" font-family="ui-monospace, monospace" font-size="8" font-weight="600" fill="var(--diagram-text)">• income: lognormal</text>
+      <text x="12" y="76" font-family="ui-monospace, monospace" font-size="8" font-weight="600" fill="var(--diagram-text)">• city: cat (NaNs)</text>
+      <text x="12" y="92" font-family="ui-monospace, monospace" font-size="8" font-weight="600" fill="var(--diagram-text)">• plan: cat (basic/pro)</text>
+      <line x1="8" y1="102" x2="132" y2="102" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="70" y="118" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" fill="var(--diagram-text-muted)" text-anchor="middle">Sample size: N=600</text>
+      <text x="70" y="128" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" fill="var(--c-rose-text)" text-anchor="middle">Contains 100 nulls</text>
+    </g>
+
+    <!-- Branch Connector 1 -> Numeric & Categorical -->
+    <path d="M 158 84 L 182 84 L 182 68 L 194 68" fill="none" stroke="var(--c-blue)" stroke-width="2" marker-end="url(#lsp-arrow-blue)" class="animated-flow" />
+    <path d="M 158 124 L 182 124 L 182 140 L 194 140" fill="none" stroke="var(--c-purple)" stroke-width="2" marker-end="url(#lsp-arrow-purple)" class="animated-flow" />
+
+    <!-- Block 2: Numeric Branch -->
+    <g transform="translate(198, 36)">
+      <rect width="320" height="64" rx="6" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1" />
+      <text x="12" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--c-blue-text)">Numeric Stream: ["age", "income"]</text>
+      <!-- Substep 1: Imputer -->
+      <g transform="translate(12, 26)">
+        <rect width="138" height="28" rx="4" fill="var(--diagram-surface)" stroke="var(--c-blue-border)" stroke-width="1" />
+        <text x="69" y="14" font-family="ui-monospace, monospace" font-size="7.5" font-weight="600" fill="var(--diagram-text)" text-anchor="middle">SimpleImputer</text>
+        <text x="69" y="24" font-family="ui-monospace, monospace" font-size="7" fill="var(--c-blue-text)" text-anchor="middle">strategy='median'</text>
+      </g>
+      <line x1="152" y1="40" x2="168" y2="40" stroke="var(--c-blue)" stroke-width="1.8" marker-end="url(#lsp-arrow-blue)" />
+      <!-- Substep 2: Scaler -->
+      <g transform="translate(172, 26)">
+        <rect width="138" height="28" rx="4" fill="var(--diagram-surface)" stroke="var(--c-blue-border)" stroke-width="1" />
+        <text x="69" y="14" font-family="ui-monospace, monospace" font-size="7.5" font-weight="600" fill="var(--diagram-text)" text-anchor="middle">StandardScaler</text>
+        <text x="69" y="24" font-family="ui-monospace, monospace" font-size="7" fill="var(--c-blue-text)" text-anchor="middle">mean=0, std=1</text>
+      </g>
+    </g>
+
+    <!-- Block 3: Categorical Branch -->
+    <g transform="translate(198, 108)">
+      <rect width="320" height="64" rx="6" fill="var(--c-purple-soft)" stroke="var(--c-purple-border)" stroke-width="1" />
+      <text x="12" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--c-purple-text)">Categorical Stream: ["city", "plan"]</text>
+      <!-- Substep 1: Mode Imputer -->
+      <g transform="translate(12, 26)">
+        <rect width="138" height="28" rx="4" fill="var(--diagram-surface)" stroke="var(--c-purple-border)" stroke-width="1" />
+        <text x="69" y="14" font-family="ui-monospace, monospace" font-size="7.5" font-weight="600" fill="var(--diagram-text)" text-anchor="middle">SimpleImputer</text>
+        <text x="69" y="24" font-family="ui-monospace, monospace" font-size="7" fill="var(--c-purple-text)" text-anchor="middle">strategy='most_frequent'</text>
+      </g>
+      <line x1="152" y1="40" x2="168" y2="40" stroke="var(--c-purple)" stroke-width="1.8" marker-end="url(#lsp-arrow-purple)" />
+      <!-- Substep 2: One-Hot Encoder -->
+      <g transform="translate(172, 26)">
+        <rect width="138" height="28" rx="4" fill="var(--diagram-surface)" stroke="var(--c-purple-border)" stroke-width="1" />
+        <text x="69" y="14" font-family="ui-monospace, monospace" font-size="7.5" font-weight="600" fill="var(--diagram-text)" text-anchor="middle">OneHotEncoder</text>
+        <text x="69" y="24" font-family="ui-monospace, monospace" font-size="7" fill="var(--c-purple-text)" text-anchor="middle">handle_unknown='ignore'</text>
+      </g>
+    </g>
+
+    <!-- Branch Connector -> Feature Concat -->
+    <path d="M 518 68 L 536 68 L 536 94 L 548 94" fill="none" stroke="var(--c-blue)" stroke-width="2" marker-end="url(#lsp-arrow-blue)" class="animated-flow" />
+    <path d="M 518 140 L 536 140 L 536 114 L 548 114" fill="none" stroke="var(--c-purple)" stroke-width="2" marker-end="url(#lsp-arrow-purple)" class="animated-flow" />
+
+    <!-- Block 4: Feature Concat -->
+    <g transform="translate(552, 44)">
+      <rect width="165" height="120" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1.2" />
+      <rect x="8" y="8" width="149" height="18" rx="4" fill="var(--c-emerald-soft)" stroke="var(--c-emerald-border)" stroke-width="1" />
+      <text x="82" y="20.5" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--c-emerald-text)" text-anchor="middle">CONCAT: 4 → 8 INPUTS</text>
+      <text x="10" y="44" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text)">• 2 Scaled numbers (age, income)</text>
+      <text x="10" y="58" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text)">• 4 City indicator dummies</text>
+      <text x="10" y="72" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text)">• 2 Plan indicator dummies</text>
+      <line x1="8" y1="80" x2="157" y2="80" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="82" y="96" font-family="ui-monospace, monospace" font-size="8" font-weight="700" fill="var(--c-emerald-text)" text-anchor="middle">shape: (600, 8)</text>
+      <text x="82" y="110" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" fill="var(--diagram-text-muted)" text-anchor="middle">Unified 2D dense matrix</text>
+    </g>
+
+    <!-- Connector to Model -->
+    <line x1="717" y1="104" x2="739" y2="104" stroke="var(--c-emerald)" stroke-width="2" marker-end="url(#lsp-arrow-emerald)" class="animated-flow" />
+
+    <!-- Block 5: Estimator & Evaluation -->
+    <g transform="translate(743, 36)">
+      <rect width="182" height="136" rx="6" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1.4" />
+      <text x="10" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--c-blue-text)">LogisticRegression</text>
+      <text x="10" y="32" font-family="ui-monospace, monospace" font-size="7.5" fill="var(--diagram-text-muted)">max_iter = 1000</text>
+      <line x1="10" y1="38" x2="172" y2="38" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="10" y="52" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="600" fill="var(--diagram-text)">Stratified 5-Fold CV:</text>
+      <text x="10" y="66" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="var(--c-emerald-text)">Mean ROC-AUC: 0.720</text>
+      <text x="10" y="80" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" fill="var(--diagram-text-muted)">Fold 1-5 refit strictly</text>
+      <line x1="10" y1="88" x2="172" y2="88" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <rect x="10" y="96" width="162" height="28" rx="4" fill="var(--diagram-surface)" stroke="var(--c-blue-border)" stroke-width="1" />
+      <text x="91" y="108" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--c-blue-text)" text-anchor="middle">ATOMIC SERVING</text>
+      <text x="91" y="119" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" fill="var(--diagram-text-muted)" text-anchor="middle">Zero Train-Serving Skew</text>
+    </g>
+  </g>
+
+  <!-- ==================== BOTTOM SECTION: PRODUCTION SCRIPT SKELETON ==================== -->
+  <g transform="translate(30, 424)">
+    <rect width="940" height="98" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" filter="url(#lsp-shadow)" />
+
+    <!-- Header -->
+    <text x="18" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">PRODUCTION-READY TRAINING SCRIPT SKELETON (6 PILLARS)</text>
+
+    <!-- 6 Step Pills distributed evenly -->
+    <!-- Available width = 940 - 36 = 904. 6 pills * 144 = 864 + 5 gaps of 8px -->
+    <!-- Pill 1 -->
+    <g transform="translate(18, 30)">
+      <rect width="144" height="54" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="10" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-title)">1. Versioned Data</text>
+      <text x="10" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" fill="var(--diagram-text-muted)">Load versioned dataset;</text>
+      <text x="10" y="44" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" fill="var(--diagram-text-muted)">validate schema rules</text>
+    </g>
+
+    <!-- Pill 2 -->
+    <g transform="translate(170, 30)">
+      <rect width="144" height="54" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="10" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-title)">2. Isolated Split</text>
+      <text x="10" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" fill="var(--diagram-text-muted)">Split train / test;</text>
+      <text x="10" y="44" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" fill="var(--diagram-text-muted)">keep test untouched</text>
+    </g>
+
+    <!-- Pill 3 -->
+    <g transform="translate(322, 30)">
+      <rect width="144" height="54" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="10" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-title)">3. Build Pipeline</text>
+      <text x="10" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" fill="var(--diagram-text-muted)">Assemble transforms &amp;</text>
+      <text x="10" y="44" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" fill="var(--diagram-text-muted)">model in one Pipeline</text>
+    </g>
+
+    <!-- Pill 4 -->
+    <g transform="translate(474, 30)">
+      <rect width="144" height="54" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="10" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-title)">4. Cross-Validate</text>
+      <text x="10" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" fill="var(--diagram-text-muted)">Tune hyperparams via</text>
+      <text x="10" y="44" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" fill="var(--diagram-text-muted)">Bayesian / Random CV</text>
+    </g>
+
+    <!-- Pill 5 -->
+    <g transform="translate(626, 30)">
+      <rect width="144" height="54" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="10" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-title)">5. Evaluate Once</text>
+      <text x="10" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" fill="var(--diagram-text-muted)">Test set evaluation once;</text>
+      <text x="10" y="44" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" fill="var(--diagram-text-muted)">analyze slice errors</text>
+    </g>
+
+    <!-- Pill 6 -->
+    <g transform="translate(778, 30)">
+      <rect width="144" height="54" rx="6" fill="var(--c-emerald-soft)" stroke="var(--c-emerald-border)" stroke-width="1.2" />
+      <text x="10" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c-emerald-text)">6. Log &amp; Register</text>
+      <text x="10" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" fill="var(--diagram-text)">Log params, code git hash,</text>
+      <text x="10" y="44" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" fill="var(--diagram-text)">register deployable model</text>
+    </g>
+  </g>
+</svg>
