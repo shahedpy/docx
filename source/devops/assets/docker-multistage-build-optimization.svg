@@ -1,0 +1,257 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 490" role="img" aria-labelledby="title-multistage desc-multistage" preserveAspectRatio="xMidYMid meet">
+  <title id="title-multistage">Docker Multi-Stage Build and Image Optimization</title>
+  <desc id="desc-multistage">Architectural comparison showing single-stage builds bundling heavy compilers and build tools versus multi-stage builds extracting lean production artifacts into minimal distroless or alpine runtime images.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --bg-color: #F8FAFC;
+        --card-bg: #FFFFFF;
+        --card-header: #F1F5F9;
+        --border-color: #CBD5E1;
+        --text-primary: #0F172A;
+        --text-secondary: #334155;
+        --text-muted: #64748B;
+
+        --accent-heavy: #DC2626;
+        --accent-heavy-bg: #FEF2F2;
+        --accent-heavy-border: #FECACA;
+
+        --accent-stage1: #6366F1;
+        --accent-stage1-bg: #EEF2FF;
+        --accent-stage1-border: #C7D2FE;
+
+        --accent-stage2: #16A34A;
+        --accent-stage2-bg: #F0FDF4;
+        --accent-stage2-border: #BBF7D0;
+
+        --accent-opt: #0284C7;
+        --badge-text: #FFFFFF;
+        --shadow: rgba(15, 23, 42, 0.05);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg-color: #0B1120;
+          --card-bg: #1E293B;
+          --card-header: #152232;
+          --border-color: #334155;
+          --text-primary: #F8FAFC;
+          --text-secondary: #CBD5E1;
+          --text-muted: #94A3B8;
+
+          --accent-heavy: #FB7185;
+          --accent-heavy-bg: #450A0A;
+          --accent-heavy-border: #991B1B;
+
+          --accent-stage1: #818CF8;
+          --accent-stage1-bg: #1E1B4B;
+          --accent-stage1-border: #3730A3;
+
+          --accent-stage2: #4ADE80;
+          --accent-stage2-bg: #064E3B;
+          --accent-stage2-border: #047857;
+
+          --accent-opt: #38BDF8;
+          --badge-text: #0F172A;
+          --shadow: rgba(0, 0, 0, 0.35);
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --bg-color: #0B1120;
+        --card-bg: #1E293B;
+        --card-header: #152232;
+        --border-color: #334155;
+        --text-primary: #F8FAFC;
+        --text-secondary: #CBD5E1;
+        --text-muted: #94A3B8;
+
+        --accent-heavy: #FB7185;
+        --accent-heavy-bg: #450A0A;
+        --accent-heavy-border: #991B1B;
+
+        --accent-stage1: #818CF8;
+        --accent-stage1-bg: #1E1B4B;
+        --accent-stage1-border: #3730A3;
+
+        --accent-stage2: #4ADE80;
+        --accent-stage2-bg: #064E3B;
+        --accent-stage2-border: #047857;
+
+        --accent-opt: #38BDF8;
+        --badge-text: #0F172A;
+        --shadow: rgba(0, 0, 0, 0.35);
+      }
+
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+
+      .code-font {
+        font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      }
+    </style>
+
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--accent-stage2)" />
+    </marker>
+    <filter id="card-shadow" x="-2%" y="-2%" width="104%" height="106%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--shadow)" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1060" height="490" rx="12" fill="var(--bg-color)" />
+
+  <!-- Header -->
+  <g transform="translate(40, 22)">
+    <text x="0" y="18" font-size="18" font-weight="700" fill="var(--text-primary)" letter-spacing="-0.01em">Multi-Stage Build Pipeline &amp; Image Footprint Reduction</text>
+    <text x="0" y="38" font-size="12" font-weight="400" fill="var(--text-muted)">Isolating heavyweight compiler toolchains in disposable build stages to ship clean, minimal runtime containers</text>
+  </g>
+
+  <!-- LEFT: SINGLE-STAGE VS MULTI-STAGE COMPARISON (x=40, y=75, w=480) -->
+  <g transform="translate(40, 75)" filter="url(#card-shadow)">
+    <rect width="475" height="285" rx="8" fill="var(--card-bg)" stroke="var(--border-color)" stroke-width="1.5" />
+    <path d="M 0,36 L 0,8 A 8,8 0 0 1 8,0 L 467,0 A 8,8 0 0 1 475,8 L 475,36 Z" fill="var(--card-header)" />
+    <line x1="0" y1="36" x2="475" y2="36" stroke="var(--border-color)" stroke-width="1.5" />
+    <text x="18" y="23" font-size="13" font-weight="700" fill="var(--text-primary)">Single-Stage vs. Multi-Stage Architecture</text>
+
+    <!-- Sub-card 1: Single Stage (Anti-Pattern for production) -->
+    <g transform="translate(18, 50)">
+      <rect width="439" height="100" rx="6" fill="var(--accent-heavy-bg)" stroke="var(--accent-heavy-border)" stroke-width="1" />
+      <rect x="10" y="10" width="135" height="20" rx="4" fill="var(--accent-heavy)" />
+      <text x="77" y="24" font-size="9" font-weight="700" fill="var(--badge-text)" text-anchor="middle">SINGLE-STAGE BUILD</text>
+      <text x="345" y="24" font-size="11" font-weight="700" fill="var(--accent-heavy)">~850 MB Total</text>
+
+      <text x="14" y="48" font-size="10.5" font-weight="600" fill="var(--text-primary)">Includes: JDK, Maven, npm, Git, build caches, test libs, and source</text>
+      <!-- Visual representation bar -->
+      <g transform="translate(14, 59)">
+        <rect x="0" y="0" width="315" height="18" rx="3" fill="#DC2626" />
+        <text x="157" y="13" font-size="8.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Compilers &amp; Build Tools (~700 MB)</text>
+
+        <rect x="319" y="0" width="92" height="18" rx="3" fill="var(--card-bg)" stroke="var(--border-color)" stroke-width="1" />
+        <text x="365" y="13" font-size="8.5" font-weight="700" fill="var(--text-primary)" text-anchor="middle">App (150 MB)</text>
+      </g>
+      <text x="14" y="90" font-size="9"><tspan font-weight="700" fill="var(--accent-heavy)">Risk:</tspan><tspan fill="var(--text-primary)"> Unnecessary CVE surface, build credentials exposure, slow deployments</tspan></text>
+    </g>
+
+    <!-- Sub-card 2: Multi-Stage (Best Practice) -->
+    <g transform="translate(18, 162)">
+      <rect width="439" height="110" rx="6" fill="var(--accent-stage2-bg)" stroke="var(--accent-stage2-border)" stroke-width="1" />
+      <rect x="10" y="10" width="140" height="20" rx="4" fill="var(--accent-stage2)" />
+      <text x="80" y="24" font-size="9" font-weight="700" fill="var(--badge-text)" text-anchor="middle">MULTI-STAGE BUILD</text>
+      <text x="345" y="24" font-size="11" font-weight="700" fill="var(--accent-stage2)">~180 MB Total</text>
+
+      <text x="14" y="48" font-size="10.5" font-weight="600" fill="var(--text-primary)">Includes: ONLY minimal JRE / runtime base and compiled application artifact</text>
+      <!-- Visual representation bar -->
+      <g transform="translate(14, 59)">
+        <rect x="0" y="0" width="125" height="18" rx="3" fill="#16A34A" />
+        <text x="62" y="13" font-size="8.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">JRE + JAR (~180 MB)</text>
+
+        <rect x="129" y="0" width="282" height="18" rx="3" fill="var(--card-bg)" stroke="var(--border-color)" stroke-width="1" stroke-dasharray="4 2" />
+        <text x="270" y="13" font-size="8.5" font-weight="600" fill="var(--text-secondary)" text-anchor="middle">Discarded Compilers &amp; SDKs (-78% Footprint)</text>
+      </g>
+      <text x="14" y="94" font-size="9"><tspan font-weight="700" fill="var(--accent-stage2)">Result:</tspan><tspan fill="var(--text-primary)"> Zero build tools in production; minimal attack surface; ultra-fast pulls</tspan></text>
+    </g>
+  </g>
+
+  <!-- RIGHT: MULTI-STAGE DOCKERFILE WORKFLOW (x=535, y=75, w=485) -->
+  <g transform="translate(535, 75)" filter="url(#card-shadow)">
+    <rect width="485" height="285" rx="8" fill="var(--card-bg)" stroke="var(--border-color)" stroke-width="1.5" />
+    <path d="M 0,36 L 0,8 A 8,8 0 0 1 8,0 L 477,0 A 8,8 0 0 1 485,8 L 485,36 Z" fill="var(--accent-stage1-bg)" />
+    <line x1="0" y1="36" x2="485" y2="36" stroke="var(--accent-stage1-border)" stroke-width="1.5" />
+    <text x="18" y="23" font-size="13" font-weight="700" fill="var(--accent-stage1)">Multi-Stage Execution Pipeline</text>
+    <text x="350" y="23" font-size="10" font-weight="600" fill="var(--text-muted)">Stage Hand-off</text>
+
+    <!-- Stage 1: Build Stage Box -->
+    <g transform="translate(18, 48)">
+      <rect width="449" height="96" rx="6" fill="var(--bg-color)" stroke="var(--accent-stage1-border)" stroke-width="1" />
+      <rect x="10" y="8" width="130" height="20" rx="3" fill="var(--accent-stage1)" />
+      <text x="75" y="22" font-size="9" font-weight="700" fill="var(--badge-text)" text-anchor="middle">STAGE 1: BUILDER</text>
+      <text x="150" y="22" font-size="10" font-weight="600" fill="var(--text-primary)" class="code-font">FROM maven:3.9 AS build</text>
+
+      <text x="14" y="44" font-size="9.5" font-weight="500" fill="var(--text-secondary)">1. WORKDIR /app &amp;&amp; COPY pom.xml . &amp;&amp; COPY src ./src</text>
+      <text x="14" y="60" font-size="9.5" font-weight="500" fill="var(--text-secondary)">2. RUN mvn clean package -DskipTests</text>
+      <!-- Output pill -->
+      <rect x="14" y="70" width="180" height="18" rx="4" fill="var(--accent-stage1-bg)" stroke="var(--accent-stage1-border)" stroke-width="1" />
+      <text x="104" y="83" font-size="8.5" font-weight="700" fill="var(--accent-stage1)" text-anchor="middle">Build Artifact: /app/target/app.jar</text>
+      <text x="205" y="83" font-size="8.5" font-weight="500" fill="var(--text-muted)">(All build tools discarded after build)</text>
+    </g>
+
+    <!-- Transfer Arrow -->
+    <g transform="translate(242, 144)">
+      <line x1="0" y1="0" x2="0" y2="28" stroke="var(--accent-stage2)" stroke-width="2" marker-end="url(#arrow-green)" />
+      <rect x="12" y="6" width="165" height="16" rx="3" fill="var(--accent-stage2-bg)" stroke="var(--accent-stage2-border)" stroke-width="1" />
+      <text x="94" y="18" font-size="8.5" font-weight="700" fill="var(--accent-stage2)" text-anchor="middle">COPY --from=build ...</text>
+    </g>
+
+    <!-- Stage 2: Runtime Stage Box -->
+    <g transform="translate(18, 172)">
+      <rect width="449" height="98" rx="6" fill="var(--bg-color)" stroke="var(--accent-stage2-border)" stroke-width="1" />
+      <rect x="10" y="8" width="130" height="20" rx="3" fill="var(--accent-stage2)" />
+      <text x="75" y="22" font-size="9" font-weight="700" fill="var(--badge-text)" text-anchor="middle">STAGE 2: RUNTIME</text>
+      <text x="150" y="22" font-size="10" font-weight="600" fill="var(--text-primary)" class="code-font">FROM eclipse-temurin:17-jre-alpine</text>
+
+      <text x="14" y="44" font-size="9.5" font-weight="600" fill="var(--accent-stage2)">1. COPY --from=build /app/target/*.jar app.jar</text>
+      <text x="14" y="60" font-size="9.5" font-weight="500" fill="var(--text-secondary)">2. USER nonroot &amp;&amp; EXPOSE 8080</text>
+      <text x="14" y="76" font-size="9.5" font-weight="500" fill="var(--text-secondary)">3. ENTRYPOINT ["java", "-jar", "app.jar"]</text>
+      <text x="14" y="90" font-size="8.5" font-weight="600" fill="var(--accent-stage2)">Pure runtime execution: lightweight, hermetic, and secure</text>
+    </g>
+  </g>
+
+  <!-- BOTTOM 6 OPTIMIZATION TECHNIQUES RAIL (x=40, y=375, w=980) -->
+  <g transform="translate(40, 375)">
+    <rect width="980" height="98" rx="8" fill="var(--card-bg)" stroke="var(--border-color)" stroke-width="1.5" />
+    <text x="18" y="20" font-size="11.5" font-weight="700" fill="var(--text-primary)">6 Enterprise Dockerfile Optimization Rules</text>
+
+    <!-- Rule 1 -->
+    <g transform="translate(18, 32)">
+      <rect width="148" height="52" rx="4" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+      <text x="10" y="18" font-size="9.5" font-weight="700" fill="var(--accent-opt)">1. Minimal Base Images</text>
+      <text x="10" y="32" font-size="8.5" font-weight="400" fill="var(--text-muted)">Prefer alpine, slim, or</text>
+      <text x="10" y="44" font-size="8.5" font-weight="500" fill="var(--text-secondary)">distroless over full OS</text>
+    </g>
+
+    <!-- Rule 2 -->
+    <g transform="translate(178, 32)">
+      <rect width="148" height="52" rx="4" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+      <text x="10" y="18" font-size="9.5" font-weight="700" fill="var(--accent-opt)">2. Multi-Stage Builds</text>
+      <text x="10" y="32" font-size="8.5" font-weight="400" fill="var(--text-muted)">Separate compile tools</text>
+      <text x="10" y="44" font-size="8.5" font-weight="500" fill="var(--text-secondary)">from final shipping image</text>
+    </g>
+
+    <!-- Rule 3 -->
+    <g transform="translate(338, 32)">
+      <rect width="148" height="52" rx="4" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+      <text x="10" y="18" font-size="9.5" font-weight="700" fill="var(--accent-opt)">3. Combine RUN Steps</text>
+      <text x="10" y="32" font-size="8.5" font-weight="400" fill="var(--text-muted)">Chain with &amp;&amp; and purge</text>
+      <text x="10" y="44" font-size="8.5" font-weight="500" fill="var(--text-secondary)">package caches in 1 layer</text>
+    </g>
+
+    <!-- Rule 4 -->
+    <g transform="translate(498, 32)">
+      <rect width="148" height="52" rx="4" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+      <text x="10" y="18" font-size="9.5" font-weight="700" fill="var(--accent-opt)">4. Optimize Cache Order</text>
+      <text x="10" y="32" font-size="8.5" font-weight="400" fill="var(--text-muted)">Copy manifests first;</text>
+      <text x="10" y="44" font-size="8.5" font-weight="500" fill="var(--text-secondary)">copy app code last</text>
+    </g>
+
+    <!-- Rule 5 -->
+    <g transform="translate(658, 32)">
+      <rect width="148" height="52" rx="4" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+      <text x="10" y="18" font-size="9.5" font-weight="700" fill="var(--accent-opt)">5. Strict .dockerignore</text>
+      <text x="10" y="32" font-size="8.5" font-weight="400" fill="var(--text-muted)">Exclude node_modules,</text>
+      <text x="10" y="44" font-size="8.5" font-weight="500" fill="var(--text-secondary)">.git, target, and logs</text>
+    </g>
+
+    <!-- Rule 6 -->
+    <g transform="translate(818, 32)">
+      <rect width="148" height="52" rx="4" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+      <text x="10" y="18" font-size="9.5" font-weight="700" fill="var(--accent-opt)">6. Prod Dependencies</text>
+      <text x="10" y="32" font-size="8.5" font-weight="400" fill="var(--text-muted)">Install production only</text>
+      <text x="10" y="44" font-size="8.5" font-weight="500" fill="var(--text-secondary)">npm ci --omit=dev</text>
+    </g>
+  </g>
+</svg>

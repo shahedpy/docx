@@ -1,0 +1,314 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 500" role="img" aria-labelledby="title-vm-container desc-vm-container" preserveAspectRatio="xMidYMid meet">
+  <title id="title-vm-container">Virtual Machines vs Docker Containers Architecture</title>
+  <desc id="desc-vm-container">Architectural comparison showing hardware virtualization via Hypervisors with full Guest OS instances versus OS-level virtualization sharing the host Linux kernel via Docker Engine, Namespaces, and cgroups.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --bg-color: #F8FAFC;
+        --card-bg: #FFFFFF;
+        --card-header: #F1F5F9;
+        --border-color: #E2E8F0;
+        --text-primary: #0F172A;
+        --text-secondary: #475569;
+        --text-muted: #64748B;
+
+        --accent-vm: #6366F1;
+        --accent-vm-surface: #EEF2FF;
+        --accent-vm-border: #C7D2FE;
+
+        --accent-docker: #0284C7;
+        --accent-docker-surface: #F0F9FF;
+        --accent-docker-border: #BAE6FD;
+
+        --pill-green: #10B981;
+        --pill-green-bg: #ECFDF5;
+        --pill-green-border: #A7F3D0;
+
+        --pill-amber: #F59E0B;
+        --pill-amber-bg: #FFFBEB;
+        --pill-amber-border: #FDE68A;
+
+        --shadow: rgba(15, 23, 42, 0.06);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg-color: #0B1120;
+          --card-bg: #1E293B;
+          --card-header: #152232;
+          --border-color: #334155;
+          --text-primary: #F8FAFC;
+          --text-secondary: #CBD5E1;
+          --text-muted: #94A3B8;
+
+          --accent-vm: #818CF8;
+          --accent-vm-surface: #1E1B4B;
+          --accent-vm-border: #3730A3;
+
+          --accent-docker: #38BDF8;
+          --accent-docker-surface: #0C4A6E;
+          --accent-docker-border: #0369A1;
+
+          --pill-green: #34D399;
+          --pill-green-bg: #064E3B;
+          --pill-green-border: #047857;
+
+          --pill-amber: #FBBF24;
+          --pill-amber-bg: #451A03;
+          --pill-amber-border: #78350F;
+
+          --shadow: rgba(0, 0, 0, 0.35);
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --bg-color: #0B1120;
+        --card-bg: #1E293B;
+        --card-header: #152232;
+        --border-color: #334155;
+        --text-primary: #F8FAFC;
+        --text-secondary: #CBD5E1;
+        --text-muted: #94A3B8;
+
+        --accent-vm: #818CF8;
+        --accent-vm-surface: #1E1B4B;
+        --accent-vm-border: #3730A3;
+
+        --accent-docker: #38BDF8;
+        --accent-docker-surface: #0C4A6E;
+        --accent-docker-border: #0369A1;
+
+        --pill-green: #34D399;
+        --pill-green-bg: #064E3B;
+        --pill-green-border: #047857;
+
+        --pill-amber: #FBBF24;
+        --pill-amber-bg: #451A03;
+        --pill-amber-border: #78350F;
+
+        --shadow: rgba(0, 0, 0, 0.35);
+      }
+
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+
+      .flow-pulse {
+        animation: pulseLine 3s ease-in-out infinite alternate;
+      }
+
+      @keyframes pulseLine {
+        0% { opacity: 0.6; }
+        100% { opacity: 1; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .flow-pulse {
+          animation: none;
+        }
+      }
+    </style>
+
+    <filter id="card-shadow" x="-3%" y="-3%" width="106%" height="106%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="var(--shadow)" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1060" height="500" rx="12" fill="var(--bg-color)" />
+
+  <!-- Header -->
+  <g transform="translate(40, 24)">
+    <text x="0" y="18" font-size="18" font-weight="700" fill="var(--text-primary)" letter-spacing="-0.01em">Virtual Machines vs. Docker Containers Architecture</text>
+    <text x="0" y="38" font-size="12" font-weight="400" fill="var(--text-muted)">Hardware-Level Emulation (Hypervisor) vs. OS-Level Process Virtualization (Shared Linux Kernel)</text>
+  </g>
+
+  <!-- LEFT PANEL: VIRTUAL MACHINES -->
+  <g transform="translate(40, 75)" filter="url(#card-shadow)">
+    <!-- Container Card -->
+    <rect width="475" height="315" rx="10" fill="var(--card-bg)" stroke="var(--border-color)" stroke-width="1.5" />
+    <path d="M 0,38 L 0,10 A 10,10 0 0 1 10,0 L 465,0 A 10,10 0 0 1 475,10 L 475,38 Z" fill="var(--accent-vm-surface)" />
+    <line x1="0" y1="38" x2="475" y2="38" stroke="var(--accent-vm-border)" stroke-width="1.5" />
+
+    <!-- Panel Title -->
+    <text x="18" y="24" font-size="13" font-weight="700" fill="var(--accent-vm)">Virtual Machine Architecture</text>
+    <rect x="350" y="9" width="108" height="20" rx="10" fill="var(--card-bg)" stroke="var(--accent-vm-border)" stroke-width="1" />
+    <text x="404" y="23" font-size="10.5" font-weight="600" fill="var(--accent-vm)" text-anchor="middle">Full OS Stacks</text>
+
+    <!-- VM 1, VM 2, VM 3 Groups -->
+    <!-- VM 1 -->
+    <g transform="translate(18, 50)">
+      <rect width="134" height="135" rx="6" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+      <!-- App Layer -->
+      <rect x="8" y="8" width="118" height="26" rx="4" fill="#6366F1" />
+      <text x="67" y="25" font-size="11" font-weight="600" fill="#FFFFFF" text-anchor="middle">App A</text>
+      <!-- Bins/Libs Layer -->
+      <rect x="8" y="38" width="118" height="26" rx="4" fill="var(--card-bg)" stroke="var(--accent-vm-border)" stroke-width="1" />
+      <text x="67" y="55" font-size="10" font-weight="500" fill="var(--text-secondary)" text-anchor="middle">Bins / Libraries</text>
+      <!-- Guest OS Layer -->
+      <rect x="8" y="68" width="118" height="58" rx="4" fill="var(--accent-vm-surface)" stroke="var(--accent-vm-border)" stroke-width="1" />
+      <text x="67" y="91" font-size="10.5" font-weight="700" fill="var(--accent-vm)" text-anchor="middle">Guest OS</text>
+      <text x="67" y="106" font-size="9" font-weight="400" fill="var(--text-muted)" text-anchor="middle">Linux Kernel (Ubuntu)</text>
+      <text x="67" y="118" font-size="8.5" font-weight="500" fill="var(--text-muted)" text-anchor="middle">~2.5 GB Footprint</text>
+    </g>
+
+    <!-- VM 2 -->
+    <g transform="translate(170, 50)">
+      <rect width="134" height="135" rx="6" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+      <!-- App Layer -->
+      <rect x="8" y="8" width="118" height="26" rx="4" fill="#6366F1" />
+      <text x="67" y="25" font-size="11" font-weight="600" fill="#FFFFFF" text-anchor="middle">App B</text>
+      <!-- Bins/Libs Layer -->
+      <rect x="8" y="38" width="118" height="26" rx="4" fill="var(--card-bg)" stroke="var(--accent-vm-border)" stroke-width="1" />
+      <text x="67" y="55" font-size="10" font-weight="500" fill="var(--text-secondary)" text-anchor="middle">Bins / Libraries</text>
+      <!-- Guest OS Layer -->
+      <rect x="8" y="68" width="118" height="58" rx="4" fill="var(--accent-vm-surface)" stroke="var(--accent-vm-border)" stroke-width="1" />
+      <text x="67" y="91" font-size="10.5" font-weight="700" fill="var(--accent-vm)" text-anchor="middle">Guest OS</text>
+      <text x="67" y="106" font-size="9" font-weight="400" fill="var(--text-muted)" text-anchor="middle">Windows Server OS</text>
+      <text x="67" y="118" font-size="8.5" font-weight="500" fill="var(--text-muted)" text-anchor="middle">~12.0 GB Footprint</text>
+    </g>
+
+    <!-- VM 3 -->
+    <g transform="translate(322, 50)">
+      <rect width="134" height="135" rx="6" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+      <!-- App Layer -->
+      <rect x="8" y="8" width="118" height="26" rx="4" fill="#6366F1" />
+      <text x="67" y="25" font-size="11" font-weight="600" fill="#FFFFFF" text-anchor="middle">App C</text>
+      <!-- Bins/Libs Layer -->
+      <rect x="8" y="38" width="118" height="26" rx="4" fill="var(--card-bg)" stroke="var(--accent-vm-border)" stroke-width="1" />
+      <text x="67" y="55" font-size="10" font-weight="500" fill="var(--text-secondary)" text-anchor="middle">Bins / Libraries</text>
+      <!-- Guest OS Layer -->
+      <rect x="8" y="68" width="118" height="58" rx="4" fill="var(--accent-vm-surface)" stroke="var(--accent-vm-border)" stroke-width="1" />
+      <text x="67" y="91" font-size="10.5" font-weight="700" fill="var(--accent-vm)" text-anchor="middle">Guest OS</text>
+      <text x="67" y="106" font-size="9" font-weight="400" fill="var(--text-muted)" text-anchor="middle">Linux Kernel (RHEL)</text>
+      <text x="67" y="118" font-size="8.5" font-weight="500" fill="var(--text-muted)" text-anchor="middle">~3.2 GB Footprint</text>
+    </g>
+
+    <!-- Hypervisor Layer -->
+    <rect x="18" y="196" width="438" height="32" rx="5" fill="#4338CA" />
+    <text x="237" y="216" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Hypervisor (Type 1: KVM / ESXi / Proxmox | Type 2: VirtualBox)</text>
+
+    <!-- Host OS Layer -->
+    <rect x="18" y="235" width="438" height="30" rx="5" fill="var(--card-header)" stroke="var(--border-color)" stroke-width="1" />
+    <text x="237" y="254" font-size="11" font-weight="600" fill="var(--text-secondary)" text-anchor="middle">Host Operating System (Linux / Windows / macOS)</text>
+
+    <!-- Physical Hardware Layer -->
+    <rect x="18" y="272" width="438" height="30" rx="5" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+    <text x="237" y="291" font-size="11" font-weight="600" fill="var(--text-primary)" text-anchor="middle">Physical Hardware (CPU, Memory, Disk, Network NICs)</text>
+  </g>
+
+  <!-- RIGHT PANEL: DOCKER CONTAINERS -->
+  <g transform="translate(545, 75)" filter="url(#card-shadow)">
+    <!-- Container Card -->
+    <rect width="475" height="315" rx="10" fill="var(--card-bg)" stroke="var(--border-color)" stroke-width="1.5" />
+    <path d="M 0,38 L 0,10 A 10,10 0 0 1 10,0 L 465,0 A 10,10 0 0 1 475,10 L 475,38 Z" fill="var(--accent-docker-surface)" />
+    <line x1="0" y1="38" x2="475" y2="38" stroke="var(--accent-docker-border)" stroke-width="1.5" />
+
+    <!-- Panel Title -->
+    <text x="18" y="24" font-size="13" font-weight="700" fill="var(--accent-docker)">Docker Container Architecture</text>
+    <rect x="330" y="9" width="128" height="20" rx="10" fill="var(--card-bg)" stroke="var(--accent-docker-border)" stroke-width="1" />
+    <text x="394" y="23" font-size="10.5" font-weight="600" fill="var(--accent-docker)" text-anchor="middle">Shared Host Kernel</text>
+
+    <!-- Container 1, Container 2, Container 3 Groups -->
+    <!-- Container 1 -->
+    <g transform="translate(18, 50)">
+      <rect width="134" height="98" rx="6" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+      <!-- App Layer -->
+      <rect x="8" y="8" width="118" height="26" rx="4" fill="#0284C7" />
+      <text x="67" y="25" font-size="11" font-weight="600" fill="#FFFFFF" text-anchor="middle">App A (Node.js)</text>
+      <!-- Bins/Libs Layer -->
+      <rect x="8" y="38" width="118" height="26" rx="4" fill="var(--card-bg)" stroke="var(--accent-docker-border)" stroke-width="1" />
+      <text x="67" y="55" font-size="10" font-weight="500" fill="var(--text-secondary)" text-anchor="middle">Bins / Libs</text>
+      <!-- Size Badge -->
+      <rect x="8" y="68" width="118" height="22" rx="4" fill="var(--accent-docker-surface)" stroke="var(--accent-docker-border)" stroke-width="1" />
+      <text x="67" y="83" font-size="9" font-weight="600" fill="var(--accent-docker)" text-anchor="middle">Footprint: ~45 MB</text>
+    </g>
+
+    <!-- Container 2 -->
+    <g transform="translate(170, 50)">
+      <rect width="134" height="98" rx="6" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+      <!-- App Layer -->
+      <rect x="8" y="8" width="118" height="26" rx="4" fill="#0284C7" />
+      <text x="67" y="25" font-size="11" font-weight="600" fill="#FFFFFF" text-anchor="middle">App B (Python)</text>
+      <!-- Bins/Libs Layer -->
+      <rect x="8" y="38" width="118" height="26" rx="4" fill="var(--card-bg)" stroke="var(--accent-docker-border)" stroke-width="1" />
+      <text x="67" y="55" font-size="10" font-weight="500" fill="var(--text-secondary)" text-anchor="middle">Bins / Libs</text>
+      <!-- Size Badge -->
+      <rect x="8" y="68" width="118" height="22" rx="4" fill="var(--accent-docker-surface)" stroke="var(--accent-docker-border)" stroke-width="1" />
+      <text x="67" y="83" font-size="9" font-weight="600" fill="var(--accent-docker)" text-anchor="middle">Footprint: ~65 MB</text>
+    </g>
+
+    <!-- Container 3 -->
+    <g transform="translate(322, 50)">
+      <rect width="134" height="98" rx="6" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+      <!-- App Layer -->
+      <rect x="8" y="8" width="118" height="26" rx="4" fill="#0284C7" />
+      <text x="67" y="25" font-size="11" font-weight="600" fill="#FFFFFF" text-anchor="middle">App C (Go/Rust)</text>
+      <!-- Bins/Libs Layer -->
+      <rect x="8" y="38" width="118" height="26" rx="4" fill="var(--card-bg)" stroke="var(--accent-docker-border)" stroke-width="1" />
+      <text x="67" y="55" font-size="10" font-weight="500" fill="var(--text-secondary)" text-anchor="middle">Minimal Scratch</text>
+      <!-- Size Badge -->
+      <rect x="8" y="68" width="118" height="22" rx="4" fill="var(--accent-docker-surface)" stroke="var(--accent-docker-border)" stroke-width="1" />
+      <text x="67" y="83" font-size="9" font-weight="600" fill="var(--accent-docker)" text-anchor="middle">Footprint: ~15 MB</text>
+    </g>
+
+    <!-- Docker Engine Layer -->
+    <rect x="18" y="158" width="438" height="34" rx="5" fill="#0369A1" />
+    <text x="237" y="180" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Docker Engine (dockerd + containerd + runc)</text>
+
+    <!-- Shared Host OS & Kernel Layer -->
+    <rect x="18" y="198" width="438" height="67" rx="5" fill="var(--card-header)" stroke="var(--border-color)" stroke-width="1" />
+    <text x="237" y="220" font-size="11.5" font-weight="700" fill="var(--text-primary)" text-anchor="middle">Shared Host OS &amp; Linux Kernel</text>
+    <rect x="32" y="228" width="195" height="26" rx="4" fill="var(--card-bg)" stroke="var(--accent-docker-border)" stroke-width="1" />
+    <text x="129" y="245" font-size="10" font-weight="600" fill="var(--accent-docker)" text-anchor="middle">Namespaces (Isolation)</text>
+    <rect x="245" y="228" width="195" height="26" rx="4" fill="var(--card-bg)" stroke="var(--accent-docker-border)" stroke-width="1" />
+    <text x="342" y="245" font-size="10" font-weight="600" fill="var(--accent-docker)" text-anchor="middle">cgroups (Resource Limits)</text>
+
+    <!-- Physical Hardware Layer -->
+    <rect x="18" y="272" width="438" height="30" rx="5" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+    <text x="237" y="291" font-size="11" font-weight="600" fill="var(--text-primary)" text-anchor="middle">Physical Hardware (Bare Metal / Cloud Server)</text>
+  </g>
+
+  <!-- BOTTOM COMPARISON RAIL -->
+  <g transform="translate(40, 408)">
+    <rect width="980" height="74" rx="8" fill="var(--card-bg)" stroke="var(--border-color)" stroke-width="1.5" />
+
+    <!-- 5 Pillars Symmetrically Distributed -->
+    <!-- Pillar 1: Isolation -->
+    <g transform="translate(18, 12)">
+      <text x="0" y="14" font-size="10" font-weight="700" fill="var(--text-muted)" text-transform="uppercase" letter-spacing="0.04em">Isolation Model</text>
+      <text x="0" y="32" font-size="11" font-weight="600" fill="var(--accent-vm)">VM: Hardware-Level</text>
+      <text x="0" y="48" font-size="11" font-weight="600" fill="var(--accent-docker)">Docker: OS / Kernel-Level</text>
+    </g>
+
+    <!-- Pillar 2: Image Size -->
+    <g transform="translate(210, 12)">
+      <text x="0" y="14" font-size="10" font-weight="700" fill="var(--text-muted)" text-transform="uppercase" letter-spacing="0.04em">Disk Footprint</text>
+      <text x="0" y="32" font-size="11" font-weight="600" fill="var(--accent-vm)">VM: 2 GB - 20 GB (Large)</text>
+      <text x="0" y="48" font-size="11" font-weight="600" fill="var(--accent-docker)">Docker: 10 MB - 200 MB (Lean)</text>
+    </g>
+
+    <!-- Pillar 3: Startup Speed -->
+    <g transform="translate(415, 12)">
+      <text x="0" y="14" font-size="10" font-weight="700" fill="var(--text-muted)" text-transform="uppercase" letter-spacing="0.04em">Boot Latency</text>
+      <text x="0" y="32" font-size="11" font-weight="600" fill="var(--accent-vm)">VM: 30s - Minutes</text>
+      <text x="0" y="48" font-size="11" font-weight="600" fill="var(--accent-docker)">Docker: Sub-Second (&lt; 200ms)</text>
+    </g>
+
+    <!-- Pillar 4: Performance -->
+    <g transform="translate(615, 12)">
+      <text x="0" y="14" font-size="10" font-weight="700" fill="var(--text-muted)" text-transform="uppercase" letter-spacing="0.04em">System Overhead</text>
+      <text x="0" y="32" font-size="11" font-weight="600" fill="var(--accent-vm)">VM: Hypervisor emulation</text>
+      <text x="0" y="48" font-size="11" font-weight="600" fill="var(--accent-docker)">Docker: Direct native execution</text>
+    </g>
+
+    <!-- Pillar 5: Density -->
+    <g transform="translate(815, 12)">
+      <text x="0" y="14" font-size="10" font-weight="700" fill="var(--text-muted)" text-transform="uppercase" letter-spacing="0.04em">Host Density</text>
+      <text x="0" y="32" font-size="11" font-weight="600" fill="var(--accent-vm)">VM: 10 - 30 per host</text>
+      <text x="0" y="48" font-size="11" font-weight="600" fill="var(--accent-docker)">Docker: Hundreds per host</text>
+    </g>
+  </g>
+</svg>

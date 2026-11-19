@@ -1,0 +1,264 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 500" role="img" aria-labelledby="title-security desc-security" preserveAspectRatio="xMidYMid meet">
+  <title id="title-security">Docker Container Security and Defense-in-Depth Architecture</title>
+  <desc id="desc-security">Architectural defense-in-depth diagram showing container security controls across image build hardening, vulnerability scanning, non-root user isolation, and Linux kernel runtime restrictions.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --bg-color: #F8FAFC;
+        --card-bg: #FFFFFF;
+        --card-header: #F1F5F9;
+        --border-color: #CBD5E1;
+        --text-primary: #0F172A;
+        --text-secondary: #334155;
+        --text-muted: #64748B;
+
+        --tier-build: #0284C7;
+        --tier-build-bg: #F0F9FF;
+        --tier-build-border: #BAE6FD;
+
+        --tier-scan: #7C3AED;
+        --tier-scan-bg: #F5F3FF;
+        --tier-scan-border: #DDD6FE;
+
+        --tier-user: #D97706;
+        --tier-user-bg: #FFFBEB;
+        --tier-user-border: #FDE68A;
+
+        --tier-kernel: #16A34A;
+        --tier-kernel-bg: #F0FDF4;
+        --tier-kernel-border: #BBF7D0;
+
+        --risk-color: #DC2626;
+        --risk-bg: #FEF2F2;
+        --risk-border: #FECACA;
+
+        --shadow: rgba(15, 23, 42, 0.05);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg-color: #0B1120;
+          --card-bg: #1E293B;
+          --card-header: #152232;
+          --border-color: #334155;
+          --text-primary: #F8FAFC;
+          --text-secondary: #CBD5E1;
+          --text-muted: #94A3B8;
+
+          --tier-build: #38BDF8;
+          --tier-build-bg: #0C4A6E;
+          --tier-build-border: #0369A1;
+
+          --tier-scan: #A78BFA;
+          --tier-scan-bg: #2E1065;
+          --tier-scan-border: #5B21B6;
+
+          --tier-user: #FBBF24;
+          --tier-user-bg: #451A03;
+          --tier-user-border: #78350F;
+
+          --tier-kernel: #4ADE80;
+          --tier-kernel-bg: #064E3B;
+          --tier-kernel-border: #047857;
+
+          --risk-color: #FB7185;
+          --risk-bg: #450A0A;
+          --risk-border: #991B1B;
+
+          --shadow: rgba(0, 0, 0, 0.35);
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --bg-color: #0B1120;
+        --card-bg: #1E293B;
+        --card-header: #152232;
+        --border-color: #334155;
+        --text-primary: #F8FAFC;
+        --text-secondary: #CBD5E1;
+        --text-muted: #94A3B8;
+
+        --tier-build: #38BDF8;
+        --tier-build-bg: #0C4A6E;
+        --tier-build-border: #0369A1;
+
+        --tier-scan: #A78BFA;
+        --tier-scan-bg: #2E1065;
+        --tier-scan-border: #5B21B6;
+
+        --tier-user: #FBBF24;
+        --tier-user-bg: #451A03;
+        --tier-user-border: #78350F;
+
+        --tier-kernel: #4ADE80;
+        --tier-kernel-bg: #064E3B;
+        --tier-kernel-border: #047857;
+
+        --risk-color: #FB7185;
+        --risk-bg: #450A0A;
+        --risk-border: #991B1B;
+
+        --shadow: rgba(0, 0, 0, 0.35);
+      }
+
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+
+      .code-font {
+        font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      }
+    </style>
+
+    <filter id="card-shadow" x="-2%" y="-2%" width="104%" height="106%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--shadow)" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1060" height="500" rx="12" fill="var(--bg-color)" />
+
+  <!-- Header -->
+  <g transform="translate(40, 22)">
+    <text x="0" y="18" font-size="18" font-weight="700" fill="var(--text-primary)" letter-spacing="-0.01em">Container Security &amp; Defense-in-Depth Architecture</text>
+    <text x="0" y="38" font-size="12" font-weight="400" fill="var(--text-muted)">Four protective concentric tiers mitigating kernel exploits, root privilege escalation, and supply chain vulnerabilities</text>
+  </g>
+
+  <!-- FOUR CONCENTRIC DEFENSIVE TIERS (x=40, y=75, w=980) -->
+  <!-- Tier 1: Build & Image Hardening -->
+  <g transform="translate(40, 75)" filter="url(#card-shadow)">
+    <rect width="235" height="305" rx="8" fill="var(--card-bg)" stroke="var(--border-color)" stroke-width="1.5" />
+    <path d="M 0,36 L 0,8 A 8,8 0 0 1 8,0 L 227,0 A 8,8 0 0 1 235,8 L 235,36 Z" fill="var(--tier-build-bg)" />
+    <line x1="0" y1="36" x2="235" y2="36" stroke="var(--tier-build-border)" stroke-width="1.5" />
+    <text x="14" y="23" font-size="12" font-weight="700" fill="var(--tier-build)">1. Image Hardening</text>
+
+    <!-- Content Items -->
+    <g transform="translate(14, 48)">
+      <rect width="207" height="48" rx="4" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+      <text x="10" y="18" font-size="9.5" font-weight="700" fill="var(--text-primary)">Minimal Base Images</text>
+      <text x="10" y="32" font-size="8.5" font-weight="400" fill="var(--text-muted)">Prefer alpine or distroless</text>
+      <text x="10" y="44" font-size="8.5" font-weight="500" fill="var(--tier-build)">Cuts attack surface by 90%</text>
+
+      <rect y="56" width="207" height="48" rx="4" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+      <text x="10" y="74" font-size="9.5" font-weight="700" fill="var(--text-primary)">No Secrets in Layers</text>
+      <text x="10" y="88" font-size="8.5" font-weight="400" fill="var(--text-muted)">Do not bake tokens in ENV/ARG</text>
+      <text x="10" y="100" font-size="8.5" font-weight="500" fill="var(--tier-build)">Use --mount=type=secret</text>
+
+      <rect y="112" width="207" height="52" rx="4" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+      <text x="10" y="130" font-size="9.5" font-weight="700" fill="var(--text-primary)">Multi-Stage Stripping</text>
+      <text x="10" y="144" font-size="8.5" font-weight="400" fill="var(--text-muted)">Compilers, package managers</text>
+      <text x="10" y="156" font-size="8.5" font-weight="500" fill="var(--tier-build)">and git removed from prod</text>
+
+      <!-- Checklist badge -->
+      <rect y="172" width="207" height="70" rx="4" fill="var(--tier-build-bg)" stroke="var(--tier-build-border)" stroke-width="1" />
+      <text x="10" y="190" font-size="9" font-weight="700" fill="var(--tier-build)">DOCKERIGNORE CHECKLIST</text>
+      <text x="10" y="206" font-size="8.5" font-weight="500" fill="var(--text-secondary)">✓ .git/ and credentials</text>
+      <text x="10" y="220" font-size="8.5" font-weight="500" fill="var(--text-secondary)">✓ .env and local configs</text>
+      <text x="10" y="234" font-size="8.5" font-weight="500" fill="var(--text-secondary)">✓ node_modules &amp; target/</text>
+    </g>
+  </g>
+
+  <!-- Tier 2: Vulnerability Scanning & SBOM -->
+  <g transform="translate(290, 75)" filter="url(#card-shadow)">
+    <rect width="235" height="305" rx="8" fill="var(--card-bg)" stroke="var(--border-color)" stroke-width="1.5" />
+    <path d="M 0,36 L 0,8 A 8,8 0 0 1 8,0 L 227,0 A 8,8 0 0 1 235,8 L 235,36 Z" fill="var(--tier-scan-bg)" />
+    <line x1="0" y1="36" x2="235" y2="36" stroke="var(--tier-scan-border)" stroke-width="1.5" />
+    <text x="14" y="23" font-size="12" font-weight="700" fill="var(--tier-scan)">2. Vulnerability Scanning</text>
+
+    <!-- Content Items -->
+    <g transform="translate(14, 48)">
+      <rect width="207" height="68" rx="4" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+      <text x="10" y="18" font-size="9.5" font-weight="700" fill="var(--tier-scan)">Docker Scout Triage</text>
+      <text x="10" y="32" font-size="8.5" font-weight="400" fill="var(--text-muted)">Automated CVE scoring in CLI</text>
+      <text x="10" y="46" font-size="8.5" font-weight="600" fill="var(--text-primary)" class="code-font">docker scout cves app:1.0</text>
+      <text x="10" y="60" font-size="8" font-weight="500" fill="var(--tier-scan)">Recommends base image updates</text>
+
+      <rect y="76" width="207" height="68" rx="4" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+      <text x="10" y="94" font-size="9.5" font-weight="700" fill="var(--tier-scan)">Trivy Open-Source Scan</text>
+      <text x="10" y="108" font-size="8.5" font-weight="400" fill="var(--text-muted)">Fast AST scanner for CI/CD</text>
+      <text x="10" y="122" font-size="8.5" font-weight="600" fill="var(--text-primary)" class="code-font">trivy image --severity HIGH,CRIT</text>
+      <text x="10" y="136" font-size="8" font-weight="500" fill="var(--tier-scan)">Scans OS pkgs &amp; app deps</text>
+
+      <rect y="152" width="207" height="90" rx="4" fill="var(--tier-scan-bg)" stroke="var(--tier-scan-border)" stroke-width="1" />
+      <text x="10" y="170" font-size="9" font-weight="700" fill="var(--tier-scan)">SUPPLY CHAIN TRUST</text>
+      <text x="10" y="186" font-size="8.5" font-weight="500" fill="var(--text-secondary)">• Verify official base signatures</text>
+      <text x="10" y="200" font-size="8.5" font-weight="500" fill="var(--text-secondary)">• Docker Content Trust (DCT)</text>
+      <text x="10" y="214" font-size="8.5" font-weight="500" fill="var(--text-secondary)">• Pin immutable digest hashes:</text>
+      <text x="10" y="228" font-size="8" font-weight="600" fill="var(--text-primary)" class="code-font">image@sha256:7a9c8...</text>
+    </g>
+  </g>
+
+  <!-- Tier 3: User & Privilege Isolation -->
+  <g transform="translate(540, 75)" filter="url(#card-shadow)">
+    <rect width="235" height="305" rx="8" fill="var(--card-bg)" stroke="var(--border-color)" stroke-width="1.5" />
+    <path d="M 0,36 L 0,8 A 8,8 0 0 1 8,0 L 227,0 A 8,8 0 0 1 235,8 L 235,36 Z" fill="var(--tier-user-bg)" />
+    <line x1="0" y1="36" x2="235" y2="36" stroke="var(--tier-user-border)" stroke-width="1.5" />
+    <text x="14" y="23" font-size="12" font-weight="700" fill="var(--tier-user)">3. User Privilege Isolation</text>
+
+    <!-- Content Items -->
+    <g transform="translate(14, 48)">
+      <rect width="207" height="74" rx="4" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+      <text x="10" y="18" font-size="9.5" font-weight="700" fill="var(--tier-user)">Non-Root User (UID 10001)</text>
+      <text x="10" y="32" font-size="8.5" font-weight="400" fill="var(--text-muted)">Default UID 0 allows container breakout</text>
+      <text x="10" y="46" font-size="8" font-weight="600" fill="var(--text-secondary)" class="code-font">RUN addgroup -S app &amp;&amp; \</text>
+      <text x="10" y="58" font-size="8" font-weight="600" fill="var(--text-secondary)" class="code-font">    adduser -S app -G app</text>
+      <text x="10" y="70" font-size="8.5" font-weight="700" fill="var(--tier-user)" class="code-font">USER app</text>
+
+      <rect y="82" width="207" height="68" rx="4" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+      <text x="10" y="100" font-size="9.5" font-weight="700" fill="var(--tier-user)">No New Privileges</text>
+      <text x="10" y="114" font-size="8.5" font-weight="400" fill="var(--text-muted)">Prevents setuid binaries escalation</text>
+      <text x="10" y="128" font-size="8" font-weight="600" fill="var(--text-primary)" class="code-font">--security-opt=no-new-privileges</text>
+      <text x="10" y="142" font-size="8.5" font-weight="500" fill="var(--tier-user)">Blocks child privilege gaining</text>
+
+      <rect y="158" width="207" height="84" rx="4" fill="var(--tier-user-bg)" stroke="var(--tier-user-border)" stroke-width="1" />
+      <text x="10" y="176" font-size="9" font-weight="700" fill="var(--tier-user)">DAEMON ACCESS RESTRICTION</text>
+      <text x="10" y="192" font-size="8.5" font-weight="500" fill="var(--text-secondary)">• NEVER mount docker.sock to apps</text>
+      <text x="10" y="206" font-size="8.5" font-weight="500" fill="var(--text-secondary)">• Membership in 'docker' group</text>
+      <text x="10" y="220" font-size="8.5" font-weight="600" fill="#B45309">  equals host root access</text>
+      <text x="10" y="234" font-size="8.5" font-weight="500" fill="var(--text-secondary)">• Protect TCP port 2376 with TLS</text>
+    </g>
+  </g>
+
+  <!-- Tier 4: Linux Kernel Runtime Restrictions -->
+  <g transform="translate(790, 75)" filter="url(#card-shadow)">
+    <rect width="235" height="305" rx="8" fill="var(--card-bg)" stroke="var(--border-color)" stroke-width="1.5" />
+    <path d="M 0,36 L 0,8 A 8,8 0 0 1 8,0 L 227,0 A 8,8 0 0 1 235,8 L 235,36 Z" fill="var(--tier-kernel-bg)" />
+    <line x1="0" y1="36" x2="235" y2="36" stroke="var(--tier-kernel-border)" stroke-width="1.5" />
+    <text x="14" y="23" font-size="12" font-weight="700" fill="var(--tier-kernel)">4. Kernel Hardening</text>
+
+    <!-- Content Items -->
+    <g transform="translate(14, 48)">
+      <rect width="207" height="66" rx="4" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+      <text x="10" y="18" font-size="9.5" font-weight="700" fill="var(--tier-kernel)">Drop Linux Capabilities</text>
+      <text x="10" y="32" font-size="8.5" font-weight="400" fill="var(--text-muted)">Drop all, then whitelist only needs</text>
+      <text x="10" y="46" font-size="8" font-weight="600" fill="var(--text-primary)" class="code-font">--cap-drop=ALL \</text>
+      <text x="10" y="58" font-size="8" font-weight="600" fill="var(--tier-kernel)" class="code-font">--cap-add=NET_BIND_SERVICE</text>
+
+      <rect y="74" width="207" height="68" rx="4" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+      <text x="10" y="92" font-size="9.5" font-weight="700" fill="var(--tier-kernel)">Read-Only Filesystem</text>
+      <text x="10" y="106" font-size="8.5" font-weight="400" fill="var(--text-muted)">Prevents modifying binaries/scripts</text>
+      <text x="10" y="120" font-size="8.5" font-weight="600" fill="var(--text-primary)" class="code-font">--read-only</text>
+      <text x="10" y="134" font-size="8" font-weight="500" fill="var(--text-secondary)">Pair with explicit tmpfs mounts</text>
+
+      <rect y="150" width="207" height="92" rx="4" fill="var(--tier-kernel-bg)" stroke="var(--tier-kernel-border)" stroke-width="1" />
+      <text x="10" y="168" font-size="9" font-weight="700" fill="var(--tier-kernel)">RESOURCE LIMITS (cgroups)</text>
+      <text x="10" y="184" font-size="8.5" font-weight="500" fill="var(--text-secondary)">• Prevents noisy neighbors &amp; DoS</text>
+      <text x="10" y="198" font-size="8.5" font-weight="600" fill="var(--text-primary)" class="code-font">--memory=512m --cpus=1.5</text>
+      <text x="10" y="212" font-size="8.5" font-weight="500" fill="var(--text-secondary)">• Prevent fork bombs:</text>
+      <text x="10" y="226" font-size="8.5" font-weight="600" fill="var(--text-primary)" class="code-font">--pids-limit=100</text>
+    </g>
+  </g>
+
+  <!-- BOTTOM CHECKLIST COMPARISON (x=40, y=390, w=980) -->
+  <g transform="translate(40, 390)">
+    <rect width="980" height="95" rx="8" fill="var(--card-bg)" stroke="var(--border-color)" stroke-width="1.5" />
+    <text x="18" y="20" font-size="11.5" font-weight="700" fill="var(--text-primary)">Hardened Production Runtime Invocation Example</text>
+
+    <!-- Complete secure docker run command block -->
+    <rect x="18" y="32" width="944" height="50" rx="5" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+    <text x="14" y="52" font-size="9.5" font-weight="600" fill="var(--text-primary)" class="code-font">docker run -d --name secure_web --read-only --user 10001:10001 --cap-drop=ALL --cap-add=NET_BIND_SERVICE \</text>
+    <text x="14" y="70" font-size="9.5" font-weight="600" fill="var(--tier-kernel)" class="code-font">    --security-opt=no-new-privileges:true --memory=512m --cpus=1 --tmpfs /tmp:rw,noexec,nosuid -p 8080:80 myapp:1.0.0</text>
+  </g>
+</svg>

@@ -1,0 +1,253 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 500" role="img" aria-labelledby="title-dockerfile-flow desc-dockerfile-flow" preserveAspectRatio="xMidYMid meet">
+  <title id="title-dockerfile-flow">Dockerfile Instruction Flow and RUN vs CMD vs ENTRYPOINT</title>
+  <desc id="desc-dockerfile-flow">Visual diagram illustrating Dockerfile instructions, layer cache invalidation order, .dockerignore filtering, and the distinction between RUN, CMD, and ENTRYPOINT.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --bg-color: #F8FAFC;
+        --card-bg: #FFFFFF;
+        --card-header: #F1F5F9;
+        --border-color: #CBD5E1;
+        --text-primary: #0F172A;
+        --text-secondary: #334155;
+        --text-muted: #64748B;
+
+        --accent-build: #0284C7;
+        --accent-build-bg: #F0F9FF;
+        --accent-build-border: #BAE6FD;
+
+        --accent-run: #6366F1;
+        --accent-run-bg: #EEF2FF;
+        --accent-run-border: #C7D2FE;
+        --accent-cmd: #D97706;
+        --accent-cmd-bg: #FFFBEB;
+        --accent-cmd-border: #FDE68A;
+        --accent-entrypoint: #16A34A;
+        --accent-entrypoint-bg: #F0FDF4;
+        --accent-entrypoint-border: #BBF7D0;
+
+        --code-bg: #0F172A;
+        --code-text: #38BDF8;
+
+        --badge-text: #FFFFFF;
+        --shadow: rgba(15, 23, 42, 0.05);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg-color: #0B1120;
+          --card-bg: #1E293B;
+          --card-header: #152232;
+          --border-color: #334155;
+          --text-primary: #F8FAFC;
+          --text-secondary: #CBD5E1;
+          --text-muted: #94A3B8;
+
+          --accent-build: #38BDF8;
+          --accent-build-bg: #0C4A6E;
+          --accent-build-border: #0369A1;
+
+          --accent-run: #818CF8;
+          --accent-run-bg: #1E1B4B;
+          --accent-run-border: #3730A3;
+          --accent-cmd: #FBBF24;
+          --accent-cmd-bg: #451A03;
+          --accent-cmd-border: #78350F;
+          --accent-entrypoint: #4ADE80;
+          --accent-entrypoint-bg: #064E3B;
+          --accent-entrypoint-border: #047857;
+
+          --code-bg: #020617;
+          --code-text: #7DD3FC;
+
+          --badge-text: #0F172A;
+          --shadow: rgba(0, 0, 0, 0.35);
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --bg-color: #0B1120;
+        --card-bg: #1E293B;
+        --card-header: #152232;
+        --border-color: #334155;
+        --text-primary: #F8FAFC;
+        --text-secondary: #CBD5E1;
+        --text-muted: #94A3B8;
+
+        --accent-build: #38BDF8;
+        --accent-build-bg: #0C4A6E;
+        --accent-build-border: #0369A1;
+
+          --accent-run: #818CF8;
+          --accent-run-bg: #1E1B4B;
+          --accent-run-border: #3730A3;
+          --accent-cmd: #FBBF24;
+          --accent-cmd-bg: #451A03;
+          --accent-cmd-border: #78350F;
+          --accent-entrypoint: #4ADE80;
+          --accent-entrypoint-bg: #064E3B;
+          --accent-entrypoint-border: #047857;
+
+        --code-bg: #020617;
+        --code-text: #7DD3FC;
+
+        --badge-text: #0F172A;
+        --shadow: rgba(0, 0, 0, 0.35);
+      }
+
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+
+      .code-font {
+        font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      }
+    </style>
+
+    <marker id="flow-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--accent-build)" />
+    </marker>
+    <filter id="shadow-filter" x="-2%" y="-2%" width="104%" height="106%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--shadow)" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1060" height="500" rx="12" fill="var(--bg-color)" />
+
+  <!-- Header -->
+  <g transform="translate(40, 22)">
+    <text x="0" y="18" font-size="18" font-weight="700" fill="var(--text-primary)" letter-spacing="-0.01em">Dockerfile Build Mechanics &amp; Instruction Execution</text>
+    <text x="0" y="38" font-size="12" font-weight="400" fill="var(--text-muted)">Build context filtering, instruction layer caching sequence, and RUN vs. CMD vs. ENTRYPOINT semantics</text>
+  </g>
+
+  <!-- LEFT: BUILD EXECUTION & CACHE ORDER (x=40, y=75, w=510) -->
+  <g transform="translate(40, 75)" filter="url(#shadow-filter)">
+    <rect width="505" height="395" rx="8" fill="var(--card-bg)" stroke="var(--border-color)" stroke-width="1.5" />
+    <path d="M 0,36 L 0,8 A 8,8 0 0 1 8,0 L 497,0 A 8,8 0 0 1 505,8 L 505,36 Z" fill="var(--accent-build-bg)" />
+    <line x1="0" y1="36" x2="505" y2="36" stroke="var(--accent-build-border)" stroke-width="1.5" />
+    <text x="18" y="23" font-size="13" font-weight="700" fill="var(--accent-build)">Step-by-Step Build Pipeline &amp; Cache Optimization</text>
+
+    <!-- .dockerignore gate banner -->
+    <g transform="translate(16, 48)">
+      <rect width="473" height="34" rx="5" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+      <rect x="8" y="7" width="108" height="20" rx="3" fill="var(--accent-cmd)" />
+      <text x="62" y="21" font-size="9" font-weight="700" fill="var(--badge-text)" text-anchor="middle">.dockerignore</text>
+      <text x="126" y="21" font-size="9.5" font-weight="500" fill="var(--text-secondary)">Filters out .git, node_modules, .env, *.log before upload to daemon</text>
+    </g>
+
+    <!-- Instruction 1: FROM -->
+    <g transform="translate(16, 92)">
+      <rect width="473" height="44" rx="5" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+      <rect x="10" y="9" width="60" height="26" rx="4" fill="var(--accent-build)" />
+      <text x="40" y="26" font-size="11" font-weight="700" fill="var(--badge-text)" text-anchor="middle" class="code-font">FROM</text>
+      <text x="80" y="22" font-size="11" font-weight="600" fill="var(--text-primary)" class="code-font">node:20-alpine</text>
+      <text x="80" y="34" font-size="8.5" font-weight="400" fill="var(--text-muted)">Base image; rarely changes; permanently cached</text>
+      <rect x="385" y="11" width="78" height="22" rx="4" fill="var(--accent-entrypoint-bg)" stroke="var(--accent-entrypoint-border)" stroke-width="1" />
+      <text x="424" y="25" font-size="9" font-weight="700" fill="var(--accent-entrypoint)" text-anchor="middle">CACHE HIT</text>
+    </g>
+
+    <!-- Instruction 2: WORKDIR -->
+    <g transform="translate(16, 144)">
+      <rect width="473" height="44" rx="5" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+      <rect x="10" y="9" width="80" height="26" rx="4" fill="var(--accent-build)" />
+      <text x="50" y="26" font-size="11" font-weight="700" fill="var(--badge-text)" text-anchor="middle" class="code-font">WORKDIR</text>
+      <text x="100" y="22" font-size="11" font-weight="600" fill="var(--text-primary)" class="code-font">/app</text>
+      <text x="100" y="34" font-size="8.5" font-weight="400" fill="var(--text-muted)">Creates directory and sets current context path</text>
+      <rect x="385" y="11" width="78" height="22" rx="4" fill="var(--accent-entrypoint-bg)" stroke="var(--accent-entrypoint-border)" stroke-width="1" />
+      <text x="424" y="25" font-size="9" font-weight="700" fill="var(--accent-entrypoint)" text-anchor="middle">CACHE HIT</text>
+    </g>
+
+    <!-- Instruction 3: COPY dependencies manifest -->
+    <g transform="translate(16, 196)">
+      <rect width="473" height="44" rx="5" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+      <rect x="10" y="9" width="60" height="26" rx="4" fill="var(--accent-build)" />
+      <text x="40" y="26" font-size="11" font-weight="700" fill="var(--badge-text)" text-anchor="middle" class="code-font">COPY</text>
+      <text x="80" y="22" font-size="11" font-weight="600" fill="var(--text-primary)" class="code-font">package*.json ./</text>
+      <text x="80" y="34" font-size="8.5" font-weight="400" fill="var(--text-muted)">Copy manifests first to avoid cache bust when code changes</text>
+      <rect x="385" y="11" width="78" height="22" rx="4" fill="var(--accent-entrypoint-bg)" stroke="var(--accent-entrypoint-border)" stroke-width="1" />
+      <text x="424" y="25" font-size="9" font-weight="700" fill="var(--accent-entrypoint)" text-anchor="middle">CACHE HIT</text>
+    </g>
+
+    <!-- Instruction 4: RUN npm install -->
+    <g transform="translate(16, 248)">
+      <rect width="473" height="44" rx="5" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+      <rect x="10" y="9" width="55" height="26" rx="4" fill="var(--accent-run)" />
+      <text x="37" y="26" font-size="11" font-weight="700" fill="var(--badge-text)" text-anchor="middle" class="code-font">RUN</text>
+      <text x="75" y="22" font-size="11" font-weight="600" fill="var(--text-primary)" class="code-font">npm ci --only=production</text>
+      <text x="75" y="34" font-size="8.5" font-weight="400" fill="var(--text-muted)">Expensive dependency fetch; cached unless package.json modified</text>
+      <rect x="385" y="11" width="78" height="22" rx="4" fill="var(--accent-entrypoint-bg)" stroke="var(--accent-entrypoint-border)" stroke-width="1" />
+      <text x="424" y="25" font-size="9" font-weight="700" fill="var(--accent-entrypoint)" text-anchor="middle">CACHE HIT</text>
+    </g>
+
+    <!-- Instruction 5: COPY source files -->
+    <g transform="translate(16, 300)">
+      <rect width="473" height="44" rx="5" fill="var(--accent-cmd-bg)" stroke="var(--accent-cmd-border)" stroke-width="1" />
+      <rect x="10" y="9" width="60" height="26" rx="4" fill="var(--accent-cmd)" />
+      <text x="40" y="26" font-size="11" font-weight="700" fill="var(--badge-text)" text-anchor="middle" class="code-font">COPY</text>
+      <text x="80" y="22" font-size="11" font-weight="600" fill="var(--text-primary)" class="code-font">. . (Application source code)</text>
+      <text x="80" y="34" font-size="8.5" font-weight="500" fill="var(--accent-cmd)">Frequently edited code changes invalidate cache here</text>
+      <rect x="375" y="11" width="88" height="22" rx="4" fill="var(--accent-cmd-bg)" stroke="var(--accent-cmd)" stroke-width="1" />
+      <text x="419" y="25" font-size="9" font-weight="700" fill="var(--accent-cmd)" text-anchor="middle">NEW LAYER</text>
+    </g>
+
+    <!-- Instruction 6: Metadata & Entry -->
+    <g transform="translate(16, 350)">
+      <rect width="473" height="34" rx="5" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+      <text x="16" y="22" font-size="10.5" font-weight="600" fill="var(--text-primary)" class="code-font">ENV PORT=8080 | EXPOSE 8080</text>
+      <text x="455" y="21" font-size="8.5" font-weight="500" fill="var(--text-muted)" text-anchor="end">Metadata: zero-size image layers</text>
+    </g>
+  </g>
+
+  <!-- RIGHT: RUN VS CMD VS ENTRYPOINT COMPARISON (x=565, y=75, w=455) -->
+  <g transform="translate(565, 75)" filter="url(#shadow-filter)">
+    <rect width="455" height="395" rx="8" fill="var(--card-bg)" stroke="var(--border-color)" stroke-width="1.5" />
+    <path d="M 0,36 L 0,8 A 8,8 0 0 1 8,0 L 447,0 A 8,8 0 0 1 455,8 L 455,36 Z" fill="var(--card-header)" />
+    <line x1="0" y1="36" x2="455" y2="36" stroke="var(--border-color)" stroke-width="1.5" />
+    <text x="18" y="23" font-size="13" font-weight="700" fill="var(--text-primary)">RUN vs. CMD vs. ENTRYPOINT Decision Matrix</text>
+
+    <!-- Card 1: RUN -->
+    <g transform="translate(16, 48)">
+      <rect width="423" height="98" rx="6" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+      <rect x="12" y="10" width="60" height="22" rx="4" fill="var(--accent-run)" />
+      <text x="42" y="25" font-size="11" font-weight="700" fill="var(--badge-text)" text-anchor="middle" class="code-font">RUN</text>
+      <rect x="80" y="10" width="125" height="22" rx="4" fill="var(--accent-run-bg)" stroke="var(--accent-run-border)" stroke-width="1" />
+      <text x="142" y="25" font-size="9.5" font-weight="700" fill="var(--accent-run)" text-anchor="middle">BUILD TIME ONLY</text>
+
+      <text x="14" y="48" font-size="10" font-weight="600" fill="var(--text-primary)">Purpose: Executes commands to install packages and configure image</text>
+      <text x="14" y="64" font-size="9" font-weight="400" fill="var(--text-secondary)">• Creates a persistent read-only image layer during docker build</text>
+      <text x="14" y="78" font-size="9" font-weight="400" fill="var(--text-muted)">• Example: RUN apt-get update &amp;&amp; apt-get install -y curl</text>
+      <text x="14" y="90" font-size="9" font-weight="600" fill="var(--accent-run)">Cannot be overridden when starting container (it already finished)</text>
+    </g>
+
+    <!-- Card 2: CMD -->
+    <g transform="translate(16, 156)">
+      <rect width="423" height="106" rx="6" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+      <rect x="12" y="10" width="60" height="22" rx="4" fill="var(--accent-cmd)" />
+      <text x="42" y="25" font-size="11" font-weight="700" fill="var(--badge-text)" text-anchor="middle" class="code-font">CMD</text>
+      <rect x="80" y="10" width="145" height="22" rx="4" fill="var(--accent-cmd-bg)" stroke="var(--accent-cmd-border)" stroke-width="1" />
+      <text x="152" y="25" font-size="9.5" font-weight="700" fill="var(--accent-cmd)" text-anchor="middle">RUNTIME DEFAULT ARGS</text>
+
+      <text x="14" y="48" font-size="10" font-weight="600" fill="var(--text-primary)">Purpose: Default execution command; easily replaced by CLI arguments</text>
+      <text x="14" y="64" font-size="9" font-weight="400" fill="var(--text-secondary)">• Executed when the container starts up (docker run)</text>
+      <text x="14" y="78" font-size="9" font-weight="400" fill="var(--text-muted)">• Example: CMD ["npm", "start"] or CMD ["python", "app.py"]</text>
+      <text x="14" y="94" font-size="9" font-weight="600" fill="var(--accent-cmd)">Overridden easily: docker run myapp sh (replaces CMD completely)</text>
+    </g>
+
+    <!-- Card 3: ENTRYPOINT -->
+    <g transform="translate(16, 272)">
+      <rect width="423" height="112" rx="6" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+      <rect x="12" y="10" width="110" height="22" rx="4" fill="var(--accent-entrypoint)" />
+      <text x="67" y="25" font-size="11" font-weight="700" fill="var(--badge-text)" text-anchor="middle" class="code-font">ENTRYPOINT</text>
+      <rect x="130" y="10" width="155" height="22" rx="4" fill="var(--accent-entrypoint-bg)" stroke="var(--accent-entrypoint-border)" stroke-width="1" />
+      <text x="207" y="25" font-size="9.5" font-weight="700" fill="var(--accent-entrypoint)" text-anchor="middle">FIXED RUNTIME BINARY</text>
+
+      <text x="14" y="48" font-size="10" font-weight="600" fill="var(--text-primary)">Purpose: Configures container as an executable dedicated binary</text>
+      <text x="14" y="64" font-size="9" font-weight="400" fill="var(--text-secondary)">• Fixed entrypoint; CLI arguments append to it rather than replacing it</text>
+      <text x="14" y="78" font-size="9" font-weight="400" fill="var(--text-muted)">• Best Pattern: ENTRYPOINT ["node"] + CMD ["server.js"]</text>
+      <text x="14" y="94" font-size="8.5" font-weight="600" fill="var(--accent-entrypoint)">docker run myapp test.js executes: node test.js (safe and structured)</text>
+    </g>
+  </g>
+</svg>
