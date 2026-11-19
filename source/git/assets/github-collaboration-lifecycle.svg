@@ -1,0 +1,324 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="collab-title collab-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="collab-title">GitHub Team Collaboration Lifecycle</title>
+  <desc id="collab-desc">Five-stage collaborative development loop on GitHub: Issue Intake with labels and assignees, Project Board Kanban tracking, Feature Branch and Pull Request opening, Peer Code Review with diff comments and approvals, and Merge with automatic issue closure and branch cleanup.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-primary: #2563EB;
+        --diagram-primary-surface: #EFF6FF;
+        --diagram-primary-border: #BFDBFE;
+        --diagram-accent: #D9482B;
+        --diagram-accent-surface: #FFF4F1;
+        --diagram-accent-border: #F5B8AA;
+        --diagram-success: #087A55;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-amber: #D97706;
+        --diagram-amber-surface: #FFFBEB;
+        --diagram-amber-border: #FDE68A;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152232;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-border-subtle: #263548;
+          --diagram-primary: #60A5FA;
+          --diagram-primary-surface: #1E3A5F;
+          --diagram-primary-border: #3B82F6;
+          --diagram-accent: #FB7185;
+          --diagram-accent-surface: #3B1D17;
+          --diagram-accent-border: #7F2D3A;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #047857;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-surface: #2E1065;
+          --diagram-purple-border: #6D28D9;
+          --diagram-amber: #FBBF24;
+          --diagram-amber-surface: #382806;
+          --diagram-amber-border: #85530E;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .30;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152232;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-border-subtle: #263548;
+        --diagram-primary: #60A5FA;
+        --diagram-primary-surface: #1E3A5F;
+        --diagram-primary-border: #3B82F6;
+        --diagram-accent: #FB7185;
+        --diagram-accent-surface: #3B1D17;
+        --diagram-accent-border: #7F2D3A;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #047857;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-surface: #2E1065;
+        --diagram-purple-border: #6D28D9;
+        --diagram-amber: #FBBF24;
+        --diagram-amber-surface: #382806;
+        --diagram-amber-border: #85530E;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .30;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-primary: #2563EB;
+        --diagram-primary-surface: #EFF6FF;
+        --diagram-primary-border: #BFDBFE;
+        --diagram-accent: #D9482B;
+        --diagram-accent-surface: #FFF4F1;
+        --diagram-accent-border: #F5B8AA;
+        --diagram-success: #087A55;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-amber: #D97706;
+        --diagram-amber-surface: #FFFBEB;
+        --diagram-amber-border: #FDE68A;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+      }
+      .flow-packet { pointer-events: none; }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet, animateMotion { display: none !important; }
+      }
+    </style>
+    <filter id="shadow-cl" x="-5%" y="-5%" width="110%" height="114%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .05)"/>
+    </filter>
+    <marker id="arrow-cl" viewBox="-2 -2 14 14" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L10 5L1 9L3.2 5Z" fill="var(--diagram-primary, #2563EB)"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="420" rx="16" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="28" y="32" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="700" letter-spacing="0.8" fill="var(--diagram-primary, #2563EB)">TEAM COLLABORATION / CONTINUOUS INTEGRATION</text>
+  <text x="28" y="58" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="22" font-weight="700" fill="var(--diagram-title, #0F172A)">GitHub Team Collaboration Lifecycle</text>
+  <text x="28" y="80" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" fill="var(--diagram-text-muted, #526176)">End-to-end feedback loop from issue intake and sprint boards to peer review and automated merge.</text>
+
+  <!-- Flow Connector Line Background -->
+  <path d="M 188 180 L 772 180" fill="none" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="2" stroke-dasharray="4 4"/>
+
+  <!-- ==================== STAGE 1: ISSUE INTAKE ==================== -->
+  <g transform="translate(28, 98)">
+    <rect width="160" height="164" rx="10" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-primary-border, #BFDBFE)" stroke-width="1.5" filter="url(#shadow-cl)"/>
+    <rect x="0" y="0" width="160" height="4" rx="2" fill="var(--diagram-primary, #2563EB)"/>
+    <rect x="12" y="14" width="24" height="24" rx="6" fill="var(--diagram-primary-surface, #EFF6FF)" stroke="var(--diagram-primary-border, #BFDBFE)" stroke-width="1"/>
+    <text x="24" y="30" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-primary, #2563EB)">1</text>
+    <text x="44" y="25" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title, #0F172A)">Issue Intake</text>
+    <text x="44" y="38" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" fill="var(--diagram-text-muted, #526176)">Bugs &amp; features</text>
+
+    <!-- Card Body Details -->
+    <rect x="10" y="50" width="140" height="52" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+    <text x="18" y="68" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title, #0F172A)">#42 Login Crash</text>
+    <rect x="18" y="76" width="46" height="16" rx="4" fill="var(--diagram-accent-surface, #FFF4F1)" stroke="var(--diagram-accent-border, #F5B8AA)" stroke-width="1"/>
+    <text x="41" y="87" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-accent, #D9482B)">bug</text>
+    <rect x="70" y="76" width="62" height="16" rx="4" fill="var(--diagram-primary-surface, #EFF6FF)" stroke="var(--diagram-primary-border, #BFDBFE)" stroke-width="1"/>
+    <text x="101" y="87" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-primary, #2563EB)">auth-team</text>
+
+    <text x="12" y="118" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" fill="var(--diagram-text, #172033)">
+      <tspan x="12" dy="0" font-weight="600">Action:</tspan>
+      <tspan x="12" dy="13" fill="var(--diagram-text-muted, #526176)">Report bug, apply</tspan>
+      <tspan x="12" dy="13" fill="var(--diagram-text-muted, #526176)">labels &amp; assignees.</tspan>
+    </text>
+  </g>
+
+  <!-- Connector 1 -> 2 -->
+  <line x1="188" y1="180" x2="214" y2="180" stroke="var(--diagram-primary, #2563EB)" stroke-width="2" marker-end="url(#arrow-cl)"/>
+
+  <!-- ==================== STAGE 2: PROJECT BOARD ==================== -->
+  <g transform="translate(214, 98)">
+    <rect width="160" height="164" rx="10" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-amber-border, #FDE68A)" stroke-width="1.5" filter="url(#shadow-cl)"/>
+    <rect x="0" y="0" width="160" height="4" rx="2" fill="var(--diagram-amber, #D97706)"/>
+    <rect x="12" y="14" width="24" height="24" rx="6" fill="var(--diagram-amber-surface, #FFFBEB)" stroke="var(--diagram-amber-border, #FDE68A)" stroke-width="1"/>
+    <text x="24" y="30" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-amber, #D97706)">2</text>
+    <text x="44" y="25" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title, #0F172A)">Project Board</text>
+    <text x="44" y="38" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" fill="var(--diagram-text-muted, #526176)">Kanban tracking</text>
+
+    <!-- Card Body Details -->
+    <rect x="10" y="50" width="140" height="52" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+    <text x="18" y="68" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-title, #0F172A)">Sprint: In Progress</text>
+    <rect x="18" y="76" width="124" height="16" rx="4" fill="var(--diagram-amber-surface, #FFFBEB)" stroke="var(--diagram-amber-border, #FDE68A)" stroke-width="1"/>
+    <text x="80" y="87" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-amber, #D97706)">To Do → In Progress</text>
+
+    <text x="12" y="118" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" fill="var(--diagram-text, #172033)">
+      <tspan x="12" dy="0" font-weight="600">Action:</tspan>
+      <tspan x="12" dy="13" fill="var(--diagram-text-muted, #526176)">Card linked to #42;</tspan>
+      <tspan x="12" dy="13" fill="var(--diagram-text-muted, #526176)">sprint status synced.</tspan>
+    </text>
+  </g>
+
+  <!-- Connector 2 -> 3 -->
+  <line x1="374" y1="180" x2="400" y2="180" stroke="var(--diagram-primary, #2563EB)" stroke-width="2" marker-end="url(#arrow-cl)"/>
+
+  <!-- ==================== STAGE 3: BRANCH & PR ==================== -->
+  <g transform="translate(400, 98)">
+    <rect width="160" height="164" rx="10" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-purple-border, #DDD6FE)" stroke-width="1.5" filter="url(#shadow-cl)"/>
+    <rect x="0" y="0" width="160" height="4" rx="2" fill="var(--diagram-purple, #7C3AED)"/>
+    <rect x="12" y="14" width="24" height="24" rx="6" fill="var(--diagram-purple-surface, #F5F3FF)" stroke="var(--diagram-purple-border, #DDD6FE)" stroke-width="1"/>
+    <text x="24" y="30" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-purple, #7C3AED)">3</text>
+    <text x="44" y="25" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title, #0F172A)">Branch &amp; PR</text>
+    <text x="44" y="38" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" fill="var(--diagram-text-muted, #526176)">Proposal &amp; diff</text>
+
+    <!-- Card Body Details -->
+    <rect x="10" y="50" width="140" height="52" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+    <text x="18" y="68" font-family="ui-monospace, monospace" font-size="9" font-weight="600" fill="var(--diagram-purple, #7C3AED)">fix/login-crash</text>
+    <text x="18" y="82" font-family="ui-monospace, monospace" font-size="8.5" fill="var(--diagram-text, #172033)">PR #43: Fixes #42</text>
+    <text x="18" y="94" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8" fill="var(--diagram-text-muted, #526176)">CI: 4 checks passing</text>
+
+    <text x="12" y="118" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" fill="var(--diagram-text, #172033)">
+      <tspan x="12" dy="0" font-weight="600">Action:</tspan>
+      <tspan x="12" dy="13" fill="var(--diagram-text-muted, #526176)">Push branch, draft PR,</tspan>
+      <tspan x="12" dy="13" fill="var(--diagram-text-muted, #526176)">link issue keyword.</tspan>
+    </text>
+  </g>
+
+  <!-- Connector 3 -> 4 -->
+  <line x1="560" y1="180" x2="586" y2="180" stroke="var(--diagram-primary, #2563EB)" stroke-width="2" marker-end="url(#arrow-cl)"/>
+
+  <!-- ==================== STAGE 4: PEER REVIEW ==================== -->
+  <g transform="translate(586, 98)">
+    <rect width="160" height="164" rx="10" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent-border, #F5B8AA)" stroke-width="1.5" filter="url(#shadow-cl)"/>
+    <rect x="0" y="0" width="160" height="4" rx="2" fill="var(--diagram-accent, #D9482B)"/>
+    <rect x="12" y="14" width="24" height="24" rx="6" fill="var(--diagram-accent-surface, #FFF4F1)" stroke="var(--diagram-accent-border, #F5B8AA)" stroke-width="1"/>
+    <text x="24" y="30" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-accent, #D9482B)">4</text>
+    <text x="44" y="25" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title, #0F172A)">Code Review</text>
+    <text x="44" y="38" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" fill="var(--diagram-text-muted, #526176)">Diff &amp; feedback</text>
+
+    <!-- Card Body Details -->
+    <rect x="10" y="50" width="140" height="52" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+    <text x="18" y="68" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-title, #0F172A)">Reviewers Gate</text>
+    <rect x="18" y="76" width="60" height="16" rx="4" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1"/>
+    <text x="48" y="87" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-success, #087A55)">Approved</text>
+    <text x="86" y="88" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8" fill="var(--diagram-text-muted, #526176)">2 reviews</text>
+
+    <text x="12" y="118" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" fill="var(--diagram-text, #172033)">
+      <tspan x="12" dy="0" font-weight="600">Action:</tspan>
+      <tspan x="12" dy="13" fill="var(--diagram-text-muted, #526176)">Line-by-line diffs,</tspan>
+      <tspan x="12" dy="13" fill="var(--diagram-text-muted, #526176)">comments &amp; approval.</tspan>
+    </text>
+  </g>
+
+  <!-- Connector 4 -> 5 -->
+  <line x1="746" y1="180" x2="772" y2="180" stroke="var(--diagram-primary, #2563EB)" stroke-width="2" marker-end="url(#arrow-cl)"/>
+
+  <!-- ==================== STAGE 5: MERGE & CLOSE ==================== -->
+  <g transform="translate(772, 98)">
+    <rect width="160" height="164" rx="10" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1.5" filter="url(#shadow-cl)"/>
+    <rect x="0" y="0" width="160" height="4" rx="2" fill="var(--diagram-success, #087A55)"/>
+    <rect x="12" y="14" width="24" height="24" rx="6" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1"/>
+    <text x="24" y="30" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-success, #087A55)">5</text>
+    <text x="44" y="25" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title, #0F172A)">Merge &amp; Close</text>
+    <text x="44" y="38" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" fill="var(--diagram-text-muted, #526176)">Auto-resolution</text>
+
+    <!-- Card Body Details -->
+    <rect x="10" y="50" width="140" height="52" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+    <text x="18" y="68" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-success, #087A55)">Merged into main</text>
+    <text x="18" y="82" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.5" fill="var(--diagram-text-muted, #526176)">✓ Issue #42 Closed</text>
+    <text x="18" y="94" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.5" fill="var(--diagram-text-muted, #526176)">✓ Branch Deleted</text>
+
+    <text x="12" y="118" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" fill="var(--diagram-text, #172033)">
+      <tspan x="12" dy="0" font-weight="600">Action:</tspan>
+      <tspan x="12" dy="13" fill="var(--diagram-text-muted, #526176)">Integrates history &amp;</tspan>
+      <tspan x="12" dy="13" fill="var(--diagram-text-muted, #526176)">auto-resolves task.</tspan>
+    </text>
+  </g>
+
+  <!-- Moving Animation Packet -->
+  <circle class="flow-packet" r="4.5" fill="var(--diagram-purple, #7C3AED)">
+    <animateMotion path="M 188 180 L 772 180" dur="4.5s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- ==================== BOTTOM RAIL: REVIEW ACTIONS & SIGNALS ==================== -->
+  <g transform="translate(28, 280)">
+    <rect width="904" height="114" rx="10" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    
+    <!-- Rail Title Tag -->
+    <rect x="14" y="-10" width="190" height="20" rx="10" fill="var(--diagram-purple, #7C3AED)"/>
+    <text x="109" y="4" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">PEER REVIEW SIGNALS &amp; GATES</text>
+
+    <!-- Sub-card 1: Approve -->
+    <g transform="translate(14, 20)">
+      <rect width="206" height="80" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1"/>
+      <rect x="12" y="10" width="70" height="18" rx="9" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1"/>
+      <text x="47" y="23" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9" font-weight="700" fill="var(--diagram-success, #087A55)">APPROVE</text>
+      <text x="12" y="44" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" fill="var(--diagram-text-muted, #526176)">
+        <tspan x="12" dy="0">Validates correctness,</tspan>
+        <tspan x="12" dy="13">tests, and standards.</tspan>
+      </text>
+    </g>
+
+    <!-- Sub-card 2: Request Changes -->
+    <g transform="translate(236, 20)">
+      <rect width="206" height="80" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent-border, #F5B8AA)" stroke-width="1"/>
+      <rect x="12" y="10" width="116" height="18" rx="9" fill="var(--diagram-accent-surface, #FFF4F1)" stroke="var(--diagram-accent-border, #F5B8AA)" stroke-width="1"/>
+      <text x="70" y="23" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9" font-weight="700" fill="var(--diagram-accent, #D9482B)">REQUEST CHANGES</text>
+      <text x="12" y="44" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" fill="var(--diagram-text-muted, #526176)">
+        <tspan x="12" dy="0">Blocks merge until author</tspan>
+        <tspan x="12" dy="13">pushes required fixes.</tspan>
+      </text>
+    </g>
+
+    <!-- Sub-card 3: Comment -->
+    <g transform="translate(458, 20)">
+      <rect width="206" height="80" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-primary-border, #BFDBFE)" stroke-width="1"/>
+      <rect x="12" y="10" width="76" height="18" rx="9" fill="var(--diagram-primary-surface, #EFF6FF)" stroke="var(--diagram-primary-border, #BFDBFE)" stroke-width="1"/>
+      <text x="50" y="23" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9" font-weight="700" fill="var(--diagram-primary, #2563EB)">COMMENT</text>
+      <text x="12" y="44" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" fill="var(--diagram-text-muted, #526176)">
+        <tspan x="12" dy="0">Provides architectural notes</tspan>
+        <tspan x="12" dy="13">without blocking merge.</tspan>
+      </text>
+    </g>
+
+    <!-- Sub-card 4: Auto-Closure -->
+    <g transform="translate(680, 20)">
+      <rect width="210" height="80" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-purple-border, #DDD6FE)" stroke-width="1"/>
+      <rect x="12" y="10" width="110" height="18" rx="9" fill="var(--diagram-purple-surface, #F5F3FF)" stroke="var(--diagram-purple-border, #DDD6FE)" stroke-width="1"/>
+      <text x="67" y="23" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9" font-weight="700" fill="var(--diagram-purple, #7C3AED)">AUTO-LINK CLOSURE</text>
+      <text x="12" y="44" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" fill="var(--diagram-text-muted, #526176)">
+        <tspan x="12" dy="0">"Fixes #42" auto-closes</tspan>
+        <tspan x="12" dy="13">the issue upon PR merge.</tspan>
+      </text>
+    </g>
+  </g>
+</svg>
