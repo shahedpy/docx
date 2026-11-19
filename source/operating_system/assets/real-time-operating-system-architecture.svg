@@ -1,0 +1,330 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 500" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Real-Time Operating System (RTOS) Architecture &amp; Deterministic Timing</title>
+  <desc id="desc">Architectural diagram of Real-Time Operating Systems illustrating sensor interrupt ingestion, deterministic priority-preemptive scheduling, priority inheritance, and the critical distinction between Hard and Soft real-time deadline utility curves.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+
+        /* RTOS Accent Tokens (Amber / Orange) */
+        --rtos-surface: #FFFBEB;
+        --rtos-border: #FDE68A;
+        --rtos-accent: #D97706;
+        --rtos-text: #B45309;
+        --badge-rtos-text: #FFFFFF;
+
+        /* Hard RTOS (Red / Rose) */
+        --hard-surface: #FEF2F2;
+        --hard-border: #FECDD3;
+        --hard-accent: #E11D48;
+        --hard-text: #BE123C;
+
+        /* Soft RTOS (Blue) */
+        --soft-surface: #EFF6FF;
+        --soft-border: #BFDBFE;
+        --soft-accent: #2563EB;
+        --soft-text: #1D4ED8;
+
+        /* Hardware / Engine */
+        --core-surface: #0F172A;
+        --core-accent: #F59E0B;
+        --core-text: #F8FAFC;
+
+        /* Edge Lines */
+        --edge-flow: #D97706;
+        --edge-hard: #E11D48;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+
+          --rtos-surface: #451A03;
+          --rtos-border: #78350F;
+          --rtos-accent: #FBBF24;
+          --rtos-text: #FDE68A;
+          --badge-rtos-text: #451A03;
+
+          --hard-surface: #4C0519;
+          --hard-border: #881337;
+          --hard-accent: #FB7185;
+          --hard-text: #FECDD3;
+
+          --soft-surface: #172554;
+          --soft-border: #1E40AF;
+          --soft-accent: #60A5FA;
+          --soft-text: #BFDBFE;
+
+          --core-surface: #020617;
+          --core-accent: #FBBF24;
+          --core-text: #F8FAFC;
+
+          --edge-flow: #FBBF24;
+          --edge-hard: #FB7185;
+        }
+      }
+
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      .mono {
+        font-family: "SF Mono", "Monaco", "Inconsolata", "Fira Mono", "Droid Sans Mono", "Source Code Pro", monospace;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet {
+          display: none !important;
+        }
+      }
+    </style>
+
+    <marker id="arrow-rtos" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--edge-flow)"/>
+    </marker>
+  </defs>
+
+  <!-- Background Surface -->
+  <rect width="1040" height="500" rx="12" fill="var(--diagram-bg)"/>
+  <rect x="1" y="1" width="1038" height="498" rx="11" fill="none" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+
+  <!-- Top Title Bar -->
+  <g transform="translate(40, 24)">
+    <rect x="0" y="0" width="138" height="20" rx="4" fill="var(--rtos-surface)" stroke="var(--rtos-border)" stroke-width="1"/>
+    <text x="69" y="14" font-size="9" font-weight="700" fill="var(--rtos-accent)" text-anchor="middle" letter-spacing="0.8">REAL-TIME DETERMINISM</text>
+    <text x="150" y="15" font-size="16" font-weight="800" fill="var(--diagram-title)">Real-Time Operating System (RTOS) Architecture</text>
+    <text x="960" y="14" font-size="10" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="end">Deterministic Latency, Preemptive Scheduling &amp; Deadlines</text>
+  </g>
+
+  <!-- Left Structure: RTOS Architectural Pipeline (x=40, y=60, w=580, h=340) -->
+  <g transform="translate(40, 60)">
+    <rect width="580" height="340" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 572 0 Q 580 0 580 8 L 580 30 L 0 30 Z" fill="var(--rtos-surface)"/>
+    <line x1="0" y1="30" x2="580" y2="30" stroke="var(--rtos-border)" stroke-width="1"/>
+    <text x="16" y="20" font-size="11" font-weight="800" fill="var(--rtos-accent)">DETERMINISTIC EVENT-TO-ACTION CONTROL PIPELINE</text>
+
+    <!-- Sub-Column 1: Event Ingestion (Sensors / IRQ) -->
+    <g transform="translate(16, 42)">
+      <rect width="140" height="186" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="10" y="18" font-size="9.5" font-weight="800" fill="var(--diagram-title)">Sensors &amp; IRQs</text>
+
+      <g transform="translate(8, 28)">
+        <rect width="124" height="42" rx="4" fill="var(--hard-surface)" stroke="var(--hard-border)" stroke-width="1"/>
+        <text x="8" y="16" font-size="8.5" font-weight="750" fill="var(--hard-text)">Brake Sensor IRQ</text>
+        <text x="8" y="30" font-size="7.5" fill="var(--diagram-text-muted)">Prio: Level 0 (Highest)</text>
+      </g>
+
+      <g transform="translate(8, 76)">
+        <rect width="124" height="42" rx="4" fill="var(--rtos-surface)" stroke="var(--rtos-border)" stroke-width="1"/>
+        <text x="8" y="16" font-size="8.5" font-weight="750" fill="var(--rtos-accent)">Motor Telemetry</text>
+        <text x="8" y="30" font-size="7.5" fill="var(--diagram-text-muted)">Prio: Level 3 (Medium)</text>
+      </g>
+
+      <g transform="translate(8, 124)">
+        <rect width="124" height="42" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="8" y="16" font-size="8.5" font-weight="750" fill="var(--diagram-title)">Data Logger</text>
+        <text x="8" y="30" font-size="7.5" fill="var(--diagram-text-muted)">Prio: Level 7 (Lowest)</text>
+      </g>
+    </g>
+
+    <!-- Connectors -->
+    <line x1="156" y1="135" x2="190" y2="135" stroke="var(--edge-flow)" stroke-width="2" marker-end="url(#arrow-rtos)"/>
+
+    <!-- Sub-Column 2: RTOS Kernel Engine -->
+    <g transform="translate(190, 42)">
+      <rect width="215" height="186" rx="6" fill="var(--core-surface)"/>
+      <text x="14" y="20" font-size="10" font-weight="800" fill="var(--core-accent)">RTOS MICROKERNEL ENGINE</text>
+
+      <g transform="translate(10, 30)">
+        <!-- Scheduler Block -->
+        <rect width="195" height="42" rx="4" fill="#1E293B"/>
+        <text x="10" y="16" font-size="8.5" font-weight="750" fill="#F8FAFC">Preemptive Scheduler</text>
+        <text x="10" y="30" font-size="7.5" fill="#38BDF8">Instant context switch &lt; 2μs</text>
+      </g>
+
+      <g transform="translate(10, 78)">
+        <!-- Priority Inheritance Block -->
+        <rect width="195" height="42" rx="4" fill="#1E293B"/>
+        <text x="10" y="16" font-size="8.5" font-weight="750" fill="#F8FAFC">Priority Inheritance Protocol</text>
+        <text x="10" y="30" font-size="7.5" fill="#FBBF24">Prevents priority inversion deadlock</text>
+      </g>
+
+      <g transform="translate(10, 126)">
+        <!-- Fixed Memory Block -->
+        <rect width="195" height="42" rx="4" fill="#1E293B"/>
+        <text x="10" y="16" font-size="8.5" font-weight="750" fill="#F8FAFC">Fixed-Pool Memory Blocks</text>
+        <text x="10" y="30" font-size="7.5" fill="#34D399">O(1) allocation; zero heap fragmentation</text>
+      </g>
+    </g>
+
+    <!-- Connectors -->
+    <line x1="405" y1="135" x2="435" y2="135" stroke="var(--edge-flow)" stroke-width="2" marker-end="url(#arrow-rtos)"/>
+
+    <!-- Sub-Column 3: Actuators / Output Devices -->
+    <g transform="translate(435, 42)">
+      <rect width="130" height="186" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="10" y="18" font-size="9.5" font-weight="800" fill="var(--diagram-title)">Actuators</text>
+
+      <g transform="translate(8, 28)">
+        <rect width="114" height="42" rx="4" fill="var(--hard-surface)" stroke="var(--hard-border)" stroke-width="1"/>
+        <text x="8" y="16" font-size="8.5" font-weight="750" fill="var(--hard-text)">ABS Actuator</text>
+        <text x="8" y="30" font-size="7" fill="var(--diagram-text-muted)">Fires within 5ms</text>
+      </g>
+
+      <g transform="translate(8, 76)">
+        <rect width="114" height="42" rx="4" fill="var(--rtos-surface)" stroke="var(--rtos-border)" stroke-width="1"/>
+        <text x="8" y="16" font-size="8.5" font-weight="750" fill="var(--rtos-accent)">Motor Pulse</text>
+        <text x="8" y="30" font-size="7" fill="var(--diagram-text-muted)">PWM cycle locked</text>
+      </g>
+
+      <g transform="translate(8, 124)">
+        <rect width="114" height="42" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="8" y="16" font-size="8.5" font-weight="750" fill="var(--diagram-title)">CAN Bus Frame</text>
+        <text x="8" y="30" font-size="7" fill="var(--diagram-text-muted)">Buffered transmit</text>
+      </g>
+    </g>
+
+    <!-- Bottom Execution Timeline Bar -->
+    <g transform="translate(16, 238)">
+      <rect width="548" height="86" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="12" y="16" font-size="9" font-weight="800" fill="var(--diagram-title)">TASK PREEMPTION TIMELINE (WCET BOUND)</text>
+
+      <!-- Timing Visual Bar -->
+      <g transform="translate(12, 38)">
+        <rect x="0" y="0" width="160" height="22" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="80" y="15" font-size="8" fill="var(--diagram-text-muted)" text-anchor="middle">Normal Task Running</text>
+
+        <!-- Interrupt Event Marker -->
+        <line x1="165" y1="-4" x2="165" y2="28" stroke="var(--hard-accent)" stroke-width="2" stroke-dasharray="2 2"/>
+        <text x="165" y="-8" font-size="7.5" font-weight="800" fill="var(--hard-text)" text-anchor="middle">IRQ ARRIVES</text>
+
+        <!-- Interrupt Latency -->
+        <rect x="170" y="0" width="70" height="22" rx="3" fill="var(--hard-surface)" stroke="var(--hard-border)" stroke-width="1"/>
+        <text x="205" y="15" font-size="7.5" font-weight="750" fill="var(--hard-text)" text-anchor="middle">ISR &lt; 2μs</text>
+
+        <!-- Priority Task Dispatched -->
+        <rect x="246" y="0" width="180" height="22" rx="3" fill="var(--rtos-surface)" stroke="var(--rtos-border)" stroke-width="1"/>
+        <text x="336" y="15" font-size="8" font-weight="750" fill="var(--rtos-accent)" text-anchor="middle">High-Priority Task Executing</text>
+
+        <!-- Deadline Line -->
+        <line x1="432" y1="-4" x2="432" y2="28" stroke="var(--hard-accent)" stroke-width="2"/>
+        <text x="432" y="-8" font-size="7.5" font-weight="800" fill="var(--hard-text)" text-anchor="middle">DEADLINE (D)</text>
+
+        <!-- Safe Slack -->
+        <rect x="438" y="0" width="76" height="22" rx="3" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+        <text x="476" y="15" font-size="7.5" font-weight="750" fill="#059669" text-anchor="middle">Safe Slack Margin</text>
+      </g>
+      <text x="12" y="74" font-size="8" fill="var(--diagram-text-muted)">Temporal correctness guarantee: Worst-Case Execution Time (WCET) + Latency ≤ Deadline.</text>
+    </g>
+
+    <!-- Card Border in Front -->
+    <rect width="580" height="340" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Right Structure: Hard vs Soft RTOS Utility Curves (x=635, y=60, w=365, h=340) -->
+  <g transform="translate(635, 60)">
+    <rect width="365" height="340" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 357 0 Q 365 0 365 8 L 365 30 L 0 30 Z" fill="var(--rtos-surface)"/>
+    <line x1="0" y1="30" x2="365" y2="30" stroke="var(--rtos-border)" stroke-width="1"/>
+    <text x="16" y="20" font-size="11" font-weight="800" fill="var(--rtos-accent)">HARD VS. SOFT REAL-TIME DEADLINES</text>
+
+    <!-- Utility Graph Box -->
+    <g transform="translate(16, 42)">
+      <rect width="333" height="150" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="12" y="16" font-size="9" font-weight="800" fill="var(--diagram-title)">System Utility vs. Completion Time</text>
+
+      <!-- Axes -->
+      <line x1="40" y1="120" x2="310" y2="120" stroke="var(--diagram-text-muted)" stroke-width="1.5"/>
+      <line x1="40" y1="30" x2="40" y2="120" stroke="var(--diagram-text-muted)" stroke-width="1.5"/>
+      <text x="25" y="40" font-size="7" fill="var(--diagram-text-muted)">100%</text>
+      <text x="25" y="120" font-size="7" fill="var(--diagram-text-muted)">0%</text>
+      <text x="30" y="132" font-size="7" fill="var(--hard-accent)">-∞</text>
+      <text x="300" y="132" font-size="7" fill="var(--diagram-text-muted)">Time</text>
+
+      <!-- Deadline D vertical dotted line -->
+      <line x1="160" y1="30" x2="160" y2="135" stroke="var(--diagram-border)" stroke-dasharray="3 3"/>
+      <text x="160" y="144" font-size="7.5" font-weight="800" fill="var(--diagram-title)" text-anchor="middle">Deadline D</text>
+
+      <!-- Hard RTOS Utility Curve: constant 100% until D, then vertical cliff drop to negative! -->
+      <polyline points="40,40 160,40 160,135" fill="none" stroke="var(--hard-accent)" stroke-width="2.5"/>
+      <circle cx="160" cy="40" r="3.5" fill="var(--hard-accent)"/>
+      <text x="90" y="32" font-size="7.5" font-weight="800" fill="var(--hard-accent)">Hard RTOS (Catastrophic Drop)</text>
+
+      <!-- Soft RTOS Curve: constant 100% until D, then gentle curve down -->
+      <path d="M 40 55 L 160 55 Q 210 58 290 115" fill="none" stroke="var(--soft-accent)" stroke-width="2" stroke-dasharray="4 2"/>
+      <circle cx="160" cy="55" r="3" fill="var(--soft-accent)"/>
+      <text x="175" y="72" font-size="7.5" font-weight="700" fill="var(--soft-accent)">Soft RTOS (Graceful Decay)</text>
+    </g>
+
+    <!-- Comparison Cards -->
+    <g transform="translate(16, 202)">
+      <!-- Hard RTOS Card -->
+      <rect width="333" height="58" rx="4" fill="var(--hard-surface)" stroke="var(--hard-border)" stroke-width="1"/>
+      <text x="10" y="16" font-size="8.5" font-weight="800" fill="var(--hard-text)">Hard RTOS: Zero Miss Tolerance</text>
+      <text x="10" y="30" font-size="7.5" fill="var(--diagram-text)">Missing a deadline is considered total system failure.</text>
+      <text x="10" y="44" font-size="7" fill="var(--diagram-text-muted)">Examples: Flight avionics, cardiac pacemakers, missile guidance, ABS.</text>
+    </g>
+
+    <g transform="translate(16, 268)">
+      <!-- Soft RTOS Card -->
+      <rect width="333" height="58" rx="4" fill="var(--soft-surface)" stroke="var(--soft-border)" stroke-width="1"/>
+      <text x="10" y="16" font-size="8.5" font-weight="800" fill="var(--soft-text)">Soft RTOS: Degraded Quality Allowed</text>
+      <text x="10" y="30" font-size="7.5" fill="var(--diagram-text)">Missed deadlines degrade fidelity or frame rate but don't kill.</text>
+      <text x="10" y="44" font-size="7" fill="var(--diagram-text-muted)">Examples: Video streaming, digital audio mixing, robot vacuum mapping.</text>
+    </g>
+
+    <!-- Card Border in Front -->
+    <rect width="365" height="340" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Bottom Takeaways Rail (x=40, y=414, w=960, h=72) -->
+  <g transform="translate(40, 414)">
+    <rect width="960" height="72" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+
+    <g transform="translate(20, 14)">
+      <text x="0" y="14" font-size="10.5" font-weight="800" fill="var(--rtos-accent)">DETERMINISM VS. THROUGHPUT</text>
+      <text x="0" y="28" font-size="8.5" fill="var(--diagram-text-muted)">
+        <tspan x="0" dy="0">Optimizes bounded predictability</tspan>
+        <tspan x="0" dy="12">over raw throughput volume.</tspan>
+      </text>
+    </g>
+
+    <g transform="translate(255, 14)">
+      <text x="0" y="14" font-size="10.5" font-weight="800" fill="var(--hard-accent)">WORST-CASE BOUNDS (WCET)</text>
+      <text x="0" y="28" font-size="8.5" fill="var(--diagram-text-muted)">
+        <tspan x="0" dy="0">Tasks must provably complete</tspan>
+        <tspan x="0" dy="12">within WCET deadline boundary.</tspan>
+      </text>
+    </g>
+
+    <g transform="translate(490, 14)">
+      <text x="0" y="14" font-size="10.5" font-weight="800" fill="var(--diagram-title)">PRIORITY INHERITANCE</text>
+      <text x="0" y="28" font-size="8.5" fill="var(--diagram-text-muted)">
+        <tspan x="0" dy="0">Raises lock-holder priority</tspan>
+        <tspan x="0" dy="12">to prevent inversion deadlocks.</tspan>
+      </text>
+    </g>
+
+    <g transform="translate(725, 14)">
+      <text x="0" y="14" font-size="10.5" font-weight="800" fill="var(--soft-accent)">INDUSTRY STANDARDS</text>
+      <text x="0" y="28" font-size="8.5" fill="var(--diagram-text-muted)">
+        <tspan x="0" dy="0">VxWorks, QNX, FreeRTOS,</tspan>
+        <tspan x="0" dy="12">and PREEMPT_RT Linux kernel.</tspan>
+      </text>
+    </g>
+  </g>
+</svg>

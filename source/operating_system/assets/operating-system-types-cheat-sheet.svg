@@ -1,0 +1,340 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 560" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Operating System Types Cheat Sheet &amp; Decision Matrix</title>
+  <desc id="desc">Comprehensive reference cheat sheet and comparison matrix covering 12 operating system paradigms, key architectural differences, execution models, and core system selection trade-offs.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+
+        /* Category Theme Tokens */
+        --c-blue-bg: #EFF6FF;
+        --c-blue-border: #BFDBFE;
+        --c-blue-text: #1D4ED8;
+        --c-blue-solid: #2563EB;
+        --badge-blue-text: #FFFFFF;
+
+        --c-green-bg: #ECFDF5;
+        --c-green-border: #A7F3D0;
+        --c-green-text: #047857;
+        --c-green-solid: #059669;
+        --badge-green-text: #FFFFFF;
+
+        --c-amber-bg: #FFFBEB;
+        --c-amber-border: #FDE68A;
+        --c-amber-text: #B45309;
+        --c-amber-solid: #D97706;
+        --badge-amber-text: #FFFFFF;
+
+        --c-purple-bg: #EEF2FF;
+        --c-purple-border: #C7D2FE;
+        --c-purple-text: #3730A3;
+        --c-purple-solid: #4F46E5;
+        --badge-purple-text: #FFFFFF;
+
+        --c-rose-bg: #FEF2F2;
+        --c-rose-border: #FECDD3;
+        --c-rose-text: #BE123C;
+        --c-rose-solid: #E11D48;
+        --badge-rose-text: #FFFFFF;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+
+          --c-blue-bg: #172554;
+          --c-blue-border: #1E40AF;
+          --c-blue-text: #BFDBFE;
+          --c-blue-solid: #60A5FA;
+          --badge-blue-text: #0F172A;
+
+          --c-green-bg: #064E3B;
+          --c-green-border: #065F46;
+          --c-green-text: #A7F3D0;
+          --c-green-solid: #34D399;
+          --badge-green-text: #022C22;
+
+          --c-amber-bg: #451A03;
+          --c-amber-border: #78350F;
+          --c-amber-text: #FDE68A;
+          --c-amber-solid: #FBBF24;
+          --badge-amber-text: #451A03;
+
+          --c-purple-bg: #1E1B4B;
+          --c-purple-border: #3730A3;
+          --c-purple-text: #C7D2FE;
+          --c-purple-solid: #818CF8;
+          --badge-purple-text: #0F172A;
+
+          --c-rose-bg: #4C0519;
+          --c-rose-border: #881337;
+          --c-rose-text: #FECDD3;
+          --c-rose-solid: #FB7185;
+          --badge-rose-text: #4C0519;
+        }
+      }
+
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      .mono {
+        font-family: "SF Mono", "Monaco", "Inconsolata", "Fira Mono", "Droid Sans Mono", "Source Code Pro", monospace;
+      }
+    </style>
+  </defs>
+
+  <!-- Background Surface -->
+  <rect width="1040" height="560" rx="12" fill="var(--diagram-bg)"/>
+  <rect x="1" y="1" width="1038" height="558" rx="11" fill="none" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+
+  <!-- Top Title Bar -->
+  <g transform="translate(40, 24)">
+    <rect x="0" y="0" width="128" height="20" rx="4" fill="var(--c-blue-bg)" stroke="var(--c-blue-border)" stroke-width="1"/>
+    <text x="64" y="14" font-size="9" font-weight="700" fill="var(--c-blue-solid)" text-anchor="middle" letter-spacing="0.8">REFERENCE GUIDE</text>
+    <text x="140" y="15" font-size="16" font-weight="800" fill="var(--diagram-title)">Operating System Types at a Glance &amp; Cheat Sheet</text>
+    <text x="960" y="14" font-size="10" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="end">Taxonomy Matrix, Architectural One-Liners &amp; Selection Criteria</text>
+  </g>
+
+  <!-- Section 1: Matrix Table (x=40, y=56, w=960, h=264) -->
+  <g transform="translate(40, 56)">
+    <rect width="960" height="264" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 952 0 Q 960 0 960 8 L 960 28 L 0 28 Z" fill="var(--diagram-surface-subtle)"/>
+    <line x1="0" y1="28" x2="960" y2="28" stroke="var(--diagram-border)" stroke-width="1"/>
+
+    <!-- Table Header Columns -->
+    <text x="16" y="19" font-size="9" font-weight="800" fill="var(--diagram-title)">TYPE OF OS</text>
+    <text x="145" y="19" font-size="9" font-weight="800" fill="var(--diagram-title)">CORE EXECUTION GOAL</text>
+    <text x="350" y="19" font-size="9" font-weight="800" fill="var(--diagram-title)">USER / CONCURRENCY</text>
+    <text x="500" y="19" font-size="9" font-weight="800" fill="var(--diagram-title)">KEY ARCHITECTURAL FEATURES</text>
+    <text x="770" y="19" font-size="9" font-weight="800" fill="var(--diagram-title)">REPRESENTATIVE EXAMPLES</text>
+
+    <!-- Row 1: Batch OS -->
+    <g transform="translate(0, 28)">
+      <rect width="960" height="22" fill="var(--diagram-surface)"/>
+      <rect x="14" y="3" width="76" height="16" rx="3" fill="var(--c-blue-bg)" stroke="var(--c-blue-border)" stroke-width="0.75"/>
+      <text x="52" y="14" font-size="8" font-weight="750" fill="var(--c-blue-text)" text-anchor="middle">Batch OS</text>
+      <text x="145" y="14" font-size="8.5" fill="var(--diagram-text)">Execute jobs in grouped batches</text>
+      <text x="350" y="14" font-size="8.5" fill="var(--diagram-text-muted)">Single / Group (No Direct UI)</text>
+      <text x="500" y="14" font-size="8.5" fill="var(--diagram-text)">Job queue, resident monitor, offline spooling</text>
+      <text x="770" y="14" font-size="8" fill="var(--diagram-text-muted)" class="mono">IBM OS/360, IBSYS</text>
+      <line x1="14" y1="22" x2="946" y2="22" stroke="var(--diagram-border-subtle)" stroke-width="0.5"/>
+    </g>
+
+    <!-- Row 2: Multiprogramming -->
+    <g transform="translate(0, 50)">
+      <rect width="960" height="22" fill="var(--diagram-surface-subtle)"/>
+      <rect x="14" y="3" width="112" height="16" rx="3" fill="var(--c-blue-bg)" stroke="var(--c-blue-border)" stroke-width="0.75"/>
+      <text x="70" y="14" font-size="8" font-weight="750" fill="var(--c-blue-text)" text-anchor="middle">Multiprogramming</text>
+      <text x="145" y="14" font-size="8.5" fill="var(--diagram-text)">Maximize CPU utilization on I/O wait</text>
+      <text x="350" y="14" font-size="8.5" fill="var(--diagram-text-muted)">Single / Multiple Tasks</text>
+      <text x="500" y="14" font-size="8.5" fill="var(--diagram-text)">Multiple jobs resident in RAM; switches on I/O yield</text>
+      <text x="770" y="14" font-size="8" fill="var(--diagram-text-muted)" class="mono">Early UNIX, OS/390</text>
+      <line x1="14" y1="22" x2="946" y2="22" stroke="var(--diagram-border-subtle)" stroke-width="0.5"/>
+    </g>
+
+    <!-- Row 3: Multitasking -->
+    <g transform="translate(0, 72)">
+      <rect width="960" height="22" fill="var(--diagram-surface)"/>
+      <rect x="14" y="3" width="94" height="16" rx="3" fill="var(--c-blue-bg)" stroke="var(--c-blue-border)" stroke-width="0.75"/>
+      <text x="61" y="14" font-size="8" font-weight="750" fill="var(--c-blue-text)" text-anchor="middle">Multitasking OS</text>
+      <text x="145" y="14" font-size="8.5" fill="var(--diagram-text)">Run multiple tasks seemingly in parallel</text>
+      <text x="350" y="14" font-size="8.5" fill="var(--diagram-text-muted)">Single / Multiple Users</text>
+      <text x="500" y="14" font-size="8.5" fill="var(--diagram-text)">Preemptive timer interrupts, round-robin quantum</text>
+      <text x="770" y="14" font-size="8" fill="var(--diagram-text-muted)" class="mono">Windows 11, macOS, Linux</text>
+      <line x1="14" y1="22" x2="946" y2="22" stroke="var(--diagram-border-subtle)" stroke-width="0.5"/>
+    </g>
+
+    <!-- Row 4: Time-Sharing -->
+    <g transform="translate(0, 94)">
+      <rect width="960" height="22" fill="var(--diagram-surface-subtle)"/>
+      <rect x="14" y="3" width="96" height="16" rx="3" fill="var(--c-purple-bg)" stroke="var(--c-purple-border)" stroke-width="0.75"/>
+      <text x="62" y="14" font-size="8" font-weight="750" fill="var(--c-purple-text)" text-anchor="middle">Time-Sharing OS</text>
+      <text x="145" y="14" font-size="8.5" fill="var(--diagram-text)">Multiplex CPU among interactive users</text>
+      <text x="350" y="14" font-size="8.5" fill="var(--diagram-text-muted)">Multiple Interactive Users</text>
+      <text x="500" y="14" font-size="8.5" fill="var(--diagram-text)">Dedicated terminal illusion, rapid slot switching</text>
+      <text x="770" y="14" font-size="8" fill="var(--diagram-text-muted)" class="mono">UNIX, MULTICS, IBM z/OS</text>
+      <line x1="14" y1="22" x2="946" y2="22" stroke="var(--diagram-border-subtle)" stroke-width="0.5"/>
+    </g>
+
+    <!-- Row 5: Multiprocessing -->
+    <g transform="translate(0, 116)">
+      <rect width="960" height="22" fill="var(--diagram-surface)"/>
+      <rect x="14" y="3" width="108" height="16" rx="3" fill="var(--c-green-bg)" stroke="var(--c-green-border)" stroke-width="0.75"/>
+      <text x="68" y="14" font-size="8" font-weight="750" fill="var(--c-green-text)" text-anchor="middle">Multiprocessing</text>
+      <text x="145" y="14" font-size="8.5" fill="var(--diagram-text)">True parallel multi-core execution</text>
+      <text x="350" y="14" font-size="8.5" fill="var(--diagram-text-muted)">Single / Multiple Users</text>
+      <text x="500" y="14" font-size="8.5" fill="var(--diagram-text)">Shared RAM, bus, SMP / NUMA, core affinity</text>
+      <text x="770" y="14" font-size="8" fill="var(--diagram-text-muted)" class="mono">Linux SMP, Windows Server</text>
+      <line x1="14" y1="22" x2="946" y2="22" stroke="var(--diagram-border-subtle)" stroke-width="0.5"/>
+    </g>
+
+    <!-- Row 6: Multi-User OS -->
+    <g transform="translate(0, 138)">
+      <rect width="960" height="22" fill="var(--diagram-surface-subtle)"/>
+      <rect x="14" y="3" width="92" height="16" rx="3" fill="var(--c-purple-bg)" stroke="var(--c-purple-border)" stroke-width="0.75"/>
+      <text x="60" y="14" font-size="8" font-weight="750" fill="var(--c-purple-text)" text-anchor="middle">Multi-User OS</text>
+      <text x="145" y="14" font-size="8.5" fill="var(--diagram-text)">Simultaneous secure user accounts</text>
+      <text x="350" y="14" font-size="8.5" fill="var(--diagram-text-muted)">Multiple Authenticated Users</text>
+      <text x="500" y="14" font-size="8.5" fill="var(--diagram-text)">UID/GID isolation, memory paging rings, quotas</text>
+      <text x="770" y="14" font-size="8" fill="var(--diagram-text-muted)" class="mono">Linux, BSD, Solaris</text>
+      <line x1="14" y1="22" x2="946" y2="22" stroke="var(--diagram-border-subtle)" stroke-width="0.5"/>
+    </g>
+
+    <!-- Row 7: Real-Time OS -->
+    <g transform="translate(0, 160)">
+      <rect width="960" height="22" fill="var(--diagram-surface)"/>
+      <rect x="14" y="3" width="102" height="16" rx="3" fill="var(--c-rose-bg)" stroke="var(--c-rose-border)" stroke-width="0.75"/>
+      <text x="65" y="14" font-size="8" font-weight="750" fill="var(--c-rose-text)" text-anchor="middle">Real-Time (RTOS)</text>
+      <text x="145" y="14" font-size="8.5" fill="var(--diagram-text)">Bounded deterministic response time</text>
+      <text x="350" y="14" font-size="8.5" fill="var(--diagram-text-muted)">Single / Multiple Tasks</text>
+      <text x="500" y="14" font-size="8.5" fill="var(--diagram-text)">Hard/Soft deadlines, priority inheritance, &lt; 2μs ISR</text>
+      <text x="770" y="14" font-size="8" fill="var(--diagram-text-muted)" class="mono">VxWorks, QNX, FreeRTOS</text>
+      <line x1="14" y1="22" x2="946" y2="22" stroke="var(--diagram-border-subtle)" stroke-width="0.5"/>
+    </g>
+
+    <!-- Row 8: Distributed OS -->
+    <g transform="translate(0, 182)">
+      <rect width="960" height="22" fill="var(--diagram-surface-subtle)"/>
+      <rect x="14" y="3" width="98" height="16" rx="3" fill="var(--c-purple-bg)" stroke="var(--c-purple-border)" stroke-width="0.75"/>
+      <text x="63" y="14" font-size="8" font-weight="750" fill="var(--c-purple-text)" text-anchor="middle">Distributed OS</text>
+      <text x="145" y="14" font-size="8.5" fill="var(--diagram-text)">Coordinate nodes as single system (SSI)</text>
+      <text x="350" y="14" font-size="8.5" fill="var(--diagram-text-muted)">Multiple Users</text>
+      <text x="500" y="14" font-size="8.5" fill="var(--diagram-text)">Process migration, distributed shared memory, VFS</text>
+      <text x="770" y="14" font-size="8" fill="var(--diagram-text-muted)" class="mono">Amoeba, Plan 9, LOCUS</text>
+      <line x1="14" y1="22" x2="946" y2="22" stroke="var(--diagram-border-subtle)" stroke-width="0.5"/>
+    </g>
+
+    <!-- Row 9: Network OS -->
+    <g transform="translate(0, 204)">
+      <rect width="960" height="22" fill="var(--diagram-surface)"/>
+      <rect x="14" y="3" width="102" height="16" rx="3" fill="var(--c-blue-bg)" stroke="var(--c-blue-border)" stroke-width="0.75"/>
+      <text x="65" y="14" font-size="8" font-weight="750" fill="var(--c-blue-text)" text-anchor="middle">Network OS (NOS)</text>
+      <text x="145" y="14" font-size="8.5" fill="var(--diagram-text)">Provide centralized network services</text>
+      <text x="350" y="14" font-size="8.5" fill="var(--diagram-text-muted)">Multiple Clients</text>
+      <text x="500" y="14" font-size="8.5" fill="var(--diagram-text)">Client-server model, file/print shares, directory auth</text>
+      <text x="770" y="14" font-size="8" fill="var(--diagram-text-muted)" class="mono">Windows Server, NetWare</text>
+      <line x1="14" y1="22" x2="946" y2="22" stroke="var(--diagram-border-subtle)" stroke-width="0.5"/>
+    </g>
+
+    <!-- Row 10: Clustered OS -->
+    <g transform="translate(0, 226)">
+      <rect width="960" height="22" fill="var(--diagram-surface-subtle)"/>
+      <rect x="14" y="3" width="92" height="16" rx="3" fill="var(--c-green-bg)" stroke="var(--c-green-border)" stroke-width="0.75"/>
+      <text x="60" y="14" font-size="8" font-weight="750" fill="var(--c-green-text)" text-anchor="middle">Clustered OS</text>
+      <text x="145" y="14" font-size="8.5" fill="var(--diagram-text)">High availability and failover quorum</text>
+      <text x="350" y="14" font-size="8.5" fill="var(--diagram-text-muted)">Multiple Enterprise Users</text>
+      <text x="500" y="14" font-size="8.5" fill="var(--diagram-text)">Shared SAN storage, heartbeat pulse, active/passive</text>
+      <text x="770" y="14" font-size="8" fill="var(--diagram-text-muted)" class="mono">Pacemaker, WSFC, RAC</text>
+      <line x1="14" y1="22" x2="946" y2="22" stroke="var(--diagram-border-subtle)" stroke-width="0.5"/>
+    </g>
+
+    <!-- Outer Table Border in Front -->
+    <rect width="960" height="264" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Section 2: Split Bottom Panel (x=40, y=330, w=960, h=205) -->
+  <g transform="translate(40, 330)">
+    <!-- Left Box: Key Architectural Distinctions (w=470, h=205) -->
+    <g transform="translate(0, 0)">
+      <rect width="470" height="205" rx="8" fill="var(--diagram-surface)"/>
+      <path d="M 0 8 Q 0 0 8 0 L 462 0 Q 470 0 470 8 L 470 28 L 0 28 Z" fill="var(--c-blue-bg)"/>
+      <line x1="0" y1="28" x2="470" y2="28" stroke="var(--c-blue-border)" stroke-width="1"/>
+      <text x="14" y="19" font-size="10.5" font-weight="800" fill="var(--c-blue-solid)">KEY ARCHITECTURAL DISTINCTIONS (ONE-LINERS)</text>
+
+      <g transform="translate(14, 38)">
+        <!-- Distinction 1 -->
+        <g transform="translate(0, 0)">
+          <text x="0" y="12" font-size="8.5" font-weight="800" fill="var(--diagram-title)">Batch vs. Time-Sharing:</text>
+          <text x="145" y="12" font-size="8.5" fill="var(--diagram-text-muted)">Batch has zero interactive loop;</text>
+          <text x="145" y="23" font-size="8.5" fill="var(--diagram-text-muted)">Time-Sharing provides immediate user response.</text>
+        </g>
+        <!-- Distinction 2 -->
+        <g transform="translate(0, 32)">
+          <text x="0" y="12" font-size="8.5" font-weight="800" fill="var(--diagram-title)">Multiprogramming vs. Multitasking:</text>
+          <text x="180" y="12" font-size="8.5" fill="var(--diagram-text-muted)">Multiprogramming switches solely on I/O yield;</text>
+          <text x="180" y="23" font-size="8.5" fill="var(--diagram-text-muted)">Multitasking preempts on timer slices.</text>
+        </g>
+        <!-- Distinction 3 -->
+        <g transform="translate(0, 72)">
+          <text x="0" y="12" font-size="8.5" font-weight="800" fill="var(--diagram-title)">Multiprocessing vs. Multi-User:</text>
+          <text x="175" y="12" font-size="8.5" fill="var(--diagram-text-muted)">Multiprocessing uses multiple hardware CPUs;</text>
+          <text x="175" y="23" font-size="8.5" fill="var(--diagram-text-muted)">Multi-User manages isolated human user sessions.</text>
+        </g>
+        <!-- Distinction 4 -->
+        <g transform="translate(0, 112)">
+          <text x="0" y="12" font-size="8.5" font-weight="800" fill="var(--diagram-title)">Distributed vs. Network (NOS):</text>
+          <text x="165" y="12" font-size="8.5" fill="var(--diagram-text-muted)">Distributed presents a unified Single System Image;</text>
+          <text x="165" y="23" font-size="8.5" fill="var(--diagram-text-muted)">NOS provides explicit client-server network services.</text>
+        </g>
+      </g>
+
+      <!-- Card Border in Front -->
+      <rect width="470" height="205" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Right Box: Exam Cheat Sheet & Selection Tree (w=475, h=205) -->
+    <g transform="translate(485, 0)">
+      <rect width="475" height="205" rx="8" fill="var(--diagram-surface)"/>
+      <path d="M 0 8 Q 0 0 8 0 L 467 0 Q 475 0 475 8 L 475 28 L 0 28 Z" fill="var(--c-amber-bg)"/>
+      <line x1="0" y1="28" x2="475" y2="28" stroke="var(--c-amber-border)" stroke-width="1"/>
+      <text x="14" y="19" font-size="10.5" font-weight="800" fill="var(--c-amber-solid)">SYSTEM SELECTION &amp; CORE SUBSYSTEM CHECKLIST</text>
+
+      <g transform="translate(14, 38)">
+        <!-- Subsystems Chips -->
+        <text x="0" y="12" font-size="9" font-weight="800" fill="var(--diagram-title)">5 Core OS Subsystems Every OS Implements:</text>
+
+        <g transform="translate(0, 20)">
+          <rect x="0" y="0" width="82" height="22" rx="3" fill="var(--c-blue-bg)" stroke="var(--c-blue-border)" stroke-width="0.75"/>
+          <text x="41" y="14" font-size="7.5" font-weight="750" fill="var(--c-blue-text)" text-anchor="middle">Process Mgr</text>
+
+          <rect x="88" y="0" width="82" height="22" rx="3" fill="var(--c-green-bg)" stroke="var(--c-green-border)" stroke-width="0.75"/>
+          <text x="129" y="14" font-size="7.5" font-weight="750" fill="var(--c-green-text)" text-anchor="middle">Memory Mgr</text>
+
+          <rect x="176" y="0" width="82" height="22" rx="3" fill="var(--c-purple-bg)" stroke="var(--c-purple-border)" stroke-width="0.75"/>
+          <text x="217" y="14" font-size="7.5" font-weight="750" fill="var(--c-purple-text)" text-anchor="middle">File System</text>
+
+          <rect x="264" y="0" width="82" height="22" rx="3" fill="var(--c-amber-bg)" stroke="var(--c-amber-border)" stroke-width="0.75"/>
+          <text x="305" y="14" font-size="7.5" font-weight="750" fill="var(--c-amber-text)" text-anchor="middle">I/O Devices</text>
+
+          <rect x="352" y="0" width="90" height="22" rx="3" fill="var(--c-rose-bg)" stroke="var(--c-rose-border)" stroke-width="0.75"/>
+          <text x="397" y="14" font-size="7.5" font-weight="750" fill="var(--c-rose-text)" text-anchor="middle">Security &amp; ACL</text>
+        </g>
+
+        <!-- Quick Decision Rules -->
+        <g transform="translate(0, 52)">
+          <text x="0" y="14" font-size="9" font-weight="800" fill="var(--diagram-title)">Quick Architectural Decision Heuristics:</text>
+          <text x="0" y="30" font-size="8" fill="var(--diagram-text)">
+            <tspan x="0" dy="0">• Need guaranteed response within strict deadline? → </tspan>
+            <tspan font-weight="750" fill="var(--c-rose-solid)">Real-Time OS (RTOS)</tspan>
+            <tspan x="0" dy="13">• Need 24/7 database uptime with zero single point of failure? → </tspan>
+            <tspan font-weight="750" fill="var(--c-green-solid)">Clustered OS</tspan>
+            <tspan x="0" dy="13">• Need low-power microcontroller with &lt; 256KB RAM? → </tspan>
+            <tspan font-weight="750" fill="var(--c-amber-solid)">Embedded OS</tspan>
+            <tspan x="0" dy="13">• Need shared office file storage and active directory? → </tspan>
+            <tspan font-weight="750" fill="var(--c-blue-solid)">Network OS (NOS)</tspan>
+            <tspan x="0" dy="13">• Need smooth user desktop multitasking with preemption? → </tspan>
+            <tspan font-weight="750" fill="var(--c-blue-solid)">Multitasking OS</tspan>
+          </text>
+        </g>
+      </g>
+
+      <!-- Card Border in Front -->
+      <rect width="475" height="205" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+  </g>
+</svg>

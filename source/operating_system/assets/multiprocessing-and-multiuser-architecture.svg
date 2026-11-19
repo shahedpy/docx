@@ -1,0 +1,376 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 500" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Multiprocessing Hardware Parallelism and Multi-User Security Isolation</title>
+  <desc id="desc">Architectural diagram contrasting Symmetric Multiprocessing hardware-level parallel execution across multiple CPU cores against Multi-User operating system session isolation, virtual memory protection, and user privilege controls.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+
+        /* SMP Multiprocessing Tokens (Emerald) */
+        --smp-surface: #ECFDF5;
+        --smp-border: #A7F3D0;
+        --smp-accent: #059669;
+        --smp-text: #047857;
+        --badge-smp-text: #FFFFFF;
+
+        /* Multi-User Tokens (Indigo) */
+        --mu-surface: #EEF2FF;
+        --mu-border: #C7D2FE;
+        --mu-accent: #4F46E5;
+        --mu-text: #3730A3;
+        --badge-mu-text: #FFFFFF;
+
+        /* Hardware / Cores */
+        --cpu-surface: #0F172A;
+        --cpu-inner: #1E293B;
+        --cpu-accent: #38BDF8;
+        --cpu-text: #F8FAFC;
+
+        /* Security / Isolation */
+        --sec-surface: #FEF2F2;
+        --sec-border: #FECDD3;
+        --sec-accent: #E11D48;
+        --sec-text: #9F1239;
+
+        /* Edge Lines */
+        --edge-smp: #059669;
+        --edge-mu: #4F46E5;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+
+          --smp-surface: #064E3B;
+          --smp-border: #065F46;
+          --smp-accent: #34D399;
+          --smp-text: #A7F3D0;
+          --badge-smp-text: #022C22;
+
+          --mu-surface: #1E1B4B;
+          --mu-border: #3730A3;
+          --mu-accent: #818CF8;
+          --mu-text: #C7D2FE;
+          --badge-mu-text: #0F172A;
+
+          --cpu-surface: #020617;
+          --cpu-inner: #0F172A;
+          --cpu-accent: #38BDF8;
+          --cpu-text: #F8FAFC;
+
+          --sec-surface: #4C0519;
+          --sec-border: #881337;
+          --sec-accent: #FB7185;
+          --sec-text: #FECDD3;
+
+          --edge-smp: #34D399;
+          --edge-mu: #818CF8;
+        }
+      }
+
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      .mono {
+        font-family: "SF Mono", "Monaco", "Inconsolata", "Fira Mono", "Droid Sans Mono", "Source Code Pro", monospace;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet {
+          display: none !important;
+        }
+      }
+    </style>
+
+    <marker id="arrow-smp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--edge-smp)"/>
+    </marker>
+    <marker id="arrow-mu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--edge-mu)"/>
+    </marker>
+  </defs>
+
+  <!-- Background Surface -->
+  <rect width="1040" height="500" rx="12" fill="var(--diagram-bg)"/>
+  <rect x="1" y="1" width="1038" height="498" rx="11" fill="none" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+
+  <!-- Top Title Bar -->
+  <g transform="translate(40, 24)">
+    <rect x="0" y="0" width="138" height="20" rx="4" fill="var(--smp-surface)" stroke="var(--smp-border)" stroke-width="1"/>
+    <text x="69" y="14" font-size="9" font-weight="700" fill="var(--smp-accent)" text-anchor="middle" letter-spacing="0.8">HARDWARE &amp; SECURITY</text>
+    <text x="150" y="15" font-size="16" font-weight="800" fill="var(--diagram-title)">Multiprocessing Parallelism vs. Multi-User Isolation</text>
+    <text x="960" y="14" font-size="10" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="end">Multi-Core Hardware Execution vs. Multi-User Access Control</text>
+  </g>
+
+  <!-- Left Panel: Multiprocessing (SMP) (x=40, y=60, w=465, h=340) -->
+  <g transform="translate(40, 60)">
+    <rect width="465" height="340" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 457 0 Q 465 0 465 8 L 465 30 L 0 30 Z" fill="var(--smp-surface)"/>
+    <line x1="0" y1="30" x2="465" y2="30" stroke="var(--smp-border)" stroke-width="1"/>
+    <text x="16" y="20" font-size="11" font-weight="800" fill="var(--smp-accent)">PANEL A: MULTIPROCESSING (SMP HARDWARE PARALLELISM)</text>
+
+    <!-- OS Scheduler Box -->
+    <g transform="translate(16, 42)">
+      <rect width="433" height="48" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="14" y="18" font-size="9.5" font-weight="800" fill="var(--diagram-title)">SMP KERNEL SCHEDULER</text>
+      <text x="14" y="30" font-size="8" fill="var(--diagram-text-muted)">
+        <tspan x="14" dy="0">Distributes runnable processes across cores</tspan>
+        <tspan x="14" dy="11">using core affinity and runqueue rebalancing.</tspan>
+      </text>
+
+      <g transform="translate(300, 10)">
+        <rect width="120" height="26" rx="4" fill="var(--smp-surface)" stroke="var(--smp-border)" stroke-width="1"/>
+        <text x="60" y="17" font-size="8.5" font-weight="700" fill="var(--smp-accent)" text-anchor="middle">Processes P1, P2, P3, P4</text>
+      </g>
+    </g>
+
+    <!-- Connectors from Scheduler to 4 Cores -->
+    <line x1="65" y1="90" x2="65" y2="112" stroke="var(--edge-smp)" stroke-width="1.5" marker-end="url(#arrow-smp)"/>
+    <line x1="175" y1="90" x2="175" y2="112" stroke="var(--edge-smp)" stroke-width="1.5" marker-end="url(#arrow-smp)"/>
+    <line x1="285" y1="90" x2="285" y2="112" stroke="var(--edge-smp)" stroke-width="1.5" marker-end="url(#arrow-smp)"/>
+    <line x1="398" y1="90" x2="398" y2="112" stroke="var(--edge-smp)" stroke-width="1.5" marker-end="url(#arrow-smp)"/>
+
+    <!-- 4 CPU Cores Grid -->
+    <g transform="translate(16, 114)">
+      <!-- Core 0 -->
+      <g transform="translate(0, 0)">
+        <rect width="98" height="90" rx="6" fill="var(--cpu-surface)"/>
+        <text x="10" y="18" font-size="9" font-weight="800" fill="var(--cpu-accent)">CPU CORE 0</text>
+        <rect x="8" y="26" width="82" height="24" rx="3" fill="#1E293B"/>
+        <text x="49" y="42" font-size="8.5" font-weight="750" fill="#38BDF8" text-anchor="middle">Executing P1</text>
+        <text x="10" y="66" font-size="7.5" fill="var(--cpu-text)">Registers + L1/L2</text>
+        <text x="10" y="78" font-size="7" fill="var(--diagram-text-muted)">Active Parallel Run</text>
+      </g>
+
+      <!-- Core 1 -->
+      <g transform="translate(110, 0)">
+        <rect width="98" height="90" rx="6" fill="var(--cpu-surface)"/>
+        <text x="10" y="18" font-size="9" font-weight="800" fill="var(--cpu-accent)">CPU CORE 1</text>
+        <rect x="8" y="26" width="82" height="24" rx="3" fill="#1E293B"/>
+        <text x="49" y="42" font-size="8.5" font-weight="750" fill="#38BDF8" text-anchor="middle">Executing P2</text>
+        <text x="10" y="66" font-size="7.5" fill="var(--cpu-text)">Registers + L1/L2</text>
+        <text x="10" y="78" font-size="7" fill="var(--diagram-text-muted)">Active Parallel Run</text>
+      </g>
+
+      <!-- Core 2 -->
+      <g transform="translate(220, 0)">
+        <rect width="98" height="90" rx="6" fill="var(--cpu-surface)"/>
+        <text x="10" y="18" font-size="9" font-weight="800" fill="var(--cpu-accent)">CPU CORE 2</text>
+        <rect x="8" y="26" width="82" height="24" rx="3" fill="#1E293B"/>
+        <text x="49" y="42" font-size="8.5" font-weight="750" fill="#38BDF8" text-anchor="middle">Executing P3</text>
+        <text x="10" y="66" font-size="7.5" fill="var(--cpu-text)">Registers + L1/L2</text>
+        <text x="10" y="78" font-size="7" fill="var(--diagram-text-muted)">Active Parallel Run</text>
+      </g>
+
+      <!-- Core 3 -->
+      <g transform="translate(330, 0)">
+        <rect width="103" height="90" rx="6" fill="var(--cpu-surface)"/>
+        <text x="10" y="18" font-size="9" font-weight="800" fill="var(--cpu-accent)">CPU CORE 3</text>
+        <rect x="8" y="26" width="87" height="24" rx="3" fill="#1E293B"/>
+        <text x="51" y="42" font-size="8.5" font-weight="750" fill="#38BDF8" text-anchor="middle">Executing P4</text>
+        <text x="10" y="66" font-size="7.5" fill="var(--cpu-text)">Registers + L1/L2</text>
+        <text x="10" y="78" font-size="7" fill="var(--diagram-text-muted)">Active Parallel Run</text>
+      </g>
+    </g>
+
+    <!-- Connectors from 4 Cores to Coherent Shared Bus -->
+    <line x1="65" y1="204" x2="65" y2="226" stroke="var(--edge-smp)" stroke-width="1.5" marker-end="url(#arrow-smp)"/>
+    <line x1="175" y1="204" x2="175" y2="226" stroke="var(--edge-smp)" stroke-width="1.5" marker-end="url(#arrow-smp)"/>
+    <line x1="285" y1="204" x2="285" y2="226" stroke="var(--edge-smp)" stroke-width="1.5" marker-end="url(#arrow-smp)"/>
+    <line x1="398" y1="204" x2="398" y2="226" stroke="var(--edge-smp)" stroke-width="1.5" marker-end="url(#arrow-smp)"/>
+
+    <!-- Shared Bus and RAM Box -->
+    <g transform="translate(16, 228)">
+      <rect width="433" height="96" rx="6" fill="var(--smp-surface)" stroke="var(--smp-border)" stroke-width="1"/>
+      <text x="14" y="20" font-size="9.5" font-weight="800" fill="var(--smp-accent)">COHERENT MEMORY BUS &amp; SHARED RAM</text>
+      <text x="14" y="34" font-size="8" fill="var(--diagram-text)">Hardware cache snooping (MESI protocol) ensures cache consistency across all 4 cores.</text>
+
+      <g transform="translate(12, 44)">
+        <rect width="128" height="42" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="10" y="18" font-size="8.5" font-weight="700" fill="var(--diagram-title)">Shared L3 Cache</text>
+        <text x="10" y="32" font-size="7.5" fill="var(--diagram-text-muted)">Unified multi-megabyte cache</text>
+      </g>
+
+      <g transform="translate(150, 44)">
+        <rect width="138" height="42" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="10" y="18" font-size="8.5" font-weight="700" fill="var(--diagram-title)">Main Memory (DDR5)</text>
+        <text x="10" y="32" font-size="7.5" fill="var(--diagram-text-muted)">Global physical address space</text>
+      </g>
+
+      <g transform="translate(298, 44)">
+        <rect width="122" height="42" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="10" y="18" font-size="8.5" font-weight="700" fill="var(--diagram-title)">True Parallelism</text>
+        <text x="10" y="32" font-size="7.5" fill="var(--smp-accent)">4 instructions / cycle</text>
+      </g>
+    </g>
+
+    <!-- Card Border in Front -->
+    <rect width="465" height="340" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Right Panel: Multi-User Security Isolation (x=535, y=60, w=465, h=340) -->
+  <g transform="translate(535, 60)">
+    <rect width="465" height="340" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 457 0 Q 465 0 465 8 L 465 30 L 0 30 Z" fill="var(--mu-surface)"/>
+    <line x1="0" y1="30" x2="465" y2="30" stroke="var(--mu-border)" stroke-width="1"/>
+    <text x="16" y="20" font-size="11" font-weight="800" fill="var(--mu-accent)">PANEL B: MULTI-USER OS (SECURITY &amp; ACCESS CONTROL)</text>
+
+    <!-- Top User Sessions Row -->
+    <g transform="translate(16, 42)">
+      <!-- User 1 -->
+      <g transform="translate(0, 0)">
+        <rect width="136" height="56" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <rect x="8" y="8" width="58" height="16" rx="3" fill="var(--mu-accent)"/>
+        <text x="37" y="19" font-size="8" font-weight="750" fill="var(--badge-mu-text)" text-anchor="middle">Alice</text>
+        <text x="70" y="20" font-size="8" font-weight="700" fill="var(--diagram-title)" class="mono">UID 1000</text>
+        <text x="8" y="36" font-size="7.5" fill="var(--diagram-text-muted)">SSH Session / tty1</text>
+        <text x="8" y="47" font-size="7" fill="var(--mu-accent)">Home: /home/alice</text>
+      </g>
+
+      <!-- User 2 -->
+      <g transform="translate(148, 0)">
+        <rect width="136" height="56" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <rect x="8" y="8" width="52" height="16" rx="3" fill="var(--mu-accent)"/>
+        <text x="34" y="19" font-size="8" font-weight="750" fill="var(--badge-mu-text)" text-anchor="middle">Bob</text>
+        <text x="64" y="20" font-size="8" font-weight="700" fill="var(--diagram-title)" class="mono">UID 1001</text>
+        <text x="8" y="36" font-size="7.5" fill="var(--diagram-text-muted)">SSH Session / pts/2</text>
+        <text x="8" y="47" font-size="7" fill="var(--mu-accent)">Home: /home/bob</text>
+      </g>
+
+      <!-- User 3 -->
+      <g transform="translate(296, 0)">
+        <rect width="137" height="56" rx="6" fill="var(--sec-surface)" stroke="var(--sec-border)" stroke-width="1"/>
+        <rect x="8" y="8" width="54" height="16" rx="3" fill="var(--sec-accent)"/>
+        <text x="35" y="19" font-size="8" font-weight="750" fill="#FFFFFF" text-anchor="middle">Root</text>
+        <text x="66" y="20" font-size="8" font-weight="700" fill="var(--sec-text)" class="mono">UID 0</text>
+        <text x="8" y="36" font-size="7.5" fill="var(--sec-text)">System Admin / tty0</text>
+        <text x="8" y="47" font-size="7" fill="var(--sec-accent)">Full privilege access</text>
+      </g>
+    </g>
+
+    <!-- Security Isolation Barrier -->
+    <g transform="translate(16, 110)">
+      <rect width="433" height="106" rx="6" fill="var(--mu-surface)" stroke="var(--mu-border)" stroke-width="1"/>
+      <text x="14" y="20" font-size="9.5" font-weight="800" fill="var(--mu-accent)">OPERATING SYSTEM ISOLATION BARRIER</text>
+
+      <g transform="translate(12, 30)">
+        <!-- Protection Mechanism 1 -->
+        <rect width="128" height="66" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="10" y="18" font-size="8.5" font-weight="750" fill="var(--diagram-title)">Memory Protection</text>
+        <text x="10" y="32" font-size="7.5" fill="var(--diagram-text-muted)">
+          <tspan x="10" dy="0">Hardware MMU paging;</tspan>
+          <tspan x="10" dy="11">Alice cannot read Bob's</tspan>
+          <tspan x="10" dy="11">address space (Segfault).</tspan>
+        </text>
+
+        <!-- Protection Mechanism 2 -->
+        <g transform="translate(136, 0)">
+          <rect width="136" height="66" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+          <text x="10" y="18" font-size="8.5" font-weight="750" fill="var(--diagram-title)">File ACLs &amp; Permissions</text>
+          <text x="10" y="32" font-size="7.5" fill="var(--diagram-text-muted)">
+            <tspan x="10" dy="0">POSIX rwxr-x---;</tspan>
+            <tspan x="10" dy="11">UID ownership checked on</tspan>
+            <tspan x="10" dy="11">every open() / read() call.</tspan>
+          </text>
+        </g>
+
+        <!-- Protection Mechanism 3 -->
+        <g transform="translate(280, 0)">
+          <rect width="128" height="66" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+          <text x="10" y="18" font-size="8.5" font-weight="750" fill="var(--diagram-title)">Resource Quotas</text>
+          <text x="10" y="32" font-size="7.5" fill="var(--diagram-text-muted)">
+            <tspan x="10" dy="0">ulimit / cgroups prevent</tspan>
+            <tspan x="10" dy="11">fork-bombs, disk exhaust,</tspan>
+            <tspan x="10" dy="11">or CPU hogging.</tspan>
+          </text>
+        </g>
+      </g>
+    </g>
+
+    <!-- Underlying Hardware Shared Partition -->
+    <g transform="translate(16, 228)">
+      <rect width="433" height="96" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="14" y="20" font-size="9.5" font-weight="800" fill="var(--diagram-title)">SHARED PHYSICAL HARDWARE RESOURCES</text>
+      <text x="14" y="34" font-size="8" fill="var(--diagram-text-muted)">The OS multiplexes physical hardware with strict logical and memory isolation.</text>
+
+      <g transform="translate(12, 44)">
+        <rect width="98" height="42" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="10" y="18" font-size="8.5" font-weight="700" fill="var(--diagram-title)">CPU Slices</text>
+        <text x="10" y="32" font-size="7.5" fill="var(--diagram-text-muted)">Fair-share scheduler</text>
+
+        <g transform="translate(106, 0)">
+          <rect width="98" height="42" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+          <text x="10" y="18" font-size="8.5" font-weight="700" fill="var(--diagram-title)">RAM Quotas</text>
+          <text x="10" y="32" font-size="7.5" fill="var(--diagram-text-muted)">OOM killer priority</text>
+        </g>
+
+        <g transform="translate(212, 0)">
+          <rect width="98" height="42" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+          <text x="10" y="18" font-size="8.5" font-weight="700" fill="var(--diagram-title)">Storage</text>
+          <text x="10" y="32" font-size="7.5" fill="var(--diagram-text-muted)">Disk blocks per user</text>
+        </g>
+
+        <g transform="translate(318, 0)">
+          <rect width="90" height="42" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+          <text x="10" y="18" font-size="8.5" font-weight="700" fill="var(--diagram-title)">Network</text>
+          <text x="10" y="32" font-size="7.5" fill="var(--diagram-text-muted)">Per-socket ports</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- Card Border in Front -->
+    <rect width="465" height="340" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Bottom Takeaway Summary (x=40, y=414, w=960, h=72) -->
+  <g transform="translate(40, 414)">
+    <rect width="960" height="72" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+
+    <g transform="translate(20, 14)">
+      <text x="0" y="14" font-size="10.5" font-weight="800" fill="var(--smp-accent)">MULTIPROCESSING ESSENCE</text>
+      <text x="0" y="28" font-size="8.5" fill="var(--diagram-text-muted)">
+        <tspan x="0" dy="0">Hardware-level parallelism;</tspan>
+        <tspan x="0" dy="12">multiple cores run tasks at once.</tspan>
+      </text>
+    </g>
+
+    <g transform="translate(255, 14)">
+      <text x="0" y="14" font-size="10.5" font-weight="800" fill="var(--mu-accent)">MULTI-USER ESSENCE</text>
+      <text x="0" y="28" font-size="8.5" fill="var(--diagram-text-muted)">
+        <tspan x="0" dy="0">Software and security isolation;</tspan>
+        <tspan x="0" dy="12">independent sessions share CPU.</tspan>
+      </text>
+    </g>
+
+    <g transform="translate(490, 14)">
+      <text x="0" y="14" font-size="10.5" font-weight="800" fill="var(--diagram-title)">COMPLEMENTARY NATURE</text>
+      <text x="0" y="28" font-size="8.5" fill="var(--diagram-text-muted)">
+        <tspan x="0" dy="0">Servers (Linux / BSD) use both:</tspan>
+        <tspan x="0" dy="12">64 physical cores, 100s of users.</tspan>
+      </text>
+    </g>
+
+    <g transform="translate(725, 14)">
+      <text x="0" y="14" font-size="10.5" font-weight="800" fill="var(--sec-accent)">ISOLATION MECHANISMS</text>
+      <text x="0" y="28" font-size="8.5" fill="var(--diagram-text-muted)">
+        <tspan x="0" dy="0">Ring 0/3, MMU page tables,</tspan>
+        <tspan x="0" dy="12">POSIX permissions and quotas.</tspan>
+      </text>
+    </g>
+  </g>
+</svg>

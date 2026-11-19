@@ -1,0 +1,306 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 440" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Batch Operating System Architecture &amp; Execution Pipeline</title>
+  <desc id="desc">Architectural pipeline diagram of a Batch Operating System illustrating offline punch card job submission, batch grouping and spooling by runtime type, resident monitor execution in main memory, and offline output collection.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+
+        /* Batch Accent Tokens (Sky / Slate Blue) */
+        --batch-surface: #EFF6FF;
+        --batch-border: #BFDBFE;
+        --batch-accent: #2563EB;
+        --batch-text: #1D4ED8;
+        --badge-text: #FFFFFF;
+
+        /* Hardware Tokens */
+        --cpu-surface: #0F172A;
+        --cpu-inner: #1E293B;
+        --cpu-accent: #38BDF8;
+        --cpu-text: #F8FAFC;
+
+        /* Status and Pipeline */
+        --spool-surface: #F0FDF4;
+        --spool-border: #BBF7D0;
+        --spool-accent: #16A34A;
+
+        --warn-surface: #FFFBEB;
+        --warn-border: #FDE68A;
+        --warn-accent: #D97706;
+
+        /* Edge Lines */
+        --edge-flow: #2563EB;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+
+          /* Batch Accent Tokens */
+          --batch-surface: #172554;
+          --batch-border: #1E40AF;
+          --batch-accent: #60A5FA;
+          --batch-text: #BFDBFE;
+          --badge-text: #0F172A;
+
+          /* Hardware Tokens */
+          --cpu-surface: #020617;
+          --cpu-inner: #0F172A;
+          --cpu-accent: #38BDF8;
+          --cpu-text: #F8FAFC;
+
+          /* Status and Pipeline */
+          --spool-surface: #064E3B;
+          --spool-border: #065F46;
+          --spool-accent: #34D399;
+
+          --warn-surface: #451A03;
+          --warn-border: #78350F;
+          --warn-accent: #FBBF24;
+
+          /* Edge Lines */
+          --edge-flow: #60A5FA;
+        }
+      }
+
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      .mono {
+        font-family: "SF Mono", "Monaco", "Inconsolata", "Fira Mono", "Droid Sans Mono", "Source Code Pro", monospace;
+      }
+    </style>
+
+    <!-- Standard +X Directed Marker -->
+    <marker id="arrow-batch" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--edge-flow)"/>
+    </marker>
+  </defs>
+
+  <!-- Background Surface -->
+  <rect width="1040" height="440" rx="12" fill="var(--diagram-bg)"/>
+  <rect x="1" y="1" width="1038" height="438" rx="11" fill="none" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+
+  <!-- Top Title Bar -->
+  <g transform="translate(40, 24)">
+    <rect x="0" y="0" width="114" height="20" rx="4" fill="var(--batch-surface)" stroke="var(--batch-border)" stroke-width="1"/>
+    <text x="57" y="14" font-size="9" font-weight="700" fill="var(--batch-accent)" text-anchor="middle" letter-spacing="0.8">EXECUTION MODEL</text>
+    <text x="126" y="15" font-size="16" font-weight="800" fill="var(--diagram-title)">Batch Operating System Pipeline</text>
+    <text x="960" y="14" font-size="10" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="end">Job Grouping, Spooling &amp; Sequential Resident Monitor Dispatch</text>
+  </g>
+
+  <!-- Flow Lines with DOM layering (underneath cards) -->
+  <g>
+    <!-- Line 1: Submissions to Batch Operator -->
+    <line x1="230" y1="180" x2="280" y2="180" stroke="var(--edge-flow)" stroke-width="2" marker-end="url(#arrow-batch)"/>
+    <!-- Line 2: Batch Queue to Resident Monitor -->
+    <line x1="490" y1="180" x2="540" y2="180" stroke="var(--edge-flow)" stroke-width="2" marker-end="url(#arrow-batch)"/>
+    <!-- Line 3: CPU Execution to Output Spooler -->
+    <line x1="770" y1="180" x2="815" y2="180" stroke="var(--edge-flow)" stroke-width="2" marker-end="url(#arrow-batch)"/>
+  </g>
+
+  <!-- Card 1: Offline Job Submission (x=40, y=60, w=190, h=250) -->
+  <g transform="translate(40, 60)">
+    <rect width="190" height="250" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 182 0 Q 190 0 190 8 L 190 28 L 0 28 Z" fill="var(--batch-surface)"/>
+    <line x1="0" y1="28" x2="190" y2="28" stroke="var(--batch-border)" stroke-width="1"/>
+    <text x="14" y="19" font-size="10.5" font-weight="800" fill="var(--batch-accent)">1. JOB SUBMISSION</text>
+
+    <!-- Punch Card Items -->
+    <g transform="translate(14, 40)">
+      <!-- Job 1 -->
+      <g transform="translate(0, 0)">
+        <rect width="162" height="42" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="10" y="18" font-size="9" font-weight="700" fill="var(--diagram-title)">Job 1: Payroll Run</text>
+        <text x="10" y="32" font-size="8" fill="var(--diagram-text-muted)" class="mono">//EXEC FORTRAN, RECORDS=50k</text>
+      </g>
+      <!-- Job 2 -->
+      <g transform="translate(0, 50)">
+        <rect width="162" height="42" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="10" y="18" font-size="9" font-weight="700" fill="var(--diagram-title)">Job 2: Bank Statement</text>
+        <text x="10" y="32" font-size="8" fill="var(--diagram-text-muted)" class="mono">//EXEC COBOL, RECORDS=120k</text>
+      </g>
+      <!-- Job 3 -->
+      <g transform="translate(0, 100)">
+        <rect width="162" height="42" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="10" y="18" font-size="9" font-weight="700" fill="var(--diagram-title)">Job 3: Tax Ledger</text>
+        <text x="10" y="32" font-size="8" fill="var(--diagram-text-muted)" class="mono">//EXEC FORTRAN, RECORDS=15k</text>
+      </g>
+    </g>
+
+    <!-- Role Badge -->
+    <rect x="14" y="200" width="162" height="36" rx="4" fill="var(--warn-surface)" stroke="var(--warn-border)" stroke-width="1"/>
+    <text x="95" y="215" font-size="8.5" font-weight="700" fill="var(--warn-accent)" text-anchor="middle">NO USER TERMINALS</text>
+    <text x="95" y="228" font-size="8" fill="var(--diagram-text-muted)" text-anchor="middle">Punch cards submitted to operator</text>
+
+    <!-- Card Border in Front -->
+    <rect width="190" height="250" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Card 2: Batch Operator & Job Queue (x=280, y=60, w=210, h=250) -->
+  <g transform="translate(280, 60)">
+    <rect width="210" height="250" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 202 0 Q 210 0 210 8 L 210 28 L 0 28 Z" fill="var(--batch-surface)"/>
+    <line x1="0" y1="28" x2="210" y2="28" stroke="var(--batch-border)" stroke-width="1"/>
+    <text x="14" y="19" font-size="10.5" font-weight="800" fill="var(--batch-accent)">2. OPERATOR &amp; SPOOLER</text>
+
+    <g transform="translate(14, 38)">
+      <text x="0" y="12" font-size="9" font-weight="700" fill="var(--diagram-title)">Batch Grouping by Compiler:</text>
+
+      <!-- Batch A -->
+      <g transform="translate(0, 22)">
+        <rect width="182" height="52" rx="4" fill="var(--batch-surface)" stroke="var(--batch-border)" stroke-width="1"/>
+        <text x="10" y="18" font-size="9" font-weight="750" fill="var(--batch-text)">Batch A: Fortran Runtime</text>
+        <text x="10" y="32" font-size="8" fill="var(--diagram-text-muted)">Contains Job 1 + Job 3</text>
+        <text x="10" y="44" font-size="7.5" fill="var(--batch-accent)">Avoids repeated compiler tape reload</text>
+      </g>
+
+      <!-- Batch B -->
+      <g transform="translate(0, 84)">
+        <rect width="182" height="42" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="10" y="18" font-size="9" font-weight="750" fill="var(--diagram-title)">Batch B: COBOL Runtime</text>
+        <text x="10" y="32" font-size="8" fill="var(--diagram-text-muted)">Contains Job 2 (Queued next)</text>
+      </g>
+    </g>
+
+    <rect x="14" y="196" width="182" height="40" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="105" y="212" font-size="8.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">SPOOLING STORAGE</text>
+    <text x="105" y="226" font-size="8" fill="var(--diagram-text-muted)" text-anchor="middle">Simultaneous Peripheral Ops On-Line</text>
+
+    <!-- Card Border in Front -->
+    <rect width="210" height="250" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Card 3: Main Memory & Resident Monitor (x=540, y=60, w=230, h=250) -->
+  <g transform="translate(540, 60)">
+    <rect width="230" height="250" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 222 0 Q 230 0 230 8 L 230 28 L 0 28 Z" fill="var(--batch-surface)"/>
+    <line x1="0" y1="28" x2="230" y2="28" stroke="var(--batch-border)" stroke-width="1"/>
+    <text x="14" y="19" font-size="10.5" font-weight="800" fill="var(--batch-accent)">3. RESIDENT MONITOR &amp; CPU</text>
+
+    <!-- Memory Map -->
+    <g transform="translate(14, 38)">
+      <rect width="202" height="136" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+
+      <!-- Resident Monitor (Low Memory) -->
+      <g transform="translate(8, 8)">
+        <rect width="186" height="52" rx="4" fill="var(--batch-surface)" stroke="var(--batch-border)" stroke-width="1"/>
+        <text x="10" y="18" font-size="9" font-weight="800" fill="var(--batch-accent)">Resident Monitor (0x0000)</text>
+        <text x="10" y="32" font-size="8" fill="var(--diagram-text-muted)">Job Control Language (JCL) parser,</text>
+        <text x="10" y="44" font-size="8" fill="var(--diagram-text-muted)">job sequencer, device drivers</text>
+      </g>
+
+      <!-- Active Job Area -->
+      <g transform="translate(8, 68)">
+        <rect width="186" height="60" rx="4" fill="var(--spool-surface)" stroke="var(--spool-border)" stroke-width="1"/>
+        <text x="10" y="18" font-size="9" font-weight="800" fill="var(--spool-accent)">Active Job Execution Space</text>
+        <text x="10" y="32" font-size="8" fill="var(--diagram-text)">Currently Executing: Job 1</text>
+        <text x="10" y="46" font-size="7.5" fill="var(--diagram-text-muted)">Non-preemptive run until completion/abort</text>
+      </g>
+    </g>
+
+    <!-- CPU Box -->
+    <g transform="translate(14, 186)">
+      <rect width="202" height="50" rx="4" fill="var(--cpu-surface)"/>
+      <text x="12" y="20" font-size="9.5" font-weight="800" fill="var(--cpu-accent)">MAINFRAME CPU CORE</text>
+      <text x="12" y="36" font-size="8" fill="var(--cpu-text)">100% Dedicated Execution Stream</text>
+    </g>
+
+    <!-- Card Border in Front -->
+    <rect width="230" height="250" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Card 4: Output Spooling & Pickup (x=815, y=60, w=185, h=250) -->
+  <g transform="translate(815, 60)">
+    <rect width="185" height="250" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 177 0 Q 185 0 185 8 L 185 28 L 0 28 Z" fill="var(--batch-surface)"/>
+    <line x1="0" y1="28" x2="185" y2="28" stroke="var(--batch-border)" stroke-width="1"/>
+    <text x="14" y="19" font-size="10.5" font-weight="800" fill="var(--batch-accent)">4. OUTPUT SPOOLING</text>
+
+    <g transform="translate(14, 40)">
+      <!-- Line Printer -->
+      <rect width="157" height="52" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="10" y="18" font-size="9" font-weight="750" fill="var(--diagram-title)">Line Printer / Tape</text>
+      <text x="10" y="32" font-size="8" fill="var(--diagram-text-muted)">High-speed print spool</text>
+      <text x="10" y="44" font-size="7.5" fill="var(--batch-accent)">Job 1 Output generated</text>
+
+      <!-- Results pickup -->
+      <g transform="translate(0, 64)">
+        <rect width="157" height="60" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="10" y="18" font-size="9" font-weight="750" fill="var(--diagram-title)">Offline Pickup</text>
+        <text x="10" y="32" font-size="8" fill="var(--diagram-text-muted)">
+          <tspan x="10" dy="0">Users retrieve printouts</tspan>
+          <tspan x="10" dy="11">hours or days later;</tspan>
+          <tspan x="10" dy="11">turnaround is high.</tspan>
+        </text>
+      </g>
+    </g>
+
+    <rect x="14" y="186" width="157" height="50" rx="4" fill="var(--warn-surface)" stroke="var(--warn-border)" stroke-width="1"/>
+    <text x="92" y="204" font-size="8.5" font-weight="700" fill="var(--warn-accent)" text-anchor="middle">DEBUGGING CHALLENGE</text>
+    <text x="92" y="222" font-size="8" fill="var(--diagram-text-muted)" text-anchor="middle">Syntax error requires re-submitting</text>
+
+    <!-- Card Border in Front -->
+    <rect width="185" height="250" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Bottom Takeaways Rail (x=40, y=330, w=960, h=86) -->
+  <g transform="translate(40, 330)">
+    <rect width="960" height="86" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+
+    <!-- Pillar 1 -->
+    <g transform="translate(20, 14)">
+      <text x="0" y="14" font-size="10.5" font-weight="800" fill="var(--batch-accent)">HIGH CPU UTILIZATION</text>
+      <text x="0" y="28" font-size="8.5" fill="var(--diagram-text-muted)">
+        <tspan x="0" dy="0">Grouping similar jobs cuts setup;</tspan>
+        <tspan x="0" dy="12">resident monitor keeps CPU busy</tspan>
+        <tspan x="0" dy="12">without human intervention.</tspan>
+      </text>
+    </g>
+
+    <!-- Pillar 2 -->
+    <g transform="translate(255, 14)">
+      <text x="0" y="14" font-size="10.5" font-weight="800" fill="var(--spool-accent)">SPOOLING &amp; AUTOMATION</text>
+      <text x="0" y="28" font-size="8.5" fill="var(--diagram-text-muted)">
+        <tspan x="0" dy="0">Card readers buffer to tape/disk;</tspan>
+        <tspan x="0" dy="12">offline spooling decouples slow</tspan>
+        <tspan x="0" dy="12">mechanical I/O from CPU speed.</tspan>
+      </text>
+    </g>
+
+    <!-- Pillar 3 -->
+    <g transform="translate(490, 14)">
+      <text x="0" y="14" font-size="10.5" font-weight="800" fill="var(--warn-accent)">ZERO USER INTERACTION</text>
+      <text x="0" y="28" font-size="8.5" fill="var(--diagram-text-muted)">
+        <tspan x="0" dy="0">No keyboard or console access;</tspan>
+        <tspan x="0" dy="12">jobs run to completion without</tspan>
+        <tspan x="0" dy="12">pause or interactive intervention.</tspan>
+      </text>
+    </g>
+
+    <!-- Pillar 4 -->
+    <g transform="translate(735, 14)">
+      <text x="0" y="14" font-size="10.5" font-weight="800" fill="var(--diagram-title)">IDEAL USE CASES</text>
+      <text x="0" y="28" font-size="8.5" fill="var(--diagram-text-muted)">
+        <tspan x="0" dy="0">Payroll, bank ledger audits,</tspan>
+        <tspan x="0" dy="12">billing, bulk report rendering,</tspan>
+        <tspan x="0" dy="12">and data reduction pipelines.</tspan>
+      </text>
+    </g>
+  </g>
+</svg>

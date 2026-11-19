@@ -1,0 +1,355 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 520" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Distributed OS vs. Network OS (NOS) vs. Clustered Operating Systems</title>
+  <desc id="desc">Architectural comparison illustrating Network Operating Systems client-server topology, Distributed Operating Systems Single System Image transparency, and Clustered Operating Systems high-availability failover architecture.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+
+        /* Col 1: NOS (Blue) */
+        --nos-surface: #EFF6FF;
+        --nos-border: #BFDBFE;
+        --nos-accent: #2563EB;
+        --nos-text: #1D4ED8;
+        --badge-nos-text: #FFFFFF;
+
+        /* Col 2: DOS (Purple) */
+        --dos-surface: #EEF2FF;
+        --dos-border: #C7D2FE;
+        --dos-accent: #4F46E5;
+        --dos-text: #3730A3;
+        --badge-dos-text: #FFFFFF;
+
+        /* Col 3: Clustered OS (Emerald) */
+        --clu-surface: #ECFDF5;
+        --clu-border: #A7F3D0;
+        --clu-accent: #059669;
+        --clu-text: #047857;
+        --badge-clu-text: #FFFFFF;
+
+        /* Storage and Alert */
+        --san-surface: #F0FDF4;
+        --san-border: #BBF7D0;
+        --san-accent: #16A34A;
+
+        --failover-surface: #FEF2F2;
+        --failover-border: #FECDD3;
+        --failover-accent: #E11D48;
+
+        /* Edge Lines */
+        --edge-nos: #2563EB;
+        --edge-dos: #4F46E5;
+        --edge-clu: #059669;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+
+          --nos-surface: #172554;
+          --nos-border: #1E40AF;
+          --nos-accent: #60A5FA;
+          --nos-text: #BFDBFE;
+          --badge-nos-text: #0F172A;
+
+          --dos-surface: #1E1B4B;
+          --dos-border: #3730A3;
+          --dos-accent: #818CF8;
+          --dos-text: #C7D2FE;
+          --badge-dos-text: #0F172A;
+
+          --clu-surface: #064E3B;
+          --clu-border: #065F46;
+          --clu-accent: #34D399;
+          --clu-text: #A7F3D0;
+          --badge-clu-text: #022C22;
+
+          --san-surface: #064E3B;
+          --san-border: #065F46;
+          --san-accent: #34D399;
+
+          --failover-surface: #4C0519;
+          --failover-border: #881337;
+          --failover-accent: #FB7185;
+
+          --edge-nos: #60A5FA;
+          --edge-dos: #818CF8;
+          --edge-clu: #34D399;
+        }
+      }
+
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      .mono {
+        font-family: "SF Mono", "Monaco", "Inconsolata", "Fira Mono", "Droid Sans Mono", "Source Code Pro", monospace;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet {
+          display: none !important;
+        }
+      }
+    </style>
+
+    <marker id="arrow-nos" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--edge-nos)"/>
+    </marker>
+    <marker id="arrow-dos" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--edge-dos)"/>
+    </marker>
+    <marker id="arrow-clu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--edge-clu)"/>
+    </marker>
+  </defs>
+
+  <!-- Background Surface -->
+  <rect width="1040" height="520" rx="12" fill="var(--diagram-bg)"/>
+  <rect x="1" y="1" width="1038" height="518" rx="11" fill="none" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+
+  <!-- Top Title Bar -->
+  <g transform="translate(40, 24)">
+    <rect x="0" y="0" width="138" height="20" rx="4" fill="var(--nos-surface)" stroke="var(--nos-border)" stroke-width="1"/>
+    <text x="69" y="14" font-size="9" font-weight="700" fill="var(--nos-accent)" text-anchor="middle" letter-spacing="0.8">MULTI-NODE SYSTEMS</text>
+    <text x="150" y="15" font-size="16" font-weight="800" fill="var(--diagram-title)">Network OS vs. Distributed OS vs. Clustered OS</text>
+    <text x="960" y="14" font-size="10" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="end">Client-Server vs. Single System Image vs. HA Quorum</text>
+  </g>
+
+  <!-- Column 1: Network OS (NOS) (x=40, y=60, w=300, h=360) -->
+  <g transform="translate(40, 60)">
+    <rect width="300" height="360" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 292 0 Q 300 0 300 8 L 300 30 L 0 30 Z" fill="var(--nos-surface)"/>
+    <line x1="0" y1="30" x2="300" y2="30" stroke="var(--nos-border)" stroke-width="1"/>
+    <text x="14" y="20" font-size="11" font-weight="800" fill="var(--nos-accent)">1. NETWORK OS (CLIENT-SERVER)</text>
+
+    <!-- Central Server Box -->
+    <g transform="translate(14, 42)">
+      <rect width="272" height="96" rx="6" fill="var(--nos-surface)" stroke="var(--nos-border)" stroke-width="1"/>
+      <text x="12" y="18" font-size="9.5" font-weight="800" fill="var(--nos-accent)">CENTRALIZED SERVER (NOS)</text>
+      <text x="12" y="32" font-size="8" fill="var(--diagram-text)">Runs server OS: Windows Server, Linux NFS/SMB</text>
+
+      <g transform="translate(10, 42)">
+        <rect width="78" height="42" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="39" y="18" font-size="8" font-weight="750" fill="var(--diagram-title)" text-anchor="middle">NFS / SMB</text>
+        <text x="39" y="32" font-size="7" fill="var(--diagram-text-muted)" text-anchor="middle">File Sharing</text>
+
+        <g transform="translate(84, 0)">
+          <rect width="78" height="42" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+          <text x="39" y="18" font-size="8" font-weight="750" fill="var(--diagram-title)" text-anchor="middle">LDAP / AD</text>
+          <text x="39" y="32" font-size="7" fill="var(--diagram-text-muted)" text-anchor="middle">User Auth</text>
+        </g>
+
+        <g transform="translate(168, 0)">
+          <rect width="80" height="42" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+          <text x="40" y="18" font-size="8" font-weight="750" fill="var(--diagram-title)" text-anchor="middle">Print Spool</text>
+          <text x="40" y="32" font-size="7" fill="var(--diagram-text-muted)" text-anchor="middle">Device Queue</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- Network Connector Bus -->
+    <g transform="translate(14, 150)">
+      <rect width="272" height="24" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="136" y="16" font-size="8.5" font-weight="750" fill="var(--diagram-text-muted)" text-anchor="middle">Local Area Network (LAN Switch / Ethernet)</text>
+    </g>
+
+    <!-- Autonomous Clients -->
+    <g transform="translate(14, 186)">
+      <!-- Client 1 -->
+      <g transform="translate(0, 0)">
+        <rect width="272" height="44" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="10" y="18" font-size="8.5" font-weight="750" fill="var(--diagram-title)">Client 1 (Alice): Desktop PC</text>
+        <text x="10" y="32" font-size="7.5" fill="var(--diagram-text-muted)">Autonomous local OS; mounts \\server\share</text>
+      </g>
+      <!-- Client 2 -->
+      <g transform="translate(0, 52)">
+        <rect width="272" height="44" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="10" y="18" font-size="8.5" font-weight="750" fill="var(--diagram-title)">Client 2 (Bob): Workstation</text>
+        <text x="10" y="32" font-size="7.5" fill="var(--diagram-text-muted)">Autonomous local OS; queries LDAP auth</text>
+      </g>
+      <!-- Client 3 -->
+      <g transform="translate(0, 104)">
+        <rect width="272" height="44" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="10" y="18" font-size="8.5" font-weight="750" fill="var(--diagram-title)">Client 3 (Accounting): Laptop</text>
+        <text x="10" y="32" font-size="7.5" fill="var(--diagram-text-muted)">Autonomous local OS; submits to printer</text>
+      </g>
+    </g>
+
+    <!-- Card Border in Front -->
+    <rect width="300" height="360" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Column 2: Distributed OS (DOS) (x=370, y=60, w=300, h=360) -->
+  <g transform="translate(370, 60)">
+    <rect width="300" height="360" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 292 0 Q 300 0 300 8 L 300 30 L 0 30 Z" fill="var(--dos-surface)"/>
+    <line x1="0" y1="30" x2="300" y2="30" stroke="var(--dos-border)" stroke-width="1"/>
+    <text x="14" y="20" font-size="11" font-weight="800" fill="var(--dos-accent)">2. DISTRIBUTED OS (SINGLE SYSTEM)</text>
+
+    <!-- Single System Image Banner -->
+    <g transform="translate(14, 42)">
+      <rect width="272" height="68" rx="6" fill="var(--dos-surface)" stroke="var(--dos-border)" stroke-width="1"/>
+      <text x="12" y="16" font-size="9.5" font-weight="800" fill="var(--dos-accent)">SINGLE SYSTEM IMAGE (SSI) LAYER</text>
+      <text x="12" y="28" font-size="8" fill="var(--diagram-text)">
+        <tspan x="12" dy="0">Users see ONE logical machine; physical</tspan>
+        <tspan x="12" dy="11">node boundaries are completely hidden.</tspan>
+      </text>
+      <rect x="12" y="47" width="134" height="14" rx="3" fill="var(--dos-accent)"/>
+      <text x="79" y="57" font-size="7.5" font-weight="750" fill="var(--badge-dos-text)" text-anchor="middle">Transparent Migration</text>
+    </g>
+
+    <!-- 3 Peer Nodes Array -->
+    <g transform="translate(14, 120)">
+      <!-- Node 1 -->
+      <g transform="translate(0, 0)">
+        <rect width="272" height="58" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="10" y="18" font-size="9" font-weight="750" fill="var(--diagram-title)">Node 1: CPU + RAM + Disk</text>
+        <text x="10" y="32" font-size="7.5" fill="var(--diagram-text-muted)">Process P1 executes locally</text>
+        <rect x="10" y="38" width="102" height="14" rx="3" fill="var(--dos-surface)" stroke="var(--dos-border)" stroke-width="0.75"/>
+        <text x="61" y="48" font-size="7" font-weight="700" fill="var(--dos-accent)" text-anchor="middle">Distributed VFS</text>
+      </g>
+
+      <!-- Node 2 -->
+      <g transform="translate(0, 68)">
+        <rect width="272" height="58" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="10" y="18" font-size="9" font-weight="750" fill="var(--diagram-title)">Node 2: CPU + RAM + Disk</text>
+        <text x="10" y="32" font-size="7.5" fill="var(--diagram-text-muted)">Process P2 migrated dynamically</text>
+        <rect x="10" y="38" width="112" height="14" rx="3" fill="var(--dos-surface)" stroke="var(--dos-border)" stroke-width="0.75"/>
+        <text x="66" y="48" font-size="7" font-weight="700" fill="var(--dos-accent)" text-anchor="middle">Shared Memory Paging</text>
+      </g>
+
+      <!-- Node 3 -->
+      <g transform="translate(0, 136)">
+        <rect width="272" height="58" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="10" y="18" font-size="9" font-weight="750" fill="var(--diagram-title)">Node 3: CPU + RAM + Disk</text>
+        <text x="10" y="32" font-size="7.5" fill="var(--diagram-text-muted)">Remote process worker node</text>
+        <rect x="10" y="38" width="118" height="14" rx="3" fill="var(--dos-surface)" stroke="var(--dos-border)" stroke-width="0.75"/>
+        <text x="69" y="48" font-size="7" font-weight="700" fill="var(--dos-accent)" text-anchor="middle">Global Task Dispatcher</text>
+      </g>
+    </g>
+
+    <!-- Architecture Note Box -->
+    <g transform="translate(14, 326)">
+      <text x="136" y="14" font-size="8" fill="var(--diagram-text-muted)" text-anchor="middle">Examples: Amoeba, Plan 9, Sprite, LOCUS</text>
+    </g>
+
+    <!-- Card Border in Front -->
+    <rect width="300" height="360" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Column 3: Clustered OS (HA) (x=700, y=60, w=300, h=360) -->
+  <g transform="translate(700, 60)">
+    <rect width="300" height="360" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 292 0 Q 300 0 300 8 L 300 30 L 0 30 Z" fill="var(--clu-surface)"/>
+    <line x1="0" y1="30" x2="300" y2="30" stroke="var(--clu-border)" stroke-width="1"/>
+    <text x="14" y="20" font-size="11" font-weight="800" fill="var(--clu-accent)">3. CLUSTERED OS (HIGH AVAILABILITY)</text>
+
+    <!-- Cluster Manager & Quorum -->
+    <g transform="translate(14, 42)">
+      <rect width="272" height="68" rx="6" fill="var(--clu-surface)" stroke="var(--clu-border)" stroke-width="1"/>
+      <text x="12" y="16" font-size="9.5" font-weight="800" fill="var(--clu-accent)">CLUSTER MANAGER &amp; QUORUM</text>
+      <text x="12" y="28" font-size="8" fill="var(--diagram-text)">
+        <tspan x="12" dy="0">Heartbeat monitoring; automatic failover</tspan>
+        <tspan x="12" dy="11">if any active cluster server fails.</tspan>
+      </text>
+      <rect x="12" y="47" width="138" height="14" rx="3" fill="var(--clu-accent)"/>
+      <text x="81" y="57" font-size="7.5" font-weight="750" fill="var(--badge-clu-text)" text-anchor="middle">99.999% High Availability</text>
+    </g>
+
+    <!-- Cluster Nodes -->
+    <g transform="translate(14, 120)">
+      <!-- Active Node 1 -->
+      <g transform="translate(0, 0)">
+        <rect width="272" height="44" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <rect x="8" y="12" width="70" height="18" rx="3" fill="var(--clu-accent)"/>
+        <text x="43" y="24" font-size="8" font-weight="750" fill="var(--badge-clu-text)" text-anchor="middle">ACTIVE</text>
+        <text x="86" y="22" font-size="8.5" font-weight="750" fill="var(--diagram-title)">Node 1: Database Primary</text>
+        <text x="86" y="34" font-size="7.5" fill="var(--diagram-text-muted)">Heartbeat OK (50ms interval)</text>
+      </g>
+
+      <!-- Active Node 2 -->
+      <g transform="translate(0, 50)">
+        <rect width="272" height="44" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <rect x="8" y="12" width="70" height="18" rx="3" fill="var(--clu-accent)"/>
+        <text x="43" y="24" font-size="8" font-weight="750" fill="var(--badge-clu-text)" text-anchor="middle">ACTIVE</text>
+        <text x="86" y="22" font-size="8.5" font-weight="750" fill="var(--diagram-title)">Node 2: Application Server</text>
+        <text x="86" y="34" font-size="7.5" fill="var(--diagram-text-muted)">Heartbeat OK (50ms interval)</text>
+      </g>
+
+      <!-- Standby Node 3 -->
+      <g transform="translate(0, 100)">
+        <rect width="272" height="44" rx="4" fill="var(--failover-surface)" stroke="var(--failover-border)" stroke-width="1"/>
+        <rect x="8" y="12" width="70" height="18" rx="3" fill="var(--failover-accent)"/>
+        <text x="43" y="24" font-size="8" font-weight="750" fill="#FFFFFF" text-anchor="middle">STANDBY</text>
+        <text x="86" y="22" font-size="8.5" font-weight="750" fill="var(--failover-accent)">Node 3: Failover Reserve</text>
+        <text x="86" y="34" font-size="7.5" fill="var(--diagram-text-muted)">Auto takes over on Node 1/2 failure</text>
+      </g>
+    </g>
+
+    <!-- Shared SAN Storage Block -->
+    <g transform="translate(14, 276)">
+      <rect width="272" height="68" rx="6" fill="var(--san-surface)" stroke="var(--san-border)" stroke-width="1"/>
+      <text x="12" y="16" font-size="9" font-weight="800" fill="var(--san-accent)">SHARED SAN / NAS STORAGE ARRAY</text>
+      <text x="12" y="28" font-size="8" fill="var(--diagram-text)">
+        <tspan x="12" dy="0">Fibre Channel / iSCSI shared storage pool;</tspan>
+        <tspan x="12" dy="11">all nodes share a clustered filesystem.</tspan>
+      </text>
+      <text x="12" y="54" font-size="7.5" fill="var(--diagram-text-muted)">Oracle RAC, Windows Failover, Pacemaker</text>
+    </g>
+
+    <!-- Card Border in Front -->
+    <rect width="300" height="360" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Bottom Takeaway Summary (x=40, y=430, w=960, h=72) -->
+  <g transform="translate(40, 430)">
+    <rect width="960" height="72" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+
+    <g transform="translate(20, 14)">
+      <text x="0" y="14" font-size="10.5" font-weight="800" fill="var(--nos-accent)">NETWORK OS (NOS)</text>
+      <text x="0" y="28" font-size="8.5" fill="var(--diagram-text-muted)">
+        <tspan x="0" dy="0">Clients know servers exist;</tspan>
+        <tspan x="0" dy="12">explicit resource access.</tspan>
+      </text>
+    </g>
+
+    <g transform="translate(255, 14)">
+      <text x="0" y="14" font-size="10.5" font-weight="800" fill="var(--dos-accent)">DISTRIBUTED OS (DOS)</text>
+      <text x="0" y="28" font-size="8.5" fill="var(--diagram-text-muted)">
+        <tspan x="0" dy="0">Complete transparency (SSI);</tspan>
+        <tspan x="0" dy="12">processes migrate seamlessly.</tspan>
+      </text>
+    </g>
+
+    <g transform="translate(490, 14)">
+      <text x="0" y="14" font-size="10.5" font-weight="800" fill="var(--clu-accent)">CLUSTERED OS (HA)</text>
+      <text x="0" y="28" font-size="8.5" fill="var(--diagram-text-muted)">
+        <tspan x="0" dy="0">Enterprise server quorum;</tspan>
+        <tspan x="0" dy="12">shared SAN for zero downtime.</tspan>
+      </text>
+    </g>
+
+    <g transform="translate(725, 14)">
+      <text x="0" y="14" font-size="10.5" font-weight="800" fill="var(--diagram-title)">FAILURE BLAST RADIUS</text>
+      <text x="0" y="28" font-size="8.5" fill="var(--diagram-text-muted)">
+        <tspan x="0" dy="0">NOS: server crash halts clients;</tspan>
+        <tspan x="0" dy="12">Cluster: instant node failover.</tspan>
+      </text>
+    </g>
+  </g>
+</svg>

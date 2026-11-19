@@ -205,7 +205,7 @@ Reference and further reading
   external roadmaps, Docker and Kubernetes learning paths, Terraform guidance,
   tool references, and SRE case studies.
 - :doc:`Operating System <operating_system/index>`:
-  process states, virtual memory layout, non-preemptive FCFS, preemptive SRTF CPU scheduling, and deadlock Coffman conditions.
+  operating system classifications, process states, virtual memory layout, non-preemptive FCFS, preemptive SRTF CPU scheduling, and deadlock Coffman conditions.
 - :doc:`Network Types by Geographic Scope <networking/network_types>`:
   compare PAN, LAN, CAN, MAN, and WAN by their approximate reach.
 - :doc:`Network Components and Infrastructure Devices <networking/network_components>`:

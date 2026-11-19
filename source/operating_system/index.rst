@@ -18,6 +18,7 @@ processing units (CPUs), physical memory, persistent storage, and input/output
    :maxdepth: 1
    :caption: Operating System Topics
 
+   types_of_operating_systems
    deadlock
    fcfs_scheduling
    srtf_scheduling
@@ -32,7 +33,11 @@ Types of Operating System
 -------------------------
 
 Operating systems are categorized by their execution model, user concurrency,
-hardware platform, and latency requirements:
+hardware platform, and latency requirements.
+
+For an exhaustive architectural deep-dive into each execution paradigm,
+illustrated hardware diagrams, and comparison matrices, see
+:doc:`Types of Operating Systems <types_of_operating_systems>`.
 
 1. **Batch Operating System**
    Processes jobs in batches without direct user interaction. Users submit jobs
@@ -512,6 +517,7 @@ and prevention strategies, see :doc:`Deadlock <deadlock>`.
 Related Topics
 --------------
 
+- :doc:`Types of Operating Systems <types_of_operating_systems>`: Comprehensive taxonomy, execution paradigms, hardware parallelism, RTOS determinism, and comparison matrices.
 - :doc:`First Come First Serve (FCFS) Scheduling <fcfs_scheduling>`: Non-preemptive queue scheduling, turnaround/waiting formulas, and the convoy effect.
 - :doc:`Deadlock <deadlock>`: Detailed analysis of Coffman conditions and prevention mechanisms.
 - :doc:`../programming/computer_architecture`: Central processing unit, memory hierarchy, and hardware buses.

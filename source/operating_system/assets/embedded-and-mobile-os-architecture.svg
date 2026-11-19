@@ -1,0 +1,300 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 500" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Embedded OS vs. Mobile OS Architecture</title>
+  <desc id="desc">Architectural comparison contrasting resource-constrained, single-purpose Embedded Operating System firmware stacks against multi-layered, sandboxed Mobile Operating System ecosystems.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+
+        /* Embedded Accent (Amber) */
+        --emb-surface: #FFFBEB;
+        --emb-border: #FDE68A;
+        --emb-accent: #D97706;
+        --emb-text: #B45309;
+        --badge-emb-text: #FFFFFF;
+
+        /* Mobile Accent (Blue / Cyan) */
+        --mob-surface: #EFF6FF;
+        --mob-border: #BFDBFE;
+        --mob-accent: #2563EB;
+        --mob-text: #1D4ED8;
+        --badge-mob-text: #FFFFFF;
+
+        /* Hardware Layer */
+        --hw-surface: #0F172A;
+        --hw-accent: #38BDF8;
+        --hw-text: #F8FAFC;
+
+        /* Edge Lines */
+        --edge-emb: #D97706;
+        --edge-mob: #2563EB;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+
+          --emb-surface: #451A03;
+          --emb-border: #78350F;
+          --emb-accent: #FBBF24;
+          --emb-text: #FDE68A;
+          --badge-emb-text: #451A03;
+
+          --mob-surface: #172554;
+          --mob-border: #1E40AF;
+          --mob-accent: #60A5FA;
+          --mob-text: #BFDBFE;
+          --badge-mob-text: #0F172A;
+
+          --hw-surface: #020617;
+          --hw-accent: #38BDF8;
+          --hw-text: #F8FAFC;
+
+          --edge-emb: #FBBF24;
+          --edge-mob: #60A5FA;
+        }
+      }
+
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      .mono {
+        font-family: "SF Mono", "Monaco", "Inconsolata", "Fira Mono", "Droid Sans Mono", "Source Code Pro", monospace;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet {
+          display: none !important;
+        }
+      }
+    </style>
+
+    <marker id="arrow-emb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--edge-emb)"/>
+    </marker>
+    <marker id="arrow-mob" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--edge-mob)"/>
+    </marker>
+  </defs>
+
+  <!-- Background Surface -->
+  <rect width="1040" height="500" rx="12" fill="var(--diagram-bg)"/>
+  <rect x="1" y="1" width="1038" height="498" rx="11" fill="none" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+
+  <!-- Top Title Bar -->
+  <g transform="translate(40, 24)">
+    <rect x="0" y="0" width="138" height="20" rx="4" fill="var(--emb-surface)" stroke="var(--emb-border)" stroke-width="1"/>
+    <text x="69" y="14" font-size="9" font-weight="700" fill="var(--emb-accent)" text-anchor="middle" letter-spacing="0.8">DEVICE PLATFORMS</text>
+    <text x="150" y="15" font-size="16" font-weight="800" fill="var(--diagram-title)">Embedded OS vs. Mobile Operating Systems</text>
+    <text x="960" y="14" font-size="10" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="end">Constrained Microcontroller Stacks vs. Sandboxed Mobile Ecosystems</text>
+  </g>
+
+  <!-- Left Panel: Embedded OS (x=40, y=60, w=465, h=340) -->
+  <g transform="translate(40, 60)">
+    <rect width="465" height="340" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 457 0 Q 465 0 465 8 L 465 30 L 0 30 Z" fill="var(--emb-surface)"/>
+    <line x1="0" y1="30" x2="465" y2="30" stroke="var(--emb-border)" stroke-width="1"/>
+    <text x="16" y="20" font-size="11" font-weight="800" fill="var(--emb-accent)">PANEL A: EMBEDDED OS</text>
+
+    <!-- Subtitle pill -->
+    <rect x="240" y="6" width="210" height="18" rx="4" fill="var(--diagram-surface)" stroke="var(--emb-border)" stroke-width="1"/>
+    <text x="345" y="18" font-size="8" font-weight="700" fill="var(--emb-accent)" text-anchor="middle">Footprint: 32KB–16MB RAM | Low Power</text>
+
+    <!-- Stack Layers (Top to Bottom) -->
+    <g transform="translate(16, 42)">
+      <!-- Layer 4: Dedicated Application -->
+      <g transform="translate(0, 0)">
+        <rect width="433" height="54" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <rect x="10" y="8" width="138" height="18" rx="3" fill="var(--emb-accent)"/>
+        <text x="79" y="20" font-size="8.5" font-weight="750" fill="var(--badge-emb-text)" text-anchor="middle">Application Firmware</text>
+        <text x="156" y="20" font-size="8.5" font-weight="700" fill="var(--diagram-title)">Dedicated System Functions</text>
+        <text x="10" y="42" font-size="8" fill="var(--diagram-text-muted)">Single-purpose tasks: sensor telemetry loop, motor control PID, medical infusion rate.</text>
+      </g>
+
+      <!-- Layer 3: Embedded OS / RTOS -->
+      <g transform="translate(0, 62)">
+        <rect width="433" height="58" rx="6" fill="var(--emb-surface)" stroke="var(--emb-border)" stroke-width="1"/>
+        <rect x="10" y="8" width="128" height="18" rx="3" fill="var(--emb-accent)"/>
+        <text x="74" y="20" font-size="8.5" font-weight="750" fill="var(--badge-emb-text)" text-anchor="middle">Embedded OS Kernel</text>
+        <text x="146" y="20" font-size="8.5" font-weight="700" fill="var(--emb-text)">FreeRTOS, Zephyr, QNX, VxWorks</text>
+        <text x="10" y="42" font-size="8" fill="var(--diagram-text)">Microkernel / Real-time scheduler, message queues, mutexes, deterministic timers.</text>
+        <text x="10" y="52" font-size="7.5" fill="var(--diagram-text-muted)">No dynamic address space swapping; statically linked flat binary image.</text>
+      </g>
+
+      <!-- Layer 2: Middleware & HAL -->
+      <g transform="translate(0, 128)">
+        <rect width="433" height="54" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <rect x="10" y="8" width="118" height="18" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="69" y="20" font-size="8.5" font-weight="750" fill="var(--diagram-title)" text-anchor="middle">HAL / Middleware</text>
+        <text x="136" y="20" font-size="8.5" font-weight="700" fill="var(--diagram-title)">Board Support Package (BSP)</text>
+        <text x="10" y="42" font-size="8" fill="var(--diagram-text-muted)">Peripheral register abstraction: GPIO, ADC, PWM, SPI, I2C, UART, CAN bus drivers.</text>
+      </g>
+
+      <!-- Layer 1: Microcontroller Hardware -->
+      <g transform="translate(0, 190)">
+        <rect width="433" height="88" rx="6" fill="var(--hw-surface)"/>
+        <text x="14" y="20" font-size="9.5" font-weight="800" fill="var(--hw-accent)">EMBEDDED HARDWARE (MCU / SOC)</text>
+
+        <g transform="translate(10, 32)">
+          <rect width="98" height="44" rx="3" fill="#1E293B"/>
+          <text x="10" y="18" font-size="8" font-weight="750" fill="#F8FAFC">ARM Cortex-M</text>
+          <text x="10" y="32" font-size="7" fill="#38BDF8">48–200 MHz Clock</text>
+
+          <g transform="translate(106, 0)">
+            <rect width="98" height="44" rx="3" fill="#1E293B"/>
+            <text x="10" y="18" font-size="8" font-weight="750" fill="#F8FAFC">SRAM + Flash</text>
+            <text x="10" y="32" font-size="7" fill="#FBBF24">64KB RAM / 512KB</text>
+          </g>
+
+          <g transform="translate(212, 0)">
+            <rect width="98" height="44" rx="3" fill="#1E293B"/>
+            <text x="10" y="18" font-size="8" font-weight="750" fill="#F8FAFC">Deep Sleep</text>
+            <text x="10" y="32" font-size="7" fill="#34D399">&lt; 10μA Quiescent</text>
+          </g>
+
+          <g transform="translate(318, 0)">
+            <rect width="95" height="44" rx="3" fill="#1E293B"/>
+            <text x="10" y="18" font-size="8" font-weight="750" fill="#F8FAFC">I/O Peripherals</text>
+            <text x="10" y="32" font-size="7" fill="#CBD5E1">Sensors, Relays</text>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <!-- Card Border in Front -->
+    <rect width="465" height="340" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Right Panel: Mobile OS (x=535, y=60, w=465, h=340) -->
+  <g transform="translate(535, 60)">
+    <rect width="465" height="340" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 457 0 Q 465 0 465 8 L 465 30 L 0 30 Z" fill="var(--mob-surface)"/>
+    <line x1="0" y1="30" x2="465" y2="30" stroke="var(--mob-border)" stroke-width="1"/>
+    <text x="16" y="20" font-size="11" font-weight="800" fill="var(--mob-accent)">PANEL B: MOBILE OS</text>
+
+    <!-- Subtitle pill -->
+    <rect x="240" y="6" width="210" height="18" rx="4" fill="var(--diagram-surface)" stroke="var(--mob-border)" stroke-width="1"/>
+    <text x="345" y="18" font-size="8" font-weight="700" fill="var(--mob-accent)" text-anchor="middle">Footprint: 4GB–16GB RAM | Rich Ecosystem</text>
+
+    <!-- Stack Layers (Top to Bottom) -->
+    <g transform="translate(16, 42)">
+      <!-- Layer 5: Sandboxed Apps -->
+      <g transform="translate(0, 0)">
+        <rect width="433" height="46" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <rect x="10" y="6" width="102" height="16" rx="3" fill="var(--mob-accent)"/>
+        <text x="61" y="17" font-size="8" font-weight="750" fill="var(--badge-mob-text)" text-anchor="middle">Sandboxed Apps</text>
+        <text x="120" y="18" font-size="8.5" font-weight="700" fill="var(--diagram-title)">App Store Ecosystem &amp; System Apps</text>
+        <text x="10" y="36" font-size="7.5" fill="var(--diagram-text-muted)">User Apps (Maps, Camera) and System Services isolated by unique per-app Linux UID.</text>
+      </g>
+
+      <!-- Layer 4: Application Framework -->
+      <g transform="translate(0, 52)">
+        <rect width="433" height="46" rx="6" fill="var(--mob-surface)" stroke="var(--mob-border)" stroke-width="1"/>
+        <rect x="10" y="6" width="128" height="16" rx="3" fill="var(--mob-accent)"/>
+        <text x="74" y="17" font-size="8" font-weight="750" fill="var(--badge-mob-text)" text-anchor="middle">Application Framework</text>
+        <text x="146" y="18" font-size="8.5" font-weight="700" fill="var(--mob-text)">APIs, Managers &amp; UI Toolkits</text>
+        <text x="10" y="36" font-size="7.5" fill="var(--diagram-text)">Window Manager, Activity Manager, Location Services, Notification &amp; Resource Manager.</text>
+      </g>
+
+      <!-- Layer 3: System Libraries & Runtime -->
+      <g transform="translate(0, 104)">
+        <rect width="433" height="46" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <rect x="10" y="6" width="112" height="16" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="66" y="17" font-size="8" font-weight="750" fill="var(--diagram-title)" text-anchor="middle">Libraries &amp; Runtime</text>
+        <text x="130" y="18" font-size="8.5" font-weight="700" fill="var(--diagram-title)">ART / Swift Runtime, Vulkan, SQLite</text>
+        <text x="10" y="36" font-size="7.5" fill="var(--diagram-text-muted)">Ahead-of-Time (AOT) / JIT compilation, WebKit, Media Framework, SurfaceFlinger.</text>
+      </g>
+
+      <!-- Layer 2: Core OS Kernel -->
+      <g transform="translate(0, 156)">
+        <rect width="433" height="54" rx="6" fill="var(--mob-surface)" stroke="var(--mob-border)" stroke-width="1"/>
+        <rect x="10" y="6" width="120" height="16" rx="3" fill="var(--mob-accent)"/>
+        <text x="70" y="17" font-size="8" font-weight="750" fill="var(--badge-mob-text)" text-anchor="middle">Core OS &amp; Kernel</text>
+        <text x="138" y="18" font-size="8.5" font-weight="700" fill="var(--mob-text)">Linux Kernel / Darwin XNU</text>
+        <text x="10" y="34" font-size="7.5" fill="var(--diagram-text)">Aggressive power management: Low Memory Killer (LMK), opportunistic wake-locks,</text>
+        <text x="10" y="46" font-size="7.5" fill="var(--diagram-text-muted)">SELinux policy enforcement, and cellular baseband security isolation.</text>
+      </g>
+
+      <!-- Layer 1: Mobile Hardware -->
+      <g transform="translate(0, 216)">
+        <rect width="433" height="62" rx="6" fill="var(--hw-surface)"/>
+        <text x="14" y="18" font-size="9" font-weight="800" fill="var(--hw-accent)">MOBILE HARDWARE (OCTA-CORE SOC)</text>
+
+        <g transform="translate(10, 26)">
+          <rect width="98" height="28" rx="3" fill="#1E293B"/>
+          <text x="49" y="18" font-size="7.5" font-weight="750" fill="#38BDF8" text-anchor="middle">CPU + GPU + NPU</text>
+
+          <g transform="translate(106, 0)">
+            <rect width="98" height="28" rx="3" fill="#1E293B"/>
+            <text x="49" y="18" font-size="7.5" font-weight="750" fill="#FBBF24" text-anchor="middle">5G Modem / WiFi 7</text>
+          </g>
+
+          <g transform="translate(212, 0)">
+            <rect width="98" height="28" rx="3" fill="#1E293B"/>
+            <text x="49" y="18" font-size="7.5" font-weight="750" fill="#34D399" text-anchor="middle">Touch + OLED 120Hz</text>
+          </g>
+
+          <g transform="translate(318, 0)">
+            <rect width="95" height="28" rx="3" fill="#1E293B"/>
+            <text x="47" y="18" font-size="7.5" font-weight="750" fill="#CBD5E1" text-anchor="middle">GPS / Gyro / PMIC</text>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <!-- Card Border in Front -->
+    <rect width="465" height="340" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Bottom Takeaways Rail (x=40, y=414, w=960, h=72) -->
+  <g transform="translate(40, 414)">
+    <rect width="960" height="72" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+
+    <g transform="translate(20, 14)">
+      <text x="0" y="14" font-size="10.5" font-weight="800" fill="var(--emb-accent)">EMBEDDED SCOPE</text>
+      <text x="0" y="28" font-size="8.5" fill="var(--diagram-text-muted)">
+        <tspan x="0" dy="0">Fixed single-purpose firmware;</tspan>
+        <tspan x="0" dy="12">minimal footprint, no user GUI.</tspan>
+      </text>
+    </g>
+
+    <g transform="translate(255, 14)">
+      <text x="0" y="14" font-size="10.5" font-weight="800" fill="var(--mob-accent)">MOBILE SCOPE</text>
+      <text x="0" y="28" font-size="8.5" fill="var(--diagram-text-muted)">
+        <tspan x="0" dy="0">Dynamic app ecosystem, touch UI,</tspan>
+        <tspan x="0" dy="12">cellular and multimedia sensors.</tspan>
+      </text>
+    </g>
+
+    <g transform="translate(490, 14)">
+      <text x="0" y="14" font-size="10.5" font-weight="800" fill="var(--diagram-title)">POWER MANAGEMENT</text>
+      <text x="0" y="28" font-size="8.5" fill="var(--diagram-text-muted)">
+        <tspan x="0" dy="0">Embedded: hardware sleep modes;</tspan>
+        <tspan x="0" dy="12">Mobile: aggressive process Doze.</tspan>
+      </text>
+    </g>
+
+    <g transform="translate(725, 14)">
+      <text x="0" y="14" font-size="10.5" font-weight="800" fill="var(--hw-accent)">SANDBOX &amp; SECURITY</text>
+      <text x="0" y="28" font-size="8.5" fill="var(--diagram-text-muted)">
+        <tspan x="0" dy="0">Mobile: per-app UID sandboxing;</tspan>
+        <tspan x="0" dy="12">Embedded: trusted firmware image.</tspan>
+      </text>
+    </g>
+  </g>
+</svg>
