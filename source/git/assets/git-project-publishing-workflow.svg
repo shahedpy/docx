@@ -1,0 +1,328 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="wf-title wf-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="wf-title">Practical Git to GitHub Project Publishing Workflow</title>
+  <desc id="wf-desc">Five-stage project lifecycle diagram showing local directory creation and git init, staging and commit snapshots, default branch configuration with git branch -M main, remote repository linkage with git remote add origin, and upstream push with git push -u origin main, followed by post-publish README, .gitignore, and license configuration.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-primary: #2563EB;
+        --diagram-primary-surface: #EFF6FF;
+        --diagram-primary-border: #BFDBFE;
+        --diagram-accent: #D9482B;
+        --diagram-accent-surface: #FFF4F1;
+        --diagram-accent-border: #F5B8AA;
+        --diagram-success: #087A55;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-amber: #D97706;
+        --diagram-amber-surface: #FFFBEB;
+        --diagram-amber-border: #FDE68A;
+        --diagram-code-bg: #0F172A;
+        --diagram-code-text: #38BDF8;
+        --diagram-code-sub: #94A3B8;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152232;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-border-subtle: #263548;
+          --diagram-primary: #60A5FA;
+          --diagram-primary-surface: #1E3A5F;
+          --diagram-primary-border: #3B82F6;
+          --diagram-accent: #FB7185;
+          --diagram-accent-surface: #3B1D17;
+          --diagram-accent-border: #7F2D3A;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #047857;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-surface: #2E1065;
+          --diagram-purple-border: #6D28D9;
+          --diagram-amber: #FBBF24;
+          --diagram-amber-surface: #382806;
+          --diagram-amber-border: #85530E;
+          --diagram-code-bg: #0B131E;
+          --diagram-code-text: #38BDF8;
+          --diagram-code-sub: #94A3B8;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .30;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152232;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-border-subtle: #263548;
+        --diagram-primary: #60A5FA;
+        --diagram-primary-surface: #1E3A5F;
+        --diagram-primary-border: #3B82F6;
+        --diagram-accent: #FB7185;
+        --diagram-accent-surface: #3B1D17;
+        --diagram-accent-border: #7F2D3A;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #047857;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-surface: #2E1065;
+        --diagram-purple-border: #6D28D9;
+        --diagram-amber: #FBBF24;
+        --diagram-amber-surface: #382806;
+        --diagram-amber-border: #85530E;
+        --diagram-code-bg: #0B131E;
+        --diagram-code-text: #38BDF8;
+        --diagram-code-sub: #94A3B8;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .30;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-primary: #2563EB;
+        --diagram-primary-surface: #EFF6FF;
+        --diagram-primary-border: #BFDBFE;
+        --diagram-accent: #D9482B;
+        --diagram-accent-surface: #FFF4F1;
+        --diagram-accent-border: #F5B8AA;
+        --diagram-success: #087A55;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-amber: #D97706;
+        --diagram-amber-surface: #FFFBEB;
+        --diagram-amber-border: #FDE68A;
+        --diagram-code-bg: #0F172A;
+        --diagram-code-text: #38BDF8;
+        --diagram-code-sub: #94A3B8;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+      }
+      .flow-packet { pointer-events: none; }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet, animateMotion { display: none !important; }
+      }
+    </style>
+    <filter id="shadow-pwf" x="-5%" y="-5%" width="110%" height="114%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .05)"/>
+    </filter>
+    <marker id="arrow-wf" viewBox="-2 -2 14 14" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L10 5L1 9L3.2 5Z" fill="var(--diagram-primary, #2563EB)"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="420" rx="16" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="28" y="32" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="700" letter-spacing="0.8" fill="var(--diagram-primary, #2563EB)">VERSION CONTROL / LIFECYCLE</text>
+  <text x="28" y="58" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="22" font-weight="700" fill="var(--diagram-title, #0F172A)">Git &amp; GitHub Practical Project Workflow</text>
+  <text x="28" y="80" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" fill="var(--diagram-text-muted, #526176)">Five-stage progression from a local workspace directory to an upstream tracked repository on GitHub.</text>
+
+  <!-- Flow Connector Line Background (Continuous) -->
+  <path d="M 188 180 L 772 180" fill="none" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="2" stroke-dasharray="4 4"/>
+
+  <!-- ==================== STAGE 1: WORKSPACE INIT ==================== -->
+  <g transform="translate(28, 98)">
+    <rect width="160" height="164" rx="10" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-primary-border, #BFDBFE)" stroke-width="1.5" filter="url(#shadow-pwf)"/>
+    <rect x="0" y="0" width="160" height="4" rx="2" fill="var(--diagram-primary, #2563EB)"/>
+    <rect x="12" y="14" width="24" height="24" rx="6" fill="var(--diagram-primary-surface, #EFF6FF)" stroke="var(--diagram-primary-border, #BFDBFE)" stroke-width="1"/>
+    <text x="24" y="30" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-primary, #2563EB)">1</text>
+    <text x="44" y="25" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title, #0F172A)">Project Init</text>
+    <text x="44" y="38" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" fill="var(--diagram-text-muted, #526176)">Local directory</text>
+
+    <!-- Code Block -->
+    <rect x="10" y="50" width="140" height="52" rx="6" fill="var(--diagram-code-bg, #0F172A)"/>
+    <text x="18" y="68" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" fill="var(--diagram-code-text, #38BDF8)">mkdir my-app</text>
+    <text x="18" y="82" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" fill="var(--diagram-code-text, #38BDF8)">cd my-app</text>
+    <text x="18" y="94" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="var(--diagram-code-sub, #94A3B8)">git init</text>
+
+    <text x="12" y="118" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" fill="var(--diagram-text, #172033)">
+      <tspan x="12" dy="0" font-weight="600">Action:</tspan>
+      <tspan x="12" dy="13" fill="var(--diagram-text-muted, #526176)">Creates hidden .git/</tspan>
+      <tspan x="12" dy="13" fill="var(--diagram-text-muted, #526176)">version database.</tspan>
+    </text>
+  </g>
+
+  <!-- Connector 1 -> 2 -->
+  <line x1="188" y1="180" x2="214" y2="180" stroke="var(--diagram-primary, #2563EB)" stroke-width="2" marker-end="url(#arrow-wf)"/>
+
+  <!-- ==================== STAGE 2: STAGE & COMMIT ==================== -->
+  <g transform="translate(214, 98)">
+    <rect width="160" height="164" rx="10" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent-border, #F5B8AA)" stroke-width="1.5" filter="url(#shadow-pwf)"/>
+    <rect x="0" y="0" width="160" height="4" rx="2" fill="var(--diagram-accent, #D9482B)"/>
+    <rect x="12" y="14" width="24" height="24" rx="6" fill="var(--diagram-accent-surface, #FFF4F1)" stroke="var(--diagram-accent-border, #F5B8AA)" stroke-width="1"/>
+    <text x="24" y="30" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-accent, #D9482B)">2</text>
+    <text x="44" y="25" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title, #0F172A)">Stage &amp; Commit</text>
+    <text x="44" y="38" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" fill="var(--diagram-text-muted, #526176)">Index &amp; snapshot</text>
+
+    <!-- Code Block -->
+    <rect x="10" y="50" width="140" height="52" rx="6" fill="var(--diagram-code-bg, #0F172A)"/>
+    <text x="18" y="68" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" fill="var(--diagram-code-text, #38BDF8)">git add .</text>
+    <text x="18" y="82" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" fill="var(--diagram-code-text, #38BDF8)">git commit -m</text>
+    <text x="18" y="94" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" fill="var(--diagram-code-sub, #94A3B8)">"First commit"</text>
+
+    <text x="12" y="118" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" fill="var(--diagram-text, #172033)">
+      <tspan x="12" dy="0" font-weight="600">Action:</tspan>
+      <tspan x="12" dy="13" fill="var(--diagram-text-muted, #526176)">Hashes files into an</tspan>
+      <tspan x="12" dy="13" fill="var(--diagram-text-muted, #526176)">immutable commit.</tspan>
+    </text>
+  </g>
+
+  <!-- Connector 2 -> 3 -->
+  <line x1="374" y1="180" x2="400" y2="180" stroke="var(--diagram-primary, #2563EB)" stroke-width="2" marker-end="url(#arrow-wf)"/>
+
+  <!-- ==================== STAGE 3: BRANCH SETUP ==================== -->
+  <g transform="translate(400, 98)">
+    <rect width="160" height="164" rx="10" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-amber-border, #FDE68A)" stroke-width="1.5" filter="url(#shadow-pwf)"/>
+    <rect x="0" y="0" width="160" height="4" rx="2" fill="var(--diagram-amber, #D97706)"/>
+    <rect x="12" y="14" width="24" height="24" rx="6" fill="var(--diagram-amber-surface, #FFFBEB)" stroke="var(--diagram-amber-border, #FDE68A)" stroke-width="1"/>
+    <text x="24" y="30" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-amber, #D97706)">3</text>
+    <text x="44" y="25" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title, #0F172A)">Branch Setup</text>
+    <text x="44" y="38" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" fill="var(--diagram-text-muted, #526176)">Default branch</text>
+
+    <!-- Code Block -->
+    <rect x="10" y="50" width="140" height="52" rx="6" fill="var(--diagram-code-bg, #0F172A)"/>
+    <text x="18" y="72" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" fill="var(--diagram-code-text, #38BDF8)">git branch</text>
+    <text x="18" y="87" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" fill="var(--diagram-code-text, #38BDF8)">  -M main</text>
+
+    <text x="12" y="118" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" fill="var(--diagram-text, #172033)">
+      <tspan x="12" dy="0" font-weight="600">Action:</tspan>
+      <tspan x="12" dy="13" fill="var(--diagram-text-muted, #526176)">Renames default branch</tspan>
+      <tspan x="12" dy="13" fill="var(--diagram-text-muted, #526176)">to modern standard.</tspan>
+    </text>
+  </g>
+
+  <!-- Connector 3 -> 4 -->
+  <line x1="560" y1="180" x2="586" y2="180" stroke="var(--diagram-primary, #2563EB)" stroke-width="2" marker-end="url(#arrow-wf)"/>
+
+  <!-- ==================== STAGE 4: REMOTE LINK ==================== -->
+  <g transform="translate(586, 98)">
+    <rect width="160" height="164" rx="10" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-purple-border, #DDD6FE)" stroke-width="1.5" filter="url(#shadow-pwf)"/>
+    <rect x="0" y="0" width="160" height="4" rx="2" fill="var(--diagram-purple, #7C3AED)"/>
+    <rect x="12" y="14" width="24" height="24" rx="6" fill="var(--diagram-purple-surface, #F5F3FF)" stroke="var(--diagram-purple-border, #DDD6FE)" stroke-width="1"/>
+    <text x="24" y="30" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-purple, #7C3AED)">4</text>
+    <text x="44" y="25" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title, #0F172A)">Remote Link</text>
+    <text x="44" y="38" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" fill="var(--diagram-text-muted, #526176)">Forge shorthand</text>
+
+    <!-- Code Block -->
+    <rect x="10" y="50" width="140" height="52" rx="6" fill="var(--diagram-code-bg, #0F172A)"/>
+    <text x="18" y="68" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="600" fill="var(--diagram-code-text, #38BDF8)">git remote add</text>
+    <text x="18" y="81" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="600" fill="var(--diagram-code-text, #38BDF8)">  origin &lt;url&gt;</text>
+    <text x="18" y="93" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8" fill="var(--diagram-code-sub, #94A3B8)">github.com/u/repo</text>
+
+    <text x="12" y="118" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" fill="var(--diagram-text, #172033)">
+      <tspan x="12" dy="0" font-weight="600">Action:</tspan>
+      <tspan x="12" dy="13" fill="var(--diagram-text-muted, #526176)">Maps alias "origin"</tspan>
+      <tspan x="12" dy="13" fill="var(--diagram-text-muted, #526176)">to remote endpoint.</tspan>
+    </text>
+  </g>
+
+  <!-- Connector 4 -> 5 -->
+  <line x1="746" y1="180" x2="772" y2="180" stroke="var(--diagram-primary, #2563EB)" stroke-width="2" marker-end="url(#arrow-wf)"/>
+
+  <!-- ==================== STAGE 5: PUBLISH & SYNC ==================== -->
+  <g transform="translate(772, 98)">
+    <rect width="160" height="164" rx="10" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1.5" filter="url(#shadow-pwf)"/>
+    <rect x="0" y="0" width="160" height="4" rx="2" fill="var(--diagram-success, #087A55)"/>
+    <rect x="12" y="14" width="24" height="24" rx="6" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1"/>
+    <text x="24" y="30" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-success, #087A55)">5</text>
+    <text x="44" y="25" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title, #0F172A)">Push &amp; Sync</text>
+    <text x="44" y="38" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" fill="var(--diagram-text-muted, #526176)">Set upstream</text>
+
+    <!-- Code Block -->
+    <rect x="10" y="50" width="140" height="52" rx="6" fill="var(--diagram-code-bg, #0F172A)"/>
+    <text x="18" y="70" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="600" fill="var(--diagram-code-text, #38BDF8)">git push -u</text>
+    <text x="18" y="85" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="600" fill="var(--diagram-code-text, #38BDF8)">  origin main</text>
+
+    <text x="12" y="118" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" fill="var(--diagram-text, #172033)">
+      <tspan x="12" dy="0" font-weight="600">Action:</tspan>
+      <tspan x="12" dy="13" fill="var(--diagram-text-muted, #526176)">Uploads snapshots &amp;</tspan>
+      <tspan x="12" dy="13" fill="var(--diagram-text-muted, #526176)">binds tracking ref.</tspan>
+    </text>
+  </g>
+
+  <!-- Moving Animation Packet -->
+  <circle class="flow-packet" r="4.5" fill="var(--diagram-accent, #D9482B)">
+    <animateMotion path="M 188 180 L 772 180" dur="4.5s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- ==================== BOTTOM RAIL: POST-PUBLISH ACTIONS ==================== -->
+  <g transform="translate(28, 280)">
+    <!-- Rail Background Container -->
+    <rect width="904" height="114" rx="10" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    
+    <!-- Rail Title Tag -->
+    <rect x="14" y="-10" width="180" height="20" rx="10" fill="var(--diagram-primary, #2563EB)"/>
+    <text x="104" y="4" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">POST-PUBLISH ESSENTIALS</text>
+
+    <!-- Sub-card 1 -->
+    <g transform="translate(14, 20)">
+      <rect width="206" height="80" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+      <text x="12" y="24" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title, #0F172A)">1. Verify on Web UI</text>
+      <text x="12" y="42" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" fill="var(--diagram-text-muted, #526176)">
+        <tspan x="12" dy="0">Inspect commits and file tree</tspan>
+        <tspan x="12" dy="14">at github.com/user/repo.</tspan>
+      </text>
+    </g>
+
+    <!-- Sub-card 2 -->
+    <g transform="translate(236, 20)">
+      <rect width="206" height="80" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+      <text x="12" y="24" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title, #0F172A)">2. Add README.md</text>
+      <text x="12" y="42" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" fill="var(--diagram-text-muted, #526176)">
+        <tspan x="12" dy="0">Describe purpose, features,</tspan>
+        <tspan x="12" dy="14">and local execution steps.</tspan>
+      </text>
+    </g>
+
+    <!-- Sub-card 3 -->
+    <g transform="translate(458, 20)">
+      <rect width="206" height="80" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+      <text x="12" y="24" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title, #0F172A)">3. Guard with .gitignore</text>
+      <text x="12" y="42" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" fill="var(--diagram-text-muted, #526176)">
+        <tspan x="12" dy="0">Prevent leaking .env tokens,</tspan>
+        <tspan x="12" dy="14">virtualenvs, and node_modules.</tspan>
+      </text>
+    </g>
+
+    <!-- Sub-card 4 -->
+    <g transform="translate(680, 20)">
+      <rect width="210" height="80" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+      <text x="12" y="24" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title, #0F172A)">4. License &amp; Collaborate</text>
+      <text x="12" y="42" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" fill="var(--diagram-text-muted, #526176)">
+        <tspan x="12" dy="0">Select open license (MIT) and</tspan>
+        <tspan x="12" dy="14">invite team collaborators.</tspan>
+      </text>
+    </g>
+  </g>
+</svg>

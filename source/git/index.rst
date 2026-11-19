@@ -111,6 +111,117 @@ Create or Copy a Repository
 Run ``git init`` inside a new project directory, or use ``git clone`` to copy
 an existing repository and its history.
 
+Practical Project Workflow: From Local Workspace to GitHub
+----------------------------------------------------------
+
+When starting a new project from scratch on your local machine and publishing it
+to a hosted forge such as GitHub, execute a clean five-stage progression:
+initialize the workspace, record the initial snapshot, establish the canonical
+default branch, link the remote repository URL, and publish with upstream branch
+tracking.
+
+.. figure:: assets/git-project-publishing-workflow.svg
+   :alt: Five-stage project publishing workflow showing local directory creation and git init, staging and commit snapshots, default branch configuration with git branch -M main, remote repository linkage with git remote add origin, and upstream push with git push -u origin main, followed by post-publish README, .gitignore, and license configuration.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Five-stage lifecycle from local directory initialization to an upstream tracked repository on GitHub.
+
+Step-by-Step Command Sequence
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table:: Project Initialization and Publishing Stages
+   :header-rows: 1
+   :widths: 8 26 36 30
+
+   * - Step
+     - Command
+     - Purpose
+     - Example
+   * - 1
+     - ``mkdir <dir> && cd <dir>``
+     - Create project folder and navigate inside.
+     - ``mkdir my-portfolio && cd my-portfolio``
+   * - 2
+     - ``git init``
+     - Initialize a new local Git repository (creates hidden ``.git/``).
+     - ``git init``
+   * - 3
+     - ``git add .``
+     - Stage all project files into the index.
+     - ``git add .`` (or ``git add index.html``)
+   * - 4
+     - ``git commit -m "<msg>"``
+     - Record staged snapshot in commit history.
+     - ``git commit -m "Initial project commit"``
+   * - 5
+     - ``git branch -M main``
+     - Rename current branch to ``main`` to match GitHub's default.
+     - ``git branch -M main``
+   * - 6
+     - ``git remote add origin <url>``
+     - Bind remote repository URL under shorthand alias ``origin``.
+     - ``git remote add origin https://github.com/user/my-portfolio.git``
+   * - 7
+     - ``git push -u origin main``
+     - Upload commits to GitHub and configure upstream tracking.
+     - ``git push -u origin main``
+
+End-to-End Walkthrough
+~~~~~~~~~~~~~~~~~~~~~~
+
+The following script walks through creating a simple project, saving an initial
+version, and publishing it to an empty GitHub repository:
+
+.. code-block:: bash
+
+   # 1. Create a dedicated project workspace
+   mkdir my-portfolio
+   cd my-portfolio
+
+   # 2. Initialize local repository
+   git init
+
+   # 3. Create initial source file
+   echo "<h1>My Developer Portfolio</h1>" > index.html
+
+   # 4. Stage and commit changes
+   git add .
+   git commit -m "feat: initialize portfolio project structure"
+
+   # 5. Set default branch to main
+   git branch -M main
+
+   # 6. Link to your hosted GitHub repository (replace with your repo URL)
+   git remote add origin https://github.com/username/my-portfolio.git
+
+   # 7. Push commits and bind tracking reference
+   git push -u origin main
+
+The ``-u`` (or ``--set-upstream``) flag instructs Git to configure ``origin/main``
+as the tracking upstream for the local ``main`` branch. Once established, future
+synchronization operations on this branch only require ``git push`` or ``git pull``
+without specifying the remote name or branch.
+
+Post-Publish Checklist
+~~~~~~~~~~~~~~~~~~~~~~
+
+Once the initial push completes, perform these essential repository setup tasks:
+
+1. **Verify on GitHub**: Open ``https://github.com/username/repository`` in your
+   web browser to confirm all files, directories, and commit messages rendered
+   accurately.
+2. **Add a README.md**: Provide clear instructions on what the project accomplishes,
+   how to install dependencies, and how to execute it locally (see
+   :ref:`github-readme-structure`).
+3. **Configure .gitignore**: Prevent temporary files, environment variables,
+   virtual environments, and OS metadata from cluttering the repository.
+4. **Choose an Open-Source License**: Add a ``LICENSE`` file (such as MIT, Apache 2.0,
+   or GPLv3) to explicitly state terms of reuse and distribution.
+5. **Add Collaborators**: If working with teammates, navigate to **Settings →
+   Collaborators** to grant repository access (see :ref:`github-collaborators`).
+
 Daily Change Workflow
 ---------------------
 
@@ -434,9 +545,16 @@ Remotes and Collaboration
    git remote -v
    git remote add origin REPOSITORY_URL
    git remote set-url origin HOST:USERNAME/REPOSITORY.git
+   git remote rename origin upstream
+   git remote remove origin
    git fetch origin
    git push --set-upstream origin feature/search
    git pull --rebase origin main
+
+Use ``git remote -v`` to inspect the fetch and push URLs configured for remote
+repositories. If a project migrates to a new repository URL or changes from
+HTTPS to SSH, update it with ``git remote set-url origin <new-url>``. To disconnect
+a remote entirely, use ``git remote remove <name>``.
 
 .. tip::
 
