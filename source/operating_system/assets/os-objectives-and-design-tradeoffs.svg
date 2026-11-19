@@ -1,0 +1,277 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 400" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Operating System Objectives and Architectural Trade-offs</title>
+  <desc id="desc">Architectural tableau illustrating the seven core objectives of an operating system alongside the three fundamental design trade-offs balancing convenience, efficiency, and hardware protection.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+
+        /* Objectives Tokens (Indigo / Blue) */
+        --obj-surface: #EFF6FF;
+        --obj-border: #BFDBFE;
+        --obj-accent: #2563EB;
+        --obj-text: #1D4ED8;
+        --badge-obj-text: #FFFFFF;
+
+        /* Trade-off Tokens (Amber / Slate) */
+        --trade-surface: #FFFBEB;
+        --trade-border: #FDE68A;
+        --trade-accent: #D97706;
+        --trade-text: #B45309;
+        --badge-trade-text: #FFFFFF;
+
+        /* Pros / Cons */
+        --pro-surface: #ECFDF5;
+        --pro-border: #A7F3D0;
+        --pro-accent: #059669;
+        --pro-text: #047857;
+
+        --con-surface: #FEF2F2;
+        --con-border: #FECACA;
+        --con-accent: #DC2626;
+        --con-text: #B91C1C;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+
+          /* Objectives Tokens */
+          --obj-surface: #172554;
+          --obj-border: #1E40AF;
+          --obj-accent: #60A5FA;
+          --obj-text: #BFDBFE;
+          --badge-obj-text: #0F172A;
+
+          /* Trade-off Tokens */
+          --trade-surface: #451A03;
+          --trade-border: #78350F;
+          --trade-accent: #FBBF24;
+          --trade-text: #FDE68A;
+          --badge-trade-text: #451A03;
+
+          /* Pros / Cons */
+          --pro-surface: #064E3B;
+          --pro-border: #065F46;
+          --pro-accent: #34D399;
+          --pro-text: #A7F3D0;
+
+          --con-surface: #450A0A;
+          --con-border: #7F1D1D;
+          --con-accent: #F87171;
+          --con-text: #FECACA;
+        }
+      }
+
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      .mono {
+        font-family: "SF Mono", "Monaco", "Inconsolata", "Fira Mono", "Droid Sans Mono", monospace;
+      }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1040" height="400" rx="12" fill="var(--diagram-bg)"/>
+  <rect width="1040" height="400" rx="12" fill="none" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+
+  <!-- Top Title Bar -->
+  <g transform="translate(40, 18)">
+    <rect width="960" height="30" rx="6" fill="var(--diagram-surface)"/>
+    <text x="14" y="20" font-size="12" font-weight="800" fill="var(--diagram-title)" letter-spacing="0.4">OPERATING SYSTEM OBJECTIVES &amp; DESIGN TRADE-OFFS</text>
+    <text x="946" y="20" font-size="10.5" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="end">Balancing Human Convenience, Silicon Efficiency, and Fault Isolation</text>
+    <rect width="960" height="30" rx="6" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Top Section: 7 Core Objectives (y=56, h=136, width=960) -->
+  <g transform="translate(40, 56)">
+    <rect width="960" height="136" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 952 0 Q 960 0 960 8 L 960 22 L 0 22 Z" fill="var(--obj-surface)"/>
+    <line x1="0" y1="22" x2="960" y2="22" stroke="var(--obj-border)" stroke-width="1"/>
+    <text x="12" y="15" font-size="9.5" font-weight="800" fill="var(--obj-text)">THE 7 PRIMARY OPERATIONAL OBJECTIVES</text>
+    <rect x="252" y="4" width="98" height="15" rx="3" fill="var(--obj-accent)"/>
+    <text x="301" y="15" font-size="8" font-weight="750" fill="var(--badge-obj-text)" text-anchor="middle">DESIGN GOALS</text>
+    <text x="946" y="15.5" font-size="8" font-weight="600" fill="var(--obj-text)" text-anchor="end">Core System Design Principles</text>
+
+    <!-- 7 Objectives Grid: Row 1 has 4 items, Row 2 has 3 items -->
+    <!-- Row 1: 4 cards (width=224, gap=15) -->
+    <g transform="translate(12, 28)">
+      <!-- 1. Convenience -->
+      <g transform="translate(0, 0)">
+        <rect width="224" height="46" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="0.8"/>
+        <text x="8" y="14" font-size="8.5" font-weight="750" fill="var(--obj-accent)">1. Convenience</text>
+        <text x="8" y="27" font-size="7.5" fill="var(--diagram-text)">User-friendly CLI &amp; GUI</text>
+        <text x="8" y="38" font-size="7" fill="var(--diagram-text-muted)">Hides hardware complexity</text>
+      </g>
+      <!-- 2. Efficiency -->
+      <g transform="translate(238, 0)">
+        <rect width="224" height="46" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="0.8"/>
+        <text x="8" y="14" font-size="8.5" font-weight="750" fill="var(--obj-accent)">2. Efficiency</text>
+        <text x="8" y="27" font-size="7.5" fill="var(--diagram-text)">Optimal hardware utilization</text>
+        <text x="8" y="38" font-size="7" fill="var(--diagram-text-muted)">Minimizes CPU/RAM idle time</text>
+      </g>
+      <!-- 3. Resource Allocation -->
+      <g transform="translate(476, 0)">
+        <rect width="224" height="46" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="0.8"/>
+        <text x="8" y="14" font-size="8.5" font-weight="750" fill="var(--obj-accent)">3. Resource Management</text>
+        <text x="8" y="27" font-size="7.5" fill="var(--diagram-text)">Equitable sharing across apps</text>
+        <text x="8" y="38" font-size="7" fill="var(--diagram-text-muted)">Prevents starvation &amp; deadlock</text>
+      </g>
+      <!-- 4. Program Execution -->
+      <g transform="translate(714, 0)">
+        <rect width="222" height="46" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="0.8"/>
+        <text x="8" y="14" font-size="8.5" font-weight="750" fill="var(--obj-accent)">4. Program Execution</text>
+        <text x="8" y="27" font-size="7.5" fill="var(--diagram-text)">Loads, executes &amp; controls</text>
+        <text x="8" y="38" font-size="7" fill="var(--diagram-text-muted)">Manages lifecycles seamlessly</text>
+      </g>
+    </g>
+
+    <!-- Row 2: 3 cards (width=303, gap=15) -->
+    <g transform="translate(12, 80)">
+      <!-- 5. Security & Protection -->
+      <g transform="translate(0, 0)">
+        <rect width="303" height="46" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="0.8"/>
+        <text x="8" y="14" font-size="8.5" font-weight="750" fill="var(--obj-accent)">5. Security &amp; Protection</text>
+        <text x="8" y="27" font-size="7.5" fill="var(--diagram-text)">Authentication, ACLs, and ring boundaries</text>
+        <text x="8" y="38" font-size="7" fill="var(--diagram-text-muted)">Guards against unauthorized memory &amp; file access</text>
+      </g>
+      <!-- 6. Reliability -->
+      <g transform="translate(318, 0)">
+        <rect width="303" height="46" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="0.8"/>
+        <text x="8" y="14" font-size="8.5" font-weight="750" fill="var(--obj-accent)">6. Reliability &amp; Stability</text>
+        <text x="8" y="27" font-size="7.5" fill="var(--diagram-text)">Continuous, uninterrupted system operation</text>
+        <text x="8" y="38" font-size="7" fill="var(--diagram-text-muted)">Fault containment prevents app bugs from halting OS</text>
+      </g>
+      <!-- 7. Concurrency -->
+      <g transform="translate(636, 0)">
+        <rect width="300" height="46" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="0.8"/>
+        <text x="8" y="14" font-size="8.5" font-weight="750" fill="var(--obj-accent)">7. Concurrency &amp; Multitasking</text>
+        <text x="8" y="27" font-size="7.5" fill="var(--diagram-text)">Simultaneous execution of multiple programs</text>
+        <text x="8" y="38" font-size="7" fill="var(--diagram-text-muted)">Preemptive scheduling without task interference</text>
+      </g>
+    </g>
+
+    <rect width="960" height="136" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Bottom Section: The 3 Core Architectural Trade-offs (y=200, h=124, width=960) -->
+  <g transform="translate(40, 200)">
+    <rect width="960" height="124" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 952 0 Q 960 0 960 8 L 960 22 L 0 22 Z" fill="var(--trade-surface)"/>
+    <line x1="0" y1="22" x2="960" y2="22" stroke="var(--trade-border)" stroke-width="1"/>
+    <text x="12" y="15" font-size="9.5" font-weight="800" fill="var(--trade-text)">THE 3 FUNDAMENTAL OPERATING SYSTEM DESIGN TRADE-OFFS</text>
+    <rect x="352" y="4" width="94" height="15" rx="3" fill="var(--trade-accent)"/>
+    <text x="399" y="15" font-size="8" font-weight="750" fill="var(--badge-trade-text)" text-anchor="middle">EQUILIBRIUM</text>
+    <text x="946" y="15.5" font-size="8" font-weight="600" fill="var(--trade-text)" text-anchor="end">Architectural Compromises &amp; Balance</text>
+
+    <!-- 3 Trade-off Cards (Width=303, gap=15) -->
+    <!-- Trade-off 1 -->
+    <g transform="translate(12, 28)">
+      <rect width="303" height="86" rx="5" fill="var(--diagram-surface-subtle)"/>
+      <text x="10" y="15" font-size="9" font-weight="750" fill="var(--trade-text)">Trade-off 1: Abstraction vs. Overhead</text>
+      <!-- Sub-panel Pro -->
+      <g transform="translate(8, 22)">
+        <rect width="138" height="26" rx="3" fill="var(--pro-surface)"/>
+        <text x="6" y="12" font-size="7.5" font-weight="700" fill="var(--pro-text)">PRO: Portability</text>
+        <text x="6" y="21" font-size="6.8" fill="var(--diagram-text-muted)">Unified POSIX / Win32 API</text>
+      </g>
+      <!-- Sub-panel Con -->
+      <g transform="translate(152, 22)">
+        <rect width="143" height="26" rx="3" fill="var(--con-surface)"/>
+        <text x="6" y="12" font-size="7.5" font-weight="700" fill="var(--con-text)">CON: System Overhead</text>
+        <text x="6" y="21" font-size="6.8" fill="var(--diagram-text-muted)">Memory footprint &amp; layers</text>
+      </g>
+      <text x="10" y="62" font-size="7.5" fill="var(--diagram-text)">Hides raw hardware details at the cost of memory</text>
+      <text x="10" y="74" font-size="7.5" fill="var(--diagram-text-muted)">and CPU instructions spent on abstraction layers.</text>
+      <rect width="303" height="86" rx="5" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Trade-off 2 -->
+    <g transform="translate(328, 28)">
+      <rect width="303" height="86" rx="5" fill="var(--diagram-surface-subtle)"/>
+      <text x="10" y="15" font-size="9" font-weight="750" fill="var(--trade-text)">Trade-off 2: Throughput vs. Latency</text>
+      <g transform="translate(8, 22)">
+        <rect width="138" height="26" rx="3" fill="var(--pro-surface)"/>
+        <text x="6" y="12" font-size="7.5" font-weight="700" fill="var(--pro-text)">Server: High Throughput</text>
+        <text x="6" y="21" font-size="6.8" fill="var(--diagram-text-muted)">Larger CPU time quantum</text>
+      </g>
+      <g transform="translate(152, 22)">
+        <rect width="143" height="26" rx="3" fill="var(--con-surface)"/>
+        <text x="6" y="12" font-size="7.5" font-weight="700" fill="var(--con-text)">Desktop/RT: Low Latency</text>
+        <text x="6" y="21" font-size="6.8" fill="var(--diagram-text-muted)">Rapid switching overhead</text>
+      </g>
+      <text x="10" y="62" font-size="7.5" fill="var(--diagram-text)">Frequent context switching provides instant responsiveness</text>
+      <text x="10" y="74" font-size="7.5" fill="var(--diagram-text-muted)">but burns processor cycles in administrative scheduling.</text>
+      <rect width="303" height="86" rx="5" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Trade-off 3 -->
+    <g transform="translate(644, 28)">
+      <rect width="303" height="86" rx="5" fill="var(--diagram-surface-subtle)"/>
+      <text x="10" y="15" font-size="9" font-weight="750" fill="var(--trade-text)">Trade-off 3: Protection vs. Speed</text>
+      <g transform="translate(8, 22)">
+        <rect width="138" height="26" rx="3" fill="var(--pro-surface)"/>
+        <text x="6" y="12" font-size="7.5" font-weight="700" fill="var(--pro-text)">PRO: Ironclad Isolation</text>
+        <text x="6" y="21" font-size="6.8" fill="var(--diagram-text-muted)">Memory rings &amp; ACL checks</text>
+      </g>
+      <g transform="translate(152, 22)">
+        <rect width="143" height="26" rx="3" fill="var(--con-surface)"/>
+        <text x="6" y="12" font-size="7.5" font-weight="700" fill="var(--con-text)">CON: Transition Latency</text>
+        <text x="6" y="21" font-size="6.8" fill="var(--diagram-text-muted)">Trap entry &amp; TLB flushes</text>
+      </g>
+      <text x="10" y="62" font-size="7.5" fill="var(--diagram-text)">Validating every buffer and switching hardware rings</text>
+      <text x="10" y="74" font-size="7.5" fill="var(--diagram-text-muted)">prevents corruption at the cost of system call latency.</text>
+      <rect width="303" height="86" rx="5" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <rect width="960" height="124" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Bottom Takeaway Rail (x=40, y=332, width=960, height=48) -->
+  <g transform="translate(40, 332)">
+    <rect width="960" height="48" rx="6" fill="var(--diagram-surface)"/>
+
+    <g transform="translate(20, 16)">
+      <text x="0" y="0" font-size="9" font-weight="800" fill="var(--diagram-title)">PRIMARY MISSION</text>
+      <text x="0" y="14" font-size="8" fill="var(--diagram-text-muted)">
+        <tspan x="0" dy="0">Provides a convenient, efficient, secure,</tspan>
+        <tspan x="0" dy="12">and reliable environment for program execution.</tspan>
+      </text>
+    </g>
+
+    <g transform="translate(340, 16)">
+      <text x="0" y="0" font-size="9" font-weight="800" fill="var(--diagram-title)">ENGINEERING COMPROMISE</text>
+      <text x="0" y="14" font-size="8" fill="var(--diagram-text-muted)">
+        <tspan x="0" dy="0">No OS maximizes every metric: RTOS trades</tspan>
+        <tspan x="0" dy="12">throughput for strict microsecond determinism.</tspan>
+      </text>
+    </g>
+
+    <g transform="translate(670, 16)">
+      <text x="0" y="0" font-size="9" font-weight="800" fill="var(--diagram-title)">SILICON MULTIPLEXING</text>
+      <text x="0" y="14" font-size="8" fill="var(--diagram-text-muted)">
+        <tspan x="0" dy="0">Modern bare-metal computers cannot be safely</tspan>
+        <tspan x="0" dy="12">multiplexed without the OS kernel arbiter.</tspan>
+      </text>
+    </g>
+
+    <rect width="960" height="48" rx="6" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+</svg>

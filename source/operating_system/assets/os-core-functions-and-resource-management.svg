@@ -1,0 +1,355 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 440" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Operating System Core Functions and Resource Management</title>
+  <desc id="desc">Architectural diagram detailing the eight primary functions of an operating system, showing how the OS mediates between user application demands and physical computer resources.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+
+        /* Demand Column (Blue) */
+        --demand-surface: #EFF6FF;
+        --demand-border: #BFDBFE;
+        --demand-accent: #2563EB;
+        --demand-text: #1D4ED8;
+        --badge-demand-text: #FFFFFF;
+
+        /* Core Functions (Indigo / Purple) */
+        --fn-surface: #F5F3FF;
+        --fn-border: #DDD6FE;
+        --fn-accent: #7C3AED;
+        --fn-text: #6D28D9;
+        --badge-fn-text: #FFFFFF;
+
+        /* Hardware / System Guarantees (Emerald) */
+        --res-surface: #ECFDF5;
+        --res-border: #A7F3D0;
+        --res-accent: #059669;
+        --res-text: #047857;
+        --badge-res-text: #FFFFFF;
+
+        /* Flow and Edge */
+        --edge-line: #94A3B8;
+        --edge-active: #7C3AED;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+
+          /* Demand Column */
+          --demand-surface: #172554;
+          --demand-border: #1E40AF;
+          --demand-accent: #60A5FA;
+          --demand-text: #BFDBFE;
+          --badge-demand-text: #0F172A;
+
+          /* Core Functions */
+          --fn-surface: #2E1065;
+          --fn-border: #581C87;
+          --fn-accent: #C084FC;
+          --fn-text: #E9D5FF;
+          --badge-fn-text: #0F172A;
+
+          /* Hardware / System Guarantees */
+          --res-surface: #064E3B;
+          --res-border: #065F46;
+          --res-accent: #34D399;
+          --res-text: #A7F3D0;
+          --badge-res-text: #022C22;
+
+          /* Flow and Edge */
+          --edge-line: #475569;
+          --edge-active: #C084FC;
+        }
+      }
+
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      .mono {
+        font-family: "SF Mono", "Monaco", "Inconsolata", "Fira Mono", "Droid Sans Mono", monospace;
+      }
+    </style>
+
+    <marker id="arrow-in" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--demand-accent)"/>
+    </marker>
+    <marker id="arrow-out" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--res-accent)"/>
+    </marker>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="1040" height="440" rx="12" fill="var(--diagram-bg)"/>
+  <rect width="1040" height="440" rx="12" fill="none" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+
+  <!-- Top Title Bar -->
+  <g transform="translate(40, 20)">
+    <rect width="960" height="30" rx="6" fill="var(--diagram-surface)"/>
+    <text x="14" y="20" font-size="12" font-weight="800" fill="var(--diagram-title)" letter-spacing="0.4">OPERATING SYSTEM CORE FUNCTIONS &amp; RESOURCE ARBITRATION</text>
+    <text x="946" y="20" font-size="10.5" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="end">Mediation Engine Arbitrating 8 Core Management Subsystems</text>
+    <rect width="960" height="30" rx="6" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Left Column: Application and User Demands (x=40, y=60, width=190, height=310) -->
+  <g transform="translate(40, 60)">
+    <rect width="190" height="310" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 182 0 Q 190 0 190 8 L 190 24 L 0 24 Z" fill="var(--demand-surface)"/>
+    <line x1="0" y1="24" x2="190" y2="24" stroke="var(--demand-border)" stroke-width="1"/>
+    <text x="12" y="16" font-size="9" font-weight="800" fill="var(--demand-text)">USER DEMANDS</text>
+    <rect x="136" y="4" width="46" height="15" rx="3" fill="var(--demand-accent)"/>
+    <text x="159" y="15" font-size="8" font-weight="750" fill="var(--badge-demand-text)" text-anchor="middle">INPUT</text>
+
+    <!-- Card 1: User Actions -->
+    <g transform="translate(10, 34)">
+      <rect width="170" height="58" rx="5" fill="var(--diagram-surface-subtle)"/>
+      <text x="10" y="16" font-size="9.5" font-weight="750" fill="var(--diagram-title)">1. User Interaction</text>
+      <text x="10" y="32" font-size="8" fill="var(--diagram-text-muted)">
+        <tspan x="10" dy="0">CLI commands, keystrokes,</tspan>
+        <tspan x="10" dy="12">mouse clicks, touch events.</tspan>
+      </text>
+      <rect width="170" height="58" rx="5" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Card 2: Program Execution -->
+    <g transform="translate(10, 102)">
+      <rect width="170" height="58" rx="5" fill="var(--diagram-surface-subtle)"/>
+      <text x="10" y="16" font-size="9.5" font-weight="750" fill="var(--diagram-title)">2. Application Execution</text>
+      <text x="10" y="32" font-size="8" fill="var(--diagram-text-muted)">
+        <tspan x="10" dy="0">Running binaries, threads,</tspan>
+        <tspan x="10" dy="12">system call invocations.</tspan>
+      </text>
+      <rect width="170" height="58" rx="5" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Card 3: Resource Requests -->
+    <g transform="translate(10, 170)">
+      <rect width="170" height="58" rx="5" fill="var(--diagram-surface-subtle)"/>
+      <text x="10" y="16" font-size="9.5" font-weight="750" fill="var(--diagram-title)">3. Resource Allocation</text>
+      <text x="10" y="32" font-size="8" fill="var(--diagram-text-muted)">
+        <tspan x="10" dy="0">Dynamic memory allocation,</tspan>
+        <tspan x="10" dy="12">file descriptors, network ports.</tspan>
+      </text>
+      <rect width="170" height="58" rx="5" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Card 4: Error Scenarios -->
+    <g transform="translate(10, 238)">
+      <rect width="170" height="58" rx="5" fill="var(--diagram-surface-subtle)"/>
+      <text x="10" y="16" font-size="9.5" font-weight="750" fill="var(--diagram-title)">4. Fault Traps</text>
+      <text x="10" y="32" font-size="8" fill="var(--diagram-text-muted)">
+        <tspan x="10" dy="0">Division by zero, segfaults,</tspan>
+        <tspan x="10" dy="12">page faults, missing files.</tspan>
+      </text>
+      <rect width="170" height="58" rx="5" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <rect width="190" height="310" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Connectors from Demands to Core Functions -->
+  <line x1="230" y1="123" x2="260" y2="123" stroke="var(--demand-accent)" stroke-width="2" marker-end="url(#arrow-in)"/>
+  <line x1="230" y1="191" x2="260" y2="191" stroke="var(--demand-accent)" stroke-width="2" marker-end="url(#arrow-in)"/>
+  <line x1="230" y1="259" x2="260" y2="259" stroke="var(--demand-accent)" stroke-width="2" marker-end="url(#arrow-in)"/>
+
+  <!-- Center Hub: 8 Core Functions of Operating System (x=260, y=60, width=520, height=310) -->
+  <g transform="translate(260, 60)">
+    <rect width="520" height="310" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 512 0 Q 520 0 520 8 L 520 24 L 0 24 Z" fill="var(--fn-surface)"/>
+    <line x1="0" y1="24" x2="520" y2="24" stroke="var(--fn-border)" stroke-width="1"/>
+    <text x="14" y="16" font-size="9.5" font-weight="800" fill="var(--fn-text)">8 CORE OPERATING SYSTEM FUNCTIONS</text>
+    <rect x="424" y="4" width="86" height="15" rx="3" fill="var(--fn-accent)"/>
+    <text x="467" y="15" font-size="8" font-weight="750" fill="var(--badge-fn-text)" text-anchor="middle">KERNEL CORE</text>
+
+    <!-- Grid of 8 Functions: 4 rows x 2 columns -->
+    <!-- Row 1 -->
+    <g transform="translate(10, 32)">
+      <!-- Box 1: Process Management -->
+      <g transform="translate(0, 0)">
+        <rect width="245" height="60" rx="5" fill="var(--diagram-surface-subtle)"/>
+        <text x="10" y="15" font-size="9" font-weight="750" fill="var(--fn-accent)">1. Process Management</text>
+        <text x="10" y="30" font-size="8" fill="var(--diagram-text)">Creates, schedules, dispatches &amp; terminates</text>
+        <text x="10" y="42" font-size="8" fill="var(--diagram-text-muted)">processes; maintains PCB state and context.</text>
+        <rect width="245" height="60" rx="5" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+      </g>
+      <!-- Box 2: Memory Management -->
+      <g transform="translate(255, 0)">
+        <rect width="245" height="60" rx="5" fill="var(--diagram-surface-subtle)"/>
+        <text x="10" y="15" font-size="9" font-weight="750" fill="var(--fn-accent)">2. Memory Management</text>
+        <text x="10" y="30" font-size="8" fill="var(--diagram-text)">Allocates &amp; deallocates RAM; tracks pages;</text>
+        <text x="10" y="42" font-size="8" fill="var(--diagram-text-muted)">provides virtual memory &amp; address translation.</text>
+        <rect width="245" height="60" rx="5" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+      </g>
+    </g>
+
+    <!-- Row 2 -->
+    <g transform="translate(10, 99)">
+      <!-- Box 3: File System Management -->
+      <g transform="translate(0, 0)">
+        <rect width="245" height="60" rx="5" fill="var(--diagram-surface-subtle)"/>
+        <text x="10" y="15" font-size="9" font-weight="750" fill="var(--fn-accent)">3. File System Management</text>
+        <text x="10" y="30" font-size="8" fill="var(--diagram-text)">Organizes hierarchical folders &amp; files;</text>
+        <text x="10" y="42" font-size="8" fill="var(--diagram-text-muted)">manages inodes, persistent storage &amp; metadata.</text>
+        <rect width="245" height="60" rx="5" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+      </g>
+      <!-- Box 4: I/O Device Management -->
+      <g transform="translate(255, 0)">
+        <rect width="245" height="60" rx="5" fill="var(--diagram-surface-subtle)"/>
+        <text x="10" y="15" font-size="9" font-weight="750" fill="var(--fn-accent)">4. I/O Device Management</text>
+        <text x="10" y="30" font-size="8" fill="var(--diagram-text)">Controls peripherals via device drivers;</text>
+        <text x="10" y="42" font-size="8" fill="var(--diagram-text-muted)">coordinates buffering, caching &amp; spooling.</text>
+        <rect width="245" height="60" rx="5" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+      </g>
+    </g>
+
+    <!-- Row 3 -->
+    <g transform="translate(10, 166)">
+      <!-- Box 5: Resource Allocation -->
+      <g transform="translate(0, 0)">
+        <rect width="245" height="60" rx="5" fill="var(--diagram-surface-subtle)"/>
+        <text x="10" y="15" font-size="9" font-weight="750" fill="var(--fn-accent)">5. Resource Allocation</text>
+        <text x="10" y="30" font-size="8" fill="var(--diagram-text)">Arbitrates CPU time slices, memory blocks,</text>
+        <text x="10" y="42" font-size="8" fill="var(--diagram-text-muted)">and storage bandwidth to eliminate starvation.</text>
+        <rect width="245" height="60" rx="5" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+      </g>
+      <!-- Box 6: Security & Protection -->
+      <g transform="translate(255, 0)">
+        <rect width="245" height="60" rx="5" fill="var(--diagram-surface-subtle)"/>
+        <text x="10" y="15" font-size="9" font-weight="750" fill="var(--fn-accent)">6. Security &amp; Protection</text>
+        <text x="10" y="30" font-size="8" fill="var(--diagram-text)">Enforces user authentication, permissions,</text>
+        <text x="10" y="42" font-size="8" fill="var(--diagram-text-muted)">access control lists (ACLs) &amp; memory rings.</text>
+        <rect width="245" height="60" rx="5" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+      </g>
+    </g>
+
+    <!-- Row 4 -->
+    <g transform="translate(10, 233)">
+      <!-- Box 7: User Interface -->
+      <g transform="translate(0, 0)">
+        <rect width="245" height="64" rx="5" fill="var(--diagram-surface-subtle)"/>
+        <text x="10" y="15" font-size="9" font-weight="750" fill="var(--fn-accent)">7. User Interface (UI)</text>
+        <text x="10" y="30" font-size="8" fill="var(--diagram-text)">Provides human interaction via CLI shells</text>
+        <text x="10" y="42" font-size="8" fill="var(--diagram-text-muted)">(Bash, Zsh) or graphical windows (GUI).</text>
+        <rect width="245" height="64" rx="5" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+      </g>
+      <!-- Box 8: Error Detection & Recovery -->
+      <g transform="translate(255, 0)">
+        <rect width="245" height="64" rx="5" fill="var(--diagram-surface-subtle)"/>
+        <text x="10" y="15" font-size="9" font-weight="750" fill="var(--fn-accent)">8. Error Detection &amp; Handling</text>
+        <text x="10" y="30" font-size="8" fill="var(--diagram-text)">Catches hardware traps, invalid addresses,</text>
+        <text x="10" y="42" font-size="8" fill="var(--diagram-text-muted)">and network timeouts; logs and restores state.</text>
+        <rect width="245" height="64" rx="5" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+      </g>
+    </g>
+
+    <rect width="520" height="310" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Connectors from Core Functions to Hardware Guarantees -->
+  <line x1="780" y1="123" x2="810" y2="123" stroke="var(--res-accent)" stroke-width="2" marker-end="url(#arrow-out)"/>
+  <line x1="780" y1="191" x2="810" y2="191" stroke="var(--res-accent)" stroke-width="2" marker-end="url(#arrow-out)"/>
+  <line x1="780" y1="259" x2="810" y2="259" stroke="var(--res-accent)" stroke-width="2" marker-end="url(#arrow-out)"/>
+
+  <!-- Right Column: System Guarantees & Hardware Control (x=810, y=60, width=190, height=310) -->
+  <g transform="translate(810, 60)">
+    <rect width="190" height="310" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 182 0 Q 190 0 190 8 L 190 24 L 0 24 Z" fill="var(--res-surface)"/>
+    <line x1="0" y1="24" x2="190" y2="24" stroke="var(--res-border)" stroke-width="1"/>
+    <text x="12" y="16" font-size="9" font-weight="800" fill="var(--res-text)">SYSTEM OUTCOMES</text>
+    <rect x="134" y="4" width="48" height="15" rx="3" fill="var(--res-accent)"/>
+    <text x="158" y="15" font-size="8" font-weight="750" fill="var(--badge-res-text)" text-anchor="middle">OUTPUT</text>
+
+    <!-- Card 1: CPU Utilization -->
+    <g transform="translate(10, 34)">
+      <rect width="170" height="58" rx="5" fill="var(--diagram-surface-subtle)"/>
+      <text x="10" y="16" font-size="9.5" font-weight="750" fill="var(--diagram-title)">1. Optimal CPU Utilization</text>
+      <text x="10" y="32" font-size="8" fill="var(--diagram-text-muted)">
+        <tspan x="10" dy="0">No idle spinning; immediate</tspan>
+        <tspan x="10" dy="12">multitasking context switches.</tspan>
+      </text>
+      <rect width="170" height="58" rx="5" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Card 2: Memory Isolation -->
+    <g transform="translate(10, 102)">
+      <rect width="170" height="58" rx="5" fill="var(--diagram-surface-subtle)"/>
+      <text x="10" y="16" font-size="9.5" font-weight="750" fill="var(--diagram-title)">2. Isolated Memory</text>
+      <text x="10" y="32" font-size="8" fill="var(--diagram-text-muted)">
+        <tspan x="10" dy="0">Protected address spaces;</tspan>
+        <tspan x="10" dy="12">zero memory overwrites.</tspan>
+      </text>
+      <rect width="170" height="58" rx="5" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Card 3: Data Integrity -->
+    <g transform="translate(10, 170)">
+      <rect width="170" height="58" rx="5" fill="var(--diagram-surface-subtle)"/>
+      <text x="10" y="16" font-size="9.5" font-weight="750" fill="var(--diagram-title)">3. Data Integrity &amp; Sec</text>
+      <text x="10" y="32" font-size="8" fill="var(--diagram-text-muted)">
+        <tspan x="10" dy="0">Consistent disk state &amp;</tspan>
+        <tspan x="10" dy="12">unauthorized access prevention.</tspan>
+      </text>
+      <rect width="170" height="58" rx="5" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Card 4: High Reliability -->
+    <g transform="translate(10, 238)">
+      <rect width="170" height="58" rx="5" fill="var(--diagram-surface-subtle)"/>
+      <text x="10" y="16" font-size="9.5" font-weight="750" fill="var(--diagram-title)">4. System Reliability</text>
+      <text x="10" y="32" font-size="8" fill="var(--diagram-text-muted)">
+        <tspan x="10" dy="0">Application crashes do not</tspan>
+        <tspan x="10" dy="12">bring down the entire machine.</tspan>
+      </text>
+      <rect width="170" height="58" rx="5" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <rect width="190" height="310" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Bottom Takeaway Rail (x=40, y=380, width=960, height=48) -->
+  <g transform="translate(40, 380)">
+    <rect width="960" height="48" rx="6" fill="var(--diagram-surface)"/>
+
+    <g transform="translate(20, 16)">
+      <text x="0" y="0" font-size="9.5" font-weight="800" fill="var(--diagram-title)">RESOURCE OPTIMIZATION</text>
+      <text x="0" y="14" font-size="8" fill="var(--diagram-text-muted)">
+        <tspan x="0" dy="0">Eliminates hardware idle cycles by</tspan>
+        <tspan x="0" dy="12">orchestrating CPU, RAM, and I/O pipelines.</tspan>
+      </text>
+    </g>
+
+    <g transform="translate(340, 16)">
+      <text x="0" y="0" font-size="9.5" font-weight="800" fill="var(--diagram-title)">FAULT ISOLATION &amp; CONTAINMENT</text>
+      <text x="0" y="14" font-size="8" fill="var(--diagram-text-muted)">
+        <tspan x="0" dy="0">A rogue or crashed process cannot corrupt</tspan>
+        <tspan x="0" dy="12">neighboring application memory or the kernel.</tspan>
+      </text>
+    </g>
+
+    <g transform="translate(670, 16)">
+      <text x="0" y="0" font-size="9.5" font-weight="800" fill="var(--diagram-title)">FAIR ARBITRATION</text>
+      <text x="0" y="14" font-size="8" fill="var(--diagram-text-muted)">
+        <tspan x="0" dy="0">Guarantees equitable, starvation-free</tspan>
+        <tspan x="0" dy="12">access to finite physical computing resources.</tspan>
+      </text>
+    </g>
+
+    <rect width="960" height="48" rx="6" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+</svg>

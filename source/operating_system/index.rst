@@ -18,10 +18,16 @@ processing units (CPUs), physical memory, persistent storage, and input/output
    :maxdepth: 1
    :caption: Operating System Topics
 
+   introduction_to_operating_systems
    types_of_operating_systems
    deadlock
    fcfs_scheduling
    srtf_scheduling
+
+For a comprehensive guide covering foundational definitions, why an OS is needed,
+core functional subsystems, dual-mode operation (User vs. Kernel Mode), 5-stage
+execution lifecycles, and essential terminology, see
+:doc:`Introduction to Operating Systems <introduction_to_operating_systems>`.
 
 Without an operating system, every application program would require custom code
 to interact directly with specific processor architectures, disk controllers,
@@ -517,6 +523,7 @@ and prevention strategies, see :doc:`Deadlock <deadlock>`.
 Related Topics
 --------------
 
+- :doc:`Introduction to Operating Systems <introduction_to_operating_systems>`: Core concepts, hardware abstraction, 8 major functions, dual-mode execution, and foundational terminology.
 - :doc:`Types of Operating Systems <types_of_operating_systems>`: Comprehensive taxonomy, execution paradigms, hardware parallelism, RTOS determinism, and comparison matrices.
 - :doc:`First Come First Serve (FCFS) Scheduling <fcfs_scheduling>`: Non-preemptive queue scheduling, turnaround/waiting formulas, and the convoy effect.
 - :doc:`Deadlock <deadlock>`: Detailed analysis of Coffman conditions and prevention mechanisms.

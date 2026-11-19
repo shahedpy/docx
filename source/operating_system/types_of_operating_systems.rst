@@ -697,6 +697,7 @@ exascale supercomputer, every modern OS kernel implements five core subsystems:
 Related Topics
 --------------
 
+- :doc:`Introduction to Operating Systems <introduction_to_operating_systems>`: Core concepts, hardware abstraction, 8 major functions, dual-mode execution, and foundational terminology.
 - :doc:`index`: Operating system architectural foundations, process states, virtual memory segment layouts, and Process Control Blocks (PCBs).
 - :doc:`fcfs_scheduling`: Non-preemptive First Come First Serve CPU scheduling mechanics and the convoy effect.
 - :doc:`srtf_scheduling`: Preemptive Shortest Remaining Time First scheduling and starvation prevention via dynamic aging.

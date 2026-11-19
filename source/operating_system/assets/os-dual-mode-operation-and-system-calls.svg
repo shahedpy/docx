@@ -1,0 +1,337 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 440" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Operating System Dual-Mode Operation &amp; System Call Mechanics</title>
+  <desc id="desc">Architectural diagram contrasting User Mode (Ring 3, Mode Bit 1) and Kernel Mode (Ring 0, Mode Bit 0), detailing the hardware trap transition, privilege verification, and return-from-trap execution cycle.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+
+        /* User Mode (Blue) */
+        --user-surface: #EFF6FF;
+        --user-border: #BFDBFE;
+        --user-accent: #2563EB;
+        --user-text: #1D4ED8;
+        --badge-user-text: #FFFFFF;
+
+        /* Kernel Mode (Purple / Indigo) */
+        --kernel-surface: #F5F3FF;
+        --kernel-border: #DDD6FE;
+        --kernel-accent: #7C3AED;
+        --kernel-text: #6D28D9;
+        --badge-kernel-text: #FFFFFF;
+
+        /* Transition Hub (Amber) */
+        --trap-surface: #FFFBEB;
+        --trap-border: #FDE68A;
+        --trap-accent: #D97706;
+        --trap-text: #B45309;
+        --badge-trap-text: #FFFFFF;
+
+        /* Connectors */
+        --flow-call: #2563EB;
+        --flow-return: #059669;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+
+          /* User Mode */
+          --user-surface: #172554;
+          --user-border: #1E40AF;
+          --user-accent: #60A5FA;
+          --user-text: #BFDBFE;
+          --badge-user-text: #0F172A;
+
+          /* Kernel Mode */
+          --kernel-surface: #2E1065;
+          --kernel-border: #581C87;
+          --kernel-accent: #C084FC;
+          --kernel-text: #E9D5FF;
+          --badge-kernel-text: #0F172A;
+
+          /* Transition Hub */
+          --trap-surface: #451A03;
+          --trap-border: #78350F;
+          --trap-accent: #FBBF24;
+          --trap-text: #FDE68A;
+          --badge-trap-text: #451A03;
+
+          /* Connectors */
+          --flow-call: #60A5FA;
+          --flow-return: #34D399;
+        }
+      }
+
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      .mono {
+        font-family: "SF Mono", "Monaco", "Inconsolata", "Fira Mono", "Droid Sans Mono", monospace;
+      }
+
+      @keyframes pulseRight {
+        0% { stroke-dashoffset: 20; }
+        100% { stroke-dashoffset: 0; }
+      }
+      @keyframes pulseLeft {
+        0% { stroke-dashoffset: -20; }
+        100% { stroke-dashoffset: 0; }
+      }
+
+      .pulse-call {
+        stroke-dasharray: 5 5;
+        animation: pulseRight 1.5s linear infinite;
+      }
+      .pulse-ret {
+        stroke-dasharray: 5 5;
+        animation: pulseLeft 1.5s linear infinite;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .pulse-call, .pulse-ret {
+          animation: none !important;
+        }
+      }
+    </style>
+
+    <marker id="arrow-call" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--flow-call)"/>
+    </marker>
+    <marker id="arrow-ret" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--flow-return)"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1040" height="440" rx="12" fill="var(--diagram-bg)"/>
+  <rect width="1040" height="440" rx="12" fill="none" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+
+  <!-- Top Title Bar -->
+  <g transform="translate(40, 20)">
+    <rect width="960" height="30" rx="6" fill="var(--diagram-surface)"/>
+    <text x="14" y="20" font-size="12" font-weight="800" fill="var(--diagram-title)" letter-spacing="0.4">DUAL-MODE OPERATION: USER MODE VS. KERNEL MODE</text>
+    <text x="946" y="20" font-size="10.5" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="end">Hardware Protection Boundary &amp; Privilege Trap Transition Flow</text>
+    <rect width="960" height="30" rx="6" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Left Panel: User Mode (Ring 3, Mode Bit = 1) (x=40, y=60, width=370, height=310) -->
+  <g transform="translate(40, 60)">
+    <rect width="370" height="310" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 362 0 Q 370 0 370 8 L 370 24 L 0 24 Z" fill="var(--user-surface)"/>
+    <line x1="0" y1="24" x2="370" y2="24" stroke="var(--user-border)" stroke-width="1"/>
+    <text x="12" y="16" font-size="9.5" font-weight="800" fill="var(--user-text)">USER MODE (RING 3)</text>
+    <rect x="146" y="4" width="94" height="15" rx="3" fill="var(--user-accent)"/>
+    <text x="193" y="15" font-size="8.5" font-weight="750" fill="var(--badge-user-text)" text-anchor="middle">UNPRIVILEGED</text>
+    <text x="358" y="15.5" font-size="8" font-weight="650" fill="var(--user-accent)" text-anchor="end">Mode Bit = 1</text>
+
+    <!-- Content 1: Applications -->
+    <g transform="translate(12, 34)">
+      <rect width="346" height="52" rx="5" fill="var(--diagram-surface-subtle)"/>
+      <text x="10" y="16" font-size="9.5" font-weight="750" fill="var(--diagram-title)">Executing Applications</text>
+      <text x="10" y="32" font-size="8.2" fill="var(--diagram-text-muted)">
+        <tspan x="10" dy="0">Web browsers, code editors, compilers, runtime engines,</tspan>
+        <tspan x="10" dy="12">CLI shell sessions, and unprivileged user worker processes.</tspan>
+      </text>
+      <rect width="346" height="52" rx="5" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Content 2: Privilege Constraints -->
+    <g transform="translate(12, 94)">
+      <rect width="346" height="66" rx="5" fill="var(--diagram-surface-subtle)"/>
+      <text x="10" y="16" font-size="9.5" font-weight="750" fill="var(--diagram-title)">Hardware &amp; Execution Restrictions</text>
+      <text x="10" y="32" font-size="8.2" fill="var(--diagram-text)">
+        <tspan x="10" dy="0">• Cannot execute privileged CPU instructions (in, out, cli, hlt).</tspan>
+        <tspan x="10" dy="12">• Cannot directly read or write physical hardware registers.</tspan>
+        <tspan x="10" dy="12">• Strictly isolated within a private virtual address space.</tspan>
+      </text>
+      <rect width="346" height="66" rx="5" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Content 3: Failure Isolation -->
+    <g transform="translate(12, 168)">
+      <rect width="346" height="60" rx="5" fill="var(--diagram-surface-subtle)"/>
+      <text x="10" y="16" font-size="9.5" font-weight="750" fill="var(--diagram-title)">Fault Isolation (Zero System Impact)</text>
+      <text x="10" y="32" font-size="8.2" fill="var(--diagram-text-muted)">
+        <tspan x="10" dy="0">A segmentation fault, null-pointer dereference, or infinite</tspan>
+        <tspan x="10" dy="12">user execution loop crashes only the offending process.</tspan>
+      </text>
+      <rect width="346" height="60" rx="5" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Content 4: System Call Trigger -->
+    <g transform="translate(12, 236)">
+      <rect width="346" height="64" rx="5" fill="var(--user-surface)"/>
+      <text x="10" y="16" font-size="9.5" font-weight="750" fill="var(--user-accent)">Invoking OS Services (System Call)</text>
+      <text x="10" y="32" font-size="8.2" fill="var(--user-text)">
+        <tspan x="10" dy="0">When application needs disk, RAM, or network, it</tspan>
+        <tspan x="10" dy="12">executes <tspan class="mono" font-weight="700">syscall</tspan> instruction (e.g. read(), write()).</tspan>
+      </text>
+      <rect width="346" height="64" rx="5" fill="none" stroke="var(--user-border)" stroke-width="1"/>
+    </g>
+
+    <rect width="370" height="310" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Center Hub: Trap & Mode Switch Mechanics (x=425, y=60, width=190, height=310) -->
+  <g transform="translate(425, 60)">
+    <rect width="190" height="310" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 182 0 Q 190 0 190 8 L 190 24 L 0 24 Z" fill="var(--trap-surface)"/>
+    <line x1="0" y1="24" x2="190" y2="24" stroke="var(--trap-border)" stroke-width="1"/>
+    <text x="10" y="16" font-size="9.5" font-weight="800" fill="var(--trap-text)" letter-spacing="0.3">HARDWARE GATE</text>
+    <rect x="124" y="4" width="58" height="15" rx="3" fill="var(--trap-accent)"/>
+    <text x="153" y="15" font-size="8" font-weight="750" fill="var(--badge-trap-text)" text-anchor="middle">MODE BIT</text>
+
+    <!-- Step 1: System Call Trap -->
+    <g transform="translate(10, 32)">
+      <rect width="170" height="52" rx="4" fill="var(--diagram-surface-subtle)"/>
+      <text x="8" y="14" font-size="8.5" font-weight="800" fill="var(--trap-accent)">1. Trap / Syscall Trigger</text>
+      <text x="8" y="28" font-size="7.5" fill="var(--diagram-text)">App loads call # in register;</text>
+      <text x="8" y="40" font-size="7.5" fill="var(--diagram-text-muted)">executes software trap.</text>
+      <rect width="170" height="52" rx="4" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Step 2: Mode Bit Flip -->
+    <g transform="translate(10, 92)">
+      <rect width="170" height="58" rx="4" fill="var(--trap-surface)"/>
+      <text x="8" y="14" font-size="8.5" font-weight="800" fill="var(--trap-text)">2. Hardware Mode Flip</text>
+      <text x="8" y="28" font-size="8" font-weight="700" fill="var(--trap-accent)">Mode Bit: 1 → 0 (Privileged)</text>
+      <text x="8" y="42" font-size="7.5" fill="var(--diagram-text-muted)">Stack switch to Kernel %rsp.</text>
+      <rect width="170" height="58" rx="4" fill="none" stroke="var(--trap-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Step 3: Kernel Execution -->
+    <g transform="translate(10, 158)">
+      <rect width="170" height="54" rx="4" fill="var(--diagram-surface-subtle)"/>
+      <text x="8" y="14" font-size="8.5" font-weight="800" fill="var(--kernel-accent)">3. IDT / Syscall Table</text>
+      <text x="8" y="28" font-size="7.5" fill="var(--diagram-text)">Vectors to handler routine;</text>
+      <text x="8" y="40" font-size="7.5" fill="var(--diagram-text-muted)">validates buffer pointers.</text>
+      <rect width="170" height="54" rx="4" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Step 4: Return From Trap -->
+    <g transform="translate(10, 220)">
+      <rect width="170" height="58" rx="4" fill="var(--diagram-surface-subtle)"/>
+      <text x="8" y="14" font-size="8.5" font-weight="800" fill="var(--flow-return)">4. Return from Trap</text>
+      <text x="8" y="28" font-size="8" font-weight="700" fill="var(--flow-return)">Mode Bit: 0 → 1 (User)</text>
+      <text x="8" y="42" font-size="7.5" fill="var(--diagram-text-muted)">sysret restores user context.</text>
+      <rect width="170" height="58" rx="4" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <rect width="190" height="310" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Connectors through Hub -->
+  <!-- Forward System Call line (from left to center, then center to right) -->
+  <line x1="410" y1="120" x2="425" y2="120" stroke="var(--flow-call)" stroke-width="2" class="pulse-call" marker-end="url(#arrow-call)"/>
+  <line x1="615" y1="120" x2="630" y2="120" stroke="var(--flow-call)" stroke-width="2" class="pulse-call" marker-end="url(#arrow-call)"/>
+
+  <!-- Return Flow line (from right to center, then center to left) -->
+  <line x1="630" y1="300" x2="615" y2="300" stroke="var(--flow-return)" stroke-width="2" class="pulse-ret" marker-end="url(#arrow-ret)"/>
+  <line x1="425" y1="300" x2="410" y2="300" stroke="var(--flow-return)" stroke-width="2" class="pulse-ret" marker-end="url(#arrow-ret)"/>
+
+  <!-- Right Panel: Kernel Mode (Ring 0, Mode Bit = 0) (x=630, y=60, width=370, height=310) -->
+  <g transform="translate(630, 60)">
+    <rect width="370" height="310" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 362 0 Q 370 0 370 8 L 370 24 L 0 24 Z" fill="var(--kernel-surface)"/>
+    <line x1="0" y1="24" x2="370" y2="24" stroke="var(--kernel-border)" stroke-width="1"/>
+    <text x="12" y="16" font-size="9.5" font-weight="800" fill="var(--kernel-text)">KERNEL MODE (RING 0)</text>
+    <rect x="154" y="4" width="84" height="15" rx="3" fill="var(--kernel-accent)"/>
+    <text x="196" y="15" font-size="8.5" font-weight="750" fill="var(--badge-kernel-text)" text-anchor="middle">PRIVILEGED</text>
+    <text x="358" y="15.5" font-size="8" font-weight="650" fill="var(--kernel-accent)" text-anchor="end">Mode Bit = 0</text>
+
+    <!-- Content 1: Kernel Core -->
+    <g transform="translate(12, 34)">
+      <rect width="346" height="52" rx="5" fill="var(--diagram-surface-subtle)"/>
+      <text x="10" y="16" font-size="9.5" font-weight="750" fill="var(--diagram-title)">Executing Operating System Kernel</text>
+      <text x="10" y="32" font-size="8.2" fill="var(--diagram-text-muted)">
+        <tspan x="10" dy="0">Linux kernel, Windows NT executive, XNU core, device</tspan>
+        <tspan x="10" dy="12">drivers, schedulers, and interrupt service routines (ISRs).</tspan>
+      </text>
+      <rect width="346" height="52" rx="5" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Content 2: Privileged Capabilities -->
+    <g transform="translate(12, 94)">
+      <rect width="346" height="66" rx="5" fill="var(--diagram-surface-subtle)"/>
+      <text x="10" y="16" font-size="9.5" font-weight="750" fill="var(--diagram-title)">Full Hardware Privileges &amp; Control</text>
+      <text x="10" y="32" font-size="8.2" fill="var(--diagram-text)">
+        <tspan x="10" dy="0">• Executes all privileged CPU instructions (in, out, hlt, ltr).</tspan>
+        <tspan x="10" dy="12">• Unrestricted read and write access to entire physical RAM.</tspan>
+        <tspan x="10" dy="12">• Programs hardware page tables, timer chips, and IRQ lines.</tspan>
+      </text>
+      <rect width="346" height="66" rx="5" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Content 3: Failure Consequence -->
+    <g transform="translate(12, 168)">
+      <rect width="346" height="60" rx="5" fill="var(--diagram-surface-subtle)"/>
+      <text x="10" y="16" font-size="9.5" font-weight="750" fill="var(--diagram-title)">Failure Consequence (Global System Halt)</text>
+      <text x="10" y="32" font-size="8.2" fill="var(--diagram-text-muted)">
+        <tspan x="10" dy="0">Any unhandled pointer error, driver bug, or state corruption</tspan>
+        <tspan x="10" dy="12">triggers a Kernel Panic or BSOD, halting the physical machine.</tspan>
+      </text>
+      <rect width="346" height="60" rx="5" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Content 4: Hardware Control -->
+    <g transform="translate(12, 236)">
+      <rect width="346" height="64" rx="5" fill="var(--kernel-surface)"/>
+      <text x="10" y="16" font-size="9.5" font-weight="750" fill="var(--kernel-accent)">Fulfilling the System Request</text>
+      <text x="10" y="32" font-size="8.2" fill="var(--kernel-text)">
+        <tspan x="10" dy="0">Allocates page frames, commands DMA controller, reads</tspan>
+        <tspan x="10" dy="12">block devices, and writes return status into CPU registers.</tspan>
+      </text>
+      <rect width="346" height="64" rx="5" fill="none" stroke="var(--kernel-border)" stroke-width="1"/>
+    </g>
+
+    <rect width="370" height="310" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Bottom Comparison Banner (x=40, y=380, width=960, height=48) -->
+  <g transform="translate(40, 380)">
+    <rect width="960" height="48" rx="6" fill="var(--diagram-surface)"/>
+
+    <g transform="translate(20, 16)">
+      <text x="0" y="0" font-size="9.5" font-weight="800" fill="var(--diagram-title)">PRIVILEGE ISOLATION</text>
+      <text x="0" y="14" font-size="8" fill="var(--diagram-text-muted)">
+        <tspan x="0" dy="0">User applications cannot execute privileged</tspan>
+        <tspan x="0" dy="12">hardware CPU instructions directly.</tspan>
+      </text>
+    </g>
+
+    <g transform="translate(340, 16)">
+      <text x="0" y="0" font-size="9.5" font-weight="800" fill="var(--diagram-title)">GATEWAY DISPATCH (TRAP)</text>
+      <text x="0" y="14" font-size="8" fill="var(--diagram-text-muted)">
+        <tspan x="0" dy="0">All hardware requests transition safely</tspan>
+        <tspan x="0" dy="12">through the kernel system call table.</tspan>
+      </text>
+    </g>
+
+    <g transform="translate(670, 16)">
+      <text x="0" y="0" font-size="9.5" font-weight="800" fill="var(--diagram-title)">CONTAINMENT BOUNDARY</text>
+      <text x="0" y="14" font-size="8" fill="var(--diagram-text-muted)">
+        <tspan x="0" dy="0">User faults crash only the offending process;</tspan>
+        <tspan x="0" dy="12">kernel space remains completely protected.</tspan>
+      </text>
+    </g>
+
+    <rect width="960" height="48" rx="6" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+</svg>

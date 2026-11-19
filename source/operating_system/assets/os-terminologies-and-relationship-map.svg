@@ -1,0 +1,314 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 440" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Core Operating System Terminologies &amp; Relationship Architecture</title>
+  <desc id="desc">Conceptual relationship map detailing fundamental operating system terminology, illustrating the lifecycle transitions between programs, processes, threads, system calls, the kernel, and physical hardware.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+
+        /* Pillar 1: Execution (Blue) */
+        --p1-surface: #EFF6FF;
+        --p1-border: #BFDBFE;
+        --p1-accent: #2563EB;
+        --p1-text: #1D4ED8;
+        --badge-p1-text: #FFFFFF;
+
+        /* Pillar 2: Mediation Flow (Purple) */
+        --p2-surface: #F5F3FF;
+        --p2-border: #DDD6FE;
+        --p2-accent: #7C3AED;
+        --p2-text: #6D28D9;
+        --badge-p2-text: #FFFFFF;
+
+        /* Pillar 3: Storage and Memory (Emerald) */
+        --p3-surface: #ECFDF5;
+        --p3-border: #A7F3D0;
+        --p3-accent: #059669;
+        --p3-text: #047857;
+        --badge-p3-text: #FFFFFF;
+
+        --edge-flow: #64748B;
+        --edge-active: #7C3AED;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+
+          /* Pillar 1 */
+          --p1-surface: #172554;
+          --p1-border: #1E40AF;
+          --p1-accent: #60A5FA;
+          --p1-text: #BFDBFE;
+          --badge-p1-text: #0F172A;
+
+          /* Pillar 2 */
+          --p2-surface: #2E1065;
+          --p2-border: #581C87;
+          --p2-accent: #C084FC;
+          --p2-text: #E9D5FF;
+          --badge-p2-text: #0F172A;
+
+          /* Pillar 3 */
+          --p3-surface: #064E3B;
+          --p3-border: #065F46;
+          --p3-accent: #34D399;
+          --p3-text: #A7F3D0;
+          --badge-p3-text: #022C22;
+
+          --edge-flow: #475569;
+          --edge-active: #C084FC;
+        }
+      }
+
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      .mono {
+        font-family: "SF Mono", "Monaco", "Inconsolata", "Fira Mono", "Droid Sans Mono", monospace;
+      }
+    </style>
+
+    <marker id="term-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--p2-accent)"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1040" height="440" rx="12" fill="var(--diagram-bg)"/>
+  <rect width="1040" height="440" rx="12" fill="none" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+
+  <!-- Top Title Bar -->
+  <g transform="translate(40, 18)">
+    <rect width="960" height="30" rx="6" fill="var(--diagram-surface)"/>
+    <text x="14" y="20" font-size="12" font-weight="800" fill="var(--diagram-title)" letter-spacing="0.4">FUNDAMENTAL OPERATING SYSTEM TERMINOLOGIES &amp; RELATIONSHIPS</text>
+    <text x="946" y="20" font-size="10.5" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="end">Taxonomy and Structural Roles from Static Binaries to Kernel Dispatch</text>
+    <rect width="960" height="30" rx="6" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- 3 Major Architectural Panels (Width=306 each, gap=21px: 40 + (306+21)*2 = 40+654 = 694 + 306 = 1000) -->
+
+  <!-- Panel 1: Execution Mechanics (x=40, width=306) -->
+  <g transform="translate(40, 58)">
+    <rect width="306" height="312" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 298 0 Q 306 0 306 8 L 306 24 L 0 24 Z" fill="var(--p1-surface)"/>
+    <line x1="0" y1="24" x2="306" y2="24" stroke="var(--p1-border)" stroke-width="1"/>
+    <text x="12" y="16" font-size="9" font-weight="800" fill="var(--p1-text)">EXECUTION CONCEPTS</text>
+    <rect x="136" y="4" width="68" height="15" rx="3" fill="var(--p1-accent)"/>
+    <text x="170" y="15" font-size="8" font-weight="750" fill="var(--badge-p1-text)" text-anchor="middle">LIFECYCLE</text>
+    <text x="294" y="15.5" font-size="7.5" font-weight="650" fill="var(--p1-text)" text-anchor="end">Active Runtime</text>
+
+    <!-- Term 1: Program -->
+    <g transform="translate(10, 32)">
+      <rect width="286" height="48" rx="4" fill="var(--diagram-surface-subtle)"/>
+      <text x="10" y="15" font-size="9" font-weight="750" fill="var(--p1-accent)">Program (Passive Entity)</text>
+      <text x="10" y="29" font-size="8.2" fill="var(--diagram-text)">Compiled binary instructions stored statically on disk</text>
+      <text x="10" y="41" font-size="7.5" fill="var(--diagram-text-muted)">e.g. /usr/bin/chrome, a.out, python3, nginx.exe</text>
+      <rect width="286" height="48" rx="4" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Term 2: Process -->
+    <g transform="translate(10, 86)">
+      <rect width="286" height="56" rx="4" fill="var(--diagram-surface-subtle)"/>
+      <text x="10" y="15" font-size="9" font-weight="750" fill="var(--p1-accent)">Process (Active Entity)</text>
+      <text x="10" y="29" font-size="8.2" fill="var(--diagram-text)">Program in active execution with dedicated PID and state;</text>
+      <text x="10" y="41" font-size="8.2" fill="var(--diagram-text)">owns virtual address space (code, data, heap, stack) &amp; PCB.</text>
+      <text x="10" y="52" font-size="7.5" fill="var(--diagram-text-muted)">e.g. Running browser instance with allocated memory (PID 4821)</text>
+      <rect width="286" height="56" rx="4" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Term 3: Thread -->
+    <g transform="translate(10, 148)">
+      <rect width="286" height="56" rx="4" fill="var(--diagram-surface-subtle)"/>
+      <text x="10" y="15" font-size="9" font-weight="750" fill="var(--p1-accent)">Thread (Lightweight Process)</text>
+      <text x="10" y="29" font-size="8.2" fill="var(--diagram-text)">Smallest unit of CPU dispatching. Shares code and memory</text>
+      <text x="10" y="41" font-size="8.2" fill="var(--diagram-text)">with parent process while keeping private PC, registers &amp; stack.</text>
+      <text x="10" y="52" font-size="7.5" fill="var(--diagram-text-muted)">e.g. Multiple tabs or worker threads in a browser process</text>
+      <rect width="286" height="56" rx="4" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Term 4: Task / Scheduler -->
+    <g transform="translate(10, 210)">
+      <rect width="286" height="50" rx="4" fill="var(--diagram-surface-subtle)"/>
+      <text x="10" y="15" font-size="9" font-weight="750" fill="var(--p1-accent)">Task &amp; Context Switching</text>
+      <text x="10" y="29" font-size="8.2" fill="var(--diagram-text)">Schedulable unit of CPU execution allocated via preemptive timers;</text>
+      <text x="10" y="41" font-size="7.8" fill="var(--diagram-text-muted)">OS saves/restores state via PCB/TCB hardware registers.</text>
+      <rect width="286" height="50" rx="4" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Term 5: Concurrency -->
+    <g transform="translate(10, 266)">
+      <rect width="286" height="38" rx="4" fill="var(--p1-surface)"/>
+      <text x="10" y="15" font-size="8.5" font-weight="750" fill="var(--p1-text)">Throughput vs. Turnaround Time</text>
+      <text x="10" y="28" font-size="7.8" fill="var(--diagram-text-muted)">Throughput = completed jobs/hr; Turnaround = submission to end.</text>
+      <rect width="286" height="38" rx="4" fill="none" stroke="var(--p1-border)" stroke-width="1"/>
+    </g>
+
+    <rect width="306" height="312" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Panel 2: Interaction Flow & Kernel Gate (x=367, width=306) -->
+  <g transform="translate(367, 58)">
+    <rect width="306" height="312" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 298 0 Q 306 0 306 8 L 306 24 L 0 24 Z" fill="var(--p2-surface)"/>
+    <line x1="0" y1="24" x2="306" y2="24" stroke="var(--p2-border)" stroke-width="1"/>
+    <text x="12" y="16" font-size="9" font-weight="800" fill="var(--p2-text)">MEDIATION FLOW</text>
+    <rect x="118" y="4" width="66" height="15" rx="3" fill="var(--p2-accent)"/>
+    <text x="151" y="15" font-size="8" font-weight="750" fill="var(--badge-p2-text)" text-anchor="middle">HIERARCHY</text>
+    <text x="294" y="15.5" font-size="7.5" font-weight="650" fill="var(--p2-text)" text-anchor="end">Gate to Silicon</text>
+
+    <!-- Term 1: User & Shell -->
+    <g transform="translate(10, 32)">
+      <rect width="286" height="48" rx="4" fill="var(--diagram-surface-subtle)"/>
+      <text x="10" y="15" font-size="9" font-weight="750" fill="var(--p2-accent)">1. Shell (CLI / GUI Interpreter)</text>
+      <text x="10" y="29" font-size="8.2" fill="var(--diagram-text)">User-space command interpreter or desktop window compositor;</text>
+      <text x="10" y="41" font-size="7.8" fill="var(--diagram-text-muted)">translates user intent into calls (Bash, Zsh, GNOME, Finder).</text>
+      <rect width="286" height="48" rx="4" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Term 2: System Call -->
+    <g transform="translate(10, 86)">
+      <rect width="286" height="56" rx="4" fill="var(--diagram-surface-subtle)"/>
+      <text x="10" y="15" font-size="9" font-weight="750" fill="var(--p2-accent)">2. System Call (The Trap Gate)</text>
+      <text x="10" y="29" font-size="8.2" fill="var(--diagram-text)">Programmatic request triggering privileged hardware trap;</text>
+      <text x="10" y="41" font-size="8.2" fill="var(--diagram-text)">triggers mode switch: User (Bit 1) → Kernel (Bit 0) via IDT.</text>
+      <text x="10" y="52" font-size="7.5" fill="var(--diagram-text-muted)">e.g. sys_read(), sys_write(), sys_fork(), sys_mmap(), sys_kill()</text>
+      <rect width="286" height="56" rx="4" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Term 3: Kernel Core -->
+    <g transform="translate(10, 148)">
+      <rect width="286" height="56" rx="4" fill="var(--diagram-surface-subtle)"/>
+      <text x="10" y="15" font-size="9" font-weight="750" fill="var(--p2-accent)">3. Kernel (The Core of OS)</text>
+      <text x="10" y="29" font-size="8.2" fill="var(--diagram-text)">Privileged resident supervisor software residing in RAM;</text>
+      <text x="10" y="41" font-size="8.2" fill="var(--diagram-text)">arbitrates CPU time slices, memory pages, files, and security.</text>
+      <text x="10" y="52" font-size="7.5" fill="var(--diagram-text-muted)">Monolithic (Linux) vs Microkernel (Mach, QNX, Fuchsia)</text>
+      <rect width="286" height="56" rx="4" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Term 4: Device Driver -->
+    <g transform="translate(10, 210)">
+      <rect width="286" height="50" rx="4" fill="var(--diagram-surface-subtle)"/>
+      <text x="10" y="15" font-size="9" font-weight="750" fill="var(--p2-accent)">4. Device Driver (Hardware Adapter)</text>
+      <text x="10" y="29" font-size="8.2" fill="var(--diagram-text)">Kernel component translating generic POSIX system calls</text>
+      <text x="10" y="41" font-size="7.8" fill="var(--diagram-text-muted)">into device-specific register commands, MMIO &amp; DMA channels.</text>
+      <rect width="286" height="50" rx="4" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Term 5: Hardware -->
+    <g transform="translate(10, 266)">
+      <rect width="286" height="38" rx="4" fill="var(--p2-surface)"/>
+      <text x="10" y="15" font-size="8.5" font-weight="750" fill="var(--p2-text)">5. Bare-Metal Hardware Silicon</text>
+      <text x="10" y="28" font-size="7.8" fill="var(--diagram-text-muted)">Physical CPU cores, RAM, PCIe buses, SSDs &amp; network NICs.</text>
+      <rect width="286" height="38" rx="4" fill="none" stroke="var(--p2-border)" stroke-width="1"/>
+    </g>
+
+    <rect width="306" height="312" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Panel 3: Storage & Memory Concepts (x=694, width=306) -->
+  <g transform="translate(694, 58)">
+    <rect width="306" height="312" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 298 0 Q 306 0 306 8 L 306 24 L 0 24 Z" fill="var(--p3-surface)"/>
+    <line x1="0" y1="24" x2="306" y2="24" stroke="var(--p3-border)" stroke-width="1"/>
+    <text x="12" y="16" font-size="9" font-weight="800" fill="var(--p3-text)">STORAGE &amp; MEMORY</text>
+    <rect x="136" y="4" width="72" height="15" rx="3" fill="var(--p3-accent)"/>
+    <text x="172" y="15" font-size="8" font-weight="750" fill="var(--badge-p3-text)" text-anchor="middle">STRUCTURES</text>
+    <text x="294" y="15.5" font-size="7.5" font-weight="650" fill="var(--p3-text)" text-anchor="end">Disks &amp; Pages</text>
+
+    <!-- Term 1: File -->
+    <g transform="translate(10, 32)">
+      <rect width="286" height="48" rx="4" fill="var(--diagram-surface-subtle)"/>
+      <text x="10" y="15" font-size="9" font-weight="750" fill="var(--p3-accent)">File (Named Byte Stream)</text>
+      <text x="10" y="29" font-size="8.2" fill="var(--diagram-text)">Logical collection of related persistent bytes stored on storage;</text>
+      <text x="10" y="41" font-size="7.8" fill="var(--diagram-text-muted)">accessed via uniform file descriptors (e.g. notes.txt, db.sqlite).</text>
+      <rect width="286" height="48" rx="4" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Term 2: Directory -->
+    <g transform="translate(10, 86)">
+      <rect width="286" height="56" rx="4" fill="var(--diagram-surface-subtle)"/>
+      <text x="10" y="15" font-size="9" font-weight="750" fill="var(--p3-accent)">Directory (Container Table)</text>
+      <text x="10" y="29" font-size="8.2" fill="var(--diagram-text)">Namespace mapping human paths to storage inode addresses;</text>
+      <text x="10" y="41" font-size="8.2" fill="var(--diagram-text)">organizes hierarchical parent-child directory trees.</text>
+      <text x="10" y="52" font-size="7.5" fill="var(--diagram-text-muted)">e.g. /home/user/docs, C:\Program Files, /var/log/syslog</text>
+      <rect width="286" height="56" rx="4" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Term 3: File System -->
+    <g transform="translate(10, 148)">
+      <rect width="286" height="56" rx="4" fill="var(--diagram-surface-subtle)"/>
+      <text x="10" y="15" font-size="9" font-weight="750" fill="var(--p3-accent)">File System (Storage Format)</text>
+      <text x="10" y="29" font-size="8.2" fill="var(--diagram-text)">Software mechanism controlling how data is structured, indexed,</text>
+      <text x="10" y="41" font-size="8.2" fill="var(--diagram-text)">and retrieved on physical media (e.g. ext4, XFS, NTFS, APFS).</text>
+      <text x="10" y="52" font-size="7.5" fill="var(--diagram-text-muted)">Controls inodes, directory entries, journaling &amp; block allocation.</text>
+      <rect width="286" height="56" rx="4" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Term 4: Memory & Virtual RAM -->
+    <g transform="translate(10, 210)">
+      <rect width="286" height="50" rx="4" fill="var(--diagram-surface-subtle)"/>
+      <text x="10" y="15" font-size="9" font-weight="750" fill="var(--p3-accent)">RAM &amp; Virtual Memory</text>
+      <text x="10" y="29" font-size="8.2" fill="var(--diagram-text)">Physical memory space mapped via hardware MMU page tables;</text>
+      <text x="10" y="41" font-size="7.8" fill="var(--diagram-text-muted)">enables virtual isolation, on-demand paging &amp; disk swap space.</text>
+      <rect width="286" height="50" rx="4" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Term 5: I/O Spooling -->
+    <g transform="translate(10, 266)">
+      <rect width="286" height="38" rx="4" fill="var(--p3-surface)"/>
+      <text x="10" y="15" font-size="8.5" font-weight="750" fill="var(--p3-text)">I/O Spooling &amp; Buffering</text>
+      <text x="10" y="28" font-size="7.8" fill="var(--diagram-text-muted)">Buffers asynchronous device transfers (printers, NICs, disks).</text>
+      <rect width="286" height="38" rx="4" fill="none" stroke="var(--p3-border)" stroke-width="1"/>
+    </g>
+
+    <rect width="306" height="312" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Bottom Takeaway Rail (x=40, y=380, width=960, height=48) -->
+  <g transform="translate(40, 380)">
+    <rect width="960" height="48" rx="6" fill="var(--diagram-surface)"/>
+
+    <g transform="translate(20, 16)">
+      <text x="0" y="0" font-size="9.5" font-weight="800" fill="var(--diagram-title)">PASSIVE TO ACTIVE</text>
+      <text x="0" y="14" font-size="8" fill="var(--diagram-text-muted)">
+        <tspan x="0" dy="0">Programs on disk transform into active</tspan>
+        <tspan x="0" dy="12">processes in RAM with allocated threads and PCBs.</tspan>
+      </text>
+    </g>
+
+    <g transform="translate(340, 16)">
+      <text x="0" y="0" font-size="9.5" font-weight="800" fill="var(--diagram-title)">UNIFIED GATEWAY</text>
+      <text x="0" y="14" font-size="8" fill="var(--diagram-text-muted)">
+        <tspan x="0" dy="0">Shells and applications interface with</tspan>
+        <tspan x="0" dy="12">the kernel strictly through validated system calls.</tspan>
+      </text>
+    </g>
+
+    <g transform="translate(670, 16)">
+      <text x="0" y="0" font-size="9.5" font-weight="800" fill="var(--diagram-title)">PERSISTENT ABSTRACTION</text>
+      <text x="0" y="14" font-size="8" fill="var(--diagram-text-muted)">
+        <tspan x="0" dy="0">File systems abstract raw block sectors</tspan>
+        <tspan x="0" dy="12">into structured hierarchical directories and files.</tspan>
+      </text>
+    </g>
+
+    <rect width="960" height="48" rx="6" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+</svg>

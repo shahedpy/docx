@@ -1,0 +1,389 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 380" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Operating System Execution Lifecycle &amp; Working Flow</title>
+  <desc id="desc">Step-by-step sequential workflow illustrating how an operating system processes a user action: from application invocation and system call dispatch to kernel resource allocation, hardware driver interaction, and interrupt-driven response.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+
+        /* Step 1: User (Blue) */
+        --s1-surface: #EFF6FF;
+        --s1-border: #BFDBFE;
+        --s1-accent: #2563EB;
+        --s1-text: #1D4ED8;
+        --badge-s1-text: #FFFFFF;
+
+        /* Step 2: System Call (Amber) */
+        --s2-surface: #FFFBEB;
+        --s2-border: #FDE68A;
+        --s2-accent: #D97706;
+        --s2-text: #B45309;
+        --badge-s2-text: #FFFFFF;
+
+        /* Step 3: Kernel Allocation (Purple) */
+        --s3-surface: #F5F3FF;
+        --s3-border: #DDD6FE;
+        --s3-accent: #7C3AED;
+        --s3-text: #6D28D9;
+        --badge-s3-text: #FFFFFF;
+
+        /* Step 4: Hardware Driver (Dark Navy) */
+        --s4-surface: #0F172A;
+        --s4-border: #334155;
+        --s4-accent: #38BDF8;
+        --s4-text: #F8FAFC;
+        --badge-s4-text: #0F172A;
+
+        /* Step 5: Response (Emerald) */
+        --s5-surface: #ECFDF5;
+        --s5-border: #A7F3D0;
+        --s5-accent: #059669;
+        --s5-text: #047857;
+        --badge-s5-text: #FFFFFF;
+
+        --edge-flow: #64748B;
+        --edge-active: #2563EB;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+
+          /* Step 1 */
+          --s1-surface: #172554;
+          --s1-border: #1E40AF;
+          --s1-accent: #60A5FA;
+          --s1-text: #BFDBFE;
+          --badge-s1-text: #0F172A;
+
+          /* Step 2 */
+          --s2-surface: #451A03;
+          --s2-border: #78350F;
+          --s2-accent: #FBBF24;
+          --s2-text: #FDE68A;
+          --badge-s2-text: #451A03;
+
+          /* Step 3 */
+          --s3-surface: #2E1065;
+          --s3-border: #581C87;
+          --s3-accent: #C084FC;
+          --s3-text: #E9D5FF;
+          --badge-s3-text: #0F172A;
+
+          /* Step 4 */
+          --s4-surface: #020617;
+          --s4-border: #1E293B;
+          --s4-accent: #38BDF8;
+          --s4-text: #F8FAFC;
+          --badge-s4-text: #0F172A;
+
+          /* Step 5 */
+          --s5-surface: #064E3B;
+          --s5-border: #065F46;
+          --s5-accent: #34D399;
+          --s5-text: #A7F3D0;
+          --badge-s5-text: #022C22;
+
+          --edge-flow: #475569;
+          --edge-active: #60A5FA;
+        }
+      }
+
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      .mono {
+        font-family: "SF Mono", "Monaco", "Inconsolata", "Fira Mono", "Droid Sans Mono", monospace;
+      }
+
+      @keyframes flowPacket {
+        0% { stroke-dashoffset: 16; }
+        100% { stroke-dashoffset: 0; }
+      }
+
+      .pulse-flow {
+        stroke-dasharray: 4 4;
+        animation: flowPacket 1.2s linear infinite;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .pulse-flow {
+          animation: none !important;
+        }
+      }
+    </style>
+
+    <marker id="flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--edge-active)"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1040" height="380" rx="12" fill="var(--diagram-bg)"/>
+  <rect width="1040" height="380" rx="12" fill="none" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+
+  <!-- Top Title Bar -->
+  <g transform="translate(40, 18)">
+    <rect width="960" height="30" rx="6" fill="var(--diagram-surface)"/>
+    <text x="14" y="20" font-size="12" font-weight="800" fill="var(--diagram-title)" letter-spacing="0.4">OPERATING SYSTEM 5-STAGE WORKING PIPELINE</text>
+    <text x="946" y="20" font-size="10.5" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="end">Execution Lifecycle from User Intent to Bare-Metal Hardware Output</text>
+    <rect width="960" height="30" rx="6" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- 5 Sequential Pipeline Stages (Width=176 each, Spacing=20px: 40 + (176+20)*4 = 40+784 = 824 + 176 = 1000) -->
+
+  <!-- STAGE 1: User Request -->
+  <g transform="translate(40, 60)">
+    <rect width="176" height="236" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 168 0 Q 176 0 176 8 L 176 26 L 0 26 Z" fill="var(--s1-surface)"/>
+    <line x1="0" y1="26" x2="176" y2="26" stroke="var(--s1-border)" stroke-width="1"/>
+    <text x="10" y="17" font-size="9" font-weight="800" fill="var(--s1-text)">1. USER REQUEST</text>
+    <rect x="130" y="5" width="38" height="15" rx="3" fill="var(--s1-accent)"/>
+    <text x="149" y="16" font-size="8" font-weight="750" fill="var(--badge-s1-text)" text-anchor="middle">USER</text>
+
+    <!-- Sub-content -->
+    <g transform="translate(10, 36)">
+      <rect width="156" height="42" rx="4" fill="var(--diagram-surface-subtle)"/>
+      <text x="8" y="14" font-size="8.5" font-weight="750" fill="var(--diagram-title)">Application Launch</text>
+      <text x="8" y="26" font-size="7.5" fill="var(--diagram-text-muted)">User opens browser, editor,</text>
+      <text x="8" y="36" font-size="7.5" fill="var(--diagram-text-muted)">or inputs CLI command.</text>
+      <rect width="156" height="42" rx="4" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <g transform="translate(10, 86)">
+      <rect width="156" height="66" rx="4" fill="var(--diagram-surface-subtle)"/>
+      <text x="8" y="14" font-size="8.5" font-weight="750" fill="var(--diagram-title)">Runtime Action</text>
+      <text x="8" y="27" font-size="7.5" fill="var(--diagram-text)">Process requests action:</text>
+      <text x="8" y="40" font-size="7.5" fill="var(--diagram-text-muted)">• Open local file</text>
+      <text x="8" y="51" font-size="7.5" fill="var(--diagram-text-muted)">• Allocate heap RAM</text>
+      <text x="8" y="62" font-size="7.5" fill="var(--diagram-text-muted)">• Connect to socket</text>
+      <rect width="156" height="66" rx="4" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <g transform="translate(10, 160)">
+      <rect width="156" height="64" rx="4" fill="var(--s1-surface)"/>
+      <text x="8" y="14" font-size="8" font-weight="800" fill="var(--s1-accent)">Execution Context</text>
+      <text x="8" y="28" font-size="7.5" font-weight="700" fill="var(--s1-text)">Ring 3 (User Mode)</text>
+      <text x="8" y="42" font-size="7.5" fill="var(--s1-text)">Mode Bit = 1</text>
+      <text x="8" y="54" font-size="7" fill="var(--diagram-text-muted)">Unprivileged instructions</text>
+      <rect width="156" height="64" rx="4" fill="none" stroke="var(--s1-border)" stroke-width="1"/>
+    </g>
+
+    <rect width="176" height="236" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Flow Connector 1 -> 2 -->
+  <line x1="216" y1="178" x2="236" y2="178" stroke="var(--edge-active)" stroke-width="2" class="pulse-flow" marker-end="url(#flow-arrow)"/>
+
+  <!-- STAGE 2: System Call Dispatch -->
+  <g transform="translate(236, 60)">
+    <rect width="176" height="236" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 168 0 Q 176 0 176 8 L 176 26 L 0 26 Z" fill="var(--s2-surface)"/>
+    <line x1="0" y1="26" x2="176" y2="26" stroke="var(--s2-border)" stroke-width="1"/>
+    <text x="8" y="17" font-size="8.8" font-weight="800" fill="var(--s2-text)">2. SYSTEM CALL</text>
+    <rect x="130" y="5" width="38" height="15" rx="3" fill="var(--s2-accent)"/>
+    <text x="149" y="16" font-size="8" font-weight="750" fill="var(--badge-s2-text)" text-anchor="middle">TRAP</text>
+
+    <!-- Sub-content -->
+    <g transform="translate(10, 36)">
+      <rect width="156" height="42" rx="4" fill="var(--diagram-surface-subtle)"/>
+      <text x="8" y="14" font-size="8.5" font-weight="750" fill="var(--diagram-title)">API Library Invocation</text>
+      <text x="8" y="26" font-size="7.5" fill="var(--diagram-text-muted)">glibc executes wrapper:</text>
+      <text x="8" y="36" font-size="7.5" class="mono" fill="var(--diagram-title)">read(), write(), socket()</text>
+      <rect width="156" height="42" rx="4" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <g transform="translate(10, 86)">
+      <rect width="156" height="66" rx="4" fill="var(--diagram-surface-subtle)"/>
+      <text x="8" y="14" font-size="8.5" font-weight="750" fill="var(--diagram-title)">Hardware Trap Trigger</text>
+      <text x="8" y="27" font-size="7.5" fill="var(--diagram-text)">CPU executes trap:</text>
+      <text x="8" y="40" font-size="7.5" fill="var(--diagram-text-muted)">• <tspan class="mono" font-weight="700">syscall</tspan> or <tspan class="mono" font-weight="700">int 0x80</tspan></text>
+      <text x="8" y="51" font-size="7.5" fill="var(--diagram-text-muted)">• Saves %rip and registers</text>
+      <text x="8" y="62" font-size="7.5" fill="var(--diagram-text-muted)">• Switches to kernel stack</text>
+      <rect width="156" height="66" rx="4" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <g transform="translate(10, 160)">
+      <rect width="156" height="64" rx="4" fill="var(--s2-surface)"/>
+      <text x="8" y="14" font-size="8" font-weight="800" fill="var(--s2-accent)">Mode Transition</text>
+      <text x="8" y="28" font-size="7.5" font-weight="700" fill="var(--s2-text)">Mode Bit: 1 → 0</text>
+      <text x="8" y="42" font-size="7.5" fill="var(--s2-text)">CPU enters Ring 0</text>
+      <text x="8" y="54" font-size="7" fill="var(--diagram-text-muted)">Privileged trap vector lookup</text>
+      <rect width="156" height="64" rx="4" fill="none" stroke="var(--s2-border)" stroke-width="1"/>
+    </g>
+
+    <rect width="176" height="236" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Flow Connector 2 -> 3 -->
+  <line x1="412" y1="178" x2="432" y2="178" stroke="var(--edge-active)" stroke-width="2" class="pulse-flow" marker-end="url(#flow-arrow)"/>
+
+  <!-- STAGE 3: Kernel Validation & Resource Allocation -->
+  <g transform="translate(432, 60)">
+    <rect width="176" height="236" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 168 0 Q 176 0 176 8 L 176 26 L 0 26 Z" fill="var(--s3-surface)"/>
+    <line x1="0" y1="26" x2="176" y2="26" stroke="var(--s3-border)" stroke-width="1"/>
+    <text x="8" y="17" font-size="8.8" font-weight="800" fill="var(--s3-text)">3. KERNEL MGMT</text>
+    <rect x="126" y="5" width="42" height="15" rx="3" fill="var(--s3-accent)"/>
+    <text x="147" y="16" font-size="8" font-weight="750" fill="var(--badge-s3-text)" text-anchor="middle">ALLOC</text>
+
+    <!-- Sub-content -->
+    <g transform="translate(10, 36)">
+      <rect width="156" height="42" rx="4" fill="var(--diagram-surface-subtle)"/>
+      <text x="8" y="14" font-size="8.5" font-weight="750" fill="var(--diagram-title)">Parameter Verification</text>
+      <text x="8" y="26" font-size="7.5" fill="var(--diagram-text-muted)">Kernel checks permissions,</text>
+      <text x="8" y="36" font-size="7.5" fill="var(--diagram-text-muted)">buffer pointers, &amp; bounds.</text>
+      <rect width="156" height="42" rx="4" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <g transform="translate(10, 86)">
+      <rect width="156" height="66" rx="4" fill="var(--diagram-surface-subtle)"/>
+      <text x="8" y="14" font-size="8.5" font-weight="750" fill="var(--diagram-title)">Resource Arbitration</text>
+      <text x="8" y="27" font-size="7.5" fill="var(--diagram-text)">Subsystems allocate:</text>
+      <text x="8" y="40" font-size="7.5" fill="var(--diagram-text-muted)">• RAM page frames</text>
+      <text x="8" y="51" font-size="7.5" fill="var(--diagram-text-muted)">• File descriptor table</text>
+      <text x="8" y="62" font-size="7.5" fill="var(--diagram-text-muted)">• CPU scheduling slot</text>
+      <rect width="156" height="66" rx="4" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <g transform="translate(10, 160)">
+      <rect width="156" height="64" rx="4" fill="var(--s3-surface)"/>
+      <text x="8" y="14" font-size="8" font-weight="800" fill="var(--s3-accent)">State Management</text>
+      <text x="8" y="28" font-size="7.5" font-weight="700" fill="var(--s3-text)">Process state: Waiting</text>
+      <text x="8" y="42" font-size="7.5" fill="var(--s3-text)">Queued for device I/O</text>
+      <text x="8" y="54" font-size="7" fill="var(--diagram-text-muted)">CPU yields to next ready task</text>
+      <rect width="156" height="64" rx="4" fill="none" stroke="var(--s3-border)" stroke-width="1"/>
+    </g>
+
+    <rect width="176" height="236" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Flow Connector 3 -> 4 -->
+  <line x1="608" y1="178" x2="628" y2="178" stroke="var(--edge-active)" stroke-width="2" class="pulse-flow" marker-end="url(#flow-arrow)"/>
+
+  <!-- STAGE 4: Hardware Driver Interaction -->
+  <g transform="translate(628, 60)">
+    <rect width="176" height="236" rx="8" fill="var(--s4-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 168 0 Q 176 0 176 8 L 176 26 L 0 26 Z" fill="#1E293B"/>
+    <text x="8" y="17" font-size="8.8" font-weight="800" fill="var(--s4-accent)">4. DRIVER EXEC</text>
+    <rect x="124" y="5" width="44" height="15" rx="3" fill="var(--s4-accent)"/>
+    <text x="146" y="16" font-size="8" font-weight="750" fill="var(--badge-s4-text)" text-anchor="middle">DEVICE</text>
+
+    <!-- Sub-content -->
+    <g transform="translate(10, 36)">
+      <rect width="156" height="42" rx="4" fill="#0F172A" stroke="var(--s4-border)" stroke-width="1"/>
+      <text x="8" y="14" font-size="8.5" font-weight="750" fill="#F8FAFC">Device Driver Call</text>
+      <text x="8" y="26" font-size="7.5" fill="#94A3B8">Translates generic I/O</text>
+      <text x="8" y="36" font-size="7.5" fill="#94A3B8">to controller commands.</text>
+    </g>
+
+    <g transform="translate(10, 86)">
+      <rect width="156" height="66" rx="4" fill="#0F172A" stroke="var(--s4-border)" stroke-width="1"/>
+      <text x="8" y="14" font-size="8.5" font-weight="750" fill="#F8FAFC">Controller &amp; DMA</text>
+      <text x="8" y="27" font-size="7.5" fill="#38BDF8">Hardware operation:</text>
+      <text x="8" y="40" font-size="7.5" fill="#94A3B8">• DMA transfers data</text>
+      <text x="8" y="51" font-size="7.5" fill="#94A3B8">• Disk fetches sectors</text>
+      <text x="8" y="62" font-size="7.5" fill="#94A3B8">• NIC transmits packets</text>
+    </g>
+
+    <g transform="translate(10, 160)">
+      <rect width="156" height="64" rx="4" fill="#1E293B" stroke="var(--s4-border)" stroke-width="1"/>
+      <text x="8" y="14" font-size="8" font-weight="800" fill="var(--s4-accent)">Hardware Interrupt</text>
+      <text x="8" y="28" font-size="7.5" font-weight="700" fill="#F8FAFC">IRQ signal sent to CPU</text>
+      <text x="8" y="42" font-size="7.5" fill="#94A3B8">Transfer completed</text>
+      <text x="8" y="54" font-size="7" fill="#94A3B8">Kernel ISR triggered</text>
+    </g>
+
+    <rect width="176" height="236" rx="8" fill="none" stroke="var(--s4-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Flow Connector 4 -> 5 -->
+  <line x1="804" y1="178" x2="824" y2="178" stroke="var(--edge-active)" stroke-width="2" class="pulse-flow" marker-end="url(#flow-arrow)"/>
+
+  <!-- STAGE 5: Response, Return from Trap & Output -->
+  <g transform="translate(824, 60)">
+    <rect width="176" height="236" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 168 0 Q 176 0 176 8 L 176 26 L 0 26 Z" fill="var(--s5-surface)"/>
+    <line x1="0" y1="26" x2="176" y2="26" stroke="var(--s5-border)" stroke-width="1"/>
+    <text x="8" y="17" font-size="8.8" font-weight="800" fill="var(--s5-text)">5. RESPONSE</text>
+    <rect x="124" y="5" width="44" height="15" rx="3" fill="var(--s5-accent)"/>
+    <text x="146" y="16" font-size="8" font-weight="750" fill="var(--badge-s5-text)" text-anchor="middle">OUTPUT</text>
+
+    <!-- Sub-content -->
+    <g transform="translate(10, 36)">
+      <rect width="156" height="42" rx="4" fill="var(--diagram-surface-subtle)"/>
+      <text x="8" y="14" font-size="8.5" font-weight="750" fill="var(--diagram-title)">Buffer Delivery</text>
+      <text x="8" y="26" font-size="7.5" fill="var(--diagram-text-muted)">Kernel copies data from</text>
+      <text x="8" y="36" font-size="7.5" fill="var(--diagram-text-muted)">kernel cache to user buffer.</text>
+      <rect width="156" height="42" rx="4" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <g transform="translate(10, 86)">
+      <rect width="156" height="66" rx="4" fill="var(--diagram-surface-subtle)"/>
+      <text x="8" y="14" font-size="8.5" font-weight="750" fill="var(--diagram-title)">Return from Trap</text>
+      <text x="8" y="27" font-size="7.5" fill="var(--diagram-text)">CPU flips Mode Bit:</text>
+      <text x="8" y="40" font-size="7.5" font-weight="700" fill="var(--s5-accent)">• Mode Bit: 0 → 1 (User)</text>
+      <text x="8" y="51" font-size="7.5" fill="var(--diagram-text-muted)">• Restores registers &amp; PC</text>
+      <text x="8" y="62" font-size="7.5" fill="var(--diagram-text-muted)">• Process state: Ready</text>
+      <rect width="156" height="66" rx="4" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <g transform="translate(10, 160)">
+      <rect width="156" height="64" rx="4" fill="var(--s5-surface)"/>
+      <text x="8" y="14" font-size="8" font-weight="800" fill="var(--s5-accent)">User Output Received</text>
+      <text x="8" y="28" font-size="7.5" font-weight="700" fill="var(--s5-text)">Application resumes</text>
+      <text x="8" y="42" font-size="7.5" fill="var(--s5-text)">Renders webpage, writes</text>
+      <text x="8" y="54" font-size="7" fill="var(--diagram-text-muted)">text, or confirms completion.</text>
+      <rect width="156" height="64" rx="4" fill="none" stroke="var(--s5-border)" stroke-width="1"/>
+    </g>
+
+    <rect width="176" height="236" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Bottom Takeaway Rail (x=40, y=312, width=960, height=48) -->
+  <g transform="translate(40, 312)">
+    <rect width="960" height="48" rx="6" fill="var(--diagram-surface)"/>
+
+    <g transform="translate(20, 16)">
+      <text x="0" y="0" font-size="9" font-weight="800" fill="var(--diagram-title)">1. DELEGATION (SYSTEM CALL)</text>
+      <text x="0" y="14" font-size="8" fill="var(--diagram-text-muted)">
+        <tspan x="0" dy="0">Applications never touch raw hardware;</tspan>
+        <tspan x="0" dy="12">all actions pass through verified kernel traps.</tspan>
+      </text>
+    </g>
+
+    <g transform="translate(340, 16)">
+      <text x="0" y="0" font-size="9" font-weight="800" fill="var(--diagram-title)">2. ASYNCHRONOUS I/O &amp; IRQS</text>
+      <text x="0" y="14" font-size="8" fill="var(--diagram-text-muted)">
+        <tspan x="0" dy="0">While devices transfer data, the CPU</tspan>
+        <tspan x="0" dy="12">scheduler switches to other ready processes.</tspan>
+      </text>
+    </g>
+
+    <g transform="translate(670, 16)">
+      <text x="0" y="0" font-size="9" font-weight="800" fill="var(--diagram-title)">3. SEAMLESS PRIVILEGE RETURN</text>
+      <text x="0" y="14" font-size="8" fill="var(--diagram-text-muted)">
+        <tspan x="0" dy="0">Hardware flips back to User Mode, returning</tspan>
+        <tspan x="0" dy="12">control safely to the originating application.</tspan>
+      </text>
+    </g>
+
+    <rect width="960" height="48" rx="6" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+</svg>

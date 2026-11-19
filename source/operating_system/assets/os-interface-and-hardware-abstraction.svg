@@ -1,0 +1,364 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 440" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Operating System as an Interface &amp; Hardware Abstraction Layer</title>
+  <desc id="desc">Architectural diagram illustrating the operating system as the intermediary layer connecting users and applications to physical hardware, showing system call delegation, device abstraction, and interrupt handling.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+
+        /* Layer Tokens */
+        --user-surface: #EFF6FF;
+        --user-border: #BFDBFE;
+        --user-accent: #2563EB;
+        --user-text: #1D4ED8;
+        --badge-user-text: #FFFFFF;
+
+        --app-surface: #F0FDF4;
+        --app-border: #BBF7D0;
+        --app-accent: #16A34A;
+        --app-text: #15803D;
+        --badge-app-text: #FFFFFF;
+
+        --os-surface: #FAF5FF;
+        --os-border: #E9D5FF;
+        --os-accent: #7C3AED;
+        --os-text: #6D28D9;
+        --badge-os-text: #FFFFFF;
+
+        --hw-surface: #0F172A;
+        --hw-border: #334155;
+        --hw-accent: #38BDF8;
+        --hw-text: #F8FAFC;
+        --badge-hw-text: #0F172A;
+
+        /* Flow and Connectors */
+        --flow-down: #2563EB;
+        --flow-up: #16A34A;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+
+          /* Layer Tokens */
+          --user-surface: #172554;
+          --user-border: #1E40AF;
+          --user-accent: #60A5FA;
+          --user-text: #BFDBFE;
+          --badge-user-text: #0F172A;
+
+          --app-surface: #064E3B;
+          --app-border: #065F46;
+          --app-accent: #34D399;
+          --app-text: #A7F3D0;
+          --badge-app-text: #022C22;
+
+          --os-surface: #2E1065;
+          --os-border: #581C87;
+          --os-accent: #C084FC;
+          --os-text: #E9D5FF;
+          --badge-os-text: #0F172A;
+
+          --hw-surface: #020617;
+          --hw-border: #1E293B;
+          --hw-accent: #38BDF8;
+          --hw-text: #F8FAFC;
+          --badge-hw-text: #0F172A;
+
+          /* Flow and Connectors */
+          --flow-down: #60A5FA;
+          --flow-up: #34D399;
+        }
+      }
+
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      .mono {
+        font-family: "SF Mono", "Monaco", "Inconsolata", "Fira Mono", "Droid Sans Mono", monospace;
+      }
+
+      @keyframes pulseDown {
+        0% { stroke-dashoffset: 24; }
+        100% { stroke-dashoffset: 0; }
+      }
+      @keyframes pulseUp {
+        0% { stroke-dashoffset: -24; }
+        100% { stroke-dashoffset: 0; }
+      }
+
+      .pulse-flow-down {
+        stroke-dasharray: 6 6;
+        animation: pulseDown 1.8s linear infinite;
+      }
+      .pulse-flow-up {
+        stroke-dasharray: 6 6;
+        animation: pulseUp 1.8s linear infinite;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .pulse-flow-down, .pulse-flow-up {
+          animation: none !important;
+        }
+      }
+    </style>
+
+    <!-- Marker Definitions -->
+    <marker id="arrow-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--flow-down)"/>
+    </marker>
+    <marker id="arrow-up" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--flow-up)"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1040" height="440" rx="12" fill="var(--diagram-bg)"/>
+  <rect width="1040" height="440" rx="12" fill="none" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+
+  <!-- Top Title Bar -->
+  <g transform="translate(40, 20)">
+    <rect width="960" height="30" rx="6" fill="var(--diagram-surface)"/>
+    <text x="14" y="20" font-size="12" font-weight="800" fill="var(--diagram-title)" letter-spacing="0.4">OPERATING SYSTEM AS AN INTERFACE &amp; ABSTRACTION LAYER</text>
+    <text x="946" y="20" font-size="10.5" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="end">Bidirectional System Call and Hardware Mediation Pipeline</text>
+    <rect width="960" height="30" rx="6" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Left Request Flow Rail (Descending) -->
+  <g transform="translate(40, 60)">
+    <rect width="36" height="310" rx="6" fill="var(--user-surface)"/>
+    <!-- Top Downward Flow Arrow -->
+    <line x1="18" y1="14" x2="18" y2="38" stroke="var(--flow-down)" stroke-width="2.5" marker-end="url(#arrow-down)"/>
+    <!-- Vertical Text (No Line Crossing) -->
+    <text transform="rotate(-90, 18, 155)" x="18" y="159" font-size="8.5" font-weight="800" fill="var(--user-accent)" text-anchor="middle" letter-spacing="0.8">USER REQUESTS &amp; SYSCALLS</text>
+    <!-- Bottom Downward Flow Arrow -->
+    <line x1="18" y1="272" x2="18" y2="296" stroke="var(--flow-down)" stroke-width="2.5" marker-end="url(#arrow-down)"/>
+    <rect width="36" height="310" rx="6" fill="none" stroke="var(--user-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Right Response Flow Rail (Ascending) -->
+  <g transform="translate(964, 60)">
+    <rect width="36" height="310" rx="6" fill="var(--app-surface)"/>
+    <!-- Top Upward Flow Arrow -->
+    <line x1="18" y1="38" x2="18" y2="14" stroke="var(--flow-up)" stroke-width="2.5" marker-end="url(#arrow-up)"/>
+    <!-- Vertical Text (No Line Crossing) -->
+    <text transform="rotate(90, 18, 155)" x="18" y="159" font-size="8.5" font-weight="800" fill="var(--app-accent)" text-anchor="middle" letter-spacing="0.8">INTERRUPTS &amp; RESULTS</text>
+    <!-- Bottom Upward Flow Arrow -->
+    <line x1="18" y1="296" x2="18" y2="272" stroke="var(--flow-up)" stroke-width="2.5" marker-end="url(#arrow-up)"/>
+    <rect width="36" height="310" rx="6" fill="none" stroke="var(--app-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Main Center Architecture Layers (x=88, width=864) -->
+
+  <!-- Tier 1: User & Interface Tier -->
+  <g transform="translate(88, 60)">
+    <rect width="864" height="66" rx="8" fill="var(--diagram-surface)"/>
+    <!-- Header path with rounded top and square bottom -->
+    <path d="M 0 8 Q 0 0 8 0 L 856 0 Q 864 0 864 8 L 864 22 L 0 22 Z" fill="var(--user-surface)"/>
+    <line x1="0" y1="22" x2="864" y2="22" stroke="var(--user-border)" stroke-width="1"/>
+    <text x="14" y="15" font-size="10" font-weight="800" fill="var(--user-text)" letter-spacing="0.5">TIER 1: USER &amp; INTERFACE SUBSYSTEM (HUMAN INTERACTION POINT)</text>
+    <rect x="734" y="4" width="118" height="15" rx="3" fill="var(--user-accent)"/>
+    <text x="793" y="15" font-size="8.5" font-weight="750" fill="var(--badge-user-text)" text-anchor="middle">USER PERSPECTIVE</text>
+
+    <!-- Sub-boxes (Structured 2-line layout preventing text overflow) -->
+    <g transform="translate(12, 27)">
+      <rect width="268" height="32" rx="5" fill="var(--diagram-surface-subtle)"/>
+      <text x="12" y="14" font-size="9" font-weight="750" fill="var(--diagram-title)">Human Users &amp; Operators</text>
+      <text x="12" y="25" font-size="7.8" font-weight="500" fill="var(--diagram-text-muted)">Developers, Admins &amp; End-Users</text>
+      <rect width="268" height="32" rx="5" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <g transform="translate(292, 27)">
+      <rect width="276" height="32" rx="5" fill="var(--diagram-surface-subtle)"/>
+      <text x="12" y="14" font-size="9" font-weight="750" fill="var(--diagram-title)">Command-Line Shell (CLI)</text>
+      <text x="12" y="25" font-size="7.8" font-weight="500" fill="var(--diagram-text-muted)">Bash, Zsh, PowerShell, fish</text>
+      <rect width="276" height="32" rx="5" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <g transform="translate(580, 27)">
+      <rect width="272" height="32" rx="5" fill="var(--diagram-surface-subtle)"/>
+      <text x="12" y="14" font-size="9" font-weight="750" fill="var(--diagram-title)">Graphical User Interface (GUI)</text>
+      <text x="12" y="25" font-size="7.8" font-weight="500" fill="var(--diagram-text-muted)">GNOME, Aqua, Windows Shell, Touch</text>
+      <rect width="272" height="32" rx="5" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Outer card border (Top-most) -->
+    <rect width="864" height="66" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Tier 2: Application Software Tier -->
+  <g transform="translate(88, 134)">
+    <rect width="864" height="66" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 856 0 Q 864 0 864 8 L 864 22 L 0 22 Z" fill="var(--app-surface)"/>
+    <line x1="0" y1="22" x2="864" y2="22" stroke="var(--app-border)" stroke-width="1"/>
+    <text x="14" y="15" font-size="10" font-weight="800" fill="var(--app-text)" letter-spacing="0.5">TIER 2: APPLICATION PROGRAMS &amp; RUNTIME LIBRARIES (USER SPACE)</text>
+    <rect x="716" y="4" width="136" height="15" rx="3" fill="var(--app-accent)"/>
+    <text x="784" y="15" font-size="8.5" font-weight="750" fill="var(--badge-app-text)" text-anchor="middle">RING 3: USER MODE</text>
+
+    <!-- Sub-boxes (Structured 2-line layout preventing text overflow) -->
+    <g transform="translate(12, 27)">
+      <rect width="268" height="32" rx="5" fill="var(--diagram-surface-subtle)"/>
+      <text x="12" y="14" font-size="9" font-weight="750" fill="var(--diagram-title)">User Applications</text>
+      <text x="12" y="25" font-size="7.8" font-weight="500" fill="var(--diagram-text-muted)">Chrome, Firefox, Office, VS Code</text>
+      <rect width="268" height="32" rx="5" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <g transform="translate(292, 27)">
+      <rect width="276" height="32" rx="5" fill="var(--diagram-surface-subtle)"/>
+      <text x="12" y="14" font-size="9" font-weight="750" fill="var(--diagram-title)">System Daemons &amp; Tools</text>
+      <text x="12" y="25" font-size="7.8" font-weight="500" fill="var(--diagram-text-muted)">PostgreSQL, Nginx, GCC, Python</text>
+      <rect width="276" height="32" rx="5" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <g transform="translate(580, 27)">
+      <rect width="272" height="32" rx="5" fill="var(--diagram-surface-subtle)"/>
+      <text x="12" y="14" font-size="9" font-weight="750" fill="var(--diagram-title)">API &amp; Runtime Libraries</text>
+      <text x="12" y="25" font-size="7.8" font-weight="500" fill="var(--diagram-text-muted)">glibc, POSIX APIs, Win32 DLLs</text>
+      <rect width="272" height="32" rx="5" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    </g>
+
+    <rect width="864" height="66" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Tier 3: Operating System (Kernel & Core Services) -->
+  <g transform="translate(88, 208)">
+    <rect width="864" height="96" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 856 0 Q 864 0 864 8 L 864 22 L 0 22 Z" fill="var(--os-surface)"/>
+    <line x1="0" y1="22" x2="864" y2="22" stroke="var(--os-border)" stroke-width="1"/>
+    <text x="14" y="15" font-size="10" font-weight="800" fill="var(--os-text)" letter-spacing="0.5">TIER 3: OPERATING SYSTEM CORE (HARDWARE ABSTRACTION &amp; RESOURCE MANAGER)</text>
+    <rect x="702" y="4" width="150" height="15" rx="3" fill="var(--os-accent)"/>
+    <text x="777" y="15" font-size="8.5" font-weight="750" fill="var(--badge-os-text)" text-anchor="middle">RING 0: KERNEL MODE</text>
+
+    <!-- Sub-row 1: System Call Interface -->
+    <g transform="translate(12, 28)">
+      <rect width="840" height="26" rx="4" fill="var(--os-surface)"/>
+      <text x="14" y="17" font-size="9.5" font-weight="750" fill="var(--os-accent)">System Call Interface (SCI):</text>
+      <text x="176" y="17" font-size="9" font-weight="500" fill="var(--diagram-text)">sys_read(), sys_write(), sys_fork(), sys_mmap(), sys_socket() — Hardware Privilege Gate</text>
+      <rect width="840" height="26" rx="4" fill="none" stroke="var(--os-border)" stroke-width="1"/>
+    </g>
+
+    <!-- Sub-row 2: 5 Core Kernel Modules -->
+    <g transform="translate(12, 58)">
+      <!-- Module 1 -->
+      <g transform="translate(0, 0)">
+        <rect width="162" height="30" rx="4" fill="var(--diagram-surface-subtle)"/>
+        <text x="8" y="14" font-size="9" font-weight="750" fill="var(--diagram-title)">Process Manager</text>
+        <text x="8" y="24" font-size="7.8" fill="var(--diagram-text-muted)">CPU Scheduling, PCB, IPC</text>
+        <rect width="162" height="30" rx="4" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+      </g>
+      <!-- Module 2 -->
+      <g transform="translate(169, 0)">
+        <rect width="162" height="30" rx="4" fill="var(--diagram-surface-subtle)"/>
+        <text x="8" y="14" font-size="9" font-weight="750" fill="var(--diagram-title)">Memory Manager</text>
+        <text x="8" y="24" font-size="7.8" fill="var(--diagram-text-muted)">Paging, Virtual Memory, TLB</text>
+        <rect width="162" height="30" rx="4" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+      </g>
+      <!-- Module 3 -->
+      <g transform="translate(338, 0)">
+        <rect width="164" height="30" rx="4" fill="var(--diagram-surface-subtle)"/>
+        <text x="8" y="14" font-size="9" font-weight="750" fill="var(--diagram-title)">File System (VFS)</text>
+        <text x="8" y="24" font-size="7.8" fill="var(--diagram-text-muted)">Inodes, ext4, NTFS, APFS</text>
+        <rect width="164" height="30" rx="4" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+      </g>
+      <!-- Module 4 -->
+      <g transform="translate(509, 0)">
+        <rect width="162" height="30" rx="4" fill="var(--diagram-surface-subtle)"/>
+        <text x="8" y="14" font-size="9" font-weight="750" fill="var(--diagram-title)">Device Drivers</text>
+        <text x="8" y="24" font-size="7.8" fill="var(--diagram-text-muted)">Disk, NIC, GPU, USB, Audio</text>
+        <rect width="162" height="30" rx="4" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+      </g>
+      <!-- Module 5 -->
+      <g transform="translate(678, 0)">
+        <rect width="162" height="30" rx="4" fill="var(--diagram-surface-subtle)"/>
+        <text x="8" y="14" font-size="9" font-weight="750" fill="var(--diagram-title)">Security &amp; Errors</text>
+        <text x="8" y="24" font-size="7.8" fill="var(--diagram-text-muted)">ACLs, Interrupts, Faults</text>
+        <rect width="162" height="30" rx="4" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+      </g>
+    </g>
+
+    <rect width="864" height="96" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Tier 4: Computer Hardware Tier -->
+  <g transform="translate(88, 312)">
+    <rect width="864" height="58" rx="8" fill="var(--hw-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 856 0 Q 864 0 864 8 L 864 20 L 0 20 Z" fill="#1E293B"/>
+    <text x="14" y="14" font-size="9.5" font-weight="800" fill="var(--hw-accent)" letter-spacing="0.5">TIER 4: PHYSICAL COMPUTER HARDWARE (BARE-METAL ELECTRONICS)</text>
+    <rect x="716" y="3" width="136" height="14" rx="3" fill="var(--hw-accent)"/>
+    <text x="784" y="13" font-size="8" font-weight="750" fill="var(--badge-hw-text)" text-anchor="middle">PHYSICAL SILICON</text>
+
+    <!-- Sub-boxes (Structured 2-line layout preventing text overflow) -->
+    <g transform="translate(12, 23)">
+      <rect width="202" height="29" rx="4" fill="#0F172A" stroke="var(--hw-border)" stroke-width="1"/>
+      <text x="10" y="12.5" font-size="8.5" font-weight="700" fill="#F8FAFC">CPU Cores &amp; MMU</text>
+      <text x="10" y="22.5" font-size="7.5" fill="#94A3B8">x86_64, ARM64, RISC-V</text>
+    </g>
+
+    <g transform="translate(224, 23)">
+      <rect width="202" height="29" rx="4" fill="#0F172A" stroke="var(--hw-border)" stroke-width="1"/>
+      <text x="10" y="12.5" font-size="8.5" font-weight="700" fill="#F8FAFC">Physical RAM &amp; Caches</text>
+      <text x="10" y="22.5" font-size="7.5" fill="#94A3B8">DDR4/5, L1/L2/L3 SRAM</text>
+    </g>
+
+    <g transform="translate(436, 23)">
+      <rect width="202" height="29" rx="4" fill="#0F172A" stroke="var(--hw-border)" stroke-width="1"/>
+      <text x="10" y="12.5" font-size="8.5" font-weight="700" fill="#F8FAFC">Storage Controllers</text>
+      <text x="10" y="22.5" font-size="7.5" fill="#94A3B8">NVMe, SATA SSD, PCIe</text>
+    </g>
+
+    <g transform="translate(648, 23)">
+      <rect width="204" height="29" rx="4" fill="#0F172A" stroke="var(--hw-border)" stroke-width="1"/>
+      <text x="10" y="12.5" font-size="8.5" font-weight="700" fill="#F8FAFC">I/O Peripherals</text>
+      <text x="10" y="22.5" font-size="7.5" fill="#94A3B8">NIC, GPU, Keyboard, USB</text>
+    </g>
+
+    <rect width="864" height="58" rx="8" fill="none" stroke="var(--hw-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Bottom Takeaway Banner (x=40, y=380, width=960, height=48) -->
+  <g transform="translate(40, 380)">
+    <rect width="960" height="48" rx="6" fill="var(--diagram-surface)"/>
+
+    <g transform="translate(20, 16)">
+      <text x="0" y="0" font-size="9.5" font-weight="800" fill="var(--diagram-title)">1. HARDWARE ABSTRACTION</text>
+      <text x="0" y="14" font-size="8" fill="var(--diagram-text-muted)">
+        <tspan x="0" dy="0">Hides low-level registers &amp; timing;</tspan>
+        <tspan x="0" dy="12">exposes clean, uniform POSIX/Win32 APIs.</tspan>
+      </text>
+    </g>
+
+    <g transform="translate(340, 16)">
+      <text x="0" y="0" font-size="9.5" font-weight="800" fill="var(--diagram-title)">2. RESOURCE ARBITRATION</text>
+      <text x="0" y="14" font-size="8" fill="var(--diagram-text-muted)">
+        <tspan x="0" dy="0">Fairly multiplexes CPU time, physical RAM,</tspan>
+        <tspan x="0" dy="12">and peripheral devices across concurrent tasks.</tspan>
+      </text>
+    </g>
+
+    <g transform="translate(660, 16)">
+      <text x="0" y="0" font-size="9.5" font-weight="800" fill="var(--diagram-title)">3. PROTECTION BOUNDARY</text>
+      <text x="0" y="14" font-size="8" fill="var(--diagram-text-muted)">
+        <tspan x="0" dy="0">Enforces hardware privilege rings so user</tspan>
+        <tspan x="0" dy="12">application faults cannot corrupt kernel space.</tspan>
+      </text>
+    </g>
+
+    <rect width="960" height="48" rx="6" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+</svg>
