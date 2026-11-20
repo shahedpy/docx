@@ -275,83 +275,112 @@
           }
 
           var prefix = "diag-" + index + "-";
-          var idMap = {};
+          var scopeId = prefix + "root";
+          var idMap = Object.create(null);
           svg.querySelectorAll("[id]").forEach(function (el) {
             var oldId = el.id;
-            var newId = prefix + oldId;
+            var newId = prefix + "id-" + oldId;
             idMap[oldId] = newId;
             el.id = newId;
           });
-
-          var scopeId = prefix + "root";
+          if (svg.id) {
+            idMap[svg.id] = scopeId;
+          }
           svg.id = scopeId;
           svg.setAttribute("data-diagram-id", prefix);
 
-          var labelledBy = svg.getAttribute("aria-labelledby");
-          if (labelledBy) {
-            var newLabelledBy = labelledBy.split(/\s+/).map(function (id) {
-              return idMap[id] || id;
-            }).join(" ");
-            svg.setAttribute("aria-labelledby", newLabelledBy);
+          function rewriteUrls(value) {
+            return value.replace(/url\(\s*(['"]?)#([^)'"\s]+)\1\s*\)/g, function (_, quote, id) {
+              return "url(" + quote + "#" + (idMap[id] || id) + quote + ")";
+            });
           }
 
-          var attrs = ["fill", "stroke", "filter", "marker-end", "marker-start", "marker-mid", "clip-path"];
-          svg.querySelectorAll("*").forEach(function (el) {
-            attrs.forEach(function (attr) {
-              var val = el.getAttribute(attr);
-              if (val && val.indexOf("url(#") !== -1) {
-                var updated = val.replace(/url\(#([^)]+)\)/g, function (_, id) {
-                  return "url(#" + (idMap[id] || id) + ")";
+          [svg].concat(Array.from(svg.querySelectorAll("*"))).forEach(function (el) {
+            Array.from(el.attributes).forEach(function (attr) {
+              var name = attr.localName;
+              var value = attr.value;
+              if (name === "href" && value.startsWith("#") && idMap[value.slice(1)]) {
+                value = "#" + idMap[value.slice(1)];
+              } else if (name === "aria-labelledby" || name === "aria-describedby") {
+                value = value.split(/\s+/).map(function (id) {
+                  return idMap[id] || id;
+                }).join(" ");
+              } else if (name === "begin" || name === "end") {
+                // SMIL timing can reference an element ID, e.g. packet.end+0.2s.
+                value = value.replace(/(^|;)(\s*)([\w:-]+)(?=\.[a-z])/gi, function (_, sep, space, id) {
+                  return sep + space + (idMap[id] || id);
                 });
-                el.setAttribute(attr, updated);
+              }
+              var updated = rewriteUrls(value);
+              if (updated !== attr.value) {
+                attr.value = updated;
               }
             });
           });
 
-          // Scope internal <style> blocks so animations, theme tokens, and keyframes do not leak globally
+          function visitStyleRules(rules, visit) {
+            Array.from(rules).forEach(function (rule) {
+              visit(rule);
+              if (rule.cssRules && rule.type !== CSSRule.KEYFRAMES_RULE) {
+                visitStyleRules(rule.cssRules, visit);
+              }
+            });
+          }
+
+          // Scope SVG styles so two diagrams can reuse class and animation names.
           svg.querySelectorAll("style").forEach(function (styleEl) {
             if (!styleEl.textContent) {
               return;
             }
-            var css = styleEl.textContent;
-            var keyframeMap = {};
-            css = css.replace(/@keyframes\s+([a-zA-Z0-9_-]+)/g, function (_, name) {
-              var newName = prefix + name;
-              keyframeMap[name] = newName;
-              return "@keyframes " + newName;
-            });
-            Object.keys(keyframeMap).forEach(function (name) {
-              var re = new RegExp("\\b" + name + "\\b", "g");
-              css = css.replace(re, keyframeMap[name]);
-            });
+            var css = rewriteUrls(styleEl.textContent);
             var scopeSelector = "svg#" + scopeId;
 
-            // 1. Normalize existing selectors targeting [data-theme="..."]
-            css = css.replace(/([^{};]*\[data-theme=["']([^"']+)["']\][^{};]*)\{/g, function (_, fullSelector, theme) {
-              return '[data-theme="' + theme + '"] ' + scopeSelector + ', ' + scopeSelector + '[data-theme="' + theme + '"] {';
+            css = css.replace(/[^{};]*\[data-theme=["']([^"']+)["']\][^{};]*\{/g, function (_, theme) {
+              return scopeSelector + '[data-theme="' + theme + '"] {';
+            });
+            css = css.replace(/:root\b/g, scopeSelector);
+
+            var sheet = new CSSStyleSheet();
+            sheet.replaceSync(css);
+            var keyframes = new Map();
+            visitStyleRules(sheet.cssRules, function (rule) {
+              if (rule.type === CSSRule.KEYFRAMES_RULE) {
+                var name = rule.name;
+                rule.name = prefix + name;
+                keyframes.set(name, rule.name);
+              }
             });
 
-            // 2. Ensure data-theme="dark" rule exists
-            if (!/\[data-theme=["']dark["']\]/.test(css)) {
-              var pcsMatch = css.match(/@media\s*\(\s*prefers-color-scheme\s*:\s*dark\s*\)[^{]*\{[^{}]*:root\s*\{([^}]+)\}/);
-              if (pcsMatch) {
-                var darkTokens = pcsMatch[1].trim();
-                css += '\n[data-theme="dark"] ' + scopeSelector + ', ' + scopeSelector + '[data-theme="dark"] {\n' + darkTokens + '\n}\n';
-              }
+            function serializeScopedRules(rules, scope) {
+              return Array.from(rules, function (rule) {
+                if (rule.type === CSSRule.STYLE_RULE) {
+                  var selector = rule.selectorText.replace(/#([\w-]+)/g, function (match, id) {
+                    return idMap[id] ? "#" + CSS.escape(idMap[id]) : match;
+                  });
+                  rule.selectorText = ":is(" + selector + "):where(" + scope + ", " + scope + " *)";
+                  var names = rule.style.getPropertyValue("animation-name");
+                  if (names) {
+                    var scopedNames = names.split(",").map(function (name) {
+                      return keyframes.get(name.trim()) || name.trim();
+                    }).join(", ");
+                    rule.style.setProperty("animation-name", scopedNames, rule.style.getPropertyPriority("animation-name"));
+                  }
+                  return rule.cssText;
+                }
+                if (rule.type === CSSRule.MEDIA_RULE) {
+                  // Embedded diagrams follow the site toggle. Their standalone
+                  // SVGs still follow the operating system's color scheme.
+                  var theme = rule.conditionText.match(/^\(prefers-color-scheme:\s*(dark|light)\)$/);
+                  if (theme) {
+                    return serializeScopedRules(rule.cssRules, scope + '[data-theme="' + theme[1] + '"]');
+                  }
+                  return "@media " + rule.conditionText + " {\n" + serializeScopedRules(rule.cssRules, scope) + "\n}";
+                }
+                return rule.cssText;
+              }).join("\n");
             }
 
-            // 3. Ensure data-theme="light" rule exists
-            if (!/\[data-theme=["']light["']\]/.test(css)) {
-              var rootMatch = css.match(/(?:^|})\s*:root\s*\{([^}]+)\}/);
-              if (rootMatch) {
-                var lightTokens = rootMatch[1].trim();
-                css += '\n[data-theme="light"] ' + scopeSelector + ', ' + scopeSelector + '[data-theme="light"] {\n' + lightTokens + '\n}\n';
-              }
-            }
-
-            // 4. Scope base :root
-            css = css.replace(/:root\s*\{/g, scopeSelector + " {");
-            styleEl.textContent = css;
+            styleEl.textContent = serializeScopedRules(sheet.cssRules, scopeSelector);
           });
 
           var existingClass = img.getAttribute("class") || "topic-infographic";
