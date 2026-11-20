@@ -118,6 +118,18 @@
           animation: none !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-red-label: #B91C1C;
+        --diagram-emerald-label: #047857;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-red-label: #F87171;
+          --diagram-emerald-label: #34D399;
+        }
+      }
     </style>
   </defs>
 
@@ -152,7 +164,7 @@
 
     <!-- Status Badge -->
     <rect x="528" y="140" width="152" height="26" rx="13" fill="var(--diagram-danger-surface, #FEF2F2)" stroke="var(--diagram-danger-border, #FECACA)" stroke-width="1"/>
-    <text x="604" y="157" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--diagram-danger, #DC2626)">✕ DOES NOT FIT</text>
+    <text x="604" y="157" text-anchor="middle" font-size="11.5" font-weight="700" style="fill: var(--diagram-red-label)">✕ DOES NOT FIT</text>
 
     <!-- Row 1: Expected Behavior -->
     <rect x="44" y="186" width="136" height="18" rx="4" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
@@ -160,8 +172,8 @@
     <text x="44" y="222" font-size="13" fill="var(--diagram-text, #1E293B)">Caches return stale copies continuously until TTL expiration or explicit purge.</text>
 
     <!-- Row 2: Why It Does Not Fit -->
-    <rect x="44" y="240" width="144" height="18" rx="4" fill="var(--diagram-danger-surface, #FEF2F2)" stroke="var(--diagram-danger-border, #FECACA)" stroke-width="1"/>
-    <text x="50" y="253" font-size="9.5" font-weight="700" letter-spacing="0.6" fill="var(--diagram-danger, #DC2626)">INCONSISTENT SYMPTOMS</text>
+    <rect x="44" y="240" width="180" height="18" rx="4" fill="var(--diagram-danger-surface, #FEF2F2)" stroke="var(--diagram-danger-border, #FECACA)" stroke-width="1"/>
+    <text x="56" y="253" font-size="9.5" font-weight="700" letter-spacing="0.6" style="fill: var(--diagram-red-label)">INCONSISTENT SYMPTOMS</text>
     <text x="44" y="276" font-size="13" fill="var(--diagram-text, #1E293B)">Does not deterministically toggle full and empty with each backend rotation.</text>
 
     <!-- Outer Border Rendered Last -->
@@ -178,12 +190,12 @@
     <line x1="24" y1="358" x2="696" y2="358" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1"/>
 
     <!-- Header Title -->
-    <text x="44" y="343" font-size="15" font-weight="700" fill="var(--diagram-success, #059669)">02 · Process-Local Session State</text>
+    <text x="44" y="343" font-size="15" font-weight="700" style="fill: var(--diagram-emerald-label)">02 · Process-Local Session State</text>
 
     <!-- Status Badge with Pulsing Beacon -->
     <rect x="528" y="324" width="152" height="26" rx="13" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1.2"/>
     <circle cx="544" cy="337" r="3.5" fill="var(--diagram-success, #059669)" class="pulse-beacon"/>
-    <text x="609" y="341" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--diagram-success, #059669)">✓ FITS THE CYCLE</text>
+    <text x="609" y="341" text-anchor="middle" font-size="11.5" font-weight="700" style="fill: var(--diagram-emerald-label)">✓ FITS THE CYCLE</text>
 
     <!-- Row 1: Expected Behavior -->
     <rect x="44" y="370" width="136" height="18" rx="4" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
@@ -192,7 +204,7 @@
 
     <!-- Row 2: Why It Fits The Cycle -->
     <rect x="44" y="424" width="150" height="18" rx="4" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1"/>
-    <text x="50" y="437" font-size="9.5" font-weight="700" letter-spacing="0.6" fill="var(--diagram-success, #059669)">MATCHING SYMPTOMS</text>
+    <text x="50" y="437" font-size="9.5" font-weight="700" letter-spacing="0.6" style="fill: var(--diagram-emerald-label)">MATCHING SYMPTOMS</text>
     <text x="44" y="460" font-size="13" fill="var(--diagram-text, #1E293B)">3 servers rotate in round-robin; cart is visible only when hitting Server 1.</text>
 
     <!-- Outer Border Rendered Last (Bold Success Stroke) -->
@@ -213,7 +225,7 @@
 
     <!-- Status Badge -->
     <rect x="528" y="508" width="152" height="26" rx="13" fill="var(--diagram-danger-surface, #FEF2F2)" stroke="var(--diagram-danger-border, #FECACA)" stroke-width="1"/>
-    <text x="604" y="525" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--diagram-danger, #DC2626)">✕ DOES NOT FIT</text>
+    <text x="604" y="525" text-anchor="middle" font-size="11.5" font-weight="700" style="fill: var(--diagram-red-label)">✕ DOES NOT FIT</text>
 
     <!-- Row 1: Expected Behavior -->
     <rect x="44" y="554" width="136" height="18" rx="4" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
@@ -221,8 +233,8 @@
     <text x="44" y="590" font-size="13" fill="var(--diagram-text, #1E293B)">Replicas temporarily lag behind primary writes, then converge permanently.</text>
 
     <!-- Row 2: Why It Does Not Fit -->
-    <rect x="44" y="608" width="144" height="18" rx="4" fill="var(--diagram-danger-surface, #FEF2F2)" stroke="var(--diagram-danger-border, #FECACA)" stroke-width="1"/>
-    <text x="50" y="621" font-size="9.5" font-weight="700" letter-spacing="0.6" fill="var(--diagram-danger, #DC2626)">INCONSISTENT SYMPTOMS</text>
+    <rect x="44" y="608" width="180" height="18" rx="4" fill="var(--diagram-danger-surface, #FEF2F2)" stroke="var(--diagram-danger-border, #FECACA)" stroke-width="1"/>
+    <text x="56" y="621" font-size="9.5" font-weight="700" letter-spacing="0.6" style="fill: var(--diagram-red-label)">INCONSISTENT SYMPTOMS</text>
     <text x="44" y="644" font-size="13" fill="var(--diagram-text, #1E293B)">Lag causes a one-time delay; it never oscillates back and forth per request.</text>
 
     <!-- Outer Border Rendered Last -->
@@ -243,7 +255,7 @@
 
     <!-- Status Badge -->
     <rect x="528" y="692" width="152" height="26" rx="13" fill="var(--diagram-danger-surface, #FEF2F2)" stroke="var(--diagram-danger-border, #FECACA)" stroke-width="1"/>
-    <text x="604" y="709" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--diagram-danger, #DC2626)">✕ DOES NOT FIT</text>
+    <text x="604" y="709" text-anchor="middle" font-size="11.5" font-weight="700" style="fill: var(--diagram-red-label)">✕ DOES NOT FIT</text>
 
     <!-- Row 1: Expected Behavior -->
     <rect x="44" y="738" width="136" height="18" rx="4" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
@@ -251,8 +263,8 @@
     <text x="44" y="774" font-size="13" fill="var(--diagram-text, #1E293B)">Dropped packets or server failures produce timeouts or HTTP 502/504 errors.</text>
 
     <!-- Row 2: Why It Does Not Fit -->
-    <rect x="44" y="792" width="144" height="18" rx="4" fill="var(--diagram-danger-surface, #FEF2F2)" stroke="var(--diagram-danger-border, #FECACA)" stroke-width="1"/>
-    <text x="50" y="805" font-size="9.5" font-weight="700" letter-spacing="0.6" fill="var(--diagram-danger, #DC2626)">INCONSISTENT SYMPTOMS</text>
+    <rect x="44" y="792" width="180" height="18" rx="4" fill="var(--diagram-danger-surface, #FEF2F2)" stroke="var(--diagram-danger-border, #FECACA)" stroke-width="1"/>
+    <text x="56" y="805" font-size="9.5" font-weight="700" letter-spacing="0.6" style="fill: var(--diagram-red-label)">INCONSISTENT SYMPTOMS</text>
     <text x="44" y="828" font-size="13" fill="var(--diagram-text, #1E293B)">The client receives valid HTTP 200 OK responses, rendering an empty cart page.</text>
 
     <!-- Outer Border Rendered Last -->

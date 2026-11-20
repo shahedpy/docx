@@ -166,13 +166,17 @@
       @media (prefers-reduced-motion: reduce) {
         .flow-stream-lat, .flow-stream-tp, .flow-stream-bw, .pulse-beacon {
           animation: none !important;
-        .flow-packet {
-          display: none !important;
         }
+        .flow-packet, :has(> animateMotion) { display: none !important; }
       }
-        animate, animateMotion {
-          dur: 0s !important;
-          repeatCount: 0 !important;
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-sky-label: #0369A1;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-sky-label: #38BDF8;
         }
       }
     </style>
@@ -196,7 +200,7 @@
   <!-- ==================== HEADER ZONE ==================== -->
   <g id="header-group">
     <rect x="50" y="24" width="270" height="24" rx="6" fill="var(--diagram-surface-strong, #172B4D)" stroke="var(--diagram-lat, #38BDF8)" stroke-width="1" />
-    <text x="64" y="40" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-lat, #38BDF8)" letter-spacing="0.6">NETWORKING / PERFORMANCE METRICS</text>
+    <text x="64" y="40" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="0.6" style="fill: var(--diagram-sky-label)">NETWORKING / PERFORMANCE METRICS</text>
 
     <text x="50" y="78" font-family="Inter,Arial,sans-serif" font-size="28" font-weight="800" fill="var(--diagram-title, #F8FAFC)">Latency vs Throughput vs Bandwidth</text>
     <text x="50" y="105" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="400" fill="var(--diagram-text-muted, #94A3B8)">The three fundamental pillars governing network speed, execution capacity, and data transfer efficiency.</text>

@@ -238,6 +238,22 @@
 
         --shadow-color: rgba(15, 23, 42, 0.08);
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-sky-label: #0369A1;
+        --diagram-indigo-label: #4F46E5;
+        --diagram-emerald-label: #065F46;
+        --diagram-emerald-label-2: #047857;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-sky-label: #38BDF8;
+          --diagram-indigo-label: #A5B4FC;
+          --diagram-emerald-label: #34D399;
+          --diagram-emerald-label-2: #34D399;
+        }
+      }
     </style>
 
     <filter id="card-shadow" x="-3%" y="-5%" width="106%" height="112%" filterUnits="userSpaceOnUse">
@@ -251,7 +267,7 @@
   <!-- Top Header Banner -->
   <g transform="translate(35, 24)">
     <rect width="180" height="20" rx="10" fill="var(--c-bw)" fill-opacity="0.12"/>
-    <text x="90" y="14" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="var(--c-bw)" text-anchor="middle" letter-spacing="0.5">NETWORKING / PERFORMANCE</text>
+    <text x="90" y="14" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" letter-spacing="0.5" style="fill: var(--diagram-sky-label)">NETWORKING / PERFORMANCE</text>
     
     <text x="0" y="44" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="var(--diagram-title)">Bandwidth vs. Throughput vs. Goodput</text>
     <text x="0" y="64" font-family="system-ui, sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted)">The Protocol Tax: Physical Link Capacity, Actual Wire Bytes, and Usable Application Payload</text>
@@ -271,7 +287,7 @@
     <!-- Header strip -->
     <g transform="translate(18, 14)">
       <rect width="116" height="22" rx="6" fill="var(--c-bw)" fill-opacity="0.15"/>
-      <text x="58" y="15" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="var(--c-bw)">1. BANDWIDTH</text>
+      <text x="58" y="15" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" style="fill: var(--diagram-sky-label)">1. BANDWIDTH</text>
       
       <text x="130" y="15" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="var(--diagram-title)">Theoretical Line Capacity</text>
       <text x="290" y="15" font-family="system-ui, sans-serif" font-size="11" fill="var(--diagram-text-muted)">— Maximum physical link capacity of the medium (e.g. 1 Gbps NIC)</text>
@@ -299,7 +315,7 @@
     <!-- Header strip -->
     <g transform="translate(18, 14)">
       <rect width="124" height="22" rx="6" fill="var(--c-tp)" fill-opacity="0.15"/>
-      <text x="62" y="15" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="var(--c-tp)">2. THROUGHPUT</text>
+      <text x="62" y="15" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" style="fill: var(--diagram-indigo-label)">2. THROUGHPUT</text>
       
       <text x="138" y="15" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="var(--diagram-title)">Actual Wire Data Rate</text>
       <text x="285" y="15" font-family="system-ui, sans-serif" font-size="11" fill="var(--diagram-text-muted)">— Total bytes traversing the wire (Headers + Data + Retries)</text>
@@ -374,7 +390,7 @@
     <!-- Header strip -->
     <g transform="translate(18, 14)">
       <rect width="108" height="22" rx="6" fill="var(--c-gp)" fill-opacity="0.15"/>
-      <text x="54" y="15" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="var(--c-gp)">3. GOODPUT</text>
+      <text x="54" y="15" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" style="fill: var(--diagram-emerald-label)">3. GOODPUT</text>
       
       <text x="122" y="15" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="var(--diagram-title)">Delivered Useful Payload</text>
       <text x="280" y="15" font-family="system-ui, sans-serif" font-size="11" fill="var(--diagram-text-muted)">— Pure application data delivered to process (Zero headers)</text>
@@ -444,13 +460,13 @@
     
     <g transform="translate(14, 38)">
       <text x="0" y="12" font-family="system-ui, sans-serif" font-size="10" fill="var(--diagram-text)">
-        <tspan font-weight="bold" fill="var(--c-bw)">• Bandwidth:</tspan> Pipe diameter (maximum physical flow capacity).
+        <tspan font-weight="bold" style="fill: var(--diagram-sky-label)">• Bandwidth:</tspan> Pipe diameter (maximum physical flow capacity).
       </text>
       <text x="0" y="27" font-family="system-ui, sans-serif" font-size="10" fill="var(--diagram-text)">
         <tspan font-weight="bold" fill="var(--c-tp)">• Throughput:</tspan> Total liquid volume flowing (water + sediment + air bubbles).
       </text>
       <text x="0" y="42" font-family="system-ui, sans-serif" font-size="10" fill="var(--diagram-text)">
-        <tspan font-weight="bold" fill="var(--c-gp)">• Goodput:</tspan> Clean, filtered drinking water that actually fills the user’s glass.
+        <tspan font-weight="bold" style="fill: var(--diagram-emerald-label-2)">• Goodput:</tspan> Clean, filtered drinking water that actually fills the user’s glass.
       </text>
       
       <!-- Key Takeaway Banner Box (Dual-line Standard) -->

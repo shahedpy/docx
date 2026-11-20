@@ -138,6 +138,20 @@
         --diagram-shadow-color: #0F172A;
         --diagram-shadow-opacity: .05;
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-slate-label-on-light: #0F172A;
+        --diagram-slate-label: #FFFFFF;
+        --diagram-red-label: #DC2626;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-slate-label-on-light: #334155;
+          --diagram-slate-label: #26364D;
+          --diagram-red-label: #F87171;
+        }
+      }
     </style>
     <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
       <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
@@ -247,14 +261,14 @@
     <rect x="80" y="515" width="480" height="74" rx="8" fill="var(--ping-surface)" stroke="var(--ping-border)" stroke-width="1"/>
     <text x="100" y="538" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="15" font-weight="800" fill="var(--ping-text)">ping <tspan font-weight="400" fill="var(--diagram-text)">→</tspan> Network Layer (OSI Layer 3)</text>
     <rect x="100" y="550" width="60" height="22" rx="4" fill="var(--ping-accent)"/>
-    <text x="130" y="565" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">ICMP</text>
+    <text x="130" y="565" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-slate-label-on-light)">ICMP</text>
     <text x="175" y="565" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="600" fill="var(--diagram-text)">Checks if host machine is reachable over IP routing.</text>
 
     <!-- Right Side: Curl Mapping -->
     <rect x="640" y="515" width="480" height="74" rx="8" fill="var(--curl-surface)" stroke="var(--curl-border)" stroke-width="1"/>
     <text x="660" y="538" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="15" font-weight="800" fill="var(--curl-text)">curl <tspan font-weight="400" fill="var(--diagram-text)">→</tspan> Application Layer (OSI Layer 7)</text>
     <rect x="660" y="550" width="105" height="22" rx="4" fill="var(--curl-accent)"/>
-    <text x="712" y="565" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">HTTP / HTTPS</text>
+    <text x="712" y="565" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-slate-label)">HTTP / HTTPS</text>
     <text x="780" y="565" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="600" fill="var(--diagram-text)">Checks if application web service is responding.</text>
 
     <!-- Outer border brought to front -->
@@ -274,22 +288,22 @@
     <rect x="80" y="675" width="150" height="28" rx="6" fill="var(--diagram-code-bg)"/>
     <text x="92" y="694" font-family="ui-monospace,monospace" font-size="12" font-weight="600" fill="#34D399">$ ping 8.8.8.8</text>
     <rect x="238" y="677" width="24" height="24" rx="4" fill="#10B981"/>
-    <text x="250" y="693" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">✓</text>
+    <text x="250" y="693" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" text-anchor="middle" style="fill: #26364D">✓</text>
     <text x="270" y="694" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="600" fill="var(--diagram-text)">Local NIC &amp; Gateway OK</text>
 
     <!-- Step 2 -->
     <rect x="80" y="715" width="220" height="28" rx="6" fill="var(--diagram-code-bg)"/>
     <text x="92" y="734" font-family="ui-monospace,monospace" font-size="12" font-weight="600" fill="#34D399">$ ping example.com</text>
     <rect x="308" y="717" width="24" height="24" rx="4" fill="#EF4444"/>
-    <text x="320" y="733" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">✗</text>
-    <text x="340" y="734" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="#EF4444">DNS resolution failure!</text>
+    <text x="320" y="733" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" text-anchor="middle" style="fill: #0F172A">✗</text>
+    <text x="340" y="734" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" style="fill: var(--diagram-red-label)">DNS resolution failure!</text>
 
     <!-- Step 3 -->
     <rect x="80" y="755" width="220" height="28" rx="6" fill="var(--diagram-code-bg)"/>
     <text x="92" y="774" font-family="ui-monospace,monospace" font-size="12" font-weight="600" fill="#60A5FA">$ curl -I https://ex.com</text>
     <rect x="308" y="757" width="24" height="24" rx="4" fill="#EF4444"/>
-    <text x="320" y="773" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">✗</text>
-    <text x="340" y="774" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="#EF4444">HTTP 502 / TLS error!</text>
+    <text x="320" y="773" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" text-anchor="middle" style="fill: #0F172A">✗</text>
+    <text x="340" y="774" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" style="fill: var(--diagram-red-label)">HTTP 502 / TLS error!</text>
 
     <!-- Summary explanation -->
     <text x="80" y="808" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text-muted)">If <tspan font-weight="600" fill="var(--diagram-title)">ping succeeds</tspan> but <tspan font-weight="600" fill="var(--diagram-title)">curl fails</tspan>, the host is reachable.</text>

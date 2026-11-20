@@ -221,6 +221,22 @@
         --diagram-shadow-color: #0F172A;
         --diagram-shadow-opacity: .05;
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-rose-label: #BE123C;
+        --diagram-sky-label: #0369A1;
+        --diagram-emerald-label: #047857;
+        --diagram-amber-label: #B45309;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-rose-label: #FB7185;
+          --diagram-sky-label: #38BDF8;
+          --diagram-emerald-label: #34D399;
+          --diagram-amber-label: #FBBF24;
+        }
+      }
     </style>
     <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
       <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="var(--diagram-shadow-color, #000000)" flood-opacity="var(--diagram-shadow-opacity, .30)"/>
@@ -231,7 +247,7 @@
   <rect width="1200" height="900" rx="20" fill="var(--diagram-bg, #0B1120)" stroke="var(--diagram-border, #334155)" stroke-width="1.5"/>
 
   <!-- Page Header -->
-  <text x="60" y="44" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--l7-accent, #FB7185)" letter-spacing="1">OSI REFERENCE ARCHITECTURE / LAYER 7</text>
+  <text x="60" y="44" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" letter-spacing="1" style="fill: var(--diagram-rose-label)">OSI REFERENCE ARCHITECTURE / LAYER 7</text>
   <text x="60" y="80" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="28" font-weight="700" fill="var(--diagram-title, #F8FAFC)">Application Layer (Layer 7): Concepts &amp; Core Protocols</text>
   <text x="60" y="108" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="15" font-weight="400" fill="var(--diagram-text-muted, #94A3B8)">The topmost layer delivering network services directly to software applications ("The User's Friend").</text>
 
@@ -433,9 +449,9 @@
 
     <!-- Mnemonic lines -->
     <text x="80" y="760" font-family="ui-monospace,monospace" font-size="13" font-weight="800" fill="var(--http-accent, #60A5FA)">H <tspan font-family="Inter,sans-serif" font-size="12" font-weight="500" fill="var(--diagram-text, #F1F5F9)">→ HTTP / HTTPS (Web)</tspan></text>
-    <text x="80" y="782" font-family="ui-monospace,monospace" font-size="13" font-weight="800" fill="var(--dns-accent, #38BDF8)">D <tspan font-family="Inter,sans-serif" font-size="12" font-weight="500" fill="var(--diagram-text, #F1F5F9)">→ DNS (Domain Names)</tspan></text>
-    <text x="80" y="804" font-family="ui-monospace,monospace" font-size="13" font-weight="800" fill="var(--dhcp-accent, #34D399)">D <tspan font-family="Inter,sans-serif" font-size="12" font-weight="500" fill="var(--diagram-text, #F1F5F9)">→ DHCP (Dynamic IP Config)</tspan></text>
-    <text x="80" y="826" font-family="ui-monospace,monospace" font-size="13" font-weight="800" fill="var(--ftp-accent, #FBBF24)">F <tspan font-family="Inter,sans-serif" font-size="12" font-weight="500" fill="var(--diagram-text, #F1F5F9)">→ FTP (File Transfer)</tspan></text>
+    <text x="80" y="782" font-family="ui-monospace,monospace" font-size="13" font-weight="800" style="fill: var(--diagram-sky-label)">D <tspan font-family="Inter,sans-serif" font-size="12" font-weight="500" fill="var(--diagram-text, #F1F5F9)">→ DNS (Domain Names)</tspan></text>
+    <text x="80" y="804" font-family="ui-monospace,monospace" font-size="13" font-weight="800" style="fill: var(--diagram-emerald-label)">D <tspan font-family="Inter,sans-serif" font-size="12" font-weight="500" fill="var(--diagram-text, #F1F5F9)">→ DHCP (Dynamic IP Config)</tspan></text>
+    <text x="80" y="826" font-family="ui-monospace,monospace" font-size="13" font-weight="800" style="fill: var(--diagram-amber-label)">F <tspan font-family="Inter,sans-serif" font-size="12" font-weight="500" fill="var(--diagram-text, #F1F5F9)">→ FTP (File Transfer)</tspan></text>
     <text x="80" y="848" font-family="ui-monospace,monospace" font-size="13" font-weight="800" fill="var(--smtp-accent, #A78BFA)">S <tspan font-family="Inter,sans-serif" font-size="12" font-weight="500" fill="var(--diagram-text, #F1F5F9)">→ SMTP (Simple Mail Transfer)</tspan></text>
 
     <rect x="60" y="705" width="340" height="170" rx="12" fill="none" stroke="var(--diagram-border, #334155)" stroke-width="1.5"/>
@@ -450,10 +466,10 @@
 
     <text x="440" y="754" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text, #F1F5F9)">• <tspan font-weight="700" fill="var(--diagram-title, #F8FAFC)">TCP:</tspan> HTTP/1.1, HTTP/2, FTP, and SMTP use</text>
     <text x="452" y="770" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text, #F1F5F9)">reliable byte streams.</text>
-    <text x="440" y="794" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text, #F1F5F9)">• <tspan font-weight="700" fill="var(--diagram-title, #F8FAFC)">DNS:</tspan> Uses <tspan font-weight="600" fill="var(--dns-accent, #38BDF8)">UDP 53</tspan> for most queries and</text>
-    <text x="452" y="810" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text, #F1F5F9)"><tspan font-weight="600" fill="var(--dns-accent, #38BDF8)">TCP 53</tspan> for transfers and large responses.</text>
+    <text x="440" y="794" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text, #F1F5F9)">• <tspan font-weight="700" fill="var(--diagram-title, #F8FAFC)">DNS:</tspan> Uses <tspan font-weight="600" style="fill: var(--diagram-sky-label)">UDP 53</tspan> for most queries and</text>
+    <text x="452" y="810" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text, #F1F5F9)"><tspan font-weight="600" style="fill: var(--diagram-sky-label)">TCP 53</tspan> for transfers and large responses.</text>
     <text x="440" y="834" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text, #F1F5F9)">• <tspan font-weight="700" fill="var(--diagram-title, #F8FAFC)">DHCP:</tspan> Clients without an IP broadcast via</text>
-    <text x="452" y="850" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text, #F1F5F9)"><tspan font-weight="600" fill="var(--dhcp-accent, #34D399)">UDP 67/68</tspan> during address assignment.</text>
+    <text x="452" y="850" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text, #F1F5F9)"><tspan font-weight="600" style="fill: var(--diagram-emerald-label)">UDP 67/68</tspan> during address assignment.</text>
 
     <rect x="420" y="705" width="460" height="170" rx="12" fill="none" stroke="var(--diagram-border, #334155)" stroke-width="1.5"/>
   </g>
@@ -473,13 +489,13 @@
       <text x="180" y="40" font-family="ui-monospace,monospace" font-size="12" font-weight="800" fill="var(--http-accent, #60A5FA)" text-anchor="end">443</text>
 
       <text x="0" y="60" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-text, #F1F5F9)">DNS</text>
-      <text x="180" y="60" font-family="ui-monospace,monospace" font-size="12" font-weight="800" fill="var(--dns-accent, #38BDF8)" text-anchor="end">53</text>
+      <text x="180" y="60" font-family="ui-monospace,monospace" font-size="12" font-weight="800" text-anchor="end" style="fill: var(--diagram-sky-label)">53</text>
 
       <text x="0" y="80" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-text, #F1F5F9)">DHCP</text>
-      <text x="180" y="80" font-family="ui-monospace,monospace" font-size="12" font-weight="800" fill="var(--dhcp-accent, #34D399)" text-anchor="end">67 / 68</text>
+      <text x="180" y="80" font-family="ui-monospace,monospace" font-size="12" font-weight="800" text-anchor="end" style="fill: var(--diagram-emerald-label)">67 / 68</text>
 
       <text x="0" y="100" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-text, #F1F5F9)">FTP</text>
-      <text x="180" y="100" font-family="ui-monospace,monospace" font-size="12" font-weight="800" fill="var(--ftp-accent, #FBBF24)" text-anchor="end">21 / 20</text>
+      <text x="180" y="100" font-family="ui-monospace,monospace" font-size="12" font-weight="800" text-anchor="end" style="fill: var(--diagram-amber-label)">21 / 20</text>
 
       <text x="0" y="120" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-text, #F1F5F9)">SMTP</text>
       <text x="180" y="120" font-family="ui-monospace,monospace" font-size="12" font-weight="800" fill="var(--smtp-accent, #A78BFA)" text-anchor="end">25 / 587</text>

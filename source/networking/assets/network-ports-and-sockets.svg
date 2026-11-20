@@ -101,6 +101,26 @@
       }
       .font-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
       .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-blue-label: #1D4ED8;
+        --diagram-violet-label: #6D28D9;
+        --diagram-emerald-label: #047857;
+        --diagram-blue-label-2: #1D4ED8;
+        --diagram-violet-label-2: #7C3AED;
+        --diagram-amber-label: #A04B0D;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-blue-label: #60A5FA;
+          --diagram-violet-label: #A78BFA;
+          --diagram-emerald-label: #34D399;
+          --diagram-blue-label-2: #38BDF8;
+          --diagram-violet-label-2: #C4B5FD;
+          --diagram-amber-label: #FBBF24;
+        }
+      }
     </style>
     <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%" filterUnits="userSpaceOnUse">
       <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.08"/>
@@ -140,11 +160,11 @@
       
       <!-- IP Tag -->
       <rect x="16" y="32" width="168" height="22" rx="4" fill="var(--diagram-accent-blue, #2563EB)" opacity="0.15"/>
-      <text x="24" y="47" class="font-mono" font-size="11.5" font-weight="600" fill="var(--diagram-accent-blue, #2563EB)">Dst IP: 192.168.1.10</text>
+      <text x="24" y="47" class="font-mono" font-size="11.5" font-weight="600" style="fill: var(--diagram-blue-label)">Dst IP: 192.168.1.10</text>
       
       <!-- Port Tag -->
       <rect x="192" y="32" width="128" height="22" rx="4" fill="var(--diagram-accent-purple, #7C3AED)" opacity="0.15"/>
-      <text x="200" y="47" class="font-mono" font-size="11.5" font-weight="600" fill="var(--diagram-accent-purple, #7C3AED)">Dst Port: 8080</text>
+      <text x="200" y="47" class="font-mono" font-size="11.5" font-weight="600" style="fill: var(--diagram-violet-label)">Dst Port: 8080</text>
 
       <text x="330" y="47" class="font-sans" font-size="12" fill="var(--diagram-text-muted, #526176)">Protocol: TCP (Stream)</text>
       <rect x="0" y="0" width="540" height="62" rx="8" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
@@ -229,7 +249,7 @@
         <rect x="0" y="0" width="540" height="42" rx="6" fill="var(--diagram-accent-green, #059669)" opacity="0.12"/>
         <rect x="10" y="9" width="56" height="24" rx="4" fill="var(--diagram-accent-green-solid, #047857)" stroke="var(--diagram-accent-green, #34D399)" stroke-width="1"/>
         <text x="38" y="25" class="font-mono" font-size="12" font-weight="750" text-anchor="middle" fill="#FFFFFF">8080</text>
-        <text x="76" y="26" class="font-sans" font-size="12.5" font-weight="700" fill="var(--diagram-accent-green, #059669)">Target App (Delivered!)</text>
+        <text x="76" y="26" class="font-sans" font-size="12.5" font-weight="700" style="fill: var(--diagram-emerald-label)">Target App (Delivered!)</text>
         <text x="248" y="26" class="font-mono" font-size="11.5" font-weight="600" fill="var(--diagram-text, #0F172A)">Process: node / gunicorn</text>
         <rect x="444" y="9" width="84" height="24" rx="4" fill="var(--diagram-accent-green-solid, #047857)" stroke="var(--diagram-accent-green, #34D399)" stroke-width="1"/>
         <text x="486" y="25" class="font-mono" font-size="11" font-weight="750" text-anchor="middle" fill="#FFFFFF">PID 2435</text>
@@ -262,7 +282,7 @@
     <!-- Range 1 -->
     <g transform="translate(18, 54)">
       <rect x="0" y="0" width="90" height="24" rx="4" fill="var(--diagram-accent-blue, #2563EB)" opacity="0.15"/>
-      <text x="45" y="16" class="font-mono" font-size="11" font-weight="700" text-anchor="middle" fill="var(--diagram-accent-blue, #2563EB)">0 - 1023</text>
+      <text x="45" y="16" class="font-mono" font-size="11" font-weight="700" text-anchor="middle" style="fill: var(--diagram-blue-label-2)">0–1023</text>
       <text x="100" y="16" class="font-sans" font-size="12" font-weight="700" fill="var(--diagram-text, #0F172A)">Well-Known / System Ports</text>
       <text x="100" y="32" class="font-sans" font-size="11" fill="var(--diagram-text-muted, #526176)">Privileged (root/CAP_NET_BIND_SERVICE). E.g., 22 (SSH), 80, 443, 53</text>
     </g>
@@ -270,7 +290,7 @@
     <!-- Range 2 -->
     <g transform="translate(18, 102)">
       <rect x="0" y="0" width="90" height="24" rx="4" fill="var(--diagram-accent-purple, #7C3AED)" opacity="0.15"/>
-      <text x="45" y="16" class="font-mono" font-size="11" font-weight="700" text-anchor="middle" fill="var(--diagram-accent-purple, #7C3AED)">1024 - 49151</text>
+      <text x="45" y="16" class="font-mono" font-size="11" font-weight="700" text-anchor="middle" style="fill: var(--diagram-violet-label-2)">1024–49151</text>
       <text x="100" y="16" class="font-sans" font-size="12" font-weight="700" fill="var(--diagram-text, #0F172A)">Registered Ports</text>
       <text x="100" y="32" class="font-sans" font-size="11" fill="var(--diagram-text-muted, #526176)">User services &amp; DBs. E.g., 3306 (MySQL), 5432 (Postgres), 8080 (App)</text>
     </g>
@@ -278,7 +298,7 @@
     <!-- Range 3 -->
     <g transform="translate(18, 150)">
       <rect x="0" y="0" width="90" height="24" rx="4" fill="var(--diagram-accent-amber, #D97706)" opacity="0.15"/>
-      <text x="45" y="16" class="font-mono" font-size="11" font-weight="700" text-anchor="middle" fill="var(--diagram-accent-amber, #D97706)">49152 - 65535</text>
+      <text x="45" y="16" class="font-mono" font-size="11" font-weight="700" text-anchor="middle" style="fill: var(--diagram-amber-label)">49152–65535</text>
       <text x="100" y="16" class="font-sans" font-size="12" font-weight="700" fill="var(--diagram-text, #0F172A)">Dynamic / Ephemeral / Private Ports</text>
       <text x="100" y="32" class="font-sans" font-size="11" fill="var(--diagram-text-muted, #526176)">Temporary source ports allocated dynamically for outbound sessions.</text>
     </g>
@@ -346,7 +366,7 @@
       <text x="0" y="16" class="font-sans" font-size="12" font-weight="700" fill="var(--diagram-text, #0F172A)">Concurrent Connections on Port 443</text>
       <text x="0" y="34" class="font-sans" font-size="11" fill="var(--diagram-text-muted, #526176)">The web server listens on a single destination port (443), but each client connects</text>
       <text x="0" y="50" class="font-sans" font-size="11" fill="var(--diagram-text-muted, #526176)">from a unique source IP or unique ephemeral source port (e.g., 52314, 52315).</text>
-      <text x="0" y="66" class="font-sans" font-size="11" font-weight="600" fill="var(--diagram-accent-green, #059669)">The combination of all 5 parameters remains 100% globally distinct.</text>
+      <text x="0" y="66" class="font-sans" font-size="11" font-weight="600" style="fill: var(--diagram-emerald-label)">The combination of all 5 parameters remains 100% globally distinct.</text>
     </g>
 
     <rect x="0" y="0" width="500" height="208" rx="12" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>

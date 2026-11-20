@@ -122,6 +122,24 @@
         --badge-purple-text: #2E1065;
         --badge-rose-text: #4C0519;
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-slate-label: #526176;
+        --diagram-sky-label: #0369A1;
+        --diagram-sky-label-2: #000000;
+        --diagram-green-label: #15803D;
+        --diagram-green-label-on-light: #172033;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-slate-label: #94A3B8;
+          --diagram-sky-label: #38BDF8;
+          --diagram-sky-label-2: #082F49;
+          --diagram-green-label: #4ADE80;
+          --diagram-green-label-on-light: #052E16;
+        }
+      }
     </style>
 
     <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="115%">
@@ -185,8 +203,8 @@
     <!-- Column Note -->
     <rect x="14" y="266" width="290" height="44" rx="4" fill="var(--diagram-surface-subtle)"/>
     <text x="22" y="282" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-title)">Key Diagnostic Signal:</text>
-    <text x="22" y="296" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)">If ping fails, inspect link carrier, IP prefix, and</text>
-    <text x="22" y="306" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)">firewalls dropping ICMP packets.</text>
+    <text x="22" y="296" font-family="Inter,Arial,sans-serif" font-size="8" style="fill: var(--diagram-slate-label)">If ping fails, inspect link carrier, IP prefix, and</text>
+    <text x="22" y="306" font-family="Inter,Arial,sans-serif" font-size="8" style="fill: var(--diagram-slate-label)">firewalls dropping ICMP packets.</text>
 
     <rect x="0" y="0" width="318" height="325" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
   </g>
@@ -196,12 +214,12 @@
   <g transform="translate(371, 95)" filter="url(#card-shadow)">
     <rect x="0" y="0" width="318" height="325" rx="8" fill="var(--diagram-surface)"/>
     <path d="M 0 8 Q 0 0 8 0 L 310 0 Q 318 0 318 8 L 318 28 L 0 28 Z" fill="var(--diagram-accent-cyan-bg)"/>
-    <text x="159" y="18" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="800" fill="var(--diagram-accent-cyan)" text-anchor="middle">LAYER 4: PORTS &amp; SOCKET SESSIONS</text>
+    <text x="159" y="18" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="800" text-anchor="middle" style="fill: var(--diagram-sky-label)">LAYER 4: PORTS &amp; SOCKET SESSIONS</text>
 
     <!-- Tool 1: ss / netstat -->
     <g transform="translate(14, 38)">
       <rect x="0" y="0" width="76" height="20" rx="3" fill="var(--diagram-accent-cyan)"/>
-      <text x="38" y="14" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--badge-cyan-text)" text-anchor="middle">ss / netstat</text>
+      <text x="38" y="14" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" text-anchor="middle" style="fill: var(--diagram-sky-label-2); fill-opacity: 1">ss / netstat</text>
       <text x="86" y="14" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)">Listening Sockets &amp; PIDs</text>
 
       <rect x="0" y="26" width="290" height="22" rx="3" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
@@ -212,7 +230,7 @@
     <!-- Tool 2: telnet / nc -->
     <g transform="translate(14, 114)">
       <rect x="0" y="0" width="76" height="20" rx="3" fill="var(--diagram-accent-cyan)"/>
-      <text x="38" y="14" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--badge-cyan-text)" text-anchor="middle">telnet / nc</text>
+      <text x="38" y="14" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" text-anchor="middle" style="fill: var(--diagram-sky-label-2); fill-opacity: 1">telnet / nc</text>
       <text x="86" y="14" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)">Raw TCP Handshake Test</text>
 
       <rect x="0" y="26" width="290" height="22" rx="3" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
@@ -223,7 +241,7 @@
     <!-- Tool 3: nmap -->
     <g transform="translate(14, 190)">
       <rect x="0" y="0" width="60" height="20" rx="3" fill="var(--diagram-accent-cyan)"/>
-      <text x="30" y="14" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--badge-cyan-text)" text-anchor="middle">nmap</text>
+      <text x="30" y="14" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" text-anchor="middle" style="fill: var(--diagram-sky-label-2); fill-opacity: 1">nmap</text>
       <text x="70" y="14" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)">Port Scanner &amp; Fingerprint</text>
 
       <rect x="0" y="26" width="290" height="22" rx="3" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
@@ -234,8 +252,8 @@
     <!-- Column Note -->
     <rect x="14" y="266" width="290" height="44" rx="4" fill="var(--diagram-surface-subtle)"/>
     <text x="22" y="282" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-title)">Key Diagnostic Signal:</text>
-    <text x="22" y="296" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)">Connection refused means no daemon is listening;</text>
-    <text x="22" y="306" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)">timeout indicates a firewall dropped the SYN packet.</text>
+    <text x="22" y="296" font-family="Inter,Arial,sans-serif" font-size="8" style="fill: var(--diagram-slate-label)">Connection refused means no daemon is listening;</text>
+    <text x="22" y="306" font-family="Inter,Arial,sans-serif" font-size="8" style="fill: var(--diagram-slate-label)">timeout indicates a firewall dropped the SYN packet.</text>
 
     <rect x="0" y="0" width="318" height="325" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
   </g>
@@ -245,12 +263,12 @@
   <g transform="translate(712, 95)" filter="url(#card-shadow)">
     <rect x="0" y="0" width="318" height="325" rx="8" fill="var(--diagram-surface)"/>
     <path d="M 0 8 Q 0 0 8 0 L 310 0 Q 318 0 318 8 L 318 28 L 0 28 Z" fill="var(--diagram-accent-green-bg)"/>
-    <text x="159" y="18" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="800" fill="var(--diagram-accent-green)" text-anchor="middle">LAYER 7: APPLICATION &amp; RESOLUTION</text>
+    <text x="159" y="18" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="800" text-anchor="middle" style="fill: var(--diagram-green-label)">LAYER 7: APPLICATION &amp; RESOLUTION</text>
 
     <!-- Tool 1: curl -->
     <g transform="translate(14, 38)">
       <rect x="0" y="0" width="60" height="20" rx="3" fill="var(--diagram-accent-green)"/>
-      <text x="30" y="14" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" fill="var(--badge-green-text)" text-anchor="middle">curl</text>
+      <text x="30" y="14" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" text-anchor="middle" style="fill: var(--diagram-green-label-on-light)">curl</text>
       <text x="70" y="14" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)">HTTP / TLS Health &amp; Timers</text>
 
       <rect x="0" y="26" width="290" height="22" rx="3" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
@@ -261,7 +279,7 @@
     <!-- Tool 2: dig / nslookup -->
     <g transform="translate(14, 114)">
       <rect x="0" y="0" width="76" height="20" rx="3" fill="var(--diagram-accent-green)"/>
-      <text x="38" y="14" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--badge-green-text)" text-anchor="middle">dig / nslookup</text>
+      <text x="38" y="14" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" text-anchor="middle" style="fill: var(--diagram-green-label-on-light)">dig / nslookup</text>
       <text x="86" y="14" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)">DNS Query &amp; Zone Records</text>
 
       <rect x="0" y="26" width="290" height="22" rx="3" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
@@ -272,7 +290,7 @@
     <!-- Tool 3: ssh / scp -->
     <g transform="translate(14, 190)">
       <rect x="0" y="0" width="60" height="20" rx="3" fill="var(--diagram-accent-green)"/>
-      <text x="30" y="14" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--badge-green-text)" text-anchor="middle">ssh / scp</text>
+      <text x="30" y="14" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" text-anchor="middle" style="fill: var(--diagram-green-label-on-light)">ssh / scp</text>
       <text x="70" y="14" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)">Encrypted Remote Access</text>
 
       <rect x="0" y="26" width="290" height="22" rx="3" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
@@ -283,8 +301,8 @@
     <!-- Column Note -->
     <rect x="14" y="266" width="290" height="44" rx="4" fill="var(--diagram-surface-subtle)"/>
     <text x="22" y="282" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-title)">Key Diagnostic Signal:</text>
-    <text x="22" y="296" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)">HTTP 5xx indicates backend crash; HTTP 4xx indicates</text>
-    <text x="22" y="306" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)">client error; TLS alerts point to expired certificates.</text>
+    <text x="22" y="296" font-family="Inter,Arial,sans-serif" font-size="8" style="fill: var(--diagram-slate-label)">HTTP 5xx indicates backend crash; HTTP 4xx indicates</text>
+    <text x="22" y="306" font-family="Inter,Arial,sans-serif" font-size="8" style="fill: var(--diagram-slate-label)">client error; TLS alerts point to expired certificates.</text>
 
     <rect x="0" y="0" width="318" height="325" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
   </g>

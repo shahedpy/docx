@@ -153,6 +153,22 @@
           animation: none !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-blue-label: #2563EB;
+        --diagram-slate-label: #526176;
+        --diagram-emerald-label: #047857;
+        --diagram-red-label: #B91C1C;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-blue-label: #38BDF8;
+          --diagram-slate-label: #A8B6C8;
+          --diagram-emerald-label: #34D399;
+          --diagram-red-label: #F87171;
+        }
+      }
     </style>
 
     <filter id="comm-shadow" x="-4%" y="-4%" width="108%" height="110%">
@@ -175,8 +191,8 @@
 
   <!-- Title & Eyebrow -->
   <g transform="translate(40, 22)">
-    <rect width="250" height="20" rx="10" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
-    <text x="125" y="14" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--diagram-accent)" text-anchor="middle" letter-spacing="0.5">NETWORKING / ARCHITECTURAL PATTERNS</text>
+    <rect x="-15" width="280" height="20" rx="10" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+    <text x="125" y="14" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" text-anchor="middle" letter-spacing="0.5" style="fill: var(--diagram-blue-label)">NETWORKING / ARCHITECTURAL PATTERNS</text>
   </g>
 
   <text x="40" y="64" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" fill="var(--diagram-title)">Server Communication Paradigms</text>
@@ -206,15 +222,15 @@
 
       <!-- Server Box -->
       <rect x="212" y="0" width="76" height="54" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
-      <text x="250" y="23" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">Server</text>
-      <text x="250" y="38" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Web / DB</text>
+      <text x="250" y="23" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-blue-label)">Server</text>
+      <text x="250" y="38" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="500" text-anchor="middle" style="fill: var(--diagram-slate-label)">Web / DB</text>
 
       <!-- Flow Lines -->
       <line x1="76" y1="18" x2="212" y2="18" stroke="var(--diagram-accent)" stroke-width="1.8" class="flow-stream" marker-end="url(#marker-accent)" />
       <text x="144" y="13" font-family="ui-monospace, monospace" font-size="8" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">GET /products</text>
 
       <line x1="212" y1="38" x2="76" y2="38" stroke="var(--diagram-success)" stroke-width="1.8" class="flow-stream" marker-end="url(#marker-accent)" />
-      <text x="144" y="49" font-family="ui-monospace, monospace" font-size="8" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">200 OK (JSON)</text>
+      <text x="144" y="49" font-family="ui-monospace, monospace" font-size="8" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label)">200 OK (JSON)</text>
     </g>
 
     <!-- Detailed Stacked Rows -->
@@ -231,7 +247,7 @@
 
     <!-- Bottom Summary Banner -->
     <rect x="14" y="274" width="292" height="46" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
-    <text x="24" y="292" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="750" fill="var(--diagram-accent)" letter-spacing="0.4">SCALING PATTERN</text>
+    <text x="24" y="292" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="750" letter-spacing="0.4" style="fill: var(--diagram-blue-label)">SCALING PATTERN</text>
     <text x="24" y="308" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="500" fill="var(--diagram-text)">Horizontal stateless application pools</text>
 
     <!-- Topmost Border -->
@@ -323,7 +339,7 @@
 
       <!-- Server Tick Loop Box -->
       <rect x="204" y="0" width="84" height="54" rx="6" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
-      <text x="246" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-danger)" text-anchor="middle">Game Server</text>
+      <text x="246" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" text-anchor="middle" style="fill: var(--diagram-red-label)">Game Server</text>
       <text x="246" y="37" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="middle">128 Hz Tick</text>
 
       <!-- Bidirectional UDP Flow Lines -->
@@ -345,7 +361,7 @@
 
     <!-- Bottom Summary Banner -->
     <rect x="14" y="274" width="292" height="46" rx="6" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
-    <text x="24" y="292" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="750" fill="var(--diagram-danger)" letter-spacing="0.4">LATENCY OPTIMIZATION</text>
+    <text x="24" y="292" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="750" letter-spacing="0.4" style="fill: var(--diagram-red-label)">LATENCY OPTIMIZATION</text>
     <text x="24" y="308" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="500" fill="var(--diagram-text)">Zero head-of-line blocking via raw UDP</text>
 
     <!-- Topmost Border -->
