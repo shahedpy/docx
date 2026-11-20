@@ -105,9 +105,25 @@
       .code-font {
         font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-red-label: #B91C1C;
+        --diagram-blue-label: #2563EB;
+        --diagram-amber-label: #B45309;
+        --diagram-emerald-label: #047857;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-red-label: #F87171;
+          --diagram-blue-label: #60A5FA;
+          --diagram-amber-label: #F59E0B;
+          --diagram-emerald-label: #34D399;
+        }
+      }
     </style>
 
-    <marker id="time-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <marker id="time-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--diagram-text-muted, #475569)" />
     </marker>
   </defs>
@@ -117,8 +133,8 @@
 
   <!-- Canvas Header -->
   <g id="header-group" transform="translate(30, 18)">
-    <rect x="0" y="0" width="180" height="24" rx="12" fill="var(--diagram-danger-bg, #FEF2F2)" stroke="var(--diagram-danger, #DC2626)" stroke-width="1" />
-    <text x="90" y="16" fill="var(--diagram-danger, #DC2626)" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="0.5">CONCURRENCY PHENOMENA</text>
+    <rect x="0" y="0" width="210" height="24" rx="12" fill="var(--diagram-danger-bg, #FEF2F2)" stroke="var(--diagram-danger, #DC2626)" stroke-width="1" />
+    <text x="105" y="16" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="0.5" style="fill: var(--diagram-red-label)">CONCURRENCY PHENOMENA</text>
 
     <text x="0" y="52" fill="var(--diagram-title, #0F172A)" font-size="22" font-weight="800">Database Concurrency Anomalies &amp; Race Conditions</text>
     <text x="0" y="74" fill="var(--diagram-text-muted, #475569)" font-size="13" font-weight="400">Interleaved read and write operations between concurrent transactions without adequate isolation produce data corruption.</text>
@@ -145,7 +161,7 @@
 
     <!-- Timeline Area (x=195 to 705) -->
     <!-- T1 Track Label -->
-    <text x="185" y="27" fill="var(--diagram-primary, #2563EB)" font-size="11" font-weight="700">T1</text>
+    <text x="185" y="27" font-size="11" font-weight="700" style="fill: var(--diagram-blue-label)">T1</text>
     <!-- T2 Track Label -->
     <text x="185" y="59" fill="var(--diagram-purple, #7C3AED)" font-size="11" font-weight="700">T2</text>
 
@@ -156,7 +172,7 @@
     <!-- Operations: T1: R(X) at t=215, T2: R(X) at t=335, T1: W(X=150) at t=455, T2: W(X=200) at t=575 -->
     <!-- Op 1: T1 reads X -->
     <rect x="215" y="11" width="95" height="24" rx="5" fill="var(--diagram-primary-bg, #EFF6FF)" stroke="var(--diagram-primary, #2563EB)" stroke-width="1" />
-    <text x="262.5" y="27" fill="var(--diagram-primary, #2563EB)" font-size="10.5" font-weight="700" text-anchor="middle" class="code-font">R(X) [100]</text>
+    <text x="262.5" y="27" font-size="10.5" font-weight="700" text-anchor="middle" class="code-font" style="fill: var(--diagram-blue-label)">R(X) [100]</text>
 
     <!-- Op 2: T2 reads X -->
     <rect x="335" y="43" width="95" height="24" rx="5" fill="var(--diagram-purple-bg, #F5F3FF)" stroke="var(--diagram-purple, #7C3AED)" stroke-width="1" />
@@ -164,16 +180,16 @@
 
     <!-- Op 3: T1 writes X=150 -->
     <rect x="455" y="11" width="105" height="24" rx="5" fill="var(--diagram-warning-bg, #FFFBEB)" stroke="var(--diagram-warning, #D97706)" stroke-width="1" />
-    <text x="507.5" y="27" fill="var(--diagram-warning, #D97706)" font-size="10.5" font-weight="700" text-anchor="middle" class="code-font">W(X = 150)</text>
+    <text x="507.5" y="27" font-size="10.5" font-weight="700" text-anchor="middle" class="code-font" style="fill: var(--diagram-amber-label)">W(X = 150)</text>
 
     <!-- Op 4: T2 writes X=200 (Overwrites T1!) -->
     <rect x="580" y="43" width="105" height="24" rx="5" fill="var(--diagram-danger-bg, #FEF2F2)" stroke="var(--diagram-danger, #DC2626)" stroke-width="1.5" />
-    <text x="632.5" y="59" fill="var(--diagram-danger, #DC2626)" font-size="10.5" font-weight="700" text-anchor="middle" class="code-font">W(X = 200)</text>
+    <text x="632.5" y="59" font-size="10.5" font-weight="700" text-anchor="middle" class="code-font" style="fill: var(--diagram-red-label)">W(X = 200)</text>
 
     <!-- Right Consequence Box -->
     <g transform="translate(715, 12)">
       <rect x="0" y="0" width="170" height="54" rx="6" fill="var(--diagram-danger-bg, #FEF2F2)" stroke="var(--diagram-danger, #DC2626)" stroke-width="1" />
-      <text x="12" y="18" fill="var(--diagram-danger, #DC2626)" font-size="10.5" font-weight="700">T1 Update is Lost!</text>
+      <text x="12" y="18" font-size="10.5" font-weight="700" style="fill: var(--diagram-red-label)">T1 Update is Lost!</text>
       <text x="12" y="32" fill="var(--diagram-text, #1E293B)" font-size="9.5">T2 commits X=200,</text>
       <text x="12" y="45" fill="var(--diagram-text, #1E293B)" font-size="9.5">erasing T1's +50 edit.</text>
     </g>
@@ -195,7 +211,7 @@
     </g>
 
     <!-- Timeline Area -->
-    <text x="185" y="27" fill="var(--diagram-primary, #2563EB)" font-size="11" font-weight="700">T1</text>
+    <text x="185" y="27" font-size="11" font-weight="700" style="fill: var(--diagram-blue-label)">T1</text>
     <text x="185" y="59" fill="var(--diagram-purple, #7C3AED)" font-size="11" font-weight="700">T2</text>
 
     <line x1="210" y1="23" x2="700" y2="23" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" stroke-dasharray="2 2" />
@@ -203,15 +219,15 @@
 
     <!-- Op 1: T1 writes X=500 -->
     <rect x="215" y="11" width="105" height="24" rx="5" fill="var(--diagram-warning-bg, #FFFBEB)" stroke="var(--diagram-warning, #D97706)" stroke-width="1" />
-    <text x="267.5" y="27" fill="var(--diagram-warning, #D97706)" font-size="10.5" font-weight="700" text-anchor="middle" class="code-font">W(X = 500)</text>
+    <text x="267.5" y="27" font-size="10.5" font-weight="700" text-anchor="middle" class="code-font" style="fill: var(--diagram-amber-label)">W(X = 500)</text>
 
     <!-- Op 2: T2 reads uncommitted X=500 -->
     <rect x="345" y="43" width="115" height="24" rx="5" fill="var(--diagram-danger-bg, #FEF2F2)" stroke="var(--diagram-danger, #DC2626)" stroke-width="1.5" />
-    <text x="402.5" y="59" fill="var(--diagram-danger, #DC2626)" font-size="10.5" font-weight="700" text-anchor="middle" class="code-font">R(X) [Dirty 500]</text>
+    <text x="402.5" y="59" font-size="10.5" font-weight="700" text-anchor="middle" class="code-font" style="fill: var(--diagram-red-label)">R(X) [Dirty 500]</text>
 
     <!-- Op 3: T1 Rolls Back! -->
     <rect x="485" y="11" width="95" height="24" rx="5" fill="var(--diagram-danger-bg, #FEF2F2)" stroke="var(--diagram-danger, #DC2626)" stroke-width="1.5" />
-    <text x="532.5" y="27" fill="var(--diagram-danger, #DC2626)" font-size="10.5" font-weight="700" text-anchor="middle" class="code-font">ROLLBACK</text>
+    <text x="532.5" y="27" font-size="10.5" font-weight="700" text-anchor="middle" class="code-font" style="fill: var(--diagram-red-label)">ROLLBACK</text>
 
     <!-- Op 4: T2 Commits based on dirty data -->
     <rect x="605" y="43" width="85" height="24" rx="5" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
@@ -220,7 +236,7 @@
     <!-- Right Consequence Box -->
     <g transform="translate(715, 12)">
       <rect x="0" y="0" width="170" height="54" rx="6" fill="var(--diagram-danger-bg, #FEF2F2)" stroke="var(--diagram-danger, #DC2626)" stroke-width="1" />
-      <text x="12" y="18" fill="var(--diagram-danger, #DC2626)" font-size="10.5" font-weight="700">Invalid State Read!</text>
+      <text x="12" y="18" font-size="10.5" font-weight="700" style="fill: var(--diagram-red-label)">Invalid State Read!</text>
       <text x="12" y="32" fill="var(--diagram-text, #1E293B)" font-size="9.5">T2 acted on data that</text>
       <text x="12" y="45" fill="var(--diagram-text, #1E293B)" font-size="9.5">never legally existed.</text>
     </g>
@@ -236,13 +252,13 @@
     <!-- Left Label Group -->
     <g transform="translate(16, 12)">
       <circle cx="10" cy="12" r="5" fill="var(--diagram-purple, #7C3AED)" />
-      <text x="24" y="16" fill="var(--diagram-title, #0F172A)" font-size="13" font-weight="800">3. Non-Repeatable Read</text>
+      <text x="24" y="16" fill="var(--diagram-title, #0F172A)" font-size="11" font-weight="800">3. Non-Repeatable Read</text>
       <text x="24" y="34" fill="var(--diagram-text-muted, #475569)" font-size="10.5">T2 updates row mid-Tx;</text>
       <text x="24" y="48" fill="var(--diagram-text-muted, #475569)" font-size="10.5">T1 re-read sees new value.</text>
     </g>
 
     <!-- Timeline Area -->
-    <text x="185" y="27" fill="var(--diagram-primary, #2563EB)" font-size="11" font-weight="700">T1</text>
+    <text x="185" y="27" font-size="11" font-weight="700" style="fill: var(--diagram-blue-label)">T1</text>
     <text x="185" y="59" fill="var(--diagram-purple, #7C3AED)" font-size="11" font-weight="700">T2</text>
 
     <line x1="210" y1="23" x2="700" y2="23" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" stroke-dasharray="2 2" />
@@ -250,24 +266,24 @@
 
     <!-- Op 1: T1 reads X=100 -->
     <rect x="215" y="11" width="95" height="24" rx="5" fill="var(--diagram-primary-bg, #EFF6FF)" stroke="var(--diagram-primary, #2563EB)" stroke-width="1" />
-    <text x="262.5" y="27" fill="var(--diagram-primary, #2563EB)" font-size="10.5" font-weight="700" text-anchor="middle" class="code-font">R(X) [100]</text>
+    <text x="262.5" y="27" font-size="10.5" font-weight="700" text-anchor="middle" class="code-font" style="fill: var(--diagram-blue-label)">R(X) [100]</text>
 
     <!-- Op 2: T2 modifies X=150 -->
     <rect x="340" y="43" width="105" height="24" rx="5" fill="var(--diagram-warning-bg, #FFFBEB)" stroke="var(--diagram-warning, #D97706)" stroke-width="1" />
-    <text x="392.5" y="59" fill="var(--diagram-warning, #D97706)" font-size="10.5" font-weight="700" text-anchor="middle" class="code-font">W(X = 150)</text>
+    <text x="392.5" y="59" font-size="10.5" font-weight="700" text-anchor="middle" class="code-font" style="fill: var(--diagram-amber-label)">W(X = 150)</text>
 
     <!-- Op 3: T2 Commits -->
     <rect x="465" y="43" width="85" height="24" rx="5" fill="var(--diagram-success-bg, #ECFDF5)" stroke="var(--diagram-success, #059669)" stroke-width="1" />
-    <text x="507.5" y="59" fill="var(--diagram-success, #059669)" font-size="10.5" font-weight="700" text-anchor="middle" class="code-font">COMMIT</text>
+    <text x="507.5" y="59" font-size="10.5" font-weight="700" text-anchor="middle" class="code-font" style="fill: var(--diagram-emerald-label)">COMMIT</text>
 
     <!-- Op 4: T1 re-reads X (now sees 150!) -->
     <rect x="575" y="11" width="115" height="24" rx="5" fill="var(--diagram-danger-bg, #FEF2F2)" stroke="var(--diagram-danger, #DC2626)" stroke-width="1.5" />
-    <text x="632.5" y="27" fill="var(--diagram-danger, #DC2626)" font-size="10.5" font-weight="700" text-anchor="middle" class="code-font">R(X) [Diff 150]</text>
+    <text x="632.5" y="27" font-size="10.5" font-weight="700" text-anchor="middle" class="code-font" style="fill: var(--diagram-red-label)">R(X) [Diff 150]</text>
 
     <!-- Right Consequence Box -->
     <g transform="translate(715, 12)">
       <rect x="0" y="0" width="170" height="54" rx="6" fill="var(--diagram-danger-bg, #FEF2F2)" stroke="var(--diagram-danger, #DC2626)" stroke-width="1" />
-      <text x="12" y="18" fill="var(--diagram-danger, #DC2626)" font-size="10.5" font-weight="700">Fuzzy Data Mutation!</text>
+      <text x="12" y="18" font-size="10.5" font-weight="700" style="fill: var(--diagram-red-label)">Fuzzy Data Mutation!</text>
       <text x="12" y="32" fill="var(--diagram-text, #1E293B)" font-size="9.5">Same row returns two</text>
       <text x="12" y="45" fill="var(--diagram-text, #1E293B)" font-size="9.5">different values in T1.</text>
     </g>
@@ -289,7 +305,7 @@
     </g>
 
     <!-- Timeline Area -->
-    <text x="185" y="27" fill="var(--diagram-primary, #2563EB)" font-size="11" font-weight="700">T1</text>
+    <text x="185" y="27" font-size="11" font-weight="700" style="fill: var(--diagram-blue-label)">T1</text>
     <text x="185" y="59" fill="var(--diagram-purple, #7C3AED)" font-size="11" font-weight="700">T2</text>
 
     <line x1="210" y1="23" x2="700" y2="23" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" stroke-dasharray="2 2" />
@@ -297,7 +313,7 @@
 
     <!-- Op 1: T1 SELECT Range -> 3 rows -->
     <rect x="215" y="11" width="115" height="24" rx="5" fill="var(--diagram-primary-bg, #EFF6FF)" stroke="var(--diagram-primary, #2563EB)" stroke-width="1" />
-    <text x="272.5" y="27" fill="var(--diagram-primary, #2563EB)" font-size="10" font-weight="700" text-anchor="middle" class="code-font">SELECT [3 rows]</text>
+    <text x="272.5" y="27" font-size="10" font-weight="700" text-anchor="middle" class="code-font" style="fill: var(--diagram-blue-label)">SELECT [3 rows]</text>
 
     <!-- Op 2: T2 INSERT matching row -->
     <rect x="350" y="43" width="115" height="24" rx="5" fill="var(--diagram-purple-bg, #F5F3FF)" stroke="var(--diagram-purple, #7C3AED)" stroke-width="1" />
@@ -305,16 +321,16 @@
 
     <!-- Op 3: T2 Commits -->
     <rect x="480" y="43" width="80" height="24" rx="5" fill="var(--diagram-success-bg, #ECFDF5)" stroke="var(--diagram-success, #059669)" stroke-width="1" />
-    <text x="520" y="59" fill="var(--diagram-success, #059669)" font-size="10" font-weight="700" text-anchor="middle" class="code-font">COMMIT</text>
+    <text x="520" y="59" font-size="10" font-weight="700" text-anchor="middle" class="code-font" style="fill: var(--diagram-emerald-label)">COMMIT</text>
 
     <!-- Op 4: T1 repeats SELECT -> now 4 rows! -->
     <rect x="580" y="11" width="115" height="24" rx="5" fill="var(--diagram-danger-bg, #FEF2F2)" stroke="var(--diagram-danger, #DC2626)" stroke-width="1.5" />
-    <text x="637.5" y="27" fill="var(--diagram-danger, #DC2626)" font-size="10" font-weight="700" text-anchor="middle" class="code-font">SELECT [4 rows!]</text>
+    <text x="637.5" y="27" font-size="10" font-weight="700" text-anchor="middle" class="code-font" style="fill: var(--diagram-red-label)">SELECT [4 rows!]</text>
 
     <!-- Right Consequence Box -->
     <g transform="translate(715, 12)">
       <rect x="0" y="0" width="170" height="54" rx="6" fill="var(--diagram-danger-bg, #FEF2F2)" stroke="var(--diagram-danger, #DC2626)" stroke-width="1" />
-      <text x="12" y="18" fill="var(--diagram-danger, #DC2626)" font-size="10.5" font-weight="700">Phantom Rows Appear!</text>
+      <text x="12" y="18" font-size="10.5" font-weight="700" style="fill: var(--diagram-red-label)">Phantom Rows Appear!</text>
       <text x="12" y="32" fill="var(--diagram-text, #1E293B)" font-size="9.5">Predicate scan re-run</text>
       <text x="12" y="45" fill="var(--diagram-text, #1E293B)" font-size="9.5">yields newly added rows.</text>
     </g>

@@ -116,6 +116,26 @@
         --diagram-code-keyword: #F472B6;
         --diagram-code-string: #34D399;
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-sky-label: #0369A1;
+        --diagram-slate-label: #526176;
+        --diagram-emerald-label: #047857;
+        --diagram-emerald-label-2: #065F46;
+        --diagram-amber-label: #A04B0D;
+        --diagram-violet-label: #7C3AED;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-sky-label: #38BDF8;
+          --diagram-slate-label: #94A3B8;
+          --diagram-emerald-label: #10B981;
+          --diagram-emerald-label-2: #10B981;
+          --diagram-amber-label: #F59E0B;
+          --diagram-violet-label: #C084FC;
+        }
+      }
     </style>
     <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
       <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.25"/>
@@ -134,8 +154,8 @@
     <!-- Schema Chip -->
     <g transform="translate(680, 16)">
       <rect width="416" height="42" rx="8" fill="var(--diagram-surface-chip)" stroke="var(--diagram-border)" stroke-width="1"/>
-      <text x="14" y="18" font-family="monospace" font-size="11" font-weight="700" fill="var(--diagram-accent)">employees TABLE SCHEMA</text>
-      <text x="14" y="33" font-family="monospace" font-size="10" fill="var(--diagram-text-muted)">id (PK) | name | age | department | salary</text>
+      <text x="14" y="18" font-family="monospace" font-size="11" font-weight="700" style="fill: var(--diagram-sky-label)">employees TABLE SCHEMA</text>
+      <text x="14" y="33" font-family="monospace" font-size="10" style="fill: var(--diagram-slate-label)">id (PK) | name | age | department | salary</text>
     </g>
     <!-- Border overlay -->
     <rect width="1120" height="74" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
@@ -150,39 +170,39 @@
     <!-- Header fill -->
     <path d="M 0 12 A 12 12 0 0 1 12 0 H 533 A 12 12 0 0 1 545 12 V 42 H 0 Z" fill="var(--c-blue-bg)"/>
     <line x1="0" y1="42" x2="545" y2="42" stroke="var(--c-blue)" stroke-width="1.5"/>
-    <text x="18" y="27" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700" fill="var(--c-blue)">01. ROW FILTERING &amp; RANGE PREDICATES (WHERE, IN, BETWEEN)</text>
+    <text x="18" y="27" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700" style="fill: var(--diagram-sky-label)">01. ROW FILTERING &amp; RANGE PREDICATES (WHERE, IN, BETWEEN)</text>
 
     <!-- Content Items -->
     <!-- Q11 & Greater Than -->
     <g transform="translate(18, 56)">
       <rect width="509" height="58" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
       <text x="12" y="19" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-title)">Value Threshold Filtering (&gt;)</text>
-      <text x="12" y="34" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--diagram-text-muted)">Filters individual rows prior to grouping; can leverage B-Tree index on salary or age.</text>
-      <text x="12" y="49" font-family="monospace" font-size="10" fill="var(--diagram-accent)">SELECT * FROM employees WHERE salary &gt; 60000 AND age &gt; 30;</text>
+      <text x="12" y="34" font-family="Inter,system-ui,sans-serif" font-size="10" style="fill: var(--diagram-slate-label)">Filters individual rows prior to grouping; can leverage B-Tree index on salary or age.</text>
+      <text x="12" y="49" font-family="monospace" font-size="10" style="fill: var(--diagram-sky-label)">SELECT * FROM employees WHERE salary &gt; 60000 AND age &gt; 30;</text>
     </g>
 
     <!-- IN List -->
     <g transform="translate(18, 124)">
       <rect width="509" height="58" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
       <text x="12" y="19" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-title)">Set Membership (IN ('HR', 'IT'))</text>
-      <text x="12" y="34" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--diagram-text-muted)">Equivalent to chained OR conditions; concise and evaluated via internal hash/list scan.</text>
-      <text x="12" y="49" font-family="monospace" font-size="10" fill="var(--diagram-accent)">SELECT * FROM employees WHERE department IN ('HR', 'IT');</text>
+      <text x="12" y="34" font-family="Inter,system-ui,sans-serif" font-size="10" style="fill: var(--diagram-slate-label)">Equivalent to chained OR conditions; concise and evaluated via internal hash/list scan.</text>
+      <text x="12" y="49" font-family="monospace" font-size="10" style="fill: var(--diagram-sky-label)">SELECT * FROM employees WHERE department IN ('HR', 'IT');</text>
     </g>
 
     <!-- BETWEEN Range -->
     <g transform="translate(18, 192)">
       <rect width="509" height="66" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
       <text x="12" y="19" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-title)">Range Bounded (BETWEEN 40000 AND 70000)</text>
-      <text x="12" y="34" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--diagram-text-muted)">CRITICAL: BETWEEN is inclusive on both endpoints (&gt;= 40000 AND &lt;= 70000).</text>
-      <text x="12" y="52" font-family="monospace" font-size="10" fill="var(--diagram-accent)">SELECT * FROM employees WHERE salary BETWEEN 40000 AND 70000;</text>
+      <text x="12" y="34" font-family="Inter,system-ui,sans-serif" font-size="10" style="fill: var(--diagram-slate-label)">CRITICAL: BETWEEN is inclusive on both endpoints (&gt;= 40000 AND &lt;= 70000).</text>
+      <text x="12" y="52" font-family="monospace" font-size="10" style="fill: var(--diagram-sky-label)">SELECT * FROM employees WHERE salary BETWEEN 40000 AND 70000;</text>
     </g>
 
     <!-- Key Takeaway Pill -->
     <g transform="translate(18, 270)">
       <rect width="509" height="54" rx="6" fill="var(--diagram-surface-chip)" stroke="var(--diagram-border)" stroke-width="1"/>
-      <text x="12" y="20" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" fill="var(--c-blue)">QUERY NOTE: SARGABILITY &amp; NULL HANDLING</text>
-      <text x="12" y="35" font-family="Inter,system-ui,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Predicates directly comparing column values allow index range scans. NULL values evaluate</text>
-      <text x="12" y="47" font-family="Inter,system-ui,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">to UNKNOWN and are excluded by WHERE unless explicitly matched via IS NULL.</text>
+      <text x="12" y="20" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" style="fill: var(--diagram-sky-label)">QUERY NOTE: SARGABILITY &amp; NULL HANDLING</text>
+      <text x="12" y="35" font-family="Inter,system-ui,sans-serif" font-size="9.5" style="fill: var(--diagram-slate-label)">Predicates directly comparing column values allow index range scans. NULL values evaluate</text>
+      <text x="12" y="47" font-family="Inter,system-ui,sans-serif" font-size="9.5" style="fill: var(--diagram-slate-label)">to UNKNOWN and are excluded by WHERE unless explicitly matched via IS NULL.</text>
     </g>
 
     <!-- Card border overlay -->
@@ -198,38 +218,38 @@
     <!-- Header fill -->
     <path d="M 0 12 A 12 12 0 0 1 12 0 H 533 A 12 12 0 0 1 545 12 V 42 H 0 Z" fill="var(--c-emerald-bg)"/>
     <line x1="0" y1="42" x2="545" y2="42" stroke="var(--c-emerald)" stroke-width="1.5"/>
-    <text x="18" y="27" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700" fill="var(--c-emerald)">02. STRING WILDCARDS &amp; DEDUPLICATION (LIKE, DISTINCT)</text>
+    <text x="18" y="27" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700" style="fill: var(--diagram-emerald-label)">02. STRING WILDCARDS &amp; DEDUPLICATION (LIKE, DISTINCT)</text>
 
     <!-- Starts with 'A' -->
     <g transform="translate(18, 56)">
       <rect width="509" height="58" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
       <text x="12" y="19" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-title)">Prefix Matching (LIKE 'A%') - Index Friendly</text>
-      <text x="12" y="34" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--diagram-text-muted)">SARGable: B-Tree index can seek directly to range 'A' &lt;= name &lt; 'B'.</text>
-      <text x="12" y="49" font-family="monospace" font-size="10" fill="var(--c-emerald)">SELECT * FROM employees WHERE name LIKE 'A%';</text>
+      <text x="12" y="34" font-family="Inter,system-ui,sans-serif" font-size="10" style="fill: var(--diagram-slate-label)">SARGable: B-Tree index can seek directly to range 'A' &lt;= name &lt; 'B'.</text>
+      <text x="12" y="49" font-family="monospace" font-size="10" style="fill: var(--diagram-emerald-label)">SELECT * FROM employees WHERE name LIKE 'A%';</text>
     </g>
 
     <!-- Ends with 'n' -->
     <g transform="translate(18, 124)">
       <rect width="509" height="58" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
       <text x="12" y="19" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-title)">Suffix Matching (LIKE '%n') - Full Scan</text>
-      <text x="12" y="34" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--diagram-text-muted)">Non-SARGable: Leading wildcard requires inspecting every row unless reverse-indexed.</text>
-      <text x="12" y="49" font-family="monospace" font-size="10" fill="var(--c-emerald)">SELECT * FROM employees WHERE name LIKE '%n';</text>
+      <text x="12" y="34" font-family="Inter,system-ui,sans-serif" font-size="10" style="fill: var(--diagram-slate-label)">Non-SARGable: Leading wildcard requires inspecting every row unless reverse-indexed.</text>
+      <text x="12" y="49" font-family="monospace" font-size="10" style="fill: var(--diagram-emerald-label)">SELECT * FROM employees WHERE name LIKE '%n';</text>
     </g>
 
     <!-- DISTINCT -->
     <g transform="translate(18, 192)">
       <rect width="509" height="66" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
       <text x="12" y="19" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-title)">Deduplication (SELECT DISTINCT department)</text>
-      <text x="12" y="34" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--diagram-text-muted)">Evaluates during projection phase; sorts or hashes returned rows to eliminate copies.</text>
-      <text x="12" y="52" font-family="monospace" font-size="10" fill="var(--c-emerald)">SELECT DISTINCT department FROM employees;</text>
+      <text x="12" y="34" font-family="Inter,system-ui,sans-serif" font-size="10" style="fill: var(--diagram-slate-label)">Evaluates during projection phase; sorts or hashes returned rows to eliminate copies.</text>
+      <text x="12" y="52" font-family="monospace" font-size="10" style="fill: var(--diagram-emerald-label)">SELECT DISTINCT department FROM employees;</text>
     </g>
 
     <!-- Key Takeaway Pill -->
     <g transform="translate(18, 270)">
       <rect width="509" height="54" rx="6" fill="var(--diagram-surface-chip)" stroke="var(--diagram-border)" stroke-width="1"/>
-      <text x="12" y="20" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" fill="var(--c-emerald)">QUERY NOTE: DISTINCT VS GROUP BY</text>
-      <text x="12" y="35" font-family="Inter,system-ui,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">DISTINCT operates on the full projected tuple; GROUP BY is intended for applying aggregate</text>
-      <text x="12" y="47" font-family="Inter,system-ui,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">metrics (COUNT, SUM, AVG) per cluster. Engines often optimize single-column DISTINCT similarly.</text>
+      <text x="12" y="20" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" style="fill: var(--diagram-emerald-label-2)">QUERY NOTE: DISTINCT VS GROUP BY</text>
+      <text x="12" y="35" font-family="Inter,system-ui,sans-serif" font-size="9.5" style="fill: var(--diagram-slate-label)">DISTINCT operates on the full projected tuple; GROUP BY is intended for applying aggregate</text>
+      <text x="12" y="47" font-family="Inter,system-ui,sans-serif" font-size="9.5" style="fill: var(--diagram-slate-label)">metrics (COUNT, SUM, AVG) per cluster. Engines often optimize single-column DISTINCT similarly.</text>
     </g>
 
     <!-- Card border overlay -->
@@ -245,34 +265,34 @@
     <!-- Header fill -->
     <path d="M 0 12 A 12 12 0 0 1 12 0 H 533 A 12 12 0 0 1 545 12 V 42 H 0 Z" fill="var(--c-amber-bg)"/>
     <line x1="0" y1="42" x2="545" y2="42" stroke="var(--c-amber)" stroke-width="1.5"/>
-    <text x="18" y="27" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700" fill="var(--c-amber)">03. GROUPING &amp; AGGREGATE METRICS (GROUP BY, HAVING)</text>
+    <text x="18" y="27" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700" style="fill: var(--diagram-amber-label)">03. GROUPING &amp; AGGREGATE METRICS (GROUP BY, HAVING)</text>
 
     <!-- Q10, 18, 19, 20: Aggregates -->
     <g transform="translate(18, 56)">
       <rect width="509" height="96" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
       <text x="12" y="19" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-title)">Department Payroll Metrics</text>
-      <text x="12" y="34" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--diagram-text-muted)">Groups rows by department; applies mathematical aggregations across non-NULL salaries:</text>
-      <text x="12" y="52" font-family="monospace" font-size="9.5" fill="var(--c-amber)">AVG(salary)  /* Mean */    | MAX(salary)  /* Highest */</text>
-      <text x="12" y="68" font-family="monospace" font-size="9.5" fill="var(--c-amber)">MIN(salary)  /* Lowest */  | SUM(salary)  /* Total payroll */</text>
-      <text x="12" y="86" font-family="monospace" font-size="9.5" fill="var(--diagram-accent)">SELECT department, AVG(salary), MAX(salary) FROM employees GROUP BY department;</text>
+      <text x="12" y="34" font-family="Inter,system-ui,sans-serif" font-size="10" style="fill: var(--diagram-slate-label)">Groups rows by department; applies mathematical aggregations across non-NULL salaries:</text>
+      <text x="12" y="52" font-family="monospace" font-size="9.5" style="fill: var(--diagram-amber-label)">AVG(salary)  /* Mean */    | MAX(salary)  /* Highest */</text>
+      <text x="12" y="68" font-family="monospace" font-size="9.5" style="fill: var(--diagram-amber-label)">MIN(salary)  /* Lowest */  | SUM(salary)  /* Total payroll */</text>
+      <text x="12" y="86" font-family="monospace" font-size="9.5" style="fill: var(--diagram-sky-label)">SELECT department, AVG(salary), MAX(salary) FROM employees GROUP BY department;</text>
     </g>
 
     <!-- HAVING Clause -->
     <g transform="translate(18, 162)">
       <rect width="509" height="94" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
       <text x="12" y="19" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-title)">Post-Aggregation Filtering (HAVING COUNT(*) &gt; 5)</text>
-      <text x="12" y="34" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--diagram-text-muted)">WHERE filters rows before GROUP BY; HAVING filters grouped summary buckets afterwards.</text>
-      <text x="12" y="52" font-family="monospace" font-size="10" fill="var(--c-amber)">SELECT department, COUNT(*) FROM employees</text>
-      <text x="12" y="68" font-family="monospace" font-size="10" fill="var(--c-amber)">GROUP BY department HAVING COUNT(*) &gt; 5;</text>
-      <text x="12" y="84" font-family="Inter,system-ui,sans-serif" font-size="9" fill="var(--diagram-text-muted)">Error: Writing WHERE COUNT(*) &gt; 5 fails because aggregate state is not yet computed.</text>
+      <text x="12" y="34" font-family="Inter,system-ui,sans-serif" font-size="10" style="fill: var(--diagram-slate-label)">WHERE filters rows before GROUP BY; HAVING filters grouped summary buckets afterwards.</text>
+      <text x="12" y="52" font-family="monospace" font-size="10" style="fill: var(--diagram-amber-label)">SELECT department, COUNT(*) FROM employees</text>
+      <text x="12" y="68" font-family="monospace" font-size="10" style="fill: var(--diagram-amber-label)">GROUP BY department HAVING COUNT(*) &gt; 5;</text>
+      <text x="12" y="84" font-family="Inter,system-ui,sans-serif" font-size="9" style="fill: var(--diagram-slate-label)">Error: Writing WHERE COUNT(*) &gt; 5 fails because aggregate state is not yet computed.</text>
     </g>
 
     <!-- Key Takeaway Pill -->
     <g transform="translate(18, 268)">
       <rect width="509" height="56" rx="6" fill="var(--diagram-surface-chip)" stroke="var(--diagram-border)" stroke-width="1"/>
-      <text x="12" y="20" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" fill="var(--c-amber)">QUERY NOTE: WHERE VS HAVING PROCESSING ORDER</text>
-      <text x="12" y="35" font-family="Inter,system-ui,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Always filter non-aggregate conditions in WHERE (e.g., active = true) before GROUP BY to</text>
-      <text x="12" y="48" font-family="Inter,system-ui,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">minimize the volume of rows the engine must hold and aggregate in memory.</text>
+      <text x="12" y="20" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" style="fill: var(--diagram-amber-label)">QUERY NOTE: WHERE VS HAVING PROCESSING ORDER</text>
+      <text x="12" y="35" font-family="Inter,system-ui,sans-serif" font-size="9.5" style="fill: var(--diagram-slate-label)">Always filter non-aggregate conditions in WHERE (e.g., active = true) before GROUP BY to</text>
+      <text x="12" y="48" font-family="Inter,system-ui,sans-serif" font-size="9.5" style="fill: var(--diagram-slate-label)">minimize the volume of rows the engine must hold and aggregate in memory.</text>
     </g>
 
     <!-- Card border overlay -->
@@ -288,34 +308,34 @@
     <!-- Header fill -->
     <path d="M 0 12 A 12 12 0 0 1 12 0 H 533 A 12 12 0 0 1 545 12 V 42 H 0 Z" fill="var(--c-purple-bg)"/>
     <line x1="0" y1="42" x2="545" y2="42" stroke="var(--c-purple)" stroke-width="1.5"/>
-    <text x="18" y="27" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700" fill="var(--c-purple)">04. RANKING, PAGINATION &amp; SUBQUERIES (LIMIT, NTH-HIGHEST)</text>
+    <text x="18" y="27" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700" style="fill: var(--diagram-violet-label)">04. RANKING, PAGINATION &amp; SUBQUERIES (LIMIT, NTH-HIGHEST)</text>
 
     <!-- Top 3 Highest -->
     <g transform="translate(18, 56)">
       <rect width="509" height="60" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
       <text x="12" y="19" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-title)">Top 3 Highest Paid (ORDER BY + LIMIT)</text>
-      <text x="12" y="34" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--diagram-text-muted)">Orders rows descending; limits result set to 3. (Caution: ignores salary ties at boundary).</text>
-      <text x="12" y="50" font-family="monospace" font-size="10" fill="var(--c-purple)">SELECT * FROM employees ORDER BY salary DESC LIMIT 3;</text>
+      <text x="12" y="34" font-family="Inter,system-ui,sans-serif" font-size="10" style="fill: var(--diagram-slate-label)">Orders rows descending; limits result set to 3. (Caution: ignores salary ties at boundary).</text>
+      <text x="12" y="50" font-family="monospace" font-size="10" style="fill: var(--diagram-violet-label)">SELECT * FROM employees ORDER BY salary DESC LIMIT 3;</text>
     </g>
 
     <!-- Second Highest Subquery -->
     <g transform="translate(18, 126)">
       <rect width="509" height="130" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
       <text x="12" y="19" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-title)">Second-Highest Salary (Classic Subquery vs Modern CTE)</text>
-      <text x="12" y="34" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--diagram-text-muted)">Subquery method filters out the absolute maximum, then finds the max of the remainder:</text>
-      <text x="12" y="50" font-family="monospace" font-size="9.5" fill="var(--c-purple)">SELECT MAX(salary) FROM employees WHERE salary &lt; (SELECT MAX(salary) FROM employees);</text>
-      <text x="12" y="70" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--diagram-text-muted)">Modern Scalable Method (Handles Nth-Highest and ties via DENSE_RANK):</text>
-      <text x="12" y="87" font-family="monospace" font-size="9.5" fill="var(--diagram-accent)">WITH ranked AS (</text>
-      <text x="12" y="102" font-family="monospace" font-size="9.5" fill="var(--diagram-accent)">  SELECT salary, DENSE_RANK() OVER (ORDER BY salary DESC) as rnk FROM employees</text>
-      <text x="12" y="118" font-family="monospace" font-size="9.5" fill="var(--diagram-accent)">) SELECT salary FROM ranked WHERE rnk = 2 LIMIT 1;</text>
+      <text x="12" y="34" font-family="Inter,system-ui,sans-serif" font-size="10" style="fill: var(--diagram-slate-label)">Subquery method filters out the absolute maximum, then finds the max of the remainder:</text>
+      <text x="12" y="50" font-family="monospace" font-size="9.5" style="fill: var(--diagram-violet-label)">SELECT MAX(salary) FROM employees WHERE salary &lt; (SELECT MAX(salary) FROM employees);</text>
+      <text x="12" y="70" font-family="Inter,system-ui,sans-serif" font-size="10" style="fill: var(--diagram-slate-label)">Modern Scalable Method (Handles Nth-Highest and ties via DENSE_RANK):</text>
+      <text x="12" y="87" font-family="monospace" font-size="9.5" style="fill: var(--diagram-sky-label)">WITH ranked AS (</text>
+      <text x="12" y="102" font-family="monospace" font-size="9.5" style="fill: var(--diagram-sky-label)">  SELECT salary, DENSE_RANK() OVER (ORDER BY salary DESC) as rnk FROM employees</text>
+      <text x="12" y="118" font-family="monospace" font-size="9.5" style="fill: var(--diagram-sky-label)">) SELECT salary FROM ranked WHERE rnk = 2 LIMIT 1;</text>
     </g>
 
     <!-- Key Takeaway Pill -->
     <g transform="translate(18, 268)">
       <rect width="509" height="56" rx="6" fill="var(--diagram-surface-chip)" stroke="var(--diagram-border)" stroke-width="1"/>
-      <text x="12" y="20" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" fill="var(--c-purple)">QUERY NOTE: HANDLING DUPLICATES AND NULLS</text>
-      <text x="12" y="35" font-family="Inter,system-ui,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">If only 1 distinct salary exists in the table, the subquery gracefully returns NULL.</text>
-      <text x="12" y="48" font-family="Inter,system-ui,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Using LIMIT 1 OFFSET 1 without DISTINCT can return duplicate #1 salaries instead of #2.</text>
+      <text x="12" y="20" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" style="fill: var(--diagram-violet-label)">QUERY NOTE: HANDLING DUPLICATES AND NULLS</text>
+      <text x="12" y="35" font-family="Inter,system-ui,sans-serif" font-size="9.5" style="fill: var(--diagram-slate-label)">If only 1 distinct salary exists in the table, the subquery gracefully returns NULL.</text>
+      <text x="12" y="48" font-family="Inter,system-ui,sans-serif" font-size="9.5" style="fill: var(--diagram-slate-label)">Using LIMIT 1 OFFSET 1 without DISTINCT can return duplicate #1 salaries instead of #2.</text>
     </g>
 
     <!-- Card border overlay -->

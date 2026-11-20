@@ -107,6 +107,24 @@
         --diagram-purple: #7C3AED;
         --diagram-purple-bg: #F5F3FF;
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-indigo-label: #4F46E5;
+        --diagram-slate-label: #526176;
+        --diagram-violet-label: #7C3AED;
+        --diagram-slate-label-2: #526176;
+        --diagram-emerald-label: #047857;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-indigo-label: #A5B4FC;
+          --diagram-slate-label: #94A3B8;
+          --diagram-violet-label: #C4B5FD;
+          --diagram-slate-label-2: #A8B6C8;
+          --diagram-emerald-label: #34D399;
+        }
+      }
     </style>
     <filter id="shadow" x="-10%" y="-15%" width="120%" height="130%">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
@@ -136,7 +154,7 @@
     <line x1="50" y1="175" x2="585" y2="175" stroke="var(--diagram-border)" stroke-width="1"/>
     <text x="66" y="161" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title)">1. SQL VIEW (VIRTUAL TABLE)</text>
     <rect x="420" y="145" width="150" height="22" rx="4" fill="var(--diagram-accent-surface)"/>
-    <text x="495" y="160" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">STORES QUERY, NOT DATA</text>
+    <text x="495" y="160" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" text-anchor="middle" style="fill: var(--diagram-indigo-label)">STORES QUERY, NOT DATA</text>
 
     <!-- Visual Architecture: Query -> View -> Base Tables -->
     <g transform="translate(75, 195)">
@@ -150,8 +168,8 @@
 
       <!-- View Box (Virtual Layer) -->
       <rect x="190" y="0" width="140" height="52" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1.5"/>
-      <text x="260" y="22" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">View Definition</text>
-      <text x="260" y="38" font-family="Inter,system-ui,sans-serif" font-size="9" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Stored SELECT SQL</text>
+      <text x="260" y="22" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" text-anchor="middle" style="fill: var(--diagram-indigo-label)">View Definition</text>
+      <text x="260" y="38" font-family="Inter,system-ui,sans-serif" font-size="9" font-weight="500" text-anchor="middle" style="fill: var(--diagram-slate-label)">Stored SELECT SQL</text>
 
       <!-- Arrow -->
       <path d="M 335 26 H 380" fill="none" stroke="var(--diagram-accent)" stroke-width="2.5" marker-end="url(#arrow)"/>
@@ -159,7 +177,7 @@
       <!-- Base Tables -->
       <rect x="390" y="0" width="95" height="52" rx="6" fill="var(--diagram-surface-alt)" stroke="var(--diagram-border)" stroke-width="1"/>
       <text x="437" y="22" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">&#x1F4C1; Physical</text>
-      <text x="437" y="38" font-family="Inter,system-ui,sans-serif" font-size="9" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Base Tables</text>
+      <text x="437" y="38" font-family="Inter,system-ui,sans-serif" font-size="9" font-weight="500" text-anchor="middle" style="fill: var(--diagram-slate-label)">Base Tables</text>
     </g>
 
     <!-- Key concepts: each label stays with its explanation. -->
@@ -190,7 +208,7 @@
     <line x1="615" y1="175" x2="1150" y2="175" stroke="var(--diagram-border)" stroke-width="1"/>
     <text x="631" y="161" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title)">2. STORED PROCEDURE</text>
     <rect x="980" y="145" width="155" height="22" rx="4" fill="var(--diagram-purple-bg)"/>
-    <text x="1057" y="160" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-purple)" text-anchor="middle">SERVER-SIDE ROUTINE</text>
+    <text x="1057" y="160" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" text-anchor="middle" style="fill: var(--diagram-violet-label)">SERVER-SIDE ROUTINE</text>
 
     <!-- Visual Architecture: CALL proc(args) -> Stored Procedure Engine -> DB Execution -->
     <g transform="translate(640, 195)">
@@ -204,8 +222,8 @@
 
       <!-- Stored Procedure Engine -->
       <rect x="190" y="0" width="145" height="52" rx="6" fill="var(--diagram-purple-bg)" stroke="var(--diagram-purple)" stroke-width="1.5"/>
-      <text x="262" y="22" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-purple)" text-anchor="middle">Stored Procedure</text>
-      <text x="262" y="38" font-family="Inter,system-ui,sans-serif" font-size="9" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Reusable SQL Logic</text>
+      <text x="262" y="22" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" text-anchor="middle" style="fill: var(--diagram-violet-label)">Stored Procedure</text>
+      <text x="262" y="38" font-family="Inter,system-ui,sans-serif" font-size="9" font-weight="500" text-anchor="middle" style="fill: var(--diagram-slate-label-2)">Reusable SQL Logic</text>
 
       <!-- Arrow -->
       <path d="M 340 26 H 380" fill="none" stroke="var(--diagram-purple)" stroke-width="2.5" marker-end="url(#arrow-purple)"/>
@@ -213,7 +231,7 @@
       <!-- Database Actions -->
       <rect x="390" y="0" width="95" height="52" rx="6" fill="var(--diagram-surface-alt)" stroke="var(--diagram-border)" stroke-width="1"/>
       <text x="437" y="22" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">&#x2699;&#xFE0F; Executes</text>
-      <text x="437" y="38" font-family="Inter,system-ui,sans-serif" font-size="9" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">DML &amp; Logic</text>
+      <text x="437" y="38" font-family="Inter,system-ui,sans-serif" font-size="9" font-weight="500" text-anchor="middle" style="fill: var(--diagram-slate-label)">DML &amp; Logic</text>
     </g>
 
     <!-- Key concepts: each label stays with its explanation. -->
@@ -246,7 +264,7 @@
 
     <!-- Table Header -->
     <rect x="70" y="508" width="1060" height="28" rx="4" fill="var(--diagram-surface-alt)"/>
-    <text x="90" y="526" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-text-muted)">FEATURE</text>
+    <text x="90" y="526" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" style="fill: var(--diagram-slate-label)">FEATURE</text>
     <text x="350" y="526" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent)">VIEW (VIRTUAL TABLE)</text>
     <text x="730" y="526" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-purple)">STORED PROCEDURE (PROCEDURAL ROUTINE)</text>
 
@@ -277,8 +295,8 @@
     <!-- Row 5: Primary Use Case -->
     <line x1="70" y1="658" x2="1130" y2="658" stroke="var(--diagram-border)" stroke-width="1"/>
     <text x="90" y="677" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-text)">Primary Benefit</text>
-    <text x="350" y="677" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-success)">Query simplification, column-level security masking</text>
-    <text x="730" y="677" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-success)">Business logic encapsulation, batch execution, low network overhead</text>
+    <text x="350" y="677" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="500" style="fill: var(--diagram-emerald-label)">Query simplification, column-level security masking</text>
+    <text x="730" y="677" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="500" style="fill: var(--diagram-emerald-label)">Business logic encapsulation, batch execution, low network overhead</text>
 
     <!-- Outer border in front -->
     <rect x="50" y="455" width="1100" height="240" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>

@@ -85,11 +85,22 @@
         --diagram-amber-bg: #fffbeb;
         --diagram-amber-border: #fcd34d;
       }
-      text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: var(--diagram-text, #0f172a); }
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+      text:not(:where([fill])) { fill: var(--diagram-text, #0f172a); }
       .muted { fill: var(--diagram-muted, #475569); }
       .bold { font-weight: 700; }
       .semi { font-weight: 600; }
       .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-emerald-label: #047857;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-emerald-label: #34D399;
+        }
+      }
     </style>
   </defs>
 
@@ -105,47 +116,47 @@
     <rect x="0" y="0" width="448" height="260" rx="12" fill="var(--diagram-surface, #ffffff)"/>
     <path d="M 0 12 A 12 12 0 0 1 12 0 H 436 A 12 12 0 0 1 448 12 V 36 H 0 Z" fill="var(--diagram-success-bg, #ecfdf5)"/>
     <line x1="0" y1="36" x2="448" y2="36" stroke="var(--diagram-success-border, #6ee7b7)" stroke-width="1"/>
-    <text x="16" y="24" font-size="12.5" class="bold mono" fill="var(--diagram-success, #059669)">SUM(Salary) OVER (ORDER BY Salary)</text>
+    <text x="16" y="24" font-size="12.5" class="bold mono" style="fill: var(--diagram-emerald-label)">SUM(Salary) OVER (ORDER BY Salary)</text>
 
     <!-- Column Headers -->
     <text x="16" y="54" font-size="10.5" class="bold mono muted">EMPLOYEE</text>
     <text x="110" y="54" font-size="10.5" class="bold mono muted">SALARY</text>
-    <text x="190" y="54" font-size="10.5" class="bold mono" fill="var(--diagram-success, #059669)">RUNNING TOTAL</text>
+    <text x="190" y="54" font-size="10.5" class="bold mono" style="fill: var(--diagram-emerald-label)">RUNNING TOTAL</text>
     <text x="310" y="54" font-size="10.5" class="bold mono muted">CUMULATIVE BAR</text>
 
     <!-- Row 1: Alice 20k -->
     <text x="16" y="78" font-size="11" class="semi">Alice</text>
     <text x="110" y="78" font-size="11" class="mono">$20k</text>
-    <text x="190" y="78" font-size="11" class="mono bold" fill="var(--diagram-success, #059669)">$20k</text>
+    <text x="190" y="78" font-size="11" class="mono bold" style="fill: var(--diagram-emerald-label)">$20k</text>
     <rect x="310" y="68" width="22" height="13" rx="3" fill="var(--diagram-success, #059669)"/>
 
     <!-- Row 2: Ben 30k -->
     <text x="16" y="108" font-size="11" class="semi">Ben</text>
     <text x="110" y="108" font-size="11" class="mono">$30k</text>
-    <text x="190" y="108" font-size="11" class="mono bold" fill="var(--diagram-success, #059669)">$50k <tspan font-size="9" class="muted">(20+30)</tspan></text>
+    <text x="190" y="108" font-size="11" class="mono bold" style="fill: var(--diagram-emerald-label)">$50k <tspan font-size="9" class="muted">(20+30)</tspan></text>
     <rect x="310" y="98" width="55" height="13" rx="3" fill="var(--diagram-success, #059669)"/>
 
     <!-- Row 3: Cara 40k -->
     <text x="16" y="138" font-size="11" class="semi">Cara</text>
     <text x="110" y="138" font-size="11" class="mono">$40k</text>
-    <text x="190" y="138" font-size="11" class="mono bold" fill="var(--diagram-success, #059669)">$90k <tspan font-size="9" class="muted">(50+40)</tspan></text>
+    <text x="190" y="138" font-size="11" class="mono bold" style="fill: var(--diagram-emerald-label)">$90k <tspan font-size="9" class="muted">(50+40)</tspan></text>
     <rect x="310" y="128" width="77" height="13" rx="3" fill="var(--diagram-success, #059669)"/>
 
     <!-- Row 4: David 50k -->
     <text x="16" y="168" font-size="11" class="semi">David</text>
     <text x="110" y="168" font-size="11" class="mono">$50k</text>
-    <text x="190" y="168" font-size="11" class="mono bold" fill="var(--diagram-success, #059669)">$140k <tspan font-size="9" class="muted">(90+50)</tspan></text>
+    <text x="190" y="168" font-size="11" class="mono bold" style="fill: var(--diagram-emerald-label)">$140k <tspan font-size="9" class="muted">(90+50)</tspan></text>
     <rect x="310" y="158" width="98" height="13" rx="3" fill="var(--diagram-success, #059669)"/>
 
     <!-- Row 5: Eva 60k -->
     <text x="16" y="198" font-size="11" class="semi">Eva</text>
     <text x="110" y="198" font-size="11" class="mono">$60k</text>
-    <text x="190" y="198" font-size="11" class="mono bold" fill="var(--diagram-success, #059669)">$200k <tspan font-size="9" class="muted">(140+60)</tspan></text>
+    <text x="190" y="198" font-size="11" class="mono bold" style="fill: var(--diagram-emerald-label)">$200k <tspan font-size="9" class="muted">(140+60)</tspan></text>
     <rect x="310" y="188" width="120" height="13" rx="3" fill="var(--diagram-success, #059669)"/>
 
     <!-- Summary note -->
     <rect x="16" y="218" width="416" height="30" rx="5" fill="var(--diagram-success-bg, #ecfdf5)" stroke="var(--diagram-success-border, #6ee7b7)" stroke-width="1"/>
-    <text x="24" y="237" font-size="9" class="bold" fill="var(--diagram-success, #059669)">Key Benefit: <tspan font-weight="normal" fill="var(--diagram-text, #0f172a)">Computes cumulative totals while preserving each transaction row.</tspan></text>
+    <text x="24" y="237" font-size="9" class="bold" style="fill: var(--diagram-emerald-label)">Key Benefit: <tspan font-weight="normal" fill="var(--diagram-text, #0f172a)">Computes cumulative totals while preserving each transaction row.</tspan></text>
 
     <rect x="0" y="0" width="448" height="260" rx="12" fill="none" stroke="var(--diagram-success-border, #6ee7b7)" stroke-width="1.2"/>
   </g>
@@ -220,7 +231,7 @@
     <rect x="0" y="0" width="294" height="154" rx="10" fill="var(--diagram-surface, #ffffff)"/>
     <path d="M 0 10 A 10 10 0 0 1 10 0 H 284 A 10 10 0 0 1 294 10 V 30 H 0 Z" fill="var(--diagram-success-bg, #ecfdf5)"/>
     <line x1="0" y1="30" x2="294" y2="30" stroke="var(--diagram-success-border, #6ee7b7)" stroke-width="1"/>
-    <text x="12" y="20" font-size="11" class="bold mono" fill="var(--diagram-success, #059669)">1. CUMULATIVE RUNNING FRAME</text>
+    <text x="12" y="20" font-size="11" class="bold mono" style="fill: var(--diagram-emerald-label)">1. CUMULATIVE RUNNING FRAME</text>
 
     <text x="12" y="48" font-size="9" class="mono bold">ROWS BETWEEN UNBOUNDED PRECEDING</text>
     <text x="12" y="62" font-size="9" class="mono bold">  AND CURRENT ROW</text>

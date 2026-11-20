@@ -85,11 +85,28 @@
         --diagram-amber-bg: #fffbeb;
         --diagram-amber-border: #fcd34d;
       }
-      text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: var(--diagram-text, #0f172a); }
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+      text:not(:where([fill])) { fill: var(--diagram-text, #0f172a); }
       .muted { fill: var(--diagram-muted, #475569); }
       .bold { font-weight: 700; }
       .semi { font-weight: 600; }
       .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-emerald-label: #047857;
+        --diagram-slate-label: #FFFFFF;
+        --diagram-slate-label-on-light: #0F172A;
+        --diagram-slate-label-2: #FFFFFF;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-emerald-label: #34D399;
+          --diagram-slate-label: #26364D;
+          --diagram-slate-label-on-light: #334155;
+          --diagram-slate-label-2: #334155;
+        }
+      }
     </style>
   </defs>
 
@@ -111,7 +128,7 @@
     <text x="150" y="24" font-size="11.5" class="bold mono">Salary</text>
     <text x="245" y="24" font-size="11.5" class="bold mono" fill="var(--diagram-accent, #0f6cbd)" text-anchor="middle">ROW_NUMBER()</text>
     <text x="360" y="24" font-size="11.5" class="bold mono" fill="var(--diagram-amber, #b45309)" text-anchor="middle">RANK()</text>
-    <text x="485" y="24" font-size="11.5" class="bold mono" fill="var(--diagram-success, #059669)" text-anchor="middle">DENSE_RANK()</text>
+    <text x="485" y="24" font-size="11.5" class="bold mono" text-anchor="middle" style="fill: var(--diagram-emerald-label)">DENSE_RANK()</text>
 
     <!-- Row 1: Alice 100k -->
     <rect x="10" y="42" width="560" height="30" rx="6" fill="var(--diagram-surface, #ffffff)"/>
@@ -127,7 +144,7 @@
     <text x="150" y="96" font-size="12" class="mono bold">$90k</text>
     <text x="245" y="96" font-size="12" class="mono bold" text-anchor="middle">2</text>
     <text x="360" y="96" font-size="12" class="mono bold" fill="var(--diagram-amber, #b45309)" text-anchor="middle">2</text>
-    <text x="485" y="96" font-size="12" class="mono bold" fill="var(--diagram-success, #059669)" text-anchor="middle">2</text>
+    <text x="485" y="96" font-size="12" class="mono bold" text-anchor="middle" style="fill: var(--diagram-emerald-label)">2</text>
 
     <!-- Row 3: Carol 90k (Tie) - Zero Collision with Salary! -->
     <rect x="10" y="110" width="560" height="30" rx="6" fill="var(--diagram-amber-bg, #fffbeb)" stroke="var(--diagram-amber-border, #fcd34d)" stroke-width="0.8"/>
@@ -135,7 +152,7 @@
     <text x="150" y="130" font-size="12" class="mono bold">$90k</text>
     <text x="245" y="130" font-size="12" class="mono bold" text-anchor="middle">3</text>
     <text x="360" y="130" font-size="12" class="mono bold" fill="var(--diagram-amber, #b45309)" text-anchor="middle">2</text>
-    <text x="485" y="130" font-size="12" class="mono bold" fill="var(--diagram-success, #059669)" text-anchor="middle">2</text>
+    <text x="485" y="130" font-size="12" class="mono bold" text-anchor="middle" style="fill: var(--diagram-emerald-label)">2</text>
 
     <!-- Row 4: David 80k (Gap vs Dense) -->
     <rect x="10" y="144" width="560" height="34" rx="6" fill="var(--diagram-surface, #ffffff)"/>
@@ -143,11 +160,11 @@
     <text x="150" y="166" font-size="12" class="mono bold">$80k</text>
     <text x="245" y="166" font-size="12" class="mono bold" text-anchor="middle">4</text>
     <!-- RANK gap badge centered at 360 -->
-    <rect x="325" y="150" width="70" height="24" rx="5" fill="var(--diagram-amber-bg, #fffbeb)" stroke="var(--diagram-amber-border, #fcd34d)" stroke-width="1"/>
+    <rect x="312" y="150" width="96" height="24" rx="5" fill="var(--diagram-amber-bg, #fffbeb)" stroke="var(--diagram-amber-border, #fcd34d)" stroke-width="1"/>
     <text x="360" y="166" font-size="11" class="mono bold" fill="var(--diagram-amber, #b45309)" text-anchor="middle">4 (Gap!)</text>
     <!-- DENSE_RANK no-gap badge centered at 485 -->
-    <rect x="450" y="150" width="70" height="24" rx="5" fill="var(--diagram-success-bg, #ecfdf5)" stroke="var(--diagram-success-border, #6ee7b7)" stroke-width="1"/>
-    <text x="485" y="166" font-size="11" class="mono bold" fill="var(--diagram-success, #059669)" text-anchor="middle">3 (No gap)</text>
+    <rect x="437" y="150" width="96" height="24" rx="5" fill="var(--diagram-success-bg, #ecfdf5)" stroke="var(--diagram-success-border, #6ee7b7)" stroke-width="1"/>
+    <text x="485" y="166" font-size="11" class="mono bold" text-anchor="middle" style="fill: var(--diagram-emerald-label)">3 · No gap</text>
 
     <!-- Row 5: Eve 70k -->
     <rect x="10" y="182" width="560" height="30" rx="6" fill="var(--diagram-surface, #ffffff)"/>
@@ -181,28 +198,28 @@
     <text x="20" y="60" font-size="11" class="bold mono" fill="var(--diagram-accent, #0f6cbd)">Bucket 1 (Top 25%)</text>
     <text x="20" y="76" font-size="10" class="mono muted">Alex ($100k), Bella ($90k)</text>
     <rect x="246" y="52" width="50" height="24" rx="4" fill="var(--diagram-accent, #0f6cbd)"/>
-    <text x="271" y="68" font-size="11" class="bold mono" fill="#ffffff" text-anchor="middle">Q1</text>
+    <text x="271" y="68" font-size="11" class="bold mono" text-anchor="middle" style="fill: var(--diagram-slate-label)">Q1</text>
 
     <!-- Bucket 2 -->
     <rect x="12" y="94" width="292" height="42" rx="6" fill="var(--diagram-success-bg, #ecfdf5)" stroke="var(--diagram-success-border, #6ee7b7)" stroke-width="0.8"/>
-    <text x="20" y="110" font-size="11" class="bold mono" fill="var(--diagram-success, #059669)">Bucket 2 (25% - 50%)</text>
+    <text x="20" y="110" font-size="11" class="bold mono" style="fill: var(--diagram-emerald-label)">Bucket 2 (25% - 50%)</text>
     <text x="20" y="126" font-size="10" class="mono muted">Chris ($80k), Dana ($70k)</text>
     <rect x="246" y="102" width="50" height="24" rx="4" fill="var(--diagram-success, #059669)"/>
-    <text x="271" y="118" font-size="11" class="bold mono" fill="#ffffff" text-anchor="middle">Q2</text>
+    <text x="271" y="118" font-size="11" class="bold mono" text-anchor="middle" style="fill: var(--diagram-slate-label-on-light)">Q2</text>
 
     <!-- Bucket 3 -->
     <rect x="12" y="144" width="292" height="42" rx="6" fill="var(--diagram-amber-bg, #fffbeb)" stroke="var(--diagram-amber-border, #fcd34d)" stroke-width="0.8"/>
     <text x="20" y="160" font-size="11" class="bold mono" fill="var(--diagram-amber, #b45309)">Bucket 3 (50% - 75%)</text>
     <text x="20" y="176" font-size="10" class="mono muted">Eli ($60k), Fran ($50k)</text>
     <rect x="246" y="152" width="50" height="24" rx="4" fill="var(--diagram-amber, #b45309)"/>
-    <text x="271" y="168" font-size="11" class="bold mono" fill="#ffffff" text-anchor="middle">Q3</text>
+    <text x="271" y="168" font-size="11" class="bold mono" text-anchor="middle" style="fill: var(--diagram-slate-label-2)">Q3</text>
 
     <!-- Bucket 4 -->
     <rect x="12" y="194" width="292" height="42" rx="6" fill="var(--diagram-surface-subtle, #f1f5f9)" stroke="var(--diagram-border, #cbd5e1)" stroke-width="0.8"/>
     <text x="20" y="210" font-size="11" class="bold mono" fill="var(--diagram-muted, #475569)">Bucket 4 (Bottom 25%)</text>
     <text x="20" y="226" font-size="10" class="mono muted">Grace ($40k), Henry ($30k)</text>
     <rect x="246" y="202" width="50" height="24" rx="4" fill="var(--diagram-muted, #475569)"/>
-    <text x="271" y="218" font-size="11" class="bold mono" fill="#ffffff" text-anchor="middle">Q4</text>
+    <text x="271" y="218" font-size="11" class="bold mono" text-anchor="middle" style="fill: var(--diagram-slate-label)">Q4</text>
 
     <text x="16" y="254" font-size="9" class="muted">Divides 8 ordered rows into 4 equal 2-row buckets</text>
 
@@ -257,7 +274,7 @@
     <rect x="0" y="0" width="214" height="158" rx="10" fill="var(--diagram-surface, #ffffff)"/>
     <path d="M 0 10 A 10 10 0 0 1 10 0 H 204 A 10 10 0 0 1 214 10 V 30 H 0 Z" fill="var(--diagram-success-bg, #ecfdf5)"/>
     <line x1="0" y1="30" x2="214" y2="30" stroke="var(--diagram-success-border, #6ee7b7)" stroke-width="1"/>
-    <text x="12" y="20" font-size="11" class="bold mono" fill="var(--diagram-success, #059669)">DENSE_RANK()</text>
+    <text x="12" y="20" font-size="11" class="bold mono" style="fill: var(--diagram-emerald-label)">DENSE_RANK()</text>
 
     <text x="12" y="46" font-size="10" class="bold">Behavior:</text>
     <text x="12" y="60" font-size="9" class="muted">
