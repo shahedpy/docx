@@ -20,12 +20,31 @@ Good API design is about making things predictable, scalable, secure, and easy f
 ------------------------------------
 
 .. figure:: assets/rest-api-10-best-practices.svg
-   :alt: Visual guide illustrating the 10 essential REST API best practices: versioning, pagination, rate limiting, idempotency keys, HATEOAS, semantic status codes, filtering and sorting, consistent naming, header authentication, and structured error envelopes.
+   :alt: Four REST patterns for versioning, naming, semantic status codes, and discoverable next actions.
    :align: center
    :width: 100%
    :class: topic-infographic
+   :figclass: infographic-narrow
 
-   The difference between a fragile API and a production-grade API lies in contract predictability, operational resilience, and security boundaries.
+   Use stable resource names, version breaking changes, and communicate outcomes and available actions to clients.
+
+.. figure:: assets/rest-api-request-volume-and-retries.svg
+   :alt: Four REST patterns for pagination, filtering and sorting, rate limiting, and idempotency.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+   :figclass: infographic-narrow
+
+   Limit response size and request bursts, and use idempotency keys for retried writes.
+
+.. figure:: assets/rest-api-credentials-and-errors.svg
+   :alt: Two REST patterns for passing credentials in authorization headers and returning structured error responses.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+   :figclass: infographic-narrow
+
+   Send bearer credentials over HTTPS and include a request ID in structured error responses.
 
 Building production-ready REST APIs requires more than returning JSON over HTTP.
 Ten foundational best practices separate basic endpoints from resilient,
