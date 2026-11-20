@@ -33,7 +33,7 @@ Curriculum Distinction: 3 Phases vs. 5 Process Groups vs. SDLC
 Students and practitioners frequently confuse the classical three-phase
 project-management model with the Project Management Institute's (PMI) PMBOK 5
 Process Groups or technical Software Development Life Cycle (SDLC) models.
-Understanding these boundaries is essential for academic examinations and
+Understanding these boundaries is essential for structured engineering management and
 operational leadership:
 
 .. warning::
@@ -301,10 +301,10 @@ development of an **Academic Examination and Student Portal System** for a unive
 
 ---
 
-Verification and Exam Review Checklist
---------------------------------------
+Verification and Knowledge Review Checklist
+-------------------------------------------
 
-Before completing examinations or project governance reviews, verify your mastery
+Before completing project governance reviews or practical implementations, verify your mastery
 of the three phases:
 
 Summary Matrix

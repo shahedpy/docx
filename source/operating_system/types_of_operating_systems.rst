@@ -672,8 +672,8 @@ architectural distinctions:
   embedded operating systems integrate RTOS kernels, but an embedded system is
   not automatically real-time).
 
-Exam Checklist: The 5 Core Operating System Subsystems
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Architecture Checklist: The 5 Core Operating System Subsystems
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Regardless of whether an operating system runs inside a smart thermostat or on an
 exascale supercomputer, every modern OS kernel implements five core subsystems:
@@ -703,4 +703,4 @@ Related Topics
 - :doc:`srtf_scheduling`: Preemptive Shortest Remaining Time First scheduling and starvation prevention via dynamic aging.
 - :doc:`deadlock`: Formal analysis of Coffman conditions, resource allocation graphs, and deadlock avoidance algorithms.
 - :doc:`../programming/computer_architecture`: Central processing unit microarchitecture, memory hierarchies, and bus arbitration.
-- :doc:`../devops/linux/interview_questions`: Enterprise Linux administration, systemd service management, and kernel troubleshooting.
+- :doc:`../devops/linux/administration_fundamentals`: Enterprise Linux administration, systemd service management, and kernel troubleshooting.

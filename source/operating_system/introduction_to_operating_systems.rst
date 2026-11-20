@@ -51,8 +51,8 @@ stack:
 
 ---
 
-Why Do We Need an Operating System?
------------------------------------
+Role and Necessity of an Operating System
+-----------------------------------------
 
 Bare-metal computer hardware consists strictly of arithmetic logic units,
 caches, electronic buses, memory address decoders, and peripheral registers. It
@@ -166,8 +166,8 @@ competing design goals:
 
 ---
 
-How Does an Operating System Work?
-----------------------------------
+Operating System Execution Model
+--------------------------------
 
 An operating system operates as an **event-driven, interrupt-guided state
 machine**. Rather than continuously executing a single monolithic loop, the OS
@@ -657,11 +657,11 @@ Master Terminology Reference
 
 ---
 
-Quick Revision & Exam Checklist
--------------------------------
+Quick Revision & Concept Checklist
+----------------------------------
 
-When preparing for technical evaluations, systems interviews, or university exams,
-ensure you can confidently articulate these core principles:
+To solidify your conceptual understanding and practical mastery of operating system fundamentals,
+ensure you can articulate these core principles:
 
 .. list-table:: Summary Review Table
    :header-rows: 1
@@ -684,8 +684,8 @@ ensure you can confidently articulate these core principles:
    * - **Fault Containment**
      - A bug, infinite loop, or segfault in user mode crashes only the offending application; kernel faults cause global system halts (panics).
 
-Interview & Concept Verification Checklist
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Concept Verification Checklist
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - [ ] Can you define what an operating system is and name the two primary perspectives (User View vs. System View)?
 - [ ] Can you diagram the layered stack from User down through the Shell, System Calls, Kernel, Drivers, and Hardware?

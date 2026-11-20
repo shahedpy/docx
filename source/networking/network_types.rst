@@ -11,8 +11,8 @@ Network Types by Geographic Scope
 
    Networks scale geographically from personal body-area devices to global intercontinental submarine optical backbones.
 
-What is a Computer Network?
----------------------------
+Computer Network Definition and Purpose
+---------------------------------------
 
 A **computer network** is formed when two or more computing devices (such as
 servers, workstations, laptops, smartphones, routers, and switches) are

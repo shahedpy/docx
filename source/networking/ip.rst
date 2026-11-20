@@ -102,7 +102,7 @@ Special and Reserved Addresses
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Beyond RFC 1918 private spaces, two reserved IPv4 ranges frequently appear in
-network troubleshooting and certification exams:
+network troubleshooting and diagnostic workflows:
 
 * **Loopback (``127.0.0.0/8``)**: Directs network traffic back to the local
   originating host without placing packets on any physical wire. The most
@@ -140,8 +140,8 @@ IPv4 Address Classes and Network Ranges
 Historical IPv4 architecture divided the 32-bit address space into five distinct
 categories known as **Classes A through E**. Although Classless Inter-Domain
 Routing (CIDR) replaced rigid class boundaries in 1993, classful concepts remain
-foundational for network certification exams (CCNA, Network+, CompTIA), default
-subnet masks, and understanding IP address allocation history.
+foundational for understanding default subnet masks, legacy networking equipment, and
+IP address allocation history.
 
 Address Classes Overview
 ~~~~~~~~~~~~~~~~~~~~~~~~

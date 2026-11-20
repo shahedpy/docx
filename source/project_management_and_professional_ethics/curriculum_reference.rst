@@ -1,12 +1,12 @@
 :orphan:
 
-.. _mgt-401-exam-preparation-guide:
+.. _mgt-401-curriculum-reference:
 
-MGT 401 Examination Preparation Guide (Archived)
-================================================
+Project Management and Professional Ethics Curriculum (Archived Reference)
+==========================================================================
 
-This exam-specific guide has been retired. Reusable project management and
-professional ethics material is maintained in the regular topic guides:
+This legacy curriculum guide has been retired and modularized into topic-focused learning guides.
+Reusable project management and professional ethics material is maintained in the regular topic guides:
 
 - :doc:`fundamentals` — Project characteristics, objectives, SMART criteria,
   stakeholders, and team management.

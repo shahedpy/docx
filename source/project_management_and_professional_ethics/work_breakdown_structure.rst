@@ -323,8 +323,8 @@ The 3-Tier Decomposition Model
 
    **Level 3 Work Packages as the Core Management Unit:**
    
-   - **Lowest Level of Decomposition:** In project management examinations and PMI
-     standards, remember that **a Work Package is always at the lowest level** of
+   - **Lowest Level of Decomposition:** In professional project management and PMI
+     standards, **a Work Package is always at the lowest level** of
      any branch in the WBS.
    - **Cost and Time Estimation:** Project cost baselines and PERT/CPM durations
      are calculated at the work package level and rolled up to parent tasks.
@@ -352,8 +352,8 @@ granularity is the **8/80 Rule**:
 Risks of Excessive Work Decomposition
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-In systems engineering curricula and project management examinations (such as
-**LESSON 1, Slide 9**), engineering managers are taught a crucial cautionary principle:
+In systems engineering and professional project management curricula,
+engineering managers adhere to a crucial cautionary principle:
 
 .. warning::
 
@@ -461,8 +461,7 @@ Structural Patterns: Deliverable-Based vs. Phase-Based
 Teams organize their top-level decomposition according to two standardized
 architectural patterns: **Deliverable-Based (Product-Oriented)** and
 **Phase-Based (Process-Oriented)**. Understanding both structures is essential
-for professional engineering practice and academic examinations (such as
-**LESSON 1, Slides 7 & 8**).
+for professional engineering practice and system architecture planning.
 
 Deliverable-Based WBS (Product-Oriented)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -896,8 +895,8 @@ When reviewing or building a WBS, avoid these recurring mistakes:
 Verification Checklist
 ----------------------
 
-Before locking the scope baseline or presenting the WBS in project reviews and
-examinations, verify each item:
+Before locking the scope baseline or presenting the WBS in project architecture reviews,
+verify each item:
 
 - [ ] **100% Rule Verified:** Does the WBS account for 100% of deliverables, including
   infrastructure, testing, and operations?
