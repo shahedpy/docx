@@ -39,14 +39,14 @@ Learning Path
 
 .. _core-machine-learning-algorithms:
 
-Seven Core Machine Learning Algorithms
---------------------------------------
+Core Machine Learning Algorithms
+--------------------------------
 
-While modern machine learning encompasses gradient boosting frameworks, neural
-networks, and large language models, seven classical algorithms establish the
-foundational geometric, probabilistic, and algorithmic paradigms of the field.
-Mastering these seven methods provides the intuition required to select appropriate
-baselines, diagnose bias-variance trade-offs, and design end-to-end predictive pipelines.
+While modern machine learning encompasses deep neural networks and large language
+models, foundational classical algorithms establish the core geometric, probabilistic,
+and ensemble paradigms of the field. Mastering these algorithms provides the intuition
+required to select appropriate baselines, diagnose bias-variance trade-offs, and design
+end-to-end predictive pipelines.
 
 1. Linear Regression
 ~~~~~~~~~~~~~~~~~~~~
@@ -248,7 +248,74 @@ inference:
 * **Deep Dive Guide**: See :ref:`k-nearest-neighbors` for spatial indexing (KD-Trees
   and BallTrees), optimal :math:`k` hyperparameter tuning, and distance metric choices.
 
-7. K-Means Clustering
+7. Naive Bayes
+~~~~~~~~~~~~~~
+
+Naive Bayes is a family of **generative probabilistic classifiers** founded on
+Bayes' Theorem with the foundational assumption of conditional feature independence
+given the class label:
+
+.. math::
+
+   P(C_k \mid \mathbf{x}) \propto P(C_k) \prod_{j=1}^p P(x_j \mid C_k) \qquad \hat{y} = \operatorname{argmax}_{C_k} P(C_k) \prod_{j=1}^p P(x_j \mid C_k)
+
+.. figure:: ../assets/core-ml-naive-bayes.svg
+   :alt: Naive Bayes infographic showing feature likelihood decomposition, central probabilistic engine, and MAP class decision rule.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Naive Bayes models class-conditional feature distributions independently, predicting the maximum a posteriori (MAP) class.
+
+* **Core Mechanism**: Computes the posterior probability of each candidate class by
+  multiplying the class prior :math:`P(C_k)` by the product of individual feature
+  likelihoods :math:`P(x_j \mid C_k)`. Zero-frequency issues are resolved using
+  additive Laplace smoothing (:math:`\alpha = 1.0`).
+* **Geometric Intuition**: In Gaussian Naive Bayes, each class is modeled as an
+  axis-aligned multidimensional Gaussian ellipsoid with zero off-diagonal covariance.
+* **Core Strengths**: Extremely fast :math:`O(N \cdot d)` training in a single pass;
+  scales effortlessly to high-dimensional sparse text vectors; immune to the curse of
+  dimensionality that impairs distance-based algorithms.
+* **Primary Use Cases**: Email spam filtering, sentiment analysis, document topic
+  tagging, and real-time news classification.
+* **Deep Dive Guide**: See :ref:`naive-bayes` for Gaussian, Multinomial, and
+  Bernoulli variants, Laplace smoothing formulations, and scikit-learn pipelines.
+
+8. Gradient Boosting
+~~~~~~~~~~~~~~~~~~~~
+
+Gradient Boosting is an **additive ensemble algorithm** that constructs a sequence
+of weak prediction models (typically shallow decision trees) stagewise, optimizing
+an arbitrary differentiable loss function via functional gradient descent:
+
+.. math::
+
+   F_M(\mathbf{x}) = F_0(\mathbf{x}) + \sum_{m=1}^M \eta h_m(\mathbf{x}) \qquad r_{im} = -\left[\frac{\partial L(y_i, F(\mathbf{x}_i))}{\partial F(\mathbf{x}_i)}\right]_{F=F_{m-1}}
+
+.. figure:: ../assets/core-ml-gradient-boosting.svg
+   :alt: Gradient Boosting infographic showing stagewise tree addition, residual fitting, and loss function descent towards optimal convergence.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Gradient Boosting sequentially trains weak trees to predict pseudo-residuals, minimizing loss through additive functional gradient descent.
+
+* **Core Mechanism**: Iteratively evaluates ensemble errors, calculates the negative
+  gradient (pseudo-residuals) of the loss function, and trains a new shallow tree
+  :math:`h_m(\mathbf{x})` to fit those residuals, scaled by shrinkage learning rate
+  :math:`\eta \in (0, 1]`.
+* **Geometric Intuition**: Performs gradient descent in function space, taking
+  successive steps down the empirical loss surface to carve complex non-linear
+  decision surfaces.
+* **Core Strengths**: Consistently achieves state-of-the-art predictive performance
+  on tabular and structured datasets; natively supports custom differentiable losses
+  (Huber, quantile, cross-entropy); handles mixed feature types and missing values.
+* **Primary Use Cases**: Click-through rate (CTR) prediction, customer churn modeling,
+  financial credit scoring, and search ranking.
+* **Deep Dive Guide**: See :ref:`gradient-boosting` for shrinkage regularization,
+  stochastic subsampling, and modern implementations (LightGBM, XGBoost, CatBoost).
+
+9. K-Means Clustering
 ~~~~~~~~~~~~~~~~~~~~~
 
 K-Means is an **unsupervised partition-based clustering** algorithm that groups
@@ -336,6 +403,18 @@ scale, interpretability requirements, and feature distributions:
      - Instance-based metric neighborhood voting
      - Zero training phase, intuitive, models irregular decision surfaces
      - :ref:`k-nearest-neighbors`
+   * - **Naive Bayes**
+     - Supervised
+     - Classification
+     - Bayes' Theorem with conditional feature independence decomposition
+     - Ultra-fast :math:`O(N \cdot d)` training, high-dimensional text baseline
+     - :ref:`naive-bayes`
+   * - **Gradient Boosting**
+     - Supervised
+     - Both
+     - Sequential additive decision trees fitting pseudo-residual gradients
+     - State-of-the-art tabular accuracy, flexible differentiable loss
+     - :ref:`gradient-boosting`
    * - **K-Means Clustering**
      - Unsupervised
      - Clustering

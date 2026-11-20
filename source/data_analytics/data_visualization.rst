@@ -30,7 +30,7 @@ Choose a Chart
    * - **Histogram**
      - Inspect the distribution of a numeric variable by grouping values into
        bins.
-     - How are exam marks distributed?
+     - How are assessment scores distributed?
    * - **Scatter plot**
      - Examine the relationship between two numeric variables.
      - Do study hours and marks vary together?

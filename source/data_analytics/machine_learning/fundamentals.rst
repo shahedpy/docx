@@ -243,7 +243,7 @@ Related Topics
 --------------
 
 * :doc:`Data and Model Training <data_and_model_training>` for the 8-stage
-  lifecycle, feature taxonomy, leakage-safe pipelines, and interview preparation.
+  lifecycle, feature taxonomy, leakage-safe pipelines, and production engineering practices.
 * :doc:`Supervised Learning <supervised_learning>` for regression and
   classification algorithms.
 * :doc:`Unsupervised Learning <unsupervised_learning>` for clustering and

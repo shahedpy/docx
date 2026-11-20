@@ -600,18 +600,18 @@ Every production machine-learning repository should follow this standardized
 
 ---
 
-.. _interview-questions:
+.. _ml-core-concepts-reference:
 
-ML Engineering Interview Questions & Answers
---------------------------------------------
+ML Engineering Core Concepts and Technical Reference
+----------------------------------------------------
 
-The following questions cover foundational concepts frequently tested in AI
-and Machine Learning engineering technical interviews:
+The following topics cover foundational concepts essential for AI
+and Machine Learning engineering and production systems:
 
-.. admonition:: Q1: Describe the end-to-end machine learning lifecycle.
+.. admonition:: Lifecycle Architecture: End-to-End Machine Learning Lifecycle
    :class: note
 
-   **Answer**: The ML lifecycle is a closed loop of eight continuous stages:
+   The ML lifecycle is a closed loop of eight continuous stages:
    1. *Problem Definition* (target metric, cost constraints, latency SLAs);
    2. *Data Collection* (representative sourcing, lineage, schema validation);
    3. *Cleaning and Labeling* (handling nulls, deduplication, label noise curation);
@@ -623,10 +623,10 @@ and Machine Learning engineering technical interviews:
    It is fundamentally cyclical: production monitoring continuously feeds data
    back into problem refinement and dataset expansion.
 
-.. admonition:: Q2: Why is data quality often more important than model choice?
+.. admonition:: Data Centricity: Data Quality vs. Model Complexity
    :class: note
 
-   **Answer**: A machine-learning algorithm cannot learn patterns that do not
+   A machine-learning algorithm cannot learn patterns that do not
    exist in the data, and its prediction accuracy is fundamentally bounded by the
    quality and consistency of its training labels. In enterprise engineering,
    once a reasonable baseline model family is selected (such as gradient boosted
@@ -635,10 +635,8 @@ and Machine Learning engineering technical interviews:
    vastly higher and more cost-effective performance gains than weeks spent
    tweaking hyperparameters.
 
-.. admonition:: Q3: What are the three types of missing data, and how do you handle them?
+.. admonition:: Missing Data: Taxonomy and Handling Strategies (MCAR, MAR, MNAR)
    :class: note
-
-   **Answer**:
 
    * **MCAR (Missing Completely at Random)**: Missingness is independent of all
      variables. Can be imputed with median/mode or dropped if sample volume is
@@ -652,10 +650,10 @@ and Machine Learning engineering technical interviews:
      predictive signal of omission.
    * *Critical Rule*: All imputers must be fitted strictly on the training fold.
 
-.. admonition:: Q4: How do you detect and handle outliers without biasing the estimator?
+.. admonition:: Outlier Treatment: Outlier Detection and Handling Strategies
    :class: note
 
-   **Answer**: Detect outliers using IQR fences (:math:`\pm 1.5 \times \text{IQR}`),
+   Detect outliers using IQR fences (:math:`\pm 1.5 \times \text{IQR}`),
    Z-scores (:math:`|z| > 3`), domain business bounds, or Isolation Forests.
    Before acting, determine if the outlier is data corruption (e.g., negative age)
    or a valid rare event (e.g., flash crash). True errors should be corrected or
@@ -663,10 +661,10 @@ and Machine Learning engineering technical interviews:
    Winsorization (clipping to percentiles), log transformations, or switch to
    tree-based estimators that are naturally robust to extreme values.
 
-.. admonition:: Q5: Why do we scale features, and which models strictly require it?
+.. admonition:: Feature Scaling: Feature Scaling Mechanisms and Model Requirements
    :class: note
 
-   **Answer**: Feature scaling ensures that features with large numerical ranges
+   Feature scaling ensures that features with large numerical ranges
    do not dominate features with small numerical ranges in optimization or distance
    calculations.
 
@@ -679,10 +677,8 @@ and Machine Learning engineering technical interviews:
      :math:`\sigma`) must be computed on the training set only and applied to
      validation/test sets.
 
-.. admonition:: Q6: One-hot, ordinal, and target encoding: when to use each?
+.. admonition:: Categorical Encoding: Categorical Encoding Strategies (One-Hot, Ordinal, Target)
    :class: note
-
-   **Answer**:
 
    * **One-Hot Encoding**: Best for nominal (unordered) categories with low to
      moderate cardinality (<50 unique values). Avoid on high-cardinality features
@@ -695,10 +691,10 @@ and Machine Learning engineering technical interviews:
      prevent catastrophic target leakage, target encoding must be calculated
      out-of-fold and smoothed with global prior weights.
 
-.. admonition:: Q7: What is data leakage, and what architectural pattern prevents it?
+.. admonition:: Data Leakage: Data Leakage Prevention and Pipeline Encapsulation
    :class: note
 
-   **Answer**: Data leakage occurs when information unavailable at prediction
+   Data leakage occurs when information unavailable at prediction
    time influences training or evaluation, producing deceptively optimistic scores.
    Common forms include target leakage (proxy features), preprocessing leakage
    (fitting scalers before splitting), group contamination (patient overlap across
@@ -708,10 +704,8 @@ and Machine Learning engineering technical interviews:
    inside an atomic ``sklearn.pipeline.Pipeline`` with ``ColumnTransformer``,
    enforcing that split boundaries occur *before* any transformation logic executes.
 
-.. admonition:: Q8: What is the purpose of train, validation, and test sets, and why must the test set remain untouched?
+.. admonition:: Dataset Partitioning: Partitioning Strategy for Train, Validation, and Test Sets
    :class: note
-
-   **Answer**:
 
    * **Training Set**: Fits parameter weights :math:`\theta`.
    * **Validation Set**: Evaluates candidate models, tunes hyperparameters, and

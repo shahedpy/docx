@@ -136,10 +136,10 @@ supervised models with unsupervised clustering, see
 Linear Regression
 -----------------
 
-Linear Regression is a supervised learning algorithm used to predict a
-continuous numeric target variable based on one or more predictor features. It
-models the relationship between inputs and output as a linear combination of
-weights and input values.
+Linear Regression is a foundational supervised learning algorithm used to model
+the relationship between a continuous scalar target variable (:math:`y`) and
+one or more predictor features (:math:`\mathbf{x}`) using an optimal linear
+combination of feature weights and intercept bias.
 
 .. figure:: ../assets/linear-regression-architecture.svg
    :alt: Three-card infographic for Linear Regression showing mathematical formulation, architecture pipeline from feature input to prediction and residual error minimization, and geometric plot of house price versus size with fitted regression line.
@@ -156,27 +156,29 @@ For a single feature (simple univariate linear regression):
 
 .. math::
 
-   \hat{y} = \beta_0 + \beta_1 x
+   \hat{y} = mx + b = \beta_0 + \beta_1 x
 
 where:
 
 * :math:`\hat{y}` is the predicted continuous output.
 * :math:`x` is the input feature value.
-* :math:`\beta_0` is the intercept (bias), representing the expected value of :math:`y` when :math:`x = 0`.
-* :math:`\beta_1` is the slope coefficient, representing the expected rate of change in :math:`y` per one-unit increase in :math:`x`.
+* :math:`\beta_0` (or :math:`b`) is the intercept (bias), representing the expected value of :math:`y` when :math:`x = 0`.
+* :math:`\beta_1` (or :math:`m`) is the slope coefficient, representing the expected rate of change in :math:`y` per one-unit increase in :math:`x`.
 
 For multiple features (multiple linear regression):
 
 .. math::
 
-   \hat{y} = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + \dots + \beta_n x_n = X \beta
+   \hat{y} = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + \dots + \beta_n x_n = \mathbf{w}^T \mathbf{x} + b = X \beta
+
+where :math:`X \in \mathbb{R}^{m \times (n+1)}` is the design matrix including an initial column of ones for intercept bias, and :math:`\beta \in \mathbb{R}^{n+1}` is the parameter vector.
 
 Ordinary Least Squares (OLS) solves for the optimal parameters :math:`\beta` by
 minimizing the Residual Sum of Squares (RSS):
 
 .. math::
 
-   \text{RSS} = \sum_{i=1}^m (y_i - \hat{y}_i)^2
+   \text{RSS} = \sum_{i=1}^m (y_i - \hat{y}_i)^2 = \|y - X\beta\|_2^2
 
 The analytical closed-form solution (Normal Equation) is given by:
 
@@ -184,50 +186,144 @@ The analytical closed-form solution (Normal Equation) is given by:
 
    \beta = (X^T X)^{-1} X^T y
 
+Geometrical Interpretation
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Geometrically, Linear Regression fits an optimal separating surface through
+scattered observations in Euclidean feature space:
+
+* **2-Dimensional Space (:math:`d=1`)**: The model forms a best-fit straight line (:math:`y = mx + b`).
+* **3-Dimensional Space (:math:`d=2`)**: The model forms a flat 2D planar surface.
+* **Higher Dimensions (:math:`d \ge 3`)**: The model defines an optimal continuous hyperplane.
+
+The OLS optimization minimizes the **vertical Euclidean distance** (residual
+error :math:`e_i = y_i - \hat{y}_i`) between each observed data point and the
+fitted hyperplane. Note that OLS does not minimize perpendicular orthogonal
+distances (which is the objective of Principal Component Analysis / Total Least
+Squares), but strictly minimizes vertical error along the target dimension.
+
 .. legacy-anchor:: when-to-use-and-core-assumptions
 
-Use Cases and Core Assumptions
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+When to Use and Practical Selection
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Use linear regression when the target is continuous and the relationship between
-predictors and the target is approximately linear. Reliable inference depends on
-four core Gauss-Markov assumptions:
+Use Linear Regression when:
 
-1. **Linearity**: The expected value of :math:`y` is a linear combination of the features.
-2. **Independence**: Observations and residuals are independent of each other.
-3. **Homoscedasticity**: Residuals have constant variance across all levels of :math:`x`.
-4. **Normality of Residuals**: The prediction errors :math:`e_i = y_i - \hat{y}_i` are normally distributed with zero mean.
+* The target variable is continuous and numeric.
+* The underlying relationship between predictors and the target is approximately linear.
+* Exact parameter interpretability is required for regulatory, scientific, or business auditing.
+* A fast, computationally lightweight baseline model is needed.
 
-Implementation Example
-~~~~~~~~~~~~~~~~~~~~~~
+**Practical Examples**:
+
+* **House Price Prediction**: Estimating market value based on square footage, bedroom count, and age.
+* **Salary Benchmarking**: Modeling compensation based on years of experience, education, and geographic tier.
+* **Sales and Demand Forecasting**: Projecting future product sales volume based on marketing spend and seasonality.
+
+Code Implementation (Scikit-Learn)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. code-block:: python
 
    import numpy as np
    from sklearn.linear_model import LinearRegression
    from sklearn.metrics import mean_squared_error, r2_score
+   from sklearn.model_selection import train_test_split
 
-   # House size (sq ft) and prices ($1,000s)
-   X = np.array([[500], [1000], [1500], [2000], [2500]])
-   y = np.array([150, 240, 325, 410, 495])
+   # Sample synthetic dataset: Feature matrix X and continuous target y
+   X = np.array([[1], [2], [3], [4], [5], [6], [7], [8]])
+   y = np.array([2.1, 3.9, 6.2, 8.0, 10.1, 11.9, 14.2, 15.8])
 
-   model = LinearRegression()
-   model.fit(X, y)
+   # Partition into training and test splits
+   X_train, X_test, y_train, y_test = train_test_split(
+       X, y, test_size=0.25, random_state=42
+   )
 
-   y_pred = model.predict(X)
-   print(f"Intercept (beta_0): {model.intercept_:.2f}")
-   print(f"Slope (beta_1):     {model.coef_[0]:.4f}")
-   print(f"R-squared:          {r2_score(y, y_pred):.3f}")
-   print(f"RMSE:               {np.sqrt(mean_squared_error(y, y_pred)):.2f}")
+   # Initialize and fit Linear Regression model
+   model = LinearRegression(fit_intercept=True)
+   model.fit(X_train, y_train)
+
+   # Predict and evaluate performance metrics
+   y_pred = model.predict(X_test)
+   print(f"Mean Squared Error (MSE): {mean_squared_error(y_test, y_pred):.4f}")
+   print(f"R-squared Score (R2):     {r2_score(y_test, y_pred):.4f}")
+   print(f"Learned Slope (w):        {model.coef_[0]:.4f}")
+   print(f"Learned Intercept (b):    {model.intercept_:.4f}")
+
+Core Assumptions
+~~~~~~~~~~~~~~~~
+
+Reliable statistical inference from Linear Regression requires satisfying the
+classical Gauss-Markov assumptions:
+
+1. **Linear Relationship**: A linear functional relationship exists between features :math:`X` and target :math:`y`.
+2. **No Multicollinearity**: Independent variables are not perfectly or highly correlated with one another in multiple regression.
+3. **Homoscedasticity**: The variance of the error terms :math:`e_i` remains constant across all values of :math:`X` (:math:`\text{Var}(e_i) = \sigma^2`).
+4. **Independence of Observations**: Residual errors are mutually independent with zero autocorrelation (:math:`\text{Cov}(e_i, e_j) = 0` for :math:`i \ne j`).
+5. **Normality of Residuals**: Residuals follow a normal distribution with zero mean (:math:`e_i \sim \mathcal{N}(0, \sigma^2)`).
+
+Advantages
+~~~~~~~~~~
+
+* **Simplicity and Intuitiveness**: Straightforward mathematical formulation with minimal computational barrier.
+* **Rapid Training and Scoring**: Closed-form Normal Equation runs in :math:`O(n \cdot d^2)` time; inference executes in instantaneous :math:`O(d)` latency.
+* **High Interpretability**: Coefficients directly quantify the expected change in target per unit change in predictor.
+* **Effective on Linearly Separable Data**: Serves as the standard benchmark against which all non-linear regressors are judged.
+
+Disadvantages and Limitations
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* **Non-Linear Inflexibility**: Underfits and fails to capture complex curved patterns without manual feature transformations.
+* **Sensitivity to Outliers**: Squared error penalty disproportionately weights extreme deviations, tilting the regression slope.
+* **Strict Assumptions**: Gauss-Markov assumptions are frequently violated in real-world messy tabular datasets.
+* **Multicollinearity Vulnerability**: Highly correlated features cause unstable matrix inversion (:math:`X^T X \approx 0`), inflating parameter variance.
+
+Scikit-Learn Hyperparameters Reference
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table:: Key Scikit-Learn Hyperparameters for LinearRegression
+   :header-rows: 1
+   :widths: 22 18 15 45
+
+   * - Parameter
+     - Type
+     - Default
+     - Description and Tuning Effect
+   * - ``fit_intercept``
+     - bool
+     - ``True``
+     - Whether to calculate intercept :math:`\beta_0`. Set to ``False`` if data is already centered around origin.
+   * - ``copy_X``
+     - bool
+     - ``True``
+     - If ``True``, copies :math:`X`; otherwise may overwrite input array in-place to conserve memory.
+   * - ``n_jobs``
+     - int or None
+     - ``None``
+     - Number of CPU cores used for parallel computation when solving multi-target regression problems.
+   * - ``positive``
+     - bool
+     - ``False``
+     - When set to ``True``, restricts all coefficients to non-negative values (useful for physical quantities).
+
+Real-World Applications
+~~~~~~~~~~~~~~~~~~~~~~~
+
+* **Financial Econometrics**: Estimating asset beta and systematic market risk in the Capital Asset Pricing Model (CAPM).
+* **Real Estate Appraisal**: Generating automated property valuation models (AVMs) for mortgage underwriting.
+* **Supply Chain and Retail**: Predicting store-level demand based on price elasticity, promotion spend, and regional demographics.
+* **Utilities and Energy**: Forecasting peak electricity grid load based on temperature forecasts and industrial cycles.
 
 .. _logistic-regression:
 
 Logistic Regression
 -------------------
 
-Despite its name, Logistic Regression is a supervised algorithm designed for
-**binary classification**. It models the probability that a given observation
-belongs to a particular default class (such as :math:`1` versus :math:`0`).
+Despite its regression name, Logistic Regression is the standard baseline
+supervised algorithm for **binary and multinomial classification**. It models
+the probability that a given observation belongs to a particular class by
+passing a linear combination of input features through the non-linear
+**Sigmoid activation function**.
 
 .. figure:: ../assets/logistic-regression-architecture.svg
    :alt: Three-card infographic for Logistic Regression showing linear combination z, the sigmoid activation function S-curve, pipeline architecture from features to class decision, and decision threshold boundary at probability 0.5.
@@ -240,12 +336,13 @@ belongs to a particular default class (such as :math:`1` versus :math:`0`).
 Mathematical Formulation
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
-Logistic regression calculates a linear combination score :math:`z`, then passes
-it through the standard logistic (sigmoid) activation function:
+Logistic regression calculates a continuous linear combination score :math:`z`,
+then maps it into the bounded probability interval :math:`(0, 1)` via the standard
+logistic (sigmoid) function:
 
 .. math::
 
-   z = \beta_0 + \beta_1 x_1 + \dots + \beta_n x_n = \beta^T x
+   z = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + \dots + \beta_n x_n = \mathbf{w}^T \mathbf{x} + b
 
 .. math::
 
@@ -253,61 +350,165 @@ it through the standard logistic (sigmoid) activation function:
 
 .. math::
 
-   P(y=1 \mid x) = \hat{y} = \sigma(z) = \frac{1}{1 + e^{-(\beta^T x)}}
+   P(y=1 \mid \mathbf{x}) = \hat{y} = \sigma(z) = \frac{1}{1 + e^{-(\mathbf{w}^T \mathbf{x} + b)}}
 
-The sigmoid function maps any real-valued number from :math:`(-\infty, +\infty)`
-strictly into the probability interval :math:`(0, 1)`.
+The classification decision selects the default class when predicted probability
+meets or exceeds a chosen decision threshold :math:`\tau` (default :math:`0.5`):
+
+.. math::
+
+   \hat{y} = \begin{cases} 1 & \text{if } \sigma(z) \ge 0.5 \\ 0 & \text{if } \sigma(z) < 0.5 \end{cases}
 
 Expressed in terms of the **log-odds (logit)**:
 
 .. math::
 
-   \ln\left(\frac{P(y=1 \mid x)}{1 - P(y=1 \mid x)}\right) = \beta_0 + \beta_1 x_1 + \dots + \beta_n x_n
+   \ln\left(\frac{P(y=1 \mid \mathbf{x})}{1 - P(y=1 \mid \mathbf{x})}\right) = \mathbf{w}^T \mathbf{x} + b
 
-Parameters are estimated using Maximum Likelihood Estimation (MLE) by
-minimizing the Binary Cross-Entropy (Log-Loss):
+Model parameters :math:`\mathbf{w}` and :math:`b` are estimated using Maximum
+Likelihood Estimation (MLE) by minimizing Binary Cross-Entropy (Log-Loss):
 
 .. math::
 
-   J(\beta) = - \frac{1}{m} \sum_{i=1}^m \left[ y_i \ln(\hat{y}_i) + (1 - y_i) \ln(1 - \hat{y}_i) \right]
+   J(\mathbf{w}, b) = - \frac{1}{m} \sum_{i=1}^m \left[ y_i \ln(\hat{y}_i) + (1 - y_i) \ln(1 - \hat{y}_i) \right]
 
-Decision Thresholds and When to Use
+Geometrical Interpretation
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Geometrically, Logistic Regression constructs a linear decision boundary
+hyperplane in feature space:
+
+* The decision boundary corresponds to the hyperplane where :math:`z = 0`, yielding exactly :math:`P(y=1 \mid \mathbf{x}) = \sigma(0) = 0.5`.
+* **2-Dimensional Space**: The decision boundary is a straight line separating class :math:`0` from class :math:`1`.
+* **3-Dimensional Space**: The decision boundary is a planar surface.
+* **Higher Dimensions**: The boundary is a separating hyperplane.
+
+The sigmoid S-curve translates perpendicular distance from the decision boundary
+into calibrated probabilities. Points situated deep inside the positive region
+approach probability :math:`1.0`, while points situated deep inside the negative
+region approach probability :math:`0.0`.
+
+When to Use and Practical Selection
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Use logistic regression when predicting a binary event (such as churn, fraud, or
-disease diagnosis). By default, a decision threshold of :math:`0.5` is applied:
+Use Logistic Regression when:
 
-* If :math:`P(y=1 \mid x) \ge 0.5 \implies \text{Class } 1`
-* If :math:`P(y=1 \mid x) < 0.5 \implies \text{Class } 0`
+* The target variable is categorical (binary or multinomial).
+* Calibrated probability outputs (e.g., risk scoring) are required rather than arbitrary classification margins.
+* A transparent, computationally efficient linear baseline is needed.
+* The boundary between classes is approximately linearly separable.
 
-In high-stakes applications, adjust this decision threshold to balance false
-positives against false negatives based on operational costs.
+**Practical Examples**:
 
-Implementation Example
-~~~~~~~~~~~~~~~~~~~~~~
+* **Email Spam Detection**: Classifying incoming emails as spam (:math:`1`) or ham (:math:`0`).
+* **Customer Churn Forecasting**: Predicting whether a subscriber will cancel service next month.
+* **Credit Default Risk**: Assessing the likelihood that a borrower will default on loan obligations.
+* **Clinical Disease Diagnosis**: Estimating the probability of disease presence given diagnostic lab biomarkers.
+
+Code Implementation (Python - Scikit-Learn)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. code-block:: python
 
+   import numpy as np
    from sklearn.linear_model import LogisticRegression
-   from sklearn.preprocessing import StandardScaler
-   from sklearn.pipeline import make_pipeline
+   from sklearn.metrics import accuracy_score, classification_report
+   from sklearn.model_selection import train_test_split
 
-   # Standardize features before applying regularization
-   clf = make_pipeline(StandardScaler(), LogisticRegression())
-   clf.fit(X_train, y_train)
+   # Sample synthetic classification dataset
+   X = np.array([[1.0], [1.5], [2.0], [2.8], [3.2], [4.5], [5.0], [5.5], [6.0]])
+   y = np.array([0, 0, 0, 0, 1, 1, 1, 1, 1])
 
-   # Predict probabilities and binary labels
-   probabilities = clf.predict_proba(X_test)[:, 1]
-   predictions = (probabilities >= 0.5).astype(int)
+   # Partition into training and test splits
+   X_train, X_test, y_train, y_test = train_test_split(
+       X, y, test_size=0.33, random_state=42
+   )
+
+   # Initialize and fit Logistic Regression model
+   model = LogisticRegression(penalty="l2", C=1.0)
+   model.fit(X_train, y_train)
+
+   # Predict discrete class labels and calibrated probabilities
+   y_pred = model.predict(X_test)
+   y_proba = model.predict_proba(X_test)
+
+   print(f"Accuracy Score: {accuracy_score(y_test, y_pred):.4f}")
+   print(f"Probabilities (P(y=0), P(y=1)):\n{y_proba}")
+
+Core Assumptions
+~~~~~~~~~~~~~~~~
+
+1. **Binary or Categorical Target**: The dependent variable is discrete (binary or multinomial).
+2. **Independence of Observations**: Observations are independently sampled without autocorrelation.
+3. **Little or No Multicollinearity**: Predictor features must not be highly correlated with one another.
+4. **Linearity of Log-Odds**: A linear relationship exists between the independent features and the logit (log-odds) of the target.
+5. **Adequate Sample Size**: Asymptotic Maximum Likelihood Estimation requires sufficient sample size (typically :math:`\ge 10` observations per feature per class).
+
+Advantages
+~~~~~~~~~~
+
+* **Efficiency and Speed**: Extremely fast training and evaluation with negligible computational footprint.
+* **Calibrated Probabilistic Output**: Produces genuine class probabilities (:math:`[0, 1]`) rather than uncalibrated scores.
+* **Interpretability**: Exponentiated coefficients (:math:`e^{w_j}`) represent odds ratios, enabling clear risk factor communication.
+* **Less Prone to Overfitting**: Regularization (:math:`L_1`, :math:`L_2`, ElasticNet) effectively prevents overfitting in moderate dimensions.
+
+Disadvantages and Limitations
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* **Linear Boundary Constraint**: Incapable of solving complex non-linear classification problems without manual feature engineering.
+* **Sensitive to Outliers**: Extreme data points can distort MLE log-loss convergence and shift decision boundaries.
+* **Feature Engineering Dependent**: Requires manual transformation (interaction terms, polynomial splines) for non-linear frontiers.
+* **Complete Separation Failure**: If a feature perfectly separates classes, MLE coefficients diverge to infinity without regularization.
+
+Scikit-Learn Hyperparameters Reference
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table:: Key Scikit-Learn Hyperparameters for LogisticRegression
+   :header-rows: 1
+   :widths: 22 18 15 45
+
+   * - Parameter
+     - Type
+     - Default
+     - Description and Tuning Effect
+   * - ``penalty``
+     - str or None
+     - ``'l2'``
+     - Regularization norm: ``'l1'`` (Lasso / sparsity), ``'l2'`` (Ridge / weight shrinkage), ``'elasticnet'``, or ``None``.
+   * - ``C``
+     - float
+     - ``1.0``
+     - Inverse regularization strength (:math:`C = 1/\lambda`). Smaller values enforce stronger regularization.
+   * - ``solver``
+     - str
+     - ``'lbfgs'``
+     - Optimization algorithm: ``'lbfgs'`` (general), ``'liblinear'`` (small datasets / L1), ``'saga'`` (large / elasticnet).
+   * - ``max_iter``
+     - int
+     - ``100``
+     - Maximum iterations taken for solvers to converge. Increase if convergence warnings appear.
+   * - ``class_weight``
+     - dict or ``'balanced'``
+     - ``None``
+     - Weights assigned to classes. Set to ``'balanced'`` to automatically adjust weights inversely proportional to frequencies.
+
+Real-World Applications
+~~~~~~~~~~~~~~~~~~~~~~~
+
+* **Cybersecurity**: Real-time malicious URL and phishing email detection.
+* **Healthcare and Epidemiology**: Assessing patient risk for chronic conditions (e.g. cardiovascular disease, diabetes).
+* **Subscription Services**: Predicting customer churn likelihood to trigger proactive retention offers.
+* **Financial Services**: Fraud detection in credit card transaction authorization streams.
 
 .. _decision-trees:
 
 Decision Trees
 --------------
 
-Decision Trees are non-parametric supervised algorithms used for both
+Decision Trees are non-parametric supervised learning algorithms used for both
 classification and regression. They partition the feature space into a hierarchy
-of orthogonal decision regions using simple "if-then-else" split rules.
+of orthogonal decision regions using simple "if-then-else" split rules,
+mimicking human decision-making workflows.
 
 .. figure:: ../assets/decision-tree-architecture.svg
    :alt: Three-card infographic for Decision Trees showing entropy and information gain formulas, recursive tree induction architecture, and the Play Tennis decision tree hierarchy.
@@ -321,9 +522,9 @@ Splitting Criteria and Information Gain
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 At each internal node, the algorithm evaluates candidate feature splits to find
-the one that maximizes the purity of the resulting child nodes.
+the one that maximizes the purity of the resulting child subsets.
 
-For classification, purity is commonly measured by **Entropy**:
+For classification, purity is commonly measured by **Shannon Entropy**:
 
 .. math::
 
@@ -333,7 +534,7 @@ where :math:`S` is the sample set, :math:`c` is the number of classes, and
 :math:`p_i` is the proportion of samples belonging to class :math:`i`.
 
 The **Information Gain (IG)** measures the reduction in entropy achieved by
-splitting on feature :math:`A`:
+splitting dataset :math:`S` on feature :math:`A`:
 
 .. math::
 
@@ -346,46 +547,151 @@ Alternatively, the **Gini Impurity** provides a computationally lighter metric:
    \text{Gini}(S) = 1 - \sum_{i=1}^c p_i^2
 
 For regression trees, splits minimize the Mean Squared Error (variance
-reduction) of the target values within each partition.
+reduction) of the target values within each partition:
+
+.. math::
+
+   \Delta \text{Var}(S, A) = \text{Var}(S) - \sum_{v \in \text{Values}(A)} \frac{|S_v|}{|S|} \text{Var}(S_v)
+
+Geometrical Interpretation
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Geometrically, Decision Trees partition feature space into **orthogonal,
+axis-aligned hyper-rectangles**:
+
+* Each internal split introduces a decision boundary perpendicular to a single feature axis (:math:`x_j \le \theta`).
+* Consecutive splits recursively subdivide regions into progressively smaller rectangular subspaces.
+* Final leaf regions correspond to terminal predictions: assigning the majority class for classification, or the mean target value for regression.
+
+Because splits are strictly axis-aligned, decision trees approximate diagonal or
+curved boundaries via fine-grained staircase patterns, which can become
+over-complex if tree depth is unconstrained.
 
 .. legacy-anchor:: when-to-use-and-overfitting-controls
 
-Use Cases and Overfitting Controls
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+When to Use and Overfitting Controls
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Decision trees are ideal when model transparency is mandatory or when data
-contains non-linear interactions and mixed data types (numerical and
-categorical). They require no feature scaling.
+Use Decision Trees when:
 
-However, unconstrained decision trees easily overfit noisy data. Control model
-complexity using:
+* Model transparency, auditability, and human interpretability are mandatory.
+* Data exhibits non-linear relationships, threshold cutoffs, and complex feature interactions.
+* Dataset contains mixed numerical and categorical features without scaling.
+* Rapid feature importance ranking is needed.
 
-* ``max_depth``: limits maximum tree depth.
-* ``min_samples_split``: minimum examples required to split an internal node.
-* ``min_samples_leaf``: minimum examples required in any terminal leaf.
-* Cost-complexity pruning (``ccp_alpha``).
+**Practical Examples**:
 
-Implementation Example
-~~~~~~~~~~~~~~~~~~~~~~
+* **Credit Loan Approval**: Creating transparent underwriting rules for loan eligibility.
+* **Clinical Triage Protocols**: Emergency department decision checklists based on vitals and symptoms.
+* **Customer Segmentation**: Profiling user segments based on behavioral thresholds.
+* **Agriculture Decision Systems**: Diagnosing crop disease based on leaf symptoms and weather conditions.
+
+Code Implementation (Python - Scikit-Learn)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. code-block:: python
 
+   from sklearn.datasets import load_iris
+   from sklearn.metrics import accuracy_score
+   from sklearn.model_selection import train_test_split
    from sklearn.tree import DecisionTreeClassifier, export_text
 
-   tree_clf = DecisionTreeClassifier(max_depth=3, criterion="entropy", random_state=42)
-   tree_clf.fit(X_train, y_train)
+   # Sample dataset: Iris classification
+   X, y = load_iris(return_X_y=True)
 
-   print(export_text(tree_clf, feature_names=list(feature_names)))
+   # Partition into training and test splits
+   X_train, X_test, y_train, y_test = train_test_split(
+       X, y, test_size=0.2, random_state=42
+   )
+
+   # Initialize and fit Decision Tree with max_depth limit
+   model = DecisionTreeClassifier(criterion="entropy", max_depth=3, random_state=42)
+   model.fit(X_train, y_train)
+
+   # Predict and evaluate accuracy
+   y_pred = model.predict(X_test)
+   print(f"Accuracy Score: {accuracy_score(y_test, y_pred):.4f}")
+
+   # Display human-readable text representation of tree logic
+   print(export_text(model, feature_names=["sepal_len", "sepal_wid", "petal_len", "petal_wid"]))
+
+Core Assumptions
+~~~~~~~~~~~~~~~~
+
+1. **Non-Parametric**: No assumptions regarding underlying feature or target distributions.
+2. **Orthogonal Partitioning**: Assumes decision surfaces can be approximated through axis-aligned splits.
+3. **Feature Split Relevance**: Assumes features contain informative cut-points that reduce subset impurity.
+4. **Greedy Locality**: Assumes greedy top-down recursive splitting yields an effective decision hierarchy.
+
+Advantages
+~~~~~~~~~~
+
+* **White-Box Transparency**: Fully explainable rules easily understood and verified by non-technical stakeholders.
+* **Zero Feature Scaling Needed**: Invariant to monotonic feature transformations (no standardization or normalization required).
+* **Handles Mixed Data Types**: Natively supports both numerical and categorical features.
+* **Automatic Feature Selection**: Internal splits prioritize the most informative features, ignoring irrelevant dimensions.
+
+Disadvantages and Limitations
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* **Severe Overfitting Risk**: Deep unpruned trees memorize training noise, leading to high generalization variance.
+* **High Instability**: Small variations in training data can yield an entirely different tree architecture.
+* **Axis-Aligned Limitation**: Cannot model smooth diagonal boundaries efficiently, creating stepped artifacts.
+* **Greedy Sub-Optimality**: Greedy node-level split choices may miss the globally optimal tree structure.
+
+Scikit-Learn Hyperparameters Reference
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table:: Key Scikit-Learn Hyperparameters for DecisionTreeClassifier
+   :header-rows: 1
+   :widths: 22 18 15 45
+
+   * - Parameter
+     - Type
+     - Default
+     - Description and Tuning Effect
+   * - ``criterion``
+     - str
+     - ``'gini'``
+     - Function to measure split quality: ``'gini'`` for Gini impurity, ``'entropy'`` or ``'log_loss'`` for Information Gain.
+   * - ``max_depth``
+     - int or None
+     - ``None``
+     - Maximum depth of the tree. Primary knob to combat overfitting; restrict to 3–6 for readable models.
+   * - ``min_samples_split``
+     - int or float
+     - ``2``
+     - Minimum number of samples required to split an internal node. Higher values enforce conservative splitting.
+   * - ``min_samples_leaf``
+     - int or float
+     - ``1``
+     - Minimum number of samples required to be at a leaf node. Prevents single-sample terminal memorization.
+   * - ``max_features``
+     - int, float, str
+     - ``None``
+     - Number of features to consider when looking for the best split (``'sqrt'``, ``'log2'``).
+   * - ``ccp_alpha``
+     - non-negative float
+     - ``0.0``
+     - Complexity parameter used for Minimal Cost-Complexity Pruning. Greater values prune more branches.
+
+Real-World Applications
+~~~~~~~~~~~~~~~~~~~~~~~
+
+* **Automated Underwriting**: Auditable loan eligibility assessment in banking.
+* **Clinical Triage**: Evidence-based decision protocols in hospital emergency admissions.
+* **Quality Assurance in Manufacturing**: Identifying defective component root causes in production lines.
+* **Regulatory Compliance**: Systems where legal standards demand human-auditable decision explanations.
 
 .. _random-forests:
 
 Random Forests
 --------------
 
-Random Forest is an ensemble learning method that constructs a large collection
-of decorrelated decision trees and aggregates their predictions. It uses
-**bagging** (bootstrap aggregating) combined with **random feature subspace
-sampling**.
+Random Forest is a premier ensemble learning algorithm that constructs a large
+collection of decorrelated decision trees and aggregates their predictions. It
+combines **Bagging (Bootstrap Aggregating)** with **Random Feature Subspace
+Selection** to dramatically reduce model variance without increasing bias.
 
 .. figure:: ../assets/random-forest-architecture.svg
    :alt: Three-card infographic for Random Forest showing bagging aggregation mode and average equations, parallel tree induction pipeline, and geometric decision boundary smoothing.
@@ -398,62 +704,181 @@ sampling**.
 Ensemble Aggregation Formulation
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-For a forest of :math:`T` independently trained trees:
+For a forest of :math:`B` independently trained decision trees:
 
 * **Classification (Majority Voting)**:
 
   .. math::
 
-     \hat{y} = \text{mode}\left(h_1(x), h_2(x), \dots, h_T(x)\right)
+     \hat{y} = \text{mode}\left(h_1(\mathbf{x}), h_2(\mathbf{x}), \dots, h_B(\mathbf{x})\right)
 
 * **Regression (Ensemble Average)**:
 
   .. math::
 
-     \hat{y} = \frac{1}{T} \sum_{t=1}^T h_t(x)
+     \hat{y} = \frac{1}{B} \sum_{b=1}^B h_b(\mathbf{x})
 
-where :math:`h_t(x)` is the prediction of the :math:`t`-th decision tree.
+where :math:`h_b(\mathbf{x})` is the prediction of the :math:`b`-th tree.
+
+The theoretical variance of an ensemble of :math:`B` trees, each with individual
+variance :math:`\sigma^2` and pairwise correlation :math:`\rho`, is given by:
+
+.. math::
+
+   \text{Var}(\text{Ensemble}) = \rho \sigma^2 + \frac{1 - \rho}{B} \sigma^2
+
+As :math:`B \to \infty`, the second term vanishes, leaving :math:`\rho \sigma^2`.
+Random Forest minimizes this remaining variance by driving down tree
+correlation :math:`\rho` through random feature subsets.
 
 Two Randomization Mechanisms
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-1. **Bootstrap Sampling**: Each tree trains on a random sample of size :math:`N` drawn with replacement from the original dataset. On average, :math:`\sim 63.2\%` of examples appear in each tree; the remaining :math:`\sim 36.8\%` form the **Out-of-Bag (OOB)** sample used for internal validation.
-2. **Feature Randomness**: At each candidate split, only a random subset of :math:`m` features is considered (typically :math:`m = \sqrt{p}` for classification, :math:`m = p / 3` for regression). This prevents a few dominant features from creating identical splits across trees, decorrelating the ensemble.
+1. **Bootstrap Sampling (Bagging)**: Each tree trains on a random sample of size :math:`N` drawn with replacement from the original dataset. On average, :math:`\sim 63.2\%` of unique examples appear in each tree; the remaining :math:`\sim 36.8\%` form the **Out-of-Bag (OOB)** sample used for internal validation.
+2. **Feature Randomness**: At each candidate split, only a random subset of :math:`m` features is considered (typically :math:`m = \sqrt{p}` for classification, :math:`m = p / 3` for regression). This prevents dominant features from dictating every split across trees, effectively decorrelating the ensemble.
 
-Averaging :math:`T` decorrelated trees with individual variance :math:`\sigma^2`
-and pairwise correlation :math:`\rho` reduces total variance:
+Geometrical Interpretation
+~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. math::
+While each individual tree carves out sharp, axis-aligned rectangular boxes, the
+ensemble average combines hundreds of distinct partition boundaries:
 
-   \text{Var}(\text{Ensemble}) = \rho \sigma^2 + \frac{1 - \rho}{T} \sigma^2
+* The aggregation smooths out the jagged, staircase-like edges into a smooth, curved, highly generalized decision envelope.
+* Isolated noise spikes from single overfitted trees are outvoted by the broader forest consensus.
+* Complex multi-modal data clusters are modeled accurately without losing generalization robustness.
 
-Implementation Example
-~~~~~~~~~~~~~~~~~~~~~~
+When to Use and Practical Selection
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Use Random Forest when:
+
+* High predictive accuracy is demanded on structured/tabular datasets.
+* Data contains non-linear interactions and mixed feature distributions.
+* Single decision trees overfit the training data.
+* Robust feature importance rankings and built-in OOB validation are required.
+
+**Practical Examples**:
+
+* **Credit Card Fraud Detection**: Identifying fraudulent transactions from high-volume payment streams.
+* **Medical Disease Diagnosis**: Predicting patient health outcomes and disease risks from multi-panel diagnostics.
+* **Financial Stock Trend Analysis**: Classifying market movements based on macro-indicators and financial ratios.
+* **Customer Churn Prevention**: Ranking retention risk across enterprise SaaS client accounts.
+
+Code Implementation (Python - Scikit-Learn)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. code-block:: python
 
+   from sklearn.datasets import load_breast_cancer
    from sklearn.ensemble import RandomForestClassifier
+   from sklearn.metrics import accuracy_score
+   from sklearn.model_selection import train_test_split
 
-   rf_clf = RandomForestClassifier(
-       n_estimators=200,
+   # Sample dataset: Breast cancer diagnostic classification
+   X, y = load_breast_cancer(return_X_y=True)
+
+   # Partition into training and test splits
+   X_train, X_test, y_train, y_test = train_test_split(
+       X, y, test_size=0.25, random_state=42
+   )
+
+   # Initialize and fit Random Forest with OOB scoring enabled
+   model = RandomForestClassifier(
+       n_estimators=100,
        max_features="sqrt",
        oob_score=True,
-       n_jobs=-1,
-       random_state=42
+       random_state=42,
+       n_jobs=-1
    )
-   rf_clf.fit(X_train, y_train)
-   print(f"Out-of-Bag Accuracy: {rf_clf.oob_score_:.3f}")
+   model.fit(X_train, y_train)
+
+   # Predict and evaluate performance metrics
+   y_pred = model.predict(X_test)
+   print(f"Test Accuracy Score: {accuracy_score(y_test, y_pred):.4f}")
+   print(f"Out-of-Bag (OOB) Score: {model.oob_score_:.4f}")
+
+Core Assumptions
+~~~~~~~~~~~~~~~~
+
+1. **Non-Parametric Base**: Assumes no strict functional forms for feature distributions.
+2. **Tree Diversity**: Assumes individual trees in the ensemble are sufficiently diverse and decorrelated.
+3. **Adequate Ensemble Size**: Sufficient number of trees (:math:`B \ge 100`) to stabilize variance.
+4. **Independent Observations**: Training observations are sampled independently from the problem domain.
+
+Advantages
+~~~~~~~~~~
+
+* **Top-Tier Predictive Performance**: Consistently ranks among the best out-of-the-box algorithms for tabular data.
+* **Resistant to Overfitting**: Bagging and random subspace projections make it far more robust than single decision trees.
+* **Handles Non-Linearities and Missing Values**: Seamlessly models non-linear interactions without feature scaling.
+* **Built-in Out-of-Bag (OOB) Validation**: Provides cross-validation estimates without separate holdout splits.
+
+Disadvantages and Limitations
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* **Computational and Memory Cost**: Training hundreds of trees is slower and requires substantial RAM storage.
+* **Reduced Interpretability**: Black-box ensemble loses the transparent visual simplicity of a single decision tree.
+* **Regression Extrapolation Inability**: Cannot predict values outside the range observed in the training targets.
+* **Biased Toward Categorical Variables with Many Levels**: Features with many levels can dominate importance metrics.
+
+Scikit-Learn Hyperparameters Reference
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table:: Key Scikit-Learn Hyperparameters for RandomForestClassifier
+   :header-rows: 1
+   :widths: 22 18 15 45
+
+   * - Parameter
+     - Type
+     - Default
+     - Description and Tuning Effect
+   * - ``n_estimators``
+     - int
+     - ``100``
+     - Number of trees in the forest. More trees improve stability and reduce variance without overfitting risk.
+   * - ``max_depth``
+     - int or None
+     - ``None``
+     - Maximum depth of individual trees. Default expands nodes until all leaves are pure or contain few samples.
+   * - ``max_features``
+     - int, float, str
+     - ``'sqrt'``
+     - Number of features considered at each split: ``'sqrt'`` (:math:`\sqrt{p}`) for classification, ``1.0`` (:math:`p/3`) for regression.
+   * - ``min_samples_split``
+     - int or float
+     - ``2``
+     - Minimum samples required to split an internal node. Higher values constrain tree growth.
+   * - ``min_samples_leaf``
+     - int or float
+     - ``1``
+     - Minimum samples required at a leaf node. Higher values smooth the model and reduce variance.
+   * - ``bootstrap``
+     - bool
+     - ``True``
+     - Whether bootstrap samples are used when building trees. If ``False``, the whole dataset is used for each tree.
+   * - ``oob_score``
+     - bool
+     - ``False``
+     - Whether to compute out-of-bag estimates to generalize unseen test accuracy without separate validation sets.
+
+Real-World Applications
+~~~~~~~~~~~~~~~~~~~~~~~
+
+* **Financial Risk & Anti-Fraud**: Flagging anomalous transactions and unauthorized card usage.
+* **Genomics and Bioinformatics**: Identifying high-impact genetic biomarkers associated with disease predisposition.
+* **Predictive Maintenance**: Detecting mechanical sensor anomalies before hardware component breakdown.
+* **Autonomous Driving**: Multi-sensor fusion and obstacle classification in perception pipelines.
 
 .. _gradient-boosting:
 
 Gradient Boosting
 -----------------
 
-Gradient Boosting builds an ensemble of weak prediction models (typically
-shallow decision trees) sequentially. Unlike Random Forests which train trees
-independently in parallel, Gradient Boosting fits each new tree to the
-**negative gradient (pseudo-residuals)** of the loss function evaluated on the
-current ensemble.
+Gradient Boosting is a premier ensemble learning algorithm that constructs an
+additive model sequentially in a stage-wise manner. Unlike Random Forests which
+train trees independently in parallel, Gradient Boosting trains each new weak
+learner (typically shallow decision trees) to fit the **negative gradient
+(pseudo-residuals)** of the loss function evaluated on the existing ensemble.
 
 .. figure:: ../assets/gradient-boosting-architecture.svg
    :alt: Three-card infographic for Gradient Boosting showing additive model equations, pseudo-residuals, sequential induction loop, and stage-by-stage curve fitting progression.
@@ -470,51 +895,164 @@ The final prediction after :math:`M` boosting iterations is expressed as:
 
 .. math::
 
-   F_M(x) = F_0(x) + \eta \sum_{m=1}^M h_m(x)
+   F_M(\mathbf{x}) = F_0(\mathbf{x}) + \sum_{m=1}^M \eta h_m(\mathbf{x})
 
 where:
 
-* :math:`F_0(x)` is the initial constant prediction (e.g., the sample mean for MSE loss, or log-odds for binary cross-entropy).
-* :math:`h_m(x)` is the weak learner tree fit to the pseudo-residuals at stage :math:`m`.
-* :math:`\eta \in (0, 1]` is the **learning rate (shrinkage)**, which scales each tree's contribution to control overfitting.
+* :math:`F_0(\mathbf{x})` is the initial constant baseline prediction (e.g., sample mean for MSE loss, or log-odds for binary cross-entropy):
+
+  .. math::
+
+     F_0(\mathbf{x}) = \arg\min_{\gamma} \sum_{i=1}^n L(y_i, \gamma)
+
+* :math:`h_m(\mathbf{x})` is the weak learner decision tree fit to the pseudo-residuals at stage :math:`m`.
+* :math:`\eta \in (0, 1]` is the **learning rate (shrinkage)**, which scales each tree's contribution to prevent overfitting.
 
 At each step :math:`m`, the target for the new tree is the negative gradient of
-the loss function :math:`L(y, F(x))`:
+the loss function :math:`L(y, F(\mathbf{x}))`:
 
 .. math::
 
-   r_{im} = - \left[ \frac{\partial L(y_i, F(x_i))}{\partial F(x_i)} \right]_{F(x) = F_{m-1}(x)}
+   r_{im} = - \left[ \frac{\partial L(y_i, F(\mathbf{x}_i))}{\partial F(\mathbf{x}_i)} \right]_{F(\mathbf{x}) = F_{m-1}(\mathbf{x})}
 
 For squared error loss :math:`L = \frac{1}{2}(y - F)^2`, the negative gradient
-equals the ordinary residual :math:`r_{im} = y_i - F_{m-1}(x_i)`.
+equals the ordinary residual :math:`r_{im} = y_i - F_{m-1}(\mathbf{x}_i)`.
+
+Geometrical Interpretation
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Geometrically, Gradient Boosting optimizes predictions directly in **function
+space** via functional gradient descent:
+
+* Rather than updating parameter weights in a fixed equation, the algorithm updates the prediction function itself by adding new functional steps.
+* At each stage :math:`m`, the algorithm calculates the steepest descent direction on the empirical loss surface and fits a new weak tree to that gradient vector.
+* Successive models push the cumulative prediction down the loss surface toward the global minimum, constructing nuanced, non-linear decision frontiers.
 
 .. legacy-anchor:: when-to-use-and-modern-frameworks
 
-Use Cases and Modern Frameworks
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+When to Use and Modern Frameworks
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Gradient boosting delivers state-of-the-art predictive performance on tabular
-datasets. Key production implementations include:
+Use Gradient Boosting when:
+
+* Maximum predictive accuracy is required on structured, tabular datasets.
+* Complex feature interactions, non-linear dynamics, and missing values exist.
+* Sufficient compute is available for iterative hyperparameter tuning and early stopping validation.
+* Out-of-the-box performance on competitive data benchmarks is desired.
+
+**Practical Examples**:
+
+* **Search Engine Result Ranking**: Ranking document relevance for search queries.
+* **Click-Through Rate (CTR) Estimation**: Predicting user click likelihood on web advertisements.
+* **Customer Churn Prediction**: Modeling attrition probabilities for high-value enterprise accounts.
+* **Demand Forecasting**: Projecting regional supply requirements in retail logistics.
+
+Key production frameworks include:
 
 * ``HistGradientBoostingClassifier``: scikit-learn's native histogram-based booster.
 * `LightGBM <https://lightgbm.readthedocs.io/>`__: leaf-wise tree growth with high memory efficiency.
 * `XGBoost <https://xgboost.readthedocs.io/>`__: depth-wise tree growth with exact greedy and histogram splitters.
 * `CatBoost <https://catboost.ai/>`__: symmetric oblivious trees with robust categorical feature handling.
 
-Implementation Example
-~~~~~~~~~~~~~~~~~~~~~~
+Code Implementation (Python - Scikit-Learn)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. code-block:: python
 
-   from sklearn.ensemble import HistGradientBoostingClassifier
+   from sklearn.datasets import load_breast_cancer
+   from sklearn.ensemble import GradientBoostingClassifier
+   from sklearn.metrics import accuracy_score
+   from sklearn.model_selection import train_test_split
 
-   gb_clf = HistGradientBoostingClassifier(
-       learning_rate=0.05,
-       max_iter=150,
-       early_stopping=True,
+   # Sample dataset
+   X, y = load_breast_cancer(return_X_y=True)
+
+   # Partition into training and test splits
+   X_train, X_test, y_train, y_test = train_test_split(
+       X, y, test_size=0.25, random_state=42
+   )
+
+   # Initialize and fit Gradient Boosting model
+   model = GradientBoostingClassifier(
+       n_estimators=100,
+       learning_rate=0.1,
+       max_depth=3,
        random_state=42
    )
-   gb_clf.fit(X_train, y_train)
+   model.fit(X_train, y_train)
+
+   # Predict and evaluate performance metrics
+   y_pred = model.predict(X_test)
+   print(f"Accuracy Score: {accuracy_score(y_test, y_pred):.4f}")
+   print(f"Feature Importances:\n{model.feature_importances_[:5]}")
+
+Core Assumptions
+~~~~~~~~~~~~~~~~
+
+1. **Iterative Signal Learnability**: The relationship between features and target can be learned iteratively through additive combinations of weak learners.
+2. **Informative Residuals**: Prior model residual errors contain learnable signal rather than pure irreducible noise.
+3. **Continuous Differentiability**: The loss function :math:`L(y, F)` must be continuously differentiable to compute pseudo-residuals.
+4. **Data Representativeness**: Training dataset is sufficiently representative of real-world operational distributions.
+
+Advantages
+~~~~~~~~~~
+
+* **State-of-the-Art Tabular Accuracy**: Consistently delivers benchmark-leading performance on structured tabular datasets.
+* **Custom Loss Flexibility**: Supports arbitrary differentiable loss functions (Huber, quantile, exponential, cross-entropy).
+* **Captures Non-Linear Dynamics**: Inherently captures intricate feature interactions and non-linear thresholds.
+* **Built-in Feature Importance**: Provides granular feature importance metrics and partial dependence analysis.
+
+Disadvantages and Limitations
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* **Hyperparameter Sensitivity**: Highly sensitive to learning rate, tree depth, and iteration counts; requires systematic tuning.
+* **Sequential Training Bottleneck**: Sequential tree building cannot be parallelized across stages as easily as Random Forest.
+* **Overfitting Vulnerability**: Can overfit noisy datasets if learning rate is too large or early stopping is disabled.
+* **Lower Interpretability**: Harder to interpret than simple linear models or individual decision trees.
+
+Scikit-Learn Hyperparameters Reference
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table:: Key Scikit-Learn Hyperparameters for GradientBoostingClassifier
+   :header-rows: 1
+   :widths: 22 18 15 45
+
+   * - Parameter
+     - Type
+     - Default
+     - Description and Tuning Effect
+   * - ``n_estimators``
+     - int
+     - ``100``
+     - Number of boosting stages to perform. Higher values improve fit but increase overfitting risk; use early stopping.
+   * - ``learning_rate``
+     - float
+     - ``0.1``
+     - Shrinkage factor :math:`\eta \in (0, 1]`. Smaller values (0.01–0.05) improve generalization but require more trees.
+   * - ``max_depth``
+     - int
+     - ``3``
+     - Maximum depth of individual weak regression trees. Typically kept shallow (3–6) to control complexity.
+   * - ``subsample``
+     - float
+     - ``1.0``
+     - Fraction of samples used for training each tree (Stochastic Gradient Boosting). Values :math:`< 1.0` reduce variance.
+   * - ``loss``
+     - str
+     - ``'log_loss'``
+     - Loss function to optimize: ``'log_loss'`` or ``'exponential'`` for classification; ``'squared_error'``, ``'huber'`` for regression.
+   * - ``min_samples_split``
+     - int or float
+     - ``2``
+     - Minimum samples required to split an internal node. Higher values enforce conservative splits.
+
+Real-World Applications
+~~~~~~~~~~~~~~~~~~~~~~~
+
+* **AdTech Click-Through Rate (CTR)**: Modeling user engagement likelihood on online advertisements.
+* **Web Search Ranking**: Learning to rank algorithms for document and web page retrieval.
+* **Financial Risk & Underwriting**: Credit scoring, loan default modeling, and insurance pricing.
+* **Predictive Maintenance**: Forecasting remaining useful life (RUL) of industrial machinery.
 
 .. _support-vector-machines:
 
@@ -524,7 +1062,7 @@ Support Vector Machines (SVM)
 Support Vector Machines find an optimal separating hyperplane that maximizes the
 **geometric margin**—the perpendicular distance between the decision boundary
 and the closest training points from either class. These critical frontier points
-are called **support vectors**.
+are called **Support Vectors**.
 
 .. figure:: ../assets/svm-architecture.svg
    :alt: Three-card infographic for Support Vector Machines showing hyperplane equations, soft-margin optimization, kernel projection architecture, and geometric margin gutters with support vectors.
@@ -541,69 +1079,175 @@ The linear decision hyperplane is defined by:
 
 .. math::
 
-   w \cdot x + b = 0
+   \mathbf{w}^T \mathbf{x} + b = 0
 
-The decision rule classifies a new point :math:`x` using the sign:
-
-.. math::
-
-   f(x) = \text{sign}(w \cdot x + b)
-
-The perpendicular distance between the positive margin gutter (:math:`w \cdot x + b = +1`)
-and the negative margin gutter (:math:`w \cdot x + b = -1`) is:
+The decision rule classifies a new observation :math:`\mathbf{x}` using the sign:
 
 .. math::
 
-   \text{Margin} = \frac{2}{\|w\|}
+   f(\mathbf{x}) = \text{sign}(\mathbf{w}^T \mathbf{x} + b)
 
-Maximizing the margin corresponds to minimizing :math:`\frac{1}{2}\|w\|^2`. The
-**soft-margin formulation** introduces slack variables :math:`\xi_i` to allow
+The perpendicular distance between the positive margin gutter (:math:`\mathbf{w}^T \mathbf{x} + b = +1`)
+and the negative margin gutter (:math:`\mathbf{w}^T \mathbf{x} + b = -1`) is:
+
+.. math::
+
+   \text{Margin} = \frac{2}{\|\mathbf{w}\|}
+
+Maximizing the margin corresponds to minimizing :math:`\frac{1}{2}\|\mathbf{w}\|^2`.
+The **soft-margin formulation** introduces slack variables :math:`\xi_i` to allow
 controlled misclassifications on non-separable data:
 
 .. math::
 
-   \min_{w, b, \xi} \frac{1}{2} \|w\|^2 + C \sum_{i=1}^m \xi_i \quad \text{subject to} \quad y_i (w \cdot x_i + b) \ge 1 - \xi_i, \quad \xi_i \ge 0
+   \min_{\mathbf{w}, b, \xi} \frac{1}{2} \|\mathbf{w}\|^2 + C \sum_{i=1}^m \xi_i \quad \text{subject to} \quad y_i (\mathbf{w}^T \mathbf{x}_i + b) \ge 1 - \xi_i, \quad \xi_i \ge 0
 
 where :math:`C > 0` is the regularization hyperparameter balancing margin width
-against training errors.
+against training margin violations.
 
 The Kernel Trick
 ~~~~~~~~~~~~~~~~
 
 When data is not linearly separable in the original feature space, SVM projects
-points into a higher-dimensional space :math:`\Phi(x)` where a linear separation
-becomes possible. The **kernel trick** computes inner products in that
-transformed space directly without computing the high-dimensional coordinates:
+points into a higher-dimensional Hilbert space :math:`\Phi(\mathbf{x})` where a
+linear separation becomes possible. The **kernel trick** computes inner products
+in that transformed space directly without evaluating the high-dimensional
+coordinates explicitly:
 
-* **Radial Basis Function (RBF / Gaussian)**:
+.. math::
 
-  .. math::
+   K(\mathbf{x}_i, \mathbf{x}_j) = \langle \Phi(\mathbf{x}_i), \Phi(\mathbf{x}_j) \rangle
 
-     K(x, x') = \exp\left(-\gamma \|x - x'\|^2\right)
+Common kernel functions include:
 
-* **Polynomial Kernel**:
+* **Linear**: :math:`K(\mathbf{x}_i, \mathbf{x}_j) = \mathbf{x}_i^T \mathbf{x}_j`
+* **Radial Basis Function (RBF / Gaussian)**: :math:`K(\mathbf{x}_i, \mathbf{x}_j) = \exp\left(-\gamma \|\mathbf{x}_i - \mathbf{x}_j\|^2\right)`
+* **Polynomial**: :math:`K(\mathbf{x}_i, \mathbf{x}_j) = (\gamma \mathbf{x}_i^T \mathbf{x}_j + r)^d`
+* **Sigmoid**: :math:`K(\mathbf{x}_i, \mathbf{x}_j) = \tanh(\gamma \mathbf{x}_i^T \mathbf{x}_j + r)`
 
-  .. math::
+Geometrical Interpretation
+~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-     K(x, x') = (\gamma x \cdot x' + r)^d
+Geometrically, SVM identifies the maximum-margin corridor separating binary classes:
 
-Because SVM relies on distance metrics, **features must always be standardized**
-before fitting.
+* The central decision boundary is the hyperplane :math:`\mathbf{w}^T \mathbf{x} + b = 0`.
+* The boundaries of the corridor are the margin gutters :math:`\mathbf{w}^T \mathbf{x} + b = \pm 1`.
+* Only observations lying directly on or inside the margin gutters are **Support Vectors**; all other interior training instances can be moved or deleted without changing the decision boundary.
+* In linear SVM, the boundary is a straight hyperplane; under the RBF kernel, it forms smooth, closed, or curved non-linear classification envelopes in the original feature space.
 
-Implementation Example
-~~~~~~~~~~~~~~~~~~~~~~
+When to Use and Practical Selection
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Use Support Vector Machines when:
+
+* Datasets have small to medium sample sizes (:math:`N < 50,000`) and high dimensionality (:math:`d \gg N`).
+* Clear margins of separation exist between target classes.
+* Complex non-linear decision boundaries require flexible kernel transformations.
+* Memory-efficient serving is required (only support vectors are stored).
+
+**Practical Examples**:
+
+* **Facial Recognition**: Identifying individual faces in high-dimensional pixel space.
+* **Bioinformatics and Genomics**: Classifying tumor types from gene expression microarray data.
+* **Handwriting and Character Recognition**: Classifying optical character recognition (OCR) symbols.
+* **Text Categorization**: Classifying legal documents and patent filings into categorical hierarchies.
+
+Code Implementation (Python - Scikit-Learn)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. code-block:: python
 
-   from sklearn.svm import SVC
+   from sklearn.datasets import load_breast_cancer
+   from sklearn.metrics import accuracy_score
+   from sklearn.model_selection import train_test_split
    from sklearn.preprocessing import StandardScaler
-   from sklearn.pipeline import make_pipeline
+   from sklearn.svm import SVC
 
-   svm_clf = make_pipeline(
-       StandardScaler(),
-       SVC(kernel="rbf", C=1.0, gamma="scale")
+   # Sample dataset
+   X, y = load_breast_cancer(return_X_y=True)
+
+   # Partition into training and test splits
+   X_train, X_test, y_train, y_test = train_test_split(
+       X, y, test_size=0.25, random_state=42
    )
-   svm_clf.fit(X_train, y_train)
+
+   # Mandatory: standardize features so all dimensions have zero mean and unit variance
+   scaler = StandardScaler()
+   X_train_scaled = scaler.fit_transform(X_train)
+   X_test_scaled = scaler.transform(X_test)
+
+   # Initialize and fit Support Vector Classifier with RBF kernel
+   model = SVC(kernel="rbf", C=1.0, gamma="scale")
+   model.fit(X_train_scaled, y_train)
+
+   # Predict and evaluate performance metrics
+   y_pred = model.predict(X_test_scaled)
+   print(f"Accuracy Score: {accuracy_score(y_test, y_pred):.4f}")
+   print(f"Number of Support Vectors: {len(model.support_)}")
+
+Core Assumptions
+~~~~~~~~~~~~~~~~
+
+1. **Class Separability**: Classes are linearly or softly separable in original or kernel feature space.
+2. **Independent Observations**: Observations are independently sampled from the target domain.
+3. **Mandatory Feature Scaling**: Features must be standardized so distance calculations are not distorted by disparate scales.
+4. **Margin Existence**: A meaningful geometric separation corridor exists between classes.
+
+Advantages
+~~~~~~~~~~
+
+* **High-Dimensional Efficacy**: Highly effective in high-dimensional feature spaces, including text and genomics.
+* **Memory Efficiency**: Only the subset of support vectors is retained in memory for inference.
+* **Versatility via Kernels**: Custom kernel functions enable modeling of intricate non-linear decision surfaces.
+* **Strong Generalization Foundations**: Rooted in structural risk minimization, avoiding empirical overfitting.
+
+Disadvantages and Limitations
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* **High Computational Training Complexity**: Quadratic to cubic scaling (:math:`O(N^2)` to :math:`O(N^3)`), making it impractical for massive datasets (:math:`N > 100,000`).
+* **Sensitivity to Noise and Outliers**: Overlapping classes near the margin degrade performance.
+* **Mandatory Feature Scaling**: Unscaled features ruin distance metrics and margin positioning.
+* **No Direct Probability Calibration**: Class probabilities must be estimated via expensive Platt scaling cross-validation.
+
+Scikit-Learn Hyperparameters Reference
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table:: Key Scikit-Learn Hyperparameters for SVC
+   :header-rows: 1
+   :widths: 22 18 15 45
+
+   * - Parameter
+     - Type
+     - Default
+     - Description and Tuning Effect
+   * - ``C``
+     - float
+     - ``1.0``
+     - Regularization parameter. High :math:`C` forces strict margins with few violations; low :math:`C` allows wider margins with more violations.
+   * - ``kernel``
+     - str
+     - ``'rbf'``
+     - Kernel type: ``'linear'``, ``'rbf'``, ``'poly'``, ``'sigmoid'``.
+   * - ``gamma``
+     - str or float
+     - ``'scale'``
+     - Kernel coefficient for ``'rbf'``, ``'poly'``, ``'sigmoid'``. Large :math:`\gamma` creates tight, high-variance decision boundaries around support vectors.
+   * - ``degree``
+     - int
+     - ``3``
+     - Degree of the polynomial kernel function (used only when ``kernel='poly'``).
+   * - ``probability``
+     - bool
+     - ``False``
+     - Whether to enable Platt scaling probability estimates (slows training significantly).
+
+Real-World Applications
+~~~~~~~~~~~~~~~~~~~~~~~
+
+* **Biometric Authentication**: High-precision face recognition and fingerprint verification.
+* **Cancer Genomics**: Molecular subtype classification using high-dimensional gene expression microarrays.
+* **Document and Authorship Attribution**: Classifying legal texts, patents, and disputed literary works.
+* **Bioinformatics**: Protein secondary structure and fold recognition.
 
 .. _k-nearest-neighbors:
 
@@ -611,9 +1255,9 @@ K-Nearest Neighbors (KNN)
 -------------------------
 
 K-Nearest Neighbors is a non-parametric, **instance-based (lazy learning)**
-algorithm. It stores all training instances and defers computation until
-prediction time, classifying a new query point based on the majority vote or
-average of its :math:`K` closest neighbors in feature space.
+algorithm. It does not learn an explicit parametric model during training;
+instead, it stores all training observations and performs computation on demand
+during inference by identifying the :math:`K` closest neighbors to a query point.
 
 .. figure:: ../assets/knn-architecture.svg
    :alt: Three-card infographic for K-Nearest Neighbors showing Euclidean distance metrics, 5-step instance pipeline, and 2D geometric search radius enclosing K=5 neighbors.
@@ -626,69 +1270,170 @@ average of its :math:`K` closest neighbors in feature space.
 Distance Metrics and Prediction Rules
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The standard metric for continuous features is the **Euclidean distance**:
+The standard metric for continuous features is the **Euclidean distance** (:math:`L_2` norm):
 
 .. math::
 
-   d(x, y) = \sqrt{\sum_{i=1}^n (x_i - y_i)^2}
+   d(\mathbf{x}, \mathbf{y}) = \sqrt{\sum_{i=1}^n (x_i - y_i)^2}
 
-Alternative metrics include Manhattan distance (:math:`L_1` norm:
-:math:`\sum |x_i - y_i|`) and Minkowski distance.
+Alternative distance metrics include:
+
+* **Manhattan Distance (:math:`L_1` norm)**: :math:`d(\mathbf{x}, \mathbf{y}) = \sum_{i=1}^n |x_i - y_i|`
+* **Minkowski Distance (:math:`L_p` norm)**: :math:`d(\mathbf{x}, \mathbf{y}) = \left(\sum_{i=1}^n |x_i - y_i|^p\right)^{1/p}`
 
 Predictions are generated by aggregating the :math:`K` nearest neighbors:
 
-* **Classification**:
+* **Classification (Majority Voting)**:
 
   .. math::
 
-     \hat{y} = \text{mode}\left(y_{i_1}, y_{i_2}, \dots, y_{i_K}\right)
+     \hat{y} = \arg\max_c \sum_{i \in N_K(\mathbf{x})} \mathbb{I}(y_i = c)
 
-* **Regression**:
+* **Regression (Average Prediction)**:
 
   .. math::
 
-     \hat{y} = \frac{1}{K} \sum_{k=1}^K y_{i_k}
+     \hat{y} = \frac{1}{K} \sum_{i \in N_K(\mathbf{x})} y_i
 
 Optional distance weighting assigns larger influence to closer neighbors:
 
 .. math::
 
-   w_k = \frac{1}{d(x, x_k)}
+   w_i = \frac{1}{d(\mathbf{x}, \mathbf{x}_i) + \epsilon}
+
+Geometrical Interpretation
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Geometrically, KNN identifies metric neighborhoods in multi-dimensional feature space:
+
+* When :math:`K=1`, the algorithm decomposes the feature space into a **Voronoi tessellation**, where each polyhedral cell contains points closest to a single training instance.
+* **Small :math:`K` (e.g. :math:`K=1`)**: Creates intricate, fragmented decision boundaries that are highly sensitive to noise points (high variance, overfitting).
+* **Large :math:`K`**: Smooths the decision boundaries, creating broad regional consensus boundaries (high bias, underfitting).
+* Query predictions evaluate an expanding metric hypersphere centered at the query vector until :math:`K` points are enclosed.
 
 .. legacy-anchor:: when-to-use-and-scaling-considerations
 
-Use Cases and Scaling Considerations
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+When to Use and Scaling Considerations
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-KNN serves as a fast, simple baseline for small-to-medium datasets. Because it
-calculates pairwise vector distances, two considerations are mandatory:
+Use K-Nearest Neighbors when:
 
-1. **Feature Scaling**: Features with larger numeric ranges dominate the Euclidean calculation. Standardize all features prior to fitting.
-2. **Curse of Dimensionality**: In high-dimensional spaces, distances between all pairs of points become equidistant, degrading neighborhood contrast. Use dimensionality reduction or tree-based algorithms when feature counts are large.
+* The dataset is small to medium-sized where storage and inference latency permit.
+* Decision boundaries are highly non-linear or irregular with multiple cluster modes.
+* Zero training phase (:math:`O(1)`) is needed without offline parameter fitting.
+* New training instances arrive continuously and must be incorporated immediately.
 
-Implementation Example
-~~~~~~~~~~~~~~~~~~~~~~
+**Practical Examples**:
+
+* **Recommendation Systems**: Collaborative filtering recommending products based on similar user histories.
+* **Pattern Recognition**: Optical character recognition (OCR) and gesture classification.
+* **Personalized Healthcare**: Matching patient biomarker panels to historical case records.
+* **Spatial Anomaly Detection**: Identifying localized geographic anomalies in environmental monitoring.
+
+Code Implementation (Python - Scikit-Learn)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. code-block:: python
 
+   from sklearn.datasets import load_iris
+   from sklearn.metrics import accuracy_score
+   from sklearn.model_selection import train_test_split
    from sklearn.neighbors import KNeighborsClassifier
    from sklearn.preprocessing import StandardScaler
-   from sklearn.pipeline import make_pipeline
 
-   knn_clf = make_pipeline(
-       StandardScaler(),
-       KNeighborsClassifier(n_neighbors=5, weights="distance")
+   # Sample dataset
+   X, y = load_iris(return_X_y=True)
+
+   # Partition into training and test splits
+   X_train, X_test, y_train, y_test = train_test_split(
+       X, y, test_size=0.25, random_state=42
    )
-   knn_clf.fit(X_train, y_train)
+
+   # Mandatory: standardize features so scale differences do not distort distance
+   scaler = StandardScaler()
+   X_train_scaled = scaler.fit_transform(X_train)
+   X_test_scaled = scaler.transform(X_test)
+
+   # Initialize and fit KNN classifier with K=5
+   model = KNeighborsClassifier(n_neighbors=5, metric="euclidean", weights="uniform")
+   model.fit(X_train_scaled, y_train)
+
+   # Predict and evaluate performance metrics
+   y_pred = model.predict(X_test_scaled)
+   print(f"Accuracy Score: {accuracy_score(y_test, y_pred):.4f}")
+
+Core Assumptions
+~~~~~~~~~~~~~~~~
+
+1. **Spatial Locality Assumption**: Data points that are close in feature space share the same class or similar continuous targets.
+2. **Proper Feature Scaling**: All features must be normalized or standardized to prevent large-magnitude features from dominating distance calculations.
+3. **Limited Noise**: Training data must have low noise, as mislabeled instances directly distort neighborhood voting.
+4. **Meaningful Distance Metric**: The chosen metric (Euclidean, Manhattan) accurately reflects semantic similarity in the domain.
+
+Advantages
+~~~~~~~~~~
+
+* **Simplicity and Transparency**: Very intuitive concept with zero mathematical assumptions about data distributions.
+* **No Training Phase**: Instant :math:`O(1)` training (lazy learning); model updates simply append new data points.
+* **Handles Multi-Class Naturally**: Naturally accommodates multi-class classification and complex non-linear topologies.
+* **Flexible Distance Metrics**: Accommodates various domain-specific distance metrics (Euclidean, Manhattan, Hamming).
+
+Disadvantages and Limitations
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* **Slow Inference Latency**: Evaluating distances against all :math:`N` points costs :math:`O(N \cdot d)` per query without spatial trees.
+* **High Memory Consumption**: Must retain the entire training dataset in active memory.
+* **Curse of Dimensionality**: In high dimensions, pairwise distances become uniform, destroying neighborhood contrast.
+* **Sensitive to Scale and Noise**: Unscaled features or irrelevant noise dimensions severely degrade accuracy.
+
+Scikit-Learn Hyperparameters Reference
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table:: Key Scikit-Learn Hyperparameters for KNeighborsClassifier
+   :header-rows: 1
+   :widths: 22 18 15 45
+
+   * - Parameter
+     - Type
+     - Default
+     - Description and Tuning Effect
+   * - ``n_neighbors``
+     - int
+     - ``5``
+     - Number of neighbors :math:`K` to query. Smaller values overfit noise; larger values smooth boundaries.
+   * - ``weights``
+     - str or callable
+     - ``'uniform'``
+     - Weight function: ``'uniform'`` (all votes equal), ``'distance'`` (inversely proportional to distance).
+   * - ``metric``
+     - str or callable
+     - ``'minkowski'``
+     - Distance metric: ``'minkowski'``, ``'euclidean'``, ``'manhattan'``, ``'chebyshev'``.
+   * - ``p``
+     - int
+     - ``2``
+     - Power parameter for Minkowski metric: :math:`p=1` for Manhattan distance, :math:`p=2` for Euclidean distance.
+   * - ``algorithm``
+     - str
+     - ``'auto'``
+     - Search algorithm: ``'auto'``, ``'ball_tree'``, ``'kd_tree'``, ``'brute'``.
+
+Real-World Applications
+~~~~~~~~~~~~~~~~~~~~~~~
+
+* **Collaborative Filtering**: Finding similar user profiles for media and e-commerce recommendations.
+* **Handwritten Digit Recognition**: Classifying numeric digits from pixel intensity distance profiles.
+* **Spatial Real Estate Appraisal**: Pricing homes based on recent sales of neighboring properties.
+* **Local Anomaly Detection**: Flagging equipment sensor profiles that lack nearby normal neighbors.
 
 .. _naive-bayes:
 
 Naive Bayes
 -----------
 
-Naive Bayes is a family of generative probabilistic classifiers based on
-**Bayes' Theorem** with the "naive" assumption of conditional independence
-between all pairs of input features given the class label.
+Naive Bayes is a family of generative probabilistic classifiers founded on
+**Bayes' Theorem** with the foundational "naive" assumption of conditional
+independence between all features given the class label.
 
 .. figure:: ../assets/naive-bayes-architecture.svg
    :alt: Three-card infographic for Naive Bayes showing Bayes' theorem formula, conditional independence product assumption, pipeline architecture, and query probability comparison.
@@ -701,67 +1446,171 @@ between all pairs of input features given the class label.
 Bayes' Theorem and Conditional Independence
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Given a class variable :math:`C` and dependent feature vector :math:`X = (x_1, \dots, x_n)`:
+Given a class variable :math:`C` and dependent feature vector :math:`\mathbf{x} = (x_1, \dots, x_n)`:
 
 .. math::
 
-   P(C \mid X) = \frac{P(X \mid C) P(C)}{P(X)}
+   P(C \mid \mathbf{x}) = \frac{P(\mathbf{x} \mid C) P(C)}{P(\mathbf{x})}
 
-Under the conditional independence assumption, the joint likelihood decomposes
-into a product of individual conditional probabilities:
+Under the **naive conditional independence assumption**, the joint likelihood
+decomposes into a product of individual marginal likelihoods:
 
 .. math::
 
-   P(X \mid C) = \prod_{i=1}^n P(x_i \mid C)
+   P(\mathbf{x} \mid C) = \prod_{i=1}^n P(x_i \mid C)
 
 The classification decision selects the class with the maximum posterior
-probability (**MAP rule**):
+probability (**Maximum A Posteriori / MAP rule**):
 
 .. math::
 
    \hat{C} = \arg\max_C \left[ P(C) \prod_{i=1}^n P(x_i \mid C) \right]
 
-Because the denominator :math:`P(X)` is constant across all candidate classes,
-it does not affect the argmax ranking and is omitted.
+Because the denominator :math:`P(\mathbf{x})` is constant across all candidate
+classes, it does not alter the argmax ranking and is omitted.
 
 Laplace Smoothing
 ~~~~~~~~~~~~~~~~~
 
 If a feature value never appears with a class in the training set, its estimated
-likelihood becomes :math:`0`, which collapses the entire product to zero.
-**Laplace smoothing** adds a pseudo-count :math:`\alpha` to resolve this:
+likelihood becomes :math:`0`, which collapses the entire likelihood product to
+zero. **Laplace (Additive) Smoothing** resolves this by adding a pseudo-count
+:math:`\alpha`:
 
 .. math::
 
-   P(x_i \mid C) = \frac{\text{count}(x_i, C) + \alpha}{\sum \text{count}(x_k, C) + \alpha d}
+   P(x_i = v \mid C) = \frac{\text{count}(x_i = v, C) + \alpha}{\sum \text{count}(x_k, C) + \alpha K_i}
+
+where :math:`K_i` is the number of distinct values for feature :math:`i`, and
+:math:`\alpha = 1.0` is the standard Laplace smoothing factor.
+
+Geometrical Interpretation
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Geometrically, Naive Bayes models class-conditional probability density
+distributions in multi-dimensional space:
+
+* Under **Gaussian Naive Bayes**, each class is represented as an axis-aligned multidimensional Gaussian ellipsoid with zero off-diagonal covariance (because independence implies zero covariance between features).
+* The decision boundary is the multi-dimensional manifold where posterior probabilities between candidate classes are identical (:math:`P(C_1 \mid \mathbf{x}) = P(C_2 \mid \mathbf{x})`).
+* When feature variances are equal across classes, the decision boundary is linear; when variances differ, the boundary forms quadratic curves.
 
 .. legacy-anchor:: when-to-use-and-model-variants
 
-Use Cases and Model Variants
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+When to Use and Model Variants
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Naive Bayes trains in a single linear pass over the data, making it exceptionally
-fast and memory-efficient. It is widely used in spam detection, sentiment
-analysis, and high-dimensional text tagging:
+Use Naive Bayes when:
+
+* Features are high-dimensional and sparse (e.g., text document terms, TF-IDF vectors).
+* Training data is limited and computationally expensive models would overfit.
+* Ultra-fast training (:math:`O(N \cdot d)`) and instantaneous inference are needed.
+* Features are approximately independent or correlations are weak.
+
+**Practical Examples**:
+
+* **Email Spam Filtering**: Classifying messages into spam or inbox based on keyword tokens.
+* **Sentiment Analysis**: Detecting positive or negative sentiment in product reviews.
+* **Document Topic Classification**: Categorizing news articles into politics, sports, tech, or business.
+* **Medical Triage Screening**: Rapid screening based on discrete symptoms.
+
+Key model variants in scikit-learn include:
 
 * ``MultinomialNB``: for discrete word counts and term frequencies.
 * ``BernoulliNB``: for binary word presence/absence indicators.
 * ``GaussianNB``: for continuous numeric features modeled via normal distributions.
+* ``ComplementNB``: designed for imbalanced text classification datasets.
 
-Implementation Example
-~~~~~~~~~~~~~~~~~~~~~~
+Code Implementation (Python - Scikit-Learn)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. code-block:: python
 
-   from sklearn.feature_extraction.text import CountVectorizer
+   from sklearn.datasets import fetch_20newsgroups
+   from sklearn.feature_extraction.text import TfidfVectorizer
+   from sklearn.metrics import accuracy_score
+   from sklearn.model_selection import train_test_split
    from sklearn.naive_bayes import MultinomialNB
    from sklearn.pipeline import make_pipeline
 
-   text_clf = make_pipeline(
-       CountVectorizer(stop_words="english"),
+   # Sample text dataset
+   categories = ["alt.atheism", "soc.religion.christian", "comp.graphics", "sci.med"]
+   newsgroups = fetch_20newsgroups(subset="train", categories=categories)
+
+   # Partition into training and test splits
+   X_train, X_test, y_train, y_test = train_test_split(
+       newsgroups.data, newsgroups.target, test_size=0.25, random_state=42
+   )
+
+   # Create TF-IDF + Multinomial Naive Bayes pipeline
+   model = make_pipeline(
+       TfidfVectorizer(stop_words="english", max_features=5000),
        MultinomialNB(alpha=1.0)
    )
-   text_clf.fit(X_train_text, y_train)
+   model.fit(X_train, y_train)
+
+   # Predict and evaluate performance metrics
+   y_pred = model.predict(X_test)
+   print(f"Accuracy Score: {accuracy_score(y_test, y_pred):.4f}")
+
+Core Assumptions
+~~~~~~~~~~~~~~~~
+
+1. **Conditional Feature Independence**: Features are conditionally independent given the class label.
+2. **Feature Completeness**: All relevant features are included and equally weighted.
+3. **Weak Multicollinearity**: Feature correlations are weak or negligible.
+4. **Distribution Conformity**: Continuous features follow a normal distribution (GaussianNB); discrete counts follow a multinomial distribution (MultinomialNB).
+
+Advantages
+~~~~~~~~~~
+
+* **Ultra-Fast Training and Scoring**: Requires only a single linear pass (:math:`O(N \cdot d)`) over the training data.
+* **Scales to Massive Vocabularies**: Immune to the curse of dimensionality that degrades distance-based classifiers.
+* **Performs on Small Datasets**: Highly effective even with limited training examples per class.
+* **Calibrated Probabilistic Output**: Produces multi-class posterior probability estimates.
+
+Disadvantages and Limitations
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* **Violated Independence Assumption**: Real-world features are rarely independent, biasing probability magnitudes.
+* **Correlated Features Skew Calibration**: Highly correlated features artificially multiply likelihoods, over-confidently skewing probabilities.
+* **Zero-Frequency Problem**: Unseen test feature values require additive smoothing (:math:`\alpha = 1.0`).
+* **Less Expressive on Complex Tabular Data**: Tree ensembles and neural networks easily outperform it when non-linear feature interactions dominate.
+
+Scikit-Learn Hyperparameters Reference
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table:: Key Scikit-Learn Hyperparameters for Naive Bayes Models
+   :header-rows: 1
+   :widths: 22 18 15 45
+
+   * - Parameter
+     - Type
+     - Default
+     - Description and Tuning Effect
+   * - ``var_smoothing``
+     - float
+     - ``1e-9``
+     - (GaussianNB) Portion of largest feature variance added to variances for calculation stability.
+   * - ``alpha``
+     - float
+     - ``1.0``
+     - (MultinomialNB/BernoulliNB) Additive Laplace (:math:`\alpha=1.0`) or Lidstone (:math:`\alpha < 1.0`) smoothing parameter.
+   * - ``fit_prior``
+     - bool
+     - ``True``
+     - Whether to learn class prior probabilities :math:`P(C)` from training data. If ``False``, uniform priors are used.
+   * - ``class_prior``
+     - array-like
+     - ``None``
+     - Prior probabilities of the classes. If specified, priors are not adjusted according to the data.
+
+Real-World Applications
+~~~~~~~~~~~~~~~~~~~~~~~
+
+* **Email Spam Detection**: Real-time incoming email filtering in production mailservers.
+* **Sentiment Analysis**: Rapid sentiment scoring on customer reviews, feedback forms, and social media.
+* **Document and Article Tagging**: Automated topic tagging for digital news publications and libraries.
+* **Language Identification**: Detecting human language based on character n-gram frequency distributions.
 
 .. _neural-networks:
 

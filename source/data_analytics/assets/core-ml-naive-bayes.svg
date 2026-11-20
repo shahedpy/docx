@@ -1,0 +1,287 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-labelledby="nb-title nb-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="nb-title">Naive Bayes: Conditional Independence and Posterior Maximization</title>
+  <desc id="nb-desc">An educational infographic illustrating Naive Bayes: probabilistic generative classification decomposing multi-feature joint likelihoods into independent marginal products to compute maximum a posteriori class predictions.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+
+        --c-purple: #7C3AED;
+        --c-purple-soft: #F5F3FF;
+        --c-purple-border: #DDD6FE;
+        --c-purple-text: #5B21B6;
+
+        --c-blue: #2563EB;
+        --c-blue-soft: #EFF6FF;
+        --c-blue-border: #93C5FD;
+        --c-blue-text: #1E40AF;
+
+        --c-emerald: #059669;
+        --c-emerald-soft: #ECFDF5;
+        --c-emerald-border: #A7F3D0;
+        --c-emerald-text: #065F46;
+
+        --c-amber: #D97706;
+        --c-amber-soft: #FFFBEB;
+        --c-amber-border: #FDE68A;
+        --c-amber-text: #92400E;
+
+        --badge-accent-text: #FFFFFF;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: 0.35;
+
+          --c-purple: #A78BFA;
+          --c-purple-soft: #3B0764;
+          --c-purple-border: #7C3AED;
+          --c-purple-text: #DDD6FE;
+
+          --c-blue: #60A5FA;
+          --c-blue-soft: #1E3A8A;
+          --c-blue-border: #3B82F6;
+          --c-blue-text: #BFDBFE;
+
+          --c-emerald: #34D399;
+          --c-emerald-soft: #064E3B;
+          --c-emerald-border: #059669;
+          --c-emerald-text: #A7F3D0;
+
+          --c-amber: #FBBF24;
+          --c-amber-soft: #451A03;
+          --c-amber-border: #D97706;
+          --c-amber-text: #FDE68A;
+
+          --badge-accent-text: #0F172A;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: 0.35;
+
+        --c-purple: #A78BFA;
+        --c-purple-soft: #3B0764;
+        --c-purple-border: #7C3AED;
+        --c-purple-text: #DDD6FE;
+
+        --c-blue: #60A5FA;
+        --c-blue-soft: #1E3A8A;
+        --c-blue-border: #3B82F6;
+        --c-blue-text: #BFDBFE;
+
+        --c-emerald: #34D399;
+        --c-emerald-soft: #064E3B;
+        --c-emerald-border: #059669;
+        --c-emerald-text: #A7F3D0;
+
+        --c-amber: #FBBF24;
+        --c-amber-soft: #451A03;
+        --c-amber-border: #D97706;
+        --c-amber-text: #FDE68A;
+
+        --badge-accent-text: #0F172A;
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+
+        --c-purple: #7C3AED;
+        --c-purple-soft: #F5F3FF;
+        --c-purple-border: #DDD6FE;
+        --c-purple-text: #5B21B6;
+
+        --c-blue: #2563EB;
+        --c-blue-soft: #EFF6FF;
+        --c-blue-border: #93C5FD;
+        --c-blue-text: #1E40AF;
+
+        --c-emerald: #059669;
+        --c-emerald-soft: #ECFDF5;
+        --c-emerald-border: #A7F3D0;
+        --c-emerald-text: #065F46;
+
+        --c-amber: #D97706;
+        --c-amber-soft: #FFFBEB;
+        --c-amber-border: #FDE68A;
+        --c-amber-text: #92400E;
+
+        --badge-accent-text: #FFFFFF;
+      }
+    </style>
+
+    <filter id="nb-shadow" x="-5%" y="-5%" width="110%" height="110%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+
+    <marker id="nb-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--c-purple)"/>
+    </marker>
+    <marker id="nb-arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--c-emerald)"/>
+    </marker>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="960" height="400" rx="12" fill="var(--diagram-bg)"/>
+
+  <!-- ==================== HEADER ==================== -->
+  <g transform="translate(36, 28)">
+    <text x="0" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="800" fill="var(--c-purple)" letter-spacing="0.08em">PROBABILISTIC CLASSIFICATION • BAYESIAN INFERENCE</text>
+    <text x="0" y="38" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="800" fill="var(--diagram-title)">Naive Bayes: Conditional Independence &amp; Posterior Maximization</text>
+    <text x="0" y="55" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted)">Generative classification multiplying independent feature likelihoods to find maximum a posteriori class</text>
+
+    <!-- Top Badge -->
+    <rect x="750" y="8" width="138" height="26" rx="13" fill="var(--c-purple)"/>
+    <text x="819" y="25" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="var(--badge-accent-text)">MAP Decision Rule</text>
+  </g>
+
+  <!-- ==================== LEFT PANEL: VISUAL ARCHITECTURE ==================== -->
+  <g transform="translate(36, 96)">
+    <rect width="520" height="280" rx="8" fill="var(--diagram-surface)" filter="url(#nb-shadow)"/>
+
+    <!-- Header Strip -->
+    <path d="M 0 8 Q 0 0 8 0 L 512 0 Q 520 0 520 8 L 520 36 L 0 36 Z" fill="var(--c-purple-soft)"/>
+    <line x1="0" y1="36" x2="520" y2="36" stroke="var(--c-purple-border)" stroke-width="1"/>
+    <text x="18" y="23" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="800" fill="var(--c-purple-text)">PROBABILISTIC PIPELINE &amp; CLASS ASSIGNMENT</text>
+
+    <!-- Diagram Elements -->
+    <g transform="translate(16, 48)">
+      <!-- Features Column (Left) -->
+      <text x="36" y="14" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-text-muted)">FEATURES</text>
+
+      <rect x="12" y="26" width="50" height="26" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="37" y="43" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="var(--diagram-title)">x₁</text>
+
+      <rect x="12" y="62" width="50" height="26" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="37" y="79" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="var(--diagram-title)">x₂</text>
+
+      <circle cx="37" cy="100" r="2" fill="var(--diagram-text-muted)"/>
+      <circle cx="37" cy="108" r="2" fill="var(--diagram-text-muted)"/>
+      <circle cx="37" cy="116" r="2" fill="var(--diagram-text-muted)"/>
+
+      <rect x="12" y="128" width="50" height="26" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="37" y="145" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="var(--diagram-title)">x&#8345;</text>
+
+      <!-- Connectors to Central Model -->
+      <line x1="62" y1="39" x2="135" y2="80" stroke="var(--c-purple)" stroke-width="1.3" marker-end="url(#nb-arrow)"/>
+      <line x1="62" y1="75" x2="135" y2="86" stroke="var(--c-purple)" stroke-width="1.3" marker-end="url(#nb-arrow)"/>
+      <line x1="62" y1="141" x2="135" y2="98" stroke="var(--c-purple)" stroke-width="1.3" marker-end="url(#nb-arrow)"/>
+
+      <!-- Central Model Box -->
+      <rect x="142" y="48" width="136" height="88" rx="8" fill="var(--c-purple-soft)" stroke="var(--c-purple-border)" stroke-width="1.5"/>
+      <text x="210" y="72" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="800" fill="var(--c-purple-text)">Naive Bayes</text>
+      <text x="210" y="88" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--c-purple)">Likelihood Engine</text>
+      <rect x="154" y="98" width="112" height="24" rx="4" fill="var(--diagram-surface)" stroke="var(--c-purple-border)" stroke-width="1"/>
+      <text x="210" y="114" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--diagram-title)">P(C)·&#8719;P(xᵢ|C)</text>
+
+      <!-- Connectors to Output Classes -->
+      <line x1="278" y1="68" x2="328" y2="40" stroke="var(--c-emerald)" stroke-width="1.5" marker-end="url(#nb-arrow-emerald)"/>
+      <line x1="278" y1="88" x2="328" y2="88" stroke="var(--diagram-border)" stroke-width="1.2" stroke-dasharray="2 2"/>
+      <line x1="278" y1="108" x2="328" y2="136" stroke="var(--diagram-border)" stroke-width="1.2" stroke-dasharray="2 2"/>
+
+      <!-- Output Probabilities (Right) -->
+      <!-- Class 1 (Winning - Emerald) -->
+      <rect x="334" y="24" width="144" height="32" rx="6" fill="var(--c-emerald-soft)" stroke="var(--c-emerald-border)" stroke-width="1.5"/>
+      <text x="344" y="44" font-family="ui-monospace, monospace" font-size="9.5" font-weight="800" fill="var(--c-emerald-text)">P(C₁|X) = 0.82</text>
+      <rect x="432" y="30" width="40" height="20" rx="4" fill="var(--c-emerald)"/>
+      <text x="452" y="44" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="800" fill="var(--badge-accent-text)">WIN</text>
+
+      <!-- Class 2 -->
+      <rect x="334" y="72" width="144" height="32" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="344" y="92" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="var(--diagram-text-muted)">P(C₂|X) = 0.15</text>
+
+      <!-- Class 3 -->
+      <rect x="334" y="120" width="144" height="32" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="344" y="140" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="var(--diagram-text-muted)">P(C₃|X) = 0.03</text>
+
+      <!-- Final Decision Banner -->
+      <rect x="24" y="174" width="440" height="34" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--c-emerald-border)" stroke-width="1.2"/>
+      <circle cx="44" cy="191" r="9" fill="var(--c-emerald)"/>
+      <text x="44" y="195" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="800" fill="var(--badge-accent-text)">&#10003;</text>
+      <text x="62" y="195" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="750" fill="var(--c-emerald-text)">Decision Rule: y&#770; = argmax&#7580; P(C&#7580;|X) &#8594; Predict Class C₁</text>
+    </g>
+
+    <!-- Outer Border -->
+    <rect width="520" height="280" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- ==================== RIGHT PANEL: MATHEMATICAL MECHANICS ==================== -->
+  <g transform="translate(574, 96)">
+    <rect width="350" height="280" rx="8" fill="var(--diagram-surface)" filter="url(#nb-shadow)"/>
+
+    <!-- Header Strip -->
+    <path d="M 0 8 Q 0 0 8 0 L 342 0 Q 350 0 350 8 L 350 36 L 0 36 Z" fill="var(--c-purple-soft)"/>
+    <line x1="0" y1="36" x2="350" y2="36" stroke="var(--c-purple-border)" stroke-width="1"/>
+    <text x="18" y="23" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="800" fill="var(--c-purple-text)">BAYES THEOREM &amp; SMOOTHING</text>
+
+    <!-- Formula Box 1: Bayes and Independence -->
+    <g transform="translate(18, 48)">
+      <rect width="314" height="48" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="14" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="750" fill="var(--c-purple-text)">POSTERIOR &amp; INDEPENDENCE DECOMPOSITION</text>
+      <text x="14" y="35" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-title)">P(C|X) &#8733; P(C) &#8719;&#7522; P(x&#7522;|C)  |  &#945;-Laplace Smoothing</text>
+    </g>
+
+    <!-- Operational Properties -->
+    <g transform="translate(18, 110)">
+      <text x="0" y="12" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--diagram-title)">Operational Characteristics:</text>
+      <text x="12" y="28" font-family="system-ui, -apple-system, sans-serif" font-size="8.8" fill="var(--diagram-text)">1. O(N&#183;d) training in single linear pass over data</text>
+      <text x="12" y="44" font-family="system-ui, -apple-system, sans-serif" font-size="8.8" fill="var(--diagram-text)">2. Extreme efficiency in high-dimensional sparse text</text>
+      <text x="12" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="8.8" fill="var(--diagram-text)">3. Zero-frequency handled via Laplace smoothing (&#945;=1)</text>
+      <text x="12" y="76" font-family="system-ui, -apple-system, sans-serif" font-size="8.8" fill="var(--diagram-text)">4. Variants: GaussianNB, MultinomialNB, BernoulliNB</text>
+
+      <!-- Key Trade-offs -->
+      <line x1="0" y1="92" x2="314" y2="92" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="0" y="108" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="750" fill="var(--diagram-title)">Strengths:</text>
+      <text x="64" y="108" font-family="system-ui, -apple-system, sans-serif" font-size="8.8" fill="var(--diagram-text)">Ultra-fast fit; excellent on sparse text</text>
+
+      <text x="0" y="126" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="750" fill="var(--diagram-title)">Limitation:</text>
+      <text x="64" y="126" font-family="system-ui, -apple-system, sans-serif" font-size="8.8" fill="var(--diagram-text)">Feature independence rarely holds in practice</text>
+
+      <text x="0" y="144" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="750" fill="var(--diagram-title)">Best For:</text>
+      <text x="64" y="144" font-family="system-ui, -apple-system, sans-serif" font-size="8.8" font-weight="700" fill="var(--c-purple-text)">Spam filtering, text classification</text>
+    </g>
+
+    <!-- Outer Border -->
+    <rect width="350" height="280" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+</svg>

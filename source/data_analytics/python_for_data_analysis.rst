@@ -87,7 +87,7 @@ the data, identify quality issues, and refine questions before drawing
 conclusions.
 
 * **Univariate analysis** studies one variable at a time, such as the
-  distribution of exam marks.
+  distribution of student assessment scores.
 * **Bivariate analysis** examines two variables, such as study hours and marks.
 * **Multivariate analysis** examines patterns across several variables.
 

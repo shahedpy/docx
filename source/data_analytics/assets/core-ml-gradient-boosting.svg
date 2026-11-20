@@ -1,0 +1,309 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-labelledby="gb-title gb-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="gb-title">Gradient Boosting: Stagewise Residual Minimization and Functional Optimization</title>
+  <desc id="gb-desc">An educational infographic illustrating Gradient Boosting: sequentially training weak decision trees to fit negative gradients of the loss function, minimizing empirical risk through additive stagewise functional optimization.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+
+        --c-rose: #E11D48;
+        --c-rose-soft: #FFF1F2;
+        --c-rose-border: #FECDD3;
+        --c-rose-text: #9F1239;
+
+        --c-amber: #D97706;
+        --c-amber-soft: #FFFBEB;
+        --c-amber-border: #FDE68A;
+        --c-amber-text: #92400E;
+
+        --c-blue: #2563EB;
+        --c-blue-soft: #EFF6FF;
+        --c-blue-border: #93C5FD;
+        --c-blue-text: #1E40AF;
+
+        --c-emerald: #059669;
+        --c-emerald-soft: #ECFDF5;
+        --c-emerald-border: #A7F3D0;
+        --c-emerald-text: #065F46;
+
+        --chart-axis: #64748B;
+        --badge-accent-text: #FFFFFF;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: 0.35;
+
+          --c-rose: #FB7185;
+          --c-rose-soft: #4C0519;
+          --c-rose-border: #E11D48;
+          --c-rose-text: #FECDD3;
+
+          --c-amber: #FBBF24;
+          --c-amber-soft: #451A03;
+          --c-amber-border: #D97706;
+          --c-amber-text: #FDE68A;
+
+          --c-blue: #60A5FA;
+          --c-blue-soft: #1E3A8A;
+          --c-blue-border: #3B82F6;
+          --c-blue-text: #BFDBFE;
+
+          --c-emerald: #34D399;
+          --c-emerald-soft: #064E3B;
+          --c-emerald-border: #059669;
+          --c-emerald-text: #A7F3D0;
+
+          --chart-axis: #94A3B8;
+          --badge-accent-text: #0F172A;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: 0.35;
+
+        --c-rose: #FB7185;
+        --c-rose-soft: #4C0519;
+        --c-rose-border: #E11D48;
+        --c-rose-text: #FECDD3;
+
+        --c-amber: #FBBF24;
+        --c-amber-soft: #451A03;
+        --c-amber-border: #D97706;
+        --c-amber-text: #FDE68A;
+
+        --c-blue: #60A5FA;
+        --c-blue-soft: #1E3A8A;
+        --c-blue-border: #3B82F6;
+        --c-blue-text: #BFDBFE;
+
+        --c-emerald: #34D399;
+        --c-emerald-soft: #064E3B;
+        --c-emerald-border: #059669;
+        --c-emerald-text: #A7F3D0;
+
+        --chart-axis: #94A3B8;
+        --badge-accent-text: #0F172A;
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+
+        --c-rose: #E11D48;
+        --c-rose-soft: #FFF1F2;
+        --c-rose-border: #FECDD3;
+        --c-rose-text: #9F1239;
+
+        --c-amber: #D97706;
+        --c-amber-soft: #FFFBEB;
+        --c-amber-border: #FDE68A;
+        --c-amber-text: #92400E;
+
+        --c-blue: #2563EB;
+        --c-blue-soft: #EFF6FF;
+        --c-blue-border: #93C5FD;
+        --c-blue-text: #1E40AF;
+
+        --c-emerald: #059669;
+        --c-emerald-soft: #ECFDF5;
+        --c-emerald-border: #A7F3D0;
+        --c-emerald-text: #065F46;
+
+        --chart-axis: #64748B;
+        --badge-accent-text: #FFFFFF;
+      }
+    </style>
+
+    <filter id="gb-shadow" x="-5%" y="-5%" width="110%" height="110%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+
+    <marker id="gb-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--c-rose)"/>
+    </marker>
+    <marker id="gb-arrow-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--chart-axis)"/>
+    </marker>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="960" height="400" rx="12" fill="var(--diagram-bg)"/>
+
+  <!-- ==================== HEADER ==================== -->
+  <g transform="translate(36, 28)">
+    <text x="0" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="800" fill="var(--c-rose)" letter-spacing="0.08em">ENSEMBLE LEARNING • SEQUENTIAL RESIDUAL CORRECTION</text>
+    <text x="0" y="38" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="800" fill="var(--diagram-title)">Gradient Boosting: Stagewise Residual Fitting &amp; Optimization</text>
+    <text x="0" y="55" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted)">Additive ensemble of weak decision trees sequentially minimizing loss via functional gradient descent</text>
+
+    <!-- Top Badge -->
+    <rect x="740" y="8" width="148" height="26" rx="13" fill="var(--c-rose)"/>
+    <text x="814" y="25" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="var(--badge-accent-text)">Sequential Stagewise</text>
+  </g>
+
+  <!-- ==================== LEFT PANEL: VISUAL ARCHITECTURE ==================== -->
+  <g transform="translate(36, 96)">
+    <rect width="520" height="280" rx="8" fill="var(--diagram-surface)" filter="url(#gb-shadow)"/>
+
+    <!-- Header Strip -->
+    <path d="M 0 8 Q 0 0 8 0 L 512 0 Q 520 0 520 8 L 520 36 L 0 36 Z" fill="var(--c-rose-soft)"/>
+    <line x1="0" y1="36" x2="520" y2="36" stroke="var(--c-rose-border)" stroke-width="1"/>
+    <text x="18" y="23" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="800" fill="var(--c-rose-text)">STAGEWISE ADDITIVE PIPELINE &amp; LOSS DESCENT</text>
+
+    <!-- Diagram Elements -->
+    <g transform="translate(16, 46)">
+      <!-- Left: Stagewise Chain -->
+      <g transform="translate(6, 4)">
+        <!-- Stage 0 -->
+        <rect x="0" y="0" width="190" height="34" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <circle cx="16" cy="17" r="9" fill="var(--c-blue)"/>
+        <text x="16" y="21" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="800" fill="var(--badge-accent-text)">0</text>
+        <text x="32" y="15" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-title)">Base Model F₀(x)</text>
+        <text x="32" y="27" font-family="ui-monospace, monospace" font-size="8" fill="var(--diagram-text-muted)">Constant baseline (mean/odds)</text>
+
+        <!-- Arrow down -->
+        <line x1="95" y1="34" x2="95" y2="48" stroke="var(--c-rose)" stroke-width="1.3" marker-end="url(#gb-arrow)"/>
+
+        <!-- Stage 1 -->
+        <rect x="0" y="50" width="190" height="34" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <circle cx="16" cy="67" r="9" fill="var(--c-rose)"/>
+        <text x="16" y="71" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="800" fill="var(--badge-accent-text)">1</text>
+        <text x="32" y="65" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-title)">Tree 1: Fits Residual r₁</text>
+        <text x="32" y="77" font-family="ui-monospace, monospace" font-size="8" fill="var(--c-rose-text)">F₁(x) = F₀(x) + η·h₁(x)</text>
+
+        <!-- Arrow down -->
+        <line x1="95" y1="84" x2="95" y2="98" stroke="var(--c-rose)" stroke-width="1.3" marker-end="url(#gb-arrow)"/>
+
+        <!-- Stage 2 -->
+        <rect x="0" y="100" width="190" height="34" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <circle cx="16" cy="117" r="9" fill="var(--c-amber)"/>
+        <text x="16" y="121" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="800" fill="var(--badge-accent-text)">2</text>
+        <text x="32" y="115" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-title)">Tree 2: Fits Residual r₂</text>
+        <text x="32" y="127" font-family="ui-monospace, monospace" font-size="8" fill="var(--c-amber-text)">F₂(x) = F₁(x) + η·h₂(x)</text>
+
+        <!-- Ellipsis -->
+        <circle cx="95" cy="144" r="2" fill="var(--diagram-text-muted)"/>
+        <circle cx="95" cy="150" r="2" fill="var(--diagram-text-muted)"/>
+        <circle cx="95" cy="156" r="2" fill="var(--diagram-text-muted)"/>
+
+        <!-- Final Model -->
+        <rect x="0" y="166" width="190" height="38" rx="6" fill="var(--c-emerald-soft)" stroke="var(--c-emerald-border)" stroke-width="1.5"/>
+        <circle cx="16" cy="185" r="9" fill="var(--c-emerald)"/>
+        <text x="16" y="189" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="800" fill="var(--badge-accent-text)">M</text>
+        <text x="32" y="181" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="800" fill="var(--c-emerald-text)">Final Ensemble F_M(x)</text>
+        <text x="32" y="195" font-family="ui-monospace, monospace" font-size="8" font-weight="700" fill="var(--c-emerald-text)">F_M = F₀ + &#8721; η·hₘ(x)</text>
+      </g>
+
+      <!-- Right: Geometric Loss Descent Plot -->
+      <g transform="translate(230, 4)">
+        <rect x="0" y="0" width="248" height="204" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+        <text x="14" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="750" fill="var(--diagram-title)" letter-spacing="0.04em">LOSS MINIMIZATION PROFILE</text>
+
+        <!-- Axes -->
+        <line x1="36" y1="165" x2="225" y2="165" stroke="var(--chart-axis)" stroke-width="1.3" marker-end="url(#gb-arrow-axis)"/>
+        <line x1="36" y1="165" x2="36" y2="38" stroke="var(--chart-axis)" stroke-width="1.3" marker-end="url(#gb-arrow-axis)"/>
+        <text x="130" y="182" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" fill="var(--chart-axis)">Boosting Stages (M)</text>
+        <text x="36" y="30" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" fill="var(--chart-axis)">Loss L(y, F)</text>
+
+        <!-- Loss Curve (Steep decline) -->
+        <path d="M 46 54 Q 75 110, 115 130 T 210 148" fill="none" stroke="var(--c-rose)" stroke-width="2.4"/>
+
+        <!-- Points along curve -->
+        <circle cx="46" cy="54" r="4.5" fill="var(--c-blue)" stroke="var(--diagram-surface)" stroke-width="1.5"/>
+        <text x="56" y="52" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="750" fill="var(--c-blue-text)">Initial</text>
+
+        <circle cx="85" cy="112" r="4" fill="var(--c-rose)" stroke="var(--diagram-surface)" stroke-width="1.5"/>
+        <text x="96" y="108" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--c-rose-text)">Stage 1</text>
+
+        <circle cx="130" cy="133" r="4" fill="var(--c-amber)" stroke="var(--diagram-surface)" stroke-width="1.5"/>
+        <text x="140" y="130" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--c-amber-text)">Stage 2</text>
+
+        <circle cx="205" cy="148" r="5" fill="var(--c-emerald)" stroke="var(--diagram-surface)" stroke-width="1.5"/>
+        <text x="180" y="162" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="800" fill="var(--c-emerald-text)">Optimal F_M</text>
+
+        <rect x="14" y="186" width="220" height="14" rx="2" fill="none"/>
+      </g>
+    </g>
+
+    <!-- Outer Border -->
+    <rect width="520" height="280" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- ==================== RIGHT PANEL: MATHEMATICAL MECHANICS ==================== -->
+  <g transform="translate(574, 96)">
+    <rect width="350" height="280" rx="8" fill="var(--diagram-surface)" filter="url(#gb-shadow)"/>
+
+    <!-- Header Strip -->
+    <path d="M 0 8 Q 0 0 8 0 L 342 0 Q 350 0 350 8 L 350 36 L 0 36 Z" fill="var(--c-rose-soft)"/>
+    <line x1="0" y1="36" x2="350" y2="36" stroke="var(--c-rose-border)" stroke-width="1"/>
+    <text x="18" y="23" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="800" fill="var(--c-rose-text)">FUNCTIONAL GRADIENT DESCENT</text>
+
+    <!-- Formula Box 1: Additive Expansion & Pseudo-Residuals -->
+    <g transform="translate(18, 48)">
+      <rect width="314" height="48" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="14" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="750" fill="var(--c-rose-text)">ADDITIVE MODEL &amp; PSEUDO-RESIDUALS</text>
+      <text x="14" y="35" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-title)">F_M(x) = F&#8320; + &#8721; &#951;&#183;h&#8344;(x)  |  r&#7522;&#8344; = -&#8706;L(y&#7522;, F)/&#8706;F</text>
+    </g>
+
+        <!-- Operational Properties -->
+    <g transform="translate(18, 110)">
+      <text x="0" y="12" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--diagram-title)">Operational Characteristics:</text>
+      <text x="12" y="28" font-family="system-ui, -apple-system, sans-serif" font-size="8.8" fill="var(--diagram-text)">1. Sequential fit on prior pseudo-residuals</text>
+      <text x="12" y="44" font-family="system-ui, -apple-system, sans-serif" font-size="8.8" fill="var(--diagram-text)">2. Shrinkage (&#951; &#8712; [0.01, 0.1]) curbs overfitting</text>
+      <text x="12" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="8.8" fill="var(--diagram-text)">3. Subsampling (ratio &lt; 1.0) limits variance</text>
+      <text x="12" y="76" font-family="system-ui, -apple-system, sans-serif" font-size="8.8" fill="var(--diagram-text)">4. Shallow base trees (depth 3–6) balance bias</text>
+
+      <!-- Key Trade-offs -->
+      <line x1="0" y1="92" x2="314" y2="92" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="0" y="108" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="750" fill="var(--diagram-title)">Strengths:</text>
+      <text x="64" y="108" font-family="system-ui, -apple-system, sans-serif" font-size="8.8" fill="var(--diagram-text)">Top accuracy on tabular benchmark data</text>
+
+      <text x="0" y="126" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="750" fill="var(--diagram-title)">Limitation:</text>
+      <text x="64" y="126" font-family="system-ui, -apple-system, sans-serif" font-size="8.8" fill="var(--diagram-text)">Sequential fit; sensitive to tuning</text>
+
+      <text x="0" y="144" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="750" fill="var(--diagram-title)">Best For:</text>
+      <text x="64" y="144" font-family="system-ui, -apple-system, sans-serif" font-size="8.8" font-weight="700" fill="var(--c-rose-text)">CTR prediction, credit scoring, ranking</text>
+    </g>
+
+    <!-- Outer Border -->
+    <rect width="350" height="280" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+</svg>
