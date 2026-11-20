@@ -120,6 +120,26 @@
       .lbl-sub { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 500; }
       .lbl-code { font-family: "JetBrains Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10px; }
       .lbl-pill { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 9px; font-weight: 700; }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-blue-label: #000000;
+        --diagram-sky-label: #0369A1;
+        --diagram-sky-label-2: #02569B;
+        --diagram-slate-label: #526176;
+        --diagram-amber-label: #B45309;
+        --diagram-slate-label-2: #526176;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-blue-label: #0F172A;
+          --diagram-sky-label: #7DD3FC;
+          --diagram-sky-label-2: #7DD3FC;
+          --diagram-slate-label: #A8B6C8;
+          --diagram-amber-label: #FBBF24;
+          --diagram-slate-label-2: #CBD5E1;
+        }
+      }
     </style>
 
     <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -150,7 +170,7 @@
     <rect x="14" y="52" width="262" height="28" rx="5" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="0.8"/>
     <text x="22" y="70" fill="var(--diagram-text)" class="lbl-code">GET /api/ui/home/</text>
     <rect x="188" y="57" width="80" height="18" rx="4" fill="var(--diagram-accent)"/>
-    <text x="228" y="69.5" fill="var(--badge-accent-text)" text-anchor="middle" class="lbl-pill">HTTP GET</text>
+    <text x="228" y="69.5" text-anchor="middle" class="lbl-pill" style="fill: var(--diagram-blue-label); fill-opacity: 1">HTTP GET</text>
 
     <!-- Internal Modules inside Django -->
     <!-- 1. Screen View -->
@@ -195,9 +215,9 @@
     <line x1="0" y1="42" x2="310" y2="42" stroke="var(--diagram-accent-border)" stroke-width="1"/>
 
     <!-- Header text & badge -->
-    <text x="16" y="26" fill="var(--diagram-accent)" class="lbl-title">Component Schema (JSON)</text>
+    <text x="16" y="26" class="lbl-title" style="fill: var(--diagram-sky-label)">Component Schema (JSON)</text>
     <rect x="222" y="12" width="76" height="20" rx="4" fill="var(--diagram-accent)"/>
-    <text x="260" y="25.5" fill="var(--badge-accent-text)" text-anchor="middle" class="lbl-pill">PAYLOAD</text>
+    <text x="260" y="25.5" text-anchor="middle" class="lbl-pill" style="fill: var(--diagram-blue-label); fill-opacity: 1">PAYLOAD</text>
 
     <!-- Code Block Container (Height adjusted with safe inner clearance) -->
     <rect x="12" y="50" width="286" height="298" rx="6" fill="var(--diagram-code-bg)" stroke="var(--diagram-border)" stroke-width="0.8"/>
@@ -239,7 +259,7 @@
     <line x1="0" y1="42" x2="300" y2="42" stroke="var(--diagram-flutter-border)" stroke-width="1"/>
 
     <!-- Header text & badge -->
-    <text x="16" y="26" fill="var(--diagram-flutter)" class="lbl-title">Flutter Mobile Client</text>
+    <text x="16" y="26" class="lbl-title" style="fill: var(--diagram-sky-label-2)">Flutter Mobile Client</text>
     <rect x="214" y="12" width="72" height="20" rx="4" fill="var(--diagram-flutter)"/>
     <text x="250" y="25.5" fill="var(--badge-flutter-text)" text-anchor="middle" class="lbl-pill">CLIENT</text>
 
@@ -247,8 +267,8 @@
     <rect x="14" y="52" width="272" height="46" rx="5" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="0.8"/>
     <text x="24" y="70" fill="var(--diagram-title)" class="lbl-title">UiService</text>
     <rect x="180" y="57" width="96" height="18" rx="4" fill="var(--diagram-accent)"/>
-    <text x="228" y="69.5" fill="var(--badge-accent-text)" text-anchor="middle" class="lbl-pill">HTTP / JSON</text>
-    <text x="24" y="87" fill="var(--diagram-text-muted)" class="lbl-sub">Timeout (10s), error checks &amp; decoding</text>
+    <text x="228" y="69.5" text-anchor="middle" class="lbl-pill" style="fill: var(--diagram-blue-label); fill-opacity: 1">HTTP / JSON</text>
+    <text x="24" y="87" class="lbl-sub" style="fill: var(--diagram-slate-label)">Timeout (10s), error checks &amp; decoding</text>
 
     <!-- 2. UI State Orchestration (HomeScreen FutureBuilder) -->
     <rect x="14" y="106" width="272" height="46" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="0.8"/>
@@ -284,8 +304,8 @@
 
     <!-- 4. Unknown Fallback Box (Structured 2-Line Container with Generous 35px+ Horizontal Margin) -->
     <rect x="18" y="246" width="264" height="32" rx="4" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning)" stroke-width="0.8"/>
-    <text x="150" y="258" fill="var(--diagram-warning)" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="700">default → const SizedBox.shrink()</text>
-    <text x="150" y="271" fill="var(--diagram-text-muted)" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.5" font-weight="600">Safe Forward-Compatibility Fallback</text>
+    <text x="150" y="258" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="700" style="fill: var(--diagram-amber-label)">default → const SizedBox.shrink()</text>
+    <text x="150" y="271" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.5" font-weight="600" style="fill: var(--diagram-slate-label-2)">Safe Forward-Compatibility Fallback</text>
 
     <!-- 5. User Interaction / Action Dispatcher -->
     <rect x="14" y="294" width="272" height="48" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="0.8"/>

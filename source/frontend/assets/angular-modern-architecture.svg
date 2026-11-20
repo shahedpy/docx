@@ -119,6 +119,16 @@
           repeatCount: 0 !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-pink-label-on-dark: #EC4899;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-pink-label-on-dark: #F472B6;
+        }
+      }
     </style>
     <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/>
@@ -158,7 +168,7 @@
     <!-- Sub-Box 1A: Writable Signal -->
     <rect x="80" y="232" width="300" height="86" rx="10" fill="var(--diagram-code-bg, #101C2A)" stroke="var(--diagram-code-border, #25364A)" stroke-width="1"/>
     <text x="96" y="253" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent, #C0266D)" text-anchor="start" data-safe-width="268" data-safe-height="16">
-      <tspan x="96" dy="0">WRITABLE SIGNAL</tspan>
+      <tspan x="96" dy="0" style="fill: var(--diagram-pink-label-on-dark)">WRITABLE SIGNAL</tspan>
     </text>
     <text x="96" y="277" font-family="Menlo,ui-monospace,monospace" font-size="14" font-weight="400" fill="var(--diagram-code-text, #D9FBEF)" text-anchor="start" data-safe-width="268" data-safe-height="20">
       <tspan x="96" dy="0">const count = signal(0);</tspan>
@@ -170,7 +180,7 @@
     <!-- Sub-Box 1B: Computed Signal -->
     <rect x="80" y="330" width="300" height="86" rx="10" fill="var(--diagram-code-bg, #101C2A)" stroke="var(--diagram-code-border, #25364A)" stroke-width="1"/>
     <text x="96" y="351" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent, #C0266D)" text-anchor="start" data-safe-width="268" data-safe-height="16">
-      <tspan x="96" dy="0">COMPUTED DERIVATION</tspan>
+      <tspan x="96" dy="0" style="fill: var(--diagram-pink-label-on-dark)">COMPUTED DERIVATION</tspan>
     </text>
     <text x="96" y="375" font-family="Menlo,ui-monospace,monospace" font-size="13" font-weight="400" fill="var(--diagram-code-text, #D9FBEF)" text-anchor="start" data-safe-width="268" data-safe-height="20">
       <tspan x="96" dy="0">computed(() =&gt; count() * 2);</tspan>
@@ -182,7 +192,7 @@
     <!-- Sub-Box 1C: Effect Consumer -->
     <rect x="80" y="428" width="300" height="86" rx="10" fill="var(--diagram-code-bg, #101C2A)" stroke="var(--diagram-code-border, #25364A)" stroke-width="1"/>
     <text x="96" y="449" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent, #C0266D)" text-anchor="start" data-safe-width="268" data-safe-height="16">
-      <tspan x="96" dy="0">REACTIVE CONSUMER</tspan>
+      <tspan x="96" dy="0" style="fill: var(--diagram-pink-label-on-dark)">REACTIVE CONSUMER</tspan>
     </text>
     <text x="96" y="473" font-family="Menlo,ui-monospace,monospace" font-size="13" font-weight="400" fill="var(--diagram-code-text, #D9FBEF)" text-anchor="start" data-safe-width="268" data-safe-height="20">
       <tspan x="96" dy="0">effect(() =&gt; log(doubled()));</tspan>
@@ -268,7 +278,7 @@
 
   <!-- ================= CONNECTOR 2 -> 3 ================= -->
   <path d="M 810 372 H 878" fill="none" stroke="var(--diagram-accent, #C0266D)" stroke-width="3" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #C0266D)" opacity="0.9" aria-hidden="true" focusable="false">
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #C0266D)" aria-hidden="true" focusable="false" opacity="0">
     <set attributeName="opacity" to="1" begin="1.2s" />
     <animateMotion dur="2.4s" begin="1.2s" calcMode="linear" repeatCount="indefinite" path="M 810 372 H 878"/>
   </circle>
