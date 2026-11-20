@@ -128,6 +128,18 @@
           display: none !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-red-label: #B91C1C;
+        --diagram-emerald-label: #047857;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-red-label: #FCA5A5;
+          --diagram-emerald-label: #34D399;
+        }
+      }
     </style>
     <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/>
@@ -239,7 +251,7 @@
 
     <!-- Race Condition Warning Box -->
     <rect x="555" y="186" width="280" height="66" rx="6" fill="var(--diagram-danger-surface, #FEF2F2)" stroke="var(--diagram-danger-border, #FECACA)" stroke-width="1"/>
-    <text x="565" y="204" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-danger, #DC2626)"><tspan x="565" dy="0">The Concurrency Challenge (Race Condition):</tspan></text>
+    <text x="565" y="204" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-danger, #DC2626)"><tspan x="565" dy="0" style="fill: var(--diagram-red-label)">The Concurrency Challenge (Race Condition):</tspan></text>
     <text x="565" y="220" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="8.5" fill="var(--diagram-text, #172033)">
       <tspan x="565" dy="0">Server 1 &amp; Server 2 read count=99 simultaneously.</tspan>
       <tspan x="565" dy="12">Both allow requests 100 &amp; 101, breaching the limit!</tspan>
@@ -247,7 +259,7 @@
 
     <!-- Atomic Lua Solution Box -->
     <rect x="555" y="260" width="280" height="120" rx="6" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1"/>
-    <text x="565" y="278" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-success, #059669)"><tspan x="565" dy="0">The Solution: Atomic Lua Execution</tspan></text>
+    <text x="565" y="278" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-success, #059669)"><tspan x="565" dy="0" style="fill: var(--diagram-emerald-label)">The Solution: Atomic Lua Execution</tspan></text>
     <text x="565" y="295" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="8.5" fill="var(--diagram-title, #0F172A)">
       <tspan x="565" dy="0">local current = redis.call('INCR', KEYS[1])</tspan>
       <tspan x="565" dy="12">if current == 1 then</tspan>
@@ -255,7 +267,7 @@
       <tspan x="565" dy="12">end</tspan>
       <tspan x="565" dy="12">return current &lt;= tonumber(ARGV[2])</tspan>
     </text>
-    <text x="565" y="366" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="8" font-weight="600" fill="var(--diagram-success, #059669)"><tspan x="565" dy="0">&#10003; Zero concurrency gap: Single-threaded Redis atomicity</tspan></text>
+    <text x="565" y="366" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="8" font-weight="600" fill="var(--diagram-success, #059669)"><tspan x="565" dy="0" style="fill: var(--diagram-emerald-label)">&#10003; Zero concurrency gap: Single-threaded Redis atomicity</tspan></text>
 
     <!-- High Availability status pill -->
     <rect x="555" y="390" width="280" height="44" rx="6" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
@@ -276,7 +288,7 @@
     <rect x="890" y="145" width="260" height="135" rx="10" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow)"/>
     <path d="M 900 145 H 1140 A 10 10 0 0 1 1150 155 V 175 H 890 V 155 A 10 10 0 0 1 900 145 Z" fill="var(--diagram-success-surface, #ECFDF5)"/>
     <path d="M 890 175 H 1150" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1"/>
-    <text x="1020" y="163" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-success, #059669)" text-anchor="middle"><tspan x="1020" dy="0">Request Allowed (Within Quota)</tspan></text>
+    <text x="1020" y="163" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-success, #059669)" text-anchor="middle"><tspan x="1020" dy="0" style="fill: var(--diagram-emerald-label)">Request Allowed (Within Quota)</tspan></text>
 
     <text x="905" y="196" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="9.5" fill="var(--diagram-text, #172033)">
       <tspan x="905" dy="0">&#8226; Forward to Database / Microservices</tspan>
