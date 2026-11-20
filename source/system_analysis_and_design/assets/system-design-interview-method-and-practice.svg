@@ -130,6 +130,24 @@
           display: none !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-emerald-label-on-light: #0F172A;
+        --diagram-emerald-label: #047857;
+        --diagram-slate-label: #526176;
+        --diagram-blue-label: #2563EB;
+        --diagram-amber-label: #B45309;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-emerald-label-on-light: #022C22;
+          --diagram-emerald-label: #34D399;
+          --diagram-slate-label: #A8B6C8;
+          --diagram-blue-label: #38BDF8;
+          --diagram-amber-label: #FBBF24;
+        }
+      }
     </style>
     <filter id="box-shadow" x="-5%" y="-5%" width="110%" height="115%">
       <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="var(--diagram-shadow-color)" flood-opacity="0.08" />
@@ -226,11 +244,11 @@
     <!-- Step 7: Trade-offs & Verifications -->
     <g transform="translate(20, 386)">
       <circle cx="18" cy="18" r="12" fill="var(--diagram-success)"/>
-      <text x="18" y="22" font-size="10.5" font-weight="800" fill="var(--badge-success-text)" text-anchor="middle">7</text>
+      <text x="18" y="22" font-size="10.5" font-weight="800" text-anchor="middle" style="fill: var(--diagram-emerald-label-on-light)">7</text>
       <rect x="42" y="0" width="448" height="50" rx="6" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1"/>
-      <text x="54" y="17" font-size="11.5" font-weight="700" fill="var(--diagram-success)">7. Discuss Trade-offs &amp; Verification Metrics</text>
-      <text x="54" y="32" font-size="10" fill="var(--diagram-text-muted)">• Defend decisions: SQL vs NoSQL, CP vs AP, Cache-Aside vs Write-Through.</text>
-      <text x="54" y="44" font-size="10" fill="var(--diagram-text-muted)">• Validate with Chaos tests, load tests, SLI/SLO alerts &amp; runbooks.</text>
+      <text x="54" y="17" font-size="11.5" font-weight="700" style="fill: var(--diagram-emerald-label)">7. Discuss Trade-offs &amp; Verification Metrics</text>
+      <text x="54" y="32" font-size="10" style="fill: var(--diagram-slate-label)">• Defend decisions: SQL vs NoSQL, CP vs AP, Cache-Aside vs Write-Through.</text>
+      <text x="54" y="44" font-size="10" style="fill: var(--diagram-slate-label)">• Validate with Chaos tests, load tests, SLI/SLO alerts &amp; runbooks.</text>
     </g>
 
     <!-- Card Outer Border on Top -->
@@ -248,15 +266,15 @@
     <g transform="translate(20, 48)">
       <rect width="490" height="126" rx="8" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1.2"/>
       <rect x="14" y="10" width="140" height="24" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-success)" stroke-width="1.5"/>
-      <text x="84" y="26" font-size="10.5" font-weight="800" fill="var(--diagram-success)" text-anchor="middle">TIER 1: BEGINNER</text>
+      <text x="84" y="26" font-size="10.5" font-weight="800" text-anchor="middle" style="fill: var(--diagram-emerald-label)">TIER 1: BEGINNER</text>
       <text x="166" y="26" font-size="11.5" font-weight="700" fill="var(--diagram-title)">URL Shortener, File Storage &amp; To-do App</text>
 
       <text x="14" y="50" font-size="10" font-weight="700" fill="var(--diagram-text)">• Core Architectural Mental Model:</text>
-      <text x="14" y="64" font-size="10" fill="var(--diagram-text-muted)">- Highly Read-Heavy workload (100:1 read-to-write ratio).</text>
-      <text x="14" y="78" font-size="10" fill="var(--diagram-text-muted)">- Base62 encoding (<tspan class="code-font">[a-zA-Z0-9]</tspan>, 7 chars = 62⁷ ≈ 3.5T unique shortcodes).</text>
-      <text x="14" y="92" font-size="10" fill="var(--diagram-text-muted)">- Redis cache-aside absorbs 99% of hot redirects (<tspan class="code-font">302</tspan> vs <tspan class="code-font">301</tspan>).</text>
-      <text x="14" y="106" font-size="10" fill="var(--diagram-text-muted)">- Pre-signed S3 URLs for large file uploads, offloading API servers.</text>
-      <text x="14" y="120" font-size="9" font-weight="600" fill="var(--diagram-success)">Primary Focus: CRUD, High-Level Design, Caching, DB Schema selection</text>
+      <text x="14" y="64" font-size="10" style="fill: var(--diagram-slate-label)">- Highly Read-Heavy workload (100:1 read-to-write ratio).</text>
+      <text x="14" y="78" font-size="10" style="fill: var(--diagram-slate-label)">- Base62 encoding (<tspan class="code-font" style="fill: var(--diagram-slate-label)">[a-zA-Z0-9]</tspan>, 7 chars = 62⁷ ≈ 3.5T unique shortcodes).</text>
+      <text x="14" y="92" font-size="10" style="fill: var(--diagram-slate-label)">- Redis cache-aside absorbs 99% of hot redirects (<tspan class="code-font" style="fill: var(--diagram-slate-label)">302</tspan> vs <tspan class="code-font" style="fill: var(--diagram-slate-label)">301</tspan>).</text>
+      <text x="14" y="106" font-size="10" style="fill: var(--diagram-slate-label)">- Pre-signed S3 URLs for large file uploads, offloading API servers.</text>
+      <text x="14" y="120" font-size="9" font-weight="600" style="fill: var(--diagram-emerald-label)">Primary Focus: CRUD, High-Level Design, Caching, DB Schema selection</text>
     </g>
 
     <!-- TIER 2: INTERMEDIATE (x=20, y=184, w=490, h=136) -->
@@ -267,18 +285,18 @@
       <text x="186" y="26" font-size="11.5" font-weight="700" fill="var(--diagram-title)">WhatsApp Chat, Instagram Feed &amp; Netflix</text>
 
       <text x="14" y="50" font-size="10" font-weight="700" fill="var(--diagram-text)">• Core Architectural Mental Model:</text>
-      <text x="14" y="64" font-size="10" fill="var(--diagram-text-muted)">- Real-time bi-directional streaming: Persistent WebSockets via API Gateway.</text>
-      <text x="14" y="78" font-size="10" fill="var(--diagram-text-muted)">- Redis Pub/Sub cluster tracks user session-to-gateway server mappings.</text>
-      <text x="14" y="92" font-size="10" fill="var(--diagram-text-muted)">- Social Feed: Push (fan-out-on-write) for regular users; Pull for celebrities.</text>
-      <text x="14" y="106" font-size="10" fill="var(--diagram-text-muted)">- Netflix: Async video transcoding (DASH/HLS chunking) with Edge CDN origin.</text>
-      <text x="14" y="122" font-size="9" font-weight="600" fill="var(--diagram-accent)">Primary Focus: WebSockets, Event Streaming, Fan-out trade-offs, Media chunking</text>
+      <text x="14" y="64" font-size="10" style="fill: var(--diagram-slate-label)">- Real-time bi-directional streaming: Persistent WebSockets via API Gateway.</text>
+      <text x="14" y="78" font-size="10" style="fill: var(--diagram-slate-label)">- Redis Pub/Sub cluster tracks user session-to-gateway server mappings.</text>
+      <text x="14" y="92" font-size="10" style="fill: var(--diagram-slate-label)">- Social Feed: Push (fan-out-on-write) for regular users; Pull for celebrities.</text>
+      <text x="14" y="106" font-size="10" style="fill: var(--diagram-slate-label)">- Netflix: Async video transcoding (DASH/HLS chunking) with Edge CDN origin.</text>
+      <text x="14" y="122" font-size="9" font-weight="600" style="fill: var(--diagram-blue-label)">Primary Focus: WebSockets, Event Streaming, Fan-out trade-offs, Media chunking</text>
     </g>
 
     <!-- TIER 3: ADVANCED (x=20, y=330, w=490, h=148) -->
     <g transform="translate(20, 330)">
       <rect width="490" height="148" rx="8" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1.2"/>
       <rect x="14" y="10" width="140" height="24" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-warning)" stroke-width="1.5"/>
-      <text x="84" y="26" font-size="10.5" font-weight="800" fill="var(--diagram-warning)" text-anchor="middle">TIER 3: ADVANCED</text>
+      <text x="84" y="26" font-size="10.5" font-weight="800" text-anchor="middle" style="fill: var(--diagram-amber-label)">TIER 3: ADVANCED</text>
       <text x="166" y="26" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Search Engine, Distributed Queue &amp; Payment Ledger</text>
 
       <text x="14" y="50" font-size="10" font-weight="700" fill="var(--diagram-text)">• Core Architectural Mental Model:</text>
@@ -287,7 +305,7 @@
       <text x="14" y="92" font-size="10" fill="var(--diagram-text-muted)">- Idempotency Keys: Client UUID with database unique index guards duplicates.</text>
       <text x="14" y="106" font-size="10" fill="var(--diagram-text-muted)">- Distributed consensus: Raft/Paxos leader election for message partition logs.</text>
       <text x="14" y="120" font-size="10" fill="var(--diagram-text-muted)">- Saga Pattern: Compensating transactions reverse failed distributed payment steps.</text>
-      <text x="14" y="136" font-size="9" font-weight="600" fill="var(--diagram-warning)">Primary Focus: Distributed Transactions, Idempotency, Consensus, Audit Ledgers</text>
+      <text x="14" y="136" font-size="9" font-weight="600" style="fill: var(--diagram-amber-label)">Primary Focus: Distributed Transactions, Idempotency, Consensus, Audit Ledgers</text>
     </g>
 
     <!-- Card Outer Border on Top -->

@@ -130,6 +130,26 @@
           display: none !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-blue-label: #2563EB;
+        --diagram-emerald-label: #047857;
+        --diagram-slate-label: #526176;
+        --diagram-amber-label: #B45309;
+        --diagram-red-label: #B91C1C;
+        --diagram-emerald-label-on-light: #0F172A;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-blue-label: #38BDF8;
+          --diagram-emerald-label: #34D399;
+          --diagram-slate-label: #A8B6C8;
+          --diagram-amber-label: #FBBF24;
+          --diagram-red-label: #F87171;
+          --diagram-emerald-label-on-light: #022C22;
+        }
+      }
     </style>
     <filter id="box-shadow" x="-5%" y="-5%" width="110%" height="115%">
       <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="var(--diagram-shadow-color)" flood-opacity="0.08" />
@@ -142,7 +162,7 @@
   <!-- Header -->
   <g transform="translate(50, 24)">
     <rect x="0" y="0" width="180" height="22" rx="11" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
-    <text x="90" y="15" font-size="10" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle" letter-spacing="0.6">PHASE 1 DEEP-DIVE</text>
+    <text x="90" y="15" font-size="10" font-weight="700" text-anchor="middle" letter-spacing="0.6" style="fill: var(--diagram-blue-label)">PHASE 1 DEEP-DIVE</text>
     <text x="0" y="44" font-size="20" font-weight="800" fill="var(--diagram-title)">Hardware Latency Hierarchy &amp; The Request Lifecycle</text>
     <text x="0" y="64" font-size="12.5" fill="var(--diagram-text-muted)">Understanding why caching and protocols dominate system performance from the CPU register to the global network.</text>
   </g>
@@ -158,10 +178,10 @@
     <g transform="translate(20, 50)">
       <rect width="490" height="72" rx="8" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1"/>
       <rect x="14" y="11" width="84" height="24" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-success)" stroke-width="1.5"/>
-      <text x="56" y="27" font-size="11" font-weight="800" fill="var(--diagram-success)" text-anchor="middle">~0.5 - 1 ns</text>
+      <text x="56" y="27" font-size="11" font-weight="800" text-anchor="middle" style="fill: var(--diagram-emerald-label)">~0.5 - 1 ns</text>
       <text x="108" y="27" font-size="13" font-weight="700" fill="var(--diagram-title)">L1 / L2 CPU Cache (SRAM)</text>
-      <text x="14" y="47" font-size="11" fill="var(--diagram-text-muted)">Capacity: ~64 KB - 1 MB per core • Bound by speed of light across chip silicon</text>
-      <text x="14" y="63" font-size="10.5" font-weight="600" fill="var(--diagram-success)">Analogy: Picking up a sheet of paper already sitting on your desk (1 second)</text>
+      <text x="14" y="47" font-size="11" style="fill: var(--diagram-slate-label)">Capacity: ~64 KB - 1 MB per core • Bound by speed of light across chip silicon</text>
+      <text x="14" y="63" font-size="10.5" font-weight="600" style="fill: var(--diagram-emerald-label)">Analogy: Picking up a sheet of paper already sitting on your desk (1 second)</text>
     </g>
 
     <!-- Tier 2: L3 Shared Cache -->
@@ -170,18 +190,18 @@
       <rect x="14" y="11" width="84" height="24" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-accent)" stroke-width="1.5"/>
       <text x="56" y="27" font-size="11" font-weight="800" fill="var(--diagram-accent)" text-anchor="middle">~3 - 10 ns</text>
       <text x="108" y="27" font-size="13" font-weight="700" fill="var(--diagram-title)">L3 Shared Processor Cache (SRAM)</text>
-      <text x="14" y="47" font-size="11" fill="var(--diagram-text-muted)">Capacity: ~16 MB - 64 MB shared across CPU cores • Multi-core synchronization</text>
-      <text x="14" y="63" font-size="10.5" font-weight="600" fill="var(--diagram-accent)">Analogy: Walking to the bookshelf behind you (10 seconds)</text>
+      <text x="14" y="47" font-size="11" style="fill: var(--diagram-slate-label)">Capacity: ~16 MB - 64 MB shared across CPU cores • Multi-core synchronization</text>
+      <text x="14" y="63" font-size="10.5" font-weight="600" style="fill: var(--diagram-blue-label)">Analogy: Walking to the bookshelf behind you (10 seconds)</text>
     </g>
 
     <!-- Tier 3: RAM Main Memory -->
     <g transform="translate(20, 210)">
       <rect width="490" height="72" rx="8" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1"/>
       <rect x="14" y="11" width="94" height="24" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-warning)" stroke-width="1.5"/>
-      <text x="61" y="27" font-size="11" font-weight="800" fill="var(--diagram-warning)" text-anchor="middle">~50 - 100 ns</text>
+      <text x="61" y="27" font-size="11" font-weight="800" text-anchor="middle" style="fill: var(--diagram-amber-label)">~50 - 100 ns</text>
       <text x="118" y="27" font-size="13" font-weight="700" fill="var(--diagram-title)">Main Memory: DDR4 / DDR5 RAM</text>
       <text x="14" y="47" font-size="11" fill="var(--diagram-text-muted)">Capacity: ~16 GB - 512 GB • Volatile, fast random access for Redis &amp; caches</text>
-      <text x="14" y="63" font-size="10.5" font-weight="600" fill="var(--diagram-warning)">Analogy: Walking down the hall to the supply closet (2 minutes)</text>
+      <text x="14" y="63" font-size="10.5" font-weight="600" style="fill: var(--diagram-amber-label)">Analogy: Walking down the hall to the supply closet (2 minutes)</text>
     </g>
 
     <!-- Tier 4: NVMe Flash SSD -->
@@ -202,7 +222,7 @@
       <text x="118" y="27" font-size="13" font-weight="700" fill="var(--diagram-title)">Network Round-Trip &amp; Cloud Disk</text>
       <text x="14" y="47" font-size="11" fill="var(--diagram-text-muted)">Cross-country packet transit (~40-80 ms) • Inter-region DB replication</text>
       <text x="14" y="63" font-size="11" fill="var(--diagram-text-muted)">EBS / Cloud Network Block storage latency jitter (~1-5 ms)</text>
-      <text x="14" y="87" font-size="10.5" font-weight="700" fill="var(--diagram-danger)">Analogy: Flying around the globe multiple times to read a page (months)</text>
+      <text x="14" y="87" font-size="10.5" font-weight="700" style="fill: var(--diagram-red-label)">Analogy: Flying around the globe multiple times to read a page (months)</text>
     </g>
 
     <!-- Card Outer Border on Top -->
@@ -268,13 +288,13 @@
     <!-- Step 5: Application Worker & Data Access -->
     <g transform="translate(20, 346)">
       <circle cx="24" cy="24" r="14" fill="var(--diagram-success)"/>
-      <text x="24" y="28" font-size="11" font-weight="800" fill="var(--badge-success-text)" text-anchor="middle">5</text>
+      <text x="24" y="28" font-size="11" font-weight="800" text-anchor="middle" style="fill: var(--diagram-emerald-label-on-light)">5</text>
       <rect x="52" y="0" width="438" height="114" rx="8" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1"/>
       <text x="64" y="20" font-size="12" font-weight="700" fill="var(--diagram-title)">App Thread, In-Memory Cache &amp; Database</text>
-      <text x="64" y="38" font-size="10.5" fill="var(--diagram-text-muted)">Worker deserializes JSON, validates JWT token &amp; route parameters.</text>
-      <text x="64" y="54" font-size="10.5" fill="var(--diagram-text-muted)">Checks Redis cache (<tspan font-weight="700" fill="var(--diagram-success)">&lt; 1 ms</tspan>); on miss, queries Postgres primary (<tspan font-weight="700" fill="var(--diagram-warning)">~5-15 ms</tspan>).</text>
-      <text x="64" y="70" font-size="10.5" fill="var(--diagram-text-muted)">Serializes response payload and streams HTTP response back to client.</text>
-      <text x="64" y="94" font-size="10" font-weight="700" fill="var(--diagram-success)">Total round-trip budget: &lt; 100 ms target for modern APIs</text>
+      <text x="64" y="38" font-size="10.5" style="fill: var(--diagram-slate-label)">Worker deserializes JSON, validates JWT token &amp; route parameters.</text>
+      <text x="64" y="54" font-size="10.5" style="fill: var(--diagram-slate-label)">Checks Redis cache (<tspan font-weight="700" style="fill: var(--diagram-emerald-label)">&lt; 1 ms</tspan>); on miss, queries Postgres primary (<tspan font-weight="700" style="fill: var(--diagram-amber-label)">~5-15 ms</tspan>).</text>
+      <text x="64" y="70" font-size="10.5" style="fill: var(--diagram-slate-label)">Serializes response payload and streams HTTP response back to client.</text>
+      <text x="64" y="94" font-size="10" font-weight="700" style="fill: var(--diagram-emerald-label)">Total round-trip budget: &lt; 100 ms target for modern APIs</text>
     </g>
 
     <!-- Card Outer Border on Top -->
@@ -285,7 +305,7 @@
   <g id="bottom-banner" transform="translate(50, 624)">
     <rect width="1100" height="56" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" filter="url(#box-shadow)"/>
     <rect x="14" y="12" width="130" height="32" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
-    <text x="79" y="32" font-size="10.5" font-weight="800" fill="var(--diagram-accent)" text-anchor="middle">KEY TAKEAWAY</text>
+    <text x="79" y="32" font-size="10.5" font-weight="800" text-anchor="middle" style="fill: var(--diagram-blue-label)">KEY TAKEAWAY</text>
     <text x="160" y="24" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Memory access is nanoseconds; network round-trips are milliseconds.</text>
     <text x="160" y="44" font-size="10.5" fill="var(--diagram-text-muted)">System design is the art of keeping hot paths in RAM and minimizing cross-network hops through edge caching and connection pooling.</text>
   </g>
