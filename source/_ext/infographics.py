@@ -8,16 +8,32 @@ import xml.etree.ElementTree as ET
 from docutils import nodes
 
 
+def label_lines(label):
+    """Keep positioned rows and join inline spans, such as highlighted code."""
+    lines = [label.text or ""]
+    baseline = label.get("y")
+    for span in label:
+        x = span.get("x")
+        y = span.get("y")
+        # A relative vertical offset without an x reset can be a subscript.
+        wrapped = x is not None and span.get("dy", "0") != "0"
+        if (wrapped or (y is not None and y != baseline)) and lines[-1].strip():
+            lines.append("")
+        elif x is not None or span.get("dx") is not None:
+            lines[-1] += " "
+        lines[-1] += "".join(span.itertext()) + (span.tail or "")
+        if y is not None:
+            baseline = y
+    return filter(None, (" ".join(line.split()) for line in lines))
+
+
 def diagram_text(root):
     """Retain the SVG's explanation, label order, and typographic hierarchy."""
     namespace = {"svg": "http://www.w3.org/2000/svg"}
     description = root.findtext("svg:desc", namespaces=namespace)
     labels = []
     for label in root.findall(".//svg:text", namespace):
-        # Preserve line breaks in multiline labels, steps, and code samples.
-        text = "<br>".join(
-            escape(part.strip()) for part in label.itertext() if part.strip()
-        )
+        text = "<br>".join(escape(line) for line in label_lines(label))
         if not text:
             continue
         weight = label.get("font-weight", "400")
