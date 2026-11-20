@@ -91,8 +91,8 @@
       }
       text {
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        fill: var(--diagram-text);
       }
+      text:not(:where([fill])) { fill: var(--diagram-text); }
       .muted { fill: var(--diagram-muted); }
       .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
       .wire { fill: none; stroke: var(--diagram-line); stroke-width: 2; }
@@ -111,6 +111,20 @@
         animateMotion {
           dur: 0s !important;
           repeatCount: 0 !important;
+        }
+      }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-sky-label: #0369A1;
+        --diagram-sky-label-2: #475569;
+        --diagram-sky-label-3: #475569;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-sky-label: #7DD3FC;
+          --diagram-sky-label-2: #CBD5E1;
+          --diagram-sky-label-3: #A8B6C8;
         }
       }
     </style>
@@ -141,8 +155,8 @@
   <g filter="url(#obs-shadow)">
     <rect x="28" y="92" width="184" height="84" rx="12" fill="var(--diagram-surface)"/>
     <path d="M28 104 Q28 92 40 92 H200 Q212 92 212 104 V120 H28 Z" fill="var(--diagram-accent-tint)"/>
-    <text x="42" y="111" font-size="13" font-weight="700" style="fill:var(--diagram-accent)">User Service</text>
-    <text x="198" y="111" text-anchor="end" font-size="11.5" font-weight="600" class="mono muted">:8081</text>
+    <text x="42" y="111" font-size="13" font-weight="700" style="fill: var(--diagram-sky-label)">User Service</text>
+    <text x="198" y="111" text-anchor="end" font-size="11.5" font-weight="600" class="mono muted" style="fill: var(--diagram-sky-label-2)">:8081</text>
     <text x="42" y="142" font-size="11.5" class="mono">/actuator/prometheus</text>
     <text x="42" y="161" font-size="11.5" class="muted">Logs + traceparent ID</text>
     <rect x="28" y="92" width="184" height="84" rx="12" fill="none" stroke="var(--diagram-accent)" stroke-width="1.5"/>
@@ -152,7 +166,7 @@
     <rect x="28" y="194" width="184" height="84" rx="12" fill="var(--diagram-surface)"/>
     <path d="M28 206 Q28 194 40 194 H200 Q212 194 212 206 V222 H28 Z" fill="var(--diagram-success-tint)"/>
     <text x="42" y="213" font-size="13" font-weight="700" style="fill:var(--diagram-success)">Order Service</text>
-    <text x="198" y="213" text-anchor="end" font-size="11.5" font-weight="600" class="mono muted">:8083</text>
+    <text x="198" y="213" text-anchor="end" font-size="11.5" font-weight="600" class="mono muted" style="fill: var(--diagram-sky-label-3)">:8083</text>
     <text x="42" y="244" font-size="11.5" class="mono">/actuator/prometheus</text>
     <text x="42" y="263" font-size="11.5" class="muted">Logs + traceparent ID</text>
     <rect x="28" y="194" width="184" height="84" rx="12" fill="none" stroke="var(--diagram-success)" stroke-width="1.5"/>
@@ -224,7 +238,7 @@
   <g filter="url(#obs-shadow)">
     <rect x="326" y="296" width="236" height="84" rx="12" fill="var(--diagram-surface)"/>
     <path d="M326 308 Q326 296 338 296 H550 Q562 296 562 308 V324 H326 Z" fill="var(--diagram-accent-tint)"/>
-    <text x="444" y="315" text-anchor="middle" font-size="13.5" font-weight="700" style="fill:var(--diagram-accent)">OpenTelemetry / Jaeger</text>
+    <text x="444" y="315" text-anchor="middle" font-size="13.5" font-weight="700" style="fill: var(--diagram-sky-label)">OpenTelemetry / Jaeger</text>
     <text x="444" y="346" text-anchor="middle" font-size="12.5" font-weight="600">Distributed Tracing</text>
     <text x="444" y="365" text-anchor="middle" font-size="11.5" class="muted">Correlates multi-hop request spans</text>
     <rect x="326" y="296" width="236" height="84" rx="12" fill="none" stroke="var(--diagram-accent)" stroke-width="1.5"/>
@@ -281,7 +295,7 @@
     <text x="878" y="222" text-anchor="middle" font-size="12" font-weight="600">Slack / Email</text>
     <text x="878" y="246" text-anchor="middle" font-size="12" font-weight="600">PagerDuty</text>
     <text x="878" y="274" text-anchor="middle" font-size="11" class="muted">SLO threshold rules</text>
-    <text x="878" y="290" text-anchor="middle" font-size="11" class="muted">Health &amp; crash alerts</text>
+    <text x="878" y="290" text-anchor="middle" font-size="11" class="muted">Crash / health alerts</text>
     <rect x="822" y="168" width="112" height="136" rx="12" fill="none" stroke="var(--diagram-danger)" stroke-width="1.5"/>
   </g>
 

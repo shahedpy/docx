@@ -99,8 +99,8 @@
       }
       text {
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        fill: var(--diagram-text);
       }
+      text:not(:where([fill])) { fill: var(--diagram-text); }
       .muted { fill: var(--diagram-muted); }
       .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
       .wire { fill: none; stroke: var(--diagram-line); stroke-width: 2; }
@@ -119,6 +119,18 @@
         animateMotion {
           dur: 0s !important;
           repeatCount: 0 !important;
+        }
+      }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-sky-label: #0369A1;
+        --diagram-sky-label-2: #475569;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-sky-label: #7DD3FC;
+          --diagram-sky-label-2: #CBD5E1;
         }
       }
     </style>
@@ -192,7 +204,7 @@
     <rect x="344" y="112" width="272" height="210" rx="14" fill="var(--diagram-surface)"/>
     <path d="M344 126 Q344 112 358 112 H602 Q616 112 616 126 V148 H344 Z" fill="var(--diagram-accent-tint)"/>
     <line x1="344" y1="148" x2="616" y2="148" stroke="var(--diagram-accent)" stroke-width="1" opacity="0.3"/>
-    <text x="358" y="136" font-size="13" font-weight="750" style="fill:var(--diagram-accent)">2. Model Registry</text>
+    <text x="358" y="136" font-size="13" font-weight="750" style="fill: var(--diagram-sky-label)">2. Model Registry</text>
     <!-- Right Header Pill -->
     <rect x="496" y="122" width="108" height="20" rx="4" fill="var(--diagram-accent)"/>
     <text x="550" y="136" text-anchor="middle" font-size="9.5" font-weight="750" fill="var(--badge-accent-text)">OCI / S3 / MLFLOW</text>
@@ -249,10 +261,10 @@
 
     <!-- Sub-block: DevOps Protection -->
     <rect x="674" y="256" width="244" height="74" rx="8" fill="var(--diagram-accent-tint)"/>
-    <text x="686" y="275" font-size="11" font-weight="750" style="fill:var(--diagram-accent)">DevOps Serving Guardrails</text>
-    <text x="686" y="293" font-size="10" class="muted">Token budget limits &amp; socket timeouts</text>
-    <text x="686" y="310" font-size="9.5" font-weight="600" style="fill:var(--diagram-accent)">Semantic prompt caching layer</text>
-    <text x="686" y="323" font-size="9" class="muted">Protects GPUs from request floods</text>
+    <text x="686" y="275" font-size="11" font-weight="750" style="fill: var(--diagram-sky-label)">DevOps Serving Guardrails</text>
+    <text x="686" y="293" font-size="10" class="muted" style="fill: var(--diagram-sky-label-2)">Token budget limits &amp; socket timeouts</text>
+    <text x="686" y="310" font-size="9.5" font-weight="600" style="fill: var(--diagram-sky-label)">Semantic prompt caching layer</text>
+    <text x="686" y="323" font-size="9" class="muted" style="fill: var(--diagram-sky-label-2)">Protects GPUs from request floods</text>
     <rect x="674" y="256" width="244" height="74" rx="8" fill="none" stroke="var(--diagram-accent)" stroke-width="1.2"/>
 
     <!-- Outer card border overlay -->
