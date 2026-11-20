@@ -421,7 +421,7 @@ Common Anti-Patterns to Avoid
 Related Topics
 --------------
 
-- :ref:`learning-career-resources` — Curated external platforms, interview guides, and practice sites.
+- :ref:`learning-career-resources` — Curated external platforms, learning repositories, and practice sites.
 - :doc:`../programming/build_real_projects` — How to build and document small, verifiable engineering projects.
 - :doc:`../git/github` — Establishing an active open-source portfolio and repository presence.
 - :doc:`../system_analysis_and_design/system_design` — Architectural trade-offs, scalability, and system modeling principles.

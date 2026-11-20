@@ -76,7 +76,7 @@ Recommended learning path
     workflows with :doc:`Authentication <authentication/index>`, and build production
     services using :doc:`Spring Boot <backend/spring_boot/index>`, :doc:`Django <backend/django/index>`,
     or :doc:`FastAPI <backend/fastapi/index>` in :doc:`Backend Development <backend/index>`.
-    Review :doc:`API interview questions <backend/api_interview_questions>` for concise answers on
+    Review :doc:`API architecture and HTTP semantics <backend/api_architecture>` for concise guidance on
     API basics, REST constraints, and HTTP method semantics.
     After Quick Start, use Django → Project Structure and Best Practices →
     :doc:`Organizing Django Applications Using an apps/ Directory
@@ -97,7 +97,7 @@ Recommended learning path
     <backend/shipping_checklist>` and execute operational pre-launch gates with the
     :doc:`Production Launch Checklist <backend/production_launch_checklist>`.
 11. **DevOps and Infrastructure**: Automate environments with :doc:`Linux
-    administration <devops/linux/index>` and :doc:`administration fundamentals <devops/linux/interview_questions>`, Proxmox VE virtualization, web servers, cloud platforms, containers,
+    administration <devops/linux/index>` and :doc:`administration fundamentals <devops/linux/administration_fundamentals>`, Proxmox VE virtualization, web servers, cloud platforms, containers,
     :doc:`AWS Elastic Load Balancing and EC2 Auto Scaling
     <devops/aws/elastic_load_balancing_and_auto_scaling>`, Kubernetes,
     :doc:`CI/CD pipelines and release engineering <devops/delivery/cicd>`,
@@ -144,7 +144,7 @@ Browse by goal
      Requirements analysis, the :doc:`System Design Roadmap <system_analysis_and_design/roadmap>`, system modeling, service architecture, data scaling, :doc:`caching <system_analysis_and_design/caching>`, :doc:`Redis data structures <system_analysis_and_design/redis>`, event systems, reliability, and capacity planning.
    * :doc:`Develop secure backend services <backend/index>`
      API design, authentication, token vaults, Django, FastAPI, and release checklists.
-     Review :doc:`API interview questions <backend/api_interview_questions>` for REST and HTTP fundamentals.
+     Review :doc:`API architecture and HTTP semantics <backend/api_architecture>` for REST and HTTP fundamentals.
      For Django layout choices, see :doc:`application organization <backend/django/application_directory>`.
    * :doc:`Deploy and operate production infrastructure <devops/index>`
      Linux servers, Proxmox virtualization, cloud platforms, Docker, Kubernetes,
@@ -166,13 +166,13 @@ Reference and further reading
 
 - :doc:`Artificial Intelligence Curriculum <ai/index>`:
   a progressive curriculum from software foundations to token unit economics, grounded RAG with evaluation, and cloud deployment.
-- :doc:`Generative AI and LLM Foundations Interview Preparation <ai/interview_questions>`:
-  13 foundational questions (tokens, context window, embeddings, transformers, 5-stage inference, MCP, agents, guardrails) alongside senior architectural pillars and production triage.
+- :doc:`Generative AI and LLM Systems Architecture <ai/llm_foundations>`:
+  13 foundational architectural topics (tokens, context window, embeddings, transformers, 5-stage inference, MCP, agents, guardrails) alongside senior engineering pillars and production triage.
 - :doc:`System design roadmap <system_analysis_and_design/roadmap>`, :doc:`system design core concepts <system_analysis_and_design/system_design_concepts>`, :doc:`architecture patterns <system_analysis_and_design/architecture_patterns>`, and :doc:`system design <system_analysis_and_design/system_design>`:
   end-to-end curriculum, architectural matrix, modular monoliths, gateways, CQRS, sagas, durable execution, and scaling trade-offs.
 - :doc:`Microservices architecture <system_analysis_and_design/microservices>`:
   autonomous domain services, API gateways, database-per-service, sagas, Docker, Kubernetes, and observability.
-- :doc:`System design practice <system_analysis_and_design/interview_questions>`:
+- :doc:`System design practice <system_analysis_and_design/backend_and_system_design_topics>`:
   realistic architecture scenarios and trade-off analyses.
 - :doc:`Redis architecture and data structures <system_analysis_and_design/redis>`:
   data structures, cache-aside, expiry and eviction, messaging, transactions, persistence,
@@ -191,8 +191,8 @@ Reference and further reading
   Django Model Design, atomic version checks, and soft-deletion policies.
 - :doc:`REST API Design Patterns <backend/rest_api_design_patterns>`:
   10 essential best practices, versioning, pagination, rate limiting, idempotency keys, HATEOAS, and structured errors.
-- :doc:`API Interview Questions <backend/api_interview_questions>`:
-  concise answers covering API fundamentals, REST constraints, HTTP methods, PUT vs PATCH, and idempotency.
+- :doc:`API Architecture Reference: Fundamentals and HTTP Semantics <backend/api_architecture>`:
+  concise reference covering API fundamentals, REST constraints, HTTP methods, PUT vs PATCH, and idempotency.
 - :doc:`CI/CD Fundamentals and Release Engineering <devops/delivery/cicd>`:
   Jenkins, GitHub Actions, GitLab CI/CD, build artifacts, progressive delivery,
   database migrations, and recovery.
@@ -200,7 +200,7 @@ Reference and further reading
   batch GPU training, fault-tolerant checkpointing, VRAM sizing, and 24/7 autoscaled inference services.
 - :doc:`Vulnerability Assessment and Penetration Testing <devops/vapt>`:
   scoped security assessment, Django test coverage, reporting, and retesting.
-- :doc:`Linux Administration and DevOps Fundamentals <devops/linux/interview_questions>`:
+- :doc:`Linux Administration and DevOps Fundamentals <devops/linux/administration_fundamentals>`:
   concepts and diagnostic workflows covering kernel architecture, processes, storage, networking, services, and security.
 - :doc:`DevOps Learning Repositories <devops/learning_resources>`:
   external roadmaps, Docker and Kubernetes learning paths, Terraform guidance,

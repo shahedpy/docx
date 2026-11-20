@@ -45,7 +45,7 @@ General programming
 * `Adam W Draper <https://www.adamwdraper.com/>`__
 * `AGENTS.md <https://agents.md/>`__
 * `AI for Beginners <https://microsoft.github.io/AI-For-Beginners>`__
-* `AlgoExpert | Ace the Coding Interviews <https://www.algoexpert.io/product>`__
+* `AlgoExpert <https://www.algoexpert.io/product>`__ — Practice platform for algorithms, data structures, and software engineering problem solving.
 * `AlternativeTo - Crowdsourced software recommendations <https://alternativeto.net/>`__
 * `Ansible is Simple IT Automation <https://www.ansible.com/>`__
 * `Antimetal <https://antimetal.com/>`__
@@ -66,7 +66,7 @@ General programming
 * `Cloud Computing Services | VMs, Kubernetes, Storage | Akamai <https://www.linode.com/>`__
 * `Coddy - Code Makes Perfect <https://coddy.tech/>`__
 * `Codeshare - Share code in real-time with developers in your browser <https://codeshare.io/>`__
-* For JavaScript kata and frontend-focused interview practice, see
+* For JavaScript kata and frontend-focused practice, see
   :ref:`Frontend Practice Platforms <frontend-practice-platforms>`.
 * `Computer Ease Limited <https://celimited.com/>`__
 * `CORS Tester - CORS Doesn't Have to Be Hard! <https://cors-error.dev/cors-tester>`__
@@ -92,7 +92,7 @@ General programming
 * `Figstack: Your Intelligent Coding Companion <https://www.figstack.com/>`__
 * `Free AI Writing, PDF, Image, and other Online Tools - TinyWow <https://tinywow.com/>`__
 * `Free Invoice Generator: Create & Send Professional Invoices in Minutes <https://invoice-generator.prolab.sh/>`__
-* `FrontendExpert | Ace the Frontend Interviews <https://www.algoexpert.io/frontend/product>`__
+* `FrontendExpert <https://www.algoexpert.io/frontend/product>`__ — Interactive frontend platform covering JavaScript, CSS, HTML, and browser fundamentals.
 * `GDB online Debugger | Compiler - Code, Compile, Run, Debug online C, C++ <https://www.onlinegdb.com/>`__
 * `Get Programming Help by Top Developers (Get help right now) - Codementor <https://www.codementor.io/front-end-experts>`__
 * `Getting started | Less.js <https://lesscss.org/>`__
@@ -172,7 +172,7 @@ General programming
 * `Streamlit <https://streamlit-emoji-shortcodes-streamlit-app-gwckff.streamlit.app/>`__
 * `Streamlit cheat sheet · Streamlit <https://cheat-sheet.streamlit.app/>`__
 * `Streamlit • A faster way to build and share data apps <https://streamlit.io/>`__
-* `Striver’s SDE Sheet – Top Coding Interview Problems <https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems>`__
+* `Striver’s SDE Sheet – Core Coding Problems <https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems>`__
 * `Sumit Kumar | DOT.NET Full Stack Developer – India <https://sumitkdev.in/>`__
 * `Superblocks | Save 100s of developer hours on internal tools <https://www.superblocks.com/>`__
 * `Svg Icons – Download for Free in PNG and SVG <https://icons8.com/icons/set/svg>`__
@@ -587,7 +587,7 @@ Open-source repositories
 * `DashboardPack/architectui-html-theme-free: ArchitectUI Dashboard Free is lightweight and comes packed with the minimal set of components to get you started. If you have a simple applicati... <https://github.com/DashboardPack/architectui-html-theme-free>`__
 * `deliciafernandes/Checklst: Flutter location-based reminder app having Firebase Realtime Database, integrated Google Maps API, Search bar, User Authentication, and cloud functionality to a... <https://github.com/deliciafernandes/Checklst>`__
 * `deliciafernandes/Flutter-Apps-AtoZ: Beginners toolkit of UI basics to Firebase integration, having 15+ cross platform mobile applications made with Flutter. <https://github.com/deliciafernandes/Flutter-Apps-AtoZ>`__
-* `devAmoghS/Python-Interview-Problems-for-Practice: 120+ Common code and interview problems solved in Python **(it's GROWING...)** Give a Star 🌟If it helps you. Please go through the README... <https://github.com/devAmoghS/Python-Interview-Problems-for-Practice>`__
+* `devAmoghS/Python-Interview-Problems-for-Practice: 120+ Common code and algorithmic problems solved in Python **(it's GROWING...)** Give a Star 🌟If it helps you. Please go through the README... <https://github.com/devAmoghS/Python-Interview-Problems-for-Practice>`__
 * `DFairy/v-login-page: vue+vuex+express+mongodb+邮箱验证 实现注册登录页面 <https://github.com/DFairy/v-login-page>`__
 * `Django - The Web Framework for Perfectionists with Deadlines <https://django-homepage.adamghill.com/>`__
 * `django-helpdesk/django-helpdesk: A Django application to manage tickets for an internal helpdesk. Formerly known as Jutda Helpdesk. <https://github.com/django-helpdesk/django-helpdesk>`__

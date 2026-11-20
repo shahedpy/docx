@@ -444,20 +444,20 @@ Read :doc:`Practical AI Workflows <../ai/practical_ai_workflows>`,
 <../project_management_and_professional_ethics/project_control_cycle>`,
 :doc:`DevOps <../devops/index>`, and :doc:`Project Ideas <../ideas/index>`.
 
-Interview Preparation
-^^^^^^^^^^^^^^^^^^^^^
+Technical Evaluation and Applied Skills
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-* Problem decomposition round
-* Contextual coding round
-* AI fluency exercise
-* Debugging round
-* System design round
-* Build-to-apply demo
+* Problem decomposition and scoping
+* Contextual implementation and scripting
+* AI workflow orchestration
+* Systematic debugging and triage
+* System design and failure modeling
+* Applied demonstration and proof of concept
 
-Practice with :doc:`API Interview Questions <../backend/api_interview_questions>`,
-:doc:`System Design Interview Questions
-<../system_analysis_and_design/interview_questions>`,
-:doc:`AI Engineer Roadmap <../ai/roadmap>`, and a small project from
+Practice with :doc:`API Architecture Reference: Fundamentals and HTTP Semantics <../backend/api_architecture>`,
+:doc:`Backend and System Design Topics
+<../system_analysis_and_design/backend_and_system_design_topics>`,
+:doc:`AI Engineer Roadmap <../ai/roadmap>`, and a hands-on project from
 :doc:`Project Ideas <../ideas/index>`.
 
 Portfolio

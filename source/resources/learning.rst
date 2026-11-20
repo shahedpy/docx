@@ -30,8 +30,8 @@ Coding and Technology
   science, analytics, and programming.
 * `GeeksforGeeks <https://www.geeksforgeeks.org/>`__ — Programming tutorials,
   computer science topics, and coding problems.
-* `LeetCode <https://leetcode.com/>`__ — Coding problems and interview
-  practice.
+* `LeetCode <https://leetcode.com/>`__ — Coding problems and algorithmic
+  challenges.
 * `Treehouse <https://teamtreehouse.com/>`__ — Guided technology courses and
   learning tracks.
 * `Code.org <https://code.org/>`__ — Introductory computer science lessons
@@ -47,7 +47,7 @@ Coding and Technology
 * `Learn X in Y Minutes <https://learnxinyminutes.com/>`__ — Community-driven
   tours and syntax overviews of programming languages and ecosystems.
 * `Tech Interview Handbook <https://www.techinterviewhandbook.org/>`__ — Curated
-  preparation guide covering coding problems, algorithms, and technical interview strategy.
+  guide covering coding problems, algorithms, and technical architecture strategy.
 * `Goal Kicker <https://goalkicker.com/>`__ — Free programming notes and books
   compiled from Stack Overflow documentation across dozens of technologies.
 
@@ -167,12 +167,12 @@ explicit authorization before testing other systems.
 * `OverTheWire <https://overthewire.org/wargames/>`__ — Security wargames for
   practising Linux and security concepts.
 * `Kali Training <https://www.kali.org/docs/general-use/kali-training/>`__ —
-  The Kali Linux Revealed book and practice exams.
+  The Kali Linux Revealed book and practical exercises.
 
 Courses and tutorials
 ---------------------
 
-* `AlgoMaster <https://algomaster.io/>`__ - A pattern-based learning platform for software engineering interviews, covering data structures and algorithms, system design, low-level design, concurrency, and behavioral interviews.
+* `AlgoMaster <https://algomaster.io/>`__ - A pattern-based learning platform for software engineering, covering data structures and algorithms, system design, low-level design, and concurrency.
 * `Academind - High Quality Learning Materials <https://academind.com/>`__
 * `Amazing Transparent Login Form Just By Using HTML & CSS <https://www.darkcode.info/2018/12/amazing-transparent-login-form-just-by.html>`__
 * `Android Basics with Compose course | Android Developers <https://developer.android.com/courses/android-basics-compose/course>`__

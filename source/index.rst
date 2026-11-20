@@ -10,7 +10,7 @@ For machine learning infrastructure, GPU memory sizing, and 24/7 inference servi
 For external DevOps roadmaps, tutorials, and operations case studies, see
 :doc:`DevOps Learning Repositories <devops/learning_resources>`.
 For a concise review of API fundamentals, REST, and HTTP semantics, see
-:doc:`API Interview Questions <backend/api_interview_questions>`.
+:doc:`API Architecture Reference <backend/api_architecture>`.
 System Analysis and Design progresses from requirements analysis to the SRS,
 modeling, the :doc:`System Design Roadmap <system_analysis_and_design/roadmap>`,
 and :doc:`Core Concepts <system_analysis_and_design/system_design_concepts>`
@@ -26,7 +26,7 @@ Networking Fundamentals begins with
 geographic network scope, then builds toward protocols, the
 :doc:`OSI model <networking/osi_model>`, addressing, diagnostics, and web requests.
 For Linux concepts and diagnostic workflows, follow
-:doc:`Linux Administration and DevOps Fundamentals <devops/linux/interview_questions>`.
+:doc:`Linux Administration and DevOps Fundamentals <devops/linux/administration_fundamentals>`.
 For production web serving and reverse proxies, see the DevOps guide to
 :doc:`Nginx <devops/nginx/index>`.
 For AWS target health and multi-AZ EC2 capacity, see
@@ -42,7 +42,7 @@ alongside the sequential :doc:`AI Learning Path <ai/index>`,
 language models, embeddings, vector search,
 :doc:`production retrieval-augmented generation <ai/production_rag/index>`,
 :doc:`agentic RAG <ai/agentic_rag>`, and
-:doc:`Generative AI and LLM foundations interview preparation <ai/interview_questions>`.
+:doc:`Generative AI and LLM systems architecture <ai/llm_foundations>`.
 Django's Model Design guides cover :doc:`reusable base models
 <backend/django/model_base>`, including version checks and soft deletion.
 For application layout choices, follow Django → Project Structure and Best

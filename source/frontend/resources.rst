@@ -50,8 +50,8 @@ JavaScript and Problem-Solving Practice
   exercises covering fundamentals, arrays, objects, and asynchronous code.
   **Best for:** reinforcing language concepts with short exercises.
 * `BigFrontend.dev <https://bigfrontend.dev/>`_ — Work through frontend coding
-  problems and interview questions across JavaScript, DOM, CSS, and browser
-  topics. **Best for:** frontend interview preparation.
+  problems and practice exercises across JavaScript, DOM, CSS, and browser
+  topics. **Best for:** frontend skill development and hands-on practice.
 * `Codewars <https://www.codewars.com/>`_ — Solve community-authored coding
   exercises in JavaScript and other languages. **Best for:** practicing
   algorithms and comparing different solutions.
