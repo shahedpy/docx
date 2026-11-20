@@ -1265,57 +1265,57 @@ Docker Swarm vs. Kubernetes
 
 ---
 
-.. _devops-docker-interview-qa:
+.. _devops-docker-core-concepts:
 
-Docker Engineering Quick Reference and Interview Q&A
-====================================================
+Docker Engineering Quick Reference and Core Concepts
+=====================================================
 
-Frequently Asked Interview Questions
-------------------------------------
+Core Operational Concepts and Architecture FAQ
+----------------------------------------------
 
-1. **What is Docker and how does it differ from a Virtual Machine?**
+1. **Docker vs. Virtual Machines:**
    Docker is an OS-level virtualization platform that runs applications in
    isolated containers. Unlike VMs that require a hypervisor and full guest OS,
    Docker shares the host Linux kernel, using namespaces and cgroups to achieve
    near-instant startup and minimal resource consumption.
-2. **What is the difference between an Image and a Container?**
+2. **Images vs. Containers:**
    An **Image** is a static, read-only, content-addressable blueprint containing
    operating system layers, dependencies, and code. A **Container** is a running
    instance of that image, featuring an active process tree and a transient,
    writable Copy-on-Write layer.
-3. **What are the differences between ``RUN``, ``CMD``, and ``ENTRYPOINT``?**
+3. **RUN vs. CMD vs. ENTRYPOINT:**
    ``RUN`` executes at **build time** and commits a new image layer. ``CMD``
    provides default arguments at **runtime** that are easily overridden.
    ``ENTRYPOINT`` defines the fixed executable binary that runs when the
    container launches.
-4. **How do Docker Volumes differ from Bind Mounts?**
+4. **Named Volumes vs. Bind Mounts:**
    **Named Volumes** are managed entirely by Docker in ``/var/lib/docker/volumes/``,
    isolated from host permissions, and recommended for production databases.
    **Bind Mounts** map arbitrary host directory paths directly into the container,
    ideal for local development live-reloading.
-5. **How does Docker provide network isolation between containers?**
+5. **Container Network Isolation:**
    Docker creates virtual ethernet pairs (``veth``) and connects them to software
    bridges (``bridge`` driver). User-defined bridges provide private subnets and
    automatic embedded DNS resolution by container name.
-6. **How can you dramatically reduce the size of a Docker image?**
+6. **Image Size Optimization Techniques:**
    Use multi-stage builds to discard compiler tools, choose minimal base images
    (Alpine, Distroless), order instructions to optimize cache reuse, chain
    ``RUN`` commands, and exclude local bloat using ``.dockerignore``.
-7. **What is the significance of PID 1 inside a container?**
+7. **Role of PID 1 and Signal Handling:**
    In Linux, PID 1 is responsible for reaping orphaned child processes and
    handling system termination signals (``SIGTERM``, ``SIGKILL``). If an
    application does not handle signals properly, the container will hang for 10
    seconds on shutdown until forced down.
-8. **What is the role of ``dockerd`` vs. ``containerd`` vs. ``runc``?**
+8. **Container Runtime Architecture (dockerd, containerd, runc):**
    ``dockerd`` handles user API commands, image registries, and network/volume
    orchestration. ``containerd`` manages the container lifecycle, image downloads,
    and snapshot storage. ``runc`` is the low-level OCI runtime that configures
    Linux namespaces and cgroups to execute the container.
-9. **Why is running a container as the ``root`` user dangerous?**
+9. **Root User Security Risks:**
    Because containers share the host kernel, a root process inside a container
    has UID 0. If a container breakout vulnerability occurs, the attacker has
    unrestricted root access to the host operating system.
-10. **How do you safely clean up unused Docker resources?**
+10. **Unused Resource Cleanup:**
     Run ``docker system prune -a --volumes`` to remove stopped containers,
     unused networks, dangling build caches, and unattached volumes.
 

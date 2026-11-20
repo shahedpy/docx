@@ -563,7 +563,7 @@ Related Documentation
 ---------------------
 
 * :doc:`Linux Command Reference <linux/commands>`
-* :doc:`Linux Administration and DevOps Fundamentals <linux/interview_questions>`
+* :doc:`Linux Administration and DevOps Fundamentals <linux/administration_fundamentals>`
 * :doc:`Linux System Administration, Filesystems, and Storage <linux/system_administration>`
 * :doc:`Observability and Telemetry Pipeline <observability>`
 * :doc:`Nginx Upstream Resilience and Load Balancing <nginx/upstream_resilience>`

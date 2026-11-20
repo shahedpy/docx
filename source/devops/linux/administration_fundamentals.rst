@@ -1,11 +1,11 @@
-.. _linux-interview-notes:
+.. _linux-administration-fundamentals:
 
 .. legacy-anchor:: linux-administration-and-devops-interview-notes-30-core-questions
 
 Linux Administration and DevOps Fundamentals
 ============================================
 
-.. figure:: assets/linux-interview-notes-topic-map.svg
+.. figure:: assets/linux-administration-topic-map.svg
    :alt: Thematic map of Linux administration fundamentals, organized into Kernel and Filesystems, Memory and Processes, Services and Logs, Networking, Security and Users, and File Utilities.
    :align: center
    :width: 100%
