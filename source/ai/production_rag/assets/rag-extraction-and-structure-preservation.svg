@@ -155,6 +155,22 @@
           repeatCount: 0 !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-red-label: #B91C1C;
+        --diagram-sky-label: #0369A1;
+        --diagram-emerald-label-on-light: #0F172A;
+        --diagram-emerald-label: #047857;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-red-label: #F87171;
+          --diagram-sky-label: #38BDF8;
+          --diagram-emerald-label-on-light: #022C22;
+          --diagram-emerald-label: #34D399;
+        }
+      }
     </style>
 
     <filter id="card-shadow-2" x="-4%" y="-4%" width="108%" height="112%">
@@ -174,11 +190,11 @@
 
   <!-- Header -->
   <g id="header-group">
-    <rect x="36" y="14" width="260" height="22" rx="5" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
-    <text x="48" y="29" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-danger)" letter-spacing="0.5">EXTRACTION INTEGRITY • SILENT DATA DEFEATS</text>
+    <rect x="36" y="14" width="306" height="22" rx="5" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
+    <text x="54" y="29" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" letter-spacing="0.5" style="fill: var(--diagram-red-label)">EXTRACTION INTEGRITY • SILENT DATA DEFEATS</text>
 
     <rect x="670" y="14" width="254" height="22" rx="5" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
-    <text x="797" y="29" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-accent)" text-anchor="middle">5 Min Inspection Beats 1 Week Debugging</text>
+    <text x="797" y="29" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" text-anchor="middle" style="fill: var(--diagram-sky-label)">5 Min Inspection Beats 1 Week Debugging</text>
 
     <text x="36" y="56" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="800" fill="var(--diagram-title)">Document Extraction: Naive Flattening vs. Structure Preservation</text>
     <text x="36" y="74" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text-muted)">The text you extract is rarely the text on the page; naive extraction creates nonsensical embeddings and breaks retrieval.</text>
@@ -195,9 +211,9 @@
     <g transform="translate(52, 124)">
       <rect width="236" height="114" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
       <rect x="10" y="8" width="102" height="18" rx="3" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="0.7" />
-      <text x="61" y="20" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">COLUMN 1</text>
+      <text x="61" y="20" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" text-anchor="middle" style="fill: var(--diagram-sky-label)">COLUMN 1</text>
       <rect x="124" y="8" width="102" height="18" rx="3" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="0.7" />
-      <text x="175" y="20" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">COLUMN 2</text>
+      <text x="175" y="20" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" text-anchor="middle" style="fill: var(--diagram-sky-label)">COLUMN 2</text>
 
       <text x="12" y="42" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">
         <tspan x="12" dy="0">Revenue grew 14%</tspan>
@@ -217,9 +233,9 @@
 
     <!-- Connectors: Out of Subcard 1 to Naive (top) and Structured (bottom) -->
     <!-- Line to Naive -->
-    <path d="M 288 156 L 332 156" stroke="var(--diagram-danger)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-danger-2)" />
-    <!-- Line to Layout-Aware -->
-    <path d="M 288 196 L 306 196 Q 312 196 312 201 L 312 216 Q 312 221 318 221 L 626 221 Q 632 221 632 216 L 632 196 L 642 196" fill="none" stroke="var(--diagram-success)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-success-2)" />
+    <path d="M 288 156 H 336" stroke="var(--diagram-danger)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-danger-2)" />
+    <!-- The layout-aware branch bypasses the naive output card below it. -->
+    <path d="M 288 196 H 306 Q 312 196 312 202 V 238 Q 312 244 318 244 H 626 Q 632 244 632 238 V 202 Q 632 196 638 196 H 646" fill="none" stroke="var(--diagram-success)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-success-2)" />
 
     <!-- Subcard 2: Naive Linear Extraction (x=336, y=124, w=286, h=114) -->
     <g transform="translate(336, 124)">
@@ -229,13 +245,13 @@
 
       <rect x="10" y="32" width="266" height="42" rx="4" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)" stroke-width="0.7" />
       <text x="18" y="47" font-family="monospace" font-size="8" fill="var(--diagram-danger)">
-        <tspan x="18" dy="0">"Revenue grew Costs fell 14% in 2024</tspan>
-        <tspan x="18" dy="12">due to sharply across all European..."</tspan>
+        <tspan x="18" dy="0" style="fill: var(--diagram-red-label)">"Revenue grew Costs fell 14% in 2024</tspan>
+        <tspan x="18" dy="12" style="fill: var(--diagram-red-label)">due to sharply across all European..."</tspan>
       </text>
 
       <text x="10" y="90" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="600" fill="var(--diagram-danger)">
-        <tspan x="10" dy="0">• Columns interleaved into meaningless word soup</tspan>
-        <tspan x="10" dy="12">• Embeds to garbage vector; zero relevant hits</tspan>
+        <tspan x="10" dy="0" style="fill: var(--diagram-red-label)">• Columns interleaved into meaningless word soup</tspan>
+        <tspan x="10" dy="12" style="fill: var(--diagram-red-label)">• Embeds to garbage vector; zero relevant hits</tspan>
       </text>
     </g>
 
@@ -243,17 +259,17 @@
     <g transform="translate(646, 124)">
       <rect width="266" height="114" rx="6" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1" />
       <rect x="10" y="8" width="168" height="18" rx="3" fill="var(--diagram-success)" />
-      <text x="94" y="20.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="800" fill="var(--badge-success-text)" text-anchor="middle">LAYOUT-AWARE (`fitz.blocks`)</text>
+      <text x="94" y="20.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="800" text-anchor="middle" style="fill: var(--diagram-emerald-label-on-light)">LAYOUT-AWARE (`fitz.blocks`)</text>
 
       <rect x="10" y="32" width="246" height="42" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-success-border)" stroke-width="0.7" />
       <text x="18" y="47" font-family="monospace" font-size="8" fill="var(--diagram-success)">
-        <tspan x="18" dy="0">Block 0: "Revenue grew 14% in 2024..."</tspan>
-        <tspan x="18" dy="12">Block 1: "Costs fell sharply due to..."</tspan>
+        <tspan x="18" dy="0" style="fill: var(--diagram-emerald-label)">Block 0: "Revenue grew 14% in 2024..."</tspan>
+        <tspan x="18" dy="12" style="fill: var(--diagram-emerald-label)">Block 1: "Costs fell sharply due to..."</tspan>
       </text>
 
       <text x="10" y="90" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="600" fill="var(--diagram-success)">
-        <tspan x="10" dy="0">• Column bounding boxes separated cleanly</tspan>
-        <tspan x="10" dy="12">• High-fidelity semantic vector representation</tspan>
+        <tspan x="10" dy="0" style="fill: var(--diagram-emerald-label)">• Column bounding boxes separated cleanly</tspan>
+        <tspan x="10" dy="12" style="fill: var(--diagram-emerald-label)">• High-fidelity semantic vector representation</tspan>
       </text>
     </g>
 
@@ -289,12 +305,12 @@
       <text x="185" y="58" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text)">$3.9M</text>
 
       <rect x="10" y="88" width="216" height="18" rx="3" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="0.7" />
-      <text x="118" y="100.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">Rows &amp; Columns Carry Core Relational Meaning</text>
+      <text x="118" y="100.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" text-anchor="middle" style="fill: var(--diagram-sky-label)">Rows &amp; Columns Carry Core Relational Meaning</text>
     </g>
 
     <!-- Connectors -->
-    <path d="M 288 332 L 332 332" stroke="var(--diagram-danger)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-danger-2)" />
-    <path d="M 288 372 L 306 372 Q 312 372 312 377 L 312 392 Q 312 397 318 397 L 626 397 Q 632 397 632 392 L 632 372 L 642 372" fill="none" stroke="var(--diagram-success)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-success-2)" />
+    <path d="M 288 332 H 336" stroke="var(--diagram-danger)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-danger-2)" />
+    <path d="M 288 372 H 306 Q 312 372 312 378 V 414 Q 312 420 318 420 H 626 Q 632 420 632 414 V 378 Q 632 372 638 372 H 646" fill="none" stroke="var(--diagram-success)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-success-2)" />
 
     <!-- Subcard 2: Naive Flattened Table (x=336, y=300, w=286, h=114) -->
     <g transform="translate(336, 300)">
@@ -304,13 +320,13 @@
 
       <rect x="10" y="32" width="266" height="42" rx="4" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)" stroke-width="0.7" />
       <text x="18" y="47" font-family="monospace" font-size="7.5" fill="var(--diagram-danger)">
-        <tspan x="18" dy="0">"Region Plan Q1 MRR Q2 MRR EMEA Pro</tspan>
-        <tspan x="18" dy="12">$4.2M $5.1M APAC Ent $3.3M $3.9M"</tspan>
+        <tspan x="18" dy="0" style="fill: var(--diagram-red-label)">"Region Plan Q1 MRR Q2 MRR EMEA Pro</tspan>
+        <tspan x="18" dy="12" style="fill: var(--diagram-red-label)">$4.2M $5.1M APAC Ent $3.3M $3.9M"</tspan>
       </text>
 
       <text x="10" y="90" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="600" fill="var(--diagram-danger)">
-        <tspan x="10" dy="0">• Spatial relations obliterated; numbers unmapped</tspan>
-        <tspan x="10" dy="12">• LLM hallucinates values or states "I don't know"</tspan>
+        <tspan x="10" dy="0" style="fill: var(--diagram-red-label)">• Spatial relations obliterated; numbers unmapped</tspan>
+        <tspan x="10" dy="12" style="fill: var(--diagram-red-label)">• LLM hallucinates values or states "I don't know"</tspan>
       </text>
     </g>
 
@@ -318,17 +334,17 @@
     <g transform="translate(646, 300)">
       <rect width="266" height="114" rx="6" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1" />
       <rect x="10" y="8" width="186" height="18" rx="3" fill="var(--diagram-success)" />
-      <text x="103" y="20.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="800" fill="var(--badge-success-text)" text-anchor="middle">MARKDOWN &amp; ROW SENTENCES</text>
+      <text x="103" y="20.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="800" text-anchor="middle" style="fill: var(--diagram-emerald-label-on-light)">MARKDOWN &amp; ROW SENTENCES</text>
 
       <rect x="10" y="32" width="246" height="42" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-success-border)" stroke-width="0.7" />
       <text x="16" y="47" font-family="monospace" font-size="7" fill="var(--diagram-success)">
-        <tspan x="16" dy="0">Small: "| Region | Plan | Q1 MRR | Q2 MRR |"</tspan>
-        <tspan x="16" dy="12">Large: "EMEA Pro Q1 MRR is $4.2M, Q2 is $5.1M"</tspan>
+        <tspan x="16" dy="0" style="fill: var(--diagram-emerald-label)">Small: "| Region | Plan | Q1 MRR | Q2 MRR |"</tspan>
+        <tspan x="16" dy="12" style="fill: var(--diagram-emerald-label)">Large: "EMEA Pro Q1 MRR is $4.2M, Q2 is $5.1M"</tspan>
       </text>
 
       <text x="10" y="90" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="600" fill="var(--diagram-success)">
-        <tspan x="10" dy="0">• Markdown maintains matrix for small tables</tspan>
-        <tspan x="10" dy="12">• Row sentences make large tables 100% retrievable</tspan>
+        <tspan x="10" dy="0" style="fill: var(--diagram-emerald-label)">• Markdown maintains matrix for small tables</tspan>
+        <tspan x="10" dy="12" style="fill: var(--diagram-emerald-label)">• Row sentences make large tables 100% retrievable</tspan>
       </text>
     </g>
 

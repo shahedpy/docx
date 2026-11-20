@@ -122,6 +122,26 @@
           display: none !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-emerald-label: #047857;
+        --diagram-amber-label: #B45309;
+        --diagram-orange-label-on-light: #172033;
+        --diagram-emerald-label-on-light: #0F172A;
+        --diagram-sky-label: #0369A1;
+        --diagram-amber-label-2: #A04B0D;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-emerald-label: #34D399;
+          --diagram-amber-label: #FBBF24;
+          --diagram-orange-label-on-light: #451A03;
+          --diagram-emerald-label-on-light: #022C22;
+          --diagram-sky-label: #38BDF8;
+          --diagram-amber-label-2: #FBBF24;
+        }
+      }
     </style>
 
     <marker id="arr-main" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -140,14 +160,14 @@
 
   <!-- ==================== HEADER ==================== -->
   <g id="header">
-    <rect x="40" y="14" width="154" height="20" rx="10" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1"/>
-    <text x="117" y="28" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="750" fill="var(--diagram-success, #059669)" letter-spacing="0.5" text-anchor="middle">THE BASICS • RAG PIPELINES</text>
+    <rect x="40" y="14" width="186" height="20" rx="10" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1"/>
+    <text x="133" y="28" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="750" letter-spacing="0.5" text-anchor="middle" style="fill: var(--diagram-emerald-label)">THE BASICS • RAG PIPELINES</text>
 
     <text x="40" y="54" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="800" fill="var(--diagram-title, #0F172A)">RAG Pipelines and Core Actions</text>
     <text x="40" y="72" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted, #526176)">Two distinct pipelines: one runs once asynchronously on documents; one runs live on every user question.</text>
 
     <rect x="734" y="14" width="186" height="24" rx="12" fill="var(--diagram-warning-surface, #FFFBEB)" stroke="var(--diagram-warning-border, #FDE68A)" stroke-width="1"/>
-    <text x="827" y="30" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="750" fill="var(--diagram-warning, #D97706)" text-anchor="middle">Not Fine-Tuning • Better Context</text>
+    <text x="827" y="30" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="750" text-anchor="middle" style="fill: var(--diagram-amber-label)">Not Fine-Tuning • Better Context</text>
   </g>
 
   <!-- ==================== ROW 1: INGESTION PIPELINE (ONCE, OFFLINE) ==================== -->
@@ -155,8 +175,8 @@
     <!-- Stage Header Pill -->
     <rect x="0" y="0" width="176" height="20" rx="10" fill="var(--diagram-warning-surface, #FFFBEB)" stroke="var(--diagram-warning-border, #FDE68A)" stroke-width="1"/>
     <circle cx="12" cy="10" r="7" fill="var(--diagram-warning, #D97706)"/>
-    <text x="12" y="13.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="800" fill="var(--badge-warning-text, #FFFFFF)" text-anchor="middle">1</text>
-    <text x="96" y="14" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="750" fill="var(--diagram-warning, #D97706)" letter-spacing="0.3" text-anchor="middle">INGEST • ONCE, OFFLINE</text>
+    <text x="12" y="13.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="800" text-anchor="middle" style="fill: var(--diagram-orange-label-on-light)">1</text>
+    <text x="96" y="14" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="750" letter-spacing="0.3" text-anchor="middle" style="fill: var(--diagram-amber-label)">INGEST • ONCE, OFFLINE</text>
 
     <!-- Connectors between Row 1 cards (touching target card borders with zero gap) -->
     <path d="M 195 48 L 228 48" stroke="var(--diagram-title, #0F172A)" stroke-width="1.75" marker-end="url(#arr-main)"/>
@@ -175,7 +195,7 @@
     <g transform="translate(228, 24)" filter="url(#shadow-pipe)">
       <rect width="195" height="48" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
       <text x="14" y="22" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="800" fill="var(--diagram-title, #0F172A)">Chunk</text>
-      <text x="14" y="38" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-warning, #D97706)">300–800 tokens (10–15% overlap)</text>
+      <text x="14" y="38" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" style="fill: var(--diagram-amber-label)">300–800 tokens (10–15% overlap)</text>
     </g>
 
     <!-- Card 3: Embed -->
@@ -188,7 +208,7 @@
     <!-- Card 4: Vector DB -->
     <g id="vdb-card" transform="translate(684, 24)" filter="url(#shadow-pipe)">
       <rect width="196" height="48" rx="6" fill="var(--diagram-warning-surface, #FFFBEB)" stroke="var(--diagram-warning-border, #FDE68A)" stroke-width="1.5"/>
-      <text x="14" y="22" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="800" fill="var(--diagram-warning, #D97706)">Vector DB</text>
+      <text x="14" y="22" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="800" style="fill: var(--diagram-amber-label)">Vector DB</text>
       <text x="14" y="38" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="600" fill="var(--diagram-title, #0F172A)">pgvector / FAISS / Qdrant</text>
     </g>
   </g>
@@ -208,8 +228,8 @@
     <!-- Stage Header Pill -->
     <rect x="0" y="0" width="172" height="20" rx="10" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1"/>
     <circle cx="12" cy="10" r="7" fill="var(--diagram-success, #059669)"/>
-    <text x="12" y="13.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="800" fill="var(--badge-success-text, #FFFFFF)" text-anchor="middle">2</text>
-    <text x="94" y="14" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="750" fill="var(--diagram-success, #059669)" letter-spacing="0.3" text-anchor="middle">QUERY • LIVE RUNTIME</text>
+    <text x="12" y="13.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="800" text-anchor="middle" style="fill: var(--diagram-emerald-label-on-light)">2</text>
+    <text x="94" y="14" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="750" letter-spacing="0.3" text-anchor="middle" style="fill: var(--diagram-emerald-label)">QUERY • LIVE RUNTIME</text>
 
     <!-- Connectors between Row 2 cards (touching target card borders with zero gap) -->
     <path d="M 152 48 L 174 48" stroke="var(--diagram-title, #0F172A)" stroke-width="1.75" marker-end="url(#arr-main)"/>
@@ -228,7 +248,7 @@
     <!-- Card 2: Search -->
     <g id="search-card" transform="translate(174, 24)" filter="url(#shadow-pipe)">
       <rect width="152" height="48" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
-      <text x="12" y="21" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="800" fill="var(--diagram-accent, #0284C7)">Search</text>
+      <text x="12" y="21" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="800" style="fill: var(--diagram-sky-label)">Search</text>
       <text x="12" y="37" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="600" fill="var(--diagram-text, #1E293B)">top-4 similar chunks</text>
     </g>
 
@@ -242,14 +262,14 @@
     <!-- Card 4: LLM -->
     <g transform="translate(522, 24)" filter="url(#shadow-pipe)">
       <rect width="166" height="48" rx="6" fill="var(--diagram-warning-surface, #FFFBEB)" stroke="var(--diagram-warning-border, #FDE68A)" stroke-width="1.5"/>
-      <text x="12" y="21" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="800" fill="var(--diagram-warning, #D97706)">LLM</text>
+      <text x="12" y="21" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="800" style="fill: var(--diagram-amber-label)">LLM</text>
       <text x="12" y="37" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="600" fill="var(--diagram-title, #0F172A)">writes answer</text>
     </g>
 
     <!-- Card 5: Answer -->
     <g transform="translate(710, 24)" filter="url(#shadow-pipe)">
       <rect width="170" height="48" rx="6" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1.5"/>
-      <text x="12" y="21" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="800" fill="var(--diagram-success, #059669)">Answer</text>
+      <text x="12" y="21" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="800" style="fill: var(--diagram-emerald-label)">Answer</text>
       <text x="12" y="37" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" fill="var(--diagram-title, #0F172A)">with source citations</text>
     </g>
   </g>
@@ -261,7 +281,7 @@
       <rect width="280" height="130" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
       <path d="M 0 8 Q 0 0 8 0 L 272 0 Q 280 0 280 8 L 280 32 L 0 32 Z" fill="var(--diagram-surface-strong, #F1F5F9)"/>
       <line x1="0" y1="32" x2="280" y2="32" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
-      <text x="16" y="21" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--diagram-accent, #0284C7)">Retrieve</text>
+      <text x="16" y="21" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" style="fill: var(--diagram-sky-label)">Retrieve</text>
 
       <text x="16" y="52" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="500" fill="var(--diagram-text, #1E293B)">
         <tspan x="16" dy="0">Find the 4 chunks closest in meaning to the</tspan>
@@ -271,7 +291,7 @@
       <g transform="translate(16, 92)">
         <rect width="116" height="22" rx="4" fill="var(--diagram-surface-strong, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
         <text x="58" y="15" font-family="Courier,monospace" font-size="8" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle">similarity search</text>
-        <text x="138" y="15" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--diagram-accent, #0284C7)">FINDS</text>
+        <text x="138" y="15" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" style="fill: var(--diagram-sky-label)">FINDS</text>
       </g>
       <rect width="280" height="130" rx="8" fill="none" stroke="var(--diagram-accent-border, #BAE6FD)" stroke-width="1"/>
     </g>
@@ -301,7 +321,7 @@
       <rect width="280" height="130" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
       <path d="M 0 8 Q 0 0 8 0 L 272 0 Q 280 0 280 8 L 280 32 L 0 32 Z" fill="var(--diagram-surface-strong, #F1F5F9)"/>
       <line x1="0" y1="32" x2="280" y2="32" stroke="var(--diagram-warning-border, #FDE68A)" stroke-width="1"/>
-      <text x="16" y="21" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--diagram-warning, #D97706)">Generate</text>
+      <text x="16" y="21" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" style="fill: var(--diagram-amber-label-2)">Generate</text>
 
       <text x="16" y="52" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="500" fill="var(--diagram-text, #1E293B)">
         <tspan x="16" dy="0">LLM answers only from that supplied context</tspan>
@@ -311,7 +331,7 @@
       <g transform="translate(16, 92)">
         <rect width="116" height="22" rx="4" fill="var(--diagram-surface-strong, #F1F5F9)" stroke="var(--diagram-warning-border, #FDE68A)" stroke-width="1"/>
         <text x="58" y="15" font-family="Courier,monospace" font-size="8" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle">grounded answer</text>
-        <text x="138" y="15" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--diagram-warning, #D97706)">WRITES</text>
+        <text x="138" y="15" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" style="fill: var(--diagram-amber-label)">WRITES</text>
       </g>
       <rect width="280" height="130" rx="8" fill="none" stroke="var(--diagram-warning-border, #FDE68A)" stroke-width="1.5"/>
     </g>
@@ -323,15 +343,15 @@
 
     <!-- Left Specs Tag -->
     <rect x="14" y="14" width="256" height="24" rx="4" fill="var(--diagram-surface-strong, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
-    <text x="24" y="29" font-family="Courier,monospace" font-size="8" font-weight="700" fill="var(--diagram-text, #1E293B)">CHUNKS: <tspan font-weight="800" fill="var(--diagram-warning, #D97706)">300–800 tok, 10–15% overlap</tspan></text>
+    <text x="24" y="29" font-family="Courier,monospace" font-size="8" font-weight="700" fill="var(--diagram-text, #1E293B)">CHUNKS: <tspan font-weight="800" style="fill: var(--diagram-amber-label-2)">300–800 tok, 10–15% overlap</tspan></text>
 
     <!-- Mid Match Tag -->
     <rect x="280" y="14" width="180" height="24" rx="4" fill="var(--diagram-surface-strong, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
-    <text x="290" y="29" font-family="Courier,monospace" font-size="8" font-weight="700" fill="var(--diagram-text, #1E293B)">MATCH: <tspan font-weight="800" fill="var(--diagram-accent, #0284C7)">cosine similarity</tspan></text>
+    <text x="290" y="29" font-family="Courier,monospace" font-size="8" font-weight="700" fill="var(--diagram-text, #1E293B)">MATCH: <tspan font-weight="800" style="fill: var(--diagram-sky-label)">cosine similarity</tspan></text>
 
     <!-- Right Takeaway -->
     <text x="472" y="30" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="800" fill="var(--diagram-title, #0F172A)">
-      Not fine-tuning. Not a new model. <tspan fill="var(--diagram-success, #059669)">Just better context.</tspan>
+      Not fine-tuning. Not a new model. <tspan style="fill: var(--diagram-emerald-label)">Just better context.</tspan>
     </text>
   </g>
 

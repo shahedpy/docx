@@ -135,6 +135,28 @@
         --badge-indigo-text: #FFFFFF;
         --diagram-shadow: rgba(15, 23, 42, 0.06);
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-emerald-label: #047857;
+        --diagram-red-label: #B91C1C;
+        --diagram-orange-label-on-light: #172033;
+        --diagram-amber-label: #B45309;
+        --diagram-sky-label: #000000;
+        --diagram-sky-label-2: #0369A1;
+        --diagram-emerald-label-on-light: #0F172A;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-emerald-label: #34D399;
+          --diagram-red-label: #F87171;
+          --diagram-orange-label-on-light: #451A03;
+          --diagram-amber-label: #FBBF24;
+          --diagram-sky-label: #082F49;
+          --diagram-sky-label-2: #38BDF8;
+          --diagram-emerald-label-on-light: #022C22;
+        }
+      }
     </style>
 
     <filter id="card-shadow-4" x="-4%" y="-4%" width="108%" height="112%">
@@ -151,7 +173,7 @@
     <text x="48" y="29" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-indigo)" letter-spacing="0.5">INGESTION RELIABILITY • GATES &amp; FRESHNESS</text>
 
     <rect x="700" y="14" width="224" height="22" rx="5" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1" />
-    <text x="812" y="29" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-success)" text-anchor="middle">Incremental Ingest • Atomic Sync</text>
+    <text x="812" y="29" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" text-anchor="middle" style="fill: var(--diagram-emerald-label)">Incremental Ingest • Atomic Sync</text>
 
     <text x="36" y="56" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="800" fill="var(--diagram-title)">Pre-Index Chunk Quality Validation &amp; Incremental Synchronization</text>
     <text x="36" y="74" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text-muted)">Catch silent truncation and symbol noise before indexing; use content hashing and atomic updates to prevent zombie chunks.</text>
@@ -161,7 +183,7 @@
   <g id="quality-gates-container" filter="url(#card-shadow-4)">
     <rect x="36" y="88" width="430" height="342" rx="10" fill="var(--diagram-surface)" />
     <path d="M 36 98 A 10 10 0 0 1 46 88 L 456 88 A 10 10 0 0 1 466 98 L 466 114 L 36 114 Z" fill="var(--diagram-danger-surface)" />
-    <text x="48" y="105" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" fill="var(--diagram-danger)">PRE-INDEX CHUNK QUALITY VALIDATION GATES</text>
+    <text x="48" y="105" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" style="fill: var(--diagram-red-label)">PRE-INDEX CHUNK QUALITY VALIDATION GATES</text>
 
     <!-- Gate 1: Silent Truncation Trap (y=122, h=72) -->
     <g transform="translate(50, 122)">
@@ -182,9 +204,9 @@
     <g transform="translate(50, 200)">
       <rect width="402" height="52" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
       <rect x="10" y="8" width="136" height="18" rx="3" fill="var(--diagram-warning)" />
-      <text x="78" y="20.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="800" fill="var(--badge-warning-text)" text-anchor="middle">SYMBOL RATIO CHECK</text>
+      <text x="78" y="20.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="800" text-anchor="middle" style="fill: var(--diagram-orange-label-on-light)">SYMBOL RATIO CHECK</text>
       <rect x="312" y="8" width="80" height="18" rx="3" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="0.7" />
-      <text x="352" y="20.5" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="800" fill="var(--diagram-warning)" text-anchor="middle">alnum &lt; 0.60</text>
+      <text x="352" y="20.5" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="800" text-anchor="middle" style="fill: var(--diagram-amber-label)">alnum &lt; 0.60</text>
 
       <text x="12" y="38" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text)">Rejects binary corruption, garbled OCR specks, and empty delimiters.</text>
     </g>
@@ -193,9 +215,9 @@
     <g transform="translate(50, 258)">
       <rect width="402" height="52" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
       <rect x="10" y="8" width="124" height="18" rx="3" fill="var(--diagram-accent)" />
-      <text x="72" y="20.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="800" fill="var(--badge-accent-text)" text-anchor="middle">MINIMUM TOKENS</text>
+      <text x="72" y="20.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="800" text-anchor="middle" style="fill: var(--diagram-sky-label); fill-opacity: 1">MINIMUM TOKENS</text>
       <rect x="312" y="8" width="80" height="18" rx="3" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="0.7" />
-      <text x="352" y="20.5" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="800" fill="var(--diagram-accent)" text-anchor="middle">tokens &lt; 20</text>
+      <text x="352" y="20.5" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="800" text-anchor="middle" style="fill: var(--diagram-sky-label-2)">tokens &lt; 20</text>
 
       <text x="12" y="38" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text)">Drops orphan fragments lacking standalone semantic meaning.</text>
     </g>
@@ -204,9 +226,9 @@
     <g transform="translate(50, 316)">
       <rect width="402" height="52" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
       <rect x="10" y="8" width="138" height="18" rx="3" fill="var(--diagram-success)" />
-      <text x="79" y="20.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="800" fill="var(--badge-success-text)" text-anchor="middle">SENTENCE BOUNDARY</text>
+      <text x="79" y="20.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="800" text-anchor="middle" style="fill: var(--diagram-emerald-label-on-light)">SENTENCE BOUNDARY</text>
       <rect x="312" y="8" width="80" height="18" rx="3" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="0.7" />
-      <text x="352" y="20.5" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="800" fill="var(--diagram-success)" text-anchor="middle">ENDS [.!?]</text>
+      <text x="352" y="20.5" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="800" text-anchor="middle" style="fill: var(--diagram-emerald-label)">ENDS [.!?]</text>
 
       <text x="12" y="38" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text)">Ensures chunk does not terminate mid-sentence or mid-clause.</text>
     </g>
@@ -246,7 +268,7 @@
       <!-- Op 1: Update -->
       <g transform="translate(10, 8)">
         <rect width="86" height="18" rx="3" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="0.7" />
-        <text x="43" y="12.5" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="800" fill="var(--diagram-warning)" text-anchor="middle">1. UPDATE</text>
+        <text x="43" y="12.5" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="800" text-anchor="middle" style="fill: var(--diagram-amber-label)">1. UPDATE</text>
         <text x="96" y="13" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" fill="var(--diagram-title)">Atomic Chunk Replacement</text>
         <text x="96" y="26" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text-muted)">Delete old chunks BEFORE writing new ones. Prevents orphaned zombies.</text>
       </g>
@@ -254,7 +276,7 @@
       <!-- Op 2: Delete -->
       <g transform="translate(10, 50)">
         <rect width="86" height="18" rx="3" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="0.7" />
-        <text x="43" y="12.5" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="800" fill="var(--diagram-danger)" text-anchor="middle">2. DELETE</text>
+        <text x="43" y="12.5" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="800" text-anchor="middle" style="fill: var(--diagram-red-label)">2. DELETE</text>
         <text x="96" y="13" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" fill="var(--diagram-title)">Immediate Source Propagation</text>
         <text x="96" y="26" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text-muted)">Propagate doc deletions to vector store instantly to stop data leaks.</text>
       </g>
@@ -262,7 +284,7 @@
       <!-- Op 3: Reprocess -->
       <g transform="translate(10, 92)">
         <rect width="86" height="18" rx="3" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="0.7" />
-        <text x="43" y="12.5" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="800" fill="var(--diagram-accent)" text-anchor="middle">3. REPROCESS</text>
+        <text x="43" y="12.5" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="800" text-anchor="middle" style="fill: var(--diagram-sky-label-2)">3. REPROCESS</text>
         <text x="96" y="13" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" fill="var(--diagram-title)">Embedding Model Version Guard</text>
         <text x="96" y="26" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text-muted)">Rebuild corpus when embedder changes to avoid vector space drift.</text>
       </g>

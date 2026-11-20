@@ -143,6 +143,22 @@
           repeatCount: 0 !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-sky-label: #0369A1;
+        --diagram-amber-label: #B45309;
+        --diagram-emerald-label: #047857;
+        --diagram-slate-label: #526176;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-sky-label: #38BDF8;
+          --diagram-amber-label: #FBBF24;
+          --diagram-emerald-label: #34D399;
+          --diagram-slate-label: #A8B6C8;
+        }
+      }
     </style>
     <filter id="shadow-runtime" x="-4%" y="-4%" width="108%" height="112%">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
@@ -167,7 +183,7 @@
   <!-- Header -->
   <g id="header-runtime">
     <rect x="36" y="14" width="220" height="22" rx="5" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
-    <text x="48" y="29" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-accent)" letter-spacing="0.5">ONLINE RUNTIME PIPELINE</text>
+    <text x="48" y="29" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" letter-spacing="0.5" style="fill: var(--diagram-sky-label)">ONLINE RUNTIME PIPELINE</text>
 
     <!-- Top-Right Architecture Chip -->
     <rect x="668" y="14" width="256" height="22" rx="5" fill="var(--diagram-indigo-surface)" stroke="var(--diagram-indigo-border)" stroke-width="1" />
@@ -218,13 +234,13 @@
   <g id="card-run-stage1" filter="url(#shadow-runtime)">
     <rect x="36" y="88" width="162" height="292" rx="9" fill="var(--diagram-surface)" />
     <path d="M 36 97 A 9 9 0 0 1 45 88 L 189 88 A 9 9 0 0 1 198 97 L 198 114 L 36 114 Z" fill="var(--diagram-accent-surface)" />
-    <text x="46" y="104" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-accent)">1. QUERY EMBED</text>
+    <text x="46" y="104" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" style="fill: var(--diagram-sky-label)">1. QUERY EMBED</text>
 
     <!-- Question Input -->
     <g transform="translate(46, 124)">
       <rect width="142" height="50" rx="5" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
       <text x="8" y="15" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="750" fill="var(--diagram-title)">User Question (x)</text>
-      <text x="8" y="30" font-family="Courier,monospace" font-size="8" fill="var(--diagram-accent)">"What is RAG?"</text>
+      <text x="8" y="30" font-family="Courier,monospace" font-size="8" style="fill: var(--diagram-sky-label)">"What is RAG?"</text>
       <text x="8" y="42" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text-muted)">Raw incoming text</text>
     </g>
 
@@ -234,17 +250,17 @@
       <text x="8" y="15" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="750" fill="var(--diagram-title)">Dense Encoding</text>
       <text x="8" y="30" font-family="Courier,monospace" font-size="7.5" fill="var(--diagram-text)">model.encode([q])</text>
       <text x="8" y="42" font-family="Courier,monospace" font-size="7.5" fill="var(--diagram-text)">.astype('float32')</text>
-      <text x="8" y="58" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="750" fill="var(--diagram-accent)">L2 Normalization:</text>
-      <text x="8" y="70" font-family="Courier,monospace" font-size="7.5" fill="var(--diagram-accent)">faiss.normalize_L2(q)</text>
+      <text x="8" y="58" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="750" style="fill: var(--diagram-sky-label)">L2 Normalization:</text>
+      <text x="8" y="70" font-family="Courier,monospace" font-size="7.5" style="fill: var(--diagram-sky-label)">faiss.normalize_L2(q)</text>
       <text x="8" y="82" font-family="Times,serif" font-style="italic" font-size="8" fill="var(--diagram-text-muted)">||q||₂ = 1.0 (Unit norm)</text>
     </g>
 
     <!-- Vector Tag -->
     <g transform="translate(46, 282)">
       <rect width="142" height="42" rx="5" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
-      <text x="71" y="16" font-family="Courier,monospace" font-size="8" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">[0.12, -0.37, ...]</text>
+      <text x="71" y="16" font-family="Courier,monospace" font-size="8" font-weight="700" text-anchor="middle" style="fill: var(--diagram-sky-label)">[0.12, -0.37, ...]</text>
       <text x="71" y="28" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text-muted)" text-anchor="middle">Dense Query Vector</text>
-      <text x="71" y="38" font-family="Times,serif" font-style="italic" font-size="9" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">q ∈ ℝ³⁸⁴</text>
+      <text x="71" y="38" font-family="Times,serif" font-style="italic" font-size="9" font-weight="700" text-anchor="middle" style="fill: var(--diagram-sky-label)">q ∈ ℝ³⁸⁴</text>
     </g>
 
     <text x="117" y="366" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" fill="var(--diagram-text-muted)" text-anchor="middle">Normalized Query Vector</text>
@@ -255,7 +271,7 @@
   <g id="card-run-stage2" filter="url(#shadow-runtime)">
     <rect x="218" y="88" width="162" height="292" rx="9" fill="var(--diagram-surface)" />
     <path d="M 218 97 A 9 9 0 0 1 227 88 L 371 88 A 9 9 0 0 1 380 97 L 380 114 L 218 114 Z" fill="var(--diagram-warning-surface)" />
-    <text x="228" y="104" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-warning)">2. METADATA FILTER</text>
+    <text x="228" y="104" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" style="fill: var(--diagram-amber-label)">2. METADATA FILTER</text>
 
     <!-- Funnel Graphic -->
     <g transform="translate(279, 124)">
@@ -271,13 +287,13 @@
       <text x="8" y="46" font-family="Courier,monospace" font-size="7.5" fill="var(--diagram-text)">doc_type in ['wiki']</text>
       <text x="8" y="60" font-family="Courier,monospace" font-size="7.5" fill="var(--diagram-text)">updated_at &gt;= 2024</text>
       <text x="8" y="74" font-family="Courier,monospace" font-size="7.5" fill="var(--diagram-text)">acl_role == 'admin'</text>
-      <text x="8" y="90" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="700" fill="var(--diagram-warning)">Prunes vector index</text>
+      <text x="8" y="90" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="700" style="fill: var(--diagram-amber-label)">Prunes vector index</text>
     </g>
 
     <!-- Security Isolation Tag -->
     <g transform="translate(228, 282)">
       <rect width="142" height="42" rx="5" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1" />
-      <text x="71" y="16" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="750" fill="var(--diagram-warning)" text-anchor="middle">Authorization Filter</text>
+      <text x="71" y="16" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="750" text-anchor="middle" style="fill: var(--diagram-amber-label)">Authorization Filter</text>
       <text x="71" y="28" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text)" text-anchor="middle">Filter results; test authorization</text>
       <text x="71" y="38" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text)" text-anchor="middle">before model exposure</text>
     </g>
@@ -295,7 +311,7 @@
     <!-- FAISS Search Execution -->
     <g transform="translate(410, 124)">
       <rect width="144" height="66" rx="5" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
-      <text x="8" y="15" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="750" fill="var(--diagram-accent)">Bi-Encoder Match</text>
+      <text x="8" y="15" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="750" style="fill: var(--diagram-sky-label)">Bi-Encoder Match</text>
       <text x="8" y="30" font-family="Courier,monospace" font-size="7.5" fill="var(--diagram-text)">D, I = index.search(</text>
       <text x="14" y="42" font-family="Courier,monospace" font-size="7.5" fill="var(--diagram-text)">q_emb, top_k=20)</text>
       <text x="8" y="56" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text-muted)">Measure recall and latency</text>
@@ -305,7 +321,7 @@
     <g transform="translate(410, 200)">
       <rect width="144" height="72" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
       <text x="8" y="15" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="750" fill="var(--diagram-title)">Inner Product Score</text>
-      <text x="72" y="32" font-family="Times,serif" font-style="italic" font-size="10" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">score(q, d) = q · d</text>
+      <text x="72" y="32" font-family="Times,serif" font-style="italic" font-size="10" font-weight="700" text-anchor="middle" style="fill: var(--diagram-sky-label)">score(q, d) = q · d</text>
       <text x="8" y="48" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text)">D = scores; I = indices</text>
       <text x="8" y="60" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text)">I = document indices</text>
     </g>
@@ -314,7 +330,7 @@
     <g transform="translate(410, 282)">
       <rect width="144" height="42" rx="5" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="1" />
       <text x="72" y="16" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="750" fill="var(--diagram-title)" text-anchor="middle">Candidate Pool</text>
-      <text x="72" y="29" font-family="Times,serif" font-style="italic" font-size="9.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">d₁, d₂, ..., d₂₀</text>
+      <text x="72" y="29" font-family="Times,serif" font-style="italic" font-size="9.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-sky-label)">d₁, d₂, ..., d₂₀</text>
       <text x="72" y="38" font-family="Inter,Arial,sans-serif" font-size="7" fill="var(--diagram-text-muted)" text-anchor="middle">Top-20 broad candidates</text>
     </g>
 
@@ -363,7 +379,7 @@
   <g id="card-run-stage5" filter="url(#shadow-runtime)">
     <rect x="770" y="88" width="154" height="292" rx="9" fill="var(--diagram-surface)" />
     <path d="M 770 97 A 9 9 0 0 1 779 88 L 915 88 A 9 9 0 0 1 924 97 L 924 114 L 770 114 Z" fill="var(--diagram-success-surface)" />
-    <text x="780" y="104" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-success)">5. LLM GENERATION</text>
+    <text x="780" y="104" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" style="fill: var(--diagram-emerald-label)">5. LLM GENERATION</text>
 
     <!-- Augmented Prompt Box -->
     <g transform="translate(780, 124)">
@@ -371,13 +387,13 @@
       <text x="8" y="15" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="750" fill="var(--diagram-title)">Augmented Prompt</text>
       <text x="8" y="28" font-family="Courier,monospace" font-size="7" fill="var(--diagram-text-muted)">Context: {d*₁, d*₂}</text>
       <text x="8" y="40" font-family="Courier,monospace" font-size="7" fill="var(--diagram-text-muted)">Question: {query}</text>
-      <text x="8" y="56" font-family="Inter,Arial,sans-serif" font-size="7" font-weight="700" fill="var(--diagram-success)">Grounding boundary</text>
+      <text x="8" y="56" font-family="Inter,Arial,sans-serif" font-size="7" font-weight="700" style="fill: var(--diagram-emerald-label)">Grounding boundary</text>
     </g>
 
     <!-- LLM Engine -->
     <g transform="translate(780, 200)">
       <rect width="134" height="72" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-success-border)" stroke-width="1" />
-      <text x="8" y="15" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="750" fill="var(--diagram-success)">LLM Foundation</text>
+      <text x="8" y="15" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="750" style="fill: var(--diagram-emerald-label)">LLM Foundation</text>
       <text x="8" y="30" font-family="Courier,monospace" font-size="7" fill="var(--diagram-text)">generator(prompt,</text>
       <text x="14" y="42" font-family="Courier,monospace" font-size="7" fill="var(--diagram-text)">max_tokens=200)</text>
       <text x="8" y="56" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text-muted)">Example setting: T ≤ 0.2</text>
@@ -387,12 +403,12 @@
     <!-- Grounded Answer Tag -->
     <g transform="translate(780, 282)">
       <rect width="134" height="42" rx="5" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1" />
-      <text x="67" y="16" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="750" fill="var(--diagram-success)" text-anchor="middle">Generated Answer</text>
+      <text x="67" y="16" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="750" text-anchor="middle" style="fill: var(--diagram-emerald-label)">Generated Answer</text>
       <text x="67" y="28" font-family="Times,serif" font-style="italic" font-size="10" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">y</text>
-      <text x="67" y="38" font-family="Inter,Arial,sans-serif" font-size="7" fill="var(--diagram-text-muted)" text-anchor="middle">May include source IDs</text>
+      <text x="67" y="38" font-family="Inter,Arial,sans-serif" font-size="7" text-anchor="middle" style="fill: var(--diagram-slate-label)">May include source IDs</text>
     </g>
 
-    <text x="847" y="366" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">Answer with source IDs</text>
+    <text x="847" y="366" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label)">Answer with source IDs</text>
     <rect x="770" y="88" width="154" height="292" rx="9" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
   </g>
 
