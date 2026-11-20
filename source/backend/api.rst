@@ -20,8 +20,8 @@ Application Programming Interfaces
 
 API stands for **Application Programming Interface**. It allows two applications to communicate with each other.
 
-For concise interview review, see :doc:`API Interview Questions: Fundamentals
-and HTTP Semantics <api_interview_questions>`.
+For a concise architectural reference, see :doc:`API Architecture Reference:
+Fundamentals and HTTP Semantics <api_architecture>`.
 
 Real-Life Example
 -----------------

@@ -1,15 +1,15 @@
-API Interview Questions: Fundamentals and HTTP Semantics
-========================================================
+API Architecture Reference: Fundamentals and HTTP Semantics
+===========================================================
 
-This review set turns the visible API questions into concise interview
-answers. It covers API basics, REST constraints, and common HTTP semantics.
-For deeper explanations, follow the links to the canonical API and HTTP guides.
+This reference guide provides concise, structured explanations of core API
+concepts, REST architectural constraints, and HTTP semantics. For deeper
+explanations, follow the links to the canonical API and HTTP guides.
 
 API Fundamentals
 ----------------
 
-What Is an API?
-~~~~~~~~~~~~~~~
+API Definition and Contract Principles
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 An **Application Programming Interface (API)** is a defined interface that
 lets software components request capabilities or exchange data. Its contract
@@ -19,16 +19,16 @@ service; it does not have to use HTTP.
 
 See :ref:`api-what-is-an-api` for the API overview.
 
-How Is an API Different from a Web Service?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+APIs vs. Web Services
+~~~~~~~~~~~~~~~~~~~~~
 
 An **API** is the broader concept: an interface and contract between software
 components. A **web service** exposes an API over a network using web
 protocols. A library function is an API, but it is not a web service. A web
 service can use REST, SOAP, or another interface style.
 
-How Does an HTTP API Work?
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+HTTP API Execution Model
+~~~~~~~~~~~~~~~~~~~~~~~~
 
 A client sends an HTTP request to a server implementation. The server parses
 the method, target URI, headers, and optional body; applies authentication,
@@ -47,8 +47,8 @@ separate server component or a direct database connection.
 
 See :ref:`api-how-rest-works` for the request lifecycle.
 
-What Are the Main Parts of an HTTP API Exchange?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Anatomy of an HTTP API Exchange
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - **Method**: The request semantics, such as ``GET`` or ``PATCH``.
 - **Target URI**: The resource address, including its path and any query
@@ -62,8 +62,8 @@ common, but the credential mechanism depends on the API contract.
 
 See :ref:`essential-api-terms` for the illustrated API vocabulary.
 
-What Are Common API Types?
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+Common API Architectural Styles
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 APIs can be grouped by who may use them or by how they combine operations:
 
@@ -82,8 +82,8 @@ For the broader catalog, see :ref:`api-terms-every-developer-should-know`.
 REST Concepts
 -------------
 
-What Is a REST API?
-~~~~~~~~~~~~~~~~~~~
+REST Architecture Fundamentals
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 **Representational State Transfer (REST)** is an architectural style for
 distributed hypermedia systems. A REST API follows REST's architectural
@@ -92,8 +92,8 @@ JSON over HTTP alone does not make an API RESTful.
 
 See :ref:`api-term-rest` for the canonical REST explanation.
 
-What Constraints Define REST?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Core Constraints of REST
+~~~~~~~~~~~~~~~~~~~~~~~~
 
 REST has five required constraints and one optional constraint:
 
@@ -118,8 +118,8 @@ The four uniform-interface items are parts of one constraint, not four
 additional top-level constraints. See Roy Fielding's
 `REST dissertation <https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm>`__.
 
-How Do REST and SOAP Differ?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+REST vs. SOAP Architecture
+~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. list-table:: REST and SOAP describe different things
    :header-rows: 1
@@ -150,8 +150,8 @@ specification. See the
 HTTP and Resource Semantics
 ---------------------------
 
-What Is an API Endpoint?
-~~~~~~~~~~~~~~~~~~~~~~~~
+API Endpoints and URI Structure
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 An **endpoint** is a URI at which an API exposes a resource or operation. In
 an HTTP API, the method and target URI describe the core operation; parameters,
@@ -162,8 +162,8 @@ that resource.
 
 See :ref:`api-term-endpoint` for URI structure and parameters.
 
-What Is HTTP?
-~~~~~~~~~~~~~
+HTTP Protocol Role and Semantics
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 **HTTP** is an application-layer protocol for exchanging requests and
 responses between clients and servers. Methods describe request semantics;
@@ -173,8 +173,8 @@ representations.
 See :doc:`HTTP <../networking/http>` for message structure, methods, headers,
 and status codes.
 
-How Does HTTPS Differ from HTTP?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+HTTPS and Transport Layer Security
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 **HTTPS is HTTP carried over Transport Layer Security (TLS).** TLS protects
 the connection against eavesdropping and tampering and lets the client
@@ -186,8 +186,8 @@ web API traffic, including traffic on internal networks.
 See :doc:`HTTP vs HTTPS <../networking/http>` and
 `RFC 8446, TLS 1.3 <https://www.rfc-editor.org/rfc/rfc8446.html>`__.
 
-What Are the Main HTTP Methods?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Primary HTTP Methods
+~~~~~~~~~~~~~~~~~~~~
 
 .. list-table:: Common HTTP API methods
    :header-rows: 1
@@ -213,8 +213,8 @@ What Are the Main HTTP Methods?
 These are common API methods, not the complete set defined by HTTP. See
 `RFC 9110, HTTP Semantics <https://www.rfc-editor.org/rfc/rfc9110.html>`__.
 
-What Do Safe and Idempotent Mean?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Safety and Idempotency Semantics
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 **Safe** means the client does not request a change to the target resource.
 **Idempotent** means repeating an identical request has the same intended
@@ -233,8 +233,8 @@ RFC 9110 defines ``GET``, ``HEAD``, ``OPTIONS``, and ``TRACE`` as safe, and
 defines ``PUT``, ``DELETE``, and safe methods as idempotent. See
 :ref:`api-term-http-methods` for the API-focused summary.
 
-How Do GET and POST Differ?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~
+GET vs. POST Semantics
+~~~~~~~~~~~~~~~~~~~~~~~
 
 ``GET`` requests a representation and is safe and idempotent. ``POST`` asks
 the target resource to process the submitted representation according to that
@@ -247,8 +247,8 @@ while ``POST /v1/users`` may submit a representation for creating a user.
 Putting data in a request body or URI is a common convention, not the
 definition of either method.
 
-How Do PUT and PATCH Differ?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+PUT vs. PATCH for Updates
+~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ``PUT`` asks the server to create or replace the state of the known target
 resource using the enclosed representation. ``PATCH`` applies a patch
@@ -270,8 +270,8 @@ contract. A patch format such as JSON Merge Patch defines its own rules for
 fields that are absent or set to ``null``. See
 `RFC 5789, PATCH Method for HTTP <https://www.rfc-editor.org/rfc/rfc5789.html>`__.
 
-When Should an API Use DELETE?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+DELETE Method Semantics
+~~~~~~~~~~~~~~~~~~~~~~~
 
 Use ``DELETE`` when the client requests removal of the target resource's
 association or current functionality. HTTP does not require the server to
@@ -280,8 +280,8 @@ or soft-delete data according to its contract and retention rules. Repeating
 the same ``DELETE`` has the same intended effect, but a later response may be
 different (for example, ``204 No Content`` followed by ``404 Not Found``).
 
-What Is Idempotency in an API?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Idempotency and Reliable Execution
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Idempotency is a property of the intended server-side effect: making the
 same request more than once leaves the target in the same requested state as
