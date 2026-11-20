@@ -135,6 +135,20 @@
       @media (prefers-reduced-motion: reduce) {
         .flow-packet, animateMotion { display: none !important; }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-red-label: #B91C1C;
+        --diagram-red-label-2: #DC2626;
+        --diagram-blue-label: #000000;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-red-label: #FB7185;
+          --diagram-red-label-2: #FB7185;
+          --diagram-blue-label: #0F172A;
+        }
+      }
     </style>
     <filter id="shadow-bm" x="-5%" y="-5%" width="110%" height="114%">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .05)"/>
@@ -154,7 +168,7 @@
   <rect width="960" height="462" rx="16" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
 
   <!-- Header -->
-  <text x="28" y="32" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="var(--diagram-accent, #D9482B)">GIT / BRANCHING &amp; MERGING</text>
+  <text x="28" y="32" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.8" style="fill: var(--diagram-red-label)">GIT / BRANCHING &amp; MERGING</text>
   <text x="28" y="60" font-family="Inter,Arial,sans-serif" font-size="24" font-weight="700" fill="var(--diagram-title, #0F172A)">Isolate Ideas on a Branch, Then Merge Back</text>
   <text x="28" y="83" font-family="Inter,Arial,sans-serif" font-size="13.5" fill="var(--diagram-text-muted, #526176)">A branch lets you develop safely without breaking main; git merge joins both lines of work in a merge commit.</text>
 
@@ -186,12 +200,12 @@
     </circle>
 
     <!-- Annotation labels on curves -->
-    <text x="392" y="190" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" text-anchor="end" fill="var(--diagram-accent, #D9482B)">git switch -c add-quiz</text>
+    <text x="392" y="190" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" text-anchor="end" style="fill: var(--diagram-red-label-2)">git switch -c add-quiz</text>
     <text x="676" y="190" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" text-anchor="start" fill="var(--diagram-success, #087A55)">git merge add-quiz</text>
 
     <!-- Branch pointer pill: add-quiz pointing to c15dfdb -->
     <rect x="488" y="142" width="84" height="22" rx="6" fill="var(--diagram-accent, #D9482B)"/>
-    <text x="530" y="157" font-family="ui-monospace,Menlo,monospace" font-size="11.5" font-weight="700" text-anchor="middle" fill="var(--badge-accent-text, #FFFFFF)">add-quiz</text>
+    <text x="530" y="157" font-family="ui-monospace,Menlo,monospace" font-size="11.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-blue-label); fill-opacity: 1">add-quiz</text>
     <path d="M 572 153 L 588 153 Q 596 153 596 161 L 596 164" fill="none" stroke="var(--diagram-accent, #D9482B)" stroke-width="1.5" marker-end="url(#arrow-bm-accent)"/>
 
     <!-- Main pointer pill pointing left to merge commit 233b99b -->

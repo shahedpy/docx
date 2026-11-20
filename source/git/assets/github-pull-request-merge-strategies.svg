@@ -119,6 +119,18 @@
       @media (prefers-reduced-motion: reduce) {
         .flow-packet, animateMotion { display: none !important; }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-red-label: #B91C1C;
+        --diagram-blue-label: #000000;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-red-label: #FB7185;
+          --diagram-blue-label: #0F172A;
+        }
+      }
     </style>
     <filter id="shadow-pr" x="-5%" y="-5%" width="110%" height="114%">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .05)"/>
@@ -135,7 +147,7 @@
   <rect width="960" height="440" rx="16" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
 
   <!-- Title -->
-  <text x="28" y="32" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="var(--diagram-accent, #D9482B)">GITHUB / PULL REQUESTS &amp; MERGE OPTIONS</text>
+  <text x="28" y="32" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.8" style="fill: var(--diagram-red-label)">GITHUB / PULL REQUESTS &amp; MERGE OPTIONS</text>
   <text x="28" y="60" font-family="Inter,Arial,sans-serif" font-size="24" font-weight="700" fill="var(--diagram-title, #0F172A)">Review Before Merging, Then Choose a Merge Strategy</text>
   <text x="28" y="83" font-family="Inter,Arial,sans-serif" font-size="13.5" fill="var(--diagram-text-muted, #526176)">A pull request gates changes behind discussion, checks, and diff review before updating main.</text>
 
@@ -194,8 +206,8 @@
     <circle cx="200" cy="276" r="7" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent, #D9482B)" stroke-width="2.5"/>
     <circle cx="244" cy="318" r="9" fill="var(--diagram-success, #087A55)"/>
     <text x="244" y="322" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" text-anchor="middle" fill="var(--badge-success-text, #FFFFFF)">M</text>
-    <text x="182" y="264" font-family="ui-monospace,Menlo,monospace" font-size="10" text-anchor="middle" fill="var(--diagram-accent, #D9482B)">B1 &#x2192; B2</text>
-    <text x="274" y="322" font-family="ui-monospace,Menlo,monospace" font-size="10.5" font-weight="700" fill="var(--diagram-primary, #2563EB)">main</text>
+    <text x="182" y="264" font-family="ui-monospace,Menlo,monospace" font-size="10" text-anchor="middle" style="fill: var(--diagram-red-label)">B1 &#x2192; B2</text>
+    <text x="263" y="322" font-family="ui-monospace,Menlo,monospace" font-size="10.5" font-weight="700" fill="var(--diagram-primary, #2563EB)">main</text>
 
     <!-- Description -->
     <text x="44" y="366" font-family="Inter,Arial,sans-serif" font-size="12" fill="var(--diagram-text, #172033)">
@@ -224,7 +236,7 @@
     <circle cx="504" cy="276" r="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent, #D9482B)" stroke-width="2" stroke-dasharray="2 2"/>
     <circle cx="542" cy="318" r="9" fill="var(--diagram-primary, #2563EB)"/>
     <text x="542" y="322" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" text-anchor="middle" fill="var(--badge-primary-text, #FFFFFF)">S</text>
-    <text x="486" y="264" font-family="ui-monospace,Menlo,monospace" font-size="10" text-anchor="middle" fill="var(--diagram-accent, #D9482B)">B1 + B2 &#x2192; S</text>
+    <text x="486" y="264" font-family="ui-monospace,Menlo,monospace" font-size="10" text-anchor="middle" style="fill: var(--diagram-red-label)">B1 + B2 &#x2192; S</text>
     <text x="572" y="322" font-family="ui-monospace,Menlo,monospace" font-size="10.5" font-weight="700" fill="var(--diagram-primary, #2563EB)">main</text>
 
     <!-- Description -->
@@ -241,7 +253,7 @@
     <rect x="648" y="200" width="284" height="220" rx="12" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow-pr)"/>
     <path d="M 648 212 Q 648 200 660 200 L 920 200 Q 932 200 932 212 L 932 238 L 648 238 Z" fill="var(--diagram-accent-surface, #FFF4F1)"/>
     <line x1="648" y1="238" x2="932" y2="238" stroke="var(--diagram-accent-border, #F5B8AA)" stroke-width="1"/>
-    <text x="790" y="224" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="var(--diagram-accent, #D9482B)">Rebase and merge</text>
+    <text x="790" y="224" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" text-anchor="middle" style="fill: var(--diagram-red-label)">Rebase and merge</text>
 
     <!-- Mini Graph: B1' and B2' replayed linearly onto main -->
     <rect x="664" y="252" width="252" height="90" rx="8" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
@@ -249,10 +261,10 @@
     <circle cx="688" cy="318" r="7" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-primary, #2563EB)" stroke-width="2.5"/>
     <circle cx="736" cy="318" r="7" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-primary, #2563EB)" stroke-width="2.5"/>
     <rect x="782" y="308" width="28" height="20" rx="10" fill="var(--diagram-accent, #D9482B)"/>
-    <text x="796" y="321.5" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--badge-accent-text, #FFFFFF)">B1'</text>
+    <text x="796" y="321.5" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-blue-label); fill-opacity: 1">B1'</text>
     <rect x="838" y="308" width="28" height="20" rx="10" fill="var(--diagram-accent, #D9482B)"/>
-    <text x="852" y="321.5" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--badge-accent-text, #FFFFFF)">B2'</text>
-    <text x="824" y="294" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="600" text-anchor="middle" fill="var(--diagram-accent, #D9482B)">Replayed linearly</text>
+    <text x="852" y="321.5" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-blue-label); fill-opacity: 1">B2'</text>
+    <text x="824" y="294" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="600" text-anchor="middle" style="fill: var(--diagram-red-label)">Replayed linearly</text>
     <text x="884" y="322" font-family="ui-monospace,Menlo,monospace" font-size="10.5" font-weight="700" fill="var(--diagram-primary, #2563EB)">main</text>
 
     <!-- Description -->

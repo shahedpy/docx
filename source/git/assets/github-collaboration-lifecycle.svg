@@ -119,6 +119,22 @@
       @media (prefers-reduced-motion: reduce) {
         .flow-packet, animateMotion { display: none !important; }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-red-label: #B91C1C;
+        --diagram-amber-label: #B45309;
+        --diagram-emerald-label: #047857;
+        --diagram-red-label-2: #DC2626;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-red-label: #FB7185;
+          --diagram-amber-label: #FBBF24;
+          --diagram-emerald-label: #34D399;
+          --diagram-red-label-2: #FB7185;
+        }
+      }
     </style>
     <filter id="shadow-cl" x="-5%" y="-5%" width="110%" height="114%">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .05)"/>
@@ -153,7 +169,7 @@
     <rect x="10" y="48" width="140" height="58" rx="7" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
     <text x="18" y="68" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title, #0F172A)">#42 Login Crash</text>
     <rect x="18" y="78" width="46" height="18" rx="5" fill="var(--diagram-accent-surface, #FFF4F1)" stroke="var(--diagram-accent-border, #FCA5A5)" stroke-width="1"/>
-    <text x="41" y="90" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-accent, #D9482B)">bug</text>
+    <text x="41" y="90" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="700" style="fill: var(--diagram-red-label)">bug</text>
     <rect x="70" y="78" width="68" height="18" rx="5" fill="var(--diagram-primary-surface, #EFF6FF)" stroke="var(--diagram-primary-border, #93C5FD)" stroke-width="1"/>
     <text x="104" y="90" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9" font-weight="700" fill="var(--diagram-primary, #2563EB)">auth-team</text>
 
@@ -177,7 +193,7 @@
     <rect x="0" y="0" width="160" height="6" fill="var(--diagram-amber, #D97706)" clip-path="url(#collab-stage-clip)"/>
     
     <rect x="12" y="14" width="26" height="26" rx="7" fill="var(--diagram-amber-surface, #FFFBEB)" stroke="var(--diagram-amber-border, #FCD34D)" stroke-width="1"/>
-    <text x="25" y="32" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="800" fill="var(--diagram-amber, #D97706)">2</text>
+    <text x="25" y="32" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="800" style="fill: var(--diagram-amber-label)">2</text>
     <text x="46" y="26" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5" font-weight="700" fill="var(--diagram-title, #0F172A)">Project Board</text>
     <text x="46" y="39" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text-muted, #475569)">Kanban tracking</text>
 
@@ -185,10 +201,10 @@
     <rect x="10" y="48" width="140" height="58" rx="7" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
     <text x="18" y="68" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-title, #0F172A)">Sprint: In Progress</text>
     <rect x="16" y="78" width="128" height="18" rx="5" fill="var(--diagram-amber-surface, #FFFBEB)" stroke="var(--diagram-amber-border, #FCD34D)" stroke-width="1"/>
-    <text x="80" y="90" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9" font-weight="700" fill="var(--diagram-amber, #D97706)">To Do → In Progress</text>
+    <text x="80" y="90" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9" font-weight="700" style="fill: var(--diagram-amber-label)">To Do → In Progress</text>
 
     <text x="12" y="122" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" fill="var(--diagram-text, #1E293B)">
-      <tspan x="12" dy="0" font-weight="700" fill="var(--diagram-amber, #D97706)">Action:</tspan>
+      <tspan x="12" dy="0" font-weight="700" style="fill: var(--diagram-amber-label)">Action:</tspan>
       <tspan x="12" dy="15" fill="var(--diagram-text, #1E293B)">Card linked to #42;</tspan>
       <tspan x="12" dy="15" fill="var(--diagram-text-muted, #475569)">sprint status synced.</tspan>
     </text>
@@ -215,7 +231,7 @@
     <rect x="10" y="48" width="140" height="58" rx="7" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
     <text x="16" y="68" font-family="ui-monospace, monospace" font-size="10" font-weight="600" fill="var(--diagram-purple, #7C3AED)">fix/login-crash</text>
     <text x="16" y="82" font-family="ui-monospace, monospace" font-size="9.5" fill="var(--diagram-text, #1E293B)">PR #43: Fixes #42</text>
-    <text x="16" y="96" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9" font-weight="600" fill="var(--diagram-success, #059669)">CI: 4 checks pass</text>
+    <text x="16" y="96" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9" font-weight="600" style="fill: var(--diagram-emerald-label)">CI: 4 checks pass</text>
 
     <text x="12" y="122" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" fill="var(--diagram-text, #1E293B)">
       <tspan x="12" dy="0" font-weight="700" fill="var(--diagram-purple, #7C3AED)">Action:</tspan>
@@ -237,7 +253,7 @@
     <rect x="0" y="0" width="160" height="6" fill="var(--diagram-accent, #D9482B)" clip-path="url(#collab-stage-clip)"/>
     
     <rect x="12" y="14" width="26" height="26" rx="7" fill="var(--diagram-accent-surface, #FFF4F1)" stroke="var(--diagram-accent-border, #FCA5A5)" stroke-width="1"/>
-    <text x="25" y="32" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="800" fill="var(--diagram-accent, #D9482B)">4</text>
+    <text x="25" y="32" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="800" style="fill: var(--diagram-red-label)">4</text>
     <text x="46" y="26" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5" font-weight="700" fill="var(--diagram-title, #0F172A)">Code Review</text>
     <text x="46" y="39" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text-muted, #475569)">Diff &amp; feedback</text>
 
@@ -245,11 +261,11 @@
     <rect x="10" y="48" width="140" height="58" rx="7" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
     <text x="18" y="68" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title, #0F172A)">Reviewers Gate</text>
     <rect x="16" y="78" width="66" height="18" rx="5" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #6EE7B7)" stroke-width="1"/>
-    <text x="49" y="90" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9" font-weight="700" fill="var(--diagram-success, #059669)">Approved</text>
+    <text x="49" y="90" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9" font-weight="700" style="fill: var(--diagram-emerald-label)">Approved</text>
     <text x="90" y="90" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9" font-weight="500" fill="var(--diagram-text-muted, #475569)">2 reviews</text>
 
     <text x="12" y="122" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" fill="var(--diagram-text, #1E293B)">
-      <tspan x="12" dy="0" font-weight="700" fill="var(--diagram-accent, #D9482B)">Action:</tspan>
+      <tspan x="12" dy="0" font-weight="700" style="fill: var(--diagram-red-label-2)">Action:</tspan>
       <tspan x="12" dy="15" fill="var(--diagram-text, #1E293B)">Line-by-line diffs,</tspan>
       <tspan x="12" dy="15" fill="var(--diagram-text-muted, #475569)">comments &amp; approval.</tspan>
     </text>
@@ -268,18 +284,18 @@
     <rect x="0" y="0" width="160" height="6" fill="var(--diagram-success, #059669)" clip-path="url(#collab-stage-clip)"/>
     
     <rect x="12" y="14" width="26" height="26" rx="7" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #6EE7B7)" stroke-width="1"/>
-    <text x="25" y="32" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="800" fill="var(--diagram-success, #059669)">5</text>
+    <text x="25" y="32" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="800" style="fill: var(--diagram-emerald-label)">5</text>
     <text x="46" y="26" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5" font-weight="700" fill="var(--diagram-title, #0F172A)">Merge &amp; Close</text>
     <text x="46" y="39" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text-muted, #475569)">Auto-resolution</text>
 
     <!-- Card Body Details -->
     <rect x="10" y="48" width="140" height="58" rx="7" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
-    <text x="18" y="68" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-success, #059669)">Merged into main</text>
+    <text x="18" y="68" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="700" style="fill: var(--diagram-emerald-label)">Merged into main</text>
     <text x="18" y="82" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" fill="var(--diagram-text, #1E293B)">✓ Issue #42 Closed</text>
     <text x="18" y="96" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" fill="var(--diagram-text-muted, #475569)">✓ Branch Deleted</text>
 
     <text x="12" y="122" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" fill="var(--diagram-text, #1E293B)">
-      <tspan x="12" dy="0" font-weight="700" fill="var(--diagram-success, #059669)">Action:</tspan>
+      <tspan x="12" dy="0" font-weight="700" style="fill: var(--diagram-emerald-label)">Action:</tspan>
       <tspan x="12" dy="15" fill="var(--diagram-text, #1E293B)">Integrates history &amp;</tspan>
       <tspan x="12" dy="15" fill="var(--diagram-text-muted, #475569)">auto-resolves task.</tspan>
     </text>
@@ -302,7 +318,7 @@
     <g transform="translate(14, 44)">
       <rect width="206" height="76" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
       <rect x="12" y="10" width="76" height="20" rx="10" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #6EE7B7)" stroke-width="1"/>
-      <text x="50" y="24" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-success, #059669)">APPROVE</text>
+      <text x="50" y="24" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="700" style="fill: var(--diagram-emerald-label)">APPROVE</text>
       <text x="12" y="46" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" fill="var(--diagram-text, #1E293B)">
         <tspan x="12" dy="0">Validates correctness,</tspan>
         <tspan x="12" dy="16" fill="var(--diagram-text-muted, #475569)">test results, and standards.</tspan>
@@ -313,7 +329,7 @@
     <g transform="translate(236, 44)">
       <rect width="206" height="76" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
       <rect x="12" y="10" width="126" height="20" rx="10" fill="var(--diagram-accent-surface, #FFF4F1)" stroke="var(--diagram-accent-border, #FCA5A5)" stroke-width="1"/>
-      <text x="75" y="24" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-accent, #D9482B)">REQUEST CHANGES</text>
+      <text x="75" y="24" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="700" style="fill: var(--diagram-red-label)">REQUEST CHANGES</text>
       <text x="12" y="46" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" fill="var(--diagram-text, #1E293B)">
         <tspan x="12" dy="0">Blocks merge until author</tspan>
         <tspan x="12" dy="16" fill="var(--diagram-text-muted, #475569)">pushes required fixes.</tspan>
