@@ -391,5 +391,5 @@ Related Topics
 - :doc:`project_management_system`: Project delivery boards, timesheets, and resource allocation.
 - :doc:`../backend/rest_api_design_patterns`: REST standards, idempotency, and status codes.
 - :doc:`../devops/security`: Role-based access control, rate limiting, and data privacy.
-- :doc:`../software_testing/api_testing`: Functional and contract test suites for recruitment APIs.
+- :doc:`../software_testing/api_testing/index`: Functional and contract test suites for recruitment APIs.
 

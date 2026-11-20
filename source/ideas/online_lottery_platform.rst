@@ -416,4 +416,4 @@ Related Topics
 - :doc:`restaurant_pos_system`: High-throughput transactional POS registers and audit logs.
 - :doc:`../backend/rest_api_design_patterns`: REST standards, idempotency keys, and error handling.
 - :doc:`../devops/security`: Cryptographic hashing, secret hygiene, and financial security.
-- :doc:`../software_testing/api_testing`: Functional and concurrency test suites for financial APIs.
+- :doc:`../software_testing/api_testing/index`: Functional and concurrency test suites for financial APIs.

@@ -430,5 +430,5 @@ Related Topics
 - :doc:`chat_rooms_portal`: Real-time WebSocket messaging, presence, and moderation.
 - :doc:`../backend/rest_api_design_patterns`: REST standards, idempotency keys, and error handling.
 - :doc:`../devops/security`: Cryptographic hashing, secret hygiene, and webhook verification.
-- :doc:`../software_testing/api_testing`: Functional and concurrency test suites for marketing APIs.
+- :doc:`../software_testing/api_testing/index`: Functional and concurrency test suites for marketing APIs.
 

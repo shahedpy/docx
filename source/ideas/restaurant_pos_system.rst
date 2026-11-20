@@ -452,5 +452,5 @@ Related Topics
 - :doc:`garage_management_system`: Vehicle repair job cards, technician bay allocations, and parts inventory.
 - :doc:`../backend/rest_api_design_patterns`: REST standards, idempotency keys, and error handling.
 - :doc:`../devops/security`: Role-based access control, PIN security, and network audit logs.
-- :doc:`../software_testing/api_testing`: Functional and concurrency test suites for POS APIs.
+- :doc:`../software_testing/api_testing/index`: Functional and concurrency test suites for POS APIs.
 

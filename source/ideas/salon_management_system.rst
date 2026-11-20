@@ -394,5 +394,5 @@ Related Topics
 - :doc:`restaurant_pos_system`: Table floor plans, modifiers, and high-throughput POS checkout.
 - :doc:`../backend/rest_api_design_patterns`: REST standards, idempotency keys, and error handling.
 - :doc:`../devops/security`: Role-based access control, data privacy, and payment security.
-- :doc:`../software_testing/api_testing`: Functional and concurrency test suites for booking APIs.
+- :doc:`../software_testing/api_testing/index`: Functional and concurrency test suites for booking APIs.
 

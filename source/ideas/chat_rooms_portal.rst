@@ -413,5 +413,5 @@ Related Topics
 - :doc:`project_management_system`: Work management boards, task assignments, and time logs.
 - :doc:`../backend/rest_api_design_patterns`: REST standards, idempotency, and status codes.
 - :doc:`../networking/latency_throughput_bandwidth`: Network latency, WebSocket connection overhead, and throughput.
-- :doc:`../software_testing/api_testing`: Functional testing for WebSocket and REST APIs.
+- :doc:`../software_testing/api_testing/index`: Functional testing for WebSocket and REST APIs.
 

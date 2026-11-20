@@ -23,7 +23,7 @@ every level, and finish with release evidence, user acceptance and automation.
    test_management
    unit_and_component_testing
    integration_testing
-   api_testing
+   api_testing/index
    system_testing
    release_testing
    user_acceptance_testing
@@ -47,9 +47,10 @@ Recommended reading order
 5. **Combine parts carefully.** Read :doc:`integration_testing` for
    incremental strategies, interface contracts and hardware–software
    integration.
-6. **Test service interfaces.** Continue with :doc:`api_testing` to design
-   requests, check API responses and verify resulting state against a
-   documented contract.
+6. **Test service interfaces.** Continue with :doc:`api_testing/index` to
+   design requests, check API responses and verify resulting state against a
+   documented contract. Its focused guides cover tools, security, performance,
+   advanced scenarios, and interview practice.
 7. **Evaluate the complete system.** Use :doc:`system_testing` for
    functional and non-functional tests, smoke and sanity checks, workload
    models, stress, stability, reliability, regression, documentation and

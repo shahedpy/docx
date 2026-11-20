@@ -435,5 +435,5 @@ Related Topics
 - :doc:`garage_management_system`: Vehicle service job cards, multi-stage technician workflows, and parts inventory.
 - :doc:`live_support_chat_system`: Real-time WebSocket support queues and ticket routing.
 - :doc:`../backend/rest_api_design_patterns`: Clean API architecture, status codes, and error formatting.
-- :doc:`../software_testing/api_testing`: Functional and contract test suites for outpatient clinical APIs.
+- :doc:`../software_testing/api_testing/index`: Functional and contract test suites for outpatient clinical APIs.
 - :doc:`../devops/security`: Infrastructure hardening, role-based access control, and audit compliance.

@@ -400,5 +400,5 @@ Related Topics
 - :doc:`clinic_management_system`: Ambulatory outpatient workflows, provider scheduling, and HIPAA privacy.
 - :doc:`../backend/rest_api_design_patterns`: Clean API architecture, status codes, and error formatting.
 - :doc:`../devops/security`: Infrastructure hardening, role-based access control, and audit compliance.
-- :doc:`../software_testing/api_testing`: Functional and contract test suites for mission-critical APIs.
+- :doc:`../software_testing/api_testing/index`: Functional and contract test suites for mission-critical APIs.
 

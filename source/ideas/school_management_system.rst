@@ -465,4 +465,4 @@ Related Topics
 - :doc:`clinic_management_system`: Healthcare appointment booking and provider scheduling.
 - :doc:`../backend/rest_api_design_patterns`: REST standards, idempotency keys, and error handling.
 - :doc:`../devops/security`: Role-based access control, biometric data privacy, and payment security.
-- :doc:`../software_testing/api_testing`: Functional and concurrency test suites for institutional APIs.
+- :doc:`../software_testing/api_testing/index`: Functional and concurrency test suites for institutional APIs.

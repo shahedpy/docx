@@ -619,43 +619,12 @@ For a focused reference based on frequently used product integrations, see
 :ref:`third-party-api-examples`.
 
 
-API Testing Tools
------------------
+API Testing
+-----------
 
-Postman
-~~~~~~~
-
-`Postman <https://www.postman.com/>`__ supports request collections,
-environments, scripting, and API documentation for manual and automated
-testing.
-
-`Hoppscotch <https://hoppscotch.io/>`__ is a browser-based API client for
-building and sending requests and inspecting responses.
-
-Ping API
-~~~~~~~~
-
-Ping API is an API testing platform that supports request validation and
-automated test scripts.
-
-vREST
-~~~~~
-
-vREST is an online API testing and mocking tool for REST/HTTP APIs. It can be
-used for automated testing, recording, and specification workflows.
-
-Common testing types:
-
-- Unit testing
-- Integration testing
-- Contract testing
-- Security testing
-- Performance testing
-- Load testing
-- Mocking and stubbing
-
-For a practical workflow covering request construction, response assertions
-and API test cases, see :doc:`../software_testing/api_testing`.
+For API test design, test types, tool selection, request and response
+assertions, and collection automation, see the canonical
+:doc:`../software_testing/api_testing/index`.
 
 API Catalogs and Discovery
 --------------------------
